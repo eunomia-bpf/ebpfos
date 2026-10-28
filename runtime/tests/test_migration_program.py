@@ -41,6 +41,16 @@ def test_generated_migration_body(tmp_path):
     imports=subprocess.check_output(['llvm-nm-18','--undefined-only',population],text=True)
     assert 'gm_migrate_generated'not in imports
     assert all(name in imports for name in ['bpf_population_prepare','bpf_population_commit','bpf_population_restore'])
+    grouped=ComponentVersion.build_population_epoch([
+        dict(conversion_ir=conversion, layout=json.loads(generated.stdout), max_objects=32,
+             helpers=dict(prepare='bpf_first_prepare',commit='bpf_first_commit',restore='bpf_first_restore')),
+        dict(conversion_ir=conversion, layout=json.loads(generated.stdout), max_objects=7,
+             helpers=dict(prepare='bpf_second_prepare',commit='bpf_second_commit',restore='bpf_second_restore'))],
+        entry='migrate_group',tool=linker,work=tmp_path/'group',out=tmp_path/'group.o')
+    imports=subprocess.check_output(['llvm-nm-18','--undefined-only',grouped],text=True)
+    assert all('bpf_'+n+'_'+p in imports for n in ['first','second'] for p in ['prepare','commit','restore'])
+    assert 'gm_migrate_generated'not in imports
+    assert json.loads((tmp_path/'group/epoch.json').read_text())['populations']==2
     # No native conversion import survives LLVM linking or actual BPF emission.
     symbols=subprocess.check_output(['llvm-nm-18',out],text=True)
     assert 'gm_migrate_generated'not in symbols

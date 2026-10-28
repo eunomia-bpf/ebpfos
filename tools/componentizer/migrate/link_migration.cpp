@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Link a BTF-generated conversion into an ordinary BPF epoch callback.
+#include "group_migration.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/LegacyPassManager.h"
 #include "llvm/IR/Verifier.h"
@@ -12,6 +13,7 @@
 #include "llvm/Transforms/IPO/AlwaysInliner.h"
 using namespace llvm;
 int main(int argc,char **argv) {
+ if(argc==5&&StringRef(argv[1])=="--group")return groupMigration(argv[2],argv[3],argv[4]);
  if(argc!=6){errs()<<"link-migration CALLBACK.bc CONVERSION.bc SYMBOL OUTPUT.bc REPORT.json\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;
  auto callback=parseIRFile(argv[1],diagnostic,context),conversion=parseIRFile(argv[2],diagnostic,context);

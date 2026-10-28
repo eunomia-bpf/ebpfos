@@ -9,6 +9,17 @@ reaches the global call and rejects the actual untrusted pointer at5. The
 initial BTF receipt stays separate from the six final caller controls in
 `results/u-pointer-publication-20261015/`. No invalid caller executes.
 
+The V grouped-population epoch repeats this prerequisite: the synthesized
+`int(unsigned int)` export had its argument type but no named parameter
+metadata. The Native control passed; the verified run rejected BTF with
+`Invalid arg#1` and then refused the epoch callback. The LLVM composer now
+retains named parameter variables and debug values for its export and context
+root. Debug values belong before block terminators; LLVM module verification
+caught an after-terminator insertion during this repair, before any guest.
+The failed runs remain in `results/v-l5-group/guest02/` and `prepare05.log`;
+the lane CSV records the corrected KVM result. This repairs the generated interface and
+supplies no general population ownership or layout-safety proof.
+
 ## Joined source callbacks, 2026-10-17
 
 The [scheduler linkage check/CSVs](../../experiments/sch-file-link/callback-linkage-20261017/analysis.md)

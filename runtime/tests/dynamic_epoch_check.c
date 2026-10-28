@@ -19,7 +19,8 @@
 struct expected {uint64_t id,a,b,address;};
 struct observed {uint64_t id,address;unsigned char value[16];};
 static struct expected model[32];static unsigned count=4;static uint64_t next_id=5;
-static FILE *checks,*states;static int create_fd,remove_fd;
+static FILE *checks,*states;static int create_fd,remove_fd,grouped;
+static uint64_t second_a[3]={31,32,33};
 static void check(const char *name,long actual,long expected)
 {fprintf(checks,"%s,%ld,%ld,%u\n",name,expected,actual,actual==expected);fflush(checks);if(actual!=expected){fprintf(stderr,"%s: %ld != %ld errno=%d\n",name,actual,expected,errno);exit(1);}}
 static long rc(int error){return error<0?-errno:error;}
@@ -39,6 +40,18 @@ static void put(const char *name,unsigned long n)
  if(fd!=create_fd&&fd!=remove_fd)close(fd);
 }
 static unsigned long sum(void){unsigned long result=0;for(unsigned i=0;i<count;++i)result+=model[i].a+model[i].b;return result;}
+static void second_snapshot(const char *name,int wide)
+{
+ if(!grouped)return;
+ unsigned char data[48],expected[48]={};int fd=open("/proc/dyn_epoch_second",O_RDONLY);
+ check("second_open",fd>=0,1);check("second_bytes",read(fd,data,sizeof(data)),sizeof(data));close(fd);
+ for(unsigned i=0;i<3;++i){
+  if(wide){uint64_t fields[]={second_a[i],41+i};memcpy(expected+i*16,fields,16);}
+  else {uint32_t fields[]={second_a[i],41+i};memcpy(expected+i*16,fields,8);}
+ }
+ check("second_representation",memcmp(data,expected,sizeof(data)),0);check("second_layout",value("second_layout"),wide);
+ char path[256];snprintf(path,sizeof(path),"/output/%s.secondary.bin",name);FILE *file=fopen(path,"wb");check("second_file",file!=NULL,1);check("second_write",fwrite(data,1,sizeof(data),file),sizeof(data));fclose(file);
+}
 static void snapshot(const char *name,int wide)
 {
  struct observed actual[32];size_t at=0;ssize_t n;int fd=open("/proc/dyn_epoch_population",O_RDONLY);check("population_open",fd>=0,1);
@@ -54,7 +67,7 @@ static void snapshot(const char *name,int wide)
  }
  check("observed_sum",value("sum"),sum());check("live_count",value("live"),count);check("layout",value("layout"),wide);
  char path[256];snprintf(path,sizeof(path),"/output/%s.bin",name);FILE *file=fopen(path,"wb");check("snapshot_file",file!=NULL,1);check("snapshot_write",fwrite(actual,1,at,file),at);fclose(file);
- fprintf(states,"%s,%u,%u,%lu\n",name,count,wide,sum());fflush(states);
+ fprintf(states,"%s,%u,%u,%lu\n",name,count,wide,sum());fflush(states);second_snapshot(name,wide);
 }
 static uint64_t create(unsigned long seed)
 {put("create",seed);uint64_t id=next_id++;model[count++]=(struct expected){.id=id,.a=seed,.b=7};return id;}
@@ -79,7 +92,7 @@ static int load_native(int btf,struct btf *types,const char *name)
 {int id=btf__find_by_name_kind(types,name,BTF_KIND_FUNC);check("native_function",id>0,1);int fd=rt_native_program_load(btf,id,name);check("native_program",fd>=0,1);return fd;}
 int main(int argc,char **argv)
 {
- int verified=argc==1;
+ int verified=1;for(int i=1;i<argc;++i){if(!strcmp(argv[i],"--native"))verified=0;else if(!strcmp(argv[i],"--group"))grouped=1;else return 2;}
  checks=fopen("/output/checks.csv","w");states=fopen("/output/states.csv","w");if(!checks||!states)return 2;
  (void)argv;fprintf(checks,"check,expected,actual,passed\n");fprintf(states,"phase,objects,layout,sum\n");
  cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(0,&cpus);check("affinity",sched_setaffinity(0,sizeof(cpus),&cpus),0);
@@ -100,16 +113,34 @@ int main(int argc,char **argv)
  create(5);remove_object(2);create(9);snapshot("before",0);
  put("bad_count",1);check("count_bound",update(link,second,first,callbacks[0],callbacks[1]),-E2BIG);snapshot("after-count-refusal",0);put("bad_count",0);
  put("fail_after",2);check("partial_failure",update(link,second,first,callbacks[0],callbacks[1]),-ECANCELED);snapshot("after-partial",0);put("fail_after",0);
+ if(grouped){
+  unsigned long commits=value("commits");
+  put("bad_second",1);check("second_count_bound",update(link,second,first,callbacks[0],callbacks[1]),-E2BIG);
+  check("prepare_all_before_commit",value("commits"),commits);snapshot("after-second-count",0);put("bad_second",0);
+  put("fail_second",2);check("second_partial_failure",update(link,second,first,callbacks[0],callbacks[1]),-ECANCELED);
+  snapshot("after-second-partial",0);put("fail_second",0);
+ }
  put("hold",1);pid_t child=fork();if(!child){unsigned long result=value("sum");_exit(result==sum()?0:9);}check("old_child",child>0,1);
  for(unsigned i=0;i<1000&&value("ready")!=1;++i)usleep(1000);check("old_frame_ready",value("ready"),1);unsigned long applies=value("applies");
  check("old_frame_refused",rc(rt_entry_epoch_update(link,second,first,4,callbacks[0],callbacks[1])),-EADDRINUSE);check("no_frame_migration",value("applies"),applies);
  put("hold",0);int status;check("old_wait",waitpid(child,&status,0),child);check("old_return",status,0);
  check("forward",update(link,second,first,callbacks[0],callbacks[1]),0);snapshot("forward",1);
+ if(grouped){
+  put("second",1ULL<<40);second_a[1]=1ULL<<40;unsigned long commits=value("commits");
+  check("second_conversion_refused",update(link,first,second,callbacks[1],callbacks[0]),-EINVAL);
+  check("convert_all_before_commit",value("commits"),commits);snapshot("after-second-range",1);
+  put("second",53);second_a[1]=53;
+ }
  create(11);add(3);uint64_t reused=remove_object(5);uint64_t fresh=create(13);remove_object(6);snapshot("new-objects",1);
  for(unsigned i=0;i<count;++i)if(model[i].id==fresh)check("address_reused",model[i].address,reused);
  model[count-1].b=1ULL<<40;put("last",1ULL<<40);snapshot("before-range-refusal",1);
  check("reverse_range_refused",update(link,first,second,callbacks[1],callbacks[0]),-EINVAL);snapshot("after-range-refusal",1);
  model[count-1].b=7;put("last",7);check("reverse_current",update(link,first,second,callbacks[1],callbacks[0]),0);snapshot("reverse-current",0);
+ if(grouped){
+  put("second",71);second_a[1]=71;unsigned long undoes=value("second_undoes");
+  put("bad_count",1);check("early_prepare_failure",update(link,second,first,callbacks[0],callbacks[1]),-E2BIG);
+  check("unvisited_not_restored",value("second_undoes"),undoes);snapshot("after-early-failure",0);put("bad_count",0);
+ }
  remove_object(3);create(17);snapshot("old-objects",0);
  check("forward_again",update(link,second,first,callbacks[0],callbacks[1]),0);create(19);remove_object(4);snapshot("before-detach",1);
  check("bpffs",rc(mount("bpf","/sys/fs/bpf","bpf",0,NULL)),0);check("pin",rc(bpf_obj_pin(link,"/sys/fs/bpf/dynamic-epoch")),0);close(link);link=bpf_obj_get("/sys/fs/bpf/dynamic-epoch");check("reopen",link>=0,1);

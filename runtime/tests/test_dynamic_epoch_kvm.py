@@ -23,7 +23,8 @@ def test_dynamic_epoch(request,tmp_path,mode):
     memory=subprocess.check_output(['free','-g'],text=True);(raw/'memory.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1])>=6
     files={name:inputs/name for name in ['controller','fixture.ko','forward.o','reverse.o']}
-    command='/controller'+(' --native'if mode=='native'else'')
+    grouped=bool(os.environ.get('RT_DYNAMIC_EPOCH_GROUP'))
+    command='/controller'+(' --native'if mode=='native'else'')+(' --group'if grouped else'')
     launch='''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
 rc=$?; echo "$rc" > /output/insmod.rc
@@ -53,9 +54,20 @@ exit "$module_rc"
             'reverse_current','detach_inverse','empty_forward'}<=names
     assert ('no_native_conversion'if mode=='verified'else'native_conversion_executed')in names
     states=list(csv.DictReader(io.StringIO(read('states.csv').decode())))
-    assert [row['phase']for row in states]==['initial','before','after-count-refusal','after-partial','forward',
+    phases=['initial','before','after-count-refusal','after-partial','forward',
         'new-objects','before-range-refusal','after-range-refusal','reverse-current','old-objects',
-        'before-detach','after-detach','empty-old','empty-new','after-empty-create','after-last-close']
+         'before-detach','after-detach','empty-old','empty-new','after-empty-create','after-last-close']
+    if grouped:
+        phases[phases.index('forward'):phases.index('forward')]=['after-second-count','after-second-partial']
+        phases.insert(phases.index('forward')+1,'after-second-range')
+        phases.insert(phases.index('old-objects'),'after-early-failure')
+        assert {'second_count_bound','prepare_all_before_commit','second_partial_failure',
+                'second_conversion_refused','convert_all_before_commit','unvisited_not_restored'}<=names
+        for phase in phases:assert len(read(phase+'.secondary.bin'))==48
+        for phase in ['after-second-count','after-second-partial']:
+            assert read('before.bin')==read(phase+'.bin')
+            assert read('before.secondary.bin')==read(phase+'.secondary.bin')
+    assert [row['phase']for row in states]==phases
     for row in states:
         data=read(row['phase']+'.bin');assert len(data)==int(row['objects'])*32
         total=0

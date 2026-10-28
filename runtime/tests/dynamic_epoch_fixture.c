@@ -23,10 +23,10 @@ struct dyn_object {
 static LIST_HEAD(objects);
 static struct kmem_cache *object_cache;
 static unsigned long next_id=1;
-static unsigned int live,layout,applies,undoes,native_conversions;
+static unsigned int live,layout,applies,undoes,native_conversions,commits;
 static int hold,ready,fail_after,bad_count;
 module_param(live,uint,0400);module_param(layout,uint,0400);
-module_param(applies,uint,0400);module_param(undoes,uint,0400);
+module_param(commits,uint,0400);module_param(applies,uint,0400);module_param(undoes,uint,0400);
 module_param(native_conversions,uint,0400);module_param(hold,int,0600);
 module_param(ready,int,0400);module_param(fail_after,int,0600);module_param(bad_count,int,0600);
 static unsigned long sum(bool wide)
@@ -109,7 +109,7 @@ static int prepare(void *buffer,unsigned int bytes)
 }
 static int commit(const void *buffer,unsigned int bytes,unsigned int reverse)
 {
- const struct frame *frame=buffer;unsigned int i;int error;
+ const struct frame *frame=buffer;unsigned int i;int error;++commits;
  if(reverse>1)return -EINVAL;
  if(READ_ONCE(fail_after)){
   if(!snapshot.ready||bytes!=sizeof(*frame)||frame->header.count!=snapshot.count)return -EINVAL;
@@ -132,7 +132,8 @@ static int conversion(unsigned int action,bool reverse)
 {
  unsigned int i;int error;
  if(action==RT_EPOCH_UNDO)return restore();
- if(action!=RT_EPOCH_APPLY)return -EINVAL;
+ if(action==RT_EPOCH_COMMIT_ONLY)return commit(&native_target,sizeof(native_target),reverse);
+ if(action!=RT_EPOCH_APPLY&&action!=RT_EPOCH_PREPARE_ONLY)return -EINVAL;
  error=prepare(&native_source,sizeof(native_source));if(error)return error;
  if(native_source.header.count>CAPACITY)return -E2BIG;
  native_target.header=native_source.header;
@@ -142,10 +143,15 @@ static int conversion(unsigned int action,bool reverse)
    gm_migrate_generated(native_source.data+i*BYTES,BYTES,native_target.data+i*BYTES,BYTES);
   if(error)return error;
  }
- return commit(&native_target,sizeof(native_target),reverse);
+ return action==RT_EPOCH_PREPARE_ONLY?0:commit(&native_target,sizeof(native_target),reverse);
 }
-BODY int v_dyn_forward(unsigned int action){return conversion(action,false);}
-BODY int v_dyn_reverse(unsigned int action){return conversion(action,true);}
+#ifdef RT_DYNAMIC_GROUP
+#include "group_epoch_fixture.h"
+#else
+static int group_conversion(unsigned int action,bool reverse){return conversion(action,reverse);}
+#endif
+BODY int v_dyn_forward(unsigned int action){return group_conversion(action,false);}
+BODY int v_dyn_reverse(unsigned int action){return group_conversion(action,true);}
 __bpf_kfunc_start_defs();
 __bpf_kfunc int bpf_v_dyn_prepare(void *buffer,unsigned int buffer__sz){return prepare(buffer,buffer__sz);}
 __bpf_kfunc int bpf_v_dyn_commit(const void *buffer,unsigned int buffer__sz,unsigned int reverse){return commit(buffer,buffer__sz,reverse);}
@@ -155,6 +161,11 @@ BTF_KFUNCS_START(dyn_kfunc_ids)
 BTF_ID_FLAGS(func,bpf_v_dyn_prepare)
 BTF_ID_FLAGS(func,bpf_v_dyn_commit)
 BTF_ID_FLAGS(func,bpf_v_dyn_restore)
+#ifdef RT_DYNAMIC_GROUP
+BTF_ID_FLAGS(func,bpf_v_second_prepare)
+BTF_ID_FLAGS(func,bpf_v_second_commit)
+BTF_ID_FLAGS(func,bpf_v_second_restore)
+#endif
 BTF_KFUNCS_END(dyn_kfunc_ids)
 static const struct btf_kfunc_id_set dyn_kfunc_set={.owner=THIS_MODULE,.set=&dyn_kfunc_ids};
 static int create_set(const char *text,const struct kernel_param *unused)
@@ -188,9 +199,16 @@ static int __init start(void)
  for(i=0;i<4;++i)if(!create(3,false))goto fail;
  if(!proc_create("dyn_epoch_population",0400,NULL,&population_ops))goto fail;
  if(!proc_create("dyn_epoch_sum",0400,NULL,&sum_ops)){remove_proc_entry("dyn_epoch_population",NULL);goto fail;}
+#ifdef RT_DYNAMIC_GROUP
+ if(second_init()){remove_proc_entry("dyn_epoch_sum",NULL);remove_proc_entry("dyn_epoch_population",NULL);goto fail;}
+#endif
  return 0;
 fail:while(live)remove_object(0);kmem_cache_destroy(object_cache);return -ENOMEM;
 }
 static void __exit finish(void)
-{remove_proc_entry("dyn_epoch_population",NULL);remove_proc_entry("dyn_epoch_sum",NULL);while(live)remove_object(0);kmem_cache_destroy(object_cache);}
+{
+#ifdef RT_DYNAMIC_GROUP
+ remove_proc_entry("dyn_epoch_second",NULL);
+#endif
+ remove_proc_entry("dyn_epoch_population",NULL);remove_proc_entry("dyn_epoch_sum",NULL);while(live)remove_object(0);kmem_cache_destroy(object_cache);}
 module_init(start);module_exit(finish);MODULE_LICENSE("GPL");MODULE_DESCRIPTION("Dynamic scalar population epoch diagnostic");

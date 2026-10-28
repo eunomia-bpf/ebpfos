@@ -218,7 +218,7 @@ class ComponentVersion:
 
     @classmethod
     def build_population_migration(cls, conversion_ir, layout, *, entry, max_objects,
-                                   helpers, reverse=False, work, out, tool=None):
+                                   helpers, reverse=False, work, out, tool=None, _group=False):
         """Compile a live-count population callback with BTF-derived record sizes.
 
         Native adapters implement epoch_population.h for a source-owned live
@@ -238,13 +238,52 @@ class ComponentVersion:
                            RT_EPOCH_TARGET_BYTES=target, RT_EPOCH_REVERSE=int(reverse),
                            RT_EPOCH_PREPARE=helpers['prepare'], RT_EPOCH_COMMIT=helpers['commit'],
                            RT_EPOCH_RESTORE=helpers['restore'])
+        if _group:
+            definitions['RT_EPOCH_GROUP'] = 1
         callback = work/'population.bc'
         subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
                         *('-D'+name+'='+str(value) for name, value in definitions.items()),
                         '-c', ROOT/'runtime/link/epoch_population.bpf.c', '-o', callback], check=True)
+        if _group:
+            if tool is None:
+                raise ValueError('group member requires the migration linker')
+            subprocess.run([Path(tool).resolve(), callback, Path(conversion_ir).resolve(),
+                            symbol, Path(out).resolve(), work/'migration.json'], check=True)
+            return Path(out).resolve()
         return cls.build_migration(dict(members=[entry], entry_points=[entry]), callback,
                                    conversion_ir, symbol=symbol, tool=tool,
                                    work=work/'conversion', out=out)
+
+    @classmethod
+    def build_population_epoch(cls, populations, *, entry, reverse=False, work, out, tool=None):
+        """Prepare all supplied populations before committing any of them.
+
+        Source adapters must be disjoint, collectively cover the changed types,
+        and restore every partially committed value. This composes their stopped
+        transaction; it does not discover owners or authorize incomplete users.
+        """
+        if not populations:
+            raise ValueError('at least one population required')
+        work = Path(work).resolve()
+        work.mkdir(parents=True, exist_ok=True)
+        if tool is None:
+            tool = work/'link-migration'
+            subprocess.run(['python3', ROOT/'tools/compiler.py', 'migrate',
+                            'build-link-migration', tool], check=True)
+        members = []
+        for index, population in enumerate(populations):
+            name = entry+'_population_'+str(index)
+            path = cls.build_population_migration(population['conversion_ir'], population['layout'],
+                entry=name, max_objects=population['max_objects'], helpers=population['helpers'],
+                reverse=reverse, work=work/str(index), out=work/(str(index)+'.bc'),
+                tool=tool, _group=True)
+            members.append(dict(entry=name, ir=str(path)))
+        plan = work/'group.json'
+        plan.write_text(json.dumps(dict(entry=entry, populations=members))+'\n')
+        linked = work/'epoch.bc'
+        subprocess.run([Path(tool).resolve(), '--group', plan, linked, work/'epoch.json'], check=True)
+        return cls.build(dict(members=[entry]+[m['entry'] for m in members], entry_points=[entry]),
+                         linked, work=work/'package', out=out)
 
     def __init__(self, component, path, *, library=None, pinned=False):
         self.component = component

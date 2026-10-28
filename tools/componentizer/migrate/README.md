@@ -32,6 +32,23 @@ establish arbitrary allocator discovery or dynamic added-field storage, and
 callers must still supply complete owned-type users.
 
 
+`ComponentVersion.build_population_epoch(populations, entry=..., reverse=...,
+work=..., out=...)` composes multiple supplied populations into one callback.
+Each item supplies `conversion_ir`, the BTF `layout` report, `max_objects` and
+its three `helpers`. Use the matching reverse conversions when `reverse=True`.
+The LLVM linker joins private workspaces and makes their population functions
+internal component members; there is one loadable entry program. APPLY first
+snapshots and converts every population, then commits all of them. UNDO visits
+only populations reached by that transaction, in reverse order, including a
+partially prepared or committed population. This avoids restoring an unvisited
+population's stale snapshot after a later epoch fails early. All populations
+must be disjoint, all helpers must honor the stopped-transaction protocol,
+and their users must be published together by the entry link. The builder
+does not infer these ownership, allocation or complete-user obligations.
+Native population adapters remain staged exceptions. The focused KVM case
+uses a private allocation list and a second independent scalar population;
+it does not establish whole-image layout coverage.
+
 `ComponentVersion.build_layout(component, original_ir, new_ir, image=...,
 work=..., out=...)` runs `core_fields.cpp`, then `side_fields.cpp`, then the
 native storage binder and the existing component packager. Original IR and

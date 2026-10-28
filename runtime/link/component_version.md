@@ -313,6 +313,15 @@ This first kernel mode is global and module-local, supports reserved entries and
 the supported direct callers of `noinstr` entries, and excludes operations
 maps and cgroup layouts.
 
+`build_population_epoch` combines supplied populations in one entry callback.
+Pass a list of dictionaries with `conversion_ir`, `layout`, `max_objects` and
+`helpers`; each helper set follows the same prepare/commit/restore protocol.
+All conversions finish before the first commit. A failed commit restores every
+visited population in reverse order; an early failure never restores another
+population's stale snapshot. Disjoint populations, source capacities and the
+complete users of their owned types remain caller obligations. This composes
+existing stopped migration work and adds nothing to ordinary calls.
+
 For the command, add `--epoch` to `components link` (or global `bind`). Update
 accepts `--migration-member` and `--reverse-member`; the members normally come
 from the new pinned version. An explicit reversal must reuse the retained

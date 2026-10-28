@@ -14,13 +14,15 @@ struct rt_epoch_workspace {
  struct {struct rt_epoch_population_header header;unsigned char data[RT_EPOCH_CAPACITY*RT_EPOCH_SOURCE_BYTES];} source;
  struct {struct rt_epoch_population_header header;unsigned char data[RT_EPOCH_CAPACITY*RT_EPOCH_TARGET_BYTES];} target;
 };
-struct rt_epoch_workspace workspace;
+static struct rt_epoch_workspace workspace;
 __attribute__((noinline)) int RT_EPOCH_ENTRY(unsigned int action)
 {
  int error;unsigned int i,count;
  ++workspace.calls;
  if(action==RT_EPOCH_UNDO)return RT_EPOCH_RESTORE();
- if(action!=RT_EPOCH_APPLY)return -22;
+ if(action==RT_EPOCH_COMMIT_ONLY)
+  return RT_EPOCH_COMMIT(&workspace.target,sizeof(workspace.target),RT_EPOCH_REVERSE);
+ if(action!=RT_EPOCH_APPLY&&action!=RT_EPOCH_PREPARE_ONLY)return -22;
  error=RT_EPOCH_PREPARE(&workspace.source,sizeof(workspace.source));
  if(error)return error;
  count=workspace.source.header.count;
@@ -32,8 +34,10 @@ __attribute__((noinline)) int RT_EPOCH_ENTRY(unsigned int action)
                          workspace.target.data+i*RT_EPOCH_TARGET_BYTES,RT_EPOCH_TARGET_BYTES);
   if(error)return error;
  }
- return RT_EPOCH_COMMIT(&workspace.target,sizeof(workspace.target),RT_EPOCH_REVERSE);
+ return action==RT_EPOCH_PREPARE_ONLY?0:RT_EPOCH_COMMIT(&workspace.target,sizeof(workspace.target),RT_EPOCH_REVERSE);
 }
+#ifndef RT_EPOCH_GROUP
 SECTION("component/" STRING(RT_EPOCH_ENTRY)) int rt_epoch_dispatch(unsigned long *context)
 { return RT_EPOCH_ENTRY(context[0]); }
 char LICENSE[] SECTION("license")="GPL";
+#endif
