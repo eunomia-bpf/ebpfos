@@ -870,3 +870,7 @@ Recorded 2026-10-28. Temporary lane VUNIT analyses how verification actually wor
 > 去做, 先读 Cordis 再写一致性文档? 我们应该已经做了形式化吧? 另外 os 有么有更大的更强的挑战? 能给人更厉害的感觉? 另外我们是不是即使 verifier 没有 work, 也可以先确保能用 ebpf 编译出整个 OS 并且跑起来, 都是 ebpf 的支持 dyn link 的代码? verifier 过不了的就先关掉 verifier, 原本的内核代码是可以信任的?
 
 Recorded 2026-10-28. Cordis was read (Sections 1, 4.1, 4.3), and docs/design/consistency.md was written. The repository had no formal model. The other two questions were answered in chat; decisions on them follow the operator's reply.
+
+> 3. 验证器过不了的先不卡，先把整个 OS 用 eBPF 编出来跑起来 … 这个还差多少? 是不是现在立刻做
+
+Recorded 2026-10-28. The trusted eBPF tier was adopted (docs/design/staged-plan.md, changes.md), and temporary lane ALLBPF starts now (implementation.md, priority 1).

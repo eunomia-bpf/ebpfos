@@ -30,7 +30,14 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
      - ORGC: complete (one compiler driver);
      - ORGD: `acceptance-pocs.md` rewritten as current claims, lessons merged, leftover experiment code slimmed;
      - ORGT: one test framework (pytest, LLVM lit, one `make test` and one `make kvm-test`), with obsolete tests deleted and the failing tests fixed or deleted, each with its reason recorded.
-1. **Unblock callers.**
+1. **Whole kernel in eBPF form, now** (temporary lane ALLBPF, see [design/staged-plan.md](design/staged-plan.md), Trusted eBPF tier):
+   - the trusted load path;
+   - every compiled function linked in place as eBPF through the existing link mechanism;
+   - a workload run and a native comparison;
+   - verified, trusted and native counts reported separately.
+
+   Unblocking callers continues in parallel.
+1b. **Unblock callers.**
    - A function with an unlowerable construct stays native as a whole, and its callers compile against it (P).
    - Indirect calls stay indirect calls: LLVM BPF `callx`, the native call emitted unchanged by the JIT, and the field prototype checked by the verifier at load time (P; [design/compilation.md](design/compilation.md)).
 2. **Low-level dyn-link PoC, now** (U): syscall entry, page fault, `__switch_to` and virtio-blk, relinked live with native versions in the eBPF link form. Assembly stays native, and no KOperation work is done.

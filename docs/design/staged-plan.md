@@ -68,3 +68,13 @@ A version that fails a check is not linked. Nothing is inserted into a version t
 - Per-process private copies of whole callee graphs.
 - A per-call invocation path (executor root, handle table) for replaced functions.
 - Switching a whole module at once under stop-machine.
+
+## Trusted eBPF tier (supplement, 2026-10-28)
+
+There are three tiers. Every function's tier is recorded, and the headline reports the tiers separately.
+
+1. **Verified eBPF.** The end state.
+2. **Trusted eBPF.** The function is compiled from unmodified source and has not yet passed the verifier. It is loaded through the privileged staged path, the same path as native versions. That path runs the verifier's rewriting and fixup passes but not the safety proof. Its trust equals that of the native code it came from.
+3. **Native.** Functions whose assembly has no KOperation, and functions that do not compile yet.
+
+A function moves up a tier as compilation and verification improve. The goal of this stage is the whole kernel running in eBPF form, every function behind a link, with verification as a separate, rising tier.
