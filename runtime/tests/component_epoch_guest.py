@@ -15,6 +15,7 @@ from runtime.link.components import Components
 OUTPUT = Path('/output')
 PARAMETERS = Path('/sys/module/owned_epoch_fixture/parameters')
 COMPONENT = 'fixture:owned-epoch'
+CALLBACKS = 'fixture:owned-epoch-callbacks'
 
 
 def main(mode):
@@ -59,7 +60,10 @@ def main(mode):
         return document
     common = ['--catalog','/inputs/catalog.json.gz','--component',COMPONENT]
     first_pin, second_pin, link_pin = [Path('/sys/fs/bpf')/('epoch_'+x) for x in ['first','second','link']]
+    callbacks_first_pin, callbacks_second_pin = [Path('/sys/fs/bpf')/('epoch_callbacks_'+x) for x in ['first','second']]
     component = Components.open('/inputs/catalog.json.gz').get(COMPONENT)
+    callback_component = Components.open('/inputs/catalog.json.gz').get(CALLBACKS)
+    callback_common = ['--catalog','/inputs/catalog.json.gz','--component',CALLBACKS]
     def link_info(link, phase):
         value = link.info()
         listings.append(dict(phase=phase, **value))
@@ -75,16 +79,23 @@ def main(mode):
         if mode == 'cli':
             for name,pin in [('first',first_pin),('second',second_pin)]:
                 value=command('load',*common,'--object','/inputs/'+name+'.o','--pin',pin)
-                check('command_staged',value['staged_native'] == 4)
+                check('command_staged',value['staged_native'] == 2)
+            for name,pin in [('first',callbacks_first_pin),('second',callbacks_second_pin)]:
+                value=command('load',*callback_common,'--object','/inputs/callbacks-'+name+'.o','--pin',pin)
+                check('callback_command_staged',value['staged_native']==2)
         with ComponentVersion(component, first_pin if mode=='cli' else '/inputs/first.o', pinned=mode=='cli') as first, \
-             ComponentVersion(component, second_pin if mode=='cli' else '/inputs/second.o', pinned=mode=='cli') as second:
+             ComponentVersion(component, second_pin if mode=='cli' else '/inputs/second.o', pinned=mode=='cli') as second, \
+             ComponentVersion(callback_component, callbacks_first_pin if mode=='cli' else '/inputs/callbacks-first.o', pinned=mode=='cli') as callbacks_first, \
+             ComponentVersion(callback_component, callbacks_second_pin if mode=='cli' else '/inputs/callbacks-second.o', pinned=mode=='cli') as callbacks_second:
             if mode == 'api':
                 first.load().pin(first_pin);second.load().pin(second_pin)
-            for version in [first,second]:
-                check('complete_members',len(version.programs()) == 4)
+                callbacks_first.load().pin(callbacks_first_pin);callbacks_second.load().pin(callbacks_second_pin)
+            for version in [first,second,callbacks_first,callbacks_second]:
+                check('complete_members',len(version.programs()) == 2)
                 check('staged_native',all(p['staged'] and p['type_name']=='native' for p in version.programs()))
-            ids={p['member']:p['id'] for p in second.programs()}
-            forward,reverse = second.program_fd('v_epoch_forward'),second.program_fd('v_epoch_reverse')
+                check('no_static_fallback',version.verification()['static_members']==0)
+            ids={p['member']:p['id'] for p in callbacks_second.programs()}
+            forward,reverse = callbacks_second.program_fd('v_epoch_forward'),callbacks_second.program_fd('v_epoch_reverse')
             with first.link(module='owned_epoch_fixture') as plain:
                 refused('plain_epoch_refused',errno.EOPNOTSUPP,
                         lambda:plain.update(second,expected=first,migration=forward,reverse=reverse))
@@ -123,8 +134,14 @@ def main(mode):
                         lambda:link.update(second,expected=first,migration=forward,reverse=reverse))
                 put('fail_after',0);snapshot('after-cancellation',False,3)
                 if mode=='cli':
+                    before=link.info()
                     command('update',*common,'--version-pin',second_pin,'--link-pin',link_pin,
-                            '--expected-version-pin',first_pin,'--migration-member','v_epoch_forward','--reverse-member','v_epoch_reverse')
+                            '--expected-version-pin',first_pin,'--migration-version-pin',callbacks_second_pin,
+                            '--migration-member','v_epoch_forward','--reverse-member','v_epoch_reverse',expected=errno.ENOENT)
+                    check('wrong_component_unchanged',link.info()==before)
+                    command('update',*common,'--version-pin',second_pin,'--link-pin',link_pin,
+                            '--expected-version-pin',first_pin,'--migration-component',CALLBACKS,'--migration-version-pin',callbacks_second_pin,
+                            '--migration-member','v_epoch_forward','--reverse-member','v_epoch_reverse')
                 else:link.update(second,expected=first,migration=forward,reverse=reverse)
                 observe('forward',2560);snapshot('forward',True,3)
                 info=link_info(link,'forward')
@@ -137,14 +154,15 @@ def main(mode):
                 refused('stale_expected',errno.EPERM,
                         lambda:link.update(first,expected=first,migration=reverse,reverse=forward))
                 refused('different_callback_objects',errno.EBUSY,
-                        lambda:link.update(first,expected=second,migration=first.program_fd('v_epoch_reverse'),reverse=first.program_fd('v_epoch_forward')))
+                        lambda:link.update(first,expected=second,migration=callbacks_first.program_fd('v_epoch_reverse'),reverse=callbacks_first.program_fd('v_epoch_forward')))
                 link.close();link=ComponentLink.open(link_pin)
                 check('reopen_callback_ids',link.info()['reverse_prog_id']==ids['v_epoch_reverse'])
                 if mode=='cli':
                     command('update',*common,'--version-pin',first_pin,'--link-pin',link_pin,
-                            '--expected-version-pin',second_pin,'--migration-member','v_epoch_reverse','--reverse-member','v_epoch_forward',expected=errno.EBUSY)
+                            '--expected-version-pin',second_pin,'--migration-component',CALLBACKS,'--migration-version-pin',callbacks_first_pin,
+                            '--migration-member','v_epoch_reverse','--reverse-member','v_epoch_forward',expected=errno.EBUSY)
                     command('update',*common,'--version-pin',first_pin,'--link-pin',link_pin,
-                            '--expected-version-pin',second_pin,'--migration-version-pin',second_pin,
+                            '--expected-version-pin',second_pin,'--migration-component',CALLBACKS,'--migration-version-pin',callbacks_second_pin,
                             '--migration-member','v_epoch_reverse','--reverse-member','v_epoch_forward')
                 else:link.update(first,expected=second,migration=reverse,reverse=forward)
                 snapshot('reverse-current',False,8);observe('reverse_current',3840)
@@ -171,6 +189,8 @@ def main(mode):
             snapshot('last-close-current',False,10);observe('last_close_current',4352)
             check('apply_count',parameter('applies')==8);check('undo_count',parameter('undoes')==2)
             for version,pin in [(first,first_pin),(second,second_pin)]:version.unpin(pin)
+            for version,pin in [(callbacks_first,callbacks_first_pin),(callbacks_second,callbacks_second_pin)]:version.unpin(pin)
+        check('callback_pins_removed',not any(pin.exists() for pin in [callbacks_first_pin,callbacks_second_pin]))
         check('all_pins_removed',not any(pin.exists() for pin in [first_pin,second_pin,link_pin]))
         for command_name in ['prog','link']:
             p=subprocess.run(['/bpftool','-j',command_name,'show'],capture_output=True,text=True)

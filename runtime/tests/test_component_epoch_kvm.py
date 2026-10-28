@@ -19,14 +19,14 @@ def test_component_epoch_commands(request,tmp_path,mode):
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');output=request.config.getoption('--guest-results')
     assert image and image.is_file() and output
     output=output/mode;output.mkdir(parents=True,exist_ok=True)
-    files={name:inputs/name for name in ['python-runtime.tar.gz','libcomponent.so','first.o','second.o','catalog.json.gz','owned_epoch_fixture.ko','bpftool']}
+    files={name:inputs/name for name in ['python-runtime.tar.gz','libcomponent.so','first.o','second.o','callbacks-first.o','callbacks-second.o','catalog.json.gz','owned_epoch_fixture.ko','bpftool']}
     memory=subprocess.check_output(['free','-g'],text=True);(output/'memory.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1])>=6
     launch='''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox tar -xzf /python-runtime.tar.gz -C /
 /bin/busybox mkdir -p /inputs /sys/fs/bpf
 /bin/busybox mount -t bpf bpf /sys/fs/bpf
-for file in first.o second.o catalog.json.gz; do /bin/busybox cp "/$file" "/inputs/$file"; done
+for file in first.o second.o callbacks-first.o callbacks-second.o catalog.json.gz; do /bin/busybox cp "/$file" "/inputs/$file"; done
 /bin/busybox insmod /owned_epoch_fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
 module_rc=$?
 echo "$module_rc" > /output/insmod.rc

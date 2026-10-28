@@ -60,3 +60,25 @@ unfinished and is explicitly reported false. Static members in existing
 objects remain visible as caller-context fallback. Separate callback-component
 selection in the migration CLI, general source/shared-type and owned-layout
 checks, and final inline/entry coverage also remain pending.
+
+
+The separate-callback component milestone (2026-10-28) adds
+`components update --migration-component NAME --migration-version-pin PIN`.
+The ordinary code version and callback version now reopen against their own
+catalog entries, with one program per entry in each object. Results are
+appended to the [RT lane CSV](../results.csv); raw execution was written to
+`results/rt-component-callbacks-20261028-01/`. Five host controls and five KVM
+boots pass: a seven-check native oracle, initial API/CLI runs, and final
+isolated-source replays with 57 API/76 CLI checks. Each final run checks nine
+exact snapshots of 256 scalar objects, eight migration applications and two
+cancellation undos, then removes the module. Wrong component selection leaves
+the link unchanged; reversal must use the retained callback program objects.
+An unrelated shared-controller cleanup edit is preserved in the working tree
+and excluded from the published snapshot, which is replayed before commit.
+Both frozen descriptor lists keep all 3,707/1,997 names with zero losses.
+These are native fixture controls with zero static fallback; they add no
+verified Linux bodies, source/owned-type authority or newly replaceable Linux
+components. No kernel is linked. Inputs remain under
+`/workspaces/rt-inputs/component-callbacks-20261028/`; raw output retires after
+this milestone and CSV are pushed. Cross-entry verifier/JIT sharing and the
+remaining source/layout checks are unchanged.

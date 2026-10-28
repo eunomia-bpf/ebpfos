@@ -289,8 +289,9 @@ Owned-layout epochs use the same component object, program pins and entry link.
 callback program fds through libbpf's entry update options. `program_fd(member)`
 selects an entry program. Migration callbacks must be entry points of a
 separate callback component/version; the API accepts their program fds.
-The CLI still reopens `--migration-version-pin` with the main component's
-catalog entry, so separate callback-component selection remains pending.
+The CLI selects that catalog entry with `--migration-component NAME` and its
+loaded version with `--migration-version-pin`. The component selector requires
+the version pin; omitting the selector retains the main component's names.
 Old bundles with non-entry callback programs need repackaging. Native callback descriptors remain unverified staged
 programs, with their real source function's BTF checked by the kernel. This
 first kernel mode is global and module-local, supports reserved entries and
@@ -301,12 +302,13 @@ For the command, add `--epoch` to `components link` (or global `bind`). Update
 accepts `--migration-member` and `--reverse-member`; the members normally come
 from the new pinned version. An explicit reversal must reuse the retained
 program objects, rather than load another pair naming the same native
-functions. `--migration-version-pin` selects that retained version:
+functions. `--migration-version-pin` selects that retained callback version;
+use its component name when it is separate from the ordinary code component:
 
 ```sh
 python3 tools/rt.py components link --catalog catalog.json.gz --component NAME --version-pin /sys/fs/bpf/first --module MODULE --epoch --pin /sys/fs/bpf/link
 python3 tools/rt.py components update --catalog catalog.json.gz --component NAME --version-pin /sys/fs/bpf/second --expected-version-pin /sys/fs/bpf/first --link-pin /sys/fs/bpf/link --migration-member forward --reverse-member reverse
-python3 tools/rt.py components update --catalog catalog.json.gz --component NAME --version-pin /sys/fs/bpf/first --expected-version-pin /sys/fs/bpf/second --link-pin /sys/fs/bpf/link --migration-version-pin /sys/fs/bpf/second --migration-member reverse --reverse-member forward
+python3 tools/rt.py components update --catalog catalog.json.gz --component NAME --version-pin /sys/fs/bpf/first --expected-version-pin /sys/fs/bpf/second --link-pin /sys/fs/bpf/link --migration-component CALLBACKS --migration-version-pin /sys/fs/bpf/callbacks --migration-member reverse --reverse-member forward
 ```
 
 Link listings expose `epoch_flags`, `migration_prog_id` and `reverse_prog_id`.

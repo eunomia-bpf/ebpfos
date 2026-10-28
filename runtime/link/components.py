@@ -176,6 +176,8 @@ def main(arguments=None):
             command.add_argument('--reverse-member')
             command.add_argument('--migration-version-pin', type=Path,
                                  help='Retained callback version; defaults to the new version')
+            command.add_argument('--migration-component',
+                                 help='Callback component in the catalog; requires --migration-version-pin')
         if operation == 'unload':
             command.add_argument('--native-bundle', type=Path,
                                  help='Also remove its source-built module after retirement')
@@ -183,6 +185,8 @@ def main(arguments=None):
     unlink.add_argument('--link-pin', type=Path, required=True)
     unlink.add_argument('--library', type=Path)
     args = parser.parse_args(arguments)
+    if args.command == 'update' and args.migration_component and not args.migration_version_pin:
+        parser.error('--migration-component requires --migration-version-pin')
     if args.command == 'discover':
         catalog = Components.discover(args.ir, work=args.work, source_root=args.source_root,
                                       kbuild_source=args.kbuild_source, kbuild_config=args.kbuild_config,
@@ -258,7 +262,8 @@ def main(arguments=None):
                         with ExitStack() as stack:
                             previous = (stack.enter_context(ComponentVersion(component, args.expected_version_pin,
                                         library=args.library, pinned=True)) if args.expected_version_pin else None)
-                            callbacks = (stack.enter_context(ComponentVersion(component, args.migration_version_pin,
+                            callback_component = catalog.get(args.migration_component) if args.migration_component else component
+                            callbacks = (stack.enter_context(ComponentVersion(callback_component, args.migration_version_pin,
                                          library=args.library, pinned=True)) if args.migration_version_pin else version)
                             migration = callbacks.program_fd(args.migration_member) if args.migration_member else None
                             reverse = callbacks.program_fd(args.reverse_member) if args.reverse_member else None
