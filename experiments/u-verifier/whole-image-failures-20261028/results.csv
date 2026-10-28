@@ -1,0 +1,67 @@
+rank,phase,cause,originals,helpers,total,observed_utc,verifier_or_entry_verdict
+1,compiled dependency screen stopped,compiled dependency unavailable,4107,186,4293,2026-10-28T00:54:44.326316+00:00,False
+2,source compilation stopped,assembly: typed CPU/context storage binding required,1963,48,2011,2026-10-28T00:54:44.326316+00:00,False
+3,source compilation stopped,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1836,34,1870,2026-10-28T00:54:44.326316+00:00,False
+4,preparation command stopped,compiled-dependencies: host command timed out,143,9,152,2026-10-28T00:54:44.326316+00:00,False
+5,preparation command stopped,compiled-dependencies: source interface mismatch,96,4,100,2026-10-28T00:54:44.326316+00:00,False
+6,source compilation stopped,assembly: opcode=CLI; effect instruction requires its lowering: CLI,84,11,95,2026-10-28T00:54:44.326316+00:00,False
+7,source compilation stopped,codegen: BPF stack limit exceeded,38,3,41,2026-10-28T00:54:44.326316+00:00,False
+8,source compilation stopped,codegen: unsupported argument ABI,32,1,33,2026-10-28T00:54:44.326316+00:00,False
+9,source compilation stopped,assembly: opcode=STI; effect instruction requires its lowering: STI,32,0,32,2026-10-28T00:54:44.326316+00:00,False
+10,source compilation stopped,codegen: aggregate returns are not supported,3,13,16,2026-10-28T00:54:44.326316+00:00,False
+11,source compilation stopped,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,12,2,14,2026-10-28T00:54:44.326316+00:00,False
+12,source compilation stopped,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,14,0,14,2026-10-28T00:54:44.326316+00:00,False
+13,source compilation stopped,codegen: only small returns supported,14,0,14,2026-10-28T00:54:44.326316+00:00,False
+14,source compilation stopped,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,0,13,2026-10-28T00:54:44.326316+00:00,False
+15,preparation command stopped,compiled-dependencies: duplicate shared state needs binding,8,2,10,2026-10-28T00:54:44.326316+00:00,False
+16,source compilation stopped,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,8,0,8,2026-10-28T00:54:44.326316+00:00,False
+17,source compilation stopped,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,8,0,8,2026-10-28T00:54:44.326316+00:00,False
+18,source compilation stopped,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,7,0,7,2026-10-28T00:54:44.326316+00:00,False
+19,preparation command stopped,types: compiler argument contract refusal,6,0,6,2026-10-28T00:54:44.326316+00:00,False
+20,source compilation stopped,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,5,0,5,2026-10-28T00:54:44.326316+00:00,False
+21,source compilation stopped,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",4,0,4,2026-10-28T00:54:44.326316+00:00,False
+22,source compilation stopped,assembly: opcode=MOV64cr; control-register transfer lacks its reviewed full-width operation,4,0,4,2026-10-28T00:54:44.326316+00:00,False
+23,source compilation stopped,assembly: opcode=STAC; effect instruction requires its lowering: STAC,4,0,4,2026-10-28T00:54:44.326316+00:00,False
+24,source compilation stopped,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,4,0,4,2026-10-28T00:54:44.326316+00:00,False
+25,source compilation stopped,codegen: unsupported LLVM opcode,4,0,4,2026-10-28T00:54:44.326316+00:00,False
+26,source compilation stopped,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,0,3,2026-10-28T00:54:44.326316+00:00,False
+27,source compilation stopped,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,0,3,2026-10-28T00:54:44.326316+00:00,False
+28,source compilation stopped,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,2,0,2,2026-10-28T00:54:44.326316+00:00,False
+29,source compilation stopped,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,0,2,2026-10-28T00:54:44.326316+00:00,False
+30,source compilation stopped,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",2,0,2,2026-10-28T00:54:44.326316+00:00,False
+31,source compilation stopped,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,0,2,2026-10-28T00:54:44.326316+00:00,False
+32,source compilation stopped,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,0,2,2026-10-28T00:54:44.326316+00:00,False
+33,source compilation stopped,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",2,0,2,2026-10-28T00:54:44.326316+00:00,False
+34,source compilation stopped,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,0,2,2026-10-28T00:54:44.326316+00:00,False
+35,preparation command stopped,codegen: BPF backend calling convention refusal,1,0,1,2026-10-28T00:54:44.326316+00:00,False
+36,source compilation stopped,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,0,1,2026-10-28T00:54:44.326316+00:00,False
+37,source compilation stopped,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,0,1,2026-10-28T00:54:44.326316+00:00,False
+38,source compilation stopped,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,0,1,2026-10-28T00:54:44.326316+00:00,False
+39,source compilation stopped,assembly: opcode=LTRr; effect instruction requires its lowering: LTRr,1,0,1,2026-10-28T00:54:44.326316+00:00,False
+40,source compilation stopped,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,0,1,2026-10-28T00:54:44.326316+00:00,False
+41,source compilation stopped,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,0,1,2026-10-28T00:54:44.326316+00:00,False
+42,source compilation stopped,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,0,1,2026-10-28T00:54:44.326316+00:00,False
+43,source compilation stopped,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,0,1,2026-10-28T00:54:44.326316+00:00,False
+44,source compilation stopped,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,0,1,2026-10-28T00:54:44.326316+00:00,False
+45,source compilation stopped,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,0,1,2026-10-28T00:54:44.326316+00:00,False
+46,source compilation stopped,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,0,1,2026-10-28T00:54:44.326316+00:00,False
+47,source compilation stopped,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,0,1,2026-10-28T00:54:44.326316+00:00,False
+48,source compilation stopped,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,0,1,2026-10-28T00:54:44.326316+00:00,False
+49,source compilation stopped,"codegen: aggregate returns are not supported
+
+bpf_natural_spills find_cpio_data slots=#",1,0,1,2026-10-28T00:54:44.326316+00:00,False
+50,source compilation stopped,"codegen: only small returns supported
+
+bpf_natural_spills __x64_sys_mount slots=#",1,0,1,2026-10-28T00:54:44.326316+00:00,False
+51,source compilation stopped,"codegen: only small returns supported
+
+bpf_natural_spills bpf_uprobe_multi_link_attach slots=#",1,0,1,2026-10-28T00:54:44.326316+00:00,False
+52,source compilation stopped,"codegen: only small returns supported
+
+bpf_natural_spills copy_mnt_id_req slots=#",1,0,1,2026-10-28T00:54:44.326316+00:00,False
+53,source compilation stopped,"codegen: only small returns supported
+
+bpf_natural_spills exit_robust_list slots=#",1,0,1,2026-10-28T00:54:44.326316+00:00,False
+54,source compilation stopped,"codegen: only small returns supported
+
+bpf_natural_spills genregs_set slots=#",1,0,1,2026-10-28T00:54:44.326316+00:00,False
