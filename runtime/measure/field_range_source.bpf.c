@@ -5,10 +5,20 @@
 #define CASE 0
 #endif
 struct ranged { __u32 limit; void *link; };
-#if CASE == 1
+#if CASE == 1 || CASE == 3
 static struct ranged source_object={8,0};
 #else
 static const struct ranged source_object={7,0};
+#endif
+#if CASE == 1 || CASE == 3
+static __attribute__((used,noinline)) void static_writer(__u32 value)
+{
+#if CASE == 1
+ source_object.limit=value & 15;
+#else
+ source_object.limit=value;
+#endif
+}
 #endif
 #if CASE == 2
 static __attribute__((used,noinline)) void unknown_writer(struct ranged *p,__u32 value)

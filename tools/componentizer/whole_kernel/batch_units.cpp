@@ -513,10 +513,10 @@ int main(int argc, char **argv) {
               MapMetadata(fact,mapping,RF_None,nullptr,&references));
       }
     if(auto *facts=source->getNamedMetadata("ebpfos.field.ranges")) {
-      DebugInfoFinder debug;debug.processModule(*unit);
+      auto types=ebpfos::field_ranges::referencedTypes(*unit);
       for(auto *fact:facts->operands()) {
         auto *record=dyn_cast<DICompositeType>(fact->getOperand(0));bool used=false;
-        for(auto *type:debug.types())if(auto *candidate=dyn_cast<DICompositeType>(type)) {
+        for(auto *type:types)if(auto *candidate=dyn_cast<DICompositeType>(type)) {
           std::set<std::pair<DIType *,DIType *>> seen;
           if(ebpfos::owned_types::sameLayout(record,candidate,seen)){used=true;break;}
         }

@@ -40,7 +40,7 @@ def test_field_range_compiler(request, tmp_path):
     units, driver = build('whole_kernel/batch_units.cpp'), build('whole_kernel/batch_driver.cpp')
     codegen = build('whole_kernel/bpf_codegen.cpp')
     files = {}
-    for case in range(3):
+    for case in range(4):
         folder = tmp_path / str(case)
         folder.mkdir()
         source = ROOT / 'runtime/measure/field_range_source.bpf.c'
@@ -59,17 +59,17 @@ def test_field_range_compiler(request, tmp_path):
         obj = tmp_path / f'case-{case}.o'
         run([codegen, folder / 'driven.bc', '-o', obj], env=env)
         tags = [t for t in btf_types(obj).values() if t['kind'] == 17 and t['name'].startswith('field:umax:')]
-        assert [t['name'] for t in tags] == (['field:umax:7'] if case == 0 else []), (case, tags)
+        assert [t['name'] for t in tags] == (['field:umax:7'] if case == 0 else ['field:umax:15'] if case == 1 else []), (case, tags)
         files[obj.name] = obj
     loader = tmp_path / 'loader'
     run(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c',
          library, '-lelf', '-lz', '-lzstd', '-o', loader])
     files['loader'] = loader
     guest(tmp_path / 'guest', output, image.resolve(), files,
-          '/loader --execute /case-0.o /case-1.o /case-2.o > /output/results.csv 2> /output/loader.log\n',
+          '/loader --execute /case-0.o /case-1.o /case-2.o /case-3.o > /output/results.csv 2> /output/loader.log\n',
           'run', memory_mib=2048, timeout_seconds=240, retire_staging=True)
     rows = list(csv.DictReader(io.StringIO(gzip.decompress(
         (output / 'run/results.csv.gz').read_bytes()).decode())))
-    assert len(rows) == 3
+    assert len(rows) == 4
     assert all(row['loaded'] == '1' and row['run_error'] == '0' and
-               int(row['return_value']) == (8 if case == 1 else 7) for case, row in enumerate(rows)), rows
+               int(row['return_value']) == (8 if case in (1, 3) else 7) for case, row in enumerate(rows)), rows

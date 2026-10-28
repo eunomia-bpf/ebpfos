@@ -2,13 +2,39 @@
 #pragma once
 #include "llvm/ADT/ScopeExit.h"
 #include "owned_types.h"
+#include "../idioms/source_stored_integer_bounds.h"
 #include "llvm/Analysis/ConstantFolding.h"
 
 namespace ebpfos::field_ranges {
-// Closed constructor case: all source instances are immutable static objects,
-// and every typed pointer use resolves to those objects. Mutable, allocated,
-// escaped or unresolved instances leave the type without a range fact.
-class ConstantFields {
+// During extraction a retained global's declaration may not yet be listed
+// in its compile unit. Walk its real attachment too, before dead-debug cleanup.
+inline std::vector<llvm::DIType *> referencedTypes(llvm::Module &module) {
+  using namespace llvm;
+  std::vector<DIType *> result;std::set<DIType *> seen;
+  std::function<void(DIType *)> visit=[&](DIType *type) {
+    if(!type || !seen.insert(type).second)return;
+    result.push_back(type);
+    if(auto *derived=dyn_cast<DIDerivedType>(type))visit(derived->getBaseType());
+    if(auto *record=dyn_cast<DICompositeType>(type)) {
+      visit(record->getBaseType());
+      for(auto *node:record->getElements())if(auto *member=dyn_cast<DIType>(node))visit(member);
+    }
+    if(auto *function=dyn_cast<DISubroutineType>(type))
+      for(auto *node:function->getTypeArray())visit(dyn_cast_or_null<DIType>(node));
+  };
+  DebugInfoFinder debug;debug.processModule(module);
+  for(auto *type:debug.types())visit(type);
+  for(GlobalVariable &global:module.globals()) {
+    SmallVector<DIGlobalVariableExpression *,2> values;sourceGlobalDebug(global,values);
+    for(auto *value:values)visit(value->getVariable()->getType());
+  }
+  return result;
+}
+// All constructors are source static objects and every typed pointer use
+// resolves to them. Mutable objects additionally require a closed writer
+// graph and a source bound for every overlapping write; no observed maximum
+// or optimizer arithmetic promise establishes a field invariant.
+class StaticFields {
   using Roots=std::optional<std::set<llvm::GlobalVariable *>>;
   llvm::Module &module;
   ImageTypes types;
@@ -21,7 +47,9 @@ class ConstantFields {
   std::set<unsigned> invalid;
   std::map<llvm::GlobalVariable *,std::set<unsigned>> objects;
   llvm::DenseMap<llvm::DICompositeType *,unsigned> ids;
-  bool constructorsComplete=true;
+  std::map<llvm::GlobalVariable *,std::vector<std::pair<unsigned,uint64_t>>> locations;
+  std::set<unsigned> mutableTypes;
+  bool constructorsComplete=true,closedWriters=true;
   unsigned identity(llvm::DICompositeType *source) {
     using namespace llvm;
     auto found=ids.find(source);if(found!=ids.end())return found->second;
@@ -67,8 +95,9 @@ class ConstantFields {
     }
     if(record->getTag()!=dwarf::DW_TAG_structure_type || record->getName().empty())return;
     unsigned id=identity(record);if(!id)return;
-    objects[&global].insert(id);
-    if(!constant || !stable || !global.isConstant() || !global.hasInitializer() ||
+    objects[&global].insert(id);locations[&global].push_back({id,offset});
+    if(!constant || !global.isConstant())mutableTypes.insert(id);
+    if(!stable || !global.hasInitializer() ||
         global.isDeclarationForLinker() || global.isWeakForLinker() ||
         global.isInterposable() || global.isExternallyInitialized())invalid.insert(id);
     auto &fact=records[id];fact.source=record;
@@ -154,14 +183,14 @@ class ConstantFields {
     }
   }
 public:
-  ConstantFields(llvm::Module &module,const char *btf):module(module),types(btf,module.getDataLayout()) {}
+  StaticFields(llvm::Module &module,const char *btf):module(module),types(btf,module.getDataLayout()) {}
   unsigned analyze() {
     using namespace llvm;
     for(GlobalVariable &global:module.globals()) {
       SmallVector<DIGlobalVariableExpression *,2> debug;sourceGlobalDebug(global,debug);
       if(debug.empty()){std::set<Type *> seen;physical(global.getValueType(),seen);}
       for(auto *value:debug)
-        instance(global,value->getVariable()->getType(),0,false,0,value->getExpression()->getNumElements()==0);
+        instance(global,value->getVariable()->getType(),0,false,0,value->getExpression()->getNumElements()==0 && !global.getAddressSpace());
     }
     // A typed pointer stored in another object can introduce instances whose
     // construction is not covered by the current static-object proof.
@@ -179,7 +208,10 @@ public:
         if(pointer && records.count(target))invalid.insert(target);
       }
     }
+    if(!module.getModuleInlineAsm().empty())closedWriters=false;
     for(Function &function:module) {
+      if(function.isDeclaration())continue;
+      DominatorTree dominance(function);
       for(Argument &argument:function.args())if(argument.getType()->isPointerTy())
         pointer(&argument,scalarArgumentSource(argument));
       for(Instruction &instruction:instructions(function)) {
@@ -191,12 +223,20 @@ public:
         if(auto *allocation=dyn_cast<AllocaInst>(&instruction)) {
           std::set<Type *> seen;physical(allocation->getAllocatedType(),seen);
         }
-        if(auto *debug=dyn_cast<DbgValueInst>(&instruction))
+        auto local=[&](Value *value,DIType *description,bool address) {
+          if(!address){pointer(value,description);return;}
+          // A lowered stack slot can be a scalar/byte array while its source
+          // declaration is a record. It is another constructor, not one of
+          // the enumerated global initializers.
+          if(auto *record=owned_types::record(description,false))
+            if(unsigned id=identity(record))invalid.insert(id);
+        };
+        if(auto *debug=dyn_cast<DbgVariableIntrinsic>(&instruction))
           if(debug->getNumVariableLocationOps()==1 && debug->getExpression()->getNumElements()==0)
-            pointer(debug->getValue(),debug->getVariable()->getType());
+            local(debug->getVariableLocationOp(0),debug->getVariable()->getType(),isa<DbgDeclareInst>(debug));
         for(DPValue &debug:instruction.getDbgValueRange())
-          if(debug.isDbgValue() && debug.getNumVariableLocationOps()==1 && debug.getExpression()->getNumElements()==0)
-            pointer(debug.getVariableLocationOp(0),debug.getVariable()->getType());
+          if(debug.getNumVariableLocationOps()==1 && debug.getExpression()->getNumElements()==0)
+            local(debug.getVariableLocationOp(0),debug.getVariable()->getType(),debug.isDbgDeclare());
         Value *destination=nullptr;
         if(auto *store=dyn_cast<StoreInst>(&instruction))destination=store->getPointerOperand();
         else if(auto *atomic=dyn_cast<AtomicRMWInst>(&instruction))destination=atomic->getPointerOperand();
@@ -204,14 +244,43 @@ public:
         else if(auto *memory=dyn_cast<MemIntrinsic>(&instruction))destination=memory->getRawDest();
         if(destination) {
           SmallPtrSet<Value *,32> active;auto targets=roots(destination,active);
-          if(targets)for(auto *global:*targets)invalid.insert(objects[global].begin(),objects[global].end());
+          if(!targets)closedWriters=false;
+          int64_t offset=0;
+          auto *global=dyn_cast<GlobalVariable>(GetPointerBaseWithConstantOffset(destination,offset,module.getDataLayout()));
+          if(targets)for(auto *target:*targets) {
+            if(target!=global || offset<0) {
+              invalid.insert(objects[target].begin(),objects[target].end());continue;
+            }
+            auto *store=dyn_cast<StoreInst>(&instruction);
+            Value *value=store ? store->getValueOperand():nullptr;
+            uint64_t bytes=value && value->getType()->isSized() ? module.getDataLayout().getTypeStoreSize(value->getType()):0;
+            if(!value || !value->getType()->isIntegerTy() || !bytes || bytes>8) {
+              invalid.insert(objects[target].begin(),objects[target].end());continue;
+            }
+            for(auto [id,start]:locations[target]) {
+              auto &fact=records[id];auto *record=types.image.type(id);
+              for(auto [member,maximum]:fact.maxima) {
+                auto field=btf_members(record)[member];
+                uint64_t at=start+btf_member_bit_offset(record,member)/8;
+                unsigned width=types.image.type(types.image.strip(field.type))->size;
+                if(uint64_t(offset)>=at+width || uint64_t(offset)+bytes<=at)continue;
+                if(uint64_t(offset)!=at || bytes!=width) {fact.unknown.insert(member);continue;}
+                auto bound=sourceStoredIntegerBound(value,width*8,StoredIntegerOperation::Assign,
+                    instruction,dominance,nullptr);
+                if(!bound)fact.unknown.insert(member);
+                else fact.maxima[member]=std::max(maximum,bound->maximum);
+              }
+            }
+          }
         }
         if(auto *call=dyn_cast<CallBase>(&instruction);call && call->mayWriteToMemory() &&
-            (!call->getCalledFunction() || call->getCalledFunction()->isDeclaration()))
+            (!call->getCalledFunction() || call->getCalledFunction()->isDeclaration())) {
+          closedWriters=false;
           for(Value *argument:call->args())if(argument->getType()->isPointerTy()) {
             SmallPtrSet<Value *,32> active;auto targets=roots(argument,active);
             if(targets)for(auto *global:*targets)invalid.insert(objects[global].begin(),objects[global].end());
           }
+        }
       }
     }
     DebugInfoFinder debug;debug.processModule(module);
@@ -222,6 +291,7 @@ public:
       auto *function=module.getFunction(name);
       if(!function || function->isDeclaration())if(unsigned id=identity(source))invalid.insert(id);
     }
+    if(!closedWriters)invalid.insert(mutableTypes.begin(),mutableTypes.end());
     unsigned count=0;auto &context=module.getContext();
     auto *facts=module.getOrInsertNamedMetadata("ebpfos.field.ranges");
     for(auto &[id,record]:records)if(constructorsComplete && !invalid.count(id))for(auto [member,maximum]:record.maxima) {
@@ -240,13 +310,13 @@ public:
 inline unsigned analyze(llvm::Module &module) {
   const char *btf=std::getenv("EBPFOS_TYPE_BTF");
   if(!btf || module.getNamedMetadata("ebpfos.field.ranges"))return 0;
-  return ConstantFields(module,btf).analyze();
+  return StaticFields(module,btf).analyze();
 }
 inline unsigned emit(llvm::Module &module) {
   using namespace llvm;
   auto *facts=module.getNamedMetadata("ebpfos.field.ranges");if(!facts)return 0;
-  DebugInfoFinder debug;debug.processModule(module);SmallVector<TrackingMDRef,16> records;
-  for(auto *type:debug.types())if(auto *record=dyn_cast<DICompositeType>(type))records.emplace_back(record);
+  SmallVector<TrackingMDRef,16> records;
+  for(auto *type:referencedTypes(module))if(auto *record=dyn_cast<DICompositeType>(type))records.emplace_back(record);
   unsigned count=0;
   for(auto *fact:facts->operands()) {
     if(fact->getNumOperands()!=3)report_fatal_error("invalid field-range fact");

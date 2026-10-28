@@ -1,10 +1,10 @@
 {
   "item": "X2",
   "status": "in progress",
-  "producer": "Whole-source immutable static constructors and closed typed pointer roots; mutable, unresolved, volatile, escaped and unknown-writer types remain untagged.",
+  "producer": "Whole-source static constructors, bounded scalar assignments and closed typed pointer roots. All mutable writers must close; unknown constructors, aliases, calls and writes leave no fact.",
   "tag": "field:umax:<unsigned maximum>",
   "raw": "results/u-x2-fields",
   "inputs": "/workspaces/u-inputs/x2-fields",
-  "test": "make-test-exit.json rc=0; kvm-producer-live-exit.json rc=0",
+  "test": "make-test-merge-exit.json rc=0; kvm-native-facts field-range-compiler passed; kvm-native-bounded-loop passed; final buffer regression pending",
   "scope": "Producer only; the upstream consumer and field-bounded loop admission remain X2 work."
 }
