@@ -1,0 +1,69 @@
+{
+  "raw": "results/u-priority4-20261027",
+  "durable": "/workspaces/u-inputs/priority4-20261027",
+  "flags": {
+    "fixed": "stock level 2 plus BPF_LOG_FIXED (8), 256 MiB, preserve that attempt before quiet retry",
+    "quiet": "stock level 1, 512 MiB, no retry at a smaller capacity",
+    "stats": "stock BPF_LOG_STATS (4), 256 MiB; no independent-body inference"
+  },
+  "normal_census_changed": false,
+  "default_measurement_mode": "unchanged verbose level 2",
+  "compiler_changed": false,
+  "verifier_changed_by_this_step": false,
+  "Linux_admission_gain_by_logger": 0,
+  "full_frozen_binding_replay": false,
+  "raw_readbacks": 8,
+  "raw_readback_differences": 0,
+  "identities": {
+    "fixed-log": {
+      "loader_sha256": "0ba891af1476a95711b1415f549cbe9030e3bf2997997c44f9559d4966363a51",
+      "source_sha256": "9e718b989eb60aa04c2d563faa76cb6adff6c322df0402f980ae9d97405326f2"
+    },
+    "stats-log": {
+      "loader_sha256": "add679526dc5a238396919cdba8495eab60715ea7e9ab13fa6e73926073907b1",
+      "source_sha256": "4ada7f53a4ddab25efa99553b39f24a2c18f4cce5c089a694129d89e0e8a2523"
+    }
+  },
+  "build_commands": {
+    "fixed-log": {
+      "argv": [
+        "clang++-18",
+        "-std=c++17",
+        "-O2",
+        "-static",
+        "-I/workspaces/u-inputs/low-level-20261027/libbpf-headers",
+        "-I/workspaces/u-inputs/priority4-20261027/source/tools/include/uapi",
+        "/workspaces/u-inputs/priority4-20261027/fixed-log/source/runtime/measure/budget_load.cpp",
+        "/workspaces/u-inputs/wave38-20261027/compiler/field_authority.o",
+        "/workspaces/u-inputs/wave38-20261027/compiler/field_authority_load.o",
+        "/workspaces/u-inputs/low-level-20261027/libbpf.a",
+        "-lelf",
+        "-lz",
+        "-lzstd",
+        "-o",
+        "/workspaces/u-inputs/priority4-20261027/fixed-log/loader"
+      ],
+      "rc": 0
+    },
+    "stats-log": {
+      "argv": [
+        "clang++-18",
+        "-std=c++17",
+        "-O2",
+        "-static",
+        "-I/workspaces/u-inputs/low-level-20261027/libbpf-headers",
+        "-I/workspaces/u-inputs/priority4-20261027/source/tools/include/uapi",
+        "/workspaces/u-inputs/priority4-20261027/stats-log/source/runtime/measure/budget_load.cpp",
+        "/workspaces/u-inputs/wave38-20261027/compiler/field_authority.o",
+        "/workspaces/u-inputs/wave38-20261027/compiler/field_authority_load.o",
+        "/workspaces/u-inputs/low-level-20261027/libbpf.a",
+        "-lelf",
+        "-lz",
+        "-lzstd",
+        "-o",
+        "/workspaces/u-inputs/priority4-20261027/stats-log/loader"
+      ],
+      "rc": 0
+    }
+  }
+}

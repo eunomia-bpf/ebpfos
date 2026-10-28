@@ -1,0 +1,11 @@
+snapshot,image,mode,id,function,measurement,rc,own_body_verdict,complete_load,log_level,log_capacity,log_full,raw_readback_differences
+fixed-log,baseline,fixed,15210,iov_iter_alignment,completed,-7,admitted,0,1,8388608,False,0
+fixed-log,candidate,fixed,15210,iov_iter_alignment,completed,0,admitted,1,1,8388608,False,0
+fixed-log,baseline,fixed,1431,ioperm_get,completed,-7,rejected,0,10,268435456,False,0
+fixed-log,candidate,fixed,1431,ioperm_get,completed,0,admitted,1,10,268435456,False,0
+fixed-log,candidate,quiet,2556,__cpa_flush_tlb,diagnostic_limited,-28,not_checked,0,1,536870912,True,0
+fixed-log,candidate,quiet,1459,cacheinfo_amd_init_llc_id,incomplete,,not_measured,0,,,,
+stats-log,candidate,stats,1431,ioperm_get,completed,0,not_checked,1,4,268435456,False,0
+stats-log,baseline,stats,1431,ioperm_get,completed,-7,not_checked,0,4,268435456,False,0
+stats-log,candidate,stats,2556,__cpa_flush_tlb,completed,-7,not_checked,0,4,268435456,False,0
+stats-log,candidate,stats,1459,cacheinfo_amd_init_llc_id,incomplete,,not_measured,0,,,,

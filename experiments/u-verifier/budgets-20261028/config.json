@@ -85,5 +85,5 @@
     }
   ],
   "statistics_retry_2556": "complete E2BIG at 8000001 instructions; no body marker inferred",
-  "extended_statistics_retry_1459": "active, excluded from completed-verdict counts"
+  "extended_statistics_retry_1459": "incomplete after 1080-second loader deadline; no refusal/admission credit"
 }
