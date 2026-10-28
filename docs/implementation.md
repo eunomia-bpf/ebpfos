@@ -44,7 +44,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | W4 | The page-fault, context-switch and syscall C paths running as eBPF | WK |
 | W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance | WK |
 | F1 | **Done:** local two-version obligations, live admission and same-table staged composition in Lean; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
-| F2 | Rollback availability, state-transfer correctness and mixed trust | FORMAL |
+| F2 | **Done:** retained rollback availability and runnable return, state-transfer histories and explicit mixed trust in Lean; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | Three instances: eBPFOS (each rule mapped to its code), an in-process shared-memory system, and a distributed rolling upgrade | FORMAL |
 | F4 | The paper in formal/paper/, with the related work | FORMAL |
 
