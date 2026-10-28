@@ -106,5 +106,11 @@
     ],
     "checks": 41,
     "scope": "source and unit controls; no runtime admission"
+  },
+  "snapshot_readback": {
+    "snapshots": 12,
+    "bytes_each": 4096,
+    "objects": 256,
+    "full_expected_byte_comparison": true
   }
 }

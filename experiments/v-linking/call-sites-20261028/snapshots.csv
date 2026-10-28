@@ -1,0 +1,13 @@
+guest,snapshot,layout,objects,bytes,expected_a,expected_b,expected_last_b,passed
+epoch,after-cancellation,original,256,4096,3,7,7,1
+epoch,after-range-refusal,wide,256,4096,8,7,1099511627776,1
+epoch,before-range-refusal,wide,256,4096,8,7,1099511627776,1
+epoch,detach-current,original,256,4096,8,7,7,1
+epoch,forward,wide,256,4096,3,7,7,1
+epoch,initial,original,256,4096,3,7,7,1
+epoch,last-close-current,original,256,4096,10,7,7,1
+epoch,new-mutated,wide,256,4096,8,7,7,1
+epoch,reverse-current,original,256,4096,8,7,7,1
+oracle,initial,original,256,4096,3,7,7,1
+oracle,oracle-first,original,256,4096,8,7,7,1
+oracle,oracle-second,original,256,4096,10,7,7,1
