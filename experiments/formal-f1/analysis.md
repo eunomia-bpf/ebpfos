@@ -1,5 +1,34 @@
 # F1: local obligations and composition
 
+The joined physical-memory extension is merged in
+`2d4a8f72e66d20103508f1e51d166b17008effb5`. `Core/EvolutionMemory.lean` gives
+the mixed-trust evolving system one physical heap. Formats inject retained
+logical cells into physical addresses and initialize other fields from declared
+defaults. The proof derives heap changes and read results from the actual
+operation/object/dependency/switch rules, then proves the relocated command is
+a direct physical instruction with the same result and retained effect.
+
+Global quiescent epochs and internal private-field writes preserve the same
+joined finite/infinite guarantees. All metadata, including objects, leases,
+requests and proof tiers, survives transfer. The constructive continuation
+result realizes every accepted logical history in the new physical format;
+this is behavioral transfer, not only initial-state agreement. Ordinary source
+actions and outputs are not erased. Formats describe static code relocation,
+not executable per-access checks.
+
+`make formal` and full `make test LIT_JOBS=8` pass: 1,578 host tests, seven
+skips, 66 deselections, 346 supported lit cases and 201 unsupported. Raw output
+is `results/formal-memory-refinement/make-test.log`. Final proof sources,
+including constructive continuation, build in real KVM under
+`results/formal-memory-refinement/proof/`, using memory-refinement-config.json.
+The earlier incremental guest is retained under `results/formal-evolving-memory/`.
+
+The model uses scalar cells and global operation quiescence. Pointer rewriting,
+alias/allocator correspondence, selective epochs, first-access migration and
+arbitrary generated migration/compiler bridges remain explicit instance work.
+General behavioral representation certificates retain their separate scope.
+F2 next connects retained code return with representation return and current data.
+
 The mixed-local-trust extension is merged in
 `1d29dfbe72294b52e0fac22c5993a5a90e3498d2`. `Core/LocalTrust.lean` splits
 own preservation, directed peer preservation and two-body effects. A verified
