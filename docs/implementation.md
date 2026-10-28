@@ -43,8 +43,8 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | W3 | Boot, BusyBox and the evaluation workloads running on the eBPF kernel, compared with native Linux for output and per-call cost. Pending W2; the separate-boot runner is implemented and KVM tested. | WK |
 | W4 | The page-fault, context-switch and syscall C paths running as eBPF. Pending the preceding items; retained privileged-instruction/exception lowerings need P C5, while new KOperations remain operator-deferred ([lane CSV](../experiments/wk-whole-kernel/w4/runs.csv)). | WK |
 | W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance. Pending the preceding items; the cgroup canary is implemented and KVM tested. | WK |
-| F1 | **In progress:** join live code admission, typed object lifetimes, dependency leases and staged switches in one running system and prove its combined guarantees. | FORMAL |
-| F2 | **Done:** retained return, runnable entries, transfer and mixed trust, now including factory rollback with objects created since capture and coupled final draining; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
+| F1 | **Done:** one finite/infinite composition theorem joins live admission, typed object lifetime, dependency leases and staged switches over the running bindings; full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
+| F2 | **In progress:** derive retained-code ownership and actual factory-return availability after combined admission/object/switch histories. | FORMAL |
 | F3 | **Done:** all three instances include typed object lifetime, factory return and draining, plus exact version-labelled distributed traces; full tests and KVM pass; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
 | F4 | **Done:** paper and RELWORK positioning include checked typed object lifetime, newborn-safe factory return/draining and exact distributed request traces; Lean, full tests and KVM builds pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 

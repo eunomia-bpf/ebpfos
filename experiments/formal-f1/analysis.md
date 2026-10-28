@@ -1,5 +1,31 @@
 # F1: local obligations and composition
 
+The combined evolution theorem is merged in
+`b6d9b13032f63f9a1dee2385d885ff07c973c518`. `Core/Evolution.lean` joins growing
+code families, typed object creation/draining, dependency leases and staged
+switches over one binding store. Finite and infinite composition simultaneously
+provide fixed-configuration operation histories, atomic switch histories with
+explicit object-lifecycle interference, per-scope refinement, all currently
+admitted representation invariants, call lifetime and layout validity.
+
+Only a newly admitted version supplies its current-state invariant and local
+pairs; no unproposed code's invariant is assumed at initialization. Old pair
+certificates are reused. Retained readers accept current data across later
+admissions, and selected methods still expect the surviving object's layout.
+Actual controller and publication steps are constructible. Object lifecycle
+patches in the atomic specification cannot change a process/global factory;
+`factory_change_is_commit` identifies such a change with a successful commit.
+
+`make formal` and the full `make test LIT_JOBS=8` pass: 1,566 host tests,
+five skips, 60 deselections, 346 supported lit passes and 201 unsupported.
+`results/formal-evolution-theory/make-test.log` retains the full output.
+The fresh complete project builds with Lake inside real KVM under
+`results/formal-evolution-theory/proof/`; `evolution-config.json` records the
+build recipe. This validates the checked mathematical development, not a
+compiler or concrete kernel simulation. Retained checkpoint ownership is the
+next combined-model extension; behavioral migration and native/extraction/JIT
+contracts keep their separately stated scope.
+
 F1 is merged on main in `49c5a9f7ac`. `make formal` passes. The full,
 unmodified `make test` also passes after installing the declared test
 dependencies: 1,553 host tests pass, five require prepared inputs and are
