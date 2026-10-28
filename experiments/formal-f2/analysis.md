@@ -1,5 +1,29 @@
 # F2: rollback, transfer and mixed trust
 
+The retained-reader delivery extension is merged in
+`9d70cfbef45e9f36ce526864ac3abc443e9ae051`.
+`Core/ChannelRecovery.lean` proves reader retention through arbitrary admitted
+histories and delivery of any current message by an old held reader, including
+messages sent after capture. Only the delivered slot is cleared; other queued
+wire data, formats, producers and readers remain current. It is an available
+model step, not a network progress or latency claim.
+
+The checked neighbor counterexample has a well-formed state with an inactive
+old producer's queued message. Version pairs 1/2 and 2/3 pass in both directions,
+and every active producer passes the new reader, yet the retained oldest
+format fails: reader 3 interprets logical 11 as 12. The full retained-format
+admission obligation therefore refuses an unsafe deployment that active-only
+or immediate-neighbor comparisons would miss. These are original version
+bodies, not added per-message guards.
+
+`make formal` passes. Full root tests passed under
+`results/formal-channels/make-test.log`: 1,581 host passes, eight skips, 76
+deselections, 346 lit passes and 201 unsupported. Later owned changes are
+Lean and documentation only. The final frozen project builds in real KVM at
+`results/formal-channel-recovery/proof/`; channel-config.json retains inputs
+and launch. F3 next joins queued decoding to node/request versions and durable
+acknowledgements and runs a native queued-upgrade/return illustration.
+
 The executing-code progress endpoint is merged in
 `a6e519bd399a4694463be9099b993ea7d5f278dc`.
 `Core/ExecutionProgress.lean` extends an actual execution bridge with
