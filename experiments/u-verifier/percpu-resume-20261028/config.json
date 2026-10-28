@@ -1,0 +1,208 @@
+{
+  "raw": "results/u-percpu-20261028/compilation",
+  "restart": {
+    "old_pid": 2388256,
+    "old_group_retired": "SIGKILL while stopped, no compiler verdict inferred from interruption",
+    "reason": "Timeout clocks elapsed during disk stop; restart unfinished work only",
+    "hourly_check": "Filesystem                                              Size  Used Avail Use% Mounted on\n/dev/longhorn/pvc-f9e22130-1973-471f-bac5-90904fa36003  314G  270G   45G  86% /workspaces\n",
+    "memory": "               total        used        free      shared  buff/cache   available\nMem:              31          15           2           0          14          16\nSwap:              0           0           0\n",
+    "resumed": 1793160188.5328565,
+    "completed_pairs_kept": 1282,
+    "private_native_image": "/workspaces/u-inputs/percpu-20261028/native-image",
+    "context": {
+      "image": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+      "btf": "53549ce880af17d498f15da9b5873a7d259ff2f6e236dc8f348bf1595fb5938f",
+      "ir": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+      "source_btf": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+      "source_table": "4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f",
+      "features": "20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321",
+      "libbpf": "2f025cbe0d9bc131e5c46fc628bb490fc00c1766b1ef9cb6b16b709513f8fdd2",
+      "llvm": "5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0",
+      "source_callsite_types": "ab2657eaf46fd8e273d86df91f2baa7734e5f9691ddd76f55c604f815a9235da"
+    }
+  },
+  "private_image": "/workspaces/u-inputs/percpu-20261028/native-image",
+  "libbpf": "/workspaces/u-inputs/percpu-20261028/source/tools/lib/bpf/libbpf.a",
+  "live_worker": 2556245,
+  "initial_private_image_failure": "The first restart stopped before a compiler call because the private image had no adjacent libbpf archive. The exact matching archive was copied, with unchanged SHA256.",
+  "source_dependency_records": [
+    {
+      "path": "tools/componentizer/idioms/koperation_bindings.cpp",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/btf_image.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/koperation_data.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/asm_lifter.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/x86_locked_effects.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/x86_local_effects.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/koperation_binding.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/koperation_emitter.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/koperation_result.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/percpu_effects.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/percpu_address.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/percpu_selection.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/source_initializer_witnesses.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/wide_divide.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/asm_immediate_constraints.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/mc_instruction_stream.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/koperation_binding.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/rdmsr_data.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/wrmsr_data.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/ud2_terminal_data.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/fault_load_data.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/fault_rep_data.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/buffer_stos_data.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/asm_object_assembler.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/buffer_mov_data.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/fault_store_data.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/user_window_data.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/irq_restore_data.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/percpu_sources.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/percpu_effects.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/percpu_symbol_types.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/btf_object_layout.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/btf_image_types.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/source_initializer_witnesses.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/percpu_area_types.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/source_initializer_witnesses.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/btf_storage_types.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/percpu_current_offset.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/percpu_local_effects.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/plan/koperation_emitter.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/percpu_local_bits.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/narrow_atomic_bits.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/percpu_local_bits_data.h",
+      "unchanged": true
+    },
+    {
+      "path": "tools/componentizer/idioms/frame_addresses.h",
+      "unchanged": true
+    }
+  ],
+  "whole_class_complete": false,
+  "production_compiler_changed": false
+}

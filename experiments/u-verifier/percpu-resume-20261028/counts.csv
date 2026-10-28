@@ -1,0 +1,7 @@
+measure,value
+completed_pairs_retained,1282
+remaining_union_pairs,4322
+remaining_percpu_class_pairs,619
+compiler_source_dependencies_unchanged,44
+new_compiler_refusals_inferred_from_disk_stop,0
+worker_pid,2556245
