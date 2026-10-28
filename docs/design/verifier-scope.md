@@ -22,4 +22,4 @@ retaining memory and resource checks. Native progress remains
 an assumption. The production compiler emits source protocol contracts by
 default, and F is the default authority policy. Per-function records combine
 source-unit assumptions with named verifier uses; unknown native bodies or
-missing metadata remain incomplete ([X3 evidence](../../experiments/u-verifier/x3-defaults/analysis.md)).
+missing metadata remain incomplete ([X3 evidence](../../experiments/u-verifier/x3-defaults/analysis.md)). A bounded read-only byte-buffer result of a global function is checked against readable, unmanaged array-map storage at every return; callers receive only the checked extent and read permission. The compiler emits the result contract without changing instructions ([current code and results](../../experiments/u-verifier/x4-readonly-results/config.json)).

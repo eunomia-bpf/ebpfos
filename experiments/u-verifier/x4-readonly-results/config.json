@@ -1,0 +1,19 @@
+{
+  "item": "X4",
+  "status": "code merged; X4 and whole-image acceptance remain open",
+  "rule": "An independently verified global function may return a bounded read-only byte buffer only when every return proves readable stable unmanaged array-map storage.",
+  "compiler": "The production BPF codegen emits ret:ro_mem:N for constant byte-array results and their PHI/select joins; no instruction is inserted.",
+  "failure_source": "source-census-final-20261027/failures.csv and saved per-function return_abi records; constant string/table results are a subset of the historical return class. No post-change gain claimed.",
+  "inputs": "/workspaces/u-inputs/x4-results",
+  "raw": "results/u-x4-results",
+  "kernel_image_base": "e22a4e48169b8eb5de59610270925aca1e3adc2f",
+  "gain": "unknown; current whole-image class ordering and acceptance remain central WK work",
+  "safety": "Checked at each return: array storage retained by the program, no managed fields or references, readable mapping and ordinary range checks. Caller receives only the checked read-only extent. Callbacks are excluded.",
+  "kernel_commit": "58f72fce5783f8dcfe518817e3b7116847d45b93",
+  "tests": "make test release passed; real KVM release passed",
+  "execution": "Automatic tag producer, bounded returned byte read and 4096-byte caller frame execute to 21. Twelve negative controls reject; none is executed. Same positive object rejects on the previous image.",
+  "raw_release": "results/u-x4-results/kvm-release",
+  "diagnostics": "First import failure; three native build failures retained. Updated offset API, word-wise liveness masks under unchanged FRAME_WARN=2048, and frame-pointer register-range assertion. Initial constant-result controls lost their calls to optimization; final compiler barriers retain calls and assertions require the actual intended error. Empty BTF field-record errors are treated consistently with existing map checks. The producer debug-type API compile diagnostic is retained in kvm-debug-type.log.",
+  "source": "Immutable kernel source at image base plus verifier.patch in the input directory; kernel HEAD may also contain later concurrent lane changes.",
+  "instruction_changes": "Compiler emission changes BTF/debug metadata only. The JIT and the compiled source instructions are unchanged by the rule."
+}

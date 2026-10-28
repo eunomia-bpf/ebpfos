@@ -31,3 +31,5 @@ kernel frame limits, [native process stack exhaustion](native-benchmark-stack-ex
 and BPF stack rules are different failure domains. [AGENTS.md](../../AGENTS.md)
 owns honest build/execution scope; [design measurement](../design.md) keeps
 native diagnostics separate from compiled admission and runtime results.
+
+X4 encountered the same Kbuild frame limit inside the verifier: by-value liveness masks for the configured large BPF stack produced a 2680-byte native frame at the 2048-byte warning limit. Computing each mask word as `(union(successors) & ~must_write) | may_read` avoids the large temporaries without changing the data-flow equation or raising FRAME_WARN. A real KVM program retains a 4096-byte caller frame across a checked global return and executes to its expected result. Raw failed builds and the repaired run are in `results/u-x4-results/`; [configuration and results](../../experiments/u-verifier/x4-readonly-results/config.json).

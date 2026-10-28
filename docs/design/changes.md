@@ -66,3 +66,5 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
   - Minimal components replace the seeds, dominance and min-cut grouping as the default ([components.md](components.md)). Shared types whose layout a version changes follow [shared-data.md](shared-data.md).
 
 - **2026-10-28** (operator: "The paper. It lives in formal/paper/; move docs/paper/formal/ there if that has not happened yet."): the formal paper and its bibliography move into the self-contained Lean project. This changes its location, not the theory or kernel design.
+
+- **2026-10-28 (implementation of X4, operator: "Each verifier rule is generic and upstreamable."):** global functions may carry a checked read-only byte-buffer result contract. Every exit proves readable, stable unmanaged array-map storage and bounds; callers gain only a bounded read-only view. The compiler describes constant byte-array results in BTF, with no instruction or run-time check added ([verifier-scope.md](verifier-scope.md)).

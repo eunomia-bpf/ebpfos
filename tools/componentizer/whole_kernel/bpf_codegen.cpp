@@ -3,6 +3,7 @@
 #include "native_scalar_results.h"
 #include "owned_types.h"
 #include "field_ranges.h"
+#include "readonly_results.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/CodeGen/MachineModuleInfo.h"
 #include "llvm/CodeGen/Passes.h"
@@ -62,6 +63,7 @@ int main(int argc,char **argv) {
  ebpfos::normalizeNarrowScalarResults(*module);
  ebpfos::owned_types::emit(*module);
  ebpfos::field_ranges::emit(*module);
+ ebpfos::describeReadonlyResults(*module);
  std::error_code ec;raw_fd_ostream output(outputPath,ec,sys::fs::OF_None);
  if(ec){errs()<<ec.message()<<'\n';return 5;}
  legacy::PassManager passes;passes.add(createTargetTransformInfoWrapperPass(machine->getTargetIRAnalysis()));

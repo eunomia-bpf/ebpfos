@@ -1,0 +1,93 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "../debug_linkage.h"
+#include "llvm/Analysis/ValueTracking.h"
+#include "llvm/ADT/ScopeExit.h"
+#include "llvm/IR/Operator.h"
+#include "llvm/IR/Module.h"
+#include <functional>
+#include <optional>
+
+namespace ebpfos {
+// Describe actual constant byte-array results. The verifier checks every
+// return against stable array storage; the tag never establishes provenance.
+inline unsigned describeReadonlyResults(llvm::Module &module) {
+  using namespace llvm;
+  unsigned changed=0;const auto &layout=module.getDataLayout();
+  for(Function &function:module) {
+    auto *scope=function.getSubprogram();
+    if(function.isDeclaration() || function.hasLocalLinkage() || !scope ||
+        !function.getReturnType()->isPointerTy() ||
+        function.getReturnType()->getPointerAddressSpace())continue;
+    // A physical pointer with an erased/debug scalar result is not this ABI.
+    auto plain=[](DIType *type) {
+      while(auto *part=dyn_cast_or_null<DIDerivedType>(type)) {
+        unsigned tag=part->getTag();
+        if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+            tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+        type=part->getBaseType();
+      }
+      return type;
+    };
+    if(!scope->getType() || !scope->getType()->getTypeArray().size())continue;
+    auto *pointer=dyn_cast_or_null<DIDerivedType>(plain(dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[0])));
+    auto *byte=pointer ? dyn_cast_or_null<DIBasicType>(plain(pointer->getBaseType())):nullptr;
+    if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+        pointer->getDWARFAddressSpace() || pointer->getSizeInBits()!=layout.getPointerSizeInBits(0) ||
+        !byte || byte->getSizeInBits()!=8)continue;
+    uint64_t extent=UINT64_MAX;bool valid=true,returned=false,existing=false;
+    SmallVector<Metadata *,4> tags;
+    if(auto *annotations=dyn_cast_or_null<MDNode>(scope->getRawAnnotations()))
+      for(const auto &operand:annotations->operands()) {
+        tags.push_back(operand.get());
+        auto *pair=dyn_cast_or_null<MDNode>(operand.get());
+        auto *value=pair && pair->getNumOperands()==2 ? dyn_cast_or_null<MDString>(pair->getOperand(1)):nullptr;
+        existing|=value && value->getString().starts_with("ret:ro_mem:");
+      }
+    if(existing)continue;
+    SmallPtrSet<Value *,16> active;
+    std::function<std::optional<uint64_t>(Value *)> remaining=[&](Value *value)->std::optional<uint64_t> {
+      if(!active.insert(value).second)return {};
+      auto pop=make_scope_exit([&]{active.erase(value);});
+      int64_t offset=0;Value *base=GetPointerBaseWithConstantOffset(value,offset,layout);
+      if(offset<0)return {};
+      uint64_t bytes=UINT64_MAX;
+      if(auto *global=dyn_cast<GlobalVariable>(base)) {
+        auto *array=dyn_cast<ArrayType>(global->getValueType());
+        if(!global->isConstant() || !global->hasInitializer() || global->isThreadLocal() ||
+            global->getAddressSpace() || !array || !array->getElementType()->isIntegerTy(8))return {};
+        bytes=array->getNumElements();
+      } else {
+        SmallVector<Value *,4> choices;
+        if(auto *phi=dyn_cast<PHINode>(base))for(Value *incoming:phi->incoming_values())choices.push_back(incoming);
+        else if(auto *select=dyn_cast<SelectInst>(base))choices={select->getTrueValue(),select->getFalseValue()};
+        else return {};
+        if(choices.empty())return {};
+        for(Value *choice:choices) {
+          auto count=remaining(choice);if(!count)return {};
+          bytes=std::min(bytes,*count);
+        }
+      }
+      if(uint64_t(offset)>=bytes)return {};
+      return bytes-uint64_t(offset);
+    };
+    for(Instruction &instruction:instructions(function))if(auto *ret=dyn_cast<ReturnInst>(&instruction)) {
+      returned=true;auto count=remaining(ret->getReturnValue());
+      if(!count) {valid=false;break;}
+      extent=std::min(extent,*count);
+    }
+    if(!valid || !returned || !extent || extent>UINT32_MAX)continue;
+    tags.push_back(MDTuple::get(module.getContext(),{
+        MDString::get(module.getContext(),"btf_decl_tag"),
+        MDString::get(module.getContext(),"ret:ro_mem:"+std::to_string(extent))}));
+    auto *next=DISubprogram::getDistinct(module.getContext(),scope->getScope(),scope->getName(),
+        scope->getLinkageName(),scope->getFile(),scope->getLine(),scope->getType(),
+        scope->getScopeLine(),scope->getContainingType(),scope->getVirtualIndex(),
+        scope->getThisAdjustment(),scope->getFlags(),scope->getSPFlags(),scope->getUnit(),
+        scope->getTemplateParams(),scope->getDeclaration(),nullptr,scope->getThrownTypes(),
+        MDTuple::get(module.getContext(),tags),scope->getTargetFuncName());
+    rebaseDebugSubprogram(function,next);++changed;
+  }
+  return changed;
+}
+} // namespace ebpfos
