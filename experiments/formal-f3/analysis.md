@@ -1,5 +1,45 @@
 # F3: three running-system instances
 
+The object-lifetime and distributed-trace extension is merged in
+`e1d94289263684655ffb0d782755146275a6b21e`. The plugin instance constructs
+creation under an old factory, a factory change, and creation with a different
+layout. Its return theorem keeps both required newborn entries although neither
+was present at capture; it preserves their layouts and direct-read results.
+The general scoped certificate applies to arbitrary admitted read histories.
+The logical field layout and ownership are checked; native C allocation,
+initialization and compilation remain contracts.
+
+The distributed instance now derives an exact live-to-fixed request trace,
+including node, producing version and response labels, for finite and infinite
+histories. The two native workers are separately compiled implementations;
+selection occurs at deployment, without a per-message version guard. Retained
+storage is read before new writes can hide its loss after worker replacement.
+
+`make formal` passes. The final full `make test LIT_JOBS=8` passes with 1,566
+host tests, five skips and 59 deselections; all 346 supported lit cases pass,
+with 201 unsupported. The first attempt exposed a host ABI harness dependency
+on newly added kernel aggregate-return helpers. The fix compiles the actual
+kernel classifier and size resolver and translates libbpf's member indices
+correctly; it does not replace safety behavior with a stub. Both attempts are
+retained in `results/formal-objects-kernel-current/`.
+
+The full current Lean project, the object host with different C field offsets,
+and the distributed worker illustration all pass in a real KVM guest under
+`results/formal-objects-instances-final/`. A separate kernel guest uses the
+production component library and generated verified BPF operations tables.
+Old and new objects keep their selected methods after factory return; a dup
+keeps the new object alive after its original descriptor and version handle
+close. Both versions remain callable after factory detach and handle release.
+Final object close permits module removal. Raw observations, verifier logs and
+exit statuses are in `results/formal-objects-kernel-current/`; build and launch
+recipes are `object-host-config.json` and `object-kernel-config.json`.
+
+That kernel case retains one object layout. The host case exercises two
+layouts. Neither extends the scalar source/ISA certificate to the arithmetic
+operations-table fixture or proves the native allocator, x86 JIT or Linux
+ownership extraction. The source map names the new lifetime rules and these
+concrete trust boundaries.
+
 The instruction/source and scoped-entry bridge is merged on main in
 `cd4d7e803f`. The previous blocked status was wrong: implementing that bridge
 belongs to FORMAL. This item now has a checked instance in each requested

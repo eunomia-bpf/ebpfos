@@ -45,8 +45,8 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance. Pending the preceding items; the cgroup canary is implemented and KVM tested. | WK |
 | F1 | **Done:** local composition and live admission, now extended with object creation, typed method/layout lifetime, reference transfer and draining coupled to dependency leases; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** retained return, runnable entries, transfer and mixed trust, now including factory rollback with objects created since capture and coupled final draining; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
-| F3 | **In progress:** typed object lifetime and factory-return instances and version-labelled distributed traces are checked; finish landing the tested KVM cases. | FORMAL |
-| F4 | **Done:** paper and related work include the checked scalar eBPFOS source/ISA and scoped-entry bridge, all three instances and exact trust boundaries; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
+| F3 | **Done:** all three instances include typed object lifetime, factory return and draining, plus exact version-labelled distributed traces; full tests and KVM pass; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
+| F4 | **In progress:** bring the paper and related-work positioning up to date with object lifetime, factory return and version-labelled rolling traces. | FORMAL |
 
 Later, and not scheduled now:
 - bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;
