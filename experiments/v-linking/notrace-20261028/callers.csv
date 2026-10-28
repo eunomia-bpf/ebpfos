@@ -1,0 +1,4 @@
+caller,section,offset,instruction,target
+site_tail,.text,14,JMP,site_target_a
+caller_one,.text,31c,CALL,site_target_a
+caller_two,.text,33a,CALL,site_target_a

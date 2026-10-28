@@ -104,13 +104,44 @@ int main(int argc,char **argv)
   for(int i=0;i<6;++i)close(programs[i]);close(btf);btf__free(types);btf__free(base);
   fprintf(stderr,"call-sites-baseline-passed,%u\n",assertions);fclose(bytes_table);fclose(table);return 0;
  }
+ struct bpf_object *object=bpf_object__open_file("/versions.o",NULL);
+ check("bpf_open",libbpf_get_error(object),0);
+ struct bpf_program *bp=bpf_object__find_program_by_name(object,"load_a");
+ check("bpf_program",bp!=NULL,1);
+ bpf_program__set_type(bp,BPF_PROG_TYPE_TRACING);
+ bpf_program__set_expected_attach_type(bp,BPF_TRACE_REPLACE);
+ bpf_program__set_flags(bp,BPF_F_EBPFOS_COMPONENT);
+ static char log[65536];bpf_program__set_log_buf(bp,log,sizeof(log));bpf_program__set_log_level(bp,2);
+ check("bpf_target",bpf_program__set_attach_target(bp,0,"site_target_a"),0);
+ int loaded=bpf_object__load(object);FILE *verifier=fopen("/output/verifier.log","w");
+ if(verifier){fwrite(log,1,strnlen(log,sizeof(log)),verifier);fclose(verifier);}
+ check("bpf_verify_and_jit",loaded,0);int bpf_fd=bpf_program__fd(bp);
+ struct bpf_prog_info bpf_info={};uint32_t bpf_size=sizeof(bpf_info);
+ check("bpf_info",result(bpf_prog_get_info_by_fd(bpf_fd,&bpf_info,&bpf_size)),0);
+ check("bpf_verified",bpf_info.verified_insns>0,1);check("bpf_jited",bpf_info.jited_prog_len>0,1);
+ int verified_link=rt_entry_link_create(btf,targets,&bpf_fd,1);
+#ifdef V_CALL_SITE_NOTRACE
+ check("bpf_caller_create",verified_link>=0,1);probe(3008,11);
+ check("bpf_to_native",result(rt_entry_link_update(verified_link,first,&bpf_fd,1)),0);probe(108,11);
+ check("native_to_bpf",result(rt_entry_link_update(verified_link,&bpf_fd,first,1)),0);probe(3008,11);
+ check("bpf_caller_detach",result(detach(verified_link)),0);close(verified_link);probe(8,11);
+#else
+ check("bpf_noinstr_refused",result(verified_link),-EOPNOTSUPP);probe(8,11);
+#endif
+ bpf_object__close(object);
  uint32_t exported=btf__find_by_name_kind(types,"site_exported",BTF_KIND_FUNC);
  check("exported_target_refused",result(rt_entry_link_create(btf,&exported,first,1)),-EOPNOTSUPP);
  uint32_t short_target=btf__find_by_name_kind(types,"site_short_target",BTF_KIND_FUNC);
  uint32_t prefixed_target=btf__find_by_name_kind(types,"site_prefixed_target",BTF_KIND_FUNC);
  check("short_branch_refused",result(rt_entry_link_create(btf,&short_target,first,1)),-EOPNOTSUPP);
  check("prefixed_branch_refused",result(rt_entry_link_create(btf,&prefixed_target,first,1)),-EOPNOTSUPP);
+#ifdef V_CALL_SITE_NOTRACE
+ int normal=rt_entry_link_create(btf,targets,instrumented,2);
+ check("ordinary_native_create",normal>=0,1);probe(1006,211);
+ check("ordinary_native_detach",result(detach(normal)),0);close(normal);probe(8,11);
+#else
  check("instrumented_noinstr_refused",result(rt_entry_link_create(btf,targets,instrumented,2)),-EOPNOTSUPP);
+#endif
  check("bad_final_create",result(rt_entry_link_create(btf,targets,bad,2)),-EPROTOTYPE);probe(8,11);
  pid_t child=held("create",8,11);check("held_create_refused",result(rt_entry_link_create(btf,targets,first,2)),-EADDRINUSE);release(child);probe(8,11);
  int link=rt_entry_link_create(btf,targets,first,2);check("mixed_create",link>=0,1);probe(108,211);entry_bytes("entry_bytes_create");

@@ -1,4 +1,4 @@
-"""Direct caller switching of module noinstr entries, in real KVM."""
+"""Direct caller switching of unpadded module entries, in real KVM."""
 import csv
 import gzip
 import io
@@ -32,6 +32,8 @@ def test_call_site_transactions(request, tmp_path, mode):
     files = {name: inputs / source for name, source in {
         'controller': 'controller', 'bpftool': 'bpftool',
         'fixture.ko': 'module/call_site_fixture.ko'}.items()}
+    if (inputs / 'versions.o').is_file():
+        files['versions.o'] = inputs / 'versions.o'
     memory = subprocess.check_output(['free', '-g'], text=True)
     (output / 'memory-kvm.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1]) >= 6
@@ -84,12 +86,21 @@ exit "$module_rc"
     byte_rows = list(csv.DictReader(io.StringIO(read('entry-bytes.csv'))))
     assert len(byte_rows) == 5 and len({row['bytes'] for row in byte_rows}) == 1
     assert all(len(row['bytes']) == 32 for row in byte_rows)
+    notrace = os.environ.get('EBPFOS_CALL_SITE_NOTRACE') == '1'
+    context_check = 'ordinary_native_create' if notrace else 'instrumented_noinstr_refused'
     for name in ('exported_target_refused', 'short_branch_refused', 'prefixed_branch_refused',
-                 'instrumented_noinstr_refused', 'mixed_create', 'held_create_refused',
+                 context_check, 'mixed_create', 'held_create_refused',
                  'held_update_refused', 'held_detach_refused', 'entry_bytes_create',
                  'entry_bytes_update', 'entry_bytes_detach', 'entry_bytes_last_close',
                  'rollback', 'reopen', 'retained_while_held', 'tail_caller'):
         assert any(row['check'] == name for row in rows), name
+    if 'versions.o' in files:
+        names = {row['check'] for row in rows}
+        assert {'bpf_verify_and_jit', 'bpf_verified', 'bpf_jited'} <= names
+        if notrace:
+            assert {'bpf_caller_create', 'bpf_to_native', 'native_to_bpf', 'bpf_caller_detach'} <= names
+        else:
+            assert 'bpf_noinstr_refused' in names
     native = [p for p in json.loads(read('programs.json')) if p['type'] == 'native']
     assert len(native) == 6 and all(p['staged'] for p in native)
     links = [p for p in json.loads(read('links.json')) if p['type'] == 'entry']
@@ -98,5 +109,6 @@ exit "$module_rc"
     assert unload[-1]['rc'] == '0'
     (output / 'readback.json').write_text(json.dumps(dict(
         assertions=len(rows), native_programs=len(native), targets=2,
-        noinstr_targets=1, module_unload_attempts=len(unload), complete=True,
+        noinstr_targets=0 if notrace else 1, notrace_targets=1 if notrace else 0,
+        module_unload_attempts=len(unload), complete=True,
         scope='direct module-local fixture callers; no Linux-source admission'), indent=2) + '\n')

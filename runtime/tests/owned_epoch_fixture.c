@@ -11,7 +11,12 @@
 #define ENTRY BODY __attribute__((patchable_function_entry(5,0))) notrace
 /* The caller-site variant exercises the same generated epoch with an
  * unpadded noinstr add entry. The sum entry keeps its ordinary reservation. */
-#ifdef V_EPOCH_CALL_SITES
+#ifdef V_EPOCH_NOTRACE
+#define V_EPOCH_CALL_SITES
+#define ADD_ENTRY notrace BODY
+#define ADD_BODY notrace BODY
+#define SUM_BODY notrace
+#elif defined(V_EPOCH_CALL_SITES)
 #define ADD_ENTRY noinstr BODY
 #define ADD_BODY noinstr BODY
 #define SUM_BODY noinstr

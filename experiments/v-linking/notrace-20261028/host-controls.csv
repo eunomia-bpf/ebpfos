@@ -1,0 +1,3 @@
+control,checks,passed,scope
+source_unit_controls,41,41,host controls; no execution claim
+frozen_source_plan_rows,12,12,saved plans on old3707/latest1997/historical/canonical lists; no verifier/binding replay

@@ -1,0 +1,4 @@
+attempt,status,checks,scope
+baseline-before-BPF-controller,passed_preliminary,49,initial controller binary was overwritten when the BPF controls were added; final retained controller rerun independently passes49
+baseline-final,passed,49,final retained source/controller/module inputs
+image-build01,complete,,fresh protected source path forces rebuild; no compiler/verifier change

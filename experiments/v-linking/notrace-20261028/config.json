@@ -1,0 +1,68 @@
+{
+  "lane": "V",
+  "step": "unpadded ordinary module component entries through closed direct callers",
+  "image_source": {
+    "base": "0696e6f25eba6b24c49ad46a271e9c0b5b2806ba",
+    "delta": [
+      "kernel/ebpfos/function_entries.c"
+    ],
+    "SDK": "dd63794408383f2a271afeaceff0c5d4d4438e72",
+    "compiler": "Clang/LLVM/LLD 18.1.3"
+  },
+  "canonical_inputs": "/workspaces/v-inputs/notrace-20261028",
+  "raw": "results/v-notrace-20261028",
+  "compiler": "Ubuntu Clang/LLVM/LLD18.1.3 for image, modules, BPF object and controllers; prebuilt libbpf/C dependencies retain GCC13.3.0 metadata",
+  "kernel_version": "Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-c4tqv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #17 SMP PREEMPT Wed Oct 28 03:49:14 UTC 2026",
+  "build_script": "/var/tmp/ebpfos-v-notrace/build.sh",
+  "test_runner": "pytest/tools.kvm_guest;4vCPU/2048MiB;realKVM",
+  "KVM": {
+    "final_guests": 11,
+    "final_checks": 1808,
+    "preliminary_guests": 1,
+    "preliminary_checks": 49
+  },
+  "population": {
+    "objects": 256,
+    "stride": 16,
+    "snapshots": 21,
+    "bytes": 86016,
+    "native_programs_per_epoch_guest": 8
+  },
+  "regression_inputs": "/workspaces/v-inputs/notrace-20261028/regression/{global,cgroup,mixed,operations}",
+  "baseline_inputs": "/workspaces/v-inputs/notrace-20261028/baseline-inputs",
+  "source_snapshot": "protected copy of0696e6f25 plus only function_entries.c; no other lanes pending changes",
+  "scope": [
+    "module-local decoded direct callers only; exports/unsupported branches refuse",
+    "source contracts must exclude indirect/outside-module/mutable/NMI/MCE/transaction users",
+    "noinstr Native-only policy remains; ordinary unpadded task-context entries accept existing Native and verified/JIT forms",
+    "native fixture and migration callback bodies are unverified staged exceptions",
+    "core/indirect/mutable/NMI entry completeness and automatic ownership/source/shared-type checks remain pending",
+    "CO-RE/current headers then side tables precede migration when sufficient; scalar representation widening uses existing epoch",
+    "no Linux-source/component admission, newF1 execution, or whole-image verifier/binding replay",
+    "operations-object/cgroup layouts, dynamic/pointer populations and first-access migration remain pending",
+    "mixtures with ftrace-direct sets remain refused; source closure/context contracts are not established by the decoder"
+  ],
+  "kernel_commit": "9821376776b1c94de5357566e02567b3e2109095",
+  "build": [
+    "make",
+    "-s",
+    "-C",
+    "/workspaces/v-inputs/notrace-20261028/kernel-source",
+    "O=/var/tmp/ebpfos-v-entry-link/build",
+    "LLVM=-18",
+    "LD=ld.lld-18 --threads=1",
+    "PAHOLE=/workspaces/repository/.build/wk-link-image/pahole/build/pahole",
+    "-j2",
+    "vmlinux",
+    "bzImage",
+    "modules"
+  ],
+  "component_epoch_API_inputs": "copied from protected component-epoch-20261028: Clang18 component library/descriptors/Python snapshot, GCC13-built libbpf; new module uses V_EPOCH_NOTRACE",
+  "legacy_inputs": "/workspaces/v-inputs/notrace-20261028/legacy-inputs",
+  "baseline_image": "/workspaces/v-inputs/call-sites-20261028/bzImage",
+  "interface_baseline": "/workspaces/v-inputs/call-sites-20261028/vmlinux",
+  "archives": [
+    "product-sources.tar.gz",
+    "reusable-inputs.tar.gz"
+  ]
+}

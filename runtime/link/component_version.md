@@ -288,3 +288,16 @@ live populations, source equivalence or layout-policy admission. Source/type
 integration must still choose current-layout relocation or added-field side
 tables before an epoch when those suffice. The native scalar fixture is not
 admission of a Linux component or a verified migration callback.
+
+Unpadded module entry points can also use the entry link when the source
+contract closes their direct callers within that module. The linker decodes
+and switches the existing CALL and tail-JMP instructions under stop_machine;
+it adds no entry padding or per-call dispatch. Ordinary task-context entries
+accept the existing Native and verified eBPF forms. For `noinstr` entries,
+replacements still have to be Native module functions in `noinstr` text.
+Exported targets, unsupported branches and mixtures with ftrace-direct sets
+refuse. Indirect, external-module,
+mutable, NMI/MCE and transaction users are outside this first caller form;
+the decoder does not prove their absence or automatic component completeness.
+[Coverage and execution CSVs](../../experiments/v-linking/notrace-20261028/analysis.md)
+record the fixture gain and unchanged Linux-component admission scope.

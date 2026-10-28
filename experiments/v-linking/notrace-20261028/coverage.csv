@@ -1,0 +1,7 @@
+class,fixture_total,before_switchable,after_switchable,gain,scope
+ordinary_unpadded_notrace_entry,1,0,1,1,three closed module-local direct callers; actual Native and JIT execution
+reserved_entry,1,1,1,0,existing module entry reservation; same transaction
+declared_fixture_entries,2,1,2,1,fixture only; not automatic Linux component admission
+physical_patch_sites,4,1,4,3,"two CALLs, one tail JMP, one reserved entry"
+noinstr_control_entry,1,1,1,0,noinstr Native-only policy retained; verified BPF body refused
+replaceable_Linux_components,0,0,0,0,source/shared-type/ownership completeness remains pending

@@ -1,31 +1,38 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Task-context fixture for direct calls to a noinstr component entry. */
+/* Task-context fixture for direct calls to an unpadded component entry. */
 #include <linux/module.h>
 #include <linux/kprobes.h>
 #include <linux/delay.h>
 #include <linux/proc_fs.h>
 #include <linux/uaccess.h>
+#ifdef V_CALL_SITE_NOTRACE
+#define SITE_CONTEXT notrace
+#define SITE_TEXT ".text"
+#else
+#define SITE_CONTEXT noinstr
+#define SITE_TEXT ".noinstr.text"
+#endif
 #define BODY __attribute__((__noinline__,optnone)) __visible
 #define ENTRY BODY __attribute__((patchable_function_entry(5,0))) notrace
 static int hold, ready;
 module_param(hold,int,0600);module_param(ready,int,0400);
-noinstr BODY long site_short_target(long value) { return value + 600; }
-noinstr BODY long site_prefixed_target(long value) { return value + 700; }
+SITE_CONTEXT BODY long site_short_target(long value) { return value + 600; }
+SITE_CONTEXT BODY long site_prefixed_target(long value) { return value + 700; }
 /* Valid instructions that cannot use the five-byte transaction. Each target
  * also has an ordinary caller: accepting only that caller would be partial. */
 BODY long site_short_user(long value) { return site_short_target(value) + 1; }
 BODY long site_prefixed_user(long value) { return site_prefixed_target(value) + 1; }
-asm(".pushsection .noinstr.text,\"ax\"\n.global site_short_tail\n.type site_short_tail,@function\n"
+asm(".pushsection " SITE_TEXT ",\"ax\"\n.global site_short_tail\n.type site_short_tail,@function\n"
     "site_short_tail:\n.byte 0xf3,0x0f,0x1e,0xfa,0xeb\n.byte site_short_target-.-1\n"
     ".size site_short_tail,.-site_short_tail\n"
     ".global site_prefixed_tail\n.type site_prefixed_tail,@function\n"
     "site_prefixed_tail:\n.byte 0xf3,0x0f,0x1e,0xfa,0x2e,0xe9\n.long site_prefixed_target-.-4\n"
     ".size site_prefixed_tail,.-site_prefixed_tail\n.popsection\n");
-noinstr BODY long site_exported(long value) { return value + 500; }
+SITE_CONTEXT BODY long site_exported(long value) { return value + 500; }
 EXPORT_SYMBOL_GPL(site_exported);
-noinstr BODY long site_target_a(long value) { return value + 1; }
-noinstr BODY long site_version_a1(long value) { return value + 101; }
-noinstr BODY long site_version_a2(long value) { return value + 1001; }
+SITE_CONTEXT BODY long site_target_a(long value) { return value + 1; }
+SITE_CONTEXT BODY long site_version_a1(long value) { return value + 101; }
+SITE_CONTEXT BODY long site_version_a2(long value) { return value + 1001; }
 BODY long site_instrumented(long value) { return value + 999; }
 ENTRY long site_target_b(long value) { return value + 2; }
 BODY long site_version_b1(long value) { return value + 202; }

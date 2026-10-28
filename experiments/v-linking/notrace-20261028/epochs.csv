@@ -1,0 +1,4 @@
+mode,checks,objects,stride,apply_calls,undo_calls,final_layout
+oracle,7,256,16,0,0,0
+api,48,256,16,8,2,0
+cli,60,256,16,8,2,0

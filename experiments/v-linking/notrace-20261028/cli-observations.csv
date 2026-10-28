@@ -1,0 +1,9 @@
+phase,actual,expected
+initial,2560,2560
+plain_unchanged,2560,2560
+forward,2560,2560
+new-mutated,3840,3840
+reverse_current,3840,3840
+detach_current,3840,3840
+last_close_wide,4352,4352
+last_close_current,4352,4352

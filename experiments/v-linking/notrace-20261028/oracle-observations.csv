@@ -1,0 +1,4 @@
+phase,actual,expected
+initial,2560,2560
+oracle-first,3840,3840
+oracle-second,4352,4352

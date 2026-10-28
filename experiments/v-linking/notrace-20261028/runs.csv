@@ -1,0 +1,12 @@
+run,checks,passed,complete,actual_KVM_command
+baseline-final/baseline,49,49,1,results/v-notrace-20261028/baseline-final/baseline/sites-command.json.gz
+notrace/sites,299,299,1,results/v-notrace-20261028/notrace/sites/sites-command.json.gz
+noinstr/sites,260,260,1,results/v-notrace-20261028/noinstr/sites/sites-command.json.gz
+epoch/oracle,7,7,1,results/v-notrace-20261028/epoch/oracle/component-epoch-command.json.gz
+epoch/api,48,48,1,results/v-notrace-20261028/epoch/api/component-epoch-command.json.gz
+epoch/cli,60,60,1,results/v-notrace-20261028/epoch/cli/component-epoch-command.json.gz
+global,196,196,1,results/v-notrace-20261028/global/entry-command.json.gz
+cgroup,284,284,1,results/v-notrace-20261028/cgroup/cgroup-command.json.gz
+mixed,172,172,1,results/v-notrace-20261028/mixed/mixed-command.json.gz
+operations,188,188,1,results/v-notrace-20261028/operations/operations-command.json.gz
+legacy-noinstr/sites,245,245,1,results/v-notrace-20261028/legacy-noinstr/sites/sites-command.json.gz

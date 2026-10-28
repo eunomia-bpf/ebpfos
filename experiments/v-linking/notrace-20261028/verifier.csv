@@ -1,0 +1,3 @@
+mode,function,processed_instructions,instruction_limit,verified,linked,scope
+notrace,site_target_a,6,8000000,1,1,six-instruction fixture only; no Linux-source admission
+noinstr,site_target_a,6,8000000,1,0,six-instruction fixture only; no Linux-source admission

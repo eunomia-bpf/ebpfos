@@ -1,0 +1,13 @@
+mode,id,name,type,staged,jited
+notrace,1,version_a1,native,True,False
+notrace,2,version_b1,native,True,False
+notrace,3,version_a2,native,True,False
+notrace,4,version_b2,native,True,False
+notrace,5,bad,native,True,False
+notrace,6,instrumented,native,True,False
+noinstr,1,version_a1,native,True,False
+noinstr,2,version_b1,native,True,False
+noinstr,3,version_a2,native,True,False
+noinstr,4,version_b2,native,True,False
+noinstr,5,bad,native,True,False
+noinstr,6,instrumented,native,True,False

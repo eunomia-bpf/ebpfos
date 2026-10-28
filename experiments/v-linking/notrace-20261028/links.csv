@@ -1,0 +1,3 @@
+mode,id,count,revision,detached
+notrace,4,2,3,False
+noinstr,2,2,3,False
