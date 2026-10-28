@@ -108,12 +108,8 @@ def main():
                 assert result.returncode and 'component unit source type mismatch' in result.stderr
             else:
                 result.check_returncode()
-        # Keep updateable bindings and musttail interfaces at the full type.
         base = run('unprepared-ir', ['llvm-dis-18', native, '-o', '-'])
         base = re.sub(r'^; ModuleID =.*\n', '', base)
-        line = next(x for x in base.splitlines() if 'call i64 @eight_optional_outputs(' in x)
-        bound = args.out / 'binding.ll'
-        bound.write_text(base.replace(line, line + ', !ebpfos.binding !1000000') + '\n!1000000 = !{}\n')
         tail = args.out / 'musttail.ll'
         tail.write_text(base + '''
 define i64 @tail_caller(ptr %a, ptr %b, ptr %c, ptr %d, ptr %e, i64 %seed, i1 %active, i16 %amount) {
@@ -121,16 +117,13 @@ define i64 @tail_caller(ptr %a, ptr %b, ptr %c, ptr %d, ptr %e, i64 %seed, i1 %a
  ret i64 %result
 }
 ''')
-        for label, path in [('binding', bound), ('musttail', tail)]:
+        for label, path in [('musttail', tail)]:
             run(label + '-source-verify', ['opt-18', '-passes=verify', path, '-disable-output'])
             out = args.out / (label + '-prepared')
             run(label + '-prepare', [args.units.resolve(), '--prepare', '--input', path, '--out', out])
             run(label + '-verify', ['opt-18', '-passes=verify', out / 'linked.bc', '-disable-output'])
             result = run(label + '-ir', ['llvm-dis-18', out / 'linked.bc', '-o', '-'])
-            if label == 'binding':
-                assert 'define internal i64 @' + clone not in result
-            else:
-                assert 'musttail call i64 @eight_optional_outputs(' in result
+            assert 'musttail call i64 @eight_optional_outputs(' in result
         # A newly cloned recursive call with the same bound value reuses the
         # same body. The changed signature must never reach a full-arity call.
         recursive = args.out / 'recursive.ll'

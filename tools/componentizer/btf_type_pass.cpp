@@ -147,7 +147,6 @@ static const btf_type *prototype(ImageTypes &types, Function &function) {
   // changing their source positions and introducing the scalar packet.
   // The original native prototype no longer describes this interface.
   // Its revised source debug types and retained argument contracts do.
-  if(function.hasFnAttribute("ebpfos.scalar-tail"))return nullptr;
   auto *scope=function.getSubprogram();
   // The executable symbol identifies an existing image FUNC even when a
   // producer has renamed its debug scope. Source names remain useful for
@@ -795,7 +794,6 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       auto ids=types.image.find(BTF_KIND_FUNC,at->second);
       auto *proto=ids.size()==1?types.image.type(types.image.type(ids[0])->type):nullptr;
       bool compatible=proto && btf_is_func_proto(proto) && !source->isVarArg() &&
-          !source->hasFnAttribute("ebpfos.scalar-tail") &&
           source->arg_size()<=5 && registerValue(source->getReturnType(),true) &&
           llvm::all_of(source->args(),[&](Argument &arg){return registerValue(arg.getType());}) &&
           matches(types,*source,proto,true) &&
@@ -857,8 +855,6 @@ struct NativeSet : PassInfoMixin<NativeSet> {
           else if(auto *restored=ebpfos::native_set::restoreNullableArgumentResult(*source))source=restored;
         }
       }
-      if(source->hasFnAttribute("ebpfos.scalar-tail"))
-        fail(mapping.first,"unresolved compiler packet ABI at native boundary");
       if(!proto || !btf_is_func_proto(proto) || !matches(types,*source,proto,true) ||
           source->getAddressSpace()!=0 || !supportedConvention(source->getCallingConv()) ||
           !nativeAttributes(source->getAttributes()))
@@ -1126,7 +1122,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
 static const btf_type *nativeDefinitionParameters(ImageTypes &types,Function &function) {
   auto *scope=function.getSubprogram();
   if (function.isDeclaration() || function.isVarArg() ||
-      function.hasFnAttribute("ebpfos.scalar-tail") || !scope || !scope->getType() ||
+      !scope || !scope->getType() ||
       (scope->getName()!=function.getName() &&
        (scope->getName()!=wk::btfFunctionName(function.getName()) ||
         scope->getLinkageName()!=scope->getName())))return nullptr;

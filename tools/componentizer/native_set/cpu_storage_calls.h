@@ -117,7 +117,7 @@ inline bool checkedStorageArgument(llvm::Value *value,ImageTypes &types,unsigned
   auto *argument=dyn_cast<Argument>(value);if(!argument)return false;
   auto &function=*argument->getParent();auto *scope=function.getSubprogram();
   if(function.isDeclaration() || function.hasLocalLinkage() || function.isVarArg() ||
-      function.hasFnAttribute("ebpfos.scalar-tail") || !scope || !scope->getType() ||
+      !scope || !scope->getType() ||
       !argument->getType()->isPointerTy() || argument->getType()->getPointerAddressSpace() ||
       argument->hasByValAttr() || argument->hasStructRetAttr() || argument->hasInAllocaAttr() ||
       argument->hasPreallocatedAttr())return false;

@@ -21,20 +21,6 @@ define i64 @mixed(i64 %x) {
   %b = call i64 @native_func(i64 %a)
   ret i64 %b
 }
-define i64 @missing_binding(i64 %x) !ebpfos.binding !2 {
-  ret i64 %x
-}
-define i64 @missing_binding_caller(i64 %x) {
-  %r = call i64 @missing_binding(i64 %x), !ebpfos.binding !2
-  ret i64 %r
-}
-define i64 @partial_binding(i64 %x) !ebpfos.binding !4 {
-  ret i64 %x
-}
-define i64 @partial_binding_caller(i64 %x) {
-  %r = call i64 @partial_binding(i64 %x)
-  ret i64 %r
-}
 declare !ebpfos.native.entry !0 i64 @native_func___ebpfos_compiler(i64) section ".ksyms"
 declare !ebpfos.native.entry !6 i64 @native___original___ebpfos_compiler(i64) section ".ksyms"
 declare i64 @other___ebpfos_compiler(i64) section ".ksyms"
@@ -72,10 +58,6 @@ define i64 @marked_definition(i64 %x) {
 !ebpfos.native.entries = !{!0, !1}
 !0 = !{!"native_func", !"native_func", i32 11, i32 12}
 !1 = !{!"removed_source_alias", !"native_func", i32 11, i32 12}
-!2 = !{i1 true, !"missing", !"slot", !3}
-!3 = !{null}
-!4 = !{i1 true, !"partial", !"slot", !5}
-!5 = !{ptr @ordinary, null}
 !6 = !{!"source", !"native___original", i32 11, i32 12}
 !7 = !{!"native_body", !"native_body", i32 11, i32 12}
 '''
@@ -103,4 +85,4 @@ def main():
         assert rows['nested_flavor']['native_callees'] == 'native___original___ebpfos_compiler'
         for name in ('wrong_flavor', 'flavored_unmarked', 'flavored_mixed', 'wrong_section', 'marked_definition'):
             assert rows[name]['native_callees'] == '', name
-        print('native_inventory_controls=19 PASS; host extraction only, no KVM')
+        print('native_inventory_controls PASS; host extraction only, no KVM')

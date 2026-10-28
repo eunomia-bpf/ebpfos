@@ -13,8 +13,7 @@ inline bool nativeScalarRecordRegisters(llvm::Function &function,
   using namespace llvm;
   std::vector<ebpfos::component_link::ScalarRecordWord> words;
   if(!ebpfos::component_link::scalarRecordWords(types.image.data,id,words,function.hasFnAttribute("ebpfos.native-result2")) ||
-      function.isVarArg() || function.hasFnAttribute("ebpfos.scalar-tail") ||
-      function.arg_size()!=words.size())return false;
+      function.isVarArg() || function.arg_size()!=words.size())return false;
   auto *fn=types.image.type(id);auto *proto=types.image.type(fn->type);
   auto *scope=function.getSubprogram();auto *saved=function.getMetadata("ebpfos.source.value-abi");
   auto *logical=saved && saved->getNumOperands()==1 ?

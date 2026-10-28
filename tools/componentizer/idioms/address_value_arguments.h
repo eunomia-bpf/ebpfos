@@ -347,7 +347,7 @@ static inline unsigned lowerAddressValueArguments(llvm::Module &module, bool des
   DenseMap<Argument *,SmallVector<WeakTrackingVH,8>> checkedReturnedReaders;
   SmallPtrSet<Argument *,32> copiedReaders;
   for(Function *function:functions) {
-    if(function->isDeclaration() || function->hasFnAttribute("ebpfos.scalar-tail"))continue;
+    if(function->isDeclaration())continue;
     DominatorTree dominance(*function);
     for(Argument &argument:function->args()) {
       // A complete record-copy source already carries its source byte extent.
@@ -397,7 +397,6 @@ static inline unsigned lowerAddressValueArguments(llvm::Module &module, bool des
     if (!describeOnly && fixedSourceCallable(*old)) continue;
     // The caller-owned tail already has its complete memory ABI. Its address
     // is not another source address input to transport in a nested record.
-    if(old->hasFnAttribute("ebpfos.scalar-tail"))continue;
     if ((old->isDeclaration() && old->getSection() == ".ksyms") ||
         (describeOnly && old->isDeclaration()) || old->isVarArg() ||
         old->hasFnAttribute(Attribute::Naked) || old->hasFnAttribute(Attribute::AllocSize)) continue;

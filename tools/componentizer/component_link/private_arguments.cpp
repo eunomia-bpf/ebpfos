@@ -31,7 +31,6 @@ int main(int argc,char **argv){
   if(function.isDeclaration()||selected.count(function.getName().str())||!function.hasLinkOnceODRLinkage()||function.isVarArg()||function.use_empty())continue;
   SmallVector<std::pair<unsigned,MDNode *>,8> metadata;function.getAllMetadata(metadata);
   if(llvm::any_of(metadata,[](auto item){return item.first!=LLVMContext::MD_dbg;}))continue;
-  if(function.hasFnAttribute("ebpfos.scalar-tail"))continue;
   auto *scope=function.getSubprogram();
   if(!scope||!scope->isDistinct()||!scope->getType()||scope->getType()->getTypeArray().size()!=function.arg_size()+1)continue;
   unsigned count=function.arg_size();

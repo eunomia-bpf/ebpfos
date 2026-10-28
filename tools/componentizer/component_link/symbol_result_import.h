@@ -6,7 +6,7 @@ namespace component_link::compiled_import {
 // A real compiled provider can return a selector for its original argument,
 // NULL, or fixed data address. Retain the full source prototype and decode
 // existing SSA pointers or data symbols; integer bits gain no pointer authority.
-static Function *bindArgumentResult(Function &old,const Function &provider,bool preserveInputs=false) {
+static Function *bindArgumentResult(Function &old,const Function &provider) {
  if(!Triple(old.getParent()->getTargetTriple()).isBPF() ||
     !Triple(provider.getParent()->getTargetTriple()).isBPF() ||
     old.getSection()==".ksyms" || provider.getSection()==".ksyms" ||
@@ -15,13 +15,12 @@ static Function *bindArgumentResult(Function &old,const Function &provider,bool 
     provider.hasFnAttribute("ebpfos.source.callable-registers") ||
     !old.getReturnType()->isPointerTy() || old.getReturnType()->getPointerAddressSpace() ||
     !provider.getReturnType()->isIntegerTy(32) || old.isVarArg() || provider.isVarArg() ||
-    (!preserveInputs && (old.getFunctionType()->params()!=provider.getFunctionType()->params() ||
-     old.getCallingConv()!=provider.getCallingConv() || !sameRegisterABI(old,provider,true))) ||
+    (old.getFunctionType()->params()!=provider.getFunctionType()->params() ||
+     old.getCallingConv()!=provider.getCallingConv() || !sameRegisterABI(old,provider,true)) ||
     old.hasFnAttribute("ebpfos.symbol.results"))return nullptr;
  auto convention=provider.getFnAttribute("ebpfos.symbol.results");
  if(!convention.isStringAttribute())return nullptr;
- for(StringRef key:{"ebpfos.cursor.result","ebpfos.integer.result","ebpfos.scalar-tail","ebpfos.varargs"})
-  if(!(preserveInputs && key=="ebpfos.scalar-tail"))
+ for(StringRef key:{"ebpfos.cursor.result","ebpfos.integer.result"})
   if(old.getFnAttribute(key)!=provider.getFnAttribute(key))return nullptr;
  auto *left=logicalSignature(old),*right=logicalSignature(provider);
  if(!left || !right)return nullptr;
@@ -35,8 +34,6 @@ static Function *bindArgumentResult(Function &old,const Function &provider,bool 
  // the actual parameter descriptions as well before using provider indices.
  auto *oldScope=old.getSubprogram(),*providerScope=provider.getSubprogram();
  if(!oldScope->getType() || !providerScope->getType())return nullptr;
- if(preserveInputs && (oldScope->getType()->getTypeArray().size()!=old.arg_size()+1 ||
-     !providerScope->getType()->getTypeArray().size()))return nullptr;
  auto *oldTransport=component_link::argumentTransport(old);
  auto *providerTransport=component_link::argumentTransport(provider);
  // Paired transport records precede byte-view and packet descriptions. Those
@@ -44,8 +41,8 @@ static Function *bindArgumentResult(Function &old,const Function &provider,bool 
  bool retained=oldTransport && providerTransport;
  auto a=(retained?oldTransport:oldScope->getType())->getTypeArray();
  auto b=(retained?providerTransport:providerScope->getType())->getTypeArray();
- if(!preserveInputs && (a.size()!=b.size() || (!retained && a.size()!=old.arg_size()+1)))return nullptr;
- for(unsigned i=1;!preserveInputs && i<a.size();++i) {
+ if(a.size()!=b.size() || (!retained && a.size()!=old.arg_size()+1))return nullptr;
+ for(unsigned i=1;i<a.size();++i) {
   compared.clear();
   if(!component_link::sameSourceType(dyn_cast_or_null<DIType>(a[i]),
         dyn_cast_or_null<DIType>(b[i]),compared))return nullptr;
@@ -55,8 +52,6 @@ static Function *bindArgumentResult(Function &old,const Function &provider,bool 
  while(!remaining.empty()) {
   if(remaining.consume_front("N;"))choices.push_back({});
   else if(remaining.starts_with("A")) {
-   // Physical indices cannot be decoded across a changed packet layout.
-   if(preserveInputs)return nullptr;
    auto [token,tail]=remaining.split(';');if(tail.data()==nullptr || token.empty())return nullptr;
    unsigned index=0;
    if(!token.consume_front("A") || token.getAsInteger(10,index) || index>=old.arg_size() ||
@@ -98,8 +93,7 @@ static Function *bindArgumentResult(Function &old,const Function &provider,bool 
        call->paramHasAttr(index,Attribute::InAlloca) || call->paramHasAttr(index,Attribute::Preallocated)))return nullptr;
   calls.push_back(call);
  }
- auto &context=old.getContext();auto *entryType=preserveInputs ?
-     FunctionType::get(provider.getReturnType(),old.getFunctionType()->params(),false):provider.getFunctionType();
+ auto &context=old.getContext();auto *entryType=provider.getFunctionType();
  auto *entry=Function::Create(entryType,
      old.getLinkage(),old.getAddressSpace(),"",old.getParent());
  auto attributes=[&](AttributeList original) {
@@ -117,13 +111,6 @@ static Function *bindArgumentResult(Function &old,const Function &provider,bool 
  entry->takeName(&old);
  auto *scope=provider.getSubprogram();
  auto *signature=scope->getType();
- if(preserveInputs) {
-  auto inputs=oldScope->getType()->getTypeArray();
-  SmallVector<Metadata *,8> types(inputs.begin(),inputs.end());
-  types[0]=signature->getTypeArray()[0];scope=oldScope;
-  signature=DISubroutineType::get(context,scope->getType()->getFlags(),scope->getType()->getCC(),
-      MDTuple::get(context,types));
- }
  entry->setSubprogram(DISubprogram::get(context,scope->getScope(),entry->getName(),entry->getName(),
      scope->getFile(),scope->getLine(),signature,scope->getScopeLine(),scope->getContainingType(),
      scope->getVirtualIndex(),scope->getThisAdjustment(),scope->getFlags()&~DINode::FlagAllCallsDescribed,

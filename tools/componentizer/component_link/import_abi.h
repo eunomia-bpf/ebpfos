@@ -140,16 +140,12 @@ static DIDerivedType *logicalPointer(DIType *type)
  }
  return nullptr;
 }
-// Map physical register slots back to retained argument types. Overflow
-// packets keep their own pointer and checks; only register slots can change.
-// Argument promotion can change source arity, so a packet needs the paired
-// transport records and the exact same checked descriptor in both units.
-static bool unusedPointerRegisterTypes(const Function &function,const Function &peer,
+// Map original register slots back to retained source argument types.
+static bool unusedPointerRegisterTypes(const Function &function,
                                       SmallVectorImpl<DIType *> &types)
 {
  auto *source=logicalSignature(function);
- if(function.hasFnAttribute("ebpfos.scalar-tail") || peer.hasFnAttribute("ebpfos.scalar-tail") ||
-    !source || source->getTypeArray().size()!=function.arg_size()+1)return false;
+ if(!source || source->getTypeArray().size()!=function.arg_size()+1)return false;
  auto arguments=source->getTypeArray();
  types.resize(function.arg_size(),nullptr);
  for(unsigned i=0;i<function.arg_size();++i)
@@ -170,7 +166,7 @@ static bool restoreUnusedPointerDefinition(const Function &declaration,Function 
     !sameRegisterABI(declaration,provider) ||
     !component_link::sameUnitSourceTypes(declaration,provider))return false;
  SmallVector<DIType *,8> types;
- if(!unusedPointerRegisterTypes(provider,declaration,types))return false;
+ if(!unusedPointerRegisterTypes(provider,types))return false;
  auto *scope=provider.getSubprogram();auto physical=scope->getType()->getTypeArray();
  if(physical.size()!=provider.arg_size()+1)return false;
  SmallVector<unsigned,4> restored;
@@ -263,7 +259,7 @@ static bool restoredPointerArguments(const Function &declaration,const Function 
     !Triple(provider.getParent()->getTargetTriple()).isBPF() ||
     declaration.getSection()==".ksyms" || provider.getSection()==".ksyms")return false;
  SmallVector<DIType *,8> types;
- if(!unusedPointerRegisterTypes(declaration,provider,types))return false;
+ if(!unusedPointerRegisterTypes(declaration,types))return false;
  auto physical=declaration.getSubprogram()->getType()->getTypeArray();
  if(physical.size()!=declaration.arg_size()+1)return false;
  for(unsigned i=0;i<declaration.arg_size();++i){
@@ -397,7 +393,7 @@ static bool restoreCallbackSymbolResult(const Function &declaration,Function &pr
     declaration.getSection()==".ksyms" || provider.getSection()==".ksyms" ||
     declaration.getMetadata("ebpfos.native.entry") || provider.getMetadata("ebpfos.native.entry") ||
     !completeArgumentRecords(declaration) || !completeArgumentRecords(provider))return false;
- for(StringRef key:{"ebpfos.cursor.result","ebpfos.integer.result","ebpfos.scalar-tail","ebpfos.varargs"})
+ for(StringRef key:{"ebpfos.cursor.result","ebpfos.integer.result"})
   if(declaration.getFnAttribute(key)!=provider.getFnAttribute(key))return false;
  auto *left=logicalSignature(declaration),*right=logicalSignature(provider);
  if(!left || !right)return false;
@@ -431,8 +427,7 @@ static bool restoreCallbackSymbolResult(const Function &declaration,Function &pr
 // unused words or private packet values can change their physical transport.
 inline Function *adapt(Function &declaration,Function &provider) {
  if(!declaration.isDeclaration() || provider.isDeclaration() ||
-    (declaration.getCallingConv()!=provider.getCallingConv() ||
-     declaration.hasFnAttribute("ebpfos.scalar-tail") || provider.hasFnAttribute("ebpfos.scalar-tail")) ||
+    declaration.getCallingConv()!=provider.getCallingConv() ||
     declaration.getAddressSpace()!=provider.getAddressSpace() ||
     !declaration.getSubprogram() || !provider.getSubprogram())return nullptr;
  bool complete=completeArgumentRecords(declaration) && completeArgumentRecords(provider);

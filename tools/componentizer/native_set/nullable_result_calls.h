@@ -100,7 +100,6 @@ inline llvm::Function *restoreNullableArgumentResult(llvm::Function &old) {
     SmallVector<Value *,8> args(call->args());auto *replacement=builder.CreateCall(next,args);
     replacement->setCallingConv(call->getCallingConv());replacement->setAttributes(attributes(call->getAttributes()));
     replacement->copyMetadata(*call);replacement->setMetadata(LLVMContext::MD_range,nullptr);
-    replacement->setMetadata("ebpfos.binding",nullptr);
     for(auto *view:decoder.views){view->replaceAllUsesWith(replacement);view->eraseFromParent();}
     for(auto *compare:decoder.compares)compare->eraseFromParent();
     call->eraseFromParent();

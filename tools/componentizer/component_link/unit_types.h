@@ -184,11 +184,6 @@ inline bool sameUnitSourceTypes(const llvm::Function &left, const llvm::Function
     return false;
   if (left.getFnAttribute("ebpfos.symbol.results") != right.getFnAttribute("ebpfos.symbol.results"))
     return false;
-  // Opaque pointer registers can denote either a source record or a packet
-  // of scalar address words. Equal pointee/source descriptions do not make
-  // those calling conventions interchangeable.
-  if (left.getFnAttribute("ebpfos.scalar-tail") != right.getFnAttribute("ebpfos.scalar-tail"))
-    return false;
   auto *a = left.getSubprogram(), *b = right.getSubprogram();
   auto sourcePrototype = [](const llvm::Function &function) {
     auto *original = function.getMetadata("ebpfos.source.value-abi");

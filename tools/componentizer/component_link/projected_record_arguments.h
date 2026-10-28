@@ -17,7 +17,6 @@ inline bool projectedRecordArguments(const Function &function,
  auto *scope=function.getSubprogram();
  if(!logical || !transport || !scope || !scope->getType() || function.isVarArg() ||
     function.getAddressSpace() || function.getSection()==".ksyms" ||
-    function.hasFnAttribute("ebpfos.scalar-tail") ||
     logical->getTypeArray().size()<=function.arg_size()+1 ||
     transport->getTypeArray().size()!=function.arg_size()+1 ||
     scope->getType()->getTypeArray().size()!=function.arg_size()+1)return false;

@@ -107,7 +107,6 @@ int main(void) { for(unsigned long i=0;i<1025;++i) { unsigned long raw=i*1844674
   link('changed-source-layout',caller,provider.replace('name: "payload", file: !1, size: 64','name: "payload", file: !1, size: 128'),False)
   link('changed-source-width',caller,provider.replace('name: "value", size: 8','name: "value", size: 16'),False)
   link('changed-calling-convention',caller.replace('i64 @provider','fastcc i64 @provider'),provider,False)
-  link('packet-descriptor',caller.replace('i8 zeroext)\n','i8 zeroext) "ebpfos.scalar-tail"="r0,;1:i8z;"\n'),provider,False)
   # Full-width words do not inherit a source-width normalization argument.
   full_caller=caller.replace('i8 zeroext','i64 zeroext').replace(' %narrow = trunc i64 %raw to i8',' %narrow = add i64 %raw, 0').replace('name: "value", size: 8','name: "value", size: 64')
   full_provider=provider.replace('i8 %value','i64 %value').replace('%wide = zext i64 %value to i64','%wide = add i64 %value, 0').replace('name: "value", size: 8','name: "value", size: 64')

@@ -59,7 +59,7 @@ int main(int argc,char **argv) {
    else if(component_link::nativeScalarRecordRegisters(source,types,plan.native)) {
     row["scalar_record_registers"]=int(source.arg_size());
    }
-   else if(source.isVarArg() || source.hasFnAttribute("ebpfos.scalar-tail") || source.arg_size()>5 ||
+   else if(source.isVarArg() || source.arg_size()>5 ||
        (count>source.arg_size() && !ebpfos::component_link::entryNativeRegisterInputs(types.image.data,prototype)))
     reason="needs_register_abi_lowering";
    else {

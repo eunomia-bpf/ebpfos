@@ -89,7 +89,6 @@ inline bool inlineRegisterBodies(llvm::Module &module, bool memoryInputs) {
             call->getFunctionType()==function.getFunctionType() &&
             !call->isMustTailCall() && call->getFunction()!=&function &&
             (!memoryInputs || (!call->hasOperandBundles() &&
-              !call->getMetadata("ebpfos.binding") &&
               call->getCallingConv()==function.getCallingConv()));
         // An addressable export still has real bound direct callers. Keep
         // its definition, prototype and every other use; only these calls

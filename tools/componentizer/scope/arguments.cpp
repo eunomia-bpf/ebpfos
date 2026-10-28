@@ -3,7 +3,6 @@
 // does not change the default compiler pipeline or insert executable checks.
 #include "../btf_object_layout.h"
 #include "../idioms/image_nonnull_arguments.h"
-#include "../idioms/scalar_packet_layout.h"
 #include "../idioms/writable_source_record_arguments.h"
 #include "tiers.h"
 #include "source_context.h"
@@ -164,10 +163,8 @@ static int scopeRecords(const char *manifestPath,const char *program) {
 }
 static json::Object inspect(Function &function,ebpfos::ImageTypes &types,StringRef mode) {
   unsigned possibleA=0,possibleB=0,existingA=0,changed=0,indirect=0,percpu=0;
-  // Object pointer contracts need a representable register interface. Do not
-  // turn an existing address-word interface into an unsupported pointer packet.
-  bool objectABI=function.arg_size()<=5 ||
-      ebpfos::scalar_packets::eligible(function.getFunctionType(),function.getAttributes());
+  // This compiler currently emits the original five-register interface.
+  bool objectABI=function.arg_size()<=5;
   for(auto &i:instructions(function)) {
     if(auto *call=dyn_cast<CallBase>(&i)) {
       indirect+=!call->isInlineAsm() && !call->getCalledFunction() &&

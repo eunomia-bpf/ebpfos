@@ -77,7 +77,7 @@ class NativeReadonlyBodies {
         function.getReturnType()->isPointerTy() || !scalar(function.getReturnType(),true) ||
         function.hasFnAttribute(Attribute::Naked) || function.hasFnAttribute(Attribute::ReturnsTwice) ||
         function.hasFnAttribute(Attribute::Convergent) || !function.onlyReadsMemory() ||
-        function.getMetadata("ebpfos.binding") || !describe(function))return false;
+        !describe(function))return false;
     for(Argument &argument:function.args())
       if(!scalar(argument.getType()) || (argument.getType()->isPointerTy() &&
           (argument.getType()->getPointerAddressSpace() || argument.hasByValAttr() ||

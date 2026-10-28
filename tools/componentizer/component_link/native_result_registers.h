@@ -14,8 +14,7 @@ inline bool restoreNativeResult2(llvm::Function &source,ebpfos::ImageTypes &type
  auto marker=source.getFnAttribute("ebpfos.integer.result");
  if(!marker.isStringAttribute() || marker.getValueAsString()!="{i64;i64;}" ||
     !source.getReturnType()->isVoidTy() || source.isVarArg() || source.arg_empty() ||
-    source.arg_size()>6 || !source.use_empty() || source.hasFnAttribute("ebpfos.scalar-tail") ||
-    source.hasFnAttribute(Attribute::AllocSize) || source.getCallingConv()!=CallingConv::C ||
+    source.arg_size()>6 || !source.use_empty() || source.hasFnAttribute(Attribute::AllocSize) || source.getCallingConv()!=CallingConv::C ||
     module.getDataLayout().getPointerSizeInBits()!=64)return false;
  auto *output=source.getArg(source.arg_size()-1);
  if(!output->getType()->isPointerTy() || output->getType()->getPointerAddressSpace() ||

@@ -97,8 +97,6 @@ static bool directSourceCImport(Function &declaration,const Function &provider,
     provider.getCallingConv()!=CallingConv::C || declaration.isVarArg() ||
     provider.isVarArg() || declaration.getFunctionType()!=provider.getFunctionType() ||
     declaration.getAddressSpace()!=provider.getAddressSpace() ||
-    declaration.hasFnAttribute("ebpfos.scalar-tail") || provider.hasFnAttribute("ebpfos.scalar-tail") ||
-    declaration.hasFnAttribute("ebpfos.varargs") || provider.hasFnAttribute("ebpfos.varargs") ||
     !sourceCRegisterABI(declaration,provider) ||
     !completeSourceArgumentRecords(declaration,provider,sourceClosure))return false;
  auto *projected=constantSourceCImport(declaration,provider);
@@ -214,7 +212,6 @@ int main(int argc,char **argv)
       completeSourceArgumentRecords(function,provider,sourceClosure);
   if((function.getFunctionType()!=provider.getFunctionType() && !discard && !unobserved) || function.getCallingConv()!=provider.getCallingConv() ||
      function.getAddressSpace()!=provider.getAddressSpace() || !function.getSubprogram() || !provider.getSubprogram() ||
-     function.getFnAttribute("ebpfos.scalar-tail")!=provider.getFnAttribute("ebpfos.scalar-tail") ||
      !sameRegisterABI(function,provider,discard) || !records ||
      !component_link::sameUnitSourceTypes(function,provider)){
    errs()<<"incompatible logical source prototype: "<<function.getName()<<" physical="<<(function.getFunctionType()==provider.getFunctionType())<<" discarded="<<discard<<" registers="<<sameRegisterABI(function,provider,discard)<<" complete="<<records<<" source="<<component_link::sameUnitSourceTypes(function,provider)<<'\n';return 1;

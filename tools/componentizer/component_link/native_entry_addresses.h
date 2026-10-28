@@ -19,7 +19,6 @@ inline unsigned lowerNativeProbeAddresses(llvm::Function &function,
       dyn_cast_or_null<DISubroutineType>(saved->getOperand(0)):nullptr;
   auto ids=types.image.find(BTF_KIND_FUNC,function.getName());
   if(function.isDeclaration() || !function.use_empty() || function.isVarArg() ||
-      function.hasFnAttribute("ebpfos.scalar-tail") ||
       layout.getPointerSizeInBits(0)!=64 || layout.isNonIntegralAddressSpace(0) ||
       !scope || !scope->getType() || !logical || ids.size()!=1 ||
       scope->getType()->getTypeArray().size()!=function.arg_size()+1 ||

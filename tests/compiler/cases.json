@@ -2323,67 +2323,6 @@
     ]
   },
   {
-    "path": "tools/componentizer/component_link/test_opaque_address_entry.py",
-    "required": [
-      {
-        "options": [
-          "--tool"
-        ],
-        "dest": "tool"
-      },
-      {
-        "options": [
-          "--checker"
-        ],
-        "dest": "checker"
-      },
-      {
-        "options": [
-          "--input"
-        ],
-        "dest": "input"
-      },
-      {
-        "options": [
-          "--image"
-        ],
-        "dest": "image"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      },
-      {
-        "options": [
-          "--function"
-        ],
-        "dest": "function"
-      }
-    ],
-    "args": {
-      "checker": {
-        "source": "effects/contract.cpp",
-        "plugin": false
-      },
-      "image": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [
-      "retained input: input"
-    ],
-    "unknown": [
-      "tool",
-      "function"
-    ]
-  },
-  {
     "path": "tools/componentizer/component_link/test_optional_writer_context.py",
     "required": [
       {
@@ -15961,34 +15900,6 @@
   },
   {
     "path": "tools/componentizer/tests/test_btf_koperation_readers.py",
-    "required": [
-      {
-        "options": [
-          "--plugin"
-        ],
-        "dest": "plugin"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "plugin": {
-        "source": "btf_type_pass.cpp",
-        "plugin": true
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/tests/test_btf_packed_parameters.py",
     "required": [
       {
         "options": [

@@ -165,7 +165,7 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool in
                             original->getCallingConv()!=CallingConv::Fast) :
          recordTablesOnly ? original->arg_size()>5 : original->arg_size()<=5) ||
         call->getFunctionType() != original->getFunctionType() || call->isMustTailCall() ||
-        call->hasOperandBundles() || call->getMetadata("ebpfos.binding") || original->hasFnAttribute(Attribute::Naked) ||
+        call->hasOperandBundles() || original->hasFnAttribute(Attribute::Naked) ||
         original->hasFnAttribute(Attribute::AllocSize)) continue;
     unsigned pointers = 0;
     std::vector<unsigned> bound;

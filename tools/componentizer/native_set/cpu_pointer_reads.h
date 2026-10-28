@@ -91,7 +91,7 @@ inline unsigned importNativeCpuPointerReads(llvm::Module &module,const List &lis
   if(auto *saved=f->getMetadata("ebpfos.source.value-abi"))
    if(saved->getNumOperands()==1)logical=dyn_cast<DISubroutineType>(saved->getOperand(0));
   if(!logical && f->getSubprogram())logical=f->getSubprogram()->getType();
-  if(f->hasFnAttribute("ebpfos.scalar-tail") || !logical || logical->getTypeArray().size()!=1 ||
+  if(!logical || logical->getTypeArray().size()!=1 ||
      !ebpfos::objectParameterLayout(types,original->type,
          dyn_cast_or_null<DIType>(logical->getTypeArray()[0])))continue;
   bool contracts=false;

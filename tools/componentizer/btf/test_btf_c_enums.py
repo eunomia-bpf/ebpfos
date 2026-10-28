@@ -45,12 +45,4 @@ unsigned evaluate(struct envelope *p){return p->u8;}
   run(['llvm-as-18',w/'bad.ll','-o',w/'bad-math.bc']);output=w/'bad-math-bound.bc';r=run([a.imports,w/'bad-math.bc',output,w/'source.bc'],False)
   assert r.returncode and b'incompatible logical source prototype' in r.stderr and not output.exists()
   failures.append('negative_vs_unsigned_all_ones')
-  # A packed address packet can have the same LLVM pointer register type
-  # and retained source prototype as an unpacked source record.
-  provider=run(['llvm-dis-18',w/'source.bc','-o','-']).stdout.decode()
-  assert 'attributes #0 = {' in provider
-  (w/'packed.ll').write_text(provider.replace('attributes #0 = {','attributes #0 = { "ebpfos.scalar-tail"="r;0:i64;"',1))
-  run(['llvm-as-18',w/'packed.ll','-o',w/'packed.bc']);output=w/'packed-bound.bc';r=run([a.imports,w/'caller.bc',output,w/'packed.bc'],False)
-  assert r.returncode and b'incompatible logical source prototype' in r.stderr and not output.exists(), (r.returncode,r.stdout,r.stderr)
-  failures.append('packed_argument_role')
   print(json.dumps(dict(named_enum_width_sign_cases=8,complete_source_prototype_roundtrips=1,incompatible_prototypes_refused=failures,scope='host Clang/BTF/declaration checks; no KVM execution claim')))

@@ -221,7 +221,7 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
   for(Function &function:module) {
     auto *scope=function.getSubprogram();
     if(function.isDeclaration() || function.hasLocalLinkage() || function.isVarArg() ||
-        function.hasFnAttribute("ebpfos.scalar-tail") || !scope || !scope->getType())continue;
+        !scope || !scope->getType())continue;
     auto signature=scope->getType()->getTypeArray();
     if(signature.size()!=function.arg_size()+1)continue;
     for(Argument &argument:function.args()) {

@@ -59,8 +59,7 @@ inline std::optional<bool> originalAddressableMemoryReads(llvm::Function &body) 
     Function *current=pending.pop_back_val();
     if(!seen.insert(current).second)continue;
     if(current->isDeclaration() || current->isDeclarationForLinker() ||
-       current->isMaterializable() || !current->hasExactDefinition() ||
-       current->getMetadata("ebpfos.binding"))return std::nullopt;
+       current->isMaterializable() || !current->hasExactDefinition())return std::nullopt;
     for(Instruction &instruction:instructions(current)) {
       // A finite analysis budget leaves the proof open; it changes no
       // execution/verifier budget and grants no partial summary.

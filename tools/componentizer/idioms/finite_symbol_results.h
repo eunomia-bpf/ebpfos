@@ -179,13 +179,6 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArgum
     // this result convention too. Keep such interfaces on their source result
     // ABI until both adaptations can be composed for address-bearing callers.
     bool symbolInputs=resultSignature->getTypeArray().size()==old->arg_size()+1;
-    bool scalarPacket=compiled && old->hasFnAttribute("ebpfos.scalar-tail") &&
-        resultSignature->getTypeArray().size()>1;
-    if(scalarPacket)
-      for(unsigned i=1;i<resultSignature->getTypeArray().size();++i) {
-        auto width=scalarSourceWidth(dyn_cast_or_null<DIType>(resultSignature->getTypeArray()[i]));
-        scalarPacket&=width && width<=64;
-      }
     bool erasedInputs=false;
     if(compiled && symbolInputs)
       for(Argument &argument:old->args()) {
@@ -214,16 +207,13 @@ inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArgum
             all_of(argument.users(),[](User *user){return isa<DbgInfoIntrinsic>(user);});
         symbolInputs&=sameRole || unused;erasedInputs|=unused;
       }
-    // A packet carrying only source scalars changes their transport, not
-    // their address role. The ordinary importer still checks its exact layout.
-    symbolInputs|=scalarPacket;
     SmallVector<CallInst *,8> calls;
     bool closed=true;
     for(Use &use:old->uses()) {
       auto *call=dyn_cast<CallInst>(use.getUser());
       if(!call || !call->isCallee(&use) || call->getCalledFunction()!=old ||
           call->getFunctionType()!=old->getFunctionType() || call->isMustTailCall() ||
-          call->getCallingConv()!=old->getCallingConv() || call->getMetadata("ebpfos.binding") ||
+          call->getCallingConv()!=old->getCallingConv() ||
           call->hasOperandBundles()) {closed=false;break;}
       calls.push_back(call);
     }

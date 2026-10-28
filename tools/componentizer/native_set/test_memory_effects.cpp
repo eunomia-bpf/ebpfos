@@ -218,12 +218,9 @@ define internal void @cycle() { call void @cycle()
   pure->setLinkage(GlobalValue::WeakAnyLinkage);
   assert(!ebpfos::native_set::originalAddressableMemoryReads(*pure));
   pure->setLinkage(GlobalValue::ExternalLinkage);
-  pure->setMetadata("ebpfos.binding",MDNode::get(context,{}));
-  assert(!ebpfos::native_set::originalAddressableMemoryReads(*pure));
-  pure->setMetadata("ebpfos.binding",nullptr);
   pure->deleteBody();
   assert(!ebpfos::native_set::originalAddressableMemoryReads(*pure));
-  outs()<<"original source effects: 24 complete-body, read, write, native-address, frame, declaration, weak and binding controls pass\n";
+  outs()<<"original source effects: 24 complete-body, read, write, native-address, frame, declaration, weak controls pass\n";
   // Segment-state instructions are proved only inside a complete body with
   // no source stores. The general source ASM policy stays conservative.
   unsigned segmentControls=0;

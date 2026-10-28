@@ -15,7 +15,6 @@
 #include "../idioms/percpu_selection.h"
 #include "../idioms/stock_helper_reads.h"
 #include "../idioms/address_value_arguments.h"
-#include "../idioms/scalar_index_arguments.h"
 #include "../idioms/scalar_source_bits.h"
 #include "../idioms/checked_pointer_reads.h"
 #include "../idioms/constant_pointer_arguments.h"
@@ -283,7 +282,6 @@ int main(int argc, char **argv) {
            << ebpfos::specializeConstantPointerArguments(*source,true) << '\n';
     errs() << "NUMERIC_GRAPH_CONTRACTS arguments="
            << ebpfos::markNumericGraphContracts(*source) << '\n';
-    errs() << "SCALAR_INDEX_ARGUMENTS arguments=" << ebpfos::markScalarIndexArguments(*source) << '\n';
     errs() << "CONSTANT_RECORD_INPUT_SPECIALIZATIONS functions="
            << ebpfos::specializeConstantPointerArguments(*source,false,true) << '\n';
     errs() << "CONSTANT_RECORD_INPUT_INLINE calls="

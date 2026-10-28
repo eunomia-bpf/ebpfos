@@ -31,7 +31,7 @@ inline bool unchangedPointerTransport(const llvm::Function &function,unsigned in
 inline bool retainArgumentTransport(llvm::Function &function) {
   using namespace llvm;
   if(function.getMetadata("ebpfos.source.transport-abi") ||
-     function.hasFnAttribute("ebpfos.scalar-tail") || function.isVarArg())return false;
+     function.isVarArg())return false;
   auto *scope=function.getSubprogram();auto *signature=scope ? scope->getType():nullptr;
   if(!signature || signature->getTypeArray().size()!=function.arg_size()+1)return false;
   const auto &layout=function.getParent()->getDataLayout();
