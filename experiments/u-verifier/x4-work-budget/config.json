@@ -1,0 +1,27 @@
+{
+  "item": "X4",
+  "rule": "Raise the shared privileged program-size and processed-instruction budget; ordinary safety checks remain unchanged.",
+  "kernel_base": "1cffb9e0631c2eb2fd27054d54f372fa6cf1d690",
+  "instruction_limit_before": 8000000,
+  "instruction_limit_after": 32000000,
+  "motivation": "Retained whole-image class contains an E2BIG verdict at 8000001 processed instructions; see budgets-20261028/config.json and budget-log-retention-20261028.",
+  "baseline_image": "/workspaces/u-inputs/x3-options/bzImage",
+  "candidate_inputs": "/workspaces/u-inputs/x4-instructions",
+  "regressions": [
+    "Compact ordinary bounded loop exceeds the former processed-work limit, then executes to the expected result.",
+    "Beyond the old 20-bit instruction-history range, a bounded stack read verifies and executes; an out-of-bounds stack read rejects and is never executed."
+  ],
+  "scope": "No frozen replay; full-image gain and the remaining class ordering await the central census.",
+  "raw": "results/u-x4-instructions",
+  "earlier_attempts": "The straight-line large-program fixture rejected at the old size cap and failed candidate allocation before verification; retained under kvm and kvm-retry. The compact work regression replaces it.",
+  "candidate_image": "/workspaces/u-inputs/x4-instructions/current/bzImage",
+  "current_raw": "results/u-x4-instructions/kvm-current",
+  "kernel_identity": "Linux 7.1.8 with repository verifier, JIT and linking changes; not an unmodified stock kernel",
+  "native_compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "native_linker": "Ubuntu LLD 18.1.3 (compatible with GNU linkers)",
+  "BPF_inputs": "The budget driver constructs BPF instructions directly. The owned-scalar and F regressions compile fixture C with clang-18.",
+  "executed": "Synthetic bounded arithmetic and allocated-object fixtures only. F task-field writers are loaded only and never executed.",
+  "kernel_commit": "2dd4ad70a6565483841558485b457c8691b60d96",
+  "make_test": "passed",
+  "KVM": "passed"
+}
