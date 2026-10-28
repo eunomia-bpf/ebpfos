@@ -1,0 +1,9 @@
+mode,reason,refusal_records,source_units
+all-lifetimes,missing_entry,33026,8463
+all-lifetimes,discarded_text,7219,3548
+all-lifetimes,no_surviving_native_copy,5,5
+all-lifetimes,unresolved_native_range,1,1
+after-initmem,missing_entry,33026,8463
+after-initmem,no_surviving_native_copy,2511,2511
+after-initmem,discarded_text,61,48
+after-initmem,unresolved_native_range,1,1

@@ -1,0 +1,9 @@
+mode,component,reason,refusal_records,source_entry_units
+all-lifetimes,operations:unix_stream_ops,missing_entry,2,1
+all-lifetimes,subsystem:fs/ramfs,missing_entry,149,142
+all-lifetimes,subsystem:fs/ramfs,discarded_text,104,99
+all-lifetimes,subsystem:fs/ramfs,unknown_source_function,11,11
+after-initmem,operations:unix_stream_ops,missing_entry,2,1
+after-initmem,subsystem:fs/ramfs,missing_entry,149,142
+after-initmem,subsystem:fs/ramfs,no_surviving_native_copy,92,92
+after-initmem,subsystem:fs/ramfs,unknown_source_function,11,11

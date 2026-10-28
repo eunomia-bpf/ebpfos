@@ -1,0 +1,24 @@
+{
+  "source_ir": "results/wk-component-source-image-20261028/inputs/native-source.bc.gz",
+  "native_elf": "results/wk-component-operations-network-image-20261028/inputs/vmlinux",
+  "source_catalog": "results/wk-component-type-users-20261028/catalog.json.gz",
+  "compiler_reader": "tools/componentizer/component_link/link_units.cpp",
+  "existing_API": "runtime.link.link_units.main",
+  "new_kernel_builds": 0,
+  "new_KVM_guests": 0,
+  "new_source_admissions": 0,
+  "scope": "host source/native inline-unit preparation only",
+  "modes": [
+    "all-lifetimes",
+    "after-initmem"
+  ],
+  "selected_components": [
+    "operations:fair_sched_class",
+    "operations:ramfs_file_operations",
+    "operations:unix_stream_ops",
+    "subsystem:fs/ramfs"
+  ],
+  "after_init_conditional_only": true,
+  "optimization_inline_records_supplied": 0,
+  "canonical_census_count_changed": false
+}

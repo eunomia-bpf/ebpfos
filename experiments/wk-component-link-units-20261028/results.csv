@@ -1,0 +1,9 @@
+mode,component,catalog_members,catalog_entry_identities,individually_prepared_entry_source_units,blocked_entry_source_units,entry_source_transaction_status,transaction_native_symbols,refusal_records,requires_SYSTEM_RUNNING,owned_types_complete,replaceable,new_KVM_guests,new_source_admissions
+all-lifetimes,operations:fair_sched_class,90,25,25,0,prepared,25,0,False,False,False,0,0
+all-lifetimes,operations:ramfs_file_operations,10,8,8,0,prepared,10,0,False,False,False,0,0
+all-lifetimes,operations:unix_stream_ops,21,18,17,1,blocked,0,2,False,False,False,0,0
+all-lifetimes,subsystem:fs/ramfs,27,1392,1140,252,blocked,0,264,False,False,False,0,0
+after-initmem,operations:fair_sched_class,90,25,25,0,prepared,25,0,False,False,False,0,0
+after-initmem,operations:ramfs_file_operations,10,8,8,0,prepared,10,0,False,False,False,0,0
+after-initmem,operations:unix_stream_ops,21,18,17,1,blocked,0,2,False,False,False,0,0
+after-initmem,subsystem:fs/ramfs,27,1392,1147,245,blocked,0,252,True,False,False,0,0

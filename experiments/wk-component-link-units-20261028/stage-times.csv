@@ -1,0 +1,4 @@
+stage,seconds,rc
+reader-build,34.89909500814974,0
+native-unit-reader,75.89703594520688,0
+after-init-native-reader,61.43481366336346,0

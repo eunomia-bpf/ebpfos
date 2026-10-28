@@ -1,0 +1,3 @@
+mode,source_IR_definitions,catalog_IR_definitions_match,source_units,prepared_source_units,blocked_source_units,observed_DWARF_inline_ranges,unresolved_native_ranges,optimization_inline_records,IR_instructions_without_location,module_assembly_parse_failed,inventory_scope
+all-lifetimes,29172,True,46809,35212,11597,229496,1,0,74644,False,Source-derived preparation inventory; observed provenance is not a complete live-frame or source-dependency proof.
+after-initmem,29172,True,46809,35792,11017,229496,1,0,74644,False,Source-derived preparation inventory; observed provenance is not a complete live-frame or source-dependency proof.
