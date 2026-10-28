@@ -482,3 +482,15 @@ permits a private reset within B; otherwise private work must not increase.
 and the rank-times-gap transition bound. These statements are proved; the
 private measure is proof data, not a runtime counter or guard. A concrete
 implementation must still supply the bounded private work and progress facts.
+
+`Core/ExecutionProgress.lean` proves `implementation_history`, `fair_endpoint`
+and `bounded_endpoint`. `PrivateProgress` adds a bounded ghost private-work
+measure to an actual execution bridge, proves nonincrease between abstract
+advances and proves lexicographic decrease on productive implementation steps.
+The scheduling predicate is on those implementation steps, including private
+ones; abstract productive scheduling is not assumed. The response event is
+transported with the joined infinite guarantees, initial bridge safety and
+monotonic checked obligations. The bound is the initial hidden-work rank times
+the implementation scheduling gap. These statements are proved, conditional
+on the actual bridge and progress certificate. They do not assert that generic
+kernel/JIT code supplies either certificate, nor bound wall-clock waits.
