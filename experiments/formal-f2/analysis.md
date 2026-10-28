@@ -37,3 +37,24 @@ The retained source archive was rerun successfully in `results/formal-f2-checked
 with `/proof/formal` as the working directory. The wrong-directory output is
 preserved. F1 used a root archive and its original actual Lake build is valid.
 See `docs/lessons/guest-image-without-build-tools.md`.
+
+## Return with objects born after the checkpoint
+
+The extension is merged in `e6d12a74e0`. `Core/ObjectRecovery.lean` proves an
+actual coupled-system return to the old factory while preserving every current
+object, reference, object layout and current heap value. Required entries born
+after checkpoint capture need no old snapshot binding: the old saved-provider
+premise is needed only for restored keys. The proof derives runnable entries
+from restored factory keys and framed current keys. It reuses the retained-code
+capability and dependency ordering proofs; no old heap snapshot is reinstated.
+Final removal is also available in the joint system after references, callers
+and dependency consumers drain. Native ownership facts remain explicit.
+
+`make formal` passes. The existing full repository test completion for this
+proof-only extension is `results/formal-objects-theory-layouts/make-test.log`:
+1,560 host tests pass, with five skips and 57 outside selection; 346 supported
+lit cases pass and 201 remain unsupported. The complete project, including
+the return and removal results, builds with the actual Lake command inside
+real KVM: `results/formal-objects-return/proof/formal-build.log.gz` and
+`launch.rc.gz`. `object-config.json` records its retained source and runtime
+inputs. This is proof checking in the guest, not a kernel allocator claim.

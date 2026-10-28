@@ -28,3 +28,5 @@ F4,scalar_paper_merged,passed,3eff5c5d57,Updated theorem statements and related-
 F1,object_lifetime,reopened,formal/Core/Objects.lean,Creation and final release were outside the fixed-object fragment; implement lifetime and draining in the general theory
 F1,object_lifetime_merged,passed,7ef9a1e04c,Object creation and draining with typed layouts and joint dependencies merged on main; full make test and make formal pass
 F1,object_lifetime_guest,passed,results/formal-objects-theory-layouts/proof/formal-build.log.gz,Complete updated object lifetime/layout theorem project built with Lake in real KVM
+F2,object_factory_return,passed,e6d12a74e0,Factory return preserves newborn objects and runnable entries absent from the old snapshot; make formal and repository tests pass
+F2,object_factory_guest,passed,results/formal-objects-return/proof/formal-build.log.gz,Complete updated factory-return and draining proofs build with Lake in real KVM

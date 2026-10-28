@@ -44,7 +44,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | W4 | The page-fault, context-switch and syscall C paths running as eBPF. Pending the preceding items; retained privileged-instruction/exception lowerings need P C5, while new KOperations remain operator-deferred ([lane CSV](../experiments/wk-whole-kernel/w4/runs.csv)). | WK |
 | W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance. Pending the preceding items; the cgroup canary is implemented and KVM tested. | WK |
 | F1 | **Done:** local composition and live admission, now extended with object creation, typed method/layout lifetime, reference transfer and draining coupled to dependency leases; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
-| F2 | **In progress:** extend retained return to factories with objects created after the checkpoint, preserving their layouts and runnable entries. | FORMAL |
+| F2 | **Done:** retained return, runnable entries, transfer and mixed trust, now including factory rollback with objects created since capture and coupled final draining; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | **Done:** three instances: checked eBPFOS scalar LLVM/ELF and scoped-entry bridge with native platform contracts, in-process shared memory, and distributed storage/messages; [completed item](../experiments/formal-f3/analysis.md). General kernel bodies remain outside the proved fragment. | FORMAL |
 | F4 | **Done:** paper and related work include the checked scalar eBPFOS source/ISA and scoped-entry bridge, all three instances and exact trust boundaries; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 
