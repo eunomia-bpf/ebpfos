@@ -107,3 +107,18 @@ the retained value, then returns by copying the current retained value into
 the original layout. The method bodies perform direct field loads; pointer
 and code selection happens once at the phase boundary. Its C trace is an
 illustration alongside the Lean witness, not an extracted compiler proof.
+
+`Progress.lean` constructs an infinite observed episode with a real old-object
+read between controller preparation and abort. `bounded_turns` proves a model
+scheduling gap of two; `observed_abort_with_reuse` derives an actual response
+before the fuel-times-gap bound. The old call is still active and its direct
+read value survives. Later execution reuses the same identifier while the
+first episode's completed observation remains true. This is one chosen model
+schedule, not a bound on POSIX scheduling.
+
+The native `../Examples/control_progress.c` has an original blocking operation
+with two direct reads and ordinary barrier waits as its workload. Private
+preparation and abort respond twice, reusing the identifier, before the host
+releases that operation. No version or permission check is added to the
+operation. The run illustrates available private control while source work
+is blocked; it proves neither a C/compiler bridge nor a native scheduling bound.

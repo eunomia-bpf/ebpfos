@@ -427,3 +427,12 @@ representation return. Both retained object reads survive. The native
 back to old offsets after concurrent readers drain. The eBPFOS
 `Memory.certified_after_transfer` proves the actual exported no-access leaves
 still run after transfer; it claims no general kernel pointer migration.
+
+`Instances/PluginHost/Progress.lean` constructs a scheduled episode with an old
+object read interleaved between preparation and private abort, derives the
+response bound and continues through identifier reuse. The new native
+`Examples/control_progress.c` executes private abort responses while its
+original blocking operation is still active. `EBPFOS.Progress.certified_fair_response`
+discharges the scalar bodies' contracts while retaining the external scheduling
+and native cold-step assumptions. The rolling instance keeps its separate
+drain, storage and network progress scope.

@@ -64,3 +64,10 @@ schema transfer. Its hidden private fields cannot erase a network-visible
 message or acknowledged value. Storage retention and version-labelled reply
 histories here still follow Model.lean and Consistency.lean. Native storage
 conversion, crashes and delivery keep the separate assumptions above.
+
+The new fair-controller result assumes productive controller turns in its
+modeled interleaving. It does not imply a distributed node drains, TCP delivers
+a message, or storage finishes an operation under a network partition. The
+node replacement here remains a drained atomic transition. A concrete queued
+distributed controller would need its own progress measure and scheduling/
+delivery assumptions; they are not inferred from the shared-memory example.
