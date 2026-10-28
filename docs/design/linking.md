@@ -61,3 +61,9 @@ The entry-replacement link type, the cgroup attachment and the generated operati
 - **The link** targets entry points only.
 
 The earlier row in Objects saying "one program per member function" is superseded.
+
+**The verification unit stays the function (clarification, 2026-10-28).** Packaging a component into one object does not change what is verified.
+- Every member compiles as a global subprogram. Its argument contracts (kfunc-style, approved 2026-10-12) let the verifier check it once, by itself, cached by content.
+- An entry program is the entry function itself, or a direct call into it.
+- Verification cost therefore grows with the number of functions, not with the size of a component.
+- Static subprograms, which are verified again in each caller's context, are a fallback for functions that cannot yet be verified alone. They are counted, and they are reduced through contracts, option B and hybrid access.
