@@ -239,6 +239,22 @@ These are assumptions about the scheduler, not extra call-path counters or
 checks, and no bound on Linux scheduling, blocked native work or wall-clock
 time is supplied. Completion may abort; fairness does not promise commit.
 
+## Observed responses and identifier reuse
+
+`Core/EvolutionResponse.lean` records the chosen episode's response as a ghost
+observation. Arbitrary actual execution continues afterwards, including reuse
+of the same request identifier. `fair_response` proves an actual success-or-abort
+response occurs; `bounded_response` places that event before initial fuel times
+the scheduling gap. `completed_step` preserves the observation through later
+episodes, and `fair_running_system` keeps the full joined infinite safety
+guarantees over this same stream. No observation flag is added to runtime code.
+
+`unfair_stutter` constructs an admissible infinite run that never schedules an
+outstanding controller. This checked counterexample rules out unconditional
+liveness from static safety alone. The executing-code interface would also
+need progress-preserving native controller steps; the existing forward safety
+bridge does not prove native termination or scheduler fairness.
+
 ## Local obligations under mixed trust
 
 `Core/LocalTrust.lean` separates own preservation, directed peer preservation
