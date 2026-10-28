@@ -1,0 +1,105 @@
+{
+  "raw": "results/u-priority4-20261027",
+  "durable_inputs": "/workspaces/u-inputs/priority4-20261027/percpu/inputs",
+  "source": "results/wk-20261026T031352Z",
+  "compiler": "original saved unit extractor, SHA256 63b698a8b53d5b7f861c63dbc21cd3aa57eca90b3358cec9c97db60eee7361f1",
+  "prepared_comparison": {
+    "expected_prepared_sha256": "4fc92675d524740dcb56e271df29e9e90ae8e061fb7353b1b51cb99bd0170bcf",
+    "actual_prepared_sha256": "633f569ae2be4e9222d0b06e6eaeae9f8375393a7766b264d9770b50825555ad",
+    "prepared_exact": false,
+    "expected_catalog_sha256": "64ad9abc940a31c233392fd5a9002a67bbadb2c5f2b326e5dc9ef91cd1543b23",
+    "actual_catalog_sha256": "64ad9abc940a31c233392fd5a9002a67bbadb2c5f2b326e5dc9ef91cd1543b23"
+  },
+  "unique_inputs": 5604,
+  "byte_exact_inputs": 5600,
+  "different_inputs": [
+    {
+      "id": 3316,
+      "function": "__x64_sys_uname",
+      "compiled": false,
+      "input_ir_hash": "9ba2a18079ccf5a9d9eb3072b42bdc65c2a6293355b610fda9d98257a912bfb9",
+      "actual_input_ir_hash": "7a1d9084d801ba1f8dfd582baf5bd45e7c22f20dc6a9bba460696666c7d7aa1c"
+    },
+    {
+      "id": 3317,
+      "function": "__x64_sys_olduname",
+      "compiled": false,
+      "input_ir_hash": "233d1b7f388aecf9174baa98f7f930451d469f27ebb3e08fa1d796d3837e51bf",
+      "actual_input_ir_hash": "591d3495fbf90c1ff5dfcb917ba592d18b3d4f50a2db7ced976a9fe809f6d255"
+    },
+    {
+      "id": 13300,
+      "function": "poll_select_finish",
+      "compiled": false,
+      "input_ir_hash": "8b8f70fa5d9344d513fad5faa96bb5bcf8f9a9abeab4217d91935f8b382979f0",
+      "actual_input_ir_hash": "50986188a238645628c7bbabcc318c7704c41f316cfc9a6abba193630eb45bcf"
+    },
+    {
+      "id": 14435,
+      "function": "create_elf_tables",
+      "compiled": false,
+      "input_ir_hash": "072c33724e904d1f83ef10d93fb8f85f34021aae0f37db69becf3ea447bcd93b",
+      "actual_input_ir_hash": "b58411b054fb4c16b65d2cb602a43b9ea879c959ee2e2023a9b73df755499d5b"
+    }
+  ],
+  "changed_rows_must_use_fresh_paired_baseline": true,
+  "route_counts": "not measured; this is input reconstruction only",
+  "archives": "source-archives/archives.json records completed diagnostic Linux-source snapshots compressed under /workspaces; source content is retained",
+  "source_archives": [
+    {
+      "source": "/workspaces/u-inputs/priority4-20261027/current-source-cfbe8e6e558e",
+      "archive": "/workspaces/u-inputs/priority4-20261027/current-source-cfbe8e6e558e.tar.gz",
+      "archive_bytes": 338676763,
+      "checked_source_hashes": {
+        "current-source-cfbe8e6e558e/kernel/bpf/verifier.c": "777b2046b17e1e8e02a01500935a09a6deaf7ac1f04fa1480612fc064990beed",
+        "current-source-cfbe8e6e558e/kernel/bpf/states.c": "4d131eb406ba61001c7fa7f35b282c4911eb1af806d12e45a49a55ffa1153602",
+        "current-source-cfbe8e6e558e/kernel/bpf/check_btf.c": "0e92b572513a6cd27942647a7104e2678a3ca2173865e71a1c2f55e2ee4f2597",
+        "current-source-cfbe8e6e558e/kernel/bpf/syscall.c": "213af3eceebbf7d05174653a4da5847d75fc504c0bbeb71e074e2939c62c256e"
+      }
+    },
+    {
+      "source": "/workspaces/u-inputs/priority4-20261027/current-source-f1d983745d6b",
+      "archive": "/workspaces/u-inputs/priority4-20261027/current-source-f1d983745d6b.tar.gz",
+      "archive_bytes": 338689230,
+      "checked_source_hashes": {
+        "current-source-f1d983745d6b/kernel/bpf/verifier.c": "777b2046b17e1e8e02a01500935a09a6deaf7ac1f04fa1480612fc064990beed",
+        "current-source-f1d983745d6b/kernel/bpf/states.c": "4d131eb406ba61001c7fa7f35b282c4911eb1af806d12e45a49a55ffa1153602",
+        "current-source-f1d983745d6b/kernel/bpf/check_btf.c": "0e92b572513a6cd27942647a7104e2678a3ca2173865e71a1c2f55e2ee4f2597",
+        "current-source-f1d983745d6b/kernel/bpf/syscall.c": "7639706007bbe8ab395c629d0cc1bc428398f602e8657422e62d99b87e318c91"
+      }
+    },
+    {
+      "source": "/workspaces/u-inputs/E-20261028/current-source-e333d50412ff",
+      "archive": "/workspaces/u-inputs/E-20261028/current-source-e333d50412ff.tar.gz",
+      "archive_bytes": 338687930,
+      "checked_source_hashes": {
+        "current-source-e333d50412ff/kernel/bpf/verifier.c": "777b2046b17e1e8e02a01500935a09a6deaf7ac1f04fa1480612fc064990beed",
+        "current-source-e333d50412ff/kernel/bpf/states.c": "c7d2579ab67d49d7999e19beba7fb8e95c85f45beaf5cd13f9fb8685503c258e",
+        "current-source-e333d50412ff/kernel/bpf/check_btf.c": "854dfa05f6829c54dd035e01228b2e5bf70601b007671573e0fd2994443fa556",
+        "current-source-e333d50412ff/kernel/bpf/syscall.c": "7639706007bbe8ab395c629d0cc1bc428398f602e8657422e62d99b87e318c91"
+      }
+    },
+    {
+      "source": "/workspaces/u-inputs/priority4-20261027/source",
+      "archive": "/workspaces/u-inputs/priority4-20261027/source.tar.gz",
+      "archive_bytes": 345726567,
+      "checked_source_hashes": {
+        "source/kernel/bpf/verifier.c": "019ab42a0a75e17c46d478a921c62c01a8d0d823e37a598aac368bb1cdadf6e2",
+        "source/kernel/bpf/states.c": "4d131eb406ba61001c7fa7f35b282c4911eb1af806d12e45a49a55ffa1153602",
+        "source/kernel/bpf/check_btf.c": "0e92b572513a6cd27942647a7104e2678a3ca2173865e71a1c2f55e2ee4f2597",
+        "source/kernel/bpf/syscall.c": "e6aef99c5bb42e952e0c2d0aa13aa2849710b0d6e9d4e99b0f5a45d50126b99c"
+      }
+    },
+    {
+      "source": "/workspaces/u-inputs/priority4-20261027/owned-source",
+      "archive": "/workspaces/u-inputs/priority4-20261027/owned-source.tar.gz",
+      "archive_bytes": 345758486,
+      "checked_source_hashes": {
+        "owned-source/kernel/bpf/verifier.c": "0b94b35aca4ed404ca18816ba079bcab9dfdbb047ffb65bc1f698c1b0dc6d000",
+        "owned-source/kernel/bpf/states.c": "4d131eb406ba61001c7fa7f35b282c4911eb1af806d12e45a49a55ffa1153602",
+        "owned-source/kernel/bpf/check_btf.c": "0e92b572513a6cd27942647a7104e2678a3ca2173865e71a1c2f55e2ee4f2597",
+        "owned-source/kernel/bpf/syscall.c": "e6aef99c5bb42e952e0c2d0aa13aa2849710b0d6e9d4e99b0f5a45d50126b99c"
+      }
+    }
+  ]
+}

@@ -85,5 +85,12 @@
     }
   ],
   "statistics_retry_2556": "complete E2BIG at 8000001 instructions; no body marker inferred",
-  "extended_statistics_retry_1459": "incomplete after 1080-second loader deadline; no refusal/admission credit"
+  "extended_statistics_retry_1459": "incomplete after 1080-second loader deadline; no refusal/admission credit",
+  "retained_source_archives": {
+    "/workspaces/u-inputs/priority4-20261027/current-source-cfbe8e6e558e": "/workspaces/u-inputs/priority4-20261027/current-source-cfbe8e6e558e.tar.gz",
+    "/workspaces/u-inputs/priority4-20261027/current-source-f1d983745d6b": "/workspaces/u-inputs/priority4-20261027/current-source-f1d983745d6b.tar.gz",
+    "/workspaces/u-inputs/E-20261028/current-source-e333d50412ff": "/workspaces/u-inputs/E-20261028/current-source-e333d50412ff.tar.gz",
+    "/workspaces/u-inputs/priority4-20261027/source": "/workspaces/u-inputs/priority4-20261027/source.tar.gz",
+    "/workspaces/u-inputs/priority4-20261027/owned-source": "/workspaces/u-inputs/priority4-20261027/owned-source.tar.gz"
+  }
 }
