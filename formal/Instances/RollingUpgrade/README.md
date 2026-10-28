@@ -58,3 +58,9 @@ are not silently substituted for these storage/message contracts, and a
 verified scalar leaf or proof-tier promotion proves no TCP delivery or native
 storage property. The resource composition result and this third instance
 therefore retain their own explicit contract and liveness scope.
+
+The shared-memory representation extension likewise proves no distributed
+schema transfer. Its hidden private fields cannot erase a network-visible
+message or acknowledged value. Storage retention and version-labelled reply
+histories here still follow Model.lean and Consistency.lean. Native storage
+conversion, crashes and delivery keep the separate assumptions above.

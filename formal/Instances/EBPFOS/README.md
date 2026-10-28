@@ -60,6 +60,12 @@ contracts from native surroundings, plus the stated native scope, structure
 and lifetime facts. This connects the mixed-body instance to the joined theory;
 it supplies no compiler or execution bridge for arbitrary native peers.
 
+`Memory.lean`, `certified_after_transfer`, constructs the same exported
+instruction run after a retained-state representation transfer and proves
+that retained values agree. The selected scalar leaves access no heap cells,
+so their code requires no field relocation. This does not certify layout
+changes for arbitrary kernel bodies or a concrete native migration routine.
+
 ## Object lifetime and factory return
 
 The general extension is `Core/Objects.lean`; `Core/ObjectSystem.lean` shares
@@ -134,6 +140,9 @@ it retains the same native extraction/JIT and cold protocol assumptions.
 | `SystemStep.thread`, `link`, `lifecycle` | The code above shares entry/table selection between cold publication and thread entry. | The coupled Lean system is proved; a source-to-system simulation of the runtime remains open. |
 | `PhysicalStep.ordinary`, `direct_memory` | Standard field relocation uses [libbpf.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/tools/lib/bpf/libbpf.c); the compiler retains direct memory operations. | Relate actual CO-RE/native relocation and decoded field offsets to the model's address bijection. |
 | `PhysicalStep.epoch`, `migrate` | [function_entry_epoch.h](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_entry_epoch.h), `entry_epoch_apply`, `entry_epoch_update`, `entry_epoch_undo`, implements a stopped private native population transaction. | The concrete path is a staged native fixture, not the general verified BTF migration generator. NMI users and the transaction's own code are excluded by its source contract. Complete populations, general shared layouts and first-access migration are open. |
+| `EvolutionMemory.Format`, `direct_memory`, `running_memory`, `action_result`, `Step.running`, `realize_history` | Normal LLVM field instructions and [libbpf.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/tools/lib/bpf/libbpf.c) CO-RE relocations supply direct field accesses; [version_pass.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/migrate/version_pass.cpp) and [typed_migration.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/migrate/typed_migration.cpp) describe retained-field transfer. | Relate concrete offsets, aliases and pointer values to the embedding. Arbitrary format functions are not claimed compilable without an address/offset certificate. `Memory.certified_after_transfer` covers the exported no-access scalar leaves only. |
+| `EvolutionMemory.Step.epoch/privateWrite`, `private_default`, `migration_future`, `composition/infinite_composition` | `entry_epoch_apply/update/undo` in [function_entry_epoch.h](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_entry_epoch.h) is the cold stopped-population counterpart; direct field stores remain normal LLVM/BPF instructions. | Establish global population coverage, matching relocated code and scalar/default correspondence. Hidden implementation-field writes may not erase source operation observations. The joined proof is not a concrete arbitrary migration-generator certificate. |
+| `EvolutionMemory.complete_return`, `representation_return`, `AvailableStep` | `entry_prepare`, saved generations, `entry_switch` and `entry_tables_apply/undo` in [function_entries.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_entries.c) restore bindings; `entry_epoch_apply/update/undo` supplies a single cold transfer transaction. | A delayed representation return must convert current retained values; an earlier transaction snapshot is insufficient after subsequent writes. The general current-data conversion and matching compiled-artifact retention still need concrete certificates. The epoch's single model transition bounds neither copy work nor population size. |
 
 ## Local composition, rollback and trust
 

@@ -8,3 +8,4 @@ import Instances.PluginHost.Evolution
 
 import Instances.PluginHost.Episodes
 import Instances.PluginHost.MixedTrust
+import Instances.PluginHost.Memory

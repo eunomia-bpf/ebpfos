@@ -90,3 +90,20 @@ involving the native peer. The model's read-only body supplies these semantic
 proofs. This does not certify the C host: its compilation, allocation, offsets,
 ownership and memory-model interfaces keep their explicit contracts. Promotion
 adds no operation or metadata check to the native method path.
+
+`Memory.lean`, `upgrade_and_transfer`, realizes that promotion/factory/birth
+history in one physical heap, transfers retained addresses to a new format
+with a default private field and then directly writes that field.
+`return_after_private_field` constructs a five-transition representation/code
+return. It restores the old format and factory while retaining both current
+object descriptors, direct-read values and the old method's promoted tier.
+The epoch counts as one model transition, not a bound on copying or migration
+latency. Typed pointer rewriting and C allocation remain explicit interfaces.
+
+The native `../Examples/retained_fields.c` uses original and extended C structs
+with different value offsets. Concurrent readers drain before each transfer.
+After the new field is initialized, the example changes its private value and
+the retained value, then returns by copying the current retained value into
+the original layout. The method bodies perform direct field loads; pointer
+and code selection happens once at the phase boundary. Its C trace is an
+illustration alongside the Lean witness, not an extracted compiler proof.

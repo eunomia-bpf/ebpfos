@@ -382,3 +382,11 @@ factory upgrade, new-layout birth and complete return; both object observations
 and current proof tiers survive. These are semantic mixed-trust instances,
 not a new compiler bridge for the native peers. The distributed instance keeps
 its separate proved storage/message contracts and explicit native assumptions.
+
+`Instances/PluginHost/Memory.lean` adds a physical witness through promotion,
+upgrade, newborn object creation, private-field transfer/write and complete
+representation return. Both retained object reads survive. The native
+`Examples/retained_fields.c` illustrates conversion of current retained values
+back to old offsets after concurrent readers drain. The eBPFOS
+`Memory.certified_after_transfer` proves the actual exported no-access leaves
+still run after transfer; it claims no general kernel pointer migration.
