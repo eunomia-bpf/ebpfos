@@ -385,6 +385,11 @@ heap; eBPFOS proves typed accesses statically instead), PROTEOS and Theseus
 compiling an existing monolithic kernel, unchanged, into verified,
 replaceable components.
 
-## Design documents (2026-10-27)
+## Design documents (2026-10-28)
 
-The text above is the original design. The staged plan, linking, components, compilation, verifier scope, shared data, scale, code map and the dated design changes are in [design/](design/README.md).
+The text above is the original 2026-10-12 end-state design, preserved verbatim.
+For current staged decisions, start at [design/README.md](design/README.md).
+Later dated entries in [design/changes.md](design/changes.md) control where
+they differ from this baseline. Current work is in
+[implementation.md](implementation.md), and measurements in
+[WK STATUS](../experiments/wk-whole-kernel/STATUS.md).

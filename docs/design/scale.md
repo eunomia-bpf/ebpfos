@@ -1,21 +1,23 @@
-# Scale
+# Scale and current evidence
 
-| Dimension | Value | Source |
-|---|---|---|
-| Compiled to eBPF | 16,540 | census 2026-10-24 |
-| Running in place as verified eBPF | 1,465 (3,707 on 10-19; regression under repair) | census, regression matrix |
-| Relinkable with a native version | pending (F1) | V |
-| Bindable per process or per object | pending (F2) | RT |
-| Real fixes reaching the verifier | 57/100 | change study |
-| Changed pairs decided by the differential contract | 20/103 checkable, 6 allowed | change study |
+The current whole-image counts, cohort identities, failures, tiers and timings
+live in [WK STATUS](../../experiments/wk-whole-kernel/STATUS.md), with its
+[append-only run table](../../experiments/wk-whole-kernel/STATUS.csv).
+This page deliberately does not copy changing census numbers.
 
-## Current numbers (as of 2026-10-25; see experiments/wk-whole-kernel/STATUS.md for the latest)
+Read independent-body admission, closure-complete admission and verified
+execution at the original entry separately. Compiling or loading a program
+does not establish execution. [Program tiers](staged-plan.md#program-tiers)
+keep verified eBPF, trusted eBPF and native code separate. Component coverage
+uses [component entry points](components.md#switch-points-and-coverage).
 
-| Dimension | Value | Source |
-|---|---|---|
-| Compiled to eBPF | 16,540 | census 2026-10-24 |
-| Running in place as verified eBPF | 1,465 (3,707 on 10-19; regression under repair) | census, regression matrix |
-| Relinkable with a native version | pending (F1) | V |
-| Bindable per process or per object | pending (F2) | RT |
-| Real fixes reaching the verifier | 57/100 | change study |
-| Changed pairs decided by the differential contract | 20/103 checkable, 6 allowed | change study |
+Changed-source and differential-contract results live in
+[the change study](../../experiments/wk-change-study/analysis.md).
+[Acceptance](../acceptance-pocs.md) identifies the current claim boundaries.
+
+Whole-image compilation, verification and entry coverage are scale
+constraints. Reuse unchanged compilation units and verdicts, increase work per
+boot, use persistent or parallel guests within the memory rule, and retain
+identical failure records instead of retrying them. Census targets are under
+six hours for a full run and under two hours for an incremental run; STATUS
+states measured performance rather than treating targets as achieved.
