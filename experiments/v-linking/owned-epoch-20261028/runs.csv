@@ -1,0 +1,9 @@
+run,checks,passed_checks,insmod_rc,controller_rc,launch_rc,complete,scope,raw_KVM_command
+kvm01/oracle,16,16,0,0,0,1,native oracle on preliminary image,results/v-owned-epoch-20261028/kvm01/oracle/epoch-command.json.gz
+kvm01/epoch,0,0,not exported,not exported,not exported,0,incomplete at timeout; source inspection found sleeping module-parameter observer sharing the control mutex; no controller assertion credit,results/v-owned-epoch-20261028/kvm01/epoch/epoch-command.json.gz
+kvm02/oracle,16,16,0,0,0,1,final separate native oracle,results/v-owned-epoch-20261028/kvm02/oracle/epoch-command.json.gz
+kvm02/epoch,135,135,0,0,0,1,final migration and inverse; all population bytes match,results/v-owned-epoch-20261028/kvm02/epoch/epoch-command.json.gz
+operations-regression,188,188,0,0,0,1,existing generated tables,results/v-owned-epoch-20261028/operations-regression/operations-command.json.gz
+global-regression,196,196,0,0,0,1,existing global links,results/v-owned-epoch-20261028/global-regression/entry-command.json.gz
+cgroup-regression,284,284,0,0,0,1,existing per-task transitions,results/v-owned-epoch-20261028/cgroup-regression/cgroup-command.json.gz
+component-regression/objects,93,93,0,0,0,1,existing source-equivalent scalar component,results/v-owned-epoch-20261028/component-regression/objects/run-command.json.gz

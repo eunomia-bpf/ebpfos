@@ -1,0 +1,9 @@
+control,checks,passed,scope,raw
+migration_KVM,135,135,256 closed private scalar objects; native staged callbacks,results/v-owned-epoch-20261028/kvm02/epoch/
+native_oracle_KVM,16,16,separate native original; three full population snapshots,results/v-owned-epoch-20261028/kvm02/oracle/
+operations_KVM,188,188,existing native/mixed/BPF generated tables,results/v-owned-epoch-20261028/operations-regression/
+global_KVM,196,196,existing native/mixed/BPF entry links,results/v-owned-epoch-20261028/global-regression/
+cgroup_KVM,284,284,existing per-task cgroup transitions,results/v-owned-epoch-20261028/cgroup-regression/
+component_KVM,93,93,existing scalar component object API/CLI,results/v-owned-epoch-20261028/component-regression/objects/
+host_source_controls,37,37,frozen source planning; no new verifier/binding replay,results/v-owned-epoch-20261028/host-controls.log
+frozen_rows,12,12,3707/1465/1997/20965 unchanged source lists,experiments/v-linking/owned-epoch-20261028/frozen.csv

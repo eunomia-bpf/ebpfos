@@ -25,4 +25,8 @@ int rt_entry_objects_link(const struct rt_entry_objects *);
 int rt_entry_objects_update(int link, const struct rt_entry_objects *, const struct rt_entry_objects *expected);
 int rt_operations_map_create(int source_btf_fd, uint32_t type, uint32_t variable,
                              uint32_t size, const char *name);
+int rt_entry_epoch_link(int btf_fd, const uint32_t *targets,
+                        const int *programs, uint32_t count);
+int rt_entry_epoch_update(int link, const int *programs, const int *expected,
+                          uint32_t count, int migration, int reverse);
 #endif

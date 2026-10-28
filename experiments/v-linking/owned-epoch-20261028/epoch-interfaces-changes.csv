@@ -1,0 +1,21 @@
+cohort,function,before_present,after_present,reason
+latest-1997,bpf_iter_fill_link_info,1,1,differs: bpf_link_info
+latest-1997,notsupp_get_next_key,0,0,absent in both input images
+old-3707,__x64_sys_getegid,0,0,absent in both input images
+old-3707,__x64_sys_geteuid,0,0,absent in both input images
+old-3707,__x64_sys_getgid,0,0,absent in both input images
+old-3707,__x64_sys_getuid,0,0,absent in both input images
+old-3707,__x64_sys_ni_syscall,0,0,absent in both input images
+old-3707,__x64_sys_pause,0,0,absent in both input images
+old-3707,__x64_sys_restart_syscall,0,0,absent in both input images
+old-3707,bpf_enable_instrumentation,0,0,absent in both input images
+old-3707,bpf_iter_fill_link_info,1,1,differs: bpf_link_info
+old-3707,bpf_iter_map_fill_link_info,1,1,differs: bpf_link_info
+old-3707,bpf_struct_ops_map_link_fill_link_info,1,1,differs: bpf_link_info
+old-3707,bpf_tracing_link_fill_link_info,1,1,differs: bpf_link_info
+old-3707,c_stop,0,0,absent in both input images
+old-3707,m_stop,0,0,absent in both input images
+old-3707,notsupp_get_next_key,0,0,absent in both input images
+old-3707,s_stop,0,0,absent in both input images
+old-3707,t_stop,0,0,absent in both input images
+old-3707,tick_nohz_user_enter_prepare,0,0,absent in both input images

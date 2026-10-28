@@ -1,0 +1,5 @@
+order,case,decision,evidence
+1,CO-RE/current headers,retained integer width changes require representation conversion,a and b unsigned32 to unsigned64; offsets alone do not suffice
+2,added-field side tables,not applicable to this case,no added semantic fields; unused spare removed with declared reverse zero
+3,migration epoch,six successful joint code/data transitions,256 static objects;16-byte capacity;generated forward/reverse
+4,refusal,out-of-range inverse leaves active binding/data intact,last b=1099511627776;all4096bytes unchanged

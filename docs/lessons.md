@@ -1511,6 +1511,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [An incremental image retained an earlier test-context layout](lessons/px2-context-image-rebuild.md) — The source described 56 bytes while the built guest context still contained 32 bytes.
 - [A remembered MSR helper name did not match the configured header](lessons/msr-safe-helper-name.md) — The first native control failed to build because the actual header exposed rdmsrq_safe.
 - [Isolated test snapshots omitted runtime dependencies](lessons/test-snapshot-runtime-fixtures.md) — Isolated functions and C++ include snapshots missed runtime globals or fixture files.
+- [Sleeping module-parameter observers hold the control mutex](lessons/module-parameter-observer-lock.md) — A blocked getter can prevent the same module’s ready/release parameters from running; separate the sleeping observation from those controls.
 - [A declaration placed at its own checked use hid the real bug](lessons/dominance-self-use-control.md) — An unrelated LLVM value-availability refusal prevented a compiler control from exercising the intended omission.
 - [Importing the CLI module duplicated its live orchestration state](lessons/python-main-module-state.md) — A second run-module instance had no active cache, so queued replay was silently skipped.
 - [Reloading the runner kept its imported cache policy old](lessons/runner-reload-kept-old-cache-policy.md) — Correct runner state transfer still used an old imported dependency until the completed-run handoff reloaded it explicitly.

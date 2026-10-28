@@ -1,0 +1,13 @@
+mode,snapshot,objects,stride,wide,a,b,last_b,actual_bytes,expected_bytes,all_bytes_match
+oracle,initial,256,16,0,3,7,7,4096,4096,1
+oracle,oracle-first,256,16,0,8,7,7,4096,4096,1
+oracle,oracle-second,256,16,0,10,7,7,4096,4096,1
+epoch,initial,256,16,0,3,7,7,4096,4096,1
+epoch,after-cancellation,256,16,0,3,7,7,4096,4096,1
+epoch,forward,256,16,1,3,7,7,4096,4096,1
+epoch,new-mutated,256,16,1,8,7,7,4096,4096,1
+epoch,reverse-current,256,16,0,8,7,7,4096,4096,1
+epoch,before-range-refusal,256,16,1,8,7,1099511627776,4096,4096,1
+epoch,after-range-refusal,256,16,1,8,7,1099511627776,4096,4096,1
+epoch,detach-current,256,16,0,8,7,7,4096,4096,1
+epoch,last-close-current,256,16,0,10,7,7,4096,4096,1

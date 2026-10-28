@@ -1,0 +1,14 @@
+comparison,cohort,difference,records
+epoch,latest-1997,absent in both input images,1
+epoch,latest-1997,differs: bpf_link_info,1
+epoch,old-3707,absent in both input images,14
+epoch,old-3707,differs: bpf_link_info,4
+committed-dependency,latest-1997,absent in both input images,1
+committed-dependency,latest-1997,differs: bpf_reg_state,11
+committed-dependency,latest-1997,differs: bpf_reg_state bpf_verifier_env,1
+committed-dependency,old-3707,absent in both input images,14
+committed-dependency,old-3707,differs: bpf_func_state bpf_verifier_env,2
+committed-dependency,old-3707,differs: bpf_insn_access_aux,4
+committed-dependency,old-3707,differs: bpf_reg_state,10
+committed-dependency,old-3707,differs: bpf_reg_state bpf_verifier_env,4
+committed-dependency,old-3707,differs: bpf_verifier_env,6

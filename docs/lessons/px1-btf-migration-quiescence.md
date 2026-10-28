@@ -38,3 +38,5 @@ Separate copy time from lock wait and enumerate aliases before publishing new st
 ## Related lessons
 
 [stale pointee layouts](stale-pointee-layouts.md), [px1 migration interior pointers](px1-migration-interior-pointers.md).
+
+The [V entry-link epoch and CSVs](../../experiments/v-linking/owned-epoch-20261028/analysis.md) execute BTF-generated widening and current-value inverse through BPF_LINK_UPDATE over 256 private scalar objects. All twelve 4-KiB snapshots decode exactly and the separate native oracle agrees, but the population and task-only ownership come from the supplied native fixture, not from BTF. Nine native program objects remain staged; no general owned-type, pointer/reference or dynamic-population admission follows. The kernel checks stopped frames and publishes state/text together; a partial write and an out-of-range inverse both preserve the prior state.

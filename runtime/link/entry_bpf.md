@@ -39,8 +39,7 @@ through old calls. The former public per-task kfunc interface is removed.
 
 This step supports syscall roots and code leases for private members. A
 component's source-built caller chain must already call its private members;
-cgroup attachment does not rewrite shared direct calls. Owned-layout migration through
-`BPF_LINK_UPDATE` remains pending. The source differential contract, complete source-unit and
+cgroup attachment does not rewrite shared direct calls. The first owned-layout migration form is described below. The source differential contract, complete source-unit and
 shared-type checks still need integration with the component linker; native
 programs are trusted source-built exceptions, not verifier admissions. The old
 entry-journal ioctl, entry-journal kfuncs and exported fd-based epoch interface
@@ -97,3 +96,44 @@ actual ELF allocation and removes stale or overlapping declarations. Module
 creation consumers resolve compiler-generated `.BTF_ids` once with
 `btf_module_type_id` after module BTF relocation; an original distilled ID is
 not a live module type number. These are build/load operations.
+
+A staged owned-layout transaction uses `rt_entry_epoch_link`, which sets
+`BPF_F_ENTRY_EPOCH` on a global entry link. This first form requires module
+BTF, reserved entries, and no operations maps or cgroup attachment. The link
+excludes other entry links over that source module while active. Its stopped
+stack scan includes the whole resident module and every retained replacement
+graph, so internal helpers and sleeping old calls also prevent migration.
+These checks run only at update or detach.
+
+`rt_entry_epoch_update` supplies complete program arrays plus
+`migration_prog_fd` and `reverse_prog_fd`. Both callbacks are separate staged
+native program objects from the source module with `int(unsigned int)` ABI.
+`BPF_ENTRY_EPOCH_APPLY` saves current state and performs the generated
+conversion; `BPF_ENTRY_EPOCH_UNDO` restores its complete snapshot after any
+failure. The callback must use preallocated stable storage and must not sleep,
+allocate or depend on NMI users while CPUs are stopped. The existing text
+transaction checks every old instruction before the callback and publishes
+all data and entries before CPUs resume. A failed callback invokes UNDO with
+text unchanged. An unsuccessful undo poisons and retains the journal rather
+than freeing possibly reachable code.
+
+The retained inverse converts current values, rather than replaying the
+snapshot from an earlier successful update. Detach runs that inverse before
+restoring original entries; a refusal leaves the active link intact. Final
+close retains its code and retries restoration if old frames still exist.
+An explicit reverse update uses the same retained callback objects in the
+opposite order and clears the outstanding layout epoch. Separate program
+objects distinguish the two directions, even if an involutive conversion
+uses the same native function for both. This first form
+supports one outstanding layout epoch per link; another unrelated conversion
+is refused until reversal. Ordinary same-layout updates retain the inverse.
+Link info, fdinfo and bpftool expose the mode and both callback program IDs.
+
+These callbacks are source-built native exceptions, not verified migration
+programs. BTF supplies field layouts and the existing migration compiler
+supplies the conversion; neither supplies ownership, population completeness,
+source equivalence or object lifetime. Those remain source-contract
+obligations. Dynamic populations, pointer/reference migration, shared owned
+types across modules, operations-object migration and first-access migration
+are outside this first form. Offset-only changes still use CO-RE/current
+headers, and additions use side tables before an epoch is considered.

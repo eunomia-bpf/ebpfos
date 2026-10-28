@@ -1,0 +1,7 @@
+mode,phase,sum
+oracle,initial,2560
+oracle,after_first,3840
+oracle,after_second,4352
+epoch,initial,2560
+epoch,after_first,3840
+epoch,after_second,4352

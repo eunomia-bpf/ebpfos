@@ -1,0 +1,13 @@
+check,expected,actual,passed
+plain_epoch_refused,-95,-95,1
+module_owner,-16,-16,1
+missing_inverse,-22,-22,1
+ambiguous_direction_refused,-22,-22,1
+bad_callback_ABI,-91,-91,1
+signed_callback_refused,-91,-91,1
+stale_expected,-1,-1,1
+partial_array,-22,-22,1
+partial_data_failure,-125,-125,1
+old_frame_refused,-98,-98,1
+second_forward_refused,-16,-16,1
+reverse_range_refused,-22,-22,1

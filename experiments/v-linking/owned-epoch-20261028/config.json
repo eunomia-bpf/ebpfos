@@ -1,0 +1,147 @@
+{
+  "lane": "V",
+  "step": "owned-state migration and inverse through BPF_LINK_UPDATE",
+  "image_source_base": "a4e399d76e760990ca550671a94cc2a56f90f978",
+  "kernel_commit": "f1d983745d6b57f4c34b963c6a9195598162e700",
+  "compiler": "Ubuntu clang/LLVM/LLD 18.1.3; controller and migration compiler also clang18",
+  "pahole": "v1.31 with global_var and existing resolve_btfids storage normalization",
+  "kernel_version": "Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-c4tqv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #13 SMP PREEMPT Wed Oct 28 00:20:43 UTC 2026",
+  "raw_results": "results/v-owned-epoch-20261028/",
+  "reusable_inputs": "/workspaces/v-inputs/owned-epoch-20261028/",
+  "frozen_source": "/workspaces/v-inputs/owned-epoch-20261028/kernel-source",
+  "build_cache": "/var/tmp/ebpfos-v-entry-link/build",
+  "build_command": [
+    "make",
+    "-s",
+    "-C",
+    "/workspaces/v-inputs/owned-epoch-20261028/kernel-source",
+    "O=/var/tmp/ebpfos-v-entry-link/build",
+    "LLVM=-18",
+    "LD=ld.lld-18 --threads=1",
+    "PAHOLE=/workspaces/repository/.build/wk-link-image/pahole/build/pahole",
+    "-j2",
+    "bzImage"
+  ],
+  "migration_command": [
+    "version-pass",
+    "--old-btf",
+    "types.o",
+    "--new-btf",
+    "types.o",
+    "--old-type",
+    "v_epoch_old",
+    "--new-type",
+    "v_epoch_new",
+    "--elf",
+    "types.o",
+    "--out",
+    "migration.h",
+    "--llvm-out",
+    "forward.bc",
+    "--reverse-llvm-out",
+    "reverse.bc",
+    "--field-widen",
+    "a",
+    "--field-widen",
+    "b",
+    "--field-remove",
+    "spare",
+    "--reverse-field-default",
+    "spare=0"
+  ],
+  "schema": "shared runtime/tests/owned_epoch_types.h; standalone clang18 ELF/DWARF encoded by pahole; same declarations compile in the actual module",
+  "generated_code": "forward/reverse LLVM IR compiled natively; no migration verifier/JIT claim",
+  "layout_versions": {
+    "added": [],
+    "copied": 2,
+    "declared_defaults": [],
+    "declared_removals": [
+      [
+        "spare",
+        8,
+        8
+      ]
+    ],
+    "declared_renames": [],
+    "declared_reverse_defaults": [
+      {
+        "bytes": 8,
+        "field": "spare",
+        "offset": 8,
+        "value": "0"
+      }
+    ],
+    "declared_widens": [
+      {
+        "new_bits": 64,
+        "new_field": "a",
+        "old_bits": 32,
+        "old_field": "a",
+        "reverse_requires_representable_current_value": true,
+        "signed": false
+      },
+      {
+        "new_bits": 64,
+        "new_field": "b",
+        "old_bits": 32,
+        "old_field": "b",
+        "reverse_requires_representable_current_value": true,
+        "signed": false
+      }
+    ],
+    "from": "1437a92ad52364457fbd16cf68ff14d121778076a6fdfd7430fba3131a854146",
+    "new_size": 16,
+    "new_type": "v_epoch_new",
+    "observed": null,
+    "old_size": 16,
+    "old_type": "v_epoch_old",
+    "owner": null,
+    "reverse_projection": {
+      "copied": 2,
+      "from": "7609632a95cae3867c5e27404c020fa80f9b2bb8708e62e756abe12e0ff44762",
+      "omitted_fields": [],
+      "source_size": 16,
+      "target_size": 16,
+      "to": "1437a92ad52364457fbd16cf68ff14d121778076a6fdfd7430fba3131a854146"
+    },
+    "to": "7609632a95cae3867c5e27404c020fa80f9b2bb8708e62e756abe12e0ff44762"
+  },
+  "native_codegen": [
+    "clang-18",
+    "-O2",
+    "-mno-red-zone",
+    "-mcmodel=kernel",
+    "-fno-pic",
+    "-fno-pie",
+    "-mno-sse",
+    "-mno-sse2",
+    "-msoft-float",
+    "-fcf-protection=branch",
+    "-c",
+    "forward.bc/reverse.bc"
+  ],
+  "KVM": {
+    "cpus": 4,
+    "memory_mib": 2048,
+    "starts": 8,
+    "complete_guests": 7,
+    "final_guests": 6,
+    "migration_checks": 135,
+    "oracle_checks": 16,
+    "regression_checks": 761
+  },
+  "contract": "privileged native callbacks must provide source-closed task-only static population, preallocated stable storage, successful full undo, and current-value inverse; BTF alone supplies none of those obligations",
+  "limitations": [
+    "global module reserved entries only",
+    "one outstanding epoch per link",
+    "no operations-map or cgroup migration in this first form",
+    "native callbacks unverified and source-owned population not statically admitted",
+    "dynamic populations, pointer/reference transfer, shared ownership and first-access tags pending",
+    "full source differential/co-running and component-unit ownership integration pending",
+    "no new Linux-source admissions or F1 execution"
+  ],
+  "frozen_controls": "37 host controls;12 unchanged source-plan rows;zero missing names. V link-info extension changes five overlapping interface records; committed P dependency changes38, separately named. No new verifier/binding replay.",
+  "attempts": "build01 used deee9be2b plus initial V API; its native oracle passes and migration guest times out. Build02 incorporates committed a4e399d76 (P verifier/JIT and RT libbpf), unsigned callback checking and fdinfo/plain inspection. Final source/inputs and exact per-attempt sources are retained.",
+  "incomplete_guest": "raw serial retained; controller prefix not exported. Mutex cause inferred from source, not from a recovered guest stack.",
+  "export": "each actual guest retains command, serial, output/export receipt when complete, and its memory readback. Final raw input archive and owned source archive remain in the raw directory."
+}

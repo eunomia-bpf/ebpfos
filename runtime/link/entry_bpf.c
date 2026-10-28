@@ -97,3 +97,29 @@ int rt_entry_objects_update(int link, const struct rt_entry_objects *objects,
  }
  return command(BPF_LINK_UPDATE, &attr);
 }
+
+int rt_entry_epoch_link(int btf_fd, const uint32_t *targets,
+                        const int *programs, uint32_t count)
+{
+ union bpf_attr attr = {};
+ attr.link_create.attach_type = BPF_TRACE_ENTRY;
+ attr.link_create.flags = BPF_F_ENTRY_EPOCH;
+ attr.link_create.target_fd = btf_fd;
+ attr.link_create.entry.count = count;
+ attr.link_create.entry.target_btf_ids = (uintptr_t)targets;
+ attr.link_create.entry.prog_fds = (uintptr_t)programs;
+ return command(BPF_LINK_CREATE, &attr);
+}
+int rt_entry_epoch_update(int link, const int *programs, const int *expected,
+                          uint32_t count, int migration, int reverse)
+{
+ union bpf_attr attr = {};
+ attr.link_update.link_fd = link;
+ attr.link_update.flags = expected ? BPF_F_REPLACE : 0;
+ attr.link_update.entry.count = count;
+ attr.link_update.entry.prog_fds = (uintptr_t)programs;
+ attr.link_update.entry.old_prog_fds = (uintptr_t)expected;
+ attr.link_update.entry.migration_prog_fd = migration;
+ attr.link_update.entry.reverse_prog_fd = reverse;
+ return command(BPF_LINK_UPDATE, &attr);
+}

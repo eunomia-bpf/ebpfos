@@ -1,0 +1,54 @@
+cohort,function,before_present,after_present,reason
+latest-1997,__reg_deduce_bounds,1,1,differs: bpf_reg_state
+latest-1997,__update_reg32_bounds,1,1,differs: bpf_reg_state
+latest-1997,assign_scalar_id_before_mov,1,1,differs: bpf_reg_state bpf_verifier_env
+latest-1997,coerce_reg_to_size_sx,1,1,differs: bpf_reg_state
+latest-1997,coerce_subreg_to_size_sx,1,1,differs: bpf_reg_state
+latest-1997,is_trusted_reg,1,1,differs: bpf_reg_state
+latest-1997,notsupp_get_next_key,0,0,absent in both input images
+latest-1997,range_within,1,1,differs: bpf_reg_state
+latest-1997,scalar32_min_max_add,1,1,differs: bpf_reg_state
+latest-1997,scalar32_min_max_sub,1,1,differs: bpf_reg_state
+latest-1997,scalar_min_max_add,1,1,differs: bpf_reg_state
+latest-1997,scalar_min_max_sub,1,1,differs: bpf_reg_state
+latest-1997,zext_32_to_64,1,1,differs: bpf_reg_state
+old-3707,__mark_reg_unknown,1,1,differs: bpf_reg_state bpf_verifier_env
+old-3707,__update_reg32_bounds,1,1,differs: bpf_reg_state
+old-3707,__x64_sys_getegid,0,0,absent in both input images
+old-3707,__x64_sys_geteuid,0,0,absent in both input images
+old-3707,__x64_sys_getgid,0,0,absent in both input images
+old-3707,__x64_sys_getuid,0,0,absent in both input images
+old-3707,__x64_sys_ni_syscall,0,0,absent in both input images
+old-3707,__x64_sys_pause,0,0,absent in both input images
+old-3707,__x64_sys_restart_syscall,0,0,absent in both input images
+old-3707,assign_scalar_id_before_mov,1,1,differs: bpf_reg_state bpf_verifier_env
+old-3707,atomic_ptr_type_ok,1,1,differs: bpf_verifier_env
+old-3707,bpf_allow_tail_call_in_subprogs,1,1,differs: bpf_verifier_env
+old-3707,bpf_enable_instrumentation,0,0,absent in both input images
+old-3707,bpf_insn_is_indirect_target,1,1,differs: bpf_verifier_env
+old-3707,bpf_is_reg64,1,1,differs: bpf_reg_state
+old-3707,bpf_mark_reg_not_init,1,1,differs: bpf_reg_state bpf_verifier_env
+old-3707,bpf_mark_reg_unknown_imprecise,1,1,differs: bpf_reg_state
+old-3707,bpf_subprog_is_global,1,1,differs: bpf_verifier_env
+old-3707,bpf_verifier_inlines_helper_call,1,1,differs: bpf_verifier_env
+old-3707,c_stop,0,0,absent in both input images
+old-3707,check_css_task_iter_allowlist,1,1,differs: bpf_verifier_env
+old-3707,m_stop,0,0,absent in both input images
+old-3707,mark_ptr_not_null_reg,1,1,differs: bpf_reg_state
+old-3707,mark_reg_invalid,1,1,differs: bpf_reg_state bpf_verifier_env
+old-3707,notsupp_get_next_key,0,0,absent in both input images
+old-3707,range_within,1,1,differs: bpf_reg_state
+old-3707,raw_tp_prog_is_valid_access,1,1,differs: bpf_insn_access_aux
+old-3707,raw_tp_writable_prog_is_valid_access,1,1,differs: bpf_insn_access_aux
+old-3707,s_stop,0,0,absent in both input images
+old-3707,scalar32_min_max_add,1,1,differs: bpf_reg_state
+old-3707,scalar32_min_max_sub,1,1,differs: bpf_reg_state
+old-3707,scalar_min_max_add,1,1,differs: bpf_reg_state
+old-3707,scalar_min_max_sub,1,1,differs: bpf_reg_state
+old-3707,set_callee_state,1,1,differs: bpf_func_state bpf_verifier_env
+old-3707,set_loop_callback_state,1,1,differs: bpf_func_state bpf_verifier_env
+old-3707,syscall_prog_is_valid_access,1,1,differs: bpf_insn_access_aux
+old-3707,t_stop,0,0,absent in both input images
+old-3707,tick_nohz_user_enter_prepare,0,0,absent in both input images
+old-3707,tp_prog_is_valid_access,1,1,differs: bpf_insn_access_aux
+old-3707,zext_32_to_64,1,1,differs: bpf_reg_state
