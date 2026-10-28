@@ -1,0 +1,9 @@
+batch_report,unit_kind,tier,whole_metadata_population,measured_roots,independent_body_admissions,successful_root_loads,unmeasured_roots,new_entry_checks
+wk-compact-stream-next3-20261028,helper,no_scope_options,48,0,0,0,48,0
+wk-compact-stream-next3-20261028,helper,unrecorded,581,0,0,0,581,0
+wk-compact-stream-next3-20261028,original,no_scope_options,494,34,34,34,460,0
+wk-compact-stream-next3-20261028,original,unrecorded,20471,734,138,128,19737,0
+wk-compact-stream-next4-20261028,helper,no_scope_options,48,0,0,0,48,0
+wk-compact-stream-next4-20261028,helper,unrecorded,581,0,0,0,581,0
+wk-compact-stream-next4-20261028,original,no_scope_options,494,35,33,33,459,0
+wk-compact-stream-next4-20261028,original,unrecorded,20471,733,142,129,19738,0
