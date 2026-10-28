@@ -146,3 +146,11 @@ the promotion and old field value. The bridge's safety predicate is the stated
 model invariant, not a physical C memory-safety proof. This is a semantic
 implementation witness, not extracted pthread/C code; the existing native
 control illustration retains its independent compiler and scheduling limits.
+
+`Queued.lean` instantiates static channel compatibility with shared records:
+producers may vary a private word while every retained consumer reads the
+common field directly. `histories` and `retained_reader` retain current queued
+records through later admission/return histories. The shared-memory part of
+`queued_messages.c` keeps producer-owned records until another module's reader
+thread completes; both directions use ordinary join/ownership ordering.
+It is a concrete illustration, with no extracted compiler or allocator proof.

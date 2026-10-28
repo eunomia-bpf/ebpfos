@@ -533,3 +533,14 @@ it implies no network scheduling or delivery-time guarantee.
 in both directions, and the active producer passes the proposed reader, while
 a stopped producer's queued value would be misinterpreted. The full retained-
 format admission condition refuses that missing obligation statically.
+
+All three queued-resource interpretations are checked: `Plugin.Queued` uses
+shared records, `EBPFOS.Queued` proves the stable retained-field contract with
+an explicit open native queue/compiler bridge, and `Rolling.Queued` joins
+captured request versions, queued logical keys and acknowledged storage.
+`Rolling.Queued.rollback_after_history` keeps current messages and storage
+while restoring old code selection. The standalone `Examples/queued_messages.c`
+illustrates cross-version shared records and bytes queued before TCP reader
+deployment in both upgrade and return directions. Its fixed-layout native
+protocol and incompatible-reader diagnostic are execution examples, not a
+C extraction, generic serializer or network progress proof.

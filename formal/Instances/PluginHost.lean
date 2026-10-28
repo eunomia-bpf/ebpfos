@@ -11,3 +11,4 @@ import Instances.PluginHost.MixedTrust
 import Instances.PluginHost.Memory
 import Instances.PluginHost.Progress
 import Instances.PluginHost.Implementation
+import Instances.PluginHost.Queued

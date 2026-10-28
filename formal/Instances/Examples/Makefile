@@ -2,7 +2,7 @@ CC ?= cc
 OUT ?= /var/tmp/formal-examples
 CFLAGS ?= -O2 -std=c11 -Wall -Wextra -Werror
 .PHONY: all run
-all: $(OUT)/plugin-v1.so $(OUT)/plugin-v2.so $(OUT)/plugin-host $(OUT)/rolling $(OUT)/object-host $(OUT)/retained-fields $(OUT)/control-progress
+all: $(OUT)/plugin-v1.so $(OUT)/plugin-v2.so $(OUT)/plugin-host $(OUT)/rolling $(OUT)/object-host $(OUT)/retained-fields $(OUT)/control-progress $(OUT)/queued-messages
 $(OUT):
 	mkdir -p $@
 $(OUT)/plugin-v1.so: plugin.c plugin.h | $(OUT)
@@ -19,9 +19,12 @@ $(OUT)/retained-fields: retained_fields.c | $(OUT)
 	$(CC) $(CFLAGS) retained_fields.c -o $@ -pthread
 $(OUT)/control-progress: control_progress.c | $(OUT)
 	$(CC) $(CFLAGS) control_progress.c -o $@ -pthread
+$(OUT)/queued-messages: queued_messages.c | $(OUT)
+	$(CC) $(CFLAGS) queued_messages.c -o $@ -pthread
 run: all
 	$(OUT)/plugin-host $(OUT)/plugin-v1.so $(OUT)/plugin-v2.so
 	$(OUT)/rolling
 	$(OUT)/object-host
 	$(OUT)/retained-fields
 	$(OUT)/control-progress
+	$(OUT)/queued-messages

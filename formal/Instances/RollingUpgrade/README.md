@@ -85,3 +85,22 @@ certificate for a queued network controller or storage/delivery waits. A finite
 local private-work measure cannot establish progress through arbitrary network
 partitions. Its existing drained-node and acknowledged-state results keep
 that boundary explicit.
+
+`Queued.lean` joins node/request code selection, in-flight messages and the
+stored/acknowledged-key invariant. Actual receivers use their selected direct
+wire decoder; the reference uses the request's captured version and the
+message's logical key. `composition` and `infinite_composition` preserve both
+views on the same histories. `rollback_after_history` restores an old node
+selection at a boundary while keeping the current queue and storage, and
+proves the retained reader decodes every pending message correctly. Local
+format admission and stopped-producer retention use Core/Channels.lean.
+
+The new native `../Examples/queued_messages.c` sends bytes before deploying a
+consumer on the existing listening socket, first old producer/new reader and
+then new producer/old reader. Its storage process survives both phases and
+checks earlier keys before any replacement write could mask their loss. It
+also runs the direct-field shared-record case and evaluates the incompatible
+reader arithmetic. This fixed uint32 protocol has an unchanged common layout;
+it is not a serializer/C-to-Lean, arbitrary schema-change, crash durability,
+partition tolerance or delivery-time proof. No version discriminator is added
+to either original consumer body. The formal message provenance is ghost data.
