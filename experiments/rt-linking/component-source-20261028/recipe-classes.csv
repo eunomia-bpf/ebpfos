@@ -1,0 +1,5 @@
+cohort,kind,before,after,recipes
+image,compile_only,supported,supported,1373
+image,other_tail,refused,refused,2
+fixture,lto_module_link,refused,supported,1
+image,lto_module_link,refused,supported,1

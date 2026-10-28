@@ -1,0 +1,7 @@
+run,controller_rc,checks,passed,observations,observed_jit_calls,observed_original_native_cleanup,source_native_call_counts,rmmod_rc
+oracle,0,1,1,1,0,0,unmeasured,0
+initial_observer_refusal,1,4,4,1,0,0,unmeasured,1
+source_objects,0,61,61,10,2,2,unmeasured,0
+source_cgroup_objects,0,64,64,12,2,2,unmeasured,0
+source_retained_after_unpin,0,65,65,13,2,2,unmeasured,0
+socket_regression,0,63,63,27,40,4,unmeasured,0

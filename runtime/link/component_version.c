@@ -11,7 +11,18 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/syscall.h>
 #include <unistd.h>
+
+int rt_component_module_load(const char *path)
+{
+ int fd = open(path,O_RDONLY|O_CLOEXEC);
+ if (fd < 0) return -errno;
+ int error = syscall(SYS_finit_module,fd,"",0) ? -errno : 0;
+ close(fd);return error;
+}
+int rt_component_module_unload(const char *name)
+{ return syscall(SYS_delete_module,name,O_NONBLOCK) ? -errno : 0; }
 
 struct member {
  char *name, *target;

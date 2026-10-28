@@ -1,0 +1,5 @@
+control,passed,skipped,scope
+component_discovery_object_and_native_controls,14,0,host; no execution credit
+native_recipe_controls,5,1,one unrelated entry-reserver test skipped
+final_named_descriptor_packager,2,0,host; corrected DI metadata
+final_link_recipe_variants,1,0,preserves conversion flags and defers link-stage objtool

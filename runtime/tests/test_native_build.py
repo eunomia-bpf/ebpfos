@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from runtime.native.native_build import compiler_command, objtool_command, complete_entries, additional_symbols
+from runtime.native.native_build import compiler_command, objtool_command, native_link_commands, complete_entries, additional_symbols
 
 
 class NativeSource(unittest.TestCase):
@@ -1856,3 +1856,22 @@ int entry(int x){return boot(x);}
         recipe.write_text('savedcmd_x.o := clang-18 -c -o x.o /source/x.c ; ./objtool --orc x.o\n')
         self.assertEqual(objtool_command(recipe, 'version.o', self.root),
                          ['./objtool', '--orc', '--module', 'version.o'])
+
+    def test_single_object_lto_module_keeps_link_and_defers_objtool(self):
+        recipe = self.root/'cmd'
+        recipe.write_text('savedcmd_x.o := clang-18 -flto -c -o x.o /source/x.c ; '
+                          'ld.lld-18 -m elf_x86_64 -mllvm -import-instr-limit=5 -r -o .tmp_x.o x.o ; '
+                          'mv .tmp_x.o x.o ; ./objtool --orc --ibt --link --module x.o\n')
+        obj = self.root/'version.o'
+        self.assertEqual(native_link_commands(recipe, obj), [
+            ['ld.lld-18', '-m', 'elf_x86_64', '-mllvm', '-import-instr-limit=5', '-r',
+             '-o', str(self.root/'.tmp_version.o'), str(obj)],
+            ['mv', str(self.root/'.tmp_version.o'), str(obj)]])
+        self.assertIsNone(objtool_command(recipe, obj, self.root))
+        # An unrelated post-compile command cannot silently disappear.
+        recipe.write_text(recipe.read_text().replace('mv .tmp_x.o x.o', 'other .tmp_x.o x.o'))
+        with self.assertRaisesRegex(ValueError, 'saved objtool'):
+            objtool_command(recipe, obj, self.root)
+        recipe.write_text('savedcmd_x.o := clang-18 -c -o x.o /source/x.c ; '
+                          './objtool --orc --ibt --link --module x.o\n')
+        self.assertIsNone(objtool_command(recipe, obj, self.root))

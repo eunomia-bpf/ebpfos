@@ -19,6 +19,11 @@
     "shell": "sh",
     "source": "build-native-version.sh"
   },
+  "build-native-component": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-native-component.sh"
+  },
   "build": {
     "kind": "shell",
     "shell": "sh",

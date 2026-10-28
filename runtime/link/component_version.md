@@ -135,15 +135,74 @@ Native members remain unverified staged exceptions, reported by
 object may mix native descriptors with verified `component/<member>` programs.
 All entries still create/update as one link transaction.
 
-Build and install the separate source-built resident version before loading
-its descriptor object. Automatic source build/installation is not yet
-integrated into the component command. The original implementation is restored
+Existing descriptor objects can still name a previously installed resident
+version. The source build and installation path below can create it through
+the same library and command. The original implementation is restored
 by detach or final close. Existing source, ABI, closure and shared-type
 obligations still precede publication; a native descriptor is not verifier or
 source-contract evidence. The [native/mixed fixture report and CSVs](../../experiments/rt-linking/component-native-20261027/analysis.md)
 include the actual differential-checker interface refusal, bounded execution
 evidence and staged program counts. Libbpf support is in kernel commit
 `249f9678d023b284ea496e497259633b0aeca620`.
+
+## Building a native component from source
+
+`NativeComponent` in `runtime.link.api` packages the existing native source
+compiler's complete member receipt into one BPF object. LLVM emits the native
+descriptors and operations-map markers; libbpf reads the actual Linux table
+layout when loading. The bundle contains `native.ko`, `version.o` and
+`native.json`. All its members are staged native exceptions, with no verifier
+proof. This does not establish the pending source, shared-type, owned-layout or
+final inline/entry obligations for arbitrary Linux components.
+
+A source description records `source_tree`, `build`, `module` and
+`translation_units`, each with a `source` and saved Kbuild `recipe` path.
+Paths are relative to the description. Optional `native_ir`, `imports`,
+`extra_symbols` and `pahole` select the existing compiler inputs. Every member
+and entry must have a source body in the resulting module. Existing compiler
+refusals for missing definitions, private storage/imports and unsupported source
+ABIs remain. Saved LTO conversion/link commands retain their flags; objtool
+runs once on the final combined module through ordinary Kbuild.
+
+```python
+from runtime.link.api import NativeComponent
+
+bundle = NativeComponent.build(component, 'source.json',
+                               work='/var/tmp/component-build',
+                               out='/workspaces/versions/example_v1')
+with bundle.load(component, module='original_provider',
+                 pin='/sys/fs/bpf/example_v1') as version:
+    with version.bind(scope='object') as link:
+        print(link.info())
+    version.unpin('/sys/fs/bpf/example_v1')
+bundle.uninstall(wait=10)
+```
+
+Existing objects can retain the code after unpinning and owner close. Add a cgroup path to
+`bind(scope='object', cgroup=...)` for creator-cgroup selection.
+
+```sh
+python3 tools/rt.py components load --catalog catalog.json.gz --component operations:example_ops --native-source source.json --work /var/tmp/component-build --out /workspaces/versions/example_v1 --module original_provider --pin /sys/fs/bpf/example_v1
+```
+
+Use `--prepare-only` to build outside the target kernel, omitting `--pin`.
+On the target, use the same command with
+`--native-bundle /workspaces/versions/example_v1` instead of `--native-source`,
+`--work` and `--out`. Loading calls standard `finit_module`, then loads every
+descriptor and table. It does not select the version. A module-name collision
+returns the kernel's `EEXIST` without removing the resident module. A failed
+load or pin removes only the module installed by that call, after closing its
+program and map owners.
+
+`unload --native-bundle ... --version-pin ...` unpins the version, closes its
+owner and waits up to ten seconds for standard non-forcing `delete_module`.
+A retained object can keep the module busy; the command reports that errno
+after unpinning. Retry the same command after the object closes to finish
+retirement. No module is forcibly removed. These are cold operations; ordinary
+calls carry no new checks or counters. The [source build/install controls and
+CSVs](../../experiments/rt-linking/component-source-20261028/analysis.md) cover
+distinct native test results, native creator-cgroup/object selection, atomic
+update, retained sockets, cleanup on failure and module retirement.
 
 ## Operations tables and object binding
 

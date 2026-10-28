@@ -4,6 +4,10 @@
 #include <stddef.h>
 #include <stdint.h>
 struct rt_component_version;
+/* Cold installation of compiler-built staged native code. Standard module
+ * references prevent removal while any program, link or object retains it. */
+int rt_component_module_load(const char *path);
+int rt_component_module_unload(const char *name);
 /* Members and entries come from the compiler catalog, never a per-table C API.
  * Program sections are component/<member> or
  * component.native/<member>/<module:function>. Native descriptors name

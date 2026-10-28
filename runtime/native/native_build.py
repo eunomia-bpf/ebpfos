@@ -46,6 +46,11 @@ def compiler_command(recipe):
 
 def objtool_command(recipe, obj, build=None):
     tail = recipe_commands(recipe)[1:]
+    if native_link_commands(recipe, obj):
+        # Kbuild lowers a single-object LTO module through ld -r, then runs
+        # objtool --link. Our generated module is composite: its final stock
+        # Kbuild link runs that stage after all source parts are combined.
+        return None
     if not tail and build is not None:
         # LTO/IBT Kbuild defers objtool until the complete native module is
         # linked. Its retained vmlinux command records that same delay.
@@ -58,8 +63,30 @@ def objtool_command(recipe, obj, build=None):
             return None
     if len(tail) != 1 or Path(tail[0][0]).name != 'objtool' or not tail[0][-1].endswith('.o'):
         raise ValueError('native source modules currently require a saved objtool command')
+    if '--link' in tail[0]:
+        return None
     words = tail[0][:-1]
     return [*words, *([] if '--module' in words else ['--module']), obj]
+
+
+def native_link_commands(recipe, obj):
+    """Keep Kbuild's LTO-to-ELF link with this generated object's paths."""
+    commands = recipe_commands(recipe)
+    tail = commands[1:]
+    if len(tail) != 3:
+        return []
+    link, move, tool = tail
+    if (not Path(link[0]).name.startswith('ld') or '-r' not in link or '-o' not in link
+            or Path(move[0]).name != 'mv' or len(move) != 3
+            or Path(tool[0]).name != 'objtool' or '--link' not in tool):
+        return []
+    original = commands[0][commands[0].index('-o')+1]
+    temporary = link[link.index('-o')+1]
+    if link[-1] != original or move[1:] != [temporary, original] or tool[-1] != original:
+        return []
+    obj = Path(obj)
+    paths = {original: str(obj), temporary: str(obj.with_name('.tmp_'+obj.name))}
+    return [[paths.get(word, word) for word in command] for command in [link, move]]
 
 
 def version_sources(path):
@@ -173,12 +200,15 @@ def main(arguments=None):
             # ordinary module link, without cross-unit IPO or copied storage.
             obj = out/(label+'.o')
             run(label+'-object', [*command, '-Wno-unused-command-line-argument', '-fno-lto', '-c', final, '-o', obj])
+            for stage, link_command in enumerate(native_link_commands(recipe, obj)):
+                run(label+'-native-link-'+str(stage), link_command)
             objtool = objtool_command(recipe, obj, build)
             if objtool:
                 run(label+'-objtool', objtool)
             else:
                 (out/(label+'-objtool-deferred.json')).write_text(json.dumps(dict(
-                    stage='Kbuild final module link', recipe=str(build/'.vmlinux.o.cmd')))+'\n')
+                    stage='Kbuild final module link',
+                    recipe=str(recipe if recipe_commands(recipe)[1:] else build/'.vmlinux.o.cmd')))+'\n')
             objects.append(obj.name)
             prepared_counts=json.loads(prepare_report.read_text())
             parts.append(dict(json.loads(receipt.read_text()), source_file=str(source), recipe=str(recipe),

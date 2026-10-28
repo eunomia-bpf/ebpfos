@@ -1,0 +1,7 @@
+version,source,target,native_text_bytes
+first,rt_component_getsockopt,rt_source_first_v1_0,40
+first,rt_component_shutdown,rt_source_first_v1_1,27
+first,rt_component_socket_release,rt_source_first_v1_2,26
+second,rt_component_getsockopt,rt_source_second_v1_0,40
+second,rt_component_shutdown,rt_source_second_v1_1,27
+second,rt_component_socket_release,rt_source_second_v1_2,26

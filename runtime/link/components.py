@@ -149,10 +149,16 @@ def main(arguments=None):
         command.add_argument('--component', required=True)
         command.add_argument('--library', type=Path)
         if operation == 'load':
-            command.add_argument('--object', type=Path, required=True)
+            inputs = command.add_mutually_exclusive_group(required=True)
+            inputs.add_argument('--object', type=Path)
+            inputs.add_argument('--native-source', type=Path, help='Source build description')
+            inputs.add_argument('--native-bundle', type=Path, help='Prepared native component directory')
+            command.add_argument('--work', type=Path)
+            command.add_argument('--out', type=Path)
+            command.add_argument('--prepare-only', action='store_true')
             command.add_argument('--logs', type=Path)
             command.add_argument('--module')
-            command.add_argument('--pin', type=Path, required=True)
+            command.add_argument('--pin', type=Path)
         else:
             command.add_argument('--version-pin', type=Path, required=True)
         if operation in ['link', 'bind']:
@@ -164,6 +170,9 @@ def main(arguments=None):
         if operation == 'update':
             command.add_argument('--link-pin', type=Path, required=True)
             command.add_argument('--expected-version-pin', type=Path)
+        if operation == 'unload':
+            command.add_argument('--native-bundle', type=Path,
+                                 help='Also remove its source-built module after retirement')
     unlink = commands.add_parser('unlink')
     unlink.add_argument('--link-pin', type=Path, required=True)
     unlink.add_argument('--library', type=Path)
@@ -176,6 +185,7 @@ def main(arguments=None):
         print(json.dumps(catalog.coverage()))
     else:
         from runtime.link.component_version import ComponentVersion, ComponentLink
+        from runtime.link.native_component import NativeComponent
         try:
             if args.command == 'unlink':
                 with ComponentLink.open(args.link_pin, library=args.library) as link:
@@ -195,10 +205,31 @@ def main(arguments=None):
             if not args.component:
                 parser.error('--component is required for a version')
             component = catalog.get(args.component)
+            native = None
+            if args.command == 'load':
+                if args.prepare_only and not args.native_source:
+                    parser.error('--prepare-only requires --native-source')
+                if args.native_source:
+                    if not args.work or not args.out:
+                        parser.error('--native-source requires --work and --out')
+                    native = NativeComponent.build(component, args.native_source, work=args.work, out=args.out)
+                elif args.native_bundle:
+                    native = NativeComponent(args.native_bundle)
+                if args.prepare_only:
+                    print(json.dumps(dict(component=component['id'], native_module=native.module,
+                                          bundle=str(native.directory), staged_native=len(native.document['versions'][0]['entries']))))
+                    return
+                if not args.pin:
+                    parser.error('--pin is required to load a version')
+            if args.command == 'unload' and args.native_bundle and not args.version_pin.exists():
+                NativeComponent(args.native_bundle).uninstall(library=args.library, wait=10)
+                print(json.dumps(dict(unpinned=True, native_unloaded=True)))
+                return
             path = args.object if args.command == 'load' else args.version_pin
-            with ComponentVersion(component, path, library=args.library,
-                                  pinned=args.command != 'load') as version:
-                if args.command == 'load':
+            owner = (native.load(component, library=args.library, logs=args.logs, module=args.module, pin=args.pin)
+                     if native else ComponentVersion(component, path, library=args.library, pinned=args.command != 'load'))
+            with owner as version:
+                if args.command == 'load' and native is None:
                     version.load(logs=args.logs, module=args.module).pin(args.pin)
                 elif args.command in ['link', 'bind']:
                     with version.bind(scope=getattr(args, 'scope', 'global'), module=args.module,
@@ -218,7 +249,10 @@ def main(arguments=None):
                     return
                 elif args.command == 'unload':
                     version.unpin(args.version_pin)
-                    print(json.dumps(dict(unpinned=True)))
+                    if args.native_bundle:
+                        version.close()
+                        NativeComponent(args.native_bundle).uninstall(library=args.library, wait=10)
+                    print(json.dumps(dict(unpinned=True, **({'native_unloaded': True} if args.native_bundle else {}))))
                     return
                 programs = version.programs()
                 print(json.dumps(dict(component=component['id'], libbpf=version.libbpf_version,

@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from runtime.link.components import Components
 from runtime.link.component_version import ComponentVersion, ComponentLink
+from runtime.link.native_component import NativeComponent
 
 
 class Session:
