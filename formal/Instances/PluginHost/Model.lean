@@ -1,5 +1,5 @@
-import Replacement.System
-import Replacement.Layout
+import Core.System
+import Core.Layout
 
 /-! A non-kernel instance: requests handled by two tenant views of one plugin.
 The versions emit different answers but have identical writes to shared state.

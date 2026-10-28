@@ -1,4 +1,4 @@
-import Replacement.Calculus
+import Core.Calculus
 
 namespace Replacement
 

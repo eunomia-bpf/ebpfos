@@ -54,3 +54,9 @@ libbpf: check-submodule
 # static BusyBox in a 4-vCPU KVM guest and runs `echo EBPFOS | cat; cat /hello`.
 busybox-kernel: check-submodule
 	@KERNEL_OUT="$(ROOT)/.build/kernel-busybox-min" ./scripts/build-busybox-kernel.sh "$(KERNEL)" "$(JOBS)"
+
+# The general Lean project also builds independently of this repository.
+LAKE ?= lake
+.PHONY: formal
+formal:
+	@$(MAKE) -C formal check LAKE="$(LAKE)"

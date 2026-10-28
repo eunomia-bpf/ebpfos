@@ -3,4 +3,10 @@ version = "0.1.0"
 defaultTargets = ["Replacement"]
 
 [[lean_lib]]
+name = "Core"
+
+[[lean_lib]]
+name = "Instances"
+
+[[lean_lib]]
 name = "Replacement"

@@ -1,4 +1,4 @@
-import Replacement.Conditions
+import Core.Conditions
 
 namespace Replacement
 

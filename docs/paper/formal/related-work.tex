@@ -1,0 +1,26 @@
+\section{Related work}
+This section follows RELWORK's supplied primary-source assessment and reading
+qualifications; it is not a new literature search. Transactional version
+consistency and contextual effects predate this work~\cite{tvc,stump}, including
+a mechanized contextual-effect soundness development~\cite{effectsproof}.
+Safe unloading has formal permission-based precedents~\cite{unloading}.
+We do not claim the first mechanized update system or concurrent refinement;
+ReLoC already provides a general mechanized relational concurrency
+logic~\cite{reloc}.
+
+Cordis connects reversible effects to reactive dependencies through a mediated
+context, including realm-based resolution and observational independence
+conditions~\cite{cordis}. Our model retains its distinction between reversing
+binding effects and reversing ordinary work, while exposing direct memory
+steps, scopes, operation boundaries and retained code. The comparison is about
+this combination and its precise sufficient conditions, not the invention of
+scoped resolution or recovery.
+
+Rely--guarantee reasoning supplies the basis for interference
+contracts~\cite{rg}. Linearizability compares concurrent histories to atomic
+specifications~\cite{linearizability}; version-consistent operations need not
+have atomic memory effects. RELWORK's broader review also identifies close
+kernel and user-space mechanisms. Its bounded search and partial readings do
+not support a universal novelty or absence claim. The companion source draft
+\texttt{related-work.md} and the supplied literature table retain those
+qualifications.

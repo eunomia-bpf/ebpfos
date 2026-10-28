@@ -1,4 +1,4 @@
-import Replacement.Lifecycle
+import Core.Lifecycle
 
 namespace Replacement
 

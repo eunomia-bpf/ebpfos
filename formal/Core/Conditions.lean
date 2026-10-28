@@ -1,4 +1,4 @@
-import Replacement.Consistency
+import Core.Consistency
 
 namespace Replacement
 

@@ -1,14 +1,20 @@
 # Scoped live replacement in Lean 4
 
-This is the general formal lane described in
-[consistency.md](../docs/design/consistency.md). Repository rules remain in
-[AGENTS.md](../AGENTS.md). No product code is changed.
+A self-contained Lean 4 development about running systems with concurrent,
+scoped code versions and direct shared-memory access. The general definitions
+and theorems are in `Core/`, with no dependency on either instance. The
+application source map is in `Instances/EBPFOS/`; the second, in-process
+shared-memory instance is in `Instances/PluginHost/`.
+
+This directory can be copied into its own repository unchanged. It requires
+only the pinned Lean toolchain; it has no dependency on parent files, kernel
+sources, Python tools or downloaded proof libraries.
 
 Build with Lean 4.19.0, without third-party proof libraries or project axioms:
 
 ```sh
-cd formal
-ELAN_HOME=/workspaces/elan /workspaces/elan/bin/lake build
+lake build --wfail
+# or: make check
 ```
 
 The toolchain is installed under `/workspaces/elan`; the release was fetched
@@ -23,7 +29,7 @@ Progress (2026-10-28):
 | 3 | Defined: source write authority, observation-preserving shared-effect independence, coexistence certificates, fixed object bindings, operation-boundary publication, dependency snapshots and quiescent code retirement. `WellFormed` is an initial invariant, not a step premise. |
 | 4 | Proved: core preservation, scope isolation, finite and infinite soundness, write confinement; layout soundness for bijective address changes at a quiescent epoch, direct relocated loads/stores, and exact inverse migration. |
 | 5 | Proved: exact patch rollback; accumulator recovery across arbitrary independent foreign steps; scoped registry preservation, dependency ordering, fixed resolution throughout an installation episode and refusal of stale preparation; joint thread/registry soundness. |
-| 6 | Implemented: [rule/check map](IMPLEMENTATION.md) with current code and unmet obligations; a checked tenant-scoped shared-memory plugin instance and unsafe-switch counterexample; GitHub workflow running `lake build --wfail`. CI has not yet been observed running. |
+| 6 | Implemented: [rule/check map](Instances/EBPFOS/README.md) with current code and unmet obligations; a checked tenant-scoped shared-memory plugin instance and unsafe-switch counterexample; GitHub workflow running `lake build --wfail`. CI has not yet been observed running. |
 
 `Step` deliberately allows unsafe switches. `AdmissibleStep` restricts
 that relation; the reference machine resolves from a snapshot
@@ -79,17 +85,16 @@ and fixed extant-object binding explicit proved statements.
 
 | File | Main checked statements |
 |---|---|
-| [Soundness.lean](Replacement/Soundness.lean) | `preservation`, `core_soundness`, `static_soundness`, `infinite_soundness`, `scope_isolation`, `write_confinement`, `active_code_resident`, `object_binding_execution` |
-| [Layout.lean](Replacement/Layout.lean) | `direct_memory`, `migration_preserves_state`, `migration_exact_inverse`, `layout_soundness` |
-| [Recovery.lean](Replacement/Recovery.lean) | `patch_exact`, `inverse_commutes`, `recovery_exactness`, `episode_recovery`, `patch_episode_step`, `rollback_keeps_data` |
-| [Lifecycle.lean](Replacement/Lifecycle.lean) | `registry_preservation`, `begin_ordering`, `withdrawal_ordering`, `resolution_coherence`, `stale_cannot_activate`, `stale_cannot_iterate`, `prepared_abort_exact` |
-| [System.lean](Replacement/System.lean) | `system_simulation`, `system_soundness` |
-| [Plugin.lean](Replacement/Plugin.lean) | `checks`, `interleaved_execution`, `consistent`, `swap_twice`, `unsafe_boundary_rejected`, `mixed_has_no_fixed_action`, `independence_not_transitive` |
+| [Soundness.lean](Core/Soundness.lean) | `preservation`, `core_soundness`, `static_soundness`, `infinite_soundness`, `scope_isolation`, `write_confinement`, `active_code_resident`, `object_binding_execution` |
+| [Layout.lean](Core/Layout.lean) | `direct_memory`, `migration_preserves_state`, `migration_exact_inverse`, `layout_soundness` |
+| [Recovery.lean](Core/Recovery.lean) | `patch_exact`, `inverse_commutes`, `recovery_exactness`, `episode_recovery`, `patch_episode_step`, `rollback_keeps_data` |
+| [Lifecycle.lean](Core/Lifecycle.lean) | `registry_preservation`, `begin_ordering`, `withdrawal_ordering`, `resolution_coherence`, `stale_cannot_activate`, `stale_cannot_iterate`, `prepared_abort_exact` |
+| [System.lean](Core/System.lean) | `system_simulation`, `system_soundness` |
+| [Plugin.lean](Instances/PluginHost/Model.lean) | `checks`, `interleaved_execution`, `consistent`, `swap_twice`, `unsafe_boundary_rejected`, `mixed_has_no_fixed_action`, `independence_not_transitive` |
 
 ## Open work in the expanded design
 
-The running-system and mixed-version supplements added to
-[consistency.md](../docs/design/consistency.md) during this development set
+The running-system and mixed-version goals set
 stronger targets. The checked trace theorem above is a foundation for those
 targets, not a proof of them. Still open:
 
@@ -108,7 +113,7 @@ targets, not a proof of them. Still open:
   nonterminating operations can prevent quiescence without a progress premise.
 - A mixed-trust theorem connecting verifier, trusted/native contracts and
   whole-system guarantees; automatic certificates extracted from real code;
-  real-code/KVM evaluation and the paper. No paper is published by this work.
+  real-code/KVM evaluation. A checked-theorem working paper is maintained by the host project; this library does not depend on it.
 
 The broader layout and lifetime obligations are listed above. No open item
 is represented by an axiom or a placeholder proof.

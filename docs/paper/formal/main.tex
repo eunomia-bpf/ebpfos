@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\lean}[1]{{\small\urlstyle{tt}\nolinkurl{#1}}}
+\newcommand{\scope}{\mathsf{s}}
+\title{Static Guarantees for Scoped Versions over Shared Memory}
+\author{Working draft}
+\date{28 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A running system may execute different component versions for different tasks,
+objects, or tenants while they access one shared memory directly. We study
+static conditions under which this system admits fixed-configuration operation
+traces, separation between scopes except through declared shared state, and
+safe return to retained configurations. The Lean development currently proves
+configuration consistency, conditional recovery and dependency ordering, and
+invertible address relocation. This draft distinguishes checked results from
+remaining goals and from implementation obligations. It makes no claim that
+the Linux implementation already discharges all these obligations.
+\end{abstract}
+
+\section{The running system}
+Our object is the whole concurrent system, not one change. Its threads execute
+ordinary loads and stores. Scopes select code versions but do not create copies
+of memory. Static proofs and cold publication protocols must therefore carry
+the guarantees normally supplied by separate systems or access mediation.
+``No run-time checks'' means no added permission, version or invariant test on
+an ordinary memory step; publication and retirement still coordinate updates.
+This is a semantic statement about the modeled command path, not a measured
+zero-overhead claim about the kernel.
+
+\section{Calculus and observations}
+A binding key is a scope and entry; a provider is a component and version.
+Operations carry a boundary, a declared entry footprint, local control state,
+and a ghost record of the configuration at entry. An action selects a provider,
+executes a direct read, write, output or pure command, and updates local state.
+Threads interleave at command steps. Publication is an atomic finite patch;
+code retirement requires absence of published and in-flight references.
+Snapshots and thread maps describe histories and are not proposed counters or
+lookups in the implementation.
+
+The live machine resolves against current bindings. The reference machine
+resolves against the operation's entry snapshot. Observations retain scope,
+provider, command, result and operation boundaries. Ordinary memory steps stay
+interleaved. The memory model is sequential consistency; no Linux weak-memory,
+LLVM or JIT soundness theorem is asserted.
+
+\section{Checked foundation}
+Every theorem below names its checked Lean declaration; arguments in prose
+are explanatory and do not replace proof checking.
+
+\begin{theorem}[Configuration consistency; \lean{Replacement.core_soundness}]
+From a well-formed state, every finite admissible execution has the same
+observable trace as an execution in which each operation uses its entry
+configuration. The corresponding infinite-run statement is
+\lean{Replacement.infinite_soundness}.
+\end{theorem}
+The invariant equates each active operation's captured bindings to current
+bindings on its footprint and keeps every bound provider resident. Publication
+cannot touch an active footprint. The proof first establishes preservation,
+then converts each live action to a reference action. A joint thread and
+dependency-registry result is \lean{Replacement.system_soundness}.
+
+\begin{theorem}[Recovery; \lean{Replacement.episode_recovery}]
+For an episode whose saved inverses undo the actual own steps and commute
+with every admitted foreign step, applying the accumulator to the current
+binding projection yields exactly the foreign-only result.
+\end{theorem}
+\lean{Replacement.patch_exact} and
+\lean{Replacement.inverse_commutes} discharge the premises for finite disjoint
+journals, including repeated writes to one entry. This reverses link effects,
+not ordinary data or already observed output.
+
+\begin{theorem}[Scoped dependency discipline]
+Dependencies are present when preparation begins
+(\lean{Replacement.begin_ordering}); an active or unloading consumer prevents
+withdrawal of its dependency key
+(\lean{Replacement.withdrawal_ordering}); one installation episode keeps one
+scope and dependency resolution
+(\lean{Replacement.resolution_coherence}). Stale preparation cannot iterate
+or activate (\lean{Replacement.stale_cannot_iterate} and
+\lean{Replacement.stale_cannot_activate}).
+\end{theorem}
+
+\begin{theorem}[Invertible field relocation; \lean{Replacement.layout_soundness}]
+A quiescent epoch that changes an address bijection preserves abstract
+execution traces. Relocated commands are direct physical accesses with the
+same results (\lean{Replacement.direct_memory}), and migration has an exact
+inverse (\lean{Replacement.migration_exact_inverse}).
+\end{theorem}
+This does not prove a general field-addition, deletion or width-change generator.
+
+\section{Stronger system guarantees and proof obligations}
+The target is per-scope refinement with an explicit shared-state environment,
+cross-scope non-interference except through declared shared keys, scoped
+switch linearizability, bounded update progress once operations quiesce,
+rollback availability, transfer simulation, and compositional mixed-trust
+contracts. These are targets until corresponding checked declarations are
+added below. An atomic-publication rule alone is not a linearizability proof;
+rollback exactness alone is not availability; binding isolation alone is not
+memory non-interference.
+
+Local obligations must carry a persistent shared invariant and backward
+acceptance condition. Checking only adjacent commands does not establish
+compatibility of all coexisting versions:
+\lean{Replacement.Plugin.independence_not_transitive} supplies a checked
+counterexample. An inherited summary or stronger invariant is needed rather
+than an unstated transitivity assumption.
+
+\section{Instances and implementation boundary}
+The self-contained Lean project places the general theory in \texttt{Core/},
+the eBPFOS source map in \texttt{Instances/EBPFOS/}, and an in-process
+shared-memory plugin host in \texttt{Instances/PluginHost/}.
+\lean{Replacement.Plugin.consistent} checks an overlapping two-tenant
+execution: versions return different outputs while their writes to the same
+location are compatible. The second instance shares memory in process; it is
+not a distributed storage example.
+
+The eBPFOS map names every rule's source counterpart and every unfulfilled
+premise. Task-return switching, retained operations maps, stack retirement,
+and reversible entry/table journals are mechanisms, not a source-to-model
+refinement proof. General dependency retention, complete source/inline/indirect
+footprints, migration populations and concrete memory-model correspondence
+remain implementation obligations. Kernel execution evidence is not supplied
+by a host Lean build.
+
+\section{Mechanization and evaluation status}
+Lean 4.19.0 checks the development without third-party proof libraries or
+project axioms. The existing 60-theorem foundation passed a clean
+\texttt{lake build --wfail}; the earlier measurement was 45.458 seconds and
+439,968 KiB peak child RSS on a loaded workspace. These are proof-build
+measurements, not kernel performance. Later additions require new checks.
+The root command is \texttt{make formal}; the Lean directory also builds alone.
+Real-code acceptance and KVM evaluation remain open and will be reported with
+their actual trust tiers and inputs.
+
+\input{related-work.tex}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
