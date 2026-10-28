@@ -158,6 +158,18 @@ Neither fact alone establishes a live old/new-state relation. eBPFOS must report
 its actual verifier rules and raised budgets, rather than reuse the older
 reviews' “unchanged stock verifier” distinction.
 
+The fifth round adds [Kuo et al., *Verified Programs Can Party: Optimizing Kernel
+Extensions via Post-Verification Merging*, EuroSys 2022](https://people.cs.vt.edu/djwillia/papers/eurosys22-kfuse.pdf).
+KFuse merges already verified BPF chains, preserves their handles, and gives
+an induction argument for safety after its restricted transformations. The
+fused program can exceed limits intended to bound verification cost. It does
+not justify arbitrary cross-version shared-state changes, but prevents a broad
+first-verified-composition claim. [Toman and Grossman, *Legato: An At-Most-Once
+Analysis with Applications to Dynamic Configuration Updates*, ECOOP 2018](https://drops.dagstuhl.de/storage/00lipics/lipics-vol109-ecoop2018/LIPIcs.ECOOP.2018.24/LIPIcs.ECOOP.2018.24.pdf)
+already statically checks that a computed value depends on one resource version.
+That per-value condition is distinct from a joint fixed configuration for an
+entire operation. Both readings are partial.
+
 ## Corrections needed when positioning the formal result
 
 The final paragraph of `design/consistency.md` is a list of leads, not a reliable
@@ -299,6 +311,13 @@ and its unresolved journal listing, for 83 rows. This round is not empty.
 Other hits were known LUO/unloading work, secondary Cordis summaries, boot-menu
 multiversion packages, GPU computational kernels, or unrelated uses of
 “unloading.” Those do not add replacement mechanisms to this comparison.
+
+Round 5: eight independent queries targeting link-time checking, static
+shared-state DSU, per-object/cgroup consistency, code lifetime and agent-driven
+evolution added KFuse and Legato, for 85 rows. This is not an empty round.
+Other hits were existing PROTEOS/LUO work, reviews of DSU, basic BPF attachment
+mechanisms, unrelated CORDIS projects and GPU code generation. Reviews and
+secondary summaries were used as leads, not as evidence of a primary theorem.
 
 The two-empty-round stopping condition is **not yet satisfied**. Full-text
 access and reading gaps are independent of search saturation.

@@ -27,3 +27,12 @@ round,query,method,outcome,added_ids
 4,"""live update"" ""unmodified"" ""refinement""",conjunction search; title and primary-source follow-up,Known mechanisms or unrelated results; see round 4 assessment,
 4,"""Generative File Systems: Specification-Driven Synthesis and Evolution via LLMs""",conjunction search; title and primary-source follow-up,SYSSPEC primary paper and undated journal lead,sysspec;generative-fs-journal
 4,"""Sharpen the Spec, Cut the Code"" SYSSPEC FAST 2026",conjunction search; title and primary-source follow-up,SYSSPEC primary paper and undated journal lead,sysspec;generative-fs-journal
+5,"""live update"" ""link-time"" verification kernel",independent query; primary follow-up,Known mechanisms; secondary leads or unrelated uses; see round 5 assessment,
+5,"""dynamic software updating"" ""shared state"" ""static"" verification",independent query; primary follow-up,New comparator followed,legato
+5,"""version consistency"" ""per-object"" kernel",independent query; primary follow-up,Known mechanisms; secondary leads or unrelated uses; see round 5 assessment,
+5,"""kernel"" ""replacement"" ""original"" ""eBPF"" verification",independent query; primary follow-up,Known mechanisms; secondary leads or unrelated uses; see round 5 assessment,
+5,"""Cordis"" ""shared memory"" verification",independent query; primary follow-up,Known mechanisms; secondary leads or unrelated uses; see round 5 assessment,
+5,"""mechanized"" ""dynamic update"" ""code lifetime""",independent query; primary follow-up,Known mechanisms; secondary leads or unrelated uses; see round 5 assessment,
+5,"""per-cgroup"" ""kernel"" ""live"" ""verification""",independent query; primary follow-up,New comparator followed,kfuse
+5,"""agent-driven"" ""kernel evolution"" verification",independent query; primary follow-up,Known mechanisms; secondary leads or unrelated uses; see round 5 assessment,
+5,"""Legato: An At-Most-Once Analysis with Applications to Dynamic Configuration Updates""",independent query; primary follow-up,New comparator followed,legato

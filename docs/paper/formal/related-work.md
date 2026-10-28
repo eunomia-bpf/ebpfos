@@ -145,6 +145,13 @@ concurrent refinement in isolation. [Frumin, Krebbers and Birkedal, *ReLoC:
 A Mechanised Relational Logic for Fine-Grained Concurrency*, LICS
 2018](https://iris-project.org/pdfs/2018-lics-reloc-final.pdf).
 
+Static checks for changing configurations have another close precedent in
+Legato, which ensures that each computed value depends on at most one access
+to each external resource. Its resource-wise, per-value property differs from
+an operation's single joint component configuration, and it does not model
+code retirement. [Toman and Grossman, *Legato: An At-Most-Once Analysis with
+Applications to Dynamic Configuration Updates*, ECOOP 2018](https://drops.dagstuhl.de/storage/00lipics/lipics-vol109-ecoop2018/LIPIcs.ECOOP.2018.24/LIPIcs.ECOOP.2018.24.pdf).
+
 ## Before using this text
 
 For the motivation about agents, specification-guided evolution of OS components
