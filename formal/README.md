@@ -522,3 +522,14 @@ histories in both directions; arbitrary infinite actual histories refine that
 same reference. Receiving performs only the selected decoder, with no added
 compatibility or version check. These are resource-level statements, not a
 network delivery, crash durability or arbitrary serializer/compiler proof.
+
+`Core/ChannelRecovery.lean` proves `history_reader_retained` and
+`delivery_after_history`: a held old decoder can consume any current queued
+value after arbitrary later admissions and sends, without restoring an old
+queue or replaying completed I/O. The delivery is one available model step;
+it implies no network scheduling or delivery-time guarantee.
+`NeighborCounterexample.stopped_wellFormed` and
+`neighbor_only_is_insufficient` are checked. Adjacent pairs 1/2 and 2/3 pass
+in both directions, and the active producer passes the proposed reader, while
+a stopped producer's queued value would be misinterpreted. The full retained-
+format admission condition refuses that missing obligation statically.
