@@ -8,11 +8,9 @@ from .commands import BASELINES, CENSUS
 
 
 def command(script):
-    """Call this command for current code and the old script for frozen inputs."""
+    """Call the evaluation command for the selected library handler."""
     script = Path(script).resolve()
     entry = script.parent.parent / '__main__.py'
-    if not entry.is_file():
-        return [sys.executable, str(script)]
     name = script.stem.replace('_', '-')
     args = ['baseline', name] if script.parent.name == 'baselines' else [name]
     return [sys.executable, str(entry), *args]
@@ -38,9 +36,9 @@ def main(argv=None):
         display = 'baseline ' + name
     module_name, use_exit = registry[name]
     path = Path(__file__).with_name(area) / (module_name + '.py')
-    # The old entry ran as __main__. Retention and the completed-run handoff
+    # Handlers run as __main__. Retention and the completed-run handoff
     # read that module's live CACHE. Keep that same module identity and file
-    # location while calling its library handler, including in frozen trees.
+    # location while calling its library handler.
     prior_main, prior_argv, prior_path = sys.modules.get('__main__'), sys.argv, sys.path[:]
     spec = importlib.util.spec_from_file_location('__main__', path)
     module = importlib.util.module_from_spec(spec)

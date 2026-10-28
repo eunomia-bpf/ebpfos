@@ -48,24 +48,19 @@ int main(int argc,char **argv) {
 {"function":"indirect","compiled":false,"compiler_stage":"types"}
 {"function":"other_root","compiled":true,"compiler_stage":"compiled"}
 )";
-    std::string graph="function\tcallees\tnative_callees\nroot\tleaf,indirect,absent\tleaf\nleaf\t\t\nabsent\t\t\nindirect\t\t\nother_root\t\t\n";
-    std::string cohorts=R"({"old":["root","leaf","missing"],"current":["root"]})";
     write("catalog.def","NATIVE_INLINE_FUNCTION(leaf, leaf, KF_DESTRUCTIVE)\nNATIVE_ARG(leaf, 0, \"arg:trusted\")\nNATIVE_FUNCTION(indirect, indirect, KF_SLEEPABLE)\n");
-    struct Case {const char *name;std::string rows,graph,cohorts;int rc;};
+    struct Case {const char *name;std::string rows;int rc;};
     std::vector<Case> cases{
-      {"class_and_frozen_selection",rows,graph,cohorts,0},
-      {"malformed_terminal","invalid",graph,cohorts,2},
-      {"duplicate_terminal",rows+rows,graph,cohorts,2},
-      {"invalid_compiled_flag","{\"function\":\"root\",\"compiled\":0,\"compiler_stage\":\"compiled\"}\n",graph,cohorts,2},
-      {"empty_terminal","",graph,cohorts,2},
-      {"incomplete_graph",rows,"function\tcallees\nroot\tleaf\n",cohorts,2},
-      {"invalid_graph_header",rows,"function\twrong\nroot\tleaf\n",cohorts,2},
-      {"invalid_frozen",rows,graph,"[]",2},
+      {"class_selection",rows,0},
+      {"malformed_terminal","invalid",2},
+      {"duplicate_terminal",rows+rows,2},
+      {"invalid_compiled_flag","{\"function\":\"root\",\"compiled\":0,\"compiler_stage\":\"compiled\"}\n",2},
+      {"empty_terminal","",2},
     };
     for(const auto &test:cases) {
-      write("terminal.jsonl",test.rows);write("graph.tsv",test.graph);write("frozen.json",test.cohorts);
+      write("terminal.jsonl",test.rows);
       write("output.def","previous selection\n");
-      std::vector<std::string> args{argv[1],"--failed-functions","assembly-requirements",path("terminal.jsonl"),path("catalog.def"),path("output.def"),path("graph.tsv"),path("frozen.json")};
+      std::vector<std::string> args{argv[1],"--failed-functions","assembly-requirements",path("terminal.jsonl"),path("catalog.def"),path("output.def")};
       std::vector<llvm::StringRef> refs(args.begin(),args.end());
       std::string stdoutPath=path("stdout.json"),stderrPath=path("stderr.txt");
       std::vector<std::optional<llvm::StringRef>> redirects{llvm::StringRef(),stdoutPath,stderrPath};
@@ -81,10 +76,6 @@ int main(int argc,char **argv) {
       auto *object=parsed?parsed->getAsObject():nullptr;
       check("assembly_class_only",object && object->getInteger("selected_class_functions")==2 &&
         object->getInteger("declared_native_candidates")==1 && object->getInteger("missing_native_declarations")==1);
-      check("native_calls_are_positive_only",object && object->getInteger("checked_native_call_edges_from_compiled_functions")==1);
-      auto *users=object?object->getArray("dependency_users"):nullptr;
-      auto *dependencies=users && users->size()==1?(*users)[0].getAsObject()->getArray("failed_dependencies"):nullptr;
-      check("code_values_remain_obligations",dependencies && dependencies->size()==3);
       check("no_C_function_promoted_native",output && !(*output)->getBuffer().contains("indirect") &&
         (*output)->getBuffer().contains("NATIVE_FUNCTION(\"leaf\", \"leaf\", \"KF_DESTRUCTIVE\")"));
       if(!parsed)llvm::consumeError(parsed.takeError());

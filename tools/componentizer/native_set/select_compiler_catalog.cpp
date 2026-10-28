@@ -2,7 +2,6 @@
 // Registration can retain several exports; compiler source lookup is unique.
 #include "declarations.h"
 #include "failed_native_selection.h"
-#include "llvm/Support/MemoryBuffer.h"
 #include <fstream>
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/Support/FileSystem.h"
@@ -49,92 +48,9 @@ static void emit(llvm::raw_ostream &out,const Row &row) {
   }
   out<<")\n";
 }
-// The source graph includes code values as well as calls. These dependency
-// counts are a compilation plan, not direct-call, closure or admission proof.
-static bool failureCallers(const char *graphPath,const char *frozenPath,
-    const std::map<std::string,bool> &compiled,const std::set<std::string> &failed,
-    const List &selected,llvm::json::Object &report) {
-  std::ifstream graph(graphPath);std::string line;
-  if(!graph || !std::getline(graph,line))return false;
-  llvm::SmallVector<llvm::StringRef,8> header;llvm::StringRef(line).split(header,'\t');
-  unsigned function=header.size(),callees=header.size(),native=header.size();
-  for(unsigned i=0;i<header.size();++i) {
-    if(header[i]=="function")function=i;
-    if(header[i]=="callees")callees=i;
-    if(header[i]=="native_callees")native=i;
-  }
-  if(function==header.size() || callees==header.size())return false;
-  std::set<std::string> seen,compiledCallers,selectedCallers,checkedCallers;
-  unsigned checkedEdges=0;
-  llvm::json::Array callers;
-  while(std::getline(graph,line)) {
-    if(llvm::StringRef(line).trim().empty())continue;
-    llvm::SmallVector<llvm::StringRef,8> fields;llvm::StringRef(line).split(fields,'\t');
-    if(fields.size()<header.size())return false;
-    std::string name=fields[function].str();
-    if(!compiled.count(name) || !seen.insert(name).second)return false;
-    std::set<std::string> alreadyNative;
-    llvm::SmallVector<llvm::StringRef,16> targets;
-    if(native<header.size()) {
-      fields[native].split(targets,',',-1,false);
-      for(auto target:targets)alreadyNative.insert(target.str());
-    }
-    if(compiled.at(name))for(const auto &target:alreadyNative)if(failed.count(target)) {
-      ++checkedEdges;checkedCallers.insert(name);
-    }
-    targets.clear();fields[callees].split(targets,',',-1,false);
-    std::set<std::string> missing,chosen;
-    for(auto target:targets)if(failed.count(target.str())) {
-      missing.insert(target.str());
-      if(selected.sources.count(target.str()))chosen.insert(target.str());
-    }
-    if(missing.empty())continue;
-    if(compiled.at(name)) {
-      compiledCallers.insert(name);
-      if(!chosen.empty())selectedCallers.insert(name);
-    }
-    llvm::json::Array missingNames,selectedNames,nativeNames;
-    for(const auto &target:alreadyNative)if(failed.count(target))nativeNames.push_back(target);
-    for(const auto &target:missing)missingNames.push_back(target);
-    for(const auto &target:chosen)selectedNames.push_back(target);
-    callers.push_back(llvm::json::Object{{"function",name},{"compiled",compiled.at(name)},
-      {"failed_dependencies",std::move(missingNames)},{"native_candidate_dependencies",std::move(selectedNames)},
-      {"checked_native_call_targets",std::move(nativeNames)},
-      {"remaining_failed_dependencies",missing.size()-chosen.size()}});
-  }
-  if(!graph.eof() || seen.size()!=compiled.size())return false;
-  auto bytes=llvm::MemoryBuffer::getFile(frozenPath);if(!bytes)return false;
-  auto parsed=llvm::json::parse((*bytes)->getBuffer());
-  if(!parsed){llvm::consumeError(parsed.takeError());return false;}
-  auto *cohorts=parsed->getAsObject();if(!cohorts)return false;
-  llvm::json::Array frozen;
-  for(const auto &[label,value]:*cohorts) {
-    auto *names=value.getAsArray();if(!names)return false;
-    unsigned present=0,count=0,nativeCount=0,callerCount=0,checkedCount=0;
-    for(const auto &entry:*names) {
-      auto name=entry.getAsString();if(!name)return false;
-      auto found=compiled.find(name->str());
-      if(found==compiled.end())continue;
-      ++present;count+=found->second;nativeCount+=selected.sources.count(name->str());
-      callerCount+=selectedCallers.count(name->str());checkedCount+=checkedCallers.count(name->str());
-    }
-    frozen.push_back(llvm::json::Object{{"cohort",label.str()},{"names",names->size()},
-      {"present",present},{"compiled_before",count},{"compiled_after",count},{"compile_losses",0},
-      {"declared_native_candidates",nativeCount},{"compiled_functions_with_native_candidates",callerCount},
-      {"compiled_functions_with_checked_native_calls",checkedCount},
-      {"verifier_replayed",false},{"entry_bindings_replayed",false}});
-  }
-  report["compiled_functions_with_failed_dependencies"]=compiledCallers.size();
-  report["compiled_functions_with_native_candidates"]=selectedCallers.size();
-  report["checked_native_call_edges_from_compiled_functions"]=checkedEdges;
-  report["compiled_functions_with_checked_native_calls"]=checkedCallers.size();
-  report["dependency_users"]=std::move(callers);report["frozen"]=std::move(frozen);
-  return true;
-}
 // Failure records come from a completed compiler run, not assembly text.
 // Missing catalog entries remain explicit; selection never invents an import.
-static int failedFunctions(llvm::StringRef selectedStage,const char *records,const char *catalogPath,const char *outputPath,
-                           const char *graphPath=nullptr,const char *frozenPath=nullptr) {
+static int failedFunctions(llvm::StringRef selectedStage,const char *records,const char *catalogPath,const char *outputPath) {
   auto catalog=read(catalogPath);
   std::ifstream input(records);
   if(!input){llvm::errs()<<"cannot read terminal compiler rows\n";return 1;}
@@ -182,13 +98,6 @@ static int failedFunctions(llvm::StringRef selectedStage,const char *records,con
     {"new_function_bodies",0},{"per_site_stubs",0},{"registrations_added",0},
     {"ABI_checked",false},{"admission_measured",false},
     {"failure_classes",std::move(ranking)},{"functions",std::move(functions)}};
-  if(graphPath) {
-    std::map<std::string,bool> compiled;
-    for(const auto &row:terminals)compiled.emplace(row.function,row.compiled);
-    if(!failureCallers(graphPath,frozenPath,compiled,failed,selected,report)) {
-      llvm::errs()<<"invalid or incomplete caller graph/frozen lists\n";return 2;
-    }
-  }
   std::error_code ec;llvm::raw_fd_ostream out(outputPath,ec);if(ec)return 1;
   std::set<std::string> primary;
   for(const auto &[name,row]:selected.entries){emit(out,row);primary.insert(row.arguments[0]);}
@@ -197,15 +106,13 @@ static int failedFunctions(llvm::StringRef selectedStage,const char *records,con
   for(const auto &row:selected.contracts)emit(out,row);
   for(const auto &row:selected.directives)emit(out,row);
   out.close();if(out.has_error())return 1;
-  auto actual=read(outputPath);
-  if(actual.sources!=selected.sources || actual.entries.size()!=selected.entries.size())return 3;
   llvm::outs()<<llvm::json::Value(std::move(report))<<'\n';
   return 0;
 }
 int main(int argc,char **argv) {
-  if((argc==6 || argc==8) && llvm::StringRef(argv[1])=="--failed-functions")
-    return failedFunctions(argv[2],argv[3],argv[4],argv[5],argc==8?argv[6]:nullptr,argc==8?argv[7]:nullptr);
-  if(argc!=4){llvm::errs()<<"usage: select-compiler-catalog SELECTED_DEF REGISTRATION_DEF OUTPUT_DEF | --failed-functions COMPILER_STAGE TERMINAL_JSONL SELECTED_DEF OUTPUT_DEF [CALL_GRAPH_TSV FROZEN_JSON]\n";return 2;}
+  if(argc==6 && llvm::StringRef(argv[1])=="--failed-functions")
+    return failedFunctions(argv[2],argv[3],argv[4],argv[5]);
+  if(argc!=4){llvm::errs()<<"usage: select-compiler-catalog SELECTED_DEF REGISTRATION_DEF OUTPUT_DEF | --failed-functions COMPILER_STAGE TERMINAL_JSONL SELECTED_DEF OUTPUT_DEF\n";return 2;}
   auto previous=read(argv[1]),catalog=read(argv[2],false);
   auto entries=previous.entries;auto sources=previous.sources;
   llvm::json::Array strengthened;
@@ -264,21 +171,20 @@ int main(int argc,char **argv) {
   for(auto &row:catalog.contracts)if(entries.count(row.arguments[0]))emit(out,row);
   std::set<std::vector<std::string>> prototypes;
   for(auto &row:catalog.directives)if(row.macro=="NATIVE_PROTOTYPE" && prototypes.insert(row.arguments).second)emit(out,row);
-  out.close();auto selected=read(argv[3]);
-  if(selected.sources!=sources || selected.entries.size()!=entries.size())return 6;
+  out.close();if(out.has_error())return 1;
   llvm::json::Array encodedEntries,encodedContracts,encodedSources;
   auto encode=[](const Row &row) {
     llvm::json::Array arguments;for(auto &arg:row.arguments)arguments.push_back(arg);
     return llvm::json::Object{{"macro",row.macro},{"arguments",std::move(arguments)}};
   };
-  for(auto &[name,row]:selected.entries)encodedEntries.push_back(encode(row));
-  for(auto &row:selected.contracts)encodedContracts.push_back(encode(row));
-  for(auto &[source,native]:selected.sources)
+  for(auto &[name,row]:entries)encodedEntries.push_back(encode(row));
+  for(auto &row:catalog.contracts)if(entries.count(row.arguments[0]))encodedContracts.push_back(encode(row));
+  for(auto &[source,native]:sources)
     encodedSources.push_back(llvm::json::Object{{"source",source},{"native",native}});
   llvm::outs()<<llvm::formatv("{0}\n",llvm::json::Value(llvm::json::Object{
     {"registered",int64_t(catalog.entries.size())},{"previous_selected",int64_t(previous.entries.size())},
-    {"selected",int64_t(selected.entries.size())},{"source_bindings",int64_t(sources.size())},
-    {"registry_only",int64_t(catalog.entries.size()-selected.entries.size())},
+    {"selected",int64_t(entries.size())},{"source_bindings",int64_t(sources.size())},
+    {"registry_only",int64_t(catalog.entries.size()-entries.size())},
     {"strengthened_checks",std::move(strengthened)},
     {"entries",std::move(encodedEntries)},{"contracts",std::move(encodedContracts)},
     {"sources",std::move(encodedSources)}}));

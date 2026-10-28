@@ -1,4 +1,4 @@
-"""Command controls for controller identity, arguments, exits and frozen sources."""
+"""Command controls for controller identity, arguments and exits."""
 import contextlib
 import io
 from pathlib import Path
@@ -56,12 +56,10 @@ def main():
             self.assertEqual(error.exception.code, 9)
         self.assertIs(sys.modules['__main__'], original)
 
-    def test_frozen_tree_uses_its_own_command_and_legacy_tree_its_script(self):
+    def test_command_uses_the_evaluation_entry(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             path = root / 'whole_image/run.py'
-            self.assertEqual(cli.command(path), [sys.executable, str(path)])
-            (root / '__main__.py').touch()
             self.assertEqual(cli.command(path), [sys.executable, str(root / '__main__.py'), 'run'])
             self.assertEqual(cli.command(root / 'baselines/sched_ext.py'),
                              [sys.executable, str(root / '__main__.py'), 'baseline', 'sched-ext'])

@@ -5799,7 +5799,7 @@ tools/componentizer/native_set/test_discarded_addressability.py,current test wir
 tools/componentizer/native_set/test_discarded_scalar_results.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/test_export_body_abi.py,retired ABI projection,The original source ABI replaces narrower or repacked native interfaces.,delete
 tools/componentizer/native_set/test_export_unused_formals.py,retired ABI projection,The original source ABI replaces narrower or repacked native interfaces.,delete
-tools/componentizer/native_set/test_failed_native_selection.cpp,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
+tools/componentizer/native_set/test_failed_native_selection.cpp,native selection controls,"Remove frozen-list fixtures; retain class selection, aliases, flags, contracts and failed-output preservation.",keep: current consumer; delete retired interface
 tools/componentizer/native_set/test_final_storage.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/native_set/test_finalize_btf.cpp,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/native_set/test_formatted_list_calls.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
@@ -22830,6 +22830,7 @@ scripts/build-pahole-globals.sh,current command support,Current build entry with
 scripts/pahole-globals.sh,current command support,Current build entry with live consumers.,keep: live consumer
 tools/eval/README.md,current command support,"Current evaluation command entry, registry, documentation or controls.",keep: live consumer
 tools/eval/__main__.py,current command support,"Current evaluation command entry, registry, documentation or controls.",keep: live consumer
-tools/eval/cli.py,current command support,"Current evaluation command entry, registry, documentation or controls.",keep: live consumer
+tools/eval/cli.py,current evaluation command,Remove compatibility fallback to old script entrypoints.,keep: current consumer; delete retired interface
 tools/eval/conftest.py,current command support,"Current evaluation command entry, registry, documentation or controls.",keep: live consumer
-tools/eval/test_cli.py,current command support,"Current evaluation command entry, registry, documentation or controls.",keep: live consumer
+tools/eval/test_cli.py,current evaluation command controls,"Current entrypoint is used directly, with module identity and arguments preserved.",keep: current consumer; delete retired interface
+tools/componentizer/native_set/select_compiler_catalog.cpp,current whole-function native selection,Remove unused frozen-list projection and output reparse gates; retain real native flags and type contracts.,keep: current consumer; delete retired interface
