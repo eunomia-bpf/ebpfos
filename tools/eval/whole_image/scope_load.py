@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Load scope variants with the existing census loader in a shared KVM guest.
 
-An optional ordinary module supplies C's generated typed native interfaces.
 Verifier verdicts are read by the existing census result reader.
 """
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -25,7 +24,7 @@ from verdict_protocol import VerdictProtocols
 from retention import load_records
 
 
-def load(build,run,indices,number,work,module=None,cache=None,context=None,protocols=None,compact_fields=True,packed_logs=False,packed_records=True):
+def load(build,run,indices,number,work,cache=None,context=None,protocols=None,compact_fields=True,packed_logs=False,packed_records=True):
     folder=work/str(number);folder.mkdir(parents=True,exist_ok=True)
     files={'loader':build/'loader'}
     keys={}
@@ -43,21 +42,11 @@ def load(build,run,indices,number,work,module=None,cache=None,context=None,proto
     one=folder/'one';one.write_text(ONE);files['one']=one
     launch=PREPARE
     if packed_records:launch+='export EBPFOS_PACK_RECORDS=1\n'
-    if module:
-        files['scope_fields.ko']=module
-        launch+='/bin/busybox insmod /scope_fields.ko > /output/module.log 2>&1\n'
-        launch+='module_result=$?\n/bin/busybox echo "$module_result" > /output/module.rc\n'
-        launch+='[ "$module_result" -eq 0 ] || exit "$module_result"\n'
     launch+='/bin/busybox xargs -P 4 -n 1 /one < /ids\n'
-    if module:
-        launch+='/bin/busybox rmmod scope_fields > /output/unload.log 2>&1\n'
-        launch+='/bin/busybox echo "$?" > /output/unload.rc\n'
     label='batch-'+str(number)
     guest(folder,run/'kvm',runner.image_binary(),files,launch,label,
           memory_mib=runner.GUEST_MEMORY_MB,timeout_seconds=1800,retire_staging=True)
     output=run/'kvm'/label
-    if module and int(gzip.decompress((output/'module.rc.gz').read_bytes())):
-        raise RuntimeError('C interface module did not load; '+str(output))
     results={};wanted=set(indices);saved={}
     try:
         for index,payload in load_records(run/'kvm'/(label+'-output.tar.gz')):
@@ -83,21 +72,20 @@ def load(build,run,indices,number,work,module=None,cache=None,context=None,proto
     return results
 
 
-def verify(build,run,indices,rows,work,module=None,jobs=2,batch_size=32):
+def verify(build,run,indices,rows,work,jobs=2,batch_size=32):
     # Preparation and a ready-object reader may overlap. Serialize only the
     # guest/cache phase so the final join can reuse finished loads.
     with (run/'scope-load.lock').open('a')as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
-        return verify_locked(build,run,indices,rows,work,module,jobs,batch_size)
+        return verify_locked(build,run,indices,rows,work,jobs,batch_size)
 
 
-def verify_locked(build,run,indices,rows,work,module,jobs,batch_size):
+def verify_locked(build,run,indices,rows,work,jobs,batch_size):
     (run/'kvm').mkdir(exist_ok=True)
     session=uuid.uuid4().hex
     identity=json.load(gzip.open(run/'identity.json.gz','rt'))
     context=(identity['image']['image.bzImage'],identity['image']['vmlinux.btf'],runner.digest(build/'loader'))
     protocol=runner.load_protocol(run,memory_mb=runner.GUEST_MEMORY_MB)
-    if module:protocol['native_module_sha256']=runner.digest(module)
     protocols=VerdictProtocols(run,protocol)
     with CacheSession(run)as cache:
         reused={}
@@ -112,7 +100,7 @@ def verify_locked(build,run,indices,rows,work,module,jobs,batch_size):
         if reused:write_packed_records(run/'kvm'/('cached-'+session+'.tar.gz'),reused)
         pending=[index for index in indices if index not in reused]
         print('scope verdicts:',len(reused),'reused;',len(pending),'need KVM',flush=True)
-        fresh=verify_pending(build,run,pending,rows,work,module,jobs,batch_size,session,cache,context,protocols)
+        fresh=verify_pending(build,run,pending,rows,work,jobs,batch_size,session,cache,context,protocols)
         summary=dict(inputs=len(indices),reused=len(reused),fresh_verdicts=fresh)
         (run/'kvm'/('verification-'+session+'.json.gz')).write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
         return summary
@@ -124,7 +112,7 @@ class CacheSession:
     def __exit__(self,*exception):self.cache.close(not any(exception))
 
 
-def verify_pending(build,run,indices,rows,work,module,jobs,batch_size,session,cache,context,protocols):
+def verify_pending(build,run,indices,rows,work,jobs,batch_size,session,cache,context,protocols):
     pending=list(indices)
     completed=set()
     for attempt in range(2):
@@ -132,7 +120,7 @@ def verify_pending(build,run,indices,rows,work,module,jobs,batch_size,session,ca
         batches=[pending[n:n+size]for n in range(0,len(pending),size)]
         done=set()
         with ThreadPoolExecutor(max_workers=jobs)as pool:
-            futures=[pool.submit(load,build,run,batch,f'{session}-{attempt}-{n}',work,module,cache,context,protocols,packed_logs=True)
+            futures=[pool.submit(load,build,run,batch,f'{session}-{attempt}-{n}',work,cache,context,protocols,packed_logs=True)
                      for n,batch in enumerate(batches)]
             for future in as_completed(futures):
                 try:results=future.result()

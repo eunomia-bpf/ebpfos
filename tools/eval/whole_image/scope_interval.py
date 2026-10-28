@@ -137,8 +137,6 @@ def readback(config, changed, raw):
     for option, case in config['options'].items():
         directory = Path(case['raw']); identity = read(directory/'identity.json.gz')
         protocol = runner.load_protocol(directory, memory_mb=4096)
-        if identity.get('native_module_SHA256'):
-            protocol['native_module_sha256'] = identity['native_module_SHA256']
         protocols = VerdictProtocols(directory, protocol)
         for saved in [r for r in changed if r['option'] == option]:
             index = saved['id']

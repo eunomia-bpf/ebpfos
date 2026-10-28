@@ -40,7 +40,6 @@ NATIVE_UNITS = None
 NATIVE_PREPARATION_SET = None
 PRESERVE_SOURCE_BODIES = False
 PREPARATION_LINKER_MAP = None
-SCOPE_NATIVE_INTERFACES = set()
 TOTAL = 20965
 GUEST_MEMORY_MB = 4096
 
@@ -164,9 +163,6 @@ def libbpf_archive():
 
 
 def configure_image(args, identity=None):
-    global SCOPE_NATIVE_INTERFACES
-    if identity is not None:
-        SCOPE_NATIVE_INTERFACES = set(identity.get('scope_native_interfaces', []))
     global KERNEL_BUILD, NATIVE_SET, NATIVE_REGISTRY, NATIVE_UNITS, NATIVE_PREPARATION_SET, BPF_CPU, PRESERVE_SOURCE_BODIES, PREPARATION_LINKER_MAP
     requested_cpu = getattr(args,"bpf_cpu",None)
     recorded_cpu = identity.get("bpf_cpu","v3") if identity is not None else None
@@ -485,7 +481,6 @@ def prepare_scope_source(args, build, run, source):
     """Apply C at the measured image stage, before per-function lowering."""
     if 'C' not in getattr(args, 'verifier_scope', []):
         return source
-    global SCOPE_NATIVE_INTERFACES
     from componentizer.scope.prepare import prepare_c
     def command(label, argv):
         rc, output = invoke(argv, run/'scope'/(label+'.gz'), timeout=1800)
@@ -498,12 +493,8 @@ def prepare_scope_source(args, build, run, source):
     packed(run/'scope/compiler.json.gz', json.dumps(dict(
         tool='scope-callx', sha256=digest(build/'scope-callx'))).encode())
     result = prepare_c(source, build/'scope-callx', build/'scope', command)
-    report = json.loads(result['report'].read_text())
-    SCOPE_NATIVE_INTERFACES = {row['name'] for row in report.get('native_interfaces', [])}
-    for name in ('report', 'native', 'registrations'):
-        path = result[name]
-        if path is not None:
-            packed(run/'scope'/(path.name+'.gz'), path.read_bytes())
+    report = result['report']
+    packed(run/'scope'/(report.name+'.gz'), report.read_bytes())
     return result['source']
 
 
@@ -569,9 +560,6 @@ def inventory_table(build, source, directory, log, kind):
             {'inventory':directory/'functions-0.tsv'}, invoke,
             validate=lambda: CACHE.file(source)==recipe['input'] and
                              CACHE.file(reader)==recipe['reader'])
-    if not result[0] and SCOPE_NATIVE_INTERFACES:
-        from componentizer.scope.prepare import mark_native_interfaces
-        mark_native_interfaces(directory/'functions-0.tsv', SCOPE_NATIVE_INTERFACES)
     return result
 
 
@@ -1131,14 +1119,12 @@ def guest(build, run, indices, number, cpus):
         'if [ -n "$fields" ]; then /bin/busybox rm -f "$fields"; fi\n'
         'exit "$rc"\n')
     (fs/'one').chmod(0o755)
-    from componentizer.scope.prepare import stage_native_module
-    module_init = stage_native_module(run, fs)
     (fs/'init').write_text(f'''#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
 /bin/busybox mount -t proc proc /proc
 /bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox uname -a
-{module_init}echo WK_CPUS=$(/bin/busybox nproc)
+echo WK_CPUS=$(/bin/busybox nproc)
 /bin/busybox xargs -P {cpus} -n 1 /one < /ids
 echo WK_RESULTS_BEGIN
 /bin/busybox tar -cf - -C /output . | {compress} | /bin/busybox base64
@@ -1259,9 +1245,6 @@ def load_protocol(run, cpus=4, memory_mb=GUEST_MEMORY_MB):
     protocol = dict(verifier_log_level=2,section_layout='ordinary BPF sections',
                     guest_sysfs='mounted before loading',guest_cpus=cpus,
                     guest_memory_mb=memory_mb)
-    module = run/'scope-native.ko.gz'
-    if module.is_file():
-        protocol['scope_native_module_sha256'] = hashlib.sha256(gzip.decompress(module.read_bytes())).hexdigest()
     fields = run/'field-authority.tsv.gz'
     if fields.is_file():
         protocol['field_authority_sha256'] = hashlib.sha256(gzip.decompress(fields.read_bytes())).hexdigest()
@@ -1394,9 +1377,8 @@ def require_preparation_inputs():
 
 
 def run_once(args):
-    global FROZEN_STAGES, CACHE, SCOPE_NATIVE_INTERFACES
+    global FROZEN_STAGES, CACHE
     FROZEN_STAGES = None
-    SCOPE_NATIVE_INTERFACES = set()
     configure_image(args)
     snapshot = getattr(args,'compiler_snapshot',None)
     reuse_snapshot = reuse_prepared_snapshot(snapshot, getattr(args,'compare_stock',None) or getattr(args,'fresh_preparation',False))
@@ -1407,9 +1389,6 @@ def run_once(args):
     validate_options(args)
     key = source_key(); stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     run = ROOT/'results'/('wk-'+stamp); run.mkdir(parents=True)
-    module = getattr(args, 'scope_native_module', None)
-    if module is not None:
-        packed(run/'scope-native.ko.gz', module.read_bytes())
     build = ROOT/'.build/wk-whole-kernel'/stamp
     from tools.eval.whole_image.scratch_space import configured_build
     configured_build(build)
@@ -1516,7 +1495,6 @@ def run_once(args):
         llvm=subprocess.check_output(['llc-18', '--version'], text=True), git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
         measurement_protocol=dict(verifier_log_level=2,section_layout='ordinary BPF sections'),
         verifier_scope=getattr(args, 'verifier_scope', []),
-        scope_native_module_sha256=digest(module) if module is not None else None,
         compiler_snapshot=str(snapshot) if snapshot else None,
         stock_baseline=str(args.compare_stock) if getattr(args,'compare_stock',None) else None,
         kernel_configuration_delta=configuration_delta,
@@ -1583,10 +1561,6 @@ def run_once(args):
     if reuse_snapshot or getattr(args, 'prepared_snapshot', None):
         prepared = prepare_scope_source(args, build, run, prepared)
     prepared = prepare_scope_arguments(args, build, run, prepared)
-    if SCOPE_NATIVE_INTERFACES:
-        identity = json.loads(gzip.decompress((run/'identity.json.gz').read_bytes()))
-        identity['scope_native_interfaces'] = sorted(SCOPE_NATIVE_INTERFACES)
-        packed(run/'identity.json.gz', json.dumps(identity).encode())
     rc, text = inventory_table(build, prepared, build/'inventory',
                               run/'prepared-inventory.gz', 'image/prepared-inventory')
     if rc: raise RuntimeError(text)
@@ -1972,8 +1946,6 @@ def main():
     p.add_argument('--preparation-linker-map',type=Path,help='replay an explicitly recorded linker-map preparation input')
     p.add_argument('--verifier-scope', action='append', choices=['C', 'D', 'A', 'B'], default=[],
                    help='C: field-prototype callx; D: source context records; A: typed reads; B: mandatory source pointer invariants')
-    p.add_argument('--scope-native-module', type=Path,
-                   help='optional native module for replaying archived dispatcher preparations')
     p.add_argument('--native-boundary-data', type=Path, help='scoped boundary JSON; retain each root while marking its native calls')
     p.add_argument('--native-support', type=Path, help='retain named admitted bodies from this audited scoped run as real eBPF callees')
     p.add_argument('--field-authority', type=Path, help='compiler --load-table output for the selected L1 descriptor BTF; bound to each final function before load')

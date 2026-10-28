@@ -5864,7 +5864,7 @@ tools/componentizer/scope/build_open_field_calls.sh,"retired indirect dispatcher
 tools/componentizer/scope/commands.json,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/scope/open_field_calls.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
 tools/componentizer/scope/open_field_calls.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
-tools/componentizer/scope/prepare.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/scope/prepare.py,current callx preparation or loader,"Delete generated field modules, interface lists and their load gates; callx needs neither.",keep: direct callx route
 tools/componentizer/scope/replay_abi_metadata.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
 tools/componentizer/scope/test_argument_observations.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,delete assumption; keep source and scope controls
 tools/componentizer/scope/test_arguments.py,current source scope controls,Wide interfaces remain native instead of using the retired packet ABI.,keep: original ABI controls
@@ -5992,21 +5992,24 @@ tools/eval/whole_image/linked_coverage.py,retired replay controller,"Runs frozen
 tools/eval/whole_image/open_image_watch.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/eval/whole_image/pipeline.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/eval/whole_image/rebuild_snapshot.py,current safety control or diagnostic,Rebuilds committed sources for actual compiler regression diagnosis; no mandatory replay.,keep
-tools/eval/whole_image/run.py,current compiler wiring,Keep native va_list byte copies and fences; delete guarded ABI and dispatcher stages.,keep: current source operations
+tools/eval/whole_image/run.py,current callx preparation or loader,"Delete generated field modules, interface lists and their load gates; callx needs neither.",keep: direct callx route
 tools/eval/whole_image/scope_audit.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
 tools/eval/whole_image/scope_authority_replay.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
 tools/eval/whole_image/scope_baseline.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
 tools/eval/whole_image/scope_call_bindings.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
 tools/eval/whole_image/scope_class_compile.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
-tools/eval/whole_image/scope_class_load.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/eval/whole_image/scope_class_load.py,current callx preparation or loader,"Delete generated field modules, interface lists and their load gates; callx needs neither.",keep: direct callx route
 tools/eval/whole_image/scope_failures.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/eval/whole_image/scope_field_calls.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
 tools/eval/whole_image/scope_field_module.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
 tools/eval/whole_image/scope_fields_check.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
 tools/eval/whole_image/scope_input_replay.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
+tools/eval/whole_image/scope_interval.py,current callx preparation or loader,"Delete generated field modules, interface lists and their load gates; callx needs neither.",keep: direct callx route
 tools/eval/whole_image/scope_linker_replay.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
+tools/eval/whole_image/scope_load.py,current callx preparation or loader,"Delete generated field modules, interface lists and their load gates; callx needs neither.",keep: direct callx route
 tools/eval/whole_image/scope_loop_replay.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
 tools/eval/whole_image/scope_measure.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
+tools/eval/whole_image/scope_ready.py,current callx preparation or loader,"Delete generated field modules, interface lists and their load gates; callx needs neither.",keep: direct callx route
 tools/eval/whole_image/scope_recompile.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
 tools/eval/whole_image/source-callsite-types.json,retired target-set provenance,Source indirect calls use callx and field prototypes; no compiler target-set consumer remains,delete
 tools/eval/whole_image/source_callsite_types.py,retired target-set provenance,Source indirect calls use callx and field prototypes; no compiler target-set consumer remains,delete

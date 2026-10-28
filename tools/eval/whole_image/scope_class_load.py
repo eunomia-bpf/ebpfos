@@ -149,12 +149,7 @@ def main():
         return
     entries = json.loads((raw/'entries.json').read_text()); build = Path(config['compiler_after'])
     files = {'loader': build/'loader'}
-    # The saved C-prepared source requires its ordinary native interfaces in
-    # both arms, as in the parent census. Reuse the shared cold module loader.
-    from tools.componentizer.scope.prepare import stage_native_module
-    launch = stage_native_module(source, work)
-    if launch:
-        files['scope-native.ko'] = work/'scope-native.ko'
+    launch = ''
     for row in entries:
         n = row['index']; folder = work/(row['mode']+'-'+str(row['source_id']))
         files[str(n)+'.o'] = folder/'load.o'; files[str(n)+'.fields'] = folder/'fields.tsv'

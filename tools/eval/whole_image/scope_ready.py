@@ -37,7 +37,6 @@ def ready_objects(directory,excluded=(),limit=None,requested=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['raw','work','source','report','build','kernel-build']:p.add_argument('--'+name,type=Path,required=True)
-    p.add_argument('--module',type=Path)
     p.add_argument('--limit',type=int,default=128)
     p.add_argument('--guest-jobs',type=int,default=1)
     p.add_argument('--exclude',type=Path,action='append',default=[],help='Completed earlier ready-object function records')
@@ -71,7 +70,7 @@ def main():
         (''.join(json.dumps(dict(id=i,function=baseline[i]['function']))+'\n'for i in selection)).encode(),mtime=0))
     temporary.replace(destination/'selection.jsonl.gz')
     print('ready scope objects',len(selection),flush=True)
-    measured=verify(build,raw,selection,rows,work,a.module,a.guest_jobs)
+    measured=verify(build,raw,selection,rows,work,jobs=a.guest_jobs)
     collect_evidence(list(rows.values()))
     fields=['id','function','compiled','verification','admitted','own_body_verdict','verdict_cached']
     with(a.report/'functions.csv').open('w')as stream:
