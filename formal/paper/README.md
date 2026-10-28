@@ -14,6 +14,13 @@ certificates and a scoped-entry bridge, exercised in the kernel. Native
 extraction, JIT and lifecycle contracts remain explicit; arbitrary kernel
 bodies are outside that checked fragment.
 
+The object sections state checked creation, immutable method/layout selection,
+reference transfer, coupled factory return and final draining. The kernel
+object-table case exercises code retention with one layout; the in-process
+host also exercises differing layouts. Native allocation, field initialization
+and ownership extraction stay explicit contracts. The distributed section names
+finite and infinite proofs for exact node/version/response traces.
+
 The related-work section uses RELWORK's supplied primary-source assessment,
 including its reading limits. `related-work.md` preserves the handoff. The
 host repository's `docs/related-work/` contains the search rounds and full table.

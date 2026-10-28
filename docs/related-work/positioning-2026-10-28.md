@@ -278,6 +278,17 @@ native kernel/JIT, extraction and cold lifecycle contracts remain explicit;
 it does not establish a bridge for arbitrary kernel bodies. The additional
 plugin and storage/message instances retain their native implementation
 boundaries.
+The object extension now checks creation, ownership-reference transfer,
+descriptor survival, statically matched method/layout identities and final
+draining, coupled to the dependency registry. Factory return restores only its
+touched entries; required object entries born after capture remain runnable
+without old checkpoint values (Replacement.Objects.factory_return).
+The in-process instance supplies a concrete two-layout return witness and
+scoped contracts. The distributed instance additionally proves exact
+node/version/response trace refinement for finite and infinite request
+histories (Replacement.Rolling.Versioned.versioned_trace_equivalence and
+infinite_versioned_consistency). These additions do not prove native
+allocation, C field initialization, general compilation or Linux weak memory.
 Binding isolation is not heap isolation; exactness of an eligible inverse does
 not establish eventual eligibility. Controller bounds count scheduled work
 after boundaries, not arbitrary scheduler or source waits. The development's
@@ -375,7 +386,8 @@ Local old/new checks are the proof method, rather than the object of the theory.
 The mechanism is meaningful only when these parts fit together: a declared
 observation model; fixed operation configurations; private-memory separation;
 mutual representation preservation and compatible effects; state-preserving
-return with retained code; and explicit contracts for unverified surroundings.
+return with retained code and live object layouts; and explicit contracts for
+unverified surroundings.
 The [paper](../../formal/paper/main.tex) states this contract through checked
 Lean declarations, including its sequentially consistent memory model.
 
@@ -384,8 +396,14 @@ rely--guarantee, separation-based unloading, concurrent refinement and Cordis's
 realm/recovery foundation. It is not a claim to invent any of those parts.
 The general resource result also permits storage and messages: the rolling
 instance preserves the old reader's contract and request version through
-node-local changes, without implying consensus or partition-tolerant liveness.
+node-local changes, with exact version-labelled live/reference traces, without
+implying consensus or partition-tolerant liveness.
 The in-process instance is distinct and retains direct shared-memory access.
+Its typed lifetime model connects method selection to a surviving object's
+layout, while ordinary reference ownership permits transfer and final draining.
+Returning the factory preserves objects created since capture. This is part of
+the joint running-system contract, not a claim to originate permission-based
+unloading or object-bound updating. Those foundations must still be credited.
 
 Three boundaries prevent overclaiming. First, the local obligations are
 semantic proofs or explicit trust assumptions. Their existence does not show
@@ -398,7 +416,12 @@ and irreversible I/O cannot silently be undone.
 
 The scalar eBPFOS fragment now exports actual LLVM/ELF proof data, checks body
 refinement and local contracts, and demonstrates scoped versions and retained
-return in the kernel under KVM. It uses the existing native-callable global
+return in the kernel under KVM. A separate generated operations-table run tests
+object retention through factory return, duplicated references, controller
+handle release and final draining. The native host additionally exercises
+different live layouts; these executions do not substitute for the allocator,
+source/JIT or ownership-extraction contracts.
+The scalar fragment uses the existing native-callable global
 subprogram ABI; verifier load alone is not its source proof. Extending this to
 arbitrary kernel changes and discharging the remaining native/extraction/JIT
 interfaces remains implementation work, not an external blocker or a consequence

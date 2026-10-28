@@ -17,11 +17,14 @@ static conditions under which this system admits fixed-configuration operation
 traces, separation between scopes except through declared shared state, and
 safe return to retained configurations. The Lean development proves scoped trace refinement, private-memory
 non-interference, local two-version composition with live admission, conditional rollback
-availability and bounded controller progress. It also proves a staged
+availability and bounded controller progress. An object extension proves
+creation, retained method/layout compatibility, ownership transfer and draining;
+factory return preserves objects born after the checkpoint. It also proves a staged
 switch-history refinement, transfer simulations and a conditional
 verified-tier endpoint. A resource-parametric result also covers storage and
-messages; native plugin and rolling-node examples exercise the corresponding
-protocols. This draft distinguishes checked results from
+messages, including version-labelled rolling-request traces; native object,
+plugin and rolling-node examples exercise the corresponding protocols.
+This draft distinguishes checked results from
 remaining goals and from implementation obligations. It makes no claim that
 the Linux implementation already discharges all these obligations.
 \end{abstract}
@@ -217,6 +220,69 @@ supply another interpretation below. This theorem concerns representation
 preservation. It does not assert distributed consensus or the memory calculus's
 operation boundaries for an arbitrary resource interpretation.
 
+\section{Objects, layouts and draining}
+Extend the running state to $W=(S,O,F)$, where $O$ maps live object identities
+to descriptors and $F$ maps existing ownership references to objects.
+A descriptor contains the installed method patch and an immutable layout
+identity. Its method table agrees with the machine's bindings at that object's
+scope. Dead objects have no bindings; each ownership reference names a live
+object. These maps are ghost ownership facts, not runtime registries added to
+ordinary method calls.
+
+Creation publishes methods at a fresh object identity and supplies the first
+reference. Retaining creates another reference from an existing one; releasing
+forgets that reference. Calls borrow an existing right at entry.
+An active call keeps the descriptor live even if external references are
+released. Final removal requires no remaining references or active users, and
+clears only that object's bindings. It leaves ordinary memory unchanged.
+A concrete implementation must relate allocation, byte initialization and
+deallocation to these logical events under a platform contract; the model does
+not prove a C allocator.
+
+For a statically expected layout function $L(p,e)$, the table obligation is
+\[
+  \operatorname{methods}(O(i),i,e)=p
+  \Longrightarrow L(p,e)=O(i).\mathit{layout}.
+\]
+An initially typed world and a certificate for each newborn table suffice;
+existing objects reuse their certificates. Physical field offsets remain part
+of the executing-code interpretation, rather than a value inspected by the
+method.
+
+\begin{theorem}[Object methods and layout]
+While an object survives every step of a lifetime history, its descriptor is
+unchanged (\lean{Replacement.Objects.descriptor_history}). After a typed
+history, a selected method expects the object's retained layout
+(\lean{Replacement.Objects.method_layout_after_history}).
+\lean{Replacement.Objects.method_resident} keeps selected method code resident;
+\lean{Replacement.Objects.active_keeps_descriptor} prevents removal beneath an
+active object call.
+\lean{Replacement.Objects.object_system_call_safety} preserves the invariant
+that every active object call refers to a live descriptor.
+\end{theorem}
+The survivor premise excludes destruction followed by reuse of a logical
+identity. Ownership must account for escaped pointers and callbacks as well as
+external handles. This is a safety condition, not a claim that all objects
+eventually drain.
+
+\begin{theorem}[Creation and composition with object lifetime]
+\lean{Replacement.Objects.system_creation_available} constructs a creation step
+from freshness, scoped resident methods, and the existing well-formedness and
+call-lifetime invariants. No additional stack or dependency scan is a premise.
+For a certified provider family and accepted initial memory,
+\lean{Replacement.Objects.object_system_guarantees} proves configuration
+consistency, all representation invariants and each scope's isolated trace
+through creation, ownership transfer, draining, ordinary threads and dependency
+lifecycle steps sharing one binding table.
+\end{theorem}
+Freshness derives the absence of active users and dependent consumers; it does
+not ask the allocator to perform those checks. The object-world finite and
+infinite forms are \lean{Replacement.Objects.running_system} and
+\lean{Replacement.Objects.infinite_running_system}. These quantify over a
+certified provider family; the earlier admission results separately treat
+growth of that family. The theorems do not silently identify the object world
+with the staged controller or with a physical migration implementation.
+
 \section{Switch histories, progress and return}
 A staged switch has an invocation, private preparation steps, one commit or
 abort, and a response. Several scopes' switches may interleave. Its abstract
@@ -274,6 +340,29 @@ be reclaimed and still be promised an immediate admissible return.
 Backward acceptance follows from the representation envelope. Already completed
 I/O stays completed. A return changes code selection and carries current data;
 it is not an inverse of arbitrary work or unconditional termination.
+
+\begin{theorem}[Factory return with newborn objects]
+\lean{Replacement.Objects.factory_return} constructs a return in the coupled
+object/dependency system. From a well-formed typed world, a valid held checkpoint,
+affected operation boundaries and released affected dependency leases restore
+the touched bindings while preserving
+current data, every live object's descriptor and ownership references, layout
+validity and all required runnable entries. Only touched required entries need
+saved providers.
+\end{theorem}
+Required object entries created after capture may have no checkpoint values.
+They remain runnable because return frames untouched keys, rather than replacing
+the whole table with an obsolete snapshot. Returning a factory changes future
+construction; it does not change existing objects' methods or layouts.
+
+\begin{theorem}[Final draining]
+\lean{Replacement.Objects.system_removal_available} constructs final removal
+once the object's references, active calls and dependent consumers have
+drained. It preserves coupled well-formedness and call lifetime, clears the
+object's entries and keeps the current heap.
+\end{theorem}
+Code retirement still obeys residency and ownership. Neither final removal nor
+factory return reverses completed application work.
 
 \section{State transfer and the executing-code interface}
 A representation decodes concrete state into an abstract accepted state and
@@ -346,6 +435,19 @@ The original saved population is retained specially; arbitrary later historical
 generations are not automatically protected after retirement. The source map
 states this gap instead of claiming unconditional historical return.
 
+The object extension names creation-time map retention in
+\texttt{operations.c}, original Linux file ownership and final release,
+and the programs retained by operations maps. Its kernel example uses the
+production component library and generated verified BPF operation tables.
+Objects created under both generations keep their methods through factory
+return. A duplicated file reference remains usable after its original
+descriptor and version handle close. After factory detach and both controller
+handles close, old and new objects still invoke their retained implementations.
+Final close allows module removal. The kernel fixture keeps one physical object
+layout; the host below exercises two layouts.
+This test does not supply an arithmetic source/JIT certificate for the
+operations-table body or replace the native ownership and allocator contracts.
+
 \begin{theorem}[Compiled scalar leaves and scoped entry histories]
 \lean{Replacement.EBPFOS.Scalar.scalar_trace}.\quad
 Every execution of an instruction-certified scalar leaf preserves every memory
@@ -407,6 +509,25 @@ are compared after each batch. No permission or version test is added inside
 the function. This is an executable illustration, not a verified C compiler
 bridge or a general theorem about relaxed-memory programs.
 
+\begin{theorem}[Object-host return and scoped execution]
+\lean{Replacement.Plugin.Objects.layouts_coexist} establishes simultaneous
+old/new typed descriptors.
+\lean{Replacement.Plugin.Objects.return_preserves_newborn_objects} constructs
+an actual coupled factory return preserving both layouts, required runnable
+entries and their direct-read results, although both object entries were absent
+at capture. \lean{Replacement.Plugin.Objects.object_host_guarantees} applies
+the local scoped certificate to arbitrary admitted object-host histories.
+\end{theorem}
+The separate native object host uses different C structs with different value
+field offsets, immutable operation tables and direct method reads. Workers hold
+ordinary ownership references across a batch; no call counter or layout test
+is added to the loop. The factory returns while both generations remain live.
+The old object drains on its worker's final release; a transferred reference
+keeps the new one usable. A subsequent construction uses the old factory.
+The model's factory entry denotes selection metadata, and logical addresses
+encode object identity and layout. C allocation, constructor initialization and
+field lowering remain explicit native contracts.
+
 \paragraph{Distributed rolling upgrade.}
 \lean{Replacement.Rolling.rolling_composition} instantiates resource
 composition with stored keys and outgoing replies. A reply is enabled only
@@ -418,10 +539,24 @@ request version and every acknowledged key through node-local changes.
 when the old reader returns. The incompatible loss of an acknowledged key is
 rejected by \lean{Replacement.Rolling.lost_acknowledgement_rejected}.
 
+\begin{theorem}[Version-labelled rolling requests]
+\lean{Replacement.Rolling.Versioned.versioned_trace_equivalence} maps each
+admitted live history from a coherent accepted initial cluster to a
+fixed-version request history with exactly the same
+node, producing-version and response trace, while preserving all acknowledged
+keys. The explicit infinite-stream form is
+\lean{Replacement.Rolling.Versioned.infinite_versioned_consistency}.
+\end{theorem}
+Live actions select current code; reference actions select captured code.
+Their equality follows from initial coherence and drained replacement, rather
+than an equality test required on every action.
+
 The native illustration runs separate TCP nodes and a storage service.
 Concurrent clients use different node versions; one drained node upgrades and
 returns while storage outlives it. Data retention across worker replacement is
-tested. Storage-service or machine crashes, arbitrary wire/schema changes,
+tested by reading it before any new writes. The workers have separate compiled
+implementations selected at deployment, without a per-message version guard.
+Storage-service or machine crashes, arbitrary wire/schema changes,
 partitions, eventual delivery and consensus are outside this fragment.
 No C-to-Lean bridge is claimed. Shared resources here are storage and messages;
 this case is separate from the direct-memory plugin host.
@@ -443,7 +578,9 @@ completed static checker for arbitrary changed Linux code. It also makes no univ
 priority claim, no proof-size or checking-cost comparison without a current
 measurement, and no runtime performance claim from a proof build.
 Model controller bounds do not establish fairness or eventual quiescence.
-Object lifetime allocation/free, unrestricted migration and the Linux memory
+Logical object lifetime, retained method/layout compatibility and draining are
+checked; physical allocation, byte initialization and native ownership
+extraction remain contracts. Unrestricted migration and the Linux memory
 model remain outside the checked fragment. These are limits on the theorem's
 application, not conclusions inferred from a passing load or finite stress run.
 
