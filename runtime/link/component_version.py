@@ -53,6 +53,10 @@ def _library(path=None):
         function.restype = C.c_int
     lib.rt_component_version_close.argtypes = [pointer]
     lib.rt_component_version_close.restype = None
+    target = getattr(lib, 'rt_component_version_add_target', None)
+    if target is not None:
+        target.argtypes = [pointer, C.c_char_p, C.c_char_p]
+        target.restype = C.c_int
     lib.rt_component_version_load.argtypes = [pointer, C.c_char_p, C.c_char_p]
     lib.rt_component_version_load.restype = C.c_int
     for name in ('pin', 'unpin'):
@@ -174,6 +178,11 @@ class ComponentVersion:
         function = self.lib.rt_component_version_reopen if pinned else self.lib.rt_component_version_open
         _check(function(_text(path), names, len(members), roots, len(entries), C.byref(self.handle)))
         try:
+            for binding in component.get('entry_bindings', []):
+                target = getattr(self.lib, 'rt_component_version_add_target', None)
+                if target is None:
+                    raise OSError(errno.EOPNOTSUPP, 'component library lacks native target bindings')
+                _check(target(self.handle, _text(binding['function']), _text(binding['target'])))
             for table in sorted(component.get('operations_tables', []), key=lambda t: t['symbol']):
                 if table.get('path'):
                     raise OSError(errno.EOPNOTSUPP, 'nested operations tables require native BTF support')

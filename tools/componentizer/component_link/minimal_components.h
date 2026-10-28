@@ -105,7 +105,10 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   }
   std::string name="function:"+*members.begin();
   for(auto &member:members)assignments.push_back(json::Object{{"function",member},{"component",name}});
-  json::Array tables,bindings,tableRefusals;
+  json::Array tables,bindings,tableRefusals,entryBindings;
+  for(auto id:ids)if(nodes[id].body&&entryNames.count(nodes[id].name))
+   for(auto &target:nodes[id].definitions)if(kinds[target]!="discarded_text")
+    entryBindings.push_back(json::Object{{"function",nodes[id].name},{"target",target}});
   for(auto &value:tableRows) {
    const auto &table=*value.getAsObject();json::Array selected;
    for(auto &binding:*table.getArray("bindings"))
@@ -126,7 +129,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   }
   components.push_back(json::Object{{"id",name},{"kind","function"},
    {"members",strings(members)},{"source_functions",strings(sourceMembers)},
-   {"entry_points",strings(entryNames)},{"imports",strings(imports)},
+   {"entry_points",strings(entryNames)},{"entry_bindings",std::move(entryBindings)},{"imports",strings(imports)},
    {"unbound_entries",strings(unbound)},{"native_only_holders",strings(nativeHolders)},{"boot_only",boot},
    {"inline_ranges_complete",!missing},{"open_indirect_calls",int64_t(indirect)},
    {"assembly_sites",int64_t(assembly)},{"owned_types",json::Array{}},

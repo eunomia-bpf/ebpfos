@@ -3,7 +3,12 @@
 Apply `pahole-static-storage.patch` to upstream dwarves/pahole v1.31
 (`1f2805b6`). It extends the existing `global_var` feature to function-local
 static storage. Use this encoder through the normal image builder's `--pahole`
-argument; ordinary `prepare_global_vars.cpp`, storage views, native contract
+argument. Also apply `pahole-linkage-name.patch` when DWARF source names differ
+from native symbol names. It reads standard DW_AT_linkage_name with the MIPS
+fallback, matches an actual ELF symbol and emits that symbol for a single-symbol
+function group. Compiler-suffix lookup retains its existing prototype and
+ambiguity checks. The change describes functions; it adds no pointer authority.
+Ordinary `prepare_global_vars.cpp`, storage views, native contract
 preparation and BTF ID resolution still run before loading the image.
 
 The encoder selects a local ELF object by its native DWARF address, section

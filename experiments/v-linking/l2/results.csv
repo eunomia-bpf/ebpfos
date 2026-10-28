@@ -5,3 +5,10 @@ L2,kvm-second,passed,two components; five BPF members; three entry programs; joi
 L2,whole-image,blocked,WK W2 compiled dependency and logical ABI entry preparation incomplete; Native-only inline holders cannot be silently omitted,experiments/wk-whole-kernel/w2/config.json
 L2,missing-native-inline-holder,passed,Native-only holders remain required members and entries; incomplete BPF object preparation refuses,results/v-l2/host03.log
 L2,make-test,passed,1558 host passed;5 skipped;53 guest deselections;346 compiler passed;201 unsupported; later Native-holder packaging test also passed,results/v-l2/make-test.log
+L2,native-symbol-bindings,passed,43 real KVM checks;2 components;3 entry programs;4 native targets; shared program target update/pin/reopen/detach; scalar verified fixture only,results/v-l2-bindings/guest03
+L2,current-C4-build,failed_then_repaired_upstream,committed verifier referred to pending P C4 btf_record_return_words and returns_two_regs declarations; initial V test uses coherent protected L3 baseline; current committed integration follows,results/v-l2-bindings/incomplete-C4-build.log
+L2,BTF-linkage-names,fixed,pahole omitted asm-labelled functions; standard DWARF linkage name now selects actual ELF entry; full symbol emitted for single-symbol groups,tools/componentizer/native_set/pahole-linkage-name.patch
+L2,module-BTF,failed_then_rebuilt,distilled address_space matched multiple base records; ordinary full split BTF against the exact executed image retained validation,results/v-l2-bindings/guest
+L2,prepare-debug,failed_then_fixed,RemapFunction cloned a compile unit not in llvm.dbg.cu; shared rebaseDebugSubprogram preserves source types and units,results/v-l2-bindings/prepare.log
+L2,make-test-bindings,passed,1566 host passed;5 skipped;346 compiler passed;201 unsupported; latest named and mixed-tier tests also pass,results/v-l2-bindings/make-test.log
+L2,dependency,P_C4_unfinished,whole-image entry ABI still depends on P C4 aggregate/calling-convention completion; V symbol binding and packaging are implemented; WK owns W2 full-set integration,docs/implementation.md:C4;experiments/wk-whole-kernel/w2/config.json

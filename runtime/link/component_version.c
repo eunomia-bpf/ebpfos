@@ -26,6 +26,7 @@ int rt_component_module_unload(const char *name)
 
 struct member {
  char *name, *target;
+ char **bindings;size_t binding_count;
  struct bpf_program *program;
  int fd, entry, kind; /* BTF global=1, static=2; staged native=3 */
  char *log;
@@ -91,6 +92,8 @@ void rt_component_version_close(struct rt_component_version *version)
  if (version->skeleton) bpf_object__destroy_skeleton(version->skeleton);
  for (size_t i = 0; i < version->count; ++i) {
   if (!version->skeleton && version->members[i].fd >= 0) close(version->members[i].fd);
+  for(size_t b=0;b<version->members[i].binding_count;++b)free(version->members[i].bindings[b]);
+  free(version->members[i].bindings);
   free(version->members[i].name);free(version->members[i].target);free(version->members[i].log);
  }
  for (size_t i = 0; i < version->table_count; ++i) {
@@ -230,6 +233,22 @@ int rt_component_version_reopen(const char *directory, const char *const *member
 fail:
  rt_component_version_close(v);return error;
 }
+int rt_component_version_add_target(struct rt_component_version *v,const char *member,const char *target)
+{
+ struct member *entry=find_member(v,member);char *name;char **grown;
+ if(!entry||!entry->entry||!target||!*target)return -EINVAL;
+ for(size_t i=0;i<entry->binding_count;++i)if(!strcmp(entry->bindings[i],target))return -EEXIST;
+ name=strdup(target);if(!name)return -ENOMEM;
+ grown=realloc(entry->bindings,(entry->binding_count+1)*sizeof(*grown));
+ if(!grown){free(name);return -ENOMEM;}
+ entry->bindings=grown;entry->bindings[entry->binding_count++]=name;return 0;
+}
+static size_t target_count(const struct rt_component_version *v)
+{
+ size_t count=0;for(size_t i=0;i<v->count;++i)if(v->members[i].entry)
+  count+=v->members[i].binding_count?v->members[i].binding_count:1;
+ return count;
+}
 static int prepare_tables(struct rt_component_version *v, const char *module);
 static int populate_tables(struct rt_component_version *v);
 int rt_component_version_load(struct rt_component_version *v, const char *logs, const char *module)
@@ -252,7 +271,8 @@ int rt_component_version_load(struct rt_component_version *v, const char *logs, 
  error = prepare_tables(v,module);if (error) return error;
  for (size_t i = 0; i < v->count; ++i) {
   if (!v->members[i].entry) continue;
-  error = bpf_program__set_attach_target(v->members[i].program,0,v->members[i].target);
+  error = bpf_program__set_attach_target(v->members[i].program,0,
+   v->members[i].kind!=3&&v->members[i].binding_count?v->members[i].bindings[0]:v->members[i].target);
   if (error) return error;
  }
  if (logs) {
@@ -328,9 +348,10 @@ int rt_component_version_member_entry(const struct rt_component_version *v, size
 {return i < v->count ? v->members[i].entry : -EINVAL;}
 static int entry_programs(const struct rt_component_version *v, int **out)
 {
- int *programs = calloc(v->entry_count,sizeof(*programs));size_t n = 0;
+ int *programs = calloc(target_count(v),sizeof(*programs));size_t n = 0;
  if (!programs) return -ENOMEM;
- for (size_t i = 0; i < v->count; ++i) if (v->members[i].entry) programs[n++] = v->members[i].fd;
+ for (size_t i = 0; i < v->count; ++i) if (v->members[i].entry)
+  for(size_t b=0;b<(v->members[i].binding_count?v->members[i].binding_count:1);++b)programs[n++]=v->members[i].fd;
  *out = programs;return 0;
 }
 static int create_link(struct rt_component_version *v, const char *module, int cgroup, int objects, unsigned int flags)
@@ -351,13 +372,16 @@ static int create_link(struct rt_component_version *v, const char *module, int c
   types = btf__load_from_kernel_by_id_split(id,base);
   error = libbpf_get_error(types);if (error) {types = NULL;goto done;}
  }
- size_t count = objects ? 0 : v->entry_count;
+ size_t count = objects ? 0 : target_count(v);
  targets = calloc(count ? count : 1,sizeof(*targets));if (!targets) {error = -ENOMEM;goto done;}
  error = entry_programs(v,&programs);if (error) goto done;
  size_t n = 0;
  for (size_t i = 0; i < v->count; ++i) if (!objects && v->members[i].entry) {
-  int target = btf__find_by_name_kind(types ? types : base,v->members[i].name,BTF_KIND_FUNC);
-  if (target < 0) {error = target;goto done;}targets[n++] = target;
+  struct member *member=&v->members[i];
+  for(size_t b=0;b<(member->binding_count?member->binding_count:1);++b) {
+   int target = btf__find_by_name_kind(types ? types : base,member->binding_count?member->bindings[b]:member->name,BTF_KIND_FUNC);
+   if (target < 0) {error = target;goto done;}targets[n++] = target;
+  }
  }
  int *tables = NULL;
  if (v->table_count) {
@@ -396,8 +420,8 @@ static int update_link(struct rt_component_version *v, int link,
  struct bpf_link_info info = {};uint32_t size = sizeof(info);
  int error = bpf_link_get_info_by_fd(link,&info,&size);if (error) return error;
  if (info.type != BPF_LINK_TYPE_ENTRY || info.entry.operations_count != v->table_count ||
-     (info.entry.count && info.entry.count != v->entry_count)) return -EINVAL;
- if (expected && (expected->entry_count != v->entry_count || expected->table_count != v->table_count)) return -EINVAL;
+     (info.entry.count && info.entry.count != target_count(v))) return -EINVAL;
+ if (expected && (target_count(expected) != target_count(v) || expected->table_count != v->table_count)) return -EINVAL;
  int *programs = NULL, *previous = NULL, *tables = NULL, *old_tables = NULL;
  error = entry_programs(v,&programs);if (error) return error;
  if (expected) {error = entry_programs(expected,&previous);if (error) goto done;}

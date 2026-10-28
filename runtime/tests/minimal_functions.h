@@ -1,4 +1,8 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
+#ifdef NATIVE_ENTRY_NAMES
+long rt_min_a(long) __asm__("rt_min_native_a");
+long rt_min_b(long) __asm__("rt_min_native_b");
+#endif
 #ifndef STEP
 #define STEP 1
 #endif
@@ -8,3 +12,7 @@ static INTERNAL long rt_min_bridge(long x) { return rt_min_noinstr(x); }
 ENTRY long rt_min_a(long x) { return rt_min_bridge(x)+rt_min_inline(x); }
 ENTRY long rt_min_b(long x) { return rt_min_bridge(x)+2; }
 ENTRY long rt_min_c(long x) { return x+7; }
+#ifdef MINIMAL_SOURCE_TABLE
+struct rt_min_table {long (*first)(long);long (*second)(long);};
+const struct rt_min_table rt_min_operations __attribute__((used)) = {rt_min_a,rt_min_b};
+#endif

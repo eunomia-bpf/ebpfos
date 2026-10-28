@@ -24,6 +24,7 @@ int rt_component_version_open(const char *object, const char *const *members,
 int rt_component_version_reopen(const char *directory, const char *const *members,
                                size_t count, const char *const *entries, size_t entry_count,
                                struct rt_component_version **out);
+int rt_component_version_add_target(struct rt_component_version *,const char *member,const char *target);
 int rt_component_version_load(struct rt_component_version *version, const char *log_directory, const char *module);
 int rt_component_version_pin(struct rt_component_version *version, const char *directory);
 int rt_component_version_unpin(struct rt_component_version *version, const char *directory);

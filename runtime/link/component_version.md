@@ -48,7 +48,8 @@ the existing component-program flag and BTF target information. This adds nothin
 compiler-produced BPF IR before loading it. `--prepare-only` builds and inspects
 without loading. `ComponentVersion.build(component, ir, work=..., out=...)`
 is the library operation. The LLVM packager retains the existing ABI entry
-programs, removes internal descriptor roots, promotes member bodies to global
+programs, records explicit `entry_bindings` from source names to final native
+symbols, removes internal descriptor roots, promotes member bodies to global
 subprograms and preserves their argument annotations. It does not infer new
 pointer authority or fabricate bodies missing from the input IR. Operations
 map markers are generated for BPF and Native objects alike. The loader gets

@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #define INTERNAL __attribute__((noinline,optnone))
 #define ENTRY __attribute__((noinline,optnone,patchable_function_entry(5,0)))
+#define MINIMAL_SOURCE_TABLE
 #include "minimal_functions.h"
-struct rt_min_table {long (*first)(long);long (*second)(long);};
-const struct rt_min_table rt_min_operations __attribute__((used)) = {rt_min_a,rt_min_b};
 static const void *const entries[] = {rt_min_a,rt_min_b,rt_min_c};
 const void *const *const ebpfos_native_entry_functions = entries;
 const unsigned ebpfos_native_entry_function_count = 3;

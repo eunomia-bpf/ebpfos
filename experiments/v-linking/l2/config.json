@@ -1,12 +1,19 @@
 {
   "item": "L2",
-  "status": "partial; whole-image packaging blocked",
+  "status": "entry bindings implemented; whole-image native ABI dependency is P C4",
   "inputs": "/workspaces/v-inputs/l2",
   "raw": "results/v-l2",
   "image": "/workspaces/v-inputs/l1/bzImage",
   "source": "runtime/tests/minimal_functions.h",
   "compiler": "Clang/LLVM 18.1.3",
   "scope": "real IR/native component partition and real KVM entry transactions; no whole-image or verification-closure claim",
-  "blocker": "Whole-image compiled dependency and logical-ABI preparation remains incomplete in WK W2; automatic native-only inline holders remain explicit blocked members.",
-  "blocker_evidence": "experiments/wk-whole-kernel/entry-preparation-final-20261027/whole-image.csv"
+  "blocker": "P C4 native aggregate/calling-convention completion; WK owns W2 integration, not V missing code",
+  "blocker_evidence": "docs/implementation.md:C4",
+  "entry_bindings": {
+    "inputs": "/workspaces/v-inputs/l2-bindings",
+    "scope": "actual native symbols distinct from source entries; one program may target multiple original entries",
+    "pahole": "1.31 plus existing static-storage and new linkage-name patches",
+    "stable_test_reference": "/workspaces/v-inputs/l3/kernel-source",
+    "integration": "current committed kernel build in progress"
+  }
 }

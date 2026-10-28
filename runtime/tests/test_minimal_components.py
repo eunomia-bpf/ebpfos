@@ -25,6 +25,7 @@ def test_minimal_partition_and_single_component_object(tmp_path):
     assert len(components) == 2
     assert set(joined['members']) == {'rt_min_a','rt_min_b','rt_min_bridge','rt_min_noinstr'}
     assert joined['entry_points'] == ['rt_min_a','rt_min_b']
+    assert joined['entry_bindings'] == [dict(function=n,target=n) for n in joined['entry_points']]
     assert joined['replaceable'] and not joined['unbound_entries']
     assert joined['operations_tables'] == [dict(symbol='rt_min_operations',type='rt_min_table',path='')]
     assert joined['bindings'] == [dict(table='rt_min_operations',slot='first',function='rt_min_a'),
@@ -54,6 +55,20 @@ def test_minimal_partition_and_single_component_object(tmp_path):
     assert all('rt_min_c' not in line and '@third(' not in line for line in definitions)
     assert all('.noinstr.text' not in line for line in definitions)
     assert sum('section "component/' in line for line in definitions) == 2
+
+    # Final native labels can differ while source declaration identities stay
+    # unchanged. Keep the source members and bind the actual native symbols.
+    subprocess.run(['clang-18','-g','-O2','-fno-pie','-no-pie','-DNATIVE_ENTRY_NAMES',
+                    source,'-o',tmp_path/'native-names'],check=True)
+    named = json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc',tmp_path/'native-names','--components']))
+    named = next(c for c in named['components'] if 'rt_min_a' in c['members'])
+    assert named['entry_bindings'] == [dict(function='rt_min_a',target='rt_min_native_a'),
+                                       dict(function='rt_min_b',target='rt_min_native_b')]
+    ComponentVersion.build(named,tmp_path/'input.bc',work=tmp_path/'named',out=tmp_path/'named.o')
+    with ComponentVersion(named,tmp_path/'named.o') as version:
+        assert len(version.programs()) == 2
+        assert version.verification()['global_members'] == 4
 
     with ComponentVersion(joined,tmp_path/'component.o') as version:
         assert version.tables() == [dict(name='rt_min_operations',fd=-1)]

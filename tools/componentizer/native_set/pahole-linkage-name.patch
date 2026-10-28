@@ -1,0 +1,38 @@
+--- a/dwarf_loader.c
++++ b/dwarf_loader.c
+@@ -1508 +1508,3 @@
+-		func->linkage_name    = attr_string(die, DW_AT_MIPS_linkage_name, conf);
++		func->linkage_name    = attr_string(die, DW_AT_linkage_name, conf);
++		if (!func->linkage_name)
++			func->linkage_name = attr_string(die, DW_AT_MIPS_linkage_name, conf);
+--- a/btf_encoder.c
++++ b/btf_encoder.c
+@@ -1353 +1353 @@
+-	name = func->name;
++	name = func->sym_cnt == 1 ? func->syms[0].name : func->name;
+@@ -1525 +1525,19 @@
+-	return bsearch(&key, funcs->entries, funcs->cnt, sizeof(key), elf_function__name_cmp);
++	struct elf_function *found;
++	const char *dot;
++	char *prefix;
++
++	found = bsearch(&key, funcs->entries, funcs->cnt, sizeof(key), elf_function__name_cmp);
++	if (found || !(dot = strchr(name, '.')))
++		return found;
++	prefix = strndup(name, dot - name);
++	if (!prefix)
++		return NULL;
++	key.name = prefix;
++	found = bsearch(&key, funcs->entries, funcs->cnt, sizeof(key), elf_function__name_cmp);
++	free(prefix);
++	/* The lookup table groups compiler suffixes. Accept a linkage name
++	 * only when that exact ELF symbol is in the selected group. */
++	for (unsigned int i = 0; found && i < found->sym_cnt; ++i)
++		if (!strcmp(name, found->syms[i].name))
++			return found;
++	return NULL;
+@@ -2799 +2817,3 @@
+-			name = function__name(fn);
++			name = function__linkage_name(fn);
++			if (!name)
++				name = function__name(fn);

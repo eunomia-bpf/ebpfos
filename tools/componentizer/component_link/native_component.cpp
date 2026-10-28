@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Package compiler-selected resident bodies as one ordinary libbpf object.
+#include "../debug_linkage.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
@@ -120,6 +121,28 @@ static int packageIR(const char *catalog, const char *input, const char *output)
       !members.count(function.getName().str()) && !programs.count(&function)) {
     function.deleteBody();function.setSection("");
     function.setLinkage(GlobalValue::ExternalLinkage);
+  }
+  if(auto *bindings=component->getArray("entry_bindings")) {
+    std::map<std::string,SmallVector<Metadata *,4>> tags;
+    for(auto &value:*bindings) {
+      auto *binding=value.getAsObject();if(!binding)return 2;
+      auto name=text(*binding,"function"),target=text(*binding,"target");
+      if(!entries.count(name)){errs()<<"target binding is not an entry\n";return 2;}
+      if(name==target||nativeEntries.count(name))continue;
+      tags[name].push_back(MDNode::get(context,{MDString::get(context,"btf_decl_tag"),
+        MDString::get(context,"component.target/"+target)}));
+    }
+    for(auto &[name,added]:tags) {
+      auto *function=module->getFunction(name);auto *scope=function?function->getSubprogram():nullptr;
+      if(!scope){errs()<<"entry binding needs source BTF\n";return 2;}
+      SmallVector<Metadata *,8> annotations(scope->getAnnotations().begin(),scope->getAnnotations().end());
+      annotations.append(added.begin(),added.end());
+      auto *replacement=DISubprogram::getDistinct(context,scope->getScope(),scope->getName(),scope->getLinkageName(),
+        scope->getFile(),scope->getLine(),scope->getType(),scope->getScopeLine(),scope->getContainingType(),scope->getVirtualIndex(),
+        scope->getThisAdjustment(),scope->getFlags(),scope->getSPFlags(),scope->getUnit(),scope->getTemplateParams(),scope->getDeclaration(),
+        scope->getRetainedNodes(),scope->getThrownTypes(),MDTuple::get(context,annotations),scope->getTargetFuncName());
+      ebpfos::rebaseDebugSubprogram(*function,replacement);
+    }
   }
   if (auto *tables=component->getArray("operations_tables");tables&&!tables->empty()) {
     DIBuilder debug(*module);auto *file=debug.createFile("component-operations",".");

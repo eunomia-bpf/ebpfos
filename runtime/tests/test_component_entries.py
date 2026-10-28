@@ -86,6 +86,7 @@ def test_packaging_preserves_a_native_boundary(artifacts, tmp_path):
         '-I/usr/include/x86_64-linux-gnu',ROOT/'runtime/tests/component_native_versions.bpf.c',
         '-c','-o',tmp_path/'input.bc'],check=True)
     component=dict(members=['rt_component_a','rt_component_b'],entry_points=['rt_component_a','rt_component_b'])
+    component['entry_bindings'] = [dict(function=n,target='native_'+n) for n in component['entry_points']]
     ComponentVersion.build(component,tmp_path/'input.bc',work=tmp_path/'build',out=tmp_path/'output.o')
     with ComponentVersion(component,tmp_path/'output.o',library=library) as version:
         counts=version.verification()
