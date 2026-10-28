@@ -1,0 +1,27 @@
+{
+  "source": "/workspaces/repository/results/wk-20261026T031352Z",
+  "images": "/workspaces/u-inputs/E-20261028/image",
+  "selection": "/workspaces/repository/results/u-wave38-20261027/selection.json",
+  "canonical": "/workspaces/canonical/20261006-2d3e88d9f",
+  "plain_source": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+  "tagged_source": "/workspaces/u-inputs/E-20261028/source-E.bc",
+  "reader": "/workspaces/u-inputs/wave38-20261027/effects-reader",
+  "checker": "/workspaces/u-inputs/wave38-20261027/effects-checker",
+  "raw": "results/u-E-20261028/effects",
+  "actual_checker_calls": 138,
+  "final_comparisons": 132,
+  "final_allow": 132,
+  "initial_refusals": 3,
+  "source_context_completion": {
+    "direct_call_closure": [
+      "ops_references_ip",
+      "ftrace_find_tramp_ops_next",
+      "propagate_mount_busy"
+    ]
+  },
+  "checker_sha256": "1c80f54c9ab89c72cca5c6532384db9a41c228f439b99583bf2e0cdf3d6af3cf",
+  "reader_sha256": "3b09d0bd0f4e8791fbd35ce661286ecaa6a8bfa7a99137407aff020b9aadb4d0",
+  "program_execution": false,
+  "code_equivalence_proved": false,
+  "protocol_progress_proved": false
+}
