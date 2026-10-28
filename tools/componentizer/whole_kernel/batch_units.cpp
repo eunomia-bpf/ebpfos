@@ -30,6 +30,7 @@
 #include "../plan/asm_direction_abi.h"
 #include "assembly_declarations.h"
 #include "owned_types.h"
+#include "field_ranges.h"
 #include "../native_set/extracted_declarations.h"
 #include "../native_set/call_witness.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -240,6 +241,8 @@ int main(int argc, char **argv) {
   ebpfos::resolveLinkerDataAliases(*source, LinkerMap);
   if (Prepare)
     errs()<<"OWNED_TYPES types="<<ebpfos::owned_types::analyze(*source)<<'\n';
+  if (Prepare)
+    errs()<<"FIELD_RANGES fields="<<ebpfos::field_ranges::analyze(*source)<<'\n';
   // RAUW of a function alias must also update references in unread bodies.
   // Preserve the existing eager canonicalization for such modules. Prepared
   // image inputs have already had these aliases canonicalized.
@@ -509,6 +512,18 @@ int main(int argc, char **argv) {
           unit->getOrInsertNamedMetadata("ebpfos.owned.types")->addOperand(
               MapMetadata(fact,mapping,RF_None,nullptr,&references));
       }
+    if(auto *facts=source->getNamedMetadata("ebpfos.field.ranges")) {
+      DebugInfoFinder debug;debug.processModule(*unit);
+      for(auto *fact:facts->operands()) {
+        auto *record=dyn_cast<DICompositeType>(fact->getOperand(0));bool used=false;
+        for(auto *type:debug.types())if(auto *candidate=dyn_cast<DICompositeType>(type)) {
+          std::set<std::pair<DIType *,DIType *>> seen;
+          if(ebpfos::owned_types::sameLayout(record,candidate,seen)){used=true;break;}
+        }
+        if(used)unit->getOrInsertNamedMetadata("ebpfos.field.ranges")->addOperand(
+          MapMetadata(fact,mapping,RF_None,nullptr,&references));
+      }
+    }
     StripDeadDebugInfoPass().run(*unit, analyses);
     if (verifyModule(*unit, &errs())) return 1;
     raw_fd_ostream stream(Out + "/" + std::to_string(index) + ".bc", ec);
