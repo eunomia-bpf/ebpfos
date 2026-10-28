@@ -1,0 +1,57 @@
+{
+  "raw": "results/u-percpu-20261028",
+  "disk_stop": {
+    "pid": 2388256,
+    "stopped": 1793158595.8790984,
+    "signal": "SIGSTOP process group",
+    "reason": "Coordinator 2026-10-28 03:25 disk emergency; no new large outputs until hourly check reports over 30 GB free",
+    "completed_pairs": 1282
+  },
+  "compiler_source_before": "/workspaces/u-inputs/percpu-20261028/before-source",
+  "compiler_source_after": "/workspaces/u-inputs/percpu-20261028/after-source",
+  "candidate_change": "Treat a per-CPU pointer slot as pointer storage for source/native layout identity; named pointee identity is nominal and object uses keep their layout checks. Reuse the existing typed current_task producer; add no KOperation.",
+  "inputs": "/workspaces/u-inputs/priority4-20261027/percpu/inputs",
+  "frozen_names": "/workspaces/u-inputs/priority4-20261027/percpu/frozen-names.json",
+  "selection": "/workspaces/u-inputs/priority4-20261027/percpu/recovered-selection.json",
+  "before_after_artifacts": "same 44 retained wave38 artifacts except freshly built before/after kop-bindings.so",
+  "BPF_compiler": "LLVM 18.1.3; BPF v4; frozen stage recipe",
+  "native_BTF": ".build/wk-link-image/image/vmlinux",
+  "controls": {
+    "argv": [
+      "/workspaces/u-inputs/percpu-20261028/compiler-after/read-producer-controls",
+      "/workspaces/u-inputs/priority4-20261027/percpu/diagnostic-canonical/59.bc",
+      ".build/wk-link-image/image/vmlinux"
+    ],
+    "rc": 0,
+    "stdout": "case,passed\nchecked-read-no-template-initializer,1\nchecked-read-null-template,1\nmissing-source-type-refuses,1\nconstant-source-refuses,1\nthread-local-source-refuses,1\nunrelated-section-refuses,1\nforged-metadata-unrelated-symbol-refuses,1\nwrong-storage-type-refuses,1\nproducer-repeat-revalidated,1\n",
+    "stderr": "Per-CPU initializer violates field obligation: current_task\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU initializer violates field obligation: current_task\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU initializer violates field obligation: current_task\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU initializer violates field obligation: current_task\nPer-CPU original symbols: 0 matching storage layouts\n"
+  },
+  "full_class_route_counts": "not complete; no accepted 1901-way route partition or admission gain",
+  "whole_image_gain_accepted": false,
+  "body_execution": false,
+  "raw_retirement": [
+    {
+      "raw": "/workspaces/repository/results/u-priority4-20261027",
+      "pushed_evidence": [
+        "293862c37eff4869bc716fd9ec49c606c1d7021b",
+        "5e8a79d28e974b05e7a71617610812ce2955606f",
+        "b066612c4bd8a8025343f434184665ff131c3992"
+      ],
+      "deleted": 1793158686.7191327
+    },
+    {
+      "raw": "/workspaces/repository/results/u-low-level-20261027",
+      "pushed_evidence": [
+        "6d7cbad2f27f1a0ce962028875192e542983fd3b"
+      ],
+      "deleted": 1793158686.9054391
+    },
+    {
+      "raw": "/workspaces/repository/results/u-wave38-20261027",
+      "pushed_evidence": [
+        "60026b2054d9946260ee79a3e95570fff4e98f7f"
+      ],
+      "deleted": 1793158687.0770102
+    }
+  ]
+}

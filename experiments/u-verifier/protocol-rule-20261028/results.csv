@@ -1,0 +1,67 @@
+id,function,paired_prepared,causal_comparison,comparison_status,instructions_equal,permissions_equal,native_call_reference_positions_match,before_body,after_body,before_rc,after_rc,causal_body_gain,causal_complete_gain,protocol_rule_used,after_class,after_message,native_progress_assumed,termination_proved
+1495,native_write_cr4,True,True,matched,True,True,True,rejected,admitted,-7,0,1,1,True,,,True,False
+1844,__acpi_acquire_global_lock,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+2237,delay_with_tsc,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+2293,read_hpet,True,False,native_call_positions_do_not_match_reference,True,True,False,rejected,rejected,-13,-13,0,0,False,memory_bounds,access beyond struct qspinlock at off 0 size 8,True,False
+2890,cpuhp_ap_sync_alive,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+2926,will_become_orphaned_pgrp,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+2985,tasklet_unlock_spin_wait,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+3927,ns_tree_lookup_rcu,True,True,matched,True,True,True,rejected,rejected,-13,-13,0,0,False,other,R0 is ptr_rb_node invalid negative access: off=-16,True,False
+4099,is_rlimit_overlimit,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+4803,local_clock_noinstr,True,True,matched,True,True,True,rejected,admitted,-22,-22,1,0,True,loop_bound,infinite loop detected at insn 87,True,False
+5179,kmsg_dump_rewind,True,False,native_call_positions_do_not_match_reference,True,True,False,rejected,rejected,-13,-13,0,0,False,offset_bounds,"R4 is ptr_latched_seq invalid variable offset: off=8, var_off=(0x0; 0x8)",True,False
+5195,__printk_cpu_sync_wait,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+5238,devkmsg_llseek,True,False,native_call_positions_do_not_match_reference,True,True,False,rejected,rejected,-13,-13,0,0,False,offset_bounds,"R4 is ptr_latched_seq invalid variable offset: off=8, var_off=(0x0; 0x8)",True,False
+6399,ktime_real_to_base_clock,True,True,matched,True,True,True,rejected,rejected,-13,-13,0,0,False,pointer_provenance,R1 invalid mem access 'ptr_or_null_',True,False
+6409,ktime_get_resolution_ns,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+6416,ktime_get_coarse_with_offset,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+6418,ktime_get_coarse_real_ts64,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+6438,ktime_expiry_to_cycles,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+6451,ktime_get_coarse_real_ts64_mg,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+6675,get_pi_state,True,True,matched,True,True,True,rejected,admitted,-7,0,1,1,True,,,True,False
+6829,ops_references_ip,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+6831,ftrace_lookup_ip,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+6837,hash_contains_ip,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+6880,ops_equal,True,True,matched,True,True,True,rejected,admitted,-7,0,1,1,True,,,True,False
+6912,ftrace_find_tramp_ops_next,True,False,instructions_differ,False,True,True,rejected,admitted,-22,0,0,0,True,,,True,False
+7527,trace_pid_list_is_set,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+8532,bpf_link_inc_not_zero,True,True,matched,True,True,True,rejected,rejected,-22,-22,0,0,True,return_abi,At subprogram exit the register R0 is not a scalar value (mem),True,False
+8913,bpf_task_acquire,True,True,matched,True,True,True,rejected,admitted,-7,0,1,1,True,,,True,False
+9192,lookup_nulls_elem_raw,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+9197,lookup_elem_raw,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+9863,is_range_tree_set,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+9995,ebpfos_binding_invocation_enter,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+9996,ebpfos_binding_invocation_exit,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+10000,ebpfos_binding_retire,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+10020,ebpfos_component_gate_try_enter,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+10533,refcount_inc_not_zero,True,True,matched,True,True,True,rejected,admitted,-7,0,1,1,True,,,True,False
+10791,find_uprobe_rcu,True,True,matched,True,True,True,rejected,rejected,-13,-13,0,0,False,memory_bounds,access beyond struct rb_node at off 128 size 8,True,False
+11016,process_shares_mm,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+11825,vma_interval_tree_iter_first,True,True,matched,True,True,True,rejected,admitted,-7,0,1,1,True,,,True,False
+11831,anon_vma_interval_tree_iter_first,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+13465,inode_set_flags,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+13600,find_filesystem,True,True,matched,True,True,True,rejected,rejected,-22,-22,0,0,False,return_abi,At subprogram exit the register R0 is not a scalar value (ptr_),True,False
+13618,__lookup_mnt,True,True,matched,True,True,True,rejected,rejected,-13,-13,0,0,False,pointer_provenance,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",True,False
+13923,inode_query_iversion,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+13924,inode_maybe_inc_iversion,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+14139,propagate_mount_busy,True,False,instructions_and_native_call_positions_differ,False,True,False,rejected,rejected,-13,-13,0,0,False,pointer_provenance,R7 invalid mem access 'scalar',True,False
+14169,pipe_clear_nowait,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+14258,refcount_inc_not_zero.15179,True,True,matched,True,True,True,rejected,admitted,-7,0,1,1,True,,,True,False
+14359,refcount_inc_not_zero.15343,True,True,matched,True,True,True,rejected,admitted,-7,0,1,1,True,,,True,False
+14821,kernfs_get_active,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+15333,refcount_dec_not_one,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+15343,errseq_set,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+15352,__genradix_iter_peek_prev,True,True,matched,True,True,True,rejected,rejected,-22,-13,0,0,True,pointer_provenance,R0 invalid mem access 'scalar',True,False
+15353,__genradix_iter_peek,True,True,matched,True,True,True,rejected,rejected,-22,-13,0,0,True,pointer_provenance,R0 invalid mem access 'scalar',True,False
+15936,acpi_map_vaddr_lookup,True,True,matched,True,True,True,rejected,rejected,-13,-13,0,0,False,pointer_provenance,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",True,False
+16391,acpi_data_get_property,True,True,matched,True,True,True,rejected,admitted,-22,-22,1,0,True,loop_bound,infinite loop detected at insn 196,True,False
+16905,acpi_ps_get_depth_next,False,False,preparation_refusal,,,False,not_measured,not_measured,,,0,0,,link_failure,component unit data type mismatch: acpi_gbl_lowest_stack_pointer,True,False
+17486,pnp_possible_config,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+17794,ldsem_down_read_trylock,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+20492,klist_iter_init_node,True,True,matched,True,True,True,rejected,admitted,-7,0,1,1,True,,,True,False
+20511,kobject_get_unless_zero,True,True,matched,True,True,True,rejected,rejected,-7,-22,0,0,True,return_abi,At subprogram exit the register R0 is not a scalar value (trusted_ptr_),True,False
+20653,radix_tree_tag_get,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+20665,__radix_tree_lookup,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+20690,rb_next_postorder,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+20693,rb_first_postorder,True,True,matched,True,True,True,rejected,admitted,-22,0,1,1,True,,,True,False
+21462,try_get_uprobe,True,True,matched,True,True,True,rejected,admitted,-7,0,1,1,True,,,True,False

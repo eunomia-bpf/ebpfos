@@ -1,11 +1,14 @@
 # Protocol-bounded loops
 
-This is the conditional safety argument for the experimental implementation of
-[option E](../design.md#verifier-guarantee-scope). The implementation is the
-single generic [verifier patch](../../tools/componentizer/tests/protocol_loops/verifier.patch),
-against kernel `973cde00bcc0432a6754c41b9aa6c5e178bcf8a1`.
-It is a candidate for upstream review, not an upstream-reviewed rule or a
-landed default. Whole-image acceptance remains unmeasured.
+This is the conditional safety argument for [option E](../design/verifier-scope.md).
+The shared kernel implements one generic rule in [contract parsing](../../kernel/kernel/bpf/check_btf.c)
+and [stock SCC state comparison](../../kernel/kernel/bpf/states.c), committed as
+`12248cc4ea5b90b25f4dfaf864723b3d8804b964`. It is a candidate for upstream review;
+it has not been reviewed upstream. The [fresh class comparison and CSVs](../../experiments/u-verifier/protocol-rule-20261028/analysis.md)
+measure 50 causal body admissions among 60 strictly comparable pairs from all
+66 attempted eligible failures. Preparation and comparison exceptions remain
+explicit. The compiler's E option remains optional; default integration and
+joint post-A–D whole-image tiers remain pending.
 
 The [source-effects record comparison](../../experiments/u-imports/wave33-20261027/analysis.md)
 recognizes the complete function-only E declaration in comparison copies when

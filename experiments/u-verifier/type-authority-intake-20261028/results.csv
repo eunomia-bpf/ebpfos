@@ -1,0 +1,15 @@
+id,function,first_remaining_class,first_remaining_message,authority_first_refusal,new_F_request
+2293,read_hpet,memory_bounds,access beyond struct qspinlock at off 0 size 8,False,False
+3927,ns_tree_lookup_rcu,other,R0 is ptr_rb_node invalid negative access: off=-16,False,False
+5179,kmsg_dump_rewind,offset_bounds,"R4 is ptr_latched_seq invalid variable offset: off=8, var_off=(0x0; 0x8)",False,False
+5238,devkmsg_llseek,offset_bounds,"R4 is ptr_latched_seq invalid variable offset: off=8, var_off=(0x0; 0x8)",False,False
+6399,ktime_real_to_base_clock,pointer_provenance,R1 invalid mem access 'ptr_or_null_',False,False
+8532,bpf_link_inc_not_zero,return_abi,At subprogram exit the register R0 is not a scalar value (mem),False,False
+10791,find_uprobe_rcu,memory_bounds,access beyond struct rb_node at off 128 size 8,False,False
+13600,find_filesystem,return_abi,At subprogram exit the register R0 is not a scalar value (ptr_),False,False
+13618,__lookup_mnt,pointer_provenance,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",False,False
+14139,propagate_mount_busy,pointer_provenance,R7 invalid mem access 'scalar',False,False
+15352,__genradix_iter_peek_prev,pointer_provenance,R0 invalid mem access 'scalar',False,False
+15353,__genradix_iter_peek,pointer_provenance,R0 invalid mem access 'scalar',False,False
+15936,acpi_map_vaddr_lookup,pointer_provenance,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",False,False
+20511,kobject_get_unless_zero,return_abi,At subprogram exit the register R0 is not a scalar value (trusted_ptr_),False,False

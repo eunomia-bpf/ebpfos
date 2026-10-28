@@ -1,0 +1,3 @@
+name_list,names,present,unchanged,E_candidates,losses,scope
+new,1997,1997,1997,17,0,source instruction/operand comparison; no admission or binding replay
+old,3707,3707,3707,93,0,source instruction/operand comparison; no admission or binding replay

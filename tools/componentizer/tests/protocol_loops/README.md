@@ -1,8 +1,11 @@
 # Protocol loops
 
-`verifier.patch` is an experimental generic rule against kernel commit
-`973cde00bcc0432a6754c41b9aa6c5e178bcf8a1`. It is not installed in the shared
-kernel. Whole-image gain remains open; the optional source selector is in `scope/loops.cpp`.
+The shared kernel implements the generic contract in `kernel/bpf/check_btf.c`
+and its state comparison in `kernel/bpf/states.c` (kernel commit
+`12248cc4ea5b90b25f4dfaf864723b3d8804b964`). The source selector remains optional
+in `scope/loops.cpp`; the [class comparison and CSVs](../../../../experiments/u-verifier/protocol-rule-20261028/analysis.md)
+retain the measured gains and remaining preparation/comparison failures.
+The retired standalone patch remains available in Git history.
 
 The contract, state-comparison preconditions and conditional safety argument
 are in [the protocol-loop note](../../../../docs/idioms/protocol-loops.md).
@@ -15,8 +18,8 @@ authority. Only expected safe admissions execute. `observe.h` supplies the
 same source loop to BPF and a separate native diagnostic. The updater belongs
 to the test driver and runs on a different CPU before BPF starts.
 
-Build paired images from the same source/configuration, applying only the
-patch to the candidate, and retain them as `baseline.bzImage` and
+Build paired images from the same source/configuration and budgets, with
+only the generic rule added to the candidate, and retain them as `baseline.bzImage` and
 `candidate.bzImage`. Then run:
 
 ```sh

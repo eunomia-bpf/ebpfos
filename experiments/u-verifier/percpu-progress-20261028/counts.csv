@@ -1,0 +1,11 @@
+measure,count
+class_roots,1901
+class_completed_pairs,1282
+class_remaining_pairs,619
+before_compiled_in_completed_prefix,0
+after_compiled_in_completed_prefix,1184
+after_compiler_refusals_in_completed_prefix,98
+after_compiled_prefix_with_stock_this_cpu_ptr,37
+full_frozen_list_replays_complete,0
+existing_read_producer_host_controls_passed,9
+production_compiler_changes_committed,0

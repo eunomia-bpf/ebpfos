@@ -1,0 +1,6 @@
+rank,failure_class,root_refusals
+1,pointer_provenance,6
+2,return_abi,3
+3,memory_bounds,2
+4,offset_bounds,2
+5,other,1

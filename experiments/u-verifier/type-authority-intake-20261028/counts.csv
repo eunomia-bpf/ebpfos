@@ -1,0 +1,11 @@
+measure,count
+source_eligible_roots_attempted,66
+E_prepared_roots,65
+post_E_root_refusals,14
+authority_first_refusals,0
+new_F_requests,0
+new_F_grants,0
+new_F_materializer_runs,0
+new_F_body_gains,0
+retained_source_justified_F_requests,8
+retained_F_body_gains,0
