@@ -854,3 +854,7 @@ Recorded 2026-10-28. The Longhorn minimal-available setting was lowered from 10%
 > 汇编里的每 CPU 存储 2,011 … 间接调用的目标集合列不全 1,870 … 现在立刻开始?
 
 Recorded 2026-10-28. Temporary lanes PCPU (per-CPU, 2,011) and CALLX (indirect calls via callx, 1,870) started now.
+
+> 一个组件打成一个 BPF 对象? 一个函数一个 bpf prog?
+
+Recorded 2026-10-28. One object per component version and one program per entry point; internal members are subprograms (docs/design/linking.md).

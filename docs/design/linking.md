@@ -53,3 +53,11 @@ The entry-replacement link type, the cgroup attachment and the generated operati
 - **If the cost is measurable,** the hottest `notrace` functions get no NOP and switch at their call sites instead, as `noinstr` functions do, at zero cost for unchanged code.
 
 **Scope of the coverage-limit plan (supplement, 2026-10-27).** Switch points are component entry points ([components.md](components.md)). The plan above is narrowed to entry points that lack an entry NOP or are `noinstr`. Functions inside a component, and per-process caller chains, need no mechanism of their own.
+
+**Programs per component (correction, 2026-10-28).** This follows the original design ("Loading and linking"): one BPF object per component version, and one BPF program per entry point.
+- **Members** that are not entry points are subprograms inside those programs, reached by direct BPF-to-BPF calls rather than through a link.
+- **Global subprograms** are verified once on their own and shared by every program in the object.
+- **Static subprograms** are verified in their caller's context.
+- **The link** targets entry points only.
+
+The earlier row in Objects saying "one program per member function" is superseded.
