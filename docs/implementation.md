@@ -44,8 +44,8 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | W4 | The page-fault, context-switch and syscall C paths running as eBPF. Pending the preceding items; retained privileged-instruction/exception lowerings need P C5, while new KOperations remain operator-deferred ([lane CSV](../experiments/wk-whole-kernel/w4/runs.csv)). | WK |
 | W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance. Pending the preceding items; the cgroup canary is implemented and KVM tested. | WK |
 | F1 | **Done:** joined finite/infinite composition now includes constructive private preparation and a bound on every scheduled controller episode; full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
-| F2 | **In progress:** construct complete retained return from fresh invocation through preparation, publication and response, preserving required entry availability. | FORMAL |
-| F3 | **Done:** joined plugin and scalar instances discharge live-admission obligations and saved-factory ownership; all three instances retain their code maps and exact scope; full tests and KVM pass; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
+| F2 | **Done:** complete retained return now runs from fresh invocation through bounded preparation, commit and response with required entries runnable throughout; complete private abort is proved; tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
+| F3 | **In progress:** instantiate complete controller episodes after factory upgrade and object birth, and map bounded private work to the three implementations. | FORMAL |
 | F4 | **Done:** paper and RELWORK positioning state joined finite/infinite evolution, ownership-derived retained return and the checked instances; full tests, Lean and KVM paper/proof builds pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 
 Later, and not scheduled now:

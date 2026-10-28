@@ -1,5 +1,29 @@
 # F2: rollback, transfer and mixed trust
 
+Complete return and abort episodes are merged in
+`9daef2828d2bfa6c3a4070b799e49432e635ddda`. Core/EvolutionEpisodes.lean no
+longer requires an already prepared request. After a held-checkpoint history,
+`complete_return` constructs a fresh invocation, private preparation, actual
+inverse publication and response in inverse-edit count plus three transitions.
+Runnable-entry facts are proved before and after every constructed step, rather
+than imposed as ordinary-call checks. The return preserves current objects,
+references, data and untouched bindings, including required newborn entries.
+Publication still requires the affected boundary and released dependency leases.
+
+`complete_abort` constructs a whole request/abort/response path in three
+transitions without requiring publication quiescence. Its private steps keep
+the whole running system and admitted family unchanged. Bounds count scheduled
+controller work, not source waits, scheduler stutters or native wall-clock cost.
+
+`make formal` passes. The full repository suite passes under
+`results/formal-controller-progress/make-test.log`: 1,568 host passes, five
+skips, 63 deselections, 346 supported lit passes and 201 unsupported. These
+new definitions and proofs do not change host/compiler paths. The complete
+fresh proof project builds with Lake inside real KVM under
+`results/formal-return-episodes/proof/`; episodes-config.json records the input
+and launch recipe. That is proof execution, not a native publication simulation.
+The earlier transfer, mixed-trust and native-interface boundaries remain below.
+
 The combined ownership/return extension is merged in
 `8ae2cbda3fb803104ac5cd0fc9de5c10a13bc4f2`. `Core/EvolutionRetention.lean`
 adds explicit cold keep/load/retire forms: retirement requires that a provider
