@@ -216,6 +216,36 @@ class ComponentVersion:
                         work/'migration.json'], check=True)
         return cls.build(component, linked, work=work/'package', out=out)
 
+    @classmethod
+    def build_population_migration(cls, conversion_ir, layout, *, entry, max_objects,
+                                   helpers, reverse=False, work, out, tool=None):
+        """Compile a live-count population callback with BTF-derived record sizes.
+
+        Native adapters implement epoch_population.h for a source-owned live
+        population. Enumeration, object lifetime and complete users remain
+        caller obligations; the callback checks its temporary-storage bound.
+        """
+        work = Path(work).resolve()
+        work.mkdir(parents=True, exist_ok=True)
+        if isinstance(layout, (str, os.PathLike)):
+            layout = json.loads(Path(layout).read_text())
+        source, target = (layout['new_size'], layout['old_size']) if reverse else (layout['old_size'], layout['new_size'])
+        if any(not isinstance(n, int) or isinstance(n, bool) or n <= 0 for n in (max_objects, source, target)):
+            raise ValueError('positive population capacity and record sizes required')
+        symbol = 'gm_migrate_reverse_generated' if reverse else 'gm_migrate_generated'
+        definitions = dict(RT_EPOCH_ENTRY=entry, RT_EPOCH_CONVERT=symbol,
+                           RT_EPOCH_CAPACITY=max_objects, RT_EPOCH_SOURCE_BYTES=source,
+                           RT_EPOCH_TARGET_BYTES=target, RT_EPOCH_REVERSE=int(reverse),
+                           RT_EPOCH_PREPARE=helpers['prepare'], RT_EPOCH_COMMIT=helpers['commit'],
+                           RT_EPOCH_RESTORE=helpers['restore'])
+        callback = work/'population.bc'
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+                        *('-D'+name+'='+str(value) for name, value in definitions.items()),
+                        '-c', ROOT/'runtime/link/epoch_population.bpf.c', '-o', callback], check=True)
+        return cls.build_migration(dict(members=[entry], entry_points=[entry]), callback,
+                                   conversion_ir, symbol=symbol, tool=tool,
+                                   work=work/'conversion', out=out)
+
     def __init__(self, component, path, *, library=None, pinned=False):
         self.component = component
         self.lib = _library(library)

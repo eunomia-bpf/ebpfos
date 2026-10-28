@@ -1,0 +1,125 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#define _GNU_SOURCE
+#include <bpf/bpf.h>
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+#include <linux/bpf.h>
+#include <sys/mount.h>
+#include <sys/wait.h>
+#include <sched.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <errno.h>
+#include "../link/component_version.h"
+#include "../link/entry_bpf.h"
+struct expected {uint64_t id,a,b,address;};
+struct observed {uint64_t id,address;unsigned char value[16];};
+static struct expected model[32];static unsigned count=4;static uint64_t next_id=5;
+static FILE *checks,*states;static int create_fd,remove_fd;
+static void check(const char *name,long actual,long expected)
+{fprintf(checks,"%s,%ld,%ld,%u\n",name,expected,actual,actual==expected);fflush(checks);if(actual!=expected){fprintf(stderr,"%s: %ld != %ld errno=%d\n",name,actual,expected,errno);exit(1);}}
+static long rc(int error){return error<0?-errno:error;}
+static unsigned long value(const char *name)
+{
+ char path[256];if(!strcmp(name,"sum"))snprintf(path,sizeof(path),"/proc/dyn_epoch_sum");
+ else snprintf(path,sizeof(path),"/sys/module/dynamic_epoch_fixture/parameters/%s",name);
+ FILE *file=fopen(path,"r");unsigned long result=0;check("parameter_read",file&&fscanf(file,"%lu",&result)==1,1);fclose(file);return result;
+}
+static void put(const char *name,unsigned long n)
+{
+ char path[256],text[32];int fd;
+ if(!strcmp(name,"create"))fd=create_fd;else if(!strcmp(name,"remove"))fd=remove_fd;
+ else {snprintf(path,sizeof(path),"/sys/module/dynamic_epoch_fixture/parameters/%s",name);fd=open(path,O_WRONLY);}
+ check("parameter_open",fd>=0,1);int bytes=snprintf(text,sizeof(text),"%lu",n);
+ check("parameter_seek",lseek(fd,0,SEEK_SET),0);check("parameter_write",write(fd,text,bytes),bytes);
+ if(fd!=create_fd&&fd!=remove_fd)close(fd);
+}
+static unsigned long sum(void){unsigned long result=0;for(unsigned i=0;i<count;++i)result+=model[i].a+model[i].b;return result;}
+static void snapshot(const char *name,int wide)
+{
+ struct observed actual[32];size_t at=0;ssize_t n;int fd=open("/proc/dyn_epoch_population",O_RDONLY);check("population_open",fd>=0,1);
+ while(at<sizeof(actual)&&(n=read(fd,(char *)actual+at,sizeof(actual)-at))>0)at+=n;close(fd);
+ check("population_bytes",at,count*sizeof(actual[0]));
+ for(unsigned i=0;i<count;++i){
+  check("object_id",actual[i].id,model[i].id);
+  if(model[i].address)check("object_address",actual[i].address,model[i].address);else model[i].address=actual[i].address;
+  unsigned char expected[16]={};
+  if(wide){uint64_t fields[]={model[i].a,model[i].b};memcpy(expected,fields,16);}
+  else {uint32_t fields[]={model[i].a,model[i].b};memcpy(expected,fields,8);}
+  check("object_representation",memcmp(actual[i].value,expected,16),0);
+ }
+ check("observed_sum",value("sum"),sum());check("live_count",value("live"),count);check("layout",value("layout"),wide);
+ char path[256];snprintf(path,sizeof(path),"/output/%s.bin",name);FILE *file=fopen(path,"wb");check("snapshot_file",file!=NULL,1);check("snapshot_write",fwrite(actual,1,at,file),at);fclose(file);
+ fprintf(states,"%s,%u,%u,%lu\n",name,count,wide,sum());fflush(states);
+}
+static uint64_t create(unsigned long seed)
+{put("create",seed);uint64_t id=next_id++;model[count++]=(struct expected){.id=id,.a=seed,.b=7};return id;}
+static uint64_t remove_object(uint64_t id)
+{
+ unsigned i=0;for(;i<count;++i)if(!id||model[i].id==id)break;check("model_remove",i<count,1);
+ uint64_t address=model[i].address;put("remove",id);memmove(model+i,model+i+1,(count-i-1)*sizeof(model[0]));--count;return address;
+}
+static void add(unsigned long n){put("add",n);for(unsigned i=0;i<count;++i)model[i].a+=n;}
+static int module_btf(void)
+{
+ uint32_t id=0;while(!bpf_btf_get_next_id(id,&id)){
+  int fd=bpf_btf_get_fd_by_id(id);if(fd<0)continue;char name[128]={};struct bpf_btf_info info={.name=(uintptr_t)name,.name_len=sizeof(name)};uint32_t size=sizeof(info);
+  if(!bpf_btf_get_info_by_fd(fd,&info,&size)&&!strcmp(name,"dynamic_epoch_fixture"))return fd;close(fd);
+ }return -1;
+}
+static int update(int link,int *next,int *old,int forward,int reverse)
+{int error=-EBUSY;for(unsigned i=0;i<100;++i){error=rc(rt_entry_epoch_update(link,next,old,4,forward,reverse));if(error!=-EBUSY&&error!=-EADDRINUSE)return error;usleep(10000);}return error;}
+static int detach(int link)
+{int error=-EBUSY;for(unsigned i=0;i<100;++i){error=rc(bpf_link_detach(link));if(error!=-EBUSY&&error!=-EADDRINUSE)return error;usleep(10000);}return error;}
+static int load_native(int btf,struct btf *types,const char *name)
+{int id=btf__find_by_name_kind(types,name,BTF_KIND_FUNC);check("native_function",id>0,1);int fd=rt_native_program_load(btf,id,name);check("native_program",fd>=0,1);return fd;}
+int main(int argc,char **argv)
+{
+ int verified=argc==1;
+ checks=fopen("/output/checks.csv","w");states=fopen("/output/states.csv","w");if(!checks||!states)return 2;
+ (void)argv;fprintf(checks,"check,expected,actual,passed\n");fprintf(states,"phase,objects,layout,sum\n");
+ cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(0,&cpus);check("affinity",sched_setaffinity(0,sizeof(cpus),&cpus),0);
+ create_fd=open("/sys/module/dynamic_epoch_fixture/parameters/create",O_WRONLY);remove_fd=open("/sys/module/dynamic_epoch_fixture/parameters/remove",O_WRONLY);
+ check("command_fds",create_fd>=0&&remove_fd>=0,1);
+ for(unsigned i=0;i<count;++i)model[i]=(struct expected){.id=i+1,.a=3,.b=7};snapshot("initial",0);
+ struct btf *base=btf__parse("/sys/kernel/btf/vmlinux",NULL);check("base_btf",libbpf_get_error(base),0);
+ struct btf *types=btf__parse_split("/sys/kernel/btf/dynamic_epoch_fixture",base);check("module_btf",libbpf_get_error(types),0);int btf=module_btf();check("module_fd",btf>=0,1);
+ const char *entries[]={"v_dyn_sum","v_dyn_add","v_dyn_create","v_dyn_remove"};uint32_t targets[4];int first[4],second[4];
+ for(unsigned i=0;i<4;++i){char name[128];targets[i]=btf__find_by_name_kind(types,entries[i],BTF_KIND_FUNC);check("target",targets[i]>0,1);snprintf(name,sizeof(name),"%s_v1",entries[i]);first[i]=load_native(btf,types,name);snprintf(name,sizeof(name),"%s_v2",entries[i]);second[i]=load_native(btf,types,name);}
+ int callbacks[2];struct rt_component_version *versions[2]={};const char *callback_names[]={"v_dyn_forward","v_dyn_reverse"};
+ for(unsigned i=0;i<2;++i){
+  if(verified){char path[64];snprintf(path,sizeof(path),"/%s.o",i?"reverse":"forward");check("open_callback",rt_component_version_open(path,&callback_names[i],1,&callback_names[i],1,&versions[i]),0);snprintf(path,sizeof(path),"/output/%s-logs",i?"reverse":"forward");check("load_callback",rt_component_version_load(versions[i],path,"dynamic_epoch_fixture"),0);callbacks[i]=dup(rt_component_version_program(versions[i],0));check("callback_fd",callbacks[i]>=0,1);
+   struct bpf_prog_info info={};uint32_t size=sizeof(info);check("callback_info",bpf_prog_get_info_by_fd(callbacks[i],&info,&size),0);check("callback_type",info.type,BPF_PROG_TYPE_TRACING);check("callback_tier",info.tier,BPF_PROG_TIER_VERIFIED);
+  }else callbacks[i]=load_native(btf,types,callback_names[i]);
+ }
+ int link=rt_entry_epoch_link(btf,targets,first,4);check("epoch_link",link>=0,1);
+ create(5);remove_object(2);create(9);snapshot("before",0);
+ put("bad_count",1);check("count_bound",update(link,second,first,callbacks[0],callbacks[1]),-E2BIG);snapshot("after-count-refusal",0);put("bad_count",0);
+ put("fail_after",2);check("partial_failure",update(link,second,first,callbacks[0],callbacks[1]),-ECANCELED);snapshot("after-partial",0);put("fail_after",0);
+ put("hold",1);pid_t child=fork();if(!child){unsigned long result=value("sum");_exit(result==sum()?0:9);}check("old_child",child>0,1);
+ for(unsigned i=0;i<1000&&value("ready")!=1;++i)usleep(1000);check("old_frame_ready",value("ready"),1);unsigned long applies=value("applies");
+ check("old_frame_refused",rc(rt_entry_epoch_update(link,second,first,4,callbacks[0],callbacks[1])),-EADDRINUSE);check("no_frame_migration",value("applies"),applies);
+ put("hold",0);int status;check("old_wait",waitpid(child,&status,0),child);check("old_return",status,0);
+ check("forward",update(link,second,first,callbacks[0],callbacks[1]),0);snapshot("forward",1);
+ create(11);add(3);uint64_t reused=remove_object(5);uint64_t fresh=create(13);remove_object(6);snapshot("new-objects",1);
+ for(unsigned i=0;i<count;++i)if(model[i].id==fresh)check("address_reused",model[i].address,reused);
+ model[count-1].b=1ULL<<40;put("last",1ULL<<40);snapshot("before-range-refusal",1);
+ check("reverse_range_refused",update(link,first,second,callbacks[1],callbacks[0]),-EINVAL);snapshot("after-range-refusal",1);
+ model[count-1].b=7;put("last",7);check("reverse_current",update(link,first,second,callbacks[1],callbacks[0]),0);snapshot("reverse-current",0);
+ remove_object(3);create(17);snapshot("old-objects",0);
+ check("forward_again",update(link,second,first,callbacks[0],callbacks[1]),0);create(19);remove_object(4);snapshot("before-detach",1);
+ check("bpffs",rc(mount("bpf","/sys/fs/bpf","bpf",0,NULL)),0);check("pin",rc(bpf_obj_pin(link,"/sys/fs/bpf/dynamic-epoch")),0);close(link);link=bpf_obj_get("/sys/fs/bpf/dynamic-epoch");check("reopen",link>=0,1);
+ check("detach_inverse",detach(link),0);snapshot("after-detach",0);check("unpin",unlink("/sys/fs/bpf/dynamic-epoch"),0);close(link);
+ while(count)remove_object(0);snapshot("empty-old",0);
+ link=rt_entry_epoch_link(btf,targets,first,4);check("empty_link",link>=0,1);check("empty_forward",update(link,second,first,callbacks[0],callbacks[1]),0);snapshot("empty-new",1);
+ create(23);snapshot("after-empty-create",1);
+ for(unsigned i=0;i<2;++i){if(versions[i])rt_component_version_close(versions[i]);close(callbacks[i]);}
+ close(link);for(unsigned i=0;i<1000&&value("layout")!=0;++i)usleep(10000);snapshot("after-last-close",0);
+ if(verified)check("no_native_conversion",value("native_conversions"),0);else check("native_conversion_executed",value("native_conversions")>0,1);
+ for(unsigned i=0;i<4;++i){close(first[i]);close(second[i]);}close(btf);btf__free(types);btf__free(base);close(create_fd);close(remove_fd);
+ fclose(states);fclose(checks);return 0;
+}

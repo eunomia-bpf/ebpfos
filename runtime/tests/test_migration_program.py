@@ -18,7 +18,7 @@ def test_generated_migration_body(tmp_path):
     types=tmp_path/'schema.o'
     subprocess.run(['clang-18','-target','bpf','-O2','-g','-c',schema,'-o',types],check=True)
     conversion=tmp_path/'conversion.bc'
-    subprocess.run([generator,'--old-btf',types,'--new-btf',types,'--old-type','old',
+    generated=subprocess.run([generator,'--old-btf',types,'--new-btf',types,'--old-type','old',
         '--new-type','next','--elf',types,'--out',tmp_path/'layout.h','--llvm-out',conversion,
         '--field-widen','a','--field-widen','b','--field-remove','spare'],check=True,capture_output=True)
     def wrapper(name,size='unsigned long',target='bpf'):
@@ -34,6 +34,13 @@ def test_generated_migration_body(tmp_path):
     out=ComponentVersion.build_migration(dict(members=['migrate'],entry_points=['migrate']),
         wrapper('callback'),conversion,symbol='gm_migrate_generated',tool=linker,
         work=tmp_path/'build',out=tmp_path/'program.o')
+    population=ComponentVersion.build_population_migration(conversion,json.loads(generated.stdout),
+        entry='migrate_population',max_objects=32,
+        helpers=dict(prepare='bpf_population_prepare',commit='bpf_population_commit',restore='bpf_population_restore'),
+        tool=linker,work=tmp_path/'population',out=tmp_path/'population.o')
+    imports=subprocess.check_output(['llvm-nm-18','--undefined-only',population],text=True)
+    assert 'gm_migrate_generated'not in imports
+    assert all(name in imports for name in ['bpf_population_prepare','bpf_population_commit','bpf_population_restore'])
     # No native conversion import survives LLVM linking or actual BPF emission.
     symbols=subprocess.check_output(['llvm-nm-18',out],text=True)
     assert 'gm_migrate_generated'not in symbols

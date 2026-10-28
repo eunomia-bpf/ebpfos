@@ -14,6 +14,23 @@ and a verified BPF conversion, with full population comparisons and a zero
 native-conversion counter. This does not complete arbitrary owned-type users
 or dynamic object lifetimes.
 
+`ComponentVersion.build_population_migration(conversion_ir, layout, entry=...,
+max_objects=..., helpers=..., reverse=..., work=..., out=...)` compiles the shared
+`runtime/link/epoch_population.bpf.c` template and links the BTF conversion.
+The generator report supplies the old/new record sizes. Each APPLY obtains a
+fresh live count, checks it against the source population's capacity, converts
+only those records, and commits once. Empty populations still publish their
+new layout. The adapter protocol is in `runtime/link/epoch_population.h`:
+prepare snapshots current live objects; commit publishes their converted
+values; restore undoes a failed stopped transaction. Saved addresses are not
+object references and must not be reused across epochs. Native adapters for a
+bounded private list exercise allocation, free and address reuse between epochs.
+`runtime/link/epoch_snapshot.h` supplies the native backup/commit/restore
+implementation for fixed-extent records; adapters provide its storage and
+current live payload addresses while CPUs are stopped. These helpers do not
+establish arbitrary allocator discovery or dynamic added-field storage, and
+callers must still supply complete owned-type users.
+
 
 `ComponentVersion.build_layout(component, original_ir, new_ir, image=...,
 work=..., out=...)` runs `core_fields.cpp`, then `side_fields.cpp`, then the

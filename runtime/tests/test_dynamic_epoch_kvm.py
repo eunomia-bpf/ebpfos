@@ -1,0 +1,70 @@
+"""Dynamic live populations migrate through verified and native callbacks."""
+import csv
+import gzip
+import io
+import json
+import os
+from pathlib import Path
+import struct
+import subprocess
+
+import pytest
+from tools.kvm_guest import guest
+
+
+@pytest.mark.guest
+@pytest.mark.parametrize('mode',['native','verified'])
+def test_dynamic_epoch(request,tmp_path,mode):
+    supplied=os.environ.get('RT_DYNAMIC_EPOCH_INPUTS')
+    if not supplied:pytest.skip('set RT_DYNAMIC_EPOCH_INPUTS')
+    inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
+    assert image and raw
+    raw=raw/mode;raw.mkdir(parents=True,exist_ok=True)
+    memory=subprocess.check_output(['free','-g'],text=True);(raw/'memory.txt').write_text(memory)
+    assert int(memory.splitlines()[1].split()[-1])>=6
+    files={name:inputs/name for name in ['controller','fixture.ko','forward.o','reverse.o']}
+    command='/controller'+(' --native'if mode=='native'else'')
+    launch='''/bin/busybox ln -s busybox /bin/sh
+/bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
+rc=$?; echo "$rc" > /output/insmod.rc
+if [ "$rc" != 0 ]; then exit "$rc"; fi
+@COMMAND@ > /output/controller.stdout 2> /output/controller.stderr
+rc=$?; echo "$rc" > /output/controller.rc
+if [ "$rc" != 0 ]; then exit "$rc"; fi
+attempt=0
+while :; do
+ /bin/busybox rmmod dynamic_epoch_fixture > /output/rmmod.stdout 2> /output/rmmod.stderr
+ module_rc=$?
+ if [ "$module_rc" = 0 ] || [ "$attempt" -ge 100 ]; then break; fi
+ attempt=$((attempt+1)); /bin/busybox sleep 0.1
+done
+echo "$module_rc" > /output/rmmod.rc
+exit "$module_rc"
+'''.replace('@COMMAND@',command)
+    (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch,
+        mode=mode,scope='bounded source allocator and private live list; native enumeration and snapshot/commit/restore; general ownership discovery unfinished'),indent=2)+'\n')
+    guest(tmp_path,raw,image,files,launch,'run',memory_mib=2048,timeout_seconds=180,retire_staging=True)
+    def read(name):return gzip.decompress((raw/'run'/(name+'.gz')).read_bytes())
+    for name in ['insmod','controller','rmmod']:assert read(name+'.rc').strip()==b'0',read(name+'.stderr').decode()
+    checks=list(csv.DictReader(io.StringIO(read('checks.csv').decode())))
+    assert checks and all(row['passed']=='1'for row in checks)
+    names={row['check']for row in checks}
+    assert {'count_bound','partial_failure','address_reused','old_frame_refused','reverse_range_refused',
+            'reverse_current','detach_inverse','empty_forward'}<=names
+    assert ('no_native_conversion'if mode=='verified'else'native_conversion_executed')in names
+    states=list(csv.DictReader(io.StringIO(read('states.csv').decode())))
+    assert [row['phase']for row in states]==['initial','before','after-count-refusal','after-partial','forward',
+        'new-objects','before-range-refusal','after-range-refusal','reverse-current','old-objects',
+        'before-detach','after-detach','empty-old','empty-new','after-empty-create','after-last-close']
+    for row in states:
+        data=read(row['phase']+'.bin');assert len(data)==int(row['objects'])*32
+        total=0
+        for at in range(0,len(data),32):
+            _,address=struct.unpack_from('<QQ',data,at);assert address
+            if row['layout']=='1':a,b=struct.unpack_from('<QQ',data,at+16)
+            else:
+                a,b,spare=struct.unpack_from('<IIQ',data,at+16);assert spare==0
+            total+=a+b
+        assert total==int(row['sum'])
+    assert read('before.bin')==read('after-count-refusal.bin')==read('after-partial.bin')
+    assert read('before-range-refusal.bin')==read('after-range-refusal.bin')

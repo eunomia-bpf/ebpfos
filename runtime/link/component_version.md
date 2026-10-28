@@ -301,6 +301,13 @@ component loader leaves internal maps unmapped in userspace so the verifier
 can grant exclusive program ownership. Load logs keep statistics and errors;
 verbose instruction traces must not make a valid load fail for lack of space. Population closure, ownership and the
 migration's state-preservation contract remain preparation obligations.
+`build_population_migration` supplies the common live-count callback from the
+BTF generator's record sizes and a source capacity. The source adapters follow
+`epoch_population.h`; each APPLY must enumerate the current objects again.
+Snapshot addresses support only failure rollback within that stopped transaction.
+Objects created after publication and objects reusing freed addresses enter the
+next snapshot. This handles supplied bounded populations, while allocator and
+complete type-user discovery remain separate preparation work.
 
 This first kernel mode is global and module-local, supports reserved entries and
 the supported direct callers of `noinstr` entries, and excludes operations
