@@ -1,5 +1,27 @@
 # F1: local obligations and composition
 
+The queued-format calculus is merged in
+`ad00babf770a93763cd07ee19ba1b1eb14771ddf`. `Core/Channels.lean` separates
+active producers, retained format contracts, retained readers and queued wire
+data. Admission checks the new reader against every retained producer format,
+including stopped producers with in-flight messages, and the new writer
+against retained readers. Format forgetting requires producer shutdown and
+queue draining. Provenance and logical values are ghost history; no version
+tag, decoder guard or per-message compatibility check is introduced.
+
+Preservation derives correct queued decoding from these static conditions.
+Finite actual decoder traces and logical-value reference traces coincide in
+both directions; infinite actual traces refine the same reference across
+arbitrary admission, shutdown, delivery order and drained format retirement.
+`make formal` and full `make test LIT_JOBS=8` pass: 1,581 host passes, eight
+skips, 76 deselections, 346 lit passes and 201 unsupported. Raw tests are
+`results/formal-channels/make-test.log`. The final frozen proof project builds
+in real KVM under `results/formal-channels/proof/`; channel-config.json records
+retained inputs and launch. These are resource-level safety/refinement proofs,
+not network delivery, crash durability or arbitrary serializer/compiler proofs.
+F2 next derives retained-reader delivery after arbitrary later history and
+exhibits failure of checking only a neighboring active version.
+
 The mixed-trust/hidden-work extension is merged in
 `b80f150274b6789a89be2af34ea6702d35ef0f90`.
 `Core/EvolutionTrustProgress.lean` proves fair response and all joined infinite
