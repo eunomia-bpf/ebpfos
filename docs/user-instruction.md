@@ -874,3 +874,7 @@ Recorded 2026-10-28. Cordis was read (Sections 1, 4.1, 4.3), and docs/design/con
 > 3. 验证器过不了的先不卡，先把整个 OS 用 eBPF 编出来跑起来 … 这个还差多少? 是不是现在立刻做
 
 Recorded 2026-10-28. The trusted eBPF tier was adopted (docs/design/staged-plan.md, changes.md), and temporary lane ALLBPF starts now (implementation.md, priority 1).
+
+> 我们要满足的性质： 时空版本一致性。任何一次执行，都等价于每个逻辑操作（一次系统调用、一次对象操作、一次中断处理）完整地落在一套版本配置里的执行。我们能先做出一个比较大的通用的形式化语义的贡献吗?
+
+Recorded 2026-10-28. The plan is a general formal semantics (calculus, property, static conditions, soundness, Lean mechanization, eBPFOS plus one non-kernel instance), added to docs/design/consistency.md. Lane FORMAL starts.

@@ -37,6 +37,7 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
    - verified, trusted and native counts reported separately.
 
    Unblocking callers continues in parallel.
+1c. **Formal semantics** (lane FORMAL, [design/consistency.md](design/consistency.md)): the calculus, spatiotemporal version consistency, static conditions and soundness, in Lean.
 1b. **Unblock callers.**
    - A function with an unlowerable construct stays native as a whole, and its callers compile against it (P).
    - Indirect calls stay indirect calls: LLVM BPF `callx`, the native call emitted unchanged by the JIT, and the field prototype checked by the verifier at load time (P; [design/compilation.md](design/compilation.md)).

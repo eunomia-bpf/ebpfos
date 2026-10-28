@@ -70,3 +70,37 @@ The original design, in its "What is proven, and how" section, planned to model 
   - Every rule in the model must name the kernel or runtime code that implements it.
   - Every assumption must name the link-time check that discharges it.
   - The KVM interleaving stress tests check the property differentially.
+
+## A general formal contribution (supplement, 2026-10-28)
+
+Operator: "我们能先做出一个比较大的通用的形式化语义的贡献吗?"
+
+The goal is a semantics of live, multi-version code replacement that is general and not tied to Linux, mechanized in Lean, with eBPFOS as its main instance.
+
+1. **Calculus.** An operational semantics for a concurrent, shared-memory system:
+   - components, each with declared dependencies, provided entry points and owned state;
+   - versions and their binding scopes (global, per process, per object);
+   - link transactions, each with an inverse;
+   - logical operations with explicit boundaries;
+   - unmediated memory access, which Cordis does not model;
+   - true interleaving of threads.
+2. **Property.** Spatiotemporal version consistency, stated as trace equivalence: every execution is equivalent to one in which each logical operation runs entirely under one version configuration, the one of its scope.
+3. **Sufficient static conditions.** These are checked at link time, with nothing added at run time:
+   - writes are confined to owned keys;
+   - effects on shared keys are identical, or they commute;
+   - binding follows objects;
+   - switching happens only at operation boundaries;
+   - old code is retired only after quiescence.
+4. **Metatheorems.**
+   - Soundness: the static conditions imply consistency for all executions.
+   - Recovery exactness for link effects under rollback. Data effects are covered by draining.
+   - Ordering and resolution coherence, extended from Cordis to scopes and concurrency.
+5. **Mechanization and instances.**
+   - The Lean development is checked by CI.
+   - Instances: eBPFOS (kernel components), and one non-kernel system (a plugin host or an agent harness), to show generality.
+   - Each eBPFOS rule names the code that implements it.
+
+Related work to position against:
+- Cordis: sequential interleaving, mediated context, no scopes or versions per process;
+- DSU version consistency: Neamtiu et al. (POPL'08), Hayden et al. (VSTTE'12), Kitsune and Ginseng; these have one active version and no spatial dimension;
+- DynAMOS and livepatch: no formal guarantee.
