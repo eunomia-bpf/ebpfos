@@ -183,7 +183,8 @@ prepared return, preserving current data, object ownership/layouts and required
 newborn entries. Its scope and provider facts come from capture and monotone
 admission, not post-state safety premises. Private abort remains available in
 one step even during object calls. Behavioral state transfer retains its
-separately stated simulation results; it is not identified with this machine. Concrete allocator, weak-memory
+separately stated general simulation results. The retained-address and private-field
+extension below now joins this machine; arbitrary migration generators remain open. Concrete allocator, weak-memory
 and general compiler bridges retain their stated instance obligations.
 
 ## Controller progress in the evolving machine
@@ -258,6 +259,36 @@ new evidence for an unchanged admitted family. `complete_abort` gives the
 corresponding private three-step episode while operations run. These results
 still require retained code, affected publication boundaries and released
 dependency leases for a successful return.
+
+## Direct memory across representation epochs
+
+`Core/EvolutionMemory.lean` gives the joined system one physical heap and all
+its running metadata. A format embeds retained logical addresses injectively
+into physical addresses; other addresses may hold private fields with declared
+defaults. `direct_memory` proves each statically relocated command has the
+same retained effect and result. `running_memory` derives heap changes and
+observed results from the actual operation, object, lease, switch and tier
+rules; neither is assumed as an extra post-state certificate.
+
+Ordinary steps perform that raw physical command. An epoch transfers retained
+data, initializes private fields and installs relocated code at a global
+operation boundary. Internal private-field writes touch only addresses outside
+the retained embedding. They are separate silent implementation steps; no
+ordinary source action or output is erased. `history`, `composition` and
+`infinite_composition` preserve the joined mixed-trust guarantees through all
+these steps. Epochs retain bindings, ownership, descriptors, leases, controller
+requests and proof tiers. Representation changes do not rewind retained data.
+`realize_history` constructs a physical run for every accepted logical
+continuation; `migration_future` applies this after a transfer. Thus the model
+retains enabled histories as well as projecting physical executions safely.
+
+The format describes static code relocation, not an accessor or version check
+on the call path. The model still needs a concrete compiler/migration bridge;
+it does not prove selective per-type epochs, first-access migration, deletion
+of retained fields or arbitrary generated migrations. General behavioral
+transfer certificates in Transfer.lean retain their separately stated scope.
+Cells contain scalar values; physical pointer rewriting, alias correspondence
+and allocation/reuse need concrete compiler and migration certificates.
 
 ## Checked eBPFOS fragment
 

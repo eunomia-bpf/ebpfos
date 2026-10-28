@@ -48,7 +48,7 @@ inductive Step {body : Body} (certificate : ScopeCertificate body)
         LocalTrust.Holds body invariants obligation) :
       Step certificate invariants layout held s none { s with tier := LocalTrust.promote s.tier provider }
 
-private theorem idle {body certificate invariants layout held s}
+theorem idle {body certificate invariants layout held s}
     (wf : @Evolution.WellFormed body certificate invariants layout s) :
     Evolution.RetainedStep certificate invariants layout held s none s := by
   refine ⟨Evolution.Step.operate s s none ?_ rfl rfl [] ?_ rfl ?_ wf.scope wf.published, .keep _⟩
