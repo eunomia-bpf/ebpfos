@@ -43,7 +43,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | W3 | Boot, BusyBox and the evaluation workloads running on the eBPF kernel, compared with native Linux for output and per-call cost | WK |
 | W4 | The page-fault, context-switch and syscall C paths running as eBPF | WK |
 | W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance | WK |
-| F1 | Local two-version obligations and the composition theorem in Lean | FORMAL |
+| F1 | **Done:** local two-version obligations, live admission and same-table staged composition in Lean; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | Rollback availability, state-transfer correctness and mixed trust | FORMAL |
 | F3 | Three instances: eBPFOS (each rule mapped to its code), an in-process shared-memory system, and a distributed rolling upgrade | FORMAL |
 | F4 | The paper in formal/paper/, with the related work | FORMAL |
