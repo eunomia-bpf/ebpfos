@@ -1,5 +1,34 @@
 # F3: three running-system instances
 
+The raw-trace instances are merged in
+`768c213f53d28e40f1510a9483407cbe229a3909`.
+`EBPFOS.Progress.certified_trace_response` derives local obligations from the
+exported scalar source/ISA certificates and accepts an ordinary machine/event
+stream. The core derives its response annotation. The code map names the cold
+journal, switch, cleanup and invocation/return counterparts; native phase
+refinement, productive scheduling and step termination remain explicit.
+
+`Plugin.Progress.raw_run` constructs the actual history independently of watch
+flags; `canonical_observation` identifies its unique derived observation.
+`raw_response_with_reuse` applies the raw bounded theorem. `twice_run` completes
+a second episode using the same identifier, and `reused_invocation_responds`
+applies the invocation-suffix theorem to that second invocation. Its response
+is strictly later, so the old response cannot satisfy it. Both aborts preserve
+the original active object's field. The rolling instance keeps its independent
+version-labelled storage/message guarantees; controller fairness does not
+imply network delivery or manufacture a distributed request-phase model.
+
+`make formal` passes. Full root tests for this continuation passed at
+`results/formal-observe-final/make-test.log`: 1,581 host passes, seven skips,
+70 deselections, 346 lit passes and 201 unsupported. Later owned changes are
+proofs and documentation only. Real KVM at `results/formal-trace-instances/instances/`
+builds the complete proof project and runs object-host, rolling, retained-fields
+and control-progress; every status is zero. The native control illustration
+executes two abort responses before releasing its original blocking operation.
+It is not a C-to-Lean or native scheduling-bound proof. `trace-config.json`
+retains inputs and launch. F4 next incorporates these checked results in the
+paper and supplied related-work positioning.
+
 The fair-response instance extension is merged in
 `6b56df26c3ccd0534fdfc205c50d3ee06876de75`. PluginHost/Progress.lean constructs
 a real direct old-object read between preparation and abort, followed by a

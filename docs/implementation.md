@@ -45,7 +45,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance. Pending the preceding items; the cgroup canary is implemented and KVM tested. | WK |
 | F1 | **Done:** actual runs lift exactly to unique trace-derived response observations, including identifier reuse; silent productive work is classified without an annotation premise; full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** raw-trace fair/bounded responses and joined guarantees start at any pending state or actual invocation, distinguishing reused identifiers by trace positions; full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
-| F3 | **In progress:** scalar raw-trace and two responding shared-memory episodes with the same identifier are proved; all three instance maps state the remaining native/network premises; proofs and native examples are running in KVM. | FORMAL |
+| F3 | **Done:** scalar raw-trace progress and two responding shared-memory episodes with a reused identifier are proved; code maps retain native/network premises; full tests, KVM proofs and native examples pass; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
 | F4 | **Done:** paper and supplied RELWORK positioning name fair/bounded observed responses, identifier reuse and starvation with explicit native-progress and network limits; full tests and KVM builds pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 
 Later, and not scheduled now:
