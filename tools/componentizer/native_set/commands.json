@@ -1,23 +1,8 @@
 {
-  "build-callback-formals": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build-callback-formals.sh"
-  },
-  "build-formatted-lists": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build-formatted-lists.sh"
-  },
   "build-native-contexts": {
     "kind": "shell",
     "shell": "sh",
     "source": "build-native-contexts.sh"
-  },
-  "build-string-contracts": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build-string-contracts.sh"
   },
   "build-user-contracts": {
     "kind": "shell",

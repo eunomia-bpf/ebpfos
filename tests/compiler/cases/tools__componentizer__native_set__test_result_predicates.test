@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__native_set__test_result_predicates
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/native_set/test_result_predicates.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/native_set/test_result_predicates.py

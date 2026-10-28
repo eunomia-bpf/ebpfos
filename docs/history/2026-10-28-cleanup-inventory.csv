@@ -4964,6 +4964,7 @@ runtime/measure/measure.py,retired runtime route,"Executor/handle selection, jou
 runtime/measure/measurement.py,retired runtime report extractors,Keep generic CSV reader/writer consumed by current whole-image analysis; delete reports and gates for retired runtime,keep CSV library; delete retired reports
 runtime/measure/measurement_build.py,retired runtime build or report,Only supports the deleted experiment runtime.,delete
 runtime/measure/native_keyboard.py,old guest-library import,References a removed flat module and prevents test collection,delete: old import; use tools.kvm_guest.memory
+runtime/native/native_abi.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 runtime/native/native_image_report.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 runtime/native/native_image_versions.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 runtime/native/native_link.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
@@ -4972,6 +4973,7 @@ runtime/native/native_prandom.py,current safety control or diagnostic,Independen
 runtime/native/native_report.py,retired runtime build or report,Only supports the deleted experiment runtime.,delete
 runtime/native/native_scale.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/native/native_unit_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/native/native_variadic.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 runtime/process/file_evolution.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/process/file_trials.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/process/global_file_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
@@ -5016,6 +5018,7 @@ runtime/process/task_units.py,retired runtime route,"Executor/handle selection, 
 runtime/process/timekeeping_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/process/tmpfile_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/process/tracefs_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/tests/conftest.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 runtime/tests/operations_metadata_check.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 runtime/tests/test_application_comparison.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
 runtime/tests/test_background_workload.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
@@ -5051,8 +5054,10 @@ runtime/tests/test_kernel_trace.py,retired runtime test,Exercises removed runtim
 runtime/tests/test_launch_isolation.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
 runtime/tests/test_link_units.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
 runtime/tests/test_named_cohort.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_native_abi.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 runtime/tests/test_native_link_mode.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
 runtime/tests/test_native_oracle.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_native_variadic.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 runtime/tests/test_nested_sessions.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
 runtime/tests/test_object_admission.py,retired named-runtime reports,Producers and their handle/journal protocols were removed,delete
 runtime/tests/test_object_retirement.py,retired named-runtime reports,Producers and their handle/journal protocols were removed,delete
@@ -5080,7 +5085,7 @@ scripts/build-kernel-image.sh,kernel builder,Implicit GCC cannot retain the comp
 scripts/data-upkeep-round.py,old data-lane publication automation,No current caller; historical automatic audits and commit throttling are not current lane workflow,delete
 scripts/result-record-batches.py,old data-lane publication automation,No current caller; historical automatic audits and commit throttling are not current lane workflow,delete
 scripts/results-records.py,old data-lane publication automation,No current caller; historical automatic audits and commit throttling are not current lane workflow,delete
-tests/compiler/cases.json,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tests/compiler/cases.json,current compiler wiring,Remove wrapper stages and commands; retain original source ABI checks.,keep: current route
 tests/compiler/cases/tools__componentizer__btf__test_btf_c_enums.test,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
 tests/compiler/cases/tools__componentizer__btf__test_btf_c_layouts.test,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
 tests/compiler/cases/tools__componentizer__btf__test_btf_cpp.test,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
@@ -5167,17 +5172,31 @@ tests/compiler/cases/tools__componentizer__indirect_calls__test_checked_provider
 tests/compiler/cases/tools__componentizer__indirect_calls__test_checked_register_records.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__indirect_calls__test_checked_type_census.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__indirect_calls__test_native_catalog_descriptors.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__native_set__test_byte_swap_boundary.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tests/compiler/cases/tools__componentizer__native_set__test_callback_formals.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tests/compiler/cases/tools__componentizer__native_set__test_constant_packets.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__native_set__test_cpu_instances.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__native_set__test_formatted_list_entries.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tests/compiler/cases/tools__componentizer__native_set__test_image_preference.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__native_set__test_inline_register_entries.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tests/compiler/cases/tools__componentizer__native_set__test_inline_variadic_entries.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tests/compiler/cases/tools__componentizer__native_set__test_literal_variadic_entries.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tests/compiler/cases/tools__componentizer__native_set__test_live_binding_selection.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__native_set__test_memory_effects.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__native_set__test_null_formals.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__native_set__test_object_formals.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tests/compiler/cases/tools__componentizer__native_set__test_private_body_capture.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__native_set__test_record_packets.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tests/compiler/cases/tools__componentizer__native_set__test_record_registration.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__native_set__test_register_results.test,retired test registration,Source removed with per-site native wrappers,delete
+tests/compiler/cases/tools__componentizer__native_set__test_result_predicates.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tests/compiler/cases/tools__componentizer__native_set__test_scalar_packets.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tests/compiler/cases/tools__componentizer__native_set__test_scalar_results.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tests/compiler/cases/tools__componentizer__native_set__test_scalar_shift_bounds.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tests/compiler/cases/tools__componentizer__native_set__test_static_binding_selection.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__native_set__test_string_contracts.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tests/compiler/cases/tools__componentizer__native_set__test_user_write_results.test,retired test registration,Source removed with per-site native wrappers,delete
+tests/compiler/cases/tools__componentizer__native_set__test_variadic_word_entries.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tests/compiler/cases/tools__componentizer__scope__test_open_field_calls.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__static_calls__test.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__static_calls__test_registered_objects.test,retired test registration,Its test source was deleted with the route,delete
@@ -5362,7 +5381,7 @@ tools/componentizer/btf/test_btf_c_enums.py,shared current implementation or rec
 tools/componentizer/btf/test_btf_c_layouts.py,shared current implementation or record,Current compiler and native type/layout checks use this shared BTF library,keep
 tools/componentizer/btf/test_btf_cpp.py,shared current implementation or record,Current compiler and native type/layout checks use this shared BTF library,keep
 tools/componentizer/btf/test_btf_distill.c,shared current implementation or record,Current compiler and native type/layout checks use this shared BTF library,keep
-tools/componentizer/btf_type_pass.cpp,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
+tools/componentizer/btf_type_pass.cpp,current compiler wiring,Remove wrapper stages and commands; retain original source ABI checks.,keep: current route
 tools/componentizer/component_link/build-elf.sh,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/component_link/build-entry.sh,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/component_link/build.sh,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
@@ -5647,58 +5666,118 @@ tools/componentizer/migrate/build-version-pass.sh,current build or compiler wiri
 tools/componentizer/migrate/contained_graph.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/migrate/value_layout.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/migrate/version_pass.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/native_set/append_object_interfaces.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/bound_cpu_nulls.h,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
-tools/componentizer/native_set/commands.json,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/native_set/build-callback-formals.sh,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/build-formatted-lists.sh,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/build-string-contracts.sh,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/callback_formal_calls.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/callback_formal_name.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/commands.json,current compiler wiring,Remove wrapper stages and commands; retain original source ABI checks.,keep: current route
+tools/componentizer/native_set/constant_formal_calls.h,current compiler wiring,Remove wrapper stages and commands; retain original source ABI checks.,keep: current route
 tools/componentizer/native_set/cpu_instance_calls.h,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
 tools/componentizer/native_set/cpu_instance_names.h,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
 tools/componentizer/native_set/cpu_instance_nulls.h,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
 tools/componentizer/native_set/declarations.h,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
+tools/componentizer/native_set/erased_callback_formals.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/export_body_abi.cpp,current source ABI support,Keep whole-source C exports; remove older physical projection modes separately.,keep
+tools/componentizer/native_set/export_callback_formals.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/export_cpu_instances.cpp,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
+tools/componentizer/native_set/export_null_formals.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/export_object_formals.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/export_result_predicates.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/export_scalar_packets.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/export_scalar_results.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/export_string_contracts.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/format_contracts.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/formatted_list_calls.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/formatted_list_composition.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/formatted_list_entries.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/formatted_list_name.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/formatted_list_words.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/header_prototype_capture.c,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
-tools/componentizer/native_set/integer_record_result.h,approved record-result ABI,Preserves the frontend INTEGER result and logical record type without an adapter,keep
+tools/componentizer/native_set/inline_packet_body.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/inline_packet_entries.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/inline_variadic_bodies.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/inline_variadic_entries.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/integer_record_result.h,current source ABI support,Approved frontend INTEGER record results preserve the real source result ABI.,keep
+tools/componentizer/native_set/inventory_callback_formals.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/inventory_variadic_entries.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/kernel_global_storage_pass.cpp,legacy map-global fallback,Skipping real allocation binding leaves map-backed copies; remove legacy-image bypass,delete bypass; keep actual allocation binding
 tools/componentizer/native_set/kernel_percpu_storage.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/native_set/kernel_storage_assembly.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/native_set/literal_variadic_name.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/memory_effects.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/native_set/merge_exports.cpp,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
 tools/componentizer/native_set/native_context_contracts.cpp,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
 tools/componentizer/native_set/native_reference_contracts.cpp,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
+tools/componentizer/native_set/null_formal_calls.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/null_formal_name.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/object_formal_calls.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/object_formal_name.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/object_formals.h,current source ABI support,Current native storage and component builders use the source type descriptions.,keep
 tools/componentizer/native_set/private_body_capture.c,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
+tools/componentizer/native_set/program_string_storage.h,current source ABI support,Current typed global storage still uses these source constant descriptions.,keep
 tools/componentizer/native_set/register_declared.cpp,retired static target-set route,"callx uses a field prototype; no target-set table, bound dispatcher, static publication command or target enumeration is needed",delete
 tools/componentizer/native_set/register_results.h,user-access per-site native stub or control,Inserts a call around individual assembly sites; unsupported whole functions must stay native,delete
+tools/componentizer/native_set/result_predicate_calls.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/scalar_packet_calls.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/native_set/scalar_packet_layout.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/scalar_result_calls.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/stock_scope_aliases.cpp,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
+tools/componentizer/native_set/string_contract_calls.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/string_contract_name.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/string_contract_types.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/test_byte_swap_boundary.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/test_callback_formals.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/test_callback_formals.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/test_constant_packets.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
 tools/componentizer/native_set/test_constant_packets.py,retired ABI route frontend,Its only compiled control belongs to a deleted ABI or loop route,delete
 tools/componentizer/native_set/test_cpu_instance_calls.cpp,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
 tools/componentizer/native_set/test_cpu_instance_nulls.cpp,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
 tools/componentizer/native_set/test_cpu_instances.py,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
 tools/componentizer/native_set/test_discarded_addressability.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/native_set/test_discarded_scalar_results.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/test_export_body_abi.py,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
 tools/componentizer/native_set/test_failed_native_selection.cpp,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
 tools/componentizer/native_set/test_final_storage.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/native_set/test_finalize_btf.cpp,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/native_set/test_formatted_list_calls.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/test_formatted_list_entries.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/test_forwarded_trusted_arguments.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/native_set/test_image_preference.py,retired static route frontend,Required compiled control served the deleted target-set route,delete
+tools/componentizer/native_set/test_inline_register_entries.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/test_inline_variadic_entries.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/test_literal_variadic_entries.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/test_live_binding_selection.py,retired static route frontend,Required compiled control served the deleted target-set route,delete
 tools/componentizer/native_set/test_memory_effects.cpp,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/native_set/test_memory_effects.py,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
 tools/componentizer/native_set/test_native_set.py,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
 tools/componentizer/native_set/test_null_formals.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
 tools/componentizer/native_set/test_null_formals.py,retired ABI route frontend,Its only compiled control belongs to a deleted ABI or loop route,delete
+tools/componentizer/native_set/test_object_formals.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/test_object_formals.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/test_private_body_capture.py,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
+tools/componentizer/native_set/test_record_packets.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/test_record_registration.py,retired static route frontend,Required compiled control served the deleted target-set route,delete
 tools/componentizer/native_set/test_register_results.cpp,user-access per-site native stub or control,Inserts a call around individual assembly sites; unsupported whole functions must stay native,delete
 tools/componentizer/native_set/test_register_results.py,user-access per-site native stub or control,Inserts a call around individual assembly sites; unsupported whole functions must stay native,delete
+tools/componentizer/native_set/test_result_predicates.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/test_retained_storage_wrapper.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/native_set/test_scalar_memory.cpp,retired static target-set route,"callx uses a field prototype; no target-set table, bound dispatcher, static publication command or target enumeration is needed",delete
 tools/componentizer/native_set/test_scalar_packet_markers.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
-tools/componentizer/native_set/test_scalar_packets.py,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
+tools/componentizer/native_set/test_scalar_packets.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/test_scalar_result_image.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/test_scalar_results.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/test_scalar_shift_bounds.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/test_sized_object_arguments.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/native_set/test_static_binding_selection.py,retired static target-set route,"callx uses a field prototype; no target-set table, bound dispatcher, static publication command or target enumeration is needed",delete
 tools/componentizer/native_set/test_stock_current_task_reads.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/native_set/test_string_contract_calls.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/test_string_contracts.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/test_user_write_results.cpp,user-access per-site native stub or control,Inserts a call around individual assembly sites; unsupported whole functions must stay native,delete
 tools/componentizer/native_set/test_user_write_results.py,user-access per-site native stub or control,Inserts a call around individual assembly sites; unsupported whole functions must stay native,delete
+tools/componentizer/native_set/test_variadic_word_entries.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/typed_kernel_globals.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/native_set/user_window_api.h,user-access stub experiment adapter,Only served the deleted per-site wrapper runner,delete
 tools/componentizer/native_set/user_window_caller.c,user-access per-site native stub or control,Inserts a call around individual assembly sites; unsupported whole functions must stay native,delete
@@ -5707,7 +5786,9 @@ tools/componentizer/native_set/user_window_module.mk,user-access stub experiment
 tools/componentizer/native_set/user_window_oracle.c,user-access stub experiment adapter,Only served the deleted per-site wrapper runner,delete
 tools/componentizer/native_set/user_window_run.py,user-access per-site native stub or control,Inserts a call around individual assembly sites; unsupported whole functions must stay native,delete
 tools/componentizer/native_set/user_write_results.h,user-access per-site native stub or control,Inserts a call around individual assembly sites; unsupported whole functions must stay native,delete
-tools/componentizer/native_set/variadic_word_entries.cpp,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
+tools/componentizer/native_set/variadic_word_calls.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/variadic_word_entries.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/variadic_words.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/plan/asm_inline_requirements.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/plan/test_asm_checked_loop_replay.py,retired reader or checked-loop replay controls,Per-read helper calls and inserted BPF escape branches were removed,delete
 tools/componentizer/plan/test_asm_locked_rmw.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls

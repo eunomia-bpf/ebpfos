@@ -51,20 +51,12 @@
 #include "native_set/declarations.h"
 #include "native_set/source_abi_views.h"
 #include "native_set/call_declarations.h"
-#include "native_set/variadic_word_calls.h"
 #include "native_set/forwarded_addresses.h"
 #include "native_set/forwarded_scalar_bounds.h"
 #include "native_set/forwarded_trusted_arguments.h"
-#include "native_set/formatted_list_calls.h"
-#include "native_set/string_contract_calls.h"
 #include "native_set/bound_object_consumers.h"
-#include "native_set/result_predicate_calls.h"
-#include "native_set/scalar_result_calls.h"
 #include "native_set/data_descriptions.h"
 #include "native_set/constant_formal_calls.h"
-#include "native_set/object_formal_calls.h"
-#include "native_set/callback_formal_calls.h"
-#include "native_set/null_formal_calls.h"
 #include "native_set/nullable_result_calls.h"
 #include "native_set/initializer_references.h"
 #include "native_set/memory_effects.h"
@@ -744,32 +736,9 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     unsigned nativeDataDescriptions=ebpfos::native_set::materializeImageDataDescriptions<DebugTypes>(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
     if(nativeDataDescriptions)outs()<<"{\"native_data_descriptions\":"<<nativeDataDescriptions<<"}\n";
-    unsigned nativeCallbacks=ebpfos::native_set::bindCallbackFormalCalls(module,list,types,
-        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto,true);});
-    if(nativeCallbacks)outs()<<"{\"native_callback_formals\":"<<nativeCallbacks<<"}\n";
-    unsigned nativeObjectFormals=ebpfos::native_set::bindObjectFormalCalls(module,list,types,
-        [](ImageTypes &types,Type *value,unsigned id){return matches(types,value,id);});
-    if(nativeObjectFormals)outs()<<"{\"native_object_formals\":"<<nativeObjectFormals<<"}\n";
-    unsigned nativeLists=ebpfos::native_set::bindFormattedListCalls(module,list,types,
-        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto,true);});
-    if(nativeLists)outs()<<"{\"native_formatted_lists\":"<<nativeLists<<"}\n";
-    unsigned nativeStrings=ebpfos::native_set::bindStringContractCalls(module,list,types,
-        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto,true);});
-    if(nativeStrings)outs()<<"{\"native_string_contracts\":"<<nativeStrings<<"}\n";
     unsigned nativeConstantFormals=ebpfos::native_set::bindConstantFormalCalls(module,list,types,
         [](ImageTypes &types,Type *value,unsigned id){return matches(types,value,id);});
     if(nativeConstantFormals)outs()<<"{\"native_constant_formals\":"<<nativeConstantFormals<<"}\n";
-    unsigned nativeNullFormals=ebpfos::native_set::bindNullFormalCalls(module,list,types,
-        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto,true);});
-    if(nativeNullFormals)outs()<<"{\"native_null_formals\":"<<nativeNullFormals<<"}\n";
-    unsigned nativeScalarResults=ebpfos::native_set::bindScalarResultCalls(module,list,types,
-        [](ImageTypes &types,Type *value,unsigned id){return matches(types,value,id);},
-        [](ImageTypes &types,Type *value,unsigned id){return matchesStorage(types,value,id);});
-    if(nativeScalarResults)outs()<<"{\"native_scalar_results\":"<<nativeScalarResults<<"}\n";
-    unsigned nativeResultPredicates=ebpfos::native_set::bindResultPredicateCalls(module,list);
-    if(nativeResultPredicates)outs()<<"{\"native_result_predicates\":"<<nativeResultPredicates<<"}\n";
-    unsigned variadicWords=ebpfos::native_set::bindVariadicWordCalls(module,list);
-    if(variadicWords)outs()<<"{\"native_variadic_word_calls\":"<<variadicWords<<"}\n";
     unsigned assemblyDeclarations=ebpfos::native_set::materializeNativeVoidCallDeclarations(module,list,types.image);
     std::set<std::string> nativeSources;
     for(auto &mapping:list.sources)nativeSources.insert(mapping.first);
@@ -856,8 +825,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
             pendingSymbols.insert(mapping.second);
         }
     unsigned deferredInitializers=0;
-    // Existing packet, result and constant-formal adapters get first choice.
-    // A fresh C ABI is an alternative only after those consumers have run.
+    // Resolve the original native C ABI after restoring source formals.
     if(const char *registry=std::getenv("EBPFOS_NATIVE_REGISTRY"))
       ebpfos::native_set::sourceABIViews(module,list,
           ebpfos::native_set::read(registry,false),types.image,

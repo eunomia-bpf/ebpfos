@@ -10797,92 +10797,6 @@
     "unknown": []
   },
   {
-    "path": "tools/componentizer/native_set/test_byte_swap_boundary.py",
-    "required": [
-      {
-        "options": [
-          "--tool"
-        ],
-        "dest": "tool"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "tool": {
-        "source": "native_set/export_scalar_results.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/native_set/test_callback_formals.py",
-    "required": [
-      {
-        "options": [
-          "--inventory"
-        ],
-        "dest": "inventory"
-      },
-      {
-        "options": [
-          "--exporter"
-        ],
-        "dest": "exporter"
-      },
-      {
-        "options": [
-          "--binder"
-        ],
-        "dest": "binder"
-      },
-      {
-        "options": [
-          "--pahole"
-        ],
-        "dest": "pahole"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "exporter": {
-        "source": "native_set/export_callback_formals.cpp",
-        "plugin": false
-      },
-      "binder": {
-        "source": "native_set/test_callback_formals.cpp",
-        "plugin": false
-      },
-      "pahole": {
-        "source": "path:/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      },
-      "inventory": {
-        "source": "native_set/inventory_callback_formals.cpp",
-        "plugin": false
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
     "path": "tools/componentizer/native_set/test_computed_scalar_vars.py",
     "required": [
       {
@@ -11618,54 +11532,6 @@
     "unknown": []
   },
   {
-    "path": "tools/componentizer/native_set/test_formatted_list_entries.py",
-    "required": [
-      {
-        "options": [
-          "--producer"
-        ],
-        "dest": "producer"
-      },
-      {
-        "options": [
-          "--consumer"
-        ],
-        "dest": "consumer"
-      },
-      {
-        "options": [
-          "--pahole"
-        ],
-        "dest": "pahole"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "producer": {
-        "source": "native_set/formatted_list_entries.cpp",
-        "plugin": false
-      },
-      "consumer": {
-        "source": "native_set/test_formatted_list_calls.cpp",
-        "plugin": false
-      },
-      "pahole": {
-        "source": "path:/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
     "path": "tools/componentizer/native_set/test_forward_varargs.py",
     "required": [
       {
@@ -12072,72 +11938,6 @@
     "unknown": []
   },
   {
-    "path": "tools/componentizer/native_set/test_inline_register_entries.py",
-    "required": [
-      {
-        "options": [
-          "--tool"
-        ],
-        "dest": "tool"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "tool": {
-        "source": "native_set/inline_packet_entries.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/native_set/test_inline_variadic_entries.py",
-    "required": [
-      {
-        "options": [
-          "--tool"
-        ],
-        "dest": "tool"
-      },
-      {
-        "options": [
-          "--word-tool"
-        ],
-        "dest": "word_tool"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "tool": {
-        "source": "native_set/inline_variadic_entries.cpp",
-        "plugin": false
-      },
-      "word_tool": {
-        "source": "native_set/variadic_word_entries.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
     "path": "tools/componentizer/native_set/test_jit_calls.py",
     "required": [
       {
@@ -12284,34 +12084,6 @@
     "unknown": [
       "after"
     ]
-  },
-  {
-    "path": "tools/componentizer/native_set/test_literal_variadic_entries.py",
-    "required": [
-      {
-        "options": [
-          "--tool"
-        ],
-        "dest": "tool"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "tool": {
-        "source": "native_set/variadic_word_entries.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
   },
   {
     "path": "tools/componentizer/native_set/test_merge_provider_exports.py",
@@ -12678,64 +12450,6 @@
     "unknown": []
   },
   {
-    "path": "tools/componentizer/native_set/test_object_formals.py",
-    "required": [
-      {
-        "options": [
-          "--producer"
-        ],
-        "dest": "producer"
-      },
-      {
-        "options": [
-          "--consumer"
-        ],
-        "dest": "consumer"
-      },
-      {
-        "options": [
-          "--pahole"
-        ],
-        "dest": "pahole"
-      },
-      {
-        "options": [
-          "--var-tool"
-        ],
-        "dest": "var_tool"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "producer": {
-        "source": "native_set/export_object_formals.cpp",
-        "plugin": false
-      },
-      "consumer": {
-        "source": "native_set/test_object_formals.cpp",
-        "plugin": false
-      },
-      "pahole": {
-        "source": "path:/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
-        "plugin": false
-      },
-      "var_tool": {
-        "source": "native_set/append_variable_types.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
     "path": "tools/componentizer/native_set/test_opaque_global_storage.py",
     "required": [
       {
@@ -12997,44 +12711,6 @@
     "unknown": []
   },
   {
-    "path": "tools/componentizer/native_set/test_record_packets.py",
-    "required": [
-      {
-        "options": [
-          "--body-tool"
-        ],
-        "dest": "body_tool"
-      },
-      {
-        "options": [
-          "--packet-tool"
-        ],
-        "dest": "packet_tool"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "body_tool": {
-        "source": "native_set/export_body_abi.cpp",
-        "plugin": false
-      },
-      "packet_tool": {
-        "source": "native_set/export_scalar_packets.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
     "path": "tools/componentizer/native_set/test_refresh_functions.py",
     "required": [
       {
@@ -13199,44 +12875,6 @@
     "unknown": [
       "after"
     ]
-  },
-  {
-    "path": "tools/componentizer/native_set/test_result_predicates.py",
-    "required": [
-      {
-        "options": [
-          "--tool"
-        ],
-        "dest": "tool"
-      },
-      {
-        "options": [
-          "--units"
-        ],
-        "dest": "units"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "tool": {
-        "source": "native_set/export_result_predicates.cpp",
-        "plugin": false
-      },
-      "units": {
-        "source": "whole_kernel/batch_units.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
   },
   {
     "path": "tools/componentizer/native_set/test_retained_code.py",
@@ -13584,81 +13222,6 @@
     "args": {
       "exporter": {
         "source": "native_set/export_scalar_loads.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/native_set/test_scalar_packets.py",
-    "required": [
-      {
-        "options": [
-          "--exporter"
-        ],
-        "dest": "exporter"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "exporter": {
-        "source": "native_set/export_scalar_packets.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/native_set/test_scalar_results.py",
-    "required": [
-      {
-        "options": [
-          "--tool"
-        ],
-        "dest": "tool"
-      }
-    ],
-    "args": {
-      "tool": {
-        "source": "native_set/export_scalar_results.cpp",
-        "plugin": false
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/native_set/test_scalar_shift_bounds.py",
-    "required": [
-      {
-        "options": [
-          "--tool"
-        ],
-        "dest": "tool"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "tool": {
-        "source": "native_set/export_scalar_results.cpp",
         "plugin": false
       },
       "out": {
@@ -14327,64 +13890,6 @@
     ]
   },
   {
-    "path": "tools/componentizer/native_set/test_string_contracts.py",
-    "required": [
-      {
-        "options": [
-          "--producer"
-        ],
-        "dest": "producer"
-      },
-      {
-        "options": [
-          "--consumer"
-        ],
-        "dest": "consumer"
-      },
-      {
-        "options": [
-          "--plugin"
-        ],
-        "dest": "plugin"
-      },
-      {
-        "options": [
-          "--pahole"
-        ],
-        "dest": "pahole"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "producer": {
-        "source": "native_set/export_string_contracts.cpp",
-        "plugin": false
-      },
-      "consumer": {
-        "source": "native_set/test_string_contract_calls.cpp",
-        "plugin": false
-      },
-      "plugin": {
-        "source": "native_set/format_contracts.cpp",
-        "plugin": true
-      },
-      "pahole": {
-        "source": "path:/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
     "path": "tools/componentizer/native_set/test_tagged_storage.py",
     "required": [
       {
@@ -14663,34 +14168,6 @@
     "args": {
       "tool": {
         "source": "native_set/infer_user_contracts.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/native_set/test_variadic_word_entries.py",
-    "required": [
-      {
-        "options": [
-          "--tool"
-        ],
-        "dest": "tool"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "tool": {
-        "source": "native_set/variadic_word_entries.cpp",
         "plugin": false
       },
       "out": {

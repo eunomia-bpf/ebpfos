@@ -3,7 +3,6 @@
 #include "declarations.h"
 #include "../btf_image_types.h"
 #include "../native_constant_formals.h"
-#include "null_formal_name.h"
 #include "llvm/IR/IRBuilder.h"
 namespace ebpfos::native_set {
 template<class Match>
@@ -22,15 +21,12 @@ inline unsigned bindConstantFormalCalls(llvm::Module &module,const List &list,Im
     auto *facts=ebpfos::sourceNativeConstantFormals(*source);
     auto *signature=facts && facts->getNumOperands()==2?dyn_cast_or_null<DISubroutineType>(facts->getOperand(0)):nullptr;
     auto *bindings=facts && facts->getNumOperands()==2?dyn_cast_or_null<MDNode>(facts->getOperand(1)):nullptr;
-    StringRef original(target);bool packet=original.consume_front("__ebpfos_native_packet_");
-    unsigned nullMask=0;bool nullProjection=nullFormalName(original,nullMask);
+    StringRef original(target);
     if(!signature || !bindings || bindings->getNumOperands()<=source->arg_size() ||
-       bindings->getNumOperands()>((packet || nullProjection)?ebpfos::nativeConstantFormalLimit:5) ||
+       bindings->getNumOperands()>5 ||
        source->isVarArg() || source->getAddressSpace() || source->hasFnAttribute(Attribute::Naked) || source->hasFnAttribute("ebpfos.asm.register-abi") ||
        (source->getCallingConv()!=CallingConv::C && source->getCallingConv()!=CallingConv::Fast))continue;
-    // Restore the original C interface before packing it. The following packet
-    // pass separately validates the registered five-slot export and its record;
-    // no widened call can become an import without that final ABI check.
+    // Restore the original C call before checking its native prototype.
     auto ids=types.image.find(BTF_KIND_FUNC,original);auto *proto=ids.size()==1?types.image.type(types.image.type(ids[0])->type):nullptr;
     auto logical=signature->getTypeArray();
     if(!proto || !btf_is_func_proto(proto) || btf_vlen(proto)!=bindings->getNumOperands() ||
@@ -74,9 +70,6 @@ inline unsigned bindConstantFormalCalls(llvm::Module &module,const List &list,Im
       for(unsigned i=0;i<indexes.size();++i)args.push_back(indexes[i]<0?static_cast<Value *>(constants[i]):call->getArgOperand(indexes[i]));
       auto *replacement=builder.CreateCall(entry,args);replacement->setCallingConv(call->getCallingConv());replacement->setAttributes(attrs(call->getAttributes()));
       replacement->setTailCallKind(call->getTailCallKind());
-      // A closed source binding describes the shortened callable, not this
-      // restored native C boundary; its prototype is checked below instead.
-      replacement->setMetadata("ebpfos.binding",nullptr);
       call->replaceAllUsesWith(replacement);call->eraseFromParent();++changed;
     }
     source->eraseFromParent();
