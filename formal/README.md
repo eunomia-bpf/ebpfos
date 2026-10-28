@@ -19,7 +19,7 @@ Progress (2026-10-28):
 | Step | Checked statement or remaining work |
 |---|---|
 | 1 | Definitions: components, versions, global/process/object scopes, finite link journals and saved inverses, operation boundaries, direct shared-memory commands, arbitrary component bodies and interleaved threads. |
-| 2 | Open: trace equivalence and version consistency. |
+| 2 | Defined: exact observable trace equivalence to the fixed-configuration machine, including scope, provider and memory results; infinite-run consistency also stated. |
 | 3 | Open: static conditions and admissible dynamics. |
 | 4 | Open: core soundness, then layout extension. |
 | 5 | Open: recovery exactness, ordering, resolution coherence. |
