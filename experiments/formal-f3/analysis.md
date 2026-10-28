@@ -1,5 +1,33 @@
 # F3: three running-system instances
 
+The private-step instances are merged in
+`ed2c073cb40f569411286f0c4214f8022004e905`.
+`Plugin.Implementation` discharges the execution bridge and `PrivateProgress`
+for a lower controller model with one private step between control advances.
+Its concrete infinite run promotes an old read method while a request is
+pending, consumes private work, aborts, consumes private work and responds.
+`response_after_hidden_work` derives response before the weighted-fuel bound
+and preserves the promotion and retained field value. The model's safety
+predicate is source well-formedness plus its private bound. It is not a C
+memory-safety or extracted pthread proof.
+
+`EBPFOS.MixedTrust.certified_implementation_response` initializes the endpoint
+from checked scalar source/ISA body contracts and remaining native contracts.
+The code map names cold journal/publication/cleanup counterparts and states
+that native simulation, finite private work and scheduling still need proofs.
+The one-step plugin bound is not a numeric kernel-loop or native-wait bound.
+The distributed instance retains its separate storage/delivery assumptions.
+
+`make formal` passes. Full root tests for this continuation passed under
+`results/formal-trust-hidden-progress/make-test.log`: 1,581 host passes, seven
+skips, 75 deselections, 346 lit passes and 201 unsupported. Subsequent owned
+changes are Lean and documentation only. Real KVM at
+`results/formal-implementation-instances/instances/` checks the final proofs
+and runs object-host, rolling, retained-fields and control-progress; every
+status is zero. Existing native illustrations supply no new C-to-model bridge.
+implementation-config.json retains the source and launch. F4 next puts the
+conditional private-work endpoint and its checked instances in the paper.
+
 The raw-trace instances are merged in
 `768c213f53d28e40f1510a9483407cbe229a3909`.
 `EBPFOS.Progress.certified_trace_response` derives local obligations from the

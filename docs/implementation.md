@@ -45,7 +45,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance. Pending the preceding items; the cgroup canary is implemented and KVM tested. | WK |
 | F1 | **Done:** mixed-trust fair/bounded response retains joined guarantees and checked proofs across admission/promotion; finite hidden-work descent is proved; full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** executing-code fair/bounded response follows from an explicit bounded private-work certificate and implementation scheduling, with joined mixed-trust guarantees; full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
-| F3 | **In progress:** private-step controller model discharges the execution progress certificate with a pending-request promotion; scalar/native specialization and code maps are checked; final proofs/examples KVM is running. | FORMAL |
+| F3 | **Done:** private-step controller certificate and pending-promotion witness plus scalar/native specialization are proved; code maps retain native/network limits; full tests, KVM proofs and native illustrations pass; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
 | F4 | **Done:** paper and supplied RELWORK positioning name exact observation lifting, raw invocation-response guarantees and two reused-id episodes with native/network limits; full tests and final proofs/paper KVM builds pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 
 Later, and not scheduled now:
