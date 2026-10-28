@@ -189,6 +189,35 @@ termination under its model. Only indexed primary portions were read; the
 publisher body was unavailable. Do not claim first request-correct concurrent
 updating or infer a full audit of that result from this screening.
 
+The eighth round substantially improves the recent-work coverage:
+
+| Primary work | Guarantee/mechanism and the novelty risk | Reading limit |
+|---|---|---|
+| Dasu et al., [*Heimdall: Formally Verified Automated Migration of Legacy eBPF Programs to Rust*, arXiv v2, 2026](https://arxiv.org/html/2605.25411v2) | Agent-generated C-to-Rust eBPF translations checked against the originals using symbolic execution and Z3. First agent-produced eBPF with original/candidate checking is untenable. §7 records a 50,000-path cap, helper models, reservation-size limits and a coarse atomic-opcode-count check; this is not a concurrent-history equivalence theorem. | Partial: methodology and limitations; no artifact rerun. |
+| Priya et al., [*BeePL: Correct-by-compilation kernel extensions*, arXiv v1, 2025](https://arxiv.org/html/2507.09883v1) | Verified type system and CompCert-based BPF compilation. Verified compilation of extensions is established; unchanged Linux extraction and live-state compatibility remain different obligations. Helpers are trusted and detailed scope/liveness analyses are future work. | Partial; preprint version metadata retained. |
+| Zheng et al., [*Kops: Safely Extending the eBPF Compilation Pipeline with Native Operations*, arXiv v1, 2026](https://arxiv.org/html/2606.24213v1) | Lower native operations to verifier-checked proof sequences, then emit native instructions. Generic region checks occur at load time; native/proof-sequence equivalence is a separate obligation, with Lean proofs for selected EInsn idioms. The native-operation interface itself is prior work. | Partial: pipeline, trust boundary and idiom proof scope. |
+| Hamza et al., [*A Flow-Sensitive Refinement Type System for Verifying eBPF Programs*, OOPSLA 2025](https://jorgenavas.github.io/papers/types-ebpf-oopsla-2025.pdf) | VeRefine infers certificates and reduces trusted checking; refinement types establish program safety rather than arbitrary old/new live behavior. | Partial: introduction and soundness scope. |
+| Yuan et al., [*Formalizing the Linux eBPF Core ISA: A Mechanized Operational Semantics and Its Real-World Applications*, OOPSLA 2026](https://2026.splashcon.org/details/oopsla-2026/75/Formalizing-the-Linux-eBPF-Core-ISA-A-Mechanized-Operational-Semantics-and-Its-Real-) | Rocq semantics for sequential instructions and bit-domain soundness are prior. They do not automatically discharge the Linux weak-memory or live-replacement implementation relation. | Abstract/record plus artifact README only; paper body not read. |
+| Kaashoek and Zeldovich, [*Extending concurrent separation logic to the hardware level to verify the xv6 OS kernel on RISC-V with AI agents*, arXiv v3, 2026](https://arxiv.org/abs/2609.04043) | Reports agent-assisted concurrent kernel verification through MachCSL/Iris and machine semantics. Do not claim first agent-assisted mechanized OS correctness. | Abstract/record only; reported proof scope and artifacts not audited. |
+
+The kernel-view comparison also includes [Chick et al., *Shadow Kernels: A
+General Mechanism For Kernel Specialization*, APSys 2015](https://www.cl.cam.ac.uk/~lc525/files/shadow-kernels-apsys15.pdf):
+multiple text sections share booted-kernel data and are selected per process or
+syscall. [Abubakar et al., *SHARD: Fine-Grained Kernel Specialization with
+Context-Aware Hardening*, USENIX Security 2021](https://www.usenix.org/system/files/sec21-abubakar.pdf)
+adds fine-grained view enforcement and context-dependent hardening. Shared
+memory kernel specialization is not limited to debloating in MultiK.
+
+Finally, [Zhang, Ogata and Futatsugi, *Formalization and Verification of Behavioral
+Correctness of Dynamic Software Updates*, ENTCS 294 / VSSE 2013](https://dspace02.jaist.ac.jp/dspace/bitstream/10119/12218/1/19812.pdf)
+uses algebraic specifications and proof/checking tools for behavioral update
+properties. [Baresi et al., *Efficient Dynamic Updates of Distributed Components
+Through Version Consistency*, IEEE TSE 43(4), 2017](https://re.public.polimi.it/retrieve/e0c31c11-2763-4599-e053-1705fe0aef77/11311-1031379_Baresi.pdf)
+models coherent transaction versions with dependency coordination and graph
+model checking. These are additional precedents for behavioral and joint
+component consistency. Both comparisons rely on partial indexed primary
+reading after direct body access failed, not complete proof audits.
+
 ## Corrections needed when positioning the formal result
 
 The final paragraph of `design/consistency.md` is a list of leads, not a reliable
@@ -353,6 +382,13 @@ agent authorization/runtime mediation leads that do not concern live OS-code
 evolution. This is the first empty comparison round. Hard conjunction searches
 have low recall; they supplement the earlier broad and citation rounds and
 cannot prove absence of prior work.
+
+Round 8: six independently phrased, less restrictive searches returned ten
+additional comparators or primary proof leads, for 97 rows. The recent eBPF
+translation, compilation and semantics results above materially narrow broad
+novelty claims. Shadow Kernels, SHARD, algebraic DSU and distributed version
+consistency also fill gaps. This is not empty and resets the stopping count.
+The round illustrates why an empty exact-conjunction search is insufficient.
 
 The two-empty-round stopping condition is **not yet satisfied**. Full-text
 access and reading gaps are independent of search saturation.

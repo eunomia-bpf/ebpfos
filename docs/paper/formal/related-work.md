@@ -154,6 +154,28 @@ concurrent refinement in isolation. [Frumin, Krebbers and Birkedal, *ReLoC:
 A Mechanised Relational Logic for Fine-Grained Concurrency*, LICS
 2018](https://iris-project.org/pdfs/2018-lics-reloc-final.pdf).
 
+Recent verification work further separates program correctness from live
+replacement. BeePL verifies extension typing and compilation; VeRefine infers
+refinement certificates; the Linux eBPF Core ISA work mechanizes sequential
+instruction semantics and bit-domain soundness. Those provide useful foundations
+without proving the concurrent scoped replacement protocol. [Priya et al.,
+*BeePL: Correct-by-compilation kernel extensions*, arXiv 2025](https://arxiv.org/html/2507.09883v1);
+[Hamza et al., *A Flow-Sensitive Refinement Type System for Verifying eBPF
+Programs*, OOPSLA 2025](https://jorgenavas.github.io/papers/types-ebpf-oopsla-2025.pdf);
+[Yuan et al., *Formalizing the Linux eBPF Core ISA: A Mechanized Operational
+Semantics and Its Real-World Applications*, OOPSLA 2026](https://2026.splashcon.org/details/oopsla-2026/75/Formalizing-the-Linux-eBPF-Core-ISA-A-Mechanized-Operational-Semantics-and-Its-Real-).
+
+Heimdall directly checks agent-generated eBPF translations against their
+original programs. Its modeled symbolic equivalence, including its exploration
+and helper-model limits, must be distinguished from preserving histories while
+multiple versions execute. MachCSL reports agent-assisted verification of a
+concurrent OS at the machine level. Neither using agents nor verifying their
+output against a reference is new alone. [Dasu et al., *Heimdall: Formally
+Verified Automated Migration of Legacy eBPF Programs to Rust*, arXiv v2,
+2026](https://arxiv.org/html/2605.25411v2); [Kaashoek and Zeldovich, *Extending
+concurrent separation logic to the hardware level to verify the xv6 OS kernel
+on RISC-V with AI agents*, arXiv v3, 2026](https://arxiv.org/abs/2609.04043).
+
 Static checks for changing configurations have another close precedent in
 Legato, which ensures that each computed value depends on at most one access
 to each external resource. Its resource-wise, per-value property differs from

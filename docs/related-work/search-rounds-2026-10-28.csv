@@ -51,3 +51,12 @@ round,query,method,outcome,added_ids
 7,"""kernel"" ""per-process"" ""per-object"" ""mechanized""",closest-work and joint-property search,No new comparator or material guarantee; empty/unrelated or agent mediation outside live OS-code evolution,
 7,"""eBPF"" ""original program"" ""live update"" ""equivalence""",closest-work and joint-property search,No new comparator or material guarantee; empty/unrelated or agent mediation outside live OS-code evolution,
 7,"""kernel evolution"" ""OSFoundry"" ""live"" ""proof""",closest-work and joint-property search,No new comparator or material guarantee; empty/unrelated or agent mediation outside live OS-code evolution,
+8,concurrent dynamic software update static verification scoped versions,broader independent phrasing; primary follow-up,New comparators; reading scope recorded in work CSV,algebraic-dsu;conup
+8,kernel live update formal verification shared memory concurrent versions,broader independent phrasing; primary follow-up,New comparators; reading scope recorded in work CSV,machcsl
+8,per application kernel specialization shared data live update,broader independent phrasing; primary follow-up,New comparators; reading scope recorded in work CSV,shadow-kernels;shard
+8,eBPF verified composition old new semantic equivalence,broader independent phrasing; primary follow-up,New comparators; reading scope recorded in work CSV,heimdall;beepl;kops;verefine;ebpf-isa
+8,dynamic composition mechanized recovery unloading shared memory,broader independent phrasing; primary follow-up,Known mechanisms or less direct composition/agent runtime leads,
+8,agent operating system evolution live update verification 2024 2025 2026 -CUDA -GPU,broader independent phrasing; primary follow-up,Known mechanisms or less direct composition/agent runtime leads,
+8,"""Formalization and Verification of Behavioral Correctness of Dynamic Software Updates""",broader independent phrasing; primary follow-up,New comparators; reading scope recorded in work CSV,algebraic-dsu
+8,"""Efficient Dynamic Updates of Distributed Components Through Version Consistency"" pdf",broader independent phrasing; primary follow-up,New comparators; reading scope recorded in work CSV,conup
+8,"""Formalizing the Linux eBPF Core ISA"" mechanized 2026",broader independent phrasing; primary follow-up,New comparators; reading scope recorded in work CSV,ebpf-isa
