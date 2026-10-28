@@ -954,3 +954,9 @@ Recorded 2026-10-28. Temporary lane COVER implements the coverage-limit plans:
 - a boot-time link set for init code.
 
 ALLBPF reports the page-fault, context-switch and syscall C paths in the eBPF run by tier. The coordinator keeps its checks minimal.
+
+> 不是说编译的吗? 编译的干嘛没报?
+
+> (about the four COVER steps: entry NOPs, noinstr call-site switching, inline units, boot-time link set) 这个没必要, 停下来
+
+Recorded 2026-10-28. COVER was stopped and V keeps entry-point switchability for component entry points only. ALLBPF reports compile status by area (init, mm and page fault, scheduler and context switch, syscall entry) as compiled, verified, trusted and native counts.
