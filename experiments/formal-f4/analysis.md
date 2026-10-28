@@ -1,5 +1,36 @@
 # F4: paper and related work
 
+The raw-trace paper extension is merged in
+`4cbb433c480da6fc77387acfb6ce872320d58bc3`. The progress section names the
+checked step classification, finite-measure equivalence, exact observation
+lifting/erasure and uniqueness, and the raw-trace joined response theorem.
+It states fair/bounded suffix and actual-invocation results with separate
+scheduling premises for each episode. Trace positions distinguish identifier
+reuse without a runtime generation tag. The scalar instance names its
+raw-trace certificate theorem; the shared-memory instance names the independent
+raw history and two responding episodes, with strict ordering after the second
+invocation. Every added theorem names its checked Lean theorem.
+
+The paper's larger-contribution section and the supplied RELWORK positioning
+record this removal of an annotation premise. They preserve all eleven rounds
+and their partial-reading limits, make no new fairness priority claim and add
+no literature search. Native productive-step termination, CPU scheduling,
+compiler/memory interfaces and network delivery remain explicit boundaries.
+No new runtime observation storage, operation-path checking or timing promise
+is introduced.
+
+`make formal` and the host Tectonic paper build pass. Host output is
+`results/formal-trace-paper/host-paper-build.log`. The final complete proofs and
+paper build together in real KVM at `results/formal-trace-paper/paper/`, with
+formal=0 and paper=0; trace-config.json retains inputs and launch. Existing
+underfull/rerun warnings remain in the raw TeX output. Full root tests passed
+at `results/formal-observe-final/make-test.log`: 1,581 host passes, seven skips,
+70 deselections, 346 lit passes and 201 unsupported. Later owned changes are
+Lean proofs and documentation only. The final instance guest at
+`results/formal-trace-instances/instances/` also passes the proofs and all four
+native examples. This completes F1 through F4 for the raw-trace extension;
+it does not close the general native/compiler or distributed progress bridges.
+
 The fair-response paper extension is merged in
 `1f681c69b9a8f1670bc68835659ea8ebfb248938`. The paper names the finite-descent,
 weak-fair completion and bounded-gap total-transition results, enabled private
