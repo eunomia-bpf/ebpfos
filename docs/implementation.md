@@ -12,7 +12,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 ## What exists
 
 - **Compiler.** The compiler builds the whole image from unmodified source through one driver. A function that cannot be lowered stays native as a whole.
-- **Verifier.** Its rules include the typed-pointer store, kfunc-style argument contracts and raised budgets. The protocol-loop rule (option E) is implemented but is not yet the default.
+- **Verifier.** Its rules include the typed-pointer store, kfunc-style argument contracts and raised budgets. Source protocol-loop contracts (option E) and type authority (option F) are the defaults; per-function scope records distinguish policy from actual use.
 - **Entry links.** The kernel journal patches function entries in place, with generations, multi-function transactions, rollback and stack-checked retirement.
 - **Binding.** Binding works per task (through the syscall table) and per object (at open).
 - **Native versions.** Native versions are built from source and relinked live, including syscall entry, page fault, `__switch_to` and virtio-blk.
@@ -37,7 +37,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | X1 | **Done.** Production ownership analysis and BTF tag emission feed the upstream bounded scalar-region rule for allocated and kernel-BTF objects. Merged; make test and KVM pass. [Evidence](../experiments/u-verifier/x1-production/analysis.md). | U |
 | X2 | **Done.** Whole-source constructors and writer bounds emit field-range BTF tags; the upstream verifier refines scalar reads and preserves ranges at writes. Merged; make test and KVM pass. [Evidence](../experiments/u-verifier/x2-fields/analysis.md). | U |
 | X3 | **Done.** Default source progress contracts and E/F policy; source-unit scopes and named verifier uses are recorded per function. Merged; make test and KVM pass. [Evidence](../experiments/u-verifier/x3-defaults/analysis.md). | U |
-| X4 | **Blocked on WK post-milestone whole-image census:** X1–X3 are merged and tested; the published failure table predates them. Need current ranked verifier failures and measured gain to accept the next generic rule. Instruction-work budget raise is merged and tested. [CSV](../experiments/u-verifier/runs.csv). | U |
+| X4 | **In progress.** Remaining verifier-failure classes, largest first. Instruction-work and pending-state budget raises are merged, pass make test and work in KVM. Whole-image acceptance and the next class require WK's post-X1–X3 census. [CSV](../experiments/u-verifier/runs.csv). | U |
 | W1 | **Done.** Privileged trusted load path: rewriting and fixups without the safety proof, with the tier recorded; [code and KVM evidence](../experiments/wk-whole-kernel/w1/analysis.md) | WK |
 | W2 | Every compiled function linked in place as eBPF through L1, in one transaction, then restored. **In progress:** catalog source intake uses V component packaging and the native storage binder; Linux source with native direct imports and callbacks executes and restores in KVM. WK owns the remaining whole-image integration. P C4 native entry ABI remains an external dependency ([lane CSV](../experiments/wk-whole-kernel/w2/runs.csv)). | WK |
 | W3 | Boot, BusyBox and the evaluation workloads running on the eBPF kernel, compared with native Linux for output and per-call cost. Pending W2; the separate-boot runner is implemented and KVM tested. | WK |

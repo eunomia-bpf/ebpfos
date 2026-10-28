@@ -1,0 +1,23 @@
+{
+  "item": "X4",
+  "status": "code merged; whole-image acceptance pending",
+  "rule": "Raise the existing pending-jump-state budget; retain every ordinary memory, scalar, lifetime and termination check.",
+  "pending_states_before": 16384,
+  "pending_states_after": 32768,
+  "motivation": "budgets-20261028/results.csv retains actual source refusals at 16385 pending jumps. The historical failure rank and current whole-image gain remain distinct.",
+  "baseline": "/workspaces/u-inputs/x3-defaults/bzImage",
+  "inputs": "/workspaces/u-inputs/x4-states",
+  "raw": "results/u-x4-states",
+  "gain": "not measured; central WK census owns whole-image results",
+  "scope": "Focused finite-loop execution and unsafe deep-path rejection; no frozen replay.",
+  "image_source": "Retained X3 kernel source plus the pending-state constant change; this is not execution of every concurrent lane change in current kernel HEAD.",
+  "kernel_version": "Linux 7.1.8 with repository patches",
+  "native_compiler": "Clang/LLD 18.1.3",
+  "BPF_input": "Instruction array constructed directly by the C loader; no project-specific verifier.",
+  "runtime_changes": "none",
+  "kernel_commit": "e22a4e48169b8eb5de59610270925aca1e3adc2f",
+  "test": "make test and real KVM passed",
+  "execution": "Finite 20000-iteration loop executes and returns 7. A stack read outside the frame after the old pending-state cap rejects and is never executed.",
+  "baseline_evidence": "Same finite loop rejects at 16385 jumps on the X3 baseline image; retained initial same-image candidate refusal is diagnostic.",
+  "whole_image_gain": "unknown; post-X1/X2/X3 and state-budget WK census required; X4 remains open"
+}
