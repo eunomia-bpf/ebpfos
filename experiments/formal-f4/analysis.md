@@ -1,5 +1,41 @@
 # F4: paper and related work
 
+The directed mixed-trust paper extension is merged in
+`98ecdacd4edaa19c0d232ec41bc6173f13433c18`. The paper names the checked local
+obligation reconstruction, incremental evidence, promotion and shrinking
+assumptions results. It also names the finite/infinite joined mixed-trust
+history theorems, the conditional joined verified endpoint, complete retained
+return with current tiers/family preserved throughout, and complete private
+abort. The scalar/native and promoted two-layout host instance results each
+name their Lean declarations.
+
+The larger-contribution section in the paper and RELWORK positioning assessment
+now includes these joint proof dependencies, without claiming their invention
+or erasing native-peer contracts. All eleven supplied search rounds and their
+partial-reading limits are retained; no independent search was run. The
+resource interpretation keeps its separate storage/message contracts, and
+promotion establishes no native TCP, durability or allocator property.
+
+`make formal` passes. The full `make test LIT_JOBS=8` run remains
+`results/formal-local-trust-endpoint/make-test.log`: 1,574 host tests, six
+skips, 65 deselections, 346 supported lit cases and 201 unsupported. Later
+owned changes are Lean and documentation, with current proofs checked by Lake.
+The final full proof project and current LaTeX build together in real KVM under
+`results/formal-mixed-trust-paper/paper/`, with `formal=0 paper=0` in
+status.txt.gz. trust-config.json retains the recipe and source archive. The
+host paper builds in a fresh directory at
+`/var/tmp/ebpfos-formal/paper-trust/main.pdf`; its raw output is retained in
+`results/formal-mixed-trust-paper/host-paper-build.log`. Existing TeX underfull
+and bibliography-rerun warnings remain visible; the PDF build exits zero.
+Native object-host and rolling executions passed separately with the final
+instance proofs under `results/formal-mixed-trust-instances/`.
+
+These are checked conditional semantic results. Arbitrary kernel-source,
+weak-memory, native/JIT, complete footprint, allocator and physical migration
+bridges keep their stated open scope. Neither proof metadata nor an admission
+tier supplies those missing certificates, and nothing was published outside
+the authorized repository workflow.
+
 The current paper revision is merged in
 `d757706a74af64ee483ada8f99f14d74d5fac7e2`. The paper, bibliography and supplied
 related-work draft live under `formal/paper/`; the old `docs/paper/formal/`

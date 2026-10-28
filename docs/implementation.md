@@ -46,7 +46,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | F1 | **Done:** directed local mixed-trust obligations, live admission and promotion preserve finite/infinite joined guarantees; conditional verified endpoint, full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** complete retained return and abort preserve current mixed-trust evidence; return keeps current tiers/family and required entries runnable throughout; tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | **Done:** scalar/native mixed-body contracts and promoted two-layout complete return are checked; all three instance maps state exact native/resource limits; full tests and KVM pass; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
-| F4 | **Done:** paper and related work include the joined scheduled-work bound and complete runnable return/abort episodes, with concrete instances and exact native/network limits; full tests and KVM builds pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
+| F4 | **Done:** paper and supplied RELWORK positioning include directed local trust, live promotion, joined guarantees and current-evidence return, with named Lean results and explicit instance limits; tests and KVM pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 
 Later, and not scheduled now:
 - bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;
