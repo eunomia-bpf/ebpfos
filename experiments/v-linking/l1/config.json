@@ -5,5 +5,9 @@
   "build": "Clang/LLVM/LLD 18.1.3 with pahole 1.31, single V kernel link",
   "implementation": "ftrace entry NOPs leased at cold creation; conflicting tracing/probe owners refused; one journal transaction for all entries; no intermediate tracing handler",
   "trusted_dependency": "WK W1 BPF_F_TRUSTED_KERNEL; no verifier proof flags are fabricated",
-  "status": "implementation under make test and KVM testing"
+  "status": "done",
+  "kernel_commit": "76d86bdc9dd778db004f5b45515bfdbeb5e7f248",
+  "code_commit": "b0a337a6fa6516a1ed0f495ba55ffe8194bc1f5b",
+  "make_test": "passed",
+  "whole_image": "WK W2; not executed by this L1 fixture run"
 }

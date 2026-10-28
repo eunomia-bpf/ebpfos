@@ -9,3 +9,9 @@ L1,final/reserved,KVM_pass,"{""assertions"":200,""complete"":true,""kvm_runs"":1
 L1,final/ftrace,KVM_pass,"{""assertions"":287,""complete"":true,""kvm_runs"":1,""links"":1,""staged_native_programs"":5,""targets"":2,""trusted"":false}"
 L1,final/mixed,KVM_pass,"{""assertions"":287,""complete"":true,""kvm_runs"":1,""links"":1,""staged_native_programs"":5,""targets"":2,""trusted"":false}"
 L1,final/trusted,KVM_pass,"{""assertions"":300,""complete"":true,""kvm_runs"":1,""links"":1,""staged_native_programs"":5,""targets"":2,""trusted"":true}"
+L1,SDK-header-install,host_preparation_failed,headers_install.sh ran without scripts/unifdef; host tool built and correct working directory used; first SDK stderr log overwritten by later build
+L1,SDK-helper-header,host_preparation_failed,generated bpf_helper_defs.h omitted from SDK; copied from libbpf output
+L1,fixture-probe-symbol,host_preparation_failed,module used unexported ftrace_location; switched to the public kprobe symbol interface
+L1,make-test-pointer,pass,make test:1554 passed;5 skipped;48 guest deselections; lit346 passed and201 unsupported
+L1,merge,done,kernel76d86bdc9d and parentb0a337a6fa; final four real KVM transactions pass; ioctl journal remains removed
+L1,whole-image,WK_W2_ready,WK uses the merged entry link for the whole transaction; no V census or frozen replay

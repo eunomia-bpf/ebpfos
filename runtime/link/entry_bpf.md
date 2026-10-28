@@ -17,11 +17,14 @@ BTF; loading arbitrary user text or an address is unsupported. Native programs
 require `CAP_SYS_ADMIN`, are unverified, and appear as `native` and `staged` in
 bpftool. Ordinary verified versions retain the existing tracing-program ABI:
 `BPF_TRACE_REPLACE` with `BPF_F_EBPFOS_COMPONENT`, and independently checked
-exported global functions. Native and verified programs can share one link.
+exported global functions. Native, verified and privileged trusted programs
+can share one link; trusted versions retain their unverified tier.
 
 Creation checks every member before publishing the link. The global backend
-supports compiler-reserved entry NOPs and supported direct callers of module
-`noinstr` entries, and refuses batches containing ftrace sites. Cgroup links select a complete syscall table and require no entry NOPs. Update arrays have the same complete, ordered targets as creation;
+supports compiler-reserved and inactive ftrace entry NOPs in one journal
+transaction, as well as supported direct callers of module `noinstr` entries.
+Conflicting tracing or probe owners refuse before publication; no tracing
+handler is installed on the linked call path. Cgroup links select a complete syscall table and require no entry NOPs. Update arrays have the same complete, ordered targets as creation;
 expected fds compare actual program objects, rather than caller-chosen revision
 numbers. Failed preparation or comparison leaves the active entries unchanged.
 An active owner refuses a competing link. Detach restores the original entry or caller instructions;

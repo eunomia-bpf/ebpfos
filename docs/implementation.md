@@ -29,7 +29,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | C3 | Frames over 512 bytes in LLVM, the JIT and the verifier | P |
 | C4 | x86 calling convention: a sixth argument, and aggregates by value | P |
 | C5 | Remaining compile-failure classes, largest first, one generic rule each | P |
-| L1 | Entry-replacement bpf_link (create over BTF IDs, update, detach, pin) and the native program type, on the journal; the ioctl interface is removed | V |
+| L1 | **Done:** entry-replacement bpf_link, native and trusted program ABI, one journal transaction for reserved/ftrace entries, update/detach/pin; ioctl interface removed. Merged; make test and KVM pass. [CSV](../experiments/v-linking/l1/results.csv). | V |
 | L2 | Minimal components for the whole image: one function each, with inline holders, `noinstr` functions and functions without a patchable entry joining the component they are attached to; one BPF object per component and one program per entry | V |
 | L3 | Cgroup attachment for selection per process | V |
 | L4 | Generated operations-table objects for selection per object, and bpftool listing | V |
