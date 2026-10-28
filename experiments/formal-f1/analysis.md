@@ -32,3 +32,32 @@ There are no project axioms or placeholder proofs in these results. This KVM
 run checks Lean compilation and proof checking. It does not execute an eBPFOS
 component replacement and is not a kernel source-to-model or weak-memory proof.
 Those instance obligations remain separate.
+
+## Object lifetime extension
+
+The extension is merged on main in `7ef9a1e04c`. `Core/Objects.lean` adds
+creation, retained method/layout descriptors, reference transfer and release,
+and final destruction. It derives creation quiescence from the active-call
+invariant, rather than requiring a new allocation-time stack scan. Existing
+objects keep their table and layout across caller-view changes; their code
+stays resident, and active calls prevent destruction after external references
+are released. Typed histories require certificates only for newly allocated
+objects and prove that every selected method expects its retained layout.
+
+Finite and infinite versions of the scoped local-to-global theorem cover these
+lifetimes. `Core/ObjectSystem.lean` couples them to dependency leases through
+one binding store. Fresh objects cannot already have active dependents; this
+is derived from the registry invariant. Physical allocation, field initialization
+and stale native pointers are not magically proved by method-table lifetime.
+They retain the explicitly stated native/verified interface obligations.
+
+`make formal` and the full `make test LIT_JOBS=8` pass. The latter passes 1,560
+host tests, with five prepared-input skips and 57 tests outside the host
+selection. All 346 supported lit cases pass; 201 remain unsupported. Raw output
+is `results/formal-objects-theory-layouts/make-test.log`. The complete updated
+Lean project builds in real KVM with the actual Lake command, recorded in
+`results/formal-objects-theory-layouts/proof/formal-build.log.gz`. The source
+archive is retained under `/workspaces/formal-inputs`, named by
+`object-config.json`. Earlier incremental guest builds remain under
+`results/formal-objects-theory/` and `results/formal-objects-theory-accepted/`.
+This is guest proof compilation, not execution of a kernel allocator.

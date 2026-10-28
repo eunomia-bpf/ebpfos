@@ -26,3 +26,5 @@ F4,scalar_paper_host,passed,/var/tmp/ebpfos-formal/paper-scalar.log,Paper includ
 F4,scalar_paper_guest,passed,results/formal-f4-scalar/paper/status.txt.gz,Updated paper and full proof project compile in KVM; kernel scalar execution is separately retained under formal-f3-scalar-callable
 F4,scalar_paper_merged,passed,3eff5c5d57,Updated theorem statements and related-work positioning merged; make formal and full make test pass; revised Lean project and LaTeX paper compile in KVM
 F1,object_lifetime,reopened,formal/Core/Objects.lean,Creation and final release were outside the fixed-object fragment; implement lifetime and draining in the general theory
+F1,object_lifetime_merged,passed,7ef9a1e04c,Object creation and draining with typed layouts and joint dependencies merged on main; full make test and make formal pass
+F1,object_lifetime_guest,passed,results/formal-objects-theory-layouts/proof/formal-build.log.gz,Complete updated object lifetime/layout theorem project built with Lake in real KVM
