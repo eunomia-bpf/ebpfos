@@ -2,6 +2,13 @@
 
 Reading the CPU’s offset does not return a writable pointer to its per-CPU area. Treating the delta as a base changes both the machine address and the verifier’s bounds claim.
 
+The offset slot can be an external declaration with no initializer. The
+production matcher must still recognize its exact GS read; the matching
+template supplies the pointer type and layout. Requiring an initializer
+prevented the typed selection and left valid source assembly unlowered.
+The [production compiler and KVM test](../../experiments/p-compiler/c1/analysis.md)
+covers defined and external offset slots without introducing a helper call.
+
 The [October17 core/fair check](../../experiments/sch-file-link/cpu-offset-joins-20261017/analysis.md)
 finds five offset PHI/select expressions in three of290 compiled/unlinked
 source units. The single-load matcher misses those joins. Preserve the

@@ -24,7 +24,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 
 | # | Item | Lane |
 |---|---|---|
-| C1 | Per-CPU `%gs` rule in the production compiler: existing KOperation, then inlined `bpf_this_cpu_ptr`, then the whole function stays native | P |
+| C1 | **Done.** Per-CPU `%gs` rule in the production compiler: existing KOperation, then inlined `bpf_this_cpu_ptr`, then the whole function stays native; [compiler and KVM evidence](../experiments/p-compiler/c1/analysis.md) | P |
 | C2 | Indirect calls as callx: LLVM emits callx, the verifier types the call by the field's BTF prototype at load time, the JIT emits a native indirect call | P |
 | C3 | Frames over 512 bytes in LLVM, the JIT and the verifier | P |
 | C4 | x86 calling convention: a sixth argument, and aggregates by value | P |
