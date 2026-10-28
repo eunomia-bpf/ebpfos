@@ -15,3 +15,9 @@ F4,host_paper_build,passed,/var/tmp/ebpfos-formal/paper-f4-current.log,Current L
 F4,guest_proofs_and_paper,passed,results/formal-f4/paper/status.txt.gz,Lean project and current LaTeX paper compile in real KVM using the retained toolchains and TeX inputs
 F4,make_test,passed,results/formal-f3-checked/make-test.log,Full repository tests completed during paper integration; paper build and make formal also pass
 F4,merged_paper,passed,7de1e9f638,Paper and related work merged on main; make formal and full repository tests pass; actual Lean and LaTeX builds pass in KVM; F3 proof bridge remains open
+F3,bridge_ownership,reopened,formal/Instances/EBPFOS/Scalar.lean,The source/ISA bridge is FORMAL work and is being implemented; its absence is not an external blocker
+F3,minimal_kernel_lean,failed,results/formal-f3-scalar/scalar/formal-build.log.gz,Lake segfaulted in the minimal entry-link kernel; proof compilation moved to the full development kernel and actual BPF execution remains on the entry-link kernel
+F3,scalar_entry_interface,failed,results/formal-f3-scalar-execution/scalar/controller.stderr.gz,Verifier/JIT succeeded but entry linking refused EPROTOTYPE: direct load anchors are not native-callable global subprograms. Use the existing named-subprogram ABI without weakening its check.
+F3,scalar_source_isa,passed,results/formal-f3-scalar-proofs/proof/formal-build.log.gz,Current scalar ISA/source and scoped-entry proofs build in KVM; generated certificates come from LLVM source definitions and ELF subprogram extents
+F3,scalar_kernel_execution,passed,results/formal-f3-scalar-callable/scalar/controller.stdout.gz,Verified JIT leaves coexist in separate cgroups; upgrade and retained return succeed while the native peer keeps its original results
+F3,scalar_full_test,passed,results/formal-f3-scalar-callable/make-test.log,Full make test passed; source/ISA fragment also passes make formal and actual kernel execution

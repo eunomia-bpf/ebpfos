@@ -1,0 +1,14 @@
+{
+  "image": "/workspaces/v-inputs/l1/bzImage",
+  "files": {
+    "runtime.tar.gz": "/workspaces/formal-inputs/lean-kvm-runtime.tar.gz",
+    "source.tar.gz": "/workspaces/formal-inputs/scalar/proof-source.tar.gz",
+    "make": "/usr/bin/make",
+    "controller": "/workspaces/formal-inputs/scalar/controller",
+    "old.o": "/workspaces/formal-inputs/scalar/old.o",
+    "new.o": "/workspaces/formal-inputs/scalar/new.o"
+  },
+  "launch": "/bin/busybox tar -xzf /runtime.tar.gz -C / || exit 1\n/bin/busybox mkdir -p /proof /sys/fs/cgroup\n/bin/busybox tar -xzf /source.tar.gz -C /proof || exit 1\n/bin/busybox ln -s /bin/busybox /bin/sh\n/bin/busybox ln -s /bin/busybox /bin/uname\nexport PATH=/lean/bin:/bin\ncd /proof/formal || exit 1\n/make formal LAKE=/lean/bin/lake ELAN_HOME=/tmp/elan > /output/formal-build.log 2>&1 || exit 1\n/bin/busybox mount -t cgroup2 none /sys/fs/cgroup || exit 1\n/controller > /output/controller.stdout 2> /output/controller.stderr\nstatus=$?\n/bin/busybox echo \"$status\" > /output/controller.rc\nexit \"$status\"\n",
+  "memory_mib": 4096,
+  "scope": "Verified scalar BPF leaves; LLVM/ELF certificates checked by Lean before publication; native kernel/JIT and cold lifecycle contract remain trusted."
+}

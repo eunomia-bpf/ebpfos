@@ -1,0 +1,43 @@
+"""Export and check a whole scalar leaf's LLVM/ELF refinement certificate.
+
+This invokes the shared LLVM tool and Lean before deployment. It neither
+loads programs nor replaces the upstream kernel's safety verifier.
+"""
+import argparse
+from pathlib import Path
+import subprocess
+
+from .contract import checker
+
+
+def certify(ir, object_file, function, namespace, project, output):
+    project, output = Path(project).resolve(), Path(output).resolve()
+    proof = subprocess.check_output([str(checker()), '--lean-scalar', str(Path(ir).resolve()),
+                                     str(Path(object_file).resolve()), function, namespace])
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_bytes(proof)
+    lake = Path('/workspaces/elan/bin/lake')
+    env = None
+    if lake.is_file():
+        import os
+        env = dict(os.environ, ELAN_HOME='/workspaces/elan')
+    else:
+        lake = 'lake'
+    subprocess.run([str(lake), 'env', 'lean', str(output)], cwd=project, env=env, check=True)
+    return output
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--ir', type=Path, required=True)
+    parser.add_argument('--object', type=Path, required=True)
+    parser.add_argument('--function', required=True)
+    parser.add_argument('--namespace', required=True)
+    parser.add_argument('--project', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    certify(args.ir, args.object, args.function, args.namespace, args.project, args.output)
+
+
+if __name__ == '__main__':
+    main()

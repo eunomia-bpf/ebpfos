@@ -121,7 +121,19 @@ accepted-state envelope. All theorem assumptions remain explicit.
 
 ## Instances
 
-`PluginHost.tenant_guarantees` proves scoped private-memory refinement and shared representation preservation from local certificates, with either version in either tenant. `Rolling.rolling_composition` instantiates resource composition over storage and replies; `Rolling.rolling_history` also keeps node request versions fixed across rolling changes. Their native C illustrations exercise overlapping operations, upgrade and retained return. They have no mechanized C/compiler bridge. The eBPFOS source map covers the corresponding code but its complete executing-code bridge is open.
+`PluginHost.tenant_guarantees` proves scoped private-memory refinement and shared representation preservation from local certificates, with either version in either tenant. `Rolling.rolling_composition` instantiates resource composition over storage and replies; `Rolling.rolling_history` also keeps node request versions fixed across rolling changes. Their native C illustrations exercise overlapping operations, upgrade and retained return. They have no mechanized C/compiler bridge. The eBPFOS scalar-leaf instance checks actual LLVM/ELF instruction data, proves source/ISA and scoped-operation refinement, and derives its local contracts. Its native kernel/JIT and cold lifecycle interfaces remain trusted; arbitrary kernel bodies still need further bridges.
+
+## Checked eBPFOS fragment
+
+`Instances/EBPFOS/Scalar.lean` proves instruction-level trace refinement, heap
+preservation, termination and an execution bridge for certified scalar leaves.
+`Leaf.lean` derives their local two-version obligations. `Entry.lean` proves
+`certified_entry_guarantees`, connecting instruction runs to scoped operation
+traces without assuming admissibility of the selected body. `Generated/`
+contains actual LLVM/ELF exports; `CertifiedLeaves.lean` covers the deployed
+family. The shared compiler tool emits and checks those proofs before deployment.
+Native kernel/JIT behavior and cold boundary/lifetime contracts remain explicit.
+This is a restricted verified-body instance, not whole-kernel verification.
 
 ## Remaining instance and liveness obligations
 

@@ -1,0 +1,11 @@
+{
+  "image": "/workspaces/v-inputs/l1/bzImage",
+  "files": {
+    "controller": "/workspaces/formal-inputs/scalar/controller",
+    "old.o": "/workspaces/formal-inputs/scalar/old.o",
+    "new.o": "/workspaces/formal-inputs/scalar/new.o"
+  },
+  "launch": "/bin/busybox ln -s /bin/busybox /bin/sh\n/bin/busybox mkdir -p /sys/fs/cgroup\n/bin/busybox mount -t cgroup2 none /sys/fs/cgroup || exit 1\n/controller > /output/controller.stdout 2> /output/controller.stderr\nstatus=$?\n/bin/busybox echo \"$status\" > /output/controller.rc\nexit \"$status\"\n",
+  "memory_mib": 4096,
+  "scope": "Verified scalar BPF leaves; LLVM/ELF certificates checked by Lean before publication; native kernel/JIT and cold lifecycle contract remain trusted."
+}

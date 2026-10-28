@@ -1,10 +1,53 @@
 # Mapping the calculus to eBPFOS
 
-This is a source map, not a proof that Linux refines the calculus. The Lean
+This directory includes a checked scalar-leaf ISA/source instance and the
+general eBPFOS source map. It does not prove that all Linux code refines the calculus. The Lean
 proofs quantify over component bodies and admitted switch schedules. The
 locations below must discharge their premises before a concrete kernel run
-can be called an instance. Several do not yet do so. No compiler, verifier,
+can be called an instance. Several general obligations do not yet do so. The restricted instance below
+discharges its selected bodies while stating the native platform contract. No verifier,
 JIT, kernel call path or runtime check is added by this development.
+
+## Checked scalar leaves
+
+`Scalar.lean` models the actual MOV64/MOV32 and EXIT fields of `bpf_insn`.
+`scalar_trace` proves every instruction history refines the extracted
+constant-return source and preserves every memory address. `scalar_terminates`
+constructs the complete run, ruling out an empty-relation shortcut. `bridge`
+constructs the execution bridge for reachable register states. It is an ISA
+proof model, not an interpreter installed in eBPFOS.
+
+`Leaf.lean` derives own/peer preservation for arbitrary representation invariants
+and observation-preserving coexistence of the source leaves. `Entry.lean`,
+`certified_entry_history` and `certified_entry_guarantees`, connects instruction
+histories to scoped operation traces and the running-system theorem. Body
+admissibility is derived; it is not assumed as an instruction-step premise.
+
+[scalar_certificate.h](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/effects/scalar_certificate.h)
+in the shared LLVM effects tool reads a complete source definition and its
+exact ELF symbol extent. It emits the instruction fields and source result;
+Lean proves their correspondence before deployment. The orchestration command
+is [scalar.py](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/effects/scalar.py).
+The generated certificates in `Generated/` come from both compiled versions;
+`CertifiedLeaves.deployed_certificate` supplies the whole deployed family.
+Unsupported instructions and effects receive no certificate. This is functional
+translation validation, not a replacement for the upstream safety verifier.
+
+The actual source leaves are [scalar_leaf.bpf.c](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/tests/scalar_leaf.bpf.c).
+The separate [load anchors](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/tests/scalar_leaf_entry.bpf.c)
+retain native-callable global subprograms. `cell_callable` and `entry_export`
+select the named subprogram and check its native interface; the anchor is not
+called on the patched Linux path. The [controller](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/tests/scalar_leaf_check.c)
+uses existing entry-link APIs, retains both program objects, runs the versions
+in separate cgroups, upgrades one scope and returns to its old generation.
+The other scope and native peer continue with their own selections.
+
+The LLVM parser/object reader and C frontend remain trusted extraction
+interfaces. The normal verifier admits the programs, but no theorem here proves
+the entire verifier or x86 JIT. Native kernel boundary, publication, lifetime
+and dependency contracts remain explicit as required by mixed trust. The
+scalar body has no memory accesses; this does not extend its certificate to
+arbitrary changed bodies or imply general source/LLVM/JIT correctness.
 
 ## Rules and mechanisms
 
@@ -29,12 +72,12 @@ JIT, kernel call path or runtime check is added by this development.
 | Lean rule or obligation | Implementing code or present counterpart | Undischarged premise |
 |---|---|---|
 | `AdmissionStep.load`, resident targets | `rt_component_version_load` in [component_version.c](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/link/component_version.c) loads through `bpf_object__load_skeleton`; `entry_prepare` acquires program references with `bpf_prog_get`. | Successful load supplies verifier admission, not the new representation invariant or a source refinement proof. |
-| `TwoVersionObligations`, `AdmissionStep.admit` | [contract.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/effects/contract.cpp), `effects::compare` and `differential::identicalUnit`, compares summaries and identical units. | No exported Lean witness currently proves arbitrary own/peer representation preservation, enabledness and observation-preserving commutation for a changed body. This blocks the general eBPFOS instance. |
+| `TwoVersionObligations`, `AdmissionStep.admit` | [contract.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/effects/contract.cpp), `effects::compare` and `differential::identicalUnit`, compares summaries and identical units. | No exported Lean witness currently proves arbitrary own/peer representation preservation, enabledness and observation-preserving commutation for a changed body. These general bodies remain outside the checked scalar instance. |
 | `CapabilityStep.capture/release`, `ProtectedCode` | `entry_prepare` and `entry_set.programs` retain references; `entry_retire_work` and `entry_free` in [function_entries.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_entries.c) release generations. | The original population is specially retained while active slot 1 runs. Inactive later generations can be reclaimed after quiescence. Arbitrary historical return needs explicit retained generation ownership; it cannot be inferred from a stack scan. |
 | `retained_system_return`, runnable return | `entry_switch`, `entry_tables_apply/undo`, expected programs in `bpf_entry_link_update`, and `bpf_operations_global_publish/undo`. | Full dependency leases, a complete retained target configuration and inverse success must hold. A released generation is outside this availability theorem. |
 | `ControllerStep.prepare/commit/abort`, `switch_linearizability` | `entry_prepare` constructs privately; `entry_lock`, `entry_switch` and table publication serialize installation. | A refinement from concrete failure/poison paths and asynchronous retirement to the staged controller is open. The bound assumes scheduled controller work after boundaries; it promises no wall-clock bound for arbitrary kernel waits. |
 | `transfer_trace`, `private_field_history` | [version_pass.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/migrate/version_pass.cpp), [typed_migration.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/migrate/typed_migration.cpp), and `entry_epoch_apply/update/undo` in [function_entry_epoch.h](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_entry_epoch.h). | The generated converter's behavior and complete object population have no supplied Lean simulation. The general field-addition theorem is a model instance, not a certificate for every generator output. |
-| `MixedEvidence`, `ExecutionBridge`, `verified_tier_end_to_end` | [verifier.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/bpf/verifier.c) checks bytecode; [component_link/link.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/component_link/link.cpp) resolves ABIs and removes stale native-body optimization attributes; the normal LLVM compiler and upstream JIT execute it. | A checked executing-code bridge remains absent. Finite differential effects and a successful verifier load do not establish universal functional refinement. Native surrounding code must preserve the same memory/lifetime and shared-state contracts. |
+| `MixedEvidence`, `ExecutionBridge`, `verified_tier_end_to_end` | [verifier.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/bpf/verifier.c) checks bytecode; [component_link/link.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/component_link/link.cpp) resolves ABIs and removes stale native-body optimization attributes; the normal LLVM compiler and upstream JIT execute it. | The scalar instruction/source bridge is checked; a bridge for arbitrary kernel bodies remains open. Finite differential effects and a successful verifier load do not establish universal functional refinement. Native surrounding code must preserve the same memory/lifetime and shared-state contracts. |
 
 ## Static premises and their checks
 

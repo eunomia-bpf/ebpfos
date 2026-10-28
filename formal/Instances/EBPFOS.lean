@@ -1,4 +1,13 @@
 import Core
+import Instances.EBPFOS.Scalar
+import Instances.EBPFOS.Leaf
+import Instances.EBPFOS.Entry
+import Instances.EBPFOS.CertifiedLeaves
+
+import Instances.EBPFOS.Generated.PgidOld
+import Instances.EBPFOS.Generated.SidOld
+import Instances.EBPFOS.Generated.PgidNew
+import Instances.EBPFOS.Generated.SidNew
 
 /-! The eBPFOS source map is in Instances/EBPFOS/README.md. This import
 exposes the general results but asserts no unchecked kernel refinement. -/
