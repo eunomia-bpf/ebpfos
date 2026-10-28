@@ -71,12 +71,17 @@ kernel checks expected map identities and preserves the original ordered
 VAR/type targets during update. `bpf_link_info.entry.operations_ids` and
 bpftool list the selected map IDs; bpftool map listing and dump expose the
 native structure, BTF object and VAR IDs and each selected program ID.
-Global table-only links and cgroup links publish their table arrays together.
-A cgroup link may include both syscall roots and operations tables. Global
-links containing both patched text and table objects are currently refused:
-the two backends do not yet have a common publication point. Each scope
+Global table-only links publish one immutable selection; cgroup links may
+include both syscall roots and operations tables in their task table. A global
+link can also combine reserved direct entries and operations maps. Its cold
+update publishes the table default and all entry instructions in one stopped-CPU
+transaction. Every instruction and both complete arrays are checked before
+publication. Old same-layout calls and objects retain their code and creation
+selection. The source contract must exclude NMI and transaction users, as for
+the owned-state backend; this is not admission of NMI entry points. Each scope
 currently has one complete operations selection, rather than independent
-composition of disjoint table links.
+composition of disjoint table links. No method selector or invocation counter
+is installed.
 
 The existing inode and socket creation consumers resolve the generated map
 once and keep their ordinary object references. File creation now resolves

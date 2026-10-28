@@ -1,0 +1,9 @@
+run,checks,passed,complete,scope,raw_KVM_command
+kvm01,172,172,1,two entries and one operations table; native/BPF methods,results/v-mixed-entry-20261028/kvm01/mixed-command.json.gz
+epoch-regression/oracle,16,16,1,separate native scalar oracle,results/v-mixed-entry-20261028/epoch-regression/oracle/epoch-command.json.gz
+epoch-regression/epoch,135,135,1,existing native migration/inverse over 256 objects,results/v-mixed-entry-20261028/epoch-regression/epoch/epoch-command.json.gz
+operations-regression,188,188,1,existing operations tables,results/v-mixed-entry-20261028/operations-regression/operations-command.json.gz
+global-regression,196,196,1,existing global entries,results/v-mixed-entry-20261028/global-regression/entry-command.json.gz
+cgroup-regression,284,284,1,existing per-task transitions,results/v-mixed-entry-20261028/cgroup-regression/cgroup-command.json.gz
+component-regression/objects,93,93,1,existing scalar component object,results/v-mixed-entry-20261028/component-regression/objects/run-command.json.gz
+inode-regression/objects,58,58,1,RT inode object and reference retirement,results/v-mixed-entry-20261028/inode-regression/objects/run-command.json.gz

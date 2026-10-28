@@ -1,0 +1,11 @@
+control,checks,passed,scope
+kvm01,172,172,two entries and one operations table; native/BPF methods
+epoch-regression/oracle,16,16,separate native scalar oracle
+epoch-regression/epoch,135,135,existing native migration/inverse over 256 objects
+operations-regression,188,188,existing operations tables
+global-regression,196,196,existing global entries
+cgroup-regression,284,284,existing per-task transitions
+component-regression/objects,93,93,existing scalar component object
+inode-regression/objects,58,58,RT inode object and reference retirement
+host_source_controls,37,37,source plans only
+frozen_source_rows,12,12,unchanged saved plans; no verifier/binding replay
