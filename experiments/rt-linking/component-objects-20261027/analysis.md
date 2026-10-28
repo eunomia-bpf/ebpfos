@@ -25,3 +25,38 @@ Fresh canonical whole-image discovery preserves the component functions and all 
 ## Remaining work
 
 This is one exercised scalar fixture component covering two functions. It establishes neither general owned-type compatibility nor complete Linux component replacement. The full Linux catalog still reports zero replaceable components. Integrating source checks, owned layouts, final native inline/entry coverage and operations-table objects remains necessary before publishing a general Linux component version. Native program descriptors in component BPF objects are also pending; this first loader handles verified BPF members and restores the original native version on unlink. Cgroup attachment has since landed in the kernel; the component library must integrate it next, followed by generated per-object tables. Unsupported cgroup/object scopes currently return EOPNOTSUPP. The prior ioctl Session is retained only for replaying frozen earlier images; the new component API uses BPF objects and links.
+
+
+The 2026-10-28 entry-object milestone fixes the earlier member/program
+assumption. `rt components load --ir` now packages one program per entry,
+retaining members as global subprograms and preserving argument annotations.
+Native source packaging emits entry descriptors only; internal native members
+remain counted exceptions. The [RT lane CSV](../results.csv) records all
+results and failures from `results/rt-component-entries-20261028-01/`.
+Final KVM on the preceding inode/open image passes 67 checks, 35 observations
+and 20 JIT calls: two entry programs, three global members, zero static members
+in the packaged version; the explicit existing-object control reports one
+static member. Actual module BTF validates the three-member/two-program native
+control. Pin/reopen, old pins, wrong-sized metadata refusal, update, detach
+and module unload pass. The native-source regression on its unchanged network
+image retains 65 checks, 13 observations and two JIT calls, alongside two
+original cleanup calls; source-native call counts remain unmeasured.
+Frozen descriptor controls retain all 3,707/1,997 names in both all-entry and
+one-entry forms, with zero losses and no source-body admission claim. Host
+controls cover complete objects, global/static linkage, native internals,
+argument annotation preservation and mixed IR. The added annotation fixture's
+initial lowercase license collision and two incomplete SDK attempts are
+recorded; corrected controls and the final frozen-SDK replay pass. Both tested
+BPF objects match the final packager output byte for byte. No kernel link or
+Linux-source BPF admission is added, and zero Linux components become newly
+replaceable. The prepared SDK and inputs remain under
+`/workspaces/rt-inputs/component-entries-20261028/`; raw output retires after
+this milestone and its lane CSV are pushed under the disk instruction.
+
+Global verification is independent within each entry-program load, not cached
+across the object: the helper is verified twice across its two entry loads,
+as the raw verifier logs show. Cross-program verifier/JIT sharing remains
+unfinished and is explicitly reported false. Static members in existing
+objects remain visible as caller-context fallback. Separate callback-component
+selection in the migration CLI, general source/shared-type and owned-layout
+checks, and final inline/entry coverage also remain pending.

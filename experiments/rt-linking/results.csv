@@ -1,0 +1,34 @@
+date,step,scope,status,checks,members,entry_programs,global_members,static_members,native_members,lost,observations,jit_calls,raw,notes
+2026-10-28,entry-only-objects,initial host controls,pass,16,,,,,,,,,results/rt-component-entries-20261028-01,"ELF, library, entry packaging, native descriptors and table controls"
+2026-10-28,entry-only-objects,argument annotation fixture initial,fail,1,,,,,,,,,results/rt-component-entries-20261028-01,lowercase license symbol collided with license section; fixture corrected
+2026-10-28,entry-only-objects,corrected entry and argument annotation controls,pass,3,,,,,,,,,results/rt-component-entries-20261028-01,global promotion preserves BTF argument annotations; host only
+2026-10-28,entry-only-objects,final entry/native packaging controls,pass,6,,,,,,,,,results/rt-component-entries-20261028-01,includes native internal member tags; host only
+2026-10-28,entry-only-objects,mixed IR packaging,pass,1,2,2,1,0,1,,,,results/rt-component-entries-20261028-01,native boundary retained; no body verification claimed
+2026-10-28,entry-only-objects,legacy library refusal,pass,1,,,,,,,,,results/rt-component-entries-20261028-01,old library cannot represent entry-only objects with internal members; EOPNOTSUPP
+2026-10-28,entry-only-objects,kvm01,pass,59,,,,,,,35,20,results/rt-component-entries-20261028-01,KVM global link/update/detach and pin/reopen; module unload succeeds
+2026-10-28,entry-only-objects,kvm01:global,pass,,3,2,3,0,0,,,,results/rt-component-entries-20261028-01,actual BTF linkage; cross-program verifier cache absent
+2026-10-28,entry-only-objects,kvm01:changed,pass,,3,2,3,0,0,,,,results/rt-component-entries-20261028-01,actual BTF linkage; cross-program verifier cache absent
+2026-10-28,entry-only-objects,kvm01:static,pass,,3,2,2,1,0,,,,results/rt-component-entries-20261028-01,actual BTF linkage; cross-program verifier cache absent
+2026-10-28,entry-only-objects,kvm02,pass,67,,,,,,,35,20,results/rt-component-entries-20261028-01,KVM global link/update/detach and pin/reopen; module unload succeeds
+2026-10-28,entry-only-objects,kvm02:global,pass,,3,2,3,0,0,,,,results/rt-component-entries-20261028-01,actual BTF linkage; cross-program verifier cache absent
+2026-10-28,entry-only-objects,kvm02:changed,pass,,3,2,3,0,0,,,,results/rt-component-entries-20261028-01,actual BTF linkage; cross-program verifier cache absent
+2026-10-28,entry-only-objects,kvm02:static,pass,,3,2,2,1,0,,,,results/rt-component-entries-20261028-01,actual BTF linkage; cross-program verifier cache absent
+2026-10-28,entry-only-objects,native internal-member KVM control,pass,3,3,2,0,0,3,,,,results/rt-component-entries-20261028-01,"load, pin/reopen, actual module BTF presence; original native code remains unverified"
+2026-10-28,entry-only-objects,native source regression,pass,65,,,,,,,13,2,results/rt-component-entries-20261028-01,KVM; two original-native cleanup calls; source-native call counts unmeasured; unload succeeds
+2026-10-28,entry-only-objects,frozen old:all,pass,,3707,3707,0,0,3707,0,,,results/rt-component-entries-20261028-01,"descriptor/member-name continuity only; no BPF load, native body or admission claim"
+2026-10-28,entry-only-objects,frozen old:internal,pass,,3707,1,0,0,3707,0,,,results/rt-component-entries-20261028-01,"descriptor/member-name continuity only; no BPF load, native body or admission claim"
+2026-10-28,entry-only-objects,frozen new:all,pass,,1997,1997,0,0,1997,0,,,results/rt-component-entries-20261028-01,"descriptor/member-name continuity only; no BPF load, native body or admission claim"
+2026-10-28,entry-only-objects,frozen new:internal,pass,,1997,1,0,0,1997,0,,,results/rt-component-entries-20261028-01,"descriptor/member-name continuity only; no BPF load, native body or admission claim"
+2026-10-28,entry-only-objects,catalog shape object,diagnostic,827,21597,,,,,,,,results/rt-component-entries-20261028-01,components with internal members and internal member instances; overlapping granularities; no Linux replacement gain
+2026-10-28,entry-only-objects,catalog shape operations,diagnostic,120,947,,,,,,,,results/rt-component-entries-20261028-01,components with internal members and internal member instances; overlapping granularities; no Linux replacement gain
+2026-10-28,entry-only-objects,catalog shape subsystem,diagnostic,84,21228,,,,,,,,results/rt-component-entries-20261028-01,components with internal members and internal member instances; overlapping granularities; no Linux replacement gain
+2026-10-28,entry-only-objects,catalog shape syscalls,diagnostic,55,1019,,,,,,,,results/rt-component-entries-20261028-01,components with internal members and internal member instances; overlapping granularities; no Linux replacement gain
+2026-10-28,entry-only-objects,cross-entry global verification cache,pending,2,,,,,,,,,results/rt-component-entries-20261028-01,global helper verified independently twice across two entry-program loads; no cross-program verifier/JIT sharing implemented
+2026-10-28,entry-only-objects,callback component CLI selection,pending,,,,,,,,,,results/rt-component-entries-20261028-01,API takes entry-program fds from callback version; CLI separate callback component selector remains pending
+2026-10-28,entry-only-objects,Linux component/source admission gain,unchanged,0,,,,,,,,,results/rt-component-entries-20261028-01,zero newly replaceable Linux components and zero Linux-source BPF admissions
+2026-10-28,entry-only-objects,prepare01.log,diagnostic failure,,,,,,,,,,results/rt-component-entries-20261028-01,host Python lacked pytest; rerun with test venv
+2026-10-28,entry-only-objects,final-client.log,diagnostic failure,,,,,,,,,,results/rt-component-entries-20261028-01,frozen SDK omitted scripts/bpf_doc.py
+2026-10-28,entry-only-objects,final-client02.log,diagnostic failure,,,,,,,,,,results/rt-component-entries-20261028-01,frozen SDK omitted tools/arch headers
+2026-10-28,entry-only-objects,kvm03 final frozen SDK,pass,67,3,2,3,0,0,0,35,20,results/rt-component-entries-20261028-01,"final source and frozen SDK; native internal-member, older-pin, metadata-size, update/detach and unload controls pass; globals still verified per entry load"
+2026-10-28,entry-only-objects,final packager object readback,pass,2,,,,,,,,,results/rt-component-entries-20261028-01,global and changed objects match final packager output byte for byte
+2026-10-28,entry-only-objects,compiler and runtime identities,diagnostic,,,,,,,,,,results/rt-component-entries-20261028-01,Ubuntu clang version 18.1.3 (1ubuntu1); libbpf v1.8; Linux 7.1.8 staged images; primary sha256=1e3e782fcff3365cf88901d6a3abd13fb59c86c1b95ee51fec9b572f3c256b05; native-regression sha256=e7eb95e43348ce2970f6d50f05073765abc2fa1ea735f5ed5172a46892f74cc3

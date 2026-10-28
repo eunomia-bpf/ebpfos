@@ -49,3 +49,18 @@ def test_partial_compiler_receipt_cannot_make_a_component(packager, tmp_path):
     assert result.returncode != 0
     assert b'incomplete native component member set' in result.stderr
     assert not (tmp_path/'version.bc').exists()
+
+
+def test_native_internal_members_do_not_get_descriptor_programs(packager, tmp_path):
+    tool, library = packager
+    component, _, result = package(packager, tmp_path, [dict(source=n, target='renamed_'+n) for n in ['second', 'first']])
+    component['entry_points'] = ['first']
+    component['operations_tables'] = []
+    component['bindings'] = []
+    (tmp_path/'component.json').write_text(json.dumps(component))
+    subprocess.run([tool, tmp_path/'component.json', tmp_path/'versions.json', tmp_path/'version.bc'], check=True)
+    subprocess.run(['llc-18', '-march=bpf', '-mcpu=v3', '-filetype=obj', tmp_path/'version.bc', '-o', tmp_path/'version.o'], check=True)
+    with ComponentVersion(component, tmp_path/'version.o', library=library) as version:
+        assert version.programs() == [dict(member='first', fd=-1)]
+        assert version.verification()['native_members'] == 2
+        assert version.verification()['static_members'] == 0

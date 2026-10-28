@@ -27,7 +27,7 @@ int rt_component_module_unload(const char *name)
 struct member {
  char *name, *target;
  struct bpf_program *program;
- int fd, entry;
+ int fd, entry, kind; /* BTF global=1, static=2; staged native=3 */
  char *log;
 };
 struct table_binding {uint32_t slot;struct member *member;};
@@ -60,6 +60,30 @@ static struct member *find_member(struct rt_component_version *version, const ch
 {
  struct member key = {.name = (char *)name};
  return bsearch(&key, version->members, version->count, sizeof(key), compare_member);
+}
+static int member_types(struct rt_component_version *v, const struct btf *btf)
+{
+ if (!btf) return -ENOENT;
+ for (uint32_t i = 1; i < btf__type_cnt(btf); ++i) {
+  const struct btf_type *type = btf__type_by_id(btf,i);
+  if (!btf_is_decl_tag(type)) continue;
+  const char *tag = btf__name_by_offset(btf,type->name_off), *prefix = "component.native.member/";
+  if (strncmp(tag,prefix,strlen(prefix))) continue;
+  const char *split = strchr(tag+strlen(prefix),'/');if (!split || !split[1]) return -EINVAL;
+  char *name = strndup(tag+strlen(prefix),split-tag-strlen(prefix));if (!name) return -ENOMEM;
+  struct member *member = find_member(v,name);free(name);
+  if (!member || member->entry) return -EINVAL;
+  member->kind = 3;member->target = strdup(split+1);if (!member->target) return -ENOMEM;
+ }
+ for (size_t i = 0; i < v->count; ++i) {
+  struct member *member = &v->members[i];if (member->kind == 3) continue;
+  int id = btf__find_by_name_kind(btf,member->name,BTF_KIND_FUNC);
+  if (id < 0) return -ENOENT;
+  int linkage = btf_vlen(btf__type_by_id(btf,id));
+  if (linkage == BTF_FUNC_EXTERN) return -ENOENT;
+  member->kind = linkage == BTF_FUNC_STATIC ? 2 : 1;
+ }
+ return 0;
 }
 void rt_component_version_close(struct rt_component_version *version)
 {
@@ -141,13 +165,16 @@ int rt_component_version_open(const char *path, const char *const *members, size
    member = find_member(v,section+10);target = section+10;
   }
   if (!member) {error = -E2BIG;goto fail;}
+  if (!member->entry) {error = -E2BIG;goto fail;}
   if (member->program) {error = -EEXIST;goto fail;}
   member->target = strdup(target);if (!member->target) {error = -ENOMEM;goto fail;}
   member->program = program;
+  if (native) member->kind = 3;
   if (!native) bpf_program__set_flags(program,bpf_program__flags(program)|BPF_F_EBPFOS_COMPONENT);
  }
  for (size_t i = 0; i < count; ++i)
-  if (!v->members[i].program) {error = -ENOENT;goto fail;}
+  if (v->members[i].entry && !v->members[i].program) {error = -ENOENT;goto fail;}
+ error = member_types(v,bpf_object__btf(v->object));if (error) goto fail;
  *out = v;return 0;
 fail:
  rt_component_version_close(v);return error;
@@ -161,9 +188,40 @@ int rt_component_version_reopen(const char *directory, const char *const *member
  struct rt_component_version *v;char path[PATH_MAX];*out = NULL;
  int error = allocate(members,count,entries,entry_count,&v);if (error) return error;
  for (size_t i = 0; i < count; ++i) {
+  if (!v->members[i].entry) continue;
   error = pin_path(path,sizeof(path),directory,i);if (error) goto fail;
   v->members[i].fd = bpf_obj_get(path);
   if (v->members[i].fd < 0) {error = v->members[i].fd;goto fail;}
+ }
+ snprintf(path,sizeof(path),"%s/members",directory);
+ int metadata = bpf_obj_get(path);
+ if (metadata >= 0) {
+  struct bpf_map_info info = {};uint32_t size = sizeof(info);
+  error = bpf_map_get_info_by_fd(metadata,&info,&size);
+  if (!error && (info.type != BPF_MAP_TYPE_ARRAY || info.key_size != 4 || info.value_size != 4 ||
+                 info.max_entries != count)) error = -EINVAL;
+  if (error) {close(metadata);goto fail;}
+  for (uint32_t i = 0; i < count; ++i) {
+   uint32_t kind;error = bpf_map_lookup_elem(metadata,&i,&kind);if (error) break;
+   v->members[i].kind = kind;
+  }
+  close(metadata);if (error) goto fail;
+ } else {
+  /* Older pins only represent components whose members are all entries. */
+  if (count != entry_count) {error = -ENOENT;goto fail;}
+  for (size_t i = 0; i < count; ++i) {
+   struct bpf_prog_info info = {};uint32_t size = sizeof(info);
+   error = bpf_prog_get_info_by_fd(v->members[i].fd,&info,&size);if (error) goto fail;
+   v->members[i].kind = info.type == BPF_PROG_TYPE_NATIVE ? 3 : 0;
+   if (info.btf_id) {
+    struct btf *types = btf__load_from_kernel_by_id(info.btf_id);
+    if (!libbpf_get_error(types)) {
+     int id = btf__find_by_name_kind(types,v->members[i].name,BTF_KIND_FUNC);
+     if (id > 0) v->members[i].kind = btf_vlen(btf__type_by_id(types,id)) == BTF_FUNC_STATIC ? 2 : 1;
+     btf__free(types);
+    }
+   }
+  }
  }
  v->directory = strdup(directory);
  if (!v->directory) {error = -ENOMEM;goto fail;}
@@ -177,14 +235,29 @@ int rt_component_version_load(struct rt_component_version *v, const char *logs, 
 {
  int error;char path[PATH_MAX];
  if (!v->skeleton) return -EINVAL;
+ for (size_t i = 0; i < v->count; ++i) if (!v->members[i].entry && v->members[i].kind == 3) {
+  char *target = strdup(v->members[i].target);if (!target) return -ENOMEM;
+  char *name = strchr(target,':');if (!name) {free(target);return -EINVAL;}*name++ = 0;
+  struct btf *base = btf__load_vmlinux_btf();error = libbpf_get_error(base);
+  if (error) {free(target);return error;}
+  struct btf *types = btf__load_module_btf(target,base);error = libbpf_get_error(types);
+  if (!error) {
+   error = btf__find_by_name_kind(types,name,BTF_KIND_FUNC);
+   if (error >= 0 && (uint32_t)error < btf__type_cnt(base)) error = -ENOENT;
+   btf__free(types);
+  }
+  btf__free(base);free(target);if (error < 0) return error;
+ }
  error = prepare_tables(v,module);if (error) return error;
  for (size_t i = 0; i < v->count; ++i) {
+  if (!v->members[i].entry) continue;
   error = bpf_program__set_attach_target(v->members[i].program,0,v->members[i].target);
   if (error) return error;
  }
  if (logs) {
   if (mkdir(logs,0700) && errno != EEXIST) return -errno;
   for (size_t i = 0; i < v->count; ++i) {
+   if (!v->members[i].entry) continue;
    v->members[i].log = calloc(65536,1);if (!v->members[i].log) return -ENOMEM;
    bpf_program__set_log_buf(v->members[i].program,v->members[i].log,65536);
    bpf_program__set_log_level(v->members[i].program,2);
@@ -192,6 +265,7 @@ int rt_component_version_load(struct rt_component_version *v, const char *logs, 
  }
  error = bpf_object__load_skeleton(v->skeleton);
  for (size_t i = 0; i < v->count; ++i) {
+  if (!v->members[i].entry) continue;
   if (!error) v->members[i].fd = bpf_program__fd(v->members[i].program);
   if (logs && !pin_path(path,sizeof(path),logs,i)) {
    FILE *file = fopen(path,"w");
@@ -206,11 +280,27 @@ int rt_component_version_pin(struct rt_component_version *v, const char *directo
  char path[PATH_MAX];size_t i;int error;
  if (mkdir(directory,0700)) return -errno;
  for (i = 0; i < v->count+v->table_count; ++i) {
+  if (i < v->count && !v->members[i].entry) continue;
   error = pin_path(path,sizeof(path),directory,i);if (error) break;
   int fd = i < v->count ? v->members[i].fd : v->tables[i-v->count].fd;
   error = bpf_obj_pin(fd,path);if (error) break;
  }
- if (i == v->count+v->table_count) return 0;
+ if (i == v->count+v->table_count) {
+  /* Persist verification modes, including native exceptions, for reopen.
+   * This metadata map is never read by a component or its call path. */
+  int fd = bpf_map_create(BPF_MAP_TYPE_ARRAY,"rt_members",4,4,v->count,NULL);
+  if (fd < 0) error = fd;
+  else {
+   for (uint32_t key = 0; key < v->count; ++key) {
+    uint32_t kind = v->members[key].kind;
+    error = bpf_map_update_elem(fd,&key,&kind,BPF_ANY);if (error) break;
+   }
+   if (!error) error = bpf_map_freeze(fd);
+   if (!error) {snprintf(path,sizeof(path),"%s/members",directory);error = bpf_obj_pin(fd,path);}
+   close(fd);
+  }
+  if (!error) return 0;
+ }
  while (i) {--i;if (!pin_path(path,sizeof(path),directory,i)) unlink(path);}
  rmdir(directory);return error;
 }
@@ -218,9 +308,12 @@ int rt_component_version_unpin(struct rt_component_version *v, const char *direc
 {
  char path[PATH_MAX];int error;
  for (size_t i = 0; i < v->count+v->table_count; ++i) {
+  if (i < v->count && !v->members[i].entry) continue;
   error = pin_path(path,sizeof(path),directory,i);if (error) return error;
   if (unlink(path)) return -errno;
  }
+ snprintf(path,sizeof(path),"%s/members",directory);
+ if (unlink(path) && errno != ENOENT) return -errno;
  return rmdir(directory) ? -errno : 0;
 }
 size_t rt_component_version_count(const struct rt_component_version *v) {return v->count;}
@@ -228,6 +321,10 @@ const char *rt_component_version_member(const struct rt_component_version *v, si
 {return i < v->count ? v->members[i].name : NULL;}
 int rt_component_version_program(const struct rt_component_version *v, size_t i)
 {return i < v->count ? v->members[i].fd : -EINVAL;}
+int rt_component_version_member_kind(const struct rt_component_version *v, size_t i)
+{return i < v->count ? v->members[i].kind : -EINVAL;}
+int rt_component_version_member_entry(const struct rt_component_version *v, size_t i)
+{return i < v->count ? v->members[i].entry : -EINVAL;}
 static int entry_programs(const struct rt_component_version *v, int **out)
 {
  int *programs = calloc(v->entry_count,sizeof(*programs));size_t n = 0;
@@ -368,7 +465,7 @@ int rt_component_version_add_table(struct rt_component_version *v, const char *n
  for (size_t i = 0; i < count; ++i) {
   for (size_t j = 0; j < i; ++j) if (slots[i] == slots[j]) {error = -EEXIST;goto fail;}
   table.bindings[i].member = find_member(v,members[i]);table.bindings[i].slot = slots[i];
-  if (!table.bindings[i].member) {error = -ENOENT;goto fail;}
+  if (!table.bindings[i].member || !table.bindings[i].member->entry) {error = -ENOENT;goto fail;}
  }
  if (v->object) {
   table.map = bpf_object__find_map_by_name(v->object,name);

@@ -151,6 +151,7 @@ def main(arguments=None):
         if operation == 'load':
             inputs = command.add_mutually_exclusive_group(required=True)
             inputs.add_argument('--object', type=Path)
+            inputs.add_argument('--ir', type=Path, help='Compiler-produced BPF IR to package')
             inputs.add_argument('--native-source', type=Path, help='Source build description')
             inputs.add_argument('--native-bundle', type=Path, help='Prepared native component directory')
             command.add_argument('--work', type=Path)
@@ -212,8 +213,12 @@ def main(arguments=None):
             component = catalog.get(args.component)
             native = None
             if args.command == 'load':
-                if args.prepare_only and not args.native_source:
-                    parser.error('--prepare-only requires --native-source')
+                if args.ir:
+                    if not args.work or not args.out:
+                        parser.error('--ir requires --work and --out')
+                    args.object = ComponentVersion.build(component, args.ir, work=args.work, out=args.out)
+                if args.prepare_only and not (args.native_source or args.ir):
+                    parser.error('--prepare-only requires --native-source or --ir')
                 if args.native_source:
                     if not args.work or not args.out:
                         parser.error('--native-source requires --work and --out')
@@ -221,6 +226,11 @@ def main(arguments=None):
                 elif args.native_bundle:
                     native = NativeComponent(args.native_bundle)
                 if args.prepare_only:
+                    if args.ir:
+                        with ComponentVersion(component, args.object, library=args.library) as version:
+                            print(json.dumps(dict(component=component['id'], object=str(args.object),
+                                                  verification=version.verification())))
+                        return
                     print(json.dumps(dict(component=component['id'], native_module=native.module,
                                           bundle=str(native.directory), staged_native=len(native.document['versions'][0]['entries']))))
                     return
@@ -264,7 +274,9 @@ def main(arguments=None):
                     return
                 programs = version.programs()
                 print(json.dumps(dict(component=component['id'], libbpf=version.libbpf_version,
-                                     staged_native=sum(p['staged'] for p in programs), programs=programs, tables=version.tables())))
+                                     staged_native=version.verification()['native_members'],
+                                     verification=version.verification(), members=version.members(),
+                                     programs=programs, tables=version.tables())))
         except OSError as error:
             print(json.dumps(dict(errno=error.errno, error=str(error))), file=sys.stderr)
             raise SystemExit(1) from error

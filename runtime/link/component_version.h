@@ -9,8 +9,10 @@ struct rt_component_version;
 int rt_component_module_load(const char *path);
 int rt_component_module_unload(const char *name);
 /* Members and entries come from the compiler catalog, never a per-table C API.
- * Program sections are component/<member> or
- * component.native/<member>/<module:function>. Native descriptors name
+ * Program sections are component/<entry> or
+ * component.native/<entry>/<module:function>. Internal BPF members are
+ * subprograms; their BTF linkage reports global or static verification.
+ * Native descriptors name
  * resident source-built code and remain staged, unverified exceptions.
  * All entries are sorted once,
  * so create, update and expected-program arrays have the same ordering.
@@ -29,6 +31,8 @@ void rt_component_version_close(struct rt_component_version *version);
 size_t rt_component_version_count(const struct rt_component_version *version);
 const char *rt_component_version_member(const struct rt_component_version *version, size_t index);
 int rt_component_version_program(const struct rt_component_version *version, size_t index);
+int rt_component_version_member_kind(const struct rt_component_version *, size_t index);
+int rt_component_version_member_entry(const struct rt_component_version *, size_t index);
 int rt_component_version_link(struct rt_component_version *version, const char *module);
 int rt_component_version_link_epoch(struct rt_component_version *version, const char *module);
 int rt_component_version_bind_cgroup(struct rt_component_version *version, const char *directory);

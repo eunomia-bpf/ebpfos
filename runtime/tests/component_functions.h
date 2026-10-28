@@ -5,9 +5,16 @@
 #ifndef STEP_B
 #define STEP_B 2
 #endif
-BODY long rt_component_a(long value) { return value + STEP_A; }
-#ifdef WRONG_RETURN
-BODY int rt_component_b(long value) { return value + STEP_B; }
+#ifdef COMPONENT_PRIVATE_HELPER
+BODY long rt_member_helper(long value) { return value; }
+#define MEMBER_VALUE(value) rt_member_helper(value)
 #else
-BODY long rt_component_b(long value) { return value + STEP_B; }
+#define MEMBER_VALUE(value) (value)
 #endif
+BODY long rt_component_a(long value) { return MEMBER_VALUE(value) + STEP_A; }
+#ifdef WRONG_RETURN
+BODY int rt_component_b(long value) { return MEMBER_VALUE(value) + STEP_B; }
+#else
+BODY long rt_component_b(long value) { return MEMBER_VALUE(value) + STEP_B; }
+#endif
+#undef MEMBER_VALUE

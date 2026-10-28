@@ -4,6 +4,7 @@ import errno
 import fcntl
 from functools import cache
 import os
+import json
 from pathlib import Path
 import subprocess
 
@@ -78,6 +79,11 @@ def _library(path=None):
     lib.rt_component_version_member.restype = C.c_char_p
     lib.rt_component_version_program.argtypes = [pointer, C.c_size_t]
     lib.rt_component_version_program.restype = C.c_int
+    for name in ('member_kind', 'member_entry'):
+        function = getattr(lib, 'rt_component_version_'+name, None)
+        if function is not None:
+            function.argtypes = [pointer, C.c_size_t]
+            function.restype = C.c_int
     lib.rt_component_version_link.argtypes = [pointer, C.c_char_p]
     lib.rt_component_version_link.restype = C.c_int
     lib.rt_component_version_bind_cgroup.argtypes = [pointer, C.c_char_p]
@@ -136,12 +142,29 @@ class ComponentVersion:
     create/update; the BPF verifier runs when this object is loaded.
     """
 
+    @classmethod
+    def build(cls, component, ir, *, work, out):
+        """Package compiler-produced BPF IR; preserve bodies and argument tags."""
+        work, out = Path(work).resolve(), Path(out).resolve()
+        work.mkdir(parents=True, exist_ok=True)
+        catalog = work/'component.json'
+        catalog.write_text(json.dumps(component)+'\n')
+        tool = work/'component-packager'
+        subprocess.run(['python3', ROOT/'tools/compiler.py', 'component-link',
+                        'build-native-component', tool], check=True)
+        subprocess.run([tool, '--ir', catalog, Path(ir).resolve(), work/'component.bc'], check=True)
+        subprocess.run(['llc-18', '-march=bpf', '-mcpu=v3', '-filetype=obj',
+                        work/'component.bc', '-o', out], check=True)
+        return out
+
     def __init__(self, component, path, *, library=None, pinned=False):
         self.component = component
         self.lib = _library(library)
         self.handle = C.c_void_p()
         entries = sorted(set(component['entry_points']))
         members = sorted(set(component['members']) | set(entries))
+        if members != entries and not hasattr(self.lib, 'rt_component_version_member_kind'):
+            raise OSError(errno.EOPNOTSUPP, 'component library lacks entry-only object support')
         names = (C.c_char_p * len(members))(*[m.encode() for m in members])
         roots = (C.c_char_p * len(entries))(*[m.encode() for m in entries])
         function = self.lib.rt_component_version_reopen if pinned else self.lib.rt_component_version_open
@@ -191,8 +214,11 @@ class ComponentVersion:
     def programs(self):
         result = []
         for index in range(self.lib.rt_component_version_count(self._open())):
+            name = self.lib.rt_component_version_member(self.handle, index).decode()
+            if name not in self.component['entry_points']:
+                continue
             fd = self.lib.rt_component_version_program(self.handle, index)
-            row = dict(member=self.lib.rt_component_version_member(self.handle, index).decode(), fd=fd)
+            row = dict(member=name, fd=fd)
             if fd >= 0:
                 identity, kind = C.c_uint32(), C.c_uint32()
                 _check(self.lib.rt_component_program_info(fd, C.byref(identity), C.byref(kind)))
@@ -201,6 +227,29 @@ class ComponentVersion:
                 row['staged'] = row['type_name'] == 'native'
             result.append(row)
         return result
+
+    def members(self):
+        """Report actual BTF linkage; native members remain unverified."""
+        function = getattr(self.lib, 'rt_component_version_member_kind', None)
+        legacy = {p['member']: p for p in self.programs()} if function is None else {}
+        result = []
+        for index in range(self.lib.rt_component_version_count(self._open())):
+            name = self.lib.rt_component_version_member(self.handle, index).decode()
+            kind = function(self.handle, index) if function else 0
+            if legacy.get(name, {}).get('staged'):
+                kind = 3
+            result.append(dict(member=name, entry=name in self.component['entry_points'],
+                               kind={1:'global', 2:'static', 3:'native'}.get(kind, 'unknown')))
+        return result
+
+    def verification(self):
+        members = self.members()
+        return dict(members=len(members), entry_programs=len(self.programs()),
+                    global_members=sum(m['kind']=='global' for m in members),
+                    static_members=sum(m['kind']=='static' for m in members),
+                    native_members=sum(m['kind']=='native' for m in members),
+                    unknown_members=sum(m['kind']=='unknown' for m in members),
+                    cross_program_verifier_cache=False)
 
     def tables(self):
         result = []

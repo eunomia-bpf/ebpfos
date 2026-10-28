@@ -6,6 +6,9 @@
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Verifier.h"
+#include "llvm/IRReader/IRReader.h"
+#include "llvm/Support/SourceMgr.h"
+#include "llvm/Transforms/Utils/ValueMapper.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
@@ -25,7 +28,57 @@ static std::string text(const json::Object &object, StringRef key) {
   if (!value || value->empty()) report_fatal_error("missing native component name");
   return value->str();
 }
+static int packageIR(const char *catalog, const char *input, const char *output) {
+  auto value = read(catalog);auto *component = value.getAsObject();if (!component) return 2;
+  std::set<std::string> members, entries;
+  for (auto key : {"members","entry_points"}) {
+    auto *names = component->getArray(key);if (!names) return 2;
+    for (auto &name : *names) {auto n = name.getAsString();if (!n) return 2;
+      members.insert(n->str());if (StringRef(key)=="entry_points") entries.insert(n->str());}
+  }
+  LLVMContext context;SMDiagnostic diagnostic;auto module = parseIRFile(input,diagnostic,context);
+  if (!module) {diagnostic.print("component",errs());return 2;}
+  if (!StringRef(module->getTargetTriple()).starts_with("bpf")) {errs()<<"BPF IR required\n";return 2;}
+  std::map<std::string,Function *> roots;
+  std::set<std::string> nativeEntries;
+  SmallVector<Function *,16> remove;
+  for (auto &function : *module) {
+    StringRef section = function.getSection();bool native = section.consume_front("component.native/");
+    if (native) section = section.split('/').first;
+    else if (!section.consume_front("component/")) continue;
+    if (!members.count(section.str())) {errs()<<"extra component program\n";return 2;}
+    if (entries.count(section.str())) {
+      if (!roots.emplace(section.str(),&function).second) return 2;
+      if (native) nativeEntries.insert(section.str());
+    } else if (native) {
+      errs()<<"package native internal members from their source receipt\n";return 2;
+    } else if (!members.count(function.getName().str()) && function.use_empty()) remove.push_back(&function);
+    else function.setSection("");
+  }
+  for (auto *function : remove) function->eraseFromParent();
+  if (roots.size()!=entries.size()) {errs()<<"one existing ABI entry program required per entry point\n";return 2;}
+  for (auto &name : members) {
+    if (nativeEntries.count(name)) continue;
+    auto *function = module->getFunction(name);
+    if (!function || function->isDeclaration()) {errs()<<"missing member body: "<<name<<"\n";return 2;}
+    function->setLinkage(GlobalValue::ExternalLinkage);
+    function->removeFnAttr(Attribute::AlwaysInline);function->addFnAttr(Attribute::NoInline);
+    if (auto *s = function->getSubprogram();s && s->isLocalToUnit()) {
+      auto flags = DISubprogram::DISPFlags(s->getSPFlags() & ~DISubprogram::SPFlagLocalToUnit);
+      auto *replacement = DISubprogram::getDistinct(context,s->getScope(),s->getName(),s->getLinkageName(),
+        s->getFile(),s->getLine(),s->getType(),s->getScopeLine(),s->getContainingType(),s->getVirtualIndex(),
+        s->getThisAdjustment(),s->getFlags(),flags,s->getUnit(),s->getTemplateParams(),s->getDeclaration(),
+        s->getRetainedNodes(),s->getThrownTypes(),s->getAnnotations(),s->getTargetFuncName());
+      ValueToValueMapTy map;map.MD()[s]=TrackingMDRef(replacement);
+      RemapFunction(*function,map,RF_IgnoreMissingLocals);
+    }
+  }
+  if (verifyModule(*module,&errs())) return 2;
+  std::error_code error;raw_fd_ostream file(output,error);if (error) return 2;
+  WriteBitcodeToFile(*module,file);return 0;
+}
 int main(int argc, char **argv) {
+  if (argc == 5 && StringRef(argv[1])=="--ir") return packageIR(argv[2],argv[3],argv[4]);
   if (argc != 4) {errs() << "native-component COMPONENT_JSON VERSIONS_JSON OUTPUT_BC\n";return 2;}
   auto componentValue = read(argv[1]), versionsValue = read(argv[2]);
   auto *component = componentValue.getAsObject(), *versions = versionsValue.getAsObject();
@@ -43,13 +96,14 @@ int main(int argc, char **argv) {
       errs() << "duplicate native source member\n";return 2;
     }
   }
-  std::set<std::string> members;
+  std::set<std::string> members, entryPoints;
   for (auto key : {"members","entry_points"}) {
     auto *names = component->getArray(key);if (!names) return 2;
-    for (auto &name : *names) {auto value = name.getAsString();if (!value) return 2;members.insert(value->str());}
+    for (auto &name : *names) {auto value = name.getAsString();if (!value) return 2;members.insert(value->str());
+      if (StringRef(key) == "entry_points") entryPoints.insert(value->str());}
   }
   std::set<std::string> supplied;for (auto &[name,target] : targets) supplied.insert(name);
-  if (members.empty() || supplied != members) {errs() << "incomplete native component member set\n";return 2;}
+  if (members.empty() || entryPoints.empty() || supplied != members) {errs() << "incomplete native component member set\n";return 2;}
   LLVMContext context;Module module("native component",context);
   module.setTargetTriple("bpfel");module.setDataLayout("e-m:e-p:64:64-i64:64-n32:64-S128");
   module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
@@ -59,7 +113,12 @@ int main(int argc, char **argv) {
   auto *pointer = PointerType::getUnqual(context);
   auto *signature = FunctionType::get(Type::getInt32Ty(context),{pointer},false);
   unsigned index = 0;
+  SmallVector<Metadata *,8> nativeMembers;
+  for (auto &[name,target] : targets) if (!entryPoints.count(name))
+    nativeMembers.push_back(MDNode::get(context,{MDString::get(context,"btf_decl_tag"),
+      MDString::get(context,"component.native.member/"+name+"/"+moduleName+":"+target)}));
   for (auto &[name,target] : targets) {
+    if (!entryPoints.count(name)) continue;
     auto *function = Function::Create(signature,GlobalValue::ExternalLinkage,"member"+std::to_string(index++),module);
     function->setSection("component.native/"+name+"/"+moduleName+":"+target);
     // Native libbpf loads zero instructions. This ELF root is a descriptor,
@@ -67,7 +126,9 @@ int main(int argc, char **argv) {
     auto *contextType = debug.createPointerType(nullptr,64);
     auto *scope = debug.createFunction(file,function->getName(),function->getName(),file,1,
       debug.createSubroutineType(debug.getOrCreateTypeArray({integer,contextType})),
-      1,DINode::FlagZero,DISubprogram::SPFlagDefinition);
+      1,DINode::FlagZero,DISubprogram::SPFlagDefinition,nullptr,nullptr,nullptr,
+      debug.getOrCreateArray(nativeMembers));
+    nativeMembers.clear();
     function->setSubprogram(scope);
     debug.createParameterVariable(scope,"ctx",1,file,1,contextType,true);
     IRBuilder<> builder(BasicBlock::Create(context,"entry",function));

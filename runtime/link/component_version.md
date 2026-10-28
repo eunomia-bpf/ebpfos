@@ -47,13 +47,36 @@ entry). The same fields are available through the library and `components list`.
 
 ## Object and library
 
-One ELF object contains one program per catalog member. Its program sections
-are `component/<source member symbol>`. Root program names and ELF order may
-vary. The library opens a dynamic libbpf skeleton, requires the complete member
-set, and records entries in sorted source-name order. Internal subprograms are
-ordinary direct BPF calls. `load()` invokes the upstream verifier/JIT for
+One ELF object contains one program per entry point. Its program sections
+are `component/<source entry symbol>`. Root program names and ELF order may
+vary. The library opens a dynamic libbpf skeleton, requires every entry program
+and every member's BTF function, and records entries in sorted source-name
+order. Internal members are subprograms reached by ordinary direct BPF calls.
+An object that still gives an internal member a program is refused.
+`load()` invokes the upstream verifier/JIT for
 verified members; it does not activate the version. Verified members carry
 the existing component-program flag and BTF target information. This adds nothing to the version's call path.
+
+`rt components load --ir BPF.bc --work WORK --out VERSION.o` packages existing
+compiler-produced BPF IR before loading it. `--prepare-only` builds and inspects
+without loading. `ComponentVersion.build(component, ir, work=..., out=...)`
+is the library operation. The LLVM packager retains the existing ABI entry
+programs, removes internal descriptor roots, promotes member bodies to global
+subprograms and preserves their argument annotations. It does not infer new
+pointer authority or fabricate bodies missing from the input IR.
+
+`version.programs()` lists entries; `version.members()` and
+`version.verification()` report all members and actual BTF global/static
+linkage. `components load/list` include these counts. Static members in an
+existing object remain counted as caller-context fallback. A frozen metadata
+map preserves counts across pin/reopen and is never read on a component's call
+path. Native internal members are recorded in BTF tags and checked against
+their source module's BTF; they remain unverified exceptions.
+
+The current upstream verifier checks global subprograms independently once
+per entry-program load. It does not share a content cache between those loads:
+`cross_program_verifier_cache` is false. Shared global bodies in one ELF object
+do not by themselves establish one verification or one JIT copy per object.
 
 Linux source compilation, the existing differential contracts, closure and
 shared/owned-type checks, and final inline-unit preparation must precede
@@ -264,8 +287,11 @@ Owned-layout epochs use the same component object, program pins and entry link.
 `version.link(module=..., epoch=True)` creates a `BPF_F_ENTRY_EPOCH` link;
 `link.update(version, expected=..., migration=fd, reverse=fd)` passes both
 callback program fds through libbpf's entry update options. `program_fd(member)`
-selects a loaded member, including internal migration members that are not
-ordinary entry points. Native callback descriptors remain unverified staged
+selects an entry program. Migration callbacks must be entry points of a
+separate callback component/version; the API accepts their program fds.
+The CLI still reopens `--migration-version-pin` with the main component's
+catalog entry, so separate callback-component selection remains pending.
+Old bundles with non-entry callback programs need repackaging. Native callback descriptors remain unverified staged
 programs, with their real source function's BTF checked by the kernel. This
 first kernel mode is global and module-local, supports reserved entries and
 the supported direct callers of `noinstr` entries, and excludes operations
