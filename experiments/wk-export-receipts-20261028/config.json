@@ -1,0 +1,27 @@
+{
+  "raw": "results/wk-export-receipts-20261028",
+  "source_receipts": [
+    "results/wk-20261027T160117Z/parallel-compact-stream-05-3x128/kvm/batch-parallel-0-export.json.gz",
+    "results/wk-20261027T160117Z/parallel-compact-stream-05-3x128/kvm/batch-parallel-1-export.json.gz",
+    "results/wk-20261027T160117Z/parallel-compact-stream-05-3x128/kvm/batch-parallel-2-export.json.gz",
+    "results/wk-20261027T160117Z/parallel-compact-stream-06-3x128/kvm/batch-parallel-0-export.json.gz",
+    "results/wk-20261027T160117Z/parallel-compact-stream-06-3x128/kvm/batch-parallel-1-export.json.gz",
+    "results/wk-20261027T160117Z/parallel-compact-stream-06-3x128/kvm/batch-parallel-2-export.json.gz",
+    "results/wk-20261027T160117Z/parallel-compact-stream-07-3x128/kvm/batch-parallel-0-export.json.gz",
+    "results/wk-20261027T160117Z/parallel-compact-stream-07-3x128/kvm/batch-parallel-1-export.json.gz",
+    "results/wk-20261027T160117Z/parallel-compact-stream-07-3x128/kvm/batch-parallel-2-export.json.gz",
+    "results/wk-20261027T160117Z/parallel-compact-stream-08-3x128/kvm/batch-parallel-0-export.json.gz",
+    "results/wk-20261027T160117Z/parallel-compact-stream-08-3x128/kvm/batch-parallel-1-export.json.gz",
+    "results/wk-20261027T160117Z/parallel-compact-stream-08-3x128/kvm/batch-parallel-2-export.json.gz",
+    "results/wk-20261027T160117Z/parallel-compact-stream-09-3x128/kvm/batch-parallel-0-export.json.gz",
+    "results/wk-20261027T160117Z/parallel-compact-stream-09-3x128/kvm/batch-parallel-1-export.json.gz",
+    "results/wk-20261027T160117Z/parallel-compact-stream-09-3x128/kvm/batch-parallel-2-export.json.gz",
+    "results/wk-component-operations-network-image-20261028/native-controls/components-export.json.gz",
+    "results/wk-component-operations-network-sched-ext-20261028/copy-1/scheduler-export.json.gz",
+    "results/wk-component-operations-network-sched-ext-20261028/copy-2/scheduler-export.json.gz"
+  ],
+  "existing_transport": "tools/kvm_guest/memory.py",
+  "new_execution": false,
+  "source_census_restarted": false,
+  "legacy_host_stream_is_not_wire_traffic": true
+}

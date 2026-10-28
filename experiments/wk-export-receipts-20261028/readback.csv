@@ -1,0 +1,10 @@
+check,value
+saved_guest_exports,18
+new_guests,0
+new_compilations,0
+all_QMP_physical_memory,True
+all_archives_match_receipt_checksums,True
+archive_payload_on_UART,False
+legacy_host_framing_is_not_UART,True
+verifier_verdicts_changed,0
+STATUS_changed,False
