@@ -17,7 +17,8 @@ static conditions under which this system admits fixed-configuration operation
 traces, separation between scopes except through declared shared state, and
 safe return to retained configurations. The Lean development proves scoped trace refinement, private-memory
 non-interference, local two-version composition with live admission, conditional rollback
-availability and bounded controller progress. An object extension proves
+availability and bounded controller progress, including complete request/response
+episodes in the evolving machine. An object extension proves
 creation, retained method/layout compatibility, ownership transfer and draining;
 factory return preserves objects born after the checkpoint. A single evolving
 machine joins live code admission, typed object lifetimes, dependency leases
@@ -348,8 +349,8 @@ and each scope's projected trace.
 infinite projections. This rules out proving the switch history for an
 unconnected copy of the operation table.
 
-\begin{theorem}[Bounded preparation and runnable entries]
-The controller makes at most its initial remaining-edit count plus one
+\begin{theorem}[Preparation fragment and runnable entries]
+The candidate-preparation controller makes at most its initial remaining-edit count plus one
 scheduled transitions (\lean{Replacement.controller_bound}). A valid candidate
 can commit in exactly that many transitions
 (\lean{Replacement.preparation_completes}); an unfinished candidate can abort
@@ -359,6 +360,21 @@ runnable throughout (\lean{Replacement.controller_runnable}).
 The bound excludes arbitrary scheduler stutters and waits for operations to
 reach boundaries. It is not unconditional liveness of nonterminating or
 blocked kernel operations.
+
+\begin{theorem}[Scheduled work in the evolving machine]
+\lean{Replacement.Evolution.preparation_completes} constructs exactly one
+private transition per remaining edit in the joined machine. The whole running
+system, admitted family and unrelated requests stay unchanged.
+\lean{Replacement.Evolution.private_runnable} therefore preserves required
+resident entries during preparation. For an invoked pending request with $N$
+remaining edits, every scheduled work history of that episode has at most
+$N+2$ transitions, including commit or abort and response
+(\lean{Replacement.Evolution.work_bound}).
+\end{theorem}
+Invocation starts the episode; reusing its identifier after response starts a
+new one. Only that episode's scheduled controller work is counted. Preparation
+does not require running calls to reach their publication boundary, and adds
+no counter to those calls. The labelled counted history is a proof witness.
 
 \begin{theorem}[Available retained return]
 \lean{Replacement.return_after_history}.\quad
@@ -423,6 +439,25 @@ existing cold program references, not added ordinary-call counters.
 \lean{Replacement.Evolution.abort_available} constructs private abort in one
 step even while object calls remain active. Scheduled preparation bounds above
 still exclude scheduler stutters, source waits and eventual quiescence.
+
+\begin{theorem}[Complete return and abort episodes]
+\lean{Replacement.Evolution.complete_return}.\\
+After an allowed held-checkpoint history, once affected operations reach their
+boundaries and affected dependency leases release, a fresh request has a
+complete return path of $N+3$ transitions: invocation, $N$ inverse-edit
+preparations, commit and response. Required entries have resident runnable
+providers before and after every transition. Current objects, references and
+data, and all untouched bindings, survive.
+\lean{Replacement.Evolution.complete_abort} constructs invocation, private
+abort and response in three transitions while preserving the whole running
+system, even when object calls remain active.
+\end{theorem}
+Here $N$ counts inverse journal edits. Required affected entries need saved
+providers as above; newly born untouched entries retain their current ones.
+Request preparation is part of the witness. The availability annotations in
+\lean{Replacement.Evolution.AvailableStep} are proved along that path, rather
+than checked by ordinary calls. These are bounds on model controller work;
+they are not native instruction, syscall, network-delay or wall-clock bounds.
 
 \section{State transfer and the executing-code interface}
 A representation decodes concrete state into an abstract accepted state and
@@ -537,6 +572,9 @@ each entry's complete instruction run and source command.
 \lean{Replacement.EBPFOS.Evolving.certified_evolution} applies the combined
 running-system theorem from initial structure, ownership, published membership
 and accepted data, under the actual cold-transition contract.
+\lean{Replacement.EBPFOS.Evolving.certified_complete_return} specializes the
+whole request/preparation/return/response path with required entries runnable
+throughout.
 \end{theorem}
 This preserves the restricted scalar fragment and its extraction/native
 interfaces; it does not assert source refinement for every operations-table
@@ -614,6 +652,20 @@ admitted continuations in the joined model.
 The checked prefix and continuation theorem are distinct from extraction of
 a C execution. The native host's factory return and overlapping layouts retain
 the platform contracts above.
+
+\begin{theorem}[Object birth and a complete controller return]
+\lean{Replacement.Plugin.Episodes.upgrade_and_birth} constructs a forward
+factory invocation, preparation, publication, new-layout object creation and
+response in the joined machine.
+\lean{Replacement.Plugin.Episodes.two_layout_complete_return} then constructs
+the complete four-transition return episode. Required entries remain runnable
+on every step, the request closes, the old factory is restored and both live
+layouts and their direct-read results survive.
+\end{theorem}
+This instance starts with both code generations loaded and creates the new
+object after capture. The preceding admission prefix covers growth of the
+provider family. Neither instance supplies C allocation or field-lowering
+correctness beyond its explicit platform contract.
 
 \paragraph{Distributed rolling upgrade.}
 \lean{Replacement.Rolling.rolling_composition} instantiates resource

@@ -34,3 +34,10 @@ host repository's `docs/related-work/` contains the search rounds and full table
 Neither building this paper nor committing it submits or publishes it outside
 this repository. The paper can move with this Lean project unchanged; host
 search records and kernel sources are supporting references, not build inputs.
+
+The progress section names the joined scheduled-work bound and complete
+return/abort episode proofs. Return starts at fresh invocation and proves
+entry availability at every intermediate step. The plugin instance constructs
+a forward factory episode and post-capture object birth before a full return.
+The counts concern model controller transitions, with the native timing and
+network delivery limits stated separately.

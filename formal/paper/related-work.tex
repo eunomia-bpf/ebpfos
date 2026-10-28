@@ -74,6 +74,10 @@ lifetimes and staged switch episodes, over one running binding store. New code
 establishes its invariant on current data; captured ownership derives retained
 return after the mixed history. Atomic switch refinement includes explicit
 object-lifecycle interference rather than hiding it in another table.
+The controller result covers scheduled work in that same machine and constructs
+whole return or abort request/response episodes, with proved entry availability
+at every return step. These bounds exclude unscheduled work, source waits and
+network delivery; they are not an unconditional liveness or timing claim.
 Local two-version checks are its proof method. The resource interpretation
 shows what part survives outside shared memory. Existing work supplies
 substantial foundations for each ingredient. The larger implemented result

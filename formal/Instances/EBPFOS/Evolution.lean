@@ -75,11 +75,13 @@ theorem certified_complete_return (regions : Regions) (invariants : Representati
     ∃ final, Evolution.Steps (Evolution.AvailableStep (leafScope result regions) invariants layout [capability] required)
       ((inversePatch capability.transaction.writes capability.before).length + 3) current
       [.switching (.invoke id capability.transaction.scope), .switching (.response id true)] final ∧
-      final.requests id = none ∧ final.system.world.machine.heap = current.system.world.machine.heap := by
+      final.requests id = none ∧ final.system.world.machine.heap = current.system.world.machine.heap ∧
+      (∀ key, touches capability.transaction.writes key → final.system.world.machine.bindings key = capability.before key) ∧
+      (∀ key, ¬ touches capability.transaction.writes key → final.system.world.machine.bindings key = current.system.world.machine.bindings key) := by
   obtain ⟨final, episode, safe, closed, objects, references, data, restored, frame⟩ := Evolution.complete_return
     (leafScope result regions) invariants layout capability captured
     (initial_world regions invariants layout s wf calls types published accepted) run quiet ordered required
     oldProvided runnable id fresh
-  exact ⟨final, episode, closed, data⟩
+  exact ⟨final, episode, closed, data, restored, frame⟩
 
 end Replacement.EBPFOS.Evolving

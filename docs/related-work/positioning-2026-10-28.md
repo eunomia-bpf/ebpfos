@@ -416,6 +416,15 @@ object and switch history, rather than proving each mechanism for disconnected
 state. Its atomic reference permits object-only lifecycle publication;
 process/global factory changes still use commit. Retained return derives saved
 code residency from cold ownership while preserving the current population.
+The joined controller development also bounds scheduled work of one episode
+and constructs fresh invocation, private preparation, inverse publication and
+response with required entries runnable throughout. A complete private abort
+needs no publication boundary. These are model-transition bounds, not native
+instruction, syscall, network delivery or wall-clock bounds; source waits and
+scheduler stutters remain excluded. The plugin supplies a checked forward
+factory episode, post-capture object birth and complete return preserving both
+layouts. The scalar instance specializes complete return with its body
+certificates; neither closes the stated native/compiler interfaces.
 Its typed lifetime model connects method selection to a surviving object's
 layout, while ordinary reference ownership permits transfer and final draining.
 Returning the factory preserves objects created since capture. This is part of
