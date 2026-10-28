@@ -217,6 +217,37 @@ steps without publication quiescence. Its whole path preserves the running
 system. These are controller-work bounds in the same evolving machine, not
 wall-clock guarantees or proofs of eventual scheduling.
 
+## Local obligations under mixed trust
+
+`Core/LocalTrust.lean` separates own preservation, directed peer preservation
+and two-body effect comparisons. A verified writer proves preservation of a
+native reader's declared invariant. Comparing effects with an unverified peer
+still requires an explicit assumption about that peer. The semantic proof of
+a verified body's contract is required; a verifier load alone does not provide it.
+`mixed_certificates` reconstructs the local two-version certificates from
+these separately stated proofs and assumptions. `extend_evidence` requires
+evidence only for newly relevant obligations at admission and reuses every old
+obligation. This is a proof interface, not an extracted automatic checker.
+
+`promotion` takes old checked proofs, proofs for newly checked obligations and
+only the assumptions still needed afterwards. It does not take the promoted
+provider's former assumptions. `assumptions_shrink` and
+`native_peer_still_assumed` state the exact distinction. Representation
+invariants remain declared specifications; promotion does not prove an unknown
+native body's behavior.
+
+`Core/EvolutionTrust.lean` joins this evidence with the evolving machine.
+`composition` and `infinite_composition` preserve its fixed operation traces,
+atomic switch histories, scope refinement, object layouts and current admitted
+representations across admission and promotion. `history_checked` proves that
+previously checked obligations never become assumed again. Admission can add
+new obligations. Promotion is a ghost reclassification with a stuttering
+projection, not executable work or a new ordinary-call check. Structural,
+scope, native boundary, lifetime and compiler contracts remain explicit.
+`verified_end_to_end` also transports a concrete execution bridge into this
+joined endpoint, including memory safety. Supplying such a bridge for general
+kernel bodies remains instance work; the theorem does not infer it from tiers.
+
 ## Checked eBPFOS fragment
 
 `Instances/EBPFOS/Scalar.lean` proves instruction-level trace refinement, heap

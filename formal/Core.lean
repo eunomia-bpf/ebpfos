@@ -19,6 +19,7 @@ import Core.Resources
 import Core.Admission
 import Core.Capabilities
 import Core.Trust
+import Core.LocalTrust
 
 import Core.Objects
 import Core.ObjectSystem
@@ -28,3 +29,4 @@ import Core.Evolution
 import Core.EvolutionRetention
 import Core.EvolutionProgress
 import Core.EvolutionEpisodes
+import Core.EvolutionTrust
