@@ -960,3 +960,7 @@ ALLBPF reports the page-fault, context-switch and syscall C paths in the eBPF ru
 > (about the four COVER steps: entry NOPs, noinstr call-site switching, inline units, boot-time link set) 这个没必要, 停下来
 
 Recorded 2026-10-28. COVER was stopped and V keeps entry-point switchability for component entry points only. ALLBPF reports compile status by area (init, mm and page fault, scheduler and context switch, syscall entry) as compiled, verified, trusted and native counts.
+
+> 14,646 这里你应该报编译成 ebpf 的, 不是连接的? 我们是不是要求编译成 bpf 的就等于可以 dyn link 的? dyn link 的单元是 component? component 先尽可能小, 可以接近单个函数, 不能单个替换的, 比如说 inline 或者noinstr 算是 componet 一部分, 不单独替换?
+
+Recorded 2026-10-28. The decision is in docs/design/changes.md. RT rebuilds minimal components, V reports compiled-but-not-linkable counts, WK changes the headline and ORGA folds the decision into components.md and linking.md.
