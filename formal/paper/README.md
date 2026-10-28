@@ -57,3 +57,11 @@ return with current retained values. Its scalar-cell, global-quiescence and
 compiled-artifact boundaries are explicit. The instance section names the
 physical plugin witness and exported scalar transfer theorem; the new native
 retained-field conversion is an executed illustration with its own C interfaces.
+
+The progress section now names weak-fair completion, bounded-gap total
+interleavings and actual response events through identifier reuse. It includes
+the checked starvation counterexample and distinguishes productive model turns
+from native termination or fair CPU scheduling. The plugin has an interleaved
+read/abort/reuse witness; the new native blocking-operation example is an
+execution illustration, not a scheduling proof. The related-work larger
+contribution keeps these assumptions and the supplied reading limits explicit.

@@ -449,6 +449,17 @@ These results have the stated scalar-cell/global-quiescence scope; they neither
 originate state transfer nor prove arbitrary pointer rewriting, allocator/alias
 correspondence or generated migration code. The comparison must keep the
 existing transfer and concurrent-refinement foundations visible, including K42.
+The controller development also separates bounded scheduled work from response
+liveness. Under explicit weak fairness it proves an actual success-or-abort
+response in the same evolving stream; bounded productive-turn gaps give a
+total-model-transition bound. A ghost observation permits later identifier
+reuse without forgetting the first episode. An admissible starving run shows
+why static safety alone cannot ensure response. The native blocking-operation
+illustration exercises private abort before the operation is released, but
+proves no Linux/POSIX scheduling bound. Productive-step refinement and source
+termination remain separate from the forward safety bridge. Fairness and finite
+descent are foundations used here, not priority claims or inferred distributed
+delivery guarantees; no new literature search was performed.
 Its typed lifetime model connects method selection to a surviving object's
 layout, while ordinary reference ownership permits transfer and final draining.
 Returning the factory preserves objects created since capture. This is part of

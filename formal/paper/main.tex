@@ -18,7 +18,8 @@ traces, separation between scopes except through declared shared state, and
 safe return to retained configurations. The Lean development proves scoped trace refinement, private-memory
 non-interference, local two-version composition with live admission, conditional rollback
 availability and bounded controller progress, including complete request/response
-episodes in the evolving machine. An object extension proves
+episodes in the evolving machine. Fair productive scheduling implies an actual
+response; bounded scheduling gaps give a total-interleaving bound. An object extension proves
 creation, retained method/layout compatibility, ownership transfer and draining;
 factory return preserves objects born after the checkpoint. A single evolving
 machine joins live code admission, typed object lifetimes, dependency leases
@@ -379,6 +380,55 @@ new one. Only that episode's scheduled controller work is counted. Preparation
 does not require running calls to reach their publication boundary, and adds
 no counter to those calls. The labelled counted history is a proof witness.
 
+The work bound alone does not ensure the controller ever runs. We therefore
+separate two scheduling assumptions
+(\lean{Replacement.FairProgress.WeaklyFair} and
+\lean{Replacement.FairProgress.BoundedTurns}). Weak fairness says a continuously
+unfinished episode eventually receives a productive controller turn. A bounded
+gap $G$ says such a turn occurs within each window of $G$ modeled transitions.
+Foreign steps may change the system, but leave this request unchanged before
+its response. Neither assumption is an added permission check or runtime counter.
+
+\begin{theorem}[Completion under explicit scheduling]
+\lean{Replacement.FairProgress.eventually_zero} proves termination of a
+nonincreasing natural work measure that decreases on productive turns, under
+weak fairness. \lean{Replacement.FairProgress.bounded_zero} bounds the total
+interleaving by initial fuel times $G$ under bounded gaps.
+\lean{Replacement.Evolution.work_enabled} constructs enabled work for every
+outstanding request: private abort while calls run, or response after a decision.
+\lean{Replacement.Evolution.fair_completion} and
+\lean{Replacement.Evolution.bounded_completion} apply these results to the
+joined controller.
+\end{theorem}
+For $N$ pending edits after invocation, initial fuel is $N+2$. The bounded-gap
+result counts foreign model transitions as well as controller work. Completion
+may abort; fairness does not promise commit. A commit still needs the boundary,
+lease and retained-code conditions stated below.
+
+\begin{theorem}[Observed responses through identifier reuse]
+\lean{Replacement.Evolution.Response.fair_response} guarantees an actual
+success-or-abort response observation. Under bounded gaps,
+\lean{Replacement.Evolution.Response.bounded_response} places that event
+strictly before initial fuel times $G$.
+\lean{Replacement.Evolution.Response.fair_running_system} proves response
+liveness together with the joined infinite invariant, fixed-operation,
+atomic-switch and scope guarantees over the same state stream.
+\end{theorem}
+\lean{Replacement.Evolution.Response.Watch} is a ghost observation of one
+episode. After its response, arbitrary actual execution continues, including
+identifier reuse. The completed observation persists
+(\lean{Replacement.Evolution.Response.completed_step}); it adds no flag to
+runtime operations. Absence of request metadata is not substituted for an
+observed response. The admissible starving run
+\lean{Replacement.Evolution.Response.unfair_stutter} proves why static safety
+alone does not imply eventual response.
+
+These assumptions concern productive turns at model granularity, not elapsed
+time or a guarantee made by Linux. Fair CPU scheduling alone cannot make a
+blocked native controller step finish. A concrete liveness bridge must preserve
+productive progress as well as safety; the forward execution bridge below
+does not by itself discharge source termination or scheduling fairness.
+
 \begin{theorem}[Available retained return]
 \lean{Replacement.return_after_history}.\quad
 A held checkpoint protects the old providers saved at touched keys throughout
@@ -672,6 +722,15 @@ them retain their contracts. Kernel tier reporting records an admission route;
 it is not the semantic certificate or a claim that promotion retags a loaded
 program. No general native-body execution bridge is supplied by this result.
 
+\begin{theorem}[Certified bodies and a fair controller]
+\lean{Replacement.EBPFOS.Progress.certified_fair_response} derives the scalar
+body contracts from the deployed LLVM/ELF certificates and retains the joined
+invariants and fixed-operation histories alongside an observed response under
+explicit fair scheduling.
+\end{theorem}
+Native cold-step progress and scheduling are premises. Neither verifier load
+nor the scalar instruction proof supplies a Linux scheduling-gap bound.
+
 \begin{theorem}[Exported scalar instructions after transfer]
 \lean{Replacement.EBPFOS.Memory.certified_after_transfer} constructs the
 complete instruction execution from the deployed LLVM/ELF certificate family
@@ -851,6 +910,22 @@ Code and pointer selection occur once per phase, without a layout test in a
 method. The KVM run exercises this conversion; it does not provide an extracted
 C-to-Lean proof. The formal object witness and this native conversion therefore
 keep their separate compiler, allocator and pointer interfaces.
+
+\begin{theorem}[A read interleaved with abort and reuse]
+\lean{Replacement.Plugin.Progress.interleaved_run} constructs preparation,
+a real old-object direct read, private abort and response, then identifier reuse
+in one infinite observed stream. The chosen schedule has gap two
+(\lean{Replacement.Plugin.Progress.bounded_turns}).
+\lean{Replacement.Plugin.Progress.observed_abort_with_reuse} derives the
+response bound while the old call remains active and its field value survives.
+The abort response itself is \lean{Replacement.Plugin.Progress.respond_work}.
+\end{theorem}
+The native \texttt{control\_progress.c} illustration has an original blocking
+operation with direct reads and ordinary barrier waits as its workload. Private
+preparation and abort respond twice, reusing an identifier, before the host
+releases that operation. No version or permission test is added to the
+operation. Its KVM execution supplies no C-to-Lean bridge or POSIX scheduling
+bound; the proved gap belongs to the chosen Lean stream.
 
 \paragraph{Distributed rolling upgrade.}
 \lean{Replacement.Rolling.rolling_composition} instantiates resource

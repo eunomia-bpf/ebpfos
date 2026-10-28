@@ -91,6 +91,13 @@ current data, objects and tiers. This strengthens the joined contract within
 the explicit scalar-cell and global-quiescence fragment; it does not certify
 arbitrary pointer migration or originate state transfer, already central to
 systems such as K42.
+The controller result now distinguishes finite scheduled work from response
+liveness: weak fairness gives an observed response, and bounded productive-turn
+gaps give a total-interleaving bound. A ghost observation retains the first
+episode's completion through later identifier reuse. The checked starvation
+counterexample and explicit progress-refinement boundary prevent treating
+static safety or fair CPU scheduling as native termination. Fairness and finite
+descent are proof ingredients, not claimed inventions or Linux timing results.
 Local two-version checks are its proof method. The resource interpretation
 shows what part survives outside shared memory. Existing work supplies
 substantial foundations for each ingredient. The larger implemented result
