@@ -175,9 +175,14 @@ private invocation/preparation/abort/response transitions while calls run.
 The atomic specification includes object-only binding patches for birth/death.
 `factory_change_is_commit` proves these cannot hide a process/global factory
 change: every such changed key identifies an atomic commit. These are ghost
-proof conditions, not extra ordinary-call checks. Retained checkpoint ownership
-and behavioral state transfer still have their earlier separate results;
-they are not yet included in this combined state. Concrete allocator, weak-memory
+proof conditions, not extra ordinary-call checks. `Core/EvolutionRetention.lean` adds the cold keep/load/retire ownership rules.
+`captured_retention` and `infinite_retention` derive saved-code residency across
+the combined history. `return_after_evolution` constructs an actual successful
+prepared return, preserving current data, object ownership/layouts and required
+newborn entries. Its scope and provider facts come from capture and monotone
+admission, not post-state safety premises. Private abort remains available in
+one step even during object calls. Behavioral state transfer retains its
+separately stated simulation results; it is not identified with this machine. Concrete allocator, weak-memory
 and general compiler bridges retain their stated instance obligations.
 
 ## Checked eBPFOS fragment

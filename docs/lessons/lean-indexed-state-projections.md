@@ -12,3 +12,12 @@ it to the containing world's projections. `machine_calls_preserved` in
 `formal/Core/Objects.lean` uses this pattern. It changes the proof structure,
 not the calculus, executable code or theorem assumptions. `lake build --wfail`
 checks the completed proof; no placeholder or new axiom is needed.
+
+The combined evolution retention proof repeated this with nested world/system
+projections. `primitive_ownership`, `world_ownership` and `system_ownership` in
+`formal/Core/EvolutionRetention.lean` now lift one plain-state helper at a time.
+An attempted definition that inspected a non-singleton transition proof to
+construct a proposition also ran into Prop elimination restrictions. The
+replacement describes keep/load/retire as an explicit residency relation;
+it proves checkpoint residency from that cold ownership discipline rather than
+putting post-state retention into the step premise.
