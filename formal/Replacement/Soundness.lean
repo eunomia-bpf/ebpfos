@@ -137,7 +137,39 @@ theorem infinite_soundness {body : Body} {states : Nat → State}
 
 /-- Direct data writes obey the source certificate, independently of linking. -/
 theorem write_confinement {body : Body} (checks : StaticConditions body)
-    {p l a v r n} (run : body p l (.write a v) r n) : checks.owns p.component a :=
-  checks.writeAuthority p l a v r n run
+    {p e l a v r n} (run : body p e l (.write a v) r n) : checks.owns p e a :=
+  checks.writeAuthority p e l a v r n run
+
+end Replacement
+
+namespace Replacement
+
+/-- No active operation can call code that has been retired. -/
+theorem active_code_resident {s : State} (wf : WellFormed s)
+    {t o e p} (active : s.threads t = some o) (declared : e ∈ o.entries)
+    (snapshot : o.snapshot ⟨o.scope, e⟩ = some p) : s.resident p :=
+  wf.1 _ p ((wf.2 t o active e declared).symm.trans snapshot)
+
+/-- Binding follows every extant object for the whole core execution, even
+between operations. Allocation/free and generation draining are separate. -/
+theorem object_binding_step {body : Body} {s u : State} {a : Option Event}
+    (step : AdmissibleStep body s a u) (id e : Nat) :
+    u.bindings ⟨.object id, e⟩ = s.bindings ⟨.object id, e⟩ := by
+  cases step with
+  | begin => rfl
+  | action => rfl
+  | finish => rfl
+  | retire => rfl
+  | publish tx scopeOk objects quiet coherent loaded =>
+    apply patch_frame
+    rintro ⟨edit, he, hk⟩
+    exact objects edit he id (congrArg Key.scope hk)
+
+theorem object_binding_execution {body : Body} {s u : State} {tr : List Event}
+    (run : Execution (AdmissibleStep body) s tr u) (id e : Nat) :
+    u.bindings ⟨.object id, e⟩ = s.bindings ⟨.object id, e⟩ := by
+  induction run with
+  | nil => rfl
+  | cons step rest ih => exact ih.trans (object_binding_step step id e)
 
 end Replacement

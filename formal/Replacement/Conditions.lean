@@ -12,11 +12,11 @@ def Independent (c d : Command) : Prop := ∀ h,
 runtime permission tests. The full memory-compatibility contract is stronger
 than the version-consistency theorem, which preserves the interleaving. -/
 structure StaticConditions (body : Body) where
-  owns : ComponentId → Address → Prop
+  owns : Provider → Entry → Address → Prop
   coRuns : Provider → Provider → Prop
-  writeAuthority : ∀ p l a v r n, body p l (.write a v) r n → owns p.component a
-  sharedEffects : ∀ p q l m c d r s n k,
-    coRuns p q → p ≠ q → body p l c r n → body q m d s k → Independent c d
+  writeAuthority : ∀ p e l a v r n, body p e l (.write a v) r n → owns p e a
+  sharedEffects : ∀ p q e f l m c d r s n k,
+    coRuns p q → p ≠ q → body p e l c r n → body q f m d s k → Independent c d
 
 /-- Each declared entry resolves to a resident version. -/
 def Provided (s : State) (sc : Scope) (entries : List Entry) : Prop :=
@@ -64,7 +64,7 @@ inductive AdmissibleStep (body : Body) : State → Option Event → State → Pr
       (p : Provider) (c : Command) (next : Nat)
       (active : s.threads t = some o) (declared : e ∈ o.entries)
       (bound : s.bindings ⟨o.scope, e⟩ = some p)
-      (run : body p o.localState c (execute c s.heap).2 next) :
+      (run : body p e o.localState c (execute c s.heap).2 next) :
       AdmissibleStep body s
         (some (.action t o.scope e p c (execute c s.heap).2))
         { s with heap := (execute c s.heap).1, threads := put s.threads t (some { o with localState := next }) }

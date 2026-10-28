@@ -4,7 +4,7 @@ This is the general formal lane described in
 [consistency.md](../docs/design/consistency.md). Repository rules remain in
 [AGENTS.md](../AGENTS.md). No product code is changed.
 
-Build with Lean 4.19.0, without third-party proof libraries:
+Build with Lean 4.19.0, without third-party proof libraries or project axioms:
 
 ```sh
 cd formal
@@ -23,10 +23,10 @@ Progress (2026-10-28):
 | 3 | Defined: source write authority, observation-preserving shared-effect independence, coexistence certificates, fixed object bindings, operation-boundary publication, dependency snapshots and quiescent code retirement. `WellFormed` is an initial invariant, not a step premise. |
 | 4 | Proved: core preservation, scope isolation, finite and infinite soundness, write confinement; layout soundness for bijective address changes at a quiescent epoch, direct relocated loads/stores, and exact inverse migration. |
 | 5 | Proved: exact patch rollback; accumulator recovery across arbitrary independent foreign steps; scoped registry preservation, dependency ordering, fixed resolution throughout an installation episode and refusal of stale preparation; joint thread/registry soundness. |
-| 6 | Open: implementation map, non-kernel instance, CI. |
+| 6 | Implemented: [rule/check map](IMPLEMENTATION.md) with current code and unmet obligations; a checked tenant-scoped shared-memory plugin instance and unsafe-switch counterexample; GitHub workflow running `lake build --wfail`. CI has not yet been observed running. |
 
-`Step` deliberately allows unsafe switches. Later admissibility conditions
-will restrict that relation; the reference machine resolves from a snapshot
+`Step` deliberately allows unsafe switches. `AdmissibleStep` restricts
+that relation; the reference machine resolves from a snapshot
 for the entire operation. An operation can take any number of memory steps;
 operations on different threads remain interleaved. The snapshots and thread
 maps describe execution history, not added runtime lookups or counters.
@@ -68,3 +68,59 @@ commutation proofs and are not silently admitted. Ordering is a safety result:
 providers are present at begin and cannot withdraw a depended-on key while
 an active/unloading consumer remains. No fairness, termination of unloading,
 progress, serializability or confluence theorem is claimed.
+
+The implementation mapping exposed a required distinction: `Body` and the
+write-authority certificate carry the source function/entry as well as the
+component version. Being grouped in a component grants no additional writes.
+`active_code_resident` and `object_binding_execution` also make code retention
+and fixed extant-object binding explicit proved statements.
+
+## Proof entry points
+
+| File | Main checked statements |
+|---|---|
+| [Soundness.lean](Replacement/Soundness.lean) | `preservation`, `core_soundness`, `static_soundness`, `infinite_soundness`, `scope_isolation`, `write_confinement`, `active_code_resident`, `object_binding_execution` |
+| [Layout.lean](Replacement/Layout.lean) | `direct_memory`, `migration_preserves_state`, `migration_exact_inverse`, `layout_soundness` |
+| [Recovery.lean](Replacement/Recovery.lean) | `patch_exact`, `inverse_commutes`, `recovery_exactness`, `episode_recovery`, `patch_episode_step`, `rollback_keeps_data` |
+| [Lifecycle.lean](Replacement/Lifecycle.lean) | `registry_preservation`, `begin_ordering`, `withdrawal_ordering`, `resolution_coherence`, `stale_cannot_activate`, `stale_cannot_iterate`, `prepared_abort_exact` |
+| [System.lean](Replacement/System.lean) | `system_simulation`, `system_soundness` |
+| [Plugin.lean](Replacement/Plugin.lean) | `checks`, `interleaved_execution`, `consistent`, `swap_twice`, `unsafe_boundary_rejected`, `mixed_has_no_fixed_action`, `independence_not_transitive` |
+
+## Open work in the expanded design
+
+The running-system and mixed-version supplements added to
+[consistency.md](../docs/design/consistency.md) during this development set
+stronger targets. The checked trace theorem above is a foundation for those
+targets, not a proof of them. Still open:
+
+- Per-scope refinement against a separate system, and cross-scope memory
+  non-interference except through declared shared state. Scope isolation of
+  **bindings** is proved; it does not imply isolation of heap observations.
+- Two-version representation invariants and backward data compatibility;
+  composition across arbitrarily many versions from local predecessor checks.
+  `independence_not_transitive` proves why adjacent commutation checks alone
+  cannot discharge the current pairwise coexistence premise. Additional
+  invariant/history conditions must be stated and proved.
+- A history-based switch-linearizability theorem. The current semantics
+  assumes atomic publication; implementation linearizability is not proved.
+- Rollback **availability** while operations and dependencies drain. Exactness
+  of an allowed inverse is proved; its eventual eligibility is not. Arbitrary
+  nonterminating operations can prevent quiescence without a progress premise.
+- A mixed-trust theorem connecting verifier, trusted/native contracts and
+  whole-system guarantees; automatic certificates extracted from real code;
+  real-code/KVM evaluation and the paper. No paper is published by this work.
+
+The broader layout and lifetime obligations are listed above. No open item
+is represented by an axiom or a placeholder proof.
+
+## Validation
+
+A clean local `lake build --wfail` passed on 2026-10-28 with Lean 4.19.0:
+nine development modules plus the root import, 1,188 Lean source lines and
+60 theorem declarations. The clean build took 45.458 seconds and peaked at
+439,968 KiB child RSS on this loaded workspace; this is a proof-build cost,
+not a kernel benchmark. A `#print axioms` readback of the main soundness,
+layout, recovery, lifecycle and example results used only Lean's standard
+foundations (`propext`, `Quot.sound`, and where needed `Classical.choice`).
+There are no project axioms, `sorry`, `admit` or `native_decide` declarations.
+The CI workflow is configured; a remote CI result has not been observed.

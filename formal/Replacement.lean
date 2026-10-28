@@ -6,3 +6,4 @@ import Replacement.Layout
 import Replacement.Recovery
 import Replacement.Lifecycle
 import Replacement.System
+import Replacement.Plugin

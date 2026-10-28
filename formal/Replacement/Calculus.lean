@@ -94,8 +94,8 @@ def execute (c : Command) (h : Heap) : Heap × Nat :=
   | .pure => (h, 0)
 
 /-- Arbitrary component control flow, including choice based on a read result.
-Arguments are provider, old local state, command, result, new local state. -/
-abbrev Body := Provider → Nat → Command → Nat → Nat → Prop
+Arguments are provider, source function/entry, old local state, command, result, new local state. -/
+abbrev Body := Provider → Entry → Nat → Command → Nat → Nat → Prop
 
 structure State where
   bindings : Bindings
@@ -130,7 +130,7 @@ inductive Step (body : Body) (mode : Mode) : State → Option Event → State �
       (p : Provider) (c : Command) (next : Nat)
       (active : s.threads t = some o) (declared : e ∈ o.entries)
       (bound : resolve mode s o e = some p)
-      (run : body p o.localState c (execute c s.heap).2 next) :
+      (run : body p e o.localState c (execute c s.heap).2 next) :
       Step body mode s
         (some (.action t o.scope e p c (execute c s.heap).2))
         { s with heap := (execute c s.heap).1, threads := put s.threads t (some { o with localState := next }) }

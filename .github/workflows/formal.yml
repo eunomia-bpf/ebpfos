@@ -1,0 +1,24 @@
+name: Lean formal model
+
+on:
+  push:
+    branches: [main]
+    paths: ['formal/**', '.github/workflows/formal.yml']
+  pull_request:
+    paths: ['formal/**', '.github/workflows/formal.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proofs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal
+          auto-config: false
+          build: true
+          build-args: '--wfail'
