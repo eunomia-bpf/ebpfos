@@ -45,3 +45,12 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
 - **2026-10-28** (operator: "这个是不是还能有更强的保证? … 这个 lane 要让它直接去写论文"): the formal target is raised to per-scope refinement, cross-scope non-interference, switch linearizability, progress and rollback availability, state-transfer correctness, compositionality, and end-to-end guarantees for the verified tier. Lane FORMAL writes the paper under docs/paper/formal/ together with the Lean proofs ([consistency.md](consistency.md)).
 
 - **2026-10-28** (operator: "Add the privileged trusted load path for programs compiled from unmodified kernel source. It runs the verifier rewriting and fixup passes that the JIT needs (call resolution, relocations, inlining) but not the safety proof, and it records each program tier."): the staged plan adds the trusted eBPF tier. Verified, trusted and native counts remain separate; the final verified-kernel goal is unchanged. ALLBPF uses V's existing entry link without changing its interface or journal.
+- **2026-10-28** (operator: "形式化的部分能不能是一个通用的更大的更难的但是实际上很重要的问题?" ... "可以, 先补进设计文档, 让 FORMAL 按这个写"): the formal work is about mixed-version safety in general. Its parts are:
+  - local two-version obligations;
+  - a composition theorem over any number of versions, scopes, switches and rollbacks;
+  - rollback availability;
+  - mixed trust;
+  - automatic checkability.
+
+  Instances are eBPFOS and a distributed rolling upgrade. Spatiotemporal consistency and the stronger guarantees become consequences of the composition theorem for eBPFOS. Lane FORMAL writes the paper on this line ([consistency.md](consistency.md)).
+- **2026-10-28** (operator: "把理论的对象从"系统"换成"一次改动" 我觉不对? ... 也丢掉了有趣的保证吴运行时检查等等"): the formal work keeps the whole running system as its object. Its headline is that static checks alone give guarantees that normally need separate systems or a mediating runtime: per-scope refinement, cross-scope non-interference, switch linearizability and rollback availability, with no run-time checks. The two-version obligations are the proof method. The second instance is an in-process shared-memory system instead of a distributed rolling upgrade ([consistency.md](consistency.md)).

@@ -910,3 +910,24 @@ Recorded 2026-10-28. Stronger guarantees and the paper plan were added to docs/d
 > 干嘛是你来? 别人来
 
 Recorded 2026-10-28. The coordinator stopped its own research. Temporary assistant lane RELWORK does the systematic related-work search and feeds docs/related-work/ and the formal paper.
+
+> 还有没有更大的? 等他搜索结束, 让它想想, 你也想想, 更重要的是什么?
+
+Recorded 2026-10-28. A final step was added to lane RELWORK: after the search, write the section "Bigger contribution and what matters most" in the positioning document. The coordinator answers separately, and the two answers are compared when RELWORK finishes.
+
+> 不是, 我也问形式化的部分能不能是一个通用的更大的更难的但是实际上很重要的问题?
+
+Recorded 2026-10-28. The question is about the formal contribution itself. The RELWORK final step was clarified to match.
+
+> 可以, 先补进设计文档, 让 FORMAL 按这个写. 这个问题是不是重要? 还能不能更大? 也就是更加实用?
+
+Recorded 2026-10-28. Mixed-version safety was added to docs/design/consistency.md, changes.md and implementation.md (priority 1c). Lane FORMAL was told to write the paper on this line.
+
+> 把理论的对象从"系统"换成"一次改动" 我觉不对? 是不是还是围绕改动和扩展? 也丢掉了有趣的保证吴运行时检查等等
+
+Recorded 2026-10-28. The coordinator's proposal to make a single change the object of the theory was not adopted (it had not been written into the design). A correction was added to docs/design/consistency.md:
+- the object is the running system;
+- the headline is static, separation-level guarantees with no run-time checks;
+- the second instance is an in-process shared-memory system.
+
+FORMAL was told.
