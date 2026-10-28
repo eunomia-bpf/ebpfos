@@ -20,3 +20,17 @@ reopen and unpin. This adds creation-time reference work and no method check.
 The trade-off is to retain the selected map precisely, preserving old objects
 without pinning every map in their creator's selection. These bounded controls
 do not establish arbitrary Linux component ownership or shared-type safety.
+
+The [file-open binding controls and CSVs](../../experiments/rt-linking/component-open-20261028/analysis.md)
+find another creation-time failure: resolving a file table only after its
+`.open` callback ignores the selected callback, and failed opens never reach
+resolution. Resolve before the initial callback and after `replace_fops`
+before delegation. If a callback changes the table, retain the replacement
+map and release the previous selection through existing stack-checked code
+retirement. The paired KVM control changes zero to five effective selections,
+with four observed JIT calls, and unload succeeds after failed and successful
+opens. A diagnostic with the old module still fails delegation: modules
+containing the inline `replace_fops` need rebuilding. File and inode
+regressions retain 53/58 checks and 40/46 JIT calls. Direct `f_op` assignments
+outside these hooks remain outside this repair; these scalar controls add no
+Linux-source verifier admission or complete component safety proof.

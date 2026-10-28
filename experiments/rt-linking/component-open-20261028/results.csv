@@ -1,0 +1,5 @@
+run,checks,observations,effective_selected_opens,observed_jit_calls,controller_rc,umount_rc,rmmod_rc
+baseline01,3,3,0,0,1,0,0
+baseline02,18,10,0,0,0,0,0
+candidate01,13,9,4,2,1,0,1
+candidate02,18,10,5,4,0,0,0

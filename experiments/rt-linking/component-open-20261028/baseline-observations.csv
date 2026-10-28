@@ -1,0 +1,11 @@
+phase,path,errno,desired,selected_method_used
+original_bad,bad,5,5,0
+original_leaf,leaf,42,42,0
+original_proxy,proxy,42,42,0
+linux_selected,bad,5,28,0
+linux_updated,bad,5,30,0
+linux_detached,bad,5,5,0
+linux_success,bad,5,0,0
+direct_selected,leaf,42,28,0
+delegated_selected,proxy,42,28,0
+global_peer,leaf,42,42,0
