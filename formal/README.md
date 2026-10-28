@@ -2,7 +2,7 @@
 
 A self-contained Lean 4 development about running systems with concurrent,
 scoped code versions and direct shared-memory access. The general definitions
-and theorems are in `Core/`, with no dependency on either instance. The
+and theorems are in `Core/`, with no dependency on any instance. The
 application source map is in `Instances/EBPFOS/`; the second, in-process
 shared-memory instance is in `Instances/PluginHost/`.
 
@@ -105,8 +105,10 @@ The following modules extend the original foundation without adding checks to
 | `Core/Staged.lean`, `Core/CertifiedStaged.lean` | `local_staged_composition` couples operations, dependency leases and staged switches through the same table, deriving atomic switch histories together with the scoped and representation guarantees. |
 | `Core/Composition.lean` | `extend_covered` retains the predecessor's common invariant envelope; `system_invariant` and `backward_acceptance` compose data contracts across arbitrary members/interleavings. `running_system_guarantees` combines version consistency, invariant preservation and per-scope refinement. Trusted/native contracts are explicit; promotion reduces assumptions. |
 | `Core/Availability.lean` | `controller_bound`, `preparation_completes`, `abort_available`, `controller_runnable`: bounded scheduled controller work and no missing required resident entries. `rollback_available`: an actual admissible return step at quiescence while old providers are retained. Current heap data remains current. |
+| `Core/Capabilities.lean` | `capability_preservation` derives retained-code availability from cold checkpoint ownership; `return_after_history` restores touched bindings after any allowed history at quiescence; `retained_return_runnable` preserves required entry availability and current data; `retained_system_return` includes dependency lease release. `unretained_return_impossible` proves why retaining old code is necessary. |
+| `Core/Trust.lean` | `promoted_coverage` removes the assumption for a newly proved component. `verified_with_environment` states the surrounding-code contract; `unverified_environment_counterexample` refutes an unconditional whole-system claim. |
 | `Core/Linearization.lean` | `switch_linearizability` refines interleaved staged invocation/preparation/commit/response histories to an atomic switch specification. This is a protocol model, not a text-patching implementation proof. |
-| `Core/Transfer.lean` | Generic transfer preserves decoded state; one-step simulations lift to traces. Concrete field addition initializes its default and preserves retained future histories; the earlier module covers reversible address relocation. |
+| `Core/Transfer.lean` | Generic transfer preserves decoded state; one-step simulations lift to traces. Concrete field addition initializes its default and preserves retained future histories; `private_field_history` allows arbitrary changes to the new private field while preserving the old retained-state history; the earlier module covers reversible address relocation. |
 | `Core/Verified.lean` | `verified_tier_end_to_end` transports actual execution through an explicit compiler/verifier bridge, retaining memory safety and running-system guarantees under stated tier contracts. The Linux bridge is not yet supplied. |
 
 The updated observation includes the scope on completion events, so a scope
@@ -137,6 +139,9 @@ The host project maintains the LaTeX paper using RELWORK's supplied sources.
 The library has no dependency on that paper or on the host repository.
 
 ## Validation
+
+F1 passed the full repository tests and built the accepted Lean sources inside a real KVM guest. F2 adds retained rollback capabilities, runnable return, private-field history simulation and explicit mixed-trust results. Each result is conditional on the boundaries and contracts in its statement; a proof build in KVM is not execution of a replaced kernel function.
+
 
 A clean local `lake build --wfail` passed on 2026-10-28 with Lean 4.19.0:
 nine development modules plus the root import, 1,188 Lean source lines and

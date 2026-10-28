@@ -17,3 +17,5 @@ import Core.Staged
 import Core.CertifiedStaged
 import Core.Resources
 import Core.Admission
+import Core.Capabilities
+import Core.Trust

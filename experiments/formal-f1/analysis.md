@@ -1,11 +1,12 @@
 # F1: local obligations and composition
 
-F1 is merged on main in `49c5a9f7ac`. `make formal` passes. The full
-`make test PYTHON=/workspaces/formal-inputs/test-env/bin/python` passes:
-1,553 host tests pass, five require prepared inputs and are skipped; the lit
-run passes all 345 supported cases, with 201 unsupported cases left explicit.
-The normal-interpreter rerun uses the same declared dependencies and is
-additional evidence, not a replacement for that completed command.
+F1 is merged on main in `49c5a9f7ac`. `make formal` passes. The full,
+unmodified `make test` also passes after installing the declared test
+dependencies: 1,553 host tests pass, five require prepared inputs and are
+skipped; the lit run passes all 346 supported cases, with 201 unsupported cases
+left explicit. An earlier completed command used the workspace test
+interpreter; the later default-interpreter command is retained in
+`results/formal-f1-accepted/make-test.log`.
 
 The current Lean project also builds with `make formal` in a real KVM guest.
 Its compiler identity is Lean 4.19.0. Raw output is under

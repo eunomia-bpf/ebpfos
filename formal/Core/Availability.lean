@@ -121,7 +121,7 @@ their boundary. Dependency leases are an additional system-level condition. -/
 theorem rollback_available {body : Body} (s : State) (tx : Transaction) (before : Bindings)
     (wf : WellFormed s) (scopeOk : Scoped tx) (objects : ObjectBound tx.writes)
     (quiet : Quiescent s tx.writes)
-    (retained : ∀ k p, before k = some p → s.resident p) :
+    (retained : ∀ k, touches tx.writes k → ∀ p, before k = some p → s.resident p) :
     AdmissibleStep body s none (rollbackBindings s tx.writes before) := by
   let reverse : Transaction := ⟨tx.scope, [], before, inversePatch tx.writes before⟩
   have rs : Scoped reverse := by
@@ -138,7 +138,7 @@ theorem rollback_available {body : Body} (s : State) (tx : Transaction) (before 
     rw [inverse_is_undo] at bound
     by_cases touched : touches tx.writes k
     · rw [undo_restores tx.writes before s.bindings k touched] at bound
-      exact retained k p bound
+      exact retained k touched p bound
     · rw [undo_frame tx.writes before s.bindings k touched] at bound
       exact wf.1 k p bound
   have h := AdmissibleStep.publish (body := body) s reverse rs ro

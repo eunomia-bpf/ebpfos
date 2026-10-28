@@ -100,3 +100,40 @@ theorem bridge_execution {Machine Model Event : Type}
     exact ⟨.cons (bridge.simulation _ _ _ first) tail.1, tail.2⟩
 
 end Replacement
+
+namespace Replacement
+
+/-- New private fields may change internally while the retained interface
+continues to have exactly the old abstract history. -/
+inductive PrivateFieldStep : (Heap × Nat) → Option (Command × Nat) → (Heap × Nat) → Prop where
+  | command (h : Heap) (extra : Nat) (c : Command) :
+      PrivateFieldStep (h, extra) (some (c, (execute c h).2)) ((execute c h).1, extra)
+  | privateUpdate (h : Heap) (old new : Nat) : PrivateFieldStep (h, old) none (h, new)
+
+inductive AbstractMemoryStep : Heap → Option (Command × Nat) → Heap → Prop where
+  | command (h : Heap) (c : Command) : AbstractMemoryStep h (some (c, (execute c h).2)) (execute c h).1
+  | idle (h : Heap) : AbstractMemoryStep h none h
+
+def private_field_projection : ForwardSimulation PrivateFieldStep AbstractMemoryStep where
+  relates := fun concrete abstractState => concrete.1 = abstractState
+  step := by
+    intro concrete abstractState event next related step
+    cases concrete with
+    | mk h extra =>
+      dsimp at related
+      subst abstractState
+      cases step with
+      | command => exact ⟨_, .command _ _, rfl⟩
+      | privateUpdate => exact ⟨h, .idle h, rfl⟩
+
+/-- This direction permits arbitrary private-field updates in the new code;
+it is behavioral refinement, rather than just equal bytes after migration. -/
+theorem private_field_history {default : Nat} {h : Heap} {final : Heap × Nat} {trace : List (Command × Nat)}
+    (run : Execution PrivateFieldStep (transfer oldRepresentation (addedField default) h) trace final) :
+    Execution AbstractMemoryStep h trace final.1 := by
+  obtain ⟨abstractState, history, related⟩ := transfer_trace private_field_projection
+    (a := transfer oldRepresentation (addedField default) h) (a' := final) (b := h) rfl run
+  change final.1 = abstractState at related
+  simpa only [← related] using history
+
+end Replacement
