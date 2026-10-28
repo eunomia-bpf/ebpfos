@@ -1,5 +1,43 @@
 # F4: paper and related work
 
+The joined physical-transfer paper is merged in
+`cd26dc39a62db2bf3937ca3047c9b546af250b8d`. Its named Lean results derive
+model heap effects and observed results, prove direct relocated commands,
+transfer retained data and initialize private fields, preserve finite/infinite
+joined guarantees, realize accepted continuations after transfer and construct
+complete representation/code return with current data. The captured format and
+saved touched bindings return while current objects, references and proof tiers
+survive, with required entries runnable throughout.
+
+The instance section names the physical plugin witness and exported scalar
+instruction theorem. It also describes the new concurrent native retained-field
+example as an execution, not a C-to-Lean proof. The paper and supplied RELWORK
+larger-contribution section keep scalar-cell/global-quiescence, pointer/alias,
+allocator, compiled-artifact and native migration-work limits explicit. General
+state transfer, concurrent refinement and K42 remain credited foundations.
+All eleven supplied search rounds and partial-reading labels are preserved;
+no independent search was run.
+
+`make formal` passes. The full root suite passed under
+`results/formal-memory-refinement/make-test.log`: 1,578 host tests, seven skips,
+66 deselections, 346 supported lit cases and 201 unsupported. Later owned
+changes are proofs/documentation and a standalone native example, which builds
+with -Wall -Wextra -Werror and passes KVM. Full proofs, the new conversion and
+the existing object/TCP examples passed under `results/formal-memory-instances/`.
+The final full proof project and current LaTeX build together in real KVM under
+`results/formal-memory-paper/paper/`, with `formal=0 paper=0` in status.txt.gz.
+memory-config.json retains the source/runtime recipe. The fresh host PDF is
+`/var/tmp/ebpfos-formal/paper-memory/main.pdf`; raw host output is
+`results/formal-memory-paper/host-paper-build.log`. Existing TeX underfull and
+bibliography-rerun warnings remain visible; PDF generation exits zero.
+
+These executions do not prove arbitrary kernel migration, physical pointer
+rewriting, native compiler/JIT or weak-memory correspondence. An epoch is one
+model transition, not a bound on copying, population traversal or migration
+latency. The paper claims precisely the checked fragment and states the
+remaining bridges, without adding ordinary-call safety checks or publishing
+outside the authorized repository workflow.
+
 The directed mixed-trust paper extension is merged in
 `98ecdacd4edaa19c0d232ec41bc6173f13433c18`. The paper names the checked local
 obligation reconstruction, incremental evidence, promotion and shrinking

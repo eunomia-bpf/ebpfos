@@ -46,7 +46,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | F1 | **Done:** direct physical memory, private fields and global representation epochs preserve joined finite/infinite mixed-trust guarantees; accepted continuations have physical realizations; full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** complete representation/code return preserves current retained data, objects, tiers and runnable entries; observational inverse and private defaults are checked; full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | **Done:** physical plugin/private-field return and scalar transfer are checked; new native retained-field conversion, existing object/TCP examples and full proofs pass KVM; maps retain pointer/artifact/resource limits; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
-| F4 | **Done:** paper and supplied RELWORK positioning include directed local trust, live promotion, joined guarantees and current-evidence return, with named Lean results and explicit instance limits; tests and KVM pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
+| F4 | **Done:** paper and supplied RELWORK positioning name joined direct-memory transfer, continuation and current-state representation/code return proofs, with exact instance and migration-work limits; tests and KVM pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 
 Later, and not scheduled now:
 - bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;
