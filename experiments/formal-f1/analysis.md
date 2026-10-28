@@ -1,5 +1,31 @@
 # F1: local obligations and composition
 
+The mixed-local-trust extension is merged in
+`1d29dfbe72294b52e0fac22c5993a5a90e3498d2`. `Core/LocalTrust.lean` splits
+own preservation, directed peer preservation and two-body effects. A verified
+writer proves its native reader's declared invariant; effects with an
+unverified peer retain an explicit assumption. Promotion takes no obsolete
+native assumption: it reuses old checked proofs, requires proofs for newly
+checked obligations and assumes only those still unchecked. Admission requires
+evidence only for newly relevant obligations.
+
+`Core/EvolutionTrust.lean` combines this evidence with the actual evolving
+machine. Finite and infinite histories preserve the joined guarantees across
+admissions and promotions. Previously checked obligations never become assumed
+again. Promotion changes only ghost annotations and projects to a stutter; it
+adds no runtime call-path work. The conditional verified endpoint requires an
+actual execution bridge, not merely a verified tier label. Structural, scope,
+compiler, native boundary and lifetime contracts remain explicit.
+
+`make formal` and full `make test LIT_JOBS=8` pass: 1,574 host tests, six skips,
+65 deselections, 346 supported lit cases and 201 unsupported. Raw output is
+`results/formal-local-trust-endpoint/make-test.log`. The final proof sources,
+including the joined verified endpoint, build in real KVM under
+`results/formal-local-trust-endpoint/proof/`; trust-endpoint-config.json records
+the retained recipe. The earlier incremental KVM proof run is retained under
+`results/formal-local-trust/`. These runs check Lean proofs, not a general
+Linux compiler or native-memory bridge. Mixed-trust retained return is next.
+
 The joined-controller progress extension is merged in
 `39725841a7f1da331773d6e44491dd4a57928394`. Core/EvolutionProgress.lean counts
 actual labelled transitions, including silent preparation. It constructs
