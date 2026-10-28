@@ -60,3 +60,12 @@ round,query,method,outcome,added_ids
 8,"""Formalization and Verification of Behavioral Correctness of Dynamic Software Updates""",broader independent phrasing; primary follow-up,New comparators; reading scope recorded in work CSV,algebraic-dsu
 8,"""Efficient Dynamic Updates of Distributed Components Through Version Consistency"" pdf",broader independent phrasing; primary follow-up,New comparators; reading scope recorded in work CSV,conup
 8,"""Formalizing the Linux eBPF Core ISA"" mechanized 2026",broader independent phrasing; primary follow-up,New comparators; reading scope recorded in work CSV,ebpf-isa
+9,"""Heimdall"" ""live update"" ""shared"" eBPF",recent-work follow-up; state-transfer lead,No closer result; known proof foundations or unrelated name collisions,
+9,"""BeePL"" ""dynamic updating"" OR ""live replacement""",recent-work follow-up; state-transfer lead,No closer result; known proof foundations or unrelated name collisions,
+9,"""Kops"" ""scoped"" ""replacement"" verification",recent-work follow-up; state-transfer lead,No closer result; known proof foundations or unrelated name collisions,
+9,"""MachCSL"" ""live update"" OR ""dynamic update""",recent-work follow-up; state-transfer lead,No closer result; known proof foundations or unrelated name collisions,
+9,"""spatiotemporal consistency"" kernel verification",recent-work follow-up; state-transfer lead,No closer result; known proof foundations or unrelated name collisions,
+9,"""scoped live replacement"" verification",recent-work follow-up; state-transfer lead,No closer result; known proof foundations or unrelated name collisions,
+9,"""kernel"" ""link-time"" ""state transfer"" ""verification""",recent-work follow-up; state-transfer lead,MCR versions followed,mcr14;mcr17
+9,"""dynamic software updating"" ""unmodified"" ""mechanized""",recent-work follow-up; state-transfer lead,No closer result; known proof foundations or unrelated name collisions,
+9,"""Mutable Checkpoint-Restart: Automating Live Update for Generic Server Programs""",recent-work follow-up; state-transfer lead,MCR versions followed,mcr14;mcr17

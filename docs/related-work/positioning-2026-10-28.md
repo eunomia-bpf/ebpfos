@@ -215,8 +215,21 @@ properties. [Baresi et al., *Efficient Dynamic Updates of Distributed Components
 Through Version Consistency*, IEEE TSE 43(4), 2017](https://re.public.polimi.it/retrieve/e0c31c11-2763-4599-e053-1705fe0aef77/11311-1031379_Baresi.pdf)
 models coherent transaction versions with dependency coordination and graph
 model checking. These are additional precedents for behavioral and joint
-component consistency. Both comparisons rely on partial indexed primary
-reading after direct body access failed, not complete proof audits.
+component consistency. Reading is partial, not a complete proof audit. The
+algebraic paper's PDF was later recovered and its update models and
+CafeOBJ/Maude method inspected; the distributed paper remained an indexed
+primary reading after direct body access failed.
+
+The ninth round also adds [Giuffrida, Iorgulescu and Tanenbaum, *Mutable
+Checkpoint-Restart: Automating Live Update for Generic Server Programs*,
+Middleware 2014](https://download.vusec.net/papers/middleware-2014.pdf), and its
+journal extension [Giuffrida et al., *Automating Live Update for Generic Server
+Programs*, IEEE TSE 43(3), 2017](https://ieeexplore.ieee.org/document/7497481/).
+MCR reuses startup paths and hybrid tracing to reconstruct threads and state
+after a coordinated quiescent checkpoint. This strengthens automatic state
+transfer coverage beyond purpose-built OS services. The conference introduction
+and workflow were read in part; only the journal abstract was read. Neither
+reading establishes the requested concurrent scoped replacement proof.
 
 ## Corrections needed when positioning the formal result
 
@@ -389,6 +402,13 @@ translation, compilation and semantics results above materially narrow broad
 novelty claims. Shadow Kernels, SHARD, algebraic DSU and distributed version
 consistency also fill gaps. This is not empty and resets the stopping count.
 The round illustrates why an empty exact-conjunction search is insufficient.
+
+Round 9: eight follow-up queries tested the recent results against live switching,
+scopes and the joint claim. A state-transfer lead added MCR's conference and
+journal versions, for 99 rows. This round is not empty. Name collisions with
+Kubernetes kOps, unrelated Heimdall projects and video “spatiotemporal
+consistency” were excluded. The algebraic-DSU PDF was recovered; reading
+coverage was updated without promoting a partial reading to a full one.
 
 The two-empty-round stopping condition is **not yet satisfied**. Full-text
 access and reading gaps are independent of search saturation.
