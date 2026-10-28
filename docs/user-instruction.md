@@ -992,3 +992,9 @@ Two temporary assistant lanes inventory and delete old and blocking material: CL
 > 现在还差啥功能?
 
 Recorded 2026-10-28. docs/implementation.md is now a schedule of the features still to build, with an owner lane and a target date for each. An item counts as done when it is merged, `make test` passes and it works in KVM, not by function counts. Five lanes (P, V, U, WK, FORMAL) start on it after CLEANC and CLEAND finish.
+
+> 不要给日期, 必须按顺序做, 最好今晚上就能做往.
+
+> (about the Longhorn snapshots) 你来删除啊????
+
+Recorded 2026-10-28. The schedule in docs/implementation.md has no dates. Lanes work their items strictly in order and aim to finish tonight. The coordinator deleted the system-generated expansion snapshots of the eBPFOS workspace volume, and Longhorn is purging them.

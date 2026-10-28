@@ -7,7 +7,7 @@ This file is the schedule. An item is done when three things hold:
 - `make test` passes;
 - it works in a KVM run.
 
-Progress is measured by items done, not by function counts (operator, 2026-10-28).
+Progress is measured by items done, not by function counts. Each lane works its items strictly in order, with no dates, and aims to finish them tonight (operator, 2026-10-28).
 
 ## What exists
 
@@ -22,31 +22,31 @@ Progress is measured by items done, not by function counts (operator, 2026-10-28
 
 ## Schedule
 
-| # | Item | Lane | Target |
-|---|---|---|---|
-| C1 | Per-CPU `%gs` rule in the production compiler: existing KOperation, then inlined `bpf_this_cpu_ptr`, then the whole function stays native | P | 10-29 |
-| C2 | Indirect calls as callx: LLVM emits callx, the verifier types the call by the field's BTF prototype at load time, the JIT emits a native indirect call | P | 10-29 |
-| C3 | Frames over 512 bytes in LLVM, the JIT and the verifier | P | 10-31 |
-| C4 | x86 calling convention: a sixth argument, and aggregates by value | P | 10-31 |
-| C5 | Remaining compile-failure classes, largest first, one generic rule each | P | 11-03 |
-| L1 | Entry-replacement bpf_link (create over BTF IDs, update, detach, pin) and the native program type, on the journal; the ioctl interface is removed | V | 10-29 |
-| L2 | Minimal components for the whole image: one function each, with inline holders, `noinstr` functions and functions without a patchable entry joining the component they are attached to; one BPF object per component and one program per entry | V | 10-31 |
-| L3 | Cgroup attachment for selection per process | V | 10-31 |
-| L4 | Generated operations-table objects for selection per object, and bpftool listing | V | 11-02 |
-| L5 | Owned-type layout changes: CO-RE relocation, side tables, the migration epoch | V | 11-03 |
-| X1 | Hybrid owned-type access: the compiler emits an owned-type BTF tag, and the verifier applies a bounded-region rule to scalar fields | U | 10-29 |
-| X2 | Field-range facts as BTF tags | U | 10-31 |
-| X3 | Options E and F on by default, with the options each function relies on recorded | U | 11-01 |
-| X4 | Remaining verifier-failure classes, largest first, one upstreamable rule each | U | 11-03 |
-| W1 | Privileged trusted load path: rewriting and fixups without the safety proof, with the tier recorded | WK | 10-29 |
-| W2 | Every compiled function linked in place as eBPF through L1, in one transaction, then restored | WK | 10-30 |
-| W3 | Boot, BusyBox and the evaluation workloads running on the eBPF kernel, compared with native Linux for output and per-call cost | WK | 10-31 |
-| W4 | The page-fault, context-switch and syscall C paths running as eBPF | WK | 11-01 |
-| W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance | WK | 11-03 |
-| F1 | Local two-version obligations and the composition theorem in Lean | FORMAL | 10-30 |
-| F2 | Rollback availability, state-transfer correctness and mixed trust | FORMAL | 11-01 |
-| F3 | Three instances: eBPFOS (each rule mapped to its code), an in-process shared-memory system, and a distributed rolling upgrade | FORMAL | 11-02 |
-| F4 | The paper in formal/paper/, with the related work | FORMAL | 11-03 |
+| # | Item | Lane |
+|---|---|---|
+| C1 | Per-CPU `%gs` rule in the production compiler: existing KOperation, then inlined `bpf_this_cpu_ptr`, then the whole function stays native | P |
+| C2 | Indirect calls as callx: LLVM emits callx, the verifier types the call by the field's BTF prototype at load time, the JIT emits a native indirect call | P |
+| C3 | Frames over 512 bytes in LLVM, the JIT and the verifier | P |
+| C4 | x86 calling convention: a sixth argument, and aggregates by value | P |
+| C5 | Remaining compile-failure classes, largest first, one generic rule each | P |
+| L1 | Entry-replacement bpf_link (create over BTF IDs, update, detach, pin) and the native program type, on the journal; the ioctl interface is removed | V |
+| L2 | Minimal components for the whole image: one function each, with inline holders, `noinstr` functions and functions without a patchable entry joining the component they are attached to; one BPF object per component and one program per entry | V |
+| L3 | Cgroup attachment for selection per process | V |
+| L4 | Generated operations-table objects for selection per object, and bpftool listing | V |
+| L5 | Owned-type layout changes: CO-RE relocation, side tables, the migration epoch | V |
+| X1 | Hybrid owned-type access: the compiler emits an owned-type BTF tag, and the verifier applies a bounded-region rule to scalar fields | U |
+| X2 | Field-range facts as BTF tags | U |
+| X3 | Options E and F on by default, with the options each function relies on recorded | U |
+| X4 | Remaining verifier-failure classes, largest first, one upstreamable rule each | U |
+| W1 | Privileged trusted load path: rewriting and fixups without the safety proof, with the tier recorded | WK |
+| W2 | Every compiled function linked in place as eBPF through L1, in one transaction, then restored | WK |
+| W3 | Boot, BusyBox and the evaluation workloads running on the eBPF kernel, compared with native Linux for output and per-call cost | WK |
+| W4 | The page-fault, context-switch and syscall C paths running as eBPF | WK |
+| W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance | WK |
+| F1 | Local two-version obligations and the composition theorem in Lean | FORMAL |
+| F2 | Rollback availability, state-transfer correctness and mixed trust | FORMAL |
+| F3 | Three instances: eBPFOS (each rule mapped to its code), an in-process shared-memory system, and a distributed rolling upgrade | FORMAL |
+| F4 | The paper in formal/paper/, with the related work | FORMAL |
 
 Later, and not scheduled now:
 - bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;
