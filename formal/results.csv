@@ -11,3 +11,6 @@ F3,initial_guest,failed,results/formal-f3/instances/rolling.log.gz,Guest loopbac
 F2,corrected_guest,passed,results/formal-f2-checked/proof/formal-build.log.gz,Retained accepted F2 sources built by Lake in real KVM after entering the prefixed project directory
 F3,corrected_guest,passed,results/formal-f3-checked/instances/status.txt.gz,Actual Lake proof build plus concurrent native plugin and TCP rolling-upgrade/rollback executions passed in real KVM; executing-code bridge remains open
 F3,make_test,passed,results/formal-f3-checked/make-test.log,Full repository host and supported lit tests passed; eBPFOS proof bridge remains blocked
+F4,host_paper_build,passed,/var/tmp/ebpfos-formal/paper-f4-current.log,Current LaTeX paper builds in a fresh Tectonic output directory
+F4,guest_proofs_and_paper,passed,results/formal-f4/paper/status.txt.gz,Lean project and current LaTeX paper compile in real KVM using the retained toolchains and TeX inputs
+F4,make_test,passed,results/formal-f3-checked/make-test.log,Full repository tests completed during paper integration; paper build and make formal also pass

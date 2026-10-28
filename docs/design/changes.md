@@ -64,3 +64,5 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
     - noinstr functions join their caller;
     - functions without a patchable entry join their caller.
   - Minimal components replace the seeds, dominance and min-cut grouping as the default ([components.md](components.md)). Shared types whose layout a version changes follow [shared-data.md](shared-data.md).
+
+- **2026-10-28** (operator: "The paper. It lives in formal/paper/; move docs/paper/formal/ there if that has not happened yet."): the formal paper and its bibliography move into the self-contained Lean project. This changes its location, not the theory or kernel design.

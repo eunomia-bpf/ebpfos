@@ -52,3 +52,13 @@ global-pointer counterexample has a separately retained earlier-compiler
 acceptance. Initial fixture success is not treated as independently replayable
 evidence. The final image, KVM and source/control outputs remain separate raw
 roots. The raw-retention requirement remains in AGENTS.md.
+
+## FORMAL paper output, 2026-10-28
+
+A reused Tectonic output directory produced an obsolete PDF during FORMAL
+development even though a newer build log existed. A fresh output directory
+produced the current theorem text. The paper Makefile now uses a fresh work
+directory for each invocation and copies its PDF after successful completion.
+Its outputs stay under `/var/tmp`; no generated paper is committed. This fixes
+the observed artifact lifecycle without adding a theorem-name audit or a
+product admission gate.

@@ -1,8 +1,8 @@
 # Related-work section draft for FORMAL
 
 Editorial status, 2026-10-28: proposed text, not publication-ready claims about
-completed eBPFOS proofs. See the [positioning assessment](../../related-work/positioning-2026-10-28.md)
-and [reading-status CSV](../../related-work/literature-2026-10-28.csv). Preserve
+completed eBPFOS proofs. See the [positioning assessment](../../docs/related-work/positioning-2026-10-28.md)
+and [reading-status CSV](../../docs/related-work/literature-2026-10-28.csv). Preserve
 the reading qualifications when turning this into the paper's bibliography.
 The paper should use “we study” until its exact soundness result is checked.
 
@@ -201,7 +201,16 @@ reports core soundness, bijective layout transport and conditional recovery,
 ordering and scoped coherence proofs. Align the final prose with the exact
 theorems. A sequentially consistent calculus does not establish Linux weak
 memory, implementation refinement, arbitrary layout migration or progress.
-Its expanded targets also distinguish binding isolation from heap-observation
+The checked extensions distinguish binding isolation from heap-observation
 isolation, pairwise coexistence from local predecessor checks, atomic modeled
 publication from implementation linearizability, and rollback exactness from
 rollback availability. Keep those distinctions in the paper's claims.
+
+## FORMAL integration
+
+The LaTeX section now uses the eleven-round assessment, including the bigger
+running-system contribution and its implementation boundary. F1 supplies
+local own/peer invariants, incremental admission and joined staged composition;
+F2 supplies retained return and mixed trust. The two native examples do not
+discharge the eBPFOS executing-code bridge. These changes update the proof
+status, not RELWORK's readings or its bounded search result.

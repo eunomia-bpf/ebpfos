@@ -1,0 +1,17 @@
+# Static guarantees for mixed versions
+
+`main.tex` states the running-system results with their exact Lean theorem
+names and assumptions. Build the proofs from the project root with `make formal`
+or from `formal/` with `make check`. The general theory has no kernel imports.
+
+Build the paper here with `make TECTONIC=tectonic`. Output defaults to
+`/var/tmp/formal-paper/main.pdf`. Each invocation uses a fresh TeX work directory
+and copies the PDF only after success; an older PDF cannot masquerade as this
+build's output. No generated PDF or TeX cache is committed.
+
+The related-work section uses RELWORK's supplied primary-source assessment,
+including its reading limits. `related-work.md` preserves the handoff. The
+host repository's `docs/related-work/` contains the search rounds and full table.
+Neither building this paper nor committing it submits or publishes it outside
+this repository. The paper can move with this Lean project unchanged; host
+search records and kernel sources are supporting references, not build inputs.

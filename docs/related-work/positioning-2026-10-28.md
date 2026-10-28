@@ -8,7 +8,7 @@ restrictions and progress numbers in them are historical.
 
 The [work-level CSV](literature-2026-10-28.csv) records titles, authors, venues,
 years, primary links, guarantees, mechanisms, limits, reading coverage, and a
-comparison along every requested axis. The [formal section draft](../paper/formal/related-work.md)
+comparison along every requested axis. The [formal section draft](../../formal/paper/related-work.md)
 is a handoff to FORMAL, not a submitted paper.
 
 ## Method and reading labels
@@ -267,16 +267,21 @@ at a quiescent epoch, rather than arbitrary field addition/deletion or a Linux
 migrator. Recovery depends on valid inverses and independence. Implementation
 refinement, weak memory and general progress remain separate obligations.
 
-The final README inspection also reports a checked plugin-host instance and a
-source/check mapping. Its expanded targets remain open: per-scope observational
-refinement and heap non-interference, two-version representation invariants,
-many-version composition from local predecessor checks, switch linearizability,
-and rollback availability. Binding isolation is not heap isolation; exactness
-of an eligible inverse does not establish that it eventually becomes eligible.
-The development explicitly supplies an independence-not-transitive
-counterexample. Do not infer all-version coexistence from adjacent-version
-checks. These are limits reported by the current [formal development](../../formal/README.md),
-not missing guarantees silently credited to eBPFOS.
+FORMAL has since checked per-scope trace refinement and private-memory
+non-interference, local two-version representation obligations, incremental
+admission, finite/infinite composition, same-table staged switch histories,
+conditional retained rollback availability, and mixed-trust results. Their
+names and scope are in the [formal development](../../formal/README.md).
+These are model results: they do not discharge the eBPFOS executing-code bridge.
+The additional plugin and storage/message instances retain that distinction.
+Binding isolation is not heap isolation; exactness of an eligible inverse does
+not establish eventual eligibility. Controller bounds count scheduled work
+after boundaries, not arbitrary scheduler or source waits. The development's
+independence-not-transitive counterexample rules out inferring all-version
+coexistence from adjacent-version checks. A new admission supplies its invariant
+on current data and obligations against each version it will run beside;
+old proofs are reused. Neither arbitrary future invariants nor a transitivity
+principle is assumed.
 
 The following are our proof obligations, not claims about defects in the cited
 papers:
@@ -357,6 +362,44 @@ also names *Generative File Systems: Specification-Driven Synthesis and Evolutio
 via LLMs* in Transactions on Storage. That journal body and publication year
 were not established: its separate catalog row is a lead, not an additional
 guarantee inferred from the FAST paper.
+
+## A bigger contribution: a contract for the running system
+
+The stronger contribution supported by this work is a joint contract for a
+running system with shared resources, several scoped versions and live returns.
+Local old/new checks are the proof method, rather than the object of the theory.
+The mechanism is meaningful only when these parts fit together: a declared
+observation model; fixed operation configurations; private-memory separation;
+mutual representation preservation and compatible effects; state-preserving
+return with retained code; and explicit contracts for unverified surroundings.
+The [paper](../../formal/paper/main.tex) states this contract through checked
+Lean declarations, including its sequentially consistent memory model.
+
+This framing must credit transactional version consistency, contextual effects,
+rely--guarantee, separation-based unloading, concurrent refinement and Cordis's
+realm/recovery foundation. It is not a claim to invent any of those parts.
+The general resource result also permits storage and messages: the rolling
+instance preserves the old reader's contract and request version through
+node-local changes, without implying consensus or partition-tolerant liveness.
+The in-process instance is distinct and retains direct shared-memory access.
+
+Three boundaries prevent overclaiming. First, the local obligations are
+semantic proofs or explicit trust assumptions. Their existence does not show
+an automatic checker for arbitrary changed kernel code. Second, the guarantee
+is trace preservation in the model; neither a verifier load nor bounded
+symbolic/differential comparison supplies a universal compiler/source bridge.
+Third, progress and return require scheduled controller work, reachable
+boundaries, released dependency leases and retained old code. Reclaimed code
+and irreversible I/O cannot silently be undone.
+
+A larger implemented result would discharge those bridges and local obligations
+on real eBPFOS changes using link-time checks alone, with no added ordinary-call
+checks, and demonstrate scoped versions and retained return under KVM. That
+remains an implementation obligation, not a consequence of the literature
+search or the native examples. The current paper can claim the checked theory
+and precisely identified instance gaps. It cannot claim the completed Linux
+system or a universal priority result. RELWORK's eleven rounds and stated
+partial-reading limits are preserved below; no new search was performed here.
 
 ## Search rounds
 

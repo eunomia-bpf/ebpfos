@@ -15,7 +15,7 @@ change.
 | Evaluation command and libraries | `python3 -m tools.eval`, `tools/eval/whole_image`, `tools/eval/baselines` | WK, ORGE |
 | Guest package | `tools/kvm_guest/` | WK, ORGE |
 | Shared tests | `pytest.ini`, `tests/compiler/`, `docs/testing.md`; `make test`, `make kvm-test` | all lanes |
-| Formal semantics and proofs | `formal/`; paper in `docs/paper/formal/` | FORMAL |
+| Formal semantics and proofs | `formal/`; paper in `formal/paper/` | FORMAL |
 
 The compiler exposes one driver; evaluation exposes one command with
 subcommands; the linker exposes one library and command on libbpf;

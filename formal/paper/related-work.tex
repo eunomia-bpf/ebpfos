@@ -1,0 +1,72 @@
+\section{Related work and contribution boundary}
+This section uses RELWORK's eleven-round primary-source assessment, without a
+new search. Most readings are partial; neither retrieved PDFs nor search
+saturation establishes complete reading or checked proof artifacts.
+The assessment's bounded finding concerns the requested combination, and does
+not support a universal first claim.
+
+\paragraph{Version consistency and update validation.}
+Transactional version consistency and contextual effects predate this
+work~\cite{tvc,stump}, including a mechanized contextual-effect soundness
+foundation~\cite{effectsproof}. Concurrent updating and old/new coexistence are
+established concerns; POLUS uses bidirectional representation
+synchronization~\cite{polus}. Hayden et al. validate old/new behavior and state
+transfer under client specifications~\cite{dsuvalidation}. Our local obligations
+therefore do not introduce checking a change against an original contract.
+They supply a sufficient proof method for the particular running-system model,
+with independent persistent scopes and explicit code retention.
+
+\paragraph{Separation, concurrency and recovery.}
+Rely--guarantee supplies the interference-contract tradition~\cite{rg}.
+Safe unloading has permission-based formal precedents~\cite{unloading}, and
+ReLoC supplies general mechanized relational reasoning for fine-grained
+concurrency~\cite{reloc}. We do not claim the first mechanized update system,
+safe unloading or concurrent refinement. Cordis combines reversible effects,
+reactive dependencies, realm-based resolution and outcome-sensitive
+independence~\cite{cordis}. Its realms already distinguish spatial bindings and
+it discusses asynchronous execution. Our journal/lease fragment retains its
+recovery distinction while exposing direct memory, operation boundaries and
+resident code. It is not a mechanization of Cordis's full instantiation tree.
+Linearizability concerns atomic specifications~\cite{linearizability}; our
+ordinary operation effects stay interleaved even when their code configuration
+is fixed. Only staged publication is compared with an atomic switch.
+
+\paragraph{Kernel and in-process mechanisms.}
+K42 combines object selection, quiescence and transfer~\cite{k42}.
+WfPatch has thread-specific code generations sharing writable physical
+memory~\cite{wfpatch}; MultiK supplies per-application kernel text over shared
+kernel data~\cite{multik}. LUCI updates unmodified shared-library binaries
+while exposing the difficulty of semantic changes and escaped
+pointers~\cite{luci}. These works prevent attributing novelty to version
+coexistence, shared-data views, or local quiescence alone. The conditional
+static contract and the source-to-model gap must be stated separately from
+these implementation mechanisms.
+
+\paragraph{Distributed resources and static admission.}
+Distributed version-consistent component updates also have direct
+precedents~\cite{conup}; the reviewed primary coverage for that comparison is
+limited to its abstract and indexed introduction, not a complete algorithm
+or proof audit. Legato statically limits repeated external-resource dependence
+per value~\cite{legato}, a different property from one joint operation
+configuration with code lifetime. Our storage/message instance demonstrates
+resource-independent invariant composition for a small idempotent protocol;
+it does not claim a new general rolling-upgrade or consensus algorithm.
+Proof-carrying code already provides static kernel-extension admission without
+runtime safety checks~\cite{pcc}. BeePL provides correct-by-compilation
+extensions~\cite{beepl}; Heimdall checks agent-generated eBPF translations
+against original programs under explicit model and exploration
+limits~\cite{heimdall}. Extension safety, compiler refinement, change
+compatibility and live-switch histories remain distinct obligations.
+
+\paragraph{The larger contribution.}
+The contribution supported here is a joint contract for the running system:
+scoped operation configurations, private-memory refinement, mutual accepted
+representations, staged switches, retained return and explicit mixed trust.
+Local two-version checks are its proof method. The resource interpretation
+shows what part survives outside shared memory. Existing work supplies
+substantial foundations for each ingredient. The larger implemented result
+would discharge the executing-code bridges and semantic certificates on real
+kernel changes, at link time alone, with no added ordinary-call checks.
+That result remains open for eBPFOS; native examples, differential comparisons
+and literature positioning cannot close it. This is the distinction retained
+in the companion positioning assessment and source-reading table.
