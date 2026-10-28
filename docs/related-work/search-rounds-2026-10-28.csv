@@ -1,0 +1,9 @@
+round,query,method,outcome,added_ids
+1,dynamic software updating Ginseng Kitsune Rubah Proteus UpStare POLUS Mvedsua,broad web discovery; primary-source follow-up,Seed screening; separate searches for each named work,see work CSV round 1
+1,mechanized dynamic software updating Coq,broad web discovery; citation following,Proof leads followed in round 2,
+1,2025 2026 agent driven operating system kernel evolution self modifying,broad web discovery; author/arXiv follow-up,Agent OS and self-evolution works; claims bounded by primary reading,osfoundry;autodriver;mako;agentkernel;aios;dgm
+2,"""UpgradeJ: Incremental Typechecking for Class Upgrades""",exact-title search; author manuscript,Class/object version selection and incremental type safety,upgradej
+2,Synthetix SOSP 1995 Pu optimistic incremental specialization streamlining commercial operating system,title resolution; primary manuscript,Per-process/file specialization with guards; constrained concurrent retirement,synthetix
+2,"""Morpheus"" ""Domain Specific Run Time Optimization"" ASPLOS 2022",title resolution; primary manuscript and artifact,Live eBPF/DPDK optimization; domain-specific runtime machinery,morpheus
+2,"""Live-SWE-agent"" authors",metadata check; primary arXiv record,Corrected authors; self-evolving scaffold rather than host-kernel replacement,live-swe
+2,"""Efficient Scheduler Live Update for Linux Kernel with Modularization"" authors",metadata and citations; primary project README,Resolved Plugsched record; Enoki citation lead,enoki

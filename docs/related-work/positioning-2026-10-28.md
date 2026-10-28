@@ -70,6 +70,63 @@ Static admission without execution-time safety checks is established. Conversely
 uses verifier-assisted runtime enforcement. Neither comparison licenses a claim
 that all earlier kernel safety depends on runtime checks.
 
+The second round adds a particularly important formal predecessor: Jacobs,
+Smans and Piessens, [*Verification of Unloadable Modules*, FM 2011](https://people.cs.kuleuven.be/~bart.jacobs/fm2011.pdf).
+Separation permissions protect function pointers and module globals when code
+can disappear. The paper reports Coq soundness for its sequential core, and
+separately verifies a multithreaded kernel-like server with VeriFast. The
+15-page paper was read in full; its proof artifacts were not rerun. Do not
+claim the first mechanized safe unloading, or present the concurrent example
+as the scope of the core Coq theorem. Its permissions and module contracts do
+not by themselves provide a scoped state-transfer and operation-trace theorem.
+
+Other proof precedents further narrow the claim. [Buisson and Dagnat,
+*ReCaml: Execution State as the Cornerstone of Reconfigurations*, ICFP 2010](https://hal.science/hal-00797558/document)
+reports Coq type safety for continuation-based updates, with imperative shared
+data and multithreading left for future work. [Cai, Shao and Vaynberg,
+*Certified Self-Modifying Code*, PLDI 2007](https://flint.cs.yale.edu/flint/publications/smc.pdf)
+certifies code treated as mutable memory with a Coq foundation. [Charlton,
+Horsfall and Reus, *Formal Reasoning about Runtime Code Update*, HotSWUp / ICDE
+Workshops 2011](https://users.sussex.ac.uk/~bernhard/PapersFolder/hotswup11.pdf)
+uses nested Hoare triples to reason about behavioral specifications of stored
+code. Reading of these works is partial, as recorded in the CSV; the latter
+comparison uses indexed primary passages after the author host timed out.
+
+Architecture-level reconfiguration is also mechanized. [Boyer, Gruber and
+Pous, *Robust Reconfigurations of Component Assemblies*, ICSE 2013](https://lig-membres.imag.fr/boyer/html/Documents/research/publications-web/13-ICSE-ROBUST-RECONF.pdf)
+proves consistency and failure-aware recovery of assemblies; [Buisson et al.,
+*Safe reconfiguration of Coqcots and Pycots components*, JSS 122, 2016](https://hal.science/hal-01235602/document)
+extracts proved scripts while leaving component behavior and actual swap
+implementations outside that proof. Neither should be dismissed as mere type
+safety. For general concurrent refinement, [Frumin, Krebbers and Birkedal,
+*ReLoC: A Mechanised Relational Logic for Fine-Grained Concurrency*, LICS
+2018](https://iris-project.org/pdfs/2018-lics-reloc-final.pdf) already supplies a
+Coq/Iris foundation. A specialized replacement theorem must earn its value
+through its concrete model, sufficient conditions and usable admission rules.
+
+Three systems sharpen the extraction and mediation comparison. [Pu et al.,
+*Optimistic Incremental Specialization: Streamlining a Commercial Operating
+System*, SOSP 1995](https://www.cs.toronto.edu/~demke/2227/S.14/Papers/p314-pu.pdf)
+already specializes per process/file, with guards and an entry/exit protocol.
+The kernel is multiprocessor; restrictions concern one thread per process and
+one thread in a specialized path. [Miano et al., *Domain Specific Run Time
+Optimization for Software Data Planes*, ASPLOS 2022](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)
+already recompiles eBPF/DPDK programs using runtime information. [Miller et al.,
+*Enoki: High Velocity Linux Kernel Scheduler Development*, EuroSys 2024](https://danyangzhuo.com/papers/EuroSys24-Enoki.pdf)
+already supports safe-Rust scheduler replacement with explicit state handoff,
+per-call read locking and a quiescent transition. These are partial readings;
+none supports a claim that live specialization or safe scheduler updating
+begins with eBPFOS.
+
+The 2026 comparisons include [Zhang et al., *Virtualizing eBPF with Late-Binding*,
+OSDI 2026](https://www.usenix.org/system/files/osdi26-zhang-jing.pdf), which uses
+tenant attribution, dispatch and state overlays, and [Chen et al., *Xkernel:
+Principled Performance Tunability of Operating System Kernels*, OSDI
+2026](https://www.usenix.org/system/files/osdi26-chen-zhongjie.pdf), which tracks
+safe transition spans for performance constants. Tenant-specific kernel views
+and effect-aware concurrent switching are already close baselines; the
+static-only admission and general replacement obligations remain distinct.
+
 Two current static-checking baselines are [Sun and Su, *Prove It to the Kernel:
 Precise Extension Analysis via Proof-Guided Abstraction Refinement*, SOSP 2025](https://haosun.info/assets/pdf/BCF.pdf)
 and [Wu et al., *VEP: A Two-stage Verification Toolchain for Full eBPF Programmability*,
@@ -97,9 +154,16 @@ for Spatiotemporal Composability*, arXiv preprint, 2026, §§3.4, 4.3–4.4, 6.1
 For FORMAL, the useful target is a theorem about fine-grained shared-memory
 executions with independently bound configurations and safe code retirement.
 It must not follow merely because the reference behavior was assumed as a step
-premise. The [current Lean README](../../formal/README.md) has definitions and
-states soundness, recovery, ordering and coherence as open at the inspected
-snapshot. A successful build of definitions is not those theorems.
+premise. At the second-round inspection, the [Lean README](../../formal/README.md)
+reports completed core finite/infinite soundness, write confinement, bijective
+layout relocation, conditional recovery, ordering and scoped-resolution proofs
+(FORMAL commits `b0c0888533` and `2d18321adf`). This supersedes the first-round
+snapshot in which these were open. This lane inspected the stated theorem
+scope; it did not rerun Lean. The model is sequentially consistent, with fixed
+object bindings for their modeled lifetime. Layout transport covers a bijection
+at a quiescent epoch, rather than arbitrary field addition/deletion or a Linux
+migrator. Recovery depends on valid inverses and independence. Implementation
+refinement, weak memory and general progress remain separate obligations.
 
 The following are our proof obligations, not claims about defects in the cited
 papers:
@@ -152,11 +216,13 @@ exceptions; literature positioning cannot upgrade staged results.
 
 **Formal aim:** “We study scoped live replacement with explicit operation
 boundaries, direct shared-memory steps and code lifetime, and seek sufficient
-static conditions for configuration-consistent traces.” Claim a mechanized
-soundness result only after the exact theorem and its assumptions are checked.
-Do not call it the first mechanized DSU proof without the further proof-literature
-round. Credit POPL 2008 for version-consistent transactions and VSTTE 2012 for
-old/new update validation.
+static conditions for configuration-consistent traces.” Describe the proved
+model with its exact assumptions and separate it from implementation results.
+Do not claim the first mechanized DSU, safe unloading, concurrent refinement or
+failure-aware reconfiguration proof. Credit POPL 2008 for version-consistent
+transactions and VSTTE 2012 for old/new update validation. The stronger result
+to substantiate is the joint treatment of scoped bindings, direct interleaved
+memory steps, operation configurations, code lifetime and conditional recovery.
 
 **Agent work:** Agent-authored evolution is motivation, not a soundness argument.
 [Zhang et al., *OSFoundry: Building and Evolving Operating Systems with
@@ -177,6 +243,12 @@ POLUS Mvedsua,” “version consistency POPL 2008,” “Hayden Specifying and 
 “2025 2026 agent driven operating system kernel evolution self modifying.”
 Separate-name searches resolved Orthus and the two Rubah publications.
 
-Further citation-following and adversarial searches are pending. The two-empty-
-round stopping condition is **not yet satisfied**. Full-text access and reading
-gaps are independent of search saturation and will remain visible.
+Round 2: citation following and proof-focused searches added 22 works, bringing
+the catalog to 76. Leads included mechanized DSU, unloadable modules, stored
+code, component recovery, concurrent refinement, object versions, specialization
+and current tenant/tuning systems. The FM 2011 unloading paper was read in full;
+the other additions have explicit partial-reading labels. This round changes
+the novelty assessment and is not an empty round.
+
+The two-empty-round stopping condition is **not yet satisfied**. Full-text
+access and reading gaps are independent of search saturation.

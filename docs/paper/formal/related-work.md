@@ -41,6 +41,37 @@ the original implementation is preserved. Type compatibility or equal retained
 fields alone cannot discharge that obligation. [Hayden et al., *Specifying and
 Verifying the Correctness of Dynamic Software Updates*, VSTTE 2012](https://www.cs.umd.edu/~mwh/papers/hayden12dsucorrect.html).
 
+Mechanized update safety has substantial precedents. ReCaml proves type safety
+for continuation-based reconfiguration in Coq. Certified Self-Modifying Code
+provides a Coq foundation for reasoning about mutable code memory. These results
+make a general claim of first mechanized dynamic updating untenable; our
+comparison concerns the particular concurrent replacement property. [Buisson
+and Dagnat, *ReCaml: Execution State as the Cornerstone of Reconfigurations*,
+ICFP 2010](https://hal.science/hal-00797558/document); [Cai, Shao and Vaynberg,
+*Certified Self-Modifying Code*, PLDI 2007](https://flint.cs.yale.edu/flint/publications/smc.pdf).
+
+Code lifetime also has a direct formal predecessor. Verification of Unloadable
+Modules uses separation permissions to protect code pointers and module
+globals. Its Coq soundness result covers a sequential core; a separate VeriFast
+example verifies a multithreaded server with module unloading. Our account must
+connect code retention to scope-specific operation configurations and state
+compatibility, rather than claim safe unloading itself. [Jacobs, Smans and
+Piessens, *Verification of Unloadable Modules*, FM 2011](https://people.cs.kuleuven.be/~bart.jacobs/fm2011.pdf).
+
+Behavioral and architectural update correctness also predate our model.
+Crowfoot reasons about specifications of stored code using nested Hoare triples.
+Robust Reconfigurations proves assembly consistency with recovery from failed
+reconfiguration; Coqcots proves architecture-preserving scripts and extracts
+them, while component implementations remain an external obligation. These
+are different specification levels from a trace theorem for direct memory
+steps, and are stronger precedents than type safety alone. [Charlton, Horsfall
+and Reus, *Formal Reasoning about Runtime Code Update*, HotSWUp / ICDE Workshops
+2011](https://users.sussex.ac.uk/~bernhard/PapersFolder/hotswup11.pdf);
+[Boyer, Gruber and Pous, *Robust Reconfigurations of Component Assemblies*,
+ICSE 2013](https://lig-membres.imag.fr/boyer/html/Documents/research/publications-web/13-ICSE-ROBUST-RECONF.pdf);
+[Buisson et al., *Safe reconfiguration of Coqcots and Pycots components*,
+JSS 122, 2016](https://hal.science/hal-01235602/document).
+
 Cordis is the closest composition foundation. It coordinates dependencies and
 revertible effects through a mediated context, with recovery, ordering and
 resolution-coherence results. Its isolation realms already support different
@@ -96,11 +127,18 @@ TOPLAS 1990](https://www.cs.cmu.edu/~wing/publications/HerlihyWing90.pdf);
 [Jones, *Tentative Steps Toward a Development Method for Interfering Programs*,
 TOPLAS 1983](https://ilyasergey.net/CS6213/_static/05-owicki/rg.pdf).
 
+General concurrent refinement is already supported by mechanized logics such
+as ReLoC. Our contribution must therefore be the specialized replacement model
+and sufficient conditions, including what a linker can establish, rather than
+concurrent refinement in isolation. [Frumin, Krebbers and Birkedal, *ReLoC:
+A Mechanised Relational Logic for Fine-Grained Concurrency*, LICS
+2018](https://iris-project.org/pdfs/2018-lics-reloc-final.pdf).
+
 ## Before using this text
 
-The next search round must add the mechanized DSU, unloading and stored-code
-literature. Do not claim a first mechanized DSU proof on the basis of the
-current draft. Scope precedence, observable traces, simulation for transfer,
-rollback and progress assumptions need exact statements from the completed
-formal development. No weak-memory or implementation-refinement result is
-implied by a sequentially consistent calculus.
+Reading qualifications are in the CSV. The unloading paper was read in full;
+the other new proof comparisons are partial readings. The current Lean README
+reports core soundness, bijective layout transport and conditional recovery,
+ordering and scoped coherence proofs. Align the final prose with the exact
+theorems. A sequentially consistent calculus does not establish Linux weak
+memory, implementation refinement, arbitrary layout migration or progress.
