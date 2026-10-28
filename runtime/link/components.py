@@ -111,6 +111,7 @@ def main(arguments=None):
         if operation == 'load':
             command.add_argument('--object', type=Path, required=True)
             command.add_argument('--logs', type=Path)
+            command.add_argument('--module')
             command.add_argument('--pin', type=Path, required=True)
         else:
             command.add_argument('--version-pin', type=Path, required=True)
@@ -158,7 +159,7 @@ def main(arguments=None):
             with ComponentVersion(component, path, library=args.library,
                                   pinned=args.command != 'load') as version:
                 if args.command == 'load':
-                    version.load(logs=args.logs).pin(args.pin)
+                    version.load(logs=args.logs, module=args.module).pin(args.pin)
                 elif args.command in ['link', 'bind']:
                     with version.bind(scope=getattr(args, 'scope', 'global'), module=args.module,
                                       cgroup=getattr(args, 'cgroup', None)) as link:
@@ -181,7 +182,7 @@ def main(arguments=None):
                     return
                 programs = version.programs()
                 print(json.dumps(dict(component=component['id'], libbpf=version.libbpf_version,
-                                     staged_native=sum(p['staged'] for p in programs), programs=programs)))
+                                     staged_native=sum(p['staged'] for p in programs), programs=programs, tables=version.tables())))
         except OSError as error:
             print(json.dumps(dict(errno=error.errno, error=str(error))), file=sys.stderr)
             raise SystemExit(1) from error

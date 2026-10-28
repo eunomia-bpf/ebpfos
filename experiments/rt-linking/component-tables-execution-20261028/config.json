@@ -1,0 +1,9 @@
+{
+  "raw": "results/rt-component-tables-20261027-02",
+  "inputs": "/workspaces/rt-inputs/component-tables-20261027-02",
+  "kernel_image_source": "V operations-entry-20261027, deee9be2b",
+  "kernel_library_commit": "a4e399d76e760990ca550671a94cc2a56f90f978",
+  "guest_memory_mib": 2048,
+  "guest_cpus": 4,
+  "scope": "two-method file_operations fixture; no Linux-source admission"
+}

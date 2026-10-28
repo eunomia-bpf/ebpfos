@@ -15,9 +15,7 @@ failure rather than a verifier, ABI or execution refusal.
 The prepared helper now supplies a null array pointer when the count is zero.
 The corrected global and cgroup KVM replays pass 93 and 55 checks, respectively,
 with 70 and 30 observed JIT calls. Their first failures and the pre-fix library
-remain under `results/rt-component-tables-20261027-01/`. This repair is still in
-the pending component-table implementation; that step's kernel dependency and
-object-execution test remain blocked separately.
+remain under `results/rt-component-tables-20261027-01/`. The [published continuation and CSVs](../../experiments/rt-linking/component-tables-execution-20261028/analysis.md) also catches the inverse case: a table-only link has zero function entries, so its target/program arrays must be null too. The corrected object path passes 53 checks and 40 observed JIT calls.
 
 When extending an existing BPF info structure, preserve the kernel's zero-tail
 contract for empty optional output arrays. A language-level empty array does

@@ -1,0 +1,6 @@
+test,checks,observations,native_calls,jit_calls,result
+file_operations KVM,53,27,0,40,pass
+native oracle KVM,5,5,not instrumented,0,pass
+native mixed KVM regression,72,45,30,15,pass
+host controls,17,,0,0,pass
+Linux component coverage,,,,,0 replaceable

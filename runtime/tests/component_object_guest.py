@@ -1,0 +1,155 @@
+"""Real component-table object creation and retained-file controls."""
+import csv
+import ctypes as C
+import errno
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import sys
+from runtime.link.api import Components, ComponentVersion, ComponentLink
+from runtime.tests.component_guest import Observer
+
+NAME = 'operations:rt_component_file_ops'
+CATALOG = '/inputs/catalog.json.gz'
+libc = C.CDLL(None, use_errno=True)
+libc.ioctl.restype = C.c_long
+
+
+def main(mode):
+    checks, observations, observers, calls, files = [], [], [], [], []
+    def check(name, condition):
+        checks.append(dict(check=name, passed=int(bool(condition))))
+        if not condition:
+            raise AssertionError(name)
+    def opened():
+        fd = os.open('/dev/rt-component', os.O_RDWR)
+        files.append(fd)
+        return fd
+    def observe(phase, fd, delta=(10, 20)):
+        values = [os.lseek(fd, 7, os.SEEK_SET), libc.ioctl(fd, 7, 0)]
+        observations.append(dict(phase=phase, fd=fd, seek=values[0], ioctl=values[1]))
+        check(phase, values == [7+delta[0], 7+delta[1]])
+    def refused(name, function, expected):
+        try:
+            function()
+        except OSError as error:
+            check(name+'_errno_'+str(error.errno), error.errno == expected)
+            return
+        raise AssertionError(name+' unexpectedly succeeded')
+    def move(group):
+        (group/'cgroup.procs').write_text(str(os.getpid()))
+    def command(*args, success=True):
+        process = subprocess.run([sys.executable, '/repo/tools/rt.py', 'components', *map(str,args)],
+                                 capture_output=True, text=True)
+        with Path('/output/commands.jsonl').open('a') as stream:
+            stream.write(json.dumps(dict(argv=list(map(str,args)), returncode=process.returncode,
+                                        stdout=process.stdout, stderr=process.stderr))+'\n')
+        check('command_status', (process.returncode == 0) == success)
+        return json.loads(process.stdout if success else process.stderr)
+    root = Path('/sys/fs/cgroup');group = root/'component'
+    try:
+        major, minor = map(int, Path('/sys/class/misc/rt-component/dev').read_text().split(':'))
+        if not Path('/dev/rt-component').exists():
+            os.mknod('/dev/rt-component', stat.S_IFCHR|0o600, os.makedev(major,minor))
+        original = opened();observe('native', original)
+        if mode == 'oracle':
+            for i in range(4):observe('native_new_'+str(i), opened())
+            return
+        component = Components.open(CATALOG).get(NAME)
+        check('discovered_members', component['members'] == ['rt_component_ioctl','rt_component_seek'])
+        with ComponentVersion(component, '/inputs/first.o') as first, \
+             ComponentVersion(component, '/inputs/second.o') as second:
+            check('embedded_map_marker', len(first.tables()) == 1 and first.tables()[0]['fd'] == -1)
+            first.load(module='component_object_fixture', logs='/output/first-logs').pin('/sys/fs/bpf/api_first')
+            second.load(module='component_object_fixture', logs='/output/second-logs').pin('/sys/fs/bpf/api_second')
+            table = first.tables()[0]
+            check('native_btf_map', table['source_btf_id'] > 1 and table['type_btf_id'] > 0 and table['variable_btf_id'] > 0)
+            one, two = Observer(first, 'object-first'), Observer(second, 'object-second')
+            observers += [one,two]
+            check('loaded_unselected', one.counts() == two.counts() == [0,0])
+            with first.bind(scope='object') as link:
+                link.pin('/sys/fs/bpf/api_link')
+                check('complete_table_link', link.info()['count'] == 0 and link.info()['operations_ids'] == [table['id']])
+                refused('owner_conflict', lambda: second.bind(scope='object'), errno.EBUSY)
+                observe('old_native_file', original)
+                selected = opened();observe('selected_global', selected, (110,220))
+                duplicate = os.dup(selected);files.append(duplicate)
+                observe('duplicate_selected_file', duplicate, (110,220))
+                link.update(second, expected=first)
+                refused('stale_update', lambda: link.update(first, expected=first), errno.EPERM)
+                observe('retained_first', selected, (110,220))
+                changed = opened();observe('new_second', changed, (1110,2220))
+                check('updated_map_ids', link.info()['operations_ids'] == [second.tables()[0]['id']])
+            with ComponentLink.open('/sys/fs/bpf/api_link') as link:
+                observe('pin_keeps_selection', opened(), (1110,2220))
+                link.unlink(pin='/sys/fs/bpf/api_link')
+            observe('detach_future_native', opened())
+            observe('detach_keeps_first_file', selected, (110,220))
+            observe('detach_keeps_second_file', changed, (1110,2220))
+            group.mkdir()
+            with first.bind(scope='object') as global_link, second.bind(scope='object', cgroup=group) as local:
+                observe('global_fallback', opened(), (110,220))
+                move(group)
+                private = opened();observe('creator_cgroup', private, (1110,2220))
+                move(root)
+                observe('move_keeps_object', private, (1110,2220))
+                observe('peer_uses_global', opened(), (110,220))
+                local.unlink()
+                move(group);observe('detach_restores_global', opened(), (110,220));move(root)
+                observe('old_cgroup_file_retained', private, (1110,2220))
+            group.rmdir()
+            observe('final_close_restores_native', opened())
+            calls += [dict(phase='api_first', counts=one.counts()), dict(phase='api_second', counts=two.counts())]
+            check('api_jit_executed', all(v > 0 for v in one.counts()+two.counts()))
+            one.close();two.close()
+        common = ['--catalog', CATALOG, '--component', NAME]
+        for version in ['first','second']:
+            command('load', *common, '--module', 'component_object_fixture', '--object', '/inputs/'+version+'.o',
+                    '--pin', '/sys/fs/bpf/cli_'+version)
+        listed = command('list', *common, '--version-pin', '/sys/fs/bpf/cli_first')
+        check('command_lists_table', len(listed['tables']) == 1 and listed['tables'][0]['id'] > 0)
+        with ComponentVersion(component, '/sys/fs/bpf/cli_first', pinned=True) as first, \
+             ComponentVersion(component, '/sys/fs/bpf/cli_second', pinned=True) as second:
+            one, two = Observer(first, 'command-object-first'), Observer(second, 'command-object-second')
+            observers += [one,two]
+            command('bind', *common, '--version-pin', '/sys/fs/bpf/cli_first', '--scope', 'object', '--pin', '/sys/fs/bpf/cli_link')
+            a = opened();observe('command_first', a, (110,220))
+            command('update', *common, '--version-pin', '/sys/fs/bpf/cli_second', '--expected-version-pin', '/sys/fs/bpf/cli_first',
+                    '--link-pin', '/sys/fs/bpf/cli_link')
+            observe('command_retained_first', a, (110,220))
+            b = opened();observe('command_second', b, (1110,2220))
+            failed = command('update', *common, '--version-pin', '/sys/fs/bpf/cli_first', '--expected-version-pin', '/sys/fs/bpf/cli_first',
+                             '--link-pin', '/sys/fs/bpf/cli_link', success=False)
+            check('command_stale_errno', failed['errno'] == errno.EPERM)
+            command('unlink', '--link-pin', '/sys/fs/bpf/cli_link')
+            observe('command_future_native', opened())
+            observe('command_old_second_retained', b, (1110,2220))
+            group.mkdir()
+            command('bind', *common, '--version-pin', '/sys/fs/bpf/cli_first', '--scope', 'object', '--cgroup', group,
+                    '--pin', '/sys/fs/bpf/cli_group')
+            observe('command_cgroup_peer_native', opened())
+            move(group);held = opened();observe('command_cgroup_created', held, (110,220));move(root)
+            observe('command_cgroup_move_retained', held, (110,220))
+            command('unlink', '--link-pin', '/sys/fs/bpf/cli_group');group.rmdir()
+            observe('command_cgroup_detach_retained', held, (110,220))
+            calls += [dict(phase='command_first', counts=one.counts()), dict(phase='command_second', counts=two.counts())]
+            check('command_jit_executed', all(v > 0 for v in one.counts()+two.counts()))
+            one.close();two.close()
+        for pin in ['api_first','api_second','cli_first','cli_second']:
+            command('unload', *common, '--version-pin', '/sys/fs/bpf/'+pin)
+        check('pins_removed', not list(Path('/sys/fs/bpf').iterdir()))
+        observe('existing_object_after_unpin', selected, (110,220))
+    finally:
+        move(root)
+        for fd in files:os.close(fd)
+        for observer in observers:observer.close()
+        for name, fields, rows in [('checks.csv',['check','passed'],checks),
+            ('observations.csv',['phase','fd','seek','ioctl'],observations)]:
+            with (Path('/output')/name).open('w',newline='')as stream:
+                writer = csv.DictWriter(stream,fields,lineterminator='\n');writer.writeheader();writer.writerows(rows)
+        Path('/output/jit-hits.json').write_text(json.dumps(calls)+'\n')
+
+
+main(sys.argv[1])

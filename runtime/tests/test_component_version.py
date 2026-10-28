@@ -55,7 +55,7 @@ def test_unsupported_scope_never_falls_back_to_global(artifacts):
         for scope in ['object']:
             with pytest.raises(OSError) as failure:
                 version.bind(scope=scope)
-            assert failure.value.errno == errno.EOPNOTSUPP
+            assert failure.value.errno == errno.EINVAL
         with pytest.raises(ValueError, match='cgroup path'):
             version.bind(scope='cgroup')
         with pytest.raises(ValueError, match='requires cgroup scope'):

@@ -18,7 +18,7 @@ int rt_component_version_open(const char *object, const char *const *members,
 int rt_component_version_reopen(const char *directory, const char *const *members,
                                size_t count, const char *const *entries, size_t entry_count,
                                struct rt_component_version **out);
-int rt_component_version_load(struct rt_component_version *version, const char *log_directory);
+int rt_component_version_load(struct rt_component_version *version, const char *log_directory, const char *module);
 int rt_component_version_pin(struct rt_component_version *version, const char *directory);
 int rt_component_version_unpin(struct rt_component_version *version, const char *directory);
 void rt_component_version_close(struct rt_component_version *version);
@@ -27,6 +27,14 @@ const char *rt_component_version_member(const struct rt_component_version *versi
 int rt_component_version_program(const struct rt_component_version *version, size_t index);
 int rt_component_version_link(struct rt_component_version *version, const char *module);
 int rt_component_version_bind_cgroup(struct rt_component_version *version, const char *directory);
+int rt_component_version_add_table(struct rt_component_version *, const char *name,
+                                   const uint32_t *slots, const char *const *members, size_t count);
+int rt_component_version_bind_objects(struct rt_component_version *, const char *cgroup);
+size_t rt_component_version_table_count(const struct rt_component_version *);
+const char *rt_component_version_table_name(const struct rt_component_version *, size_t index);
+int rt_component_version_table_fd(const struct rt_component_version *, size_t index);
+int rt_component_map_info(int fd, uint32_t *id, uint32_t *source, uint32_t *type, uint32_t *variable);
+int rt_component_link_tables(int fd, uint32_t *ids, uint32_t *count);
 int rt_component_version_update(struct rt_component_version *version, int link,
                                 const struct rt_component_version *expected);
 int rt_component_link_open(const char *pin);

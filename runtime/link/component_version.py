@@ -20,7 +20,8 @@ def build_library(work, *, kernel_source=None):
     library = work/'libcomponent.so'
     with (work/'build.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        subprocess.run(['make', '-s', '-C', kernel/'tools/lib/bpf',
+        # SDK copies can retain timestamps older than objects from another SDK.
+        subprocess.run(['make', '-B', '-s', '-C', kernel/'tools/lib/bpf',
                         'OUTPUT='+str(bpf)+'/', 'EXTRA_CFLAGS=-fPIC', str(archive)], check=True)
         temporary = work/('libcomponent.'+str(os.getpid())+'.so')
         subprocess.run(['clang-18', '-O2', '-g', '-std=gnu11', '-shared', '-fPIC',
@@ -51,10 +52,26 @@ def _library(path=None):
         function.restype = C.c_int
     lib.rt_component_version_close.argtypes = [pointer]
     lib.rt_component_version_close.restype = None
-    for name in ('load', 'pin', 'unpin'):
+    lib.rt_component_version_load.argtypes = [pointer, C.c_char_p, C.c_char_p]
+    lib.rt_component_version_load.restype = C.c_int
+    for name in ('pin', 'unpin'):
         function = getattr(lib, 'rt_component_version_'+name)
         function.argtypes = [pointer, C.c_char_p]
         function.restype = C.c_int
+    lib.rt_component_version_add_table.argtypes = [pointer, C.c_char_p, u32, names, C.c_size_t]
+    lib.rt_component_version_add_table.restype = C.c_int
+    lib.rt_component_version_bind_objects.argtypes = [pointer, C.c_char_p]
+    lib.rt_component_version_bind_objects.restype = C.c_int
+    lib.rt_component_version_table_count.argtypes = [pointer]
+    lib.rt_component_version_table_count.restype = C.c_size_t
+    lib.rt_component_version_table_name.argtypes = [pointer, C.c_size_t]
+    lib.rt_component_version_table_name.restype = C.c_char_p
+    lib.rt_component_version_table_fd.argtypes = [pointer, C.c_size_t]
+    lib.rt_component_version_table_fd.restype = C.c_int
+    lib.rt_component_map_info.argtypes = [C.c_int, u32, u32, u32, u32]
+    lib.rt_component_map_info.restype = C.c_int
+    lib.rt_component_link_tables.argtypes = [C.c_int, u32, u32]
+    lib.rt_component_link_tables.restype = C.c_int
     lib.rt_component_version_count.argtypes = [pointer]
     lib.rt_component_version_count.restype = C.c_size_t
     lib.rt_component_version_member.argtypes = [pointer, C.c_size_t]
@@ -112,6 +129,20 @@ class ComponentVersion:
         roots = (C.c_char_p * len(entries))(*[m.encode() for m in entries])
         function = self.lib.rt_component_version_reopen if pinned else self.lib.rt_component_version_open
         _check(function(_text(path), names, len(members), roots, len(entries), C.byref(self.handle)))
+        try:
+            for table in sorted(component.get('operations_tables', []), key=lambda t: t['symbol']):
+                if table.get('path'):
+                    raise OSError(errno.EOPNOTSUPP, 'nested operations tables require native BTF support')
+                bindings = [b for b in component['bindings'] if b['table'] == table['symbol']]
+                if any('.' in b['slot'] for b in bindings):
+                    raise OSError(errno.EOPNOTSUPP, 'nested method slots require native BTF support')
+                slots = (C.c_uint32 * len(bindings))(*[int(b['slot']) for b in bindings])
+                bound = (C.c_char_p * len(bindings))(*[b['function'].encode() for b in bindings])
+                _check(self.lib.rt_component_version_add_table(self.handle, _text(table['symbol']),
+                                                               slots, bound, len(bindings)))
+        except BaseException:
+            self.close()
+            raise
 
     def __enter__(self):
         return self
@@ -129,8 +160,8 @@ class ComponentVersion:
             self.lib.rt_component_version_close(self.handle)
             self.handle = C.c_void_p()
 
-    def load(self, *, logs=None):
-        _check(self.lib.rt_component_version_load(self._open(), _text(logs)))
+    def load(self, *, logs=None, module=None):
+        _check(self.lib.rt_component_version_load(self._open(), _text(logs), _text(module)))
         return self
 
     def pin(self, path):
@@ -154,10 +185,28 @@ class ComponentVersion:
             result.append(row)
         return result
 
+    def tables(self):
+        result = []
+        for index in range(self.lib.rt_component_version_table_count(self._open())):
+            fd = self.lib.rt_component_version_table_fd(self.handle, index)
+            row = dict(name=self.lib.rt_component_version_table_name(self.handle, index).decode(), fd=fd)
+            if fd >= 0:
+                identity, source, kind, variable = [C.c_uint32() for _ in range(4)]
+                _check(self.lib.rt_component_map_info(fd, C.byref(identity), C.byref(source),
+                                                     C.byref(kind), C.byref(variable)))
+                row.update(id=identity.value, source_btf_id=source.value,
+                           type_btf_id=kind.value, variable_btf_id=variable.value)
+            result.append(row)
+        return result
+
     def link(self, *, module=None):
         return ComponentLink(_check(self.lib.rt_component_version_link(self._open(), _text(module))), self.lib)
 
     def bind(self, *, scope='global', module=None, cgroup=None):
+        if scope == 'object':
+            if module is not None:
+                raise ValueError('object binding resolves modules when the version is loaded')
+            return ComponentLink(_check(self.lib.rt_component_version_bind_objects(self._open(), _text(cgroup))), self.lib)
         if scope == 'cgroup':
             if cgroup is None or module is not None:
                 raise ValueError('cgroup binding requires a cgroup path and vmlinux targets')
@@ -214,6 +263,10 @@ class ComponentLink:
         _check(function(self.fd, None, None, C.byref(count), C.byref(revision), C.byref(detached), C.byref(source), C.byref(cgroup)))
         targets, programs = (C.c_uint32 * count.value)(), (C.c_uint32 * count.value)()
         _check(function(self.fd, targets, programs, C.byref(count), C.byref(revision), C.byref(detached), C.byref(source), C.byref(cgroup)))
-        return dict(count=count.value, revision=revision.value, detached=bool(detached.value),
+        tables = C.c_uint32()
+        _check(self.lib.rt_component_link_tables(self.fd, None, C.byref(tables)))
+        ids = (C.c_uint32 * tables.value)()
+        _check(self.lib.rt_component_link_tables(self.fd, ids, C.byref(tables)))
+        return dict(operations_ids=list(ids), count=count.value, revision=revision.value, detached=bool(detached.value),
                     source_btf_id=source.value, cgroup_id=cgroup.value,
                     members=[dict(target_btf_id=t, program_id=p) for t, p in zip(targets, programs)])

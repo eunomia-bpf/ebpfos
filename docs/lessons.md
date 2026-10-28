@@ -1,5 +1,7 @@
 # Lessons
 
+- [Split BTF shared a borrowed string](lessons/btf-shared-base-string-copy.md) — A cold libbpf copy must retain a base name before building its destination string index.
+
 ## Must read
 
 Start with these 28 lessons for the current work. The grouped catalog below is a reference, not a reading assignment. Recurrences belong in the existing lesson; add a file only for a genuinely new problem.

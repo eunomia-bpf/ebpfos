@@ -8,8 +8,9 @@ subsystems. See [components](../../docs/design/components.md) and
 
 The BPF-object loader implements global entry links and cgroup attachments
 for syscall entry points. Native descriptors and verified members can share
-one object. Object binding and generated operations-table integration are
-being tested separately.
+one object. Operations maps supply per-object binding for the supported creation paths.
+The lifetime controls use real files; inode, socket and scheduler consumers
+still require their own execution coverage.
 The [execution report and CSVs](../../experiments/rt-linking/component-objects-20261027/analysis.md)
 cover an automatically discovered, two-method scalar fixture. The Linux catalog
 continues to report zero replaceable components until owned types and final
@@ -122,3 +123,33 @@ source-contract evidence. The [native/mixed fixture report and CSVs](../../exper
 include the actual differential-checker interface refusal, bounded execution
 evidence and staged program counts. Libbpf support is in kernel commit
 `249f9678d023b284ea496e497259633b0aeca620`.
+
+## Operations tables and object binding
+
+A component object carries a `BPF_MAP_TYPE_OPERATIONS` marker named after each
+native operations-table variable. Discovery supplies the methods and member
+indices. `load(module=...)` resolves the actual structure, field offsets and
+size from native BTF, imports a typed map into the same libbpf object, and fills
+its selected slots with member program fds. Other slots preserve the native
+table. A marker does not declare its own Linux layout. Nested table paths are
+not supported by this client yet. Historical entry-only objects remain usable.
+
+Use `version.bind(scope='object')` for the global object-creation selection,
+or add `cgroup='/sys/fs/cgroup/example'` for a creator-cgroup override. A file
+keeps its selected operations table across update, detach, process movement,
+program unpin and version-owner close. Future objects use the updated selection.
+`tables()` and `link.info()['operations_ids']` expose the real map IDs; table
+pins share the version directory with program pins. Update supplies every new
+and expected table fd in one BPF_LINK_UPDATE transaction.
+
+```sh
+python3 tools/rt.py components load --catalog catalog.json.gz --component operations:example_ops --object version.o --module example_provider --pin /sys/fs/bpf/example_v1
+python3 tools/rt.py components bind --catalog catalog.json.gz --component operations:example_ops --version-pin /sys/fs/bpf/example_v1 --scope object --pin /sys/fs/bpf/example_link
+```
+
+Add `--cgroup /sys/fs/cgroup/example` to select tables for objects created by
+that cgroup. Entry-only cgroup links remain restricted to syscall roots. The
+kernel currently refuses a global transaction mixing patched text entries
+and operations maps; object scope publishes tables without patching text.
+Source contracts, shared types, owned layouts and complete inline/entry
+coverage remain required before a Linux component can be called replaceable.
