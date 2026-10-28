@@ -1347,3 +1347,12 @@ header and failed on `btf_type_is_scalar_region`. Overlaying every committed
 change from the actual recorded base repairs the build without changing the
 shared checkout or another lane's changes. An output's final patch pin does
 not identify the base of a reusable source tree.
+
+The independent entry-link field update encounters an incomplete committed
+C4 source set in `results/v-l5-links/kernel-build.log`: `bpf_verifier.h`
+includes `linux/bpf_native_abi.h`, but that header is absent from the commit.
+The V execution input uses the coherent a2e8ab443 source plus its committed
+map support and the current link changes; it does not copy P's unfinished
+header into a claimed committed build. `kernel-build03.json` and the guest
+config retain that scope. This permits testing the independent link code and
+does not establish integration with the unfinished C4 source set.

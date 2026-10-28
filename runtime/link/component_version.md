@@ -327,7 +327,11 @@ programs' map IDs and their full DATASEC names. Map BTF remains the original
 map's BTF after several generations. New fields keep their initializer.
 Same-layout entry-link updates refuse a fresh map for an existing side field;
 this includes generated operations-table methods, using their native BTF field
-indices. A validated migration epoch may replace the representation. These are
+indices. Creation and update also compare independent active journals under the
+entry lock, including cgroup and operations-only bindings. The native attachment
+BTF scope distinguishes module symbols with the same spelling. A binding cannot
+introduce another map for the same scoped side field while another journal uses
+it; an epoch confined to one journal cannot replace another binding's state. A validated migration epoch may replace the representation. These are
 cold publication checks. Retained fields stay in the
 native allocation. The loader checks the module binding at load time and
 carries the compiler's original write tags to each final function before
