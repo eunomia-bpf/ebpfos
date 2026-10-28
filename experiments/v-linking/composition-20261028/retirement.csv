@@ -1,0 +1,2 @@
+raw_path,action,regular_files,allocated_path_bytes,pushed_analysis_and_extract_commit,retained_inputs,new_execution
+results/v-composition-20261028,deleted,534,93933568,378f625933ec013ee17e8103624e48925a214612,/workspaces/v-inputs/composition-20261028,0
