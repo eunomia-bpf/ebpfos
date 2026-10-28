@@ -22834,3 +22834,15 @@ tools/eval/cli.py,current evaluation command,Remove compatibility fallback to ol
 tools/eval/conftest.py,current command support,"Current evaluation command entry, registry, documentation or controls.",keep: live consumer
 tools/eval/test_cli.py,current evaluation command controls,"Current entrypoint is used directly, with module identity and arguments preserved.",keep: current consumer; delete retired interface
 tools/componentizer/native_set/select_compiler_catalog.cpp,current whole-function native selection,Remove unused frozen-list projection and output reparse gates; retain real native flags and type contracts.,keep: current consumer; delete retired interface
+tests/typed-pointer-stores/l1-execution-fixture.patch,historical verifier patch,Unused patch for retired kernel routes; approved verifier rules are implemented in the kernel.,delete
+tests/typed-pointer-stores/l1-control.patch,historical verifier patch,Unused patch for retired kernel routes; approved verifier rules are implemented in the kernel.,delete
+tests/typed-pointer-stores/l1-nullable-destination-control.patch,historical verifier patch,Unused patch for retired kernel routes; approved verifier rules are implemented in the kernel.,delete
+tests/typed-pointer-stores/l1-read-facts-control.patch,historical verifier patch,Unused patch for retired kernel routes; approved verifier rules are implemented in the kernel.,delete
+tests/typed-pointer-stores/l1-modeled-lifetime-control.patch,historical verifier patch,Unused patch for retired kernel routes; approved verifier rules are implemented in the kernel.,delete
+tests/typed-kernel-memory/l1-qualified-fields-control.patch,historical verifier patch,Unused patch for retired kernel routes; approved verifier rules are implemented in the kernel.,delete
+tests/typed-kernel-memory/l1-qualified-primitives-control.patch,historical verifier patch,Unused patch for retired kernel routes; approved verifier rules are implemented in the kernel.,delete
+tests/typed-kernel-memory/l1-candidate.patch,historical verifier patch,Unused patch for retired kernel routes; approved verifier rules are implemented in the kernel.,delete
+tools/componentizer/native_set/relink_registered_image.py,current image or callx support,Remove dead checked-dispatch build option and retired route labels.,keep: current consumer; delete retired route
+tools/componentizer/component_link/code_address_arguments.h,current image or callx support,Remove dead checked-dispatch build option and retired route labels.,keep: current consumer; delete retired route
+tools/eval/whole_image/hint_triage.py,current image or callx support,Remove dead checked-dispatch build option and retired route labels.,keep: current consumer; delete retired route
+tools/eval/whole_image/test_hint_triage.py,current image or callx support,Remove dead checked-dispatch build option and retired route labels.,keep: current consumer; delete retired route

@@ -230,8 +230,6 @@ def main(argv=None):
                         help="Original pre-aggregation archive for source initcall order")
     parser.add_argument("--retained-initcalls", type=Path,
                         help="Retain an earlier source order; resolve every selector against actual current initcalls")
-    parser.add_argument("--checked-dispatch", action="store_true",
-                        help="Build the typed dispatch guard from the supplied kernel source")
     parser.add_argument("--replacement", action="append", default=[],
                         help="Retained-archive member suffix=rebuilt object; repeat for generic kernel changes")
     parser.add_argument("--extra-object", type=Path, action="append", default=[],
@@ -304,7 +302,7 @@ def main(argv=None):
     standalone_replacements = all(
         item.split("=", 1)[0] in {str(args.base.resolve() / name) for name in LINK_OBJECTS}
         for item in args.replacement)
-    if args.machine_object and ((args.replacement and not standalone_replacements) or args.extra_object or args.prototype_set or args.checked_dispatch):
+    if args.machine_object and ((args.replacement and not standalone_replacements) or args.extra_object or args.prototype_set):
         parser.error("unchanged machine-object mode cannot replace native objects")
     base, source = args.base.resolve(), args.source.resolve()
     output, raw = args.output.resolve(), args.raw.resolve()
@@ -425,23 +423,10 @@ def main(argv=None):
             command[-1:-1] = [item for header in args.prototype_header for item in ("-include", header)]
             run("header-prototypes-object", command)
             extra_objects.append(prototype)
-        if args.checked_dispatch:
-            # Use the configured kernel compiler and the complete source-local
-            # guard/header set. The provider's callable catalog remains an input
-            # to native optimization; this adds no scalar-call kfunc interface.
-            command = dependencies(saved("kernel/ebpfos/.native_set.o.cmd"))
-            guard = output / "kernel/ebpfos/checked_dispatch.o"
-            command[command.index("-o") + 1] = str(guard)
-            command[-1] = str(source / "kernel/ebpfos/checked_dispatch.c")
-            run("checked-dispatch-object", command)
-            extra_objects.append(guard)
-
         archive = args.archive.resolve() if args.archive else base / "vmlinux.a"
         def retained_members(path):
             members = subprocess.check_output(["llvm-ar-18", "t", path], text=True).splitlines()
             rebuilt = ["native_set", "native_inline"]
-            if args.checked_dispatch:
-                rebuilt.append("checked_dispatch")
             for name in rebuilt:
                 suffix = "/kernel/ebpfos/" + name + ".o"
                 members = [str(output / suffix[1:]) if member.endswith(suffix) else member for member in members]

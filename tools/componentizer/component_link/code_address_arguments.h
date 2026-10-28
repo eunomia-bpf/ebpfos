@@ -12,8 +12,8 @@
 #include "llvm/Transforms/Utils/Cloning.h"
 
 namespace component_link {
-// A code address has no memory extent. Once indirect calls have been lowered
-// to checked dispatch, an address-only formal can use the integer register ABI.
+// A code address has no memory extent. A formal used only as an address value
+// can use the integer register ABI. Indirect calls retain their pointer ABI.
 // In particular, this does not turn data pointers into integers or grant the
 // recipient any memory capability. Unsupported consumers retain their ABI.
 inline bool codeAddressAttributes(llvm::AttributeSet attributes) {

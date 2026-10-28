@@ -108,7 +108,7 @@ class HintTriage(unittest.TestCase):
    with self.subTest(log=log):self.assertIsNone(triage.caller_argument(terminal,log))
  def test_frame_and_function_pointer_failures_have_different_owners(self):
   self.assertEqual(triage.decision('R1 type=scalar expected=fp')['lane'],'P/V')
-  self.assertEqual(triage.decision('arg1 expected pointer to func')['lane'],'SC')
+  self.assertEqual(triage.decision('arg1 expected pointer to func')['lane'],'CALLX')
  def test_complete_partition_excludes_own_admitted_but_retains_failed_full_load(self):
   with tempfile.TemporaryDirectory()as folder,patch.object(triage,'ROOT',Path(folder)):
    root=Path(folder);raw=root/'results/fixture';arm=raw/'batches/0000';arm.mkdir(parents=True)
