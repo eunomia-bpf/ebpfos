@@ -918,3 +918,7 @@ Recorded 2026-10-28. A final step was added to lane RELWORK: after the search, w
 > 不是, 我也问形式化的部分能不能是一个通用的更大的更难的但是实际上很重要的问题?
 
 Recorded 2026-10-28. The question is about the formal contribution itself. The RELWORK final step was clarified to match.
+
+> 可以, 先补进设计文档, 让 FORMAL 按这个写. 这个问题是不是重要? 还能不能更大? 也就是更加实用?
+
+Recorded 2026-10-28. Mixed-version safety was added to docs/design/consistency.md, changes.md and implementation.md (priority 1c). Lane FORMAL was told to write the paper on this line.

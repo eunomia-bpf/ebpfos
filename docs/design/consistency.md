@@ -135,3 +135,52 @@ Lane FORMAL writes the paper together with the proofs. It is a LaTeX paper under
   7. Instances: eBPFOS, and a plugin host or agent harness.
   8. Evaluation: proof size; checking cost; and eBPFOS link-time checks applied to real kernel components and fixes.
   9. Related work: Cordis, DSU version consistency, livepatch and DynAMOS, rely-guarantee, and non-interference.
+
+## Mixed-version safety: the topic of the formal work (supplement, 2026-10-28)
+
+Operator: "形式化的部分能不能是一个通用的更大的更难的但是实际上很重要的问题?" and "可以, 先补进设计文档, 让 FORMAL 按这个写".
+
+The formal work addresses a general problem, not only the eBPFOS switching protocol: **when can two versions of code run at the same time on the same state, and when can a system safely return to the old version after a change?**
+- **Where old and new versions run at once.** Rolling upgrades, canary releases, feature flags, online schema changes, kernel live patches and plugin reloads all do. They share memory, storage or messages.
+- **The gap.** No general theory says when this is safe, and practice relies on testing.
+
+What the theory contains:
+
+1. **Local two-version obligations.** A change is checked only against its previous version. The obligations:
+   - **Shared invariants.** Each version preserves the other's representation invariant on every shared key it writes. This is a two-version rely-guarantee.
+   - **Effects.** On a shared key, the two versions' effects are identical or they commute. Otherwise the effects are confined to keys the version owns.
+   - **Backward compatibility.** Every state the new version can write is one the old version accepts, so the old version can resume from it. This is what rollback needs.
+   - **Boundaries and retirement.** Switching happens only at operation boundaries, and old code is retired only after quiescence.
+2. **Composition theorem.** Suppose every change satisfies its local obligations. Take any number of versions, bound in any scopes, under any sequence of switches and rollbacks, with true concurrency and no run-time mediation. The system then satisfies:
+   - spatiotemporal version consistency;
+   - per-scope refinement;
+   - cross-scope non-interference;
+   - switch linearizability;
+   - rollback availability. The previous configuration can always be restored, up to observational equivalence for I/O that has already happened.
+3. **Mixed trust.** Verified, trusted and native components coexist.
+   - Each guarantee is stated relative to the assumption that the trusted and native components meet their contracts.
+   - Guarantees only become stronger as more components are verified.
+   - This part includes a statement of what the eBPF verifier guarantees about the whole system when a verified program is linked into an unverified kernel.
+4. **Checkability.** Every obligation must be checkable automatically on real code at link or deploy time. In eBPFOS they are discharged by the verifier and the link-time checks, with nothing added at run time.
+
+Instances:
+- **eBPFOS.** The hardest instance: shared memory, true concurrency and no mediation.
+- **A distributed rolling upgrade.** Its state is shared through storage and messages. It shows that the theory is general and has practical value.
+
+For eBPFOS, the spatiotemporal consistency property and the stronger guarantees above become consequences of the composition theorem. The following are unchanged:
+- the Lean mechanization;
+- the rule that every theorem in the paper names its Lean theorem.
+
+The paper (lane FORMAL) follows this main line:
+1. Problem and motivation: mixed-version execution and rollback in practice, with evidence from studies of upgrade failures and from incident reports.
+2. The calculus.
+3. The local obligations.
+4. The composition theorem and rollback availability.
+5. Mixed trust.
+6. Mechanization.
+7. Instances: eBPFOS, and a distributed rolling upgrade.
+8. Evaluation:
+   - the obligations checked on real changes (kernel fixes in eBPFOS, and known upgrade failures for the distributed instance);
+   - proof size;
+   - checking cost.
+9. Related work.
