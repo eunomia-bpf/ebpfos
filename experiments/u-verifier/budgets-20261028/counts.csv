@@ -1,0 +1,13 @@
+measure,before,after,scope
+observed budget roots,83,83,whole original budget failure class; not post A-D
+independent root body proofs,34,38,33 archived proofs plus one recovered fresh baseline proof; four causal budget gains
+complete object loads,0,5,includes one load without a retained root proof
+complete loads with independent root proof,0,5,iov_iter_alignment root marker recovered in both kernels
+unchecked own bodies,4,5,actual named proofs only; no inference from successful loads
+rejected own bodies,45,40,terminal own-body evidence
+diagnostic-limited final records,0,1,cacheinfo_amd_init_llc_id; no refusal credit from ENOSPC alone
+processed instruction limit,1000000,8000000,privileged program size and verifier work
+pending jump-state limit,8192,16384,"verifier worklist, not BPF stack bytes"
+BPF stack limit bytes,512,512,37 earlier compiler stops remain P work
+call frames,8,8,no observed call-depth failure class
+new source/body execution,0,0,BPF loads only; no target Linux body executes

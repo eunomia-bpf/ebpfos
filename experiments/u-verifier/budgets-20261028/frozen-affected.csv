@@ -1,0 +1,16 @@
+name_list,id,function,before_own,after_own,new_body,lost_body,after_measurement
+old,2530,__flush_tlb_all,admitted,admitted,0,0,completed
+old,723,__native_tlb_flush_global,admitted,admitted,0,0,completed
+old,20872,cmdline_find_option_bool,rejected,admitted,1,0,completed
+old,2529,do_flush_tlb_all,admitted,admitted,0,0,completed
+old,15417,gcd,rejected,rejected,0,0,completed
+old,6675,get_pi_state,rejected,rejected,0,0,completed
+old,15419,lcm,admitted,admitted,0,0,completed
+old,15418,lcm_not_zero,admitted,admitted,0,0,completed
+old,11335,lruvec_lru_size,rejected,rejected,0,0,completed
+old,1495,native_write_cr4,rejected,rejected,0,0,completed
+old,10396,perf_swevent_set_period,rejected,rejected,0,0,completed
+old,18106,ucs_recompose,rejected,rejected,0,0,completed
+old,1393,xfeature_get_offset,rejected,rejected,0,0,completed
+new,20872,cmdline_find_option_bool,rejected,admitted,1,0,completed
+new,1393,xfeature_get_offset,rejected,rejected,0,0,completed

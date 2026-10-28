@@ -1,0 +1,89 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "class_roots": 83,
+  "baseline": "original whole-image records; four exact fresh baseline controls match",
+  "baseline_kernel_sha256": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+  "candidate_kernel_sha256": "6f567b8de8e5d37ccc7d2e8f02d99199d0a5d050995e3ed7e56764ac8e6735c1",
+  "loader_sha256": "4ae11e3c535d702cfff29fac7bade5d7988b289440d46e638fe06e60a7050340",
+  "budgets": {
+    "baseline": {
+      "instructions": 1000000,
+      "pending_jump_states": 8192
+    },
+    "candidate": {
+      "instructions": 8000000,
+      "pending_jump_states": 16384
+    }
+  },
+  "guest": {
+    "memory_mib": 3072,
+    "vcpus": 4,
+    "parallel_guests": 2
+  },
+  "body_execution": false,
+  "combined_A_D": false,
+  "raw": "results/u-priority4-20261027",
+  "source_class": "All 83 original roots whose own load or callee first stopped at a work limit",
+  "native_kernel": "Linux 7.1.8 with the pre-existing project patches; Ubuntu clang 18.1.3 / LLD 18.1.3",
+  "kernel_source_base": "retained .build/wk-link-image/source; not current kernel HEAD",
+  "kernel_commit": "c138fa97cebc6cccb1aa6713de434ef8d6db1ac5",
+  "current_source_compile_diagnostics": [
+    "current-budget-compile/exit.json",
+    "current-budget-compile-f1d983745d6b/exit.json"
+  ],
+  "host_compiled_commits": [
+    "cfbe8e6e558e593721a49db18e19010ff086f2c4",
+    "f1d983745d6b57f4c34b963c6a9195598162e700"
+  ],
+  "baseline_records_reused": 83,
+  "exact_fresh_baseline_controls": 4,
+  "candidate_requests": 85,
+  "main_candidate_guests": 83,
+  "quiet_retry_requests": 2,
+  "main_raw_readbacks": 83,
+  "raw_readback_differences": 0,
+  "new_independent_original_bodies": 4,
+  "lost_observed_bodies": 0,
+  "new_complete_object_loads": 5,
+  "new_complete_loads_with_root_proof": 5,
+  "diagnostic_limited_ids": [
+    1459
+  ],
+  "later_fixed_log_controls": "Four completed fixed controls included; wider quiet and statistics-only diagnostic retries are reported separately",
+  "BPF_inputs_changed": false,
+  "compiler_changed": false,
+  "inserted_runtime_checks": 0,
+  "new_KOperations": 0,
+  "whole_image_census_complete": false,
+  "joint_A_D": false,
+  "headline_changed": false,
+  "final_tiers": "unrecorded; new dependence on raised budgets is recorded per root",
+  "authority": "Original rows only, compacted by ELF/BTF names; unchanged extracted per-object sidecars",
+  "call_bindings_audit": "state-budget-class/binding-audit: all 83 objects match",
+  "history": "Original 30-minute guest has no verdicts; managed owner losses, early terminated batches and the larger-state draft are retained separately without acceptance credit",
+  "recovered_baseline_root_proof": "iov_iter_alignment: fresh fixed-buffer control succeeds independently in both kernels",
+  "archived_baseline_independent_roots": 33,
+  "baseline_independent_roots_with_control": 34,
+  "candidate_independent_roots_with_control": 38,
+  "additional_fixed_control_source": "results/u-priority4-20261027/fixed-log",
+  "additional_fixed_controls_included": [
+    {
+      "mode": "baseline",
+      "id": 15210
+    },
+    {
+      "mode": "candidate",
+      "id": 15210
+    },
+    {
+      "mode": "baseline",
+      "id": 1431
+    },
+    {
+      "mode": "candidate",
+      "id": 1431
+    }
+  ],
+  "statistics_retry_2556": "complete E2BIG at 8000001 instructions; no body marker inferred",
+  "extended_statistics_retry_1459": "active, excluded from completed-verdict counts"
+}

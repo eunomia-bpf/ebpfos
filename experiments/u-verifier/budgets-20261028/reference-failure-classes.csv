@@ -1,0 +1,144 @@
+rank,failure_class,count,source,post_A_D,new_kernel_census
+1,dependency not compiled,10916,whole original 20965-name reference,False,False
+2,admitted,3318,whole original 20965-name reference,False,False
+3,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2205,whole original 20965-name reference,False,False
+4,assembly: typed CPU/context storage binding required,1901,whole original 20965-name reference,False,False
+5,component_link: component unit ABI mismatch: <symbol>,470,whole original 20965-name reference,False,False
+6,btf_prototype: Caller passes invalid args into func## ('<symbol>'),275,whole original 20965-name reference,False,False
+7,pointer_provenance: # invalid mem access 'scalar',228,whole original 20965-name reference,False,False
+8,"pointer_provenance: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",178,whole original 20965-name reference,False,False
+9,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,126,whole original 20965-name reference,False,False
+10,pointer_provenance: # invalid mem access '<symbol>',101,whole original 20965-name reference,False,False
+11,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",90,whole original 20965-name reference,False,False
+12,loop_bound: infinite loop detected at insn #,88,whole original 20965-name reference,False,False
+13,batch_process: load preparation process killed by signal #,86,whole original 20965-name reference,False,False
+14,assembly: opcode=CLI; effect instruction requires its lowering: CLI,81,whole original 20965-name reference,False,False
+15,pointer_provenance: # invalid mem access 'mem_or_null',70,whole original 20965-name reference,False,False
+16,pointer_provenance: # type=scalar expected=fp,52,whole original 20965-name reference,False,False
+17,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,42,whole original 20965-name reference,False,False
+18,codegen: BPF stack limit exceeded,37,whole original 20965-name reference,False,False
+19,verifier_limit: The sequence of # jumps is too complex.,36,whole original 20965-name reference,False,False
+20,"memory_bounds: invalid access to map value, value_size=# off=# size=#",34,whole original 20965-name reference,False,False
+21,codegen: unsupported argument ABI,33,whole original 20965-name reference,False,False
+22,assembly: opcode=STI; effect instruction requires its lowering: STI,31,whole original 20965-name reference,False,False
+23,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,30,whole original 20965-name reference,False,False
+24,assembly: pointer exchange requires source alignment and typed pointer storage,26,whole original 20965-name reference,False,False
+25,return_abi: At subprogram exit the register # is not a scalar value (map_value),24,whole original 20965-name reference,False,False
+26,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",22,whole original 20965-name reference,False,False
+27,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",19,whole original 20965-name reference,False,False
+28,btf_prototype: arg## fixed memory cannot erase typed write authority,18,whole original 20965-name reference,False,False
+29,call_structure: recursive call,15,whole original 20965-name reference,False,False
+30,codegen: only small returns supported,14,whole original 20965-name reference,False,False
+31,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,whole original 20965-name reference,False,False
+32,memory_write_authority: pointer store: destination is not writable,13,whole original 20965-name reference,False,False
+33,"pointer_provenance: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",12,whole original 20965-name reference,False,False
+34,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",11,whole original 20965-name reference,False,False
+35,return_abi: At subprogram exit the register # is not a scalar value (mem),11,whole original 20965-name reference,False,False
+36,batch_timeout: load preparation exceeded compiler timeout,10,whole original 20965-name reference,False,False
+37,verifier_limit: BPF program is too large. Processed # insn,10,whole original 20965-name reference,False,False
+38,component_link: component unit duplicate state needs binding: pmu,9,whole original 20965-name reference,False,False
+39,no_diagnostic,9,whole original 20965-name reference,False,False
+40,"offset_bounds: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",9,whole original 20965-name reference,False,False
+41,btf_metadata: pointer store: stored value is not a BTF pointer,9,whole original 20965-name reference,False,False
+42,pointer_provenance: # bitwise operator |= on pointer prohibited,9,whole original 20965-name reference,False,False
+43,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,8,whole original 20965-name reference,False,False
+44,"pointer_provenance: # pointer arithmetic on ptr_or_null_ prohibited, null-check it first",8,whole original 20965-name reference,False,False
+45,global_linkage: callback function not static,8,whole original 20965-name reference,False,False
+46,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,8,whole original 20965-name reference,False,False
+47,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,8,whole original 20965-name reference,False,False
+48,"pointer_provenance: # type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",8,whole original 20965-name reference,False,False
+49,memory_write_authority: # cannot write into rdonly_untrusted_mem,8,whole original 20965-name reference,False,False
+50,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,7,whole original 20965-name reference,False,False
+51,field_authority: pointer store: field authority missing for func## type=# off=# size=#,7,whole original 20965-name reference,False,False
+52,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",7,whole original 20965-name reference,False,False
+53,component_link: component unit duplicate state needs binding: init_uts_ns,7,whole original 20965-name reference,False,False
+54,memory_alignment: misaligned access off (#; #)+# size #,7,whole original 20965-name reference,False,False
+55,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,6,whole original 20965-name reference,False,False
+56,"pointer_provenance: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",6,whole original 20965-name reference,False,False
+57,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),6,whole original 20965-name reference,False,False
+58,memory_bounds: access beyond BTF type bounds,5,whole original 20965-name reference,False,False
+59,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,5,whole original 20965-name reference,False,False
+60,offset_bounds: value -# makes map_value pointer be out of bounds,5,whole original 20965-name reference,False,False
+61,btf_prototype: arg## byte buffer cannot erase untrusted provenance,5,whole original 20965-name reference,False,False
+62,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",5,whole original 20965-name reference,False,False
+63,pointer_provenance: Possibly NULL pointer passed to trusted arg0,5,whole original 20965-name reference,False,False
+64,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,4,whole original 20965-name reference,False,False
+65,assembly: opcode=MOV64cr; control-register transfer lacks its reviewed full-width operation,4,whole original 20965-name reference,False,False
+66,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,4,whole original 20965-name reference,False,False
+67,blocked_subprogram: verifier_limit,4,whole original 20965-name reference,False,False
+68,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,4,whole original 20965-name reference,False,False
+69,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),4,whole original 20965-name reference,False,False
+70,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",4,whole original 20965-name reference,False,False
+71,no_diagnostic: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,4,whole original 20965-name reference,False,False
+72,codegen: unimplemented opcode,4,whole original 20965-name reference,False,False
+73,return_abi: At subprogram exit the register # is not a scalar value (mem_or_null),4,whole original 20965-name reference,False,False
+74,assembly: opcode=STAC; effect instruction requires its lowering: STAC,4,whole original 20965-name reference,False,False
+75,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",3,whole original 20965-name reference,False,False
+76,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,3,whole original 20965-name reference,False,False
+77,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,whole original 20965-name reference,False,False
+78,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,whole original 20965-name reference,False,False
+79,codegen: aggregate returns are not supported,3,whole original 20965-name reference,False,False
+80,"pointer_provenance: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",3,whole original 20965-name reference,False,False
+81,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),3,whole original 20965-name reference,False,False
+82,other: pointer store: immediate is not a nullable null pointer,3,whole original 20965-name reference,False,False
+83,offset_bounds: value -# makes ptr_ pointer be out of bounds,2,whole original 20965-name reference,False,False
+84,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,whole original 20965-name reference,False,False
+85,other: type_id=# offset=# size=# Invalid size,2,whole original 20965-name reference,False,False
+86,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,2,whole original 20965-name reference,False,False
+87,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",2,whole original 20965-name reference,False,False
+88,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,whole original 20965-name reference,False,False
+89,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,whole original 20965-name reference,False,False
+90,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",2,whole original 20965-name reference,False,False
+91,pointer_provenance: nonzero byte count requires a non-NULL buffer,2,whole original 20965-name reference,False,False
+92,offset_bounds: value -# makes mem pointer be out of bounds,2,whole original 20965-name reference,False,False
+93,global_linkage: load succeeded without independent global-root prototype verification,2,whole original 20965-name reference,False,False
+94,other: pointer store: stored value is untrusted or expired,2,whole original 20965-name reference,False,False
+95,"pointer_provenance: # pointer arithmetic on rdonly_mem_or_null prohibited, null-check it first",2,whole original 20965-name reference,False,False
+96,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,whole original 20965-name reference,False,False
+97,btf_prototype: arg## has invalid combination of tags,2,whole original 20965-name reference,False,False
+98,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),2,whole original 20965-name reference,False,False
+99,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,whole original 20965-name reference,False,False
+100,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,whole original 20965-name reference,False,False
+101,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",1,whole original 20965-name reference,False,False
+102,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,whole original 20965-name reference,False,False
+103,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,whole original 20965-name reference,False,False
+104,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,whole original 20965-name reference,False,False
+105,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,whole original 20965-name reference,False,False
+106,"codegen: only small returns supported
+
+bpf_natural_spills genregs_set slots=#",1,whole original 20965-name reference,False,False
+107,assembly: opcode=LTRr; effect instruction requires its lowering: LTRr,1,whole original 20965-name reference,False,False
+108,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,whole original 20965-name reference,False,False
+109,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,whole original 20965-name reference,False,False
+110,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,1,whole original 20965-name reference,False,False
+111,"pointer_provenance: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",1,whole original 20965-name reference,False,False
+112,return_abi: At subprogram exit the register # is not a scalar value (ptr_),1,whole original 20965-name reference,False,False
+113,no_diagnostic_store,1,whole original 20965-name reference,False,False
+114,"codegen: only small returns supported
+
+bpf_natural_spills exit_robust_list slots=#",1,whole original 20965-name reference,False,False
+115,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,1,whole original 20965-name reference,False,False
+116,"pointer_provenance: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,whole original 20965-name reference,False,False
+117,btf_prototype: arg## probe-only provenance cannot establish nonnull,1,whole original 20965-name reference,False,False
+118,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,whole original 20965-name reference,False,False
+119,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),1,whole original 20965-name reference,False,False
+120,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,whole original 20965-name reference,False,False
+121,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),1,whole original 20965-name reference,False,False
+122,"codegen: only small returns supported
+
+bpf_natural_spills __x64_sys_mount slots=#",1,whole original 20965-name reference,False,False
+123,"codegen: only small returns supported
+
+bpf_natural_spills copy_mnt_id_req slots=#",1,whole original 20965-name reference,False,False
+124,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,whole original 20965-name reference,False,False
+125,stack: invalid variable-offset write to stack # var_off=(#; #) off=# size=#,1,whole original 20965-name reference,False,False
+126,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,1,whole original 20965-name reference,False,False
+127,"pointer_provenance: # type=ptr_ expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted",1,whole original 20965-name reference,False,False
+128,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,1,whole original 20965-name reference,False,False
+129,"codegen: aggregate returns are not supported
+
+bpf_natural_spills find_cpio_data slots=#",1,whole original 20965-name reference,False,False
+130,"pointer_provenance: # type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",1,whole original 20965-name reference,False,False
+131,stack: invalid write to stack # off=# size=#,1,whole original 20965-name reference,False,False
+132,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,whole original 20965-name reference,False,False
+133,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,whole original 20965-name reference,False,False
