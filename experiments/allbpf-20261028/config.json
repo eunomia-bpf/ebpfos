@@ -1,0 +1,8 @@
+{
+  "lane": "ALLBPF",
+  "starting_compiled": 16830,
+  "raw": "results/allbpf-20261028",
+  "inputs": "/workspaces/allbpf-inputs",
+  "kernel_base": "27c118c018052a1d17a1aef7a20dbd503ae95599",
+  "scope": "Privileged trusted BPF compilation and existing entry-link transaction; trusted is not a safety proof"
+}

@@ -15,6 +15,18 @@
    - changed functions (agent edits, real fixes) verified and checked against their original by the differential contract.
 3. **End state.** Every function runs as verified eBPF. Native exceptions are zero.
 
+## Trusted eBPF tier
+
+At the operator's request (2026-10-28), unmodified kernel-source programs may
+load through a privileged trusted tier while verification coverage grows.
+The existing verifier performs instruction preparation, call resolution,
+relocations and JIT fixups, without the safety proof. The administrator trusts
+the source, compiler and supplied stack sizes, as with native kernel modules.
+Only the verified tier carries the verifier's safety claim. Program inspection
+and run results distinguish verified, trusted and native counts. Trusted
+programs use the existing entry link and transaction; no per-call checks are
+added. The end state remains verified eBPF with zero native exceptions.
+
 ## Architecture as built
 
 The interface in [linking.md](linking.md) supersedes the ioctl journal interface and the per-task table described here. The mechanism stays the same.

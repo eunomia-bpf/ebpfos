@@ -1,0 +1,6 @@
+stage,metric,value,unit,detail
+intake,requested_compiled_originals,16830,functions,operator baseline
+intake,saved_compiled_originals,16837,functions,latest saved census; not a trusted load count
+intake,saved_compiled_helpers,517,functions,helpers separate from original image
+interface,trusted_export_blocker,1,source check,function_contract.h requires func_info_aux[index].verified; unchanged V path
+interface,ftrace_batch_blocker,1,source check,BPF_LINK_CREATE refuses set->has_ftrace with EOPNOTSUPP; unchanged V path

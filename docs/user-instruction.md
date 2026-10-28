@@ -888,3 +888,25 @@ Recorded 2026-10-28. Stronger guarantees and the paper plan were added to docs/d
 > 干嘛是你来? 别人来
 
 Recorded 2026-10-28. The coordinator stopped its own research. Temporary assistant lane RELWORK does the systematic related-work search and feeds docs/related-work/ and the formal paper.
+
+> ALLBPF: the whole kernel running in eBPF form. Add the privileged trusted load path for programs compiled from unmodified kernel source. It runs the verifier rewriting and fixup passes that the JIT needs (call resolution, relocations, inlining) but not the safety proof, and it records each program tier. Keep the change minimal and generic. Link every compiled function in place as eBPF through the existing link mechanism, as F1 did for native versions, with one transaction and restore. Run the KVM workloads and compare outputs and per-call cost against native. Report three counts separately: verified, trusted and native. Start from the current compiled set (16,830); the per-CPU (U) and callx (CALLX) gains join when they land. Lane V owns the link interface: use its existing journal and entry path and do not change them.
+
+Recorded 2026-10-28. Temporary ALLBPF lane; results append to its CSV and one analysis is written at the finished milestone.
+
+> 3. 验证器过不了的先不卡，先把整个 OS 用 eBPF 编出来跑起来 … 这个还差多少? 是不是现在立刻做
+
+Recorded 2026-10-28. The trusted eBPF tier was adopted (docs/design/staged-plan.md, changes.md), and temporary lane ALLBPF starts now (implementation.md, priority 1).
+
+> 我们要满足的性质： 时空版本一致性。任何一次执行，都等价于每个逻辑操作（一次系统调用、一次对象操作、一次中断处理）完整地落在一套版本配置里的执行。我们能先做出一个比较大的通用的形式化语义的贡献吗?
+
+Recorded 2026-10-28. The plan is a general formal semantics (calculus, property, static conditions, soundness, Lean mechanization, eBPFOS plus one non-kernel instance), added to docs/design/consistency.md. Lane FORMAL starts.
+
+> 为什么能做成通用的、大一点的贡献 … 计划的四层贡献 … 这个是不是还能有更强的保证? 你想想? 这个 lane 要让它直接去写论文
+
+Recorded 2026-10-28. Stronger guarantees and the paper plan were added to docs/design/consistency.md. FORMAL writes the paper with the proofs.
+
+> 也得进一步搜索 related work, 按照 auto research 的流程
+
+> 干嘛是你来? 别人来
+
+Recorded 2026-10-28. The coordinator stopped its own research. Temporary assistant lane RELWORK does the systematic related-work search and feeds docs/related-work/ and the formal paper.
