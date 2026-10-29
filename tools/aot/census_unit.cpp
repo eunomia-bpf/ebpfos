@@ -4,15 +4,22 @@
 #include "../componentizer/whole_kernel/btf_function_names.h"
 #include "../componentizer/debug_linkage.h"
 #include "../componentizer/native_import_names.h"
+#include "native_cursor_abi.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
+#include "llvm/Support/JSON.h"
+#include "llvm/Transforms/IPO/GlobalDCE.h"
+#include "llvm/Transforms/IPO/StripSymbols.h"
+#include <set>
 
 using namespace llvm;
 
 int main(int argc, char **argv) {
+  bool capturesOnly = argc == 5 && StringRef(argv[1]) == "--captures";
+  if (capturesOnly) { --argc; ++argv; }
   if (argc != 4) {
     errs() << "census-unit LOWERED_BC FUNCTION OUTPUT_BC\n";
     return 2;
@@ -24,6 +31,52 @@ int main(int argc, char **argv) {
   auto *root = module->getFunction(argv[2]);
   if (!root || root->isDeclaration() || !Triple(module->getTargetTriple()).isBPF())
     return 2;
+  SmallVector<Constant *, 32> captureWork{root};
+  SmallPtrSet<Constant *, 32> captureSeen;
+  std::set<std::string> captures;
+  SmallVector<StringRef, 32> kinds;
+  context.getMDKindNames(kinds);
+  auto foundKind = llvm::find(kinds, "ebpfos.runtime.capture");
+  std::optional<unsigned> captureKind;
+  if (foundKind != kinds.end()) captureKind = foundKind - kinds.begin();
+  while (!captureWork.empty()) {
+    Constant *value = captureWork.pop_back_val();
+    if (!captureSeen.insert(value).second) continue;
+    if (auto *function = dyn_cast<Function>(value)) {
+      for (BasicBlock &block : *function)
+        for (Instruction &instruction : block)
+          for (Value *operand : instruction.operands())
+            if (auto *constant = dyn_cast<Constant>(operand)) captureWork.push_back(constant);
+    } else {
+      if (auto *global = dyn_cast<GlobalVariable>(value))
+        if (auto *record = captureKind ? global->getMetadata(*captureKind) : nullptr)
+          if (record->getNumOperands() == 2) {
+            auto *group = dyn_cast<MDString>(record->getOperand(0));
+            auto *status = dyn_cast<MDString>(record->getOperand(1));
+            if (group && status && status->getString() == "bound")
+              captures.insert(group->getString().str());
+          }
+      for (Value *operand : value->operands())
+        if (auto *constant = dyn_cast<Constant>(operand)) captureWork.push_back(constant);
+    }
+  }
+  if (capturesOnly) {
+    std::error_code error;
+    raw_fd_ostream output(argv[3], error);
+    if (error) return 2;
+    json::Array groups;
+    for (auto &name : captures) groups.push_back(name);
+    output << json::Value(std::move(groups)) << '\n';
+    return 0;
+  }
+  SmallVector<Function *, 16> functions;
+  for (Function &function : *module) functions.push_back(&function);
+  for (Function *function : functions)
+    if (!aot::restoreCursorResult(*function)) {
+      errs() << "unrestored native cursor ABI: " << function->getName() << '\n';
+      return 1;
+    }
+  root = module->getFunction(argv[2]);
   // The census has already lowered the body. These changes describe its
   // existing native boundaries; no optimization or source rewrite is run.
   for (Function &function : *module) {
@@ -43,6 +96,43 @@ int main(int argc, char **argv) {
     }
   }
   wk::appendTrustedEntry(*module, *root, ("component/" + root->getName()).str(), "");
+  // Native Kbuild already retains boot registrations and their storage. A
+  // build-only admission object needs only operands reached from its bodies;
+  // llvm.used is linker retention, not an observable source address use.
+  for (StringRef name : {"llvm.used", "llvm.compiler.used"})
+    if (auto *retention = module->getNamedGlobal(name)) retention->eraseFromParent();
+  SmallVector<Constant *, 32> pending;
+  SmallPtrSet<Constant *, 32> reached;
+  for (Function &function : *module)
+    for (BasicBlock &block : function)
+      for (Instruction &instruction : block)
+        for (Value *operand : instruction.operands())
+          if (auto *constant = dyn_cast<Constant>(operand)) pending.push_back(constant);
+  while (!pending.empty()) {
+    Constant *value = pending.pop_back_val();
+    if (!reached.insert(value).second) continue;
+    if (isa<Function>(value)) continue;
+    for (Value *operand : value->operands())
+      if (auto *constant = dyn_cast<Constant>(operand)) pending.push_back(constant);
+  }
+  for (GlobalVariable &global : module->globals())
+    if (global.hasInitializer() && !global.hasAppendingLinkage() &&
+        global.getName() != "__wk_license" && !reached.contains(&global)) {
+      global.setLinkage(GlobalValue::InternalLinkage);
+      global.setComdat(nullptr);
+    }
+  ModuleAnalysisManager analyses;
+  GlobalDCEPass().run(*module, analyses);
+  if (auto *units = module->getNamedMetadata("llvm.dbg.cu"))
+    for (MDNode *node : units->operands())
+      if (auto *unit = dyn_cast<DICompileUnit>(node)) {
+        unit->replaceEnumTypes(nullptr);
+        unit->replaceRetainedTypes(nullptr);
+        unit->replaceGlobalVariables(nullptr);
+        unit->replaceImportedEntities(nullptr);
+        unit->replaceMacros(nullptr);
+      }
+  StripDeadDebugInfoPass().run(*module, analyses);
   wk::nameBtfFunctions(*module, true);
   if (verifyModule(*module, &errs())) return 1;
   std::error_code error;

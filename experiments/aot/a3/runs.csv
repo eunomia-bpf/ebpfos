@@ -1,2 +1,3 @@
-step,verified,trusted,native,init_verified,init_trusted,init_native,comparisons,matched,raw
-init-pilot,11,49,23149,11,49,1688,11,11,results/aotall-a3/init-boot
+step,verified,trusted,native,init_verified,init_trusted,init_native,comparisons,matched,raw,verdict,failure
+init-pilot,11,49,23149,11,49,1688,11,11,results/aotall-a3/init-boot,passed,
+growth-before-cursor-ABI-repair,1311,6990,15012,55,293,1400,0,0,results/aotall-a3/growth-boot,failed,early ACPI printk: census cursor offset exposed as native pointer; growth-logbuf.txt

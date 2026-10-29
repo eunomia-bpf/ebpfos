@@ -1072,3 +1072,9 @@ Recorded 2026-10-29. SCREEN owns this census change; WK leaves compiled_calls.py
 Recorded 2026-10-29. WK starts W4 immediately and leaves the detached census alone until it ends.
 
 2026-10-29, TIER task: "load every component in the whole-image transaction in the verified tier whenever its programs pass the verifier." "go through the privileged trusted path only when it rejects them, with the rejection reason recorded per function." "Report per-function verified, trusted and native counts in the transaction result."
+
+## 2026-10-29 AOTALL A3
+
+> Your item is A3: build the ahead-of-time image from every function the census compiles, boot code and __init included. A2 (experiments/aot/a2/analysis.md) linked only W2's 2,561 prepared bodies, so its 1,748 init definitions stayed native.
+
+> It is done when every census-compiled function that the JIT accepts runs from the image, the image boots, and the outputs match native.

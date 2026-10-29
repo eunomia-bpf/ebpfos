@@ -36,8 +36,11 @@ def run(args):
                    '--native', str(args.native), '--objtool', str(args.objtool),
                    '--config', str(args.config), '--source-config', str(args.source_config),
                    '--memory-mib', str(args.memory_mib), '--timeout-seconds', str(args.timeout_seconds)]
-        (folder/'command.json').write_text(json.dumps(command)+'\n')
-        with (args.run/(label+'.log')).open('w') as stream:
+        if args.collect_only:
+            command.append('--collect-only')
+        (folder/('collect-command.json' if args.collect_only else 'command.json')).write_text(json.dumps(command)+'\n')
+        log_name = label+('-collect.log' if args.collect_only else '.log')
+        with (args.run/log_name).open('w') as stream:
             rc = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT).returncode
         if rc:
             failures.append(dict(batch=label, rc=rc))
@@ -50,7 +53,9 @@ def run(args):
                     manifests[key] = entry
         # Save the current build input after each completed guest. No failed
         # transport is relabelled as a compiler or verifier rejection.
-        (args.output/'manifest.json').write_text(json.dumps(list(manifests.values()), indent=2)+'\n')
+        temporary = args.output/'manifest.json.new'
+        temporary.write_text(json.dumps(list(manifests.values()), indent=2)+'\n')
+        temporary.replace(args.output/'manifest.json')
         (args.output/'transport-failures.json').write_text(json.dumps(failures, indent=2)+'\n')
         print(label, 'complete' if not rc else 'transport failed', flush=True)
     if failures:
@@ -65,6 +70,7 @@ def main():
     parser.add_argument('--batch-size', type=int, default=2048)
     parser.add_argument('--memory-mib', type=int, default=4096)
     parser.add_argument('--timeout-seconds', type=int, default=1200)
+    parser.add_argument('--collect-only', action='store_true')
     args = parser.parse_args()
     if min(args.batch_size, args.memory_mib, args.timeout_seconds) <= 0:
         parser.error('batch size, memory and timeout must be positive')

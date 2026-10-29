@@ -43,3 +43,12 @@ the combined tables; KVM then passes all seven alternatives, static-key and
 static-call checks. Raw failure: `results/aot-a1/patch-probe.log`; completed
 control: `results/aot-a1/patch-probe-3/`. This adds real kernel-patcher evidence
 to the earlier host control without changing its original scope.
+
+The October 29 A3 census exports also expose existing `EX_TYPE_BPF` records.
+Their fixup field holds the faulting instruction length and destination
+register offset; it has no code relocation. Objtool must model continuation
+after that instruction, and both the build-time and module exception-table
+sorters must preserve this scalar while relocating ordinary fixup addresses.
+Host controls exercise mixed records and objtool's real ELF reader. They are
+not evidence that the corrected full image has booted. Failed exports remain
+under `results/aotall-a3/abi-export/`.

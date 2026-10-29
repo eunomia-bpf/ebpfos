@@ -101,6 +101,61 @@ def test_compiler_subprogram_is_linked_with_its_original_caller(tmp_path):
     subprocess.run([binary], check=True)
 
 
+def test_consumed_runtime_capture_removes_only_the_old_patch_operand(tmp_path):
+    source, native = tmp_path/'native.S', tmp_path/'native.o'
+    source.write_text('''
+.section .text.changed,"ax",@progbits
+.globl changed
+.type changed,@function
+changed: .byte 0x48,0xb8
+.Lchanged: .quad 0x123456789abcdef
+ret
+.size changed,.-changed
+.section .text.retained,"ax",@progbits
+.globl retained
+.type retained,@function
+retained: .byte 0x48,0xb8
+.Lretained: .quad 0x123456789abcdef
+ret
+.size retained,.-retained
+.data
+.globl cache
+.type cache,@object
+cache: .quad 27
+.size cache,8
+.section runtime_ptr_cache,"a",@progbits
+.long .Lchanged-.
+.long .Lretained-.
+.section .note.GNU-stack,"",@progbits
+''')
+    execute('clang-18', '-c', str(source), '-o', str(native))
+    source = tmp_path/'new.c'
+    source.write_text('extern long cache; long changed(void) { return cache; }')
+    obj = tmp_path/'jit.o'
+    execute('clang-18', '-O2', '-fno-pic', '-fno-pie', '-fno-addrsig', '-fno-asynchronous-unwind-tables',
+            '-c', str(source), '-o', str(obj))
+    entry = dict(function='changed', object=str(obj), tier='trusted')
+    with pytest.raises(ValueError, match='bound compiler capture'):
+        link(native, tmp_path/'refused.o', tmp_path/'refused.csv', replacements=[entry])
+    entry['runtime_captures'] = ['runtime_ptr_cache']
+    output = tmp_path/'image.o'
+    link(native, output, tmp_path/'tiers.csv', replacements=[entry])
+    source.write_text('''
+#include <stdint.h>
+extern long cache;
+extern long changed(void), retained(void);
+extern int32_t __start_runtime_ptr_cache[], __stop_runtime_ptr_cache[];
+int main(void) {
+    int32_t *record=__start_runtime_ptr_cache;
+    return changed()!=27 || __stop_runtime_ptr_cache-record!=1 ||
+           (char *)record+*record!=(char *)retained+2;
+}
+''')
+    binary = tmp_path/'image'
+    execute('clang-18', '-no-pie', str(source), str(output), '-o', str(binary))
+    subprocess.run([binary], check=True)
+
+
 def test_jit_object_replaces_body_preserving_prefix_calls_and_init(tmp_path):
     source, native = tmp_path/'native.c', tmp_path/'native.o'
     source.write_text('''

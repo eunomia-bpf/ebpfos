@@ -114,7 +114,9 @@ def link(source, output, record, *, census=None, replacements=None, btf_ids=None
             row['offline_tier'] = next(iter(values)) if len(values) == 1 else ''
     # Read-only image data: no checks or counters run.
     if objects:
-        replace_functions(image, objects, record_sizes=record_sizes, decoder=decoder)
+        replace_functions(image, objects, record_sizes=record_sizes, decoder=decoder,
+                          runtime_captures={entry['function']: entry.get('runtime_captures', [])
+                                            for entry in replacements or []})
         # Aliases of a replaced body have the same tier and the new size.
         sizes = {(name, sec): size for _, name, sec, _, size in image.functions()}
         for row, (_, name, sec, _, _) in zip(rows, (f for f in functions if f[2] in selected)):

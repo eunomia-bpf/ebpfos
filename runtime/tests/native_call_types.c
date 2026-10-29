@@ -35,6 +35,18 @@ int main(void)
  assert(!btf_native_scalar_proto_match(btf, narrow, btf, source));
  int aggregate = prototype(btf, meta, meta, 2);
  assert(!btf_native_scalar_proto_match(btf, aggregate, btf, aggregate));
+ int wrapped = btf__add_struct(btf, "pte_t", 8);
+ assert(!btf__add_field(btf, "pte", unsigned_word, 0, 0));
+ int wrapper_proto = prototype(btf, wrapped, wrapped, 2);
+ assert(btf_native_scalar_proto_match(btf, unsigned_wide, btf, wrapper_proto));
+ assert(btf_native_scalar_proto_match(btf, wrapper_proto, btf, unsigned_wide));
+ int address_result = prototype(btf, unsigned_word, opaque, 2);
+ assert(btf_native_scalar_proto_match(btf, address_result, btf, retained));
+ assert(!btf_native_scalar_proto_match(btf, narrow, btf, address_result));
+ int padded = btf__add_struct(btf, "padded", 8);
+ assert(!btf__add_field(btf, "value", integer, 0, 0));
+ assert(!btf_native_scalar_proto_match(btf, unsigned_wide, btf,
+                                      prototype(btf, padded, padded, 2)));
  int variadic = prototype(btf, integer, 0, 1);
  assert(!btf_native_scalar_proto_match(btf, variadic, btf, variadic));
  int void_result = prototype(btf, 0, integer, 1);

@@ -18,7 +18,8 @@ from tools.aot.prepare import prepare as prepare_export
 from tools.aot.link import write_tiers
 
 
-def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=False, limit=None):
+def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=False, limit=None,
+            reuse_lowered=None):
     census, output = Path(census), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     image = ELF(native)
@@ -41,7 +42,10 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         source, load, obj = (folder/n for n in ('source.bc', 'load.bc', 'program.o'))
         record = dict(id=index, function=name, native_sections=';'.join(functions.get(name, [])),
                       status='', error='')
-        source.write_bytes(gzip.decompress((census/'units'/f'{index}.bc.gz').read_bytes()))
+        if reuse_lowered:
+            source.symlink_to((Path(reuse_lowered)/str(index)/'source.bc').resolve())
+        else:
+            source.write_bytes(gzip.decompress((census/'units'/f'{index}.bc.gz').read_bytes()))
         commands = [[str(compiler), str(source), name, str(load)],
                     [str(codegen), '-mtriple=bpf', '-mcpu=v4', '-stack-size-section',
                      '-filetype=obj', str(load), '-o', str(obj)]]
@@ -78,9 +82,11 @@ def main():
     parser.add_argument('--jobs', type=int, default=4)
     parser.add_argument('--init-only', action='store_true')
     parser.add_argument('--limit', type=int)
+    parser.add_argument('--reuse-lowered', type=Path,
+                        help='reuse a retained AOT preparation directory instead of copying its lowered units')
     args = parser.parse_args()
     prepare(args.census, args.native, args.output, args.compiler.resolve(), args.codegen.resolve(),
-            jobs=args.jobs, init_only=args.init_only, limit=args.limit)
+            jobs=args.jobs, init_only=args.init_only, limit=args.limit, reuse_lowered=args.reuse_lowered)
 
 
 if __name__ == '__main__':

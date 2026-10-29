@@ -1,0 +1,20 @@
+class,functions
+selected,8149
+load: native import prototype or layout mismatch,2967
+compiler: kernel-globals,2261
+load: retained boot storage imports,1885
+load: other refusal errno -2,1373
+load: variadic native imports,1104
+load: missing native import BTF,1095
+load: other refusal errno -3,656
+load: other refusal errno -22,517
+load: other refusal errno -16,281
+objtool: BPF scalar exception fixup,238
+compiler: assembly-requirements,185
+JIT: export errno 95,119
+link: native_patch_sites_without_mapping: alternative,104
+compiler: codegen,89
+link: shared_native_section,71
+packaging: unresolved native assembly-role import,38
+objtool: other refusal,6
+load: other refusal errno -7,1

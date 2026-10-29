@@ -46,3 +46,78 @@ long entry(long x) {
         ['llvm-readelf-18', '--elf-output-style=JSON', '--stack-sizes', obj]))[0]['StackSizes']
     expected = {name: row['Entry']['Size'] for row in records for name in row['Entry']['Functions']}
     assert frames(obj) == expected
+
+
+def test_native_retention_does_not_import_unrelated_boot_storage(tmp_path):
+    source = tmp_path/'retention.c'
+    source.write_text('''
+extern long native_boot_stack[];
+__attribute__((used, weak)) void *boot_template = native_boot_stack;
+__attribute__((section(".init.text"))) long boot(long x) { return x+1; }
+''')
+    before, after = tmp_path/'before.bc', tmp_path/'after.bc'
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm', '-c',
+                    source, '-o', before], check=True)
+    subprocess.run([build('../aot/census_unit.cpp'), before, 'boot', after], check=True)
+    text = subprocess.check_output(['llvm-dis-18', after, '-o', '-'], text=True)
+    assert '@boot_template' not in text and '@native_boot_stack' not in text
+    for name, path in [('before', before), ('after', after)]:
+        subprocess.run(['llvm-extract-18', '--func=boot', path, '-o',
+                        tmp_path/(name+'.root.bc')], check=True)
+    subprocess.run(['llvm-diff-18', tmp_path/'before.root.bc', tmp_path/'after.root.bc'], check=True)
+
+
+def test_cursor_codec_is_restored_at_native_symbols_and_calls(tmp_path):
+    source = tmp_path/'cursor.ll'
+    source.write_text('''
+target triple = "bpf"
+target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
+define i64 @writer(ptr %p, i32 %n) #0 !dbg !7 !ebpfos.source.value-abi !10 {
+  store i8 42, ptr %p
+  ret i64 8
+}
+define ptr @caller(ptr %p, i32 %n) !dbg !8 {
+  %offset = call i64 @writer(ptr %p, i32 %n), !dbg !11
+  %decoded = getelementptr i8, ptr %p, i64 %offset
+  ret ptr %decoded
+}
+attributes #0 = { "ebpfos.cursor.result"="0" }
+!llvm.dbg.cu = !{!0}
+!llvm.module.flags = !{!9}
+!0 = distinct !DICompileUnit(language: DW_LANG_C99, file: !1, producer: "test", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug)
+!1 = !DIFile(filename: "cursor.c", directory: "/")
+!2 = !DIBasicType(name: "char", size: 8, encoding: DW_ATE_signed_char)
+!3 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !2, size: 64)
+!4 = !DIBasicType(name: "int", size: 32, encoding: DW_ATE_signed)
+!5 = !DISubroutineType(types: !6)
+!6 = !{!3, !3, !4}
+!7 = distinct !DISubprogram(name: "writer", scope: !1, file: !1, line: 1, type: !5, scopeLine: 1, spFlags: DISPFlagDefinition, unit: !0)
+!8 = distinct !DISubprogram(name: "caller", scope: !1, file: !1, line: 2, type: !5, scopeLine: 2, spFlags: DISPFlagDefinition, unit: !0)
+!9 = !{i32 2, !"Debug Info Version", i32 3}
+!10 = !{!5}
+!11 = !DILocation(line: 2, column: 1, scope: !8)
+''')
+    packaged = tmp_path/'packaged.bc'
+    subprocess.run([build('../aot/census_unit.cpp'), source, 'caller', packaged], check=True)
+    text = subprocess.check_output(['llvm-dis-18', packaged, '-o', '-'], text=True)
+    assert 'define ptr @writer(' in text and 'call ptr @writer(' in text
+    assert 'ebpfos.cursor.result' not in text and '%decoded =' not in text
+    subprocess.run(['clang-18', '-Wno-override-module', '-x', 'ir', '-c', packaged,
+                    '-o', tmp_path/'packaged.o'], check=True)
+    (tmp_path/'main.c').write_text('''
+extern char *writer(char *, int), *caller(char *, int);
+int main(void) {
+  char data[16] = {0};
+  if (writer(data, 1) != data+8 || caller(data, 2) != data+8 || data[0] != 42) return 1;
+  for (int i=1; i<16; ++i) if (data[i]) return 2;
+  return 0;
+}
+''')
+    subprocess.run(['clang-18', tmp_path/'main.c', tmp_path/'packaged.o', '-o',
+                    tmp_path/'check'], check=True)
+    subprocess.run([tmp_path/'check'], check=True)
+    source.write_text(source.read_text().replace('%decoded = getelementptr i8, ptr %p, i64 %offset',
+        '%decoded = inttoptr i64 %offset to ptr'))
+    result = subprocess.run([build('../aot/census_unit.cpp'), source, 'caller', packaged],
+                            capture_output=True, text=True)
+    assert result.returncode and 'unrestored native cursor ABI: writer' in result.stderr

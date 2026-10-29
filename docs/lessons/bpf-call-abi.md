@@ -1,5 +1,16 @@
 # Native call ABIs exceeded BPF registers and return forms
 
+The October 29 A3 image fails during ACPI logging when a census writer is
+installed directly under its native symbol. `ebpfos.cursor.result` explicitly
+encodes a pointer result as an offset from an input; native callers still
+expect the pointer. Equal register widths do not establish equal values.
+Restore the original pointer at each exported definition and remove the
+matching compiler-owned decoder at retained calls. Refuse an unexplained
+scalar use. This is a compile-time ABI repair, with no extra call or run-time
+check. The panic ring buffer is retained in
+`results/aotall-a3/growth-logbuf.txt`; the host conversion control passes,
+while the larger corrected image remains under construction.
+
 The following [C record-result class/CSVs](../../experiments/p-native-record-20261028/analysis.md)
 finds 50 callers whose native result is already an integer register but whose
 logical BTF result is a C record. All 2,051 observed physical signatures in

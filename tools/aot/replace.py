@@ -51,7 +51,7 @@ def remap_addrsig(data, symbols):
     return bytes(output)
 
 
-def remove_native_sites(image, replaced, record_sizes, decoder):
+def remove_native_sites(image, replaced, record_sizes, decoder, consumed_sites=None):
     original = list(zip(image.symbol_sections, (s[4] for s in image.symbols)))
     removed = {}
     for rel in image.sections:
@@ -59,14 +59,20 @@ def remove_native_sites(image, replaced, record_sizes, decoder):
             continue
         target_index = rel.header[7]
         target = image.sections[target_index]
-        if target.name not in SITE_RECORDS:
+        runtime_capture = target.name.startswith(('runtime_ptr_', 'runtime_shift_'))
+        if target.name not in SITE_RECORDS and not runtime_capture:
             continue
-        width = record_sizes.get(target.name, SITE_RECORDS[target.name])
+        width = record_sizes.get(target.name, SITE_RECORDS.get(target.name, 4))
         records = relocations(rel)
         sites = [offset for offset, info, _ in records
                  if image.symbol_sections[info >> 32] in replaced]
         if not sites:
             continue
+        if runtime_capture:
+            for _, info, _ in records:
+                section = image.symbol_sections[info >> 32]
+                if section in replaced and target.name not in (consumed_sites or {}).get(section, ()):
+                    raise ValueError('Replaced runtime patch lacks a bound compiler capture: '+target.name)
         if not width:
             raise ValueError('Native patch table needs its image BTF layout: '+target.name)
         dead = {offset//width for offset in sites}
@@ -135,7 +141,7 @@ def remove_native_sites(image, replaced, record_sizes, decoder):
         rel.data = b''.join(RELA.pack(*r) for r in records)
 
 
-def replace_functions(image, entries, *, record_sizes=None, decoder=None):
+def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtime_captures=None):
     """entries: native symbol name -> JIT object path; returns replaced names.
 
     Aliases share the same new body. Native entry padding stays before its
@@ -164,7 +170,9 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None):
             raise ValueError('JIT object must define its original function at offset zero: '+name)
         plan.append((name, index, section, prefix, aliases, jit, roots[0]))
     replaced = {p[2] for p in plan}
-    remove_native_sites(image, replaced, record_sizes or {}, decoder)
+    consumed_sites = {section: (runtime_captures or {}).get(name, ())
+                      for name, _, section, _, _, _, _ in plan}
+    remove_native_sites(image, replaced, record_sizes or {}, decoder, consumed_sites)
     # Native metadata which names an interior instruction must be regenerated.
     allowed = {'__patchable_function_entries', '.discard.addressable'}
     starts = {p[2]: p[3] for p in plan}
