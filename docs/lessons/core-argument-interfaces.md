@@ -26,6 +26,15 @@ the scalar produced `R2 is not a scalar`. The corrected harness takes the scalar
 from slot one. The independently checked global receives the actual native
 pointer when the journal publishes its entry; its wrapper is load scaffolding.
 
+The collection callback also exposed a prepared-image distinction: the older
+frozen epoch image rejected a later `R6` read after the Native prepare call.
+The same BPF objects passed on the newer prepared image after rebuilding the
+Native provider with its matching SDK and BTF base. The old refusal and verbose
+trace stay in `results/v-l5-capture/`; the successful run uses the frozen
+`l5-module-args` image. No source, verifier or JIT workaround is inferred from
+this image/SDK comparison, and it is not evidence about the current shared
+kernel checkout.
+
 The [lane CSV](../../experiments/v-linking/l5/results.csv) retains both failures,
 the final Native/verified KVM pair and the scoped compiler controls. This is
 field-offset relocation, not a general population, migration or alias proof.

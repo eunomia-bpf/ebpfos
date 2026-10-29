@@ -368,6 +368,31 @@ freed addresses to be reused in later epochs. These checks run only in Native
 epoch preparation. They do not discover other aliases, prove live allocation
 extents, or establish ownership, population coverage and temporary-storage
 separation; those remain source-adapter contracts.
+For adapters with a `collect` helper, `build_population_epoch` first calls
+every collector, then every prepare/conversion, then every commit. All supplied
+populations must use collection together. `epoch_capture.h` provides that
+protocol: `rt_epoch_snapshot_enumerate`, `enumerate_add`, and `enumerate_finish`
+record addresses without copying object values or writing source/backup data
+buffers. `rt_epoch_snapshot_capture_all` then validates every supplied source
+frame and backup against all supplied live storage spans, the other data
+buffers, descriptors, address arrays, preserved-range metadata and the
+snapshot-set array, before its first clear or copy. An overlap returns
+`-EEXIST` without changing the live objects or undo values. This includes a
+backup that aliases an object in a later population.
+
+Prepare calls `rt_epoch_snapshot_prepare_captured` only after successful group
+capture. Capture and rollback readiness are separate: an unvisited prepare
+must not restore another population's saved values. A second prepare in the
+same transaction reuses the captured data rather than overwriting undo values.
+Begin enumeration again for each update or reverse update. The source buffers
+must stay live throughout that stopped transaction; their saved addresses grant
+no reference beyond it. Native descriptors and enumeration address arrays are
+private control storage supplied by the adapter. Complete populations, actual
+allocation extents, valid memory, distinct virtual aliases, converted-output
+separation and object lifetime remain contracts. The mode changes only epoch
+preparation and adds nothing to ordinary calls. Existing eager adapters keep
+their explicit workspace-separation contract.
+
 This supports layouts fitting declared spare capacity; allocator discovery,
 allocation replacement and rebasing aliases remain separate work.
 

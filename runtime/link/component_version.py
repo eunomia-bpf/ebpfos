@@ -254,6 +254,8 @@ class ComponentVersion:
                            RT_EPOCH_RESTORE=helpers['restore'])
         if _group:
             definitions['RT_EPOCH_GROUP'] = 1
+        if helpers.get('collect'):
+            definitions['RT_EPOCH_COLLECT'] = helpers['collect']
         callback = work/'population.bc'
         subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
                         *('-D'+name+'='+str(value) for name, value in definitions.items()),
@@ -278,6 +280,9 @@ class ComponentVersion:
         """
         if not populations:
             raise ValueError('at least one population required')
+        collecting=[bool(p['helpers'].get('collect'))for p in populations]
+        if any(collecting)and not all(collecting):
+            raise ValueError('every population must collect before grouped capture')
         work = Path(work).resolve()
         work.mkdir(parents=True, exist_ok=True)
         if tool is None:
@@ -293,7 +298,7 @@ class ComponentVersion:
                 tool=tool, _group=True)
             members.append(dict(entry=name, ir=str(path)))
         plan = work/'group.json'
-        plan.write_text(json.dumps(dict(entry=entry, populations=members))+'\n')
+        plan.write_text(json.dumps(dict(entry=entry, populations=members, collect=all(collecting)))+'\n')
         linked = work/'epoch.bc'
         subprocess.run([Path(tool).resolve(), '--group', plan, linked, work/'epoch.json'], check=True)
         return cls.build(dict(members=[entry]+[m['entry'] for m in members], entry_points=[entry]),

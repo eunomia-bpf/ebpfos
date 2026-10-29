@@ -13,10 +13,42 @@ module_param(overlap_second,int,0600);
 #endif
 module_param(second_layout,uint,0400);module_param(second_applies,uint,0400);module_param(second_undoes,uint,0400);
 module_param(fail_second,int,0600);module_param(bad_second,int,0600);
+#ifdef RT_DYNAMIC_CAPTURE
+static int capture_group(void)
+{
+ struct rt_epoch_snapshot *set[]={&snapshot,&second_snapshot};
+ return rt_epoch_snapshot_capture_all(set,2);
+}
+static int second_collect(void *buffer,unsigned int bytes)
+{
+ second_snapshot.backup=second_backup;
+ int error=rt_epoch_snapshot_enumerate(&second_snapshot,buffer,bytes);if(error)return error;
+ for(unsigned int i=0;i<3;++i){
+  void *payload=&second_objects[i];
+#ifdef RT_DYNAMIC_SPANS
+  if(READ_ONCE(overlap_second)&&i==0&&snapshot.count)
+   payload=(unsigned char *)snapshot.targets[0]+(overlap_second==2?BYTES/2:0);
+#endif
+  error=rt_epoch_snapshot_enumerate_add(&second_snapshot,payload);if(error)return error;
+ }
+ rt_epoch_snapshot_enumerate_finish(&second_snapshot);
+ if(bad_workspace==2)snapshot.backup=(unsigned char *)&second_objects[0];
+ if(bad_workspace==3)second_snapshot.backup=snapshot.backup;
+ if(bad_workspace==5&&snapshot.count)second_snapshot.frame=snapshot.targets[0];
+ if(bad_workspace==6)second_snapshot.backup=(unsigned char *)&snapshot;
+ return 0;
+}
+#endif
 static int second_prepare(void *buffer,unsigned int bytes)
 {
+#ifdef RT_DYNAMIC_CAPTURE
+ int error=capture_group();if(error)return error;
+ error=rt_epoch_snapshot_prepare_captured(&second_snapshot,buffer,bytes);if(error)return error;
+#else
  int error=rt_epoch_snapshot_begin(&second_snapshot,buffer,bytes);if(error)return error;
+#endif
  second_saved_layout=second_layout;++second_applies;
+#ifndef RT_DYNAMIC_CAPTURE
  struct rt_epoch_snapshot *previous[]={&snapshot};
  for(unsigned int i=0;i<3;++i){
   void *payload=&second_objects[i];
@@ -27,6 +59,7 @@ static int second_prepare(void *buffer,unsigned int bytes)
   error=rt_epoch_snapshot_add_disjoint(&second_snapshot,buffer,payload,previous,1);if(error)return error;
  }
  rt_epoch_snapshot_finish(&second_snapshot,buffer);
+#endif
  if(READ_ONCE(bad_second))((struct second_frame *)buffer)->header.count=4;
  return 0;
 }
@@ -42,6 +75,9 @@ static int second_commit(const void *buffer,unsigned int bytes,unsigned int reve
 static int second_restore(void)
 {if(second_snapshot.ready){rt_epoch_snapshot_restore(&second_snapshot);second_layout=second_saved_layout;++second_undoes;}return 0;}
 __bpf_kfunc_start_defs();
+#ifdef RT_DYNAMIC_CAPTURE
+__bpf_kfunc int bpf_v_second_collect(void *buffer,unsigned int buffer__sz){return second_collect(buffer,buffer__sz);}
+#endif
 __bpf_kfunc int bpf_v_second_prepare(void *buffer,unsigned int buffer__sz){return second_prepare(buffer,buffer__sz);}
 __bpf_kfunc int bpf_v_second_commit(const void *buffer,unsigned int buffer__sz,unsigned int reverse){return second_commit(buffer,buffer__sz,reverse);}
 __bpf_kfunc int bpf_v_second_restore(void){return second_restore();}
@@ -56,6 +92,10 @@ static int group_conversion(unsigned int action,bool reverse)
   native_started=0;return error;
  }
  if(action!=RT_EPOCH_APPLY)return -EINVAL;
+#ifdef RT_DYNAMIC_CAPTURE
+ native_started=1;error=conversion(RT_EPOCH_COLLECT_ONLY,reverse);if(error)return error;
+ native_started=2;error=second_collect(&second_source,sizeof(second_source));if(error)return error;
+#endif
  native_started=1;error=conversion(RT_EPOCH_PREPARE_ONLY,reverse);if(error)return error;
  native_started=2;error=second_prepare(&second_source,sizeof(second_source));if(error)return error;
  if(second_source.header.count>3)return -E2BIG;

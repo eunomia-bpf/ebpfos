@@ -1,0 +1,33 @@
+run,function,tier,scope,actual_use
+new-guest/native,v_dyn_sum,native,source/compiler trust,ordinary scalar source versions unchanged
+new-guest/native,v_dyn_add,native,source/compiler trust,ordinary scalar source versions unchanged
+new-guest/native,v_dyn_create,native,source/compiler trust,ordinary scalar source versions unchanged
+new-guest/native,v_dyn_remove,native,source/compiler trust,ordinary scalar source versions unchanged
+new-guest/native,v_dyn_forward,native,source/compiler trust,actual entry epoch group callback; all collections before preparations/conversions and commits
+new-guest/native,v_dyn_reverse,native,source/compiler trust,actual entry epoch group callback; all collections before preparations/conversions and commits
+new-guest/native,bpf_v_dyn_collect,native,trusted Native source adapter,private control storage and stopped-transaction leases; data geometry checked before capture; no general lifetime or population proof
+new-guest/native,bpf_v_second_collect,native,trusted Native source adapter,private control storage and stopped-transaction leases; data geometry checked before capture; no general lifetime or population proof
+new-guest/native,bpf_v_dyn_prepare,native,trusted Native source adapter,private control storage and stopped-transaction leases; data geometry checked before capture; no general lifetime or population proof
+new-guest/native,bpf_v_second_prepare,native,trusted Native source adapter,private control storage and stopped-transaction leases; data geometry checked before capture; no general lifetime or population proof
+new-guest/native,bpf_v_dyn_commit,native,trusted Native source adapter,private control storage and stopped-transaction leases; data geometry checked before capture; no general lifetime or population proof
+new-guest/native,bpf_v_second_commit,native,trusted Native source adapter,private control storage and stopped-transaction leases; data geometry checked before capture; no general lifetime or population proof
+new-guest/native,bpf_v_dyn_restore,native,trusted Native source adapter,private control storage and stopped-transaction leases; data geometry checked before capture; no general lifetime or population proof
+new-guest/native,bpf_v_second_restore,native,trusted Native source adapter,private control storage and stopped-transaction leases; data geometry checked before capture; no general lifetime or population proof
+new-guest/verified,v_dyn_sum,native,source/compiler trust,ordinary scalar source versions unchanged
+new-guest/verified,v_dyn_add,native,source/compiler trust,ordinary scalar source versions unchanged
+new-guest/verified,v_dyn_create,native,source/compiler trust,ordinary scalar source versions unchanged
+new-guest/verified,v_dyn_remove,native,source/compiler trust,ordinary scalar source versions unchanged
+new-guest/verified,v_dyn_forward,verified,standard bounded buffer contracts,actual entry epoch group callback; all collections before preparations/conversions and commits
+new-guest/verified,v_dyn_forward_population_0,verified,standard scalar/buffer contracts,global BPF population member; real Native collection and capture; BTF conversion inlined
+new-guest/verified,v_dyn_forward_population_1,verified,standard scalar/buffer contracts,global BPF population member; real Native collection and capture; BTF conversion inlined
+new-guest/verified,v_dyn_reverse,verified,standard bounded buffer contracts,actual entry epoch group callback; all collections before preparations/conversions and commits
+new-guest/verified,v_dyn_reverse_population_0,verified,standard scalar/buffer contracts,global BPF population member; real Native collection and capture; BTF conversion inlined
+new-guest/verified,v_dyn_reverse_population_1,verified,standard scalar/buffer contracts,global BPF population member; real Native collection and capture; BTF conversion inlined
+new-guest/verified,bpf_v_dyn_collect,native,trusted Native source adapter,private control storage and stopped-transaction leases; data geometry checked before capture; no general lifetime or population proof
+new-guest/verified,bpf_v_second_collect,native,trusted Native source adapter,private control storage and stopped-transaction leases; data geometry checked before capture; no general lifetime or population proof
+new-guest/verified,bpf_v_dyn_prepare,native,trusted Native source adapter,private control storage and stopped-transaction leases; data geometry checked before capture; no general lifetime or population proof
+new-guest/verified,bpf_v_second_prepare,native,trusted Native source adapter,private control storage and stopped-transaction leases; data geometry checked before capture; no general lifetime or population proof
+new-guest/verified,bpf_v_dyn_commit,native,trusted Native source adapter,private control storage and stopped-transaction leases; data geometry checked before capture; no general lifetime or population proof
+new-guest/verified,bpf_v_second_commit,native,trusted Native source adapter,private control storage and stopped-transaction leases; data geometry checked before capture; no general lifetime or population proof
+new-guest/verified,bpf_v_dyn_restore,native,trusted Native source adapter,private control storage and stopped-transaction leases; data geometry checked before capture; no general lifetime or population proof
+new-guest/verified,bpf_v_second_restore,native,trusted Native source adapter,private control storage and stopped-transaction leases; data geometry checked before capture; no general lifetime or population proof

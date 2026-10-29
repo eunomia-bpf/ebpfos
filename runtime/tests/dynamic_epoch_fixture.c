@@ -138,8 +138,18 @@ static struct rt_epoch_snapshot snapshot={.targets=saved_objects,.backup=backup,
 };
 static struct frame native_source,native_target;
 static unsigned int saved_layout;
+#ifdef RT_DYNAMIC_CAPTURE
+#include "capture_epoch_fixture.h"
+#endif
 static int prepare(void *buffer,unsigned int bytes)
 {
+#ifdef RT_DYNAMIC_CAPTURE
+ int error=capture_group();if(error)return error;
+ error=rt_epoch_snapshot_prepare_captured(&snapshot,buffer,bytes);if(error)return error;
+ saved_layout=layout;++applies;
+ if(READ_ONCE(bad_count))((struct frame *)buffer)->header.count=CAPACITY+1;
+ return 0;
+#else
  struct frame *frame=buffer;struct dyn_object *object;
  snapshot.record_bytes=layout?sizeof(struct v_epoch_new):sizeof(struct v_epoch_old);
  snapshot.target_bytes=layout?sizeof(struct v_epoch_old):sizeof(struct v_epoch_new);
@@ -160,6 +170,7 @@ static int prepare(void *buffer,unsigned int bytes)
 #endif
  if(READ_ONCE(bad_count))frame->header.count=CAPACITY+1;
  return 0;
+#endif
 }
 static int commit(const void *buffer,unsigned int bytes,unsigned int reverse)
 {
@@ -184,6 +195,9 @@ extern int gm_migrate_generated(const void *,size_t,void *,size_t);
 extern int gm_migrate_reverse_generated(const void *,size_t,void *,size_t);
 static int conversion(unsigned int action,bool reverse)
 {
+#ifdef RT_DYNAMIC_CAPTURE
+ if(action==RT_EPOCH_COLLECT_ONLY)return collect(&native_source,sizeof(native_source));
+#endif
  unsigned int i;int error;
  unsigned int source=reverse?sizeof(struct v_epoch_new):sizeof(struct v_epoch_old);
  unsigned int target=reverse?sizeof(struct v_epoch_old):sizeof(struct v_epoch_new);
@@ -211,16 +225,25 @@ static int group_conversion(unsigned int action,bool reverse){return conversion(
 BODY int v_dyn_forward(unsigned int action){return group_conversion(action,false);}
 BODY int v_dyn_reverse(unsigned int action){return group_conversion(action,true);}
 __bpf_kfunc_start_defs();
+#ifdef RT_DYNAMIC_CAPTURE
+__bpf_kfunc int bpf_v_dyn_collect(void *buffer,unsigned int buffer__sz){return collect(buffer,buffer__sz);}
+#endif
 __bpf_kfunc int bpf_v_dyn_prepare(void *buffer,unsigned int buffer__sz){return prepare(buffer,buffer__sz);}
 __bpf_kfunc int bpf_v_dyn_commit(const void *buffer,unsigned int buffer__sz,unsigned int reverse){return commit(buffer,buffer__sz,reverse);}
 __bpf_kfunc int bpf_v_dyn_restore(void){return restore();}
 __bpf_kfunc_end_defs();
 BTF_KFUNCS_START(dyn_kfunc_ids)
+#ifdef RT_DYNAMIC_CAPTURE
+BTF_ID_FLAGS(func,bpf_v_dyn_collect)
+#endif
 BTF_ID_FLAGS(func,bpf_v_dyn_prepare)
 BTF_ID_FLAGS(func,bpf_v_dyn_commit)
 BTF_ID_FLAGS(func,bpf_v_dyn_restore)
 #ifdef RT_DYNAMIC_GROUP
 BTF_ID_FLAGS(func,bpf_v_second_prepare)
+#ifdef RT_DYNAMIC_CAPTURE
+BTF_ID_FLAGS(func,bpf_v_second_collect)
+#endif
 BTF_ID_FLAGS(func,bpf_v_second_commit)
 BTF_ID_FLAGS(func,bpf_v_second_restore)
 #endif

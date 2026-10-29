@@ -10,5 +10,5 @@ struct rt_epoch_population_header { unsigned int count, reserved; };
 enum { RT_EPOCH_APPLY=0, RT_EPOCH_UNDO=1,
  /* Internal phases let a grouped callback prepare every population before
   * publishing any. The kernel interface still uses APPLY and UNDO only. */
- RT_EPOCH_PREPARE_ONLY=2, RT_EPOCH_COMMIT_ONLY=3 };
+ RT_EPOCH_PREPARE_ONLY=2, RT_EPOCH_COMMIT_ONLY=3, RT_EPOCH_COLLECT_ONLY=4 };
 #endif

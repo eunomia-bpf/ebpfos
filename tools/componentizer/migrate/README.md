@@ -65,6 +65,19 @@ allowed. The caller must supply every earlier population in this transaction;
 the helper proves no general alias discovery, ownership or lifetime fact.
 Temporary storage must also remain separate from live objects.
 The builder does not infer these ownership, allocation or complete-user obligations.
+An optional `helpers.collect` names a source adapter that only enumerates
+addresses and records its source frame. Every population must provide it or
+none may provide it. The LLVM group linker emits all collection calls before
+any prepare/conversion call; its rollback still visits only reached members.
+`runtime/link/epoch_capture.h` validates all declared source/backup data buffers
+against supplied payloads and private control metadata before clearing or
+copying anything. Only then are current values snapshotted. Prepare consumes
+its captured frame and becomes ready for rollback separately. This prevents
+one population's backup from overwriting a later population or another undo
+log before that population has even prepared. Native private control storage,
+valid and complete live populations, output-buffer separation and lifetime
+remain explicit contracts. Ordinary versions are unchanged.
+
 Native population adapters remain staged exceptions. The focused KVM case
 uses a private allocation list and a second independent scalar population;
 it does not establish whole-image layout coverage.

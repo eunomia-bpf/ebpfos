@@ -73,7 +73,14 @@ static int groupMigration(const char *planPath,const char *outputPath,const char
   b.CreateCondBr(b.CreateICmpNE(error,b.getInt32(0)),failed,next);
   b.SetInsertPoint(failed);b.CreateRet(error);b.SetInsertPoint(next);
  };
- for(unsigned i=0;i<names.size();++i){b.CreateStore(b.getInt32(i+1),started);checkedCall(module->getFunction(names[i]),RT_EPOCH_PREPARE_ONLY);}
+ bool collect=plan->getBoolean("collect").value_or(false);
+ if(collect)for(unsigned i=0;i<names.size();++i){
+  b.CreateStore(b.getInt32(i+1),started);checkedCall(module->getFunction(names[i]),RT_EPOCH_COLLECT_ONLY);
+ }
+ for(unsigned i=0;i<names.size();++i){
+  if(!collect)b.CreateStore(b.getInt32(i+1),started);
+  checkedCall(module->getFunction(names[i]),RT_EPOCH_PREPARE_ONLY);
+ }
  for(auto &n:names)checkedCall(module->getFunction(n),RT_EPOCH_COMMIT_ONLY);
  b.CreateRet(b.getInt32(0));
  b.SetInsertPoint(undo);Value *error=b.getInt32(0);auto *count=b.CreateLoad(i32,started);
@@ -109,7 +116,8 @@ static int groupMigration(const char *planPath,const char *outputPath,const char
  std::error_code ec;raw_fd_ostream output(outputPath,ec);if(ec)return 1;WriteBitcodeToFile(*module,output);output.flush();
  raw_fd_ostream report(reportPath,ec);if(ec)return 1;
  report<<json::Value(json::Object{{"entry",*name},{"populations",int64_t(names.size())},
-  {"publication","prepare every population, then commit every population"},
+  {"publication",collect?"enumerate every population, prepare every population, then commit every population":
+                         "prepare every population, then commit every population"},
   {"rollback","visited populations in reverse order"},
   {"scope","supplied disjoint populations and complete owned-type users remain caller obligations"}})<<'\n';
  return 0;

@@ -166,6 +166,14 @@ int main(int argc,char **argv)
  }
  int link=rt_entry_epoch_link(btf,targets,first,target_count);check("epoch_link",link>=0,1);
  create(5);remove_object(2);create(9);snapshot("before",0);
+#ifdef V_CAPTURE
+ for(unsigned i=1;i<=6;++i){
+  unsigned long commits=value("commits");put("bad_workspace",i);
+  check("workspace_alias_refused",update(link,second,first,callbacks[0],callbacks[1]),-EEXIST);
+  check("no_workspace_alias_commit",value("commits"),commits);
+  char phase[64];snprintf(phase,sizeof(phase),"after-workspace-%u",i);snapshot(phase,0);put("bad_workspace",0);
+ }
+#endif
  put("bad_count",1);check("count_bound",update(link,second,first,callbacks[0],callbacks[1]),-E2BIG);snapshot("after-count-refusal",0);put("bad_count",0);
  put("fail_after",2);check("partial_failure",update(link,second,first,callbacks[0],callbacks[1]),-ECANCELED);snapshot("after-partial",0);put("fail_after",0);
 #ifdef V_SPANS

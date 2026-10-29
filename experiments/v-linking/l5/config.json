@@ -15,7 +15,7 @@
     "kernel/kernel/ebpfos/function_entry_epoch.h",
     "experiments/wk-whole-kernel/w2/config.json"
   ],
-  "tests": "requested-layout preparation and stopped population span admission pass focused/KVM checks; latest full make outcome in population_spans",
+  "tests": "enumeration before capture passes focused host checks, full make test and matched-image Native/verified-callback KVM; older-image refusal retained in group_capture",
   "pending": [
     "dynamic object allocation/free and first-access storage",
     "complete owned-type users and layout-policy integration",
@@ -1376,5 +1376,98 @@
       ]
     },
     "scope": "Native snapshot preparation validates declared full storage spans within a population and against supplied prior prepared populations; duplicate/partial overlaps refuse before copying candidate; grouped forward/reverse update aborts before commit; ordinary source versions and enumeration/snapshot/commit/restore remain Native; BTF conversion callbacks verified on verified arm; current addresses, capacities, complete population, lifetime and separate temporary storage remain source contracts; no general alias, allocation or ownership proof"
+  },
+  "group_capture": {
+    "inputs": "/workspaces/v-inputs/l5-capture",
+    "raw": "results/v-l5-capture",
+    "prepare": "/workspaces/v-inputs/l5-capture/prepare.py",
+    "run": "/workspaces/v-inputs/l5-capture/run-new.py",
+    "compiler": "Clang/LLVM 18.1.3; upstream BPF target and JIT; generic LLVM group linker emits all collection calls before all preparation/conversion calls; no source/verifier/JIT workaround for older-image refusal",
+    "kernel": "bee26eb6c2dfd34b722fc32686ef95e0fb37fd2f plus previous V direct module argument namespace/ref and cold heap scratch; frozen l5-module-args image and matching Native SDK; no kernel change in this step",
+    "before_host": "rollback_lost_original,1",
+    "before_scope": "host-only reproduction with saved original header: undo buffer aliases live object; commit destroys old value and restore fails; no older-code guest claim",
+    "initial_host": "host01.log: pointer-width overflow comparisons failed Werror; replaced with builtin checked multiplication; host02 and host03 pass",
+    "initial_build": "prepare01.log: test-only alias assignment needed unsigned-char pointer cast; prepare02 and matching new-SDK build pass",
+    "old_image": {
+      "image": "/workspaces/v-inputs/l5-capture/old-image/bzImage",
+      "inputs": "/workspaces/v-inputs/l5-capture/old-image",
+      "guest": {
+        "command": [
+          "python3",
+          "-m",
+          "pytest",
+          "-q",
+          "--guest",
+          "--kernel-image=/workspaces/v-inputs/l5-capture/bzImage",
+          "--guest-results=/workspaces/repository/results/v-l5-capture/guest",
+          "runtime/tests/test_dynamic_epoch_kvm.py"
+        ],
+        "environment": {
+          "RT_DYNAMIC_EPOCH_INPUTS": "/workspaces/v-inputs/l5-capture",
+          "RT_DYNAMIC_EPOCH_GROUP": "1",
+          "RT_DYNAMIC_EPOCH_SPANS": "1",
+          "RT_DYNAMIC_EPOCH_CAPTURE": "1"
+        },
+        "rc": 1,
+        "seconds": 20.16927970852703
+      },
+      "diagnostic": {
+        "command": [
+          "python3",
+          "-m",
+          "pytest",
+          "-q",
+          "--guest",
+          "--kernel-image=/workspaces/v-inputs/l5-capture/bzImage",
+          "--guest-results=/workspaces/repository/results/v-l5-capture/diagnostic-guest",
+          "runtime/tests/test_dynamic_epoch_kvm.py"
+        ],
+        "environment": {
+          "RT_DYNAMIC_EPOCH_INPUTS": "/workspaces/v-inputs/l5-capture",
+          "RT_DYNAMIC_EPOCH_GROUP": "1",
+          "RT_DYNAMIC_EPOCH_SPANS": "1",
+          "RT_DYNAMIC_EPOCH_CAPTURE": "1"
+        },
+        "rc": 1,
+        "seconds": 10.994209959171712
+      },
+      "scope": "Native case passed; verified case rejected R6 read after Native prepare; verbose trace retained; image/SDK comparison does not isolate a kernel patch"
+    },
+    "final_guest": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "--guest",
+        "--kernel-image=/workspaces/v-inputs/l5-capture/bzImage",
+        "--guest-results=/workspaces/repository/results/v-l5-capture/new-guest",
+        "runtime/tests/test_dynamic_epoch_kvm.py"
+      ],
+      "environment": {
+        "RT_DYNAMIC_EPOCH_INPUTS": "/workspaces/v-inputs/l5-capture",
+        "RT_DYNAMIC_EPOCH_GROUP": "1",
+        "RT_DYNAMIC_EPOCH_SPANS": "1",
+        "RT_DYNAMIC_EPOCH_CAPTURE": "1"
+      },
+      "rc": 0,
+      "seconds": 12.0847221724689
+    },
+    "summary": "..                                                                       [100%]\n2 passed in 11.83s",
+    "checks": {
+      "new-guest/native/run/checks.csv.gz": 1262,
+      "new-guest/verified/run/checks.csv.gz": 1269
+    },
+    "make_test": {
+      "rc": 0,
+      "summaries": [
+        "========= 1663 passed, 11 skipped, 101 deselected in 752.32s (0:12:32) =========",
+        "Testing Time: 185.83s",
+        "Total Discovered Tests: 549",
+        "Unsupported: 198 (36.07%)",
+        "Passed     : 351 (63.93%)"
+      ]
+    },
+    "scope": "all supplied populations enumerate before data capture; Native capture validates source/undo data buffers against supplied live spans, other data buffers and control metadata; captured and rollback-ready states differ; no ordinary-call change; ordinary source versions and control/collection/capture/commit/restore remain Native; BTF conversion and group callbacks verified on verified arm; private Native control storage, live buffer leases, actual extents, complete populations, object lifetime, converted-output separation and virtual aliases remain contracts"
   }
 }

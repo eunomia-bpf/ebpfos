@@ -19,6 +19,9 @@ struct rt_epoch_snapshot {
  /* Zero retains the equal-size protocol. Storage is the source allocator
   * extent, independent of either layout; it must not contain other objects. */
  unsigned int target_bytes,storage_bytes;
+ /* Optional grouped enumeration: buffers stay untouched until capture_all. */
+ void *frame;
+ unsigned int frame_bytes,enumerated,captured;
 };
 static inline unsigned char *rt_epoch_records(void *frame)
 {return (unsigned char *)frame+sizeof(struct rt_epoch_population_header);}
@@ -86,7 +89,7 @@ static inline int rt_epoch_snapshot_begin(struct rt_epoch_snapshot *snapshot,voi
  * Address arithmetic belongs to the stopped Native adapter, never an ordinary
  * version. It does not prove that an address denotes a live owned allocation.
  */
-static inline int rt_epoch_snapshot_span(const void *payload,unsigned int bytes)
+static inline int rt_epoch_snapshot_span(const void *payload,__UINTPTR_TYPE__ bytes)
 {
  __UINTPTR_TYPE__ address=(__UINTPTR_TYPE__)payload;
  return !address||!bytes||bytes>(~(__UINTPTR_TYPE__)0)-address?-22:0;

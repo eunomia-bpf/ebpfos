@@ -42,8 +42,16 @@ miss overlap in the spare capacity cleared at commit or restored on failure.
 The focused Native/verified-callback KVM cases exercise refusal before commit,
 unchanged live bytes, normal adjacent objects, current-value reversal and
 address reuse. The overlap checks belong to Native link/update preparation,
-not ordinary source calls. Caller-provided lifetimes, allocation extents,
-complete populations and separate temporary storage remain contracts.
+not ordinary source calls. A further host case made the backup itself alias the live object: commit
+then destroyed the saved value, so restore could not recover it. The optional
+collection phase now enumerates every supplied population before
+`epoch_capture.h` validates source and backup data buffers and copies values.
+This matters across populations: eager copying can damage a later population
+before its overlap is even discovered. Capture and rollback readiness remain
+separate, so an early prepare failure never restores an unvisited population.
+Private Native control storage, lifetimes, valid allocation extents, complete
+populations, converted-output separation and distinct virtual aliases remain
+contracts.
 `results/v-l5-population-spans/` and the [lane CSV](../../experiments/v-linking/l5/results.csv)
 retain the actual host failure and KVM outcomes; this is not a general alias or
 ownership proof.

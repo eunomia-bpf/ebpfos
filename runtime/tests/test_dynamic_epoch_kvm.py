@@ -70,6 +70,12 @@ exit "$module_rc"
     phases=['initial','before','after-count-refusal','after-partial','forward',
         'new-objects','before-range-refusal','after-range-refusal','reverse-current','old-objects',
          'before-detach','after-detach','empty-old','empty-new','after-empty-create','after-last-close']
+    if os.environ.get('RT_DYNAMIC_EPOCH_CAPTURE'):
+        phases[phases.index('after-count-refusal'):phases.index('after-count-refusal')]=['after-workspace-'+str(i)for i in range(1,7)]
+        assert {'workspace_alias_refused','no_workspace_alias_commit'}<=names
+        for i in range(1,7):
+            assert read('after-workspace-'+str(i)+'.bin')==read('before.bin')
+            assert read('after-workspace-'+str(i)+'.secondary.bin')==read('before.secondary.bin')
     spans=bool(os.environ.get('RT_DYNAMIC_EPOCH_SPANS'))
     if spans:
         phases[phases.index('forward'):phases.index('forward')]=['after-duplicate','after-overlap']
