@@ -1,0 +1,3 @@
+item,step,status,evidence,scope
+F5,core_guest,passed,results/formal-obligations-core/proof/launch.rc.gz,"Native arena, finite typed pointer graph relocation, FIFO TSO publication and switch-history refinement; compiler/JIT excluded"
+F5,repository_tests,recovered,results/formal-obligations-core/host/,Initial host failures: nine lake fixtures overlapped unfinished edits and two AOT WIP failures; all eleven affected tests pass on retry; make test --old-file=host-test compiler remainder exits zero

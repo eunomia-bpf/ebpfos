@@ -50,6 +50,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | F2 | **Done:** one-buffer epoch and available continuation; current-data compaction and explicit retired-tail clearing, exact zero-tail return and added-field independence are proved; recovered full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | **Done:** concrete same-heap growth/return epochs, certified original store steps and local rolling batches are proved; native current-data/clear/exactness guards and final KVM pass with recovered full tests; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
 | F4 | **Done:** paper and supplied RELWORK positioning name in-place ordering, bounded record effects, explicit spare-capacity return and three same-buffer interpretations; recovered full tests and final proofs/paper KVM pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
+| F5 | **In progress:** pointer migration/native arena and x86-TSO switch histories proved; core KVM and recovered repository tests pass; native instances and paper integration next. | FORMAL |
 
 Later, and not scheduled now:
 - new KOperations, which are deferred.

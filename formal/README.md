@@ -848,3 +848,36 @@ its zero exterior and original boundaries are stated. The eBPFOS code map
 names the portable algorithm and product snapshot/tail-clearing counterparts
 separately. `inplace_records.c` and its example use one reserved word array;
 no general native allocator, pointer graph or C/JIT bridge is claimed.
+
+## Pointer allocation and x86 ordering follow-up
+
+`Core/NativeArena.lean` proves concrete bump allocation within an owned native
+word arena: successful bounds/nonoverlap, 64-bit address fit, zero initialization,
+old-memory frames, failure and unpublished-cursor return. The initial reserved
+range is an ordinary native memory ownership contract, not an allocator axiom.
+`Core/NativePointer.lean` encodes NULL, every retained interior byte and one-past
+values as actual 64-bit addresses for arbitrary finite injective field layouts.
+Raw pointer equality is preserved through rewriting. Address-dependent integer
+output is not claimed unchanged when objects move.
+`Core/PointerTransfer.lean` proves actual current-heap field copying, native
+allocation plus initialization, all typed graph edges (cycles/aliases allowed),
+roots and private defaults, older-allocation frames, direct native dereference
+and write, and return using a retained allocation without another allocation.
+The root set and pointer field schema must describe the complete owned graph;
+opaque external words and the older native memory frame stay unchanged.
+These are source/machine-word algorithm results, not compiler/JIT correctness.
+
+`Core/X86TSO.lean` gives normal coherent atomic-location FIFO buffers, newest
+own-store forwarding, asynchronous flushes, fences and locked exchanges.
+`store_buffering` contains the relaxed behavior. `Core/X86Stop.lean` derives
+empty buffers after stopped processors' locked acknowledgments.
+`Core/TSOPublication.lean` proves that observing the unique final marker from a
+drained reader implies all preceding writes have reached global memory, even
+with store issuance and flushes interleaved. Its steps are actual TSO steps.
+`Core/X86Switch.lean` derives the requested patch from those effects and proves
+switch linearizability with operation/call observations, after architectural
+instruction-view synchronization. Normal functions gain no checks or wrappers.
+The model is x86-TSO on normal coherent aligned atomic locations plus the
+architectural serializing instruction-view action, not MMIO/non-temporal or
+arbitrary instruction-encoding semantics. Compiler and JIT proof work remains
+outside this follow-up. Native/KVM instances and paper integration are pending.

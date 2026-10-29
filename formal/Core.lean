@@ -57,3 +57,10 @@ import Core.FiniteReturn
 import Core.InPlaceTransfer
 import Core.InPlaceRecords
 import Core.InPlaceReturn
+import Core.NativeArena
+import Core.NativePointer
+import Core.PointerTransfer
+import Core.X86TSO
+import Core.TSOPublication
+import Core.X86Switch
+import Core.X86Stop
