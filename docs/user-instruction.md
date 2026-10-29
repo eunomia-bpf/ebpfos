@@ -1014,3 +1014,11 @@ Recorded 2026-10-29. The dependency screen still runs in the census: `refuse_mis
 > 可以并行开几个不同的临时 agent 来做吧? 这两个事情不要lane 排期? 高优先级
 
 Recorded 2026-10-29. Two temporary high-priority agents now run outside the lane schedule. COMPFIX fixes the minimal component construction (L2, reopened). SCREEN deletes the census dependency screen and moves the census to components. V and WK no longer carry these tasks. Each agent stops itself when its task is done.
+
+> 还有没有啥不符我们设计的需要修的高优先级?
+
+Recorded 2026-10-29. The whole-image transaction loaded every component in the trusted tier (runtime/link/image_source.py), even though functions that pass the verifier should load as verified. A third temporary agent, TIER, fixes this.
+
+> L3 按 cgroup 选版本；等等, 我们这个干嘛按 cgroup? 是不是不应该按 cgroup 或者进程吗而是自己一套? 你想想? 实际的需求?
+
+Recorded 2026-10-29. The operator is questioning whether versions should be selected per cgroup. The coordinator proposed keeping the kernel view as the selection mechanism, with cgroup only as one way to assign views, and making views follow objects and deferred work. That proposal awaits the operator's decision.
