@@ -1,0 +1,67 @@
+"""Native and compiled readers use the same original boot capture cells."""
+import argparse
+import csv
+import gzip
+import io
+import json
+from pathlib import Path
+import subprocess
+import pytest
+from tests.toolchain import ROOT, WORK, build, libbpf
+from tools.kvm_guest import guest
+
+
+@pytest.mark.guest
+def test_runtime_constants(guest_arguments):
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ['work', 'out', 'image', 'vmlinux', 'source', 'headers', 'codegen']:
+        parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--before', type=Path)
+    args = parser.parse_args(guest_arguments)
+    work, out = args.work.resolve(), args.out.resolve()
+    work.mkdir(parents=True, exist_ok=True);out.mkdir(parents=True, exist_ok=True)
+    here = Path(__file__).resolve().parent
+
+    def run(label, argv, failed=False):
+        result = subprocess.run(list(map(str, argv)), capture_output=True)
+        (out / (label + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
+        if not failed:
+            result.check_returncode()
+        return result
+
+    run('source', ['clang-18', '-O2', '-g', '-gdwarf-5', '-DP_RUNTIME_UNIT', '-I' + str(args.headers.resolve()), '-emit-llvm', '-c', args.source.resolve(), '-o', work / 'source.bc'])
+    native = build('whole_kernel/native_linkage_names.cpp', plugin=True)
+    run('native-preparation', ['opt-18', '-load-pass-plugin=' + str(native),
+        '-passes=wk-native-linkage-names,verify', work / 'source.bc', '-o', work / 'native.bc'])
+    lowering = build('plan/x86_ir_pass.cpp', plugin=True)
+    run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,verify', work / 'native.bc', '-o', work / 'lowered.bc'])
+    run('select', ['llvm-extract-18', '--func=p_runtime_native_word', '--func=p_runtime_native_shift',
+        '--glob=__ebpfos_captured_runtime_ptr_p_runtime_value',
+        '--glob=__ebpfos_captured_runtime_shift_p_runtime_shift', work / 'lowered.bc', '-o', work / 'selected.bc'])
+    if args.before:
+        previous = run('before', [args.before.resolve(), work / 'selected.bc', args.vmlinux.resolve(), work / 'before.bc', '--require-bound'], failed=True)
+        assert previous.returncode == 6 and not (work / 'before.bc').exists()
+    binder = build('native_set/typed_kernel_globals.cpp')
+    rows = json.loads(run('bind', [binder, work / 'selected.bc', args.vmlinux.resolve(), work / 'bound.bc', '--require-bound']).stdout)
+    assert sum(row['status'] == 'typed kernel symbol' for row in rows) == 2
+    source = here / 'runtime_constant_program.c'
+    flags = ['clang-18', '-O2', '-g', '-I/usr/include/x86_64-linux-gnu', '-I' + str(ROOT / 'kernel/tools/lib')]
+    run('entry', [*flags, '-target', 'bpf', '-emit-llvm', '-c', source, '-o', work / 'entry.bc'])
+    run('link', ['llvm-link-18', work / 'bound.bc', work / 'entry.bc', '-o', work / 'program.bc'])
+    run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'program.bc', '-o', work / 'candidate.o'])
+    run('oracle', [*flags, '-target', 'bpf', '-DNATIVE_ORACLE', '-c', source, '-o', work / 'oracle.o'])
+    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'),
+        here / 'runtime_constant_driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    guest(work / 'guest', out, args.image.resolve(), {'driver': work / 'driver', 'candidate.o': work / 'candidate.o', 'oracle.o': work / 'oracle.o'},
+        '/driver /oracle.o /candidate.o /output > /output/results.csv 2> /output/stderr\necho $? >/output/rc\n',
+        'runtime-constants', memory_mib=1024, timeout_seconds=180)
+    raw = out / 'runtime-constants'
+    assert gzip.decompress((raw / 'rc.gz').read_bytes()).strip() == b'0'
+    results = list(csv.DictReader(io.StringIO(gzip.decompress((raw / 'results.csv.gz').read_bytes()).decode())))
+    assert len(results) == 1 and results[0]['comparisons'] == '4096' and results[0]['errors'] == '0'
+    assert results[0]['mutable_source_controls'] == '4096'
+    log = gzip.decompress((raw / 'runtime.verifier.gz').read_bytes()).decode()
+    for name in ['p_runtime_native_word', 'p_runtime_native_shift']:
+        assert log.count('Validating ' + name + '()') == 1
+        assert "('" + name + "') is safe for any args that match its prototype" in log
+    assert 'relies on verifier option' not in log

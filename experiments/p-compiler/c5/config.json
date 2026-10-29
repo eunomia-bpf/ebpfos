@@ -23,9 +23,11 @@
   "encoded_storage_configuration": "encoded-values-config.json",
   "constant_copy_rule": "Fold known bytes from immutable definitions into the original copy, with unchanged destination obligations and no source allocation import.",
   "constant_copy_configuration": "constant-copies-config.json",
-  "next_known_issue": "Remaining native-global failures include source/native layout mismatches, discarded init storage and runtime-constant captures. These require their actual storage/lifetime semantics; current census measurement remains WK work.",
+  "next_known_issue": "Source/native layout differences, discarded init allocations and remaining declaration identities still need their actual type and lifetime semantics. Re-rank on the refreshed WK census; its measurement is not a blocker.",
   "array_storage_rule": "Match contiguous constructor segments against the original array element type and stride, with identical extent and preserved pointer slots.",
   "array_storage_configuration": "array-segments-config.json",
   "named_declaration_rule": "Recover the real named C declaration beside an anonymous merged byte literal; retain source/native object identity, all named contracts and physical matching.",
-  "named_declaration_configuration": "named-alias-config.json"
+  "named_declaration_configuration": "named-alias-config.json",
+  "runtime_constant_rule": "Keep original native runtime-constant instructions and boot patch loops. At each recognized original initialization point, store the same value into one permanent native capture cell per group. Mark it read-only after init only when all patch-bound uses are recognized. Compiled readers import that cell, never a later read of the mutable source variable.",
+  "runtime_constant_configuration": "runtime-constants-config.json"
 }

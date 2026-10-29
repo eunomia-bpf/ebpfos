@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Keep post-LTO DWARF linkage names aligned with the emitted native symbols.
+// Keep native linkage names and original boot captures for compiled readers.
 #include "../debug_linkage.h"
+#include "../plan/runtime_capture.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -8,7 +9,7 @@ using namespace llvm;
 namespace {
 struct NativeLinkageNames : PassInfoMixin<NativeLinkageNames> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
-    bool changed=false;
+    bool changed=runtime_capture::lowerInitializers(module,true)!=0;
     for (Function &function:module) {
       auto *scope=function.getSubprogram();
       if (function.isDeclaration() || !scope || scope->getLinkageName()==function.getName()) continue;

@@ -265,13 +265,20 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     if(auto *record=ebpfos::sourceGlobalMetadata(global,"ebpfos.runtime.capture")) {
       auto *name=record->getNumOperands()==2 ? dyn_cast<MDString>(record->getOperand(0)):nullptr;
       auto *ready=record->getNumOperands()==2 ? dyn_cast<MDString>(record->getOperand(1)):nullptr;
-      StringRef group=name ? name->getString():StringRef();
+      StringRef full=name ? name->getString():StringRef(),group=full;
+      bool word=group.consume_front("runtime_ptr_");
+      bool shift=!word && group.consume_front("runtime_shift_");
       if(!name || !ready || ready->getString()!="bound" ||
-          global.getName()!=(Twine("__ebpfos_captured_")+group).str() ||
-          !group.consume_front("runtime_ptr_") || group.empty() ||
-          (!global.getValueType()->isPointerTy() &&
-           !global.getValueType()->isIntegerTy(64)))refusal="unproved runtime capture";
-      else {symbol=group.str();capture=true;}
+          global.getName()!=(Twine("__ebpfos_captured_")+full).str() ||
+          (!word && !shift) || group.empty() ||
+          (word ? (!global.getValueType()->isPointerTy() && !global.getValueType()->isIntegerTy(64)) :
+                  !global.getValueType()->isIntegerTy(8)))refusal="unproved runtime capture";
+      else {
+        // Prefer the original boot patch's native capture cell when this
+        // image provides it. Older images retain the immutable-source route.
+        symbol=types.image.storageVariables(global.getName()).empty()?group.str():global.getName().str();
+        capture=true;
+      }
       if(capture)for(auto *user:global.users()) {
         if(isa<DbgInfoIntrinsic>(user))continue;
         auto *load=dyn_cast<LoadInst>(user);
@@ -308,7 +315,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
           btf_var(variable)->linkage==BTF_VAR_GLOBAL_EXTERN)refusal="no persistent allocation";
       else if(capture && !afterInit.contains(variable) &&
           !locals.readonlyAfterInit(symbol,bytes))refusal="runtime capture is not immutable after boot";
-      else if(capture && module.getNamedValue(symbol))refusal="runtime capture has a second source allocation";
+      else if(capture && symbol!=global.getName() && module.getNamedValue(symbol))refusal="runtime capture has a second source allocation";
       else if(btf_var(variable)->linkage==BTF_VAR_STATIC &&
           !locals.contains(symbol,bytes) && !flexible)refusal="ambiguous static allocation";
       else if(types.declarationTags.count(id) && !encoded)refusal="uncomposed variable contract";
@@ -317,6 +324,15 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       else if(tail && !flexibleKernelStorageUses(global,tail->bytes))refusal="unproved flexible allocation access";
       else if(!encoded)for(auto *description:source) {
         auto *type=description->getVariable()->getType();
+        if(capture && global.getMetadata("ebpfos.runtime.native"))
+          if(auto *view=dyn_cast_or_null<DICompositeType>(type);
+              view && view->getName().starts_with("__btf_global_storage_runtime_") &&
+              view->getTag()==dwarf::DW_TAG_structure_type && view->getAnnotations().empty() &&
+              view->getElements().size()==1)
+            if(auto *field=dyn_cast<DIDerivedType>(view->getElements()[0]);field &&
+                field->getTag()==dwarf::DW_TAG_member && field->getName()=="__value" &&
+                field->getAnnotations().empty() && !field->getOffsetInBits() &&
+                field->getSizeInBits()==view->getSizeInBits())type=field->getBaseType();
         auto *native=types.image.type(types.image.strip(value));
         std::vector<StorageValueOperation> expression;
         for(auto op:description->getExpression()->expr_ops())

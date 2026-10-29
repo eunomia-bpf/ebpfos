@@ -1,5 +1,7 @@
 # A boot-patched immediate is not its assembly placeholder
 
+C5 now gives the original boot initializer a native capture cell for each recognized group, while retaining its original instruction patches. Only groups whose patch writers are all recognized get read-only-after-init storage. The compiler imports that actual allocation instead of substituting a live read of the mutable source variable. Native readers retain their MOV/SHR instructions; the in-place KVM comparison changes the original variables after boot and checks both the frozen results and the changed source values. [Configuration and scope](../../experiments/p-compiler/c5/runtime-constants-config.json) retain the native image recipe and distinguish this fixture from whole-image admission. Images without such a provider keep the original immutability refusal.
+
 The [October19 source-closure retry](../../experiments/v-verifier/TYPE-CLOSURE-USER-MEMORY-20261019.md)
 finds an extraction precursor: runtime patch sections name storage absent
 from LLVM operands. The MC dependency decoder now retains that source object

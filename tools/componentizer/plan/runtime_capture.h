@@ -28,6 +28,10 @@ inline GlobalVariable *bind(Module &module,StringRef group,unsigned bits,
   auto *value=cell(module,group);
   if (!value || (!value->getValueType()->isIntegerTy(bits) &&
       !(bits==64 && value->getValueType()->isPointerTy()))) return nullptr;
+  // A native provider was initialized at the original patch point. Its ELF
+  // initializer is not the captured value; native storage binding checks the
+  // actual permanent read-only allocation before a compiled consumer can load.
+  if(value->getMetadata("ebpfos.runtime.native"))return value;
   Constant *constant=ConstantInt::get(IntegerType::get(module.getContext(),bits),initial);
   if (value->getValueType()->isPointerTy())
     constant=ConstantExpr::getIntToPtr(constant,value->getValueType());
@@ -63,8 +67,8 @@ inline void widenReaders(Module &module) {
   }
 }
 
-inline unsigned lowerInitializers(Module &module) {
-  unsigned count=0;
+inline unsigned lowerInitializers(Module &module,bool native=false) {
+  unsigned count=0;SmallPtrSet<User *,32> nativePatches;
   for (Function &function:module) {
     if (function.isDeclaration() || !function.getSection().starts_with(".init.text")) continue;
     DominatorTree dominance(function);
@@ -113,7 +117,11 @@ inline unsigned lowerInitializers(Module &module) {
           if (isa<DbgInfoIntrinsic>(instruction) || &instruction==prepared) continue;
           if (auto *load=dyn_cast<LoadInst>(&instruction))
             onlyPreparation &= !load->isVolatile() && !load->isAtomic();
-          else onlyPreparation &= isa<CastInst>(instruction);
+          else if(auto *store=dyn_cast<StoreInst>(&instruction)) {
+            auto *target=dyn_cast<GlobalVariable>(store->getPointerOperand());
+            onlyPreparation &= store->getMetadata("ebpfos.runtime.native") && target &&
+                target->getMetadata("ebpfos.runtime.native");
+          } else onlyPreparation &= isa<CastInst>(instruction);
           for (User *user:instruction.users())
             if (auto *use=dyn_cast<Instruction>(user))
               onlyPreparation &= use->getParent()==entry || use->getParent()==loop || isa<DbgInfoIntrinsic>(use);
@@ -178,11 +186,38 @@ inline unsigned lowerInitializers(Module &module) {
         if (!expressions.empty()) type=expressions.front()->getVariable()->getType();
         if (!type) type=debug.createPointerType(nullptr,64);
       } else type=debug.createBasicType(bits==64?"unsigned long":"unsigned char",bits,dwarf::DW_ATE_unsigned);
-      captured->addDebugInfo(debug.createGlobalVariableExpression(file,captured->getName(),
+      DIScope *scope=file;
+      if(native) {
+        if(!module.getModuleFlag("Debug Info Version"))
+          module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+        scope=debug.createCompileUnit(dwarf::DW_LANG_C11,file,"native runtime constant",true,"",0);
+        // Give the allocated word the same one-field storage description
+        // used for native scalar VARs. No bytes or executable accesses change.
+        auto *view=debug.createStructType(scope,"__btf_global_storage_runtime_"+group.str(),
+            file,0,bits,bits,DINode::FlagZero,nullptr,debug.getOrCreateArray({}));
+        auto *field=debug.createMemberType(view,"__value",file,0,bits,bits,0,DINode::FlagZero,type);
+        debug.replaceArrays(view,debug.getOrCreateArray({field}));type=view;
+      }
+      captured->addDebugInfo(debug.createGlobalVariableExpression(scope,captured->getName(),
           captured->getName(),file,0,type,false,true));debug.finalize();
       }
-      IRBuilder<> builder(prepared?prepared:guard);builder.SetCurrentDebugLocation(write->getDebugLoc());
-      builder.CreateStore(storage->isPointerTy()?builder.CreateIntToPtr(value,storage):value,captured);
+      auto *point=prepared?prepared:guard;
+      auto *previous=dyn_cast_or_null<StoreInst>(point->getPrevNonDebugInstruction());
+      Value *stored=previous?previous->getValueOperand():nullptr;
+      if(auto *cast=dyn_cast_or_null<IntToPtrInst>(stored))stored=cast->getOperand(0);
+      bool supplied=previous && previous->getMetadata("ebpfos.runtime.native") &&
+          previous->getPointerOperand()==captured && stored==value;
+      IRBuilder<> builder(point);builder.SetCurrentDebugLocation(write->getDebugLoc());
+      if(!supplied) {
+        auto *store=builder.CreateStore(storage->isPointerTy()?builder.CreateIntToPtr(value,storage):value,captured);
+        if(native)store->setMetadata("ebpfos.runtime.native",MDNode::get(module.getContext(),{}));
+      }
+      if(native) {
+        captured->setMetadata("ebpfos.runtime.native",MDNode::get(module.getContext(),{}));
+        captured->setInitializer(Constant::getNullValue(storage));
+        nativePatches.insert(cursor);nativePatches.insert(test);nativePatches.insert(operands);
+        ++count;continue;
+      }
       for (PHINode &phi:exit->phis()) {
         phi.removeIncomingValue(loop,false);
         if (prepared) phi.setIncomingBlock(phi.getBasicBlockIndex(guard->getParent()),entry);
@@ -212,11 +247,14 @@ inline unsigned lowerInitializers(Module &module) {
       global->removeDeadConstantUsers();
       for (User *user:global->users())
         if (auto *instruction=dyn_cast<Instruction>(user))
-          bound &= isa<DbgInfoIntrinsic>(instruction) || instruction->use_empty();
-        else bound=false;
+          bound &= isa<DbgInfoIntrinsic>(instruction) || instruction->use_empty() ||
+              (native && nativePatches.contains(instruction));
+        else bound &= native && nativePatches.contains(user);
     }
     captured.setMetadata("ebpfos.runtime.capture",MDNode::get(module.getContext(),
         {name,MDString::get(module.getContext(),bound?"bound":"unbound")}));
+    if(native && captured.getMetadata("ebpfos.runtime.native"))
+      captured.setSection(bound?".data..ro_after_init":".data.ebpfos.runtime.capture.unbound");
   }
   return count;
 }

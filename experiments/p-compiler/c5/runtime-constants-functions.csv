@@ -1,0 +1,4 @@
+function,tier,verification_unit,static_caller_context,execution_scope
+runtime_candidate,ordinary,entry,0,original native capture cells in place
+p_runtime_native_word,ordinary,global function,0,original native capture cells in place
+p_runtime_native_shift,ordinary,global function,0,original native capture cells in place

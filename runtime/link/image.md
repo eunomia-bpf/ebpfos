@@ -103,14 +103,10 @@ source build's ordinary configuration; `LLVM`, `LD`, `OBJCOPY`, `PAHOLE` and
 output, before any verifier preparation. Use this matching IR and image for
 component discovery and the source recipe. Scratch build files belong on
 the node disk, and the saved inputs stay under `/workspaces`.
-The command regenerates `vmlinux.unstripped` so a newly selected BTF encoder
-runs before the final BTF IDs are resolved. The existing pahole linkage-name
+The command regenerates the native LTO object and `vmlinux.unstripped` so native preparation and a newly selected BTF encoder run before the final BTF IDs are resolved. The existing pahole linkage-name
 patch is needed for optimized functions whose source and native names differ.
 `tools/compiler.py whole-kernel build-native-linkage PATH.so` builds the
-LLVM metadata pass for `NATIVE_LTO_PLUGIN=PATH.so`. It records each final LTO
-symbol as its DWARF linkage name while retaining the original source name,
-locations, prototype and instructions. This lets the encoder describe the
-actual native entry without changing component source identities.
+LLVM preparation pass, selected by default by the image builder; `NATIVE_LTO_PLUGIN=PATH.so` overrides it. It records each final LTO symbol as its DWARF linkage name while retaining the original source name, locations and prototype. Original runtime-constant boot patch loops also fill one native capture cell per group at the same initialization point, leaving the original instructions and patch loops intact. A cell becomes read-only after initialization only when all group writers are recognized. Compiled consumers bind that cell instead of rereading the mutable source variable. These stores affect initialization only; no call or check is added to a consumer.
 
 ```sh
 python3 -m runtime.link.image entries.json --out /workspaces/image
