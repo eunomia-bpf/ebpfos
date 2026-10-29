@@ -1,5 +1,29 @@
 # F2: rollback, transfer and mixed trust
 
+Finite-copy continuation and return code is merged in
+`93824f6a511c514aa473eff9ba8ef991828643ec`. `FiniteTransfer.prepared_eq`
+and `preserves_state` derive the whole stopped epoch from static plan and
+uncovered-target facts. `future` and `available_future` realize accepted
+source and counted available continuations after the actual finite result.
+`available_epoch` preserves required-entry availability and current tiers;
+objects, references, admissions and other metadata are unchanged.
+
+`round_trip` proves every byte returns exactly when retained data is
+unchanged and the original buffer is reused. `return_word` covers current
+data after accepted writes instead. `source_agreement` and
+`return_ignores_added` prove all return bytes are independent of added fields
+and other unread source bytes. These are general proofs for arbitrary finite
+populations and 32-bit values, not bounded native experiments. They retain
+stopped, separate source/target buffer lifetime and compiler contracts; no
+allocation, weak-memory or arbitrary migration-extraction theorem is claimed.
+
+`make formal` and the final frozen-source KVM build pass, with raw output
+under `results/formal-finite-return/proof/`. The fresh complete repository
+suite from F1, `results/formal-finite-records-return/make-test.log`, is reused:
+only Lean definitions and proofs, their README and guest recipe changed.
+F3 next supplies the three concrete finite-transfer interpretations.
+
+
 Byte continuation and complete retained return are merged in
 `c9ee62f6ce1b45c1ec74efcf722dbe26a104629a`. `EvolvingBytes.running_width`
 derives width from source bodies through object, registry, admission and trust
