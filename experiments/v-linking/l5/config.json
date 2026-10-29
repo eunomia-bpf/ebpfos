@@ -2609,6 +2609,31 @@
       "seconds": 1839.6042501032352,
       "reason": "first suite ran while shared image/source retention and cache-materialization controls changed; two retention assertions, two obsolete host import-screening expectations and one cache-hit materialization assertion failed; four Lean setups lost the Scalar.olean destination directory; current focused checks all pass without V edits; final source pointer-type/debug-contract refinements also require a fresh complete run",
       "focused": ".................                                                        [100%]\n17 passed in 41.06s"
+    },
+    "make_test": {
+      "command": [
+        "make",
+        "-j2",
+        "test",
+        "PYTHON=/workspaces/verify3-inputs/test-venv/bin/python",
+        "LIT_JOBS=4",
+        "LIT=env -u PYTEST_ADDOPTS /workspaces/verify3-inputs/test-venv/bin/python -c 'from lit.main import main; main()'"
+      ],
+      "rc": 0,
+      "seconds": 633.1785044865683,
+      "summaries": [
+        "Testing Time: 582.88s",
+        "Total Discovered Tests: 557",
+        "Unsupported: 198 (35.55%)",
+        "Passed     : 359 (64.45%)",
+        "================= 1753 passed, 20 skipped in 390.17s (0:06:30) ================="
+      ],
+      "environment": {
+        "PYTEST_ADDOPTS": "-n 4",
+        "python": "/workspaces/verify3-inputs/test-venv/bin/python",
+        "xdist": "3.8.0",
+        "lit": "PYTEST_ADDOPTS unset; four workers"
+      }
     }
   },
   "cached_object_field_policy": {
@@ -2640,6 +2665,31 @@
       "host-policy04": "new peer-epoch test BTF omitted private local record behind void pointer; explicit diagnostic BTF carrier retains matching layout; component IR scope unchanged; policy05 passes",
       "make-test01": "shared stale assertions and missing Lean output-directory setup; failed; current shared controls pass without V edits",
       "make-test02": "rc2; 359 compiler passed,198 unsupported; 3 failed,1727 host passed,20 skipped,135 deselected; collected AOT symbol failure and terminal retention assertions; shared sources changed during run; current focused AOT symbols pass, retention now passes seven focused tests; no full-pass claim"
+    },
+    "make_test": {
+      "command": [
+        "make",
+        "-j2",
+        "test",
+        "PYTHON=/workspaces/verify3-inputs/test-venv/bin/python",
+        "LIT_JOBS=4",
+        "LIT=env -u PYTEST_ADDOPTS /workspaces/verify3-inputs/test-venv/bin/python -c 'from lit.main import main; main()'"
+      ],
+      "rc": 0,
+      "seconds": 633.1785044865683,
+      "summaries": [
+        "Testing Time: 582.88s",
+        "Total Discovered Tests: 557",
+        "Unsupported: 198 (35.55%)",
+        "Passed     : 359 (64.45%)",
+        "================= 1753 passed, 20 skipped in 390.17s (0:06:30) ================="
+      ],
+      "environment": {
+        "PYTEST_ADDOPTS": "-n 4",
+        "python": "/workspaces/verify3-inputs/test-venv/bin/python",
+        "xdist": "3.8.0",
+        "lit": "PYTEST_ADDOPTS unset; four workers"
+      }
     }
   }
 }
