@@ -1,4 +1,5 @@
 import Core.TSOPublication
+import Core.X86Stop
 
 namespace Replacement.X86Switch
 open X86TSO
@@ -184,5 +185,40 @@ theorem switch_linearizability {s u trace} (wf : WellFormed s) (run : Execution 
   | cons first rest ih =>
     obtain ⟨final, tail⟩ := ih (preservation wf first)
     exact ⟨final, .cons (simulation wf first) tail⟩
+
+/-- Join the existing locked stop acknowledgments to publication: initially
+pending native stores are not silently discarded. A distinct observer stays
+parked; the leader must drain its own queue before observing its marker. -/
+theorem stopped_publication (start parked : X86Stop.State Location Value)
+    (participants : List Nat) (stopTrace : List Unit)
+    (initialInvariant : X86Stop.Invariant start)
+    (stopped : Execution X86Stop.Step start stopTrace parked)
+    (acknowledged : ∀ cpu ∈ participants, parked.acknowledged cpu = true)
+    (outside : ∀ cpu, cpu ∉ participants → parked.machine.buffers cpu = [])
+    (leader reader : Nat) (patch : Patch) (final : TSOPublication.State Location Value)
+    (publicationTrace : List (X86TSO.Event Location Value))
+    (run : Execution (TSOPublication.Step leader)
+      ⟨parked.machine, writes patch ++ [(none, done)]⟩ publicationTrace final)
+    (fresh : parked.machine.memory none = none)
+    (leaderDrain : reader = leader → final.machine.buffers reader = [])
+    (observed : read final.machine reader none = done) :
+    image final.machine.memory = applyPatch patch (image parked.machine.memory) := by
+  have drained := X86Stop.all_drained parked participants
+    (X86Stop.history initialInvariant stopped) acknowledged outside
+  have inv := TSOPublication.history
+    (TSOPublication.initial_drained leader parked.machine _ drained) run
+  have readerDrain : final.machine.buffers reader = [] := by
+    by_cases same : reader = leader
+    · exact leaderDrain same
+    · exact inv.2 reader same
+  obtain ⟨_, _, memory⟩ := TSOPublication.completion inv
+    (by rw [fresh]; decide)
+    (by intro write included; obtain ⟨edit, _, rfl⟩ := List.mem_map.mp included; simp)
+    readerDrain observed
+  rw [memory, apply_append]
+  have marker : image (applyWrites [(none, done)] (applyWrites (writes patch) parked.machine.memory)) =
+      image (applyWrites (writes patch) parked.machine.memory) := by
+    funext key; simp [image, applyWrites, put]
+  rw [marker, apply_code]
 
 end Replacement.X86Switch

@@ -1,3 +1,7 @@
 item,step,status,evidence,scope
 F5,core_guest,passed,results/formal-obligations-core/proof/launch.rc.gz,"Native arena, finite typed pointer graph relocation, FIFO TSO publication and switch-history refinement; compiler/JIT excluded"
 F5,repository_tests,recovered,results/formal-obligations-core/host/,Initial host failures: nine lake fixtures overlapped unfinished edits and two AOT WIP failures; all eleven affected tests pass on retry; make test --old-file=host-test compiler remainder exits zero
+F5,native_and_joined_guest,passed,results/formal-obligations-final/proof/,"Lean --wfail and both native examples pass; source graph allocation, 8128 objects, cyclic/aliased/interior roots, current-data return; stopped release/acquire serialized direct-call switch protocol"
+F5,paper_guest_initial,failed,results/formal-obligations-final/proof/paper-build.log.gz,Older guest font cache lacked cmr8.pfb; no DNS access; proof and native statuses remain independently zero
+F5,paper_guest_cache_only,failed,results/formal-obligations-paper-cache/paper/paper-build.log.gz,Paper-only recipe omitted make ELF loader/libc previously provided by Lean runtime; corrected own input packaging
+F5,paper_guest_complete,passed,results/formal-obligations-paper-complete/paper/launch.rc.gz,"Current paper builds from source with warm font cache and explicit make runtime, independently of Lean/native execution already passed"

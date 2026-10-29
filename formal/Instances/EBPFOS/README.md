@@ -322,3 +322,23 @@ The new KVM native example operates on one uint32 array with reserved capacity;
 it compares current fields, tail clearing, complete unchanged byte return,
 added-field independence and guard bytes. It adds no ordinary-path checks or
 wrappers, and is not a general pointer-migration or native compiler proof.
+
+## Native graph allocation and x86 publication
+
+The follow-up separates the native memory algorithm, x86 data ordering and
+instruction synchronization. Compiler/JIT correctness is outside its scope.
+
+| Checked rule | Implementing code | Scope and original contract |
+|---|---|---|
+| `NativeArena.allocated/allocation_valid/allocation_extent/allocations_disjoint/failure_exact/initialized` | [native_graph.c](../Examples/native_graph.c), `native_reserve`, is the executable native arena instance. | The initial native backing range is reserved, owned and live. Cursor/capacity arithmetic, fresh initialization, nonoverlap and old-memory frames are proved; Linux slab/glibc implementation and arbitrary allocator extraction are not claimed. |
+| `NativePointer.encode_injective/aliases/rewrite_pointer`, `PointerTransfer.converted/graph_transfer/roots_transfer/native_transfer` | `native_point/native_forward/native_copy/native_prepare/native_roots` in `native_graph.c`. Product [core_fields.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/migrate/core_fields.cpp) and [epoch_snapshot.h](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/link/epoch_snapshot.h) implement retained/default field conversion and stopped publication, not this arbitrary relocating graph algorithm. | Every owned pointer field and external root is declared; arbitrary finite cycles, aliases, NULL, retained interior bytes and one-past values are covered. Unowned pointers remain opaque scalars. Numeric address observations and pointer arithmetic crossing reordered fields need their own compatibility argument. |
+| `PointerTransfer.dereference/direct_store/follow/retained_return` | Direct C dereferences in [native_graph_example.c](../Examples/native_graph_example.c); inverse `native_copy` reuses the retained allocation. | Ordinary reads/stores follow native pointers without forwarding. Return uses current data, not the preparation backup. Old allocation lifetime and stopped complete roots are original ownership/boundary facts. |
+| `X86Stop.machine_step/history/all_drained` | `ack_state/multi_cpu_stop` in [stop_machine.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/stop_machine.c) use locked `atomic_dec_and_test` after IRQ disable; the controller waits for all online CPUs. | Existing locked acknowledgments drain FIFO stores. CPUs outside the participating set must have no relevant pending writes. No ordinary call-path check is added. |
+| `TSOPublication.machine_step/machine_history/initial_drained/completion`, `X86Switch.stopped_publication/publication_exact` | `text_poke_quiescent_update` in [text-poke-epoch.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/arch/x86/kernel/text-poke-epoch.c): leader updates data/text before `smp_store_release(finished,1)`; followers use `smp_load_acquire`. | Normal coherent x86-TSO memory, aligned atomic modeled locations and a fresh private completion flag. Actual patch-byte encodings refine the abstract target under the existing stopped text-poke contract; no instruction encoding, compiler or JIT proof is claimed. The leader drains before treating its own marker as global. |
+| `X86Switch.synchronized/switch_linearizability` | All CPUs execute `sync_core()` in the same callback; [sync_core.h](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/arch/x86/include/asm/sync_core.h) selects SERIALIZE or IRET. `entry_commit` in [function_entries.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_entries.c) uses `smp_text_poke_quiescent_transaction` under the entry mutex. | Architectural serialization refreshes the modeled instruction view after publication. TSO alone does not specify instruction fetch. All operation boundaries and CPU participants must be covered; entries remain resident through retirement. Histories preserve actual invocation/response and direct-call observations. |
+
+The independent `x86_publication.c` illustration uses stopped POSIX threads,
+release/acquire completion, CPUID serialization and direct native function
+pointers. It tests the native shared-memory protocol; it neither patches
+kernel instructions nor proves C compilation. The universal ordering result
+is the Lean theorem, rather than an inference from a finite stress run.

@@ -42,6 +42,13 @@ theorem initial {Address Value} [DecidableEq Address] (leader : Nat) (memory : A
     Invariant leader memory full ⟨⟨memory, fun _ => []⟩, full⟩ := by
   exact ⟨⟨[], rfl, rfl⟩, fun _ _ => rfl⟩
 
+theorem initial_drained {Address Value} [DecidableEq Address] (leader : Nat)
+    (machine : Machine Address Value) (full : List (Write Address Value))
+    (drained : ∀ cpu, machine.buffers cpu = []) :
+    Invariant leader machine.memory full ⟨machine, full⟩ := by
+  refine ⟨⟨[], ?_, rfl⟩, fun cpu _ => drained cpu⟩
+  simp [drained]
+
 theorem preservation {Address Value} [DecidableEq Address] {leader initial full s u event}
     (inv : @Invariant Address Value _ leader initial full s) (step : Step leader s event u) : Invariant leader initial full u := by
   obtain ⟨⟨emitted, split, memory⟩, parked⟩ := inv

@@ -226,4 +226,14 @@ theorem direct_store {objects fields} (placement : Placement objects fields) (gr
   · have different : cell placement other ≠ cell placement index := by intro equal; exact same (cell_injective placement _ _ equal)
     simp [put, same, different, represented other]
 
+/-- Two ordinary loads follow a migrated graph edge. The second load uses
+bits read from the heap, including for cyclic and aliased edges. -/
+theorem follow {objects fields} (placement : Placement objects fields)
+    (graph : Index objects fields → Value objects fields) (memory : Memory)
+    (represented : Represents placement graph memory) (source target : Index objects fields)
+    (edge : graph source = .pointer (some (fieldPoint target))) :
+    memory ((memory (cell placement source)).toNat / 8) = encoded placement (graph target) := by
+  rw [represented source, edge]
+  exact dereference placement graph memory represented target
+
 end Replacement.PointerTransfer

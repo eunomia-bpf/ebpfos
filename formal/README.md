@@ -869,7 +869,7 @@ These are source/machine-word algorithm results, not compiler/JIT correctness.
 
 `Core/X86TSO.lean` gives normal coherent atomic-location FIFO buffers, newest
 own-store forwarding, asynchronous flushes, fences and locked exchanges.
-`store_buffering` contains the relaxed behavior. `Core/X86Stop.lean` derives
+`store_buffering` contains the relaxed behavior. `Core/X86Stop.lean` maps acknowledgments to locked TSO steps and derives
 empty buffers after stopped processors' locked acknowledgments.
 `Core/TSOPublication.lean` proves that observing the unique final marker from a
 drained reader implies all preceding writes have reached global memory, even
@@ -880,4 +880,23 @@ instruction-view synchronization. Normal functions gain no checks or wrappers.
 The model is x86-TSO on normal coherent aligned atomic locations plus the
 architectural serializing instruction-view action, not MMIO/non-temporal or
 arbitrary instruction-encoding semantics. Compiler and JIT proof work remains
-outside this follow-up. Native/KVM instances and paper integration are pending.
+outside this follow-up.
+
+`X86Switch.stopped_publication` joins the actual stopped memory and pending
+stores to the publication proof. `PointerTransfer.follow` proves two actual
+native loads follow graph edges. `Instances/PluginHost/NativeGraph.lean`
+discharges the exact source/extended layouts and pointer-kind plan and derives
+successful allocation/conversion for arbitrary finite typed host graphs.
+`Instances/Examples/native_graph.c` implements that cold arena/graph algorithm;
+ordinary methods use raw pointers and return copies current data into retained
+storage. `x86_publication.c` exercises the stopped release/acquire and
+serialization protocol with direct calls to compiled native functions. These
+are native/trusted illustrations with explicit initial arena ownership and
+compiled-C correspondence, not a proof of libc, slab allocation or a JIT.
+The eBPFOS rule map names the existing locked stop acknowledgments,
+text-poke completion, sync_core and entry publication code. The paper's
+`native-pointer-tso.tex` names each checked theorem and its supported scope.
+The general allocator and weak-memory interfaces on older pointer-free
+fragments above are therefore narrowed by these additional supported models;
+hidden pointers, arbitrary allocator internals, full Linux memory semantics
+and compiler/JIT extraction remain outside the claims.

@@ -210,3 +210,22 @@ proves arbitrary ambient byte frames. Matching code/format artifacts, native
 allocation, pointer ownership and extraction remain interfaces.
 `inplace_records.c` illustrates the cold algorithm without a source buffer;
 its driver compares zero-tail exactness, current data and surrounding bytes.
+
+## Native allocated pointer graph
+
+`NativeGraph.lean` defines the exact three-field source and extended layouts
+used by `Examples/native_graph.c`: scalar, next pointer and interior pointer.
+`typed` proves the plan's field kinds and `prepare` derives successful native
+allocation, graph conversion, zero private fields and the older-memory frame.
+The source layout is contiguous; the extended layout inserts one private word.
+The general graph proof allows cycles and shared targets and rewrites the
+complete stopped root set. `native_graph_example.c` uses ordinary C pointer
+loads/stores after publication, then returns current modified data into the
+retained allocation without a new allocation. The native arena's initial
+reserved ownership and compiled-C correspondence remain the ordinary platform
+interface; no allocator implementation axiom or hot forwarding guard is added.
+
+`Examples/x86_publication.c` tests release/acquire completion and instruction
+serialization between stopped native operations. Its two entries are ordinary
+compiled functions, not generated code or an alternative JIT. The checked TSO
+history proof is `Replacement.X86Switch.switch_linearizability`.

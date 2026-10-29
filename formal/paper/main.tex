@@ -46,6 +46,11 @@ copy plans refine those epochs, with exact word-store counts, per-record field
 results, byte frames and return independent of added fields. An executor on
 one current heap also proves static ordering for overlapping conversion and
 return with explicit clearing of retired capacity.
+A native-arena extension proves initialization, closed pointer-graph relocation,
+root rewriting and allocation-free current-data return. A normal x86-TSO
+model proves stopped FIFO publication and switch linearizability with
+architectural instruction synchronization. Compiler and JIT correctness are
+outside these extensions.
 This draft distinguishes checked results from
 remaining goals and from implementation obligations. It makes no claim that
 the Linux implementation already discharges all these obligations.
@@ -1105,6 +1110,8 @@ The bounds do not cover native instructions, allocation, waiting or elapsed
 time. Native ownership, compiled format availability, C/compiler extraction,
 JIT and memory-model correspondence remain explicit implementation interfaces.
 
+\input{native-pointer-tso.tex}
+
 \section{Instances and implementation boundary}
 The self-contained project puts the general theory in \texttt{Core/} and
 instances in \texttt{Instances/}. It can move unchanged into another repository;
@@ -1122,7 +1129,10 @@ These correspondences alone do not instantiate the executing-code bridge.
 The checked scalar fragment supplies the selected bodies' source/ISA and
 scoped-entry simulation; broader source/inline/indirect footprints, peer
 representation proofs, general commutation, concrete dependency leases,
-migration populations and weak-memory correspondence require more work.
+general migration-population extraction and full native execution
+correspondence require more work. Section~\ref{sec:native-tso} supplies the
+normal x86-TSO ordering result with explicit architectural instruction
+synchronization; it does not prove compiler/JIT or patch-byte encoding.
 The original saved population is retained specially; arbitrary later historical
 generations are not automatically protected after retirement. The source map
 states this gap instead of claiming unconditional historical return.
@@ -1836,10 +1846,14 @@ measurement, and no runtime performance claim from a proof build.
 Model controller bounds do not establish fairness or eventual quiescence.
 Logical object lifetime, retained method/layout compatibility and draining are
 checked. The finite-width record model proves byte initialization and reading
-and finite population traversal for explicit pointer-free plans; arbitrary
-native allocation/initialization and
-ownership extraction remain contracts. Unrestricted migration and the Linux memory
-model remain outside the checked fragment. These are limits on the theorem's
+and finite population traversal for explicit pointer-free plans.
+Section~\ref{sec:native-tso} additionally proves native-arena allocation and
+initialization, closed typed pointer-graph conversion and normal x86-TSO
+switch ordering with architectural instruction synchronization. Initial
+backing ownership, complete roots and lifetimes remain original contracts.
+Unrestricted allocators, hidden-pointer discovery, instruction encodings and
+the full Linux memory model remain outside the checked fragment. Compiler
+and JIT correctness are not part of this follow-up. These are limits on the theorem's
 application, not conclusions inferred from a passing load or finite stress run.
 
 \input{related-work.tex}

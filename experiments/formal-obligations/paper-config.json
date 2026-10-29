@@ -1,0 +1,31 @@
+{
+  "files": {
+    "make": "/usr/bin/make",
+    "source.tar.gz": "/workspaces/formal-inputs/formal-pointer-tso-final.tar.gz",
+    "tex.tar.gz": "/workspaces/formal-inputs/formal-pointer-tso-tex-runtime.tar.gz",
+    "make-runtime.tar.gz": "/workspaces/formal-inputs/formal-make-runtime.tar.gz"
+  },
+  "launch": [
+    "/bin/busybox tar -xzf /make-runtime.tar.gz -C / || exit 1",
+    "/bin/busybox tar -xzf /tex.tar.gz -C / || exit 1",
+    "/bin/busybox mkdir -p /proof",
+    "/bin/busybox tar -xzf /source.tar.gz -C /proof || exit 1",
+    "/bin/busybox ln -s /bin/busybox /bin/sh",
+    "/bin/busybox ln -s /bin/busybox /bin/uname",
+    "/bin/busybox ln -s /bin/busybox /bin/mkdir",
+    "/bin/busybox ln -s /bin/busybox /bin/mktemp",
+    "/bin/busybox ln -s /bin/busybox /bin/cp",
+    "/bin/busybox ln -s /make /bin/make",
+    "export PATH=/lean/bin:/bin",
+    "export XDG_CACHE_HOME=/tex-cache",
+    "cd /proof/formal || exit 1",
+    "cd paper || exit 1",
+    "/make TECTONIC=/tectonic OUT=/output/paper > /output/paper-build.log 2>&1",
+    "paper_status=$?",
+    "/bin/busybox echo \"paper=$paper_status\" > /output/status.txt",
+    "status=$paper_status",
+    "/bin/busybox echo \"$status\" > /output/launch.rc",
+    "exit \"$status\""
+  ],
+  "image": "/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage"
+}

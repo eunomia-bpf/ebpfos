@@ -2,7 +2,7 @@ CC ?= cc
 OUT ?= /var/tmp/formal-examples
 CFLAGS ?= -O2 -std=c11 -Wall -Wextra -Werror
 .PHONY: all run
-all: $(OUT)/plugin-v1.so $(OUT)/plugin-v2.so $(OUT)/plugin-host $(OUT)/rolling $(OUT)/object-host $(OUT)/retained-fields $(OUT)/control-progress $(OUT)/queued-messages $(OUT)/byte-fields $(OUT)/epoch-words $(OUT)/finite-records $(OUT)/inplace-records
+all: $(OUT)/plugin-v1.so $(OUT)/plugin-v2.so $(OUT)/plugin-host $(OUT)/rolling $(OUT)/object-host $(OUT)/retained-fields $(OUT)/control-progress $(OUT)/queued-messages $(OUT)/byte-fields $(OUT)/epoch-words $(OUT)/finite-records $(OUT)/inplace-records $(OUT)/native-graph $(OUT)/x86-publication
 $(OUT):
 	mkdir -p $@
 $(OUT)/plugin-v1.so: plugin.c plugin.h | $(OUT)
@@ -29,6 +29,10 @@ $(OUT)/finite-records: finite_records_example.c finite_records.c finite_records.
 	$(CC) $(CFLAGS) finite_records_example.c finite_records.c epoch_words.c -o $@
 $(OUT)/inplace-records: inplace_records_example.c inplace_records.c inplace_records.h | $(OUT)
 	$(CC) $(CFLAGS) inplace_records_example.c inplace_records.c -o $@
+$(OUT)/native-graph: native_graph_example.c native_graph.c native_graph.h | $(OUT)
+	$(CC) $(CFLAGS) native_graph_example.c native_graph.c -o $@
+$(OUT)/x86-publication: x86_publication.c | $(OUT)
+	$(CC) $(CFLAGS) x86_publication.c -o $@ -pthread
 run: all
 	$(OUT)/plugin-host $(OUT)/plugin-v1.so $(OUT)/plugin-v2.so
 	$(OUT)/rolling
@@ -40,3 +44,5 @@ run: all
 	$(OUT)/epoch-words
 	$(OUT)/finite-records
 	$(OUT)/inplace-records
+	$(OUT)/native-graph
+	$(OUT)/x86-publication

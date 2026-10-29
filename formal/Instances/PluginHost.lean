@@ -16,3 +16,4 @@ import Instances.PluginHost.Words
 import Instances.PluginHost.ByteEpoch
 import Instances.PluginHost.FiniteTransfer
 import Instances.PluginHost.InPlace
+import Instances.PluginHost.NativeGraph

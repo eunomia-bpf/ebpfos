@@ -1,0 +1,194 @@
+\section{Allocated pointer graphs and x86 switch ordering}
+\label{sec:native-tso}
+The earlier byte-copy fragment has explicit allocation and memory-order
+interfaces. This section discharges two of them for a native arena with
+closed typed pointer graphs and normal x86-TSO memory. The source-level
+allocation and migration algorithms and the hardware-ordering model are
+checked in Lean. Compiler, C frontend, instruction encoding and JIT
+correctness are outside these results.
+
+\subsection{Native storage and pointer conversion}
+Memory is a function from native eight-byte word indices to 64-bit words.
+An arena has a positive next index and a limit, with its byte extent below
+$2^{64}$. The initial reserved range is owned live native storage. This is
+an initial-state ownership contract, just as a caller must own memory passed
+to an ordinary function; the allocator's result is not a supplied
+representation premise. The concrete bump algorithm returns its current
+cursor and advances it by the requested size if capacity suffices. Otherwise
+it returns failure. Initialization is an explicit finite sequence of native
+word stores.
+
+\begin{theorem}[Native allocation and initialization]
+\lean{Replacement.NativeArena.allocated},
+\lean{Replacement.NativeArena.allocation_valid},
+\lean{Replacement.NativeArena.allocation_extent} and
+\lean{Replacement.NativeArena.allocations_disjoint} derive the new cursor,
+capacity, non-null native addresses, machine-address fit and disjoint
+consecutive allocations from the actual allocation result.
+\lean{Replacement.NativeArena.initialized} proves that explicit filling zeros
+the fresh extent and preserves every older word.
+\lean{Replacement.NativeArena.failure_exact} characterizes failure exactly
+by insufficient capacity. Returning an unpublished allocation cursor is
+\lean{Replacement.NativeArena.abort_available}.
+\end{theorem}
+The memory frame is derived from the writes, rather than an assumption that
+the implementation leaves old storage unchanged. Native backing reservation
+and lifetime remain the platform contract. This is a proof of a native
+arena allocator, not of every Linux or libc allocation implementation.
+
+Each object has an injective layout of retained fields. A reference is NULL
+or an object identity together with a logical retained byte position, including
+a one-past value. Its physical representation is an actual 64-bit native
+address: base plus object stride plus the mapped field byte offset. The first
+retained field anchors the object base. One guard word per object keeps its
+one-past value distinct from all points of neighboring objects. During cold
+preparation, a finite forwarding table maps all source reference bits to
+their destination bits; unknown words are unchanged. Scalar fields bypass
+this table. Neither the logical identities nor this table is consulted by
+ordinary methods after publication.
+
+\begin{theorem}[Native pointer representation]
+\lean{Replacement.NativePointer.address_positive},
+\lean{Replacement.NativePointer.address_bounded} and
+\lean{Replacement.NativePointer.encode_injective} prove non-null,
+machine-representable, unambiguous addresses for every non-null reference.
+\lean{Replacement.NativePointer.aliases} preserves and reflects raw pointer
+equality across layouts, including NULL, aliases, retained interior points
+and one-past values.
+\lean{Replacement.NativePointer.rewrite_pointer} proves the concrete table
+scan rewrites every encoded reference to its exact destination encoding.
+\end{theorem}
+Integer output of a moved address is not unchanged. Arithmetic across
+reordered fields and dereferencing a one-past pointer are not admitted by
+this representation. The interior-pointer result concerns precise address
+rewriting; the direct-load theorem below concerns valid aligned field loads.
+
+The copy loop reads each input from the current heap, converts its bits
+according to its statically declared kind and writes the destination field.
+It does not read a saved graph or physical source snapshot. Every pointer
+field and escaped root of the owned graph must be declared. The graph may
+have cycles, self-edges, shared targets and interior references; allocation
+of the whole destination precedes copying, so traversal termination does
+not depend on acyclicity. The old allocation and all native ambient state
+remain live and disjoint during preparation.
+
+\begin{theorem}[Allocated graph simulation]
+\lean{Replacement.PointerTransfer.current_inputs} proves each destination
+field equals its converted current source input.
+\lean{Replacement.PointerTransfer.graph_transfer} proves that the resulting
+native memory represents the same typed graph at the destination layout.
+\lean{Replacement.PointerTransfer.roots_transfer} proves exact rewriting
+of a finite external root array.
+\lean{Replacement.PointerTransfer.native_transfer} joins concrete allocation,
+explicit zero initialization and copying: it derives the destination graph,
+zero unused destination words, a valid advanced arena and an unchanged older
+memory frame. Only source representation, the static field schema and original
+ownership/capacity facts are inputs; the desired target representation is
+not an input.
+\end{theorem}
+
+\begin{theorem}[Unmediated use and allocation-free return]
+\lean{Replacement.PointerTransfer.dereference} proves a direct native pointer
+load yields the represented field.
+\lean{Replacement.PointerTransfer.direct_store} preserves representation after
+an ordinary native word store.
+\lean{Replacement.PointerTransfer.follow} proves that reading a pointer field
+and dereferencing those actual loaded bits yields its target field, including
+on a cyclic graph.
+\lean{Replacement.PointerTransfer.retained_return} copies the current graph
+back into the retained original allocation without another allocation.
+\end{theorem}
+The return graph includes writes performed since upgrade. It does not replay
+a checkpoint or reverse already observed I/O. Original boundaries ensure all
+roots are rewritten before operations resume, and lifetime rules retain the
+old allocation until the return obligation is discharged. Hidden pointers or
+native peers violating ownership invalidate that contract, as in the existing
+mixed-trust theorem.
+
+\lean{Replacement.Plugin.NativeGraph.typed} and
+\lean{Replacement.Plugin.NativeGraph.prepare} instantiate the plan with a
+scalar, next pointer and interior pointer, adding one private zero word.
+The static slot bounds, injectivity and field kinds are proved. The native
+\texttt{native\_graph.c} implements reserve, point encoding, forwarding,
+copy and root rewriting over an owned \texttt{calloc} arena. Its example
+executes direct C methods after publication, including pointer following,
+and returns modified current values into retained storage after the arena
+is full. The finite native run supports the implementation example; the
+all-finite-size algorithm statements above are the proofs. No C compilation
+or general root-discovery theorem is inferred from the run.
+
+\subsection{Data publication under x86-TSO}
+Sequential consistency is insufficient as a model assumption for the claimed
+x86 result. \lean{Replacement.X86TSO.Step} instead gives each CPU a FIFO
+store buffer. A load forwards the newest own buffered store to its address;
+otherwise it reads shared memory. A flush commits only the queue head.
+A fence and an atomic locked exchange require the CPU's buffer to be empty.
+\lean{Replacement.X86TSO.store_buffering} exhibits the relaxed two-stale-read
+state while own-address loads forward the pending values. The model covers
+normal coherent aligned atomic locations, excluding MMIO, non-temporal stores,
+mixed-size tearing and arbitrary instruction-fetch behavior. These are the
+normal-memory rules of the operational x86-TSO model~\cite{x86tso}; instruction
+serialization is a separate architectural action.
+
+\begin{theorem}[Stopped stores and FIFO completion]
+\lean{Replacement.X86Stop.machine_step} maps flushes and stopped locked
+acknowledgments to actual TSO steps.
+\lean{Replacement.X86Stop.history} preserves the invariant that acknowledged
+processors have empty buffers; \lean{Replacement.X86Stop.all_drained} derives
+empty relevant buffers when all participants have acknowledged.
+\lean{Replacement.TSOPublication.machine_history} embeds cold publication
+histories in the same TSO machine.
+\lean{Replacement.TSOPublication.completion} proves that a drained CPU's
+observation of a fresh final completion marker implies every preceding payload
+store has reached global memory, the writer's buffer is empty and no stores
+remain to issue. Store issuance and natural flushes may interleave arbitrarily.
+\end{theorem}
+The unique marker is private and initially different from its done value.
+A parked follower cannot forward a stale own write to that flag. A leader
+observing its own marker must first drain its buffer: merely reading its own
+forwarded store would not establish global visibility.
+\lean{Replacement.X86Switch.stopped_publication} joins the acknowledgment
+history, its actual resulting native memory and the publication history,
+then derives the exact requested code patch. It does not discard initially
+pending stores or assume the desired patched memory as a post-state premise.
+
+\subsection{Instruction views and the switch instant}
+TSO data-memory rules do not specify instruction fetch. We therefore model
+an architectural core-serializing action which refreshes that CPU's instruction
+view from the now published code. \texttt{synchronize} executes this action
+for every participant; \lean{Replacement.X86Switch.synchronized} derives
+that all their views agree. No equality check runs in an ordinary function.
+Kernel \texttt{sync\_core()} implements the architectural action with
+SERIALIZE or IRET; the native illustration uses CPUID. Correct instruction
+encoding and compilation remain outside this theorem's scope.
+
+A switch machine includes staged invocations and responses, actual physical
+instruction views and active operations. Entry captures the current physical
+view only at the original operation boundary. An ordinary call reads that
+physical view. Publication occurs only while all affected operations are
+quiet, after the actual TSO history and before synchronization and resumption.
+The specification instead reads every call from the operation's captured
+configuration and makes one atomic committed switch.
+
+\begin{theorem}[x86 switch linearizability]
+\lean{Replacement.X86Switch.publication_exact} derives the requested binding
+patch from the completion observation.
+\lean{Replacement.X86Switch.preservation} maintains coherent participant views
+and active operation snapshots.
+\lean{Replacement.X86Switch.switch_linearizability} maps every finite actual
+switch/operation history to the atomic specification with the identical
+invocation, response, entry, direct-call and exit observations. Each operation
+therefore lies wholly before or wholly after the publication instant.
+\end{theorem}
+The kernel map names \texttt{ack\_state/multi\_cpu\_stop},
+\texttt{text\_poke\_quiescent\_update}, \texttt{sync\_core} and
+\texttt{entry\_commit}. The original protocol stops online processors, updates
+data and entries before the release marker, waits with acquire loads, serializes
+every core and only then resumes. The theorem proves the normal-memory
+ordering part of this protocol under its architectural serialization,
+participant, boundary and resident-code contracts. It does not prove arbitrary
+patch-byte encodings, the full Linux memory model or compiler/JIT correctness.
+The independent native \texttt{x86\_publication.c} uses parked POSIX threads,
+release/acquire completion and direct calls to two compiled functions across
+upgrade and return. It exercises the shared-memory protocol in KVM, rather
+than substituting finite testing for the quantified history theorem.

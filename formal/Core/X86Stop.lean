@@ -17,6 +17,15 @@ inductive Step {Address Value} [DecidableEq Address] : State Address Value → O
       (drained : s.machine.buffers cpu = []) :
       Step s none ⟨{s.machine with memory := put s.machine.memory counter value}, put s.acknowledged cpu true⟩
 
+/-- Each cold acknowledgment is a genuine locked TSO update; only the
+controller's ghost acknowledgment bookkeeping is erased. -/
+theorem machine_step {Address Value} [DecidableEq Address] {s u event}
+    (actual : @Step Address Value _ s event u) :
+    ∃ label, X86TSO.Step s.machine label u.machine := by
+  cases actual with
+  | flush cpu write rest head => exact ⟨none, .flush _ _ _ _ head⟩
+  | acknowledge cpu counter value drained => exact ⟨_, .exchange _ _ _ _ drained⟩
+
 def Invariant {Address Value} (s : State Address Value) : Prop :=
   ∀ cpu, s.acknowledged cpu = true → s.machine.buffers cpu = []
 
