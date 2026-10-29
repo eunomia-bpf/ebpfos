@@ -12,6 +12,7 @@
 #include <set>
 #include <vector>
 #include <stdexcept>
+#include <functional>
 using namespace llvm;
 namespace {
 void nativeStorageBinding(GlobalVariable &output,const GlobalVariable &source) {
@@ -104,12 +105,14 @@ bool retention(User *value,std::set<User *> seen={}) {
  return true;
 }
 struct Access {Instruction *instruction;Field *field;};
-std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,const DataLayout &layout) {
+std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,const DataLayout &layout,
+ const std::set<User *> *boundCalls=nullptr) {
  std::vector<Access> result;std::set<Value *> seen;SmallVector<Value *,16> pending{root};
  while(!pending.empty()) {
   auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
   for(auto *user:value->users()) {
    if(retention(user))continue;
+   if(boundCalls&&boundCalls->count(user))continue;
    // Preserve an original pointer NULL test; it neither escapes the object
    // nor depends on its member layout.
    if(auto *compare=dyn_cast<ICmpInst>(user);value==root&&compare&&compare->isEquality()&&
@@ -126,8 +129,10 @@ std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,con
    else if(auto *atomic=dyn_cast_or_null<AtomicCmpXchgInst>(memory)){pointer=atomic->getPointerOperand();type=atomic->getNewValOperand()->getType();}
    else if(isa<DbgInfoIntrinsic>(user))continue;
    bool pointerLoad=isa_and_nonnull<LoadInst>(memory)&&type&&type->isPointerTy();
-   if(pointer!=value||!type||(!type->isIntegerTy()&&!pointerLoad))
+   if(pointer!=value||!type||(!type->isIntegerTy()&&!pointerLoad)) {
+    errs()<<"field reference from "<<root->getName()<<": "<<*user<<'\n';
     throw std::runtime_error("escaping, pointer-store or aggregate object reference needs another policy");
+   }
    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(pointer,offset,layout);
    Field *field=nullptr;
    for(auto &[name,candidate]:fields)if(offset>=0&&candidate.offset==uint64_t(offset)&&
@@ -154,9 +159,15 @@ void unit(Module &module,DIGlobalVariableExpression *variable) {
  for(auto *existing:units->operands())if(existing==cu)return;
  units->addOperand(cu);
 }
-void originalWrites(Record &before,const DataLayout &layout,GlobalVariable *native,Module &next) {
+void originalWrites(Record &before,const DataLayout &layout,GlobalVariable *native,Module &next,
+ const std::set<User *> *boundCalls=nullptr,const std::set<Argument *> *arguments=nullptr) {
  auto &context=next.getContext();
- for(auto access:accesses(before,layout)) {
+ auto memory=accesses(before.global,before.fields,layout,boundCalls);
+ if(arguments)for(auto *argument:*arguments) {
+  auto indirect=accesses(argument,before.fields,layout,boundCalls);
+  memory.insert(memory.end(),indirect.begin(),indirect.end());
+ }
+ for(auto access:memory) {
   if(isa<LoadInst>(access.instruction))continue;
   auto *function=next.getFunction(access.instruction->getFunction()->getName());
   if(!function||function->isDeclaration())continue;

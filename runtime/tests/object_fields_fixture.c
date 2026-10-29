@@ -149,13 +149,21 @@ extern unsigned long __side_rt_df_shared_extra;
 #endif
 static ssize_t shared_values(struct file *file,char __user *buffer,size_t bytes,loff_t *offset)
 {
+#ifdef RT_DF_OFFSETS
+	u64 data[4];
+#else
 	u64 data[2];
+#endif
 	mutex_lock(&owner_lock);
 	data[0] = rt_df_shared.value;
 #ifdef RT_DF_ORACLE
 	data[1] = rt_df_shared.extra;
 #else
 	data[1] = __side_rt_df_shared_extra;
+#endif
+#ifdef RT_DF_OFFSETS
+	data[2] = rt_df_offsets.a;
+	data[3] = rt_df_offsets.b;
 #endif
 	mutex_unlock(&owner_lock);
 	return simple_read_from_buffer(buffer,bytes,offset,data,sizeof(data));

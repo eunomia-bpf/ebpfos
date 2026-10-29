@@ -602,9 +602,13 @@ path, as do explicit `meaning_changes`, even if an owner descriptor is present.
 
 Cached-view descriptors select the changed records reached through owner slots.
 Other changed records in the same supplied source scope then use the static
-CO-RE and side-field passes. Native scopes containing only cached/static
-additions need no CO-RE target pipeline; existing BPF preserve-access intrinsics
-still receive the normal upstream lowering. A structured unsupported view or
+CO-RE and side-field passes. Native static records and record arguments use the live source field offsets
+directly, including scopes that also prepare cached/static additions. Their
+argument descriptions are rebased to the original layout. Native code needs no
+CO-RE intrinsic or accessor; BPF still emits standard CO-RE and lowers existing
+preserve-access intrinsics through the upstream pipeline. Rewritten accesses
+discard logical-layout alias metadata while retaining atomic/volatile ordering
+and the original storage binding. A structured unsupported view or
 static use falls back to the owned epoch; a compiler failure remains a compiler
 failure. No partial mixture is published: a static refusal discards its earlier
 cached view, and any selected epoch discards every view and initializer.

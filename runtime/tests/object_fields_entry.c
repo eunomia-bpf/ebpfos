@@ -5,6 +5,9 @@
 #define DF_LOGICAL 1
 #endif
 #define DF_METHOD rt_df_step
+#ifdef RT_DF_OFFSETS
+#define DF_OFFSET_HELPER rt_df_offset_entry
+#endif
 #define DF_ATTRIBUTE __attribute__((__noinline__,patchable_function_entry(5,0))) __visible notrace
 #include "object_fields_source.h"
 NOKPROBE_SYMBOL(rt_df_step);

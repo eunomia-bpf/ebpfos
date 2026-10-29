@@ -2774,5 +2774,70 @@
     "shared_integration": "make-test02 rc2: one collected trusted-entry tier-gate failure;1758 host passed;20 skipped;359 compiler passed;198 unsupported; current shared implementation removed that gate; focused trusted-entry01 passes3; no V changes to that code",
     "initial_suite": "make-test01 stopped after new compiler repair and kernel-code-model regression were added after collection; partial output and signal receipt retained",
     "scope": "one supplied source scope mixes cached-object and static added integer fields; retained original allocations and aliases remain current; Native first-use/exclusion/free hooks and complete source/lifetime contracts are supplied; both candidate versions share one Native module static side allocation and same object side payloads through L1 create/update/detach; separate unlowered Native source oracle, including original operations rebuilt against live oracle layout; atomic/volatile accesses and source direct references retained; static escape discards tentative view and requests epoch; existing BPF access intrinsics keep upstream lowering; 0 new verified/trusted admissions and no whole-image gain; general owner discovery, Native mixed offset-only scopes, complete adoption and lifetime/population/image admission remain unfinished"
+  },
+  "native_field_offsets": {
+    "inputs": "/workspaces/v-inputs/l5-native-offsets",
+    "raw": "/workspaces/repository/results/v-l5-native-offsets",
+    "prepare": "/workspaces/v-inputs/l5-native-offsets/prepare.py",
+    "final_prepare": "/workspaces/v-inputs/l5-native-offsets/refresh.py",
+    "run": "/workspaces/v-inputs/l5-native-offsets/run.py",
+    "kernel_image": "/workspaces/v-inputs/l5-module-args/bzImage",
+    "kernel": "matched frozen bee26eb6c2dfd34b722fc32686ef95e0fb37fd2f plus V module argument namespace/reference and cold heap scratch; no new kernel change; not current kernel HEAD",
+    "compiler": "Clang/LLVM/LLD 18.1.3; pahole 1.31; actual matched Kbuild c_flags; retained compatible pre-L6 loader",
+    "guest": {
+      "memory_mib": 2048,
+      "cpus": 4,
+      "result": {
+        "command": [
+          "python3",
+          "-m",
+          "pytest",
+          "-q",
+          "--guest",
+          "--kernel-image=/workspaces/v-inputs/l5-module-args/bzImage",
+          "--guest-results=/workspaces/repository/results/v-l5-native-offsets/guest01",
+          "runtime/tests/test_object_fields_kvm.py"
+        ],
+        "environment": {
+          "RT_OBJECT_FIELDS_INPUTS": "/workspaces/v-inputs/l5-native-offsets"
+        },
+        "rc": 0,
+        "seconds": 47.23301728256047
+      },
+      "checks": {
+        "native": 399,
+        "oracle": 360
+      }
+    },
+    "native_program_fds": 2,
+    "objects": 16,
+    "static_objects": 2,
+    "offsets_values": {
+      "initial": [
+        51,
+        55
+      ],
+      "first": [
+        147,
+        151
+      ],
+      "next": [
+        211,
+        215
+      ],
+      "returned": [
+        243,
+        247
+      ]
+    },
+    "host": "..................                                                       [100%]\n18 passed in 55.07s",
+    "make_test": "fresh make-test02 active; initial run superseded after source-call handling was added",
+    "diagnostics": {
+      "prepare01": "compiler treated a global passed to a defined typed helper as an escape; typed source calls now follow the same source record and preserve original writer facts",
+      "calls01": "two forwarding cases failed; a callee debug signature had already been rebased before its caller was examined",
+      "calls02": "focused forwarding case repeated the ordering error; bindings now freeze before any callee rebase",
+      "final": "host04 and guest01 pass; byte-offset Native fields, source symbol binding and atomic/volatile accesses retained"
+    },
+    "scope": "Native static records and record arguments use live field offsets directly; BPF keeps standard CO-RE; one source scope combines offsets and cached/static added fields; known direct helper calls bind complete records through supplied old/new source definitions, with call operands validated together and original writer facts retained; unknown escapes/interior field pointers need an owned epoch; Native source/type/lifetime/exclusion and complete users remain contracts; two root program versions and one typed source helper share a Native module; actual L1 create/update/detach and separate unlowered Native oracle; no new verified/trusted admission or whole-image gain; opaque owner slots with offset-only changes, automatic owner adoption and general lifetime/population/image intake remain unfinished"
   }
 }

@@ -72,7 +72,11 @@ exit "$module_rc"
         assert read('initial.bin') == read('refused.bin')
         assert {'native_type', 'native_tier', 'entry_link', 'entry_update',
                 'entry_detach', 'no_reinitialization', 'destroyed_population'} <= {r['check'] for r in checks}
-    if (inputs/'mixed.json').exists():
+    if (inputs/'offsets.json').exists():
+        for stage, expected in [('initial', (23, 17, 51, 55)), ('first', (71, 161, 147, 151)),
+                                ('next', (103, 257, 211, 215)), ('returned', (119, 257, 243, 247))]:
+            assert struct.unpack('<4Q', read('shared-'+stage+'.bin')) == expected
+    elif (inputs/'mixed.json').exists():
         for stage, expected in [('initial', (23, 17)), ('first', (71, 161)),
                                 ('next', (103, 257)), ('returned', (119, 257))]:
             assert struct.unpack('<2Q', read('shared-'+stage+'.bin')) == expected

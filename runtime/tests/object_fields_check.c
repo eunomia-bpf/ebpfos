@@ -42,7 +42,12 @@ static void snapshot(const char *name)
 	char path[256];snprintf(path,sizeof(path),"/output/%s.bin",name);FILE *file=fopen(path,"wb");check("output_open",file!=NULL,1);
 	check("output_write",fwrite(bytes,1,n,file),n);fclose(file);
 #ifdef RT_DF_MIXED
-	unsigned long shared[2];fd=open("/proc/object_fields_shared",O_RDONLY);check("shared_open",fd>=0,1);
+#ifdef RT_DF_OFFSETS
+	unsigned long shared[4];
+#else
+	unsigned long shared[2];
+#endif
+	fd=open("/proc/object_fields_shared",O_RDONLY);check("shared_open",fd>=0,1);
 	check("shared_read",read(fd,shared,sizeof(shared)),sizeof(shared));close(fd);
 	snprintf(path,sizeof(path),"/output/shared-%s.bin",name);file=fopen(path,"wb");check("shared_output",file!=NULL,1);
 	check("shared_write",fwrite(shared,1,sizeof(shared),file),sizeof(shared));fclose(file);

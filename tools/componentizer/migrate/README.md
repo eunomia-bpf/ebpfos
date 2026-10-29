@@ -153,14 +153,14 @@ For ordered preparation, `prepare_layout_update` accepts `object_fields` on a
 version: `{source_type: {owner, data_field, initializer, defaults}}`. Each cached
 record needs added-integer classification. Other changed static records in that
 source scope continue through the static CO-RE and side-field passes, retaining
-the cached views. Cached/static additions can share a Native source scope
+the cached views. Cached/static additions and offset changes can share a Native source scope
 without a BPF target pipeline; BPF's existing access intrinsics still receive
 upstream lowering. Cached-view lowering handles retained offsets and side
 storage together before the supplied owned epoch. Added volatile integers retain their ordering;
 retained representation/qualifier or meaning changes still require migration.
 Unsupported views discard tentative output and use the epoch; compiler errors
 never become a successful fallback. General owner/source/lifetime discovery
-and Native mixed offset-only scopes remain unfinished.
+and opaque owner slots with offset-only changes remain unfinished.
 
 `ComponentVersion.build_layout(component, original_ir, new_ir, image=...,
 work=..., out=...)` runs `core_fields.cpp`, then `side_fields.cpp`, then the
@@ -171,8 +171,10 @@ record/access discovery and the original writer collector in `field_records.h`.
 
 `core_fields.cpp` handles scalar accesses and retained pointer loads in named
 static records and record arguments
-with the same fields at changed offsets. It emits standard preserve-access intrinsics and runs LLVM's
-upstream BPF O0 pipeline to produce CO-RE relocation constants. libbpf resolves
+with the same fields at changed offsets. BPF emits standard preserve-access
+intrinsics and runs LLVM's upstream O0 pipeline to produce CO-RE relocation
+constants. Native IR uses direct addresses at the live offsets, keeps its
+source symbol binding and needs no BPF target pipeline or accessor. libbpf resolves
 them against live kernel/module BTF before verification. Only the original
 allocation is imported; atomic/volatile instructions retain their ordering.
 Added fields continue to the side-field pass. Representation changes and
