@@ -1,0 +1,5 @@
+run,function,tier,scope,actual_use
+guest02/verified,rt_pointer_core,verified,A,untrusted vmlinux record argument; independent global proof; fault-handled scalar reads; actual native entry
+guest02/verified,load_pointer,verified,A through callee,load wrapper supplies scalar context slot one and initialized stack storage; wrapper is not the replaced native body
+guest02/native,rt_pointer_core,native,source/compiler trust,desired formula compiled against current native type; no BPF programs loaded
+guest-module-type,rt_pointer_core,rejected,A requested,global-argument checker rejects module-defined record type before publication

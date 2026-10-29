@@ -52,14 +52,10 @@ bool sameFieldType(const Field &a,const Field &b) {
   component_link::sameSourceType(a.debug,b.debug,seen);
 }
 struct Record {GlobalVariable *global;DIGlobalVariableExpression *debug;std::map<std::string,Field> fields;};
-Record record(GlobalVariable &global,const DataLayout &layout) {
- auto *type=dyn_cast<StructType>(global.getValueType());
- SmallVector<DIGlobalVariableExpression *,2> info;global.getDebugInfo(info);
- if(!type||!type->isSized()||info.size()!=1)throw std::runtime_error("record needs one source declaration");
- auto *debug=dyn_cast_or_null<DICompositeType>(plain(info[0]->getVariable()->getType()));
- if(!debug||debug->getTag()!=dwarf::DW_TAG_structure_type||debug->isForwardDecl()||
+std::map<std::string,Field> recordFields(StructType *type,DICompositeType *debug,const DataLayout &layout) {
+ if(!type||!type->isSized()||!debug||debug->getTag()!=dwarf::DW_TAG_structure_type||debug->isForwardDecl()||
     debug->getSizeInBits()!=layout.getTypeAllocSizeInBits(type))throw std::runtime_error("incomplete source record");
- Record result{&global,info[0],{}};auto *positions=layout.getStructLayout(type);
+ std::map<std::string,Field> result;auto *positions=layout.getStructLayout(type);
  for(auto *node:debug->getElements())if(auto *member=dyn_cast<DIDerivedType>(node)) {
   if(member->getTag()!=dwarf::DW_TAG_member)continue;
   auto bits=member->getSizeInBits();
@@ -73,10 +69,16 @@ Record record(GlobalVariable &global,const DataLayout &layout) {
       layout.getTypeAllocSizeInBits(type->getElementType(i))==bits)index=i;
   if(index==type->getNumElements())throw std::runtime_error("source field has no exact IR cell");
   Field field{member->getName().str(),member->getOffsetInBits()/8,bits/8,index,member->getBaseType(),type->getElementType(index)};
-  if(!result.fields.emplace(field.name,field).second)throw std::runtime_error("ambiguous field name");
+  if(!result.emplace(field.name,field).second)throw std::runtime_error("ambiguous field name");
  }
- if(result.fields.empty())throw std::runtime_error("empty source record");
+ if(result.empty())throw std::runtime_error("empty source record");
  return result;
+}
+Record record(GlobalVariable &global,const DataLayout &layout) {
+ SmallVector<DIGlobalVariableExpression *,2> info;global.getDebugInfo(info);
+ if(info.size()!=1)throw std::runtime_error("record needs one source declaration");
+ auto *debug=dyn_cast_or_null<DICompositeType>(plain(info[0]->getVariable()->getType()));
+ return {&global,info[0],recordFields(dyn_cast<StructType>(global.getValueType()),debug,layout)};
 }
 bool retention(User *value,std::set<User *> seen={}) {
  if(!seen.insert(value).second)return false;
@@ -86,12 +88,17 @@ bool retention(User *value,std::set<User *> seen={}) {
  return true;
 }
 struct Access {Instruction *instruction;Field *field;};
-std::vector<Access> accesses(Record &record,const DataLayout &layout) {
- std::vector<Access> result;std::set<Value *> seen;SmallVector<Value *,16> pending{record.global};
+std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,const DataLayout &layout) {
+ std::vector<Access> result;std::set<Value *> seen;SmallVector<Value *,16> pending{root};
  while(!pending.empty()) {
   auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
   for(auto *user:value->users()) {
    if(retention(user))continue;
+   // Preserve an original pointer NULL test; it neither escapes the object
+   // nor depends on its member layout.
+   if(auto *compare=dyn_cast<ICmpInst>(user);value==root&&compare&&compare->isEquality()&&
+      ((compare->getOperand(0)==value&&isa<ConstantPointerNull>(compare->getOperand(1)))||
+       (compare->getOperand(1)==value&&isa<ConstantPointerNull>(compare->getOperand(0)))))continue;
    if(auto *gep=dyn_cast<GEPOperator>(user)) {
     if(gep->getPointerOperand()!=value||!gep->hasAllConstantIndices())throw std::runtime_error("dynamic object reference needs another side-storage policy");
     pending.push_back(cast<Value>(user));continue;
@@ -105,13 +112,16 @@ std::vector<Access> accesses(Record &record,const DataLayout &layout) {
    if(pointer!=value||!type||!type->isIntegerTy())throw std::runtime_error("escaping or aggregate object reference needs another policy");
    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(pointer,offset,layout);
    Field *field=nullptr;
-   for(auto &[name,candidate]:record.fields)if(offset>=0&&candidate.offset==uint64_t(offset)&&
+   for(auto &[name,candidate]:fields)if(offset>=0&&candidate.offset==uint64_t(offset)&&
       candidate.size*8==type->getIntegerBitWidth()&&scalarInteger(candidate))field=&candidate;
-   if(base!=record.global||!field)throw std::runtime_error("access is not one complete scalar field");
+   if(base!=root||!field)throw std::runtime_error("access is not one complete scalar field");
    result.push_back({memory,field});
   }
  }
  return result;
+}
+std::vector<Access> accesses(Record &record,const DataLayout &layout) {
+ return accesses(record.global,record.fields,layout);
 }
 void unit(Module &module,DIGlobalVariableExpression *variable) {
  DIScope *scope=variable->getVariable()->getScope();DICompileUnit *cu=nullptr;

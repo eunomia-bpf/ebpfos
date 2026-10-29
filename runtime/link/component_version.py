@@ -171,7 +171,7 @@ class ComponentVersion:
 
     @classmethod
     def build_layout(cls, component, original_ir, new_ir, *, image, work, out, tools=None):
-        """Try static field CO-RE, then additions, before native binding.
+        """Try static/argument field CO-RE, then additions, before native binding.
 
         Unsupported representation changes stop preparation. The existing epoch
         API needs its complete ownership/population contract; this helper does

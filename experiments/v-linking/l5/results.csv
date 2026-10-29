@@ -121,3 +121,9 @@ L5,opaque-population-users,passed,supplied lifetime functions expand through com
 L5,opaque-lifetime-KVM,passed,"Native 672 checks; verified 680 checks; four-target source plan; held removal frame refuses before migration; live payload addresses and bytes preserved; Native ordinary entries staged; ..                                                                       [100%]
 2 passed in 13.36s",results/v-l5-lifetime/guest
 L5,lifetime-make-test,passed,full host and compiler suites pass; raw summaries retained,results/v-l5-lifetime/make-test.log
+L5,pointer-core-module-argument,rejected,CO-RE compilation succeeds; upstream global argument checker rejects module-defined pc_object with EOPNOTSUPP; no entry publication,results/v-l5-pointer-core/guest-module-type
+L5,pointer-core-native-context,failed_then_corrected,Native context slot zero is the pointer; scalar second argument belongs in slot one; initial verifier R2 is not a scalar,results/v-l5-pointer-core/guest-pointer-context
+L5,pointer-core-compiler,passed,4 focused compiler controls; record/native pointer interfaces; retained qualifiers/types/NULL test; static and side-field regression controls,results/v-l5-pointer-core/host02.log
+L5,pointer-core-KVM,passed,"Native oracle 3 checks; verified 20 checks; two objects and repeated alias; pin/reopen/detach; native protocol state retained; ..                                                                       [100%]
+2 passed in 14.94s",results/v-l5-pointer-core/guest02
+L5,pointer-core-make-test,failed_shared_native_symbol_work,"1622 passed, 10 skipped, 90 deselected in 1277.24s (0:21:17); Failed Tests (1):; Testing Time: 704.84s; Total Discovered Tests: 547; Unsupported: 201 (36.75%); Passed     : 345 (63.07%); Failed     :   1 (0.18%); only compiler failure is kernel_linker_arrays under pending scalar symbol-binding changes; unrelated trial fixes reverted",results/v-l5-pointer-core/make-test.log

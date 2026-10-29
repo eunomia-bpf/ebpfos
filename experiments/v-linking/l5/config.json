@@ -7,7 +7,7 @@
     "owned-type migration epoch",
     "refuse"
   ],
-  "implemented": "static CO-RE and added-scalar side storage; source ownership and complete source/declared lifetime units; verified BTF conversions for supplied populations; grouped prepare/commit and reverse rollback",
+  "implemented": "static/record-argument CO-RE and added-scalar side storage; source ownership and complete source/declared lifetime units; verified BTF conversions for supplied populations; grouped prepare/commit and reverse rollback",
   "evidence": [
     "tools/componentizer/component_link/minimal_components.h",
     "tools/componentizer/migrate/README.md",
@@ -15,7 +15,7 @@
     "kernel/kernel/ebpfos/function_entry_epoch.h",
     "experiments/wk-whole-kernel/w2/config.json"
   ],
-  "tests": "latest required make test and Native/verified heap epoch KVM pass: results/v-l5-lifetime; earlier run records retain their own scopes",
+  "tests": "pointer-core focused controls and Native/verified KVM pass; full host suite passes; full compiler suite has an unrelated pending native-symbol regression (see pointer_core)",
   "pending": [
     "dynamic object allocation/free and first-access storage",
     "complete owned-type users and layout-policy integration",
@@ -584,5 +584,60 @@
     ],
     "guest_summary": "..                                                                       [100%]\n2 passed in 13.36s",
     "prepare": "/workspaces/v-inputs/l5-lifetime/prepare.py"
+  },
+  "pointer_core": {
+    "inputs": "/workspaces/v-inputs/l5-pointer-core",
+    "raw": "results/v-l5-pointer-core",
+    "prepare": "/workspaces/v-inputs/l5-pointer-core/prepare.py",
+    "image": "/workspaces/v-inputs/l5-bpf-epoch/bzImage",
+    "executed_kernel": "Linux 7.1.8, a2e8ab443 plus prior V changes through BPF epoch exports 52160e711; frozen V image, not the latest shared kernel",
+    "compiler": "Clang/LLVM 18.1.3; upstream BPF CO-RE intrinsics, O0 pipeline and JIT",
+    "native_encoder": "/workspaces/v-inputs/l2-bindings/pahole; v1.31 plus existing static-storage/linkage-name patches",
+    "record": "timespec64, same two fields, source order reversed; physical native allocation unchanged",
+    "relocations": {
+      "relocations": [
+        {
+          "argument": 1,
+          "field": "tv_nsec",
+          "function": "rt_pointer_core",
+          "native_offset": 8,
+          "source_offset": 0
+        },
+        {
+          "argument": 1,
+          "field": "tv_sec",
+          "function": "rt_pointer_core",
+          "native_offset": 0,
+          "source_offset": 8
+        }
+      ],
+      "scope": "static scalar records and scalar record-argument accesses; standard libbpf CO-RE relocation; native pointer contracts retained; no side storage or epoch"
+    },
+    "checks": {
+      "native": 3,
+      "verified": 20
+    },
+    "outputs": {
+      "native": "native_oracle,65,87,73\n",
+      "verified": "native,27,41,35\nrelocated,65,87,73\npinned,65,87,73\nrestored,27,41,35\n"
+    },
+    "guest_summary": "..                                                                       [100%]\n2 passed in 14.94s",
+    "scope": "complete scalar field accesses on record arguments; native pointer type/qualifiers/annotations retained; verified vmlinux record argument uses A; Native oracle and surrounding locks/refcounts/lists are staged; module-defined global argument types, escape/aggregate accesses, ownership/lifetime discovery and automatic layout policy remain unsupported",
+    "make_test": {
+      "status": "failed in separate pending native-symbol binding work",
+      "summaries": [
+        "1622 passed, 10 skipped, 90 deselected in 1277.24s (0:21:17)",
+        "Failed Tests (1):",
+        "Testing Time: 704.84s",
+        "Total Discovered Tests: 547",
+        "Unsupported: 201 (36.75%)",
+        "Passed     : 345 (63.07%)",
+        "Failed     :   1 (0.18%)"
+      ],
+      "failure": "tools/componentizer/native_set/test_kernel_linker_arrays.py:163; additional address-only loop-bound externs violate its assertion; conservative missing-storage refusals also differ under that pending policy",
+      "raw": "results/v-l5-pointer-core/make-test.log",
+      "retry": "make-test02 was stopped after reverting unrelated trial fixes; no pass claimed"
+    },
+    "sdk": "generated-sdk.tar.gz restores generated module headers/tools into /var/tmp/ebpfos-v-l1/build; SDK source remains /workspaces/v-inputs/l2-bindings/kernel-source"
   }
 }

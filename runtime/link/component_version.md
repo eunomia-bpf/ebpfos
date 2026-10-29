@@ -438,8 +438,8 @@ operations with one returns `EOPNOTSUPP` without falling back to an ordinary
 link or update. The existing C entry helpers use the same BPF commands; no
 journal ioctl or separate control interface is introduced.
 
-`ComponentVersion.build_layout` prepares static scalar global layouts in the
-required order: standard CO-RE field relocation, added-field storage, then
+`ComponentVersion.build_layout` prepares scalar global and record-argument layouts
+in the required order: standard CO-RE field relocation, added-field storage, then
 native binding and component packaging. Its `original_ir` and `image` describe
 the running objects. The optional `tools` directory comes from
 `migrate build-layout-fields`; the default builds it in the supplied work
@@ -452,6 +452,16 @@ An unused retained member stays in the native object, even when its source
 offset changes around an added or relocated scalar. No pointer, aggregate,
 lock, list or reference state is copied to side storage. Added non-integer
 fields and accesses through these retained members still refuse this path.
+
+CO-RE also relocates complete integer accesses through record arguments. The
+function's native pointer interface keeps its original record layout, qualifiers
+and argument annotations; the changed record survives in standard CO-RE access
+metadata. Original NULL tests and atomic/volatile ordering remain. All fields,
+including untouched pointer and aggregate fields, must retain their types.
+Escaping pointers, added/removed argument fields, representation changes and
+missing complete IR shapes refuse this preparation. The current upstream global
+argument checker admits named vmlinux records here; module-defined argument
+records remain unsupported. This adds no pointer lifetime or write authority.
 
 Added scalar fields of static objects can be lowered by
 `migrate/side_fields.cpp` before the ordinary native storage binder and component

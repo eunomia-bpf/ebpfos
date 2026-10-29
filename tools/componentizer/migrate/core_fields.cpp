@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Emit standard field CO-RE relocations for static scalar record users.
 #include "field_records.h"
+#include "pointer_core.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
@@ -54,6 +55,7 @@ int main(int argc,char **argv) {
    auto memory=accesses(next,layout);plans.push_back({std::move(old),std::move(next),std::move(memory)});
   }
   json::Array rewritten;
+  relocatePointerFields(*before,*after,rewritten);
   for(auto &plan:plans) {
    auto *source=plan.after.global;auto object=source->getName().str();
    auto *native=new GlobalVariable(*after,plan.before.global->getValueType(),source->isConstant(),
@@ -101,7 +103,7 @@ int main(int argc,char **argv) {
   std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*after,output);output.close();
   raw_fd_ostream report(argv[4],error);if(error)return 2;
   report<<json::Value(json::Object{{"relocations",std::move(rewritten)},
-   {"scope","static scalar records; standard libbpf CO-RE field relocation; no side storage or epoch"}})<<'\n';
+   {"scope","static scalar records and scalar record-argument accesses; standard libbpf CO-RE relocation; native pointer contracts retained; no side storage or epoch"}})<<'\n';
  }catch(const std::exception &error){errs()<<error.what()<<'\n';return 1;}
  return 0;
 }

@@ -67,8 +67,8 @@ the image BTF describe the running allocation. Both transforms share source
 record/access discovery and the original writer collector in `field_records.h`.
 `migrate build-layout-fields DIRECTORY` builds the three compiler tools.
 
-`core_fields.cpp` handles scalar users of named static records with the same fields at
-changed offsets. It emits standard preserve-access intrinsics and runs LLVM's
+`core_fields.cpp` handles scalar users of named static records and record arguments
+with the same fields at changed offsets. It emits standard preserve-access intrinsics and runs LLVM's
 upstream BPF O0 pipeline to produce CO-RE relocation constants. libbpf resolves
 them against live kernel/module BTF before verification. Only the original
 allocation is imported; atomic/volatile instructions retain their ordering.
@@ -77,6 +77,15 @@ escaping record addresses refuse preparation; the general owned-type epoch
 still needs complete users and populations. These static cases do not complete
 dynamic object lifetime support.
 
+For record arguments, `pointer_core.h` retains the original native pointer type
+on the function and its parameter variables, preserving annotations and
+qualifiers. The changed type describes standard preserve-access intrinsics;
+only complete scalar loads/stores/atomics are relocated. Original pointer NULL
+tests remain. Representation changes, escapes, added/removed fields, ABI or
+qualifier changes and missing source IR shapes refuse. The current upstream
+global-argument checker still refuses module-defined record types; the KVM case
+uses the real vmlinux `timespec64` type and a separate Native oracle boot. This
+is offset relocation, without ownership, lifetime or new field permissions.
 
 `side_fields.cpp ORIGINAL_SOURCE.bc NEW_SOURCE.bc OUTPUT.bc REPORT.json`
 handles added full-width integer fields in static struct objects. It matches

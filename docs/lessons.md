@@ -44,6 +44,8 @@ One section per trap or learned fact; related records share a topic file. Read a
 
 ## Compilation and lifting
 
+- [CO-RE argument interfaces](lessons/core-argument-interfaces.md) — Native pointer layouts and source access layouts have distinct roles; module argument limits and native context slots remain explicit.
+
 - [Immediate stores need the x86 stack-address suffix](lessons/x86-native-stack-immediate-store.md) — Native outgoing stack arguments exposed a separate immediate-store encoder missing the SIB byte.
 
 - [LLVM retention is not address observation](lessons/llvm-used-retention.md) — `llvm.used` initializer arrays preserve symbols without observing table identity; ordinary arrays still escape.
