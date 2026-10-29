@@ -54,3 +54,5 @@ import Core.EvolvingByteReturn
 import Core.FiniteTransfer
 import Core.FiniteRecords
 import Core.FiniteReturn
+import Core.InPlaceTransfer
+import Core.InPlaceRecords

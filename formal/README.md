@@ -794,3 +794,32 @@ authority from actual certified original code. The distributed instance keeps
 finite local payload conversion separate from remote storage and delivery.
 `Instances/Examples/finite_records.c` and its example are cold native
 illustrations, with no claimed C-loop extraction or allocation proof.
+
+## In-place finite transfer
+
+`Core/InPlaceTransfer.lean` executes every input read and four-byte write on
+one current byte heap. `Safe` is a static order condition: an earlier store
+cannot overwrite an input used later. There is no dependency test in the
+executor and no saved physical source buffer. `refines` and `snapshot` prove
+exact equality with the immutable-source specification; `input_frame` proves
+the actual retained read survives each allowed store. `terminates` constructs
+one modeled store per move, and `remaining` proves strict remaining work.
+`wrong_order_loses_input` checks that omitting order can destroy source data.
+
+`Core/InPlaceRecords.lean` discharges that order for arbitrary finite arrays.
+`grow_safe` copies high fields first, including both retained words before
+initializing the added field; `compact_safe` copies low records first.
+`grow_snapshot/compact_snapshot` derive equality with the existing field
+specification; `grow_word/compact_word` prove all record fields and
+`grow_frame/compact_frame` preserve surrounding bytes. `grow_length` and
+`compact_length` give three/two modeled stores per record. The checked
+`forward_order_loses_fields` example loses both original words if the
+out-of-place forward order is reused in place. This is a stopped 32-bit-cell
+algorithm proof. Native allocation capacity, lifetimes, pointer graphs,
+compiler extraction, weak memory and JIT remain explicit interfaces.
+
+`InPlace.grow_bounds/compact_bounds` prove every retained input and every
+stored cell lies within the declared finite source/target extents. Native
+machine-address fit, allocation capacity and lifetime remain original caller
+obligations. Compaction alone preserves unused tail words as current bytes;
+it is not an exact restoration of the old allocation's unused capacity.
