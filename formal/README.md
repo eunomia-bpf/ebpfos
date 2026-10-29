@@ -557,6 +557,25 @@ No executable bounds or version test is added. These statements are proved;
 actual pointer lifetime, concurrent environment and compiler/ISA correspondence
 remain separate obligations for a field-reader instance.
 
+`Core/ByteEffects.lean` proves byte-heap commutation for disjoint four-byte
+stores, retained-load preservation and framing of every scope-visible byte
+outside original write authority. Finite and infinite histories of separated
+stores preserve the retained field. These are static semantic effect
+certificates; the stores themselves execute directly. Different starting
+addresses alone do not imply disjointness: a checked overlapping-store example
+changes the retained read. The direct byte-command independence relation
+preserves both commands' observations as well as the final bytes; read/read,
+separated read/write and separated write/write obligations are proved.
+Different values written to the same field fail that relation. A concrete field-writer ISA/source and native
+authority bridge remains open at this layer.
+
+`ByteEffects.resource_certificates` derives the resource model's own/peer
+obligations from separated write footprints. `version_composition` applies the
+existing local-to-global theorem to arbitrary admitted byte-command histories,
+preserving every live version's declared retained value and retaining actual
+commands/results in the trace. This is invariant composition; read authority
+and native implementation correspondence retain their separate obligations.
+
 `Instances/EBPFOS/FieldReader.lean` proves functional refinement for the complete
 LDXW-from-first-argument/EXIT instruction class with a nonnegative constant
 offset. `source_refinement`, `field_execution` and `read_then_environment`
