@@ -31,7 +31,7 @@ def test_readonly_argument(request,tmp_path):
     run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader])
     plugin=build('btf_type_pass.cpp',plugin=True);files={'loader':loader}
     baseline=os.environ.get('BPF_READONLY_ARGUMENT_BASELINE')
-    for case in (0,1,2,3,4,5,6,7,9,10,11,12,13,14):
+    for case in (0,1,2,3,4,5,6,7,9,10,11,12,13,14,15):
         original=tmp_path/f'case-{case}.bc';plain=tmp_path/f'plain-{case}.o';typed=tmp_path/f'typed-{case}.bc';obj=tmp_path/f'case-{case}.o'
         run(['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',f'-DCASE={case}',*includes,'-emit-llvm','-c',source,'-o',original])
         run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',original,'-o',plain])
@@ -40,23 +40,23 @@ def test_readonly_argument(request,tmp_path):
         run(['opt-18','-load-pass-plugin='+str(plugin),passes,original,'-o',typed],env)
         run(['llvm-diff-18',original,typed])
         run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',typed,'-o',obj]);files[obj.name]=obj
-        if case in (0,2,14):
+        if case in (0,2,9,14):
             native=tmp_path/f'native-{case}'
             run(['clang-18','-O2',f'-DCASE={case}','-DNATIVE_ORACLE',*includes,source,'-o',native])
-            run([native],expected={0:7,2:9,14:12}[case])
+            run([native],expected={0:7,2:9,9:7,14:12}[case])
         if case in (0,14) and baseline:
             before=tmp_path/f'before-{case}.bc';before_obj=tmp_path/f'before-{case}.o'
             run(['opt-18','-load-pass-plugin='+baseline,passes,original,'-o',before],env)
             run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',before,'-o',before_obj]);files[before_obj.name]=before_obj
     launch=''
     if baseline:launch+='/loader /before-0.o /before-14.o > /output/before.csv 2> /output/before.log\nmv /output/control-0.verifier /output/before-0.verifier\nmv /output/control-1.verifier /output/before-14.verifier\n'
-    launch+='/loader --execute /case-0.o /case-2.o /case-14.o > /output/positive.csv 2> /output/positive.log\nmv /output/control-0.verifier /output/object.verifier\nmv /output/control-1.verifier /output/nullable.verifier\nmv /output/control-2.verifier /output/record.verifier\n'
-    negatives=(1,3,4,5,6,7,9,10,11,12,13)
+    launch+='/loader --execute /case-0.o /case-2.o /case-14.o /case-9.o > /output/positive.csv 2> /output/positive.log\nmv /output/control-0.verifier /output/object.verifier\nmv /output/control-1.verifier /output/nullable.verifier\nmv /output/control-2.verifier /output/record.verifier\n'
+    negatives=(1,3,4,5,6,7,10,11,12,13,15)
     launch+='/loader '+ ' '.join('/case-'+str(case)+'.o' for case in negatives)+' > /output/negative.csv 2> /output/negative.log\n'
     guest(tmp_path/'guest',output,image.resolve(),files,launch,'candidate',memory_mib=2048,timeout_seconds=240,retire_staging=True)
     def rows(name):return list(csv.DictReader(io.StringIO(gzip.decompress((output/'candidate'/name).read_bytes()).decode())))
-    positive=rows('positive.csv.gz');assert len(positive)==3
-    for row,value in zip(positive,('7','9','12')):assert row['loaded']=='1' and row['run_error']=='0' and row['return_value']==value,row
+    positive=rows('positive.csv.gz');assert len(positive)==4
+    for row,value in zip(positive,('7','9','12','7')):assert row['loaded']=='1' and row['run_error']=='0' and row['return_value']==value,row
     negative=rows('negative.csv.gz');assert len(negative)==len(negatives) and all(row['loaded']=='0' for row in negative),negative
     def refusal(case):
         index=negatives.index(case)
@@ -65,6 +65,7 @@ def test_readonly_argument(request,tmp_path):
     assert 'Caller passes invalid args' in refusal(5),refusal(5)[-3000:]
     assert 'fixed memory cannot erase untrusted provenance' in refusal(7),refusal(7)[-3000:]
     assert 'fixed memory object exceeds signed access size' in refusal(13),refusal(13)[-3000:]
+    assert 'size cannot be determined' in refusal(15),refusal(15)[-3000:]
     if baseline:
         # The old scalar-record probe profile already admits case 14. Its
         # unchanged admission is a production-emission regression, not gain.

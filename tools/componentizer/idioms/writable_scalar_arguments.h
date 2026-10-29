@@ -52,7 +52,8 @@ inline uint64_t writableScalarExtent(llvm::Argument &argument, llvm::DIType *sou
 static inline llvm::DIType *scalarArgumentSource(llvm::Argument &argument,
                                         bool untrustedRead = false,
                                         bool nonnullOutput = false,
-                                        bool inferredObject = false) {
+                                        bool inferredObject = false,
+                                        bool readonlyInput = false) {
   using namespace llvm;
   auto *scope=argument.getParent()->getSubprogram();
   if(!scope || !scope->getType())return nullptr;
@@ -91,7 +92,8 @@ static inline llvm::DIType *scalarArgumentSource(llvm::Argument &argument,
       // their scalar layout and store bounds must still be checked separately.
       conflict|=!kind || !value || kind->getString()!="btf_decl_tag" ||
           !((untrustedRead && value->getString()=="arg:untrusted") ||
-            (nonnullOutput && value->getString()=="arg:nonnull"));
+            (nonnullOutput && value->getString()=="arg:nonnull") ||
+            (readonlyInput && value->getString()=="arg:readonly"));
     }
   };
   for(DINode *node:scope->getRetainedNodes())

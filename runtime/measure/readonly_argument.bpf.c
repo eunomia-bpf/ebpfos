@@ -8,6 +8,9 @@
 #define NOINLINE __attribute__((noinline))
 const unsigned data=7;
 volatile unsigned branch;
+#if CASE == 15
+volatile unsigned long byte_offset;
+#endif
 #if CASE == 6
 struct {
  __uint(type,BPF_MAP_TYPE_ARRAY);
@@ -48,7 +51,7 @@ struct {
 #endif
 #if CASE == 2
 #define INPUT TAG("arg:readonly")
-#elif CASE == 1 || CASE == 4 || CASE == 5 || CASE == 7 || (CASE >= 9 && CASE <= 11)
+#elif CASE == 1 || CASE == 4 || CASE == 5 || CASE == 7 || CASE == 15 || (CASE >= 9 && CASE <= 11)
 #define INPUT TAG("arg:nonnull") TAG("arg:readonly")
 #else
 #define INPUT TAG("arg:nonnull")
@@ -58,7 +61,7 @@ NOINLINE unsigned sink(unsigned *value)
  *(volatile unsigned *)value=8;
  return 8;
 }
-#if CASE == 9
+#if CASE == 9 || CASE == 15
 #define VALUE void
 #elif CASE == 11
 #define VALUE unsigned __attribute__((btf_type_tag("user")))
@@ -82,6 +85,8 @@ NOINLINE unsigned leaf(const VALUE *value INPUT EXTRA_INPUT)
  return 8;
 #elif CASE == 5
  return sink((unsigned *)value);
+#elif CASE == 15
+ return *(const volatile unsigned *)((const char *)value+byte_offset);
 #else
  return *(const volatile unsigned *)value;
 #endif

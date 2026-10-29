@@ -1,0 +1,100 @@
+{
+  "item": "X4",
+  "status": "generic compiler rule merged with this step; complete make test and paired KVM pass; X4 remains active",
+  "failure_class": "unresolved argument size: scalar readers carrying ordinary memory qualifiers",
+  "reference": "../x4-component-contracts/class-order.csv",
+  "rule": "Preserve read-only and non-NULL argument qualifiers when describing the actual scalar-read byte span. Keep original versus generated non-NULL origin, optionality, and exact role combinations. Carry an existing checked fixed read-only extent through direct forwarding, and retain already-complete read-only descriptions.",
+  "limits": "Every caller still proves the actual region and permission. Other argument roles, address spaces, pointer fields and modeled lifetime retain their rules. Read-only stores remain forbidden; variable-offset void inputs without a proved extent remain unsized. No runtime instruction/check, separate verifier or new kernel code is added.",
+  "evidence": "Previous compiler leaves tagged wider readers at their scalar pointee size and erased readers unsized. Candidate retains16/8-byte contracts, NULL-sensitive read-only inputs, combined memory qualifiers and16/24-byte forwarding across repeated emission and caller-before-leaf ordering. Executable IR is unchanged.",
+  "execution": "On the same retained patched upstream image, both previous producer objects reject. Candidate20,12,9,9,7 match separate native source executables, including NULL/non-NULL paths of the nullable reader. Short and NULL calls to mandatory readers reject; a read-only store rejects. The preceding scalar/record/probe/address-space/managed-field/overflow controls pass. A formerly unsized but bounded void reader now executes7; a genuinely unbounded variable-offset void control remains refused.",
+  "diagnostics": "The initial focused attempt dereferenced an absent annotation tuple before KVM; the corrected reader checks for a present node. First guest run catches an obsolete unsized-void refusal and a baseline diagnostic assertion; both controls now distinguish the supported bounded reader from the unsupported dynamic offset and retain the literal old rejection. A separate declaration-extraction/link diagnostic ends with its parameter contracts absent; that input supplies no retained declaration contract and is not a positive control. The first full compiler run imports the old offset-forwarding expectation; it is aligned with the full checked sixteen-byte span. Its host target also catches a loader build failure during shared-tree changes; the fresh targeted loader test and final full retry pass. Earlier failed outputs remain separate diagnostics.",
+  "kernel_rule": "c55b45ecfdb6cc7c8b0dc638a9aa56d8fd1c8d99",
+  "image": "/workspaces/u-inputs/x4-readonly-arguments/after/bzImage",
+  "image_source": "e715dbfe557eb1f45ecded7dc6cabfb9ec826edf plus retained c55b45ecf owned patch; not current kernel HEAD",
+  "compiler_baseline_sha256": "cf6a0116814e6b7cf4824ce22168aa029416373b0b10d8a109c59051609979d7",
+  "compiler_candidate_sha256": "9680cbd1b1968e6b1ed6515bbb0a8a304553c294252b726034f986e092ab40b0",
+  "KVM_test_wall_seconds": 67.27,
+  "loads": [
+    {
+      "path": "results/u-x4-qualified-readers/kvm-final/forwarded-profile/candidate/negative.csv.gz",
+      "loads": 2,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-qualified-readers/kvm-final/forwarded-profile/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    },
+    {
+      "path": "results/u-x4-qualified-readers/kvm-final/mandatory-profile/candidate/negative.csv.gz",
+      "loads": 2,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-qualified-readers/kvm-final/mandatory-profile/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    },
+    {
+      "path": "results/u-x4-qualified-readers/kvm-final/mandatory-readonly/candidate/negative.csv.gz",
+      "loads": 3,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-qualified-readers/kvm-final/mandatory-readonly/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    },
+    {
+      "path": "results/u-x4-qualified-readers/kvm-final/nonnull-profile/candidate/negative.csv.gz",
+      "loads": 3,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-qualified-readers/kvm-final/nonnull-profile/candidate/positive.csv.gz",
+      "loads": 4,
+      "admitted": 4
+    },
+    {
+      "path": "results/u-x4-qualified-readers/kvm-final/qualified-profile/candidate/before.csv.gz",
+      "loads": 2,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-qualified-readers/kvm-final/qualified-profile/candidate/negative.csv.gz",
+      "loads": 3,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-qualified-readers/kvm-final/qualified-profile/candidate/positive.csv.gz",
+      "loads": 5,
+      "admitted": 5
+    },
+    {
+      "path": "results/u-x4-qualified-readers/kvm-final/readonly-argument/candidate/negative.csv.gz",
+      "loads": 11,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-qualified-readers/kvm-final/readonly-argument/candidate/positive.csv.gz",
+      "loads": 4,
+      "admitted": 4
+    },
+    {
+      "path": "results/u-x4-qualified-readers/kvm-final/readonly-profile/candidate/negative.csv.gz",
+      "loads": 2,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-qualified-readers/kvm-final/readonly-profile/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    }
+  ],
+  "inputs": "/workspaces/u-inputs/x4-qualified-readers",
+  "raw": "results/u-x4-qualified-readers",
+  "csv": "../runs.csv",
+  "gain": "Focused fixture gain only. Whole-image gain and Linux-function admission unmeasured. X4 remains active and re-ranks on WK refresh without waiting.",
+  "full_test": "results/u-x4-qualified-readers/make-test-final.log",
+  "tests": "The complete make -k -j2 test retry passes host and compiler targets. Qualified memory descriptions and combined qualifier/forwarding cases preserve executable IR and contract stability. The final paired KVM run and preceding readonly regressions pass."
+}

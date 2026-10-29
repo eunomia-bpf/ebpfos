@@ -21,7 +21,10 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
   struct Requirement {unsigned index;uint64_t extent;bool nonnull;DIType *source;bool byteWriter;bool sourceNonnull;};
   SmallVector<Requirement,4> writers;
   for(Argument &argument:function.args()) {
-    auto *source=scalarArgumentSource(argument,false,instructionReaders);
+    // A checked fixed read-only region already has its complete byte ABI.
+    if(instructionReaders && function.getAttributes().hasParamAttr(
+        argument.getArgNo(),"ebpfos.fixed.readonly.extent"))continue;
+    auto *source=scalarArgumentSource(argument,false,instructionReaders,false,instructionReaders);
     auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(source));
     if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
         pointer->getDWARFAddressSpace())continue;
@@ -45,17 +48,18 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
       auto inspect=[&](DILocalVariable *variable) {
         if(variable->getScope()!=scope || variable->getArg()!=argument.getArgNo()+1 ||
             variable->getAnnotations().empty())return;
-        // Non-NULL alone supplies no byte extent or special object role.
-        // Keep this precondition while describing the actual scalar reads.
-        bool nonnullOnly=instructionReaders && checkedNonnullArgument(argument) &&
-            variable->getAnnotations().size()==1;
-        if(nonnullOnly) {
-          auto *tag=dyn_cast<MDNode>(variable->getAnnotations()->getOperand(0));
+        // Ordinary memory qualifiers supply neither a byte extent nor an
+        // object role. Keep them while describing the actual scalar reads.
+        bool ordinary=instructionReaders;SmallPtrSet<MDString *,2> seen;
+        for(const MDOperand &entry:variable->getAnnotations()->operands()) {
+          auto *tag=dyn_cast<MDNode>(entry.get());
           auto *kind=tag && tag->getNumOperands()==2 ? dyn_cast<MDString>(tag->getOperand(0)):nullptr;
           auto *value=kind ? dyn_cast<MDString>(tag->getOperand(1)):nullptr;
-          nonnullOnly=kind && value && kind->getString()=="btf_decl_tag" && value->getString()=="arg:nonnull";
+          ordinary&=kind && value && kind->getString()=="btf_decl_tag" &&
+              seen.insert(value).second && (value->getString()=="arg:readonly" ||
+              (value->getString()=="arg:nonnull" && checkedNonnullArgument(argument)));
         }
-        annotated|=!nonnullOnly;
+        annotated|=!ordinary;
       };
       for(DINode *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))
         inspect(variable);
@@ -107,6 +111,12 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
       SmallVector<Metadata *,2> tags;
       if(nonnull[variable->getArg()])tags.push_back(MDTuple::get(context,{
           MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:nonnull")}));
+      if(instructionReaders)
+        if(auto *annotations=variable->getAnnotations().get())for(const MDOperand &entry:annotations->operands()) {
+          auto *tag=cast<MDNode>(entry.get());
+          if(cast<MDString>(tag->getOperand(1))->getString()=="arg:readonly")
+            tags.push_back(entry.get());
+        }
       // Existing scalar KOperation proof prototypes check both read and
       // write access. Keep that complete memory requirement at callers even
       // when the decoded source instruction itself only reads these bytes.

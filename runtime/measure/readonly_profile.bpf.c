@@ -10,13 +10,18 @@ typedef unsigned long word;
 #else
 #define INPUT_NONNULL
 #endif
+#ifdef READONLY_PROFILE
+#define INPUT_READONLY __attribute__((btf_decl_tag("arg:readonly")))
+#else
+#define INPUT_READONLY
+#endif
 const word pairs[4]={7,5,9,11};
 volatile unsigned choose=CASE==1 || CASE==6;
-__attribute__((noinline)) word read_pair(const word *value INPUT_NONNULL)
+__attribute__((noinline)) word read_pair(const word *value INPUT_NONNULL INPUT_READONLY)
 {
  return *(const volatile word *)value+*(const volatile word *)(value+1);
 }
-__attribute__((noinline)) word read_erased(const void *value INPUT_NONNULL)
+__attribute__((noinline)) word read_erased(const void *value INPUT_NONNULL INPUT_READONLY)
 {
  return *(const volatile word *)value;
 }
@@ -35,6 +40,16 @@ __attribute__((noinline)) word nonnull_conditional(const void *value INPUT_NONNU
  return enabled ? *(const volatile word *)value : 9;
 }
 #endif
+#ifdef READONLY_PROFILE
+__attribute__((noinline)) word nullable_read(const void *value INPUT_READONLY)
+{
+ return value ? *(const volatile word *)value : 9;
+}
+__attribute__((noinline)) word readonly_violation(word *value INPUT_READONLY)
+{
+ return ++*value;
+}
+#endif
 SEC("syscall") int control(void *context)
 {
 #if CASE == 2
@@ -47,6 +62,11 @@ SEC("syscall") int control(void *context)
  return nonnull_conditional((void *)0,choose);
 #elif CASE == 6 && defined(NONNULL_PROFILE)
  return nonnull_conditional(choose ? pairs : pairs+2,choose);
+#elif (CASE == 5 || CASE == 6) && defined(READONLY_PROFILE)
+ return nullable_read(choose ? pairs : (void *)0);
+#elif CASE == 7 && defined(READONLY_PROFILE)
+ word value=7;
+ return readonly_violation(&value);
 #else
  return CALL_PAIR(choose ? pairs : pairs+2);
 #endif

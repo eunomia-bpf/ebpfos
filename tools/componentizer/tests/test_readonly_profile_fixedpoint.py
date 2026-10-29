@@ -34,6 +34,7 @@ def main():
     parser.add_argument('--source-only',action='store_true')
     parser.add_argument('--forwarded',action='store_true')
     parser.add_argument('--nonnull',action='store_true')
+    parser.add_argument('--readonly',action='store_true')
     args=parser.parse_args();out=args.out;out.mkdir(parents=True,exist_ok=True)
     def run(name,argv,env=None):
         result=subprocess.run(list(map(str,argv)),env=env,capture_output=True,text=True)
@@ -49,11 +50,14 @@ __attribute__((noinline)) word forward_outer(const void *p) { return forward_off
 word optional_forward(const void *p) { return p ? forward(p) : 9; }
 '''
     text=(forwarded if args.forwarded else '')+SOURCE
-    if args.nonnull:
-        tag=' __attribute__((btf_decl_tag("arg:nonnull")))'
+    if args.nonnull or args.readonly:
+        tag=(' __attribute__((btf_decl_tag("arg:nonnull")))' if args.nonnull else '')
+        if args.readonly:tag+=' __attribute__((btf_decl_tag("arg:readonly")))'
         text=text.replace('word read_pair(const word *p) {','word read_pair(const word *p'+tag+') {')
         text=text.replace('word read_erased(const void *p) {','word read_erased(const void *p'+tag+') {')
-        text+='\nword nonnull_conditional(const void *p'+tag+',unsigned enabled) { return enabled ? *(const volatile word *)p : 9; }\n'
+        if args.nonnull:text+='\nword nonnull_conditional(const void *p'+tag+',unsigned enabled) { return enabled ? *(const volatile word *)p : 9; }\n'
+    if args.readonly:
+        text+='\nword nullable_read(const void *p __attribute__((btf_decl_tag("arg:readonly")))) { return p ? *(const volatile word *)p : 9; }\n'
     source=out/'source.c';source.write_text(text)
     run('source',['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',
         '-emit-llvm','-c',source,'-o',out/'source.bc'])
@@ -93,6 +97,11 @@ word optional_forward(const void *p) { return p ? forward(p) : 9; }
             tags={t['name'] for t in types.values() if t['kind']==17 and
                 t['target']==identity and struct.unpack('<i',t['payload'])[0]==0}
             assert 'arg:readonly' not in tags and 'arg:nonnull' not in tags,(name,tags)
+        if args.readonly:
+            identity=next(i for i,t in types.items() if t['kind']==12 and t['name']=='nullable_read')
+            tags={t['name'] for t in types.values() if t['kind']==17 and t['target']==identity and
+                struct.unpack('<i',t['payload'])[0]==0}
+            assert tags=={'arg:readonly'},tags
     for values in contracts.values():
         assert values[0]==values[1]==values[2],contracts
         assert values[0]=={'arg:nonnull','arg:readonly'},contracts

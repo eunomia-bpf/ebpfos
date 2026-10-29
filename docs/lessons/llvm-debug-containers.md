@@ -171,8 +171,8 @@ The [live-formal contract replay/CSVs](../../experiments/p-asm-files/native-live
 finds a different typed-wrapper limit: iterating DISubprogram::getAnnotations()
 casts each entry to DINode, but Clang’s BTF annotation entries are MDTuple
 pairs of strings. The first positive context control asserts before any guest.
-Inspect getRawAnnotations() through MDNode operands and validate those pairs;
-passing the unchanged annotation tuple to DIBuilder preserves it without a
+Inspect getRawAnnotations() through MDNode operands and validate those pairs; a missing annotation list is valid, so check the node before traversing its operands. U's qualified-reader producer initially dereferenced that absent list; its retained initial compiler failure and corrected positive/refusal controls are in [the configuration](../../experiments/u-verifier/x4-qualified-readers/config.json).
+Passing the unchanged annotation tuple to DIBuilder preserves it without a
 DINode element cast. Both exporters then pass62 host checks and the full13-entry
 class replay. Initial assertion and corrected sources remain compressed under
 results/p-native-live-formal-map-20261015/. This repairs metadata handling,

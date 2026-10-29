@@ -316,10 +316,12 @@ inline uint64_t instructionReaderByteExtentImpl(llvm::Argument &argument,llvm::D
           formal->hasInAllocaAttr() || formal->hasPreallocatedAttr())continue;
       uint64_t bytes=0;
       auto retained=callee->getAttributes().getParamAttr(index,"ebpfos.instruction.reader.extent");
+      if(!retained.isStringAttribute())retained=callee->getAttributes().getParamAttr(
+          index,"ebpfos.fixed.readonly.extent");
       if(retained.isStringAttribute()) {
         if(retained.getValueAsString().getAsInteger(10,bytes))continue;
       } else if(!callee->isDeclaration())
-        bytes=instructionReaderByteExtentImpl(*formal,scalarArgumentSource(*formal,false,true),active);
+        bytes=instructionReaderByteExtentImpl(*formal,scalarArgumentSource(*formal,false,true,false,true),active);
       if(!bytes || bytes>UINT32_MAX || uint64_t(offset)>UINT32_MAX-bytes)continue;
       extent=std::max(extent,uint64_t(offset)+bytes);instructionRead=true;
     }

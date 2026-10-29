@@ -149,16 +149,17 @@ def main():
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
     readers=('required_read','required_read_forward','required_read_outer',
              'mandatory_reader','mandatory_forward','mandatory_outer','read_enum','read_record',
-             'image_record_reader','image_record_outer','wide_read')
+             'image_record_reader','image_record_outer','wide_read','required_read_offset')
     for name in readers:
         assert (functions[name][0],'arg:readonly',0) in tags,name
         assert (functions[name][0],'arg:nonnull',0) in tags,name
         assert (functions[name][0],'arg:untrusted',0) not in tags,name
-    # The settled source byte profile preserves both reads as one checked
-    # sixteen-byte requirement; callers must still provide that full extent.
-    pointer=types[struct.unpack_from('<II',functions['wide_read'][1]['payload'])[1]]
-    assert storage_size(types,pointer['target'])==16,pointer
-    for name in ('read_char','required_read_offset','required_read_optional',
+    # Both a two-word read and a forwarded read at the second word require
+    # sixteen bytes from the original argument, including its prefix.
+    for name in ('wide_read','required_read_offset'):
+        pointer=types[struct.unpack_from('<II',functions[name][1]['payload'])[1]]
+        assert storage_size(types,pointer['target'])==16,(name,pointer)
+    for name in ('read_char','required_read_optional',
                  'mandatory_optional','mandatory_nullable'):
         assert (functions[name][0],'arg:readonly',0) not in tags,name
     outputs=('atomic_const','forwarded_write','const_write','write_word','write_half','write_enum','write_volatile','read_write_word',
