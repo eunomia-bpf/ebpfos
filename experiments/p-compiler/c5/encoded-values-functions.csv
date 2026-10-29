@@ -1,0 +1,6 @@
+function,tier,role,comparisons,static_caller_context_fallbacks,scope
+encoded_values,ordinary,syscall entry,4096,0,independent native and map fixture cells; not in-place Linux storage
+encoded_step,ordinary,independent global member,0,0,independent native and map fixture cells; not in-place Linux storage
+encoded_first,ordinary,independent global member,0,0,independent native and map fixture cells; not in-place Linux storage
+encoded_second,ordinary,independent global member,0,0,independent native and map fixture cells; not in-place Linux storage
+encoded_read,ordinary,independent global member,0,0,independent native and map fixture cells; not in-place Linux storage

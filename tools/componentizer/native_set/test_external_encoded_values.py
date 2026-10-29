@@ -7,7 +7,8 @@ from tools.componentizer.native_set.test_encoded_values import SOURCE
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
- for key in ['encoder','reader','before','after','fields','out']:
+ p.add_argument('--before',type=Path)
+ for key in ['encoder','reader','after','fields','out']:
   p.add_argument('--'+key,type=Path,required=True)
  a=p.parse_args();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);commands=[];summary=[]
  def run(label,cmd,fail=False):
@@ -26,8 +27,7 @@ def main():
   run(target+'-prepare',['opt-18','-passes=internalize,globalopt','-internalize-public-api-list='+exports,out/(target+'.bc'),'-o',out/(target+'-prepared.bc')])
  run('native-image',['clang-18','-no-pie',out/'native-prepared.bc','-o',out/'native'])
  run('vocabulary',[a.reader.resolve(),'vocabulary',out/'native','values',out/'old.btf'])
- marker=out/'orc-marker';marker.write_bytes(b'\0')
- run('image',['llvm-objcopy-18','--add-section=.BTF='+str(out/'old.btf'),'--add-section=.orc_unwind='+str(marker),'--add-section=.orc_unwind_ip='+str(marker),out/'native',out/'image'])
+ run('image',['llvm-objcopy-18','--add-section=.BTF='+str(out/'old.btf'),out/'native',out/'image'])
  run('encode',[a.encoder.resolve(),out/'image',out/'old.btf',out/'native.btf'])
  run('encoded-image',['llvm-objcopy-18','--update-section=.BTF='+str(out/'native.btf'),out/'image',out/'typed-image'])
  run('disassemble',['llvm-dis-18',out/'bpf-prepared.bc','-o',out/'original.ll'])
@@ -47,11 +47,11 @@ def main():
   if case=='duplicate-declaration':
    line=next(l for l in text.splitlines()if l.startswith('@ordinary = '));text+='\n'+line.replace('@ordinary = ','@ordinary_duplicate = ',1)+'\n';expected=names-{'ordinary'}
   src=out/(case+'.ll');src.write_text(text);run(case+'-verify',['opt-18','-passes=verify',src,'-disable-output'])
-  for arm,tool in [('before',a.before),('after',a.after)]:
+  for arm,tool in ([('before',a.before)]if a.before else [])+[('after',a.after)]:
    q=run(case+'-'+arm,[tool.resolve(),src,out/'typed-image',out/(case+'-'+arm+'.bc')]);bindings=json.loads(q.stdout)
    bound={x['symbol']for x in bindings if x.get('encoded_value')and x['status']=='typed kernel symbol'}
    assert bound==(expected if arm=='after'else set()),(case,arm,bound,expected,bindings)
-   summary.append(dict(case=case,arm=arm,bound=len(bound),checked_loads=sum(x.get('checked_loads',0)for x in bindings),widened_stores=sum(x.get('widened_stores',0)for x in bindings)))
+   summary.append(dict(case=case,arm=arm,bound=len(bound),widened_loads=sum(x.get('widened_loads',0)for x in bindings),widened_stores=sum(x.get('widened_stores',0)for x in bindings)))
    if arm=='after'and case=='external':
     run('external-codegen',['llc-18','-mtriple=bpf','-mcpu=v4','-filetype=obj',out/(case+'-'+arm+'.bc'),'-o',out/'external.o'])
     # Each widened store is rechecked by the normal field-authority reader.

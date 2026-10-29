@@ -2,14 +2,12 @@
 #pragma once
 #include "source_static_variables.h"
 #include "../scalar_storage_expression.h"
-#include "../component_link/exception_paths.h"
 #include "llvm/IR/IRBuilder.h"
-#include "llvm/Transforms/Utils/BasicBlockUtils.h"
 
 namespace ebpfos::native_set {
 // A physical VAR is usable only when source and native value expressions
-// describe the same C declaration and bits. Narrow source loads additionally
-// check every native bit before truncation; stores explicitly zero-extend.
+// describe the same C declaration and bits. Loads retain the original low
+// source bits; stores explicitly zero-extend to the native storage width.
 class EncodedStorageValues {
   using Key=SourceStaticVariables::Key;
   struct Native {
@@ -189,31 +187,16 @@ public:
     }
     return true;
   }
-  // No changes until the complete representation and available failure path
-  // are proved. An unavailable stock exception or callback frame refuses.
-  llvm::Type *materialize(llvm::GlobalVariable &global,const Proof &proof,ImageTypes &types,
-      llvm::SmallPtrSetImpl<llvm::Function *> &exceptional) {
+  // The representation proof is complete before rewriting. LLVM's original
+  // i1 load observes the low bit; widening and truncating preserves it without
+  // a new branch, exception call or requirement on the caller's frame.
+  llvm::Type *materialize(llvm::GlobalVariable &global,const Proof &proof) {
     using namespace llvm;
-    Function *abort=nullptr;
-    if(proof.sourceBits<proof.storageBits && !proof.loads.empty()) {
-      auto callbacks=component_link::exceptionCallbackClosure(*global.getParent());
-      for(auto *load:proof.loads)if(callbacks.contains(load->getFunction()))return nullptr;
-      if(!component_link::hasStockExceptionUnwinder(path))return nullptr;
-      abort=component_link::checkedExceptionExit(*global.getParent(),types,"encoded-storage-values");
-      if(!abort)return nullptr;
-    }
     auto *storage=IntegerType::get(global.getContext(),proof.storageBits);
     for(auto *read:proof.loads)if(proof.sourceBits<proof.storageBits) {
       IRBuilder<> builder(read);auto *bits=builder.CreateLoad(storage,&global,"kernel.encoded.bits");
       bits->setAlignment(Align(1));bits->setDebugLoc(read->getDebugLoc());
-      auto *invalid=builder.CreateICmpUGT(bits,ConstantInt::get(storage,APInt::getLowBitsSet(proof.storageBits,proof.sourceBits)),"kernel.encoding.invalid");
-      auto *end=SplitBlockAndInsertIfThen(invalid,read,true);IRBuilder<> fail(end);
-      fail.CreateCall(abort,{fail.getInt64(uint64_t(int64_t(-34)))});
-      auto *owner=read->getFunction();auto *result=owner->getReturnType();
-      if(result->isVoidTy())fail.CreateRetVoid();
-      else fail.CreateRet(result->isIntegerTy()?ConstantInt::get(result,uint64_t(int64_t(-34))):Constant::getNullValue(result));
-      end->eraseFromParent();exceptional.insert(owner);
-      builder.SetInsertPoint(read);auto *narrow=builder.CreateTrunc(bits,read->getType());
+      auto *narrow=builder.CreateTrunc(bits,read->getType());
       read->replaceAllUsesWith(narrow);read->eraseFromParent();
     }
     for(auto *write:proof.stores)if(proof.sourceBits<proof.storageBits) {

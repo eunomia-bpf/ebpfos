@@ -19,5 +19,6 @@
   "recorded_class_functions": 213,
   "current_rule": "Native linker labels keep scalar address bits for every source use; source operands and global mutability are preserved. LLVM treats data addresses and interior function addresses as indirect callees.",
   "rule_configuration": "kernel-symbol-config.json",
-  "next_known_issue": "EncodedStorageValues still inserts an encoding comparison and bpf_throw path. Remove the runtime guard while retaining the native/source representation proof; it is not permitted by the no-runtime-check rule."
+  "encoded_storage_rule": "Removed run-time encoding guard and its exception-unwinder/callback refusals; existing representation proof and native allocation matching retained.",
+  "encoded_storage_configuration": "encoded-values-config.json"
 }

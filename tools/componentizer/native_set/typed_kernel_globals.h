@@ -232,7 +232,6 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   StaticDataIdentities locals(imagePath);
   SourceStaticVariables sourceStatics(imagePath,locals);
   EncodedStorageValues encodedValues(imagePath,locals);
-  SmallPtrSet<Function *,16> exceptional;
   json::Array rows;
   if(linkerArrays)rows.push_back(json::Object{{"status","bounded native linker arrays"},{"loops",linkerArrays}});
   auto storageUses=kernelStorageUses(module);
@@ -338,10 +337,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     Type *physicalStorage=global.getValueType();
     if(refusal.empty() && encoded) {
       if(!view)refusal="encoded value lacks physical storage description";
-      else {
-        physicalStorage=encodedValues.materialize(global,*encoded,types,exceptional);
-        if(!physicalStorage)refusal="encoded value lacks checked failure exit";
-      }
+      else physicalStorage=encodedValues.materialize(global,*encoded);
     }
     if(!refusal.empty()) {
       rows.push_back(json::Object{{"symbol",global.getName().str()},{"status",refusal}});return;
@@ -387,7 +383,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     if(linkerAlias)rows.back().getAsObject()->insert({"linker_alias",true});
     if(encoded) {
       auto *row=rows.back().getAsObject();row->insert({"encoded_value",true});
-      row->insert({"checked_loads",encoded->sourceBits<encoded->storageBits ? unsigned(encoded->loads.size()):0});
+      row->insert({"widened_loads",encoded->sourceBits<encoded->storageBits ? unsigned(encoded->loads.size()):0});
       row->insert({"widened_stores",encoded->sourceBits<encoded->storageBits ? unsigned(encoded->stores.size()):0});
     }
   };
@@ -402,7 +398,6 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     rows.push_back(json::Object{{"status","bounded native linker arrays"},{"loops",linked}});
     for(GlobalVariable &global:make_early_inc_range(module.globals()))bindGlobal(global);
   }
-  if(!exceptional.empty())component_link::invalidateFailureEffects(module,exceptional);
   debug.finalize();
   if(!removed.empty())if(auto *units=module.getNamedMetadata("llvm.dbg.cu")) {
     for(auto *node:units->operands()) {

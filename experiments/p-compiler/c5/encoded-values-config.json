@@ -1,0 +1,23 @@
+{
+  "rule": "After the existing native/source scalar-representation proof, widen physical loads and stores and preserve original i1 truncation/zero extension. Do not insert comparisons, exception calls or callback restrictions.",
+  "production": "tools/componentizer/native_set/encoded_storage_values.h",
+  "host_tests": [
+    "tools/componentizer/native_set/test_encoded_values.py",
+    "tools/componentizer/native_set/test_external_encoded_values.py"
+  ],
+  "guest_test": "tools/componentizer/native_set/test_encoded_value_guest.py",
+  "guest_arguments": [
+    "--work",
+    "/var/tmp/ebpfos-p/c5/encoded-values-v3",
+    "--out",
+    "/workspaces/repository/results/p-c5/encoded-values-v3",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/native-record-v2-image/bzImage",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c5/linker-address-codegen-v1"
+  ],
+  "execution_scope": "The production binder first proves five real native ELF/DWARF/BTF allocations. A fixture-only helper then replaces the bound imports with separate map cells for differential execution against independently compiled native C. This KVM run does not exercise shared Linux storage in place.",
+  "native_baseline": "The same fixture source and native image fail binding with the previous guarded compiler because there is no exception unwinder. No baseline guest executed.",
+  "members": "Four independently verified global members plus the syscall test entry; ordinary tier; zero static caller-context fallbacks.",
+  "whole_image_effect": "Not measured. Historical uncomposed-contract rows still require their original source expression; removing this run-time guard is not counted as recovering those functions. WK owns the whole-image census."
+}

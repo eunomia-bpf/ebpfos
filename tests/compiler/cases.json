@@ -11404,12 +11404,6 @@
       },
       {
         "options": [
-          "--before"
-        ],
-        "dest": "before"
-      },
-      {
-        "options": [
           "--after"
         ],
         "dest": "after"
@@ -11429,11 +11423,11 @@
     ],
     "args": {
       "encoder": {
-        "source": "native_set/append_storage_views.cpp",
+        "source": "native_set/append_static_vars.cpp",
         "plugin": false
       },
       "reader": {
-        "source": "effects/source_effects.cpp",
+        "source": "native_set/test_encoded_storage.cpp",
         "plugin": false
       },
       "out": {
@@ -11442,14 +11436,14 @@
       "fields": {
         "source": "effects/field_writes.cpp",
         "plugin": false
+      },
+      "after": {
+        "source": "native_set/typed_kernel_globals.cpp",
+        "plugin": false
       }
     },
-    "external": [
-      "retained input: before"
-    ],
-    "unknown": [
-      "after"
-    ]
+    "external": [],
+    "unknown": []
   },
   {
     "path": "tools/componentizer/native_set/test_equality_kernel_globals.py",
@@ -11595,12 +11589,6 @@
       },
       {
         "options": [
-          "--before"
-        ],
-        "dest": "before"
-      },
-      {
-        "options": [
           "--after"
         ],
         "dest": "after"
@@ -11620,11 +11608,11 @@
     ],
     "args": {
       "encoder": {
-        "source": "native_set/append_storage_views.cpp",
+        "source": "native_set/append_static_vars.cpp",
         "plugin": false
       },
       "reader": {
-        "source": "effects/source_effects.cpp",
+        "source": "native_set/test_encoded_storage.cpp",
         "plugin": false
       },
       "fields": {
@@ -11633,14 +11621,14 @@
       },
       "out": {
         "temporary": "out"
+      },
+      "after": {
+        "source": "native_set/typed_kernel_globals.cpp",
+        "plugin": false
       }
     },
-    "external": [
-      "retained input: before"
-    ],
-    "unknown": [
-      "after"
-    ]
+    "external": [],
+    "unknown": []
   },
   {
     "path": "tools/componentizer/native_set/test_extracted_declarations.py",

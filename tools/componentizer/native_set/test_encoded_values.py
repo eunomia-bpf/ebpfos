@@ -24,7 +24,8 @@ int main(void){set_ordinary(1);set_inverse(1);set_offset(1);set_negative(1);set_
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
- for key in ['encoder','reader','before','after','out']:p.add_argument('--'+key,type=Path,required=True)
+ p.add_argument('--before',type=Path)
+ for key in ['encoder','reader','after','out']:p.add_argument('--'+key,type=Path,required=True)
  p.add_argument('--fields',type=Path,required=True)
  a=p.parse_args();a.out.mkdir(exist_ok=True,parents=True);commands=[];rows=[]
  def run(label,cmd,fail=False):
@@ -36,11 +37,7 @@ def main():
   folder=a.out/case;folder.mkdir(exist_ok=True);source=folder/'source.c';source.write_text(SOURCE)
   run(case+'-native',['clang-18','-g','-gdwarf-5','-O2','-no-pie',source,'-o',folder/'native'])
   run(case+'-types',[a.reader.resolve(),'vocabulary',folder/'native','values',folder/'old.btf'])
-  # Format markers exercise the host compiler's existing ORC gate only. This
-  # fixture is never booted and these markers establish no usable unwinder.
-  marker=folder/'orc-marker';marker.write_bytes(b'\0')
-  extra=[]if case=='no-unwinder'else['--add-section=.orc_unwind='+str(marker),'--add-section=.orc_unwind_ip='+str(marker)]
-  run(case+'-image',['llvm-objcopy-18','--add-section=.BTF='+str(folder/'old.btf'),*extra,folder/'native',folder/'image'])
+  run(case+'-image',['llvm-objcopy-18','--add-section=.BTF='+str(folder/'old.btf'),folder/'native',folder/'image'])
   run(case+'-encode',[a.encoder.resolve(),folder/'image',folder/'old.btf',folder/'native.btf'])
   run(case+'-encoded-image',['llvm-objcopy-18','--update-section=.BTF='+str(folder/'native.btf'),folder/'image',folder/'typed-image'])
   if case.endswith('-contract'):
@@ -59,26 +56,29 @@ def main():
   if case=='callback':text+='\n@callback = global ptr @via_ordinary\n'
   (folder/'input.ll').write_text(text)
   run(case+'-input',['opt-18','-passes=verify',folder/'input.ll','-disable-output'])
-  for arm,tool in [('before',a.before),('after',a.after)]:
+  for arm,tool in ([('before',a.before)]if a.before else [])+[('after',a.after)]:
    q=run(case+'-'+arm,[tool.resolve(),folder/'input.ll',folder/'typed-image',folder/(arm+'.bc')]);bindings=json.loads(q.stdout)
    bound={x['symbol']for x in bindings if x['status']=='typed kernel symbol'and x.get('encoded_value')}
-   expected=names if case=='poc'and arm=='after'else names-{'ordinary'}if case in ['callback','variable-contract']and arm=='after'else set()
+   expected=names if case in ['poc','no-unwinder','wrong-throw','callback']and arm=='after'else names-{'ordinary'}if case=='variable-contract'and arm=='after'else set()
    assert bound==expected,(case,arm,bindings,expected)
-   checks=sum(x.get('checked_loads',0)for x in bindings);writes=sum(x.get('widened_stores',0)for x in bindings)
+   checks=sum(x.get('widened_loads',0)for x in bindings);writes=sum(x.get('widened_stores',0)for x in bindings)
    assert checks==len(expected) and (not expected or writes>=len(expected))
    run(case+'-'+arm+'-text',['llvm-dis-18',folder/(arm+'.bc'),'-o',folder/(arm+'.ll')]);after=(folder/(arm+'.ll')).read_text()
    if expected:
-    assert after.count('kernel.encoding.invalid = icmp ugt i8')==len(expected)
-    assert 'call void @bpf_throw(i64 -34)'in after
+    assert 'kernel.encoding.invalid'not in after
+    assert not re.search(r'call void @bpf_throw\(',after)
+    # Normalization must not add blocks, branches, calls or failure effects.
+    for opcode in ['br','switch','call','invoke','ret']:
+     assert len(re.findall(r'^  (?:%[^=]+ = )?'+opcode+r'\b',after,re.M))==len(re.findall(r'^  (?:%[^=]+ = )?'+opcode+r'\b',text,re.M)),opcode
     assert not re.search(r'^  (?:%[^=]+ = )?store i1 [^\n]*@(?:'+ '|'.join(sorted(expected))+')\b',after,re.M)
     run(case+'-'+arm+'-codegen',['llc-18','-mtriple=bpf','-mcpu=v4','-filetype=obj',folder/(arm+'.bc'),'-o',folder/(arm+'.o')])
    else:
     functions=['read_'+name for name in names]+['set_'+name for name in names]+['via_ordinary','main']
     run(case+'-'+arm+'-bodies',['llvm-diff-18',folder/'input.ll',folder/(arm+'.bc'),*functions])
    strict=run(case+'-'+arm+'-strict',[tool.resolve(),folder/'input.ll',folder/'typed-image',folder/(arm+'-strict.bc'),'--require-bound'],True)
-   if case=='poc'and arm=='after':assert strict.returncode==0
+   if expected==names:assert strict.returncode==0
    else:assert strict.returncode==6 and not(folder/(arm+'-strict.bc')).exists()
-   rows.append(dict(case=case,arm=arm,bound=len(bound),checked_loads=checks,widened_stores=writes,strict_rc=strict.returncode,executed=False))
+   rows.append(dict(case=case,arm=arm,bound=len(bound),widened_loads=checks,widened_stores=writes,strict_rc=strict.returncode,executed=False))
  # The physical write table revalidates the source/native encoding and each
  # current store. Its destination declarations supply no writer/value facts.
  folder=a.out/'poc';bound=(folder/'after.ll').read_text();writers=[]
