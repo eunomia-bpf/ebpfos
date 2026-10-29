@@ -47,3 +47,60 @@ ret
     binary = tmp_path/'caller'
     subprocess.run(['clang-18', '-no-pie', caller, linked, '-o', binary], check=True)
     subprocess.run([binary], check=True)
+
+
+def test_collector_retains_bodies_until_the_real_image_link(tmp_path):
+    import csv
+    import gzip
+    import io
+    import pytest
+    from tools.aot.export import collect
+
+    # Two valid bodies share native .text. The collector must preserve both;
+    # the final editor must avoid replacing that entire section for one body.
+    source = tmp_path/'native.c'
+    source.write_text('int first(void){return 1;} int second(void){return 2;}')
+    native = tmp_path/'native.o'
+    subprocess.run(['clang-18', '-c', '-fno-asynchronous-unwind-tables',
+                    source, '-o', native], check=True)
+    raw = tmp_path/'raw'
+    objects = raw/'run/objects'
+    objects.mkdir(parents=True)
+    rows = []
+    for ordinal, name in enumerate(('first', 'second')):
+        assembly = tmp_path/(name+'.S')
+        assembly.write_text(f'''
+.section .text.{name},"ax",@progbits
+.globl {name}
+.type {name},@function
+{name}:
+mov ${ordinal+11},%eax
+ret
+.size {name},.-{name}
+.section .bpf.aot.offsets,"",@progbits
+.long 0
+.section .note.GNU-stack,"",@progbits
+''')
+        body = tmp_path/(name+'.o')
+        subprocess.run(['clang-18', '-c', assembly, '-o', body], check=True)
+        (objects/(body.name+'.gz')).write_bytes(gzip.compress(body.read_bytes()))
+        rows.append(dict(program='p'+str(ordinal), index=1, function=name,
+                         tier=1, error=0, file=body.name, bytes=body.stat().st_size))
+    table = io.StringIO()
+    writer = csv.DictWriter(table, list(rows[0]), lineterminator='\n')
+    writer.writeheader(); writer.writerows(rows)
+    (objects/'objects.csv.gz').write_bytes(gzip.compress(table.getvalue().encode()))
+    entries = collect(raw, tmp_path/'finished', native, None, None)
+    assert {entry['function'] for entry in entries} == {'first', 'second'}
+    with pytest.raises(ValueError, match='aliased native body'):
+        link(native, tmp_path/'invalid.o', tmp_path/'invalid.csv', replacements=entries)
+    # Give the same source its normal independent sections. Both retained
+    # bodies now link through the same editor and execute with their new values.
+    subprocess.run(['clang-18', '-c', '-ffunction-sections',
+                    '-fno-asynchronous-unwind-tables', source, '-o', native], check=True)
+    link(native, tmp_path/'image.o', tmp_path/'tiers.csv', replacements=entries)
+    source.write_text('extern int first(void),second(void); '
+                      'int main(void){return first()!=11 || second()!=12;}')
+    subprocess.run(['clang-18', '-no-pie', source, tmp_path/'image.o',
+                    '-o', tmp_path/'check'], check=True)
+    subprocess.run([tmp_path/'check'], check=True)

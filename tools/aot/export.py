@@ -68,18 +68,16 @@ def collect(raw, output, native, tool, config, sites=None):
     required = patch_sites(image)
     sites = sites or {}
     functions = {}
-    sections = {}
     for index, name, section, offset, size in image.functions():
         functions.setdefault(name, []).append((index, section, offset, size))
-        sections.setdefault(section, set()).add(offset)
     manifest, records, extra = [], [], {}
-    used_sections = set()
+    used_bodies, used_names = set(), set()
     for row in rows:
         name = row['function']
         choices = functions.get(name, [])
         # Build-only callers never enter the image. Other absent symbols can
         # be compiler-created source subprograms required by a retained body.
-        if name.startswith('__wk_load_test'):
+        if name.startswith('__wk_load_test') or name in used_names:
             continue
         reason = ''
         selected = None
@@ -88,16 +86,14 @@ def collect(raw, output, native, tool, config, sites=None):
         elif not choices:
             if name in extra:
                 continue
-        elif len(choices) != 1:
-            reason = 'ambiguous_native_symbol'
-        else:
-            _, section, _, _ = choices[0]
-            if len(sections[section]) != 1:
-                reason = 'shared_native_section'
-            elif section in used_sections:
-                continue  # already selected one body, including its native aliases
-            else:
-                selected = section
+        elif len(choices) == 1:
+            _, section, offset, _ = choices[0]
+            if (section, offset) in used_bodies:
+                continue  # another native alias already supplies this body
+            selected = section
+        # Export eligibility is independent of native-name counts and section
+        # shape. Preserve the emitted object for the actual image link, which
+        # resolves its displaced instructions and surviving references.
         tier = {0: 'verified', 1: 'trusted'}.get(int(row['tier']), 'native')
         if not reason and tier == 'native':
             reason = 'not_an_ebpf_program'
@@ -121,10 +117,12 @@ def collect(raw, output, native, tool, config, sites=None):
                 entry = dict(function=name, object=str(destination.resolve()), tier=tier)
                 if choices:
                     manifest.append(entry)
-                    used_sections.add(selected)
+                    if len(choices) == 1:
+                        used_bodies.add((selected, choices[0][2]))
                 else:
                     entry['new'] = True
                     extra[name] = entry
+                used_names.add(name)
         records.append(dict(function=name, program=row['program'], index=row['index'],
                             load_tier=tier, export_errno=row['error'],
                             object=str(destination.resolve()) if not reason else '', reason=reason))
