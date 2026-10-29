@@ -1100,3 +1100,7 @@ Recorded 2026-10-29.
 - The extraction refusals were stale ABI pre-checks and a recursion pre-check.
 - The constraint is now in docs/design/staged-plan.md and AGENTS.md: functions stay native only when the compiler or JIT cannot emit them, or when they need an instruction with no eBPF form; a verifier rejection means the trusted tier; no tool refuses earlier.
 - NOREFUSE (R1) inventories and removes the existing refusals.
+
+> 已停的: WK(W1–W5)、FORMAL(F1–F6)、COMPFIX(L2)、TIER、SCREEN、AOTJIT(A1)、AOTLINK(A2)、LATEBIND(L6)、HANDLE(L7)。干嘛停了?
+
+Recorded 2026-10-29. Finished lanes no longer stop and leave capacity idle. WK takes W6 (running-image coverage) and FORMAL takes F7 (state-compatibility contracts), both in fresh sessions. VERIFY2 and VERIFY3 share X4 with U, and COMPILE2 shares C5 with P, claiming one class at a time (5ab89a44fd).
