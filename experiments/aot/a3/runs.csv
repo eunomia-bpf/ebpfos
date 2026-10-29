@@ -1,3 +1,5 @@
 step,verified,trusted,native,init_verified,init_trusted,init_native,comparisons,matched,raw,verdict,failure
 init-pilot,11,49,23149,11,49,1688,11,11,results/aotall-a3/init-boot,passed,
 growth-before-cursor-ABI-repair,1311,6990,15012,55,293,1400,0,0,results/aotall-a3/growth-boot,failed,early ACPI printk: census cursor offset exposed as native pointer; growth-logbuf.txt
+growth-before-aggregate-result-ABI-repair,1551,8282,13501,58,346,1344,0,0,results/aotall-a3/native-abi-boot,failed,initial filesystem mount: compiler result buffer exposed as native two-register result
+growth-before-finite-pointer-result-ABI-repair,1660,10839,10924,61,400,1287,0,0,results/aotall-a3/aggregate-boot,failed,proc filesystem setup: finite pointer-result selector exposed to a native pointer caller

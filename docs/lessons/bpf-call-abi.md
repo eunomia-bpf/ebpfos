@@ -5,11 +5,19 @@ installed directly under its native symbol. `ebpfos.cursor.result` explicitly
 encodes a pointer result as an offset from an input; native callers still
 expect the pointer. Equal register widths do not establish equal values.
 Restore the original pointer at each exported definition and remove the
-matching compiler-owned decoder at retained calls. Refuse an unexplained
-scalar use. This is a compile-time ABI repair, with no extra call or run-time
-check. The panic ring buffer is retained in
+matching compiler-owned decoder at retained calls. Direct offset users keep
+the original pointer difference; escaping callable interfaces still refuse. This is a compile-time ABI repair,
+with no extra call or run-time check. The panic ring buffer is retained in
 `results/aotall-a3/growth-logbuf.txt`; the host conversion control passes,
 while the larger corrected image remains under construction.
+
+The next larger boot exposed the same boundary problem for aggregate results:
+`timestamp_truncate` still wrote the census result buffer while native Linux
+expected RAX/RDX. Restore the recorded `ebpfos.integer.result` storage type
+before emission, return small records directly, and restore the original
+hidden `sret` argument for larger results. Retained compiled callers consume
+the same result. Native caller/declaration controls cover both forms; raw
+boot failure is under `results/aotall-a3/native-abi-boot/`.
 
 The following [C record-result class/CSVs](../../experiments/p-native-record-20261028/analysis.md)
 finds 50 callers whose native result is already an integer register but whose

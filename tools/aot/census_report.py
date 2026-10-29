@@ -5,6 +5,7 @@ import csv
 import gzip
 import io
 import json
+import re
 from pathlib import Path
 
 from tools.aot.link import read_tiers
@@ -12,6 +13,27 @@ from tools.aot.link import read_tiers
 
 def gzrows(path):
     return list(csv.DictReader(io.StringIO(gzip.decompress(Path(path).read_bytes()).decode())))
+
+
+def load_reason(text, error):
+    # Native prototype distillation can report an unsupported tracing form
+    # before native/trusted preparation succeeds. Rank the final refusal,
+    # rather than an earlier failed attempt printed in the same object log.
+    if 'load diagnostic\t' in text:
+        text = text.rsplit('load diagnostic\t', 1)[1]
+    if 'map is exclusively owned by another BPF program' in text:
+        return 'load: program-map ownership conflict'
+    if 'is not registered as a KOperation' in text:
+        return 'load: stale KOperation BTF binding'
+    if 'incompatible with vmlinux' in text:
+        return 'load: native import prototype or layout mismatch'
+    if error == '-2' and ('init_stack' in text or 'init_top_pgt' in text):
+        return 'load: unavailable boot storage BTF'
+    if 'not found in kernel or module BTFs' in text or 'failed to find BTF for extern' in text:
+        return 'load: missing native import BTF'
+    if error == '-95' and 'variable args is unsupported' in text:
+        return 'load: variadic native prefix ABI unsupported'
+    return 'load: other refusal errno '+error
 
 
 def report(prepared, exports, raw, output, census=None):
@@ -27,7 +49,7 @@ def report(prepared, exports, raw, output, census=None):
             if 'unavailable native import: __ebpfos_asm_role_' in log:
                 reason = 'packaging: unresolved native assembly-role import'
             elif 'unrestored native cursor ABI:' in log:
-                reason = 'packaging: native cursor codec has non-decoder uses'
+                reason = 'packaging: native cursor codec has an unsupported callable interface'
             else:
                 reason = 'compiler output packaging: '+row['status']
             classes[reason] += 1
@@ -42,7 +64,6 @@ def report(prepared, exports, raw, output, census=None):
         stderr = gzip.decompress((run/'export.stderr.gz').read_bytes()).decode()
         diagnostics = {}
         previous = 0
-        import re
         for match in re.finditer(r'^load (object-\d+\.o): (-?\d+)$', stderr, re.M):
             diagnostics[match[1]] = stderr[previous:match.end()]
             previous = match.end()
@@ -52,16 +73,7 @@ def report(prepared, exports, raw, output, census=None):
                 reason = 'transport: missing load receipt'
             elif loaded['load_error'] != '0':
                 text = diagnostics.get(line.split('\t')[0], '')
-                if 'variable args is unsupported' in text:
-                    reason = 'load: variadic native imports'
-                elif 'incompatible with vmlinux' in text:
-                    reason = 'load: native import prototype or layout mismatch'
-                elif 'init_stack' in text or 'init_top_pgt' in text:
-                    reason = 'load: retained boot storage imports'
-                elif 'not found in kernel or module BTFs' in text or 'failed to find BTF for extern' in text:
-                    reason = 'load: missing native import BTF'
-                else:
-                    reason = 'load: other refusal errno '+loaded['load_error']
+                reason = load_reason(text, loaded['load_error'])
             else:
                 key = (f'entry-{index}', name)
                 emitted = jit.get(key)

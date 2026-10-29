@@ -20,10 +20,10 @@ identity replacement. Offline census results are inputs, not a reason to
 repeat the census. Only a supplied, successfully rewritten JIT object can
 become trusted; a verifier rejection alone does not supply such an object.
 
-`function_sections.cpp` is a Clang pass for explicitly placed init and ref functions.
-Use it together with `-ffunction-sections`; the native linker script keeps
-its existing init lifetime and ref-section permissions. Ordinary compiler emission and kernel objtool
-remain in charge of native metadata in the identity stage.
+`function_sections.cpp` splits explicitly placed kernel functions during Clang
+and whole-image LTO. Use it with `-ffunction-sections`; linker families keep
+the original init/exit lifetime and noinstr, scheduler and entry placement.
+The full Kbuild objtool pass retains its section classification and checks.
 
 `ld.py` wraps the relocatable `vmlinux.o` link, before the kernel's existing
 objtool command. Set `AOTLINK_CONFIG` to a JSON file naming `native_object`,
@@ -55,19 +55,34 @@ For the complete census rather than the after-boot live-entry plan, build
 `census_unit.cpp` against LLVM and run `census.py --census RUN --native
 NATIVE_OBJECT --compiler CENSUS_UNIT --codegen CENSUS_CODEGEN --output INPUTS`.
 This uses the retained lowered units, independent of component or patchable
-entry eligibility. Each original body keeps its native call meaning. Census cursor results are
+entry eligibility. Each original body keeps its native call meaning. Aggregate
+results use their recorded native value/buffer ABI; finite pointer-result
+indices become their original pointer PHIs and selects. Census cursor results are
 restored from their recorded offset codec to native pointers, and matching
-compiled callers lose their existing decoder; unsupported uses refuse packaging.
+compiled callers lose their existing decoder, while direct offset users keep
+the source pointer difference. Unsupported callable interfaces refuse packaging.
 Unrelated native boot retention is removed from load-only objects;
 the added caller is used only for build-time admission and is never linked
 into the image. `--init-only` starts with boot code. Compiler stack sections
-supply trusted-frame sizes. The exporter records each load refusal and frees
+supply trusted-frame sizes. `prepare_imports.py` links actual census-compiled
+callees when no native BTF target exists. Then `prepare_image_inputs.py
+--inputs INPUTS --names-tool CONSTANT_NAMES --bindings TARGET_BINDINGS` prepares
+constant pools and target KOperation IDs in that same directory. It retains
+the compiler input with hard links and replaces generated outputs in place,
+so interrupted preparation restarts without rebinding an already changed ID.
+Only source constants whose addresses may be copied enter private pools;
+LLVM's anonymous pools also require the source constants to permit copying.
+Retire the earlier preparation once its active files and CSV extracts are
+retained. Reuse one native/AOT build directory per variant and delete it when
+replaced. The exporter records each load refusal and frees
 each load instance after export. Supply enough guest memory for the complete
 input object set with `export.py --memory-mib`; all source/image layout and
-native section rules still apply.
+native section rules still apply. The final Kbuild objtool invocation sees the
+whole image; individual exports supply instructions and link metadata, without
+using a live replacement entry or an incomplete caller graph as a gate.
 Use `manifest.py --native VMLINUX_OR_OBJECT --limit 300` for the first staged
 image. This excludes the census program's build-only entry wrappers and
-reports private names which need a source-unit match. Repeated exports of
+retains additional source definitions absent from optimized native text. Repeated exports of
 one original function supply one body; an actually verified export is
 preferred. The selection CSV keeps the omitted and replaced records. Omit
 `--limit` to use all available matching objects. Build the native baseline

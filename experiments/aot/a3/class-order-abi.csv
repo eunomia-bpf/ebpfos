@@ -1,14 +1,14 @@
 class,functions
 selected,9384
 compiler: kernel-globals,2261
-load: other refusal errno -2,2013
-load: retained boot storage imports,1885
-load: variadic native imports,1337
+load: stale KOperation BTF binding,2007
+load: unavailable boot storage BTF,1884
+load: variadic native prefix ABI unsupported,1337
 load: missing native import BTF,1128
 load: other refusal errno -3,656
 load: other refusal errno -22,614
 load: native import prototype or layout mismatch,575
-load: other refusal errno -16,403
+load: program-map ownership conflict,403
 objtool: BPF scalar exception fixup,238
 compiler: assembly-requirements,185
 JIT: export errno 95,144
@@ -16,5 +16,6 @@ link: native_patch_sites_without_mapping: alternative,111
 compiler: codegen,89
 link: shared_native_section,71
 packaging: unresolved native assembly-role import,38
+load: other refusal errno -2,7
 objtool: other refusal,6
 load: other refusal errno -7,1

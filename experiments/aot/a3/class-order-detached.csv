@@ -1,0 +1,17 @@
+class,functions
+selected,15892
+compiler: kernel-globals,2261
+load: missing native import BTF,987
+load: other refusal errno -22,488
+load: native import prototype or layout mismatch,350
+link: native_patch_sites_without_mapping: alternative,258
+link: shared_native_section,199
+compiler: assembly-requirements,185
+JIT: export errno 2,180
+load: stale KOperation BTF binding,144
+compiler: codegen,89
+packaging: unresolved native assembly-role import,38
+JIT: export errno 95,34
+objtool: other refusal,25
+load: other refusal errno -2,7
+load: other refusal errno -7,2
