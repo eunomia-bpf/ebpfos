@@ -41,7 +41,7 @@ def test_record_result_calls(guest_arguments):
                   '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'])
     run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'])
     entries = work / 'entries'
-    entries.write_text('compiled_ro_first\ncompiled_ro_second\ncompiled_ro_only\ncompiled_ro_both\n')
+    entries.write_text('compiled_ro_first\ncompiled_ro_second\ncompiled_ro_only\ncompiled_ro_both\ncompiled_ro_wide\ncompiled_ro_array\n')
     entry_abi = build('component_link/entry_abi.cpp')
     run('entry-abi', [entry_abi, work / 'source.bc', work / 'program.o', entries, work / 'entry-abi.json'])
     run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'),
@@ -64,6 +64,6 @@ def test_record_result_calls(guest_arguments):
     assert gzip.decompress((data / 'module.rc.gz').read_bytes()).strip() == b'0'
     assert gzip.decompress((data / 'rc.gz').read_bytes()).strip() == b'0'
     rows = list(csv.DictReader(io.StringIO(gzip.decompress((data / 'results.csv.gz').read_bytes()).decode())))
-    assert len(rows) == 15 and all(row['passed'] == '1' for row in rows)
+    assert len(rows) == 24 and all(row['passed'] == '1' for row in rows)
     for path in data.glob('*.verifier.gz'):
         assert b'verifier bug' not in gzip.decompress(path.read_bytes())

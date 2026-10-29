@@ -5,6 +5,7 @@
 #include "field_ranges.h"
 #include "readonly_results.h"
 #include "record_readonly_results.h"
+#include "../idioms/constant_copy_bytes.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/CodeGen/MachineModuleInfo.h"
 #include "llvm/CodeGen/Passes.h"
@@ -64,6 +65,8 @@ int main(int argc,char **argv) {
  ebpfos::normalizeNarrowScalarResults(*module);
  ebpfos::owned_types::emit(*module);
  ebpfos::field_ranges::emit(*module);
+ for(Function &function:*module)if(!function.isDeclaration())
+  ebpfos::lowerConstantByteCopies(function);
  ebpfos::describeReadonlyResults(*module);
  ebpfos::describeReadonlyRecordResults(*module);
  std::error_code ec;raw_fd_ostream output(outputPath,ec,sys::fs::OF_None);

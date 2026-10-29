@@ -44,9 +44,37 @@ inline bool constantIntegerByte(llvm::Constant *value, uint64_t offset,
   return false;
 }
 
+// Keep a complete pointer initializer as a pointer value. Partial pointer
+// representations and padding cannot become initialized integer bytes.
+inline llvm::Constant *constantPointerAt(llvm::Constant *value, uint64_t offset,
+                                        const llvm::DataLayout &layout) {
+  using namespace llvm;
+  if(isa<UndefValue>(value) || isa<PoisonValue>(value))return nullptr;
+  Type *type=value->getType();
+  if(type->isPointerTy())return offset==0?value:nullptr;
+  if(auto *array=dyn_cast<ArrayType>(type)) {
+    auto stride=layout.getTypeAllocSize(array->getElementType());
+    if(stride.isScalable() || !stride.getFixedValue())return nullptr;
+    uint64_t index=offset/stride.getFixedValue();
+    if(index>=array->getNumElements() || index>UINT32_MAX)return nullptr;
+    auto *element=value->getAggregateElement(unsigned(index));
+    return element?constantPointerAt(element,offset%stride.getFixedValue(),layout):nullptr;
+  }
+  if(auto *record=dyn_cast<StructType>(type)) {
+    if(record->isOpaque())return nullptr;
+    auto *fields=layout.getStructLayout(record);
+    if(offset>=fields->getSizeInBytes())return nullptr;
+    unsigned index=fields->getElementContainingOffset(offset);
+    auto *element=value->getAggregateElement(index);
+    return element?constantPointerAt(element,offset-fields->getElementOffset(index),layout):nullptr;
+  }
+  return nullptr;
+}
+
 // A fixed copy of known bytes needs no addressable source allocation. Keep
 // every destination access and its exact bytes. This neither copies a Linux
-// allocation into a map nor asserts anything about a pointer read or stored.
+// allocation into a map nor asserts pointer trust or lifetime. Complete
+// pointer leaves retain their typed constant operands in ordinary stores.
 inline unsigned lowerConstantByteCopies(llvm::Function &function) {
   using namespace llvm;
   const DataLayout &layout = function.getParent()->getDataLayout();
@@ -82,9 +110,44 @@ inline unsigned lowerConstantByteCopies(llvm::Function &function) {
       if (!constantIntegerByte(global->getInitializer(), offset.getZExtValue() + i, layout, byte)) break;
       bytes.push_back(byte);
     }
-    if (bytes.size() != count) continue;
+    SmallVector<std::pair<uint64_t,Constant *>,16> pointerValues;
+    if(bytes.size()!=count) {
+      // Scalar bytes retain their existing lowering. A pointer-containing
+      // initializer is accepted only when every copied byte is known and
+      // every pointer leaf is copied in full.
+      for(uint64_t i=0;i<count;) {
+        auto *pointer=constantPointerAt(global->getInitializer(),offset.getZExtValue()+i,layout);
+        if(pointer) {
+          unsigned width=layout.getPointerTypeSize(pointer->getType());
+          if(!width || width>count-i)break;
+          pointerValues.emplace_back(i,pointer);i+=width;
+        } else {
+          SmallVector<uint8_t,8> scalar;
+          for(unsigned j=0;j<8 && j<count-i;j++) {
+            uint8_t byte;
+            if(!constantIntegerByte(global->getInitializer(),offset.getZExtValue()+i+j,layout,byte))break;
+            scalar.push_back(byte);
+          }
+          if(scalar.empty())break;
+          unsigned width=scalar.size()>=8?8:scalar.size()>=4?4:scalar.size()>=2?2:1;
+          uint64_t bits=0;
+          for(unsigned j=0;j<width;j++)
+            bits|=uint64_t(scalar[j])<<(8*(layout.isLittleEndian()?j:width-j-1));
+          pointerValues.emplace_back(i,ConstantInt::get(IntegerType::get(function.getContext(),width*8),bits));i+=width;
+        }
+        if(i==count)bytes.resize(count);
+      }
+      if(bytes.size()!=count)continue;
+    }
     IRBuilder<> builder(copy);
     builder.SetCurrentDebugLocation(copy->getDebugLoc());
+    if(!pointerValues.empty())for(auto [at,value]:pointerValues) {
+      Value *address=builder.CreateGEP(builder.getInt8Ty(),copy->getDest(),builder.getInt64(at));
+      auto *store=builder.CreateAlignedStore(value,address,commonAlignment(copy->getDestAlign().valueOrOne(),at));
+      for(unsigned kind:{LLVMContext::MD_alias_scope,LLVMContext::MD_noalias,LLVMContext::MD_access_group})
+        store->setMetadata(kind,copy->getMetadata(kind));
+    }
+    else
     for (uint64_t i = 0; i < count;) {
       unsigned width = count - i >= 8 ? 8 : count - i >= 4 ? 4 : count - i >= 2 ? 2 : 1;
       uint64_t value = 0;
@@ -102,6 +165,7 @@ inline unsigned lowerConstantByteCopies(llvm::Function &function) {
     copy->eraseFromParent();
     if (auto *instruction = dyn_cast_or_null<Instruction>(address))
       RecursivelyDeleteTriviallyDeadInstructions(instruction);
+    if(!pointerValues.empty() && global->hasLocalLinkage() && global->use_empty())global->eraseFromParent();
     ++changed;
   }
   return changed;

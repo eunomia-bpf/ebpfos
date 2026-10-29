@@ -41,12 +41,12 @@ int main(int argc,char **argv)
  if(argc!=3)return 2;
  unsigned failures=0;
  std::puts("program,load_rc,link_rc,expected_admission,passed,comparisons,errors");
- const char *names[]={"ro_first","ro_second","ro_only","ro_both","bad_bounds","bad_write","bad_forged","bad_borrowed","bad_program_storage","bad_program_bridge","bad_second_branch"};
+ const char *names[]={"ro_first","ro_second","ro_only","ro_both","ro_wide","ro_array","bad_bounds","bad_write","bad_forged","bad_borrowed","bad_program_storage","bad_program_bridge","bad_second_branch","bad_hidden_bounds","bad_hidden_write","bad_hidden_borrowed","bad_hidden_overwrite","bad_hidden_program"};
  for(unsigned n=0;n<sizeof(names)/sizeof(names[0]);n++) {
   bpf_program *selected;bpf_object *object=open_program(argv[1],names[n],&selected);
   if(!object)return 3;
   std::vector<char> log(4<<20);bpf_program__set_log_buf(selected,log.data(),log.size());bpf_program__set_log_level(selected,2);
-  int loaded=bpf_object__load(object);bool expected=n<4;
+  int loaded=bpf_object__load(object);bool expected=n<6;
   FILE *file=std::fopen((std::string(argv[2])+"/"+names[n]+".verifier").c_str(),"w");
   if(!file)return 4;std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
   unsigned comparisons=0,errors=0;
@@ -66,9 +66,9 @@ int main(int argc,char **argv)
  if(libbpf_get_error(base))return 7;
  btf *native=btf__parse_split("/sys/kernel/btf/p_record_result",base);
  if(libbpf_get_error(native))return 8;
- const char *roots[]={"entry_first","entry_second","entry_only","entry_both"};
- const char *targets[]={"compiled_ro_first","compiled_ro_second","compiled_ro_only","compiled_ro_both"};
- for(unsigned n=0;n<4;n++) {
+ const char *roots[]={"entry_first","entry_second","entry_only","entry_both","entry_wide","entry_array"};
+ const char *targets[]={"compiled_ro_first","compiled_ro_second","compiled_ro_only","compiled_ro_both","compiled_ro_wide","compiled_ro_array"};
+ for(unsigned n=0;n<6;n++) {
   bpf_program *selected;bpf_object *object=open_program(argv[1],roots[n],&selected);
   if(!object)return 9;
   bpf_program__set_type(selected,BPF_PROG_TYPE_TRACING);

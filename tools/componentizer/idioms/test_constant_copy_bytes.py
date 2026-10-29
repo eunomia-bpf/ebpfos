@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact initialized bytes may be materialized; padding and pointer bytes may not."""
+"""Known bytes and complete pointer values retain their representations and identity."""
 import argparse
 import ctypes
 import json
@@ -61,10 +61,17 @@ def main():
  ret void
 }}
 '''
+    pointer_cases={'full_pointer':8,'mixed_pointer':17}
+    for name,count in pointer_cases.items():
+        source+=f"""define void @{name}(ptr %output) {{
+ %destination = getelementptr i8, ptr %output, i64 3
+ call void @llvm.memcpy.p0.p0.i64(ptr align 1 %destination,ptr align 1 @mixed,i64 {count},i1 false)
+ ret void
+}}
+"""
     exclusions = [
         ('padding', 'padded', 0, '8', False),
         ('zero_padding', 'zero', 0, '8', False),
-        ('pointer_bytes', 'mixed', 0, '8', False),
         ('cross_pointer', 'mixed', 7, '2', False),
         ('undefined', 'undefined', 0, '8', False),
         ('poison', 'poisoned', 0, '8', False),
@@ -101,11 +108,14 @@ define void @keep_move(ptr %output) {
     (args.out / 'source.ll').write_text(source)
     run('assemble', ['llvm-as-18', args.out / 'source.ll', '-o', args.out / 'source.bc'])
     counts = json.loads(run('lower', [*opt, args.out / 'source.bc', '-o', args.out / 'fixed.bc']))
-    assert counts['constant_byte_copies'] == len(positives), counts
+    assert counts['constant_byte_copies'] == len(positives)+len(pointer_cases), counts
     text = run('disassemble', ['llvm-dis-18', args.out / 'fixed.bc', '-o', '-'])
     for name in positives:
         body = text.split('@' + name + '(', 1)[1].split('\n}', 1)[0]
         assert 'call ' not in body and 'load ' not in body and 'store ' in body, name
+    for name in pointer_cases:
+        body=text.split('@'+name+'(',1)[1].split('\n}',1)[0]
+        assert 'call ' not in body and 'load ' not in body and 'store ptr @object,' in body,name
     for name in [r[0] for r in exclusions] + ['address_space', 'move']:
         body = text.split('@keep_' + name + '(', 1)[1].split('\n}', 1)[0]
         assert 'call void @llvm.mem' in body and 'store ' not in body, name
@@ -146,7 +156,17 @@ define void @keep_move(ptr %output) {
                 function(output)
                 assert output.raw == expected, (name, seed)
             comparisons += 1
-    summary = dict(folded_copies=len(positives), exclusions=len(exclusions) + 2,
+        for name,size in pointer_cases.items():
+            for library in libraries:
+                object_address=ctypes.addressof(ctypes.c_uint64.in_dll(library,'object'))
+                payload=object_address.to_bytes(8,'little')+positives['record'][3]
+                expected=original[:3]+payload[:size]+original[3+size:]
+                output=ctypes.create_string_buffer(original,len(original))
+                function=getattr(library,name);function.argtypes=[ctypes.c_void_p];function.restype=None
+                function(output)
+                assert output.raw==expected,(name,seed)
+            comparisons+=1
+    summary = dict(folded_copies=len(positives)+len(pointer_cases), exclusions=len(exclusions) + 2,
                    host_state_comparisons=comparisons, idempotent=True,
                    big_endian_checked=True, native_target_unchanged=True,
                    linux_annotations_added=0, runtime_checks_added=0,

@@ -1,0 +1,28 @@
+{
+  "tools/componentizer/tests/native_abi": [
+    "--work",
+    "/var/tmp/ebpfos-p/c4/record-buffer-v2",
+    "--out",
+    "/workspaces/repository/results/p-c4/record-buffer-v2",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/record-buffer-v1-image/bzImage",
+    "--kernel-build",
+    "/var/tmp/ebpfos-p/c4/result-kernel-build",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c4/record-buffer-codegen-v2",
+    "--pahole",
+    "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole"
+  ],
+  "configuration": {
+    "status": "C4 in progress; pointer-valued native kfunc/callx record results remain open",
+    "kernel_base": "d3ac1da5b8daf35b977f21e9b391d8ebcfb1b2b2 plus preserved record-result-kernel.patch",
+    "kernel_source": "/workspaces/ebpfos-p-inputs/c4/record-result-source",
+    "rule": "Register and hidden-buffer pointer fields use the same bounded permanent native read-only result contract. Each return checks the field spill; callers receive its pointer state after input checks. Metadata only; no run-time adapter or check.",
+    "native_encoder": "dwarves v1.31 plus native argument-register, linkage-name and static-storage patches; kernel rebuilt with CONFIG_PAHOLE_VERSION=131 and global_var BTF encoding",
+    "tier": "ordinary independently verified globals; six accepted member definitions; zero static caller-context fallbacks in this fixture",
+    "compiler": "/workspaces/ebpfos-p-inputs/c4/record-buffer-codegen-v2",
+    "kernel_commit": "f89f0245b2348942a1a137a8d173c3665529190c; merged source; image uses recorded d3ac1da5 base plus record-result-kernel.patch and record-buffer-kernel.patch",
+    "kernel_patch": "/workspaces/ebpfos-p-inputs/c4/record-buffer-kernel.patch",
+    "full_suite": "results/p-c4/make-test-record-buffer-v2.log"
+  }
+}

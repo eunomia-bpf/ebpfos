@@ -12,6 +12,16 @@ KEEP struct byte_only compiled_ro_only(word x)
 { asm volatile("":::"memory");return (struct byte_only){hex_asc+4}; }
 KEEP struct byte_both compiled_ro_both(word x)
 { asm volatile("":::"memory");return (struct byte_both){hex_asc+1,hex_asc+2}; }
+KEEP struct byte_wide compiled_ro_wide(word x)
+{ asm volatile("":::"memory");return (struct byte_wide){hex_asc,x*13,(x+1)*17}; }
+KEEP struct byte_array compiled_ro_array(word x)
+{ asm volatile("":::"memory");return (struct byte_array){{hex_asc+1,hex_asc+2,hex_asc+3},x}; }
+SEC("syscall") int ro_wide(struct fixture_context *s)
+{ struct byte_wide r=compiled_ro_wide(s->input);s->result=(word)r.bytes[0]*5+r.tag*3+r.extra*7;return 0; }
+SEC("syscall") int ro_array(struct fixture_context *s)
+{ struct byte_array r=compiled_ro_array(s->input);s->result=(word)r.bytes[0][0]*3+(word)r.bytes[1][0]*5+(word)r.bytes[2][0]*7+r.tag*11;return 0; }
+SEC("socket") int entry_wide(void *ctx) { return compiled_ro_wide(17).bytes[0]; }
+SEC("socket") int entry_array(void *ctx) { return compiled_ro_array(17).bytes[2][0]; }
 SEC("syscall") int ro_first(struct fixture_context *s)
 { struct byte_first r=compiled_ro_first(s->input);s->result=(word)r.bytes[0]*3+r.tag*5;return 0; }
 SEC("syscall") int ro_second(struct fixture_context *s)
@@ -51,4 +61,20 @@ KEEP __attribute__((btf_decl_tag("ret:record-ro:1:1"))) struct byte_second bad_s
 { const char *bytes=hex_asc;asm volatile("":::"memory");if(x&1)bytes=(const char *)x;return (struct byte_second){23,bytes}; }
 SEC("syscall") int bad_second_branch(struct fixture_context *s)
 { s->result=bad_second_record(s->input).bytes[0];return 0; }
+SEC("syscall") int bad_hidden_bounds(struct fixture_context *s)
+{ s->result=compiled_ro_wide(s->input).bytes[17];return 0; }
+SEC("syscall") int bad_hidden_write(struct fixture_context *s)
+{ *(volatile char *)compiled_ro_wide(s->input).bytes='x';return 0; }
+KEEP RO0 struct byte_wide hidden_borrowed(const char *p,word x)
+{ asm volatile("":::"memory");return (struct byte_wide){p,x,x+1}; }
+SEC("syscall") int bad_hidden_borrowed(struct fixture_context *s)
+{ const char data='x';s->result=hidden_borrowed(&data,s->input).bytes[0];return 0; }
+KEEP RO0 struct byte_wide hidden_overwrite(word x)
+{ const char *bytes=hex_asc;asm volatile("":::"memory");if(x&1)bytes=(const char *)x;return (struct byte_wide){bytes,x,x+1}; }
+SEC("syscall") int bad_hidden_overwrite(struct fixture_context *s)
+{ s->result=hidden_overwrite(s->input).bytes[0];return 0; }
+KEEP struct byte_wide hidden_program(word x)
+{ static const char bytes[]="program";asm volatile("":::"memory");return (struct byte_wide){bytes,x,x+1}; }
+SEC("syscall") int bad_hidden_program(struct fixture_context *s)
+{ s->result=hidden_program(s->input).bytes[0];return 0; }
 char _license[] SEC("license")="GPL";
