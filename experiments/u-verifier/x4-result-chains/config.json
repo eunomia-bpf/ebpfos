@@ -1,0 +1,17 @@
+{
+  "item": "X4",
+  "status": "code merged; X4 remains open",
+  "rule": "Keep the existing bounded read-only result contract compositional across verified global calls.",
+  "compiler": "Infer byte extents through direct calls to defined checked callees until no further contract is emitted; offsets reduce extents; unknown inputs and declarations remain unknown.",
+  "verifier": "mem_stable is a verifier-register fact established only by the existing result proof. State comparison preserves it. Argument initialization and unknown values clear it; ordinary pointer copies and arithmetic retain it.",
+  "safety": "Read-only rights, the current extent and program-held array storage remain necessary at every exit. Nonnull/read-only arguments do not establish storage lifetime.",
+  "image_base": "58f72fce5783f8dcfe518817e3b7116847d45b93",
+  "inputs": "/workspaces/u-inputs/x4-result-chains",
+  "raw": "results/u-x4-result-chains",
+  "whole_image_gain": "not measured; WK owns the current census and next ranked class",
+  "kernel_commit": "cbcbe469322ed511eb7357f033bf0fd340d17cda",
+  "test": "make test and real KVM passed",
+  "execution": "Three checked global returns execute to 7; a checked interior result executes to 8. Borrowed memory, mixed lifetime joins, expanded bounds and writes reject without execution. The prior read-only result controls still pass.",
+  "diagnostics": "Initial host control used the wrong BTF reader field; two make-test collection failures came from missing spaces in a shared migration test. Initial negative fixtures stopped at readonly/count preconditions and an optimized-away count argument; final fixtures retain the required argument and reach the return-lifetime check. Raw failures are retained; only final completed KVM runs count.",
+  "image_scope": "Recorded source base plus verifier.patch; no execution claim for later concurrent kernel changes."
+}

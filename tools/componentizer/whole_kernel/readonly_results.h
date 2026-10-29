@@ -14,6 +14,9 @@ namespace ebpfos {
 inline unsigned describeReadonlyResults(llvm::Module &module) {
   using namespace llvm;
   unsigned changed=0;const auto &layout=module.getDataLayout();
+  bool progress;
+  do {
+  progress=false;
   for(Function &function:module) {
     auto *scope=function.getSubprogram();
     if(function.isDeclaration() || function.hasLocalLinkage() || !scope ||
@@ -57,6 +60,22 @@ inline unsigned describeReadonlyResults(llvm::Module &module) {
         if(!global->isConstant() || !global->hasInitializer() || global->isThreadLocal() ||
             global->getAddressSpace() || !array || !array->getElementType()->isIntegerTy(8))return {};
         bytes=array->getNumElements();
+      } else if(auto *call=dyn_cast<CallBase>(base)) {
+        auto *callee=call->getCalledFunction();
+        if(!callee || callee->isDeclaration() || call->hasOperandBundles())return {};
+        auto *description=callee->getSubprogram();unsigned found=0;
+        auto *annotations=description ? dyn_cast_or_null<MDNode>(description->getRawAnnotations()):nullptr;
+        if(annotations)for(const auto &operand:annotations->operands()) {
+          auto *pair=dyn_cast_or_null<MDNode>(operand.get());
+          auto *kind=pair && pair->getNumOperands()==2 ? dyn_cast_or_null<MDString>(pair->getOperand(0)):nullptr;
+          auto *value=kind ? dyn_cast_or_null<MDString>(pair->getOperand(1)):nullptr;
+          if(!kind || kind->getString()!="btf_decl_tag" || !value)continue;
+          StringRef text=value->getString();uint64_t count;
+          if(!text.consume_front("ret:ro_mem:"))continue;
+          if(++found!=1 || text.getAsInteger(10,count) || !count || count>UINT32_MAX)return {};
+          bytes=count;
+        }
+        if(found!=1)return {};
       } else {
         SmallVector<Value *,4> choices;
         if(auto *phi=dyn_cast<PHINode>(base))for(Value *incoming:phi->incoming_values())choices.push_back(incoming);
@@ -86,8 +105,9 @@ inline unsigned describeReadonlyResults(llvm::Module &module) {
         scope->getThisAdjustment(),scope->getFlags(),scope->getSPFlags(),scope->getUnit(),
         scope->getTemplateParams(),scope->getDeclaration(),nullptr,scope->getThrownTypes(),
         MDTuple::get(module.getContext(),tags),scope->getTargetFuncName());
-    rebaseDebugSubprogram(function,next);++changed;
+    rebaseDebugSubprogram(function,next);++changed;progress=true;
   }
+  } while(progress);
   return changed;
 }
 } // namespace ebpfos
