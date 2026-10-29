@@ -9,8 +9,14 @@
 #include "finalize_btf.h"
 #include <algorithm>
 #include <cstdio>
+#include "llvm/IR/Operator.h"
+using namespace llvm;
+using ebpfos::ImageTypes;
+using ebpfos::Address;
+#include "../btf_storage_types.h"
 using namespace ebpfos;
-struct Cell { std::string name; unsigned value,bytes,offset,id,linkage=BTF_VAR_STATIC; bool encoded=false; };
+struct Cell { std::string name; unsigned value,bytes,offset,id,linkage=BTF_VAR_STATIC; bool encoded=false;
+  std::vector<ebpfos::native_set::SourceStorageType> shape; };
 int main(int argc,char **argv) {
   bool freshStorage=argc>=5 && llvm::StringRef(argv[4])=="--fresh-storage";
   bool retainedStorage=argc>=5 && llvm::StringRef(argv[4])=="--retained-storage";
@@ -160,27 +166,54 @@ int main(int argc,char **argv) {
       printf("%s\t%u\t%s\t%u\t%u\t%u\n",name.c_str(),id,section.c_str(),c.offset,c.size,match);
     }
   }
+  std::map<std::string,unsigned> newSections;
   auto computed=native_set::computedScalarVariables(argv[1],old,locals);
   if(!sourceStorage.empty())for(auto scalar:native_set::sourceScalarVariables(
-      sourceStorage.str().c_str(),freshStorage || retainedStorage?argv[2]:argv[1],locals))computed.push_back(scalar);
+      sourceStorage.str().c_str(),freshStorage || retainedStorage?argv[2]:argv[1],locals,
+      [](ImageTypes &types,Type *storage,unsigned id){return matchesStorage(types,storage,id);}))computed.push_back(scalar);
   for(auto scalar:computed) {
     auto a=scalar.allocation;
     if(!old.find(BTF_KIND_VAR,a.name).empty() || selected.count(a.name))continue;
     // Fresh explicit descriptions retain their own layout/contract refusals.
     // Direct DWARF fills omissions; it does not override those descriptions.
     if(scalar.direct && !fresh.find(BTF_KIND_VAR,a.name).empty())continue;
-    auto sections=old.find(BTF_KIND_DATASEC,a.section);if(sections.size()!=1)continue;
-    unsigned sec=sections.front();if(!retained.count(sec))continue;
+    if(llvm::StringRef(a.section).starts_with(".init") ||
+        llvm::StringRef(a.section).starts_with(".exit") ||
+        llvm::StringRef(a.section).contains("percpu"))continue;
+    auto sections=old.find(BTF_KIND_DATASEC,a.section);if(sections.size()>1)continue;
+    unsigned sec;
+    if(sections.empty()) {
+      uint64_t extent;
+      if(!locals.sectionExtent(a.section,extent) || extent>UINT32_MAX)continue;
+      auto [where,inserted]=newSections.try_emplace(a.section,UINT32_MAX-newSections.size());
+      sec=where->second;extents[sec]=extent;retained.try_emplace(sec);
+    } else {sec=sections.front();if(!retained.count(sec))continue;}
     auto overlaps=[&](btf_var_secinfo c) {
       return a.offset<uint64_t(c.offset)+c.size && uint64_t(c.offset)<a.offset+a.bytes;
     };
     if(std::any_of(retained[sec].begin(),retained[sec].end(),overlaps) ||
         std::any_of(additions[sec].begin(),additions[sec].end(),overlaps))continue;
     unsigned id=total+cells.size();
-    cells.push_back({a.name,scalar.type,unsigned(a.bytes),unsigned(a.offset),id,scalar.linkage,scalar.encoded});
+    cells.push_back({a.name,scalar.type,unsigned(a.bytes),unsigned(a.offset),id,scalar.linkage,scalar.encoded,scalar.shape});
     additions[sec].push_back({id,unsigned(a.offset),unsigned(a.bytes)});selected.insert(a.name);
     printf("%s\t%u\t%s\t%llu\t%llu\t%u\n",a.name.c_str(),id,a.section.c_str(),
         (unsigned long long)a.offset,(unsigned long long)a.bytes,scalar.type);
+  }
+  // New array bounds describe the original ELF allocation. Keep all existing
+  // type and VAR IDs stable; BTF permits these VARs to refer forward to arrays.
+  struct AddedType {native_set::SourceStorageType layer;unsigned child,id;};
+  std::vector<AddedType> shapes;unsigned indexType=0;
+  for(unsigned id=1;id<total;++id) {
+    auto *type=old.type(id);
+    if(btf_is_int(type) && type->size==4 && btf_int_bits(type)==32 && !btf_int_offset(type)) {indexType=id;break;}
+  }
+  for(auto &cell:cells)for(auto layer:cell.shape) {
+    unsigned match=0;
+    for(auto &added:shapes)if(added.child==cell.value && added.layer==layer) {match=added.id;break;}
+    if(!match) {
+      match=total+cells.size()+shapes.size();shapes.push_back({layer,cell.value,match});
+    }
+    cell.value=match;
   }
   btf *out=btf__new_empty();if(libbpf_get_error(out))return 5;
   for(unsigned id=1;id<total;++id) {
@@ -198,6 +231,24 @@ int main(int argc,char **argv) {
   }
   for(auto c:cells)
     if(btf__add_var(out,c.name.c_str(),c.linkage,c.value)!=int(c.id))return 5;
+  for(auto added:shapes) {
+    auto &layer=added.layer;int id=-1;
+    switch(layer.kind) {
+    case BTF_KIND_ARRAY: if(indexType)id=btf__add_array(out,indexType,added.child,layer.count);break;
+    case BTF_KIND_TYPEDEF: id=btf__add_typedef(out,layer.name.c_str(),added.child);break;
+    case BTF_KIND_CONST: id=btf__add_const(out,added.child);break;
+    case BTF_KIND_VOLATILE: id=btf__add_volatile(out,added.child);break;
+    case BTF_KIND_RESTRICT: id=btf__add_restrict(out,added.child);break;
+    }
+    if(id<0 || unsigned(id)!=added.id)return 5;
+  }
+  for(auto &[name,section]:newSections)if(!additions[section].empty()) {
+    if(btf__add_datasec(out,name.c_str(),extents[section])<0)return 5;
+    auto cells=additions[section];
+    std::sort(cells.begin(),cells.end(),[](auto a,auto b){return a.offset<b.offset;});
+    for(auto cell:cells)
+      if(btf__add_datasec_var_info(out,cell.type,cell.offset,cell.size)<0)return 5;
+  }
   // A native value expression is not proof of the source compiler's value
   // representation. The ordinary importer refuses this unresolved contract.
   for(auto c:cells)if(c.encoded)

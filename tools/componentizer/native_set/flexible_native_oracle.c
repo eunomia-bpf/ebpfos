@@ -4,14 +4,22 @@
 #include <linux/miscdevice.h>
 #include <linux/fs.h>
 #include <linux/uaccess.h>
+#ifdef EBPFOS_ARRAY_ORACLE
+#include "array_native_fields.h"
+#define native_object pgd_t
+#define native_field array_native_field
+#else
 #include "flexible_native_fields.h"
+#define native_object struct mm_struct
+#define native_field flexible_native_field
+#endif
 struct observation { unsigned long address, input, result; };
 static long observe(struct file *file, unsigned int command, unsigned long argument)
 {
  struct observation value;
  if (command != 1) return -ENOTTY;
  if (copy_from_user(&value, (void __user *)argument, sizeof(value))) return -EFAULT;
- value.result = flexible_native_field((struct mm_struct *)value.address, value.input);
+ value.result = native_field((native_object *)value.address, value.input);
  return copy_to_user((void __user *)argument, &value, sizeof(value)) ? -EFAULT : 0;
 }
 static const struct file_operations operations = {

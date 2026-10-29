@@ -11,11 +11,12 @@
 struct observation { unsigned long address, input, result; };
 int main(int argc,char **argv)
 {
- if(argc!=3)return 2;
+ if(argc!=3 && argc!=4)return 2;
+ const char *symbol=argc==4?argv[3]:"init_mm";
  auto *symbols=fopen("/proc/kallsyms","r");if(!symbols)return 3;
  unsigned long address=0,value;char kind,name[256];
  while(fscanf(symbols,"%lx %c %255s\n",&value,&kind,name)==3)
-  if(!strcmp(name,"init_mm")){address=value;break;}
+  if(!strcmp(name,symbol)){address=value;break;}
  fclose(symbols);if(!address)return 4;
  int oracle=open("/dev/flexible_oracle",O_RDONLY);if(oracle<0)return 5;
  auto *object=bpf_object__open_file(argv[1],nullptr);if(libbpf_get_error(object))return 6;

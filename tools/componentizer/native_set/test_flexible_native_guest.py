@@ -19,6 +19,9 @@ def test_flexible_native(guest_arguments):
     for name in ['work', 'out', 'image', 'vmlinux', 'source', 'codegen', 'kernel_source', 'kernel_build']:
         parser.add_argument('--' + name.replace('_', '-'), type=Path, required=True)
     parser.add_argument('--before-image', type=Path)
+    parser.add_argument('--reader', type=Path)
+    parser.add_argument('--symbol', default='init_mm')
+    parser.add_argument('--array', action='store_true')
     args = parser.parse_args(guest_arguments)
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
@@ -37,18 +40,32 @@ def test_flexible_native(guest_arguments):
     native = work / 'native'; native.mkdir(exist_ok=True)
     for name in ['flexible_native_reader.c', 'flexible_native_oracle.c']:
         path = native / name
+        target = args.reader.resolve() if name == 'flexible_native_reader.c' and args.reader else here/name
+        if path.is_symlink() and path.resolve() != target:
+            path.unlink()
         if not path.exists():
-            path.symlink_to(here / name)
+            path.symlink_to(target)
     (native / 'Makefile').write_text('obj-m := flexible_native_oracle.o\nccflags-y += -I' + str(here) +
+        (' -DEBPFOS_ARRAY_ORACLE' if args.array else '') +
         '\nCFLAGS_REMOVE_flexible_native_reader.o += -pg -mfentry\n')
     make = ['make', '-s', '-C', args.kernel_source.resolve(),
         'O=' + str(args.kernel_build.resolve()), 'LLVM=-18', 'M=' + str(native)]
     run('oracle-module', [*make, 'CONFIG_DEBUG_INFO_BTF_MODULES=', '-j2', 'modules'])
-    run('reader', [*make, 'flexible_native_reader.ll'])
+    reader_make = [*make]
+    reader_env = None
+    if args.array:
+        declarations = build('native_set/source_declarations.cpp', plugin=True)
+        boundaries = build('native_set/source_boundaries.cpp', plugin=True)
+        roots = work/'roots'; roots.write_text('flexible_read\n')
+        reader_env = {key:value for key,value in os.environ.items() if not key.startswith('EBPFOS_')}
+        reader_env['EBPFOS_SOURCE_ROOTS'] = str(roots)
+        reader_make += ['KCFLAGS=-Xclang -load -Xclang ' + str(declarations) +
+            ' -Xclang -add-plugin -Xclang ebpfos-source-declarations -fpass-plugin=' + str(boundaries)]
+    run('reader', [*reader_make, 'flexible_native_reader.ll'], env=reader_env)
     run('reader-bitcode', ['llvm-as-18', native / 'flexible_native_reader.ll', '-o', work / 'reader.bc'])
-    run('select', ['llvm-extract-18', '--glob=init_mm', args.source.resolve(), '-o', work / 'selected.bc'])
+    run('select', ['llvm-extract-18', '--glob=' + args.symbol, args.source.resolve(), '-o', work / 'selected.bc'])
     run('input', [build('native_set/test_flexible_native_input.cpp'), work / 'selected.bc',
-        work / 'reader.bc', 'init_mm', work / 'source.bc'])
+        work / 'reader.bc', args.symbol, work / 'source.bc'])
     storage = build('native_set/kernel_global_storage_pass.cpp', plugin=True)
     command = ['opt-18', '-load-pass-plugin=' + str(storage),
         '-passes=ebpfos-native-kernel-globals,verify', work / 'source.bc']
@@ -58,7 +75,7 @@ def test_flexible_native(guest_arguments):
         assert result.returncode and b'missing or ambiguous image VAR' in result.stdout
     result = json.loads(run('storage', [*command, '-o', work / 'bound.bc'],
         env={**os.environ, 'EBPFOS_NATIVE_IMAGE': str(args.vmlinux.resolve())}).stdout)
-    assert any(row.get('symbol') == 'init_mm' and row['status'] == 'typed kernel symbol'
+    assert any(row.get('symbol') == args.symbol and row['status'] == 'typed kernel symbol'
         for row in result['bindings'])
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-fshort-wchar', '-I/usr/include/x86_64-linux-gnu', '-I' + str(ROOT / 'kernel/tools/lib')]
     run('entry', [*flags, '-target', 'bpf', '-emit-llvm', '-c', here / 'flexible_native_program.c',
@@ -73,7 +90,8 @@ def test_flexible_native(guest_arguments):
         '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
     guest(work / 'guest', out, args.image.resolve(), {'driver': work / 'driver',
         'program.o': work / 'program.o', 'flexible_native_oracle.ko': native / 'flexible_native_oracle.ko'},
-        'insmod /flexible_native_oracle.ko\n/driver /program.o /output > /output/results.csv 2> /output/stderr\n'
+        'insmod /flexible_native_oracle.ko\n/driver /program.o /output ' + args.symbol +
+        ' > /output/results.csv 2> /output/stderr\n'
         'echo $? > /output/rc\nrmmod flexible_native_oracle\n',
         'flexible-native', memory_mib=1024, timeout_seconds=180,
         kernel_args='loglevel=7 earlyprintk=serial,ttyS0,115200', retire_staging=True)

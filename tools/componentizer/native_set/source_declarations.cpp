@@ -35,9 +35,12 @@ public:
   compiler(c),definitionsOnly(definitions),selectedDefinitions(std::move(selected)){}
  bool VisitVarDecl(VarDecl *variable) {
   if(definitionsOnly)return true;
+  auto *array=dyn_cast_or_null<IncompleteArrayType>(
+      compiler.getASTContext().getAsArrayType(variable->getType()));
+  bool completeElement=array && !array->getElementType()->isIncompleteType();
   if(!variable->getDeclContext()->isFileContext() ||
      !variable->hasGlobalStorage() || !variable->hasExternalStorage() ||
-     !variable->getIdentifier() || variable->getType()->isIncompleteType() ||
+     !variable->getIdentifier() || (variable->getType()->isIncompleteType() && !completeElement) ||
      variable->hasAttr<AnnotateAttr>() || variable->getDefinition())return true;
   if(seen.insert(variable->getCanonicalDecl()).second)variables.push_back(variable);
   return true;

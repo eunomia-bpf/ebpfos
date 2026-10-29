@@ -15,7 +15,7 @@ int main(int argc,char **argv)
  auto source=parseIRFile(argv[1],error,context),reader=parseIRFile(argv[2],error,context);
  if(!source||!reader)return 3;
  auto *global=source->getGlobalVariable(argv[3],true);
- if(!global||!global->hasInitializer()||!reader->getGlobalVariable(argv[3],true))return 4;
+ if(!global||!reader->getGlobalVariable(argv[3],true))return 4;
  if(Linker::linkModules(*source,std::move(reader))||verifyModule(*source,&errs()))return 5;
  std::error_code ec;raw_fd_ostream output(argv[4],ec);if(ec)return 6;
  WriteBitcodeToFile(*source,output);return 0;

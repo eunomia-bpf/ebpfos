@@ -3,11 +3,13 @@
 #include "../btf_image_types.h"
 #include "read_globals.h"
 #include "global_storage_views.h"
+#include "source_array_storage.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include <set>
+#include <map>
 
 namespace ebpfos::native_set {
 inline bool scalarDataDescription(llvm::DIType *type,std::set<llvm::DIType *> seen={}) {
@@ -90,6 +92,7 @@ inline unsigned materializeImageDataDescriptions(llvm::Module &module,
   auto *units=module.getNamedMetadata("llvm.dbg.cu");if(!units || !units->getNumOperands())return 0;
   auto *unit=cast<DICompileUnit>(units->getOperand(0));
   SmallVector<DIGlobalVariableExpression *,8> added;
+  std::map<DIGlobalVariableExpression *,DICompileUnit *> declaredScopes;
   SmallPtrSet<DIGlobalVariableExpression *,8> removed;
   DIBuilder debug(module,true);unsigned changed=0;
   auto *file=debug.createFile("matching-image-native-data",".");
@@ -118,13 +121,49 @@ inline unsigned materializeImageDataDescriptions(llvm::Module &module,
             return scalarDataBits(value->getVariable()->getType())==
                 module.getDataLayout().getTypeAllocSize(array)*8;
           }))continue;
-    if(!physical)continue;
+    bool declaredArray=!physical && isa<ArrayType>(global->getValueType());
+    if(!physical && !declaredArray)continue;
     auto ids=types.image.storageVariables(global->getName());if(ids.size()!=1)continue;
     auto *variable=types.image.type(ids[0]);
     if(!allocated.count(variable) || btf_var(variable)->linkage!=BTF_VAR_GLOBAL_ALLOCATED ||
         types.declarationTags.count(ids[0]))continue;
     unsigned valueType=globalStorageValue(types.image.data,variable->type);
     if(!valueType)valueType=variable->type;
+    if(declaredArray) {
+      auto bytes=btf__resolve_size(types.image.data,valueType);
+      if(bytes<=0)continue;
+      std::vector<SourceArrayStorage> complete;bool compatible=true;
+      for(auto *value:old) {
+        auto *v=value->getVariable();
+        auto array=sourceArrayStorage(global->getValueType(),v->getType(),bytes,
+            module.getDataLayout(),debug);
+        std::set<std::pair<unsigned,DIType *>> seen;
+        if(value->getExpression()->getNumElements() || !array ||
+            !storageMatches(array->storage,valueType) ||
+            !types.describes(valueType,array->description,seen,false,true)) {compatible=false;break;}
+        complete.push_back(std::move(*array));
+      }
+      if(!compatible || complete.empty())continue;
+      if(global->getValueType()!=complete[0].storage) {
+        auto *next=new GlobalVariable(module,complete[0].storage,global->isConstant(),
+            GlobalValue::ExternalLinkage,nullptr,"");
+        next->copyAttributesFrom(global);SmallVector<std::pair<unsigned,MDNode *>,8> metadata;
+        global->getAllMetadata(metadata);for(auto [kind,node]:metadata)next->setMetadata(kind,node);
+        next->takeName(global);global->replaceAllUsesWith(next);global->eraseFromParent();global=next;
+      }
+      global->eraseMetadata(LLVMContext::MD_dbg);
+      for(unsigned i=0;i<old.size();++i) {
+        auto *v=old[i]->getVariable();
+        auto *next=debug.createGlobalVariableExpression(v->getScope(),v->getName(),v->getLinkageName(),
+            v->getFile(),v->getLine(),complete[i].description,v->isLocalToUnit(),v->isDefinition(),
+            old[i]->getExpression(),v->getStaticDataMemberDeclaration(),nullptr,
+            v->getAlignInBits(),v->getAnnotations());
+        global->addDebugInfo(next);removed.insert(old[i]);
+        auto *owner=dyn_cast_or_null<DICompileUnit>(v->getScope());
+        declaredScopes[next]=owner?owner:unit;
+      }
+      ++changed;continue;
+    }
     DebugTypes descriptions(types,debug,file,true);
     auto *type=dyn_cast_or_null<DIType>(descriptions.get(valueType));
     if(!descriptions.supported || !scalarDataDescription(type) ||
@@ -155,8 +194,12 @@ inline unsigned materializeImageDataDescriptions(llvm::Module &module,
   debug.finalize();
   if(changed)for(auto *node:units->operands()) {
     auto *cu=cast<DICompileUnit>(node);SmallVector<Metadata *,16> retained;
-    for(auto *value:cu->getGlobalVariables())if(!removed.contains(value))retained.push_back(value);
-    if(cu==unit)for(auto *value:added)retained.push_back(value);
+    for(auto *value:cu->getGlobalVariables())if(!removed.contains(value)) {
+      auto where=declaredScopes.find(value);
+      if(where==declaredScopes.end() || where->second==cu)retained.push_back(value);
+    }
+    if(cu==unit)for(auto *value:added)if(!is_contained(retained,value))retained.push_back(value);
+    for(auto [value,owner]:declaredScopes)if(owner==cu && !is_contained(retained,value))retained.push_back(value);
     cu->replaceGlobalVariables(MDTuple::get(module.getContext(),retained));
   }
   return changed;

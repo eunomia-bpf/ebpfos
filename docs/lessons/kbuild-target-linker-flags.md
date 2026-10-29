@@ -22,6 +22,12 @@ the injected boot recipe instead of its normal default. Ending the injected
 snippet with an empty `.DEFAULT_GOAL :=` lets each makefile select its own first
 target. The ordinary explicit final-link target remains selectable.
 
+A retained-BTF fixture wrapper also needs to answer Kbuild's `--version`
+query. Returning success without a version made Kconfig clear the BTF options
+before the final helper ran. Forward that query to the real configured native
+encoder, and restore the saved configuration after such a failed preparation.
+The retained-type completion itself still uses the existing C++ storage tool.
+
 These are build-command errors, separate from native BTF allocation descriptions
 and verifier acceptance. Preserve the failed guests and actual helper commands;
 a host link or a larger reservation does not establish a working KVM image.

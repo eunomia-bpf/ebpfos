@@ -242,14 +242,50 @@ public:
     }
     if (btf_is_array(native)) {
       auto *array=dyn_cast<DICompositeType>(source);
-      if (!array || tag!=dwarf::DW_TAG_array_type || array->getElements().size()!=1)return false;
-      auto *range=dyn_cast_or_null<DISubrange>(array->getElements()[0]);
-      auto *count=range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
-      bool flexible=parameter && count && count->getValue().isAllOnes() &&
-          !source->getSizeInBits() && !btf_array(native)->nelems;
-      return count && (flexible || (count->getValue().isIntN(32) &&
-          count->getZExtValue()==btf_array(native)->nelems)) &&
-          describes(btf_array(native)->type,array->getBaseType(),seen,parameter,exactTags);
+      if (!array || tag!=dwarf::DW_TAG_array_type || array->getElements().empty())return false;
+      if(array->getElements().size()==1) {
+        auto *range=dyn_cast_or_null<DISubrange>(array->getElements()[0]);
+        auto *count=range?range->getCount().dyn_cast<ConstantInt *>():nullptr;
+        bool flexible=parameter && count && count->isMinusOne() &&
+            !source->getSizeInBits() && !btf_array(native)->nelems;
+        if(flexible || (count && count->isZero() && !btf_array(native)->nelems))
+          return describes(btf_array(native)->type,array->getBaseType(),seen,parameter,exactTags);
+      }
+      // BTF uses physical array counts, while DWARF can retain several C
+      // dimensions. Compare their complete extent without changing C uses.
+      unsigned element=id;uint64_t nativeCount=1,sourceCount=1;
+      std::set<unsigned> nativeArrays;
+      for(;;) {
+        auto *layer=image.type(element);if(!layer)return false;
+        if(!btf_is_array(layer))break;
+        if(!nativeArrays.insert(element).second)return false;
+        auto *a=btf_array(layer);
+        if(!a->nelems) {
+          if(array->getElements().size()!=1)return false;
+          auto *range=dyn_cast_or_null<DISubrange>(array->getElements()[0]);
+          auto *count=range?range->getCount().dyn_cast<ConstantInt *>():nullptr;
+          return count && !count->isNegative() && count->getValue().isIntN(32) &&
+              count->getZExtValue()==btf_array(native)->nelems &&
+              describes(btf_array(native)->type,array->getBaseType(),seen,parameter,exactTags);
+        }
+        if(__builtin_mul_overflow(nativeCount,uint64_t(a->nelems),&nativeCount))return false;
+        element=a->type;
+      }
+      DIType *leaf=source;
+      SmallPtrSet<DIType *,8> sourceArrays;
+      while(auto *a=dyn_cast_or_null<DICompositeType>(leaf)) {
+        if(a->getTag()!=dwarf::DW_TAG_array_type)break;
+        if(!sourceArrays.insert(a).second || a->getElements().empty())return false;
+        for(auto *node:a->getElements()) {
+          auto *range=dyn_cast_or_null<DISubrange>(node);
+          auto *count=range?range->getCount().dyn_cast<ConstantInt *>():nullptr;
+          if(!count || count->isNegative() || count->isZero() ||
+              count->getValue().getActiveBits()>32 ||
+              __builtin_mul_overflow(sourceCount,count->getZExtValue(),&sourceCount))return false;
+        }
+        leaf=a->getBaseType();
+      }
+      return nativeCount==sourceCount && describes(element,leaf,seen,parameter,exactTags);
     }
     if (btf_is_enum(native) || btf_is_enum64(native)) {
       auto *enumeration=dyn_cast<DICompositeType>(source);

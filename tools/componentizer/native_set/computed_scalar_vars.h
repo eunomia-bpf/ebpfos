@@ -5,6 +5,7 @@
 #include "static_data_identity.h"
 #include "direct_storage_types.h"
 #include "flexible_storage_extent.h"
+#include "source_array_storage.h"
 #include <elfutils/libdw.h>
 #include <dwarf.h>
 #include <fcntl.h>
@@ -14,7 +15,7 @@ namespace ebpfos::native_set {
 // contract must be composed before any source allocation can bind to them.
 inline constexpr const char *encodedStorageContract="ebpfos.storage.encoded_value";
 struct ComputedScalar { StaticAllocation allocation; unsigned type; bool direct=false,encoded=false;
-  unsigned linkage=BTF_VAR_STATIC; };
+  unsigned linkage=BTF_VAR_STATIC; std::vector<SourceStorageType> shape; };
 inline std::vector<ComputedScalar> computedScalarVariables(const char *path,BTF &image,
     const StaticDataIdentities &allocations) {
   int fd=open(path,O_RDONLY);if(fd<0)return {};
@@ -70,7 +71,9 @@ inline std::vector<ComputedScalar> computedScalarVariables(const char *path,BTF 
           located=!dwarf_getlocation_attr(&location,ops,&absolute) &&
               !dwarf_formaddr(&absolute,&address);
         }
-        unsigned id=count==1?directTypes.find(type):scalarType(scalarType,type,0);
+        // Stack/register locations cannot describe a native allocation.
+        // Avoid resolving their entire type graphs only to discard them below.
+        unsigned id=!located?0:count==1?directTypes.find(type):scalarType(scalarType,type,0);
         auto bytes=id?btf__resolve_size(image.data,id):0;
         std::vector<StorageValueOperation> expression;
         for(size_t i=1;i<count;++i)expression.push_back({ops[i].atom,ops[i].number});

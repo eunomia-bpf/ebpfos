@@ -146,6 +146,11 @@ public:
     }
     return StaticAllocation{name.str(),entry.section,entry.offset,bytes};
   }
+  std::optional<StaticAllocation> externalAllocation(llvm::StringRef name)const {
+    auto found=symbols.find(name.str());
+    if(found==symbols.end())return {};
+    return externalAllocation(name,found->second.bytes);
+  }
   std::optional<StaticAllocation> allocationAt(uint64_t address,uint64_t bytes)const {
     if(!valid || !bytes)return {};
     std::optional<StaticAllocation> result;

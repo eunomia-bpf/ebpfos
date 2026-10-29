@@ -7,28 +7,32 @@
 #include "llvm/Support/SourceMgr.h"
 
 namespace ebpfos::native_set {
-// An assembly-defined scalar may have a real, sized ELF allocation and a C
+// Assembly-defined storage may have a real, sized ELF allocation and a C
 // extern declaration, but no native DWARF variable location. Its declaration
-// supplies scalar meaning; the ELF supplies identity/extent, never its name
+// supplies scalar or array meaning; the ELF supplies identity/extent, never its name
 // alone. A physical LLVM scalar placeholder supplies no C declaration.
-// Do not infer pointer or aggregate storage from an untyped allocation.
+// Array elements must match an existing native C type. Do not infer storage
+// types from the bytes of an untyped allocation.
+template<class StorageMatches>
 inline std::vector<ComputedScalar> sourceScalarVariables(const char *sourcePath,
-    const char *typePath,const StaticDataIdentities &allocations) {
+    const char *typePath,const StaticDataIdentities &allocations,StorageMatches storageMatches) {
   using namespace llvm;
   LLVMContext context;SMDiagnostic error;
   auto source=parseIRFile(sourcePath,error,context);
   if(!source) {error.print("source storage",errs());report_fatal_error("cannot read storage declarations");}
   ImageTypes types(typePath,source->getDataLayout());std::vector<ComputedScalar> result;
+  DIBuilder debug(*source,true);
   for(GlobalVariable &global:source->globals()) {
-    auto *physical=dyn_cast<IntegerType>(global.getValueType());
-    if(!physical || !global.isDeclaration() || !global.hasExternalLinkage() ||
-        global.isThreadLocal() || global.getAddressSpace() || global.isExternallyInitialized() ||
-        global.hasSection() || global.hasComdat() ||
+    Type *physical=global.getValueType();auto *integer=dyn_cast<IntegerType>(physical);
+    bool array=isa<ArrayType>(physical);
+    if((!integer && !array) || !global.isDeclaration() || !global.hasExternalLinkage() ||
+        global.isThreadLocal() || global.getAddressSpace() ||
         sourceGlobalMetadata(global,"ebpfos.runtime.capture") ||
         !types.image.find(BTF_KIND_VAR,global.getName()).empty())continue;
-    auto bytes=types.layout.getTypeAllocSize(physical).getFixedValue();
-    if((bytes!=1 && bytes!=2 && bytes!=4 && bytes!=8) || physical->getBitWidth()!=bytes*8)continue;
-    auto allocation=allocations.externalAllocation(global.getName(),bytes);
+    uint64_t bytes=integer?types.layout.getTypeAllocSize(integer).getFixedValue():0;
+    if(integer && ((bytes!=1 && bytes!=2 && bytes!=4 && bytes!=8) || integer->getBitWidth()!=bytes*8))continue;
+    auto allocation=array?allocations.externalAllocation(global.getName()):
+        allocations.externalAllocation(global.getName(),bytes);
     if(!allocation)continue;
     SmallVector<DIGlobalVariableExpression *,2> descriptions;sourceGlobalDebug(global,descriptions);
     SmallVector<DIType *,2> declarations;
@@ -57,6 +61,30 @@ inline std::vector<ComputedScalar> sourceScalarVariables(const char *sourcePath,
         declarations.push_back(pointer->getBaseType());
     }
     if(declarations.empty())continue;
+    if(array) {
+      std::vector<SourceArrayStorage> arrays;
+      for(auto *declaration:declarations) {
+        auto complete=sourceArrayStorage(physical,declaration,allocation->bytes,types.layout,debug);
+        if(!complete || (!arrays.empty() && complete->shape!=arrays[0].shape)) {arrays.clear();break;}
+        arrays.push_back(std::move(*complete));
+      }
+      if(arrays.empty())continue;
+      unsigned selected=0;bool ambiguous=false;
+      for(unsigned id=1;id<btf__type_cnt(types.image.data);++id) {
+        bool matches=true;
+        for(auto &complete:arrays) {
+          std::set<std::pair<unsigned,DIType *>> seen;
+          if(!storageMatches(types,complete.elementStorage,id) ||
+              !types.describes(id,complete.elementDescription,seen,false,true)) {matches=false;break;}
+        }
+        if(!matches)continue;
+        if(selected && !types.equivalent(selected,id)) {ambiguous=true;break;}
+        if(!selected)selected=id;
+      }
+      if(selected && !ambiguous)result.push_back({*allocation,selected,true,false,
+          BTF_VAR_GLOBAL_ALLOCATED,arrays[0].shape});
+      continue;
+    }
     auto matches=[&](unsigned id) {
       for(auto *declaration:declarations) {
         SmallPtrSet<DIType *,8> seenTypes;
@@ -92,6 +120,6 @@ inline std::vector<ComputedScalar> sourceScalarVariables(const char *sourcePath,
     }
     if(selected && !ambiguous)result.push_back({*allocation,selected,true,false,BTF_VAR_GLOBAL_ALLOCATED});
   }
-  return result;
+  debug.finalize();return result;
 }
 } // namespace ebpfos::native_set
