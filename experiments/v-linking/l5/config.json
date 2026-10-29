@@ -15,7 +15,7 @@
     "kernel/kernel/ebpfos/function_entry_epoch.h",
     "experiments/wk-whole-kernel/w2/config.json"
   ],
-  "tests": "BTF enum representation conversion passes focused host cases, full make test and separate oracle/Native/verified-callback KVM; details in enum_migration",
+  "tests": "retained pointer-load field preparation passes full make test and matched-image CO-RE/side-field KVM; explicit atomic integer-view refusal retained",
   "pending": [
     "dynamic object allocation/free and first-access storage",
     "complete owned-type users and layout-policy integration",
@@ -1601,5 +1601,191 @@
       ]
     },
     "scope": "explicit BTF enum/enum64 correspondence, width and signedness retained; aliases must induce a reversible numeric mapping; all named values covered; unknown current values refuse before stores; current-value inverse combines with checked narrowing; compiler emits LLVM IR for existing BPF population builder, no ordinary-call checks; six closed diagnostic objects, Native ordinary versions and enumeration/snapshot/commit/restore, verified conversion callback arm plus Native callback and separate original oracle arms; complete image types, generic lifetime/population discovery and dynamic side fields remain open"
+  },
+  "retained_pointer_loads": {
+    "inputs": "/workspaces/v-inputs/l5-pointer-loads",
+    "raw": "results/v-l5-pointer-loads",
+    "prepare": "/workspaces/v-inputs/l5-pointer-loads/prepare.py",
+    "run": "/workspaces/v-inputs/l5-pointer-loads/run.py",
+    "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "kernel": "frozen l5-module-args image: bee26eb6c2dfd34b722fc32686ef95e0fb37fd2f plus previous V direct module argument namespace/ref and cold heap scratch; matching SDK; no kernel change",
+    "loader": "prior l5-enum/loader compatible C loader and headers, copied under inputs/loader; current LATEBIND code needs newer UAPI and is neither changed nor exercised",
+    "baseline": {
+      "pointer": {
+        "rc": 1,
+        "stderr": "escaping or aggregate object reference needs another policy\n"
+      },
+      "side": {
+        "rc": 1,
+        "stderr": "escaping or aggregate object reference needs another policy\n"
+      },
+      "scope": "host compiler-only refusals: earlier pointer-aware core-fields from l5-pointer-core and side-fields from l5-retained; no older-code guest"
+    },
+    "setup": {
+      "host01": "one failed positive expectation: Clang atomic pointer builtin had become an integer load; now retained as an unsupported test, positive ordinary/volatile loads pass",
+      "prepare01": "old l5-retained core tool predates the argument pass and accepted with zero relocations; this was not a valid pointer-argument baseline, so use pointer-aware l5-pointer-core predecessor; raw failure retained",
+      "prepare02": "passed before final reporting strings; prepare03 passed with final compiler and tier-checking controllers",
+      "atomic_inputs": "the shared temporary pytest failure directory disappeared before copying; atomic-refusal holds a regenerated structural reproducer and current refusal, not the original exact temporary artifacts"
+    },
+    "host": ".....                                                                    [100%]\n5 passed in 7.85s",
+    "atomic_refusal": {
+      "command": [
+        "/workspaces/v-inputs/l5-pointer-loads/core-fields",
+        "/workspaces/v-inputs/l5-pointer-loads/atomic-refusal/old.bc",
+        "/workspaces/v-inputs/l5-pointer-loads/atomic-refusal/new.bc",
+        "/workspaces/v-inputs/l5-pointer-loads/atomic-refusal/out.bc",
+        "/workspaces/v-inputs/l5-pointer-loads/atomic-refusal/report.json"
+      ],
+      "rc": 1,
+      "stderr": "access is not one complete scalar or pointer field\n",
+      "scope": "reconstructed structural refusal input, not the original temporary test artifact"
+    },
+    "pointer_relocations": {
+      "relocations": [
+        {
+          "argument": 1,
+          "field": "other",
+          "function": "rt_pointer_core",
+          "native_offset": 32,
+          "source_offset": 16,
+          "type": "pc_object"
+        },
+        {
+          "argument": 1,
+          "field": "value",
+          "function": "rt_pointer_core",
+          "native_offset": 0,
+          "source_offset": 32,
+          "type": "pc_object"
+        },
+        {
+          "argument": 1,
+          "field": "owner",
+          "function": "rt_pointer_core",
+          "native_offset": 8,
+          "source_offset": 24,
+          "type": "pc_object"
+        }
+      ],
+      "scope": "scalar accesses and retained pointer loads of static records and record arguments; standard libbpf CO-RE relocation; native pointer contracts retained; no side storage or epoch"
+    },
+    "side_fields": {
+      "accesses": [
+        {
+          "field": "extra",
+          "function": "rt_side_read",
+          "object": "rt_side_state",
+          "side": true
+        },
+        {
+          "field": "extra",
+          "function": "rt_side_add",
+          "object": "rt_side_state",
+          "side": true
+        },
+        {
+          "field": "extra",
+          "function": "rt_side_add",
+          "object": "rt_side_state",
+          "side": true
+        },
+        {
+          "field": "value",
+          "function": "rt_side_read",
+          "object": "rt_side_state",
+          "side": false
+        },
+        {
+          "field": "value",
+          "function": "rt_side_add",
+          "object": "rt_side_state",
+          "side": false
+        },
+        {
+          "field": "value",
+          "function": "rt_side_add",
+          "object": "rt_side_state",
+          "side": false
+        },
+        {
+          "field": "guard",
+          "function": "rt_side_read",
+          "object": "rt_side_state",
+          "side": false
+        },
+        {
+          "field": "guard",
+          "function": "rt_side_add",
+          "object": "rt_side_state",
+          "side": false
+        }
+      ],
+      "scope": "added static scalar fields with retained scalar accesses and pointer loads; retained fields stay native; allocation/free and map sharing belong to the loader",
+      "storage": [
+        {
+          "bytes": 8,
+          "field": "extra",
+          "object": "rt_side_state",
+          "section": ".data.side.rt_side_state.extra",
+          "symbol": "__side_rt_side_state_extra",
+          "type": "side_object"
+        }
+      ]
+    },
+    "guest": [
+      {
+        "command": [
+          "python3",
+          "-m",
+          "pytest",
+          "-q",
+          "--guest",
+          "--kernel-image=/workspaces/v-inputs/l5-pointer-loads/bzImage",
+          "--guest-results=/workspaces/repository/results/v-l5-pointer-loads/guest01/pointer",
+          "runtime/tests/test_pointer_core_kvm.py"
+        ],
+        "environment": {
+          "RT_POINTER_CORE_INPUTS": "/workspaces/v-inputs/l5-pointer-loads/pointer",
+          "RT_POINTER_CORE_POINTER_READ": "1"
+        },
+        "rc": 0,
+        "seconds": 9.936064399778843
+      },
+      {
+        "command": [
+          "python3",
+          "-m",
+          "pytest",
+          "-q",
+          "--guest",
+          "--kernel-image=/workspaces/v-inputs/l5-pointer-loads/bzImage",
+          "--guest-results=/workspaces/repository/results/v-l5-pointer-loads/guest01/side",
+          "runtime/tests/test_side_fields_kvm.py"
+        ],
+        "environment": {
+          "RT_SIDE_FIELDS_INPUTS": "/workspaces/v-inputs/l5-pointer-loads/side",
+          "RT_SIDE_FIELDS_RETAINED": "1",
+          "RT_SIDE_FIELDS_POINTER_READ": "1"
+        },
+        "rc": 0,
+        "seconds": 7.80442270450294
+      }
+    ],
+    "checks": {
+      "guest01/pointer/native/run/checks.csv.gz": 3,
+      "guest01/pointer/verified/run/checks.csv.gz": 23,
+      "guest01/side/run/checks.csv.gz": 89
+    },
+    "make_test": {
+      "rc": 0,
+      "summaries": [
+        "========= 1672 passed, 11 skipped, 108 deselected in 706.13s (0:11:46) =========",
+        "Testing Time: 158.67s",
+        "Total Discovered Tests: 549",
+        "Unsupported: 198 (36.07%)",
+        "Passed     : 351 (63.93%)"
+      ]
+    },
+    "scope": "original/source-compatible complete pointer loads through static globals and module record arguments; pointer IR type and volatility remain, full source pointee graphs/qualifiers compared; no pointer stores or integer views admitted, no added pointer trust/non-nullness/lifetime/write authority; generic existing CO-RE/side/native binding pipeline, no selection/binding change; separate Native current-layout oracle for argument case and verified ordinary field bodies; static side additions shared through updates/pins and operations-only loaded links, retained Native guard switched between NULL and non-NULL by test-only setter; operations methods are loaded/linked for sharing checks but not invoked; Native backing object lifetime and surrounding protocol remain assumptions; no whole-image count/gain or general owned-population completion claimed"
   }
 }

@@ -535,7 +535,7 @@ state-preservation contract. This is not automatic whole-image change discovery,
 a general side-table lifetime implementation or an alias proof. The result and
 earlier-stage refusals are retained in `layout-update.json`.
 
-`ComponentVersion.build_layout` prepares scalar global and record-argument layouts
+`ComponentVersion.build_layout` prepares global and record-argument field layouts
 in the required order: standard CO-RE field relocation, added-field storage, then
 native binding and component packaging. Its `original_ir` and `image` describe
 the running objects. The optional `tools` directory comes from
@@ -544,13 +544,17 @@ directory. Changed representations and escaping objects refuse preparation;
 a migration still requires the existing epoch API and its ownership contract.
 The surrounding record may retain pointer and aggregate members. Their source
 and IR field types must match, including pointer qualifiers and nested layouts;
-only complete integer field accesses are lowered by these two static passes.
+these two static passes lower complete integer accesses and retained pointer
+loads. A pointer load keeps its type and volatility; it adds no pointer trust,
+nonnull fact, lifetime or write authority.
 An unused retained member stays in the native object, even when its source
 offset changes around an added or relocated scalar. No pointer, aggregate,
 lock, list or reference state is copied to side storage. Added non-integer
-fields and accesses through these retained members still refuse this path.
+fields, pointer stores, aggregate accesses and integer views of pointer cells
+still refuse this path. Clang's atomic pointer builtin can become an integer
+load after optimization; that form remains a refusal.
 
-CO-RE also relocates complete integer accesses through record arguments. The
+CO-RE also relocates complete integer accesses and pointer loads through record arguments. The
 function's native pointer interface keeps its original record layout, qualifiers
 and argument annotations; the changed record survives in standard CO-RE access
 metadata. Original NULL tests and atomic/volatile ordering remain. All fields,

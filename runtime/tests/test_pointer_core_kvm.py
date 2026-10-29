@@ -50,3 +50,5 @@ exit "$module_rc"
     assert rows and all(row['passed']=='1'for row in rows)
     expected={'native_oracle'}if mode=='native'else{'native','relocated','pinned','restored'}
     assert expected<={row['check']for row in rows}
+    if mode=='verified'and os.environ.get('RT_POINTER_CORE_POINTER_READ'):
+        assert {'verified_type','verified_tier'}<={row['check']for row in rows}

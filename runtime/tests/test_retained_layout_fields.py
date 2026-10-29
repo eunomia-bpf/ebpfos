@@ -48,8 +48,7 @@ word update(word x){state.value+=x;state.extra+=2*x;return state.value+state.ext
     for body in [after.replace('struct guard *guard','const struct guard *guard'),
                  after.replace('struct cookie cookie','word cookie'),
                  after.replace('word extra','void *extra').replace('.extra=7','.extra=0')
-                      .replace('state.extra+=2*x;','').replace('+state.extra',''),
-                 after.replace('return state.value+state.extra;','return state.guard!=0;')]:
+                      .replace('state.extra+=2*x;','').replace('+state.extra','')]:
         compile('new',body)
         failed=subprocess.run(command,capture_output=True,text=True)
         assert failed.returncode,body

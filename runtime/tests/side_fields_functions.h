@@ -41,6 +41,11 @@ struct side_object rt_side_state = {
 #ifndef SIDE_STEP
 #define SIDE_STEP 2
 #endif
+#ifdef SIDE_POINTER_READ
+#define SIDE_RESULT(value) ((value)+(rt_side_state.guard!=0))
+#else
+#define SIDE_RESULT(value) (value)
+#endif
 SIDE_ENTRY side_word rt_side_add(side_word x)
 {
 #ifndef SIDE_NO_WRITE
@@ -48,21 +53,21 @@ SIDE_ENTRY side_word rt_side_add(side_word x)
 #endif
 #ifdef SIDE_ADDED
  rt_side_state.extra+=SIDE_STEP*x;
- return rt_side_state.value+rt_side_state.extra;
+ return SIDE_RESULT(rt_side_state.value+rt_side_state.extra);
 #elif defined(SIDE_CORE_LAYOUT) && SIDE_CORE_LAYOUT
- return rt_side_state.value+3*rt_side_state.other;
+ return SIDE_RESULT(rt_side_state.value+3*rt_side_state.other);
 #else
- return rt_side_state.value;
+ return SIDE_RESULT(rt_side_state.value);
 #endif
 }
 SIDE_ENTRY side_word rt_side_read(side_word x)
 {
  (void)x;
 #ifdef SIDE_ADDED
- return rt_side_state.value+rt_side_state.extra;
+ return SIDE_RESULT(rt_side_state.value+rt_side_state.extra);
 #elif defined(SIDE_CORE_LAYOUT) && SIDE_CORE_LAYOUT
- return rt_side_state.value+3*rt_side_state.other;
+ return SIDE_RESULT(rt_side_state.value+3*rt_side_state.other);
 #else
- return rt_side_state.value;
+ return SIDE_RESULT(rt_side_state.value);
 #endif
 }

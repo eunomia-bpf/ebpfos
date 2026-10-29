@@ -34,9 +34,14 @@ struct pc_object {
 #endif
 PC_ENTRY pc_word rt_pointer_core(const PC_PAYLOAD *object PC_ARGUMENT,pc_word x)
 {
-#if PC_RULE_NEW
- return object->PC_VALUE+x+3*object->PC_OTHER;
+#ifdef PC_POINTER_READ
+ pc_word retained=(object->owner!=0);
 #else
- return object->PC_VALUE+x+object->PC_OTHER;
+ pc_word retained=0;
+#endif
+#if PC_RULE_NEW
+ return object->PC_VALUE+x+3*object->PC_OTHER+retained;
+#else
+ return object->PC_VALUE+x+object->PC_OTHER+retained;
 #endif
 }

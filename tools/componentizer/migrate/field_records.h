@@ -45,6 +45,13 @@ bool scalarInteger(const Field &field) {
   scalar->getSizeInBits()==field.size*8 && field.type->isIntegerTy(field.size*8) &&
   (scalar->getEncoding()==dwarf::DW_ATE_unsigned||scalar->getEncoding()==dwarf::DW_ATE_signed);
 }
+bool pointerField(const Field &field,const DataLayout &layout) {
+ auto *pointer=dyn_cast_or_null<DIDerivedType>(plain(field.debug));
+ return pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
+  !pointer->getDWARFAddressSpace().value_or(0) && field.type->isPointerTy() &&
+  !field.type->getPointerAddressSpace() && pointer->getSizeInBits()==field.size*8 &&
+  layout.getTypeSizeInBits(field.type)==field.size*8;
+}
 bool sameFieldType(const Field &a,const Field &b) {
  std::set<std::pair<DIType *,DIType *>> seen;
  std::set<std::pair<Type *,Type *>> irSeen;
@@ -109,12 +116,15 @@ std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,con
    else if(auto *atomic=dyn_cast_or_null<AtomicRMWInst>(memory)){pointer=atomic->getPointerOperand();type=atomic->getValOperand()->getType();}
    else if(auto *atomic=dyn_cast_or_null<AtomicCmpXchgInst>(memory)){pointer=atomic->getPointerOperand();type=atomic->getNewValOperand()->getType();}
    else if(isa<DbgInfoIntrinsic>(user))continue;
-   if(pointer!=value||!type||!type->isIntegerTy())throw std::runtime_error("escaping or aggregate object reference needs another policy");
+   bool pointerLoad=isa_and_nonnull<LoadInst>(memory)&&type&&type->isPointerTy();
+   if(pointer!=value||!type||(!type->isIntegerTy()&&!pointerLoad))
+    throw std::runtime_error("escaping, pointer-store or aggregate object reference needs another policy");
    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(pointer,offset,layout);
    Field *field=nullptr;
    for(auto &[name,candidate]:fields)if(offset>=0&&candidate.offset==uint64_t(offset)&&
-      candidate.size*8==type->getIntegerBitWidth()&&scalarInteger(candidate))field=&candidate;
-   if(base!=root||!field)throw std::runtime_error("access is not one complete scalar field");
+      ((type->isIntegerTy()&&candidate.size*8==type->getIntegerBitWidth()&&scalarInteger(candidate)) ||
+       (pointerLoad&&type==candidate.type&&pointerField(candidate,layout))))field=&candidate;
+   if(base!=root||!field)throw std::runtime_error("access is not one complete scalar or pointer field");
    result.push_back({memory,field});
   }
  }

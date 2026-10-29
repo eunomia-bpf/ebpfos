@@ -12,9 +12,22 @@ struct side_guard {spinlock_t lock;refcount_t refs;struct list_head node;};
 static struct side_guard guard;
 static unsigned int retained_checks;
 module_param(retained_checks,uint,0400);
+#ifdef SIDE_POINTER_READ
+static int guard_null;
+static int guard_set(const char *text,const struct kernel_param *unused)
+{unsigned long n;int error=kstrtoul(text,10,&n);if(error||n>1)return -EINVAL;
+ guard_null=n;rt_side_state.guard=n?NULL:&guard;return 0;}
+static const struct kernel_param_ops guard_ops={.set=guard_set};
+module_param_cb(guard_null,&guard_ops,NULL,0200);
+#endif
 static int retained_valid(void)
 {
- if(rt_side_state.guard!=&guard||rt_side_state.cookie.magic!=0xfeed1234UL||
+#ifdef SIDE_POINTER_READ
+ struct side_guard *expected_guard=guard_null?NULL:&guard;
+#else
+ struct side_guard *expected_guard=&guard;
+#endif
+ if(rt_side_state.guard!=expected_guard||rt_side_state.cookie.magic!=0xfeed1234UL||
     rt_side_state.cookie.inverse!=~0xfeed1234UL||refcount_read(&guard.refs)!=1||
     !list_empty(&guard.node)||!spin_trylock(&guard.lock))return 0;
  spin_unlock(&guard.lock);++retained_checks;return 1;

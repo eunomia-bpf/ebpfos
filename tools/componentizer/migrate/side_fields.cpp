@@ -106,7 +106,7 @@ int main(int argc,char **argv) {
   std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*next,output);output.close();
   raw_fd_ostream report(argv[4],error);if(error)return 2;
   report<<json::Value(json::Object{{"storage",std::move(storage)},{"accesses",std::move(rewritten)},
-   {"scope","static scalar objects; retained fields stay native; allocation/free and map sharing belong to the loader"}})<<'\n';
+   {"scope","added static scalar fields with retained scalar accesses and pointer loads; retained fields stay native; allocation/free and map sharing belong to the loader"}})<<'\n';
  } catch(const std::runtime_error &error){
   errs()<<error.what()<<'\n';std::error_code io;raw_fd_ostream report(argv[4],io);
   if(io)return 2;

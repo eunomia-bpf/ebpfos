@@ -103,7 +103,7 @@ int main(int argc,char **argv) {
   std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*after,output);output.close();
   raw_fd_ostream report(argv[4],error);if(error)return 2;
   report<<json::Value(json::Object{{"relocations",std::move(rewritten)},
-   {"scope","static scalar records and scalar record-argument accesses; standard libbpf CO-RE relocation; native pointer contracts retained; no side storage or epoch"}})<<'\n';
+   {"scope","scalar accesses and retained pointer loads of static records and record arguments; standard libbpf CO-RE relocation; native pointer contracts retained; no side storage or epoch"}})<<'\n';
  }catch(const std::runtime_error &error){
   errs()<<error.what()<<'\n';std::error_code io;raw_fd_ostream report(argv[4],io);
   if(io)return 2;

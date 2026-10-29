@@ -6,12 +6,27 @@
 #include <unistd.h>
 #include <sys/mount.h>
 #include <sys/stat.h>
+#ifdef SIDE_POINTER_READ
+#include <bpf/bpf.h>
+#endif
 static FILE *checks;
+#ifdef SIDE_POINTER_READ
+static unsigned int pointer_present=1;
+static void set_pointer(unsigned int present)
+{
+ FILE *file=fopen("/sys/module/side_fields_fixture/parameters/guard_null","w");
+ if(!file||fprintf(file,"%u",!present)<0||fclose(file))exit(2);
+ pointer_present=present;
+}
+#endif
 static void check(const char *name,int passed){fprintf(checks,"%s,%d\n",name,!!passed);fflush(checks);if(!passed){perror(name);exit(1);}}
 static void values(const char *phase,unsigned long common,unsigned long sum)
 {
  FILE *file=fopen("/proc/rt_side_probe","r");unsigned long a,b,c;
  check("open_probe",!!file);check("read_probe",fscanf(file,"%lu,%lu,%lu",&a,&b,&c)==3);fclose(file);
+#ifdef SIDE_POINTER_READ
+ sum+=pointer_present;
+#endif
  fprintf(stdout,"%s,%lu,%lu,%lu\n",phase,a,b,c);check(phase,a==common&&b==sum&&c==sum);
 }
 static struct rt_component_version *operations_version(struct rt_component_version *previous)
@@ -36,6 +51,13 @@ int main(void)
  check("open_next",!rt_component_version_open("/next.o",members,2,members,2,&next));
  check("open_third",!rt_component_version_open("/third.o",members,2,members,2,&third));
  check("load_first",!rt_component_version_load(first,"/output/first-logs","side_fields_fixture"));
+#ifdef SIDE_POINTER_READ
+ for(unsigned int i=0;i<2;++i){
+  struct bpf_prog_info info={};unsigned int bytes=sizeof(info);
+  check("program_info",!bpf_prog_get_info_by_fd(rt_component_version_program(first,i),&info,&bytes));
+  check("verified_type",info.type==BPF_PROG_TYPE_TRACING);check("verified_tier",info.tier==BPF_PROG_TIER_VERIFIED);
+ }
+#endif
  check("share_added_fields",!rt_component_version_reuse_side_fields(next,first));
  check("wrong_module",rt_component_version_load(next,"/output/wrong-module","wrong_module")==-EXDEV);
  check("open_changed_width",!rt_component_version_open("/bad.o",members,2,members,2,&bad));
@@ -83,6 +105,15 @@ int main(void)
  check("update_fourth",!rt_component_version_update(fourth,link,third));values("fourth_generation",26,87);
  check("unpin_side_version",!rt_component_version_unpin(third,"/sys/fs/bpf/side-version"));
  rt_component_version_close(third);values("third_fd_closed",29,96);
- check("detach",!rt_component_link_detach(link));close(link);values("native_restored",32,32);
+#ifdef SIDE_POINTER_READ
+ set_pointer(0);values("shared_null_pointer",32,105);
+ set_pointer(1);values("shared_nonnull_pointer",35,114);
+#endif
+ check("detach",!rt_component_link_detach(link));close(link);
+#ifdef SIDE_POINTER_READ
+ values("native_restored",38,38);
+#else
+ values("native_restored",32,32);
+#endif
  rt_component_version_close(fourth);fclose(checks);return 0;
 }

@@ -32,6 +32,9 @@ static int retained(void)
      objects[i].cookie.magic!=0xfeed+i||objects[i].cookie.inverse!=~(0xfeedUL+i)||
      refcount_read(&g->refs)!=1||!list_empty(&g->list)||!spin_trylock(&g->lock))return 0;
   spin_unlock(&g->lock);
+#ifdef PC_POINTER_READ
+  if(objects[i].payload.owner!=(i?&g->token:NULL))return 0;
+#endif
  }
  return 1;
 }
@@ -47,7 +50,11 @@ static const struct proc_ops operations={.proc_read=values};
 static int __init start(void)
 {
  for(unsigned i=0;i<2;++i){struct guard *g=&guards[i];spin_lock_init(&g->lock);refcount_set(&g->refs,1);INIT_LIST_HEAD(&g->list);g->token=0xabcd+i;
-  objects[i].owner=&g->token;objects[i].cookie.magic=0xfeed+i;objects[i].cookie.inverse=~(0xfeedUL+i);}
+  objects[i].owner=&g->token;objects[i].cookie.magic=0xfeed+i;objects[i].cookie.inverse=~(0xfeedUL+i);
+#ifdef PC_POINTER_READ
+  objects[i].payload.owner=i?&g->token:NULL;
+#endif
+ }
  return proc_create("rt_pointer_core",0400,NULL,&operations)?0:-ENOMEM;
 }
 static void __exit finish(void){remove_proc_entry("rt_pointer_core",NULL);}

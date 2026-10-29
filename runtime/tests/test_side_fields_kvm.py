@@ -47,6 +47,8 @@ exit "$module_rc"
     for name in ['insmod','controller','rmmod']:assert read(name+'.rc').strip()=='0',read(name+'.stderr')
     checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
     assert checks and all(row['passed']=='1'for row in checks)
+    if os.environ.get('RT_SIDE_FIELDS_POINTER_READ'):
+        assert {'verified_type','verified_tier','shared_null_pointer','shared_nonnull_pointer'}<={row['check']for row in checks}
     if os.environ.get('RT_SIDE_FIELDS_RETAINED'):
         probes=[line for line in read('controller.stdout').splitlines() if len(line.split(','))==4]
         assert probes and int(read('retained-checks.txt'))>=len(probes)

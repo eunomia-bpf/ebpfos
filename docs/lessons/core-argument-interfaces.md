@@ -35,6 +35,19 @@ trace stay in `results/v-l5-capture/`; the successful run uses the frozen
 this image/SDK comparison, and it is not evidence about the current shared
 kernel checkout.
 
-The [lane CSV](../../experiments/v-linking/l5/results.csv) retains both failures,
+Retained pointer loads can now follow the same relocation as scalar accesses.
+The source pointee graph, qualifiers and IR pointer type must remain intact;
+relocating the cell grants no new pointer trust or lifetime. The first atomic
+pointer host case was not such a load: Clang 18 optimized
+`__atomic_load_n(pointer)!=NULL` to an integer atomic load. That form still
+refuses. The subsequent tests use actual ordinary and volatile pointer loads,
+retain the atomic refusal, and exercise NULL and non-NULL Native cells in
+CO-RE and static side-field KVM runs. Scalar additions remain the only new
+side storage; the retained pointer stays in its original Native object.
+`results/v-l5-pointer-loads/` retains the host failure, the corrected scoped
+cases and the matched-image runs. This does not prove pointer origin, object
+lifetime or arbitrary alias closure.
+
+The [lane CSV](../../experiments/v-linking/l5/results.csv) retains these failures,
 the final Native/verified KVM pair and the scoped compiler controls. This is
 field-offset relocation, not a general population, migration or alias proof.

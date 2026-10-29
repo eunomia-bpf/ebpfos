@@ -105,7 +105,8 @@ the image BTF describe the running allocation. Both transforms share source
 record/access discovery and the original writer collector in `field_records.h`.
 `migrate build-layout-fields DIRECTORY` builds the three compiler tools.
 
-`core_fields.cpp` handles scalar users of named static records and record arguments
+`core_fields.cpp` handles scalar accesses and retained pointer loads in named
+static records and record arguments
 with the same fields at changed offsets. It emits standard preserve-access intrinsics and runs LLVM's
 upstream BPF O0 pipeline to produce CO-RE relocation constants. libbpf resolves
 them against live kernel/module BTF before verification. Only the original
@@ -118,8 +119,8 @@ dynamic object lifetime support.
 For record arguments, `pointer_core.h` retains the original native pointer type
 on the function and its parameter variables, preserving annotations and
 qualifiers. The changed type describes standard preserve-access intrinsics;
-only complete scalar loads/stores/atomics are relocated. Original pointer NULL
-tests remain. Representation changes, escapes, added/removed fields, ABI or
+complete integer loads/stores/atomics and pointer loads are relocated. Original
+pointer NULL tests remain. Representation changes, escapes, added/removed fields, ABI or
 qualifier changes and missing source IR shapes refuse. Direct global record
 arguments retain their matched kernel BTF object and type ID, including module
 records. The program holds a module reference through the existing used-BTF
@@ -139,9 +140,16 @@ representations; unrelated unchanged globals do not block this class.
 Unaccessed retained pointer and aggregate fields are allowed when their source
 and IR types match in both versions. This includes unchanged qualifiers,
 address spaces and complete nested layouts; source typedef aliases remain
-aliases. These members stay in native storage. The passes still lower only
-whole integer field accesses; pointer/aggregate accesses and non-integer
-additions refuse, rather than acquiring new pointer authority. The
+aliases. These members stay in native storage. Both passes lower complete
+integer field accesses and ordinary or volatile pointer loads. The pointer
+load retains its IR type, volatility and source pointee description; no trust,
+nonnull fact, lifetime or write authority is added. Pointee graphs and
+qualifiers must match in the old and new field descriptions. Added pointer
+fields, pointer stores, aggregate accesses, partial pointer reads and pointer
+bits loaded through integer views remain unsupported. In particular, Clang 18
+can turn `__atomic_load_n(pointer)!=NULL` into an integer atomic load; this pass
+refuses that form rather than inventing pointer provenance. Existing integer
+atomics retain their ordering. The
 original source's writes are carried to the native storage binder, which emits
 function BTF tags only after resolving the original allocation. The component
 loader binds those tags to final `func_info` owners before verification.
