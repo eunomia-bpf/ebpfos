@@ -54,6 +54,7 @@ One section per trap or learned fact; related records share a topic file. Read a
 
 - [Shared ELF strings](lessons/elf-shared-string-table.md) — LLVM can use one string table for symbols and section names; retain both sets of offsets.
 - [Per-function init sections](lessons/function-sections-in-init.md) — Split init bodies must keep the linker, modpost and objtool's normal init classification.
+- [Retired AOT alternatives](lessons/aot-orphan-alternatives.md) — Linker: removing an alternative record must also retire its unreachable code, preserving shared entries and local branch closure.
 - [Final AOT objtool tables](lessons/objtool-after-aot-merge.md) — Per-object sealing and return-site tables must be rebuilt after native callers join; combine each target's relocation records.
 - [Empty objtool relocation sections](lessons/objtool-empty-relocations.md) — A zero-length allocation token is not a first ELF relocation.
 

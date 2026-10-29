@@ -23,3 +23,13 @@ and `results/aotlink-a2/identity-build.log`.
 The change preserves init lifetime and normal checking. It does not establish
 that JIT code booted. [AGENTS.md](../../AGENTS.md) owns the execution-evidence
 rule, and [the AOT tools](../../tools/aot/README.md) describe the link step.
+
+A3b repeats the lifetime problem for definitions optimized out of native
+text and for compiler-created helpers. Read original C section metadata from
+the actual census IR, rather than a newer source cohort. Give private
+helpers the lifetime allowed by their actual direct-call graph; permanent
+callers and escaped addresses retain permanent storage. Merely exporting a
+helper beside a permanent root is not an executed reference. Ordinary
+modpost must still validate the resulting image. The original mismatches
+remain in `results/aotbisect-a3b/pass6/` through `pass8/`; `pass9/` reaches
+KVM after generic section placement, with separate boot defects still open.

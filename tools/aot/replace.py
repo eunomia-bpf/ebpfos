@@ -6,6 +6,7 @@ belong to the removed instructions; JIT objects supply their own records.
 from bisect import bisect_left
 from tools.aot.elf import ELF, RELA
 from tools.aot.x86 import instruction_biases
+from tools.aot.alternatives import contains, erase_replacements, retired_replacements
 
 
 # x86-64 kernel table record sizes (the layouts used by native assembly).
@@ -16,7 +17,7 @@ SITE_RECORDS = {
     '.call_sites': 4, '.ibt_endbr_seal': 4, '.cfi_sites': 4,
     '.discard.reachable': 4, '.discard.unreachable': 4,
     '.discard.intra_function_calls': 4, '.discard.retpoline_safe': 4,
-    '.discard.annotate_insn': 8,
+    '.discard.annotate_insn': 8, '.discard.annotate_data': 8,
 }
 
 # A1 runs objtool on each emitted object. Its complete-image conclusions must
@@ -53,6 +54,9 @@ def remap_addrsig(data, symbols):
 
 def remove_native_sites(image, replaced, record_sizes, decoder, consumed_sites=None):
     original = list(zip(image.symbol_sections, (s[4] for s in image.symbols)))
+    alternatives = retired_replacements(image, replaced,
+        record_sizes.get('.altinstructions', SITE_RECORDS['.altinstructions']), SITE_RECORDS, decoder)
+    erase_replacements(image, alternatives)
     removed = {}
     for rel in image.sections:
         if rel.header[1] != 4:
@@ -66,6 +70,9 @@ def remove_native_sites(image, replaced, record_sizes, decoder, consumed_sites=N
         records = relocations(rel)
         sites = [offset for offset, info, _ in records
                  if image.symbol_sections[info >> 32] in replaced]
+        sites += [offset for offset, info, addend in records
+                  if contains(alternatives, image.symbol_sections[info >> 32],
+                              image.symbols[info >> 32][4]+addend)]
         if not sites:
             continue
         if runtime_capture:
@@ -153,7 +160,7 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
         by_section.setdefault(section, []).append((index, name, offset, size))
     for number, symbol in enumerate(image.symbols):
         names.setdefault(image.symbol_name(symbol), []).append(number)
-    plan = []
+    plan, planned = [], set()
     for name, path in entries.items():
         choices = native.get(name, [])
         if len(choices) != 1:
@@ -162,13 +169,14 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
         aliases = by_section[section]
         if any(offset != prefix for _, _, offset, _ in aliases):
             raise ValueError('Native section contains multiple bodies: '+name)
-        if any(section == p[2] for p in plan):
+        if section in planned:
             raise ValueError('Multiple replacements select one aliased native body: '+name)
         jit = ELF(path)
         roots = [(i, s, o, size) for i, n, s, o, size in jit.functions() if n == name]
         if len(roots) != 1 or roots[0][2] != 0:
             raise ValueError('JIT object must define its original function at offset zero: '+name)
         plan.append((name, index, section, prefix, aliases, jit, roots[0]))
+        planned.add(section)
     replaced = {p[2] for p in plan}
     consumed_sites = {section: (runtime_captures or {}).get(name, ())
                       for name, _, section, _, _, _, _ in plan}
@@ -194,6 +202,12 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
         if rel.header[1] == 4 and rel.header[7] in replaced:
             rel.data = b''
 
+    by_destination = {}
+    for section in image.sections:
+        if section.header[1] == 4 and section.header[6] == image.symtab:
+            by_destination.setdefault(section.header[7], section)
+    strings = image.sections[image.sections[image.symtab].header[6]]
+    strings.data = bytearray(strings.data)
     for name, native_index, target, prefix, aliases, jit, root in plan:
         root_index, root_section, _, size = root
         old = image.sections[target]
@@ -218,7 +232,6 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
                       if section.header[1] == 4 and section.header[7] in section_map
                       for _, info, _ in relocations(section)}
         symbol_map = {0: 0, root_index: native_index}
-        strings = image.sections[image.sections[image.symtab].header[6]]
         for number, symbol in enumerate(jit.symbols):
             if number in symbol_map:
                 continue
@@ -261,18 +274,19 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
             bias = prefix if destination == target else 0
             data = b''.join(RELA.pack(offset+bias, (symbol_map[info >> 32] << 32)|(info & 0xffffffff), addend)
                             for offset, info, addend in relocations(section))
-            existing = next((s for s in image.sections if s.header[1] == 4
-                             and s.header[6] == image.symtab and s.header[7] == destination), None)
+            existing = by_destination.get(destination)
             if existing is not None:
                 existing.data += data
             else:
-                image.add_section('.rela'+image.sections[destination].name, data,
-                                  kind=4, flags=0x40, link=image.symtab, info=destination,
-                                  align=8, entsize=RELA.size)
+                number = image.add_section('.rela'+image.sections[destination].name, data,
+                                          kind=4, flags=0x40, link=image.symtab, info=destination,
+                                          align=8, entsize=RELA.size)
+                by_destination[destination] = image.sections[number]
         for number, mapped in section_map.items():
             if number and jit.sections[number].name == '.llvm_addrsig':
                 image.sections[mapped].data = remap_addrsig(jit.sections[number].data, symbol_map)
                 image.sections[mapped].header[6] = image.symtab
+    strings.data = bytes(strings.data)
     # ELF requires local symbols before global symbols. Update their consumers.
     local = [i for i, s in enumerate(image.symbols) if s[1] >> 4 == 0]
     order = local+[i for i, s in enumerate(image.symbols) if s[1] >> 4 != 0]

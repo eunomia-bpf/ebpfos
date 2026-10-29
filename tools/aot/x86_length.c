@@ -8,3 +8,36 @@ int aot_x86_length(const unsigned char *bytes, unsigned int length)
  if (length > MAX_INSN_SIZE) length = MAX_INSN_SIZE;
  return insn_decode(&insn, bytes, length, INSN_MODE_64) ? -1 : insn.length;
 }
+
+/* Describe native control-flow edges for link-time orphan-code retirement.
+ * The upstream decoder supplies the opcode, signed immediate and length.
+ * flags: bit 0 = relative edge, bit 1 = ordinary fallthrough.
+ */
+int aot_x86_flow(const unsigned char *bytes, unsigned int length,
+                 int *displacement, unsigned int *flags)
+{
+ struct insn insn;
+ unsigned char first, second;
+ if (length > MAX_INSN_SIZE) length = MAX_INSN_SIZE;
+ if (insn_decode(&insn, bytes, length, INSN_MODE_64)) return -1;
+ first = insn.opcode.bytes[0];
+ second = insn.opcode.bytes[1];
+ *flags = 2;
+ *displacement = 0;
+ if (insn.vex_prefix.nbytes) return insn.length;
+ if (first == 0xe8 || first == 0xe9 || first == 0xeb ||
+     (first >= 0x70 && first <= 0x7f) ||
+     (first >= 0xe0 && first <= 0xe3) ||
+     (first == 0x0f && second >= 0x80 && second <= 0x8f) ||
+     (first == 0xc7 && insn.modrm.value == 0xf8)) {
+  *flags |= 1;
+  *displacement = insn.immediate.value;
+ }
+ if (first == 0xe9 || first == 0xeb || first == 0xc2 || first == 0xc3 ||
+     first == 0xca || first == 0xcb || first == 0xcf ||
+     (first == 0xff && (X86_MODRM_REG(insn.modrm.value) == 4 ||
+                       X86_MODRM_REG(insn.modrm.value) == 5)) ||
+     (first == 0x0f && (second == 0x07 || second == 0x35)))
+  *flags &= ~2U;
+ return insn.length;
+}
