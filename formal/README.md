@@ -823,3 +823,19 @@ stored cell lies within the declared finite source/target extents. Native
 machine-address fit, allocation capacity and lifetime remain original caller
 obligations. Compaction alone preserves unused tail words as current bytes;
 it is not an exact restoration of the old allocation's unused capacity.
+
+`Core/InPlaceReturn.lean` derives a joined epoch and source/available future
+from the actual one-buffer result (`prepared_eq`, `epoch`, `future`,
+`available_epoch/available_future`), under static plan/order/default/readiness
+and original boundary facts. Current metadata, object references, admitted
+code and proof tiers are kept. `returnAndClear` adds an explicit finite clear
+of retired capacity after compaction: `return_safe/return_length` prove the
+order and three modeled stores per record, `return_retained` preserves current
+retained words, `retired_zero` establishes zeros and `return_untouched/return_frame` keep
+every ambient word and byte. `round_trip` restores every byte when the old spare tail
+was zero. `return_ignores_added` equates complete returns when retained fields
+and the ambient frame agree, despite different added fields/tail contents.
+`clearing_changes_nonzero_spare` checks why the zero-tail premise is needed.
+There is no implicit clearing, old-data replay, source-buffer copy or added
+ordinary-path policy test. Native lifetimes, capacity and compiler/JIT/weak
+memory interfaces remain explicit.
