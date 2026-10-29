@@ -133,3 +133,15 @@ decoding without replacing distributed storage with shared RAM. Core byte
 realization is distinguished from the joined logical object/layout results
 and their remaining native implementation obligations. The supplied RELWORK
 discussion records this representation gain with unchanged reading limits.
+
+The joined-byte subsection now names exact packing, original byte observations,
+finite/infinite object/admission/trust histories through stopped layout epochs,
+constructive continuations after transfer and the full retained-format return.
+Required entries, current objects/references, admitted family, proof tiers and
+retained words survive. The model count includes an epoch and makes no native
+population-work or wall-time claim. The instance section names the promoted
+two-layout byte host and actual old/new-offset field exports. A new native/JIT
+payload experiment checks current live data on return; cold C copies are not
+claimed as a verified migration compiler. Packed/overlapping objects, native
+allocation/pointers, per-format artifacts, extraction, weak memory and JIT
+correspondence remain explicit. Supplied RELWORK reading limits stay unchanged.

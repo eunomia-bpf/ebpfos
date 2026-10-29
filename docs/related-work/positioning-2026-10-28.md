@@ -552,6 +552,22 @@ or overlapping objects, allocation/lifetime, native operation footprints,
 weak memory, frontend/extraction and JIT correspondence retain their explicit
 interfaces. No runtime guard, priority claim or search round is added; the
 supplied interference/refinement foundations and reading limits are unchanged.
+The joined object/request/admission/trust machine now also runs on one byte
+heap through stopped representation epochs. Exact word/byte packing derives
+its whole transition and original observations. `EvolvingBytes.realize_history`
+and `migration_future` preserve enabled logical continuations after transfer;
+`complete_return` constructs the full retained-format/binding episode with
+required entries runnable, current objects/references and proof tiers intact,
+and current retained words preserved. The count includes a model epoch, not
+a constant-time native migration. The promoted two-layout host has a concrete
+byte witness, and actual old/new-offset field certificates support original
+read/write execution after transfer. A native/JIT finite-payload experiment
+checks changed current fields on return to retained old code. Cold C copies,
+native allocation/population traversal, pointers, per-format compiled artifacts,
+a general migration compiler, weak memory, extraction and JIT correspondence
+remain interfaces. This narrows representation work using existing transfer,
+refinement and interference foundations; it adds no priority claim, search or
+reading-coverage claim. All eleven supplied rounds retain their reading limits.
 Its typed lifetime model connects method selection to a surviving object's
 layout, while ordinary reference ownership permits transfer and final draining.
 Returning the factory preserves objects created since capture. This is part of

@@ -46,7 +46,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | F1 | **Done:** exact byte packing and finite/infinite joined composition through object/admission/trust histories and stopped layout transfer are proved; fresh full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** byte continuation after transfer, exact private defaults and complete retained-format/binding return preserve current data, objects and proof tiers; full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | **Done:** promoted two-layout byte witness, actual old/new-offset field certificates and distributed payload return are checked; recovered full tests and final native/verified-JIT transfer/current-data return pass KVM; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
-| F4 | **Done:** paper/RELWORK positioning name exact byte-word runs, scope/mixed-trust contracts and current-byte return with three instance bridges; fresh full tests and final proof/paper KVM pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
+| F4 | **In progress:** paper/RELWORK positioning name joined byte object/layout histories, constructive continuation and complete retained return, plus original native/JIT layout example; host proofs/paper pass and final KVM is running. | FORMAL |
 
 Later, and not scheduled now:
 - bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;

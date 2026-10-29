@@ -38,9 +38,10 @@ of restricted LLVM/eBPF field-read and field-store classes, with environment wri
 between memory access and return. Generated certificates use original source definitions
 and complete ELF function bodies; kernel executions compare the verified/JIT
 loads and stores with native compilation of the same C bodies.
-A byte-word realization also derives the core running-system transitions,
-scope and mixed-trust guarantees, and current-byte-preserving retained return
-from those physical memory effects, without a second logical heap.
+A byte-word realization also derives core and joined object/admission/trust
+transitions, scope guarantees and retained return through layout epochs from
+physical memory effects, without a second logical heap. Accepted logical
+continuations have constructive byte realizations after transfer.
 This draft distinguishes checked results from
 remaining goals and from implementation obligations. It makes no claim that
 the Linux implementation already discharges all these obligations.
@@ -870,12 +871,74 @@ bindings while preserving every current byte and untouched binding.
 \lean{Replacement.WordRunning.byte_rollback_runnable} preserves required
 entries when saved touched targets and current untouched targets are runnable.
 \end{theorem}
-This realization covers the core operation/publication/residency rules on
-nonoverlapping 32-bit cells under sequential consistency. The joined logical
-results for growing object populations and layout epochs retain their
-separate concrete implementation obligations. Arbitrary packed/overlapping
+This first realization covers the core operation/publication/residency rules on
+nonoverlapping 32-bit cells under sequential consistency. The extension below
+joins object populations and layout epochs to that byte representation.
+Arbitrary packed/overlapping
 C objects, allocation/lifetime extraction and weak-memory/JIT correspondence
 are not supplied by this word-cell representation.
+
+\subsection{Bytes through joined object and layout evolution}
+The joined realization keeps one byte heap beside the existing object,
+reference, request, registry, binding, admission and trust metadata. A format
+maps logical fields to physical word cells. Running commands use the
+statically relocated address; a stopped epoch transfers retained words and
+initializes declared private words. Format descriptors remain proof data,
+not accessors or version tests on ordinary calls.
+
+\begin{theorem}[Packing and byte transfer]
+\lean{Replacement.WordMemory.view_encode} proves word/byte round-trip
+correctness for fitting words. \lean{Replacement.WordMemory.encode_view}
+preserves every individual byte when repacking any byte heap.
+\lean{Replacement.EvolvingBytes.migration_preserves_state} preserves the whole
+decoded joined state through a stopped transfer whose defaults fit 32 bits.
+\lean{Replacement.EvolvingBytes.private_default} proves exact initialization
+of each unmapped private word.
+\end{theorem}
+The transfer is a mathematical heap transformer; it is not an implemented
+allocator, finite-population traversal or pointer-rewriting algorithm.
+
+\begin{theorem}[Joined byte histories]
+\lean{Replacement.EvolvingBytes.physical_step} and
+\lean{Replacement.EvolvingBytes.project_next} derive the full scalar state
+transition from the byte update; no post-state simulation is an admission
+premise. \lean{Replacement.EvolvingBytes.action_result} derives the original
+observation from the actual byte command.
+\lean{Replacement.EvolvingBytes.composition} and
+\lean{Replacement.EvolvingBytes.infinite_composition} preserve the joined
+well-formed state, fixed-operation traces, atomic switch histories and each
+scope's reference trace through byte operations, object/reference growth,
+admission/promotion, epochs and private implementation writes.
+\end{theorem}
+The fixed-operation witness here is over decoded retained words; the earlier
+core theorem's same-byte-state result is not asserted across layout changes.
+Ordinary outputs and memory observations remain in the complete trace.
+Private writes are explicit internal steps on unmapped fields, not erased
+source actions or I/O. Source writes and declared defaults have static word
+bounds; the byte executor has no executable fit test.
+
+\begin{theorem}[Continuation and complete byte return]
+\lean{Replacement.EvolvingBytes.running_width} derives word width from the
+source body through the object/system/admission/trust rules.
+\lean{Replacement.EvolvingBytes.realize_history} constructs byte execution
+for every accepted logical continuation under that width contract.
+\lean{Replacement.EvolvingBytes.migration_future} does so after transfer,
+preserving enabled histories as well as safely projecting actual runs.
+\lean{Replacement.EvolvingBytes.representation_return} proves retained-state
+round-trip correctness with fitting captured defaults.
+\lean{Replacement.EvolvingBytes.complete_return} constructs the captured-format
+epoch and complete retained-binding request/preparation/response episode after
+arbitrary joined byte histories, given global operation quiescence, released
+dependency leases, retained code, required-entry and fresh-request facts.
+\end{theorem}
+Required entries stay runnable at each transition. Current objects, references,
+admitted providers, proof tiers and retained words survive; untouched bindings
+stay current. Extra private fields need not regain their former values. The
+bound is inverse-edit length plus four model transitions, including the epoch.
+It does not bound native migration instructions, population work, source waits
+or wall time. Matching compiled artifacts for each format, native ownership,
+pointer rewriting, weak memory, extraction and JIT correspondence remain
+implementation interfaces; no arbitrary migration compiler is claimed.
 
 \section{Instances and implementation boundary}
 The self-contained project puts the general theory in \texttt{Core/} and
@@ -1238,7 +1301,36 @@ The store event records data written; it does not invent a result returned by
 a void C function. Pointer resolution, original caller lifetime, complete
 operation footprints and native boundary/JIT correspondence remain explicit.
 
+\begin{theorem}[Original fields after byte transfer]
+\lean{Replacement.EBPFOS.ByteEpoch.read_after_transfer} constructs complete
+original field-reader execution returning the current retained word after
+transfer. \lean{Replacement.EBPFOS.ByteEpoch.write_after_transfer} constructs
+original store execution and derives the exact resulting logical write.
+Both state original argument bounds and the compiled field's resolution.
+\lean{Replacement.EBPFOS.ByteEpoch.deployed_layouts} checks actual old-offset
+zero and new-offset four reader/writer certificates.
+\end{theorem}
+The common \texttt{epoch\_words.c} leaves compile natively and for BPF with
+their original bodies. A real KVM fixture loads ordinary verified/JIT old/new
+readers and a new-layout writer. It transfers a finite payload at stopped
+call boundaries, checks the added default, executes the new writer, changes
+current private data in the live map, and returns using that live payload.
+Retained old code reads the current value, including the unsigned wrap case.
+Both returned fields are checked. These are finite differential experiments;
+the cold C copy helpers have no asserted whole-function compiler proof. The
+fixture does not establish arbitrary native kernel entry/type publication,
+all-population migration, allocation or pointer correspondence.
+
 \paragraph{In-process shared memory.}
+\lean{Replacement.Plugin.ByteEpoch.upgrade_and_transfer} constructs a byte
+witness through promotion, factory publication, new-layout object birth,
+transfer and private word mutation.
+\lean{Replacement.Plugin.ByteEpoch.return_after_private_field} then constructs
+the complete five-transition return with both objects, their retained values
+and the promoted proof tier preserved. Source width and initial word bounds
+are proved; native allocation/compiler correspondence is not inferred from
+the model's proof-tier annotation.
+
 \lean{Replacement.Plugin.Words.source_widths} discharges source width for the
 existing tenant body. \lean{Replacement.Plugin.Words.tenant_byte_guarantees}
 applies its proved local pairs and scope evidence to byte executions, retaining
@@ -1468,6 +1560,12 @@ equals its queued key after arbitrary admitted format histories. This concerns
 local payload bytes and retains the separate storage/message semantics; it
 does not replace remote storage with shared RAM or prove a native serializer
 or network progress guarantee.
+
+\lean{Replacement.Rolling.ByteEpoch.retained_payload} and
+\lean{Replacement.Rolling.ByteEpoch.current_payload_return} interpret current
+local payload words through byte transfer and representation return. They
+preserve the separate distributed storage/delivery semantics and do not
+supply a new serializer, crash-recovery or network-progress theorem.
 
 \section{Mechanization and evaluation}
 Lean 4.19.0 checks the project using \texttt{lake build --wfail}, without
