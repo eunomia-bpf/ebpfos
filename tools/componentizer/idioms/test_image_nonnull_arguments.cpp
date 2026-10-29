@@ -39,12 +39,28 @@ static void test(StringRef name, StringRef source, std::set<std::string> expecte
   ++cases;
 }
 int main() {
-  auto required=[&](StringRef name,StringRef body,uint64_t bytes,bool expected,StringRef callees="") {
+  auto required=[&](StringRef name,StringRef body,uint64_t bytes,bool expected,StringRef callees="",StringRef tag="",bool inferred=false) {
     LLVMContext context;SMDiagnostic diagnostic;
     auto module=parseAssemblyString("define i64 @entry(ptr %p,i1 %c) null_pointer_is_valid {\n"+
         body.str()+"\n}\n"+callees.str(),diagnostic,context);
     if(!module || verifyModule(*module,&errs()))std::exit(11);
     module->setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+    if(!tag.empty()) {
+      DIBuilder debug(*module);auto *file=debug.createFile("declared-contract.c",".");
+      debug.createCompileUnit(dwarf::DW_LANG_C,file,"control",false,"",0);
+      auto *word=debug.createBasicType("word",64,dwarf::DW_ATE_unsigned);
+      auto *pointer=debug.createPointerType(word,64);
+      auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({word,pointer}));
+      auto *scope=debug.createFunction(file,"leaf","leaf",file,1,signature,1,
+          DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+      module->getFunction("leaf")->setSubprogram(scope);
+      auto *annotation=MDTuple::get(context,{MDString::get(context,"btf_decl_tag"),MDString::get(context,tag)});
+      debug.createParameterVariable(scope,"q",1,file,1,pointer,true,DINode::FlagZero,
+          debug.getOrCreateArray({annotation}));
+      debug.finalize();
+      if(inferred)module->getFunction("leaf")->getArg(0)->addAttr(
+          Attribute::get(context,ebpfos::InferredMemoryContractAttribute));
+    }
     auto *function=module->getFunction("entry");std::string before;raw_string_ostream stream(before);
     module->print(stream,nullptr);stream.flush();
     bool actual=ebpfos::requiresIncomingMemoryObject(*function->getArg(0),bytes);
@@ -105,6 +121,12 @@ int main() {
       "define i64 @leaf(ptr %q) null_pointer_is_valid { %n=icmp eq ptr %q,null\nbr i1 %n,label %done,label %read\nread: %v=load i64,ptr %q\nret i64 %v\ndone: ret i64 0 }\n");
   required("unknown callee attribute is no source proof","%v=call i64 @leaf(ptr %p)\nret i64 %v",8,false,
       "declare i64 @leaf(ptr nonnull dereferenceable(8))\n");
+  const char *guarded="define i64 @leaf(ptr %q) null_pointer_is_valid { %n=icmp eq ptr %q,null\nbr i1 %n,label %done,label %read\nread: %v=load i64,ptr %q\nret i64 %v\ndone: ret i64 0 }\n";
+  required("declared source nonnull precondition","%v=call i64 @leaf(ptr %p)\nret i64 %v",8,true,guarded,"arg:nonnull");
+  required("derived nonnull contract is not source inference","%v=call i64 @leaf(ptr %p)\nret i64 %v",8,false,guarded,"arg:nonnull",true);
+  required("other source tag grants nothing","%v=call i64 @leaf(ptr %p)\nret i64 %v",8,false,guarded,"arg:untrusted");
+  required("optional declared precondition","br i1 %c,label %read,label %done\nread: %v=call i64 @leaf(ptr %p)\nret i64 %v\ndone: ret i64 0",8,false,guarded,"arg:nonnull");
+  required("interior nonnull does not establish base","%q=getelementptr i8,ptr %p,i64 1\n%v=call i64 @leaf(ptr %q)\nret i64 %v",8,false,guarded,"arg:nonnull");
   required("retained source declaration requirement","%v=call i64 @leaf(ptr %p)\nret i64 %v",8,true,
       "declare i64 @leaf(ptr \"ebpfos.required.memory.extent\"=\"8\")\n");
   required("declaration requirement exceeds caller object","%v=call i64 @leaf(ptr %p)\nret i64 %v",4,false,

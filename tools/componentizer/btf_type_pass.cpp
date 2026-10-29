@@ -2447,6 +2447,10 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
           MDString::get(context,requiredReader || requiredMemory || (!unobserved && !readonlyMemory && (writableRecord || writableScalar ||
               (!nativeRecord && nonnull))) ?
               "arg:nonnull" : "arg:untrusted")}));
+        // This checked interface is emitted by this pass, not an explicit
+        // source precondition. Keep that distinction across module order and
+        // repeated passes; a derived contract cannot seed source inference.
+        function.getArg(index-1)->addAttr(Attribute::get(context,ebpfos::InferredMemoryContractAttribute));
         auto *replacement=DILocalVariable::get(context,scope,variable->getName(),
             variable->getFile(),variable->getLine(),source,index,variable->getFlags(),
             variable->getAlignInBits(),MDTuple::get(context,annotations));

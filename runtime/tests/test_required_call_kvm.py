@@ -30,11 +30,12 @@ def test_required_call(request,tmp_path):
     extracted=os.environ.get('BPF_REQUIRED_EXTRACTED')=='1'
     splitter=build('idioms/writer_unit_test.cpp') if extracted else None
     baseline=os.environ.get('BPF_REQUIRED_BASELINE_PLUGIN')
+    source_flags=['-DEXPLICIT_REQUIRED'] if os.environ.get('BPF_REQUIRED_EXPLICIT')=='1' else []
     arms=[('before',Path(baseline))] if baseline else []
     arms.append(('after',plugin))
     for case in range(4):
         bc=tmp_path/f'case-{case}.bc';plain=tmp_path/f'plain-{case}.o'
-        run(['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',f'-DCASE={case}',*includes,'-emit-llvm','-c',source,'-o',bc])
+        run(['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',f'-DCASE={case}',*source_flags,*includes,'-emit-llvm','-c',source,'-o',bc])
         run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',bc,'-o',plain])
         input_bc=bc
         if extracted:

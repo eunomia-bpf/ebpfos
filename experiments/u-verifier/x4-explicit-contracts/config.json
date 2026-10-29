@@ -1,0 +1,23 @@
+{
+  "item": "X4",
+  "status": "generic compiler code checkpoint; focused and paired KVM checks pass; detached full make test pending",
+  "class": "caller argument contracts, first in the latest completed verifier ranking",
+  "reference": "../x4-required-calls/class-order.csv",
+  "rule": "Forward an explicit source BTF arg:nonnull call precondition to an unannotated bounded-memory wrapper, only on mandatory returning paths and for the unchanged argument address. Existing upstream caller checks discharge the stronger entry requirement.",
+  "limits": "Optimizer nonnull/dereferenceable attributes, optional calls, unknown targets, operand bundles, special ABI roles and a nonzero address displacement supply no new fact. No bytes, trust, lifetime or write authority are inferred from non-nullness.",
+  "compiler_baseline": "Cached production btf_type_pass.so copied unchanged before this edit; exact binary retained, not assigned an unverified source revision.",
+  "baseline_sha256": "d3d2c82c6534696814e3b862752a0d53cc3bcf61c2e368430854630665837f72",
+  "image": "/workspaces/u-inputs/x4-native-results/bzImage",
+  "inputs": "/workspaces/u-inputs/x4-explicit-contracts",
+  "raw": "results/u-x4-explicit-contracts",
+  "execution": "Old compiler rejects a valid pointer forwarded through wrappers to a source-tagged non-null callee. Candidate executes7; unannotated nullable source executes9. Optional/unsafe NULL requests reject without execution. llvm-diff retains every original executable instruction.",
+  "tests": "Required-memory controls and existing reversed-order/idempotence test pass. Final paired baseline/candidate KVM and prior extracted-declaration KVM regression pass with unchanged executable source IR. Full make test is running detached; no full-suite pass claimed.",
+  "gain": "Focused fixture admission only; whole-image gain unmeasured. Continue from completed failure records and re-rank when WK refreshes.",
+  "csv": "../runs.csv",
+  "diagnostics": "The initial full host suite passed; compiler tests found module-order dependence from consuming newly emitted non-null tags as source preconditions. That failing run was stopped and retained as make-test-order-failure.log. The compiler now marks its emitted memory contracts and excludes those tags from original-source inference; explicit source tags remain eligible.",
+  "compiler_after": "/workspaces/u-inputs/x4-explicit-contracts/after.so",
+  "declaration_regression": "Final compiler also passes the previously merged extracted-declaration KVM control, with its original paired compiler baseline. Raw=results/u-x4-explicit-contracts/declaration-regression.",
+  "owner_loss": "An active-turn retry lost its managed session and matching owner/make processes without a completion receipt. Its partial log is retained as make-test-owner-loss.log and supplies no full-suite pass. Cause unknown. Detached replacement has null stdin and file-backed output.",
+  "release": "results/u-x4-explicit-contracts/kvm-release",
+  "full_test": "results/u-x4-explicit-contracts/make-test.log"
+}

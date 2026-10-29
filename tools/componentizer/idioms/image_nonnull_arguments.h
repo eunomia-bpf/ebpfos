@@ -28,6 +28,7 @@ namespace ebpfos {
 inline constexpr llvm::StringLiteral InferredNonnullAttribute = "ebpfos.inferred.nonnull";
 inline constexpr llvm::StringLiteral ClosedImageNonnullAttribute = "ebpfos.closed.image.nonnull";
 inline constexpr llvm::StringLiteral RequiredMemoryAttribute = "ebpfos.required.memory.extent";
+inline constexpr llvm::StringLiteral InferredMemoryContractAttribute = "ebpfos.inferred.memory.contract";
 
 struct ImageNonnullOptions {
   // Only the complete linked image may close otherwise externally linked
@@ -186,17 +187,22 @@ static inline bool requiresIncomingMemoryObjectImpl(llvm::Argument &argument,uin
           if(GetPointerBaseWithConstantOffset(address,offset,layout)!=&argument ||
               offset<0 || uint64_t(offset)>=bytes)continue;
           auto *formal=callee->getArg(index);
-          bool needsObject=false;
-          if(callee->isDeclaration()) {
+          if(!formal->getType()->isPointerTy() || formal->getType()->getPointerAddressSpace() ||
+              formal->hasByValAttr() || formal->hasStructRetAttr() ||
+              formal->hasInAllocaAttr() || formal->hasPreallocatedAttr())continue;
+          // A source-declared non-NULL call precondition must also be checked
+          // at a forwarding entry. This is not an optimizer attribute and
+          // establishes neither accessible bytes nor pointee trust. Require
+          // the unchanged address: non-NULL of p+N does not imply p != NULL.
+          bool needsObject=!offset && checkedNonnullArgument(*formal) &&
+              !callee->getAttributes().hasParamAttr(index,InferredMemoryContractAttribute);
+          if(!needsObject && callee->isDeclaration()) {
             auto contract=callee->getAttributes().getParamAttr(index,RequiredMemoryAttribute);
             uint64_t extent=0;
-            needsObject=formal->getType()->isPointerTy() &&
-                !formal->getType()->getPointerAddressSpace() && !formal->hasByValAttr() &&
-                !formal->hasStructRetAttr() && !formal->hasInAllocaAttr() &&
-                !formal->hasPreallocatedAttr() && contract.isStringAttribute() &&
+            needsObject=contract.isStringAttribute() &&
                 !contract.getValueAsString().getAsInteger(10,extent) && extent &&
                 extent<=bytes-uint64_t(offset);
-          } else needsObject=requiresIncomingMemoryObjectImpl(*formal,bytes-uint64_t(offset),active,known);
+          } else if(!needsObject)needsObject=requiresIncomingMemoryObjectImpl(*formal,bytes-uint64_t(offset),active,known);
           if(!needsObject)continue;
           if(llvm::all_of(returns,[&](ReturnInst *ret){return dominance.dominates(call,ret);}))return required=true;
           accessBlocks.insert(instruction.getParent());
