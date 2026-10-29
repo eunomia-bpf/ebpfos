@@ -1111,3 +1111,7 @@ Recorded 2026-10-29.
 - PTVIEW reruns L8 with PCID and INVPCID exposed and PTI on and off (L8b).
 - AGENTS.md now requires a PoC report for every PoC and every finished item: the question, setup, results table, limits and conclusion.
 - L1, L3 and L4 were missing their reports, and V writes them.
+
+> 现在是不是能 80% 都变成 ebpf, 一开始就是 ebpf 跑? 这个先看看能不能做到?
+
+Recorded 2026-10-29. A3 now has an explicit target: at least 80% of C function definitions run as eBPF from boot in the AOT image (verified or trusted), and the image boots and matches native. The census compiles 18,604 of 21,139 functions. A temporary agent, AOTBISECT (A3b), bisects the boot failures in parallel with AOTALL.
