@@ -13,7 +13,8 @@
     "load_stage": "ENOSPC at16:30; no successful per-function load census or gain inferred"
   },
   "diagnostic_rule": "Retain primary failure and nested verified failure for failed trusted loads; join raw invalid-context diagnostics with the program_context family. Preserve other published classes and stages. No compiler, loader or census is run.",
-  "status": "Latest W6 ranks program_context first among verifier causes (claimed by VERIFY3 after U native slot-alignment rule). U continues the next class, return_abi, with permanent result contracts and finite original-source offsets. The other native-call class is VERIFY2. W6 cohorts and the older10-29 compile records remain separate. EXTRACT refreshed transaction gain remains unmeasured.",
+  "status": "EXTRACT145dd87397 published the fresh complete component table. Return ABI remains U\u2019s active class:698 components/792 functions in the frozen recipe. Program context is larger; its raw byte-context failures include the old producer addressed by U slot alignment. The published other bucket includes those context diagnostics and native variadic ABI failures; preserve that bucket and individual actual errors rather than treat it as a single new rule. VERIFY3 owns pointer provenance and VERIFY2 native-call permission. New numbers are baseline coverage, not this rule\u2019s gain.",
   "limits": "Frozen W2 component producer differs from the current compiler; component and per-function compile units are separate and no causal before/after delta is claimed.",
-  "latest_published_rank": "experiments/wk-whole-kernel/w6/causes.csv"
+  "latest_published_rank": "experiments/wk-whole-kernel/extract/component-failure-classes.csv",
+  "fresh_class_order": "fresh-class-order.csv"
 }

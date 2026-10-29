@@ -11,6 +11,39 @@
 #include <optional>
 
 namespace ebpfos {
+inline bool readonlyScalarStorage(llvm::Type *type,unsigned depth=0) {
+  using namespace llvm;
+  if(!type || depth>=32 || !type->isSized())return false;
+  if(type->isIntegerTy() || type->isFloatingPointTy())return true;
+  if(auto *array=dyn_cast<ArrayType>(type))return readonlyScalarStorage(array->getElementType(),depth+1);
+  if(auto *record=dyn_cast<StructType>(type)) {
+    for(Type *field:record->elements())if(!readonlyScalarStorage(field,depth+1))return false;
+    return true;
+  }
+  return false;
+}
+inline bool readonlyScalarDescription(llvm::DIType *type,unsigned depth=0) {
+  using namespace llvm;
+  if(!type || depth>=32)return false;
+  if(auto *derived=dyn_cast<DIDerivedType>(type)) {
+    unsigned tag=derived->getTag();
+    return (tag==dwarf::DW_TAG_typedef || tag==dwarf::DW_TAG_const_type ||
+        tag==dwarf::DW_TAG_volatile_type || tag==dwarf::DW_TAG_restrict_type) &&
+        readonlyScalarDescription(derived->getBaseType(),depth+1);
+  }
+  if(!type->getSizeInBits())return false;
+  if(isa<DIBasicType>(type) || type->getTag()==dwarf::DW_TAG_enumeration_type)return true;
+  auto *record=dyn_cast<DICompositeType>(type);if(!record)return false;
+  if(record->getTag()==dwarf::DW_TAG_array_type)
+    return readonlyScalarDescription(record->getBaseType(),depth+1);
+  if(record->getTag()!=dwarf::DW_TAG_structure_type)return false;
+  for(DINode *node:record->getElements()) {
+    auto *field=dyn_cast<DIDerivedType>(node);
+    if(!field || field->getTag()!=dwarf::DW_TAG_member || field->isStaticMember())continue;
+    if(!readonlyScalarDescription(field->getBaseType(),depth+1))return false;
+  }
+  return true;
+}
 // Infer only an extent. The verifier independently checks storage and lifetime.
 inline std::optional<uint64_t> readonlyResultExtent(llvm::Value *value,
                                                    const llvm::DataLayout &layout, bool kernelOnly=false) {
@@ -47,13 +80,14 @@ inline std::optional<uint64_t> readonlyResultExtent(llvm::Value *value,
               layout.getTypeAllocSize(record)!=layout.getTypeAllocSize(record->getElementType(0)))break;
           storage=record->getElementType(0);
         }
-        auto *array=dyn_cast<ArrayType>(storage);
         // A native declaration describes an extent, never its lifetime.
         // The verifier establishes that fact from the resolved storage.
         if((kernelOnly && global->getSection()!=".ksyms") || !global->isConstant() ||
             (!global->hasInitializer() && global->getSection()!=".ksyms") || global->isThreadLocal() ||
-            global->getAddressSpace() || !array || !array->getElementType()->isIntegerTy(8))return {};
-        bytes=array->getNumElements();
+            global->getAddressSpace() || !readonlyScalarStorage(storage))return {};
+        auto size=layout.getTypeAllocSize(storage);
+        if(size.isScalable())return {};
+        bytes=size.getFixedValue();
       } else if(auto *call=dyn_cast<CallBase>(base)) {
         auto *callee=call->getCalledFunction();
         if(!callee || callee->isDeclaration() || call->hasOperandBundles())return {};
@@ -88,7 +122,7 @@ inline std::optional<uint64_t> readonlyResultExtent(llvm::Value *value,
     };
   return remaining(value);
 }
-// Describe actual byte-array results and their bounded suffixes. The verifier checks every
+// Describe actual scalar storage and its bounded suffixes. The verifier checks every
 // return against stable storage; the tag never establishes provenance.
 inline unsigned describeReadonlyResults(llvm::Module &module) {
   using namespace llvm;
@@ -113,10 +147,11 @@ inline unsigned describeReadonlyResults(llvm::Module &module) {
     };
     if(!scope->getType() || !scope->getType()->getTypeArray().size())continue;
     auto *pointer=dyn_cast_or_null<DIDerivedType>(plain(dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[0])));
-    auto *byte=pointer ? dyn_cast_or_null<DIBasicType>(plain(pointer->getBaseType())):nullptr;
     if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
         pointer->getDWARFAddressSpace() || pointer->getSizeInBits()!=layout.getPointerSizeInBits(0) ||
-        !byte || byte->getSizeInBits()!=8)continue;
+        !readonlyScalarDescription(plain(pointer->getBaseType())))continue;
+    auto *object=plain(pointer->getBaseType());
+    uint64_t minimum=(object->getSizeInBits()+7)/8;
     uint64_t extent=UINT64_MAX,declared=0;bool valid=true,returned=false,kernelResult=true;
     unsigned weakCount=0;bool strong=false;unsigned weakIndex=0;
     SmallVector<Metadata *,4> tags;
@@ -141,11 +176,11 @@ inline unsigned describeReadonlyResults(llvm::Module &module) {
       extent=std::min(extent,*count);
       kernelResult &= readonlyResultExtent(ret->getReturnValue(),layout,true).has_value();
     }
-    if(!valid || !returned || !extent || extent>UINT32_MAX)continue;
+    if(!valid || !returned || !extent || extent<minimum || extent>UINT32_MAX)continue;
     // Upgrade only a satisfied existing extent. Never shrink an explicit
     // pre-existing result contract to make a shorter buffer pass.
     if(weakCount) {
-      if(!kernelResult || extent<declared)continue;
+      if(!kernelResult || extent<declared || declared<minimum)continue;
       extent=declared;
     }
     auto *tag=MDTuple::get(module.getContext(),{

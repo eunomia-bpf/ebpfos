@@ -34,6 +34,17 @@ const char *unknown_offset(unsigned n){return hex_asc+n;}
 const char *negative_offset(unsigned n){return hex_asc-(n&3);}
 const char *one_past_offset(unsigned n){return hex_asc+(n%18);}
 const char *overflow_offset(unsigned long n){return hex_asc+(n<<63);}
+extern const unsigned long scalar_word __attribute__((section(".ksyms")));
+const unsigned long *word_result(void){return &scalar_word;}
+struct scalar_record {unsigned first; unsigned long second;};
+extern const struct scalar_record scalar_object __attribute__((section(".ksyms")));
+const struct scalar_record *record_result(void){return &scalar_object;}
+extern const unsigned long scalar_array[4] __attribute__((section(".ksyms")));
+const unsigned long *scalar_offset(unsigned n){return scalar_array+(n&3);}
+__attribute__((btf_decl_tag("ret:ro_mem:1")))
+const struct scalar_record *short_record(void){return &scalar_object;}
+const struct scalar_record *late_short(void){return (const struct scalar_record *)(local_bytes+1);}
+const void *erased_scalar(void){return &scalar_word;}
 '''
 
 def test_readonly_kernel_results(tmp_path):
@@ -58,6 +69,11 @@ def test_readonly_kernel_results(tmp_path):
         assert tags['joined_offset']=='ret:ro_mem:5'
         for name in ('unknown_offset','negative_offset','one_past_offset','overflow_offset'):
             assert name not in tags
+        assert tags['word_result']=='ret:ro_kernel_mem:8'
+        assert tags['record_result']=='ret:ro_kernel_mem:16'
+        assert tags['scalar_offset']=='ret:ro_kernel_mem:8'
+        assert tags['short_record']=='ret:ro_mem:1'
+        assert 'late_short'not in tags and 'erased_scalar'not in tags
     assert phases[0]['late_result']=='ret:ro_mem:8'
     assert phases[0]['late_forward']=='ret:ro_mem:6'
     assert phases[1]['late_result']=='ret:ro_kernel_mem:8'

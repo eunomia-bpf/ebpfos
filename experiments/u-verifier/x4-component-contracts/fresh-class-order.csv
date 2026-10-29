@@ -1,0 +1,56 @@
+rank,stage,failure_class,affected_components,affected_functions,record_source,status
+1,storage,storage: LLVM ERROR: live Linux allocation lacks real kernel storage,6412,8747,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+2,verified_load,program_context,5521,5757,experiments/wk-whole-kernel/extract/component-failure-classes.csv,larger family open; old producer alignment already addressed; preserve original diagnostics
+3,discovery,unbound_entry,2737,3734,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+4,codegen,codegen: x86 inline assembly reached BPF backend,2004,2724,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+5,discovery,boot_only,1764,1764,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+6,verified_load,other,1255,1444,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+7,verified_load,return_abi,698,792,experiments/wk-whole-kernel/extract/component-failure-classes.csv,U active: NULL and permanent scalar-region results; whole-image delta unmeasured
+8,trusted_load,other,606,770,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+9,trusted_load,unresolved_symbol,355,447,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+10,verified_load,unresolved_symbol,355,447,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+11,codegen,codegen: unimplemented opcode,314,545,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+12,codegen,codegen: unsupported LLVM opcode,64,89,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+13,verifier,native_call_permission,47,55,experiments/wk-whole-kernel/extract/component-failure-classes.csv,VERIFY2 claimed
+14,verified_load,call_structure,19,33,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+15,codegen,codegen: A call to built-in function '<symbol>' is not supported.,15,22,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+16,trusted_load,btf_prototype,12,19,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+17,verified_load,btf_prototype,12,19,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+18,trusted_load,lock_state,11,16,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+19,verified_load,lock_state,11,16,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+20,verifier,pointer_provenance,11,14,experiments/wk-whole-kernel/extract/component-failure-classes.csv,VERIFY3 claimed
+21,verifier,memory_write_authority,11,12,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+22,verifier,no_diagnostic,7,7,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+23,verified_load,attachment,4,5,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+24,trusted_load,call_structure,3,7,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+25,verifier,offset_bounds,3,3,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+26,codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills ZSTD_decodeLi",1,1,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+27,codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills ZSTD_decompre",1,8,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+28,codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills add_range_wit",1,2,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+29,codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills adjust_scalar",1,21,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+30,codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills bpf_patch_ins",1,1,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+31,codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills con_scroll sl",1,2,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+32,verifier,ownership,1,1,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+33,verifier,field_authority,1,1,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+34,verifier,loop_bound,1,1,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+35,verifier,other,1,1,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+36,codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills record_print_",1,2,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+37,codegen,codegen: unsupported variadic function ABI,1,1,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+38,codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills verifier_remo",1,2,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred
+39,discovery,native_only_holder,1,2,experiments/wk-whole-kernel/extract/component-failure-classes.csv,retained actual failure; frozen producer; no gain inferred

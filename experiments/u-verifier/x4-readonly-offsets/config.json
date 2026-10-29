@@ -1,7 +1,7 @@
 {
   "item": "X4",
   "class": "return_abi; finite offsets into checked read-only byte buffers",
-  "status": "Compiler and focused KVM checks pass. Fresh complete make -k -j2 test is running; final receipt pending. The preceding complete run had359 compiler passes/198 unsupported and1750 host passes/20 skips/135 deselected, with9 setup errors in FORMAL Core.StateContract. All9 certificate cases subsequently passed on retry; failed logs remain retained. X4 remains active.",
+  "status": "Compiler unit, focused KVM and full make test pass. X4 remains active; whole-image gain unmeasured.",
   "rule": "Reuse the checked result rule. Accumulate original GEP index ranges and signed constant offsets with checked arithmetic, then describe the suffix common to every possible result. The upstream verifier independently proves every exit against actual storage and bounds. No instruction changes, runtime check, new KOperation or separate verifier.",
   "compiler": "Production readonly_results.h uses the existing original-source index range analysis for masks, guards and induction bounds. Unknown, negative, overflowing and one-past results receive no inferred extent. Existing explicit extents are never shortened to force admission. Mixed permanent and program-held roots retain the weaker lifetime.",
   "kernel": {
@@ -15,7 +15,7 @@
   "validation": {
     "unit": "IR instruction identity, idempotence, source masks and guards, scaled and backward offsets, checked forwarding, mixed roots, unknown/negative/one-past/overflow controls. unit-final-exit.json rc0.",
     "KVM": "Final paired bounded-offset run plus original constant-offset regression:31 loads in4 guests. Two bounded native entries publish, execute and restore original pointers and bytes. Ordinary bounded program executes48; the preceding producer rejects on the same kernel. An explicitly forged2-byte result at offsets up to31 rejects actual memory bounds before execution. Lifetime, native char prototype, weak native result interface and prior ordinary program-lifetime controls still pass. kvm-final-exit.json rc0; first offset run also passed.",
-    "make_test": "Fresh complete make -k -j2 test is running; final receipt pending. The preceding complete run had359 compiler passes/198 unsupported and1750 host passes/20 skips/135 deselected, with9 setup errors in FORMAL Core.StateContract. All9 certificate cases subsequently passed on retry; failed logs remain retained."
+    "make_test": "make -k -j2 test completed rc0:361 compiler passes/198 unsupported;1773 host passes/29 skips/140 deselected. Raw receipt and log: results/u-x4-null-results/make-test-exit.json and make-test.log. Final scalar-object unit and KVM checks pass separately; this is a shared-checkout run, not an immutable whole-image comparison."
   },
   "ranking": "Latest pushed W6 causes.csv keeps return_abi as the next verifier class after the claimed program_context class. W2 has546 affected trusted functions; component census has376 trusted and196 native functions; AOT has129 trusted functions. Cohorts and tiers remain separate and overlapping; no totals or causal gain are inferred from them. Older10-29 compile records remain separate; their load stage failed ENOSPC. EXTRACT successor measurement remains WK scope.",
   "raw": "results/u-x4-readonly-offsets",

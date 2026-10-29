@@ -1,0 +1,27 @@
+{
+  "item": "X4",
+  "class": "return_abi; complete read-only scalar objects",
+  "status": "Generic bounded-result extension; compiler unit, full make test and paired KVM regressions pass. X4 active; whole-image gain unmeasured.",
+  "kernel_commit": "8b7cbb6ecded938c68b2e67c90dcbe14070680e7",
+  "rule": "The existing read-only result contract admits a complete scalar pointee whose resolved BTF size fits the promised span. Pointer/managed fields and incomplete or void objects retain their typed rules. Every exit keeps the existing actual-region/lifetime proof. Native publication additionally checks the complete native pointee size, scalar region and full pointee layout, rather than relying on a pointer\u2019s nominal record name.",
+  "compiler": "Production readonly_results.h describes scalar globals, arrays and records with original-source bounded offsets. LLVM storage and source debug descriptions must be scalar; the inferred span must cover the declared object. Existing invalid or short contracts are preserved. No instruction or runtime check is inserted.",
+  "kernel_image": {
+    "base": "65ab583f13ac6314a71dde44ff55f84612090dae",
+    "patches": [
+      "/workspaces/u-inputs/x4-native-readonly-results/kernel.patch",
+      "/workspaces/u-inputs/x4-null-results/kernel.patch",
+      "/workspaces/u-inputs/x4-scalar-results/kernel.patch"
+    ],
+    "image": "/workspaces/u-inputs/x4-scalar-results/current/bzImage",
+    "scope": "Retained base plus owned patches; not later unrelated kernel HEAD changes. One reused kernel output at /var/tmp/ebpfos-u-x1/kernel."
+  },
+  "validation": {
+    "unit": "unit-final.log: original instruction identity/idempotence; typed integer, array and padded record results; original finite offsets; explicit short span preserved; pointer-bearing, void and undersized source views remain unsupported.",
+    "KVM": "Final6 tests pass:82 fixture load attempts in10 guests (13 scalar-object attempts plus69 prior NULL/read-only attempts). Same scalar object rejects on the old byte-only interface and executes7 on candidate. Typed array reads execute255. Three normally verified native entries return/forward the actual guid_null object and its bytes; pointers and bytes match Native before/during/after publication and restoration. A source eight-byte suffix with the same anonymous record name cannot satisfy a native16-byte object: actual cold publication rejects -EPROTOTYPE. Short/oversized, private, pointer-bearing, void and NULL-for-readable-object controls reject without execution. Private native controls can stop at the existing workspace ownership check; prior ordinary-program controls exercise actual lifetime rejection. Initial13-load scalar run is retained separately and excluded from final counts.",
+    "make_test": "make -k -j2 test completed rc0:361 compiler passes/198 unsupported;1773 host passes/29 skips/140 deselected. Raw receipt and log: results/u-x4-null-results/make-test-exit.json and make-test.log. Final scalar-object unit and KVM checks pass separately; this is a shared-checkout run, not an immutable whole-image comparison."
+  },
+  "ranking": "EXTRACT145dd87397 published the fresh complete component table. Return ABI remains U\u2019s active class:698 components/792 functions in the frozen recipe. Program context is larger; its raw byte-context failures include the old producer addressed by U slot alignment. The published other bucket includes those context diagnostics and native variadic ABI failures; preserve that bucket and individual actual errors rather than treat it as a single new rule. VERIFY3 owns pointer provenance and VERIFY2 native-call permission. New numbers are baseline coverage, not this rule\u2019s gain.",
+  "raw": "results/u-x4-scalar-results",
+  "inputs": "/workspaces/u-inputs/x4-scalar-results",
+  "limits": "Focused fixture execution only; no Linux-function or whole-image admission gain. Source/census recipes differ. X4 is not done; no analysis.md is written."
+}
