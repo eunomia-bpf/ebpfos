@@ -1,0 +1,81 @@
+"""Focused L6 rule decisions and real NET_RX callbacks; no image-wide claim."""
+import csv
+import gzip
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+
+import pytest
+from tools.kvm_guest import guest
+
+
+@pytest.mark.guest
+def test_kernel_rule_decisions(request, tmp_path):
+    supplied = os.environ.get('EBPFOS_KERNEL_RULE_INPUTS')
+    if not supplied:
+        pytest.skip('set EBPFOS_KERNEL_RULE_INPUTS to prepared L6 inputs')
+    inputs = Path(supplied)
+    image = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')
+    assert image and output
+    output.mkdir(parents=True, exist_ok=True)
+    memory = subprocess.check_output(['free', '-g'], text=True)
+    (output / 'memory.txt').write_text(memory)
+    assert int(memory.splitlines()[1].split()[-1]) >= 6
+    files = {name: inputs / name for name in ('controller', 'bpftool', 'fixture.ko', 'rule.o')}
+    launch = '''/bin/busybox ln -s busybox /bin/sh
+/bin/busybox mkdir -p /sys/fs/bpf /sys/fs/cgroup
+/bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
+rc=$?
+echo "$rc" > /output/insmod.rc
+if [ "$rc" != 0 ]; then exit "$rc"; fi
+/controller > /output/controller.stdout 2> /output/controller.stderr
+rc=$?
+echo "$rc" > /output/controller.rc
+if [ "$rc" != 0 ]; then exit "$rc"; fi
+attempt=0
+while :; do
+ /bin/busybox rmmod kernel_rule_fixture > /output/rmmod.stdout 2> /output/rmmod.stderr
+ rc=$?
+ if [ "$rc" = 0 ] || [ "$attempt" -ge 100 ]; then break; fi
+ attempt=$((attempt+1))
+ /bin/busybox sleep 0.1
+done
+echo "$rc" > /output/rmmod.rc
+exit "$rc"
+'''
+    (output / 'config.json').write_text(json.dumps(dict(
+        image=str(image), files={k: str(v) for k, v in files.items()},
+        scope='verified pure rules; staged native versions; explicit owner boundary',
+        launch=launch.splitlines()), indent=2) + '\n')
+    guest(tmp_path, output, image, files, launch, 'run', memory_mib=2048,
+          timeout_seconds=180, retire_staging=True)
+
+    def read(name):
+        return gzip.decompress((output / 'run' / (name + '.gz')).read_bytes()).decode()
+
+    for phase in ('insmod', 'controller', 'rmmod'):
+        assert read(phase + '.rc').strip() == '0', read(phase + '.stderr')
+    checks = list(csv.DictReader(io.StringIO(read('checks.csv'))))
+    assert checks and all(row['passed'] == '1' for row in checks)
+    names = {row['check'] for row in checks}
+    assert {'cgroup_canary', 'queued_work_survives_removal', 'rollback_existing_object',
+            'sample_async_inherits', 'orphan_softirq_resolves_own_context',
+            'atomic_rule_update', 'busy_object_boundary_refused',
+            'inner_inherits_removed_rule_decision',
+            'external_rule_create_refused', 'external_rule_update_refused',
+            'rule_kfunc_refused', 'same_table_rule_refused',
+            'disjoint_table_rule', 'joined_first_table', 'joined_second_table',
+            'context_from_first_use',
+            'context_write_refused', 'context_overread_refused'} <= names
+    links = json.loads(read('links.json'))
+    rules = [link for link in links if link['type'] == 'kernel_rule']
+    assert len(rules) == 1 and rules[0]['versions'] == 1 and rules[0]['epoch']
+    assert not rules[0]['detached']
+    cost = list(csv.DictReader(io.StringIO(read('cost.csv'))))
+    assert len(cost) == 32 and all(int(row['iterations']) == 100_000 for row in cost)
+    assert {row['order'] for row in cost} == {'0', '1'}
+    for name in ('checks.csv', 'sampling.csv', 'cost.csv', 'links.json'):
+        (output / name).write_text(read(name))

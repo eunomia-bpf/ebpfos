@@ -1,0 +1,8 @@
+run,kind,verdict,reason,cgroup_canary,sampling_canary,inherited_napi,rollback,native_ns_median,cached_ns_median,scope,checks,objects,sampled,cached_over_native,native_cycles_median,cached_cycles_median,native_instructions_median,cached_instructions_median,instruction_pair_ratio,trials,selector_encoding,pytest_passed,pytest_skipped,pytest_errors,lit_passed,lit_unsupported
+results/latebind-l6/kvm-1,kvm,fail,devtmpfs_already_created_node,,,,,,,focused_owner_cache,,,,,,,,,,,,,,,,
+results/latebind-l6/kvm-2,kvm,fail,system_pahole_omitted_table_VAR,,,,,,,focused_owner_cache,,,,,,,,,,,,,,,,
+results/latebind-l6/make-test.log,host,fail,FORMAL_X86Switch_rewrite:9_setup_errors,,,,,,,host_diagnostic,,,,,,,,,,,,,,9,,
+results/latebind-l6/kvm-3,kvm,functional_only,functional_pass;wall_time_noisy;cached_cost_unresolved;production_pending,1,1,1,1,17234157,24149718,focused_owner_cache,2103,1000,11,1.401271,,,,,,,prototype_bitmask_superseded,,,,,
+results/latebind-l6/kvm-4,kvm,pass_scoped,functional_pass;same_dispatch_loop;PMU_instruction_parity;timing_variance;production_pending,1,1,1,1,450013.5,369417.0,focused_owner_cache,2216,1000,11,0.820902,1332763.5,1210319.5,2413175.0,2411154.5,0.999581,32,prototype_bitmask_superseded,,,,,
+results/latebind-l6/make-test-retry.log,make_test,pass,shared_Lean_repair;host_and_compiler_suites,,,,,,,host_diagnostic,,,,,,,,,,,,1633,11,0,348,199
+results/latebind-l6/kvm-5,kvm,pass_scoped,set_ID;disjoint_rules;joined_sets;context_only;first_use;NET_RX;production_pending,1,1,1,1,497065.5,529012.0,focused_owner_cache,2264,1000,11,1.064270,1342626.5,1420539.0,2420230.5,2428386.5,0.999998,32,prepared_set_ID,,,,,

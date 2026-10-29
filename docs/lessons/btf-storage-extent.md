@@ -1,5 +1,13 @@
 # Debug storage extents did not always match linked ELF
 
+L6's module had a real ELF operations table, but the system encoder omitted
+its BTF VAR. The older canonical encoder then refused relocatable-module
+variables as unmatched storage. V's prepared v1.31 encoder, with the same
+non-LTO module preparation as L4, emits the table record. The raw refusals
+and corrected BTF are under `results/latebind-l6/fixture-*-build.log` and
+`fixture-*-btf.txt`; the [configuration](../../experiments/v-linking/l6/config.json)
+names both encoders. No verifier rule or kernel storage check was relaxed.
+
 Native debug information can describe objects optimized away or resized by LTO. Emitting all those descriptions as live BTF variables creates an invalid storage inventory.
 
 ## What happened

@@ -1049,3 +1049,12 @@ Recorded 2026-10-29. The kernel image is built ahead of time from eBPF, with ver
 > (approving the late-binding proposal) 就这样, 也去做
 
 Recorded 2026-10-29. Version selection is late binding: versions are bound to nothing, a verified rule program chooses versions per operation, and binding points resolve lazily and cache the result in place, with epoch invalidation. A temporary assistant agent, LATEBIND, implements it (L6).
+
+
+## L6: late binding (2026-10-29)
+
+> Versions are bound to nothing. A rule is a verified eBPF program. It reads an operation's context (task, cgroup, process subtree, netns, object identity, a sampling hash) and returns a set of versions. Rules are loaded, updated and removed through the existing bpf_link interface, and bpftool lists them.
+>
+> A logical operation resolves once, at its outermost binding point. Inner binding points inherit the decision, and work it queues records the decision in the work item. Work with no originating operation is resolved from its own context.
+>
+> L3's cgroup attachment becomes one rule. Remove the separate per-cgroup binding path once the rule path covers it.

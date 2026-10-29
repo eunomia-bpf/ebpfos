@@ -1,0 +1,248 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#define _GNU_SOURCE
+#include "../link/kernel_rule.h"
+#include "../link/entry_bpf.h"
+#include "kernel_rule_fixture.h"
+#include <bpf/bpf.h>
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+#include <linux/btf.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <sys/mount.h>
+#include <sys/stat.h>
+#include <sys/sysmacros.h>
+#include <sys/syscall.h>
+#include <unistd.h>
+
+static FILE *checks;
+static void check(const char *name, long actual, long expected)
+{
+ fprintf(checks, "%s,%ld,%ld,%d\n", name, expected, actual, actual == expected);fflush(checks);
+ if (actual != expected) {fprintf(stderr, "%s: expected %ld got %ld errno=%d\n", name, expected, actual, errno);exit(1);}
+}
+static void write_text(const char *path, const char *value)
+{
+ int fd = open(path, O_WRONLY);check("write_open", fd >= 0, 1);
+ check("write", write(fd, value, strlen(value)), strlen(value));close(fd);
+}
+static int module_btf(void)
+{
+ __u32 id=0;
+ while (!bpf_btf_get_next_id(id, &id)) {
+  struct bpf_btf_info info={};char name[128];__u32 size=sizeof(info);
+  int fd=bpf_btf_get_fd_by_id(id);if(fd<0)continue;
+  info.name=(uintptr_t)name;info.name_len=sizeof(name);
+  if(!bpf_btf_get_info_by_fd(fd,&info,&size)&&!strcmp(name,"kernel_rule_fixture"))return fd;
+  close(fd);
+ }
+ return -1;
+}
+#define INS(code_,dst_,src_,off_,imm_) ((struct bpf_insn){.code=(code_),.dst_reg=(dst_),.src_reg=(src_),.off=(off_),.imm=(imm_)})
+static int rule(int sampling, uint64_t group)
+{
+ struct bpf_insn insns[10];int n=0;
+ insns[n++]=INS(BPF_LDX|BPF_MEM|BPF_DW,2,1,sampling?offsetof(struct bpf_kernel_rule_ctx,sample_hash):offsetof(struct bpf_kernel_rule_ctx,cgroup),0);
+ if(sampling) {
+  insns[n++]=INS(BPF_ALU64|BPF_MOD|BPF_K,2,0,0,100);
+  insns[n++]=INS(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,0);
+  insns[n++]=INS(BPF_JMP|BPF_JNE|BPF_K,2,0,1,0);
+ } else {
+  insns[n++]=INS(BPF_LD|BPF_IMM|BPF_DW,3,0,0,(uint32_t)group);
+  insns[n++]=INS(0,0,0,0,group>>32);
+  insns[n++]=INS(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,0);
+  insns[n++]=INS(BPF_JMP|BPF_JNE|BPF_X,2,3,1,0);
+ }
+ insns[n++]=INS(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,1);
+ insns[n++]=INS(BPF_JMP|BPF_EXIT,0,0,0,0);
+ char log[65536]={};int fd=rt_kernel_rule_load(insns,n,log,sizeof(log),sampling?"sample_rule":"cgroup_rule");
+ FILE *out=fopen(sampling?"/output/sample-verifier.log":"/output/cgroup-verifier.log","w");if(out){fputs(log,out);fclose(out);}
+ check("verified_rule_load",fd>=0,1);return fd;
+}
+static int constant_rule(unsigned mask)
+{
+ struct bpf_insn insns[]={INS(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,mask),INS(BPF_JMP|BPF_EXIT,0,0,0,0)};
+ int fd=rt_kernel_rule_load(insns,2,NULL,0,"version_set");check("constant_rule",fd>=0,1);return fd;
+}
+static struct bpf_link_info link_info(int link)
+{
+ struct bpf_link_info info={};__u32 size=sizeof(info);
+ check("link_info",bpf_link_get_info_by_fd(link,&info,&size),0);
+ check("rule_type",info.type,BPF_LINK_TYPE_KERNEL_RULE);return info;
+}
+static int object(void)
+{int fd=open("/dev/l6-rules",O_RDWR);check("open",fd>=0,1);return fd;}
+static uint32_t sampling_hash(uint64_t identity)
+{return (identity * UINT64_C(0x61c8864680b583eb)) >> 32;}
+int main(void)
+{
+ checks=fopen("/output/checks.csv","w");if(!checks)return 2;fputs("check,expected,actual,passed\n",checks);
+ FILE *dev=fopen("/sys/class/misc/l6-rules/dev","r");unsigned major,minor;
+ check("device_file",!!dev,1);check("device_numbers",fscanf(dev,"%u:%u",&major,&minor),2);fclose(dev);
+ check("device_node",!mknod("/dev/l6-rules",S_IFCHR|0600,makedev(major,minor))||errno==EEXIST,1);
+ struct btf *base=btf__parse("/sys/kernel/btf/vmlinux",NULL);
+ check("vmlinux_btf",libbpf_get_error(base),0);
+ struct btf *types=btf__parse_split("/sys/kernel/btf/kernel_rule_fixture",base);
+ check("module_types",libbpf_get_error(types),0);
+ int btf=module_btf();check("module_btf_fd",btf>=0,1);
+ int type=btf__find_by_name_kind(types,"l6_methods",BTF_KIND_STRUCT),variable=btf__find_by_name_kind(types,"l6_original",BTF_KIND_VAR);
+ check("methods_type",type>0,1);check("original_table",variable>0,1);
+ const char *bodies[]={"l6_step_canary","l6_poll_canary"};uint64_t value[2];int programs[2];
+ for(int i=0;i<2;++i){int id=btf__find_by_name_kind(types,bodies[i],BTF_KIND_FUNC);check("version_function",id>0,1);programs[i]=rt_native_program_load(btf,id,bodies[i]);check("native_version_load",programs[i]>=0,1);value[i]=programs[i];}
+ int map=rt_operations_map_create(btf,type,variable,16,"l6_canary");check("version_table",map>=0,1);
+ uint32_t key=0;check("populate_version_table",bpf_map_update_elem(map,&key,value,BPF_ANY),0);
+ check("bpffs",mount("bpf","/sys/fs/bpf","bpf",0,NULL),0);
+ check("bpftool_rule_load",system("/bpftool prog load /rule.o /sys/fs/bpf/elf_rule type kernel_rule > /output/bpftool-load.stdout 2> /output/bpftool-load.stderr"),0);
+ check("cgroupfs",mount("none","/sys/fs/cgroup","cgroup2",0,NULL),0);
+ check("canary_cgroup",mkdir("/sys/fs/cgroup/canary",0755),0);
+ struct stat group;check("cgroup_identity",stat("/sys/fs/cgroup/canary",&group),0);
+ int cg_rule=rule(0,group.st_ino),sample_rule=rule(1,0);
+ struct bpf_kernel_rule_version version={.operations_count=1,.operations_fds=(uintptr_t)&map};
+ int original=object();check("native_result",ioctl(original,L6_STEP,0),17);
+ int link=rt_kernel_rule_link(cg_rule,&version,1);check("create_rule",link>=0,1);
+ uint64_t epoch=link_info(link).kernel_rule.epoch;
+ check("same_table_rule_refused",rt_kernel_rule_link(sample_rule,&version,1),-1);
+ check("same_table_rule_errno",errno,EBUSY);
+ check("same_table_refusal_preserves_epoch",link_info(link).kernel_rule.epoch,epoch);
+ int other_var=btf__find_by_name_kind(types,"l6_other_original",BTF_KIND_VAR);
+ check("other_table_variable",other_var>0,1);
+ int other_map=rt_operations_map_create(btf,type,other_var,16,"l6_other");check("other_table_map",other_map>=0,1);
+ check("populate_other_table",bpf_map_update_elem(other_map,&key,value,BPF_ANY),0);
+ struct bpf_kernel_rule_version other_version={.operations_count=1,.operations_fds=(uintptr_t)&other_map};
+ int other_rule=constant_rule(1),other_link=rt_kernel_rule_link(other_rule,&other_version,1);
+ check("disjoint_table_rule",other_link>=0,1);
+ int other_object=open("/dev/l6-rules",O_RDWR|O_APPEND);check("other_object",other_object>=0,1);
+ check("disjoint_table_selected",ioctl(other_object,L6_STEP,0),117);
+ check("disjoint_prepare",ioctl(other_object,L6_PREPARE,0),0);
+ check("disjoint_async",ioctl(other_object,L6_ASYNC,0),110);
+ check("disjoint_remove",bpf_link_detach(other_link),0);close(other_link);close(other_rule);
+ check("disjoint_quiescent",ioctl(other_object,L6_QUIESCENT,0),0);
+ check("disjoint_rollback",ioctl(other_object,L6_STEP,0),17);close(other_object);
+ epoch=link_info(link).kernel_rule.epoch;
+ int external_id=btf__find_by_name_kind(types,"methods_type",BTF_KIND_VAR);
+ check("external_variable_btf",external_id>0,1);
+ struct bpf_insn external_insns[]={
+  INS(BPF_LD|BPF_IMM|BPF_DW,2,BPF_PSEUDO_BTF_ID,0,external_id),
+  INS(0,0,0,0,btf),INS(BPF_LDX|BPF_MEM|BPF_W,0,2,0,0),INS(BPF_JMP|BPF_EXIT,0,0,0,0)};
+ char external_log[65536]={};
+ int external=rt_kernel_rule_load(external_insns,4,external_log,sizeof(external_log),"external_input");
+ FILE *external_output=fopen("/output/external-input-verifier.log","w");
+ if(external_output){fputs(external_log,external_output);fclose(external_output);}
+ check("external_program_verified",external>=0,1);
+ check("external_rule_create_refused",rt_kernel_rule_link(external,&version,1),-1);
+ check("external_create_errno",errno,EINVAL);
+ check("external_rule_update_refused",rt_kernel_rule_update(link,external,cg_rule),-1);
+ check("external_update_errno",errno,EINVAL);
+ check("external_refusal_preserves_epoch",link_info(link).kernel_rule.epoch,epoch);
+ close(external);
+ int rcu_lock=btf__find_by_name_kind(base,"bpf_rcu_read_lock",BTF_KIND_FUNC);
+ int rcu_unlock=btf__find_by_name_kind(base,"bpf_rcu_read_unlock",BTF_KIND_FUNC);
+ check("real_kfunc_ids",rcu_lock>0&&rcu_unlock>0,1);
+ struct bpf_insn calls[]={INS(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,rcu_lock),
+  INS(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,rcu_unlock),
+  INS(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,0),INS(BPF_JMP|BPF_EXIT,0,0,0,0)};
+ memset(external_log,0,sizeof(external_log));
+ check("rule_kfunc_refused",rt_kernel_rule_load(calls,4,external_log,sizeof(external_log),"kfunc_input"),-1);
+ check("rule_kfunc_reason",strstr(external_log,"kernel rule programs cannot call kfuncs")!=NULL,1);
+ external_output=fopen("/output/kfunc-input-verifier.log","w");
+ if(external_output){fputs(external_log,external_output);fclose(external_output);}
+ char pid[32];snprintf(pid,sizeof(pid),"%d",getpid());write_text("/sys/fs/cgroup/canary/cgroup.procs",pid);
+ int deferred=object();
+ write_text("/sys/fs/cgroup/cgroup.procs",pid);
+ check("context_from_first_use",ioctl(deferred,L6_STEP,0),17);close(deferred);
+ write_text("/sys/fs/cgroup/canary/cgroup.procs",pid);
+ int canary=object();check("cgroup_canary",ioctl(canary,L6_STEP,0),117);
+ check("prepare_canary_async",ioctl(canary,L6_PREPARE,0),0);
+ write_text("/sys/fs/cgroup/cgroup.procs",pid);
+ int peer=object();check("peer_native",ioctl(peer,L6_STEP,0),17);
+ check("existing_object_cached",ioctl(original,L6_STEP,0),17);
+ check("pin_rule",bpf_obj_pin(link,"/sys/fs/bpf/l6-rule"),0);close(link);
+ link=bpf_obj_get("/sys/fs/bpf/l6-rule");check("reopen_rule",link>=0,1);
+ check("list_rule",system("/bpftool -j link show > /output/links.json"),0);
+ check("remove_rule",bpf_link_detach(link),0);
+ check("detach_epoch",link_info(link).kernel_rule.epoch>epoch,1);
+ check("queued_work_survives_removal",ioctl(canary,L6_ASYNC,0),110);
+ check("old_cached_until_quiescent",ioctl(canary,L6_STEP,0),117);
+ check("inner_inherits_removed_rule_decision",ioctl(canary,L6_INNER,0),117);
+ check("canary_boundary",ioctl(canary,L6_QUIESCENT,0),0);
+ check("rollback_existing_object",ioctl(canary,L6_STEP,0),17);
+ check("rollback_pin_remove",unlink("/sys/fs/bpf/l6-rule"),0);close(link);
+ link=rt_kernel_rule_link(sample_rule,&version,1);check("sampling_rule",link>=0,1);
+ int selected=-1,plain=-1;unsigned sampled=0;
+ for(int i=0;i<1000;++i){int fd=object();long id=ioctl(fd,L6_ID,0);int expected=sampling_hash(id)%100==0;long got=ioctl(fd,L6_STEP,0);check("sample_matches_hash",got,expected?117:17);sampled+=expected;if(expected&&selected<0)selected=fd;else if(!expected&&plain<0)plain=fd;else close(fd);}
+ check("sampling_both_populations",selected>=0&&plain>=0,1);
+ FILE *counts=fopen("/output/sampling.csv","w");fprintf(counts,"objects,selected,predicate\n1000,%u,hash_mod_100_eq_0\n",sampled);fclose(counts);
+ check("orphan_softirq_resolves_own_context",ioctl(selected,L6_ORPHAN,0),110);
+ check("prepare_sample_async",ioctl(selected,L6_PREPARE,0),0);
+ check("busy_object_boundary_refused",ioctl(selected,L6_QUIESCENT,0),-1);check("busy_errno",errno,EBUSY);
+ epoch=link_info(link).kernel_rule.epoch;
+ check("stale_update",rt_kernel_rule_update(link,cg_rule,cg_rule),-1);check("stale_errno",errno,EPERM);
+ check("atomic_rule_update",rt_kernel_rule_update(link,cg_rule,sample_rule),0);
+ check("update_epoch",link_info(link).kernel_rule.epoch>epoch,1);
+ check("sample_async_inherits",ioctl(selected,L6_ASYNC,0),110);
+ check("sample_boundary",ioctl(selected,L6_QUIESCENT,0),0);
+ check("updated_rule_result",ioctl(selected,L6_STEP,0),17);
+ check("sampling_remove",bpf_link_detach(link),0);close(link);
+ check("sampling_peer_boundary",ioctl(plain,L6_QUIESCENT,0),0);
+ check("sampling_peer_rollback",ioctl(plain,L6_STEP,0),17);
+ const char *next_bodies[]={"l6_step_next","l6_poll_next"};int next_programs[2];
+ for(int i=0;i<2;++i){next_programs[i]=rt_native_program_load(btf,btf__find_by_name_kind(types,next_bodies[i],BTF_KIND_FUNC),next_bodies[i]);check("next_native_version",next_programs[i]>=0,1);value[i]=next_programs[i];}
+ int next_map=rt_operations_map_create(btf,type,variable,16,"l6_next");check("next_version_table",next_map>=0,1);
+ check("populate_next_table",bpf_map_update_elem(next_map,&key,value,BPF_ANY),0);
+ int joined_maps[]={map,other_map};
+ struct bpf_kernel_rule_version versions[]={version,
+  {.operations_count=1,.operations_fds=(uintptr_t)&next_map},
+  {.operations_count=2,.operations_fds=(uintptr_t)joined_maps},{}};
+ int second=constant_rule(2),joined=constant_rule(3),empty=constant_rule(4);
+ link=rt_kernel_rule_link(second,versions,4);check("version_set_link",link>=0,1);
+ check("set_boundary",ioctl(plain,L6_QUIESCENT,0),0);check("second_set_selected",ioctl(plain,L6_STEP,0),217);
+ check("second_set_prepare",ioctl(plain,L6_PREPARE,0),0);
+ check("second_set_async",ioctl(plain,L6_ASYNC,0),210);
+ check("select_joined_set",rt_kernel_rule_update(link,joined,second),0);
+ check("joined_boundary",ioctl(plain,L6_QUIESCENT,0),0);check("joined_first_table",ioctl(plain,L6_STEP,0),117);
+ other_object=open("/dev/l6-rules",O_RDWR|O_APPEND);check("joined_other_object",other_object>=0,1);
+ check("joined_second_table",ioctl(other_object,L6_STEP,0),117);
+ check("select_empty_set",rt_kernel_rule_update(link,empty,joined),0);
+ check("empty_first_boundary",ioctl(plain,L6_QUIESCENT,0),0);check("empty_first_table",ioctl(plain,L6_STEP,0),17);
+ check("empty_second_boundary",ioctl(other_object,L6_QUIESCENT,0),0);check("empty_second_table",ioctl(other_object,L6_STEP,0),17);
+ close(other_object);
+ check("restore_second_set",rt_kernel_rule_update(link,second,empty),0);
+ check("restored_set_boundary",ioctl(plain,L6_QUIESCENT,0),0);check("restored_second_set",ioctl(plain,L6_STEP,0),217);
+ close(link);check("last_close_boundary",ioctl(plain,L6_QUIESCENT,0),0);check("last_close_rollback",ioctl(plain,L6_STEP,0),17);
+ close(second);close(joined);close(empty);close(other_map);close(next_map);close(next_programs[0]);close(next_programs[1]);
+ struct l6_cost cost;FILE *timings=fopen("/output/cost.csv","w");
+ fputs("trial,order,iterations,native_ns,cached_ns,native_cycles,cached_cycles,native_instructions,cached_instructions,native_enabled,native_running,cached_enabled,cached_running,result\n",timings);
+ for(int i=0;i<32;++i){
+  cost=(struct l6_cost){.iterations=100000,.order=i&1};
+  check("cached_cost",ioctl(plain,L6_COST,&cost),0);
+  check("native_counter_active",cost.native_cycles>0&&cost.native_instructions>0&&cost.native_running==cost.native_enabled,1);
+  check("cached_counter_active",cost.cached_cycles>0&&cost.cached_instructions>0&&cost.cached_running==cost.cached_enabled,1);
+  check("cost_result",cost.result,UINT64_C(5000950000));
+  fprintf(timings,"%d,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu\n",i,
+   (unsigned long long)cost.order,(unsigned long long)cost.iterations,
+   (unsigned long long)cost.native_ns,(unsigned long long)cost.cached_ns,
+   (unsigned long long)cost.native_cycles,(unsigned long long)cost.cached_cycles,
+   (unsigned long long)cost.native_instructions,(unsigned long long)cost.cached_instructions,
+   (unsigned long long)cost.native_enabled,(unsigned long long)cost.native_running,
+   (unsigned long long)cost.cached_enabled,(unsigned long long)cost.cached_running,
+   (unsigned long long)cost.result);
+ }
+ fclose(timings);
+ /* The upstream verifier must reject writes and out-of-context reads. */
+ struct bpf_insn invalid[]={INS(BPF_ST|BPF_MEM|BPF_DW,1,0,0,1),INS(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,0),INS(BPF_JMP|BPF_EXIT,0,0,0,0)};
+ char log[65536]={};check("context_write_refused",rt_kernel_rule_load(invalid,3,log,sizeof(log),"bad_write"),-1);
+ FILE *rejected=fopen("/output/rejected-write.log","w");if(rejected){fputs(log,rejected);fclose(rejected);}
+ memset(log,0,sizeof(log));
+ invalid[0]=INS(BPF_LDX|BPF_MEM|BPF_DW,0,1,sizeof(struct bpf_kernel_rule_ctx),0);
+ check("context_overread_refused",rt_kernel_rule_load(invalid,3,log,sizeof(log),"bad_read"),-1);
+ rejected=fopen("/output/rejected-read.log","w");if(rejected){fputs(log,rejected);fclose(rejected);}
+ close(selected);close(plain);close(peer);close(canary);close(original);
+ check("elf_rule_unpin",unlink("/sys/fs/bpf/elf_rule"),0);
+ close(cg_rule);close(sample_rule);close(map);close(programs[0]);close(programs[1]);close(btf);
+ btf__free(types);btf__free(base);fclose(checks);return 0;
+}

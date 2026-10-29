@@ -48,7 +48,7 @@ Each guarantee below is obtained by static checks, with no run-time checks.
 
 An operational semantics with:
 - components, each with its dependencies, provided entry points and owned state;
-- versions and their binding scopes;
+- unbound versions, selection rules and cached operation decisions;
 - link transactions, each with an inverse;
 - logical operations with explicit boundaries;
 - unmediated memory access;
@@ -103,7 +103,7 @@ Where the kernel departs from Cordis's assumptions, and how each departure is ha
 1. **No mediating context.** Keys are taken statically: the owned types and the entry points. Effects come from the source effects analysis, and writes are confined to owned types.
 2. **Steps are not atomic.** Each logical operation is made atomic with respect to version changes in three ways:
    - a task changes version only at its syscall boundary;
-   - an object keeps its binding from creation;
+   - an object invalidates its cached decision only when no operation is in flight;
    - old code stays until the stack check retires it.
 3. **Versions entangled on the same objects.** Versions follow objects. For global state and shared helpers, the effects must be identical or commute, or co-running is refused.
 4. **Data effects cannot be reversed.** Objects keep their layout and code until they are freed (draining). Data written into shared objects must satisfy the original's contract.

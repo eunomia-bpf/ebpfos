@@ -14,8 +14,9 @@ these objects; its ioctl interface is replaced, not kept in parallel.
 | Switching versions | `BPF_LINK_UPDATE` | It swaps every target of the link atomically, which is the journal's generation switch. A layout change in an owned type runs the migration epoch inside the update ([shared-data.md](shared-data.md)). |
 | Rolling back | detach (closing the last reference) | Every target returns to the original native code. Old code is retired only after the stack check. |
 | Keeping a link without a process | pin in bpffs | |
-| Selection | a binding rule, resolved late | A rule is a verified eBPF program that maps an operation's context (task, cgroup, process subtree, netns, object, sampling) to a set of versions. Versions are bound to nothing. At the first use of a binding point after a rule change, a resolver runs the rule once and writes the result into the pointer Linux already dispatches through. Binding points are the syscall entry, operations-table pointers, and deferred-work function pointers. Later calls go there directly. Changing or removing a rule advances its epoch, and cached pointers fall back to the resolver at quiescent points. A logical operation resolves once, at its outermost binding point. Inner binding points and the deferred work it queues inherit that decision. A cgroup attachment is one way to write a rule. |
-| Per-object selection | an operations-table object in the style of struct_ops | Its type is generated automatically from the Linux structure's BTF (`file_operations`, `inode_operations`, `sched_class`, `proto`, …), so no interface is written by hand. The rule resolves an object's table at its first use, and the table is cached in the object's operations pointer. |
+| Selection | a verified rule program held by bpf_link | Versions are unbound. A rule reads an operation's task, cgroup, process subtree, netns, object identity and sampling hash and returns a set of versions. Updating or removing it advances its epoch. The separate L3 cgroup attachment is replaced once this rule path covers it. |
+| Per-object selection | an operations-table object in the style of struct_ops | Its type is generated automatically from the Linux structure's BTF (`file_operations`, `inode_operations`, `sched_class`, `proto`, …), so no interface is written by hand. First use after invalidation resolves the rule and stores the selected table in the existing pointer. An object invalidates only with no operation in flight. |
+| Deferred work | Linux's existing work, timer, bio, softirq and NAPI function pointers | An operation resolves at its outermost binding point. Inner bindings and work it queues inherit the decision. Work with no originating operation resolves from its own context. |
 | Inspection | bpftool | `bpftool prog`, `link` and `map` show every version, binding and table. Native versions are marked as staged. |
 
 ## Transaction and link-time checks
@@ -37,11 +38,11 @@ and `link_units.py`; compiler effects live in `tools/componentizer/effects`.
 
 ## Cost
 
-A call to a linked function is a direct jump at its entry, the same as before. Selection per cgroup and per object costs nothing per call: syscall dispatch and operations-table dispatch are already indirect in Linux, and the selected table is resolved at the task's syscall boundary or at object creation.
+A call to a linked function is a direct jump at its entry, the same as before. A cached selection uses Linux's existing indirect dispatch with no added instruction. Resolution runs at first use after a rule change; task pointers invalidate at syscall boundaries, object pointers when no operation is in flight, and shared generated tables through their slots.
 
 ## Upstream shape
 
-The entry-replacement link type, the cgroup attachment and the generated operations-table objects are generic and privileged. The native program type is a staged exception and is removed once every function has a verified version.
+The entry-replacement link type, rule links and generated operations-table objects are generic and privileged. The native program type is a staged exception and is removed once every function has a verified version.
 
 ## Component entry coverage
 
@@ -56,9 +57,8 @@ no separate entry patch, including their `notrace`, `noinstr` and inline code.
 - **Per-process internal direct calls.** Include the private caller chain up
   to its syscall or operations-table binding point. This is the needed chain,
   not a private whole callee graph. Calls inside it stay direct; the cost is
-  code size. Deferred work (softirq, workqueue, timer and I/O
-  completion) carries the decision of the operation that queued it. Work
-  with no originating operation is resolved by the rule from its own context.
+  code size. Interrupts, softirqs and shared workers inherit their originating
+  operation's decision or resolve from their own context when there is none.
 
 ## Packaging and verification
 

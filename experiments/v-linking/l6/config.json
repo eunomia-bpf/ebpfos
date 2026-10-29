@@ -1,0 +1,17 @@
+{
+  "item": "L6",
+  "status": "in_progress",
+  "inputs": "/workspaces/latebind-inputs",
+  "raw": "results/latebind-l6",
+  "kernel_base": "b0fb7a37c",
+  "image": "/workspaces/latebind-inputs/bzImage",
+  "test": "runtime/tests/test_kernel_rule_kvm.py",
+  "compiler": "Clang/LLVM/LLD 18.1.3",
+  "scope": "verified rule programs and generic owner caches; staged native versions; explicit fixture quiescence; no production lifecycle coverage or L3 replacement claim",
+  "kernel_btf_encoder": "system pahole v1.25",
+  "module_btf_encoder": "/workspaces/latebind-inputs/pahole: V prepared v1.31 encoder from /var/tmp/ebpfos-v-l2-bindings/pahole-build/pahole",
+  "module_cflags": "-fno-lto (same debug-storage preparation as L4)",
+  "module_btf_flags": "-j2 --btf_features=encode_force,var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs,attributes,global_var",
+  "cost_measurement": "same object field and compiled loop; alternate order; task PMU cycles/instructions and wall time; 100000 calls per arm",
+  "selector_encoding": "zero or unlisted ID: empty; i: prepared version set i-1; separate rules own disjoint original tables"
+}

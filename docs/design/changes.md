@@ -1,5 +1,7 @@
 # Design changes
 
+- **2026-10-29 (late binding, operator: "Versions are bound to nothing. A rule is a verified eBPF program."):** rules read an operation's task, cgroup, process subtree, network namespace, object identity and sampling hash and return a set of versions. Rules use bpf_link load/update/removal and bpftool inspection. At first use after a rule change, a resolver fills Linux's existing syscall, operations-table or deferred-work pointer; cached calls keep Linux's original dispatch. Rule changes advance an epoch; tasks invalidate at syscall boundaries, objects only with no operation in flight, and shared generated tables through their slots. An operation resolves at its outermost binding point; inner bindings and queued work inherit its decision. Work without an originating operation resolves from its own context. L3's cgroup attachment becomes a rule and its separate path is removed once the rule path covers it. L6 owns implementation and KVM evidence.
+
 This file is baseline v1: the original text plus this supplement, as of 2026-10-25. Changes are added here as dated entries that record the operator's words. Implementation follows only what is written in this file.
 
 - **2026-10-25:** the current staged plan (this section). The end state is unchanged, and no run-time checks are added.

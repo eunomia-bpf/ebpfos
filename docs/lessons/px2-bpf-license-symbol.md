@@ -1,5 +1,10 @@
 # A BPF section name can collide with a global symbol
 
+The L6 rule fixture repeated this source-emission refusal with a variable
+named `license` in section `license`. The [fixture](../../runtime/tests/kernel_rule.bpf.c)
+uses `_license` while keeping the GPL section. This was a Clang preparation
+failure before any program load, not a verifier rejection.
+
 The [October21 linked-body measurement/CSV](../../experiments/eval/witnessed-linked-bodies-20261021/analysis.md) records a packaging variant: source-only compiled-unit linking drops the unused fixture license. Prepared-IR composition avoids an independent BTF-remapping refusal, then a real guest rejects the missing GPL declaration. A separate C++ fixture module restores that declaration using the kernel short-wchar ABI; the default wchar flag first refuses at LLVM linking. The next guest reaches the typed-write-authority rejection. These retained refusals yield no new price; license packaging does not change verifier policy or the Linux body.
 
 The [October19 user-memory continuation](../../experiments/v-verifier/TYPE-CLOSURE-USER-MEMORY-20261019.md)
