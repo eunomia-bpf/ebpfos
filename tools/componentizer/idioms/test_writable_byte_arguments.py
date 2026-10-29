@@ -132,10 +132,12 @@ def main():
  for n in ('source','typed','twice'):run(n+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(n+'.bc'),'-o',a.out/(n+'.o')])
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
  tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
+ # The complete writer span includes sixteen possible bytes and a terminator,
+ # even when the result reads only the first eight bytes.
  extents=[('array_outputs',20),('byte_outputs',16),('void_outputs',7),
           ('fill',40),('move',40),('copy',96),('void_fill',43),
           ('bounded_index',16),('bounded_fill',43),('joined',12),('guarded_index',16),
-          ('loop_outputs',8),('loop_result',17),('invariant_loop',3)]
+          ('loop_outputs',17),('loop_result',17),('invariant_loop',3)]
  for name,extent in extents:
   assert (functions[name],'arg:nonnull',0) in tags,name
   proto=types[types[functions[name]]['target']]

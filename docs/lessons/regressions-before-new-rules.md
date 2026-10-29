@@ -2,6 +2,16 @@
 
 A compiler that gains functions while losing previously admitted ones needs explicit regression ownership. Net improvement alone can hide a damaged common-kernel path.
 
+EXTRACT's required full tests exposed bounded-reader inference replacing a
+writer's argument description with a smaller read footprint. Preserve an
+existing writer span, and combine pending complete writer and reader spans
+before replacing the description. The output-loop fixture now requires the complete
+write span, including its terminator, rather than only the prefix read for its
+result. Its controls retain identical executable bytes and reject incompatible
+source types and literal NULL. Raw repair evidence is in
+`results/extract/writer-contract-completion.log`; it is a compiler metadata
+regression repair, not a new whole-image admission measurement.
+
 The [additional October26 paired replay and CSVs](../../experiments/u-imports/more-loss-inputs-20261026/analysis.md)
 reproduces ten more selected losses with nineteen fresh loads: nine baseline
 objects admit, eight A and two B objects reject. Five A failures concern

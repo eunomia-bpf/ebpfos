@@ -21,17 +21,25 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
   struct Requirement {unsigned index;uint64_t extent;bool nonnull;DIType *source;bool byteWriter;bool sourceNonnull;};
   SmallVector<Requirement,4> writers;
   for(Argument &argument:function.args()) {
-    // A checked fixed read-only region already has its complete byte ABI.
-    if(instructionReaders && function.getAttributes().hasParamAttr(
-        argument.getArgNo(),"ebpfos.fixed.readonly.extent"))continue;
+    // Checked fixed regions and generated writer spans already have their
+    // complete byte ABI. A reader footprint must not erase that contract.
+    if(instructionReaders && (function.getAttributes().hasParamAttr(
+        argument.getArgNo(),"ebpfos.fixed.readonly.extent") ||
+        function.getAttributes().hasParamAttr(argument.getArgNo(),"ebpfos.byte.writer.extent")))continue;
     auto *source=scalarArgumentSource(argument,false,instructionReaders,false,instructionReaders);
     auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(source));
     if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
         pointer->getDWARFAddressSpace())continue;
+    // Readers run before writers too. A pending complete writer span must
+    // survive a smaller read footprint, including reader-only preparation.
+    uint64_t writerExtent=instructionReaders ? writableByteExtent(argument,source) : 0;
     uint64_t extent=instructionReaders ? instructionReaderByteExtent(argument,source) :
         writableEnclosingRecordExtent(argument,source);
     if(recoverRecordViews)extent=recoveredRecordWriterExtent(argument);
     bool byteWriter=recoverRecordViews && extent;
+    if(instructionReaders && extent && writerExtent) {
+      extent=std::max(extent,writerExtent);byteWriter=true;
+    }
     if(!extent && !instructionReaders && !recoverRecordViews) {
       extent=writableByteExtent(argument,source,includeLocal);
       byteWriter=extent!=0;
@@ -70,7 +78,7 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
       if(annotated)continue;
     }
     if(extent)writers.push_back({argument.getArgNo()+1,extent,
-        !instructionReaders || checkedNonnullArgument(argument) ||
+        !instructionReaders || writerExtent || checkedNonnullArgument(argument) ||
             requiresIncomingMemoryObject(argument,extent),source,byteWriter,sourceNonnullArgument(argument)});
   }
   if(writers.empty())return 0;
@@ -142,7 +150,7 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
       function.getArg(index-1)->addAttr(Attribute::get(context,InferredMemoryContractAttribute));
     if(instructionReaders)
       function.getArg(index-1)->addAttr(Attribute::get(context,"ebpfos.instruction.reader.extent",std::to_string(extent)));
-    else if(byteWriter)
+    if(byteWriter)
       // Preserve this required numeric span when outlining hides the stores.
       // The emitted array prototype checks it at every call; the original
       // callee body remains independently verified.
