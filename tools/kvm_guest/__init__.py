@@ -54,9 +54,9 @@ def available_memory_gib():
     raise RuntimeError('MemAvailable is unavailable')
 
 
-def wait_for_guest_memory():
+def wait_for_guest_memory(label='KVM start'):
     while (available:=available_memory_gib())<6:
-        print(f'KVM start waiting: {available} GiB available; repository minimum is 6',flush=True)
+        print(f'{label} waiting: {available} GiB available; repository minimum is 6',flush=True)
         time.sleep(10)
 
 

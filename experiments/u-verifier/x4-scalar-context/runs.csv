@@ -1,0 +1,8 @@
+run,scope,components,verified,trusted,native,seconds,raw
+current-kvm,superseded diagnostic,16,0,16,0,26.767606932669878,results/verify3-context-current/current-kvm
+scalar-before,superseded diagnostic,115,0,115,0,21.19751815032214,results/verify3-context-current/scalar-before
+class-before,previous producer baseline,163,0,163,0,55.07709708157927,results/verify3-context-current/class-before
+class-after,superseded entry-only kernel,163,0,163,0,41.89941677451134,results/verify3-context-current/class-after
+class-after-final,kernel rule before paired callee requirement,163,0,163,0,99.26297531370074,results/verify3-context-current/class-after-final
+paired-before,final matched scalar-output class,163,0,163,0,147.6463183304295,results/verify3-context-current/paired-before
+paired-after,final matched scalar-output class,163,1,162,0,95.72313412930816,results/verify3-context-current/paired-after

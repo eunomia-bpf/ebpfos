@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "scalar_context.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
@@ -67,7 +68,8 @@ inline llvm::Function *appendTrustedEntry(llvm::Module &module,
   auto *pointer = debug.createPointerType(nullptr, 64);
   auto *signature = debug.createSubroutineType(debug.getOrCreateTypeArray({integer, pointer}));
   auto *scope = debug.createFunction(file, entry->getName(), entry->getName(), file, 1,
-      signature, 1, DINode::FlagPrototyped, DISubprogram::SPFlagDefinition);
+      signature, 1, DINode::FlagPrototyped, DISubprogram::SPFlagDefinition,
+      nullptr, nullptr, nullptr, ebpfos::scalarContextAssumptions(source,debug,true));
   scope->replaceUnit(unit);entry->setSubprogram(scope);
   debug.createParameterVariable(scope, "ctx", 1, file, 1, pointer, true);
   for (Instruction &instruction : instructions(entry))

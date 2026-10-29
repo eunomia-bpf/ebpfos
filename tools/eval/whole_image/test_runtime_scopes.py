@@ -2,6 +2,17 @@
 from runtime_scopes import record_runtime_scopes
 
 
+def test_native_scalar_context_assumption_names_its_original_entry():
+    raw = "func 'native_output' relies on verifier option B: native scalar context object (8 bytes)\n"
+    row = dict(function='native_output', verifier_scope_options=[])
+    record_runtime_scopes(row, raw)
+    assert row['function_verifier_scope_options'] == {'native_output': ['B']}
+    assert row['scope_own_runtime_options'] == ['B']
+    caller = dict(function='other_member', verifier_scope_options=[])
+    record_runtime_scopes(caller, raw)
+    assert caller['scope_own_runtime_options'] == []
+
+
 def test_named_runtime_options_do_not_spill_to_caller():
     row = dict(function='caller', verifier_scope_options=['C'])
     record_runtime_scopes(row, "func#1 relies on verifier option F; name='callee'\n"

@@ -64,5 +64,6 @@ class PackedScopeRecords(unittest.TestCase):
         for parent in (0,123):
             with self.subTest(parent=parent),patch('tools.kvm_guest.os.getppid',return_value=123),patch('tools.kvm_guest.ctypes.CDLL',return_value=Libc()),\
                  patch('tools.kvm_guest.wait_for_guest_memory')as guard,patch('tools.kvm_guest.os.execvp',side_effect=RuntimeError('test exec')):
-                with self.assertRaisesRegex(RuntimeError,'test exec'):owned_exec(parent,['unused'])
+                # Model the old controller's real timeout/guest command.
+                with self.assertRaisesRegex(RuntimeError,'test exec'):owned_exec(parent,['timeout','2s','qemu-system-x86_64'])
                 guard.assert_called()

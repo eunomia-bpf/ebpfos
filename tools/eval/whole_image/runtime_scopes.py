@@ -10,12 +10,17 @@ except ImportError:
 USE = re.compile(r"^func#(\d+) relies on verifier option ([A-F]); name='([^']+)'$", re.M)
 LEGACY_USE = re.compile(r'^func#(\d+) relies on verifier option ([A-F])(?:\n|$)', re.M)
 START = re.compile(r'^Validating (.*?)\(\) func#(\d+)\.\.\.$', re.M)
+NATIVE_SCALAR_USE = re.compile(r"^func '([^']+)' relies on verifier option B: native scalar context object \([1248] bytes\)$", re.M)
 
 
 def record_runtime_scopes(row, raw):
     names = {int(m[2]): source_name(m[1]) for m in START.finditer(raw)}
     uses = defaultdict(set)
     unmapped = set()
+    # This source invariant belongs to the native entry whose original store
+    # supplies it, rather than the synthetic load-only BPF caller.
+    for match in NATIVE_SCALAR_USE.finditer(raw):
+        uses[source_name(match[1])].add('B')
     for match in USE.finditer(raw):
         index, option, spelling = int(match[1]), match[2], match[3]
         name = source_name(spelling) if spelling != '<unknown>' else None

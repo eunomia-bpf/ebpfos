@@ -1,0 +1,70 @@
+{
+  "item": "X4/VERIFY3",
+  "status": "Scalar-output rule finished: one ranked entry trusted to verified under B; complete make test and matched KVM pass. Remaining context-family failures stay open.",
+  "ranking": "experiments/wk-whole-kernel/w6/causes.csv rank 4, W2 trusted program_context",
+  "rule": "An administrator source-component native entry or replacement may carry ctx:scalar_rw:OFFSET:BYTES for one originally mandatory complete scalar store. The verifier independently requires a native pointer to an unqualified integer or enum of exactly that size and grants only that bounded writable object. Void, arrays, records, nested pointers, const, type tags, nullable native arguments, other attach types and partial context reads gain nothing. This is source invariant B, not an unconditional object-lifetime proof.",
+  "compiler_fact": "Source DI must describe an ordinary scalar pointee; all uses must fit that object with no NULL test or escape; a full-width original store or atomic RMW must dominate every returning path. Checked callee profiles, reads, compare/exchange, partial writes, conditional writes, varargs and aggregate ABIs supply no fact. Source bodies gain no instruction or check. The same eligible argument receives arg:nonnull for the independently checked global body, marked as an inferred call requirement. Existing explicit contracts remain original; no LLVM nonnull attribute is added. Every BPF caller still proves its actual argument.",
+  "selection": "All 115 W6 context components with scalar/pointer-to-scalar native argument prototypes, plus 48 additional ranked components found by a full-source mandatory-access diagnostic. This conservative superset covers the final stricter store rule; source facts are independently checked against native BTF by the receiving kernel. This is a focused class comparison, not a duplicate whole-image census.",
+  "inputs": "/workspaces/verify3-inputs/context-current",
+  "catalog": "/workspaces/verify3-inputs/context-current/class-catalog.json",
+  "source_ir": "/workspaces/wk-inputs/w2-context/linked-ir.bc",
+  "recipe": "/workspaces/verify3-inputs/context-current/production-recipe.json",
+  "objects": "/workspaces/verify3-inputs/context-current/class-production",
+  "raw": "results/verify3-context-current",
+  "kernel": {
+    "before": "/workspaces/verify3-inputs/context-current/before.bzImage",
+    "after": "/workspaces/verify3-inputs/kernel-build/arch/x86/boot/bzImage",
+    "source_base": "765d0570f91dbc992406fa83b8534f383e6f3583 plus the VERIFY3 scalar-global patch from d6909cfacfadae20f46f7c024616fcd311a2eda3",
+    "candidate_change": "Only btf_scalar_context.h, its btf_ctx_access hook, the access-aux extent and transfer to verifier register state. This is not a build of the current moving kernel HEAD.",
+    "config": "/workspaces/verify3-inputs/kernel-build/.config",
+    "rule_commit": "31a8213c358bbac00feddd47e5cad79f17a52904 (pushed before parent)"
+  },
+  "compiler": "LLVM 18.1.3 core and patched upstream LLVM BPF target from tools/componentizer/whole_kernel/llvm_bpf; current shared extractor, driver, lowerer, storage pass and packager.",
+  "fixture": "Final runtime/tests/test_scalar_context_kvm.py: six valid views load; five execute through real native entry tracing, returning an observed 18 after the original increment. One matching global export exercises native replacement loading. Sixteen unsafe controls, including actual NULL and short global callers, reject in both images.",
+  "setup_diagnostics": [
+    "The initial sixteen alphabetical context targets compile using current production tools; the old context failures give way to argument contracts, with no admission gain.",
+    "An initial run accidentally used archived extraction tools and stock LLVM; it is setup evidence only and was superseded.",
+    "The initial broader compiler predicate also allowed mandatory reads and forwarded requirements; no candidate class measurement used it. The final rule requires an original full-width store on every returning path.",
+    "Initial kernel compile used a nonexistent btf_type_is_restrict helper; corrected to the upstream BTF kind before any candidate guest.",
+    "Module setup needed vmlinux.symvers and modules_prepare. The first fixture pytest invocation used an unsupported option and ran no guest.",
+    "The first full make test hit an unrelated missing LLVM Operator.h include in append_static_vars.cpp. The include is repaired and a new complete make test is running.",
+    "The first candidate enabled the rule for FENTRY only. Production component loads use TRACE_REPLACE, so that comparison could not apply the new rule. The final kernel covers both native entry forms.",
+    "With replacement loading enabled, fpu_thread_struct_whitelist reaches its independent body and exposes the frozen producer's nullable scalar global argument. The final compiler emits its checked arg:nonnull requirement together with the context source assumption.",
+    "The initial replacement fixture had no matching global export and failed cold native-prototype matching (-91) after successful body verification. The corrected fixture retains the matching unsigned-long export and passes the complete paired KVM controls.",
+    "Full make test #3 passed before the final paired requirement emission: 1767 host tests and 360 compiler cases passed. Complete make test #4 checks the final producer.",
+    "Full make test #4: all 361 compiler cases passed; seven host checks failed under transient low memory (five configured-source memory guards and two lifecycle timing checks). All fourteen affected lifecycle/layout checks pass in a focused run with memory available. Shared guest-launch memory handling was also updated by its owner; full make test #5 is the final retry.",
+    "Full make test #5 exposed a stale launcher control that expected a memory wait for the dummy host command unused. Its fixture now contains the real timeout/QEMU command, and the focused checks pass.",
+    "Full make test #6 was stopped after host failures recurred with about 4 GiB available. Configured source intake now uses the existing common wait/retry guard instead of raising a source failure during temporary low memory. The threshold remains 6 GiB; ordinary host lifecycle commands retain their owner's separate guest-only guard fix.",
+    "Final full make test #7 validates the paired compiler emission, corrected launcher control and shared source-memory deferral. Earlier full-suite failures and stopped runs remain in raw output."
+  ],
+  "results": {
+    "entries_before": {
+      "verified": 0,
+      "trusted": 163,
+      "native": 0
+    },
+    "entries_after": {
+      "verified": 1,
+      "trusted": 162,
+      "native": 0
+    },
+    "gained_entry_functions": [
+      "fpu_thread_struct_whitelist"
+    ],
+    "losses_in_measured_class": 0,
+    "scope": "B",
+    "whole_image_weakest_copy_total": "unmeasured; WK owns the full census",
+    "paired_runs": [
+      "results/verify3-context-current/paired-before",
+      "results/verify3-context-current/paired-after"
+    ]
+  },
+  "make_test": {
+    "raw": "results/verify3-context-current/make-test-7.log",
+    "exit": 0,
+    "host_passed": 1785,
+    "host_skipped": 29,
+    "compiler_passed": 361,
+    "compiler_unsupported": 198
+  }
+}

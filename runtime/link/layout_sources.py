@@ -10,6 +10,7 @@ import subprocess
 from runtime.native.native_build import compiler_command, recipe_commands
 from tools.componentizer.native_set.compile_original_unit import configured_source_root
 from runtime.link.layout_users import discover
+from tools.kvm_guest import wait_for_guest_memory
 
 
 def recipe(build, command, source_tree=None):
@@ -73,9 +74,8 @@ def scan_archive(build, archive, types, *, plugin, out, source_tree=None):
     with archive.open('rb') as stream:
         if stream.read(8) != b'!<thin>\n':
             raise ValueError('configured layout intake requires a thin image archive')
+    wait_for_guest_memory('configured source compilation')
     memory = subprocess.check_output(['free', '-g'], text=True)
-    if int(memory.splitlines()[1].split()[-1]) < 6:
-        raise RuntimeError('less than 6 GB available before configured source compilation')
     (out/'memory.txt').write_text(memory)
     members = subprocess.check_output(['llvm-ar-18', 't', archive], text=True).splitlines()
     selected = sorted(set(types))

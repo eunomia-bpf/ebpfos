@@ -1,0 +1,4 @@
+rank,failure_class,functions,scope,owner
+1,pointer_provenance,117,163 fresh ranked context entries; counts are not added to WK W6,U/VERIFY2/VERIFY3
+2,btf_prototype,44,163 fresh ranked context entries; counts are not added to WK W6,U/VERIFY2/VERIFY3
+3,native_call_permission,1,163 fresh ranked context entries; counts are not added to WK W6,VERIFY2
