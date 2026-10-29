@@ -1,11 +1,13 @@
 """Component failures, private copies and tier attribution use real products."""
 import json
 import subprocess
+import pytest
 
 from runtime.link.components import Components
 from tests.toolchain import build
 from tools.eval.whole_image.component_census import (
     compile_catalog, compile_failure, failed_member, function_rows, load_verdict,
+    refresh_attribution,
 )
 
 
@@ -78,6 +80,8 @@ def test_trusted_is_a_real_successful_load_and_shared_copies_keep_their_tiers():
     assert rows['private']['tier'] == 'trusted'
     assert rows['private']['copy_tiers'] == dict(verified=1, trusted=1)
     assert failed_member('unrelated debug name', ['a', 'private']) is None
+    assert failed_member('unnamed loader failure', ['a']) is None
+    assert failed_member('unsupported instruction calling @private()', ['a', 'private']) is None
 
 
 def test_inlined_member_follows_its_containing_component_load():
@@ -91,6 +95,7 @@ def test_inlined_member_follows_its_containing_component_load():
 def test_llvm_names_the_private_member_whose_codegen_failed():
     diagnostic = 'LLVM ERROR: Cannot select: i32 = cttz\nIn function: private\n'
     assert failed_member(diagnostic, ['entry', 'private']) == 'private'
+    assert failed_member("func 'private' size 1 must be 8", ['entry', 'private']) == 'private'
 
 
 def test_production_loader_builds_without_the_publication_entry_point(tmp_path):
@@ -100,3 +105,69 @@ def test_production_loader_builds_without_the_publication_entry_point(tmp_path):
     result = subprocess.run([loader], capture_output=True)
     assert result.returncode == 2
     assert b'component-load PLAN PREFIX' in result.stderr
+
+
+def test_measurement_timeout_is_not_a_verifier_rejection():
+    timeout = dict(rc=None, outcome='timeout', diagnostic='host deadline')
+    result = load_verdict(dict(members=['entry', 'private']), timeout, dict(rc=0))
+    assert result['tier'] == 'trusted'
+    assert result['failure']['failure_class'] == 'verified_load_timeout'
+    assert result['failure']['failed_member'] is None
+    assert result['verified_load']['rc'] is None
+    result = load_verdict(dict(members=['entry']), timeout, timeout)
+    assert result['tier'] == 'native'
+    assert result['failure']['failure_class'] == 'trusted_load_timeout'
+
+
+def test_saved_attribution_keeps_named_body_evidence_and_removes_container_guesses():
+    component = dict(members=['entry', 'private'])
+    proof = dict(stage='verifier', failed_member='private', failure_class='other',
+                 diagnostic="R1 invalid mem access 'scalar'")
+    failure = dict(stage='trusted_load', failed_member='entry', failure_class='other',
+                   diagnostic='libbpf: failed to resolve extern outside', verified_failure=proof)
+    refresh_attribution(component, failure)
+    assert failure['failed_member'] is None
+    assert failure['failure_class'] == 'unresolved_symbol'
+    assert proof['failed_member'] == 'private'
+    assert proof['failure_class'] == 'pointer_provenance'
+
+
+@pytest.mark.parametrize('outcome', ['timeout', 'kernel_fault'])
+def test_interrupted_load_keeps_other_components_and_tries_trusted_in_a_fresh_guest(tmp_path, monkeypatch, outcome):
+    import re
+    import time
+    from tools.eval.whole_image import component_census as census
+    calls = []
+    class Process:
+        terminated = False
+        def terminate(self):
+            self.terminated = True
+    def guest(work, output, image, files, launch, label, **options):
+        calls.append(label)
+        if len(calls) == 1:
+            process = Process()
+            options['on_serial'](process, b'\x1bc\x1b[2JCENSUS_LOAD 0 verified\n')
+            if outcome == 'timeout':
+                time.sleep(.05)
+                assert process.terminated
+            else:
+                census.packed(output/(label+'-serial.log.gz'),
+                              b'BUG: TASK stack guard page was hit\nOops: stack guard page\n')
+            raise RuntimeError('guest incomplete')
+        census.packed(output/label/'launch.rc.gz', b'0')
+        for index, tier in re.findall(r'echo CENSUS_LOAD (\d+) (verified|trusted)', launch):
+            census.packed(output/label/f'{index}.{tier}.json.gz', b'{"rc":0}')
+            census.packed(output/label/f'{index}.{tier}.functions.json.gz', b'[]')
+            for kind in ('libbpf', 'verifier'):
+                census.packed(output/label/f'{index}.{tier}.{kind}.gz', b'')
+    monkeypatch.setattr(census, 'guest', guest)
+    monkeypatch.setattr(census, 'prepare', lambda entries, directory: None)
+    (tmp_path/'kvm').mkdir()
+    components = [dict(members=['a'], entry_points=['a']), dict(members=['b'], entry_points=['b'])]
+    result = census.measure_batch(components, {0: [dict(target='a')], 1: [dict(target='b')]},
+                                  [0, 1], tmp_path/'loader', tmp_path/'image', tmp_path,
+                                  tmp_path, 'test', load_timeout=.01)
+    assert len(calls) == 3
+    assert result[0]['tier'] == 'trusted'
+    assert result[0]['failure']['failure_class'] == 'verified_load_'+outcome
+    assert result[1]['tier'] == 'verified'

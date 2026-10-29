@@ -27,43 +27,6 @@ static struct bpf_object *census_open(const char *path,
 #undef main
 #undef bpf_object__open_file
 
-static void census_json_string(FILE *file, const char *value)
-{
- fputc('"', file);
- for (const unsigned char *p = (const unsigned char *)value; *p; ++p) {
-  if (*p == '"' || *p == '\\') fputc('\\', file);
-  if (*p < 32) fprintf(file, "\\u%04x", *p);
-  else fputc(*p, file);
- }
- fputc('"', file);
-}
-
-static int census_resident_functions(FILE *file)
-{
- bool comma = false;
- for (size_t i = 0; i < count; ++i) {
-  struct bpf_prog_info info = {};uint32_t size = sizeof(info);
-  if (bpf_prog_get_info_by_fd(entries[i].fd, &info, &size)) return -errno;
-  uint32_t nfunctions = info.nr_func_info;
-  struct bpf_func_info *functions = calloc(nfunctions, sizeof(*functions));
-  if (!functions) return -ENOMEM;
-  memset(&info, 0, sizeof(info));size = sizeof(info);
-  info.nr_func_info = nfunctions;info.func_info = (uintptr_t)functions;
-  info.func_info_rec_size = sizeof(*functions);
-  int rc = bpf_prog_get_info_by_fd(entries[i].fd, &info, &size);
-  if (rc) {free(functions);return -errno;}
-  for (uint32_t j = 0; j < nfunctions; ++j) {
-   const struct btf_type *type = btf__type_by_id(bpf_object__btf(objects->bpf), functions[j].type_id);
-   if (!type || !btf_is_func(type)) {free(functions);return -EINVAL;}
-   const char *name = btf__name_by_offset(bpf_object__btf(objects->bpf), type->name_off);
-   if (comma) fputc(',', file);
-   census_json_string(file, name);comma = true;
-  }
-  free(functions);
- }
- return 0;
-}
-
 int main(int argc, char **argv)
 {
  if (argc != 4 || (strcmp(argv[3], "verified") && strcmp(argv[3], "trusted"))) {
@@ -105,17 +68,7 @@ int main(int argc, char **argv)
  fprintf(result, "{\"rc\":%d,\"stage\":\"%s\",\"tier\":\"%s\",\"programs\":%zu,"
          "\"verifier_log_bytes\":%zu,\"verifier_log_full\":%s}\n",
          rc, stage, argv[3], count, used, used >= census_log_size-1 ? "true" : "false");
- /* Record actual resident bodies, including private copies, rather than
-  * inferring that every definition in .text reached BPF_PROG_LOAD.
-  */
  fclose(result);
- snprintf(path, sizeof(path), "%s.functions.json", argv[2]);
- result = fopen(path, "w");
- if (!result) return 3;
- fputc('[', result);
- int info_rc = rc ? 0 : census_resident_functions(result);
- fputs("]\n", result);fclose(result);
- if (info_rc) return 3;
  /* Process exit closes all program/map fds. No entry link was created. */
  return 0;
 }

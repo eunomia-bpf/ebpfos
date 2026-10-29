@@ -16,6 +16,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 from runtime.link.components import Components
@@ -45,13 +46,12 @@ def failed_member(text, members):
     """Attribute only a compiler-named member, never an arbitrary group root."""
     patterns = [r'(?:missing source member|native entry needs physical ABI lowering|native import needs its original C register ABI): ([^\s]+)',
                 r'(?m)^In function:\s*([^\s]+)',
-                r'(?:in function|function|Function):? [\'\"]([^\'\"]+)[\'\"]',
-                r'@([^\s(]+)\(']
+                r'(?:in function|function|Function|func):? [\'\"]([^\'\"]+)[\'\"]']
     for pattern in patterns:
         for found in re.finditer(pattern, text):
             if found[1] in members:
                 return found[1]
-    return members[0] if len(members) == 1 else None
+    return None
 
 
 def compile_failure(component, refusal, output, ordinal):
@@ -89,8 +89,8 @@ def compile_failure(component, refusal, output, ordinal):
         text = log.read_text(errors='replace') if log else refusal['reason']
         stage = log.stem.split('.')[-1] if log else 'compile'
     diagnostic = message(text)
-    from tools.eval.whole_image.report import cause
-    category = cause(dict(compiled=False, compiler_stage=stage, compiler_message=diagnostic))
+    from tools.eval.whole_image.report import compiler_cause
+    category, _ = compiler_cause(dict(compiled=False, compiler_stage=stage), text)
     # These extractor diagnostics name the unavailable symbol after a colon.
     # The symbol is attribution, not a separate failure class per callee.
     for prefix, common in [('missing source member:', 'missing_source_member'),
@@ -110,19 +110,25 @@ def load_verdict(component, verified, trusted, verified_log='', trusted_log=''):
                    and c['function'] in component['members']), None)
     tier = 'verified' if verified['rc'] == 0 else 'trusted' if trusted and trusted['rc'] == 0 else 'native'
     failure = None
-    if verified['rc']:
+    if verified.get('outcome') in {'timeout', 'kernel_fault'}:
+        failure = dict(stage='measurement', failure_class='verified_load_'+verified['outcome'],
+                       failed_member=None, diagnostic=verified['diagnostic'])
+    elif verified['rc']:
         diagnostic, _ = verifier_failure(verified_log)
         failure = dict(stage='verifier' if failed else 'verified_load', failure_class=classify(diagnostic),
-                       failed_member=failed['function'] if failed else failed_member(verified_log, component['members']),
+                       failed_member=failed['function'] if failed else failed_member(diagnostic, component['members']),
                        diagnostic=diagnostic)
         if verified.get('verifier_log_full') and verified['rc'] == -28:
             failure.update(stage='diagnostic', failure_class='verifier_log_full')
-    if tier == 'native' and trusted:
+    if tier == 'native' and trusted and trusted.get('outcome') in {'timeout', 'kernel_fault'}:
+        failure = dict(stage='measurement', failure_class='trusted_load_'+trusted['outcome'],
+                       failed_member=None, diagnostic=trusted['diagnostic'], verified_failure=failure)
+    elif tier == 'native' and trusted:
         diagnostic, _ = verifier_failure(trusted_log)
         # Preserve the proof failure separately from a later trusted fixup or
         # relocation failure. Neither is a host dependency-screen verdict.
         failure = dict(stage='trusted_load', failure_class=classify(diagnostic),
-                       failed_member=failed_member(trusted_log, component['members']),
+                       failed_member=failed_member(diagnostic, component['members']),
                        diagnostic=diagnostic, verified_failure=failure)
     return dict(tier=tier, failure=failure, body_checks=checks,
                 verified_load=verified, trusted_load=trusted)
@@ -138,12 +144,26 @@ def function_rows(components, records):
         # uses the weakest resident copy, while keeping every copy's outcome.
         tier = max((record['tier'] for _, record in instances), key=TIER_ORDER.get)
         yield dict(function=name, tier=tier, component_copies=len(instances),
+                   compiled=any(record.get('compiled', False) for _, record in instances),
+                   compiled_component_copies=sum(bool(record.get('compiled')) for _, record in instances),
                    verifier_scope_options=None,
                    verifier_scope_status='unrecorded by the retained source-image recipe',
                    copy_tiers=dict(Counter(record['tier'] for _, record in instances)),
                    components=[identifier for identifier, _ in instances],
                    failures=[dict(component=identifier, **record['failure'])
                              for identifier, record in instances if record.get('failure')])
+
+
+def refresh_attribution(component, failure):
+    """Report saved diagnostics with the current reader, without new loads."""
+    if not failure:
+        return
+    if failure['stage'] != 'measurement':
+        if failure['stage'] in {'verified_load', 'trusted_load'} or not failure.get('failed_member'):
+            failure['failed_member'] = failed_member(failure['diagnostic'], component['members'])
+        if failure['stage'] in {'verifier', 'verified_load', 'trusted_load'}:
+            failure['failure_class'] = classify(failure['diagnostic'])
+    refresh_attribution(component, failure.get('verified_failure'))
 
 
 def build_loader(config, out):
@@ -193,7 +213,7 @@ def compile_catalog(catalog, source, output, *, jobs, resume=False, window=256, 
             print('compile component group '+str(number), flush=True)
             # The root catalog retains the discovery data. Extractors consume
             # only these unmodified component records, never a new partition.
-            compiled, refusals = compile_components(Components(dict(components=selected)), source,
+            compiled, refusals = compile_components(Components({**catalog.catalog, 'components': selected}), source,
                                                    part, jobs=jobs, **config)
         for entry in compiled:
             local = int(Path(entry['object']).parent.name.removeprefix('component-'))
@@ -206,13 +226,14 @@ def compile_catalog(catalog, source, output, *, jobs, resume=False, window=256, 
     return entries, native
 
 
-def measure_batch(components, entries, indices, loader, image, run, scratch, number):
+def measure_batch(components, entries, indices, loader, image, run, scratch, number,
+                  *, mode='both', load_timeout=120):
     files = {'component-load': loader}
     commands = ['set -e', '/bin/busybox uname -a > /output/uname.txt']
     for index in indices:
         component = components[index]
         directory = scratch/f'plan-{index}'
-        directory.mkdir()
+        directory.mkdir(exist_ok=True)
         group = []
         bindings = defaultdict(list)
         for binding in component.get('entry_bindings', ()):
@@ -230,29 +251,108 @@ def measure_batch(components, entries, indices, loader, image, run, scratch, num
                 files[f'plan-{index}/'+path.name] = path
         prefix = '/output/'+str(index)
         plan = '/plan-'+str(index)+'/image.tsv'
-        commands += [f'/component-load {plan} {prefix}.verified verified > {prefix}.verified.libbpf 2>&1',
-                     f'if ! /bin/busybox grep -q \'"rc":0,\' {prefix}.verified.json; then',
-                     f' /component-load {plan} {prefix}.trusted trusted > {prefix}.trusted.libbpf 2>&1',
-                     'fi']
+        def attempt(tier):
+            return [f'echo CENSUS_LOAD {index} {tier}',
+                    f'/component-load {plan} {prefix}.{tier} {tier} > {prefix}.{tier}.libbpf 2>&1']
+        if mode != 'trusted':
+            commands += attempt('verified')
+        if mode == 'both':
+            commands += [f'if ! /bin/busybox grep -q \'"rc":0,\' {prefix}.verified.json; then']
+        if mode != 'verified':
+            commands += attempt('trusted')
+        if mode == 'both':
+            commands += ['fi']
+    commands += ['echo CENSUS_LOAD_DONE']
     label = 'batch-'+str(number)
-    guest(scratch/label, run/'kvm', image, files, '\n'.join(commands)+'\n', label,
-          memory_mib=4096, timeout_seconds=1800, retire_staging=True)
+    active, expired, timer, serial = None, None, None, b''
+    def progress(process, data):
+        nonlocal active, expired, timer, serial
+        serial += data
+        while b'\n' in serial:
+            line, serial = serial.split(b'\n', 1)
+            # Firmware may leave ANSI cursor bytes before the first marker.
+            found = re.search(rb'CENSUS_LOAD (\d+) (verified|trusted)\r?$', line)
+            if found or line.strip() == b'CENSUS_LOAD_DONE':
+                if timer:
+                    timer.cancel()
+                active = (int(found[1]), found[2].decode()) if found else None
+                if active:
+                    def stop_load(expected=active):
+                        nonlocal expired
+                        if active == expected:
+                            expired = expected
+                            process.terminate()
+                    timer = threading.Timer(load_timeout, stop_load)
+                    timer.daemon = True
+                    timer.start()
+    try:
+        guest(scratch/label, run/'kvm', image, files, '\n'.join(commands)+'\n', label,
+              memory_mib=4096, timeout_seconds=180+len(indices)*2*load_timeout,
+              retire_staging=True, on_serial=progress)
+    except RuntimeError:
+        transcript = run/'kvm'/(label+'-serial.log.gz')
+        body = read(transcript).decode(errors='replace') if transcript.exists() else ''
+        fault = 'Oops:' in body or 'Kernel panic' in body
+        if expired is None and not (fault and active):
+            raise
+        index, tier = active if fault else expired
+        outcome = 'kernel_fault' if fault else 'timeout'
+        interrupted = dict(rc=None, outcome=outcome, raw_serial=str(transcript))
+        if fault:
+            interrupted['diagnostic'] = next(line for line in body.splitlines()
+                                             if 'BUG:' in line or 'Oops:' in line or 'Kernel panic' in line)
+        else:
+            interrupted.update(seconds=load_timeout,
+                diagnostic=f'{tier} load exceeded {load_timeout} seconds; guest terminated')
+        (run/'kvm'/(label+'-'+outcome+'.json')).write_text(json.dumps(dict(index=index, tier=tier, **interrupted))+'\n')
+        print(f'component {index} {tier} load {outcome}; continuing in fresh guests', flush=True)
+        remaining = [i for i in indices if i != index]
+        recovery = str(number).split('-recovery-', 1)[0]+'-recovery-'+str(index)+'-'
+        measured = measure_batch(components, entries, remaining, loader, image, run, scratch,
+                                 recovery+'remaining', mode=mode, load_timeout=load_timeout) if remaining else {}
+        other = 'trusted' if tier == 'verified' else 'verified'
+        if mode == 'both':
+            saved = measure_batch(components, entries, [index], loader, image, run, scratch,
+                                  recovery+other, mode=other, load_timeout=load_timeout)[index]
+            verified = interrupted if tier == 'verified' else saved['verified_load']
+            trusted = interrupted if tier == 'trusted' else saved['trusted_load']
+            # The isolated successful attempt retains its complete raw logs.
+            isolated = run/'kvm'/('batch-'+recovery+other)
+            def retained_log(kind):
+                path = isolated/f'{index}.{other}.{kind}.gz'
+                return read(path).decode(errors='replace') if path.exists() else ''
+            log = retained_log('verifier')+'\n'+retained_log('libbpf')
+            measured[index] = load_verdict(components[index], verified, trusted,
+                                          log if other == 'verified' else '',
+                                          log if other == 'trusted' else '')
+        else:
+            measured[index] = dict(verified_load=interrupted if mode == 'verified' else None,
+                                   trusted_load=interrupted if mode == 'trusted' else None)
+        return measured
+    finally:
+        if timer:
+            timer.cancel()
     output = run/'kvm'/label
     if read(output/'launch.rc.gz').strip() != b'0':
         raise RuntimeError('component guest did not finish: '+str(output))
     measured = {}
     for index in indices:
-        verified = json.loads(read(output/f'{index}.verified.json.gz'))
+        path = output/f'{index}.verified.json.gz'
+        verified = json.loads(read(path)) if path.exists() else None
         path = output/f'{index}.trusted.json.gz'
         trusted = json.loads(read(path)) if path.exists() else None
-        verified['resident_functions'] = json.loads(read(output/f'{index}.verified.functions.json.gz'))
-        if trusted:
-            trusted['resident_functions'] = json.loads(read(output/f'{index}.trusted.functions.json.gz'))
+        # Older measurements also retained optional symbol diagnostics. They
+        # never decide a component's load result or its private-member tier.
+        for tier, attempt in [('verified', verified), ('trusted', trusted)]:
+            path = output/f'{index}.{tier}.functions.json.gz'
+            if attempt and path.exists():
+                attempt['resident_functions'] = json.loads(read(path))
         def logs(tier):
             return '\n'.join(read(output/f'{index}.{tier}.{kind}.gz').decode(errors='replace')
                              for kind in ('verifier', 'libbpf'))
-        measured[index] = load_verdict(components[index], verified, trusted, logs('verified'),
-                                       logs('trusted') if trusted else '')
+        measured[index] = (load_verdict(components[index], verified, trusted, logs('verified'),
+                                        logs('trusted') if trusted else '') if mode == 'both' else
+                           dict(verified_load=verified, trusted_load=trusted))
     return measured
 
 
@@ -339,16 +439,20 @@ def run(config, output, *, image, jobs=2, batch_size=32, resume=False):
             for index, measurement in measured.items():
                 records[index].update(measurement)
                 packed(output/'components'/f'{index}.json.gz', json.dumps(records[index]).encode())
+    for component, record in zip(components, records):
+        refresh_attribution(component, record.get('failure'))
     functions = list(function_rows(components, records))
     packed(output/'per-function.jsonl.gz', b''.join((json.dumps(row)+'\n').encode() for row in functions))
     packed(output/'per-component.jsonl.gz', b''.join((json.dumps(row)+'\n').encode() for row in records))
     failures = Counter()
     affected = defaultdict(set)
     for record in records:
-        if record.get('failure'):
-            category = record['failure']['stage'], record['failure']['failure_class']
+        failure = record.get('failure')
+        while failure:
+            category = failure['stage'], failure['failure_class']
             failures[category] += 1
             affected[category].update(record['members'])
+            failure = failure.get('verified_failure')
     with (output/'failure-classes.csv').open('w') as stream:
         writer = csv.writer(stream, lineterminator='\n')
         writer.writerow(['stage', 'failure_class', 'components', 'functions'])
@@ -379,7 +483,7 @@ def run_from_args(args):
         config['catalog'] = str(Path(resumed)/'compile/catalog.json')
         config.pop('jobs', None)
         config.pop('batch_size', None)
-    if getattr(args, 'component_catalog', None):
+    if not resumed and getattr(args, 'component_catalog', None):
         config['catalog'] = str(args.component_catalog.resolve())
     recorded_image = config.pop('image', None)
     if resumed:

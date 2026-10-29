@@ -10,5 +10,7 @@
   "tiers": "verified and trusted require successful KVM loads; a failed component stays native as a whole; shared functions report the weakest copy",
   "concurrent_census": "results/wk-20261029T024158Z imports evaluation helpers late and reads compiled_calls.py when retaining the screen; existing evaluation files wait until that run finishes",
   "catalog_origin": "/workspaces/compfix-inputs/l2/catalog-final.json",
-  "resume_command": "EBPFOS_LIBBPF_ARCHIVE=/workspaces/wk-inputs/w2-context/census-libbpf.a python3 -m tools.eval run --resume-components results/screen-census-components-20261029 --jobs 4 --batch-size 32"
+  "resume_command": "EBPFOS_LIBBPF_ARCHIVE=/workspaces/wk-inputs/w2-context/census-libbpf.a python3 -m tools.eval run --resume-components results/screen-census-components-20261029 --jobs 4 --batch-size 32",
+  "load_deadline_seconds": 120,
+  "timeout_policy": "retain timeout or kernel fault as measurement failure with no invented errno; retry the other tier and continue remaining components in fresh KVM guests"
 }
