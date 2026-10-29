@@ -1,0 +1,81 @@
+{
+  "kernel_image": "/workspaces/wk-inputs/w2-context/bzImage",
+  "loader": "/workspaces/wk-inputs/w4-paths/image-link",
+  "bundle": "/workspaces/wk-inputs/w4-paths/image",
+  "coverage": "prepared_configured_source_C_paths",
+  "files": {
+    "low-level": "/workspaces/wk-inputs/w4-paths/low-level"
+  },
+  "setup": [
+    "/bin/busybox mkdir -p /tmp"
+  ],
+  "memory_mib": 8192,
+  "timeout_seconds": 1800,
+  "workloads": [
+    {
+      "name": "syscall",
+      "argv": [
+        "/low-level",
+        "syscall"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3
+    },
+    {
+      "name": "page-fault",
+      "argv": [
+        "/low-level",
+        "page-fault"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3
+    },
+    {
+      "name": "context-switch",
+      "argv": [
+        "/low-level",
+        "context-switch"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3
+    },
+    {
+      "name": "file-fault",
+      "argv": [
+        "/low-level",
+        "file-fault"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3
+    },
+    {
+      "name": "c-paths",
+      "argv": [
+        "/low-level",
+        "c-paths"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3
+    }
+  ]
+}

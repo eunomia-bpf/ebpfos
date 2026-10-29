@@ -32,3 +32,14 @@ Compare the actual frontend's physical arguments with source parameters before r
 ## Related lessons
 
 [Scalarized integer records](scalarized-integer-record-arguments.md), [annotation exclusions](record-shortcut-lost-annotation-exclusions.md), [whole-variable fragments](debug-fragment-whole-variable.md), [recovered parameter consistency](recovered-parameter-node-consistency.md), and [unchanged parameter descriptions](return-abi-versus-parameter-type-facts.md).
+
+W4 exposed the opposite case in a complete prepared source transaction: IPO
+removed a constant scalar slot entirely, while the private helper retained its
+source prototype in BTF. The native-frame check correctly refused the different
+incoming stack area before any entry was published. The source extractor now
+uses direct frontend argument bindings for the private physical prototype and
+retains the original source signature separately. Address escapes, ambiguous
+bindings and removed pointer contracts remain unsupported; native entry
+prototypes are unchanged. The regression compares instruction bodies and refuses
+using the private layout at a native entry. Raw failure:
+`results/wk-w4-paths-02/linked/owner.stderr.gz`.

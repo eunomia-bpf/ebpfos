@@ -50,10 +50,10 @@ def run(config, raw, work):
     work.mkdir(parents=True, exist_ok=True)
     bundle = Path(config['bundle']).resolve()
     files = {name: Path(path).resolve() for name, path in config.get('files', {}).items()}
-    files['image-link'] = Path(config['loader']).resolve()
+    transaction_files = {'image-link': Path(config['loader']).resolve()}
     for path in bundle.iterdir():
         if path.is_file():
-            files['image/'+path.name] = path
+            transaction_files['image/'+path.name] = path
     script = work/'workloads.sh'
     script.write_text(workload_script(config['workloads']))
     files['workloads.sh'] = script
@@ -76,7 +76,10 @@ def run(config, raw, work):
         launch += ['set +e', shlex.join(command)+' > /output/owner.stdout 2> /output/owner.stderr',
                    'status=$?', 'echo "$status" > /output/owner.rc', 'set -e',
                    *baseline.get('teardown', []), 'exit "$status"']
-        guest(work/label, raw, Path(config['kernel_image']), files, '\n'.join(launch)+'\n', label,
+        # Native Linux needs only the workload inputs. Staging thousands of
+        # unused BPF objects bloats its initramfs and changes its free memory.
+        arm_files = {**files, **transaction_files} if arm == 'linked' else files
+        guest(work/label, raw, Path(config['kernel_image']), arm_files, '\n'.join(launch)+'\n', label,
               memory_mib=config.get('memory_mib', 2048), timeout_seconds=config.get('timeout_seconds', 300),
               retire_staging=True)
 

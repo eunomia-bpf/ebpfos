@@ -91,10 +91,20 @@ class GuestLifecycle(unittest.TestCase):
         self.assertIn(b'controller exited before launcher startup', child.stderr)
 
     def test_timeout_kills_term_ignoring_guest(self):
-        child = GuestProcess([sys.executable, '-c',
-            'import signal,time; signal.signal(signal.SIGTERM,signal.SIG_IGN); time.sleep(60)'],
-            timeout=.5)
-        self.assertEqual(child.wait(timeout=8), -signal.SIGKILL)
+        # The timeout can expire before a busy host starts the inner Python.
+        # Keep TERM pending until that process has installed its handler.
+        previous = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM})
+        try:
+            child = GuestProcess([sys.executable, '-c',
+                'import signal,time; signal.signal(signal.SIGTERM,signal.SIG_IGN); '
+                'signal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGTERM}); '
+                'print("ready",flush=True); time.sleep(60)'],
+                timeout=.5, stdout=subprocess.PIPE)
+        finally:
+            signal.pthread_sigmask(signal.SIG_SETMASK, previous)
+        output, _ = child.communicate(timeout=8)
+        self.assertEqual(output, b'ready\n')
+        self.assertEqual(child.returncode, -signal.SIGKILL)
 
     def test_controller_sigkill(self):
         with tempfile.TemporaryDirectory() as tmp:

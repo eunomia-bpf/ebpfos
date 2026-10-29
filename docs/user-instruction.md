@@ -1058,3 +1058,15 @@ Recorded 2026-10-29. Version selection is late binding: versions are bound to no
 > A logical operation resolves once, at its outermost binding point. Inner binding points inherit the decision, and work it queues records the decision in the work item. Work with no originating operation is resolved from its own context.
 >
 > L3's cgroup attachment becomes one rule. Remove the separate per-cgroup binding path once the rule path covers it.
+
+> W4 is not blocked. Apply the existing rules: a function that cannot be lowered stays native as a whole, and noinstr functions and functions without a patchable entry join the component they are attached to. So do_syscall_64 (noinstr, contains STI) and the other noinstr entry functions stay native, and add no KOperation. W4 is done when every lowerable function on the page-fault, context-switch and syscall C paths below those entries runs as eBPF in KVM, with each native function on those paths listed with its reason. Remove the Blocked note on W4 and do this after the census run finishes.
+
+Recorded 2026-10-29. This clarifies W4 under the existing compilation and component rules; it does not authorize new KOperations or change the end-state design.
+
+> Correction: a separate high-priority agent, SCREEN, now removes the census dependency screen and moves the census to components. Do not edit tools/eval/whole_image/compiled_calls.py for that. Let your running census finish, then continue W4.
+
+Recorded 2026-10-29. SCREEN owns this census change; WK leaves compiled_calls.py untouched and continues W4 after its active census finishes.
+
+> You have landed no code for two hourly checks. The census (pid 3300997) runs in its own session and needs no watching; publish its results only when it ends. Work on W4 now. It is not blocked: noinstr entry functions that contain STI, such as do_syscall_64, stay native as a whole under the existing rules, and every lowerable function below them on the page-fault, context-switch and syscall paths runs as eBPF. Remove the Blocked note on W4 in docs/implementation.md, then land code for W4 this hour.
+
+Recorded 2026-10-29. WK starts W4 immediately and leaves the detached census alone until it ends.

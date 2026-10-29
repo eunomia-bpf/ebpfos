@@ -4,6 +4,7 @@
 #include "../native_set/native_entry_convention.h"
 #include "../debug_linkage.h"
 #include "../native_import_names.h"
+#include "private_parameter_abi.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -163,6 +164,12 @@ static int extractComponent(Module *source, const json::Object *component, Strin
     global.setVisibility(GlobalValue::DefaultVisibility);global.setDSOLocal(false);
   }
   debug.finalize();
+  for(auto &function:*module)if(!function.isDeclaration() && !entries.count(function.getName().str())) {
+    if(wk::hasPrunedScalarParameters(function) && !wk::describePrunedPrivateParameters(function)) {
+      errs()<<"private source parameters do not describe the compiled ABI: "<<function.getName()<<'\n';
+      return 1;
+    }
+  }
   // A literal ___ in a native symbol is not a BTF type flavor. Use the
   // shared import spelling so libbpf retains the entire actual symbol.
   for (auto &function:*module) if (function.isDeclaration() && function.getSection()==".ksyms") {

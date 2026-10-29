@@ -197,7 +197,11 @@ echo RT_COMPONENT_COMPLETE
 ''');(fs/'init').chmod(0o755)
     listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
     archive=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],cwd=fs,input=listing,capture_output=True,check=True)
-    initrd=fs.parent/'initramfs.gz';packed(initrd,archive.stdout)
+    initrd=fs.parent/'initramfs.gz'
+    # Whole source images carry many BPF objects. Fast streaming compression
+    # avoids a second complete compressed buffer and long boot preparation.
+    with gzip.open(initrd,'wb',compresslevel=1) as stream:
+        stream.write(archive.stdout)
     # Both arms use the same explicit clock contract. Check actual before/after
     # readbacks as well; forcing a clock is not a cross-CPU synchronization proof.
     args=['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','4','-m',str(memory_mib),'-kernel',str(image),'-initrd',str(initrd),'-append','console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init','-nographic','-no-reboot']

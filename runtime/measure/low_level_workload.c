@@ -5,6 +5,7 @@
 #include <fcntl.h>
 #include <linux/fs.h>
 #include <sched.h>
+#include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -142,6 +143,65 @@ static uint64_t switches(void)
  require(sched_setaffinity(0, sizeof(allowed), &allowed) == 0, "restore affinity");
  return rounds;
 }
+static uint64_t file_faults(void)
+{
+ const size_t pages = 64, page = (size_t)sysconf(_SC_PAGESIZE);
+ const size_t length = pages * page;
+ char name[] = "/tmp/wk-fault-XXXXXX";
+ int fd = mkstemp(name);
+ require(fd >= 0, "file fault backing");
+ require(unlink(name) == 0, "unlink fault backing");
+ unsigned char *buffer = malloc(page);
+ require(buffer != NULL, "file fault buffer");
+ for (size_t i = 0; i < pages; ++i) {
+  memset(buffer, (unsigned char)(i * 13 + 7), page);
+  require(pwrite(fd, buffer, page, i * page) == (ssize_t)page, "file fault contents");
+ }
+ free(buffer);
+ volatile unsigned char *p = mmap(NULL, length, PROT_READ | PROT_WRITE,
+                                MAP_PRIVATE, fd, 0);
+ require(p != MAP_FAILED, "private file mapping");
+ uint64_t sum = 0;
+ for (size_t i = 0; i < pages; ++i) {
+  unsigned char expected = (unsigned char)(i * 13 + 7);
+  require(p[i * page] == expected, "file read fault");
+  p[i * page] ^= 0xa5;
+  require(p[i * page] == (unsigned char)(expected ^ 0xa5), "file private write fault");
+  sum += p[i * page];
+ }
+ require(munmap((void *)p, length) == 0, "discard private mapping");
+ p = mmap(NULL, length, PROT_READ | PROT_WRITE, MAP_PRIVATE, fd, 0);
+ require(p != MAP_FAILED, "remap file pages");
+ for (size_t i = 0; i < pages; ++i)
+  require(p[i * page] == (unsigned char)(i * 13 + 7), "file refault contents");
+ require(mprotect((void *)p, length, PROT_NONE) == 0, "remove mapping access");
+ require(mprotect((void *)p, length, PROT_READ) == 0, "restore read access");
+ struct rlimit core = {0, 0};
+ require(setrlimit(RLIMIT_CORE, &core) == 0, "disable child core dump");
+ pid_t child = fork();
+ require(child >= 0, "protection fault fork");
+ if (!child) { p[0] = 1; _exit(4); }
+ int status;
+ require(waitpid(child, &status, 0) == child && WIFSIGNALED(status) &&
+         WTERMSIG(status) == SIGSEGV, "read-only protection fault");
+ require(p[0] == 7, "protection fault preserves backing");
+ require(munmap((void *)p, length) == 0, "file fault unmap");
+ require(close(fd) == 0, "file fault close");
+ return sum;
+}
+static uint64_t c_paths(void)
+{
+ uint64_t sum = 0;
+ /* One invocation stays inside the owner's single image transaction while
+  * exercising entry, fault, sleep/wake and switch paths repeatedly. */
+ for (unsigned round = 0; round < 4; ++round) {
+  sum += syscalls();
+  sum += faults();
+  sum += switches();
+  sum += file_faults();
+ }
+ return sum;
+}
 static uint64_t block_io(const char *device)
 {
  const size_t length = 4096, blocks = 64;
@@ -177,6 +237,8 @@ int main(int argc, char **argv)
  else if (!strcmp(argv[1], "syscall")) value = syscalls();
  else if (!strcmp(argv[1], "page-fault")) value = faults();
  else if (!strcmp(argv[1], "context-switch")) value = switches();
+ else if (!strcmp(argv[1], "file-fault")) value = file_faults();
+ else if (!strcmp(argv[1], "c-paths")) value = c_paths();
  else if (!strcmp(argv[1], "virtio-blk") && argc == 3) value = block_io(argv[2]);
  else return 2;
  if (strcmp(argv[1], "syscall-cost")) elapsed = now() - start;

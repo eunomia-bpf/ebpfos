@@ -1,18 +1,20 @@
 {
   "item": "W4",
-  "source_run": "results/wk-20261027T160117Z",
-  "scope": "retained compiler blockers; no new compiler or KVM run",
-  "functions": [
+  "scope": "Run every lowerable function below the native C entries under one source image transaction; retain each unlowerable function and attached private copy with its reason",
+  "new_koperations": "none",
+  "native_entry_policy": "Unlowerable entries including do_syscall_64 remain native as whole functions; noinstr and unpatchable functions keep their component attachments",
+  "completion": "merged, make test passes, real KVM execution of the lowerable path functions, and complete native-reason list",
+  "path_roots": [
     "do_syscall_64",
     "__switch_to",
     "do_user_addr_fault"
   ],
-  "new_koperations": "deferred by staged plan",
-  "blocker": {
-    "kind": "operator_action",
-    "requirement": "permit new privileged-instruction KOperations",
-    "operation": "STI",
-    "policy": "docs/design/compilation.md",
-    "evidence": "results/wk-20261027T160117Z/compilation-only.jsonl.gz#id=118"
-  }
+  "inputs": "/workspaces/wk-inputs/w4-paths",
+  "source_catalog": "/workspaces/compfix-inputs/l2/image/catalog.json",
+  "workloads": "experiments/wk-whole-kernel/w4/workloads.json",
+  "native_functions_command": "python3 -m runtime.link.image_native --source /workspaces/wk-inputs/w4-paths --out NATIVE_CSV_DIRECTORY --raw RAW_DIRECTORY",
+  "previous_source_run": "results/wk-20261027T160117Z",
+  "compiler_fix": "tools/componentizer/whole_kernel/private_parameter_abi.h",
+  "rebuilt_image": "/workspaces/wk-inputs/w4-paths/rebuilt-image",
+  "execution_status": "native KVM cases pass; first complete source transaction refused before publication; full source image is rebuilding with the generic private-parameter BTF correction"
 }

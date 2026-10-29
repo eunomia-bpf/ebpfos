@@ -107,3 +107,12 @@ launches. Its initial piped `rg` invocation omitted a search path and read stdin
 an explicit `.` is needed for this source scan. Controller-block tests select
 the innermost launch block, preserving outer function returns; the initial
 outer-block extraction error and corrected controls remain compressed.
+
+The W4 scope test run exposed a startup race in the TERM-refusal fixture: its
+half-second deadline could expire before the inner Python installed SIG_IGN,
+so the correct launcher returned 124 instead of reaching forced kill. Block
+TERM only across launch, restore the controller mask, and let the child
+unblock it after installing its handler. Require its ready output as well
+as SIGKILL, so an unstarted child cannot satisfy the test. The launcher and
+its production timeout stay unchanged. Raw failure is retained in
+`results/wk-w2-current-build/make-test-w4-scope-detached.log`.

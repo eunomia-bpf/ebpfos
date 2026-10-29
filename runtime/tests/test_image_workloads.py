@@ -20,6 +20,8 @@ def test_cycles_compare_with_their_own_native_output(monkeypatch, tmp_path):
     def guest(work, raw, image, files, launch, label, **kwargs):
         cycle = int(label[1:3])
         observed.append(label)
+        assert ('image/program.o' in files) == label.endswith('-linked')
+        assert ('image-link' in files) == label.endswith('-linked')
         out = raw/label
         out.mkdir()
         for name, data in {'launch.rc': '0', 'sample.rc': '0',
@@ -30,6 +32,7 @@ def test_cycles_compare_with_their_own_native_output(monkeypatch, tmp_path):
     monkeypatch.setattr(image_workloads, 'guest', guest)
     bundle = tmp_path/'bundle'
     bundle.mkdir()
+    (bundle/'program.o').write_bytes(b'fixture')
     config = dict(kernel_image=str(tmp_path/'image'), loader=str(tmp_path/'loader'),
                   bundle=str(bundle), coverage='host_orchestration_fixture', cycles=2,
                   baseline_arms={'reference': {}}, workloads=[dict(name='sample', argv=['true'],

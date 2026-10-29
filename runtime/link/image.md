@@ -163,6 +163,19 @@ Without membership
 metadata the receipt describes entry functions only. The workload runner saves
 this result alongside its raw KVM output.
 
+The workload runner stages the BPF objects and loader only in the linked boot.
+Native and other baseline boots receive the workload inputs. The static
+`runtime/measure/low_level_workload.c` program's `c-paths` mode repeatedly runs
+syscalls, anonymous and file-backed faults, protection faults, and pipe-driven
+context switches within one image transaction. Unlowerable entries stay native.
+`python3 -m runtime.link.image_native --source SOURCE_BUILD --out CSV_DIRECTORY
+--raw RAW_DIRECTORY` lists each native member with its holder and compiler
+reason, including a native private copy whose other holders compiled.
+
+Private helpers whose constant scalar arguments were removed by optimization
+keep their original source signature separately and use their actual argument
+list in BTF. Native entry prototypes keep the original C argument layout.
+
 `runtime/tests/test_image_link_kvm.py` exercises multiple objects, real
 nonzero compiler frame records, both eBPF tiers, restoration after workload
 failure and refusal before publication. It is a module fixture, not a

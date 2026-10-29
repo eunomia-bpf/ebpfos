@@ -1,0 +1,30 @@
+{
+  "source_ir": "/workspaces/wk-inputs/w2-context/linked-ir.bc",
+  "catalog": "/workspaces/wk-inputs/w4-paths/catalog.json",
+  "extractor": "/workspaces/wk-inputs/w4-paths/trusted-component",
+  "driver": "/workspaces/wk-inputs/w2-current/compiler/batch-driver",
+  "packager": "/workspaces/wk-inputs/w2-text/native-component",
+  "codegen": "/workspaces/wk-inputs/w2-unreachable/bpf-codegen",
+  "lowering": [
+    "opt-18",
+    "-load-pass-plugin=/workspaces/wk-inputs/w2-current/compiler/x86-ir.so",
+    "-passes=p-x86-lower,verify",
+    "{input}",
+    "-o",
+    "{output}"
+  ],
+  "storage": [
+    "opt-18",
+    "-load-pass-plugin=/workspaces/wk-inputs/w2-current/compiler/native-storage.so",
+    "-passes=ebpfos-native-kernel-globals,verify",
+    "{input}",
+    "-o",
+    "{output}"
+  ],
+  "environment": {
+    "EBPFOS_TYPE_BTF": "/workspaces/wk-inputs/w2-context/vmlinux.btf"
+  },
+  "target_resolver": "/workspaces/wk-inputs/w2-current/compiler/native-targets",
+  "image_btf": "/workspaces/wk-inputs/w2-context/vmlinux.btf",
+  "jobs": 4
+}
