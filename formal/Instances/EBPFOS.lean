@@ -22,6 +22,7 @@ import Instances.EBPFOS.FieldStores
 import Instances.EBPFOS.WordBridge
 import Instances.EBPFOS.ByteEpoch
 import Instances.EBPFOS.FiniteTransfer
+import Instances.EBPFOS.InPlace
 
 /-! The eBPFOS source map is in Instances/EBPFOS/README.md. This import
 exposes the general results but asserts no unchecked kernel refinement. -/

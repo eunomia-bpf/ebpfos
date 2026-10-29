@@ -198,3 +198,15 @@ arena, rather than assuming arbitrary global data can be discarded.
 `finite_records_example.c` checks both retained fields, added-field changes
 and complete surrounding guards. Source/target ownership, native allocation,
 C/compiler extraction and weak-memory interfaces remain explicit.
+
+`InPlace.lean` proves joined `InPlaceHost.growth_epoch/return_epoch` on the
+same byte heap, keeping all current metadata. `growth_ready`, `return_values`
+and `return_ready` discharge the actual plan and untouched-storage facts;
+finite supported owned arenas and original operation boundaries are explicit.
+Return copies current retained values and really zeros retired capacity;
+it does not assume that compaction restores unused words. The host's global
+exterior is zero in this concrete model, while the general algorithm separately
+proves arbitrary ambient byte frames. Matching code/format artifacts, native
+allocation, pointer ownership and extraction remain interfaces.
+`inplace_records.c` illustrates the cold algorithm without a source buffer;
+its driver compares zero-tail exactness, current data and surrounding bytes.

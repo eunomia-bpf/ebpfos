@@ -141,3 +141,11 @@ This does not turn a multi-node upgrade into a global stopped epoch; channel
 admission, retained message formats, remote storage, delivery and crashes
 remain governed by the separate rolling model and its stated interfaces.
 The common `finite-records` native example illustrates only local conversion.
+
+`InPlace.lean` gives `InPlaceBatch.payload/current_return` for a node's stopped
+local batch in one buffer. Arbitrary record counts and both retained fields
+are covered, with explicit retired-capacity clearing on the return path.
+This imposes no distributed global stop or atomic remote migration: storage,
+message formats, delivery, crashes and channel ownership remain in their
+separate model. The native one-buffer array example illustrates only this
+local memory conversion, without a network or C/compiler extraction proof.

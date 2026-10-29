@@ -839,3 +839,12 @@ and the ambient frame agree, despite different added fields/tail contents.
 There is no implicit clearing, old-data replay, source-buffer copy or added
 ordinary-path policy test. Native lifetimes, capacity and compiler/JIT/weak
 memory interfaces remain explicit.
+
+The `Instances/*/InPlace.lean` interpretations now include joined same-heap
+growth and cleared return epochs in a concrete supported host arena, an exact
+current-heap step from certified original eBPF field code, and local rolling
+batch payload conversion. Host plan/default/untouched-storage facts are proved;
+its zero exterior and original boundaries are stated. The eBPFOS code map
+names the portable algorithm and product snapshot/tail-clearing counterparts
+separately. `inplace_records.c` and its example use one reserved word array;
+no general native allocator, pointer graph or C/JIT bridge is claimed.

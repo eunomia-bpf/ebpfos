@@ -301,3 +301,24 @@ The original pointer-to-field resolution and live allocation remain required.
 current-data changes, added-field independence and surrounding guards are
 checked in KVM. C loop extraction and native allocation are not proved by
 that finite run; original ordinary reader/writer bodies are unchanged.
+
+## One-buffer stopped transfers
+
+`EBPFOS.InPlaceCopy.plan_store` derives a
+current-heap copy step, a complete certified original field-store execution
+and the same full field authority. It uses the existing exported body with
+the source and target interpreted as the same current heap. Whole-plan read
+ordering and live caller arguments remain static/original obligations.
+
+| Rule | Implementing code | Remaining interface |
+|---|---|---|
+| `InPlace.input_frame/refines/snapshot`, `grow_safe/compact_safe`, word/frame/bounds/length results | [inplace_records.c](../Examples/inplace_records.c) implements the checked high-to-low growth and low-to-high compaction algorithm as a native illustration. Product [core_fields.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/migrate/core_fields.cpp) and [epoch_snapshot.h](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/link/epoch_snapshot.h) instead use stopped captured source records and publish converted data. | The one-buffer algorithm and static read/write ordering are proved, not extracted from arbitrary generated migration C. No automatic general in-place compiler is claimed. Machine addresses, live buffer extents, object/interior pointers and C/weak-memory semantics stay explicit. |
+| `InPlace.terminates/remaining/return_safe/return_length` | Finite loops in `inplace_records.c`; population bounds and original quiescent snapshot publication in `rt_epoch_snapshot_begin/add/finish/commit`. | Model word stores count actual moves. No native instruction, discovery, scheduler or elapsed-time bound follows. |
+| `InPlace.prepared_eq/epoch/future/available_epoch/available_future` | Original stopped epoch, registry/entry generations and snapshot publication code mapped above. | Whole-state refinement needs static plan values and correct uncovered current storage, plus global operation quiescence and matching compiled formats. The concrete host discharges one finite supported-arena case. |
+| `InPlace.return_retained/retired_zero/return_untouched/return_frame/round_trip/return_ignores_added` | `inplace_return_clear` copies current fields and explicitly clears retired capacity. Product `rt_epoch_snapshot_write` in `epoch_snapshot.h` copies the converted live bytes and zeros `storage_bytes - target_bytes` in the managed tail. | Compaction alone retains the current tail. Exact all-byte round-trip needs the original spare tail to be zero; output independence needs retained data and the ambient frame to agree. Pointer/protocol preservation and arbitrary native migration extraction remain interfaces. |
+| `InPlaceCopy.plan_store` | Actual original field instructions and [field_certificate.h](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/effects/field_certificate.h), original BTF contracts and normal verifier/JIT. | This proves the exact per-field instruction effect and authority. Original caller ownership, compiled loop/source and JIT correspondence are not inferred from the native example. |
+
+The new KVM native example operates on one uint32 array with reserved capacity;
+it compares current fields, tail clearing, complete unchanged byte return,
+added-field independence and guard bytes. It adds no ordinary-path checks or
+wrappers, and is not a general pointer-migration or native compiler proof.
