@@ -1,0 +1,24 @@
+--- a/llvm/lib/Target/BPF/BPFISelLowering.cpp
++++ b/llvm/lib/Target/BPF/BPFISelLowering.cpp
+@@ -114,2 +114,8 @@
+     setOperationAction(ISD::SRA_PARTS, VT, Expand);
+-    setOperationAction(ISD::CTPOP, VT, Expand);
++    // Keep zero counts in registers: the generic CTTZ expander otherwise
++    // chooses a constant-pool lookup when CTPOP itself is marked Expand.
++    setOperationAction(ISD::CTPOP, VT, Custom);
++    setOperationAction(ISD::CTTZ, VT, Expand);
++    setOperationAction(ISD::CTLZ, VT, Expand);
++    setOperationAction(ISD::CTTZ_ZERO_UNDEF, VT, Expand);
++    setOperationAction(ISD::CTLZ_ZERO_UNDEF, VT, Expand);
+@@ -126,6 +132,1 @@
+   }
+-
+-  setOperationAction(ISD::CTTZ, MVT::i64, Custom);
+-  setOperationAction(ISD::CTLZ, MVT::i64, Custom);
+-  setOperationAction(ISD::CTTZ_ZERO_UNDEF, MVT::i64, Custom);
+-  setOperationAction(ISD::CTLZ_ZERO_UNDEF, MVT::i64, Custom);
+@@ -306,2 +307,4 @@
+     report_fatal_error("unimplemented opcode: " + Twine(Op.getOpcode()));
++  case ISD::CTPOP:
++    return expandCTPOP(Op.getNode(), DAG);
+   case ISD::BR_CC:

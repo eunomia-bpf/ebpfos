@@ -1,0 +1,18 @@
+{
+  "item": "C5",
+  "status": "in_progress",
+  "class": "integer zero counts in completed W4 code-generation failures",
+  "class_order": "bit-count-classes.csv",
+  "rule": "LLVM BPF expands CTTZ/CTLZ and their undefined-zero forms at both legal integer widths. Population count uses LLVM standard arithmetic expansion through the target custom-lowering entry to prevent the generic trailing-zero expander from choosing a constant-pool table.",
+  "patch": "tools/componentizer/whole_kernel/llvm_bpf/bit-counts.patch",
+  "production_build": "python3 tools/compiler.py whole-kernel build-native-backend /workspaces/ebpfos-p-inputs/c5/bit-count-codegen-v2 auto /var/tmp/ebpfos-p/c4/production-backend 4",
+  "compiler": "modified upstream LLVM BPF 18.1.3; Clang Ubuntu 18.1.3 frontend",
+  "native_oracle": "same bit_count_fixture.c compiled for native x86 and executed separately inside KVM",
+  "kernel_image": "/workspaces/ebpfos-p-inputs/c5/native-runtime-v2/bzImage",
+  "raw": "results/p-c5/bit-count-guest-v3",
+  "host_test": "tools/componentizer/whole_kernel/test_bit_counts.py",
+  "KVM_test": "tools/componentizer/whole_kernel/test_bit_count_guest.py",
+  "tier_records": "bit-count-functions.csv",
+  "whole_image_gain": "unmeasured; completed W4 records select the rule; no duplicate census or frozen-list replay",
+  "runtime": "ordinary arithmetic; no constant table, native helper, safety check or per-site native stub"
+}

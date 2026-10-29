@@ -44,6 +44,8 @@ One section per trap or learned fact; related records share a topic file. Read a
 
 ## Compilation and lifting
 
+- [BPF zero-count expansion](lessons/bpf-zero-count-expansion.md) — Standard trailing-zero expansion can select an unsupported constant pool; use LLVM's register-only population-count expansion.
+
 - [Verifier liveness exhausted the native stack](lessons/verifier-liveness-native-stack.md) — A heap-backed walk preserves normal verification at legal BPF call depth.
 
 - [CO-RE argument interfaces](lessons/core-argument-interfaces.md) — Native pointer layouts and source access layouts have distinct roles; module argument limits and native context slots remain explicit.

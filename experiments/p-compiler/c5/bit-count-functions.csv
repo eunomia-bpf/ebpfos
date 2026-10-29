@@ -1,0 +1,23 @@
+cpu,function,tier,scope_options_used,verification,static_caller_context_fallback,zero_contract
+v3,bit_counts,ordinary,none,entry,0,source wrapper supplies nonzero arguments to undefined-zero forms
+v3,clz32_zero,ordinary,none,global verified once,0,width at zero
+v3,ctz32_zero,ordinary,none,global verified once,0,width at zero
+v3,clz64_zero,ordinary,none,global verified once,0,width at zero
+v3,ctz64_zero,ordinary,none,global verified once,0,width at zero
+v3,clz32_nonzero,ordinary,none,global verified once,0,nonzero source precondition
+v3,ctz32_nonzero,ordinary,none,global verified once,0,nonzero source precondition
+v3,clz64_nonzero,ordinary,none,global verified once,0,nonzero source precondition
+v3,ctz64_nonzero,ordinary,none,global verified once,0,nonzero source precondition
+v3,pop32,ordinary,none,global verified once,0,all inputs
+v3,pop64,ordinary,none,global verified once,0,all inputs
+v4,bit_counts,ordinary,none,entry,0,source wrapper supplies nonzero arguments to undefined-zero forms
+v4,clz32_zero,ordinary,none,global verified once,0,width at zero
+v4,ctz32_zero,ordinary,none,global verified once,0,width at zero
+v4,clz64_zero,ordinary,none,global verified once,0,width at zero
+v4,ctz64_zero,ordinary,none,global verified once,0,width at zero
+v4,clz32_nonzero,ordinary,none,global verified once,0,nonzero source precondition
+v4,ctz32_nonzero,ordinary,none,global verified once,0,nonzero source precondition
+v4,clz64_nonzero,ordinary,none,global verified once,0,nonzero source precondition
+v4,ctz64_nonzero,ordinary,none,global verified once,0,nonzero source precondition
+v4,pop32,ordinary,none,global verified once,0,all inputs
+v4,pop64,ordinary,none,global verified once,0,all inputs

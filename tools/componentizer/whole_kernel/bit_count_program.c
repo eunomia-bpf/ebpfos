@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/types.h>
+#include <bpf/bpf_helpers.h>
+#include "bit_count_fixture.h"
+SEC("syscall") int bit_counts(struct bit_count_context *s)
+{
+ unsigned int narrow=s->input;
+ unsigned int nz32=narrow?narrow:1;
+ unsigned long nz64=s->input?s->input:1;
+ s->counts[0]=clz32_zero(narrow);
+ s->counts[1]=ctz32_zero(narrow);
+ s->counts[2]=clz64_zero(s->input);
+ s->counts[3]=ctz64_zero(s->input);
+ s->counts[4]=clz32_nonzero(nz32);
+ s->counts[5]=ctz32_nonzero(nz32);
+ s->counts[6]=clz64_nonzero(nz64);
+ s->counts[7]=ctz64_nonzero(nz64);
+ s->counts[8]=pop32(narrow);
+ s->counts[9]=pop64(s->input);
+ return 0;
+}
+char _license[] SEC("license")="GPL";

@@ -29,3 +29,10 @@ Pass `auto` as the source directory to fetch only the pinned BPF target files,
 apply the compiler patches and build against the installed SDK. The source cache and
 build output remain in the chosen build directory; an explicit source directory
 continues to support an offline build.
+
+`bit-counts.patch` uses LLVM's standard expansion for leading and trailing
+zero counts on both legal integer widths. The defined-zero variants return
+the operand width at zero; the undefined-zero variants retain their source
+precondition. The target routes population count through LLVM's register-only
+expansion, avoiding an unsupported constant-pool lookup. These operations use
+ordinary BPF arithmetic, without a helper call or a run-time safety check.

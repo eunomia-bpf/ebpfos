@@ -1,0 +1,69 @@
+"""Compare expanded BPF zero counts against native C inside KVM."""
+import argparse
+import csv
+import gzip
+import io
+import json
+from pathlib import Path
+import subprocess
+
+import pytest
+from tests.toolchain import ROOT, WORK, build, libbpf
+from tools.kvm_guest import guest
+
+
+@pytest.mark.guest
+def test_bit_counts_guest(guest_arguments):
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ['work', 'out', 'image', 'codegen']:
+        parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--before', type=Path)
+    args = parser.parse_args(guest_arguments)
+    work, out = args.work.resolve(), args.out.resolve()
+    work.mkdir(parents=True, exist_ok=True);out.mkdir(parents=True, exist_ok=True)
+    here = Path(__file__).resolve().parent
+    commands = []
+
+    def run(label, argv, failed=False):
+        result = subprocess.run(list(map(str, argv)), capture_output=True)
+        commands.append(dict(label=label, argv=list(map(str, argv)), rc=result.returncode))
+        (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+        (out / (label + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
+        if not failed:
+            result.check_returncode()
+        return result
+
+    flags = ['clang-18', '-O2', '-g', '-gdwarf-5']
+    run('source', [*flags, '-emit-llvm', '-c', here / 'bit_count_fixture.c', '-o', work / 'source.bc'])
+    lowering = build('plan/x86_ir_pass.cpp', plugin=True)
+    run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering),
+        '-passes=p-x86-lower,verify', work / 'source.bc', '-o', work / 'lowered.bc'])
+    if args.before:
+        previous = run('before', [args.before.resolve(), work / 'lowered.bc', '-o', work / 'before.o'], failed=True)
+        assert previous.returncode != 0 and any(message in previous.stderr for message in
+            [b'unimplemented opcode', b'Cannot select'])
+    run('entry', [*flags, '-target', 'bpf', '-I/usr/include/x86_64-linux-gnu',
+        '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'bit_count_program.c', '-o', work / 'entry.bc'])
+    run('link', ['llvm-link-18', work / 'lowered.bc', work / 'entry.bc', '-o', work / 'program.bc'])
+    for cpu in ['v3', 'v4']:
+        run('codegen-' + cpu, [args.codegen.resolve(), '-mcpu=' + cpu, '-stack-size-section', work / 'program.bc', '-o', work / (cpu + '.o')])
+    run('native', [*flags, '-c', here / 'bit_count_fixture.c', '-o', work / 'native.o'])
+    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'),
+        '-I' + str(ROOT / 'kernel/tools/lib'), here / 'bit_count_driver.cpp', work / 'native.o',
+        libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    guest(work / 'guest', out, args.image.resolve(),
+        {'driver': work / 'driver', 'v3.o': work / 'v3.o', 'v4.o': work / 'v4.o'},
+        '/driver /v3.o /v4.o /output > /output/results.csv 2> /output/stderr\necho $? >/output/rc\n',
+        'bit-counts', memory_mib=1024, timeout_seconds=180)
+    raw = out / 'bit-counts'
+    assert gzip.decompress((raw / 'rc.gz').read_bytes()).strip() == b'0'
+    rows = list(csv.DictReader(io.StringIO(gzip.decompress((raw / 'results.csv.gz').read_bytes()).decode())))
+    assert len(rows) == 2 and all(r['comparisons'] == '4096' and r['errors'] == '0' for r in rows)
+    functions = ['clz32_zero', 'ctz32_zero', 'clz64_zero', 'ctz64_zero',
+                 'clz32_nonzero', 'ctz32_nonzero', 'clz64_nonzero', 'ctz64_nonzero', 'pop32', 'pop64']
+    for cpu in ['v3', 'v4']:
+        log = gzip.decompress((raw / (cpu + '.verifier.gz')).read_bytes()).decode()
+        for name in functions:
+            assert log.count('Validating ' + name + '()') == 1
+            assert "('" + name + "') is safe for any args that match its prototype" in log
+        assert 'relies on verifier option' not in log

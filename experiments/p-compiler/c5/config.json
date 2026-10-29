@@ -15,7 +15,7 @@
     "running_snapshot": "WK owns recovery of the frozen current census; this source change is for the normal driver and resume path."
   },
   "ranking_source": "experiments/wk-whole-kernel/w4/analysis.md",
-  "selected_class": "kernel-globals: live Linux allocation lacks real kernel storage",
+  "selected_class": "integer zero counts in completed W4 code-generation failures; native-image storage rule already landed",
   "recorded_class_functions": 213,
   "current_rule": "Native linker labels keep scalar address bits for every source use; source operands and global mutability are preserved. LLVM treats data addresses and interior function addresses as indirect callees.",
   "rule_configuration": "kernel-symbol-config.json",
@@ -33,5 +33,7 @@
   "native_image_rule": "Production storage pass consumes EBPFOS_NATIVE_IMAGE, including its BTF, ELF allocation extents and DWARF. Source recipes pass native_image through the existing compiler environment; detached BTF remains available to other passes.",
   "native_image_configuration": "native-image-config.json",
   "recorded_class_components": 2335,
-  "recorded_class_functions_scope": "213 historical own-function rows, separate from W4 overlapping component counts"
+  "recorded_class_functions_scope": "213 historical own-function rows, separate from W4 overlapping component counts",
+  "bit_count_rule": "LLVM BPF expands CTTZ/CTLZ and their undefined-zero forms at both legal integer widths. Population count uses LLVM standard arithmetic expansion through the target custom-lowering entry to prevent the generic trailing-zero expander from choosing a constant-pool table.",
+  "bit_count_configuration": "bit-count-config.json"
 }

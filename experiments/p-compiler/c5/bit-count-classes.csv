@@ -1,0 +1,5 @@
+rank,class,recorded_component_entries,source,action
+1,named-register assembly,245,experiments/wk-whole-kernel/w4/native-functions,Unlowerable assembly keeps its whole function native; no new KOperation or per-site stub
+2,integer zero counts,126,experiments/wk-whole-kernel/w4/native-functions,Current generic upstream LLVM BPF rule: standard register-only expansion; whole-image gain unmeasured
+3,native frame and return address,39,experiments/wk-whole-kernel/w4/native-functions,Next lowerable compiler class after zero counts
+4,variadic functions,3,experiments/wk-whole-kernel/w4/native-functions,After larger classes
