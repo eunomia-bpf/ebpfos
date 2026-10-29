@@ -1,5 +1,13 @@
 # Native padding is independent of function tracing
 
+The AOTLINK identity image exposed a counting recurrence: objtool creates
+`STT_FUNC` symbols named `__pfx_*` for reserved entry padding after the
+replacement step. They are not additional callable Linux bodies. The image
+tier comparison now excludes those generated labels while retaining the
+original function aliases. The failed pre-boot comparison is retained in
+`results/aotlink-a2/identity-boot.log`; the subsequent native/identity KVM
+comparison runs without weakening the callable-function comparison.
+
 The [56-function scheduler preparation](../../experiments/sc-static-calls/NATIVE-ENTRY-PADDING-20261017.md) reserves 48 ordinary native C entries while keeping existing fentry attributes. Six fastcc bodies, one noinstr entry and one replaceable definition remain refused. A reservation is patch space; it supplies no callable ABI, context lifetime or publication permission.
 
 Clang 18 translates C `patchable_function_entry(21,16)` into LLVM `patchable-function-entry=5` and `patchable-function-prefix=16`. The counters describe bytes after and before the symbol independently. Changing the entry counter must preserve the prefix. Eight host shapes retain all 16 preceding bytes and compare 524,288 result pairs; all 56 source bodies pass LLVM comparison. No original function or kernel entry executes.

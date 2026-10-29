@@ -1,0 +1,214 @@
+"""The identity link must retain local calls, data references and init tables."""
+from pathlib import Path
+import csv
+import shlex
+import subprocess
+import pytest
+
+from tools.aot.elf import ELF
+from tools.aot.link import identity, link
+from tools.aot.manifest import manifest
+
+
+def execute(*args):
+    return subprocess.check_output(args, text=True)
+
+
+def test_identity_relocations_and_init_lifetime(tmp_path):
+    source = tmp_path/'source.c'
+    source.write_text('''
+int global = 9;
+__attribute__((noinline)) static int local(int x) { return x + global; }
+__attribute__((noinline, section(".init.text.boot")))
+int boot(int x) { return local(x); }
+int (*initcall)(int) __attribute__((section(".initcall1.init"))) = boot;
+int regular(int x) { return local(x) + boot(x); }
+''')
+    native, replacement = tmp_path/'native.o', tmp_path/'replacement.o'
+    execute('clang-18', '-O2', '-fno-asynchronous-unwind-tables', '-ffunction-sections',
+            '-c', str(source), '-o', str(native))
+    tiers = tmp_path/'tiers.csv'
+    census = tmp_path/'census.csv'
+    census.write_text('function,tier\nregular,verified\nboot,trusted\n')
+    counts = identity(native, replacement, tiers, census=census)
+    assert counts == dict(verified=0, trusted=0, native=3, replaced_sections=3, mode='identity')
+    rows = list(csv.DictReader(tiers.open()))
+    assert {r['tier'] for r in rows} == {'native'}
+    assert {r['function']: r['offline_tier'] for r in rows} == {
+        'regular': 'verified', 'boot': 'trusted', 'local': ''}
+    old, new = ELF(native), ELF(replacement)
+    new_functions = {name: (index, sec, offset, size)
+                     for index, name, sec, offset, size in new.functions()}
+    for index, name, sec, offset, size in old.functions():
+        after_index, after_sec, after_offset, after_size = new_functions[name]
+        assert index == after_index
+        assert (offset, size) == (after_offset, after_size)
+        assert not new.sections[sec].data  # discarded native section
+        assert new.sections[after_sec].data == old.sections[sec].data
+        assert new.sections[after_sec].name == old.sections[sec].name
+    # The real native linker consumes the moved local symbols and initcall.
+    main = tmp_path/'main.c'
+    main.write_text('extern int regular(int); extern int (*initcall)(int);\n'
+                    'int main(void) { return regular(3) == 24 && initcall(2) == 11 ? 0 : 1; }\n')
+    binary = tmp_path/'linked'
+    execute('clang-18', str(main), str(replacement), '-o', str(binary))
+    subprocess.run([binary], check=True)
+    # The table is loaded read-only, and can be found without runtime code.
+    sections = execute('llvm-readelf-18', '-SW', str(replacement))
+    assert '.rodata.ebpfos.aot.tiers' in sections
+    symbols = execute('llvm-nm-18', str(replacement))
+    assert '__ebpfos_aot_tiers_start' in symbols
+
+
+def test_extended_section_indices(tmp_path):
+    source, native = tmp_path/'source.c', tmp_path/'native.o'
+    source.write_text('int ordinary(void) { return 3; }')
+    execute('clang-18', '-c', str(source), '-o', str(native))
+    elf = ELF(native)
+    while len(elf.sections) < 0xff00:
+        elf.add_section('.empty', b'')
+    selected = {sec for _, _, sec, _, _ in elf.functions()}
+    elf.move_sections(selected)
+    output = tmp_path/'extended.o'
+    elf.write(output)
+    reread = ELF(output)
+    assert all(sec >= 0xff00 for _, _, sec, _, _ in reread.functions())
+    execute('ld.lld-18', '-r', str(output), '-o', str(tmp_path/'relinked.o'))
+
+
+def test_jit_object_replaces_body_preserving_prefix_calls_and_init(tmp_path):
+    source, native = tmp_path/'native.c', tmp_path/'native.o'
+    source.write_text('''
+int global = 9;
+__attribute__((noinline, section(".init.text.target")))
+int target(int x) { return x+7; }
+int caller(int x) { return target(x); }
+int (*initcall)(int) __attribute__((section(".initcall1.init"))) = target;
+void *old_sites[] __attribute__((section("__mcount_loc"))) = { target, caller };
+''')
+    execute('clang-18', '-O2', '-ffunction-sections', '-fpatchable-function-entry=16,16',
+            '-fno-asynchronous-unwind-tables', '-c', str(source), '-o', str(native))
+    context = tmp_path/'context.o'
+    execute('ld.lld-18', '-r', str(native), '-o', str(context))
+    # This native machine-code fixture exercises the ELF object interface. It
+    # is a host linker diagnostic, not a JIT or verifier execution claim.
+    source.write_text('extern int global; extern char __ebpfos_btf_id_struct__sample;\n'
+                     'int target(int x) { return x*2+global+(unsigned long)&__ebpfos_btf_id_struct__sample; }')
+    jit = tmp_path/'jit.o'
+    execute('clang-18', '-O2', '-fno-pic', '-fno-pie', '-fno-addrsig', '-fno-asynchronous-unwind-tables',
+            '-c', str(source), '-o', str(jit))
+    output = tmp_path/'replaced.o'
+    records = tmp_path/'objects.csv'
+    records.write_text('program,index,tier,error,file,bytes\n'
+                       f'target,0,1,0,jit.o,{jit.stat().st_size}\n')
+    tiers = tmp_path/'tiers.csv'
+    counts = link(context, output, tiers, replacements=manifest([records]),
+                  btf_ids={'__ebpfos_btf_id_struct__sample': 23})
+    assert counts == dict(verified=0, trusted=1, native=1, replaced_sections=2, mode='jit')
+    result = ELF(output)
+    old_sites = next(s for s in result.sections if s.name == '__mcount_loc')
+    assert len(old_sites.data) == 8
+    function = next(f for f in result.functions() if f[1] == 'target')
+    assert function[3] == 16
+    assert result.sections[function[2]].name == '.init.text.target'
+    main = tmp_path/'main.c'
+    main.write_text('extern int target(int), caller(int); extern int (*initcall)(int);\n'
+                    'int main(void) { return target(4)==40 && caller(4)==40 && initcall(4)==40 ? 0 : 1; }')
+    binary = tmp_path/'replaced'
+    execute('clang-18', '-no-pie', str(main), str(output), '-o', str(binary))
+    subprocess.run([binary], check=True)
+
+
+def test_clang_pass_splits_init_and_preserves_other_sections(tmp_path):
+    plugin = tmp_path/'sections.so'
+    flags = shlex.split(execute('llvm-config-18', '--cxxflags', '--ldflags', '--libs', 'core', 'passes'))
+    execute('clang++-18', '-shared', '-fPIC', '-O2',
+            str(Path(__file__).with_name('function_sections.cpp')), *flags, '-o', str(plugin))
+    source = tmp_path/'init.c'
+    source.write_text('''
+__attribute__((section(".init.text"))) int boot_a(int x) { return x+1; }
+__attribute__((section(".init.text"))) int boot_b(int x) { return x+2; }
+__attribute__((section(".noinstr.text"))) int special(int x) { return x+3; }
+int ordinary(int x) { return x+4; }
+''')
+    obj = tmp_path/'init.o'
+    execute('clang-18', '-O2', '-ffunction-sections', '-fpass-plugin='+str(plugin),
+            '-c', str(source), '-o', str(obj))
+    elf = ELF(obj)
+    sections = {name: elf.sections[sec].name for _, name, sec, _, _ in elf.functions()}
+    assert sections == dict(boot_a='.init.text.boot_a', boot_b='.init.text.boot_b',
+                            special='.noinstr.text', ordinary='.text.ordinary')
+
+
+def test_objtool_recomputes_imported_sites_after_native_callers_join(tmp_path):
+    tool = Path(__file__).resolve().parents[2]/'.build/kernel-x86_64/tools/objtool/objtool'
+    if not tool.is_file():
+        pytest.skip('configured kernel objtool is not built')
+    source, native = tmp_path/'native.c', tmp_path/'native.o'
+    source.write_text('__attribute__((noinline)) int target(int x) { return x+1; }\n'
+                      'int native_callee(int x) { return x+9; }\n'
+                      'int (*pointer)(int)=target;\n')
+    execute('clang-18', '-O2', '-ffunction-sections', '-fcf-protection=branch',
+            '-fpatchable-function-entry=16,16', '-fno-asynchronous-unwind-tables',
+            '-fno-omit-frame-pointer', '-mno-red-zone', '-mfunction-return=thunk-extern',
+            '-c', str(source), '-o', str(native))
+    context = tmp_path/'context.o'
+    execute('ld.lld-18', '-r', str(native), '-o', str(context))
+    assembly, jit = tmp_path/'jit.S', tmp_path/'jit.o'
+    assembly.write_text('''
+.section .text.target,"ax",@progbits
+.globl target
+.type target,@function
+target:
+endbr64
+push %rbp
+mov %rsp,%rbp
+call native_callee
+leave
+jmp __x86_return_thunk
+.size target,.-target
+.section .note.GNU-stack,"",@progbits
+''')
+    execute('clang-18', '-c', str(assembly), '-o', str(jit))
+    options = ['--stackval', '--orc', '--ibt', '--rethunk', '--link', '--werror']
+    execute(str(tool), *options, str(jit))
+    combined = tmp_path/'combined.o'
+    image = ELF(context)
+    from tools.aot.replace import replace_functions
+    replace_functions(image, {'target': jit})
+    image.write(combined)
+    execute(str(tool), *options, str(combined))
+    image = ELF(combined)
+    assert len(next(s.data for s in image.sections if s.name == '.return_sites')) == 8
+    target_section = next(s for _, name, s, _, _ in image.functions() if name == 'target')
+    seal = next(i for i, s in enumerate(image.sections) if s.name == '.ibt_endbr_seal')
+    from tools.aot.replace import relocations
+    assert all(image.symbol_sections[info >> 32] != target_section
+               for s in image.sections if s.header[1] == 4 and s.header[7] == seal
+               for _, info, _ in relocations(s))
+    main = tmp_path/'main.c'
+    main.write_text('extern int (*pointer)(int); int main(void) { return pointer(4)==13 ? 0 : 1; }\n'
+                    '__asm__(".text\\n.globl __x86_return_thunk\\n__x86_return_thunk: ret\\n");\n')
+    binary = tmp_path/'test'
+    execute('clang-18', '-no-pie', str(main), str(combined), '-o', str(binary))
+    subprocess.run([binary], check=True)
+
+
+def test_manifest_excludes_build_entries_and_uses_actual_verified_export(tmp_path):
+    source, native = tmp_path/'source.c', tmp_path/'native.o'
+    source.write_text('int original(int x) { return x+1; }\nint other(int x) { return x+2; }')
+    execute('clang-18', '-c', str(source), '-o', str(native))
+    source.write_text('int original(int x) { return x+1; }')
+    original = tmp_path/'original.o'
+    execute('clang-18', '-c', str(source), '-o', str(original))
+    source.write_text('int build_entry(void) { return 0; }')
+    wrapper = tmp_path/'wrapper.o'
+    execute('clang-18', '-c', str(source), '-o', str(wrapper))
+    records, selected = tmp_path/'objects.csv', tmp_path/'selection.csv'
+    records.write_text('program,index,tier,error,file,bytes\n'
+                       'p,0,1,0,original.o,0\np,1,0,0,wrapper.o,0\np,2,0,0,original.o,0\n')
+    entries = manifest([records], native_image=native, limit=1, selection=selected)
+    assert entries == [dict(function='original', object=str(original), tier='verified')]
+    rows = list(csv.DictReader(selected.open()))
+    assert [row['selected'] for row in rows] == ['False', 'False', 'True']
+    assert rows[1]['reason'] == 'no native function'

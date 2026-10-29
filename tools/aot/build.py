@@ -1,0 +1,91 @@
+"""Build native and AOT kernels with the normal Kbuild link and objtool steps."""
+import argparse
+import json
+import os
+from pathlib import Path
+import shlex
+import shutil
+import subprocess
+
+from tools.kvm_guest import wait_for_guest_memory
+from tools.aot.btf import required_ids, resolve
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def build(source, work, inputs, config, *, jobs=8, manifest=None):
+    source, work, inputs = (Path(p).resolve() for p in (source, work, inputs))
+    work.mkdir(parents=True, exist_ok=True)
+    inputs.mkdir(parents=True, exist_ok=True)
+    plugin = inputs/'init-sections.so'
+    flags = shlex.split(subprocess.check_output(
+        ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', 'core', 'passes'], text=True))
+    subprocess.run(['clang++-18', '-shared', '-fPIC', '-O2',
+                    str(ROOT/'tools/aot/function_sections.cpp'), *flags,
+                    '-o', str(plugin)], check=True)
+    shutil.copyfile(config, work/'.config')
+    make = ['make', '-C', str(source), 'O='+str(work), 'LLVM=-18', f'-j{jobs}']
+    subprocess.run([*make, 'olddefconfig'], check=True)
+    if 'CONFIG_X86_KERNEL_IBT=y\n' not in (work/'.config').read_text() and not any(
+            line in (work/'.config').read_text() for line in
+            ('CONFIG_LTO_CLANG_FULL=y\n', 'CONFIG_LTO_CLANG_THIN=y\n')):
+        raise ValueError('Use an IBT or LTO configuration: the final link must consume vmlinux.o')
+    make.append('KCFLAGS=-ffunction-sections -fpass-plugin='+str(plugin))
+    wait_for_guest_memory()
+    subprocess.run([*make, 'bzImage', 'vmlinux'], check=True)
+    shutil.copyfile(work/'vmlinux', inputs/'native.vmlinux')
+    shutil.copyfile(work/'arch/x86/boot/bzImage', inputs/'native.bzImage')
+    settings = dict(native_object=str(work/'vmlinux.native.o'),
+                    tiers_csv=str(inputs/'tiers.csv'), counts_json=str(inputs/'counts.json'))
+    names = set()
+    if manifest:
+        settings['manifest'] = str(Path(manifest).resolve())
+        names = required_ids(json.loads(Path(manifest).read_text()))
+    if manifest:
+        tool = inputs/'btf-ids'
+        subprocess.run(['clang-18', '-O2', '-I'+str(source/'tools/lib'),
+                        '-I'+str(source/'tools/include/uapi'),
+                        str(ROOT/'tools/aot/btf_ids.c'),
+                        str(work/'tools/bpf/resolve_btfids/libbpf/libbpf.a'),
+                        '-lelf', '-lz', '-lzstd', '-o', str(tool)], check=True)
+        settings.update(btf_ids_tool=str(tool), btf_image=str(inputs/'native.vmlinux'))
+    path = inputs/'link.json'
+    path.write_text(json.dumps(settings, indent=2)+'\n')
+    env = dict(os.environ, AOTLINK_CONFIG=str(path))
+    wait_for_guest_memory()
+    subprocess.run([*make, '-W', 'vmlinux.a', 'LD='+str(ROOT/'tools/aot/ld.py'),
+                    'bzImage', 'vmlinux'], env=env, check=True)
+    counts = json.loads((inputs/'counts.json').read_text())
+    if names and resolve(tool, work/'vmlinux', names) != counts['btf_ids']:
+        # Linking JIT code may change BTF ordering. Resolve against that final
+        # BTF, then link the constants again; code values do not create types.
+        shutil.copyfile(work/'vmlinux', inputs/'btf-source.vmlinux')
+        settings['btf_image'] = str(inputs/'btf-source.vmlinux')
+        path.write_text(json.dumps(settings, indent=2)+'\n')
+        wait_for_guest_memory()
+        subprocess.run([*make, '-W', 'vmlinux.a', 'LD='+str(ROOT/'tools/aot/ld.py'),
+                        'bzImage', 'vmlinux'], env=env, check=True)
+        counts = json.loads((inputs/'counts.json').read_text())
+        if resolve(tool, work/'vmlinux', names) != counts['btf_ids']:
+            raise ValueError('Materialized BTF IDs do not match the final image')
+    shutil.copyfile(work/'vmlinux', inputs/'aot.vmlinux')
+    shutil.copyfile(work/'arch/x86/boot/bzImage', inputs/'aot.bzImage')
+    shutil.copyfile(work/'.config', inputs/'kernel.config')
+    return counts
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--kernel-source', type=Path, required=True)
+    parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--inputs', type=Path, required=True)
+    parser.add_argument('--config', type=Path, required=True)
+    parser.add_argument('--manifest', type=Path)
+    parser.add_argument('--jobs', type=int, default=8)
+    args = parser.parse_args()
+    print(json.dumps(build(args.kernel_source, args.work, args.inputs, args.config,
+                           jobs=args.jobs, manifest=args.manifest)))
+
+
+if __name__ == '__main__':
+    main()

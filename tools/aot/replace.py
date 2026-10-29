@@ -1,0 +1,245 @@
+"""Combine a relocatable JIT function with its native link context.
+
+The normal kernel linker resolves the result. Original boot patch records
+belong to the removed instructions; JIT objects supply their own records.
+"""
+from tools.aot.elf import ELF, RELA
+
+
+# x86-64 kernel table record sizes (the layouts used by native assembly).
+SITE_RECORDS = {
+    '.altinstructions': 14, '__jump_table': 16, '__ex_table': 12,
+    '.static_call_sites': 8, '__bug_table': None, '__mcount_loc': 8,
+    '.smp_locks': 4, '.retpoline_sites': 4, '.return_sites': 4,
+    '.call_sites': 4, '.ibt_endbr_seal': 4, '.cfi_sites': 4,
+    '.discard.reachable': 4, '.discard.unreachable': 4,
+    '.discard.intra_function_calls': 4, '.discard.retpoline_safe': 4,
+}
+
+# A1 runs objtool on each emitted object. Its complete-image conclusions must
+# be recomputed after native callers and address-taken entries are joined.
+REGENERATED = {'.static_call_sites', '.return_sites', '.retpoline_sites',
+               '.call_sites', '.ibt_endbr_seal', '.cfi_sites'}
+
+
+def relocations(section):
+    if len(section.data) % RELA.size:
+        raise ValueError('Malformed ELF RELA section: '+section.name)
+    return [list(RELA.unpack_from(section.data, n))
+            for n in range(0, len(section.data), RELA.size)]
+
+
+def remap_addrsig(data, symbols):
+    output = bytearray()
+    value = shift = 0
+    for byte in data:
+        value |= (byte & 127) << shift
+        if byte & 128:
+            shift += 7
+            continue
+        value = symbols[value]
+        while value >= 128:
+            output.append((value & 127) | 128)
+            value >>= 7
+        output.append(value)
+        value = shift = 0
+    if shift:
+        raise ValueError('Truncated LLVM address-significance symbol index')
+    return bytes(output)
+
+
+def remove_native_sites(image, replaced, record_sizes):
+    removed = {}
+    for rel in image.sections:
+        if rel.header[1] != 4:
+            continue
+        target_index = rel.header[7]
+        target = image.sections[target_index]
+        if target.name not in SITE_RECORDS:
+            continue
+        width = record_sizes.get(target.name, SITE_RECORDS[target.name])
+        records = relocations(rel)
+        sites = [offset for offset, info, _ in records
+                 if image.symbol_sections[info >> 32] in replaced]
+        if not sites:
+            continue
+        if not width:
+            raise ValueError('Native patch table needs its image BTF layout: '+target.name)
+        dead = {offset//width for offset in sites}
+        if len(target.data) % width:
+            raise ValueError('Incomplete native patch table: '+target.name)
+        kept = [n for n in range(len(target.data)//width) if n not in dead]
+        offsets = {old: new for new, old in enumerate(kept)}
+        target.data = b''.join(target.data[n*width:(n+1)*width] for n in kept)
+        rel.data = b''.join(RELA.pack(offsets[offset//width]*width+offset%width, info, addend)
+                            for offset, info, addend in records if offset//width not in dead)
+        removed[target_index] = (width, offsets, dead)
+    # Table symbols may name boundaries or entries, rather than section bases.
+    for index, symbol in enumerate(image.symbols):
+        section = image.symbol_sections[index]
+        if section not in removed or symbol[1] & 15 == 3:
+            continue
+        width, offsets, dead = removed[section]
+        record, within = divmod(symbol[4], width)
+        if record in dead:
+            symbol[3] = 0xfff1  # SHN_ABS; no live site names the removed entry
+            image.symbol_sections[index] = 0xfff1
+            symbol[4] = symbol[5] = 0
+        else:
+            symbol[4] = sum(n < record for n in offsets)*width+within
+    # Rebinding a live pointer into a compacted patch table requires a separate
+    # table relocation, not a guessed offset. Current Linux tables have none.
+    for rel in image.sections:
+        if rel.header[1] != 4:
+            continue
+        source = image.sections[rel.header[7]]
+        for _, info, addend in relocations(rel):
+            index = info >> 32
+            if image.symbol_sections[index] in removed and image.symbols[index][1] & 15 == 3:
+                if source.header[2] & 2:
+                    raise ValueError('Live reference into compacted native patch table: '+source.name)
+
+
+def replace_functions(image, entries, *, record_sizes=None):
+    """entries: native symbol name -> JIT object path; returns replaced names.
+
+    Aliases share the same new body. Native entry padding stays before its
+    original symbol; no native body or executable adapter remains at the entry.
+    """
+    native = {}
+    for index, name, section, offset, size in image.functions():
+        native.setdefault(name, []).append((index, section, offset, size))
+    plan = []
+    for name, path in entries.items():
+        choices = native.get(name, [])
+        if len(choices) != 1:
+            raise ValueError('Native function is absent or ambiguous: '+name)
+        index, section, prefix, _ = choices[0]
+        aliases = [(i, n, o, size) for i, n, s, o, size in image.functions() if s == section]
+        if any(offset != prefix for _, _, offset, _ in aliases):
+            raise ValueError('Native section contains multiple bodies: '+name)
+        if any(section == p[2] for p in plan):
+            raise ValueError('Multiple replacements select one aliased native body: '+name)
+        jit = ELF(path)
+        roots = [(i, s, o, size) for i, n, s, o, size in jit.functions() if n == name]
+        if len(roots) != 1 or roots[0][2] != 0:
+            raise ValueError('JIT object must define its original function at offset zero: '+name)
+        plan.append((name, index, section, prefix, aliases, jit, roots[0]))
+    replaced = {p[2] for p in plan}
+    remove_native_sites(image, replaced, record_sizes or {})
+    # Native metadata which names an interior instruction must be regenerated.
+    allowed = {'__patchable_function_entries', '.discard.addressable'}
+    starts = {p[2]: p[3] for p in plan}
+    for rel in image.sections:
+        if rel.header[1] != 4 or rel.header[7] in replaced:
+            continue
+        source = image.sections[rel.header[7]]
+        if not source.header[2] & 2 or source.name in allowed or source.name in SITE_RECORDS:
+            continue
+        for _, info, addend in relocations(rel):
+            sym_index = info >> 32
+            sec = image.symbol_sections[sym_index]
+            if sec in replaced:
+                offset = image.symbols[sym_index][4]+addend
+                bias = -4 if info & 0xffffffff in (2, 4) else 0
+                if not bias <= offset <= starts[sec]:
+                    raise ValueError('Live native reference to a replaced instruction: '+source.name)
+    for rel in image.sections:
+        if rel.header[1] == 4 and rel.header[7] in replaced:
+            rel.data = b''
+
+    for name, native_index, target, prefix, aliases, jit, root in plan:
+        root_index, root_section, _, size = root
+        old = image.sections[target]
+        old.data = old.data[:prefix]+jit.sections[root_section].data
+        old.header[8] = max(old.header[8], jit.sections[root_section].header[8])
+        for index, _, _, _ in aliases:
+            image.symbols[index][5] = size
+        section_map = {0: 0, root_section: target}
+        skipped = {jit.symtab, jit.shstr, jit.sections[jit.symtab].header[6]}
+        # Final vmlinux objtool regenerates ORC over the complete linked image.
+        for number, section in enumerate(jit.sections):
+            if (number in section_map or number in skipped or section.header[1] in (0, 2, 3, 4, 18)
+                    or section.name.startswith('.orc_') or section.name in REGENERATED
+                    or section.name == '.bpf.aot.offsets'):
+                continue
+            if section.header[2] & 0x200:
+                raise ValueError('JIT section groups require prior resolution')
+            section_map[number] = image.add_section(section.name, section.data,
+                flags=section.header[2], align=section.header[8], kind=section.header[1],
+                entsize=section.header[9])
+        referenced = {info >> 32 for section in jit.sections
+                      if section.header[1] == 4 and section.header[7] in section_map
+                      for _, info, _ in relocations(section)}
+        symbol_map = {0: 0, root_index: native_index}
+        names = {}
+        for number, symbol in enumerate(image.symbols):
+            names.setdefault(image.symbol_name(symbol), []).append(number)
+        strings = image.sections[image.sections[image.symtab].header[6]]
+        for number, symbol in enumerate(jit.symbols):
+            if number in symbol_map:
+                continue
+            spelling = jit.symbol_name(symbol)
+            section = jit.symbol_sections[number]
+            if section == 0 and spelling:
+                candidates = names.get(spelling, [])
+                global_candidates = [i for i in candidates if image.symbols[i][1] >> 4 != 0]
+                if global_candidates:
+                    candidates = global_candidates
+                if len(candidates) != 1:
+                    raise ValueError('JIT operand is absent or ambiguous in the native image: '+spelling)
+                symbol_map[number] = candidates[0]
+                continue
+            if section not in section_map:
+                if symbol[3] in (0xfff1, 0xfff2):
+                    mapped = section
+                elif number not in referenced:
+                    continue
+                else:
+                    raise ValueError('Unsupported JIT symbol section: '+spelling)
+            else:
+                mapped = section_map[section]
+            copied = symbol.copy()
+            copied[0] = len(strings.data)
+            strings.data += spelling.encode()+b'\0'
+            if section == root_section:
+                copied[4] += prefix
+            copied[3] = mapped if mapped < 0xff00 else 0xffff
+            symbol_map[number] = len(image.symbols)
+            image.symbols.append(copied)
+            image.symbol_sections.append(mapped)
+        for section in jit.sections:
+            if section.header[1] != 4 or section.header[7] not in section_map:
+                continue
+            destination = section_map[section.header[7]]
+            bias = prefix if destination == target else 0
+            data = b''.join(RELA.pack(offset+bias, (symbol_map[info >> 32] << 32)|(info & 0xffffffff), addend)
+                            for offset, info, addend in relocations(section))
+            existing = next((s for s in image.sections if s.header[1] == 4
+                             and s.header[6] == image.symtab and s.header[7] == destination), None)
+            if existing is not None:
+                existing.data += data
+            else:
+                image.add_section('.rela'+image.sections[destination].name, data,
+                                  kind=4, flags=0x40, link=image.symtab, info=destination,
+                                  align=8, entsize=RELA.size)
+        for number, mapped in section_map.items():
+            if number and jit.sections[number].name == '.llvm_addrsig':
+                image.sections[mapped].data = remap_addrsig(jit.sections[number].data, symbol_map)
+                image.sections[mapped].header[6] = image.symtab
+    # ELF requires local symbols before global symbols. Update their consumers.
+    local = [i for i, s in enumerate(image.symbols) if s[1] >> 4 == 0]
+    order = local+[i for i, s in enumerate(image.symbols) if s[1] >> 4 != 0]
+    remap = {old: new for new, old in enumerate(order)}
+    image.symbols = [image.symbols[i] for i in order]
+    image.symbol_sections = [image.symbol_sections[i] for i in order]
+    image.sections[image.symtab].header[7] = len(local)
+    for section in image.sections:
+        if section.header[1] == 4 and section.header[6] == image.symtab:
+            section.data = b''.join(RELA.pack(offset, (remap[info >> 32] << 32)|(info & 0xffffffff), addend)
+                                    for offset, info, addend in relocations(section))
+        if section.header[1] == 17 and section.header[6] == image.symtab:
+            section.header[7] = remap[section.header[7]]
+        if section.name == '.llvm_addrsig':
+            section.data = remap_addrsig(section.data, remap)
+    return {name for _, _, _, _, aliases, _, _ in plan for _, name, _, _ in aliases}

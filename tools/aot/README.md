@@ -1,0 +1,78 @@
+# Ahead-of-time image linking
+
+AOTLINK owns the native section replacement and image build. AOTJIT owns
+emission from the upstream x86 BPF JIT. Neither path runs a second JIT.
+
+The input between them is x86-64 ELF ET_REL, using the original native function
+symbol and one executable section per function. The ordinary section is
+`.text.<function>`. Boot-only bodies use `.init.text.<function>`; the kernel
+linker already collects these into `.init.text` and frees them after boot.
+The original symbol's calling convention and binding must be preserved.
+Relocations use ELF RELA and name native symbols; instruction addresses must
+not be frozen to addresses in the verification guest. JIT output must also
+carry its patch-site and unwind records. A section with another native body
+cannot be discarded on behalf of just one function.
+
+Until those objects exist, identity replacement uses the native section's own
+bytes and relocations. These bodies remain **native** in the tier record;
+successful offline verification of a different BPF body never upgrades an
+identity replacement. Offline census results are inputs, not a reason to
+repeat the census. Only a supplied, successfully rewritten JIT object can
+become trusted; a verifier rejection alone does not supply such an object.
+
+`function_sections.cpp` is a Clang pass for explicitly placed init functions.
+Use it together with `-ffunction-sections`; the native linker script keeps
+its existing init lifetime. Ordinary compiler emission and kernel objtool
+remain in charge of native metadata in the identity stage.
+
+`ld.py` wraps the relocatable `vmlinux.o` link, before the kernel's existing
+objtool command. Set `AOTLINK_CONFIG` to a JSON file naming `native_object`,
+`tiers_csv` and `counts_json`, and pass its absolute path as Kbuild's `LD`.
+Other invocations go directly to `ld.lld-18` (override with `AOTLINK_LD`).
+Use an IBT or LTO configuration, which already uses `vmlinux.o` for the final
+kernel link. The build keeps the normal kallsyms, BTF and boot compression.
+
+The table is read-only image data in `.rodata.ebpfos.aot.tiers`, bounded by
+`__ebpfos_aot_tiers_start` and `__ebpfos_aot_tiers_end`. It records all named,
+nonempty ELF function definitions entering the replacement step, including
+aliases and boot functions. Generated functions linked after that step and
+functions removed by the final kernel linker must be reconciled before
+reporting counts for a booted image. Objtool's `__pfx_*` padding labels are
+not additional callable function bodies and are excluded from that count.
+
+For JIT objects, see [A1's object interface](../../runtime/aot/a1-format.md).
+`manifest.py` reads the exporter's `objects.csv` and its ELF objects. It uses
+the original ELF function name and the program's actual verified/trusted
+tier. Export failures stay in the original CSV. Pass the resulting JSON as
+`--manifest` to `link.py` or `build.py`, or as `manifest` in `AOTLINK_CONFIG`.
+Functions without a supplied object retain their whole native bodies.
+Use `manifest.py --native VMLINUX_OR_OBJECT --limit 300` for the first staged
+image. This excludes the census program's build-only entry wrappers and
+reports private names which need a source-unit match. Repeated exports of
+one original function supply one body; an actually verified export is
+preferred. The selection CSV keeps the omitted and replaced records. Omit
+`--limit` to use all available matching objects. Build the native baseline
+from the export guest's kernel source and configuration, including its JIT.
+
+`replace.py` joins the JIT sections and relocations to the native link
+context. Aliases keep their common body, and reserved native entry padding
+stays before its original symbol. Native patch records for removed
+instructions are removed; the JIT supplies the new records. The normal
+vmlinux objtool pass regenerates ORC, return, call, static-call and sealing
+tables over the final code, including its native callers. A grouped native
+section or an unresolved interior instruction reference is reported as a
+link failure, rather than keeping a native body behind a trusted tier.
+
+`boot.py` boots the two images separately through the shared KVM launcher,
+runs the existing evaluation commands, compares their stable outputs, and
+records their own per-operation timing windows. It checks the image's tier
+table against its final ELF function definitions before reporting counts.
+The per-function CSV is split into files below 1 MB when needed; `tiers.csv`
+and `tiers-001.csv`, etc., form one table. The image contains the full table.
+
+Materialized BTF IDs use A1's `__ebpfos_btf_id_<kind>__<name>` symbols.
+`btf_ids.c` resolves them with libbpf against the image BTF; the linker binds
+them as absolute scalar symbols. `build.py` compares the used IDs with final
+BTF and relinks against that BTF if its ordering changed. It refuses to emit
+a completed image with mismatched IDs. Guest IDs are never copied as final
+constants. The lower-level `link.py` accepts `--btf-image` and `--btf-tool`.

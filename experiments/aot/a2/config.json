@@ -1,0 +1,22 @@
+{
+  "item": "A2",
+  "source": "/workspaces/aotlink-inputs/source",
+  "build": "/var/tmp/aotlink-a2/build",
+  "inputs": "/workspaces/aotlink-inputs",
+  "native_config": ".build/kernel-x86_64/.config",
+  "compiler": "clang-18",
+  "linker": "ld.lld-18",
+  "cflags": "-ffunction-sections -fpass-plugin=/workspaces/aotlink-inputs/init-sections.so",
+  "mode": "identity, then JIT objects supplied by A1",
+  "tier_source": "A1 objects.csv from existing KVM verifier/fixup runs",
+  "tier_record": "read-only image table and per-function CSV parts below 1 MB",
+  "workloads": "experiments/wk-whole-kernel/w3/config.json",
+  "extra_workloads": [
+    "experiments/wk-whole-kernel/w3/call-config.json",
+    "experiments/wk-whole-kernel/w3/hash-config.json"
+  ],
+  "call_probe_source": "runtime/measure/image_call_probe.c",
+  "call_probe_exports": "KBUILD_EXTRA_SYMBOLS=/var/tmp/aotlink-a2/build/vmlinux.symvers after modules_prepare",
+  "raw": "results/aotlink-a2",
+  "completion": "make test; KVM boots with JIT replacements growing from hundreds to all compiled functions; native output and per-call cost comparison; separate verified, trusted and native counts"
+}

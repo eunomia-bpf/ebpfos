@@ -1,5 +1,13 @@
 # A private native call referenced an unavailable module thunk
 
+The AOTLINK call-probe build initially reported ordinary exported functions
+as undefined because a `bzImage vmlinux` build supplies `vmlinux.symvers`,
+not the combined `Module.symvers`. Supplying that actual kernel export file
+through `KBUILD_EXTRA_SYMBOLS` resolves the imports without suppressing
+modpost errors. A second missing prerequisite, `scripts/module.lds`, needs
+the normal `modules_prepare` target. Both failures and the resulting module
+build remain under `results/aotlink-a2/call-probe-build*.log`.
+
 A callable native address is not sufficient for a module call: generated mitigation thunks must also be available through the configured module interface. Matching the image's compiler version does not supply an unexported dependency.
 
 ## What happened

@@ -1,0 +1,4 @@
+run,mode,verified,trusted,native,cycles,outputs,metric,native_median,image_median,unit
+results/aotlink-a2/identity-boot,identity,0,0,53060,3,match,getpid-loop,157.651123046875,213.26507759094238,ns/call-with-user-loop
+results/aotlink-a2/identity-extra-boot,identity,0,0,53060,3,match,lcm-call-loop,32.00798034667969,56.14616394042969,ns/call-with-kernel-loop
+results/aotlink-a2/identity-extra-boot,identity,0,0,53060,3,match,parallel-sha256,416016585.0,523836211.0,ns/512MiB-workload

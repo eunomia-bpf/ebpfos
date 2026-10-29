@@ -1,0 +1,136 @@
+"""Replace native function sections before the normal vmlinux link."""
+import argparse
+import csv
+import io
+import json
+from pathlib import Path
+
+from tools.aot.elf import ELF
+from tools.aot.replace import replace_functions
+
+
+def identity(source, output, record, *, census=None):
+    return link(source, output, record, census=census)
+
+
+def tier_table(rows):
+    table = io.StringIO()
+    writer = csv.DictWriter(table, list(rows[0]), lineterminator='\n')
+    writer.writeheader(); writer.writerows(rows)
+    return table.getvalue()
+
+
+def write_tiers(path, rows):
+    path = Path(path)
+    for old in path.parent.glob(path.stem+'-[0-9][0-9][0-9]'+path.suffix):
+        old.unlink()
+    header = tier_table([rows[0]]).splitlines(keepends=True)[0]
+    chunks, current, size = [], [header], len(header.encode())
+    for row in rows:
+        line = tier_table([row])[len(header):]
+        length = len(line.encode())
+        if size+length > 1_000_000:
+            chunks.append(''.join(current))
+            current, size = [header], len(header.encode())
+        current.append(line)
+        size += length
+    chunks.append(''.join(current))
+    for index, data in enumerate(chunks):
+        destination = path if not index else path.with_name(f'{path.stem}-{index:03d}{path.suffix}')
+        destination.write_text(data)
+
+
+def read_tiers(path):
+    path = Path(path)
+    files = [path, *sorted(path.parent.glob(path.stem+'-[0-9][0-9][0-9]'+path.suffix))]
+    rows = []
+    for source in files:
+        with source.open() as stream:
+            rows.extend(csv.DictReader(stream))
+    return rows
+
+
+def link(source, output, record, *, census=None, replacements=None, btf_ids=None, record_sizes=None):
+    image = ELF(source)
+    functions = list(image.functions())
+    selected = {section for _, _, section, _, _ in functions
+                if image.sections[section].header[2] & 4}
+    if not selected:
+        raise ValueError('Native object has no nonempty executable function definitions')
+    for name, value in (btf_ids or {}).items():
+        image.add_absolute(name, value)
+    tiers, objects = {}, {}
+    for entry in replacements or []:
+        name, tier = entry['function'], entry['tier']
+        if name in objects or tier not in ('verified', 'trusted'):
+            raise ValueError('AOT manifest has a duplicate function or invalid tier: '+name)
+        objects[name] = entry['object']
+        choices = {sec for _, symbol, sec, _, _ in functions if symbol == name}
+        if len(choices) != 1:
+            raise ValueError('AOT manifest has an absent or ambiguous native function: '+name)
+        section = next(iter(choices))
+        if section in tiers:
+            raise ValueError('AOT manifest repeats an aliased native body: '+name)
+        tiers[section] = tier
+    rows = []
+    for _, name, section, offset, size in functions:
+        if section not in selected:
+            continue
+        rows.append(dict(function=name, native_section=image.sections[section].name,
+                         offset=offset, size=size, tier=tiers.get(section, 'native'),
+                         replacement=('jit' if section in tiers else 'native') if replacements is not None else 'identity',
+                         offline_tier=''))
+    if census:
+        # The supplied record is diagnostic input only in the identity stage.
+        # A native body cannot inherit the verdict of a different BPF body.
+        verdicts = {}
+        for row in csv.DictReader(Path(census).open()):
+            key = row['function']
+            verdicts.setdefault(key, set()).add(row['tier'])
+        for row in rows:
+            values = verdicts.get(row['function'], set())
+            row['offline_tier'] = next(iter(values)) if len(values) == 1 else ''
+    # Read-only image data: no checks or counters run.
+    if objects:
+        replace_functions(image, objects, record_sizes=record_sizes)
+        # Aliases of a replaced body have the same tier and the new size.
+        sizes = {(name, sec): size for _, name, sec, _, size in image.functions()}
+        for row, (_, name, sec, _, _) in zip(rows, (f for f in functions if f[2] in selected)):
+            row['size'] = sizes[(name, sec)]
+    table = tier_table(rows)
+    image.move_sections(selected)
+    section = image.add_section('.rodata.ebpfos.aot.tiers', table.encode(), flags=2)
+    image.add_global('__ebpfos_aot_tiers_start', section)
+    image.add_global('__ebpfos_aot_tiers_end', section, len(table.encode()))
+    image.write(output)
+    write_tiers(record, rows)
+    counts = {tier: sum(row['tier'] == tier for row in rows)
+              for tier in ('verified', 'trusted', 'native')}
+    return dict(**counts, replaced_sections=len(selected),
+                mode='identity' if replacements is None else 'jit')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--native', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--tiers', type=Path, required=True)
+    parser.add_argument('--census', type=Path)
+    parser.add_argument('--manifest', type=Path,
+                        help='JSON list of function, object and offline tier from the AOT exporter')
+    parser.add_argument('--btf-image', type=Path)
+    parser.add_argument('--btf-tool', type=Path)
+    args = parser.parse_args()
+    entries = json.loads(args.manifest.read_text()) if args.manifest else None
+    from tools.aot.btf import required_ids, resolve, record_sizes
+    names = required_ids(entries)
+    if names and not (args.btf_image and args.btf_tool):
+        parser.error('Materialized BTF IDs need --btf-image and --btf-tool')
+    ids = resolve(args.btf_tool, args.btf_image, names)
+    widths = record_sizes(args.btf_tool, args.btf_image) if args.btf_image and args.btf_tool else None
+    print(json.dumps(link(args.native, args.output, args.tiers, census=args.census,
+                          replacements=entries, btf_ids=ids, record_sizes=widths)))
+
+
+if __name__ == '__main__':
+    main()
