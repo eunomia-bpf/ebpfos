@@ -1,0 +1,37 @@
+{
+  "item": "W6",
+  "owner": "WK",
+  "command": "python3 -m tools.eval running-coverage --config experiments/wk-whole-kernel/w6/config.json --out experiments/wk-whole-kernel/w6",
+  "w2": {
+    "tiers": "results/norefuse/w2-actual-open/linked/tiers.json.gz",
+    "native": "/workspaces/extract-inputs/prepared-entry/native.json",
+    "workload": "results/norefuse/w2-actual-open/comparison.csv"
+  },
+  "aot": {
+    "tiers": "/workspaces/aotlink-inputs/census-pilot/tiers.csv",
+    "native": "/workspaces/wk-inputs/w2-context/image/native.json",
+    "exports": "/workspaces/aotlink-inputs/census-pilot/objects/functions.csv",
+    "stderr": "results/aotlink-a2/final-export/run/export.stderr.gz",
+    "plan": "/workspaces/aotlink-inputs/all/image.tsv"
+  },
+  "component_census": "results/screen-census-components-20261029",
+  "per_function_census": {
+    "raw": "results/wk-20261029T024158Z",
+    "command": "python3 -m tools.eval run --resume-compilation results/wk-20261029T024158Z --jobs 4 --load-jobs 2 --guest-jobs 1 --batch-size 32 --retain-build",
+    "build": "/workspaces/wk-inputs/census",
+    "controller": "results/w6/census-recovery-four.log",
+    "status": "results/w6/census-recovery-four-status.json"
+  },
+  "coordination": "EXTRACT owns its current component compilation; NOREFUSE owns removal of preflight screens; AOTALL owns A3. WK resumes the interrupted canonical per-function census and attributes completed running W2 and booted A2 populations separately. Refresh W2 and AOT inputs after successor transactions complete.",
+  "ranking": "Distinct affected functions per cause and population, including all resident copies; causes may overlap. A source function count and an ELF definition count are not combined. Unknown diagnostics remain explicit. This report never controls admission.",
+  "pipeline_repair": "Retain reusable emitted IR, objects and load objects outside the disposable node cache; rebuild missing output pairs with the retained compiler during resume.",
+  "validation": {
+    "command": "make test PYTHON=/workspaces/wk-inputs/w1/venv/bin/python LIT_JOBS=4",
+    "result": "passed",
+    "log": "results/w6/make-test-current.log",
+    "previous_failed_log": "results/w6/make-test.log",
+    "current_failure_controls": "results/w6/current-failures.log",
+    "report_controls": "results/w6/report-controls-scope.log",
+    "cache_controls": "results/w6/focused-controls.log"
+  }
+}

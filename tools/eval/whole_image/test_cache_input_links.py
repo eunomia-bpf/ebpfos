@@ -34,7 +34,8 @@ class InputLinks(unittest.TestCase):
             self.assertEqual(result['linked'],2)
             for folder in ('units','objects'):
                 for path in (run/folder).iterdir():
-                    self.assertEqual(path.is_symlink(),path.name.startswith('1.'))
+                    self.assertFalse(path.is_symlink())
+                    self.assertEqual(path.stat().st_nlink>1,path.name.startswith('1.'))
 
     def test_different_gzip_wrappers_preserve_bytes_and_existing_open_reader(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -47,10 +48,11 @@ class InputLinks(unittest.TestCase):
                 result=link_inputs(run)
                 self.assertEqual(opened.read(),original)
             self.assertEqual(result['linked'],1)
-            self.assertTrue(path.is_symlink())
+            self.assertFalse(path.is_symlink())
             self.assertEqual(gzip.decompress(path.read_bytes()),body)
             self.assertEqual(blob.read_bytes(),cached)
-            self.assertEqual(link_inputs(run)['already_linked'],1)
+            blob.unlink()
+            self.assertEqual(gzip.decompress(path.read_bytes()),body)
 
     def test_missing_and_invalid_blobs_preserve_original_inputs(self):
         with tempfile.TemporaryDirectory() as tmp:

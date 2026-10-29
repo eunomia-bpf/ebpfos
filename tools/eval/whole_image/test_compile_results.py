@@ -191,7 +191,7 @@ class TerminalCompilation(unittest.TestCase):
         result = self.root/'restored'
         self.assertIsNotNone(plan.restore(first['input_ir_hash'], 7, 'body', result))
         target = result/'objects/7.o.gz'
-        self.assertTrue(target.is_symlink())
+        self.assertFalse(target.is_symlink())
         with target.open('rb') as reader:
             self.assertIsNotNone(plan.restore(second['input_ir_hash'], 7, 'body', result))
             self.assertEqual(gzip.decompress(reader.read()), b'first ELF')

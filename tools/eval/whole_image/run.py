@@ -290,10 +290,9 @@ def packed_compiler_output(path, data, share=False):
         except (InvalidBlob, FileNotFoundError):
             return preserve_raw()
     if share:
-        # Finished emitted units and load ELF inputs have no later rewrite. Replace
-        # the output path, never write through an older cache-blob link.
-        blob = CACHE.path('blobs', identity, '.gz').resolve()
-        CACHE.atomic(path, lambda temporary: temporary.symlink_to(blob))
+        # These files become later compilation and guest inputs. Node-cache
+        # eviction must not remove them; replace any old symlink atomically.
+        CACHE.atomic(path, lambda temporary: temporary.write_bytes(body))
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(body)
@@ -2039,13 +2038,10 @@ def resume_compilation(args):
     with gzip.open(run/'functions.tsv.gz', 'rt') as stream:
         inventory = list(csv.DictReader(stream, delimiter='\t'))
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
-    completed = {}
-    for path in (run/'rows').glob('*.json.gz'):
-        with gzip.open(path, 'rt') as stream:
-            row = json.load(stream)
-        completed[int(row['id'])] = row
+    from tools.eval.whole_image.durable_inputs import completed_rows
+    completed, lost = completed_rows(run)
     packed(run/'compilation-recovery.json.gz', json.dumps(dict(
-        completed_rows=len(completed), compiler_source_key=identity['source_key'],
+        completed_rows=len(completed), lost_output_rows=lost, compiler_source_key=identity['source_key'],
         protocol='retain the compiler, prepared input and completed rows; compile missing rows')).encode())
     print(f'resume compilation {run}; retain {len(completed)} completed rows', flush=True)
     rows = compile_all(build, run, prepared, inventory, args.jobs, args.limit, completed)

@@ -4,6 +4,7 @@ The boolean retains each handler's original use of its return value as the
 process exit status. Handlers that only printed their result still exit zero.
 """
 CENSUS = {
+    'running-coverage': ('running_coverage', False),
     'image-workloads': ('image_workloads', False),
     'image-tiers': ('image_tiers', False),
     'trusted': ('trusted', False),

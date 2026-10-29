@@ -1,0 +1,118 @@
+rank,cohort,tier,stage,cause,functions,owner
+1,AOT,native,extraction,native_only_holder,15419,WK/EXTRACT/NOREFUSE/AOTALL
+2,component-census,native,extraction,native_import_abi,9881,WK/EXTRACT/NOREFUSE/AOTALL
+3,W2,native,compiler,storage: LLVM ERROR: live Linux allocation lacks real kernel storage,8747,P/COMPILE2
+4,W2,trusted,verifier,program_context,4696,U/VERIFY2/VERIFY3
+5,W2,native,extraction,unbound_entry,3734,WK/EXTRACT/NOREFUSE/AOTALL
+6,component-census,native,extraction,unbound_entry,3734,WK/EXTRACT/NOREFUSE/AOTALL
+7,component-census,trusted,verifier,program_context,3335,U/VERIFY2/VERIFY3
+8,component-census,native,compiler,storage: LLVM ERROR: live Linux allocation lacks real kernel storage,2874,P/COMPILE2
+9,W2,native,compiler,codegen: x86 inline assembly reached BPF backend,2724,P/COMPILE2
+10,AOT,trusted,verifier,program_context,2081,U/VERIFY2/VERIFY3
+11,W2,native,extraction,boot_only,1764,WK/EXTRACT/NOREFUSE/AOTALL
+12,component-census,native,extraction,boot_only,1764,WK/EXTRACT/NOREFUSE/AOTALL
+13,AOT,native,extraction,boot_only,1757,WK/EXTRACT/NOREFUSE/AOTALL
+14,component-census,native,extraction,native_entry_abi,1614,WK/EXTRACT/NOREFUSE/AOTALL
+15,AOT,native,extraction,native import needs its original C register ABI,1404,WK/EXTRACT/NOREFUSE/AOTALL
+16,component-census,native,compiler,codegen: x86 inline assembly reached BPF backend,1301,P/COMPILE2
+17,W2,native,loading,stack,768,WK/EXTRACT/NOREFUSE/AOTALL
+18,AOT,native,compiler,storage: LLVM ERROR: live Linux allocation lacks real kernel storage,765,P/COMPILE2
+19,component-census,native,verifier,program_context,749,U/VERIFY2/VERIFY3
+20,AOT,native,extraction,no_prepared_source_body,639,WK/EXTRACT/NOREFUSE/AOTALL
+21,W2,trusted,verifier,other,567,U/VERIFY2/VERIFY3
+22,W2,trusted,verifier,return_abi,546,U/VERIFY2/VERIFY3
+23,W2,native,compiler,codegen: unimplemented opcode,545,P/COMPILE2
+24,component-census,trusted,verifier,return_abi,376,U/VERIFY2/VERIFY3
+25,W2,native,loading,btf_prototype,350,WK/EXTRACT/NOREFUSE/AOTALL
+26,component-census,trusted,verifier,other,324,U/VERIFY2/VERIFY3
+27,component-census,native,compiler,codegen: unimplemented opcode,258,P/COMPILE2
+28,AOT,native,extraction,unbound_entry,254,WK/EXTRACT/NOREFUSE/AOTALL
+29,AOT,trusted,verifier,other,223,U/VERIFY2/VERIFY3
+30,W2,native,preparation,native BTF function prototype incompatible; native imports refused component,214,WK/EXTRACT/NOREFUSE/AOTALL
+31,component-census,native,verifier,return_abi,196,U/VERIFY2/VERIFY3
+32,W2,native,preparation,native BTF import missing; native imports refused component,158,WK/EXTRACT/NOREFUSE/AOTALL
+33,AOT,native,extraction,native entry needs physical ABI lowering,149,WK/EXTRACT/NOREFUSE/AOTALL
+34,AOT,trusted,verifier,return_abi,129,U/VERIFY2/VERIFY3
+35,AOT,native,compiler,codegen: x86 inline assembly reached BPF backend,123,P/COMPILE2
+36,component-census,native,verifier,other,103,U/VERIFY2/VERIFY3
+37,W2,native,preparation,native BTF entry missing,101,WK/EXTRACT/NOREFUSE/AOTALL
+38,W2,native,compiler,codegen: unsupported LLVM opcode,89,P/COMPILE2
+39,W2,native,loading,other,45,WK/EXTRACT/NOREFUSE/AOTALL
+40,W2,native,preparation,native BTF function prototype incompatible; native BTF import missing; native imports refused component,39,WK/EXTRACT/NOREFUSE/AOTALL
+41,AOT,native,loading,loader_errno_-3,36,WK/EXTRACT/NOREFUSE/AOTALL
+42,W2,trusted,verifier,native_call_permission,31,U/VERIFY2/VERIFY3
+43,AOT,native,JIT,jit_errno_95,30,WK/EXTRACT/NOREFUSE/AOTALL
+44,component-census,trusted,measurement,verified_load_kernel_fault,29,U/VERIFY2/VERIFY3
+45,component-census,trusted,verifier,native_call_permission,23,U/VERIFY2/VERIFY3
+46,W2,native,compiler,codegen: A call to built-in function '<symbol>' is not supported.,22,P/COMPILE2
+47,W2,native,compiler,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills adjust_scalar",21,P/COMPILE2
+48,component-census,native,compiler,codegen: unsupported LLVM opcode,18,P/COMPILE2
+49,component-census,native,loading,call_structure,17,WK/EXTRACT/NOREFUSE/AOTALL
+50,W2,trusted,verifier,call_structure,16,U/VERIFY2/VERIFY3
+51,component-census,native,measurement,verified_load_kernel_fault,16,U/VERIFY2/VERIFY3
+52,component-census,native,loading,unresolved_symbol,15,WK/EXTRACT/NOREFUSE/AOTALL
+53,component-census,native,measurement,trusted_load_kernel_fault,14,U/VERIFY2/VERIFY3
+54,component-census,native,verifier,native_call_permission,13,U/VERIFY2/VERIFY3
+55,AOT,trusted,verifier,native_call_permission,12,U/VERIFY2/VERIFY3
+56,AOT,native,extraction,boot_body_not_prepared,11,WK/EXTRACT/NOREFUSE/AOTALL
+57,W2,trusted,verifier,no_diagnostic,11,U/VERIFY2/VERIFY3
+58,W2,trusted,verifier,btf_prototype,10,U/VERIFY2/VERIFY3
+59,AOT,trusted,verifier,no_diagnostic,9,U/VERIFY2/VERIFY3
+60,W2,native,compiler,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills ZSTD_decompre",8,P/COMPILE2
+61,component-census,trusted,loading,unresolved_symbol,8,WK/EXTRACT/NOREFUSE/AOTALL
+62,W2,trusted,verifier,memory_write_authority,7,U/VERIFY2/VERIFY3
+63,W2,trusted,verifier,pointer_provenance,7,U/VERIFY2/VERIFY3
+64,component-census,native,loading,other,7,WK/EXTRACT/NOREFUSE/AOTALL
+65,component-census,trusted,verifier,memory_write_authority,7,U/VERIFY2/VERIFY3
+66,component-census,native,compiler,codegen: A call to built-in function '<symbol>' is not supported.,6,P/COMPILE2
+67,component-census,native,measurement,trusted_load_timeout,6,WK/EXTRACT/NOREFUSE/AOTALL
+68,component-census,native,verifier,pointer_provenance,6,U/VERIFY2/VERIFY3
+69,component-census,trusted,verifier,pointer_provenance,6,U/VERIFY2/VERIFY3
+70,AOT,native,compiler,codegen: unimplemented opcode,5,P/COMPILE2
+71,component-census,native,verifier,memory_write_authority,5,U/VERIFY2/VERIFY3
+72,AOT,native,export,objtool_or_placement,4,WK/EXTRACT/NOREFUSE/AOTALL
+73,AOT,trusted,verifier,memory_write_authority,4,U/VERIFY2/VERIFY3
+74,W2,trusted,verifier,attachment,4,U/VERIFY2/VERIFY3
+75,component-census,native,verifier,no_diagnostic,4,U/VERIFY2/VERIFY3
+76,component-census,native,verifier,offset_bounds,3,U/VERIFY2/VERIFY3
+77,component-census,trusted,verifier,attachment,3,U/VERIFY2/VERIFY3
+78,component-census,trusted,verifier,no_diagnostic,3,U/VERIFY2/VERIFY3
+79,AOT,native,compiler,codegen: A call to built-in function '<symbol>' is not supported.,2,P/COMPILE2
+80,AOT,native,compiler,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills add_range_wit",2,P/COMPILE2
+81,AOT,trusted,verifier,pointer_provenance,2,U/VERIFY2/VERIFY3
+82,W2,native,compiler,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills add_range_wit",2,P/COMPILE2
+83,W2,native,compiler,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills con_scroll sl",2,P/COMPILE2
+84,W2,native,compiler,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills record_print_",2,P/COMPILE2
+85,W2,native,compiler,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills verifier_remo",2,P/COMPILE2
+86,W2,native,extraction,native_only_holder,2,WK/EXTRACT/NOREFUSE/AOTALL
+87,component-census,native,compiler,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills add_range_wit",2,P/COMPILE2
+88,component-census,native,extraction,native_only_holder,2,WK/EXTRACT/NOREFUSE/AOTALL
+89,AOT,native,loading,loader_errno_-22,1,WK/EXTRACT/NOREFUSE/AOTALL
+90,W2,native,compiler,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills ZSTD_decodeLi",1,P/COMPILE2
+91,W2,native,compiler,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills bpf_patch_ins",1,P/COMPILE2
+92,W2,native,compiler,codegen: unsupported variadic function ABI,1,P/COMPILE2
+93,W2,trusted,verifier,field_authority,1,U/VERIFY2/VERIFY3
+94,W2,trusted,verifier,loop_bound,1,U/VERIFY2/VERIFY3
+95,component-census,native,verifier,ownership,1,U/VERIFY2/VERIFY3
+96,component-census,trusted,verifier,field_authority,1,U/VERIFY2/VERIFY3
+97,component-census,trusted,verifier,loop_bound,1,U/VERIFY2/VERIFY3

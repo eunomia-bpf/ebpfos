@@ -122,6 +122,13 @@ def verifier_failure(text):
                    and not re.match(r'^arg#\d+ type tag is not supported in static functions$', later.strip())
                    for later in tail[index + 1:]):
                 continue
+        # Native entry argument distillation can print an unavailable tracing
+        # reference profile before continuing to its physical context check.
+        # Preserve the note only when no later terminating diagnostic exists.
+        if re.match(r'^arg#\d+ reference type\(.*\) size cannot be determined:', line.strip()):
+            if any(pattern.search(later) and not later.lstrip().startswith(';')
+                   and not re.match(r'^\s*\d+:', later) for later in tail[index + 1:]):
+                continue
         if pattern.search(line) and not re.match(r'^\s*\d+:', line):
             return line.strip(), last_instruction
     if last_instruction_line >= 0:

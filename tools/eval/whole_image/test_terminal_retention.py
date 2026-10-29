@@ -36,7 +36,7 @@ class TerminalRetention(unittest.TestCase):
             self.assertTrue((raw/'selection.json.gz').exists())
             self.assertTrue((raw/'operation.json.gz').exists())
             self.assertTrue((raw/'outcome.json.gz').exists())
-            self.assertEqual(outcome['linked'], 2); self.assertEqual(outcome['decoded_readbacks'], 2)
+            self.assertEqual(outcome['linked'], 2)
             self.assertEqual(gzip.decompress((run/'units/1.bc.gz').read_bytes()), b'units1')
             self.assertFalse((run/'units/2.bc.gz').is_symlink())
 
@@ -80,7 +80,7 @@ class TerminalRetention(unittest.TestCase):
             digest = hashlib.sha256(b'units1').hexdigest()
             (root/'wk-cache/blobs'/digest[:2]/(digest+'.gz')).unlink()
             with patch.object(retention, 'ROOT', root): outcome = retention.share(run, raw)
-            self.assertEqual(outcome['missing_blob'], 1); self.assertEqual(outcome['decoded_readbacks'], 1)
+            self.assertEqual(outcome['missing_blob'], 1)
             self.assertFalse((run/'units/1.bc.gz').is_symlink())
             self.assertEqual(gzip.decompress((run/'units/1.bc.gz').read_bytes()), b'units1')
 

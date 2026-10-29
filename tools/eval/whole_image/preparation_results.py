@@ -90,11 +90,9 @@ class PreparationResults:
                 self.cache.count('preparation_result_invalid', False)
             else:
                 target = result/'load-objects'/f'{index}.o.gz'
-                # read_packed_blob already validated these actual ELF bytes.
-                # Publish the consumed compressed blob without allocating a
-                # second copy or writing through an existing output symlink.
-                blob = self.cache.path('blobs', record['outputs']['object'], '.gz').resolve()
-                self.cache.atomic(target, lambda temporary: temporary.symlink_to(blob))
+                # Keep the validated compressed ELF after node-cache eviction,
+                # replacing any previous symlink rather than writing through it.
+                self.cache.atomic(target, lambda temporary: temporary.write_bytes(obj))
                 for name, data in logs.items():
                     target = result/'link'/str(index)/name
                     target.parent.mkdir(parents=True, exist_ok=True)

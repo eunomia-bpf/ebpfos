@@ -59,8 +59,7 @@ class TerminalPreparation(unittest.TestCase):
         with patch.object(self.runner, 'packed', side_effect=AssertionError('unchanged object recompressed')):
             self.assertTrue(plan.restore(identity, 17, result))
         self.assertEqual(gzip.decompress((result/'load-objects/17.o.gz').read_bytes()), b'real loaded ELF')
-        self.assertEqual((result/'load-objects/17.o.gz').resolve(),
-                         self.cache.path('blobs', content(b'real loaded ELF'), '.gz'))
+        self.assertFalse((result/'load-objects/17.o.gz').is_symlink())
         self.assertEqual((result/'link/17/codegen.gz').read_bytes(), logs['codegen.gz'])
         self.assertEqual(sorted(p.name for p in result.iterdir()), ['link', 'load-objects'])
 
@@ -99,7 +98,8 @@ class TerminalPreparation(unittest.TestCase):
             run.packed_compiler_output(target, b'new real ELF', share=True)
         self.assertEqual(gzip.decompress(target.read_bytes()), b'new real ELF')
         self.assertEqual(self.cache.read_blob(old), b'old real ELF')
-        target.resolve().write_bytes(b'damaged gzip')
+        fresh = self.cache.blob(b'new real ELF')
+        self.cache.path('blobs', fresh, '.gz').write_bytes(b'damaged gzip')
         with patch.object(run, 'CACHE', self.cache):
             run.packed_compiler_output(target, b'new real ELF', share=True)
         self.assertEqual(gzip.decompress(target.read_bytes()), b'new real ELF')

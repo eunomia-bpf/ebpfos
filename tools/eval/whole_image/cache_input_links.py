@@ -1,4 +1,5 @@
-"""Reuse compressed CAS inputs after publication at immutable boundaries."""
+"""Share immutable compression only when the run keeps its own file reference."""
+import errno
 import gzip
 import hashlib
 import json
@@ -29,8 +30,6 @@ def link_inputs(run, ids=None):
     for folder in ('units','objects'):
         for path in sorted((run/folder).glob('*.gz')):
             if selected is not None and path.name.split('.',1)[0] not in selected:continue
-            if path.is_symlink():
-                counts['already_linked']+=1;continue
             body=gzip.decompress(path.read_bytes())
             digest=hashlib.sha256(body).hexdigest()
             blob=blobs/digest[:2]/(digest+'.gz')
@@ -41,11 +40,25 @@ def link_inputs(run, ids=None):
                 counts['invalid_blob']+=1;continue
             if cached!=body:
                 counts['invalid_blob']+=1;continue
-            allocated=path.stat().st_blocks*512
+            if not path.is_symlink() and path.samefile(blob):
+                counts['already_linked']+=1;continue
+            original=path.lstat()
+            allocated=original.st_blocks*512
+            released=allocated if not path.is_symlink() and original.st_nlink==1 else 0
             temporary=path.with_name(path.name+'.'+uuid.uuid4().hex+'.link')
             try:
-                temporary.symlink_to(blob.resolve())
+                try:
+                    os.link(blob, temporary)
+                except OSError as error:
+                    if error.errno != errno.EXDEV:
+                        raise
+                    # The node cache and workspace normally differ. Retain
+                    # the workspace copy and materialize historical symlinks.
+                    if not path.is_symlink():
+                        continue
+                    temporary.write_bytes(path.read_bytes())
+                    released=allocated-temporary.stat().st_blocks*512
                 os.replace(temporary,path)
             finally:temporary.unlink(missing_ok=True)
-            counts['linked']+=1;counts['released_bytes']+=allocated-path.lstat().st_blocks*512
+            counts['linked']+=1;counts['released_bytes']+=released
     return counts

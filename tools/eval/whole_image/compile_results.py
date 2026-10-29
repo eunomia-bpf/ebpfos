@@ -149,8 +149,8 @@ class CompileResults:
                                           ('unit', 'units', '.bc.gz')]:
                 if label in outputs:
                     target = result/folder/(str(index)+suffix)
-                    blob = self.cache.path('blobs', record['outputs'][label], '.gz').resolve()
-                    self.cache.atomic(target, lambda temporary: temporary.symlink_to(blob))
+                    from tools.eval.whole_image.durable_inputs import retain_blob
+                    retain_blob(self.cache, record['outputs'][label], target, outputs[label])
             self.cache.count('function_result', True)
             return row
         self.cache.count('function_result', False)
