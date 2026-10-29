@@ -54,10 +54,46 @@
       "results/extract/component-census/compile/part-45/native.json",
       "results/extract/component-census/compile/part-46/native.json",
       "results/extract/component-census/compile/part-47/native.json",
+      "results/extract/component-census/compile/part-48/native.json",
+      "results/extract/component-census/compile/part-49/native.json",
       "results/extract/component-census/compile/part-5/native.json",
+      "results/extract/component-census/compile/part-50/native.json",
+      "results/extract/component-census/compile/part-51/native.json",
+      "results/extract/component-census/compile/part-52/native.json",
+      "results/extract/component-census/compile/part-53/native.json",
+      "results/extract/component-census/compile/part-54/native.json",
+      "results/extract/component-census/compile/part-55/native.json",
+      "results/extract/component-census/compile/part-56/native.json",
+      "results/extract/component-census/compile/part-57/native.json",
+      "results/extract/component-census/compile/part-58/native.json",
+      "results/extract/component-census/compile/part-59/native.json",
       "results/extract/component-census/compile/part-6/native.json",
+      "results/extract/component-census/compile/part-60/native.json",
+      "results/extract/component-census/compile/part-61/native.json",
+      "results/extract/component-census/compile/part-62/native.json",
+      "results/extract/component-census/compile/part-63/native.json",
+      "results/extract/component-census/compile/part-64/native.json",
+      "results/extract/component-census/compile/part-65/native.json",
+      "results/extract/component-census/compile/part-66/native.json",
+      "results/extract/component-census/compile/part-67/native.json",
+      "results/extract/component-census/compile/part-68/native.json",
+      "results/extract/component-census/compile/part-69/native.json",
       "results/extract/component-census/compile/part-7/native.json",
+      "results/extract/component-census/compile/part-70/native.json",
+      "results/extract/component-census/compile/part-71/native.json",
+      "results/extract/component-census/compile/part-72/native.json",
+      "results/extract/component-census/compile/part-73/native.json",
+      "results/extract/component-census/compile/part-74/native.json",
+      "results/extract/component-census/compile/part-75/native.json",
+      "results/extract/component-census/compile/part-76/native.json",
+      "results/extract/component-census/compile/part-77/native.json",
+      "results/extract/component-census/compile/part-78/native.json",
+      "results/extract/component-census/compile/part-79/native.json",
       "results/extract/component-census/compile/part-8/native.json",
+      "results/extract/component-census/compile/part-80/native.json",
+      "results/extract/component-census/compile/part-81/native.json",
+      "results/extract/component-census/compile/part-82/native.json",
+      "results/extract/component-census/compile/part-83/native.json",
       "results/extract/component-census/compile/part-9/native.json"
     ]
   },
@@ -68,7 +104,7 @@
   },
   "aot_raw": {
     "AOT": [
-      "results/aotall-a3/detached-census-export"
+      "results/aotall-a3/symbol-census-export"
     ]
   },
   "removed_sites": [
@@ -173,6 +209,42 @@
       "classification": "duplicated",
       "action": "removed",
       "design_reason": "The authoritative registrar reads image BTF; a separate preliminary probe is optional. When supplied, it only checks that a FUNC declaration exists, without predicting supported ABI forms."
+    },
+    {
+      "site": "tools/aot/export.py:92@257a8fe214",
+      "path": "tools/aot/export.py",
+      "line": 92,
+      "reason": "ambiguous_native_symbol",
+      "classification": "duplicated",
+      "action": "removed",
+      "design_reason": "Preserve successful JIT output and pass it to the actual final image link. Name and section counts cannot decide whether this body emits."
+    },
+    {
+      "site": "tools/aot/export.py:96@257a8fe214",
+      "path": "tools/aot/export.py",
+      "line": 96,
+      "reason": "shared_native_section",
+      "classification": "duplicated",
+      "action": "removed",
+      "design_reason": "Preserve successful JIT output and pass it to the actual final image link. Name and section counts cannot decide whether this body emits."
+    },
+    {
+      "site": "runtime/link/image.py:26@257a8fe214",
+      "path": "runtime/link/image.py",
+      "line": 26,
+      "reason": "load-only IR callers require the trusted tier",
+      "classification": "stale",
+      "action": "removed",
+      "design_reason": "Compilation always produces auto-tier entries. The actual verifier decides the initial tier; an input label must not preclude compiling the same body."
+    },
+    {
+      "site": "runtime/link/image.py:116@257a8fe214",
+      "path": "runtime/link/image.py",
+      "line": 116,
+      "reason": "trusted object lacks compiler stack sizes:",
+      "classification": "duplicated",
+      "action": "removed",
+      "design_reason": "Normal verification computes stack use. Defer missing trusted frame records to the real trusted prepare callback, which still requires every subprogram record and never guesses zero."
     }
   ],
   "attribution": "Textual matches identify recorded affected function sets; unattributed means no matched retained diagnostic, not zero. Current component census is incomplete. Unreviewed lexical sites are not asserted necessary.",
@@ -183,13 +255,44 @@
   "W2_actual_link_rerun": "results/norefuse/w2-actual-link",
   "component_census_snapshot": {
     "complete": false,
-    "completed_compile_parts": 48,
-    "raw": "results/extract/component-census"
+    "completed_compile_parts": 84,
+    "raw": "results/extract/component-census",
+    "compile_complete": true,
+    "phase": "guest component loading; final summary incomplete"
   },
   "scope_notes": [
     "Static rows remain unreviewed until their call path and design reason are established. No keyword count is asserted to be a count of unnecessary screens.",
     "AOT replay uses the last completed booting A2 image inputs. The newer A3 image and census remain active work in AOTALL.",
-    "Whole-image KVM measurements use the shared live loader/exporter/linker, including concurrent AOT changes; the AOT movement is a combined result, not an isolated claim for one deleted screen."
+    "Whole-image KVM measurements use the shared live loader/exporter/linker, including concurrent AOT changes; the AOT movement is a combined result, not an isolated claim for one deleted screen.",
+    "AOT attribution now includes completed symbol-census export receipts; collector decisions match exact recorded reason strings."
   ],
-  "aot_admission_context": "Shared detached BPF_PROG_TYPE_SYSCALL with BPF_F_SLEEPABLE; build-only caller is not executed."
+  "aot_admission_context": "Shared detached BPF_PROG_TYPE_SYSCALL with BPF_F_SLEEPABLE; build-only caller is not executed.",
+  "aot": {
+    "AOT": [
+      "/workspaces/aotall-inputs/export-symbol-census"
+    ]
+  },
+  "frame_control": {
+    "raw": "results/norefuse/frame-control",
+    "config": "results/norefuse/frame-control/config.json",
+    "function": "FSE_versionNumber",
+    "normal_load": 0,
+    "trusted_load": -2,
+    "compiler_stack_records": "empty; section removed from the retained W2 compiler output"
+  },
+  "collector_recollection": {
+    "raw": "results/norefuse/aot-collector-reuse.json",
+    "before_objects": 2608,
+    "after_objects": 2608,
+    "tier_changes": 0,
+    "scope": "Same retained real KVM JIT exports; no additional image execution claim."
+  },
+  "validation_result": {
+    "raw": "results/norefuse/make-test-collector.log",
+    "returncode": 0,
+    "host_passed": 1757,
+    "host_skipped": 20,
+    "compiler_passed": 359,
+    "compiler_unsupported": 198
+  }
 }

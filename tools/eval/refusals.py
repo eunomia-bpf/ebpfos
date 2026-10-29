@@ -103,19 +103,21 @@ def events(config):
                                     text += read(log)
                         except (OSError, ValueError):
                             pass
-                yield cohort, set(row['members']), text, str(path)
+                reasons = {row['reason']} if row.get('reason') else set()
+                reasons.update(t['reason'] for t in row.get('targets', []) if t.get('reason'))
+                yield cohort, set(row['members']), text, str(path), reasons
     for cohort, folders in config.get('components', {}).items():
         for folder in folders:
             for path in sorted(Path(folder).glob('components/*.json.gz')):
                 row = json.loads(read(path))
                 if row.get('failure'):
-                    yield cohort, set(row['members']), json.dumps(row['failure']), str(path)
+                    yield cohort, set(row['members']), json.dumps(row['failure']), str(path), set()
     for cohort, folders in config.get('aot', {}).items():
         for folder in folders:
             for path in sorted(Path(folder).glob('batch-*/objects/functions.csv')):
                 for row in csv.DictReader(path.open()):
                     if row.get('reason'):
-                        yield cohort, {row['function']}, row['reason'], str(path)
+                        yield cohort, {row['function']}, row['reason'], str(path), {row['reason']}
     for cohort, folders in config.get('aot_raw', {}).items():
         for folder in folders:
             for path in sorted(Path(folder).glob('batch-*/run/objects/loads.csv.gz')):
@@ -128,18 +130,26 @@ def events(config):
                 failures = [r for r in csv.DictReader(read(path).splitlines()) if r.get('load_error') != '0']
                 for ordinal, row in enumerate(failures):
                     text = diagnostics[ordinal] if len(failures) == len(diagnostics) else ''
-                    yield cohort, {row['function']}, text+json.dumps(row), str(path)
+                    yield cohort, {row['function']}, text+json.dumps(row), str(path), set()
                 exports = path.with_name('objects.csv.gz')
                 if exports.exists():
                     for row in csv.DictReader(read(exports).splitlines()):
                         if row['error'] != '0':
-                            yield cohort, {row['function']}, 'jit_errno_'+row['error'], str(exports)
+                            yield cohort, {row['function']}, 'jit_errno_'+row['error'], str(exports), {'jit_errno_'+row['error']}
 
 
 def disposition(row):
     path, text = row['path'], row['reason'].lower()
     if row.get('classification'):
         return row['classification'], row['action'], row['design_reason']
+    if text.startswith(('usage:', 'trusted-component [--catalog]', 'native-targets image_btf',
+                        'census-unit lowered_bc', 'component-rebuild-inventory ')):
+        return 'diagnostic', 'retain', 'Command usage for absent or malformed invocation; no supplied compiled function is selected or refused here.'
+    if path in {'tools/aot/census_report.py', 'runtime/link/image_native.py',
+                'tools/componentizer/whole_kernel/global_ref_audit.cpp',
+                'tools/componentizer/whole_kernel/extern_use_audit.cpp',
+                'tools/eval/whole_image/report.py'}:
+        return 'diagnostic', 'retain', 'This reader reports recorded objects or failures. It does not feed an eligibility selection into compilation, program loading or image linking.'
     if path == 'tools/aot/jit.py' and 'unsupported native function placement' in text:
         return 'policy', 'removed', 'Native ELF section placement belongs to Kbuild and objtool.'
     if path == 'tools/aot/manifest.py' and ('no native function' in text or 'ambiguous native function' in text):
@@ -151,7 +161,7 @@ def disposition(row):
     if path == 'tools/componentizer/native_set/kernel_global_storage_pass.cpp' and 'live linux allocation lacks real kernel storage' in text:
         return 'necessary', 'retain', 'P4: unbound mutable Linux storage must not silently become a private BPF map. The compiler must preserve the original allocation; see typed_kernel_globals.h:unboundKernelStorage.'
     if path == 'tools/componentizer/idioms/percpu_symbol_types.h' and 'initializer violates field obligation' in text:
-        return 'unreviewed', 'pending', 'The non-NULL field fact needs justification for normal verification. Establish whether extraction lost initializer evidence or the native image already supplies the checked fact; removing the guard alone must not grant an unproved fact.'
+        return 'diagnostic', 'retain fact boundary', 'Optional stronger per-CPU field binding needs a real initializer witness. This diagnostic continues without that binding; the independently checked current_task producer remains available. It is not itself a terminal function refusal, and a textual match must not be counted as its sole cause.'
     if path == 'tools/componentizer/plan/x86_ir_pass.cpp' and 'layout mismatch' in text:
         return 'necessary', 'retain', 'P4: lifted instructions must retain the source storage width and layout; metadata mismatch cannot authorize different machine effects.'
     if path == 'runtime/link/image_source.py' and text == 'compiler refused component':
@@ -178,18 +188,21 @@ def inventory(config, output):
     # Include the exact deleted screens beside current sites. Config owns
     # their source revision and wording, rather than inventing current lines.
     rows.extend(config.get('removed_sites', []))
-    index_by_needle = defaultdict(set)
+    index_by_needle, index_by_exact = defaultdict(set), defaultdict(set)
     for index, row in enumerate(rows):
         for needle in row['reason'].split(' | '):
+            index_by_exact[needle].add(index)
             # Short words and schema keys match unrelated verifier text. A
             # match must carry a diagnostic phrase, not just a shared token.
             if len(needle) >= 24 and ' ' in needle:
                 index_by_needle[needle].add(index)
-    diagnostics = re.compile(r'error|invalid|unsupported|refus|reject|failed|cannot|missing|incompatible|unavailable', re.I)
     print('source scan complete', flush=True)
     hits, evidence = defaultdict(set), defaultdict(set)
-    for ordinal, (cohort, names, text, source) in enumerate(events(config)):
-        text = '\n'.join(line for line in text.splitlines() if diagnostics.search(line))
+    for ordinal, (cohort, names, text, source, reasons) in enumerate(events(config)):
+        for reason in reasons:
+            for index in index_by_exact[reason]:
+                hits[index, cohort].update(names)
+                evidence[index, cohort].add(source)
         for needle in index_by_needle:
             if needle not in text:
                 continue

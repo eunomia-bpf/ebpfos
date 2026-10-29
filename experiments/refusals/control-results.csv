@@ -1,0 +1,3 @@
+control,kind,function,verified_result,trusted_result,native_to_verified,native_to_trusted,raw,limit
+missing compiler frames,KVM admission,FSE_versionNumber,0,-2,,,results/norefuse/frame-control,Normal load passes; trusted load lacks required frame inputs; source body invocation is not measured.
+collector name and section screens removed,same KVM exports collected,all retained A2 exports,,,0,0,results/norefuse/aot-collector-reuse.json,2608 selected exported bodies before and after; no new image boot or isolated tier gain.

@@ -1,0 +1,7 @@
+classification,potential_sites,scope
+diagnostic,96,Lexical source rows; no total count of unnecessary or terminal checks is established.
+duplicated,9,Lexical source rows; no total count of unnecessary or terminal checks is established.
+necessary,6,Lexical source rows; no total count of unnecessary or terminal checks is established.
+policy,2,Lexical source rows; no total count of unnecessary or terminal checks is established.
+stale,5,Lexical source rows; no total count of unnecessary or terminal checks is established.
+unreviewed,2554,Lexical source rows; no total count of unnecessary or terminal checks is established.
