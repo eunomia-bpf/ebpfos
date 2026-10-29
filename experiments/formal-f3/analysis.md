@@ -1,5 +1,48 @@
 # F3: three running-system instances
 
+The real field-reader certificates are merged in
+`316350c17097da190dd8595338fd2337ce0fdc02`. The existing shared LLVM tool now
+exports --lean-field certificates for a complete one-pointer, constant-offset,
+aligned ordinary i32 load with i32 return or i64 zero extension. It checks all
+source instructions and derives layout offsets with checked nonnegative GEP
+arithmetic, then exports the entire bpfel ELF function. Lean checks the exact
+instruction fields and complete functional refinement. Volatile/atomic loads,
+other effects and unsupported control flow are outside this class. The normal
+kernel verifier remains the admission authority; no runtime checker is added.
+
+The three generated exports cover public i32, public zero-extended i64 and
+private i32 queries from the same original C bodies compiled natively and for
+BPF. FieldRecords connects the public exports to byte-record compatibility
+for every 32-bit key/private value. It also proves a correctly translated
+private query cannot substitute for the public decoder. Plugin/rolling models
+have finite-width byte interpretations. Whole-system queue/encoder, frontend/
+LLVM extraction, argument decoding/lifetime and JIT interfaces remain explicit.
+Function-local environment projection does not erase foreign whole-system I/O.
+
+`make formal` passes. Because the shared exporter changed, full root tests were
+rerun: 1,595 host passes, ten skips, 81 deselections, 346 lit passes and 201
+unsupported. Four focused proof-export controls accept i32/i64 definitions and
+reject wrong-field source/object pairing and an unmodeled source store, using
+an otherwise matching pure object. Raw full tests are
+`results/formal-field-instances/make-test.log`; the earlier byte-theory suite
+remains at results/formal-byte-words. Native byte-fields and the controller
+build with warnings treated as errors and static linkage (libelf also requires
+-lzstd on this node).
+
+Real KVM at `results/formal-field-instances/instances/` checks the complete
+proof project, all six standalone native illustrations and actual standard-
+verified/JIT field-reader programs. The BPF results match native compilation
+of the same C bodies on all selected boundary/high-bit values. Concurrent
+private-field map updates interleave with public-key calls; every retained key
+remains 11. Raw logs report actual tier, JIT size, verifier instruction counts,
+native/BPF results and interleaved updates. Load-anchor map/NULL handling is
+test setup, never a guard inserted into reader bodies or patched into Linux.
+The initial simpler KVM run is retained separately under formal-field-kernel-initial.
+field-config.json records retained LLVM/ELF/native inputs, builds, proof exports
+and final launch. These finite native/JIT tests do not prove the JIT or a full
+native queue/ABI bridge. F4 next states the restricted checked result and its
+remaining interfaces in the paper and supplied related-work positioning.
+
 The queued-resource instances are merged in
 `fdf3f64b4b30c5af6d05bad887a740453e66de76`.
 `Rolling.Queued` joins captured node/request versions, queued decoder values,
