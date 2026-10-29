@@ -11,19 +11,48 @@
 #include <stdexcept>
 using namespace llvm;
 namespace {
+bool sameContract(DICompositeType *a,DICompositeType *b) {
+ if(a->getAlignInBits()!=b->getAlignInBits()||a->getFlags()!=b->getFlags()||
+    !component_link::sameSourceAnnotations(a->getAnnotations(),b->getAnnotations()))return false;
+ SmallVector<DIDerivedType *> left,right;
+ auto members=[](DICompositeType *record,auto &out){
+  for(auto *node:record->getElements())if(auto *member=dyn_cast<DIDerivedType>(node))
+   if(member->getTag()==dwarf::DW_TAG_member)out.push_back(member);
+ };
+ members(a,left);members(b,right);if(left.size()!=right.size())return false;
+ for(unsigned i=0;i<left.size();++i)if(left[i]->getName()!=right[i]->getName()||
+    left[i]->getAlignInBits()!=right[i]->getAlignInBits()||left[i]->getFlags()!=right[i]->getFlags()||
+    !component_link::sameSourceAnnotations(left[i]->getAnnotations(),right[i]->getAnnotations()))return false;
+ return true;
+}
 bool same(DIType *a,DIType *b) {
+ if(auto *left=dyn_cast_or_null<DICompositeType>(a))if(auto *right=dyn_cast_or_null<DICompositeType>(b))
+  if(!sameContract(left,right))return false;
  std::set<std::pair<DIType *,DIType *>> seen;
  return component_link::sameSourceType(a,b,seen);
 }
-DICompositeType *find(Module &module,StringRef name) {
- DebugInfoFinder finder;finder.processModule(module);DICompositeType *result=nullptr;
+using Records=std::map<std::string,std::vector<DICompositeType *>>;
+Records sourceRecords(Module &module) {
+ DebugInfoFinder finder;finder.processModule(module);Records result;
  for(auto *type:finder.types())if(auto *record=dyn_cast<DICompositeType>(type)) {
-  if(record->getName()!=name||record->isForwardDecl()||record->getTag()!=dwarf::DW_TAG_structure_type)continue;
-  if(result&&!same(result,record))throw std::runtime_error("ambiguous source layout: "+name.str());
-  result=record;
+  if(record->getName().empty()||record->isForwardDecl()||record->getTag()!=dwarf::DW_TAG_structure_type)continue;
+  result[record->getName().str()].push_back(record);
  }
- if(!result)throw std::runtime_error("missing complete source layout: "+name.str());
  return result;
+}
+DICompositeType *sourceRecord(const Records &records,StringRef name) {
+ auto found=records.find(name.str());
+ if(found==records.end())throw std::runtime_error("missing complete source layout: "+name.str());
+ auto *result=found->second.front();
+ for(auto *record:found->second)if(!same(result,record))
+  throw std::runtime_error("ambiguous source layout: "+name.str());
+ return result;
+}
+bool sameRecords(const std::vector<DICompositeType *> &left,const std::vector<DICompositeType *> &right) {
+ auto covered=[](const auto &a,const auto &b) {
+  return llvm::all_of(a,[&](auto *record){return llvm::any_of(b,[&](auto *other){return same(record,other);});});
+ };
+ return covered(left,right)&&covered(right,left);
 }
 std::map<std::string,DIDerivedType *> fields(DICompositeType *record) {
  std::map<std::string,DIDerivedType *> result;
@@ -79,7 +108,7 @@ json::Object classify(StringRef name,DICompositeType *old,DICompositeType *next)
 }
 }
 int main(int argc,char **argv) {
- if(argc<4){errs()<<"layout-types ORIGINAL.bc NEW.bc REPORT.json [OLD=NEW ...] [--btf OLD.btf NEW.btf]\n";return 2;}
+ if(argc<4){errs()<<"layout-types ORIGINAL.bc NEW.bc REPORT.json [OLD=NEW ...] [--discover] [--btf OLD.btf NEW.btf]\n";return 2;}
  try {
   LLVMContext context;SMDiagnostic diagnostic;
   auto before=parseIRFile(argv[1],diagnostic,context),after=parseIRFile(argv[2],diagnostic,context);
@@ -94,24 +123,57 @@ int main(int argc,char **argv) {
    modelOld=std::make_unique<e2::BtfModel>(argv[argc-2],before->getDataLayout().getPointerSize());
    modelNew=std::make_unique<e2::BtfModel>(argv[argc-1],after->getDataLayout().getPointerSize());
   }
-  json::Array types;std::set<std::string> seen;
+  bool discover=false;std::map<std::string,std::string> requested;
   for(int i=4;i<end;++i) {
+   if(StringRef(argv[i])=="--discover"){discover=true;continue;}
    auto [name,target]=StringRef(argv[i]).split('=');if(target.empty())target=name;
-   if(name.empty()||!seen.insert(name.str()).second)throw std::runtime_error("one requested layout per source type required");
-   auto *old=find(*before,name),*next=find(*after,target);
+   if(name.empty()||!requested.emplace(name.str(),target.str()).second)
+    throw std::runtime_error("one requested layout per source type required");
+  }
+  if(discover&&!nativeOld)throw std::runtime_error("layout discovery requires old and new source-matched BTF");
+  auto original=sourceRecords(*before),updated=sourceRecords(*after);
+  if(discover)for(auto &[name,records]:original) {
+   if(!updated.count(name)||requested.count(name))continue;
+   // Named pointers use nominal pointees in the existing BTF layout hash.
+   // A changed pointee is discovered separately, not a moved pointer cell.
+   if(sameRecords(records,updated.at(name)))continue;
+   auto *record=sourceRecord(original,name),*next=sourceRecord(updated,name);
+   unsigned a=nativeOld->one(BTF_KIND_STRUCT,name),b=nativeNew->one(BTF_KIND_STRUCT,name);
+   if(!a||!b||!nativeOld->describes(a,record)||!nativeNew->describes(b,next))
+    throw std::runtime_error("BTF differs from discovered source layout: "+name);
+   if(modelOld->oneLayout(name).version!=modelNew->oneLayout(name).version)requested.emplace(name,name);
+   else if(!sameContract(record,next))
+    throw std::runtime_error("changed source alignment or member contract is absent from BTF layout: "+name);
+  }
+  if(discover) {
+   std::set<std::string> pairedTargets;
+   for(auto &[name,target]:requested)if(original.count(name)&&updated.count(target))pairedTargets.insert(target);
+   for(auto &[name,records]:original)if(!updated.count(name)&&!requested.count(name))
+    throw std::runtime_error("unmatched original source type needs an explicit layout policy: "+name);
+   for(auto &[name,records]:updated)if(!original.count(name)&&!pairedTargets.count(name))
+    throw std::runtime_error("unmatched new source type needs an explicit layout policy: "+name);
+  }
+  json::Array types;
+  for(auto &[name,target]:requested) {
+   if(discover&&!original.count(name)&&!updated.count(target))continue;
+   auto *old=sourceRecord(original,name),*next=sourceRecord(updated,target);
    auto record=classify(name,old,next);
    if(nativeOld) {
     unsigned a=nativeOld->one(BTF_KIND_STRUCT,name),b=nativeNew->one(BTF_KIND_STRUCT,target);
     if(!a||!b||!nativeOld->describes(a,old)||!nativeNew->describes(b,next))
-     throw std::runtime_error("BTF differs from requested source layout: "+name.str());
-    record["old_version"]=modelOld->oneLayout(name.str()).version;
-    record["new_version"]=modelNew->oneLayout(target.str()).version;
+     throw std::runtime_error("BTF differs from requested source layout: "+name);
+    record["old_version"]=modelOld->oneLayout(name).version;
+    record["new_version"]=modelNew->oneLayout(target).version;
+    if(modelOld->oneLayout(name).version==modelNew->oneLayout(target).version&&!sameContract(old,next))
+     throw std::runtime_error("changed source alignment or member contract is absent from BTF layout: "+name);
    }
    types.push_back(std::move(record));
   }
   std::error_code error;raw_fd_ostream report(argv[3],error);if(error)return 2;
   report<<json::Value(json::Object{{"types",std::move(types)},
-   {"scope","requested complete source layouts; transformations must still handle their actual uses; no ownership or population proof"}})<<'\n';
+   {"discovered",discover},
+   {"scope",discover?"changed named struct layouts retained in both supplied modules plus explicit correspondences; source-matched BTF; no ownership, complete-image input or population proof":
+                      "requested complete source layouts; transformations must still handle their actual uses; no ownership or population proof"}})<<'\n';
  }catch(const std::exception &error){errs()<<error.what()<<'\n';return 1;}
  return 0;
 }

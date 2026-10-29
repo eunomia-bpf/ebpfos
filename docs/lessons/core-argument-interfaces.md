@@ -48,6 +48,25 @@ side storage; the retained pointer stays in its original Native object.
 cases and the matched-image runs. This does not prove pointer origin, object
 lifetime or arbitrary alias closure.
 
+Automatic layout intake must not infer a renamed type from two unrelated
+names. The first discovery draft returned an empty changed-type list for a
+same-symbol global whose record was renamed and changed representation. Its
+host-only reproduction is retained under `l5-type-intake/unmatched`. Discovery
+now refuses unmatched new/removed named records unless migration reports
+supply their correspondence; explicit selected-type mode remains available
+for versions with independent local type additions/removals. A changed named
+pointee is handled separately from its holder's unchanged pointer cell, using
+the existing BTF layout hashes. These rules do not establish complete input
+images, source users or populations. The supplied-input CO-RE, side-field and
+owned-epoch KVM cases run through the same ordered preparation. A second host
+case kept identical BTF sizes/offsets while strengthening record alignment.
+The generic source-type comparer tolerates missing alignment metadata for
+interface matching, so it had hidden that requirement in layout intake.
+Intake now checks direct source alignment/member contracts and refuses this
+unsupported same-BTF change in both automatic and explicit modes. Source
+allocation alignment is not proved by BTF's layout hash. Its before/after
+host artifacts stay under `l5-type-intake/alignment`; no unsafe guest is claimed.
+
 The [lane CSV](../../experiments/v-linking/l5/results.csv) retains these failures,
 the final Native/verified KVM pair and the scoped compiler controls. This is
 field-offset relocation, not a general population, migration or alias proof.

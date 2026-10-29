@@ -93,6 +93,22 @@ be mistaken for a successful empty relocation. Unsupported field uses can
 advance to a complete owned epoch; compiler crashes, malformed IR and backend
 failures cannot. An epoch discards tentative old-layout relocations in every
 component and returns the requested IR plus generated migration callback objects.
+Without a version's `types` map, preparation invokes `layout-types --discover`
+with the supplied old/new BTF. It discovers changed retained named structs in
+the supplied source modules, using the existing BTF layout hashes and checking
+their source descriptions. The index is built once per module. Pointer holders
+retain nominal pointee identities in those hashes; a changed named pointee is
+a separate candidate. Explicit migration reports seed renamed type pairs.
+Unmatched new/removed named records and ambiguous changed names refuse this
+mode, rather than silently becoming an empty list of changes. An unchanged
+set of differently shaped C records with one spelling remains unchanged.
+A source alignment or member-contract change can leave BTF sizes and offsets
+unchanged. Such unsupported changes refuse in both modes; matching BTF bytes
+alone do not establish the stronger source contract. Explicit `types` maps
+keep their selected-scope behavior. Automatic mode needs
+complete modules for the intended version and matching BTF; it neither finds
+missing source units nor discovers anonymous/opaque state, ownership or live
+populations. The same CO-RE, side-field, then supplied-epoch order follows.
 The caller compiles the returned ordinary versions and publishes all source
 users together. Requested types, complete users, population lifetime and
 conversion meaning remain explicit contracts. Dynamic first-use side fields

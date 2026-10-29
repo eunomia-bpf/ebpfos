@@ -177,6 +177,9 @@ class ComponentVersion:
     def prepare_layout_update(cls, versions, *, work, tools=None, epoch=None, migration_tool=None):
         """Try field preparation before a supplied complete owned epoch.
 
+        A version without a types map discovers changed named struct layouts
+        from its old/new source BTF. Migration reports supply explicit renames;
+        unmatched names refuse automatic mode. Source scope must be complete.
         Returns compiler IR for the ordinary versions and optional generated
         epoch callback objects. The caller compiles that IR in its selected tier
         and publishes the complete source-user plan through one ComponentEpoch.

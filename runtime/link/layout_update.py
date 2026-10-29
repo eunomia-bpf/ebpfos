@@ -7,8 +7,12 @@ import subprocess
 def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
     """Return source IR and, if needed, one publication's epoch callbacks.
 
-    Each version supplies its component, original/new compiler IR and a map of
-    requested source type names to target type names. All affected source users
+    Each version supplies its component and original/new compiler IR. An explicit
+    types map selects source/target names; omitting it discovers changed retained
+    named structs from matching old/new BTF. New or removed names need explicit
+    correspondences from the supplied migration reports, or explicit mode.
+    The modules must contain exactly the source scope intended for that version.
+    All affected source users
     must be supplied. An epoch additionally needs the existing original-source
     ownership/publication plan and complete, disjoint population adapters.
     Compile the returned IR in its selected tier and publish it with the returned
@@ -19,7 +23,19 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
     if not versions:raise ValueError('layout versions required')
     ids=[v['component']['id']for v in versions]
     if len(set(ids))!=len(ids):raise ValueError('one version per component required')
-    if not any(v.get('types')for v in versions):raise ValueError('requested layout types required')
+    automatic=any('types'not in v for v in versions)
+    if not automatic and not any(v.get('types')for v in versions):raise ValueError('requested layout types required')
+    if automatic and any('types'not in v and not(v.get('old_btf')and v.get('new_btf'))for v in versions):
+        raise ValueError('automatic layout discovery requires old and new source BTF')
+    correspondences={}
+    if automatic and epoch:
+        for population in epoch['populations']:
+            layout=population['layout']
+            if isinstance(layout,(str,Path)):layout=json.loads(Path(layout).read_text())
+            name,target=layout['old_type'],layout['new_type']
+            if name in correspondences and correspondences[name]!=target:
+                raise ValueError('conflicting migration type correspondence: '+name)
+            correspondences[name]=target
     if tools is None:
         tools=work/'tools'
         subprocess.run(['python3',ROOT/'tools/compiler.py','migrate','build-layout-fields',tools],check=True)
@@ -33,13 +49,14 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
     for index,version in enumerate(versions):
         folder=work/str(index);folder.mkdir(exist_ok=True)
         reference=Path(version['original_ir']).resolve();source=Path(version['new_ir']).resolve()
-        requested=version.get('types',{})
+        discover='types'not in version
+        requested=correspondences if discover else version['types']
         report=folder/'types.json'
         btf=[]
         if version.get('old_btf')or version.get('new_btf'):
             btf=['--btf',Path(version['old_btf']).resolve(),Path(version['new_btf']).resolve()]
         subprocess.run([tools/'layout-types',reference,source,report,
-                        *(a+'='+b for a,b in sorted(requested.items())),*btf],check=True)
+                        *(a+'='+b for a,b in sorted(requested.items())),*(['--discover']if discover else[]),*btf],check=True)
         types=json.loads(report.read_text())['types']
         changed={t['type']:t for t in types if t['strategy']!='unchanged'}
         for name,record in changed.items():

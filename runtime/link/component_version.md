@@ -528,8 +528,27 @@ are discarded; the returned IR describes the requested physical layout.
 ordinary versions and publish the full plan with these callbacks in one
 `ComponentEpoch`, using the existing entry-link operations.
 
+Omit a version's `types` map to discover changed named struct layouts from its
+complete supplied old/new source modules and `old_btf`/`new_btf`. The compiler
+indexes each module once. It compares the existing BTF layout hashes and checks
+changed source descriptions against that BTF. A named pointer's pointee changes
+are discovered separately; they do not by themselves change its holder's
+storage hash. Migration reports in `epoch.populations` supply explicit old/new
+type correspondences, including renamed records. Unmatched new or removed
+named records refuse automatic mode, since their correspondence is unknown.
+Use an explicit `types` map when the version also adds or removes independent
+local record definitions. An unchanged set of distinct same-named C records
+needs no migration; an ambiguous changed name refuses. A stronger source
+alignment or member contract can be absent from BTF's size/offset hash;
+preparation refuses that unsupported change, even in explicit mode, instead
+of assuming the running allocation satisfies it. Nothing is inferred
+from anonymous types, forward declarations or a missing source definition.
+The input module must describe the source scope intended for this version;
+discovery does not decide which source bodies to deploy or prove that the
+supplied modules contain the whole image.
+
 The method prepares artifacts; it does not load programs or publish versions.
-The caller supplies all requested changed types, configured source users,
+The caller supplies all requested changed types or complete discovery inputs, configured source users,
 disjoint populations, their lifetime and storage extents, and the conversion's
 state-preservation contract. This is not automatic whole-image change discovery,
 a general side-table lifetime implementation or an alias proof. The result and

@@ -1,0 +1,23 @@
+run,function,tier,scope,actual_use
+epoch/native,v_dyn_add,native,source ownership/publication plan and frozen Native source implementations,actual original/new Native versions; private holders share one stopped transaction
+epoch/native,v_dyn_create,native,source ownership/publication plan and frozen Native source implementations,actual original/new Native versions; private holders share one stopped transaction
+epoch/native,v_dyn_create_peer,native,source ownership/publication plan and frozen Native source implementations,actual original/new Native versions; private holders share one stopped transaction
+epoch/native,v_dyn_remove,native,source ownership/publication plan and frozen Native source implementations,actual original/new Native versions; private holders share one stopped transaction
+epoch/native,v_dyn_sum,native,source ownership/publication plan and frozen Native source implementations,actual original/new Native versions; private holders share one stopped transaction
+epoch/native,v_dyn_forward,native,Native compiler/source trust,actual callback generated after discovering the renamed requested type from migration reports; Native conversion count zero on verified arm
+epoch/native,v_dyn_reverse,native,Native compiler/source trust,actual callback generated after discovering the renamed requested type from migration reports; Native conversion count zero on verified arm
+epoch/native,population snapshot/commit/restore,native,"live private list, actual extents, source lifetime and stopped epoch",actual Native adapters; no general lifetime or population proof
+epoch/verified,v_dyn_add,native,source ownership/publication plan and frozen Native source implementations,actual original/new Native versions; private holders share one stopped transaction
+epoch/verified,v_dyn_create,native,source ownership/publication plan and frozen Native source implementations,actual original/new Native versions; private holders share one stopped transaction
+epoch/verified,v_dyn_create_peer,native,source ownership/publication plan and frozen Native source implementations,actual original/new Native versions; private holders share one stopped transaction
+epoch/verified,v_dyn_remove,native,source ownership/publication plan and frozen Native source implementations,actual original/new Native versions; private holders share one stopped transaction
+epoch/verified,v_dyn_sum,native,source ownership/publication plan and frozen Native source implementations,actual original/new Native versions; private holders share one stopped transaction
+epoch/verified,v_dyn_forward,verified,normal BPF buffer/loop contracts,actual callback generated after discovering the renamed requested type from migration reports; Native conversion count zero on verified arm
+epoch/verified,v_dyn_reverse,verified,normal BPF buffer/loop contracts,actual callback generated after discovering the renamed requested type from migration reports; Native conversion count zero on verified arm
+epoch/verified,population snapshot/commit/restore,native,"live private list, actual extents, source lifetime and stopped epoch",actual Native adapters; no general lifetime or population proof
+core/native,rt_pointer_core,native,diagnostic current-layout source oracle,separate boot with changed calculation
+core/verified,rt_pointer_core,verified,A for untrusted native record reads; original Native BTF interface,actual relocated body; Native original before link/after detach; BPF program tier queried
+side,rt_side_add,verified,typed Native global and original writer metadata,actual prepared BPF bodies through repeated updates; first program tiers queried; NULL/non-NULL retained pointer and shared scalar side state
+side,rt_side_read,verified,typed Native global and original writer metadata,actual prepared BPF bodies through repeated updates; first program tiers queried; NULL/non-NULL retained pointer and shared scalar side state
+side,rt_side_read/operations,verified,same normal verifier-only source object loader,loaded/linked for map-sharing checks; operations method not invoked
+side,backing object/init/probe/guard setter,native,diagnostic original object and protocol,actual Native storage/lifetime; cold pointer mutation in harness

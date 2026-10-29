@@ -15,7 +15,7 @@
     "kernel/kernel/ebpfos/function_entry_epoch.h",
     "experiments/wk-whole-kernel/w2/config.json"
   ],
-  "tests": "retained pointer-load field preparation passes full make test and matched-image CO-RE/side-field KVM; explicit atomic integer-view refusal retained",
+  "tests": "automatic source/BTF named-struct intake passes focused host cases, full make test and matched-image CO-RE/side/owned-epoch KVM",
   "pending": [
     "dynamic object allocation/free and first-access storage",
     "complete owned-type users and layout-policy integration",
@@ -1787,5 +1787,325 @@
       ]
     },
     "scope": "original/source-compatible complete pointer loads through static globals and module record arguments; pointer IR type and volatility remain, full source pointee graphs/qualifiers compared; no pointer stores or integer views admitted, no added pointer trust/non-nullness/lifetime/write authority; generic existing CO-RE/side/native binding pipeline, no selection/binding change; separate Native current-layout oracle for argument case and verified ordinary field bodies; static side additions shared through updates/pins and operations-only loaded links, retained Native guard switched between NULL and non-NULL by test-only setter; operations methods are loaded/linked for sharing checks but not invoked; Native backing object lifetime and surrounding protocol remain assumptions; no whole-image count/gain or general owned-population completion claimed"
+  },
+  "automatic_type_intake": {
+    "inputs": "/workspaces/v-inputs/l5-type-intake",
+    "raw": "results/v-l5-type-intake",
+    "prepare": "/workspaces/v-inputs/l5-type-intake/prepare.py",
+    "run": "/workspaces/v-inputs/l5-type-intake/run-final.py",
+    "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "kernel": "frozen l5-module-args image: bee26eb6c2dfd34b722fc32686ef95e0fb37fd2f plus V direct-module argument namespace/ref and cold heap scratch; provider rebuilt with matching SDK; no kernel change",
+    "loader": "prior l5-enum/loader compatible C loader and headers retained under inputs/loader; current LATEBIND loader is not used or changed",
+    "initial": {
+      "host01": "layout-types helper named find resolved to LLVM ADL template instead of the local helper; renamed sourceRecord, subsequent focused cases pass",
+      "host02": "8 passed before the final unmatched-name refusal",
+      "host03": "pytest initialization failed while shared runtime_capture.h had builder outside scope; source was corrected by its owner without V changes, host04 passed",
+      "host04": "........                                                                 [100%]\n8 passed in 10.34s",
+      "host05": ".........                                                                [100%]\n9 passed in 11.13s",
+      "first_full_run": {
+        "roots": [
+          3316543
+        ],
+        "reason": "classifier alignment correction; replace with final full suite"
+      },
+      "alignment_before": {
+        "rc": 0,
+        "stderr": "",
+        "command": [
+          "/workspaces/v-inputs/l5-type-intake/alignment/before-layout-types",
+          "/workspaces/v-inputs/l5-type-intake/alignment/old.bc",
+          "/workspaces/v-inputs/l5-type-intake/alignment/new.bc",
+          "/workspaces/v-inputs/l5-type-intake/alignment/before.json",
+          "--discover",
+          "--btf",
+          "/workspaces/v-inputs/l5-type-intake/alignment/old.o",
+          "/workspaces/v-inputs/l5-type-intake/alignment/new.o"
+        ]
+      },
+      "alignment_after": {
+        "rc": 1,
+        "stderr": "changed source alignment or member contract is absent from BTF layout: state\n",
+        "command": [
+          "/workspaces/v-inputs/l5-type-intake/tools/layout-types",
+          "/workspaces/v-inputs/l5-type-intake/alignment/old.bc",
+          "/workspaces/v-inputs/l5-type-intake/alignment/new.bc",
+          "/workspaces/v-inputs/l5-type-intake/alignment/after.json",
+          "--discover",
+          "--btf",
+          "/workspaces/v-inputs/l5-type-intake/alignment/old.o",
+          "/workspaces/v-inputs/l5-type-intake/alignment/new.o"
+        ]
+      },
+      "unmatched_before": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": "",
+        "command": [
+          "/workspaces/v-inputs/l5-type-intake/tools/layout-types",
+          "/workspaces/v-inputs/l5-type-intake/unmatched/old.bc",
+          "/workspaces/v-inputs/l5-type-intake/unmatched/new.bc",
+          "/workspaces/v-inputs/l5-type-intake/unmatched/before.json",
+          "--discover",
+          "--btf",
+          "/workspaces/v-inputs/l5-type-intake/unmatched/old.o",
+          "/workspaces/v-inputs/l5-type-intake/unmatched/new.o"
+        ],
+        "frozen_executed_tool": "/workspaces/v-inputs/l5-type-intake/unmatched/before-layout-types"
+      },
+      "unmatched_after": {
+        "rc": 1,
+        "stderr": "unmatched original source type needs an explicit layout policy: old\n",
+        "command": [
+          "/workspaces/v-inputs/l5-type-intake/tools/layout-types",
+          "/workspaces/v-inputs/l5-type-intake/unmatched/old.bc",
+          "/workspaces/v-inputs/l5-type-intake/unmatched/new.bc",
+          "/workspaces/v-inputs/l5-type-intake/unmatched/after.json",
+          "--discover",
+          "--btf",
+          "/workspaces/v-inputs/l5-type-intake/unmatched/old.o",
+          "/workspaces/v-inputs/l5-type-intake/unmatched/new.o"
+        ]
+      },
+      "unmatched_scope": "host-only first-draft metadata failure: renamed/reformatted same-symbol record produced empty discovered changes; unknown names now refuse; no unsafe old-code guest"
+    },
+    "preparation": {
+      "epoch/prepared/layout-update.json": {
+        "strategy": "epoch",
+        "components": [
+          {
+            "component": "function:v_dyn_add",
+            "types": [
+              {
+                "new_bytes": 16,
+                "new_version": "7609632a95cae3867c5e27404c020fa80f9b2bb8708e62e756abe12e0ff44762",
+                "old_bytes": 16,
+                "old_version": "1437a92ad52364457fbd16cf68ff14d121778076a6fdfd7430fba3131a854146",
+                "reason": "changed representation or removed field",
+                "strategy": "epoch",
+                "target_type": "v_epoch_new",
+                "type": "v_epoch_old"
+              }
+            ]
+          },
+          {
+            "component": "function:v_dyn_create",
+            "types": [
+              {
+                "new_bytes": 16,
+                "new_version": "7609632a95cae3867c5e27404c020fa80f9b2bb8708e62e756abe12e0ff44762",
+                "old_bytes": 16,
+                "old_version": "1437a92ad52364457fbd16cf68ff14d121778076a6fdfd7430fba3131a854146",
+                "reason": "changed representation or removed field",
+                "strategy": "epoch",
+                "target_type": "v_epoch_new",
+                "type": "v_epoch_old"
+              }
+            ]
+          },
+          {
+            "component": "function:v_dyn_create_peer",
+            "types": [
+              {
+                "new_bytes": 16,
+                "new_version": "7609632a95cae3867c5e27404c020fa80f9b2bb8708e62e756abe12e0ff44762",
+                "old_bytes": 16,
+                "old_version": "1437a92ad52364457fbd16cf68ff14d121778076a6fdfd7430fba3131a854146",
+                "reason": "changed representation or removed field",
+                "strategy": "epoch",
+                "target_type": "v_epoch_new",
+                "type": "v_epoch_old"
+              }
+            ]
+          },
+          {
+            "component": "function:v_dyn_remove",
+            "types": [
+              {
+                "new_bytes": 16,
+                "new_version": "7609632a95cae3867c5e27404c020fa80f9b2bb8708e62e756abe12e0ff44762",
+                "old_bytes": 16,
+                "old_version": "1437a92ad52364457fbd16cf68ff14d121778076a6fdfd7430fba3131a854146",
+                "reason": "changed representation or removed field",
+                "strategy": "epoch",
+                "target_type": "v_epoch_new",
+                "type": "v_epoch_old"
+              }
+            ]
+          },
+          {
+            "component": "function:v_dyn_sum",
+            "types": [
+              {
+                "new_bytes": 16,
+                "new_version": "7609632a95cae3867c5e27404c020fa80f9b2bb8708e62e756abe12e0ff44762",
+                "old_bytes": 16,
+                "old_version": "1437a92ad52364457fbd16cf68ff14d121778076a6fdfd7430fba3131a854146",
+                "reason": "changed representation or removed field",
+                "strategy": "epoch",
+                "target_type": "v_epoch_new",
+                "type": "v_epoch_old"
+              }
+            ]
+          }
+        ]
+      },
+      "core/prepared/layout-update.json": {
+        "strategy": "fields",
+        "components": [
+          {
+            "component": "function:rt_pointer_core",
+            "types": [
+              {
+                "new_bytes": 40,
+                "new_version": "1b6b559e6706e8e28a09a2aab05c66f2c81ac0a491ec7698da7a1ec0db876383",
+                "old_bytes": 40,
+                "old_version": "6b72cfa11533fabb7d1e20f6a38097f4709eb290721f251929cc6bbd1ffa4be1",
+                "reason": "same field representations at different offsets",
+                "strategy": "core",
+                "target_type": "pc_object",
+                "type": "pc_object"
+              }
+            ]
+          }
+        ]
+      },
+      "side/first-prepared/layout-update.json": {
+        "strategy": "fields",
+        "components": [
+          {
+            "component": "static-side",
+            "types": [
+              {
+                "new_bytes": 40,
+                "new_version": "722984ed1504ee5a5fa597edc369d5ff42753051e28710cca28c86e43b3aa7d4",
+                "old_bytes": 32,
+                "old_version": "758423469a7ce8489f076b7ae3500ee776b024d388d0838294a37d25f6e848f6",
+                "reason": "retained representations with added integer fields",
+                "strategy": "side",
+                "target_type": "side_object",
+                "type": "side_object"
+              }
+            ]
+          }
+        ]
+      },
+      "side/next-prepared/layout-update.json": {
+        "strategy": "fields",
+        "components": [
+          {
+            "component": "static-side",
+            "types": [
+              {
+                "new_bytes": 40,
+                "new_version": "722984ed1504ee5a5fa597edc369d5ff42753051e28710cca28c86e43b3aa7d4",
+                "old_bytes": 32,
+                "old_version": "758423469a7ce8489f076b7ae3500ee776b024d388d0838294a37d25f6e848f6",
+                "reason": "retained representations with added integer fields",
+                "strategy": "side",
+                "target_type": "side_object",
+                "type": "side_object"
+              }
+            ]
+          }
+        ]
+      },
+      "side/third-prepared/layout-update.json": {
+        "strategy": "fields",
+        "components": [
+          {
+            "component": "static-side",
+            "types": [
+              {
+                "new_bytes": 40,
+                "new_version": "e3a120488ab7b6550be8d37a1b00fd5bbf225a56a74a29f641e4a05fe4292a14",
+                "old_bytes": 32,
+                "old_version": "758423469a7ce8489f076b7ae3500ee776b024d388d0838294a37d25f6e848f6",
+                "reason": "retained representations with added integer fields",
+                "strategy": "side",
+                "target_type": "side_object",
+                "type": "side_object"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "guests": [
+      {
+        "command": [
+          "python3",
+          "-m",
+          "pytest",
+          "-q",
+          "--guest",
+          "--kernel-image=/workspaces/v-inputs/l5-type-intake/bzImage",
+          "--guest-results=/workspaces/repository/results/v-l5-type-intake/guest02/epoch",
+          "runtime/tests/test_dynamic_epoch_kvm.py"
+        ],
+        "environment": {
+          "RT_DYNAMIC_EPOCH_INPUTS": "/workspaces/v-inputs/l5-type-intake/epoch",
+          "RT_DYNAMIC_EPOCH_PLAN": "1",
+          "RT_DYNAMIC_EPOCH_LIFETIME": "1",
+          "RT_DYNAMIC_EPOCH_SHARED_OWNER": "1"
+        },
+        "rc": 0,
+        "seconds": 16.28799112793058
+      },
+      {
+        "command": [
+          "python3",
+          "-m",
+          "pytest",
+          "-q",
+          "--guest",
+          "--kernel-image=/workspaces/v-inputs/l5-type-intake/bzImage",
+          "--guest-results=/workspaces/repository/results/v-l5-type-intake/guest02/core",
+          "runtime/tests/test_pointer_core_kvm.py"
+        ],
+        "environment": {
+          "RT_POINTER_CORE_INPUTS": "/workspaces/v-inputs/l5-type-intake/core",
+          "RT_POINTER_CORE_POINTER_READ": "1"
+        },
+        "rc": 0,
+        "seconds": 13.959042978473008
+      },
+      {
+        "command": [
+          "python3",
+          "-m",
+          "pytest",
+          "-q",
+          "--guest",
+          "--kernel-image=/workspaces/v-inputs/l5-type-intake/bzImage",
+          "--guest-results=/workspaces/repository/results/v-l5-type-intake/guest02/side",
+          "runtime/tests/test_side_fields_kvm.py"
+        ],
+        "environment": {
+          "RT_SIDE_FIELDS_INPUTS": "/workspaces/v-inputs/l5-type-intake/side",
+          "RT_SIDE_FIELDS_RETAINED": "1",
+          "RT_SIDE_FIELDS_POINTER_READ": "1"
+        },
+        "rc": 0,
+        "seconds": 9.485560492612422
+      }
+    ],
+    "checks": {
+      "guest02/core/native/run/checks.csv.gz": 3,
+      "guest02/core/verified/run/checks.csv.gz": 23,
+      "guest02/epoch/native/run/checks.csv.gz": 698,
+      "guest02/epoch/verified/run/checks.csv.gz": 706,
+      "guest02/side/run/checks.csv.gz": 89
+    },
+    "make_test": {
+      "rc": 0,
+      "summaries": [
+        "========= 1685 passed, 11 skipped, 110 deselected in 807.60s (0:13:27) =========",
+        "Testing Time: 155.54s",
+        "Total Discovered Tests: 550",
+        "Unsupported: 198 (36.00%)",
+        "Passed     : 352 (64.00%)"
+      ]
+    },
+    "scope": "one index per supplied source module; retained complete named struct layouts and explicit migration type pairs; changed source/BTF descriptions matched before policy; existing BTF version hashes keep named pointers nominal, so changed pointees do not force holder storage migration; unmatched new/removed or ambiguous changed named records refuse automatic mode; stronger source alignment/member contracts not represented by a BTF layout change refuse; explicit maps retain selected-source behavior; auto inputs must cover the intended version, no anonymous/opaque or missing-source discovery and no ownership/lifetime/population proof; no selection/binding or ordinary-call changes; actual CO-RE and side-field ordinary bodies verified, separate Native argument oracle; epoch ordinary versions and source population adapters remain Native, with Native/verified callback arms; no whole-image census or gain claimed"
   }
 }
