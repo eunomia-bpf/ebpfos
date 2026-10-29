@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 import csv
 import gzip
 import json
+import os
 from pathlib import Path
 import re
 
@@ -27,7 +28,7 @@ def proof(text):
 
 
 def owner(stage, cause=''):
-    if stage == 'verifier' or (stage == 'measurement' and cause.endswith('kernel_fault')):
+    if stage == 'verifier' or cause == 'native_variadic_abi' or (stage == 'measurement' and cause.endswith('kernel_fault')):
         return 'U/VERIFY2/VERIFY3'
     if stage == 'compiler':
         return 'P/COMPILE2'
@@ -93,8 +94,35 @@ def native_causes(path):
     return result
 
 
+def native_loader_diagnostics(config):
+    """Recover libbpf open failures omitted from the structured tier records."""
+    if not config.get('stderr') or not config.get('plan'):
+        return {}
+    targets = {fields[0]: fields[2] for line in read(config['plan']).splitlines()
+               if len(fields := line.split('\t')) >= 3}
+    result, start = {}, 0
+    text = read(config['stderr'])
+    markers = re.compile(r'^(?:retained native component\t(object-\d+\.o)\t(-?\d+)|verified rejection\t[^\n]+)$', re.M)
+    for marker in markers.finditer(text):
+        body = text[start:marker.start()]
+        start = marker.end()
+        if not marker[1] or marker[1] not in targets:
+            continue
+        # Only a concrete extern failure is associated here. Generic load
+        # summaries and diagnostics from an earlier normal attempt are not.
+        failures = re.findall(r"^libbpf: extern .*: (?:func_proto .* incompatible with vmlinux .*|not found in kernel or module BTFs)$", body, re.M)
+        if failures:
+            diagnostic = failures[-1]
+            cause = ('native_import_btf_prototype' if 'incompatible with vmlinux' in diagnostic
+                     else 'native_import_missing_btf')
+            result[targets[marker[1]]] = dict(stage='loading', cause=cause,
+                diagnostic=diagnostic, error=int(marker[2]), evidence=config['stderr'])
+    return result
+
+
 def w2_rows(config):
     causes = native_causes(config['native'])
+    loader = native_loader_diagnostics(config)
     tiers = json.loads(read(config['tiers']))
     for row in tiers['functions']:
         if row['tier'] == 'verified':
@@ -105,11 +133,20 @@ def w2_rows(config):
             load = copy.get('load')
             if load and load['tier'] == row['tier']:
                 if row['tier'] == 'native':
-                    diagnostic = load.get('native_rejection') or load.get('verifier_log') or 'no native preparation diagnostic'
-                    failure = dict(stage='loading', cause=classify(diagnostic), diagnostic=diagnostic)
+                    text = load.get('native_rejection') or load.get('verifier_log') or ''
+                    diagnostic, _ = verifier_failure(text)
+                    category = classify(diagnostic)
+                    error = load.get('native_error')
+                    bare_errno = error and text.strip() == os.strerror(abs(error))
+                    if category.startswith('no_diagnostic') or not text or bare_errno:
+                        category = 'native_load_errno_'+str(load.get('native_error'))+'_without_diagnostic'
+                    failure = dict(stage='loading', cause=category, diagnostic=diagnostic)
+                    recorded = loader.get(load['target'])
+                    if category.endswith('_without_diagnostic') and recorded and recorded['error'] == error:
+                        failure = {key: value for key, value in recorded.items() if key != 'error'}
                 else:
                     failure = proof(load.get('rejection') or '')
-                failures.append(dict(failure, evidence=config['tiers'], component=load['target']))
+                failures.append(dict(failure, evidence=failure.get('evidence', config['tiers']), component=load['target']))
         if row['tier'] == 'native':
             failures.extend(causes.get(row['function'], []))
         if not failures:
@@ -191,13 +228,18 @@ def component_rows(path):
             # A later trusted-load failure is the cause of native placement;
             # its nested proof rejection remains available in the source row.
             stage = failure['stage']
+            category = failure['failure_class']
+            if stage in {'verifier', 'verified_load', 'trusted_load'}:
+                current = classify(failure['diagnostic'])
+                if current != 'other' and not current.startswith('no_diagnostic'):
+                    category = current
             stage = 'compiler' if stage not in {'discovery', 'extract', 'measurement', 'verifier', 'verified_load', 'trusted_load', 'diagnostic'} else stage
             if stage == 'verified_load':
-                stage = ('loading' if failure['failure_class'] in {
+                stage = ('loading' if category in {
                     'unresolved_symbol', 'elf_section', 'native_catalog',
                     'koperation_registration', 'btf_metadata'} else 'verifier')
             stage = {'discovery': 'extraction', 'extract': 'extraction', 'trusted_load': 'loading'}.get(stage, stage)
-            failures.append(dict(stage=stage, cause=failure['failure_class'], diagnostic=failure['diagnostic'], evidence=str(path), component=failure['component']))
+            failures.append(dict(stage=stage, cause=category, diagnostic=failure['diagnostic'], evidence=str(path), component=failure['component']))
         if row['tier'] != 'verified' and not failures:
             failures = [dict(stage='attribution', cause='missing_recorded_diagnostic', diagnostic=row['function'], evidence=str(path))]
         yield dict(function=row['function'], tier=row['tier'], causes=failures)

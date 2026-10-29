@@ -15,6 +15,8 @@ def classify(text):
     # Their __wk_btf_ prefix previously turned unrelated call errors into
     # BTF-metadata failures solely because a function name was printed.
     text = re.sub(r'__wk_btf_[0-9a-f]+', '<function>', text)
+    if re.search(r'\bvariable args (?:is |are )?(?:unsupported|not supported)\b', text):
+        return 'native_variadic_abi'
     if re.search(r'^pointer store: field authority\b', text, re.I):
         return 'field_authority'
     if re.fullmatch(r'cannot access ptr member \S+ with moff \d+ in struct \S+ with off \d+ size \d+', text.strip()):

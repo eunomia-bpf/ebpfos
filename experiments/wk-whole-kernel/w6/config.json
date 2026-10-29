@@ -3,9 +3,11 @@
   "owner": "WK",
   "command": "python3 -m tools.eval running-coverage --config experiments/wk-whole-kernel/w6/config.json --out experiments/wk-whole-kernel/w6",
   "w2": {
-    "tiers": "results/norefuse/w2-actual-open/linked/tiers.json.gz",
-    "native": "/workspaces/extract-inputs/prepared-entry/native.json",
-    "workload": "results/norefuse/w2-actual-open/comparison.csv"
+    "tiers": "results/w6/reprepared-w2-prototypes/linked/tiers.json.gz",
+    "native": "/workspaces/wk-inputs/w6-prepared/native.json",
+    "workload": "results/w6/reprepared-w2-prototypes/comparison.csv",
+    "stderr": "results/w6/reprepared-w2-prototypes/linked/owner.stderr.gz",
+    "plan": "/workspaces/wk-inputs/w6-prepared/image.tsv"
   },
   "aot": {
     "tiers": "/workspaces/aotlink-inputs/census-pilot/tiers.csv",
@@ -14,24 +16,58 @@
     "stderr": "results/aotlink-a2/final-export/run/export.stderr.gz",
     "plan": "/workspaces/aotlink-inputs/all/image.tsv"
   },
-  "component_census": "results/screen-census-components-20261029",
+  "component_census": "results/extract/component-census",
   "per_function_census": {
     "raw": "results/wk-20261029T024158Z",
-    "command": "python3 -m tools.eval run --resume-compilation results/wk-20261029T024158Z --jobs 4 --load-jobs 2 --guest-jobs 1 --batch-size 32 --retain-build",
+    "command": "/workspaces/wk-inputs/w1/venv/bin/python -m tools.eval run --resume results/wk-20261029T024158Z --jobs 4 --load-jobs 2 --guest-jobs 1 --batch-size 32 --retain-build",
     "build": "/workspaces/wk-inputs/census",
-    "controller": "results/w6/census-recovery-four.log",
-    "status": "results/w6/census-recovery-four-status.json"
+    "controller": "results/w6/census-load-recovery.log",
+    "status": "results/w6/census-load-recovery-status.json",
+    "compile_controller": "results/w6/census-recovery-four.log"
   },
-  "coordination": "EXTRACT owns its current component compilation; NOREFUSE owns removal of preflight screens; AOTALL owns A3. WK resumes the interrupted canonical per-function census and attributes completed running W2 and booted A2 populations separately. Refresh W2 and AOT inputs after successor transactions complete.",
+  "coordination": "EXTRACT completed its fresh component census in 145dd87397; the ranking now uses it. NOREFUSE owns target preparation and AOTALL owns A3. WK resumes the interrupted per-function census and reports running W2 and booted A2 populations separately; successor AOT results replace A2 after a completed boot.",
   "ranking": "Distinct affected functions per cause and population, including all resident copies; causes may overlap. A source function count and an ELF definition count are not combined. Unknown diagnostics remain explicit. This report never controls admission.",
   "pipeline_repair": "Retain reusable emitted IR, objects and load objects outside the disposable node cache; rebuild missing output pairs with the retained compiler during resume.",
   "validation": {
     "command": "make test PYTHON=/workspaces/wk-inputs/w1/venv/bin/python LIT_JOBS=4",
     "result": "passed",
-    "log": "results/w6/make-test-current.log",
-    "previous_failed_log": "results/w6/make-test.log",
-    "current_failure_controls": "results/w6/current-failures.log",
-    "report_controls": "results/w6/report-controls-scope.log",
-    "cache_controls": "results/w6/focused-controls.log"
+    "log": "results/w6/make-test-reprepare.log",
+    "host_passed": 1766,
+    "host_skipped": 26,
+    "compiler_passed": 361,
+    "compiler_unsupported": 198,
+    "supplementary_controls": [
+      "results/w6/prepare-controls-last.log",
+      "results/w6/second-step-controls.log",
+      "results/w6/merged-cause-controls.log",
+      "results/w6/fresh-component-controls.log"
+    ]
+  },
+  "reprepare": {
+    "config": "/workspaces/wk-inputs/w6-reprepare.json",
+    "compiled": "/workspaces/extract-inputs/prepared-entry",
+    "prepared": "/workspaces/wk-inputs/w6-prepared",
+    "bundle": "/workspaces/wk-inputs/w6-bundle",
+    "workload": "/workspaces/wk-inputs/w6-workload.json",
+    "raw": "results/w6/reprepared-w2",
+    "tier_gain": "none in the completed full W2 transaction; old target screens are replaced by actual load failures",
+    "validation_raw": "results/w6/reprepared-w2-fast"
+  },
+  "prototype_repair": {
+    "cause": "native_import_btf_prototype",
+    "rule": "Privileged source component imports resolve their actual kernel target; the kernel load decides argument compatibility instead of a prior libbpf comparison.",
+    "libbpf_build": "/workspaces/wk-inputs/w6-loader",
+    "source_loader_commit": "c441955f2f",
+    "command": "python3 -m tools.eval image-workloads --config /workspaces/wk-inputs/w6-workload-prototypes.json --out results/w6/reprepared-w2-prototypes",
+    "raw": "results/w6/reprepared-w2-prototypes",
+    "status": "results/w6/reprepared-w2-prototypes-status.json",
+    "state": "completed KVM transaction; BusyBox matched native",
+    "gain": {
+      "native_to_trusted_source_functions": 127,
+      "additional_loaded_programs": 143,
+      "verified_source_function_gain": 0
+    },
+    "validation": "results/w6/make-test-reprepare.log",
+    "libbpf_source_commit": "2e07af83d3a99ea29a8d308af18f54de6a1da748"
   }
 }

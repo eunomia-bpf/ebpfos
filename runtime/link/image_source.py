@@ -175,7 +175,8 @@ def prepare_components(catalog, entries, native, out, *, target_resolver=None,
     if require_all and native:
         raise ValueError('shared-member publication has native or refused holders; see native.json')
     if entries:
-        prepare(entries, out)
+        from tools.aot.frames import frames
+        prepare(entries, out, frame_reader=frames)
     return entries, native
 
 

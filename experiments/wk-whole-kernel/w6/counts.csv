@@ -1,10 +1,10 @@
 cohort,metric,functions
-W2,native,16728
-W2,trusted,5845
+W2,native,16601
+W2,trusted,5972
 W2,verified,105
 AOT,native,20601
 AOT,trusted,2460
 AOT,verified,148
-component-census,native,18475
-component-census,trusted,4099
+component-census,native,16729
+component-census,trusted,5845
 component-census,verified,104

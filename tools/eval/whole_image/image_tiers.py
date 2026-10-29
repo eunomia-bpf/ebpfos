@@ -24,15 +24,20 @@ def build(config, out, *, resume=False):
 def prepare_compiled(config, compiled, out):
     """Apply the shared link preparation to completed compiler outputs.
 
-    Read compiler refusals from the batches so an earlier target-resolution
-    refusal does not survive a corrected link preparation.
+    Retain compiler refusals from either batches or a merged source image.
+    Retry target resolution against all emitted programs.
     """
     compiled = Path(compiled).resolve()
     entries = json.loads((compiled/'programs.json').read_text())
     native = []
-    for part in sorted(compiled.glob('part-*/native.json'),
-                       key=lambda p: int(p.parent.name.removeprefix('part-'))):
+    parts = sorted(compiled.glob('part-*/native.json'),
+                   key=lambda p: int(p.parent.name.removeprefix('part-')))
+    for part in parts:
         native.extend(json.loads(part.read_text()))
+    refusals = compiled/'native.json'
+    if not parts and refusals.is_file():
+        native = [row for row in json.loads(refusals.read_text())
+                  if row['reason'] != 'native target resolution refused component']
     return prepare_components(Components.open(config['catalog']), entries, native,
                               Path(out).resolve(),
                               target_resolver=config.get('target_resolver'),

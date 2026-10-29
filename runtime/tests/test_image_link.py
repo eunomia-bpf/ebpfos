@@ -21,6 +21,9 @@ def test_compiler_frames(tmp_path):
     sizes = dict(line.split('\t') for line in (plan.parent/'frames-0.tsv').read_text().splitlines())
     assert int(sizes['body']) >= 16
     assert (plan.parent/'object-0.o').resolve() == obj
+    from tools.aot.frames import frames
+    direct = prepare(entries, tmp_path/'direct', frame_reader=frames)
+    assert (direct.parent/'frames-0.tsv').read_bytes() == (plan.parent/'frames-0.tsv').read_bytes()
     # Normal verification can compute its frame use without this optional
     # compiler section. Preparation must not invent a zero trusted frame.
     subprocess.run([clang, '-target', 'bpf', '-O2', '-g', '-c', source, '-o', obj], check=True)

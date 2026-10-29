@@ -1,0 +1,5 @@
+run,kind,returncode,elapsed_seconds,verified_programs,trusted_programs,verified_functions,trusted_functions,native_functions,workload_matched,evidence
+reprepared-w2,KVM source transaction,0,1621.1273946762085,112,6971,105,5845,16728,True,results/w6/reprepared-w2
+prepare-fast,host preparation only,0,118.02628445625305,,,,,,,results/w6/prepare-fast.log
+reprepared-w2-fast,KVM source transaction,0,1117.9286422729492,112,6971,105,5845,16728,True,results/w6/reprepared-w2-fast
+reprepared-w2-prototypes,KVM source transaction,0,665.5654067993164,112,7114,105,5972,16601,True,results/w6/reprepared-w2-prototypes
