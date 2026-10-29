@@ -1,5 +1,20 @@
 # Canonical inputs disappeared from /tmp
 
+The FORMAL in-place suite also found the retired
+`.build/wk-link-image/image/vmlinux` still named by the compiler case catalog.
+BTF readers failed with ENOENT; those are missing-input failures, not compiler
+admission verdicts. The catalog now uses the present full development image.
+The stock-helper reader needs more than BTF: its sibling `helpers.o` must be
+LLVM IR from the selected original source, while the native development build
+holds an ELF object there. Its explicit retained fixture therefore contains
+BTF from the development image and helper IR compiled with that build's saved
+command plus `-emit-llvm`; the command is recorded in
+`experiments/formal-f1/compiler-input-config.json`. No helper matcher or source
+body was weakened. The original failed suite and affected-case retries are
+retained under `results/formal-inplace-bounds/`. Passed unaffected cases were
+not replayed, and the fixture recovery is not a native execution claim.
+
+
 The [October28 native C record-result replay/CSVs](../../experiments/p-native-record-20261028/analysis.md)
 also encounters a retired, previously published raw selection table when
 starting its second full comparison. That setup failure supplies no compiler

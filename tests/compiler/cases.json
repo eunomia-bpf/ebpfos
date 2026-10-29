@@ -1194,7 +1194,7 @@
     ],
     "args": {
       "image": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -1252,7 +1252,7 @@
     ],
     "args": {
       "image": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -1310,7 +1310,7 @@
     ],
     "args": {
       "image": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -1631,7 +1631,7 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -1677,7 +1677,7 @@
     ],
     "args": {
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -1908,7 +1908,7 @@
         "plugin": true
       },
       "image": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -2048,7 +2048,7 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "work": {
@@ -2735,7 +2735,7 @@
     ],
     "args": {
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -3106,7 +3106,7 @@
     ],
     "args": {
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -5644,7 +5644,7 @@
         "plugin": true
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -6290,7 +6290,7 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -6755,7 +6755,7 @@
         "plugin": true
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -7534,7 +7534,7 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       }
     },
@@ -7583,7 +7583,7 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -7765,7 +7765,7 @@
         "plugin": true
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -8050,7 +8050,7 @@
         "plugin": true
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -11727,7 +11727,7 @@
         "plugin": false
       },
       "image": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -12087,7 +12087,7 @@
         "plugin": false
       },
       "image": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -13177,7 +13177,7 @@
         "plugin": false
       },
       "image": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -13267,7 +13267,7 @@
     ],
     "args": {
       "image": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -13560,11 +13560,11 @@
         "plugin": true
       },
       "image": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "source_btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       }
     },
@@ -13860,7 +13860,7 @@
         "plugin": true
       },
       "vmlinux": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/formal-inputs/stock-helper-source/vmlinux.btf",
         "plugin": false
       }
     },
@@ -14236,7 +14236,7 @@
         "plugin": true
       },
       "image": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       }
     },
@@ -15422,7 +15422,7 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       }
     },
@@ -15710,7 +15710,7 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       }
     },
@@ -16352,7 +16352,7 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -16758,7 +16758,7 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       }
     },
@@ -16920,11 +16920,11 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "image_btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -16990,11 +16990,11 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "image": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -17067,11 +17067,11 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "image_btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -17189,7 +17189,7 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       }
     },
@@ -17232,7 +17232,7 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
@@ -17266,7 +17266,7 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       }
     },
@@ -17347,7 +17347,7 @@
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "work": {
@@ -17589,11 +17589,11 @@
         "plugin": false
       },
       "image": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "btf": {
-        "source": "path:/workspaces/repository/.build/wk-link-image/image/vmlinux",
+        "source": "path:/workspaces/repository/.build/kernel-x86_64/vmlinux",
         "plugin": false
       },
       "out": {
