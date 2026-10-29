@@ -113,3 +113,16 @@ native entry differentials or caller admission gains.
 The October17 RT [single-body replay](../../experiments/rt-live/null-placement-analysis.md) exposes a cold transport mismatch rather than registry exhaustion:one emitted name generates capacity1,but the inherited requested batch128 makes the controller return2 before execution. The runner now clamps that requested upper bound to generated capacity and reads controller failure before an absent summary can mask it. Both diagnostic boots remain separate from the passing source repair. No protocol capacity or verifier budget is raised and no ordinary-call operation is added.
 
 The [October26 C interface/CSVs](../../experiments/p-verifier-scope-20261026/registration/analysis.md) repeat the obsolete KF_TRUSTED_ARGS failure; trusted object arguments remain the current default. A module permits one registration set per hook, unlike vmlinux's combined sets. Its filter receives relocated IDs, while the compiled ID table contains relative module IDs. Copying vmlinux's membership test silently allowed the negative observer. The dedicated field module applies its context filter to its whole hook, and fixture getters use a separate common hook. The final normal-observer and walked-owner controls reject, and all 284 field interfaces register and unload in KVM. No verifier limit or rule changes.
+
+
+## Module hook and split-BTF filter recurrence, October 29
+
+The VERIFY2 native-call fixture initially registered two sets on its module's
+syscall hook. Module initialization returned `EINVAL` before any program load.
+Combine those IDs into one set per module and hook. A module's filter compares
+against relocated split-BTF IDs: resolve its retained local ID with
+`btf_module_type_id()` during module initialization. Comparing the unrelocated
+ID can silently let the filtered function through. The retained negative
+control calls that registered function from an otherwise eligible source
+component and still requires the kernel permission rejection. Raw setup
+failures and final controls stay in `results/verify2-native-calls/`.

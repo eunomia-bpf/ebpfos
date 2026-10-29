@@ -8,7 +8,7 @@ rank,stage,failure_class,affected_components,affected_functions,record_source,st
 7,extract,native_entry_abi,873,1614,results/screen-census-components-20261029/per-component.jsonl.gz,compiler/component discovery; separate from U verifier classes
 8,verified_load,return_abi,516,574,results/screen-census-components-20261029/per-component.jsonl.gz,U current: permanent read-only byte-pointer results; no whole-image gain claimed
 9,codegen,codegen: unimplemented opcode,161,258,results/screen-census-components-20261029/per-component.jsonl.gz,compiler/component discovery; separate from U verifier classes
-10,verifier,native_call_permission,30,36,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+10,verifier,native_call_permission,30,36,results/screen-census-components-20261029/per-component.jsonl.gz,VERIFY2: generic native interface rule moves 4 selected-class functions trusted to verified; 26 components retain native_call_contract; whole-image weakest-copy gain unmeasured
 11,measurement,verified_load_kernel_fault,29,45,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
 12,verified_load,unresolved_symbol,15,23,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
 13,verifier,memory_write_authority,11,12,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection

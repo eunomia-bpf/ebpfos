@@ -1,0 +1,7 @@
+run,group,cases,admitted,executions,verdict,raw
+boundary-before,positive,9,2,512,pass,results/verify2-native-calls/boundary-before/candidate/positive.csv.gz
+boundary-before,negative,12,0,0,pass,results/verify2-native-calls/boundary-before/candidate/negative.csv.gz
+boundary-before,plain,1,0,0,pass,results/verify2-native-calls/boundary-before/candidate/plain.csv.gz
+boundary-after,positive,9,9,2304,pass,results/verify2-native-calls/boundary-after/candidate/positive.csv.gz
+boundary-after,negative,12,0,0,pass,results/verify2-native-calls/boundary-after/candidate/negative.csv.gz
+boundary-after,plain,1,0,0,pass,results/verify2-native-calls/boundary-after/candidate/plain.csv.gz

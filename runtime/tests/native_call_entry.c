@@ -1,0 +1,106 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/types.h>
+#include <bpf/bpf_helpers.h>
+struct native_call_node { unsigned long value; };
+extern unsigned long native_call_sum(unsigned long, unsigned long, unsigned long,
+                                     unsigned long, unsigned long) __ksym;
+extern unsigned long native_call_zero(void) __ksym;
+extern unsigned long native_call_small(signed char, unsigned short) __ksym;
+extern signed char native_call_byte(unsigned long) __ksym;
+#if CASE == 18
+extern unsigned long native_call_span(const unsigned char *, unsigned long)
+ __attribute__((btf_decl_tag("native:memory_contract"))) __ksym;
+#else
+extern unsigned long native_call_span(const unsigned char *, unsigned long) __ksym;
+#endif
+extern unsigned long native_call_bounded(const unsigned char *, unsigned long) __ksym;
+extern void native_call_void(void) __ksym;
+extern void native_call_untracked_unlock(void) __ksym;
+extern void native_call_untracked_put(void) __ksym;
+extern void bpf_rcu_read_lock(void) __ksym;
+extern void bpf_rcu_read_unlock(void) __ksym;
+extern struct native_call_node *native_call_pointer(unsigned long) __ksym;
+extern unsigned long native_call_read(const struct native_call_node *) __ksym;
+extern unsigned long native_call_other_hook(void) __ksym;
+extern unsigned long native_call_filtered(void) __ksym;
+extern unsigned long native_call_oracle(unsigned long) __ksym;
+extern unsigned long native_call_linux_wait(void) __ksym;
+extern unsigned long native_call_linux_skip(void) __ksym;
+struct task_struct;
+extern struct task_struct *bpf_task_acquire(struct task_struct *) __ksym;
+extern void bpf_task_release(struct task_struct *) __ksym;
+extern unsigned long native_call_task(const struct task_struct *) __ksym;
+unsigned long input;
+SEC("syscall") int entry(void *ctx)
+{
+#if CASE == 0 || CASE == 5
+ return native_call_sum(input, input + 1, input ^ 0x55, input * 3, input >> 3);
+#elif CASE == 1
+ return native_call_zero();
+#elif CASE == 2
+ return native_call_small((signed char)input, (unsigned short)(input >> 5));
+#elif CASE == 3
+ native_call_void();
+ return 17;
+#elif CASE == 4
+ return native_call_oracle(input);
+#elif CASE == 6
+ return native_call_other_hook();
+#elif CASE == 7
+ return native_call_read((void *)input);
+#elif CASE == 8 || CASE == 9
+ struct native_call_node *p = native_call_pointer(input);
+ if (!p) return 0;
+#if CASE == 8
+ p->value = 12;
+ return 0;
+#else
+ return p->value;
+#endif
+#elif CASE == 10
+ unsigned long local = input;
+ return native_call_sum((unsigned long)&local, 2, 3, 4, 5);
+#elif CASE == 11
+ return native_call_filtered();
+#elif CASE == 12 || CASE == 13
+ struct task_struct *task = bpf_task_acquire(bpf_get_current_task_btf());
+ if (!task) return 0;
+#if CASE == 12
+ unsigned long result = native_call_task(task);
+#else
+ unsigned long result = 17;
+#endif
+ bpf_task_release(task);
+ return result;
+#elif CASE == 14
+ return native_call_byte(input);
+#elif CASE == 15 || CASE == 18
+ const unsigned char one[1] = { 7 };
+ return native_call_span(one, 2);
+#elif CASE == 16
+ const unsigned char data[2] = { 7, 9 };
+ return native_call_bounded(data, input & 1 ? 2 : 0);
+#elif CASE == 17
+ const unsigned char one[1] = { 7 };
+ return native_call_bounded(one, 2);
+#elif CASE == 19
+ struct native_call_node *p = native_call_pointer(input);
+ return p ? native_call_read(p) : 0;
+#elif CASE == 20
+ return native_call_linux_wait();
+#elif CASE == 21
+ return native_call_linux_skip();
+#elif CASE == 22
+ bpf_rcu_read_lock();
+ native_call_untracked_unlock();
+ bpf_rcu_read_unlock();
+ return 0;
+#elif CASE == 23
+ struct task_struct *task = bpf_task_acquire(bpf_get_current_task_btf());
+ if (!task) return 0;
+ native_call_untracked_put();
+ bpf_task_release(task);
+ return 0;
+#endif
+}
+char LICENSE[] SEC("license") = "GPL";

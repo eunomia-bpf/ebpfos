@@ -930,3 +930,23 @@ All 114 observed guarded WK closed preparations are rebuilt and loaded in real K
 
 
 The [wave37 post-option F replay/CSVs](../../experiments/u-imports/wave37-20261027/analysis.md) freshly reproduces fourteen historical controls and tests all eight source-justified proposals. Every requested authority refusal clears, but all candidates still fail CPU-offset bounds, hrtimer member bounds or ACPI pointer-member access; permission is not an admission gain. Three historical generated-entry inputs with added guards remain excluded and source-unjustified. A direct compiled leaf also has no repeated types log: its published-contract driver record and the complete absence of the inliner’s invalid-opcode call identify that preparation path. The corrected compiler retains all nine preceding matched E gains, while the earlier ftrace_test_record loss remains explicit. Fresh source controls still refuse both changed-field effects despite type-level permission, so the wider permission does not supply a differential allowance.
+
+
+## Native prototypes omit memory and resource preconditions, October 29
+
+The VERIFY2 prototype-only diagnostic admitted a call that passed one stack
+byte to a native function reading two bytes. This load-only counterexample
+was never executed. A native prototype describes the ABI, but a pointer type
+does not describe every buffer extent or target-specific requirement. The
+direct-call rule therefore requires a complete memory interface declared by
+the native provider's kernel BTF, except for zero-input calls returning only
+scalars or void. The caller's declaration cannot supply the provider tag.
+Native body safety remains a stated mixed-tier trust assumption.
+
+Argument-only resource checks also miss implicit current-task and global
+arguments. The retained load-only counterexamples release RCU or put the
+current task without an explicit argument. Direct native calls reject while
+the verifier tracks references, locks, RCU, IRQ or preemption resources; those
+effects need registered contracts. Existing registered hook/filter rules and
+typed-callback checks remain independent. Raw inputs and failures stay in
+`results/verify2-native-calls/`.

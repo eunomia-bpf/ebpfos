@@ -1,0 +1,2 @@
+rank,failure_class,components,functions,status
+1,native_call_contract,26,32,trusted; complete provider contract still required
