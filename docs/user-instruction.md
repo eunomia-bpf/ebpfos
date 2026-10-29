@@ -1004,3 +1004,13 @@ Recorded 2026-10-28. The schedule in docs/implementation.md has no dates. Lanes 
 > 讲解完整进度
 
 Recorded 2026-10-29. The daily and weekly reports stay as files in docs/reports/. They were restored from the commit before the cleanup that removed them (a702fb6efb), and the coordinator writes them again. Only these reports are kept; per-step reports stay stopped.
+
+> 4,293 个被依赖筛查拒掉????? 我们还有这个?
+
+> 20,038 个仍是原生 为啥?
+
+Recorded 2026-10-29. The dependency screen still runs in the census: `refuse_missing_calls` in tools/eval/whole_image/compiled_calls.py. WK deletes it and measures the census by component. Of the 20,038 native members in W2, 15,553 sit in a single component. The cause is that the component builder joined every function without a patchable entry to all of its callers, and the joins chained across the image. V reopens L2 so that such functions become private members of each component that calls or holds them. The other native members are 1,764 boot-only functions, 259 with an unpatchable entry, 1,562 refused by source extraction and 900 refused by the compiler.
+
+> 可以并行开几个不同的临时 agent 来做吧? 这两个事情不要lane 排期? 高优先级
+
+Recorded 2026-10-29. Two temporary high-priority agents now run outside the lane schedule. COMPFIX fixes the minimal component construction (L2, reopened). SCREEN deletes the census dependency screen and moves the census to components. V and WK no longer carry these tasks. Each agent stops itself when its task is done.
