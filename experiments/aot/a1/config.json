@@ -1,0 +1,14 @@
+{
+  "scope": "A1 x86 JIT build export and focused pre-image pilot",
+  "kernel_source": "/workspaces/aotjit-inputs/source",
+  "kernel_base": "/workspaces/aotjit-inputs/kernel-base.commit",
+  "kernel_build": "/var/tmp/aot-a1/kernel",
+  "kernel_image": "/workspaces/aotjit-inputs/bzImage",
+  "toolchain": "kernel LLVM=-18; source BPF objects retain their original recorded compiler",
+  "inputs": "/workspaces/aotjit-inputs/pilot/files.json",
+  "source_inputs": "/workspaces/wk-inputs/w2-context/image/image.tsv",
+  "loader": "runtime/aot/image_export.c includes the production component loader",
+  "object_contract": "runtime/aot/a1-format.md",
+  "raw": "results/aot-a1/",
+  "native_exceptions": "Functions whose opaque emitter or instance-owned storage cannot be relocated are refused as whole functions. Their source bodies remain native."
+}
