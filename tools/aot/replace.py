@@ -229,10 +229,12 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
                 global_candidates = [i for i in candidates if image.symbols[i][1] >> 4 != 0]
                 if global_candidates:
                     candidates = global_candidates
-                if len(candidates) != 1:
-                    raise ValueError('JIT operand is absent or ambiguous in the native image: '+spelling)
-                symbol_map[number] = candidates[0]
-                continue
+                if len(candidates) == 1:
+                    symbol_map[number] = candidates[0]
+                    continue
+                # A relocatable input need not contain the final definition.
+                # Preserve the original undefined binding and relocation;
+                # Kbuild's linker resolves it or reports the real failure.
             if section not in section_map:
                 if symbol[3] in (0xfff1, 0xfff2):
                     mapped = section

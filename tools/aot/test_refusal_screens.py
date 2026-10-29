@@ -49,6 +49,17 @@ ret
     subprocess.run([binary], check=True)
 
 
+    # A later native link can now contain a body absent at collection time.
+    # Its old "new" label must not prevent the same original replacement.
+    native_source.write_text('int resident(void){return 7;} int additional(int v){return v;}')
+    current_native = tmp_path/'current-native.o'
+    subprocess.run(['clang-18', '-c', '-ffunction-sections', '-fno-asynchronous-unwind-tables',
+                    native_source, '-o', current_native], check=True)
+    link(current_native, linked, tmp_path/'current-tiers.csv', replacements=entries)
+    subprocess.run(['clang-18', '-no-pie', caller, linked, '-o', binary], check=True)
+    subprocess.run([binary], check=True)
+
+
 def test_collector_retains_bodies_until_the_real_image_link(tmp_path):
     import csv
     import gzip
@@ -92,6 +103,26 @@ ret
     (objects/'objects.csv.gz').write_bytes(gzip.compress(table.getvalue().encode()))
     entries = collect(raw, tmp_path/'finished', native, None, None)
     assert {entry['function'] for entry in entries} == {'first', 'second'}
+    # The outer batch collector must preserve these independent addresses too.
+    # Reuse actual ELF exports; no guest execution is claimed by this control.
+    import argparse
+    import json
+    import shutil
+    from tools.aot.census_export import run
+    batches = tmp_path/'batches'
+    shutil.copytree(raw, batches/'batch-000')
+    plan = tmp_path/'image.tsv'
+    plan.write_text('body.o\tp\tfirst\tauto\t-\n')
+    files = tmp_path/'files.json'
+    files.write_text(json.dumps({'image.tsv': str(plan), 'body.o': str(body)}))
+    config = tmp_path/'config'
+    config.write_text('')
+    joined = tmp_path/'joined'
+    run(argparse.Namespace(files=files, constant_pools=None, output=joined,
+        run=batches, native=native, batch_size=1, driver=body, kernel_image=native,
+        objtool=body, config=config, source_config=config, memory_mib=4096,
+        timeout_seconds=1200, collect_only=True, resume=False))
+    assert {e['function'] for e in json.loads((joined/'manifest.json').read_text())} == {'first', 'second'}
     with pytest.raises(ValueError, match='aliased native body'):
         link(native, tmp_path/'invalid.o', tmp_path/'invalid.csv', replacements=entries)
     # Give the same source its normal independent sections. Both retained
@@ -104,3 +135,52 @@ ret
     subprocess.run(['clang-18', '-no-pie', source, tmp_path/'image.o',
                     '-o', tmp_path/'check'], check=True)
     subprocess.run([tmp_path/'check'], check=True)
+
+
+def test_operand_binding_uses_the_final_link(tmp_path):
+    # Local names in a combined object are not definitions for a new global
+    # relocation. Preserve that relocation until its real provider joins.
+    native_parts = []
+    for name, body in [
+        ('root', 'int entry(void){return 0;}'),
+        ('left', 'static int dependency(void){return 3;} int left(void){return dependency();}'),
+        ('right', 'static int dependency(void){return 5;} int right(void){return dependency();}'),
+    ]:
+        source = tmp_path/(name+'.c')
+        source.write_text(body)
+        obj = tmp_path/(name+'.o')
+        subprocess.run(['clang-18', '-c', '-ffunction-sections', '-fno-asynchronous-unwind-tables',
+                        source, '-o', obj], check=True)
+        native_parts.append(obj)
+    raw = tmp_path/'entry.S'
+    raw.write_text('''
+.section .text.entry,"ax",@progbits
+.globl entry
+.type entry,@function
+entry:
+push %rbp
+mov %rsp,%rbp
+call dependency
+pop %rbp
+ret
+.size entry,.-entry
+.section .note.GNU-stack,"",@progbits
+''')
+    jit = tmp_path/'entry.o'
+    subprocess.run(['clang-18', '-c', raw, '-o', jit], check=True)
+    caller = tmp_path/'caller.c'
+    caller.write_text('extern int entry(void);int main(void){return entry()!=41;}')
+    provider = tmp_path/'provider.c'
+    provider.write_text('int dependency(void){return 41;}')
+    for label, parts in [('absent', native_parts[:1]), ('ambiguous-local', native_parts)]:
+        native = tmp_path/(label+'.o')
+        subprocess.run(['ld.lld-18', '-r', *parts, '-o', native], check=True)
+        combined = tmp_path/(label+'-aot.o')
+        link(native, combined, tmp_path/(label+'.csv'), replacements=[
+            dict(function='entry', object=str(jit), tier='trusted')])
+        failed = subprocess.run(['clang-18', '-no-pie', caller, combined,
+                                 '-o', tmp_path/(label+'-missing')], capture_output=True, text=True)
+        assert failed.returncode and 'dependency' in failed.stderr
+        binary = tmp_path/(label+'-check')
+        subprocess.run(['clang-18', '-no-pie', caller, provider, combined, '-o', binary], check=True)
+        subprocess.run([binary], check=True)

@@ -77,7 +77,9 @@ def link(source, output, record, *, census=None, replacements=None, btf_ids=None
             continue
         name = entry['function']
         if name in existing:
-            raise ValueError('Additional JIT function already has a native definition: '+name)
+            # An earlier collection's absence flag is not a link-time limit.
+            # Bind this body through the ordinary replacement path below.
+            continue
         jit = ELF(entry['object'])
         roots = [f for f in jit.functions() if f[1] == name]
         if len(roots) != 1 or roots[0][3] != 0:

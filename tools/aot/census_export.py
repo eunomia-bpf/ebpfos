@@ -16,7 +16,9 @@ def run(args):
     args.output.mkdir(parents=True, exist_ok=True)
     args.run.mkdir(parents=True, exist_ok=True)
     native = ELF(args.native)
-    sections = {name: section for _, name, section, _, _ in native.functions()}
+    bodies = {}
+    for _, name, section, offset, _ in native.functions():
+        bodies.setdefault(name, set()).add((section, offset))
     manifests, failures = {}, []
     for start in range(0, len(plan), args.batch_size):
         label = f'batch-{start // args.batch_size:03d}'
@@ -63,8 +65,11 @@ def run(args):
             failures.append(dict(batch=label, rc=rc))
         else:
             for entry in json.loads((folder/'objects/manifest.json').read_text()):
-                # Native aliases share one body, even across guest batches.
-                key = ('new', entry['function']) if entry.get('new') else sections[entry['function']]
+                # Only aliases at the same native address share a body. A
+                # text section can contain several independent functions.
+                choices = bodies.get(entry['function'], set())
+                key = (next(iter(choices)) if not entry.get('new') and len(choices) == 1
+                       else ('name', entry['function']))
                 old = manifests.get(key)
                 if old is None or (old['tier'] == 'trusted' and entry['tier'] == 'verified'):
                     manifests[key] = entry
