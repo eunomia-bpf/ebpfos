@@ -639,5 +639,8 @@ coordinator change also updated clean design files and the shared schedule;
 the committed trees merged independently of pending working rows. Incoming
 design text was integrated, pending schedule rows were retained by their keys,
 and two independent instruction additions were concatenated only after the
-three-way conflict showed an empty base block. No pending text was selected
+three-way conflict showed an empty base block. An incoming side that is exactly
+an appended suffix can also join pending text when its previous final paragraph
+was edited; retain that pending paragraph and append only the incoming suffix.
+No pending text was selected
 for the committed merge or discarded from the working document.
