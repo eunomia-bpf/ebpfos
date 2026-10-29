@@ -1,0 +1,56 @@
+stage,failure_class,components,functions
+storage,storage: LLVM ERROR: live Linux allocation lacks real kernel storage,6412,8747
+verified_load,program_context,5521,5757
+discovery,unbound_entry,2737,3734
+codegen,codegen: x86 inline assembly reached BPF backend,2004,2724
+discovery,boot_only,1764,1764
+verified_load,other,1255,1444
+verified_load,return_abi,698,792
+trusted_load,other,606,770
+trusted_load,unresolved_symbol,355,447
+verified_load,unresolved_symbol,355,447
+codegen,codegen: unimplemented opcode,314,545
+codegen,codegen: unsupported LLVM opcode,64,89
+verifier,native_call_permission,47,55
+verified_load,call_structure,19,33
+codegen,codegen: A call to built-in function '<symbol>' is not supported.,15,22
+trusted_load,btf_prototype,12,19
+verified_load,btf_prototype,12,19
+trusted_load,lock_state,11,16
+verified_load,lock_state,11,16
+verifier,pointer_provenance,11,14
+verifier,memory_write_authority,11,12
+verifier,no_diagnostic,7,7
+verified_load,attachment,4,5
+trusted_load,call_structure,3,7
+verifier,offset_bounds,3,3
+codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills ZSTD_decodeLi",1,1
+codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills ZSTD_decompre",1,8
+codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills add_range_wit",1,2
+codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills adjust_scalar",1,21
+codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills bpf_patch_ins",1,1
+codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills con_scroll sl",1,2
+verifier,ownership,1,1
+verifier,field_authority,1,1
+verifier,loop_bound,1,1
+verifier,other,1,1
+codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills record_print_",1,2
+codegen,codegen: unsupported variadic function ABI,1,1
+codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills verifier_remo",1,2
+discovery,native_only_holder,1,2

@@ -1,0 +1,8 @@
+run,returncode,seconds,extraction_refusals,published_entries,restored_entries,verified_functions,trusted_functions,native_functions,workload_match,raw
+w2-kvm,1,153.15051971934736,0,0,0,,,,not reached,results/extract/w2-kvm
+w2-kvm-prototypes,1,156.54272810555995,0,0,0,,,,not reached,results/extract/w2-kvm-prototypes
+w2-kvm-recursion,1,116.75372815411538,0,0,0,,,,not reached,results/extract/w2-kvm-recursion
+w2-kvm-current-loader,1,168.00005626305938,0,0,0,,,,not reached,results/extract/w2-kvm-current-loader
+w2-kvm-retain,1,231.3017853498459,0,0,0,,,,not reached,results/extract/w2-kvm-retain
+w2-kvm-entry,0,201.36676895525306,0,7083,7083,105,5845,16728,True,results/extract/w2-kvm-entry
+component-census,0,14641.725666304119,0,,,104,5845,16729,not executed,results/extract/component-census

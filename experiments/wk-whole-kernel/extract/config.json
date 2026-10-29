@@ -119,6 +119,13 @@
       "host_skipped": 16,
       "compiler_passed": 357,
       "compiler_unsupported": 198
+    },
+    "follow_up": {
+      "reason": "NOREFUSE removed duplicated import predictions and retained actual open/load failures.",
+      "log": "results/norefuse/make-test-parallel.log",
+      "status": "results/norefuse/make-test-parallel.status.json",
+      "host_passed": 1740,
+      "compiler_passed": 359
     }
   },
   "execution_kernel": {
@@ -223,11 +230,36 @@
     "storage": "/var/tmp/extract-component-census",
     "controller": "results/extract/component-census-controller.log",
     "status": "results/extract/component-census-controller.status.json",
-    "scope": "Fresh complete catalog compilation and component KVM loads with the repaired extractor and retained W2 compiler recipe."
+    "scope": "Fresh complete catalog compilation and component KVM loads with the repaired extractor and retained W2 compiler recipe.",
+    "binding_rule": "The component census bypasses the host import predictor and records actual loads. NOREFUSE removed the duplicated checks in c441955f2f and confirmed unchanged W2 source tiers using real guest decisions.",
+    "summary": {
+      "components": 21389,
+      "functions": 22678,
+      "component_tiers": {
+        "native": 14307,
+        "trusted": 6971,
+        "verified": 111
+      },
+      "function_tiers": {
+        "native": 16729,
+        "trusted": 5845,
+        "verified": 104
+      },
+      "emitted_functions": 8242,
+      "loaded_compiled_functions": 5949,
+      "kvm_components": 8069,
+      "elapsed_seconds": 14641.001503359526,
+      "tier_rule": "weakest copy across all catalog components",
+      "complete": true
+    },
+    "returncode": 0,
+    "elapsed_seconds": 14641.725666304119,
+    "extraction_refusals": 0,
+    "failure_classes": "experiments/wk-whole-kernel/extract/component-failure-classes.csv"
   },
-  "source_commits": [
-    "6c30cc66b7c08c39d88cdaecbf1a94e82390c7ba",
-    "e3f84a3be300a7f100b217d5ef50418c864574e1",
-    "e4266a4a18b36579d15ceb5d96be37add25462e7"
-  ]
+  "W2_actual_load_confirmation": {
+    "raw": "results/norefuse/w2-actual-open",
+    "analysis": "experiments/refusals/analysis.md",
+    "result": "NOREFUSE replayed the same EXTRACT source bodies and full catalog without the duplicated host import screen; source tiers and published/restored totals are unchanged."
+  }
 }
