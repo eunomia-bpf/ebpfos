@@ -45,7 +45,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | W5 | **In progress.** Per-cgroup canary with rollback, comparison with livepatch and sched_ext, and whole-image performance using the full prepared W2 source set. The earlier cgroup fixture passes KVM; integrating the matching image and retained comparison workloads. | WK |
 | F1 | **Done:** exact byte packing and finite/infinite joined composition through object/admission/trust histories and stopped layout transfer are proved; fresh full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** byte continuation after transfer, exact private defaults and complete retained-format/binding return preserve current data, objects and proof tiers; full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
-| F3 | **Done:** original exported loads/stores construct byte-system actions; tenant byte scopes and exact retained queued-word traces are proved; full tests and combined proof/native/verified-JIT KVM pass; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
+| F3 | **In progress:** three byte-transfer interpretations and actual old/new-offset readers/writer are checked; recovered full host/compiler tests and final proof/native/verified-JIT epoch KVM pass; landing the completed item. | FORMAL |
 | F4 | **Done:** paper/RELWORK positioning name exact byte-word runs, scope/mixed-trust contracts and current-byte return with three instance bridges; fresh full tests and final proof/paper KVM pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 
 Later, and not scheduled now:

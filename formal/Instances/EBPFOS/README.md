@@ -257,3 +257,25 @@ or accessor. Writes require source 32-bit values, not a call-path range test.
 The actual field read/store KVM fixture supplies restricted instruction/JIT
 execution evidence. The new word/system proofs extend that semantic connection;
 they do not assert a full native kernel execution bridge or general migration.
+
+## Byte layout epochs and current-data return
+
+`ByteEpoch.read_after_transfer/write_after_transfer` join actual original
+field instruction execution with the retained-word semantics after transfer.
+Original pointer bounds and its statically compiled target-field resolution
+remain explicit. `deployed_layouts` uses actual source/ELF definitions for
+old offset zero and new offset four; the new writer stores exactly that field.
+
+| Rule | Implementing code | Limit |
+|---|---|---|
+| `EvolvingBytes.physical_step/composition/infinite_composition` | Original field loads/stores in [epoch_words.c](../Examples/epoch_words.c), compiled through the same [field_certificate.h](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/effects/field_certificate.h); existing object, scope, registry and trust code is mapped above. | The complete byte post-state and original observations are derived. Native metadata/stack/ownership extraction remains an interface. |
+| `EvolvingBytes.migration_preserves_state/private_default/migration_future` | Retained/default fields in the shared [core_fields.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/migrate/core_fields.cpp) and [side_fields.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/migrate/side_fields.cpp), with stopped population handling in [epoch_snapshot.h](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/link/epoch_snapshot.h), supply the concrete migration counterparts. | Model transfer is a total byte-heap transformer on 32-bit cells. Native allocation, traversal, pointers and a compiler-wide proof of generated migration are not provided. |
+| `ByteEpoch.read_after_transfer/write_after_transfer/deployed_layouts` | Three original bodies in `epoch_words.c`, normal verifier BTF-size/nonnull contracts, and the upstream x86 JIT; [epoch_words.bpf.c](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/tests/epoch_words.bpf.c) supplies test anchors only. | Same original leaf bodies run natively and as ordinary verified/JIT programs. Their argument-to-relocated-field relation is a required original caller fact. |
+| `EvolvingBytes.complete_return/representation_return` | Retained entry generations, inverse journals and stopped epoch mechanisms above; [epoch_words_check.c](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/tests/epoch_words_check.c) illustrates current-data layout return using actual old/new JIT readers and the new writer. | Cold native C copies are illustrations, not an extracted native migration proof. Model transition counts do not bound native population work or wall time. |
+
+The test driver drains its synchronous calls before transfer, initializes the
+added word, performs an actual new-layout BPF write, changes current retained
+private data, and returns using the current live map contents. It tests old/new
+co-resident programs; it does not assert a general native kernel entry/type
+publication proof. Every fixture leaf records its ordinary memory contract
+and needs no additional verifier-scope option or call-path guard.

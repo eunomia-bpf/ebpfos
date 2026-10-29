@@ -176,3 +176,12 @@ executions. `tenant_byte_guarantees` keeps the same-byte fixed run, accepted
 shared flag and each scope's reference trace. `cross_tenant_byte_rejected`
 protects every byte of the other tenant's private cell. This covers the model;
 the native host still has explicit compiler/ABI/ownership contracts.
+
+`ByteEpoch.upgrade_and_transfer` and `return_after_private_field` realize the
+promoted two-layout object host on actual byte words. Promotion, factory
+publication, post-capture object birth, transfer, private word mutation and
+complete retained return form one proved execution; both objects, retained
+values and current proof tiers survive. Source body width and initial word
+bounds are proved, with no native safety inference from a model tier.
+The new `epoch-words` native illustration exercises two finite payload layouts
+and current-data return. Its cold C helpers/allocator are not extracted proofs.

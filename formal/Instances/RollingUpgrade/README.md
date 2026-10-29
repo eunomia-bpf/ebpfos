@@ -126,3 +126,9 @@ word read equals the queued key after arbitrary admitted format histories.
 This interprets payload bytes locally; it does not replace remote storage or
 network semantics with shared RAM, nor discharge the native serializer or
 transport-progress interfaces.
+
+`ByteEpoch.retained_payload/current_payload_return` interpret retained local
+payload words across stopped transfer and representation return. Current
+logical payload state survives; remote storage/delivery remain the separate
+rolling model. The shared native payload-layout illustration does not supply
+a new distributed serializer, network progress or crash-recovery proof.

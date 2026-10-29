@@ -1,0 +1,18 @@
+{
+  "image": "/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage",
+  "files": {
+    "epoch-words.o": "/workspaces/formal-inputs/epoch-words/program.o",
+    "epoch-words-check": "/workspaces/formal-inputs/epoch-words/initial-controller",
+    "epoch-words": "/workspaces/formal-inputs/epoch-words/epoch-words"
+  },
+  "launch": [
+    "/epoch-words > /output/native.log 2>&1",
+    "native_status=$?",
+    "/epoch-words-check > /output/kernel.log 2>&1",
+    "kernel_status=$?",
+    "/bin/busybox echo \"native=$native_status kernel=$kernel_status\" > /output/status.txt",
+    "if [ \"$native_status\" -eq 0 ] && [ \"$kernel_status\" -eq 0 ]; then status=0; else status=1; fi",
+    "/bin/busybox echo \"$status\" > /output/launch.rc",
+    "exit \"$status\""
+  ]
+}

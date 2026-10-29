@@ -1,0 +1,194 @@
+{
+  "files": {
+    "runtime.tar.gz": "/workspaces/formal-inputs/lean-kvm-runtime.tar.gz",
+    "make": "/usr/bin/make",
+    "source.tar.gz": "/workspaces/formal-inputs/formal-byte-epoch-instances.tar.gz",
+    "object-host": "/workspaces/formal-inputs/examples/object-host",
+    "rolling": "/workspaces/formal-inputs/examples/rolling",
+    "retained-fields": "/workspaces/formal-inputs/examples/retained-fields",
+    "control-progress": "/workspaces/formal-inputs/examples/control-progress",
+    "queued-messages": "/workspaces/formal-inputs/examples/queued-messages",
+    "field-readers.o": "/workspaces/formal-inputs/store/accepted/access.o",
+    "field-readers-check": "/workspaces/formal-inputs/store/accepted/controller",
+    "byte-fields": "/workspaces/formal-inputs/store/accepted/byte-fields",
+    "epoch-words.o": "/workspaces/formal-inputs/epoch-words/accepted/program.o",
+    "epoch-words-check": "/workspaces/formal-inputs/epoch-words/accepted/controller",
+    "epoch-words": "/workspaces/formal-inputs/epoch-words/accepted/epoch-words"
+  },
+  "launch": [
+    "/bin/busybox ip link set lo up || exit 1",
+    "/bin/busybox tar -xzf /runtime.tar.gz -C / || exit 1",
+    "/bin/busybox mkdir -p /proof",
+    "/bin/busybox tar -xzf /source.tar.gz -C /proof || exit 1",
+    "/bin/busybox ln -s /bin/busybox /bin/sh",
+    "/bin/busybox ln -s /bin/busybox /bin/uname",
+    "export PATH=/lean/bin:/bin",
+    "cd /proof/formal || exit 1",
+    "/make formal LAKE=/lean/bin/lake ELAN_HOME=/tmp/elan > /output/formal-build.log 2>&1",
+    "formal_status=$?",
+    "/object-host > /output/object-host.log 2>&1",
+    "host_status=$?",
+    "/rolling > /output/rolling.log 2>&1",
+    "rolling_status=$?",
+    "/retained-fields > /output/retained-fields.log 2>&1",
+    "retained_status=$?",
+    "/control-progress > /output/control-progress.log 2>&1",
+    "control_status=$?",
+    "/queued-messages > /output/queued-messages.log 2>&1",
+    "queued_status=$?",
+    "/bin/busybox uname -a > /output/kernel.txt",
+    "/byte-fields > /output/byte-fields.log 2>&1",
+    "byte_status=$?",
+    "/field-readers-check > /output/field-readers.log 2>&1",
+    "field_status=$?",
+    "/epoch-words > /output/epoch-native.log 2>&1",
+    "epoch_native=$?",
+    "/epoch-words-check > /output/epoch-kernel.log 2>&1",
+    "epoch_kernel=$?",
+    "/bin/busybox echo \"formal=$formal_status object_host=$host_status rolling=$rolling_status retained_fields=$retained_status control_progress=$control_status queued_messages=$queued_status byte_fields=$byte_status field_kernel=$field_status epoch_native=$epoch_native epoch_kernel=$epoch_kernel\" > /output/status.txt",
+    "if [ \"$formal_status\" -eq 0 ] && [ \"$host_status\" -eq 0 ] && [ \"$rolling_status\" -eq 0 ] && [ \"$retained_status\" -eq 0 ] && [ \"$control_status\" -eq 0 ] && [ \"$queued_status\" -eq 0 ] && [ \"$byte_status\" -eq 0 ] && [ \"$field_status\" -eq 0 ] && [ \"$epoch_native\" -eq 0 ] && [ \"$epoch_kernel\" -eq 0 ]; then status=0; else status=1; fi",
+    "/bin/busybox echo \"$status\" > /output/launch.rc",
+    "exit \"$status\""
+  ],
+  "image": "/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage",
+  "native_build": [
+    "make",
+    "-C",
+    "formal/Instances/Examples",
+    "OUT=/workspaces/formal-inputs/store",
+    "CFLAGS=-O2 -std=c11 -Wall -Wextra -Werror -static",
+    "/workspaces/formal-inputs/store/byte-fields"
+  ],
+  "build": [
+    [
+      "clang-18",
+      "-O2",
+      "-g",
+      "-target",
+      "bpfel",
+      "-mcpu=v3",
+      "-c",
+      "runtime/tests/field_readers.bpf.c",
+      "-o",
+      "/workspaces/formal-inputs/store/access.o"
+    ],
+    [
+      "clang-18",
+      "-O2",
+      "-g",
+      "-emit-llvm",
+      "-S",
+      "formal/Instances/Examples/field_readers.c",
+      "-o",
+      "/workspaces/formal-inputs/store/access.ll"
+    ],
+    [
+      "clang-18",
+      "-O2",
+      "-g",
+      "-c",
+      "formal/Instances/Examples/field_readers.c",
+      "-o",
+      "/workspaces/formal-inputs/store/native.o"
+    ],
+    [
+      "cc",
+      "-O2",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-static",
+      "-pthread",
+      "-I/workspaces/v-inputs/l1/sdk/include",
+      "runtime/tests/field_readers_check.c",
+      "/workspaces/formal-inputs/store/native.o",
+      "/workspaces/v-inputs/l1/sdk/libbpf.a",
+      "-lelf",
+      "-lz",
+      "-lzstd",
+      "-o",
+      "/workspaces/formal-inputs/store/controller"
+    ]
+  ],
+  "certificate_command": "python3 -m tools.componentizer.effects.scalar --kind KIND --ir /workspaces/formal-inputs/store/access.ll --object /workspaces/formal-inputs/store/access.o --function FUNCTION --namespace NAMESPACE --project formal --output formal/Instances/EBPFOS/Generated/NAMESPACE.lean",
+  "certificates": {
+    "field_key32": "FieldKey32",
+    "field_key64": "FieldKey64",
+    "field_private32": "FieldPrivate32",
+    "field_set_key32": "FieldSetKey32",
+    "field_set_private32": "FieldSetPrivate32"
+  },
+  "certificate_kinds": {
+    "field_key32": "field",
+    "field_key64": "field",
+    "field_private32": "field",
+    "field_set_key32": "store",
+    "field_set_private32": "store"
+  },
+  "epoch_build": [
+    [
+      "clang-18",
+      "-O2",
+      "-g",
+      "-emit-llvm",
+      "-S",
+      "formal/Instances/Examples/epoch_words.c",
+      "-o",
+      "/workspaces/formal-inputs/epoch-words/source.ll"
+    ],
+    [
+      "clang-18",
+      "-O2",
+      "-g",
+      "-target",
+      "bpfel",
+      "-mcpu=v3",
+      "-c",
+      "runtime/tests/epoch_words.bpf.c",
+      "-o",
+      "/workspaces/formal-inputs/epoch-words/program.o"
+    ],
+    [
+      "clang-18",
+      "-O2",
+      "-g",
+      "-c",
+      "formal/Instances/Examples/epoch_words.c",
+      "-o",
+      "/workspaces/formal-inputs/epoch-words/native.o"
+    ],
+    [
+      "cc",
+      "-O2",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-static",
+      "-I/workspaces/v-inputs/l1/sdk/include",
+      "runtime/tests/epoch_words_check.c",
+      "/workspaces/formal-inputs/epoch-words/native.o",
+      "/workspaces/v-inputs/l1/sdk/libbpf.a",
+      "-lelf",
+      "-lz",
+      "-lzstd",
+      "-o",
+      "/workspaces/formal-inputs/epoch-words/controller"
+    ]
+  ],
+  "epoch_certificates": {
+    "epoch_old_key": [
+      "EpochOldKey",
+      "field"
+    ],
+    "epoch_new_key": [
+      "EpochNewKey",
+      "field"
+    ],
+    "epoch_new_write": [
+      "EpochNewWrite",
+      "store"
+    ]
+  }
+}

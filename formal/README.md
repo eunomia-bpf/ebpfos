@@ -723,3 +723,22 @@ length plus four model transitions, including the epoch. It does not bound
 native population traversal, migration instructions, waits or wall-clock time.
 Native compiled-artifact availability for each format, allocation/lifetime,
 pointer rewriting, extraction and JIT correspondence remain interfaces.
+
+The joined byte model has three instance extensions. `Plugin.ByteEpoch`
+constructs promotion, factory upgrade, new-layout object birth, a real private
+byte-word write and complete representation/code return. Both objects and
+checked proof tiers survive with their retained values. `EBPFOS.ByteEpoch`
+connects original field instructions to retained reads and exact logical writes
+after transfer; actual old/new-offset reader and writer LLVM/ELF certificates
+are checked in `Generated/Epoch*`. `Rolling.ByteEpoch` interprets current local
+payload words through transfer/return without changing remote storage semantics.
+
+`Examples/epoch_words.c` supplies the same original native/BPF leaf bodies for
+two payload layouts and one new-layout writer. The native example and KVM
+controller exercise stopped transfer, a real new-layout BPF update, current
+private data and return to retained old code across high-bit/boundary words.
+Cold C transfer helpers are finite native illustrations, not claimed whole-
+function compiler certificates or a general verified migration generator.
+No check or version discriminator is added inside a leaf. Native allocation,
+all-population/pointer migration, operation ownership and JIT correspondence
+remain explicit interfaces.
