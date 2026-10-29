@@ -1,0 +1,2 @@
+lane,class,status,ranking,notes
+COMPILE2,codegen: LLVM ISD::VAEND cannot select,complete,experiments/u-verifier/x4-component-contracts/compile-class-order.csv,"Generic SysV x86-64 va_copy/va_end lowering is complete: 3 source functions move from native to trusted, 0 to verified; all 71 original failures checked, 68 remain native on va_start. Matching KVM and full make test pass. See experiments/p-compiler/c5-vaend/analysis.md."

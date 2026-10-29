@@ -2,6 +2,7 @@
 // Inventory target-dependent calls in normal x86 Kbuild IR.
 #include "../idioms/local_suffix_sets.h"
 #include "../idioms/frame_addresses.h"
+#include "../idioms/native_va_lists.h"
 #include "../idioms/koperation_descriptors.h"
 #include "../scope/callx.h"
 #include "llvm/IR/InlineAsm.h"
@@ -1235,6 +1236,7 @@ struct Lower : PassInfoMixin<Lower> {
         if (auto *call=dyn_cast<CallBase>(&instruction))
           if (call->isInlineAsm() && directions.clearBefore(*call)) clearDirectionSites.insert(call);
     }
+    unsigned nativeVaLists = ebpfos::lowerNativeVaLists(M);
     M.setDataLayout(bpf);
     M.setTargetTriple("bpf");
     for (Function &F : M) {
@@ -1249,7 +1251,7 @@ struct Lower : PassInfoMixin<Lower> {
         F.removeFnAttr(name);
     }
     unsigned pushf64BtfId = koperation_data::descriptorId(M, "pushf64");
-    unsigned changed = ebpfos::lowerBufferSuffixSets(M), unmapped = 0;
+    unsigned changed = nativeVaLists + ebpfos::lowerBufferSuffixSets(M), unmapped = 0;
     if (x86Source) changed += x86_effects::lowerFrameAddresses(M);
     if (x86Source) changed += runtime_constants::lower(M);
     if (x86Source)

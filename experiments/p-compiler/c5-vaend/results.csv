@@ -1,0 +1,9 @@
+run,scope,compiled,verified,trusted,native,comparisons,errors,driver_rc,seconds,raw
+class-final,complete va_end class in the retained October 29 own-function image,3,0,3,68,,,,,results/compile2-vaend/class-final;results/compile2-vaend/source-loads-final/source-loads
+182946-2822278,argument-list differential fixture,1,,,,,,6,5.079637818038464,results/compile2-vaend/recovered/182946-2822278
+183232-2860527,argument-list differential fixture,1,,,,,,6,7.49860212393105,results/compile2-vaend/recovered/183232-2860527
+183329-2867883,argument-list differential fixture,1,0,1,,4096,0,0,14.136889105662704,results/compile2-vaend/recovered/183329-2867883
+183345-2869648,"source loads; mismatched AOT kernel, diagnostic only",3,0,2,,,,1,8.187233119271696,results/compile2-vaend/recovered/183345-2869648
+183447-2884034,source loads; matching kernel,3,0,3,,,,1,10.935265459120274,results/compile2-vaend/recovered/183447-2884034
+185015-3076705,argument-list differential fixture,1,0,1,,4096,0,0,7.4299653908237815,results/compile2-vaend/recovered/185015-3076705
+185339-3125891,source loads; matching kernel,3,0,3,,,,1,16.118851644918323,results/compile2-vaend/recovered/185339-3125891

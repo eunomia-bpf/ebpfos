@@ -1,0 +1,148 @@
+{
+  "class": "x86 SysV borrowed va_list copy/end",
+  "ranking": "experiments/u-verifier/x4-component-contracts/compile-class-order.csv",
+  "source": "results/wk-20261029T024158Z/rows",
+  "inputs": "/workspaces/compile2-inputs/vaend-class",
+  "compiler": "/workspaces/compile2-inputs/compiler",
+  "baseline": "/workspaces/wk-inputs/census",
+  "kernel_build": "/workspaces/wk-inputs/w2-context/census-kernel",
+  "stages": [
+    [
+      "source-control",
+      [
+        "source-control"
+      ],
+      "ebpfos-source-control,verify"
+    ],
+    [
+      "idioms",
+      [
+        "loop-counts",
+        "sections",
+        "clamp",
+        "fences"
+      ],
+      "ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+    ],
+    [
+      "assembly",
+      [
+        "kop-bindings",
+        "assembly"
+      ],
+      "ebpfos-koperation-bindings,p-x86-lower,verify"
+    ],
+    [
+      "constant-data",
+      [
+        "tables"
+      ],
+      "ebpfos-constant-table-loads,verify"
+    ],
+    [
+      "kernel-globals",
+      [
+        "kernel-globals"
+      ],
+      "ebpfos-native-kernel-globals,verify"
+    ],
+    [
+      "optimize",
+      [
+        "memory",
+        "bounds",
+        "cttz",
+        "returns",
+        "offsets",
+        "loop-counts"
+      ],
+      "function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+    ],
+    [
+      "stack-records",
+      [
+        "stack-records"
+      ],
+      "function(ebpfos-stack-record-choices),verify"
+    ],
+    [
+      "memory-lowering",
+      [
+        "assembly"
+      ],
+      "p-x86-memory-lower"
+    ],
+    [
+      "object-arguments",
+      [
+        "types"
+      ],
+      "ebpfos-btf-native-object-arguments,verify"
+    ],
+    [
+      "refine",
+      [
+        "induction",
+        "loop-counts",
+        "scaled",
+        "rounded",
+        "identities",
+        "roundtrips",
+        "tables",
+        "scalar-switches"
+      ],
+      "function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-scalar-computations,verify"
+    ],
+    [
+      "types",
+      [
+        "types",
+        "abi",
+        "subprograms",
+        "fences",
+        "wide-integers"
+      ],
+      "ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-component-subprograms,verify"
+    ],
+    [
+      "assembly-requirements",
+      [
+        "assembly"
+      ],
+      "p-x86-require-lowered,verify"
+    ]
+  ],
+  "scope": "Only the affected failure class; WK owns the complete census. Clearing va_end does not lower va_start.",
+  "rule": "tools/componentizer/idioms/native_va_lists.h",
+  "compiler_identity": "Ubuntu clang version 18.1.3 (1ubuntu1); upstream LLVM BPF 18.1.3 with the repository C3/C4 target patches. Only the shared x86 source va_list copy/end lowering changes in this class.",
+  "source_kernel": "/workspaces/wk-inputs/w2-context/bzImage",
+  "source_BTF": "/workspaces/wk-inputs/w2-context/vmlinux.btf",
+  "source_load_packager": "/var/tmp/orgt-test-tools/up-aot-census_unit",
+  "source_load_driver": "/workspaces/aotall-inputs/drivers-detached-all/image_export",
+  "source_load_inputs": "/workspaces/compile2-inputs/vaend-class/load-final/export/files.json",
+  "source_load_raw": "results/compile2-vaend/source-loads-final/source-loads",
+  "differential_test": "tools/componentizer/whole_kernel/test_native_va_list_guest.py",
+  "differential_config": {
+    "tools/componentizer/whole_kernel": [
+      "--work",
+      "/workspaces/compile2-inputs/va-list-guest",
+      "--out",
+      "/workspaces/repository/results/compile2-vaend/guest-final",
+      "--image",
+      "/workspaces/ebpfos-p-inputs/c5/native-pools-v3/bzImage",
+      "--codegen",
+      "/workspaces/ebpfos-p-inputs/c5/bit-count-codegen-v2"
+    ]
+  },
+  "differential_raw": "results/compile2-vaend/guest-final/native-va-lists",
+  "prior_attempts": "The fixture first reaches a real normal-verifier stack-boundary rejection. Its trusted retry must supply compiler stack sizes and the component flag. The first source-load attempt uses a newer AOT kernel and retains a stale KOperation-ID failure; the final source-load run uses the matching original kernel. The old matching kernel does not implement the newer relocatable JIT export API, so its export errors are separate from its successful normal/trusted load records and nonzero JIT sizes.",
+  "remaining": "Variadic definitions and va_start remain for the LLVM BPF backend. None is discarded or renamed into a successful body.",
+  "acceptance": "The complete va_end failure class in the retained October 29 own-function image records is checked. All newly emitted roots are loaded in matching KVM. The live overall image and closure-complete counts await the WK census.",
+  "compilation_raw": "results/compile2-vaend/class-final",
+  "retry_evidence": "Reusing the fixture raw destination overwrote its ordinary output copies. All original per-run archives, consoles and receipts survived in the shared KVM transport directory and are recovered under results/compile2-vaend/recovered/. Final runs use distinct raw paths. Host-only compilation and staging failures remain in the separate pytest logs.",
+  "question": "Can one generic source-ABI rule clear the complete va_end failure class and move real Linux source functions from native to trusted or verified eBPF?",
+  "shared_test_repair": "The first full make test run failed in concurrently edited image retention/import, state admission and cache retention tests. The current focused rerun passes all 21 tests in those files. The mandatory full retry is retained separately; compiler/KVM results are unchanged.",
+  "reference": "https://github.com/llvm/llvm-project/blob/llvmorg-18.1.3/llvm/lib/Target/X86/X86ISelLowering.cpp (LowerVACOPY and VAEND expansion)",
+  "reusable_inputs": "Frozen source preparation, matching BTF/kernel and fixture kernel are retained by hard link under /workspaces/compile2-inputs/source-image; compiler inputs under /workspaces/compile2-inputs/compiler no longer depend on another build directory\u2019s lifetime. Executed paths remain in the raw commands.",
+  "validation": "Final make -j2 test PYTHON=python3 LIT_JOBS=4 passes: 1742 host tests and 359 compiler tests; 14 skipped, 135 deselected and 198 unsupported. Raw results/compile2-vaend/make-test-step1-retry.log. Three focused source-ABI tests and the real KVM differential control pass."
+}
