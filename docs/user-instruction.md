@@ -1088,3 +1088,15 @@ Recorded 2026-10-29. WK starts W4 immediately and leaves the detached census alo
 Recorded 2026-10-29. Two temporary agents start:
 - HANDLE caches the late-bound choice in per-open handles (L7).
 - PTVIEW prototypes per-view kernel mappings, with the page table as the binding table (L8).
+
+> 这轮统计在 16:30 进入加载阶段后失败... 为啥失败? 提取这一步就拒了 为啥拒绝? 不是不要随便拒绝吗? 有多少不必要的拒绝和 check?
+
+> 以后也要记住不要加这种不必要的拒绝
+
+> 作为一个设计约束写进去
+
+Recorded 2026-10-29.
+- The census failed because /workspaces filled up. The space went to AOTALL's superseded builds, and those have since been deleted.
+- The extraction refusals were stale ABI pre-checks and a recursion pre-check.
+- The constraint is now in docs/design/staged-plan.md and AGENTS.md: functions stay native only when the compiler or JIT cannot emit them, or when they need an instruction with no eBPF form; a verifier rejection means the trusted tier; no tool refuses earlier.
+- NOREFUSE (R1) inventories and removes the existing refusals.

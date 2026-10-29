@@ -41,6 +41,13 @@ journal or a false proof flag.
 Nothing is inserted on an ordinary call path that the original Linux
 function did not run. Checks happen at load or link time. Compiler and linker
 rules are generic, with one framework for all versions and bindings.
+A compiled function stays native only when the LLVM BPF backend cannot emit
+it, when it needs an instruction with no eBPF form and no existing KOperation,
+or when the JIT cannot emit it. A verifier rejection places it in the trusted
+tier, not in native. No tool refuses a function or component before the
+compiler, verifier or JIT decides. A check that predicts or repeats their
+decision, keeps a stale limit, or encodes a policy with no design reason is
+not added, and is deleted when found.
 [Shared data](shared-data.md) describes the separately specified update and
 first-access migration work.
 

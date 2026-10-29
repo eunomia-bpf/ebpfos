@@ -94,3 +94,8 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
   - Where Linux has a per-open handle, the late-bound choice is cached in the handle (L7).
   - Per-view kernel mappings, with the page table as the binding table, are prototyped (L8) and compared with L6's owner-boundary handoff before either becomes the default.
   - A state-compatibility contract stays required for any two versions that share object state.
+
+- **2026-10-29** (operator: "以后也要记住不要加这种不必要的拒绝", then "作为一个设计约束写进去"): a design constraint.
+  - A compiled function stays native only for one of three reasons: the LLVM BPF backend cannot emit it, it needs an instruction with no eBPF form and no existing KOperation, or the JIT cannot emit it.
+  - A verifier rejection places it in the trusted tier.
+  - No tool refuses a function or component before the compiler, verifier or JIT decides. Prediction screens, stale limits and policy checks without a design reason are deleted. R1 (NOREFUSE) removes the existing ones.

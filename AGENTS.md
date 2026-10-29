@@ -86,4 +86,6 @@ per-step reports, and numbers are reported only when a task is finished (operato
 deleted only after its analysis and extract are pushed. Add no check,
 gate, signature, identity binding or provenance list that does not protect a
 real safety property or catch a real observed bug; delete such checks when
-found.
+found. No tool refuses a compiled function or component before the compiler,
+verifier or JIT decides; a verifier rejection means the trusted tier, not
+native (design constraint in docs/design/staged-plan.md; operator, 2026-10-29).
