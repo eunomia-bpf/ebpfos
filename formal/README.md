@@ -600,3 +600,15 @@ from the public decoder contract. The same original C bodies compile natively
 and for BPF. Native queue/encoder, argument lifetime, frontend/extraction and
 JIT/ABI interfaces remain explicit. Function-local environment traces project
 other work; whole-system bridges must retain foreign observations.
+
+`Instances/EBPFOS/FieldWriter.lean` proves the whole ordinary STXW-from-second-
+argument/void-EXIT class. `source_refinement`, `field_execution` and
+`store_then_environment` retain actual store addresses/values and current
+foreign writes; return never replays an earlier store or restores an old heap.
+`access_authorized` covers both writable extent and original field authority
+for every touched byte. `instruction_effect` derives the exact byte effect
+from decoded instructions; `instruction_scope_frame` proves that original
+private-field authority protects every visible byte. `retained_value` joins
+complete code execution with the separated retained-load contract. These are
+checked restricted ISA/source-model results; actual LLVM/ELF store exports,
+native caller lifetime and JIT correspondence remain instance obligations.

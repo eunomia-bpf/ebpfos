@@ -16,6 +16,7 @@ import Instances.EBPFOS.Progress
 import Instances.EBPFOS.ImplementationProgress
 import Instances.EBPFOS.Queued
 import Instances.EBPFOS.FieldReader
+import Instances.EBPFOS.FieldWriter
 import Instances.EBPFOS.FieldRecords
 
 /-! The eBPFOS source map is in Instances/EBPFOS/README.md. This import
