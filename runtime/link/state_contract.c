@@ -59,10 +59,19 @@ int rt_state_compatible(const struct rt_state_contract *a,
    return fail(out, a->object, f->name, "field meaning differs");
   if (!within(f, f) || !within(g, g) || !within(f, g) || !within(g, f))
    return fail(out, a->object, f->name, "writer leaves peer invariant");
-  /* Original live states must satisfy the added peer without a data read.
-   * Requiring the same accepted envelope proves both directions statically. */
-  if (f->accept_min != g->accept_min || f->accept_max != g->accept_max)
-   return fail(out, a->object, f->name, "initial invariant differs");
+ }
+ return 0;
+}
+int rt_state_admit_peer(const struct rt_state_contract *original,
+ const struct rt_state_contract *peer, struct rt_state_error *out)
+{
+ if (rt_state_compatible(original, peer, out)) return -1;
+ for (size_t i = 0; i < original->count; i++) {
+  const struct rt_state_field *a = &original->fields[i], *b = &peer->fields[i];
+  /* Existing data satisfies the original invariant. Establish the peer's
+   * entry condition by implication, without reading or changing live data. */
+  if (b->accept_min > a->accept_min || a->accept_max > b->accept_max)
+   return fail(out, original->object, a->name, "original invariant does not establish peer entry");
  }
  return 0;
 }

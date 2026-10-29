@@ -76,6 +76,7 @@ exit "$rc"
             all_rows.extend(rows)
         assert {'identical_real_ext4_inode', 'identical_real_linux_sock',
                 'compatible_rule_admitted', 'incompatible_inode_refused',
+                'compatible_inode_accepts_more_inputs', 'compatible_sock_accepts_more_inputs',
                 'incompatible_sock_refused', 'failed_admission_keeps_epoch',
                 'failed_admission_keeps_inode', 'failed_admission_keeps_sock',
                 'original_accepts_retained_inode', 'original_accepts_retained_sock',

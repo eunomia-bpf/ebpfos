@@ -3,8 +3,9 @@
 #define RT_STATE_ADMISSION_H
 #include "kernel_rule.h"
 #include "state_contract.h"
-/* One family per shared object domain, containing the original and every
- * co-running version. Pair coverage is computed, not supplied by callers.
+/* One family per shared object domain: original first, then every co-running
+ * version. Each writer preserves the original envelope, and that envelope
+ * establishes every peer's entry invariant. No adjacent-version leap is used.
  * Existing Native owners must provide the complete family and source/lock/
  * lifetime contracts, as for the other L6 admission obligations. */
 struct rt_state_family {

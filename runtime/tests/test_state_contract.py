@@ -36,7 +36,7 @@ void change(struct state *p, unsigned v) { p->value = v & MASK; }
         run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source, '-o', source.with_suffix('.bc')])
         run(['clang-18', '-target', 'bpf', '-O1', '-g', '-c', source, '-o', source.with_suffix('.o')])
         declaration = dict(spec, symbol=name,
-                           fields=[dict(spec['fields'][0], maximum='15' if name == 'incompatible' else '7')])
+                           fields=[dict(spec['fields'][0], maximum='7' if name == 'original' else '15')])
         path = tmp_path / (name + '.json')
         path.write_text(json.dumps(declaration))
         run([reader, '--input', source.with_suffix('.bc'), '--btf', source.with_suffix('.o'),
@@ -115,6 +115,15 @@ int main(void) {
  assert(rt_kernel_rule_link_state(1, 0, 1, &family, 1, &error) == -1);
  assert(errno == EPROTO && calls == 1);
  assert(!strcmp(error.reason, "writer leaves peer invariant"));
+ /* Post-state compatibility alone is insufficient for current data. A
+  * read-only original can retain 4..7 even if future writes stay in 0..3. */
+ struct rt_state_field readonly = original.fields[0], narrow = compatible.fields[0];
+ readonly.writes = 0;narrow.accept_max = 3;
+ struct rt_state_contract reader = original, entrant = compatible;
+ reader.fields = &readonly;entrant.fields = &narrow;
+ assert(rt_state_compatible(&reader, &entrant, &error) == 0);
+ assert(rt_state_admit_peer(&reader, &entrant, &error) == -1);
+ assert(!strcmp(error.reason, "original invariant does not establish peer entry"));
  struct rt_state_contract changed = compatible;
  changed.protocol = "different lock";
  assert(rt_state_compatible(&original, &changed, &error) == -1);
@@ -139,5 +148,9 @@ int main(void) {
     summaries = {name: json.loads((tmp_path / (name + '.summary.json')).read_text())
                  for name in ('original', 'compatible', 'incompatible')}
     admit(library, [[summaries['original'], summaries['compatible']]])
+    # Reversing the baseline would assume a wider current-state set than the
+    # old reader accepts, despite safe writes in either direction.
+    with pytest.raises(OSError, match='does not establish peer entry'):
+        admit(library, [[summaries['compatible'], summaries['original']]])
     with pytest.raises(OSError, match='writer leaves peer invariant'):
         admit(library, [[summaries['original'], summaries['compatible'], summaries['incompatible']]])

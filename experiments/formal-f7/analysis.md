@@ -8,7 +8,9 @@ no added check inside a method?
 
 F7 is complete for the scalar contract form below. The source reader, runtime
 admission hooks and Lean theorem are committed in `9fec3f75b7`. This report
-finishes the real-object fixture and records its execution and limits.
+records the real-object fixture and its limits. The continuation admits different
+input invariants by separating mutual write preservation from initial-state
+implication; equal accepted ranges are no longer required.
 
 ## Setup
 
@@ -27,7 +29,8 @@ A loop-mounted ext4 image supplies the live inode. Linux `sk_alloc` supplies
 one live sock retained by multiple real socket handles. Original methods
 use `i_generation` and `sk_priority` as indices into eight-entry successor
 tables, so they require values 0..7. Initialization establishes this invariant
-before the rule is published. The compatible arithmetic update writes 0..3.
+before the rule is published. The compatible arithmetic update accepts 0..15
+and writes only 0..3; the original remains safe with its stricter 0..7 bound.
 The incompatible version accepts and writes 0..15: it passes its own contract,
 but its possible outputs violate the original reader's array bound. These are
 controlled policies over actual Linux objects, not universal Linux field bounds.
@@ -56,6 +59,14 @@ are explicit declarations or owner obligations. BTF does not infer semantic
 meanings. All supplied bodies must be covered; unknown effects require a
 stronger certificate. This does not change compilation or a program's tier.
 
+`rt_state_compatible` checks mutual future writes. `rt_state_admit_peer`
+separately proves that the original invariant implies the peer's entry
+condition. Families start with the original: every writer stays within its
+envelope, which establishes every peer's accepted states. This proves peer
+preservation without assuming transitivity between adjacent releases. A
+read-only original and a narrower peer can have compatible future stores yet
+fail initial-state implication; the host control rejects that admission.
+
 `rt_kernel_rule_link_state` checks the complete supplied families after code
 loading and before publication. The component binding/update API calls the
 same C comparison for `state_families`. All twelve Native program descriptors,
@@ -63,24 +74,28 @@ including the incompatible bodies, are loaded before state admission. A normal
 verified rule selects the prepared versions. There is no trusted eBPF method
 in this fixture and no claim that a Native method passed the BPF verifier.
 
-`Replacement.StateContract.checked_peer_preservation` derives preservation
-from the finite contract check and source-store coverage.
+`Replacement.StateContract.checked_mutual_preservation` derives both
+directions from the finite contract check and source-store coverage.
+`checked_initial_acceptance` establishes the peer's entry condition without
+reading live data.
 `checked_family_covers` supplies the common invariant certificate.
 `checked_cross_scope_noninterference` and `checked_infinite_noninterference`
-prove guarantee 3 for finite and infinite histories, conditional on memory
-separation and source coverage. `private_memory_unobservable` gives the
+prove guarantee 3 for finite and infinite histories, preserving both the
+original and every peer's invariant, conditional on memory separation and
+source coverage. `private_memory_unobservable` gives the
 relational result for foreign private memory. The running methods use the
 original unmediated `execute`; no contract lookup occurs in it.
 
 ## Results
 
-The final execution is `results/formal-f7/kvm-11/`; its command, serial stream,
+The final execution is `results/formal-f7-distinct/kvm-1/`; its command, serial stream,
 exported output, verifier log and seven check CSVs remain untracked there.
 Each attempt is retained in [results.csv](results.csv).
 
 | Check | Result |
 |---|---|
-| Compatible versions admitted through the real rule link | Pass |
+| Different accepted ranges admitted through the real rule link | Original 0..7; peer 0..15 with stores 0..3; pass |
+| Compatible future stores but insufficient initial-state implication (host) | Rejected before publication |
 | Inode and socket incompatible versions valid alone, rejected beside old | Pass, EPROTO with peer-invariant reason |
 | Rejection preserves rule epoch, program and both initial object values | Pass |
 | Same live inode and sock reached from both scopes in L6/L7/L8 | Pass |
@@ -88,8 +103,8 @@ Each attempt is retained in [results.csv](results.csv).
 | Concurrent updates preserve both accepted-state contracts | Pass |
 | Current data remains accepted after rule removal; views restore and module unloads | Pass |
 | Workload state updates | 7,680, plus two retained-data rollback updates |
-| Exported guest checks | 17,148 passed |
-| Full `make test` | Exit 0: 1,736 host tests passed, 20 skipped; 359 compiler tests passed, 198 unsupported |
+| Exported guest checks | 17,150 passed |
+| Full `make test` | Exit 0: 1,765 host tests passed, 26 skipped; 360 compiler tests passed, 198 unsupported |
 | Current source/BTF reader controls, Lean and paper builds | Pass |
 
 The workload has 128 alternating rounds and 512 concurrent updates per scope,
@@ -107,14 +122,17 @@ size and returned ENOTTY. Those are not corrected-module evidence. The fixed
 fixture resolves IDs with `btf_module_type_id`, includes its actual declaring
 header and stops on build errors. The later passing runs progressively add
 concurrency, independently valid incompatible contracts, source table bounds,
-initialization before publication and exact cross-scope visibility; only run
-11 is the final combined result.
+initialization before publication and exact cross-scope visibility; run
+11 finishes the original common-range form. The continuation
+`results/formal-f7-distinct/kvm-1` adds distinct entry ranges with the same
+Native bodies and shared objects.
 
 The initial full test run failed on an earlier collected F7 header-compilation
 control and expectations being changed by concurrent lanes. The current
-focused recovery passed. The fresh full run then passed; its raw log is
-`results/formal-f7/make-test-2.log`. The current source-range preservation
-control separately passes in `focused-range-final.log`.
+focused recovery passed. The earlier fresh full run passed in `results/formal-f7/make-test-2.log`.
+The continuation's full run passes in
+`results/formal-f7-distinct/make-test.log`; its focused C/Python, Lean and paper
+logs are in that same raw directory.
 
 ## Limits
 
@@ -136,8 +154,9 @@ families; automatic discovery of all Linux writers is not established.
 
 ## Conclusion
 
-For the supported contract form, checking both versions' state obligations at
-link admission preserves the shared accepted state and gives guarantee 3
+For the supported contract form, separately checking mutual writes and
+initial-state implication admits distinct accepted intervals, preserves every
+peer's invariant and gives guarantee 3
 under the explicit source and ownership premises. Real inode and socket
 execution exercises this through all three binding paths, including rejection
 of a self-consistent change that the retained old reader cannot accept.

@@ -14,21 +14,28 @@ tables: admitting a peer that writes outside this domain would permit an
 out-of-bounds source read, not merely violate an arbitrary policy label.
 
 The finite checker \lean{Replacement.StateContract.check} requires matching
-representations, meanings, entry protocols and accepted envelopes. Every
-possible store must lie within that common envelope. Equal accepted envelopes
-establish admission of existing data without reading it. The original owner
+representations, meanings and entry protocols. Every possible store must lie
+within both versions' accepted intervals, which may differ.
+\lean{Replacement.StateContract.checkAdmission} additionally requires the
+original invariant to imply the peer's entry invariant, establishing admission
+of existing data without reading it. For example, an original accepting
+$0\ldots7$ can share with a peer accepting $0\ldots15$ and writing only
+$0\ldots3$. Compatible future writes alone do not establish the initial state.
+The original owner
 must establish the envelope initially, cover every writer and retain the
 original lock and lifetime discipline. A family includes every coexisting
 version, including retained handles and views; checking only the adjacent
 release is insufficient.
 
 \begin{theorem}[Checked shared-state non-interference]
-\lean{Replacement.StateContract.checked_peer_preservation} derives preservation
-of a peer's accepted state from the finite check and source-store coverage.
+\lean{Replacement.StateContract.checked_mutual_preservation} derives preservation
+of each peer's accepted state from the finite check and source-store coverage.
+\lean{Replacement.StateContract.checked_initial_acceptance} establishes the
+peer's entry condition from the original accepted state.
 \lean{Replacement.StateContract.checked_family_covers} lifts this to all
 admitted versions.
 With memory separation, \lean{Replacement.StateContract.checked_cross_scope_noninterference}
-then preserves the accepted shared-state envelope and projects every scope to
+then preserves the original and every peer's accepted states and projects every scope to
 its own execution, allowing foreign writes only through declared shared data.
 \lean{Replacement.StateContract.checked_infinite_noninterference} proves the
 same statement at every point of an infinite interleaving.

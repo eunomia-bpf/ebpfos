@@ -8,9 +8,10 @@ int rt_state_families(const struct rt_state_family *families, size_t count,
  for (size_t k = 0; k < count; k++) {
   const struct rt_state_family *f = &families[k];
   if (!f->count || !f->versions) {errno = EINVAL;return -1;}
+  /* Every writer stays within the original envelope, which implies every
+   * peer's accepted states. Thus all peers preserve each other as well. */
   for (size_t i = 0; i < f->count; i++)
-   for (size_t j = 0; j <= i; j++)
-    if (rt_state_compatible(f->versions[i], f->versions[j], out)) return -1;
+   if (rt_state_admit_peer(f->versions[0], f->versions[i], out)) return -1;
  }
  return 0;
 }

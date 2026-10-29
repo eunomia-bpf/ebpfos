@@ -153,6 +153,8 @@ int main(void)
  const struct rt_state_contract *inode_ok[]={&inode_old,&inode_good},*sock_ok[]={&sock_old,&sock_good};
  const struct rt_state_contract *inode_no[]={&inode_old,&inode_bad},*sock_no[]={&sock_old,&sock_bad};
  struct rt_state_family families[]={{inode_ok,2},{sock_ok,2}};struct rt_state_error error;
+ check("compatible_inode_accepts_more_inputs",inode_good.fields[0].accept_max>inode_old.fields[0].accept_max,1);
+ check("compatible_sock_accepts_more_inputs",sock_good.fields[0].accept_max>sock_old.fields[0].accept_max,1);
  check("incompatible_inode_valid_alone",rt_state_compatible(&inode_bad,&inode_bad,&error),0);
  check("incompatible_sock_valid_alone",rt_state_compatible(&sock_bad,&sock_bad,&error),0);
  int file=open("/lower/data/shared",O_RDONLY),socketfd=socket(AF_MAX-2,SOCK_STREAM,0);

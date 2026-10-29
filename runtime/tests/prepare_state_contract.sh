@@ -38,7 +38,7 @@ for obj, field, protocol, meaning in [
         spec = dict(symbol=name, object='shared-' + obj, record=obj,
                     protocol=protocol, functions=['f7_' + name],
                     fields=[dict(name=field, meaning=meaning, minimum='0',
-                                 maximum='15' if version == 'bad' else '7')])
+                                 maximum='7' if version == 'old' else '15')])
         path = inputs / 'contracts' / (name + '.spec.json')
         path.write_text(json.dumps(spec, indent=2) + '\n')
         command = [str(inputs / 'state-reader'), '--input', str(inputs / 'source.bc'),

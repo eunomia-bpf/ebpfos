@@ -35,22 +35,21 @@ def _contract(data):
 
 
 def admit(library, families):
-    """families includes originals and all retained co-running source summaries.
+    """Each family starts with its original, then all retained co-running summaries.
 
     Called only after actual program loading. Failure rejects a publication,
     never a compiled function or its verifier-selected tier.
     """
-    check = library.rt_state_compatible
+    check = library.rt_state_admit_peer
     check.argtypes = [C.POINTER(Contract), C.POINTER(Contract), C.POINTER(Error)]
     check.restype = C.c_int
     for family in families:
         if not family:
             raise ValueError('a shared-state family must include its original')
         contracts = [_contract(row) for row in family]
-        for i, left in enumerate(contracts):
-            for right in contracts[:i + 1]:
-                error = Error()
-                if check(C.byref(left), C.byref(right), C.byref(error)):
-                    detail = ': '.join(value.decode() for value in
-                                       (error.object, error.field, error.reason) if value)
-                    raise OSError(errno.EPROTO, detail)
+        for peer in contracts:
+            error = Error()
+            if check(C.byref(contracts[0]), C.byref(peer), C.byref(error)):
+                detail = ': '.join(value.decode() for value in
+                                   (error.object, error.field, error.reason) if value)
+                raise OSError(errno.EPROTO, detail)
