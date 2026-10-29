@@ -772,3 +772,16 @@ current retained words of every record, `return_unique` and `return_length`
 give distinct destinations and two stores per record, and `return_frame`
 protects all bytes outside the original-layout arena. The current snapshot,
 rather than the saved pre-upgrade data, is the source of a return.
+
+`Core/FiniteReturn.lean` connects finite copying to the joined running system.
+`prepared_eq` and `preserves_state` derive the complete epoch state;
+`future` realizes any accepted logical continuation from the finite result.
+`available_epoch` and `available_future` preserve required-entry availability,
+current proof tiers and admitted code through that epoch and an available
+continuation, including existing retained-binding return witnesses.
+`round_trip` restores every byte after an unchanged forward/return transfer
+into the original buffer. After data changes, `return_word` instead retains
+current data. `return_ignores_added` proves equality of all return bytes for
+two current snapshots that agree on retained fields, regardless of their
+added fields. These proofs keep stopped source/target lifetime and compiler
+correspondence as explicit implementation assumptions.
