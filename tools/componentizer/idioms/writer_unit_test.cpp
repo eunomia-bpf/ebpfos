@@ -2,6 +2,7 @@
 // Test-only separation/reassembly of original bodies and their type metadata.
 #include "writable_scalar_arguments.h"
 #include "writable_source_record_arguments.h"
+#include "image_nonnull_arguments.h"
 #include "../component_link/unit_types.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Verifier.h"
@@ -44,7 +45,9 @@ int main(int argc,char **argv) {
   if(!module)return 2;
   auto *root=module->getFunction(argv[3]);
   if(!root || root->isDeclaration())return 3;
-  if(StringRef(argv[1])=="split") {
+  if(StringRef(argv[1])=="split" || StringRef(argv[1])=="split-required") {
+    bool required=StringRef(argv[1])=="split-required";
+    if(required)ebpfos::retainRequiredMemoryArguments(*module);
     ebpfos::markScalarWriterContracts(*module);
     ebpfos::markRecordWriterContracts(*module);
     // Match an asm-bearing root whose own source graph has no descriptor.
@@ -52,6 +55,7 @@ int main(int argc,char **argv) {
     for(Argument &argument:root->args()) {
       root->removeParamAttr(argument.getArgNo(),"ebpfos.scalar.writer.extent");
       root->removeParamAttr(argument.getArgNo(),"ebpfos.record.writer.extent");
+      if(required)root->removeParamAttr(argument.getArgNo(),ebpfos::RequiredMemoryAttribute);
     }
     if(!save(*module,argv[4]))return 4;
     for(Function &function:*module) {

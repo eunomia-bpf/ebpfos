@@ -27,6 +27,8 @@ def test_required_call(request,tmp_path):
     loader=tmp_path/'loader';run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader])
     files={'loader':loader};source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/required_call.bpf.c').read_bytes())
     plugin=build('btf_type_pass.cpp',plugin=True)
+    extracted=os.environ.get('BPF_REQUIRED_EXTRACTED')=='1'
+    splitter=build('idioms/writer_unit_test.cpp') if extracted else None
     baseline=os.environ.get('BPF_REQUIRED_BASELINE_PLUGIN')
     arms=[('before',Path(baseline))] if baseline else []
     arms.append(('after',plugin))
@@ -34,12 +36,26 @@ def test_required_call(request,tmp_path):
         bc=tmp_path/f'case-{case}.bc';plain=tmp_path/f'plain-{case}.o'
         run(['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',f'-DCASE={case}',*includes,'-emit-llvm','-c',source,'-o',bc])
         run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',bc,'-o',plain])
+        input_bc=bc
+        if extracted:
+            saved=tmp_path/f'saved-{case}.bc';input_bc=tmp_path/f'unit-{case}.bc'
+            original=tmp_path/f'original-{case}.bc'
+            run([splitter,'split-required',bc,'outer',saved,input_bc])
+            run(['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-btf-call-types,verify',saved,'-o',original],dict(os.environ,EBPFOS_TYPE_BTF=str(plain)))
         for arm,producer in arms:
             typed=tmp_path/f'{arm}-{case}.bc';obj=tmp_path/f'{arm}-{case}.o'
-            run(['opt-18','-load-pass-plugin='+str(producer),'-passes=ebpfos-btf-call-types,verify',bc,'-o',typed],dict(os.environ,EBPFOS_TYPE_BTF=str(plain)))
+            if extracted and arm=='before' and case==0:
+                full=tmp_path/'before-full.bc';full_object=tmp_path/'before-full.o'
+                run(['opt-18','-load-pass-plugin='+str(producer),'-passes=ebpfos-btf-call-types,verify',bc,'-o',full],dict(os.environ,EBPFOS_TYPE_BTF=str(plain)))
+                run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',full,'-o',full_object]);files[full_object.name]=full_object
+            run(['opt-18','-load-pass-plugin='+str(producer),'-passes=ebpfos-btf-call-types,verify',input_bc,'-o',typed],dict(os.environ,EBPFOS_TYPE_BTF=str(plain)))
+            if extracted:
+                restored=tmp_path/f'{arm}-{case}-restored.bc'
+                run([splitter,'restore',original,'outer',typed,restored]);typed=restored
             run(['llvm-diff-18',bc,typed])
             run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',typed,'-o',obj]);files[obj.name]=obj
     launch=''
+    if extracted and baseline:launch+='/loader --execute /before-full.o > /output/before-full.csv 2> /output/before-full.log\nmv /output/control-0.verifier /output/before-full.verifier\n'
     if baseline:launch+='/loader /before-0.o > /output/before.csv 2> /output/before.log\nmv /output/control-0.verifier /output/before.verifier\n'
     launch+='/loader --execute /after-0.o /after-2.o > /output/positive.csv 2> /output/positive.log\nmv /output/control-0.verifier /output/object.verifier\nmv /output/control-1.verifier /output/nullable.verifier\n'
     launch+='/loader /after-1.o /after-3.o > /output/negative.csv 2> /output/negative.log\n'
@@ -49,6 +65,8 @@ def test_required_call(request,tmp_path):
     for row,expected in zip(positive,('7','9')):assert row['loaded']=='1' and row['run_error']=='0' and row['return_value']==expected,row
     negative=rows('negative.csv.gz');assert len(negative)==2 and all(row['loaded']=='0' for row in negative),negative
     if baseline:
+        if extracted:
+            full=rows('before-full.csv.gz');assert len(full)==1 and full[0]['loaded']=='1' and full[0]['return_value']=='7' and full[0]['run_error']=='0',full
         before=rows('before.csv.gz');assert len(before)==1 and before[0]['loaded']=='0',before
         log=gzip.decompress((output/'candidate'/'before.verifier.gz').read_bytes()).decode()
         assert 'expected to be non-NULL' in log and 'Caller passes invalid args' in log,log[-3000:]

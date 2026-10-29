@@ -1,0 +1,21 @@
+{
+  "item": "X4",
+  "status": "generic compiler rule, full make test and paired KVM pass; X4 remains active",
+  "class": "caller argument contracts, first in the latest completed verifier ranking",
+  "reference": "../x4-required-calls/class-order.csv",
+  "rule": "Compose the compiler-retained required-memory descriptor from a callee declaration. The physical argument must remain an ordinary pointer, the extent must parse and fit the caller object, and the call must require that input on returning paths. Ordinary upstream BTF call checks remain authoritative.",
+  "limits": "Optimizer-only nonnull/dereferenceable attributes, absent or invalid descriptors, unsupported ABI roles and unknown operand bundles supply no fact. No pointer trust, lifetime, write permission or runtime instruction is added.",
+  "compiler_baseline": "The cached production btf_type_pass.so copied before this declaration rule; exact input retained, not assigned an invented source revision.",
+  "baseline_sha256": "6c62991c5d03ed5f50e18d7211e905d8ed9d9d81faf94d0b7b7e3142e1c3bdd9",
+  "image": "/workspaces/u-inputs/x4-native-results/bzImage",
+  "inputs": "/workspaces/u-inputs/x4-declaration-contracts",
+  "raw": "results/u-x4-declaration-contracts",
+  "extraction_control": "The test-only writer_unit_test split-required mode retains real source requirements on callees, omits the root descriptor, and removes callee bodies from the unit. Restoring the real bodies happens after per-unit BTF emission.",
+  "execution": "The baseline compiler executes the original full source to7 but rejects the same member after separation for expected non-NULL. The new compiler executes the restored separated member to7; nullable source returns9. Unsafe null requests reject without execution. llvm-diff preserves all original executable IR.",
+  "gain": "Focused fixture admission; whole-image gain unmeasured. Work continues from completed records without waiting for a census.",
+  "full_test_history": "Earlier full runs encountered shared component/relocation changes and then a changing formal PointerTransfer proof. Both field-certificate modules now build. An abandoned validation session had neither a live process nor a completion receipt and is not counted as a run in progress or a pass.",
+  "tests": "make test PYTHON=/workspaces/u-inputs/test-venv/bin/python LIT_JOBS=4 passed; paired baseline/candidate KVM release passed; executable source IR unchanged by llvm-diff.",
+  "full_test": "results/u-x4-declaration-contracts/make-test.log",
+  "release": "results/u-x4-declaration-contracts/kvm-release",
+  "csv": "../runs.csv"
+}

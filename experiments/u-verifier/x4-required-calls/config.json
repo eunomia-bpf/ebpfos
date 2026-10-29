@@ -1,6 +1,6 @@
 {
   "item": "X4",
-  "status": "generic compiler rule merged; full make test retry pending; X4 continues from completed records",
+  "status": "direct-callee source requirements merged and validated; X4 caller-contract class remains active",
   "class": "btf_prototype: Caller passes invalid args",
   "recorded_functions": 275,
   "count_scope": "Latest completed whole-image reference; the rule addresses a concrete non-null forwarding cause within this class, not every member. No new census or whole-image admission count.",
@@ -16,8 +16,10 @@
   "gain": "Whole-image gain pending WK; operator directs use of completed failure records without waiting.",
   "safety": "No instruction, run-time check, pointer trust, write permission or lifetime fact is added. Every caller proves the resulting non-null/extent contract through the existing upstream checks.",
   "focused_tests": "Source-query host controls pass, including guarded callees, optional calls, offsets, declarations, recursion and interposable definitions. KVM before compiler rejects and after compiler executes7; nullable source executes9; optional/unsafe null requests reject and never execute. llvm-diff reports identical executable source IR.",
-  "tests": "Host required-memory controls and final paired-compiler KVM passed. Initial full make test failed shared component-publication and pointer-relocation diagnostic tests during concurrent changes; current full retry is running. No full-suite pass claimed.",
+  "tests": "Full make test passed on the current tree, including the declaration-composition extension. Source-query controls and original paired-compiler KVM passed.",
   "raw_release": "results/u-x4-required-calls/kvm-release",
   "analysis_work": "Per-query memoization shares repeated callee/extent proofs, including a shared-branch call graph; cycles supply no new fact. No new verifier implementation is built.",
-  "class_order": "class-order.csv; update when WK publishes refreshed results, without blocking this lane."
+  "class_order": "class-order.csv; update when WK publishes refreshed results, without blocking this lane.",
+  "full_test": "results/u-x4-declaration-contracts/make-test.log",
+  "diagnostics": "Initial shared component-publication and pointer-relocation diagnostic failures are retained; both pass on updated sources. A later shared formal PointerTransfer proof failure was repaired by FORMAL; FieldReader and FieldWriter build. The abandoned test session had no process or completion receipt and supplies no pass. The current full retry completed successfully."
 }

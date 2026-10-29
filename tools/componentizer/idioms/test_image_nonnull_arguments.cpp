@@ -105,6 +105,16 @@ int main() {
       "define i64 @leaf(ptr %q) null_pointer_is_valid { %n=icmp eq ptr %q,null\nbr i1 %n,label %done,label %read\nread: %v=load i64,ptr %q\nret i64 %v\ndone: ret i64 0 }\n");
   required("unknown callee attribute is no source proof","%v=call i64 @leaf(ptr %p)\nret i64 %v",8,false,
       "declare i64 @leaf(ptr nonnull dereferenceable(8))\n");
+  required("retained source declaration requirement","%v=call i64 @leaf(ptr %p)\nret i64 %v",8,true,
+      "declare i64 @leaf(ptr \"ebpfos.required.memory.extent\"=\"8\")\n");
+  required("declaration requirement exceeds caller object","%v=call i64 @leaf(ptr %p)\nret i64 %v",4,false,
+      "declare i64 @leaf(ptr \"ebpfos.required.memory.extent\"=\"8\")\n");
+  required("empty declaration requirement grants nothing","%v=call i64 @leaf(ptr %p)\nret i64 %v",8,false,
+      "declare i64 @leaf(ptr \"ebpfos.required.memory.extent\"=\"0\")\n");
+  required("invalid declaration requirement grants nothing","%v=call i64 @leaf(ptr %p)\nret i64 %v",8,false,
+      "declare i64 @leaf(ptr \"ebpfos.required.memory.extent\"=\"unknown\")\n");
+  required("unknown operand bundle keeps its contract","%v=call i64 @leaf(ptr %p) [\"deopt\"(i32 0)]\nret i64 %v",8,false,
+      "declare i64 @leaf(ptr \"ebpfos.required.memory.extent\"=\"8\")\n");
   required("recursive call supplies no access","%v=call i64 @leaf(ptr %p)\nret i64 %v",8,false,
       "define i64 @leaf(ptr %q) { %v=call i64 @leaf(ptr %q)\nret i64 %v }\n");
   required("interposable callee supplies no access","%v=call i64 @leaf(ptr %p)\nret i64 %v",8,false,

@@ -175,17 +175,29 @@ static inline bool requiresIncomingMemoryObjectImpl(llvm::Argument &argument,uin
       // Forwarding does not make a mandatory source access optional. Inspect
       // the actual direct callee body, retaining the same null-observation,
       // bounded-access and returning-path conditions as a local access.
-      // Declarations, interposable definitions and unknown call targets grant
-      // no fact, regardless of optimizer-only pointer attributes.
+      // An extracted declaration can retain the source's checked requirement.
+      // Optimizer-only pointer attributes and unknown targets grant no fact.
       auto *callee=call->getCalledFunction();
-      if(callee && !callee->isDeclaration() && !callee->isInterposable())
+      if(callee && !callee->isInterposable() && !call->hasOperandBundles())
         for(unsigned index=0;index<call->arg_size() && index<callee->arg_size();++index) {
           Value *address=call->getArgOperand(index);
           if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace())continue;
           int64_t offset=0;
           if(GetPointerBaseWithConstantOffset(address,offset,layout)!=&argument ||
-              offset<0 || uint64_t(offset)>=bytes ||
-              !requiresIncomingMemoryObjectImpl(*callee->getArg(index),bytes-uint64_t(offset),active,known))continue;
+              offset<0 || uint64_t(offset)>=bytes)continue;
+          auto *formal=callee->getArg(index);
+          bool needsObject=false;
+          if(callee->isDeclaration()) {
+            auto contract=callee->getAttributes().getParamAttr(index,RequiredMemoryAttribute);
+            uint64_t extent=0;
+            needsObject=formal->getType()->isPointerTy() &&
+                !formal->getType()->getPointerAddressSpace() && !formal->hasByValAttr() &&
+                !formal->hasStructRetAttr() && !formal->hasInAllocaAttr() &&
+                !formal->hasPreallocatedAttr() && contract.isStringAttribute() &&
+                !contract.getValueAsString().getAsInteger(10,extent) && extent &&
+                extent<=bytes-uint64_t(offset);
+          } else needsObject=requiresIncomingMemoryObjectImpl(*formal,bytes-uint64_t(offset),active,known);
+          if(!needsObject)continue;
           if(llvm::all_of(returns,[&](ReturnInst *ret){return dominance.dominates(call,ret);}))return required=true;
           accessBlocks.insert(instruction.getParent());
         }
