@@ -2365,5 +2365,47 @@
       ],
       "prior_failures": "make-test01.log retains four shared compiler failures; all four registered focused cases passed on current shared sources without V edits to those compiler/control files"
     }
+  },
+  "native_first_use_side_fields": {
+    "inputs": "/workspaces/v-inputs/l5-object-side",
+    "raw": "/workspaces/repository/results/v-l5-object-side",
+    "prepare": "/workspaces/v-inputs/l5-object-side/prepare.py",
+    "run": "/workspaces/v-inputs/l5-object-side/run.py",
+    "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "kernel_image": "/workspaces/v-inputs/l5-module-args/bzImage",
+    "kernel": "matched frozen l5-module-args image and SDK: bee26eb6c2dfd34b722fc32686ef95e0fb37fd2f plus V module-argument namespaces/references and cold heap scratch; not current submodule HEAD; no kernel change",
+    "guest": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "--guest",
+        "--kernel-image=/workspaces/v-inputs/l5-module-args/bzImage",
+        "--guest-results=/workspaces/repository/results/v-l5-object-side/guest01",
+        "runtime/tests/test_object_side_kvm.py"
+      ],
+      "environment": {
+        "RT_OBJECT_SIDE_INPUTS": "/workspaces/v-inputs/l5-object-side"
+      },
+      "rc": 0,
+      "seconds": 8.689700732938945
+    },
+    "checks": 668,
+    "objects": 64,
+    "successful_lifetimes": 65,
+    "storage": "existing Linux livepatch shadow table; original allocation plus a side payload keyed by object and field group; cached Native side pointer",
+    "scope": "Native owner API, constructors/destructors and ordinary methods; create on first use, reuse current fields across compatible source methods, failed-constructor cleanup/retry, size/generation refusal, independent field groups, active kernel frame blocks owner first use/free, logical pool-slot address reuse, every successful lifetime freed; original heap objects, native locks/refcounts/list links and aliases remain in place; no table access/check inside ordinary methods; alignment at most unsigned long long, callbacks atomic and owner module retained by contract; complete Linux owner/alias/lifetime discovery and automatic dynamic field lowering remain unfinished; no new eBPF admission, selection/binding changes or whole-image gain; L5 remains in progress",
+    "initial_make_test": {
+      "status": "interrupted",
+      "rc": null,
+      "reason": "runner and tool session no longer exist; no result JSON or exit status was produced; cause unassigned",
+      "host": [
+        "========= 1711 passed, 13 skipped, 123 deselected in 875.47s (0:14:35) ========="
+      ],
+      "compiler_last": [
+        "PASS: eBPFOS compiler :: cases/tools__componentizer__idioms__test_stack_record_choices.test (79 of 554)"
+      ]
+    }
   }
 }

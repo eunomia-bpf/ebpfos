@@ -129,8 +129,14 @@ missing source units nor discovers anonymous/opaque state, ownership or live
 populations. The same CO-RE, side-field, then supplied-epoch order follows.
 The caller compiles the returned ordinary versions and publishes all source
 users together. Requested types, complete users, population lifetime and
-conversion meaning remain explicit contracts. Dynamic first-use side fields
-are still unsupported. See the API in `runtime/link/component_version.md`.
+conversion meaning remain explicit contracts. `runtime/link/object_side.h` now supplies Native first-use allocation and
+object-free hooks over Linux livepatch shadow storage. An owner caches the side
+pointer for direct ordinary access; compatible versions keep current values,
+failed construction publishes nothing, and incompatible size/generation reuse
+refuses. All cache users must drain before removal; callback code must outlive
+its objects and cannot sleep under the shadow spinlock. This API neither
+rewrites field accesses nor discovers Linux lifetime hooks. Automatic dynamic
+side-field preparation remains unsupported. See `runtime/link/component_version.md`.
 
 `ComponentVersion.build_layout(component, original_ir, new_ir, image=...,
 work=..., out=...)` runs `core_fields.cpp`, then `side_fields.cpp`, then the
@@ -196,7 +202,8 @@ one map across entries and operations methods, and across a same-layout update.
 The key uses the final native
 object symbol and field, within the loaded module, and map BTF checks scalar
 representation. Existing program/module references retain static storage.
-Dynamic objects still need allocation/free integration; this does not complete
+Dynamic objects still need compiler lowering and complete source-owner adoption
+of the Native first-use/free hooks; this does not complete
 the CO-RE, side-table, migration, refusal policy for arbitrary owned types.
 
 

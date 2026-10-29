@@ -505,6 +505,43 @@ operations with one returns `EOPNOTSUPP` without falling back to an ordinary
 link or update. The existing C entry helpers use the same BPF commands; no
 journal ioctl or separate control interface is introduced.
 
+## First-use side fields for Native owners
+
+`runtime/link/object_side.h` supplies the Native allocation/free part of dynamic
+added-field storage. `rt_side_first(object, layout, flags, context, &data)` uses
+the kernel's existing livepatch shadow table, keyed by the original object and
+`layout.id`. The owner reserves that group ID for this adapter throughout the
+object lifetime; unrelated raw shadow users must use another ID. A successful first use zeroes the payload and runs its optional
+constructor. Compatible later versions reuse current values, without rerunning
+initializers. `layout.version` names the prepared side-layout generation, whose
+BTF hashes remain in the link plan. A size or generation mismatch refuses with
+`ESTALE`, leaving the existing payload and output pointer unchanged; it cannot
+silently resize live state. Changed meaning/representation needs the owned
+epoch. Constructor failure publishes no shadow entry and leaves the caller's
+cached pointer unchanged. A failed constructor cleans up its own partial
+resources and restores any original/external state it touched; callbacks return
+zero or a negative Linux error. Payload alignment is at most that of `unsigned long long`.
+
+The source owner calls this helper only at first access or update, under its
+existing exclusion after all old operations/aliases have drained. It caches
+the returned pointer for ordinary methods, which do no table lookup or added
+check. Original fields and protocol state stay in the original allocation.
+`rt_side_forget(object, id)` calls the stored destructor and removes that group
+before the original object's storage may be reused. Compatible code updates
+retain the original destructor; its module must stay alive until every such
+object has been freed. Constructors/destructors run under the livepatch shadow
+spinlock and must not sleep. `CONFIG_LIVEPATCH` is required. No new registry,
+selection rule, ordinary accessor or execution engine is introduced.
+
+The KVM diagnostic has dynamically allocated original objects with native locks,
+references and aliases, explicit cached side pointers, compatible source methods,
+a held kernel frame, failed construction and pool-slot address reuse. The owner,
+methods, helper and lifetime hooks all remain Native. This is an owner API,
+not automatic compiler lowering, complete Linux free-hook discovery or a new
+verified-pointer/lifetime admission. The ordered compiler policy still handles
+static side fields only; dynamic field lowering and owner adoption remain L5
+work. Selection and binding code are unchanged.
+
 ## First-access object migration
 
 `runtime/link/object_epoch.h` implements a Native owner's version tag for
@@ -665,7 +702,8 @@ native allocation. The loader checks the module binding at load time and
 carries the compiler's original write tags to each final function before
 verification. Attachment BTF supplies module field IDs; ordinary vmlinux
 write records keep their existing scope. The static case adds no lookup or
-check to a call. Allocation/free integration for dynamic objects is unfinished.
+check to a call. Dynamic Native owner hooks are described above; automatic
+field lowering and complete allocation/free integration remain unfinished.
 
 These options expose the protocol and do not establish ownership, complete
 live populations, source equivalence or layout-policy admission. Source/type
