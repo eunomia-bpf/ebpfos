@@ -52,6 +52,28 @@ def read_tiers(path):
 
 def link(source, output, record, *, census=None, replacements=None, btf_ids=None, record_sizes=None, decoder=None):
     image = ELF(source)
+    # Compiler-created subprograms have no displaced native definition. Seed
+    # their actual exported text and symbols before resolving the complete
+    # object set, then import their relocations through the same merge path.
+    # No generated stub or alternate execution path enters the image.
+    existing = {name for _, name, _, _, _ in image.functions()}
+    for entry in replacements or []:
+        if not entry.get('new'):
+            continue
+        name = entry['function']
+        if name in existing:
+            raise ValueError('Additional JIT function already has a native definition: '+name)
+        jit = ELF(entry['object'])
+        roots = [f for f in jit.functions() if f[1] == name]
+        if len(roots) != 1 or roots[0][3] != 0:
+            raise ValueError('Additional object must define its original function: '+name)
+        _, _, text, _, size = roots[0]
+        source_text = jit.sections[text]
+        section = image.add_section(source_text.name, source_text.data,
+                                    flags=source_text.header[2], align=source_text.header[8])
+        image.add_global(name, section, size=size)
+        image.symbols[-1][1] = 0x12  # STB_GLOBAL | STT_FUNC
+        existing.add(name)
     functions = list(image.functions())
     selected = {section for _, _, section, _, _ in functions
                 if image.sections[section].header[2] & 4}

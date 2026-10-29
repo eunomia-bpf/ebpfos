@@ -51,6 +51,17 @@ source entry for export, using the production loader's verifier-first tier
 selection. `--limit` supports the initial pilot. Export uses the source
 configuration and the matching native guest; changing record layouts can
 otherwise leave compiled field offsets pointing inside the wrong object.
+For the complete census rather than the after-boot live-entry plan, build
+`census_unit.cpp` against LLVM and run `census.py --census RUN --native
+NATIVE_OBJECT --compiler CENSUS_UNIT --codegen CENSUS_CODEGEN --output INPUTS`.
+This uses the retained lowered units, independent of component or patchable
+entry eligibility. Each original body keeps its call operands and native ABI;
+the added caller is used only for build-time admission and is never linked
+into the image. `--init-only` starts with boot code. Compiler stack sections
+supply trusted-frame sizes. The exporter records each load refusal and frees
+each load instance after export. Supply enough guest memory for the complete
+input object set with `export.py --memory-mib`; all source/image layout and
+native section rules still apply.
 Use `manifest.py --native VMLINUX_OR_OBJECT --limit 300` for the first staged
 image. This excludes the census program's build-only entry wrappers and
 reports private names which need a source-unit match. Repeated exports of

@@ -1,0 +1,87 @@
+"""Prepare original function bodies from a completed census for AOT export.
+
+Only packaging and BPF emission are repeated. The retained lowered units are
+the compiler input; component membership and live entry eligibility are unused.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import gzip
+import json
+import os
+from pathlib import Path
+import subprocess
+
+from runtime.link.image import prepare as prepare_image
+from tools.aot.elf import ELF
+from tools.aot.frames import frames
+from tools.aot.prepare import prepare as prepare_export
+from tools.aot.link import write_tiers
+
+
+def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=False, limit=None):
+    census, output = Path(census), Path(output).resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    image = ELF(native)
+    functions = {}
+    for _, name, section, _, _ in image.functions():
+        functions.setdefault(name, []).append(image.sections[section].name)
+    rows = [json.loads(gzip.decompress(path.read_bytes()))
+            for path in (census/'rows').glob('*.json.gz')]
+    rows.sort(key=lambda row: row['id'])
+    selected = [row for row in rows if row['compiled'] and
+                (not init_only or any(section.startswith('.init.text')
+                                     for section in functions.get(row['function'], [])))]
+    if limit is not None:
+        selected = selected[:limit]
+
+    def package(row):
+        index, name = row['id'], row['function']
+        folder = output/str(index)
+        folder.mkdir(exist_ok=True)
+        source, load, obj = (folder/n for n in ('source.bc', 'load.bc', 'program.o'))
+        record = dict(id=index, function=name, native_sections=';'.join(functions.get(name, [])),
+                      status='', error='')
+        source.write_bytes(gzip.decompress((census/'units'/f'{index}.bc.gz').read_bytes()))
+        commands = [[str(compiler), str(source), name, str(load)],
+                    [str(codegen), '-mtriple=bpf', '-mcpu=v4', '-stack-size-section',
+                     '-filetype=obj', str(load), '-o', str(obj)]]
+        for step, command in zip(('package', 'codegen'), commands):
+            with (folder/(step+'.log')).open('w') as stream:
+                rc = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT,
+                                    env={**os.environ, 'TMPDIR': '/var/tmp'}).returncode
+            if rc:
+                record.update(status=step+'_failed', error=str(rc))
+                return record, None
+        record['status'] = 'prepared'
+        # Duplicate local names need a source-unit binding at final link. Keep
+        # each census unit as an independent load rather than merging callers.
+        return record, dict(object=str(obj), program='__wk_load_test', target=name, tier='auto')
+
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        results = list(pool.map(package, selected))
+    records = [record for record, _ in results]
+    entries = [entry for _, entry in results if entry]
+    write_tiers(output/'preparation.csv', records)
+    (output/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
+    prepare_image(entries, output, frame_reader=frames)
+    prepare_export(output, output/'export')
+    return records
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--census', type=Path, required=True)
+    parser.add_argument('--native', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--compiler', type=Path, required=True)
+    parser.add_argument('--codegen', type=Path, required=True)
+    parser.add_argument('--jobs', type=int, default=4)
+    parser.add_argument('--init-only', action='store_true')
+    parser.add_argument('--limit', type=int)
+    args = parser.parse_args()
+    prepare(args.census, args.native, args.output, args.compiler.resolve(), args.codegen.resolve(),
+            jobs=args.jobs, init_only=args.init_only, limit=args.limit)
+
+
+if __name__ == '__main__':
+    main()

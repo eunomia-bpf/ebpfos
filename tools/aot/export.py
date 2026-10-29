@@ -61,6 +61,9 @@ def collect(raw, output, native, tool, config, sites=None):
     output.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader(io.StringIO(gzip.decompress(
         (raw/'run/objects/objects.csv.gz').read_bytes()).decode())))
+    # A source member can also be exported as another unit's subprogram.
+    # Prefer an actual accepted export over a trusted copy of the same body.
+    rows.sort(key=lambda row: (row['error'] != '0', row['tier'] != '0'))
     image = ELF(native)
     required = patch_sites(image)
     sites = sites or {}
@@ -69,18 +72,22 @@ def collect(raw, output, native, tool, config, sites=None):
     for index, name, section, offset, size in image.functions():
         functions.setdefault(name, []).append((index, section, offset, size))
         sections.setdefault(section, set()).add(offset)
-    manifest, records = [], []
+    manifest, records, extra = [], [], {}
     used_sections = set()
     for row in rows:
         name = row['function']
         choices = functions.get(name, [])
-        # Measurement wrappers are not native image functions.
-        if not choices:
+        # Build-only callers never enter the image. Other absent symbols can
+        # be compiler-created source subprograms required by a retained body.
+        if name.startswith('__wk_load_test'):
             continue
         reason = ''
         selected = None
         if row['error'] != '0':
             reason = 'jit_errno_' + row['error']
+        elif not choices:
+            if name in extra:
+                continue
         elif len(choices) != 1:
             reason = 'ambiguous_native_symbol'
         else:
@@ -104,18 +111,35 @@ def collect(raw, output, native, tool, config, sites=None):
         if not reason:
             source = output/('raw-'+destination.name)
             source.write_bytes(gzip.decompress((raw/'run/objects'/(row['file']+'.gz')).read_bytes()))
-            native_section = image.sections[selected].name
+            native_section = image.sections[selected].name if selected is not None else '.text.'+name
             try:
                 finish(source, destination, mapped, section=native_section)
                 objtool(destination, tool, config, output/(destination.name+'.objtool.json'))
             except (ValueError, subprocess.CalledProcessError) as error:
                 reason = 'objtool_or_placement: ' + str(error)
             if not reason:
-                manifest.append(dict(function=name, object=str(destination.resolve()), tier=tier))
-                used_sections.add(selected)
+                entry = dict(function=name, object=str(destination.resolve()), tier=tier)
+                if choices:
+                    manifest.append(entry)
+                    used_sections.add(selected)
+                else:
+                    entry['new'] = True
+                    extra[name] = entry
         records.append(dict(function=name, program=row['program'], index=row['index'],
                             load_tier=tier, export_errno=row['error'],
                             object=str(destination.resolve()) if not reason else '', reason=reason))
+    pending = list(manifest)
+    added = set()
+    while pending:
+        entry = pending.pop()
+        jit = ELF(entry['object'])
+        for index, symbol in enumerate(jit.symbols):
+            name = jit.symbol_name(symbol)
+            if jit.symbol_sections[index] or name not in extra or name in added:
+                continue
+            added.add(name)
+            manifest.append(extra[name])
+            pending.append(extra[name])
     (output/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
     if records:
         with (output/'functions.csv').open('w') as stream:
@@ -139,6 +163,8 @@ def main():
     parser.add_argument('--source-config', type=Path, required=True,
                         help='configuration used to compile the source BPF inputs')
     parser.add_argument('--collect-only', action='store_true')
+    parser.add_argument('--memory-mib', type=int, default=2048)
+    parser.add_argument('--timeout-seconds', type=int, default=1200)
     parser.add_argument('--sites', type=Path,
                         help='JSON map from original function names to rewritten-BPF patch sites')
     args = parser.parse_args()
@@ -157,7 +183,8 @@ def main():
             raise RuntimeError('at least 6 GiB must be available before starting KVM')
         with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir='/var/tmp') as temporary:
             guest(Path(temporary), args.run, args.kernel_image, files, launch, 'run',
-                  memory_mib=2048, timeout_seconds=1200, retire_staging=True)
+                  memory_mib=args.memory_mib, timeout_seconds=args.timeout_seconds,
+                  retire_staging=True)
         timing['guest_seconds'] = time.monotonic() - before
     before = time.monotonic()
     manifest = collect(args.run, args.output, args.native, args.objtool, args.config,

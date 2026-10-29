@@ -13,7 +13,7 @@ int main(int argc, char **argv)
 	char path[2048];
 	struct rlimit original;
 	struct btf *types = NULL;
-	FILE *records;
+	FILE *records, *loads;
 	int rc, result = 0;
 
 	if (argc != 3) {
@@ -25,6 +25,10 @@ int main(int argc, char **argv)
 	records = fopen(path, "w");
 	if (!records) return 2;
 	fprintf(records, "program,index,function,tier,error,file,bytes\n");
+	snprintf(path, sizeof(path), "%s/loads.csv", argv[2]);
+	loads = fopen(path, "w");
+	if (!loads) return 2;
+	fprintf(loads, "function,tier,load_error,verified_error\n");
 	rc = read_plan(argv[1]);
 	if (rc) return 2;
 	reserve_file_descriptors(&original);
@@ -32,15 +36,28 @@ int main(int argc, char **argv)
 	if (source_fd < 0) return 2;
 	for (struct object *object = objects; object; object = object->next) {
 		rc = load_object(object);
-		if (rc) { fprintf(stderr, "load %s: %d\n", object->path, rc); result = 1; continue; }
+		for (size_t i = 0; i < count; i++) {
+			if (entries[i].object != object) continue;
+			fprintf(loads, "%s,%s,%d,%d\n", entries[i].target,
+				rc ? "native" : entries[i].tier == BPF_PROG_TIER_VERIFIED ? "verified" : "trusted",
+				rc, entries[i].verified_error);
+		}
+		fflush(loads);
+		if (rc) { fprintf(stderr, "load %s: %d\n", object->path, rc); result = 1; }
 		for (size_t i = 0; i < count; i++) {
 			if (entries[i].object != object) continue;
 			char label[64];
 			snprintf(label, sizeof(label), "entry-%zu", i);
-			rc = aot_export_fd(entries[i].fd, label, argv[2], records);
-			if (rc) result = 1;
+			if (!rc && aot_export_fd(entries[i].fd, label, argv[2], records)) result = 1;
+			free(entries[i].rejection); entries[i].rejection = NULL;
+			free(entries[i].verification); entries[i].verification = NULL;
+			free(entries[i].sizes); entries[i].sizes = NULL;
 		}
+		/* Export owns no live version. Release each object's kernel programs,
+		 * maps and userspace BTF before admitting the next census function. */
+		bpf_object__close(object->bpf); object->bpf = NULL;
 	}
+	fclose(loads);
 	fclose(records);
 	return result;
 }

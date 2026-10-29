@@ -76,6 +76,31 @@ def test_extended_section_indices(tmp_path):
     execute('ld.lld-18', '-r', str(output), '-o', str(tmp_path/'relinked.o'))
 
 
+def test_compiler_subprogram_is_linked_with_its_original_caller(tmp_path):
+    source = tmp_path/'source.c'
+    source.write_text('int original(int x) { return x+1; }')
+    native = tmp_path/'native.o'
+    execute('clang-18', '-O2', '-ffunction-sections', '-fno-asynchronous-unwind-tables',
+            '-c', str(source), '-o', str(native))
+    entries = []
+    for name, body, new in [
+        ('original', 'extern int outlined(int); int original(int x) { return outlined(x)+3; }', False),
+        ('outlined', 'int outlined(int x) { return x*7; }', True),
+    ]:
+        source.write_text(body)
+        obj = tmp_path/(name+'.o')
+        execute('clang-18', '-O2', '-fno-pic', '-fno-pie', '-fno-addrsig',
+                '-ffunction-sections', '-fno-asynchronous-unwind-tables', '-c', str(source), '-o', str(obj))
+        entries.append(dict(function=name, object=str(obj), tier='trusted', new=new))
+    output = tmp_path/'image.o'
+    counts = link(native, output, tmp_path/'tiers.csv', replacements=entries)
+    assert counts['trusted'] == 2 and counts['native'] == 0
+    source.write_text('extern int original(int); int main(void) { return original(4) != 31; }')
+    binary = tmp_path/'image'
+    execute('clang-18', '-no-pie', str(source), str(output), '-o', str(binary))
+    subprocess.run([binary], check=True)
+
+
 def test_jit_object_replaces_body_preserving_prefix_calls_and_init(tmp_path):
     source, native = tmp_path/'native.c', tmp_path/'native.o'
     source.write_text('''

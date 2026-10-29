@@ -69,7 +69,7 @@ def compile_trusted(entries, out, *, driver, codegen, packager=None, environment
     return prepared
 
 
-def prepare(entries, out, *, readelf='llvm-readelf-18'):
+def prepare(entries, out, *, readelf='llvm-readelf-18', frame_reader=None):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     objects = {}
@@ -95,10 +95,14 @@ def prepare(entries, out, *, readelf='llvm-readelf-18'):
             destination.symlink_to(path)
         frames = '-'
         if any(e['tier'] in ('trusted', 'auto') for e in group):
-            result = subprocess.run([readelf, '--elf-output-style=JSON', '--stack-sizes', path],
+            if frame_reader:
+                sizes = frame_reader(path)
+                records = []
+            else:
+                result = subprocess.run([readelf, '--elf-output-style=JSON', '--stack-sizes', path],
                                     check=True, capture_output=True, text=True)
-            records = json.loads(result.stdout)[0]['StackSizes']
-            sizes = {}
+                records = json.loads(result.stdout)[0]['StackSizes']
+                sizes = {}
             for record in records:
                 value = record['Entry']
                 for name in value['Functions']:

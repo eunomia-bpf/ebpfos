@@ -16,7 +16,8 @@ def build(source, output):
                     'OUTPUT='+str(library)+'/', str(library/'libbpf.a')], check=True, env=env)
     flags = ['clang-18', '-O2', '-Wall', '-static', '-ffunction-sections',
              '-fdata-sections', '-Wl,--gc-sections',
-             '-I'+str(source/'tools/lib'), '-I'+str(source/'tools/include/uapi')]
+             '-I'+str(source/'tools/lib'), '-I'+str(source/'tools/include/uapi'),
+             '-I'+str(source/'include/uapi')]
     for name in ['export', 'image_export', 'check_relocations']:
         inputs = [str(ROOT/'runtime/aot'/(name+'.c'))]
         if name == 'check_relocations':
