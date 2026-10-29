@@ -248,3 +248,20 @@ current shared data, direct cached method pointers and retained callback
 function pointers through update, removal and child work. Work without a
 parent resolves at its own outer boundary. No rule/epoch check is inserted
 in an ordinary plugin method; compiled-C correspondence stays explicit.
+
+## Rule changes and moving graphs
+
+`RuleTransfer.lean` joins the native graph executor to the rule machine.
+`cache_quiet_not_drained` proves that the earlier complete queued-after-update
+history permits cache invalidation but not graph movement. `prepare_epoch`
+and `return_epoch` derive the concrete native transition, fresh policy epoch,
+well-formed decisions, graph and roots; accepted return keeps the allocation
+cursor. The stronger cold boundary includes queued descendants as well as
+active callers. Old caches become stale, so a new root must resolve again.
+
+`late_graph.c` uses the existing native graph implementation and real POSIX
+callbacks. Old/new ordinary methods directly update scalars and follow native
+pointers. After parent and child drain, migration uses their latest data;
+return uses current new data and retained original storage, without allocation.
+Cold controller accounting is illustrative. Native source compilation and
+complete production lifecycle coverage remain explicit interfaces.

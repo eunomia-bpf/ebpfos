@@ -65,3 +65,4 @@ import Core.TSOPublication
 import Core.X86Switch
 import Core.X86Stop
 import Core.RuleSelection
+import Core.RuleTransfer

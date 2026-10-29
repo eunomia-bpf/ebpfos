@@ -18,3 +18,4 @@ import Instances.PluginHost.FiniteTransfer
 import Instances.PluginHost.InPlace
 import Instances.PluginHost.NativeGraph
 import Instances.PluginHost.RuleSelection
+import Instances.PluginHost.RuleTransfer

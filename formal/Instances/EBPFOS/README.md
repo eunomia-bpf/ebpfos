@@ -366,3 +366,16 @@ layout changes additionally require the checked transfer and ownership facts.
 A scope label is never an attachment of a provider to a cgroup or object.
 `Instances/EBPFOS/RuleSelection.lean` supplies the new restricted-body instance;
 its source/ISA proof does not claim complete L6 production integration.
+
+## Queue drain before representation movement
+
+| Checked rule | Implementing code | Original boundary contract |
+|---|---|---|
+| `RuleTransfer.queued_blocks_transfer/publish_preserves/preservation` | Existing operation boundaries and retained `ebpfos_rule_decision_get/put` in `kernel_rule.c`; stopped migration publication in `epoch_snapshot.h` and `component_version.py` as mapped above. | Representation movement requires all affected active and queued work to drain. An idle outer cache does not establish this. Complete syscall/object/work/timer/bio coverage remains L6/L5 integration work; the generic decision API is not claimed to discover every queue. |
+| `RuleTransfer.allocated_graph/retained_graph/consistency` | Portable native reserve/copy/root executor in `native_graph.c`, exercised jointly in `late_graph.c`; product retained/default population conversion remains the separately named snapshot implementation. | Initial arena and retained allocation ownership, complete pointer roots, typed source graphs, original method/layout compatibility and fully stopped epochs are required. The model derives actual copy effects; it does not assert the product already implements arbitrary graph relocation. |
+| `RuleTransfer.caches_stale/failure_available` | Rule update/removal advances the epoch; `ebpfos_rule_cache_quiescent` restores the resolver at the original boundary. Allocation failure precedes migration publication. | Old decisions held by queued work remain valid until release, but movement waits for them. A failed native reservation preserves the running state. Epoch freshness and cache-context stability retain the contracts above. |
+
+The joined result keeps fixed-root traces through the concrete graph epochs.
+It does not promote cold boundary premises into a native kernel execution
+proof or infer compiler/JIT correctness. The plugin counterexample names the
+otherwise dangerous gap between cache quiescence and whole-operation drain.

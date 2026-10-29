@@ -2,7 +2,7 @@ CC ?= cc
 OUT ?= /var/tmp/formal-examples
 CFLAGS ?= -O2 -std=c11 -Wall -Wextra -Werror
 .PHONY: all run
-all: $(OUT)/plugin-v1.so $(OUT)/plugin-v2.so $(OUT)/plugin-host $(OUT)/rolling $(OUT)/object-host $(OUT)/retained-fields $(OUT)/control-progress $(OUT)/queued-messages $(OUT)/byte-fields $(OUT)/epoch-words $(OUT)/finite-records $(OUT)/inplace-records $(OUT)/native-graph $(OUT)/x86-publication $(OUT)/late-rules
+all: $(OUT)/plugin-v1.so $(OUT)/plugin-v2.so $(OUT)/plugin-host $(OUT)/rolling $(OUT)/object-host $(OUT)/retained-fields $(OUT)/control-progress $(OUT)/queued-messages $(OUT)/byte-fields $(OUT)/epoch-words $(OUT)/finite-records $(OUT)/inplace-records $(OUT)/native-graph $(OUT)/x86-publication $(OUT)/late-rules $(OUT)/late-graph
 $(OUT):
 	mkdir -p $@
 $(OUT)/plugin-v1.so: plugin.c plugin.h | $(OUT)
@@ -35,6 +35,8 @@ $(OUT)/x86-publication: x86_publication.c | $(OUT)
 	$(CC) $(CFLAGS) x86_publication.c -o $@ -pthread
 $(OUT)/late-rules: late_rules.c | $(OUT)
 	$(CC) $(CFLAGS) late_rules.c -o $@ -pthread
+$(OUT)/late-graph: late_graph.c native_graph.c native_graph.h | $(OUT)
+	$(CC) $(CFLAGS) late_graph.c native_graph.c -o $@ -pthread
 run: all
 	$(OUT)/plugin-host $(OUT)/plugin-v1.so $(OUT)/plugin-v2.so
 	$(OUT)/rolling
@@ -49,3 +51,4 @@ run: all
 	$(OUT)/native-graph
 	$(OUT)/x86-publication
 	$(OUT)/late-rules
+	$(OUT)/late-graph

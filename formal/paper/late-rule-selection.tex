@@ -109,3 +109,69 @@ POSIX callbacks after update/removal, including inherited child work and
 current shared data. Its cold controller tracks decisions; ordinary methods
 contain no rule, epoch or permission test. Native execution is supporting
 evidence, not compiler/JIT correctness or a proof of every Linux cache owner.
+
+\subsection{Moving state after inherited work drains}
+An outer cache can become idle while a queued continuation still owns the
+old decision. Invalidating that cache is insufficient permission to change a
+representation used by the continuation. The checked plugin counterexample
+\lean{Replacement.Plugin.RuleEpoch.cache_quiet_not_drained} reuses the complete
+parent-finish/rule-update history: its cache is quiet and its callback remains
+pending. It therefore does not satisfy the stronger transfer boundary.
+
+\texttt{Core/RuleTransfer.lean} joins the rule machine to the concrete native
+arena and pointer-copy algorithms. Its resource contains the arena cursor,
+one current native word heap and raw external roots. The transfer boundary
+requires both active operations and queued continuations to be empty. This is
+a sufficient global condition, rather than a claim of the weakest possible
+local boundary. Preparation reads current fields, allocates and initializes
+the destination, copies and rewrites its pointers, rewrites all declared
+roots, then advances the policy epoch. Return reads current data and writes
+into retained original storage without allocating. Ordinary actions still
+use their original cached decisions and direct memory semantics.
+
+\begin{theorem}[Native graph epochs with root decisions]
+\lean{Replacement.RuleTransfer.allocated_graph} derives the target typed graph,
+root encodings, destination defaults, advanced valid arena and older-memory
+frame from the actual reserve/fill/copy algorithm and typed source state.
+\lean{Replacement.RuleTransfer.retained_graph} derives the returned current
+graph and roots with the unchanged allocation cursor.
+\lean{Replacement.RuleTransfer.publish_preserves} and
+\lean{Replacement.RuleTransfer.preservation} preserve the rule machine at
+these fully drained boundaries.
+\lean{Replacement.RuleTransfer.consistency} preserves the entire observable
+trace in the fixed-root reference through ordinary rule/queue histories,
+concrete allocated transfers, retained returns and failed preparations.
+\end{theorem}
+The source graph and complete root schema are static representation
+obligations; the desired target graph is derived. Logical graph values are
+not read by the executor. Policies and original methods additionally need
+their existing layout/type compatibility contracts. This result does not
+infer arbitrary native method offsets or compiler/JIT correctness from a
+changed epoch number.
+
+\begin{theorem}[Transfer availability and cache invalidation]
+\lean{Replacement.RuleTransfer.queued_blocks_transfer} proves that pending
+inherited work prevents the transfer boundary.
+\lean{Replacement.RuleTransfer.caches_stale} proves every previously installed
+cache is stale after transfer publication; it cannot begin another root as a
+current cache until the original invalidation/resolution protocol runs.
+\lean{Replacement.RuleTransfer.failure_available} constructs a failed
+allocation step with the entire state unchanged, including data, roots,
+cursor, rule epoch and runnable choices.
+\end{theorem}
+These are conditional boundary/availability results, not a proof that an
+arbitrary callback terminates or that its scheduler eventually runs it.
+Pending work may keep running under the old decision after a rule update;
+representation movement waits for it and its descendants to finish.
+
+\lean{Replacement.Plugin.RuleEpoch.prepare_epoch} and
+\lean{Replacement.Plugin.RuleEpoch.return_epoch} instantiate the joined
+transition with the concrete scalar/next/interior layouts and their proved
+field kinds. The native \texttt{late\_graph.c} example finishes the parent,
+updates the rule, executes an inherited callback and child, and only then
+moves their latest scalar writes and cyclic pointers. It tests aliases,
+interior/one-past roots, defaults, allocation failure and current-data return
+while the arena is full. Ordinary old/new methods directly update a word and
+follow a native pointer. Cold queue accounting is in the test controller.
+The finite KVM execution supports this native instance; it is not a proof of
+C compilation, complete Linux queue discovery or production L6 integration.

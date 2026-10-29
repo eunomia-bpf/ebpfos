@@ -936,3 +936,26 @@ complete queued reference ownership, boundary coverage and fresh epochs
 remain application contracts. Full L6 Linux lifecycle integration is still
 open in its lane; it is not inferred from the new formal model. The paper's
 `late-rule-selection.tex` names the new checked statements and these limits.
+
+## Rule decisions across native graph epochs
+
+`Core/RuleTransfer.lean` joins the actual native arena/fill/copy/root executor
+with inherited operation decisions. `Drained` includes active and queued work;
+cache `Quiet` alone is insufficient. Proved: `publish_preserves`,
+`caches_stale`, `queued_blocks_transfer`, `preservation`, `reference_step`,
+`consistency`, `allocated_graph`, `retained_graph` and `failure_available`.
+The fixed-root trace includes concrete allocated migrations, current-data
+return without another allocation and failures with the entire state intact.
+Publication advances the rule epoch, making old cached selections stale.
+The executor reads current words and root bits; logical graphs only state
+its source/target representation relation.
+
+`Instances/PluginHost/RuleTransfer.lean` proves `cache_quiet_not_drained` for
+the actual earlier queued-after-update history and instantiates successful
+transfer/return with the checked scalar/next/interior layouts. `late_graph.c`
+drains inherited parent/child work before moving their current writes and
+pointers, then returns current new data into retained old storage after the
+arena is full. It adds no checks to ordinary methods. Global drain coverage,
+complete roots, retained native ownership and method/layout compatibility
+remain stated original contracts. No callback termination, arbitrary Linux
+queue discovery, compiler or JIT theorem is inferred.
