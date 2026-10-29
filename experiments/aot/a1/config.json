@@ -16,5 +16,12 @@
   "output": "/workspaces/aotjit-inputs/objects-matched/manifest.json",
   "kernel_jit_commit": "01e888d2e0742e9b70431f6b8a18332bb67d6aef",
   "driver_build": "python3 -m tools.aot.build_export --kernel-source /workspaces/aotjit-inputs/source --output /workspaces/aotjit-inputs/drivers",
-  "source_selection": "First 384 source entry rows, plus lcm for the existing native direct-call probe; no per-function repair."
+  "source_selection": "First 384 source entry rows, plus lcm for the existing native direct-call probe; no per-function repair.",
+  "boot_config": "/workspaces/aotjit-inputs/pilot-matched/boot.json",
+  "patch_control": "python3 -m tools.aot.patch_probe --kernel-source /workspaces/aotjit-inputs/source --kernel-build /var/tmp/aot-a1/kernel --kernel-image /workspaces/aotjit-inputs/bzImage-symbolic --smoke-run results/aot-a1/symbolic-complete --work /workspaces/aotjit-inputs/patch-probe --run results/aot-a1/patch-probe-3",
+  "patch_control_scope": "The mitigation-enabled producer config exercises the kernel module alternatives, jump-label and static-call patchers on four exported fixture functions.",
+  "aot_image": "/workspaces/aotjit-inputs/image/aot.bzImage",
+  "aot_vmlinux": "/workspaces/aotjit-inputs/image/aot.vmlinux",
+  "native_vmlinux": "/workspaces/aotjit-inputs/image/native.vmlinux",
+  "image_tiers": "/workspaces/aotjit-inputs/image/tiers.csv"
 }

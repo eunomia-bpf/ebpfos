@@ -12,3 +12,6 @@ pilot,kvm_batch_export,passed,359,7,352,,,,results/aot-a1/pilot,384 selected W2 
 pilot-symbolic,kvm_batch_export,passed,359,7,352,,38.20209151506424,7.73502929136157,results/aot-a1/pilot-symbolic,Checked objects match pilot byte for byte; producer includes symbolic-origin fix.
 linked-pilot-first,kvm_linked_image,boot_failed,359,7,352,52711,,,results/aot-a1/linked-pilot-first,W2 source task_struct offset differs from defconfig native; raw panic retained.
 symbolic-complete,kvm_regression,passed,,,,,,,results/aot-a1/symbolic-complete,"Producer SDK drivers; symbolic native data R64, BTF scalar ID, per-CPU subprogram, scalar preservation, live result before/after export."
+pilot-matched,kvm_batch_export,passed,366,7,359,,16.032082770951092,8.656640517525375,results/aot-a1/pilot-matched,"W2 configuration, original 384 rows plus lcm; every selected object passes strict objtool."
+linked-pilot-matched,kvm_linked_image,passed,366,7,359,22843,,,results/aot-a1/linked-pilot-matched,Six KVM boots; all 21 native/AOT output comparisons match. Nine probes per arm each call replaced lcm 131072 times; not a per-function execution count.
+patch-probe-3,kvm_native_patchers,passed,4,,,,,,results/aot-a1/patch-probe-3,"checks=127: LFENCE alternative, static key disable/enable, static-call update/restore; kernel module patchers, not a separate boot-image count."

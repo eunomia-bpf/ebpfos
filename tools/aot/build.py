@@ -53,6 +53,9 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None):
     path.write_text(json.dumps(settings, indent=2)+'\n')
     env = dict(os.environ, AOTLINK_CONFIG=str(path))
     wait_for_guest_memory()
+    # The manifest/JSON contents are not Kbuild prerequisites. Force the
+    # wrapper to consume this invocation's inputs even when LD is unchanged.
+    (work/'vmlinux.o').unlink(missing_ok=True)
     subprocess.run([*make, '-W', 'vmlinux.a', 'LD='+str(ROOT/'tools/aot/ld.py'),
                     'bzImage', 'vmlinux'], env=env, check=True)
     counts = json.loads((inputs/'counts.json').read_text())
@@ -63,6 +66,7 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None):
         settings['btf_image'] = str(inputs/'btf-source.vmlinux')
         path.write_text(json.dumps(settings, indent=2)+'\n')
         wait_for_guest_memory()
+        (work/'vmlinux.o').unlink(missing_ok=True)
         subprocess.run([*make, '-W', 'vmlinux.a', 'LD='+str(ROOT/'tools/aot/ld.py'),
                         'bzImage', 'vmlinux'], env=env, check=True)
         counts = json.loads((inputs/'counts.json').read_text())

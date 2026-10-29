@@ -21,3 +21,12 @@ target's relocation table fixes the executed call without changing code.
 The failures and repairs are in `results/aotlink-a2/metadata-*.log` and
 `focused-objtool*.log`. [AGENTS.md](../../AGENTS.md) owns the evidence and
 static-checking rules; [the AOT tools](../../tools/aot/README.md) own this link.
+
+The October 29 [A1 native-patcher control](../../experiments/aot/a1/analysis.md)
+repeats the table duplication in a module containing four real JIT exports.
+The combined module objtool refuses the per-object tables. Using the same
+production replacement path preserves native entry padding and regenerates
+the combined tables; KVM then passes all seven alternatives, static-key and
+static-call checks. Raw failure: `results/aot-a1/patch-probe.log`; completed
+control: `results/aot-a1/patch-probe-3/`. This adds real kernel-patcher evidence
+to the earlier host control without changing its original scope.

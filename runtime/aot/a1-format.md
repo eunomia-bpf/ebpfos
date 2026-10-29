@@ -118,11 +118,11 @@ defconfig native body subtracts 0xb38. This is a real source-layout mismatch,
 not a JIT relocation or frame failure. Raw output and both disassemblies are
 in `results/aot-a1/linked-pilot-first/` and `task-release-{aot,native}.txt`.
 The repair is to build the pilot from the source input's W2 configuration,
-with the same current JIT source. That build is in progress under
+with the same current JIT source. The completed build is under
 `/var/tmp/aot-a1/image`, with durable outputs under
-`/workspaces/aotjit-inputs/image`. A fresh guest export against that image
-will use `/workspaces/aotjit-inputs/pilot-matched/files.json`, the original
-focused batch plus `lcm` for the existing native direct-call probe, and write
+`/workspaces/aotjit-inputs/image`. The guest export against that image
+uses `/workspaces/aotjit-inputs/pilot-matched/files.json`, the original
+focused batch plus `lcm` for the existing native direct-call probe, and writes
 `/workspaces/aotjit-inputs/objects-matched/manifest.json` as the final input; keep the failed boot as evidence.
 `tools.aot.export` now requires `--source-config` and rejects source/image
 configuration differences before running a guest. Pahole's version number is
@@ -135,3 +135,23 @@ uses its UAPI headers, including the mirrored AOT request header. Then run
 `python3 -m tools.aot.export --help` for the focused export/objtool command.
 The original prepared input plan, source configuration and real load tiers
 remain inputs; the export driver does not attach or replace live functions.
+
+Batch export accepts `--sites` with a JSON map from original function names
+to the patch-site descriptions accepted by `tools.aot.jit`. Native
+alternative/jump-label records and static-call trampoline references require
+those new BPF instruction locations. A function without a complete mapping
+stays native; its old patch sites are not silently dropped when its body
+changes. These checks run while building the object, with no call-path code.
+
+A matched-image relink initially kept the old identity output: changing
+`AOTLINK_CONFIG` JSON did not invalidate Kbuild's unchanged LD command.
+`tools.aot.build` now removes its generated `vmlinux.o` before each AOT
+link (and final BTF-ID relink), so the wrapper consumes the new manifest.
+`results/aot-a1/image-jit-build.log` retains that rejected zero-replacement
+result; subsequent linked-image evidence must contain the supplied JIT tiers.
+
+The matched pilot now boots with the supplied JIT objects and matches the
+separate native image. `tools.aot.patch_probe` also loads real exported
+fixture bodies through native alternatives, static-key and static-call
+module patchers; all controls pass. The completed counts, limitations and
+raw paths are in [A1 analysis](../../experiments/aot/a1/analysis.md).

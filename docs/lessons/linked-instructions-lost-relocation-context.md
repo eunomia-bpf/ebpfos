@@ -82,3 +82,12 @@ checks the unchanged archive members and the actual resolved operand, and
 reports this byte difference explicitly. Registration boot success is separate
 from caller admission or executing the private function. Raw:
 `results/p-native-source-prototypes-20261013/`.
+
+The October 29 [A1 JIT export](../../experiments/aot/a1/analysis.md) exposes
+the same lost-context problem in verifier output. After pseudo ldimm64 tags
+were cleared, numeric lookup treated an ordinary integer equal to a kernel
+symbol address as a pointer. A KVM regression reproduces the wrong relocation.
+The upstream verifier now retains symbolic operand origin; the shared JIT
+uses that metadata and preserves scalar literals. Explicit symbolic operands
+still have to match the verifier's actual value. Raw failing/passing controls
+are in `results/aot-a1/scalar-before/` and `symbolic-complete/`.

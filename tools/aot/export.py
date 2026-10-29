@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 import time
 
-from tools.aot.elf import ELF
+from tools.aot.elf import ELF, RELA
 from tools.aot.jit import finish, objtool
 from tools.kvm_guest import guest
 
@@ -28,11 +28,42 @@ def source_layout(source_config, image_config):
                          ', '.join(changed[:20]))
 
 
-def collect(raw, output, native, tool, config):
+def patch_sites(image):
+    """Count native patch records by the section containing their code field."""
+    layouts = {'.altinstructions': (14, 'alternative'),
+               '__jump_table': (16, 'jump_label'),
+               '.static_call_sites': (8, 'static_call')}
+    required = {}
+    for rela in image.sections:
+        if rela.header[1] != 4:
+            continue
+        table = image.sections[rela.header[7]].name
+        if table not in layouts:
+            if image.sections[rela.header[7]].header[2] & 4:
+                for at in range(0, len(rela.data), RELA.size):
+                    _, info, _ = RELA.unpack_from(rela.data, at)
+                    if image.symbol_name(image.symbols[info >> 32]).startswith('__SCT__'):
+                        counts = required.setdefault(rela.header[7], {})
+                        counts['static_call'] = counts.get('static_call', 0) + 1
+            continue
+        width, kind = layouts[table]
+        for at in range(0, len(rela.data), RELA.size):
+            offset, info, _ = RELA.unpack_from(rela.data, at)
+            if offset % width:  # only the record's code field, not target/key
+                continue
+            section = image.symbol_sections[info >> 32]
+            counts = required.setdefault(section, {})
+            counts[kind] = counts.get(kind, 0) + 1
+    return required
+
+
+def collect(raw, output, native, tool, config, sites=None):
     output.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader(io.StringIO(gzip.decompress(
         (raw/'run/objects/objects.csv.gz').read_bytes()).decode())))
     image = ELF(native)
+    required = patch_sites(image)
+    sites = sites or {}
     functions = {}
     sections = {}
     for index, name, section, offset, size in image.functions():
@@ -63,13 +94,19 @@ def collect(raw, output, native, tool, config):
         tier = {0: 'verified', 1: 'trusted'}.get(int(row['tier']), 'native')
         if not reason and tier == 'native':
             reason = 'not_an_ebpf_program'
+        mapped = sites.get(name, [])
+        if not reason:
+            for kind, count in required.get(selected, {}).items():
+                if sum(site['kind'] == kind for site in mapped) != count:
+                    reason = 'native_patch_sites_without_mapping: ' + kind
+                    break
         destination = output/(row['program']+'-'+row['index']+'.o')
         if not reason:
             source = output/('raw-'+destination.name)
             source.write_bytes(gzip.decompress((raw/'run/objects'/(row['file']+'.gz')).read_bytes()))
             native_section = image.sections[selected].name
             try:
-                finish(source, destination, section=native_section)
+                finish(source, destination, mapped, section=native_section)
                 objtool(destination, tool, config, output/(destination.name+'.objtool.json'))
             except (ValueError, subprocess.CalledProcessError) as error:
                 reason = 'objtool_or_placement: ' + str(error)
@@ -102,10 +139,13 @@ def main():
     parser.add_argument('--source-config', type=Path, required=True,
                         help='configuration used to compile the source BPF inputs')
     parser.add_argument('--collect-only', action='store_true')
+    parser.add_argument('--sites', type=Path,
+                        help='JSON map from original function names to rewritten-BPF patch sites')
     args = parser.parse_args()
     source_layout(args.source_config, args.config)
     args.run.mkdir(parents=True, exist_ok=True)
-    timing = {}
+    timing_file = args.run/'timing.json'
+    timing = json.loads(timing_file.read_text()) if args.collect_only and timing_file.exists() else {}
     if not args.collect_only:
         before = time.monotonic()
         files = {name: Path(path) for name, path in json.loads(args.files.read_text()).items()}
@@ -120,7 +160,8 @@ def main():
                   memory_mib=2048, timeout_seconds=1200, retire_staging=True)
         timing['guest_seconds'] = time.monotonic() - before
     before = time.monotonic()
-    manifest = collect(args.run, args.output, args.native, args.objtool, args.config)
+    manifest = collect(args.run, args.output, args.native, args.objtool, args.config,
+                       json.loads(args.sites.read_text()) if args.sites else None)
     timing['finish_seconds'] = time.monotonic() - before
     (args.run/'timing.json').write_text(json.dumps(timing, indent=2)+'\n')
     print(json.dumps(dict(objects=len(manifest), manifest=str(args.output/'manifest.json'))))

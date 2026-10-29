@@ -1356,3 +1356,12 @@ map support and the current link changes; it does not copy P's unfinished
 header into a claimed committed build. `kernel-build03.json` and the guest
 config retain that scope. This permits testing the independent link code and
 does not establish integration with the unfinished C4 source set.
+
+The October 29 [A1 pilot](../../experiments/aot/a1/analysis.md) repeats this
+problem across configurations: W2 BPF source uses a task callback offset of
+0x7f0, while an unrelated defconfig native image uses 0xb38. The first linked
+image crashes in task release. Rebuilding native/AOT from the source input's
+configuration restores matching output in KVM. The export driver now compares
+source/image configuration settings before export (excluding only pahole's
+metadata version). The failed boot remains in
+`results/aot-a1/linked-pilot-first/`; it receives no successful image credit.
