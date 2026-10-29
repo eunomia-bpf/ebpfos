@@ -1,5 +1,24 @@
 # F1: local obligations and composition
 
+The finite-width byte-field extension is merged in
+`bf974f3dd6db382f9b0f0b8ed1b7a71cd5343624`.
+`Core/Bytes.lean` proves little-endian 32-bit extraction and direct loads,
+four-byte store/load round trips, read/store frames and retained-field decoding
+independent of a producer-private word. The byte representation supplies the
+queued-format compatibility contract for every 32-bit value. The address and
+field-extent results derive nonwrapping pointer arithmetic and containment of
+all four read bytes from an original readable-object contract. These are proof
+conditions, not executable bounds or version tests.
+
+`make formal` and full `make test LIT_JOBS=8` pass: 1,584 host passes, eight
+skips, 78 deselections, 346 lit passes and 201 unsupported. Raw tests are
+`results/formal-byte-words/make-test.log`. The frozen complete Lean project
+builds in real KVM under `results/formal-byte-words/proof/`, using
+byte-config.json. Actual pointer lifetime, concurrent environment and
+compiler/ISA correspondence remain instance obligations. F2 next connects a
+restricted field-reader instruction class to these byte semantics, observing
+the loaded value at its read rather than rereading memory at return.
+
 The queued-format calculus is merged in
 `ad00babf770a93763cd07ee19ba1b1eb14771ddf`. `Core/Channels.lean` separates
 active producers, retained format contracts, retained readers and queued wire
