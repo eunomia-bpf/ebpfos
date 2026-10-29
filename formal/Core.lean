@@ -21,6 +21,7 @@ import Core.Bytes
 import Core.ByteEffects
 import Core.WordMemory
 import Core.WordRunning
+import Core.WordGuarantees
 import Core.ChannelRecovery
 import Core.Admission
 import Core.Capabilities

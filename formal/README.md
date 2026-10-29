@@ -649,3 +649,16 @@ consistency. `infinite_byte_consistency` proves both readings for infinite
 interleavings. The current fragment uses nonoverlapping 32-bit cells and
 sequential consistency. Arbitrary unaligned/overlapping C objects, native
 allocation/lifetime, weak memory and source/JIT extraction stay outside it.
+
+`Core/WordGuarantees.lean` proves `certified_history`, `mixed_guarantees`,
+`local_pair_guarantees` and `infinite_mixed_guarantees`: the derived byte
+transitions carry fixed-configuration byte runs, accepted representations and
+per-scope reference traces, using the original local-pair or explicit mixed-
+trust evidence. `Widths`/`source_action` discharge source scalar width once,
+without a runtime guard. `reify_cold` implements silent publication/load/retire
+on current bytes. `byte_rollback_available` derives an actual retained return
+under boundaries and retained-code facts; `byte_rollback_exactness` keeps every
+current byte and untouched binding. `byte_rollback_runnable` keeps required
+entries provided when saved touched targets and current untouched targets are
+runnable. These are conditional byte-model guarantees, not a claim of native
+pointer safety, actual allocation/lifetime or general compiler/JIT soundness.
