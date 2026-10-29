@@ -1,0 +1,12 @@
+run,verdict,checks,modes,workload_method_steps,seconds,scope
+results/formal-f7/kvm-1,failed,17,L6;L7;L8,,24.398,verified rule; Native methods; controlled owner and scalar contracts
+results/formal-f7/kvm-2,failed,170,L6;L7;L8,,22.220,verified rule; Native methods; controlled owner and scalar contracts
+results/formal-f7/kvm-3,failed,170,L6;L7;L8,,18.988,verified rule; Native methods; controlled owner and scalar contracts
+results/formal-f7/kvm-4,failed,94,L6;L7;L8,,21.755,verified rule; Native methods; controlled owner and scalar contracts
+results/formal-f7/kvm-5,passed,9414,L6;L7;L8,1536,17.441,verified rule; Native methods; controlled owner and scalar contracts
+results/formal-f7/kvm-6,passed,15606,L6;L7;L8,7680,17.636,verified rule; Native methods; controlled owner and scalar contracts
+results/formal-f7/kvm-7,passed,15608,L6;L7;L8,7680,23.084,verified rule; Native methods; controlled owner and scalar contracts
+results/formal-f7/kvm-8,passed,15608,L6;L7;L8,7680,32.798,verified rule; Native methods; controlled owner and scalar contracts
+results/formal-f7/kvm-9,passed,15612,L6;L7;L8,7680,17.739,verified rule; Native methods; controlled owner and scalar contracts
+results/formal-f7/kvm-10,passed,17148,L6;L7;L8,7680,11.032,verified rule; Native methods; controlled owner and scalar contracts
+results/formal-f7/kvm-11,passed,17148,L6;L7;L8,7680,18.041,verified rule; Native methods; controlled owner and scalar contracts

@@ -1065,3 +1065,11 @@ The [ORGR refusal inventory and CSV](../../experiments/orgr-refusals-20261027/an
 The [network-enabled scheduler baseline/CSVs](../../experiments/wk-component-network-sched-ext-20261027/analysis.md) reuses its static controller byte for byte, but the copied runner emits the preceding run’s one-build counter and compiler-command label. The original template receipts remain retained; corrected receipts record zero new controller builds and one reuse, without another guest. Its image is freshly built, while only the unchanged upstream loader comes from the earlier archive. The [explicit Unix stream control](../../experiments/wk-component-unix-stream-20261027/analysis.md) also distinguishes the existing SOCK_SEQPACKET workload from the selected unix_stream_ops component: sequenced-packet success cannot be relabelled as stream coverage. The new mode and its source/binary are recorded separately, and the sequenced-packet controls retain their original results.
 
 The [native networking source catalog and CSVs](../../experiments/wk-component-source-image-20261028/analysis.md) contain 47,074 identities from 1,247 native-build LLVM bitcode members: 29,172 definitions and 17,902 inline-only identities. Thirty-seven other archive members are ELF machine/data objects, including C startup and initramfs data; the initial raw label calling them all assembly is corrected before publication. This configured native cohort differs from the canonical 20,965-original BPF census and supports no inferred function gain or loss. Ramfs also has a distinct subsystem boundary and operations-table boundary: eight table methods do not replace the subsystem’s 1,392 source entry identities, which include outside inline callers. Source identities and complete Kbuild evaluation do not establish final ELF inline ranges, owned-type proof, or switchable coverage.
+
+F7's KVM retries `results/formal-f7/kvm-3` and `kvm-4` ran the preceding
+module after the ad-hoc shell sequence continued past a missing-declaration
+build failure. The fourth controller had the new ioctl size while that
+module still had the old size, producing ENOTTY. The retained module-build
+logs expose the error; those runs are not corrected-module evidence. The
+retry now stops at a failed build before copying or booting; the committed
+`runtime/tests/prepare_state_contract.sh` already uses `set -eu`.
