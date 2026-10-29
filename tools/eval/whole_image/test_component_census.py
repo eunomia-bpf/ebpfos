@@ -1,0 +1,102 @@
+"""Component failures, private copies and tier attribution use real products."""
+import json
+import subprocess
+
+from runtime.link.components import Components
+from tests.toolchain import build
+from tools.eval.whole_image.component_census import (
+    compile_catalog, compile_failure, failed_member, function_rows, load_verdict,
+)
+
+
+def test_component_object_keeps_entries_and_private_members(tmp_path):
+    source = tmp_path/'source.c'
+    source.write_text('long helper(long x){return x+1;} '
+                      'long first(long x){return helper(x)*3;} '
+                      'long second(long x){return helper(x)*5;} '
+                      'long unrelated(long x){return x-1;}')
+    ir = tmp_path/'source.bc'
+    subprocess.run(['clang-18', '-O1', '-g', '-fno-inline', '-emit-llvm', '-c', source, '-o', ir], check=True)
+    component = dict(id='function:first', members=['first', 'second', 'helper'],
+                     entry_points=['first', 'second'], replaceable=True)
+    failed = dict(id='function:missing', members=['unrelated', 'missing'],
+                  entry_points=['unrelated'], replaceable=True)
+    output = tmp_path/'output'
+    lowering = build('plan/x86_ir_pass.cpp', plugin=True)
+    entries, native = compile_catalog(Components(dict(components=[component, failed])), ir, output,
+        jobs=1, window=1,
+        extractor=build('whole_kernel/trusted_component.cpp'),
+        lowering=['opt-18', '-load-pass-plugin='+str(lowering), '-passes=p-x86-lower,verify',
+                  '{input}', '-o', '{output}'],
+        storage=['opt-18', '-passes=verify', '{input}', '-o', '{output}'],
+        driver=build('whole_kernel/batch_driver.cpp'), packager=build('component_link/native_component.cpp'))
+    assert len(entries) == 2 and len({entry['object'] for entry in entries}) == 1
+    sections = subprocess.check_output(['llvm-readelf-18', '-SW', entries[0]['object']], text=True)
+    assert 'component/first' in sections and 'component/second' in sections
+    assert 'component/helper' not in sections
+    symbols = subprocess.check_output(['llvm-nm-18', entries[0]['object']], text=True)
+    assert all(name in symbols for name in ('first', 'second', 'helper'))
+    assert 'unrelated' not in symbols
+    failure = compile_failure(failed, native[0], output, 1)
+    assert failure['failed_member'] == 'missing'
+    assert failure['stage'] == 'extract'
+    assert failure['failure_class'] == 'missing_source_member'
+    assert [entry['target'] for entry in entries] == ['first', 'second']
+    assert {entry['census_component_index'] for entry in entries} == {0}
+    assert native[0]['census_local_index'] == 0
+    # A completed window is reused explicitly, without invoking extraction or
+    # lowering again. It keeps its original global component ordinal.
+    resumed, refused = compile_catalog(Components(dict(components=[component, failed])), ir, output,
+                                       jobs=1, window=1, resume=True)
+    assert resumed == entries and refused == native
+
+
+def test_failed_member_makes_entire_component_native_and_retains_proof_failure():
+    component = dict(members=['entry', 'private'])
+    log = "Validating private() func#2...\n0: (79) r0 = *(u64 *)(r1 +0)\nR1 invalid mem access 'scalar'\n"
+    result = load_verdict(component, dict(rc=-13), dict(rc=-22), log,
+                          'libbpf: failed to resolve extern private')
+    assert result['tier'] == 'native'
+    assert result['failure']['verified_failure']['failed_member'] == 'private'
+    assert result['failure']['verified_failure']['failure_class'] == 'pointer_provenance'
+    assert result['failure']['failure_class'] == 'unresolved_symbol'
+    result['component'] = 'function:entry'
+    rows = list(function_rows([dict(component, id='function:entry')], [result]))
+    assert [row['tier'] for row in rows] == ['native', 'native']
+
+
+def test_trusted_is_a_real_successful_load_and_shared_copies_keep_their_tiers():
+    component = dict(id='function:a', members=['a', 'private'])
+    rejected = dict(rc=-13)
+    trusted = load_verdict(component, rejected, dict(rc=0), 'invalid mem access')
+    assert trusted['tier'] == 'trusted'
+    verified = load_verdict(component, dict(rc=0), None)
+    assert verified['tier'] == 'verified'
+    second = dict(id='function:b', members=['b', 'private'])
+    rows = {r['function']: r for r in function_rows([component, second], [verified, trusted])}
+    assert rows['a']['tier'] == 'verified' and rows['b']['tier'] == 'trusted'
+    assert rows['private']['tier'] == 'trusted'
+    assert rows['private']['copy_tiers'] == dict(verified=1, trusted=1)
+    assert failed_member('unrelated debug name', ['a', 'private']) is None
+
+
+def test_inlined_member_follows_its_containing_component_load():
+    result = load_verdict(dict(members=['entry', 'inlined']),
+                          dict(rc=0, resident_functions=['entry']), None)
+    assert result['tier'] == 'verified'
+    assert result['failure'] is None
+    assert result['verified_load']['rc'] == 0
+
+
+def test_llvm_names_the_private_member_whose_codegen_failed():
+    diagnostic = 'LLVM ERROR: Cannot select: i32 = cttz\nIn function: private\n'
+    assert failed_member(diagnostic, ['entry', 'private']) == 'private'
+
+
+def test_production_loader_builds_without_the_publication_entry_point(tmp_path):
+    from tests.toolchain import libbpf
+    from tools.eval.whole_image.component_census import build_loader
+    loader = build_loader(dict(libbpf=str(libbpf())), tmp_path)
+    result = subprocess.run([loader], capture_output=True)
+    assert result.returncode == 2
+    assert b'component-load PLAN PREFIX' in result.stderr

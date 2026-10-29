@@ -1,0 +1,14 @@
+{
+  "task": "remove the host dependency screen and measure whole components",
+  "command": "python3 -m tools.eval run --component-config /workspaces/screen-inputs/census-20261029/recipe.json --component-output results/screen-census-components-20261029 --kernel-build /workspaces/wk-inputs/w2-context/census-kernel --jobs 4 --batch-size 32",
+  "raw": "results/screen-census-components-20261029",
+  "source_recipe": "/workspaces/screen-inputs/census-20261029/recipe.json",
+  "catalog": "/workspaces/screen-inputs/census-20261029/catalog.json",
+  "image": "/workspaces/wk-inputs/w2-context/census-kernel/arch/x86/boot/bzImage",
+  "packaging": "one component object, one program per entry, private members inside the object",
+  "extraction_group_size": 256,
+  "tiers": "verified and trusted require successful KVM loads; a failed component stays native as a whole; shared functions report the weakest copy",
+  "concurrent_census": "results/wk-20261029T024158Z imports evaluation helpers late and reads compiled_calls.py when retaining the screen; existing evaluation files wait until that run finishes",
+  "catalog_origin": "/workspaces/compfix-inputs/l2/catalog-final.json",
+  "resume_command": "EBPFOS_LIBBPF_ARCHIVE=/workspaces/wk-inputs/w2-context/census-libbpf.a python3 -m tools.eval run --resume-components results/screen-census-components-20261029 --jobs 4 --batch-size 32"
+}
