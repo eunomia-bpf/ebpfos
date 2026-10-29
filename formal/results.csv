@@ -112,3 +112,4 @@ F1,byte_store_frames_guest,passed,results/formal-byte-effects/proof/launch.rc.gz
 F1,byte_store_independence_guest,passed,results/formal-byte-local-effects/proof/launch.rc.gz,Intermediate byte-command independence and conflict proofs pass before resource extension
 F1,byte_store_composition_guest,passed,results/formal-byte-store-composition/proof/launch.rc.gz,Final observation-preserving byte effects and actual resource local-to-global composition check in KVM
 F1,byte_store_full_tests,passed,results/formal-byte-store-composition/make-test.log,Host prerequisite passed; tool session ended during lit; resumed unfinished make test prerequisite passes: 1598 host and 346 supported lit; no unchanged host rerun
+F2,field_store_model_guest,passed,results/formal-field-writer/proof/launch.rc.gz,"Whole store/source traces, exact byte effects, original authority and scope framing check in KVM; full root prerequisites passed under formal-byte-store-composition"

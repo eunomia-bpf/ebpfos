@@ -1,5 +1,29 @@
 # F2: rollback, transfer and mixed trust
 
+The original field-store model is merged in
+`6c42f1fc43d19f1a2490a304f28629a4a711ede2`.
+`FieldWriter.source_refinement` proves whole STXW-from-second-argument/void-EXIT
+traces, retaining the actual address and low 32-bit value while arbitrary
+foreign writes interleave. `field_execution` constructs complete execution;
+`store_then_environment` keeps current foreign memory at return, rather than
+replaying the store or restoring a snapshot. The model adds no call-path test.
+
+`access_authorized` covers original writable extent and source field authority
+for all four bytes. `instruction_effect` derives the complete byte update and
+silent EXIT from the actual decoded instruction. `instruction_scope_frame`
+preserves all scope-visible bytes when original authority is private;
+`retained_value` joins complete instruction execution with the byte separation
+contract. These are restricted sequentially consistent ISA/source-model proofs,
+not an extracted LLVM frontend, native caller/lifetime or JIT theorem.
+
+`make formal` passes with warnings treated as failures. The final frozen project
+builds in real KVM: `results/formal-field-writer/proof/launch.rc.gz` is zero,
+and the proof log is retained beside it. `store-config.json` records the
+source and toolchains. The unchanged root host/compiler prerequisites passed
+under `results/formal-byte-store-composition/make-test.log`; only Lean and
+its README changed, so that suite is reused. F3 next exports original whole
+store definitions and executes the actual verifier/JIT and native bodies.
+
 The complete field-reader model is merged in
 `0355dc4f2386a1765c5b6369b6ac85ce5e3099fe`.
 `Instances/EBPFOS/FieldReader.lean` proves a whole LDXW-from-first-argument/EXIT
