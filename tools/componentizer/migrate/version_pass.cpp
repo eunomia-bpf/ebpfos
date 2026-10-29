@@ -35,10 +35,12 @@ static cl::list<std::string> reverseFieldDefaults("reverse-field-default",
   cl::desc("Declared recreated removed integer default: NAME=DECIMAL (required for reverse)"));
 static cl::list<std::string> fieldPreserves("field-preserve",
   cl::desc("Leave this unchanged field in place; snapshot and commit must exclude its bytes"));
+static cl::opt<bool> useFieldPaths("field-paths",
+  cl::desc("Migrate nested record and fixed-array leaves; policies accept paths and [*] subscripts"));
 struct Copy { e2::Field from,to; bool widen=false,signedValue=false; };
 struct Default { e2::Field field; APInt bits; std::string value; };
 struct Plan {
-  const e2::Layout &from,&to;
+  e2::Layout from,to;
   std::vector<Copy> copies;
   std::vector<e2::Field> added;
   std::vector<Default> defaults;
@@ -47,6 +49,7 @@ struct Plan {
   std::vector<e2::Field> preserved;
 };
 static void fail(const std::string &message) { report_fatal_error(StringRef(message)); }
+#include "field_paths.h"
 static void ranges(const std::vector<e2::Field> &fields,unsigned bytes) {
   std::vector<e2::Field> sorted=fields;
   std::sort(sorted.begin(),sorted.end(),[](auto &a,auto &b){return a.bits<b.bits;});
@@ -70,7 +73,7 @@ static const btf_type *plainInteger(e2::BtfModel &model,const e2::Field &field) 
   return nullptr;
 }
 static std::vector<Default> declaredDefaults(e2::BtfModel &model,
-    const std::vector<e2::Field> &fields,const cl::list<std::string> &declarations) {
+    const std::vector<e2::Field> &fields,const std::vector<std::string> &declarations) {
   std::vector<Default> result;std::set<std::string> seen;
   for(const auto &declaration:declarations) {
     auto pair=StringRef(declaration).split('=');auto name=pair.first.str();
@@ -102,6 +105,9 @@ static std::vector<Default> declaredDefaults(e2::BtfModel &model,
 }
 static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
   Plan p{old.oneLayout(oldName),next.oneLayout(newName),{}, {}, {}, {}, {}, {}};
+  if(useFieldPaths) {
+    p.from=fieldPaths(old,p.from,fieldPreserves);p.to=fieldPaths(next,p.to,fieldPreserves);
+  }
   ranges(p.from.fields,p.from.size); ranges(p.to.fields,p.to.size);
   std::map<std::string,e2::Field> before,after;
   for(auto &f:p.from.fields) if(!before.emplace(f.name,f).second) fail("duplicate old field: "+f.name);
@@ -122,11 +128,11 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
   }
   std::set<std::string> retainedTargets;
   std::set<std::string> widened;
-  for(const auto &name:fieldWidens)
+  for(const auto &name:expandFieldPaths(p.from.fields,fieldWidens))
     if(!before.count(name) || !widened.insert(name).second)
       fail("widen requires a unique old field: "+name);
   std::set<std::string> removed;
-  for(const auto &name:fieldRemoves) {
+  for(const auto &name:expandFieldPaths(p.from.fields,fieldRemoves)) {
     auto found=before.find(name);
     if(found==before.end() || !removed.insert(name).second || after.count(name) ||
        renames.count(name) || widened.count(name))
@@ -134,7 +140,7 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
     if(!plainInteger(old,found->second)) fail("remove requires a plain full-width integer: "+name);
   }
   std::set<std::string> preserved;
-  for(const auto &name:fieldPreserves) {
+  for(const auto &name:expandFieldPaths(p.from.fields,fieldPreserves)) {
     auto a=before.find(name),b=after.find(name);
     if(!preserved.insert(name).second || a==before.end() || b==after.end() ||
        renames.count(name) || widened.count(name) || removed.count(name))
@@ -161,7 +167,7 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
     retainedTargets.insert(it->first);
   }
   for(auto &entry:after) if(!retainedTargets.count(entry.first)) p.added.push_back(entry.second);
-  if(!p.preserved.empty()) {
+  if(!p.preserved.empty()||useFieldPaths) {
     for(auto &copy:p.copies)
       if(!plainInteger(old,copy.from)||!plainInteger(next,copy.to))
         fail("managed fields beside preserved state must be plain full-width integers: "+copy.from.name);
@@ -172,10 +178,10 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
       [](const Copy &copy){return copy.widen || copy.from.bits!=copy.to.bits || copy.from.name!=copy.to.name;});
   if(p.added.empty() && p.removed.empty() && !moved)
     fail("migration requires a changed layout");
-  p.defaults=declaredDefaults(next,p.added,fieldDefaults);
+  p.defaults=declaredDefaults(next,p.added,expandFieldPaths(p.to.fields,fieldDefaults,true));
   if(!reverseFieldDefaults.empty() && reverseIrPath.empty())
     fail("reverse defaults require reverse output");
-  p.reverseDefaults=declaredDefaults(old,p.removed,reverseFieldDefaults);
+  p.reverseDefaults=declaredDefaults(old,p.removed,expandFieldPaths(p.from.fields,reverseFieldDefaults,true));
   if(!reverseIrPath.empty() && p.reverseDefaults.size()!=p.removed.size())
     fail("reverse requires a declared default for every removed field");
   return p;
@@ -261,7 +267,8 @@ int main(int argc,char **argv) {
   for(auto &f:p.added) added.push_back(json::Array{f.name,f.bits/8,f.size/8});
   json::Object report{{"old_type",oldName.getValue()},{"new_type",newName.getValue()},
     {"from",p.from.version},{"to",p.to.version},{"old_size",p.from.size},{"new_size",p.to.size},
-    {"copied",int64_t(p.copies.size())},{"added",std::move(added)},{"observed",nullptr},{"owner",nullptr}};
+    {"copied",int64_t(p.copies.size())},{"added",std::move(added)},{"observed",nullptr},{"owner",nullptr},
+    {"field_paths",useFieldPaths.getValue()}};
   json::Array defaults;
   for(const auto &value:p.defaults)
     defaults.push_back(json::Object{{"field",value.field.name},{"value",value.value},

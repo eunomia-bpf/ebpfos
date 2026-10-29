@@ -27,6 +27,7 @@ def test_dynamic_epoch(request,tmp_path,mode):
     layout=json.loads((inputs/'layout.json').read_text())if preserved else{}
     record_bytes=layout['old_size']if preserved else 16
     grouped=bool(os.environ.get('RT_DYNAMIC_EPOCH_GROUP'))
+    nested=bool(os.environ.get('RT_DYNAMIC_EPOCH_NESTED'))
     command='/controller'+(' --native'if mode=='native'else'')+(' --group'if grouped else'')
     launch='''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
@@ -60,6 +61,10 @@ exit "$module_rc"
     phases=['initial','before','after-count-refusal','after-partial','forward',
         'new-objects','before-range-refusal','after-range-refusal','reverse-current','old-objects',
          'before-detach','after-detach','empty-old','empty-new','after-empty-create','after-last-close']
+    if nested:
+        phases[phases.index('reverse-current'):phases.index('reverse-current')]=['before-nested-range','after-nested-range']
+        assert 'nested_reverse_range_refused'in names
+        assert read('before-nested-range.bin')==read('after-nested-range.bin')
     if grouped:
         phases[phases.index('forward'):phases.index('forward')]=['after-second-count','after-second-partial']
         phases.insert(phases.index('forward')+1,'after-second-range')

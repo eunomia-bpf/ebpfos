@@ -53,14 +53,15 @@ class TerminalPreparation(unittest.TestCase):
 
     def test_exact_loaded_object_and_logs_restored_without_intermediates_or_admission(self):
         plan = self.plan(); identity = self.identity(plan)
-        self.assertTrue(plan.save(identity, b'real loaded ELF', self.logs()))
+        logs = self.logs()
+        self.assertTrue(plan.save(identity, b'real loaded ELF', logs))
         result = self.root/'restored'
         with patch.object(self.runner, 'packed', side_effect=AssertionError('unchanged object recompressed')):
             self.assertTrue(plan.restore(identity, 17, result))
         self.assertEqual(gzip.decompress((result/'load-objects/17.o.gz').read_bytes()), b'real loaded ELF')
         self.assertEqual((result/'load-objects/17.o.gz').resolve(),
                          self.cache.path('blobs', content(b'real loaded ELF'), '.gz'))
-        self.assertEqual((result/'link/17/codegen.gz').read_bytes(), self.logs()['codegen.gz'])
+        self.assertEqual((result/'link/17/codegen.gz').read_bytes(), logs['codegen.gz'])
         self.assertEqual(sorted(p.name for p in result.iterdir()), ['link', 'load-objects'])
 
     def test_changed_restore_replaces_link_without_mutating_old_blob_or_open_reader(self):

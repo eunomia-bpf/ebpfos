@@ -43,6 +43,9 @@ module_param(ready,int,0400);module_param(fail_after,int,0600);module_param(bad_
 #ifdef RT_DYNAMIC_PRESERVE
 #include "preserved_epoch_fixture.h"
 #endif
+#ifdef RT_DYNAMIC_NESTED
+#include "nested_epoch_fixture.h"
+#endif
 static unsigned long sum(bool wide)
 {
  struct dyn_object *object;unsigned long result=0;
@@ -60,6 +63,9 @@ static unsigned long add(unsigned long value,bool wide)
   preserved_change(object);
 #endif
   if(wide)object->value.next.a+=value;else object->value.old.a+=value;
+#ifdef RT_DYNAMIC_NESTED
+  nested_change(object,value,wide);
+#endif
  }
  return sum(wide);
 }
@@ -74,6 +80,9 @@ static unsigned long create(unsigned long seed,bool wide)
 #endif
  if(wide){object->value.next.a=seed;object->value.next.b=7;}
  else {object->value.old.a=seed;object->value.old.b=7;}
+#ifdef RT_DYNAMIC_NESTED
+ nested_create(object,seed,wide);
+#endif
  list_add_tail(&object->node,&objects);++live;return object->id;
 }
 static unsigned long remove_object(unsigned long id)

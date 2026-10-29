@@ -196,5 +196,157 @@
     "tiers": "main versions staged Native; migration callback Native control or verified eBPF with Native population primitives and no Native conversion",
     "scope": "focused configured host archive and same algorithm sources in a KVM module; no Linux whole-image source run; assembly users refuse; ownership/population admission and dynamic side-field lifetime remain unfinished",
     "tests": "1590 host passed;10 skipped;346 compiler passed;201 unsupported; focused host and Native/verified KVM pass"
+  },
+  "nested_live_migration": {
+    "inputs": "/workspaces/v-inputs/l5-nested",
+    "raw": "results/v-l5-nested",
+    "image": "/workspaces/v-inputs/l5-bpf-epoch/bzImage",
+    "executed_kernel_base": "a2e8ab443 plus prior V changes and BPF epoch exports (52160e711)",
+    "compiler": "Clang/LLVM 18.1.3; upstream BPF target; BTF-to-LLVM migration pass",
+    "callback_codegen_flags": [
+      "-disable-lsr"
+    ],
+    "verifier": "Linux 7.1.8 with recorded generic verifier changes; frozen V image",
+    "callback_verifier_options": [],
+    "API": "version-pass --field-paths; build_population_migration and build_population_epoch",
+    "layout": {
+      "added": [],
+      "copied": 6,
+      "declared_defaults": [],
+      "declared_removals": [
+        [
+          "spare[0]",
+          56,
+          8
+        ],
+        [
+          "spare[1]",
+          64,
+          8
+        ],
+        [
+          "spare[2]",
+          72,
+          8
+        ]
+      ],
+      "declared_renames": [],
+      "declared_reverse_defaults": [
+        {
+          "bytes": 8,
+          "field": "spare[0]",
+          "offset": 56,
+          "value": "0"
+        },
+        {
+          "bytes": 8,
+          "field": "spare[1]",
+          "offset": 64,
+          "value": "0"
+        },
+        {
+          "bytes": 8,
+          "field": "spare[2]",
+          "offset": 72,
+          "value": "0"
+        }
+      ],
+      "declared_widens": [
+        {
+          "new_bits": 64,
+          "new_field": "a",
+          "old_bits": 32,
+          "old_field": "a",
+          "reverse_requires_representable_current_value": true,
+          "signed": false
+        },
+        {
+          "new_bits": 64,
+          "new_field": "b",
+          "old_bits": 32,
+          "old_field": "b",
+          "reverse_requires_representable_current_value": true,
+          "signed": false
+        },
+        {
+          "new_bits": 64,
+          "new_field": "data.cells[0].c",
+          "old_bits": 32,
+          "old_field": "data.cells[0].c",
+          "reverse_requires_representable_current_value": true,
+          "signed": false
+        },
+        {
+          "new_bits": 64,
+          "new_field": "data.cells[0].d",
+          "old_bits": 32,
+          "old_field": "data.cells[0].d",
+          "reverse_requires_representable_current_value": true,
+          "signed": false
+        },
+        {
+          "new_bits": 64,
+          "new_field": "data.cells[1].c",
+          "old_bits": 32,
+          "old_field": "data.cells[1].c",
+          "reverse_requires_representable_current_value": true,
+          "signed": false
+        },
+        {
+          "new_bits": 64,
+          "new_field": "data.cells[1].d",
+          "old_bits": 32,
+          "old_field": "data.cells[1].d",
+          "reverse_requires_representable_current_value": true,
+          "signed": false
+        }
+      ],
+      "field_paths": true,
+      "from": "89718d18ad07193deb1c32db71f73388813e6a7231307e6e79b8727643a6ffdd",
+      "new_size": 80,
+      "new_type": "v_preserved_new",
+      "observed": null,
+      "old_size": 80,
+      "old_type": "v_preserved_old",
+      "owner": null,
+      "preserved_in_place": [
+        {
+          "bytes": 32,
+          "field": "stable",
+          "offset": 8,
+          "type": "struct v_preserved_state layout=8912cec103d0773f7b37694f319444197c75786d0439f74fe76e02442c4910e3"
+        }
+      ],
+      "reverse_projection": {
+        "copied": 6,
+        "from": "6a1595f4b4804fb5072fd8555f8c51aebf4a6757987d96ae56d10a9aedfc0b2e",
+        "omitted_fields": [],
+        "source_size": 80,
+        "target_size": 80,
+        "to": "89718d18ad07193deb1c32db71f73388813e6a7231307e6e79b8727643a6ffdd"
+      },
+      "to": "6a1595f4b4804fb5072fd8555f8c51aebf4a6757987d96ae56d10a9aedfc0b2e"
+    },
+    "population": "source-bounded allocation list; fixed 80-byte live records; 32-byte unchanged lock/list/reference/owner state",
+    "policies": {
+      "widen": [
+        "a",
+        "b",
+        "data.cells[*].c",
+        "data.cells[*].d"
+      ],
+      "preserve": [
+        "stable"
+      ],
+      "remove": [
+        "spare[*]"
+      ],
+      "reverse_defaults": [
+        "spare[*]=0"
+      ]
+    },
+    "tiers": "ordinary source entries staged Native; migration callback Native control or verified eBPF; population helpers Native; verified callback Native conversion count is zero",
+    "scope": "declared private population and schema policies; no inferred ownership, arbitrary allocator discovery, pointer rebasing, dynamic side fields or whole-image admission gain",
+    "tests": "1598 host passed;10 skipped;346 compiler passed;201 unsupported; nested and grouped Native/verified KVM pairs pass"
   }
 }

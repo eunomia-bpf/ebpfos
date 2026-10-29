@@ -155,7 +155,7 @@ class ComponentVersion:
     """
 
     @classmethod
-    def build(cls, component, ir, *, work, out):
+    def build(cls, component, ir, *, work, out, codegen_flags=()):
         """Package compiler-produced BPF IR; preserve bodies and argument tags."""
         work, out = Path(work).resolve(), Path(out).resolve()
         work.mkdir(parents=True, exist_ok=True)
@@ -165,7 +165,7 @@ class ComponentVersion:
         subprocess.run(['python3', ROOT/'tools/compiler.py', 'component-link',
                         'build-native-component', tool], check=True)
         subprocess.run([tool, '--ir', catalog, Path(ir).resolve(), work/'component.bc'], check=True)
-        subprocess.run(['llc-18', '-march=bpf', '-mcpu=v3', '-filetype=obj',
+        subprocess.run(['llc-18', '-march=bpf', '-mcpu=v3', '-filetype=obj', *codegen_flags,
                         work/'component.bc', '-o', out], check=True)
         return out
 
@@ -214,7 +214,10 @@ class ComponentVersion:
         subprocess.run([Path(tool).resolve(), Path(callback_ir).resolve(),
                         Path(conversion_ir).resolve(), symbol, linked,
                         work/'migration.json'], check=True)
-        return cls.build(component, linked, work=work/'package', out=out)
+        # Keep the population's bounded element index. LSR's byte-counter
+        # equality loop loses that bound at non-power-of-two record strides.
+        return cls.build(component, linked, work=work/'package', out=out,
+                         codegen_flags=('-disable-lsr',))
 
     @classmethod
     def build_population_migration(cls, conversion_ir, layout, *, entry, max_objects,
@@ -283,7 +286,7 @@ class ComponentVersion:
         linked = work/'epoch.bc'
         subprocess.run([Path(tool).resolve(), '--group', plan, linked, work/'epoch.json'], check=True)
         return cls.build(dict(members=[entry]+[m['entry'] for m in members], entry_points=[entry]),
-                         linked, work=work/'package', out=out)
+                         linked, work=work/'package', out=out, codegen_flags=('-disable-lsr',))
 
     def __init__(self, component, path, *, library=None, pinned=False):
         self.component = component

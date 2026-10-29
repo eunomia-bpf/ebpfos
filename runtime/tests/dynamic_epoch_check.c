@@ -27,6 +27,9 @@ struct observed {uint64_t id,address;unsigned char value[BYTES];};
 static struct expected model[32];static unsigned count=4;static uint64_t next_id=5;
 static FILE *checks,*states;static int create_fd,remove_fd,grouped;
 static uint64_t second_a[3]={31,32,33};
+#ifdef V_NESTED
+static int nested_overflow;
+#endif
 static void check(const char *name,long actual,long expected)
 {fprintf(checks,"%s,%ld,%ld,%u\n",name,expected,actual,actual==expected);fflush(checks);if(actual!=expected){fprintf(stderr,"%s: %ld != %ld errno=%d\n",name,actual,expected,errno);exit(1);}}
 static long rc(int error){return error<0?-errno:error;}
@@ -75,6 +78,14 @@ static void snapshot(const char *name,int wide)
 #endif
   }
   else {uint32_t fields[]={model[i].a,model[i].b};memcpy(expected,fields,8);}
+#ifdef V_NESTED
+  for(unsigned j=0;j<2;++j){
+   uint64_t c=model[i].a+model[i].id+j,d=model[i].id*2+j;
+   if(nested_overflow&&i==count-1&&j==1)d=1ULL<<40;
+   if(wide){uint64_t fields[]={c,d};memcpy(expected+40+j*16,fields,16);}
+   else {uint32_t fields[]={c,d};memcpy(expected+40+j*8,fields,8);}
+  }
+#endif
 #ifdef V_PRESERVE
   static const struct {unsigned offset,bytes;} ranges[]=GM_PRESERVED_RANGES;
   for(unsigned j=0;j<GM_PRESERVED_COUNT;++j)
@@ -155,7 +166,13 @@ int main(int argc,char **argv)
  for(unsigned i=0;i<count;++i)if(model[i].id==fresh)check("address_reused",model[i].address,reused);
  model[count-1].b=1ULL<<40;put("last",1ULL<<40);snapshot("before-range-refusal",1);
  check("reverse_range_refused",update(link,first,second,callbacks[1],callbacks[0]),-EINVAL);snapshot("after-range-refusal",1);
- model[count-1].b=7;put("last",7);check("reverse_current",update(link,first,second,callbacks[1],callbacks[0]),0);snapshot("reverse-current",0);
+ model[count-1].b=7;put("last",7);
+#ifdef V_NESTED
+ nested_overflow=1;put("nested",1ULL<<40);snapshot("before-nested-range",1);
+ check("nested_reverse_range_refused",update(link,first,second,callbacks[1],callbacks[0]),-EINVAL);
+ snapshot("after-nested-range",1);nested_overflow=0;put("nested",model[count-1].id*2+1);
+#endif
+ check("reverse_current",update(link,first,second,callbacks[1],callbacks[0]),0);snapshot("reverse-current",0);
  if(grouped){
   put("second",71);second_a[1]=71;unsigned long undoes=value("second_undoes");
   put("bad_count",1);check("early_prepare_failure",update(link,second,first,callbacks[0],callbacks[1]),-E2BIG);

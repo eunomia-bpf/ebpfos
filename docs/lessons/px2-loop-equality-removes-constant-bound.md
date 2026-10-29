@@ -71,13 +71,30 @@ The prototype's analysis cites raw
 output, verifier logs, compiler IR and public code dumps. Its adjacent 16
 CSVs total 510,305 bytes and retain all verdicts, six differences, every
 bounded match and input order. Sources match the executed snapshots.
+The 2026-10-29 V layout migration hit this problem in generated callbacks:
+LLVM's BPF loop strength reduction changed a bounded element index into an
+80-byte counter with an equality exit. Native execution passed, while the
+verified forward callback refused `invalid access to map value,
+value_size=5144 off=5176 size=8`. The generated IR retained a count bounded by
+32; the final byte counter lost the useful unit-stride range. Migration codegen
+now uses upstream LLVM's `-disable-lsr` to retain that index, without adding a
+guard or changing the population count. Native and verified KVM runs then
+passed, including empty populations and a failed reverse conversion in the
+last nested array element. This is callback evidence, not a Linux whole-image
+gain or a performance claim. Raw: `results/v-l5-nested/{guest,guest02}/`;
+[lane CSV](../../experiments/v-linking/l5/results.csv),
+[builder](../../runtime/link/component_version.py).
+
 ## Options and trade-offs
 
 Keeping `>=` retains an explicit constant-bound test and larger code, but processes less work for unhinted dispatch here. Equality saves a branch and register while increasing unhinted processed work; the fixture proves equivalence only because the index cannot skip the captured positive length. A generic predicate rewrite would need stronger range, stride, overflow and mutation analysis, with more compiler effort and a separate source argument. Ordinary optimization respects those obligations without bytecode rewriting. No timings or WK gain were measured, so smaller code is no demonstrated performance win. [IR, counter and semantic comparison](../../experiments/proto/archive/loops/bpf-loop-exit-equality/README.md).
 
 ## Decision and rule location
 
-No product predicate rewrite was selected. Requirements remain in [AGENTS.md](../../AGENTS.md) and [design P3/P4/P6](../design.md); unchanged stock limits and faithful source behavior remain mandatory.
+The PX2 prototype selected no product predicate rewrite. Current requirements
+are in [AGENTS.md](../../AGENTS.md); faithful source behavior remains mandatory.
+The migration builder preserves the original index using an upstream codegen
+option, rather than replacing a source predicate or imposing an iteration cap.
 
 ## Notice it early
 

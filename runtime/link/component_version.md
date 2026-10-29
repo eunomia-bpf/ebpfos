@@ -344,6 +344,21 @@ layout and meaning. Their bytes never enter temporary storage and never move;
 only the other integer fields are converted. This neither rebases aliases
 into moved fields nor establishes full owned-type users.
 
+`version-pass --field-paths` converts nested records and fixed arrays through
+their full-width integer leaves. Policies name paths such as `data.cells[1].a`;
+`[*]` selects each element of a fixed array for widening, removal, preservation
+or defaults. Renames use exact paths. A preserved path may name an unchanged
+aggregate or pointer field; its offset, extent and complete BTF type must stay
+the same in both layouts. The generated range list keeps those bytes outside
+snapshot, conversion and commit. Other leaves must be plain integers. Unions,
+flexible arrays, qualified managed storage and moved preserved state refuse.
+All reverse narrowing checks run before any target store, including failures in
+the last array element. This handles a declared population's representation;
+it does not discover ownership, rebase references or prove source invariants.
+Migration codegen keeps the population's element index with upstream LLVM's
+`-disable-lsr`: a byte-counter equality loop lost the verifier's bound at an
+80-byte stride. Ordinary component versions keep their existing codegen.
+
 This first kernel mode is global and module-local, supports reserved entries and
 the supported direct callers of `noinstr` entries, and excludes operations
 maps and cgroup layouts.
