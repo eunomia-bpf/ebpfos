@@ -44,6 +44,8 @@ One section per trap or learned fact; related records share a topic file. Read a
 
 ## Compilation and lifting
 
+- [Verifier liveness exhausted the native stack](lessons/verifier-liveness-native-stack.md) — A heap-backed walk preserves normal verification at legal BPF call depth.
+
 - [CO-RE argument interfaces](lessons/core-argument-interfaces.md) — Native pointer layouts and source access layouts have distinct roles; module argument limits and native context slots remain explicit.
 
 - [Shared ELF strings](lessons/elf-shared-string-table.md) — LLVM can use one string table for symbols and section names; retain both sets of offsets.

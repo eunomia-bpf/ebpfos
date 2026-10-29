@@ -716,23 +716,25 @@ static unsigned sourceGlobalStorage(GlobalVariable &global,const ebpfos::BTF &im
   }
   if(btf_var(variable)->linkage==BTF_VAR_GLOBAL_EXTERN ||
       !ebpfos::native_set::persistentGlobalVariables(*StorageTypes).contains(variable))return 0;
-  unsigned sourceType=value;
-  if(!x86_effects::matchesStorage(*StorageTypes,global.getValueType(),sourceType)) {
-    if(global.getSection()!=".ksyms" ||
-        !x86_effects::matchesStorage(*StorageTypes,global.getValueType(),storage))return 0;
-    sourceType=storage;
-  }
   auto bytes=btf__resolve_size(image.data,value);
   if(bytes<=0 || (btf_var(variable)->linkage==BTF_VAR_STATIC &&
       !sourceStorageSymbols().contains(global.getName(),bytes)))return 0;
   SmallVector<DIGlobalVariableExpression *,2> descriptions;
   ebpfos::sourceGlobalDebug(global,descriptions);
   if(descriptions.empty())return 0;
-  for(auto *source:descriptions)
-    if(source->getExpression()->getNumElements() ||
-        !source->getVariable()->getAnnotations().empty() ||
-        !ebpfos::objectParameterLayout(*StorageTypes,sourceType,
-            source->getVariable()->getType()))return 0;
+  auto matchesSource=[&](unsigned candidate) {
+    if(!x86_effects::matchesStorage(*StorageTypes,global.getValueType(),candidate))return false;
+    for(auto *source:descriptions)
+      if(source->getExpression()->getNumElements() ||
+          !source->getVariable()->getAnnotations().empty() ||
+          !ebpfos::objectParameterLayout(*StorageTypes,candidate,
+              source->getVariable()->getType()))return false;
+    return true;
+  };
+  // A physical array wrapper can match both its value and storage layouts.
+  // Select only a candidate also described by the source debug declaration.
+  if(!matchesSource(value) &&
+      (global.getSection()!=".ksyms" || !matchesSource(storage)))return 0;
   if(nominal)*nominal=storage;
   return image.strip(storage);
 }

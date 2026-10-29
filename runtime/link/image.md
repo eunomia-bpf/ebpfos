@@ -155,7 +155,7 @@ target module may temporarily return `EAGAIN`.
 
 `--result PATH`, before other options, writes the transaction status, published
 and restored entry counts, and one tier per source function. `functions.tsv`
-records every component copy and the declared native exceptions. A function
+records program membership and the declared native exceptions. A function
 with several private copies takes the weakest copy's tier. Each trusted copy
 keeps its normal-load error and raw verifier rejection. Successful loads retain
 the verifier's scope-use diagnostics and summary without an instruction trace.

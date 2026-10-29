@@ -1070,3 +1070,5 @@ Recorded 2026-10-29. SCREEN owns this census change; WK leaves compiled_calls.py
 > You have landed no code for two hourly checks. The census (pid 3300997) runs in its own session and needs no watching; publish its results only when it ends. Work on W4 now. It is not blocked: noinstr entry functions that contain STI, such as do_syscall_64, stay native as a whole under the existing rules, and every lowerable function below them on the page-fault, context-switch and syscall paths runs as eBPF. Remove the Blocked note on W4 in docs/implementation.md, then land code for W4 this hour.
 
 Recorded 2026-10-29. WK starts W4 immediately and leaves the detached census alone until it ends.
+
+2026-10-29, TIER task: "load every component in the whole-image transaction in the verified tier whenever its programs pass the verifier." "go through the privileged trusted path only when it rejects them, with the rejection reason recorded per function." "Report per-function verified, trusted and native counts in the transaction result."

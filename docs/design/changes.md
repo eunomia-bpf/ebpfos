@@ -85,3 +85,5 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
   - A logical operation resolves at its outermost binding point. Inner binding points and the work it queues inherit that decision.
   - The cgroup attachment becomes one rule.
   - Schedule item L6.
+
+- **2026-10-29 (TIER, implementation of Program tiers):** operator: "load every component in the whole-image transaction in the verified tier whenever its programs pass the verifier." Component objects use recorded contracts and scope options A–F, attempt normal verification first, and retain the actual rejection before privileged trusted retry. Original source C imports retain their physical prototypes; calls requiring an implicit-argument adapter reject normal source-component verification instead of changing their arguments. The verifier stores its liveness walk on the heap so a legal BPF call depth does not exhaust the native kernel stack. These are link-time changes; no call-path check is added.
