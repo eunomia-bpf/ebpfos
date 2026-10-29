@@ -169,3 +169,10 @@ The in-process `byte_fields.c` now executes original store bodies concurrently
 with retained reads; the eBPFOS fixture separately validates those same bodies.
 This does not extract the distributed queue/storage implementation or infer
 its network, publication, native ownership or serializer contracts.
+
+`Words.lean` discharges source widths for the existing tenant body and applies
+its proved local pairs and scope certificate to actual word-cell byte
+executions. `tenant_byte_guarantees` keeps the same-byte fixed run, accepted
+shared flag and each scope's reference trace. `cross_tenant_byte_rejected`
+protects every byte of the other tenant's private cell. This covers the model;
+the native host still has explicit compiler/ABI/ownership contracts.

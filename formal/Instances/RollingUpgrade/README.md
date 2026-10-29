@@ -118,3 +118,11 @@ The in-process `byte_fields.c` now executes original store bodies concurrently
 with retained reads; the eBPFOS fixture separately validates those same bodies.
 This does not extract the distributed queue/storage implementation or infer
 its network, publication, native ownership or serializer contracts.
+
+`Words.record_words` interprets the serialized retained/private fields as
+exact word cells. `queued_word_after_history` preserves the full reference
+send/receive trace and proves that a retained decoder's current physical
+word read equals the queued key after arbitrary admitted format histories.
+This interprets payload bytes locally; it does not replace remote storage or
+network semantics with shared RAM, nor discharge the native serializer or
+transport-progress interfaces.

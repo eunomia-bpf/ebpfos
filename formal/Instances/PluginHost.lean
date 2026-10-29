@@ -12,3 +12,4 @@ import Instances.PluginHost.Memory
 import Instances.PluginHost.Progress
 import Instances.PluginHost.Implementation
 import Instances.PluginHost.Queued
+import Instances.PluginHost.Words

@@ -237,3 +237,23 @@ function, without rewriting the retained field through a host map update.
 The native in-process example directly calls the same C store while its other
 thread reads the retained field. Their finite executions are separate from
 the universal byte/ISA proofs and from the distributed resource interpretation.
+
+## Byte executions in the running system
+
+`WordBridge.lean` connects original load/store instructions to
+`Core/WordRunning.lean`, whose one byte heap implements the original scoped
+calculus. The logical address denotes a nonoverlapping four-byte cell;
+`WordMemory.aligned_address` supplies the original physical-address relation
+from alignment. This map is ghost proof data and inserts no runtime division
+or accessor. Writes require source 32-bit values, not a call-path range test.
+
+| Rule | Implementing code | Remaining interface |
+|---|---|---|
+| `WordMemory.view_write/direct_memory`, `WordBridge.read_primitive/store_primitive/public_reader/private_writer` | [field_certificate.h](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/effects/field_certificate.h) checks the original layout/offset and complete ELF body. Original [field_readers.c](../Examples/field_readers.c) loads/stores are ordinary LLVM/BPF instructions. | Nonoverlapping four-byte words, original pointer-to-cell resolution and live object extent. Arbitrary packed/overlapping fields, native frontend/ELF/JIT correctness remain open. |
+| `WordBridge.read_action/store_action`, `WordRunning.project_step/certified_history/mixed_guarantees` | Same original leaf bodies, ordinary writable/readable BTF global arguments in [btf.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/bpf/btf.c) and [verifier.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/bpf/verifier.c), and the existing scope publication/boundary mechanisms mapped above. | The selected instruction effect and byte-system action are derived. Native argument ownership, complete operation footprints, real boundary/stack correspondence and whole-kernel execution remain contracts. The store event records data written, not a void C return. |
+| `WordMemory.cell_visible/physical_noninterference`, `WordRunning.local_pair_guarantees/infinite_mixed_guarantees` | Original source field authority and the normal verifier's object/field bounds, with original scope-bound entry selection and immutable object bindings described above. | All four bytes have one declared cell scope. Semantic local invariants and native/trusted peers require their stated proofs/contracts; verifier type compatibility alone does not supply them. |
+| `WordRunning.byte_rollback_available/byte_rollback_exactness/byte_rollback_runnable` | Saved entry generations, cold inverse journals and original quiescent publication/retirement code mapped above. | Current bytes are retained exactly; saved touched targets must remain resident/runnable and required untouched bindings stay current. Full native lifetime/operation correspondence is not inferred from the model proof. |
+
+The actual field read/store KVM fixture supplies restricted instruction/JIT
+execution evidence. The new word/system proofs extend that semantic connection;
+they do not assert a full native kernel execution bridge or general migration.

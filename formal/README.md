@@ -662,3 +662,23 @@ current byte and untouched binding. `byte_rollback_runnable` keeps required
 entries provided when saved touched targets and current untouched targets are
 runnable. These are conditional byte-model guarantees, not a claim of native
 pointer safety, actual allocation/lifetime or general compiler/JIT soundness.
+
+The byte-running bridge has three instance interpretations.
+`EBPFOS.WordBridge.read_primitive/store_primitive` prove that the exported ISA
+classes realize the byte model's effects and results. `read_action/store_action`
+construct both actual complete instruction executions and admitted byte-system
+actions from original body/binding/pointer facts; the byte post-state and
+selected-body admissibility are derived. `public_reader/private_writer` use
+the actual generated family certificates. A void store's observation records
+the value written; no C return value is invented. Caller argument resolution,
+valid lifetime and whole native kernel boundary/JIT contracts stay explicit.
+
+`Plugin.Words.source_widths` discharges the existing tenant body's width
+obligation. `tenant_byte_guarantees` uses its actual local-pair and scope
+certificates on byte executions; `cross_tenant_byte_rejected` covers each of
+the four private bytes. `Rolling.Words.record_words` identifies both serialized
+payload words, and `queued_word_after_history` joins retained-decoder word
+reading with exact logical queue traces after arbitrary admitted histories.
+The distributed storage/message model keeps its own transport semantics;
+this byte interpretation supplies no native serializer, network-progress or
+shared-RAM implementation of remote storage.
