@@ -1,5 +1,39 @@
 # F4: paper and related work
 
+The finite-transfer paper and related-work update is merged in
+`97bff88f1e8a3f1a8c6675cf68fce9ebcd452a49`. The paper names the exact checked
+copy-plan effects, complete byte frames, disjoint-plan order independence,
+finite cursor completion/count and epoch refinement. It states all-record
+forward/return fields for arbitrary finite populations, exact three/two
+modeled stores per record, available source continuations and current metadata.
+Exact unchanged byte return and return independence from added fields are
+separate from accepted current retained-data writes and irreversible I/O.
+
+The host arena discharges its actual address inverse, defaults, finite support,
+plan values and correct untouched target storage. The eBPFOS bridge derives
+one exact plan store and original field authority from actual exported code;
+the distributed interpretation remains local payload conversion beside its
+separate channel/storage/delivery semantics. Every new theorem names its Lean
+declaration. Native allocation, live population discovery, pointer graphs,
+general C-loop/compiler extraction, JIT and weak-memory correspondence remain
+interfaces. The bound is mathematical word stores, not elapsed native work.
+
+The larger-contribution discussion in the supplied positioning and the paper
+uses these restricted algorithm/representation results without changing the
+eleven literature rounds, partial-reading limits or foundational credit. No
+literature search, priority claim or expanded reading claim was added.
+
+`make formal` and a fresh-directory host Tectonic build pass; raw TeX warnings
+and output remain in `results/formal-finite-paper/host-paper-build.log`.
+Final frozen Lean and LaTeX sources build together in real KVM under
+`results/formal-finite-paper/paper/`: formal=0 paper=0. The fresh full root
+suite from `results/formal-finite-records-return/make-test.log` and new native
+population execution under `results/formal-finite-instances/instances/` passed;
+only paper/docs/guest recipe changed after the F3 completion. The source recipe
+is `finite-transfer-config.json`; no generated PDF/cache was committed.
+F1 through F4 of this finite-transfer extension are complete in order.
+
+
 The joined byte-epoch paper extension is merged in
 `a64ad74b173f14f1677d505f8dc594c2c7bf1ac9`. Every new theorem names its
 checked Lean declaration. The paper states exact individual-byte packing,
