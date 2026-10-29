@@ -2,6 +2,19 @@
 from tools.aot.census_report import load_reason
 
 
+def test_final_libbpf_refusal_does_not_inherit_previous_object_failure():
+    text = '''load diagnostic\tprevious.o\t-22
+callee is not registered as a KOperation
+trusted AOT preflight retry\tcurrent.o\t-2
+libbpf: failed to find BTF for extern 'ordinary_native': -2
+load current.o: -2
+'''
+    assert load_reason(text, '-2') == 'load: missing native import BTF'
+    assert load_reason('trusted AOT preflight retry\tcurrent.o\t-22\n'
+                       'unreachable insn 55\nload current.o: -22\n', '-22') == \
+        'load: unreachable instructions'
+
+
 def test_native_and_trusted_fallbacks_keep_their_final_cause():
     text = '''verified rejection\tcaller\t-95
 The function _printk with variable args is unsupported.

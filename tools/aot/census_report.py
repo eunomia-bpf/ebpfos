@@ -19,13 +19,22 @@ def load_reason(text, error):
     # Native prototype distillation can report an unsupported tracing form
     # before native/trusted preparation succeeds. Rank the final refusal,
     # rather than an earlier failed attempt printed in the same object log.
-    if 'load diagnostic\t' in text:
-        text = text.rsplit('load diagnostic\t', 1)[1]
+    # Successful objects have no final failure delimiter. Their diagnostics
+    # can precede the next object's libbpf refusal in the same batch stream.
+    # A final preflight retry also starts a fresh load attempt, even when
+    # libbpf fails before the kernel receives a program.
+    boundary = max(text.rfind(marker) for marker in (
+        'load diagnostic\t', 'trusted AOT preflight retry\t',
+        'detached AOT preflight retry\t'))
+    if boundary >= 0:
+        text = text[boundary:].partition('\n')[2]
     if 'map is exclusively owned by another BPF program' in text:
         return 'load: program-map ownership conflict'
     if 'is not registered as a KOperation' in text:
         return 'load: stale KOperation BTF binding'
-    if 'incompatible with vmlinux' in text:
+    if 'unreachable insn' in text:
+        return 'load: unreachable instructions'
+    if 'incompatible with vmlinux' in text or 'incompatible types, expected' in text:
         return 'load: native import prototype or layout mismatch'
     if error == '-2' and ('init_stack' in text or 'init_top_pgt' in text):
         return 'load: unavailable boot storage BTF'

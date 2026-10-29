@@ -1,0 +1,14 @@
+class,functions
+selected,17203
+compiler: kernel-globals,2261
+load: missing native import BTF,606
+load: unreachable instructions,319
+load: other refusal errno -22,275
+compiler: assembly-requirements,185
+compiler: codegen,89
+link: no matching native definition,71
+packaging: unresolved native assembly-role import,38
+JIT: export errno 95,36
+load: other refusal errno -2,32
+compiler output packaging: package_failed,22
+load: other refusal errno -7,2

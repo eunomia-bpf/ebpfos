@@ -55,7 +55,8 @@ def run(config, raw, work):
                                 '/bin/busybox sh /workloads.sh'])+'\n'
             guest(work/label, raw, Path(config[arm+'_image']), files, launch, label,
                   memory_mib=config.get('memory_mib', 2048),
-                  timeout_seconds=config.get('timeout_seconds', 300), retire_staging=True)
+                  timeout_seconds=config.get('timeout_seconds', 300), retire_staging=True,
+                  kernel_args=config.get('kernel_args', ''))
 
             def read(name):
                 return gzip.decompress((raw/label/(name+'.gz')).read_bytes()).decode()

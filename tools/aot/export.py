@@ -11,7 +11,7 @@ import time
 
 from tools.aot.elf import ELF
 from tools.aot.jit import finish
-from tools.kvm_guest import guest
+from tools.kvm_guest import guest, wait_for_guest_memory
 
 
 def source_layout(source_config, image_config):
@@ -139,13 +139,14 @@ def main():
     timing = json.loads(timing_file.read_text()) if args.collect_only and timing_file.exists() else {}
     if not args.collect_only:
         before = time.monotonic()
+        wait_for_guest_memory()
+        timing['memory_wait_seconds'] = time.monotonic() - before
+        before = time.monotonic()
         files = {name: Path(path) for name, path in json.loads(args.files.read_text()).items()}
         files['image_export'] = args.driver
         launch = '/image_export /image.tsv /output/objects > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
         memory = subprocess.check_output(['free', '-g'], text=True)
         (args.run/'memory.txt').write_text(memory)
-        if int(memory.splitlines()[1].split()[-1]) < 6:
-            raise RuntimeError('at least 6 GiB must be available before starting KVM')
         with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir='/var/tmp') as temporary:
             guest(Path(temporary), args.run, args.kernel_image, files, launch, 'run',
                   memory_mib=args.memory_mib, timeout_seconds=args.timeout_seconds,

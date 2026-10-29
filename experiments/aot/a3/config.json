@@ -20,5 +20,13 @@
   "full_export_memory_mib": 4096,
   "init_raw": "results/aotall-a3/init-boot",
   "active_preparation": "/workspaces/aotall-inputs/native-symbols-resolved",
-  "build_retention": "One native/AOT build variant and its active preparation; delete superseded variants after preserving CSV extracts."
+  "build_retention": "One native/AOT build variant and its active preparation; delete superseded variants after preserving CSV extracts.",
+  "producer_cfg_repair": "results/aotall-a3/cfg-baseline;results/aotall-a3/cfg-repaired;results/aotall-a3/trusted-cfg-class-export",
+  "trusted_cfg_exports": "/workspaces/aotall-inputs/export-trusted-cfg/manifest.json",
+  "call_clobber_codegen": "/workspaces/compile2-inputs/native-call-clobber-codegen",
+  "call_clobber_preparation": "/workspaces/aotall-inputs/native-symbols-resolved/call-clobber-diagnostic",
+  "measurement": "Coverage belongs to MEASURE and docs/measurement.md; A3 link/load/export tables are diagnostics.",
+  "machine_pool_exports": "/workspaces/aotall-inputs/export-machine-pool-class/manifest.json",
+  "call_clobber_exports": "/workspaces/aotall-inputs/export-call-clobber/manifest.json",
+  "result_abi_compiler": "/workspaces/aotall-inputs/compiler/census-unit"
 }
