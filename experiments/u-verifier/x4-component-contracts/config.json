@@ -1,0 +1,12 @@
+{
+  "item": "X4",
+  "scope": "Latest completed verifier-first whole-image component transaction; distinct load targets, not the prior per-function source census or a new census.",
+  "source": "results/tier-w2/w2-transaction-v10/linked/tiers.json.gz",
+  "completed_source": "experiments/wk-whole-kernel/w2-tiers/analysis.md",
+  "unit": "normal-verifier rejected loaded entry programs",
+  "denominator": 3657,
+  "class_order": "class-order.csv",
+  "diagnostic_rule": "Use the retained verifier diagnostic. When fixed memory cannot erase typed write authority follows an optional BTF-description failure, rank that later actual caller check instead of the earlier nonterminating note. Keep all original raw diagnostics. A leading callx contract diagnostic is retained when the legacy parser would otherwise return statistics alone.",
+  "status": "Current code work moves to the leading unresolved argument-size class after the mandatory scalar byte-profile fix; bounded scalar requirements through void-pointer forwarding are a confirmed remaining compiler gap.",
+  "limits": "Component failure counts are not independent source-function verdicts or whole-image gain. No execution, replay or readback is run by this classification."
+}

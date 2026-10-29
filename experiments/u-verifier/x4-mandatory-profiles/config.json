@@ -1,0 +1,67 @@
+{
+  "item": "X4",
+  "status": "code and paired KVM ready; complete make test running",
+  "failure_class": "caller argument contracts; first in latest completed ranking",
+  "reference": "../x4-required-calls/class-order.csv",
+  "rule": "The compiler can use a mandatory source scalar-read byte profile as a checked read-only entry requirement without whole-image non-NULL facts. Reuse the upstream fixed read-only bounded-region rule.",
+  "limits": "The generated contract does not become a source non-NULL fact. Require the retained compiler reader extent, the generated entry requirement, a mandatory current source access and complete bounded read-only scalar uses. Optional, NULL-sensitive, explicitly tagged probe, pointer-field, escaped and writing arguments retain their existing rules. Every caller proves the actual region; no runtime instruction or check is added.",
+  "evidence": "The previous producer emits only arg:nonnull in source-only scalar/erased-reader emission and adds readonly only after a later whole-image pass. Candidate source-only emission is stable across BTF-only and whole-image reruns; optional and explicit probe controls retain their roles. llvm-diff preserves original executable IR.",
+  "kernel_rule": "c55b45ecfdb6cc7c8b0dc638a9aa56d8fd1c8d99",
+  "image": "/workspaces/u-inputs/x4-readonly-arguments/after/bzImage",
+  "image_source": "e715dbfe557eb1f45ecded7dc6cabfb9ec826edf plus the retained c55b45ecf owned patch; not current whole kernel HEAD",
+  "execution": "The previous producer rejects two source-only read-only inputs on this unchanged upstream kernel image. Candidate source-only and whole-image variants execute20,12,9, matching separate native source executables. NULL and short regions reject without execution. Previous mandatory-reader and readonly-argument suites pass.",
+  "KVM_test_wall_seconds": 30.931,
+  "loads": [
+    {
+      "path": "results/u-x4-mandatory-profiles/kvm/mandatory-profile/candidate/before.csv.gz",
+      "loads": 2,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-mandatory-profiles/kvm/mandatory-profile/candidate/negative.csv.gz",
+      "loads": 2,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-mandatory-profiles/kvm/mandatory-profile/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    },
+    {
+      "path": "results/u-x4-mandatory-profiles/kvm/mandatory-readonly/candidate/negative.csv.gz",
+      "loads": 3,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-mandatory-profiles/kvm/mandatory-readonly/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    },
+    {
+      "path": "results/u-x4-mandatory-profiles/kvm/readonly-argument/candidate/negative.csv.gz",
+      "loads": 11,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-mandatory-profiles/kvm/readonly-argument/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    },
+    {
+      "path": "results/u-x4-mandatory-profiles/kvm/readonly-profile/candidate/negative.csv.gz",
+      "loads": 2,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-mandatory-profiles/kvm/readonly-profile/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    }
+  ],
+  "compiler_baseline_sha256": "5ec8c03653445c4525b48151d04f8e3d8a48bbc67d23312b8c72d23fa601a24b",
+  "compiler_candidate_sha256": "dcd859f2e0912079a6728043aef64a84050580db0c62c5cf64cdf85744d93bac",
+  "raw": "results/u-x4-mandatory-profiles",
+  "inputs": "/workspaces/u-inputs/x4-mandatory-profiles",
+  "csv": "../runs.csv",
+  "gain": "Focused fixture gain only; whole-image gain and Linux-function admission unmeasured. X4 remains active, and re-ranks on WK refresh without waiting."
+}

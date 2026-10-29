@@ -12,6 +12,18 @@ inline bool fixedReadonlySourceNonnull(llvm::Argument &argument) {
       attributes.hasParamAttr(index,ClosedImageNonnullAttribute) ||
       (checkedNonnullArgument(argument) && !attributes.hasParamAttr(index,InferredMemoryContractAttribute));
 }
+// A compiler byte profile can impose a checked entry requirement without
+// making a source non-NULL fact. Only the producer's mandatory reader profile
+// qualifies; explicit probe interfaces and optional profiles keep their roles.
+inline bool requiredReadonlyProfile(llvm::Argument &argument) {
+  auto attributes=argument.getParent()->getAttributes();unsigned index=argument.getArgNo();
+  auto extent=attributes.getParamAttr(index,"ebpfos.instruction.reader.extent");
+  uint64_t bytes=0;
+  return attributes.hasParamAttr(index,InferredMemoryContractAttribute) &&
+      checkedNonnullArgument(argument) && extent.isStringAttribute() &&
+      !extent.getValueAsString().getAsInteger(10,bytes) && bytes && bytes<=INT32_MAX &&
+      requiresIncomingMemoryObject(argument,bytes);
+}
 inline bool boundedFixedReadonlyUses(llvm::Argument &argument,uint64_t bytes) {
   using namespace llvm;
   const auto &layout=argument.getParent()->getParent()->getDataLayout();
@@ -71,10 +83,10 @@ inline bool boundedFixedReadonlyUses(llvm::Argument &argument,uint64_t bytes) {
 // call. This is a caller obligation, never a pointer fact or LLVM assumption.
 inline uint64_t fixedReadonlyArgumentExtent(llvm::Argument &argument) {
   using namespace llvm;
-  // A retained compiler read profile may be strengthened only when the
-  // whole-image caller analysis has already supplied its non-NULL fact.
+  // A retained compiler read profile may use source caller facts or its
+  // checked mandatory entry requirement, independently of source non-NULL.
   // Explicit probe interfaces and optimizer-only attributes stay unchanged.
-  bool inferredRead=fixedReadonlySourceNonnull(argument) &&
+  bool inferredRead=(fixedReadonlySourceNonnull(argument) || requiredReadonlyProfile(argument)) &&
       argument.getParent()->getAttributes().hasParamAttr(argument.getArgNo(),InferredMemoryContractAttribute);
   auto *source=scalarArgumentSource(argument,inferredRead,true);
   if(!source || !argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
@@ -159,11 +171,11 @@ inline unsigned describeFixedReadonlyArguments(llvm::Module &module) {
         candidates[&argument]=bytes;
         // A mandatory original-source access can impose a checked entry
         // requirement too. This asserts no source non-NULL fact: callers
-        // still establish the complete region. Do not promote a prior byte
-        // profile on a later pass; that would make its ABI order dependent.
+        // still establish the complete region. A prior byte profile instead
+        // needs its own mandatory source access and checked entry requirement.
         bool original=!function.getAttributes().hasParamAttr(
             argument.getArgNo(),InferredMemoryContractAttribute);
-        if(fixedReadonlySourceNonnull(argument) ||
+        if(fixedReadonlySourceNonnull(argument) || requiredReadonlyProfile(argument) ||
             (original && requiresIncomingMemoryObject(argument,bytes)))
           selected[&argument]=bytes;
       }

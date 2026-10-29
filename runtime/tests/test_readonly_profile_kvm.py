@@ -15,10 +15,11 @@ from tools.kvm_guest import guest
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
-def test_readonly_profile(request,tmp_path):
+@pytest.mark.parametrize('source_only',(False,True))
+def test_readonly_profile(request,tmp_path,source_only):
     image=request.config.getoption('--kernel-image');output=request.config.getoption('--guest-results')
     if image is None or output is None:pytest.fail('provide --kernel-image and --guest-results')
-    output=output/'readonly-profile';output.mkdir(parents=True,exist_ok=True)
+    output=output/('mandatory-profile' if source_only else 'readonly-profile');output.mkdir(parents=True,exist_ok=True)
     library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
     def run(argv,env=None,expected=0):
@@ -30,8 +31,9 @@ def test_readonly_profile(request,tmp_path):
     loader=tmp_path/'loader'
     run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader])
     plugin=output/'producer.so';shutil.copy2(build('btf_type_pass.cpp',plugin=True),plugin)
-    files={'loader':loader};baseline=os.environ.get('BPF_READONLY_PROFILE_BASELINE')
-    passes='-passes=ebpfos-closed-image-nonnull,ebpfos-btf-call-types,verify'
+    files={'loader':loader};baseline=os.environ.get(
+        'BPF_MANDATORY_PROFILE_BASELINE' if source_only else 'BPF_READONLY_PROFILE_BASELINE')
+    passes='-passes='+('' if source_only else 'ebpfos-closed-image-nonnull,')+'ebpfos-btf-call-types,verify'
     for case in range(5):
         original=tmp_path/f'case-{case}.bc';plain=tmp_path/f'plain-{case}.o';typed=tmp_path/f'typed-{case}.bc';obj=tmp_path/f'case-{case}.o'
         run(['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',f'-DCASE={case}',*includes,'-emit-llvm','-c',source,'-o',original])

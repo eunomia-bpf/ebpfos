@@ -20,12 +20,18 @@ __attribute__((noinline)) word read_erased(const void *p) {
  return *(const volatile word *)p;
 }
 word select_erased(unsigned take) { return read_erased(take ? pairs : pairs+2); }
+word optional_pair(const word *p) { return p ? *p+*(p+1) : 9; }
+word conditional_pair(const word *p,unsigned enabled) { return enabled ? *p+*(p+1) : 9; }
+word probe_pair(const word *p __attribute__((btf_decl_tag("arg:untrusted")))) {
+ return *(const volatile word *)p+*(const volatile word *)(p+1);
+}
 '''
 
 def main():
     parser=argparse.ArgumentParser(__doc__)
     parser.add_argument('--plugin',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--source-only',action='store_true')
     args=parser.parse_args();out=args.out;out.mkdir(parents=True,exist_ok=True)
     def run(name,argv,env=None):
         result=subprocess.run(list(map(str,argv)),env=env,capture_output=True,text=True)
@@ -38,7 +44,8 @@ def main():
     run('plain',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/'source.bc','-o',out/'plain.o'])
     env=dict(os.environ,EBPFOS_TYPE_BTF=str((out/'plain.o').resolve()))
     opt=['opt-18','-load-pass-plugin='+str(args.plugin.resolve())]
-    run('whole-image',[*opt,'-passes=ebpfos-closed-image-nonnull,ebpfos-btf-call-types,verify',
+    passes='-passes='+('' if args.source_only else 'ebpfos-closed-image-nonnull,')+'ebpfos-btf-call-types,verify'
+    run('whole-image',[*opt,passes,
         out/'source.bc','-o',out/'once.bc'],env)
     run('repeat',[*opt,'-passes=ebpfos-btf-call-types,verify',out/'once.bc','-o',out/'twice.bc'],env)
     run('repeat-image',[*opt,'-passes=ebpfos-closed-image-nonnull,ebpfos-btf-call-types,verify',
@@ -55,6 +62,11 @@ def main():
             assert pointer['kind']==2 and storage_size(types,pointer['target'])==extent
             contracts[name].append({t['name'] for t in types.values() if t['kind']==17 and
                 t['target']==identity and struct.unpack('<i',t['payload'])[0]==0})
+        for name in ('optional_pair','conditional_pair','probe_pair'):
+            identity=next(i for i,t in types.items() if t['kind']==12 and t['name']==name)
+            tags={t['name'] for t in types.values() if t['kind']==17 and
+                t['target']==identity and struct.unpack('<i',t['payload'])[0]==0}
+            assert 'arg:readonly' not in tags and 'arg:nonnull' not in tags,(name,tags)
     for values in contracts.values():
         assert values[0]==values[1]==values[2],contracts
         assert values[0]=={'arg:nonnull','arg:readonly'},contracts
