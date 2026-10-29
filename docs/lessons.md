@@ -52,6 +52,7 @@ One section per trap or learned fact; related records share a topic file. Read a
 
 - [CO-RE argument interfaces](lessons/core-argument-interfaces.md) — Native pointer layouts and source access layouts have distinct roles; module argument limits and native context slots remain explicit.
 
+- [Anonymous machine pools](lessons/anonymous-machine-pool-btf.md) — Empty BTF data descriptions and duplicate section names can leave immutable LLVM tables unexportable.
 - [Shared ELF strings](lessons/elf-shared-string-table.md) — LLVM can use one string table for symbols and section names; retain both sets of offsets.
 - [Per-function init sections](lessons/function-sections-in-init.md) — Split init bodies must keep the linker, modpost and objtool's normal init classification.
 - [Retired AOT alternatives](lessons/aot-orphan-alternatives.md) — Linker: removing an alternative record must also retire its unreachable code, preserving shared entries and local branch closure.

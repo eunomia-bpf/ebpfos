@@ -13,6 +13,75 @@ import subprocess
 from tools.aot.elf import ELF, RELA
 
 
+def describe_machine_pools(image, selected, namespace):
+    """Describe untyped LLVM machine pools without changing instructions.
+
+    LLVM can leave an empty DATASEC for anonymous tables, or emit several
+    ELF sections with that same name. Give each actual allocation its own
+    byte extent so libbpf and AOT export identify the right read-only map.
+    Existing source types and all existing BTF IDs remain intact.
+    """
+    btf = next(section for section in image.sections if section.name == '.BTF')
+    blob = btf.data
+    header = list(struct.unpack_from('<HBBIIIII', blob))
+    size, type_at, type_size, str_at, str_size = header[3:]
+    types = blob[size+type_at:size+type_at+type_size]
+    strings = bytearray(blob[size+str_at:size+str_at+str_size])
+    records, datasecs, offset = [], {}, 0
+    while offset < len(types):
+        name, info, _ = struct.unpack_from('<III', types, offset)
+        kind, count = info >> 24 & 31, info & 65535
+        extra = {1: 4, 3: 12, 4: count*12, 5: count*12, 6: count*8,
+                 13: count*8, 14: 4, 15: count*12, 17: 4, 19: count*12}.get(kind, 0)
+        if kind == 15:
+            datasecs[ELF.string(strings, name)] = (len(records), count)
+        records.append(types[offset:offset+12+extra])
+        offset += 12+extra
+    names = {image.sections[index].name for index in selected
+             if datasecs.get(image.sections[index].name, (None, 0))[1] == 0}
+    if not names:
+        return
+
+    def string(value):
+        at = len(strings)
+        strings.extend(value.encode()+b'\0')
+        return at
+
+    def record(value):
+        records.append(value)
+        return len(records)
+
+    byte = record(struct.pack('<IIII', string('__aot_pool_byte'), 1 << 24, 1, 8))
+    index_type = record(struct.pack('<IIII', string('__aot_pool_index'), 1 << 24, 4, 32))
+    claimed = set()
+    # Include unnamed, unreferenced duplicates too: libbpf creates their maps
+    # even when this particular function never loads their address.
+    for index, section in enumerate(image.sections):
+        original = section.name
+        if (original not in names or section.header[1] != 1 or
+                section.header[2] & 7 != 2 or not section.data):
+            continue
+        if original in claimed:
+            section.name = f'.rodata.aot.{index}'
+        claimed.add(original)
+        symbol = f'__aot_pool_bytes_{index}'
+        array = record(struct.pack('<IIIIII', 0, 3 << 24, 0,
+                                   byte, index_type, len(section.data)))
+        variable = record(struct.pack('<IIII', string(symbol), 14 << 24, array, 1))
+        image.add_global(symbol, index, size=len(section.data))
+        image.symbols[-1][1] = 0x11  # STB_GLOBAL | STT_OBJECT
+        description = struct.pack('<IIIIII', string(section.name),
+            (15 << 24) | 1, len(section.data), variable, 0, len(section.data))
+        existing = datasecs.get(original) if section.name == original else None
+        if existing is not None:
+            records[existing[0]] = description
+        else:
+            record(description)
+    types = b''.join(records)
+    header[4:8] = [0, len(types), len(types), len(strings)]
+    btf.data = struct.pack('<HBBIIIII', *header)+blob[24:size]+types+strings
+
+
 def tag_functions(blob, bindings):
     """Append DECL_TAG records without changing any existing BTF type ID."""
     header = list(struct.unpack_from('<HBBIIIII', blob))
@@ -113,6 +182,7 @@ def pool(source, output, sidecar, names, namespace):
         data.add_section('.group.'+sections[index], struct.pack('<'+'I'*(1+len(group)), 1, *group),
                          kind=17, link=data.symtab, info=signatures[index], align=4, entsize=4)
     data.add_section('.note.GNU-stack', b'')
+    describe_machine_pools(image, sections, namespace)
     btf = next(section for section in image.sections if section.name == '.BTF')
     btf.data = tag_functions(btf.data, {image.sections[i].name: name for i, name in sections.items()})
     data.write(sidecar)

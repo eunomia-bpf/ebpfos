@@ -5,3 +5,4 @@ JIT-address-input-diagnostic,diagnostic only,145,results/aotall-a3/jit-address-d
 JIT-call-descriptor-lifetime,KVM export class repaired: 115/115 exports; previously 61/115 with 54 errno 2,145,results/aotall-a3/jit-call-lifetime
 finite-pointer-result-restoration,5 compiler outputs recovered; KVM exports 4 roots and 2 helpers; 1 root load refusal,47,results/aotall-a3/packaging-retry.csv;results/aotall-a3/packaging-retry-export
 finite-pointer-result-complete-class,22 compiler outputs recovered; KVM exports 21 roots and 2 helpers trusted; 1 root load refusal; 38 assembly-role imports remain,60,results/aotall-a3/packaging-native-results.csv;results/aotall-a3/packaging-native-results-export
+anonymous-machine-pool-BTF,all original export-95 roots and the CFG follow-on export; real verifier-first load and AOT export pass,37,results/aotall-a3/machine-pool-class-export;results/aotall-a3/machine-pool-reproduction
