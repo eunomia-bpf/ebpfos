@@ -21,16 +21,22 @@ struct NativeLinkageNames : PassInfoMixin<NativeLinkageNames> {
           scope->getAnnotations(),scope->getTargetFuncName());
       ebpfos::rebaseDebugSubprogram(function,replacement);changed=true;
     }
-    // A fully inlined function can leave only an unnamed DW_TAG_subprogram
-    // containing its static variables. Retain each surviving allocation's
-    // actual linkage name in its ordinary debug declaration before emission.
-    // No instruction, allocation or source type changes.
+    // Constant merging can place a C variable in a private constant pool.
+    // Private assembler labels disappear from the ELF symbol table. Keep a
+    // local object symbol when a real named C declaration still describes
+    // these bytes; anonymous literals keep their ordinary private linkage.
+    // Retain the final linkage in debug data for file and function statics,
+    // including functions whose native debug scope disappears after inlining.
+    // No instruction, initializer, allocation extent or source type changes.
     DenseMap<DIGlobalVariable *,GlobalVariable *> owners;
     for(GlobalVariable &global:module.globals())if(global.hasInitializer()) {
       SmallVector<DIGlobalVariableExpression *,2> descriptions;global.getDebugInfo(descriptions);
       for(auto *description:descriptions) {
         auto *variable=description->getVariable();
-        if(!variable->isLocalToUnit() || !isa_and_nonnull<DILocalScope>(variable->getScope()))continue;
+        if(!variable->isLocalToUnit() || variable->getName().empty())continue;
+        if(global.isConstant() && global.hasPrivateLinkage()) {
+          global.setLinkage(GlobalValue::InternalLinkage);changed=true;
+        }
         auto [where,inserted]=owners.try_emplace(variable,&global);
         if(!inserted && where->second!=&global)where->second=nullptr;
       }

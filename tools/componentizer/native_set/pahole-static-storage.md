@@ -2,7 +2,7 @@
 
 Apply `pahole-static-storage.patch` to upstream dwarves/pahole v1.31
 (`1f2805b6`). It extends the existing `global_var` feature to function-local
-static storage. Use this encoder through the normal image builder's `--pahole`
+static storage and matches file statics by their actual ELF allocations too. Use this encoder through the normal image builder's `--pahole`
 argument. Also apply `pahole-linkage-name.patch` when DWARF source names differ
 from native symbol names. It reads standard DW_AT_linkage_name with the MIPS
 fallback and matches an actual ELF symbol. Suffixed functions keep separate
@@ -22,8 +22,8 @@ and exact extent. It publishes that object's actual ELF name, including any
 function prefix or LTO suffix. It accepts only a single address location;
 computed values, split storage, TLS, executable/nonallocated sections,
 interior aliases, exact aliases and incompatible extents refuse. The existing
-native DWARF type and all its annotations supply the VAR value type. Existing
-top-level emission is unchanged. Encoding a VAR establishes no pointer trust,
+native DWARF type and all its annotations supply the VAR value type. External
+variable emission is unchanged. Encoding a VAR establishes no pointer trust,
 nullability, write authority or persistent lifetime; the source importer and
 verifier continue checking those separately.
 

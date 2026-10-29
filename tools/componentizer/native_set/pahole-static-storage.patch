@@ -1,7 +1,7 @@
 --- a/btf_encoder.c
 +++ b/btf_encoder.c
 @@ -2366,0 +2367,40 @@
-+/* A nested static has a lexical name, while its addressable ELF symbol can
++/* A C static has a lexical name, while its addressable ELF symbol can
 + * contain the enclosing function and an LTO suffix. Select the real symbol by
 + * its native address, section and full DWARF extent, never by suffix stripping.
 + * Aliased allocations cannot be published through a name-based VAR binding.
@@ -42,27 +42,27 @@
 +}
 +
 @@ -2388,0 +2429 @@
-+		bool nested = !var->top_level;
++		bool local = !var->top_level || !(var->spec ? var->spec : var)->external;
 @@ -2410 +2451,8 @@
 -		if (!var->top_level || var->artificial || var->scope != VSCOPE_GLOBAL)
 +		if (var->artificial || var->scope != VSCOPE_GLOBAL)
 +			continue;
 +		/* A leading address followed by dereferences/arithmetic denotes a
 +		 * computed value, not an allocation of the declared source type.
-+		 * Keep the existing top-level encoding unchanged in this extension.
++		 * Keep the existing external-variable encoding unchanged.
 +		 */
-+		if (nested && (!(encoder->encode_vars & BTF_VAR_GLOBAL) ||
-+		    var->location.exprlen != 1))
++		if ((!var->top_level && !(encoder->encode_vars & BTF_VAR_GLOBAL)) ||
++		    (local && var->location.exprlen != 1))
 @@ -2441,2 +2489,3 @@
 -		if (addr == 0 && !variable_in_sec(encoder, name, shndx))
 -			continue;
-+		if (!nested && addr == 0 && !variable_in_sec(encoder, name, shndx))
++		if (!local && addr == 0 && !variable_in_sec(encoder, name, shndx))
 +			continue;
-+		/* Check the selected ELF name below for nested statics. */
++		/* Check the selected ELF name below for local statics. */
 @@ -2474,0 +2524,7 @@
 +		}
 +
-+		if (nested) {
++		if (local) {
 +			name = btf_encoder__static_storage_name(encoder, shndx,
 +				addr + encoder->secinfo[shndx].addr, size);
 +			if (!name || !btf_name_valid(name))

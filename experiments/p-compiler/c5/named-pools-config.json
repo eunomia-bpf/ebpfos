@@ -1,0 +1,58 @@
+{
+  "rule": "Retain a local ELF object symbol for a private constant pool carrying a real named local C declaration. Preserve its exact initializer, extent, source types and unnamed-address flags. Native debug records retain its actual linkage. Encode file statics with the same exact DWARF address, section and full ELF extent rule as function statics.",
+  "production": [
+    "tools/componentizer/whole_kernel/native_linkage_names.cpp",
+    "tools/componentizer/native_set/pahole-static-storage.patch"
+  ],
+  "failure_source": "experiments/wk-whole-kernel/w4/native-functions/native-*.csv; retained results/p-c5/storage-class-after/bindings.json",
+  "selected_class": "Storage remains the largest remaining P compiler class in the completed retained-W2 census: 2336 overlapping components and 2874 affected functions. The earlier own-function storage population is 213. Different recipes and units do not establish a compiler gain.",
+  "source_example": {
+    "symbol": ".str.1.934",
+    "declaration": "str__timer__trace_system_name",
+    "bytes": 6,
+    "selection": "tools/componentizer/native_set/test_native_pool_input.cpp selects a real private file-static constant from the prepared source; no symbol list in production."
+  },
+  "baseline": "The old native image refuses the renamed source object with missing or ambiguous image VAR. Retaining only the LLVM/ELF symbol also refuses: file-static BTF used the lexical C name. Both raw failures remain; neither reached guest execution.",
+  "baseline_raw": [
+    "results/p-c5/named-pools-before-v1/production-storage.log.gz",
+    "results/p-c5/named-pools-guest-v1/production-storage.log.gz"
+  ],
+  "preserved": "Anonymous literals retain private linkage. Complete source declaration identity, all real C contracts, allocation uniqueness and overlap checks, physical layout, lifetime and writer rules remain. No source initializer is placed in private program storage. Variable feature selection remains unchanged; ordinary var-only mode does not include non-per-CPU storage.",
+  "host_tests": [
+    "tools/componentizer/whole_kernel/test_native_named_pools.py",
+    "tools/componentizer/whole_kernel/test_native_static_linkage.py"
+  ],
+  "host_checks": "Identical native text and constant bytes; repeat-stable LLVM preparation; the exact ELF allocation name becomes a BTF VAR under global_var; anonymous literals remain private. External variable specifications retain existing emission and do not become local storage.",
+  "native_build": "JOBS=2 NATIVE_LTO_PLUGIN=/var/tmp/orgt-test-tools/whole_kernel-native_linkage_names.so PAHOLE=/workspaces/ebpfos-p-inputs/c5/native-pool-encoder/pahole python3 tools/compiler.py whole-kernel build-source-image /workspaces/ebpfos-p-inputs/c4/record-result-source /var/tmp/ebpfos-p/c4/result-kernel-build/.config /var/tmp/ebpfos-p/c4/result-kernel-build /workspaces/ebpfos-p-inputs/c5/native-pools-v3",
+  "guest_test": "tools/componentizer/native_set/test_function_static_guest.py",
+  "guest_arguments": [
+    "--work",
+    "/var/tmp/ebpfos-p/c5/named-pools-guest-v3",
+    "--out",
+    "/workspaces/repository/results/p-c5/named-pools-guest-v3",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c5/native-pools-v3/bzImage",
+    "--vmlinux",
+    "/workspaces/ebpfos-p-inputs/c5/native-pools-v3/vmlinux",
+    "--source",
+    "/workspaces/ebpfos-p-inputs/c5/native-pools-v3/linked-ir.bc",
+    "--symbol",
+    ".str.1.934",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c5/bit-count-codegen-v2",
+    "--reader",
+    "/workspaces/repository/tools/componentizer/native_set/pooled_static_reader.c",
+    "--extent",
+    "6"
+  ],
+  "execution_scope": "Extract one real immutable file-static C object that ConstantMerge placed in a private pool; retain its actual debug declarations under a changed source LLVM spelling, and link a bounded source reader. Production binding imports the actual kernel allocation. The same reader and original data compile separately to native x86 in the guest. This does not compile or verify the original enclosing Linux function.",
+  "whole_image_effect": "Unmeasured. This is an intermediate C5 implementation; C5 remains open. WK owns the milestone census.",
+  "compiler_identity": "Ubuntu clang version 18.1.3 (1ubuntu1); modified upstream LLVM BPF 18.1.3 with C3/C4/C5 target rules; matching C4 native kernel source with default native preparation and updated upstream dwarves v1.31 static-storage rule.",
+  "tiers": "Ordinary syscall entry and one independently verified global reader; zero static caller-context fallbacks and no scope options.",
+  "final_native_preparation": "Rebuild Kbuild final vmlinux and bzImage with the final static encoder, reusing the unchanged full-LTO source object from v2. Raw results/p-c5/named-pools-native-build-v3.log; from-scratch driver recipe above produces the same rule. External variable attributes follow a DWARF specification when present.",
+  "source_selection_input": "/workspaces/ebpfos-p-inputs/c5/native-static-v1/linked-ir.bc",
+  "KVM_result": "4096 separate-native comparisons match against the final image, reading the actual native allocation in place; raw results/p-c5/named-pools-guest-v3/function-static/.",
+  "ranking_refresh": "experiments/wk-whole-kernel/census-by-component/results.csv",
+  "intermediate_inputs": "To relieve workspace pressure, the v1/v2 linked-ir.bc and vmlinux inputs are retained losslessly as .gz beside their original paths; decompress to restore those recorded commands. The final v3 inputs and the original baseline native-static-v1 remain directly usable.",
+  "full_suite": "make test has run twice: the first retained an obsolete test failure during concurrent SCREEN cleanup, and the second ended with a truncated host log and exit 2. A fresh complete suite is running with node-disk diagnostics; no full-suite pass is claimed yet."
+}

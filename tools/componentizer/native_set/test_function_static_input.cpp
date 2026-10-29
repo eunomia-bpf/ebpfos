@@ -17,7 +17,8 @@ int main(int argc,char **argv)
  if(!source||!reader)return 3;
  auto *global=source->getGlobalVariable(argv[3],true);
  auto *type=global?dyn_cast<ArrayType>(global->getValueType()):nullptr;
- if(!type||type->getNumElements()!=32||!type->getElementType()->isIntegerTy(8)||
+ auto *declaration=reader->getGlobalVariable("source_local_table",true);
+ if(!type||!declaration||declaration->getValueType()!=type||!type->getElementType()->isIntegerTy(8)||
      !global->isConstant()||!global->hasDefinitiveInitializer())return 4;
  global->setName("source_local_table");global->setLinkage(GlobalValue::ExternalLinkage);
  global->setVisibility(GlobalValue::DefaultVisibility);

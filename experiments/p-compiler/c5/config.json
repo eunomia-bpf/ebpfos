@@ -1,11 +1,11 @@
 {
   "status": "in_progress",
-  "evidence": "Completed W4 source failure records rank storage as the largest remaining P compiler class after the ABI extraction repair now merged by EXTRACT.",
+  "evidence": "Completed component census using the retained W2 recipe keeps native storage as the largest remaining P compiler class after the merged C4/EXTRACT ABI rules; this census does not measure the current P pipeline.",
   "latest_historical_class_table": "experiments/u-verifier/percpu-20261028/native-failure-classes.csv",
   "reason": "Operator directs P to use the latest completed failure records now and re-rank when WK publishes its refreshed measurement. The measurement is not a blocker.",
   "required_kernel": "7eecebfa4ee9dbcae3d6605f2f102233f41f417b",
   "compiler": "/workspaces/ebpfos-p-inputs/c4/record-buffer-codegen-v2",
-  "next_action": "Repair kernel-global storage binding with one generic compiler rule; retain real native allocation identity and source layout; validate affected recorded cases and real KVM.",
+  "next_action": "Land generic native storage rules against actual allocations; keep remaining layout and lifetime obligations and whole-native fallback. Re-rank on completed component results; WK owns milestone whole-image gain.",
   "recovery": {
     "code": "tools/eval/whole_image/run.py::compile_all",
     "scope": "Stop the current compilation extractors after a worker infrastructure exception; preserve the first exception and completed rows. No native Linux function or refusal policy changes.",
@@ -14,8 +14,8 @@
     "KVM_config": "queue-config.json",
     "running_snapshot": "WK owns recovery of the frozen current census; this source change is for the normal driver and resume path."
   },
-  "ranking_source": "experiments/wk-whole-kernel/w4/analysis.md",
-  "selected_class": "renamed function-static native allocations",
+  "ranking_source": "experiments/wk-whole-kernel/census-by-component/analysis.md",
+  "selected_class": "named C constant pools without native storage symbols",
   "recorded_class_functions": 213,
   "current_rule": "Native linker labels keep scalar address bits for every source use; source operands and global mutability are preserved. LLVM treats data addresses and interior function addresses as indirect callees.",
   "rule_configuration": "kernel-symbol-config.json",
@@ -32,12 +32,15 @@
   "runtime_constant_configuration": "runtime-constants-config.json",
   "native_image_rule": "Production storage pass consumes EBPFOS_NATIVE_IMAGE, including its BTF, ELF allocation extents and DWARF. Source recipes pass native_image through the existing compiler environment; detached BTF remains available to other passes.",
   "native_image_configuration": "native-image-config.json",
-  "recorded_class_components": 2335,
+  "recorded_class_components": 2336,
   "recorded_class_functions_scope": "213 historical own-function rows, separate from W4 overlapping component counts",
   "bit_count_rule": "LLVM BPF expands CTTZ/CTLZ and their undefined-zero forms at both legal integer widths. Population count uses LLVM standard arithmetic expansion through the target custom-lowering entry to prevent the generic trailing-zero expander from choosing a constant-pool table.",
   "bit_count_configuration": "bit-count-config.json",
   "frame_rule": "p-x86-lower finishes depth-zero frameaddress/returnaddress through existing KOperations. If no supplied table exists and matching image BTF is provided, shared descriptor ABI discovery supplies the same full known-instruction table as the earlier pass. Supplied bindings stay authoritative.",
   "frame_configuration": "frame-config.json",
   "function_static_rule": "Match renamed function statics by source declaration and enclosing function, or explicit native debug linkage retained by default native preparation. Require one exact native allocation and unchanged existing type, extent, lifetime and ambiguity checks.",
-  "function_static_configuration": "function-static-config.json"
+  "function_static_configuration": "function-static-config.json",
+  "native_pool_rule": "Retain internal linkage for private constant pools with a named local C declaration, keeping initializer, extent and unnamed-address flags. Native BTF selects file and function statics by the same exact DWARF address, section and ELF extent; existing type, overlap and lifetime checks remain.",
+  "native_pool_configuration": "named-pools-config.json",
+  "recorded_class_component_functions": 2874
 }

@@ -726,17 +726,25 @@ fully inlining its enclosing function. The actual allocation and the variable's
 own source declaration survive. Do not infer a function identity from its
 compiler-generated symbol spelling or select another same-shaped allocation.
 
-The default native preparation pass retains each surviving function-static
+The default native preparation pass retains each surviving named local C
 allocation's final linkage name in its ordinary debug declaration. The source
 IR and native DWARF then carry the same explicit identity. The binder checks
-the source checksum, declaration line and C name, plus that linkage or an
-available enclosing-function declaration, and still requires one exact native
-allocation with matching layout and lifetime. Only requested source
+the source checksum, declaration line and C name. A function static also
+uses that linkage or an available enclosing-function declaration. Every case
+still requires one exact native allocation with matching layout and lifetime. Only requested source
 declarations enter its location cache; automatic variables do not populate a
 whole-kernel cache. Header instances with an optimized-out competing allocation
-remain ambiguous. The preparation changes debug data alone; the host test
-compares native text and constant bytes unchanged. Focused compilation and KVM
-outcomes, including the initial unnamed-scope refusal, are retained in
+remain ambiguous. Constant merging also leaves real C objects under private
+LLVM labels that disappear from ELF. Keep internal linkage for a constant
+pool carrying a named local C declaration; anonymous literals remain private.
+The native BTF encoder must select file statics by the same exact DWARF
+address, section and extent rule as function statics. Publishing their lexical
+C names instead loses renamed allocations during storage finalization, even
+when the ELF symbol and source identity already match. Source declaration,
+allocation overlap, type and lifetime checks still apply. Host tests compare
+native text and constant bytes unchanged and require the actual ELF name in
+BTF. Focused compilation and KVM outcomes, including the initial unnamed-scope
+and missing-VAR refusals, are retained in
 [P's lane CSV](../../experiments/p-compiler/results.csv).
 
 The [October18 complete source-static class comparison/CSVs](../../experiments/u-imports/source-static-uses-20261018/analysis.md) separates declaration identity from address uses: calls, stores and publication do not change which original native allocation a declaration denotes. Retain the same unique source/native identity and full physical layout checks, then check every actual access and stored value normally. A header static can have one allocated native instance and another optimized-out declaration; dropping the latter falsely makes the first unique. Retain all undecodable or unlocated matching declarations as unresolved. The native host counterexample returns 1 and 2; the old lookup selects the wrong instance, while the corrected strict lookup refuses without emitting an object. The incorrect BPF is never executed. Eighteen paired controls pass. The complete 780-root class plus 52 controls resolves 473 live refusals in 469 roots and advances 462, but later native bindings and verifier checks leave admissions at 41 in both arms. No field read hint, pointer capability, writer authority or verifier limit follows from storage identity.

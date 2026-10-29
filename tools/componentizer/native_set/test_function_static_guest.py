@@ -1,4 +1,4 @@
-"""Renamed function statics bind to and read the real native allocation."""
+"""Renamed C statics bind to and read the real native allocation."""
 import argparse
 import csv
 import gzip
@@ -19,6 +19,8 @@ def test_function_static(guest_arguments):
     for name in ['work', 'out', 'image', 'vmlinux', 'source', 'codegen']:
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--symbol', required=True)
+    parser.add_argument('--reader', type=Path)
+    parser.add_argument('--extent', type=int, default=32)
     args = parser.parse_args(guest_arguments)
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True);out.mkdir(parents=True, exist_ok=True)
@@ -33,11 +35,12 @@ def test_function_static(guest_arguments):
         result.check_returncode()
         return result
 
-    # The selected object retains the real function-scoped source debug data.
+    # The selected object retains the real C source debug declaration.
     # No source initializer is installed in program-private map storage.
     run('select', ['llvm-extract-18', '--glob=' + args.symbol, args.source.resolve(), '-o', work / 'selected.bc'])
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-fshort-wchar']
-    run('reader', [*flags, '-emit-llvm', '-c', here / 'function_static_reader.c', '-o', work / 'reader.bc'])
+    run('reader', [*flags, '-DPOOL_SIZE=' + str(args.extent), '-emit-llvm', '-c',
+        args.reader.resolve() if args.reader else here / 'function_static_reader.c', '-o', work / 'reader.bc'])
     fixture = build('native_set/test_function_static_input.cpp')
     run('rename', [fixture, work / 'selected.bc', work / 'reader.bc', args.symbol, work / 'source.bc'])
     storage = build('native_set/kernel_global_storage_pass.cpp', plugin=True)

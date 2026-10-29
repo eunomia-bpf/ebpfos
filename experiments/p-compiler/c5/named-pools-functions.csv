@@ -1,0 +1,3 @@
+program,function,tier,verification,scope_options,static_fallbacks,raw
+function_static,function_static,ordinary,entry,none,0,results/p-c5/named-pools-guest-v3/function-static/static.verifier.gz
+function_static,local_static_read,ordinary,independent global,none,0,results/p-c5/named-pools-guest-v3/function-static/static.verifier.gz
