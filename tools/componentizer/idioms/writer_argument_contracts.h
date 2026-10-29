@@ -115,6 +115,9 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
       scope->getType()->getCC(),debug.getOrCreateTypeArray(physical).get()));
   scope->replaceRetainedNodes(debug.getOrCreateArray(retained));debug.finalize();
   for(auto [index,extent,required,source,byteWriter]:writers) {
+    // A generated entry requirement is not an original source non-NULL fact.
+    if(required)
+      function.getArg(index-1)->addAttr(Attribute::get(context,InferredMemoryContractAttribute));
     if(instructionReaders)
       function.getArg(index-1)->addAttr(Attribute::get(context,"ebpfos.instruction.reader.extent",std::to_string(extent)));
     else if(byteWriter)

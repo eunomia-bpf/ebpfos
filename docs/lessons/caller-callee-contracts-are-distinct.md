@@ -4,6 +4,16 @@ A caller's entry arguments and final result need not match the arguments and res
 
 ## What happened
 
+The October 29 A2 publication check found the same distinction missing from
+byte-memory argument metadata. The producer emitted `arg:nonnull` without
+marking that requirement as compiler-generated. A later read-only pass then
+used it as an original source precondition, so three repeated-pass controls
+failed to converge. The producer now records the existing inferred-contract
+attribute; the source/compiler distinction survives instruction-reader and
+byte-writer preparation. The repair changes no executable instruction or
+LLVM nonnull assumption. The controls and original failures remain under
+`results/aotlink-a2/contract-origin-*.log` and `make-test-repaired.log`.
+
 On 2026-09-19 [0645f35a](https://github.com/eunomia-bpf/ebpfos/commit/0645f35a66b2a10d31c1a39538d032fd7f22002e) expanded the old source-component generator beyond tail-only imports. It linked the original scalar caller IR with a typed call shim so the caller could add seven to the provider's result instead of returning that result directly. This was a limited stateless, one-import path, still requiring exact forwarded arguments and equal caller/provider return types.
 
 [06f54039](https://github.com/eunomia-bpf/ebpfos/commit/06f5403909289978b856e16816bd894a2a7b12b6), the same day, made the wrong-target negative use that generated caller too and required no output after ENOENT. The retained [whole guest log](https://github.com/eunomia-bpf/ebpfos/blob/06f5403909289978b856e16816bd894a2a7b12b6/results/component-nontail-call-kvm-20260919/stdout.log) reports input/provider/caller values 35/42/49 and 100/108/115, state 10 and invalid-target ENOENT. The [runner](https://github.com/eunomia-bpf/ebpfos/blob/06f5403909289978b856e16816bd894a2a7b12b6/tests/component-call-execution/run-kvm.sh) selects four-vCPU KVM; the guest identifies dirty Linux `7.1.8-gf0b1527827ee` #12 with the old component nucleus and native runtime calls. Its `verifier=ADMITTED jit=EXECUTED` marker is bounded evidence for that fixture, not unchanged-stock or full compiled Linux closure credit. This lane read the retained output and reran nothing.
