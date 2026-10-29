@@ -11,6 +11,18 @@ with no extra call or run-time check. The panic ring buffer is retained in
 `results/aotall-a3/growth-logbuf.txt`; the host conversion control passes,
 while the larger corrected image remains under construction.
 
+The October 29 [native variadic setup class](../../experiments/p-compiler/c5-varargs/analysis.md)
+exposes a related distinction at load time: the full source variadic prototype
+is retained, but its ellipsis is not a physical named argument. The native
+frame planner rejected it before trusted preparation. Deriving the fixed
+prefix only for trusted frame layout lets 77 newly emitted Linux roots load
+and JIT; four other emitted roots retain their actual load failures. The
+ordinary verifier still rejects the prototypes. Genuine C argument-list
+controls pass 4,096 KVM comparisons across five fields, without a safety-proof
+claim. The frozen export driver labels failed loads `native`, and failed
+export requests retain default tier fields; these do not describe compiler/JIT
+verdicts.
+
 The next larger boot exposed the same boundary problem for aggregate results:
 `timestamp_truncate` still wrote the census result buffer while native Linux
 expected RAX/RDX. Restore the recorded `ebpfos.integer.result` storage type

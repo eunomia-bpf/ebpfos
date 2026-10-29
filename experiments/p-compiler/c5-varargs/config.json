@@ -1,0 +1,171 @@
+{
+  "ranking": "experiments/u-verifier/x4-component-contracts/compile-class-order.csv",
+  "source": "results/wk-20261029T024158Z/rows",
+  "stages": [
+    [
+      "source-control",
+      [
+        "source-control"
+      ],
+      "ebpfos-source-control,verify"
+    ],
+    [
+      "idioms",
+      [
+        "loop-counts",
+        "sections",
+        "clamp",
+        "fences"
+      ],
+      "ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+    ],
+    [
+      "assembly",
+      [
+        "kop-bindings",
+        "assembly"
+      ],
+      "ebpfos-koperation-bindings,p-x86-lower,verify"
+    ],
+    [
+      "constant-data",
+      [
+        "tables"
+      ],
+      "ebpfos-constant-table-loads,verify"
+    ],
+    [
+      "kernel-globals",
+      [
+        "kernel-globals"
+      ],
+      "ebpfos-native-kernel-globals,verify"
+    ],
+    [
+      "optimize",
+      [
+        "memory",
+        "bounds",
+        "cttz",
+        "returns",
+        "offsets",
+        "loop-counts"
+      ],
+      "function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+    ],
+    [
+      "stack-records",
+      [
+        "stack-records"
+      ],
+      "function(ebpfos-stack-record-choices),verify"
+    ],
+    [
+      "memory-lowering",
+      [
+        "assembly"
+      ],
+      "p-x86-memory-lower"
+    ],
+    [
+      "object-arguments",
+      [
+        "types"
+      ],
+      "ebpfos-btf-native-object-arguments,verify"
+    ],
+    [
+      "refine",
+      [
+        "induction",
+        "loop-counts",
+        "scaled",
+        "rounded",
+        "identities",
+        "roundtrips",
+        "tables",
+        "scalar-switches"
+      ],
+      "function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-scalar-computations,verify"
+    ],
+    [
+      "types",
+      [
+        "types",
+        "abi",
+        "subprograms",
+        "fences",
+        "wide-integers"
+      ],
+      "ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-component-subprograms,verify"
+    ],
+    [
+      "assembly-requirements",
+      [
+        "assembly"
+      ],
+      "p-x86-require-lowered,verify"
+    ]
+  ],
+  "question": "Can one generic LLVM BPF rule lower the complete retained variadic-setup failure class and move its Linux function bodies from native to trusted or verified eBPF?",
+  "class": "native INTEGER variadic setup",
+  "inputs": "/workspaces/compile2-inputs/varargs-class",
+  "compiler": "/workspaces/compile2-inputs/varargs-compiler",
+  "backend_build": "/workspaces/compile2-inputs/native-varargs",
+  "source_image": "/workspaces/compile2-inputs/source-image",
+  "kernel_build": "/workspaces/compile2-inputs/varargs-kernel",
+  "kernel_source": "/workspaces/ebpfos-p-inputs/c4/record-result-source",
+  "kernel_patch": "results/compile2-varargs/kernel.patch",
+  "compiler_rule": "tools/componentizer/whole_kernel/llvm_bpf/native-varargs.patch",
+  "source_abi_description": "tools/componentizer/idioms/native_va_lists.h",
+  "class_selection": "68 va_start failures exposed by the completed va_end repair, 12 original va_start failures and one unused variadic definition in the October 29 compile records. Sorted by original function ID, no caller or function exclusion.",
+  "scope": "Complete affected own-function class only; WK owns the whole-image census. Source loads do not execute or replace these Linux roots. Trusted loads retain the full source variadic prototype and establish no safety proof.",
+  "compiler_identity": "Upstream LLVM BPF 18.1.3 rebuilt against the installed LLVM 18.1.3 SDK, with the existing native ABI patches and native-varargs.patch. Native fixture oracle: Ubuntu clang 18.1.3, x86-64 Linux, no SSE/MMX/x87.",
+  "compilation_raw": "results/compile2-varargs/class-final",
+  "packaging_raw": "results/compile2-varargs/packaging",
+  "differential_test": "tools/componentizer/whole_kernel/test_native_varargs_guest.py",
+  "host_tests": "tools/componentizer/whole_kernel/test_native_varargs.py;tools/componentizer/whole_kernel/test_native_va_lists.py",
+  "kernel_upstream_companion": "Existing trusted native variadic-call preparation from kernel commit 3e21b9052, copied into the retained P source family; raw results/compile2-varargs/upstream-native-varargs.patch. The new change is only trusted incoming variadic frame preparation.",
+  "kernel_source_profile": "Retained P C4 source family (experiments/p-native-record-20261028/config.json, kernel base 9d50604beaa1aaa55eedb350ae78161bc4bb2de4), with P native-pool inputs and the separately recorded trusted variadic companions. This is not an unmodified upstream kernel.",
+  "kernel_build_command": "results/compile2-varargs/kernel-command.json",
+  "kernel_build_raw": "results/compile2-varargs/kernel-build.log;results/compile2-varargs/verifier-overlay-build.log",
+  "kernel_memory_constraint": "The copied build had trimmed native objects. Missing objects are rebuilt in the single lane build. The build is paused below 6 GiB available; the local linker launcher also waits for that minimum before linking. No production code or call-path check is added.",
+  "kernel_verifier_command": "results/compile2-varargs/verifier-command.json",
+  "compiler_commit": "f72f15616ed0a7c456ea635fc785e053c7b5b5a0",
+  "reference": [
+    "https://github.com/llvm/llvm-project/blob/llvmorg-18.1.3/llvm/lib/Target/X86/X86ISelLoweringCall.cpp (VarArgsLoweringHelper)",
+    "https://github.com/llvm/llvm-project/blob/llvmorg-18.1.3/llvm/lib/Target/X86/X86ISelLowering.cpp (LowerVASTART)"
+  ],
+  "validation": "make -j2 test PYTHON=/var/tmp/ebpfos-compile2/parallel-python LIT_JOBS=4 with WK_NATIVE_CODEGEN=/workspaces/compile2-inputs/native-varargs-codegen: exit 0; 1781 host tests and 361 compiler tests pass, 21 skipped and 198 unsupported. Focused native list controls: 10 pass. Raw results/compile2-varargs/make-test.log and host-tests.log.",
+  "kernel_companion_commit": "62307d9cd22c3e7b1998f4ab7f6af5bb329c27a8",
+  "source_load_raw": "results/compile2-varargs/source-loads-1/source-loads",
+  "source_load_inputs": "/workspaces/compile2-inputs/varargs-class/bound-load/export/files.json",
+  "source_bindings": "results/compile2-varargs/source-loads-1/bindings.csv",
+  "differential_config": {
+    "tools/componentizer/whole_kernel": [
+      "--work",
+      "/workspaces/compile2-inputs/varargs-guest",
+      "--out",
+      "/workspaces/repository/results/compile2-varargs/guest-3",
+      "--image",
+      "/workspaces/compile2-inputs/varargs-kernel/arch/x86/boot/bzImage",
+      "--codegen",
+      "/workspaces/compile2-inputs/native-varargs-codegen",
+      "--before",
+      "/workspaces/compile2-inputs/compiler/bpf-codegen"
+    ]
+  },
+  "differential_raw": "results/compile2-varargs/guest-3/native-varargs",
+  "outcome": {
+    "compiled": 81,
+    "trusted_loaded": 77,
+    "verified": 0,
+    "load_blocked": 4,
+    "native_codegen": 0,
+    "comparisons": 4096,
+    "fields": 5,
+    "errors": 0
+  },
+  "remaining": "Three real kernel preparation -EINVAL returns and one unresolved native import. Raw driver labels failed loads native, but no LLVM native fallback or JIT inability follows from those labels. They are excluded from the measured 77 successful trusted/JIT moves.",
+  "export_limit": "All 154 separate AOT export requests return E2BIG (7) on the retained P image API. Their zero-initialized tier fields are not successful verifier verdicts. Actual load tiers/JIT sizes come from loads.csv and export.stdout; no AOT installation or Linux-body execution is claimed."
+}

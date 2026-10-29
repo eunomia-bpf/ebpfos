@@ -1,0 +1,4 @@
+run,scope,compiled,verified,trusted_loaded,load_blocked,native_codegen,comparisons,fields,errors,driver_rc,seconds,raw
+guest-2,real C variadic argument-list differential,1,0,0,1,0,,,,7,5.246616849675775,results/compile2-varargs/guest-2/native-varargs
+guest-3,real C variadic argument-list differential,1,0,1,0,0,4096,5,0,0,11.337027424946427,results/compile2-varargs/guest-3/native-varargs
+source-loads-1,complete affected October 29 own-function class,81,0,77,4,0,,,,1,24.86678412463516,results/compile2-varargs/source-loads-1/source-loads
