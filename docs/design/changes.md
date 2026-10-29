@@ -135,3 +135,5 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
   - Layout users, locking and lifetime facts are derived from whole-image analysis.
   - Failure classes get one generic rule each.
   - Item L9.
+
+- **2026-10-29 (AOTALL, trusted-tier preparation):** operator: "Take each function's tier from the verifier: verified when the upstream verifier accepts it, trusted otherwise." Trusted preparation also walks unreachable instruction regions with the upstream CFG validator. Ordinary verification keeps its reachability requirement; invalid branches and jumps into the second half of a long immediate remain rejected. No safety proof or call-path check is added. Real KVM controls and the retained census failure class are recorded in the [A3 controls](../../experiments/aot/a3/controls.csv) and [class results](../../experiments/aot/a3/trusted-cfg-results.csv).

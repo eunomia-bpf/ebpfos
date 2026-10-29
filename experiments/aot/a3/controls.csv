@@ -6,3 +6,5 @@ JIT-call-descriptor-lifetime,KVM export class repaired: 115/115 exports; previou
 finite-pointer-result-restoration,5 compiler outputs recovered; KVM exports 4 roots and 2 helpers; 1 root load refusal,47,results/aotall-a3/packaging-retry.csv;results/aotall-a3/packaging-retry-export
 finite-pointer-result-complete-class,22 compiler outputs recovered; KVM exports 21 roots and 2 helpers trusted; 1 root load refusal; 38 assembly-role imports remain,60,results/aotall-a3/packaging-native-results.csv;results/aotall-a3/packaging-native-results-export
 anonymous-machine-pool-BTF,all original export-95 roots and the CFG follow-on export; real verifier-first load and AOT export pass,37,results/aotall-a3/machine-pool-class-export;results/aotall-a3/machine-pool-reproduction
+trusted-CFG-structural-controls,10/10 decisions per kernel; repaired trusted unreachable bodies execute; malformed jumps remain rejected,20,results/aotall-a3/cfg-baseline;results/aotall-a3/cfg-repaired
+trusted-CFG-census-failure-class,319 roots now load trusted; 318 root bodies and 24 helpers export; 1 export error 95 remains,319,results/aotall-a3/trusted-cfg-class-export

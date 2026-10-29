@@ -1077,6 +1077,8 @@ Recorded 2026-10-29. WK starts W4 immediately and leaves the detached census alo
 
 > Your item is A3: build the ahead-of-time image from every function the census compiles, boot code and __init included. A2 (experiments/aot/a2/analysis.md) linked only W2's 2,561 prepared bodies, so its 1,748 init definitions stayed native.
 
+> Take each function's tier from the verifier: verified when the upstream verifier accepts it, trusted otherwise.
+
 > It is done when every census-compiled function that the JIT accepts runs from the image, the image boots, and the outputs match native.
 
 > 链接时拒绝(推荐)... 这样会损失什么?
