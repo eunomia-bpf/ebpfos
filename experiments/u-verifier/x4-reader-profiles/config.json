@@ -1,0 +1,21 @@
+{
+  "item": "X4",
+  "status": "generic compiler code checkpoint; full compiler suite and KVM pass; host integration retry pending",
+  "failure_class": "caller argument contracts, first in latest completed verifier ranking",
+  "reference": "../x4-required-calls/class-order.csv",
+  "rule": "Settle read-only requirements immediately after scalar byte profiles are emitted. Genuine whole-image caller facts and the actual bounded read-only uses then produce the same argument contract in the first pass and later passes. Reuse the existing upstream fixed-readonly region rule.",
+  "limits": "No new extent, nullness, provenance, lifetime or write authority is inferred. The already-emitted byte extent is unchanged; every caller still proves it. This adds metadata only, no runtime instruction or separate verifier.",
+  "evidence": "Previous compiler emits arg:nonnull first and adds arg:readonly only when invoked again. The corrected single emission retains the same checked sixteen-byte scalar and eight-byte erased-pointer profiles across BTF-only and whole-image reruns, with original executable IR unchanged.",
+  "execution": "On one unchanged patched upstream image, the previous producer rejects wider scalar and erased-pointer callers with read-only input. Candidate executes20,12,9 matching separate native source executables. Short remaining extent and NULL refuse without execution. Both preceding readonly-input regression suites pass.",
+  "kernel_rule": "c55b45ecfdb6cc7c8b0dc638a9aa56d8fd1c8d99",
+  "image": "/workspaces/u-inputs/x4-readonly-arguments/after/bzImage",
+  "compiler_baseline_sha256": "4d051a13ad401180700f8595b98e2fd0490150b7d884b0121a7a7648f5767529",
+  "compiler_candidate_sha256": "5ec8c03653445c4525b48151d04f8e3d8a48bbc67d23312b8c72d23fa601a24b",
+  "compiler_identity": "Exact before and candidate shared objects retained; no unverified pure source identity assigned to a cache binary.",
+  "tests": "Focused compiler controls and full LLVM compiler target pass. The full make -k test run has two failures from the old private-parameter entry-refusal test; that shared test is now updated to native-binding validation. Fresh full retry is running, no full-suite pass claimed.",
+  "inputs": "/workspaces/u-inputs/x4-reader-profiles",
+  "raw": "results/u-x4-reader-profiles",
+  "csv": "../runs.csv",
+  "full_test": "results/u-x4-reader-profiles/make-test-final.log",
+  "gain": "Focused fixture program gain only. Whole-image gain and Linux-function admission unmeasured. X4 remains active and re-ranks on WK refresh without waiting."
+}

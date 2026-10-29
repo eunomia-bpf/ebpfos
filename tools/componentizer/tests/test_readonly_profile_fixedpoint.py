@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Whole-image caller facts and scalar byte profiles settle in one emission."""
+import argparse
+import os
+from pathlib import Path
+import struct
+import subprocess
+
+from tools.componentizer.tests.test_abi_frame_types import btf_types
+from tests.compiler.btf import storage_size
+
+SOURCE=r'''
+typedef unsigned long word;
+const word pairs[4]={7,5,9,11};
+__attribute__((noinline)) word read_pair(const word *p) {
+ return *(const volatile word *)p+*(const volatile word *)(p+1);
+}
+word select_pair(unsigned take) { return read_pair(take ? pairs : pairs+2); }
+__attribute__((noinline)) word read_erased(const void *p) {
+ return *(const volatile word *)p;
+}
+word select_erased(unsigned take) { return read_erased(take ? pairs : pairs+2); }
+'''
+
+def main():
+    parser=argparse.ArgumentParser(__doc__)
+    parser.add_argument('--plugin',type=Path,required=True)
+    parser.add_argument('--out',type=Path,required=True)
+    args=parser.parse_args();out=args.out;out.mkdir(parents=True,exist_ok=True)
+    def run(name,argv,env=None):
+        result=subprocess.run(list(map(str,argv)),env=env,capture_output=True,text=True)
+        (out/(name+'.log')).write_text(result.stdout+result.stderr)
+        result.check_returncode()
+        return result.stdout
+    source=out/'source.c';source.write_text(SOURCE)
+    run('source',['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',
+        '-emit-llvm','-c',source,'-o',out/'source.bc'])
+    run('plain',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/'source.bc','-o',out/'plain.o'])
+    env=dict(os.environ,EBPFOS_TYPE_BTF=str((out/'plain.o').resolve()))
+    opt=['opt-18','-load-pass-plugin='+str(args.plugin.resolve())]
+    run('whole-image',[*opt,'-passes=ebpfos-closed-image-nonnull,ebpfos-btf-call-types,verify',
+        out/'source.bc','-o',out/'once.bc'],env)
+    run('repeat',[*opt,'-passes=ebpfos-btf-call-types,verify',out/'once.bc','-o',out/'twice.bc'],env)
+    run('repeat-image',[*opt,'-passes=ebpfos-closed-image-nonnull,ebpfos-btf-call-types,verify',
+        out/'twice.bc','-o',out/'again.bc'],env)
+    contracts={name:[] for name in ('read_pair','read_erased')}
+    for label in ('once','twice','again'):
+        run(label+'-body',['llvm-diff-18',out/'source.bc',out/(label+'.bc')])
+        run(label+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/(label+'.bc'),'-o',out/(label+'.o')])
+        types=btf_types(out/(label+'.o'))
+        for name,extent in (('read_pair',16),('read_erased',8)):
+            identity=next(i for i,t in types.items() if t['kind']==12 and t['name']==name)
+            prototype=types[types[identity]['target']]
+            pointer=types[struct.unpack_from('<II',prototype['payload'])[1]]
+            assert pointer['kind']==2 and storage_size(types,pointer['target'])==extent
+            contracts[name].append({t['name'] for t in types.values() if t['kind']==17 and
+                t['target']==identity and struct.unpack('<i',t['payload'])[0]==0})
+    for values in contracts.values():
+        assert values[0]==values[1]==values[2],contracts
+        assert values[0]=={'arg:nonnull','arg:readonly'},contracts
+
+if __name__=='__main__':main()

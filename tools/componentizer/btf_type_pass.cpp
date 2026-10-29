@@ -2226,6 +2226,9 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
     tagged+=ebpfos::describeInlinedScalarOutputs(module);
     for(Function &function:module)tagged+=ebpfos::describeInstructionReaderParameters(function);
     for(Function &function:module)tagged+=ebpfos::describeByteWriterParameters(function);
+    // New byte profiles can already have genuine source caller facts. Settle
+    // their read-only contracts before a later invocation changes the ABI.
+    tagged+=ebpfos::describeFixedReadonlyArguments(module);
     // Analyze the original source descriptions before annotating any callee.
     // Otherwise module order could turn a newly emitted callee contract into
     // an apparent source annotation and suppress its caller's closed graph.

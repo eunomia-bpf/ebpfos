@@ -1,0 +1,1 @@
+# RUN: %python -c "from tests.toolchain import build; import subprocess,sys; subprocess.run([sys.executable,'-m','tools.componentizer.tests.test_readonly_profile_fixedpoint','--plugin',str(build('btf_type_pass.cpp',plugin=True)),'--out',r'%t'],check=True)"
