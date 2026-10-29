@@ -3,6 +3,7 @@
 // Shared source BTF/debug matching. These are source type descriptions, not
 // verifier provenance, bounds, ownership, or permission to call a function.
 #include "btf_image.h"
+#include "array_storage_segments.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/BinaryFormat/Dwarf.h"

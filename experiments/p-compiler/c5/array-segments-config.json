@@ -1,0 +1,32 @@
+{
+  "rule": "Accept a physical array initializer split into contiguous array or record segments. The complete native extent, every original element type and its stride must match. Empty runs allocate no cells. Pointer slots and address spaces retain the original element check.",
+  "production": [
+    "tools/componentizer/array_storage_segments.h",
+    "tools/componentizer/btf_storage_types.h"
+  ],
+  "host_test": "tools/componentizer/native_set/test_array_storage_layout.py",
+  "guest_test": "tools/componentizer/native_set/test_storage_array_guest.py",
+  "guest_arguments": [
+    "--work",
+    "/var/tmp/ebpfos-p/c5/storage-array-v1",
+    "--out",
+    "/workspaces/repository/results/p-c5/storage-array-v1",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/native-record-v2-image/bzImage",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c5/linker-address-codegen-v1",
+    "--pahole",
+    "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+    "--before",
+    "/var/tmp/ebpfos-p/c5/array-before/typed-globals"
+  ],
+  "native_encoder": {
+    "path": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+    "version": "v1.31"
+  },
+  "source_class": "Recorded pebs_data_source physical layout is a packed 16-element prefix plus 240 zero elements for its original 256-element array. The rule depends on types and offsets, not symbol or function names.",
+  "native_baseline": "The same C fixture has an allocated native symbol and complete native BTF/DWARF. The previous compiler refuses its physical initializer layout; no baseline guest executes.",
+  "execution_scope": "The production binder first proves the native fixture allocation. A fixture-only helper restores its initializer in independent map storage for comparison against the same C compiled separately for x86. This is not an in-place Linux-storage execution claim.",
+  "members": "One ordinary independently verified global helper plus the ordinary syscall entry; zero static caller-context fallbacks.",
+  "whole_image_effect": "Not measured. Historical failures select the rule; no whole-image compiler or admission count is inferred from the fixture. WK owns that measurement."
+}

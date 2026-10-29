@@ -70,8 +70,7 @@ static bool matchesStorage(ImageTypes &types, Type *value, unsigned id) {
     return matches(types,value,id);
   if (btf_is_array(native)) {
     auto *array=dyn_cast<ArrayType>(value);auto *bound=btf_array(native);
-    if (!array)return false;
-    if (array->getNumElements()==bound->nelems &&
+    if (array && array->getNumElements()==bound->nelems &&
         matchesStorage(types,array->getElementType(),bound->type))return true;
     // BTF flattens C array dimensions. LLVM retains their nesting. Only
     // normalize nonempty array layers; all leaf storage remains checked.
@@ -90,7 +89,10 @@ static bool matchesStorage(ImageTypes &types, Type *value, unsigned id) {
           __builtin_mul_overflow(nativeCount,uint64_t(shape->nelems),&nativeCount))return false;
       element=shape->type;
     }
-    return physicalCount==nativeCount && matchesStorage(types,physical,element);
+    if (physicalCount==nativeCount && matchesStorage(types,physical,element))return true;
+    auto elementBytes=btf__resolve_size(types.image.data,element);
+    return elementBytes>0 && ebpfos::arrayStorageSegments(value,types.layout,elementBytes,
+        [&](Type *member){return matchesStorage(types,member,element);});
   }
   auto *record=dyn_cast<StructType>(value);
   if (!record || (!btf_is_struct(native) && !btf_is_union(native)))return false;

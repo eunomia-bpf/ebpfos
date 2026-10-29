@@ -1,0 +1,3 @@
+function,tier,role,comparisons,static_caller_context_fallbacks,scope
+storage_array,ordinary,syscall entry,4096,0,native fixture binding on host; independent native and map cells in KVM
+array_step,ordinary,independent global member,0,0,native fixture binding on host; independent native and map cells in KVM

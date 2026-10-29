@@ -23,5 +23,7 @@
   "encoded_storage_configuration": "encoded-values-config.json",
   "constant_copy_rule": "Fold known bytes from immutable definitions into the original copy, with unchanged destination obligations and no source allocation import.",
   "constant_copy_configuration": "constant-copies-config.json",
-  "next_known_issue": "Clang can split native array initializers into contiguous packed prefix and zero-tail segments. Check every original element type and stride; do not flatten pointers into bytes."
+  "next_known_issue": "A merged constant can carry both named C and anonymous debug descriptions. Anonymous descriptions currently prevent recovering its named native allocation.",
+  "array_storage_rule": "Match contiguous constructor segments against the original array element type and stride, with identical extent and preserved pointer slots.",
+  "array_storage_configuration": "array-segments-config.json"
 }
