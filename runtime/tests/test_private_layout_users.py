@@ -1,0 +1,68 @@
+"""Layout changes publish all private holders without patching the member."""
+import copy
+import json
+from pathlib import Path
+import subprocess
+
+import pytest
+from tests.toolchain import build
+from runtime.link.layout_users import discover, publication
+
+ROOT=Path(__file__).resolve().parents[2]
+
+
+def prepare_private_users(work,plugin,reader):
+    source=ROOT/'runtime/tests/type_user_functions.c'
+    offset=ROOT/'runtime/tests/type_user_offset.c'
+    flags=['-DRT_USERS_PRIVATE=1']
+    subprocess.run(['clang-18','-g','-O2','-fno-pie','-no-pie',*flags,source,
+        offset,ROOT/'runtime/tests/type_user_host.c','-o',work/'native'],check=True)
+    facts=[]
+    for number,path in enumerate([source,offset]):
+        subprocess.run(['clang-18','-g','-O2',*flags,'-emit-llvm','-c',path,'-o',work/(str(number)+'.bc')],check=True)
+        facts.append(discover(path,flags,['rt_layout'],plugin=plugin,out=work/('users'+str(number)+'.json')))
+    subprocess.run(['llvm-link-18',work/'0.bc',work/'1.bc','-o',work/'source.bc'],check=True)
+    inventory=json.loads(subprocess.check_output([reader,work/'source.bc',work/'native']))
+    catalog=json.loads(subprocess.check_output([reader,work/'source.bc',work/'native','--components']))
+    plan=publication(catalog,facts,inventory,['rt_layout'])
+    return facts,inventory,catalog,plan
+
+
+def test_private_layout_member_publishes_each_holder(tmp_path):
+    plugin=build('migrate/layout_users.cpp',plugin=True)
+    reader=build('component_link/link_units.cpp')
+    facts,inventory,catalog,plan=prepare_private_users(tmp_path,plugin,reader)
+    holders=[c for c in catalog['components']if'layout_sum'in c['members']]
+    assert len(holders)==2
+    assert {tuple(c['entry_points'])for c in holders}=={('rt_users_read',),('rt_users_add',)}
+    assert all(c['private_members']==['layout_sum']for c in holders)
+    assert plan['targets']==['rt_users_add','rt_users_offset','rt_users_read']
+    assert 'layout_sum'in plan['users'] and len(plan['components'])==3
+    # This isolates the private member's closure: holders must be included even
+    # when their own source body has no additional selected layout expression.
+    only_member=copy.deepcopy(facts)
+    for fact in only_member:
+        for record in fact['records']:
+            record['users']=[u for u in record['users']if u['name']=='layout_sum']
+    private=publication(catalog,only_member,inventory,['rt_layout'])
+    assert private['targets']==['rt_users_add','rt_users_read']
+    assert private['users']==['layout_sum']
+    for reason in ['unresolved_native_ranges','unresolved_inline_records']:
+        bad=copy.deepcopy(inventory)
+        next(r for r in bad['functions']if r['function']=='layout_sum')[reason]=1
+        with pytest.raises(ValueError,match='source user unit refused'):
+            publication(catalog,facts,bad,['rt_layout'])
+    blocked=copy.deepcopy(catalog)
+    next(c for c in blocked['components']if c['entry_points']==['rt_users_add'])['replaceable']=False
+    with pytest.raises(ValueError,match='not replaceable'):
+        publication(blocked,only_member,inventory,['rt_layout'])
+    missing=copy.deepcopy(catalog)
+    for c in missing['components']:
+        c['members']=[m for m in c['members']if m!='layout_sum']
+        c['source_functions']=[m for m in c['source_functions']if m!='layout_sum']
+    with pytest.raises(ValueError,match='missing user entry or private holder'):
+        publication(missing,only_member,inventory,['rt_layout'])
+    # Opaque lifetime users use exactly the same private-member closure.
+    lifetime=publication(catalog,only_member,inventory,['rt_layout'],
+                         population_users={'rt_layout':['layout_sum']})
+    assert lifetime['targets']==private['targets']

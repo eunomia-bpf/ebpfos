@@ -35,7 +35,15 @@ static void state(const char *name,unsigned long a,int wide)
 }
 static struct rt_component_version *load(const char *name,const char *path)
 {
- struct rt_component_version *version;check("component_open",rt_component_version_open(path,&name,1,&name,1,&version),0);
+ struct rt_component_version *version;
+#ifdef V_PRIVATE_USERS
+ const char *members[]={name,"layout_sum"};size_t count=!strcmp(name,"rt_users_read")||!strcmp(name,"rt_users_add")?2:1;
+ check("component_open",rt_component_version_open(path,members,count,&name,1,&version),0);
+ check("private_member_count",rt_component_version_count(version),count);
+ if(count==2){check("private_member_native",rt_component_version_member_kind(version,0),3);check("private_member_internal",rt_component_version_member_entry(version,0),0);}
+#else
+ check("component_open",rt_component_version_open(path,&name,1,&name,1,&version),0);
+#endif
  check("component_load",rt_component_version_load(version,NULL,"type_user_fixture"),0);return version;
 }
 static int update(int link,struct rt_component_version **next,struct rt_component_version **old,int forward,int reverse)

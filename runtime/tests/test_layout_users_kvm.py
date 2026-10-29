@@ -52,6 +52,9 @@ exit "$module_rc"
     assert {'duplicate_target','missing_component','same_count_wrong_target','no_wrong_migration',
         'old_frame_refused','partial_failure','reverse','detach'}<=names
     assert ('no_native_conversion'if mode=='verified'else'native_conversion_executed')in names
+    catalog=inputs/'catalog.json'
+    if catalog.exists()and any(c.get('private_members')for c in json.loads(catalog.read_text())['components']):
+        assert {'private_member_count','private_member_native','private_member_internal'}<=names
     states=list(csv.DictReader(io.StringIO(read('states.csv').decode())))
     assert [r['phase']for r in states]==['initial','after-refusal','after-partial','forward','new-current',
         'reverse-current','before-detach','after-detach','after-last-close']

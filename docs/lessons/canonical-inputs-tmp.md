@@ -472,3 +472,14 @@ The [V entry-link input retention and CSV](../../experiments/v-linking/entry-lin
 The [October 28 operations/network image and CSVs](../../experiments/wk-component-operations-network-20261028/analysis.md) retain the prepared SDK before node-cache retirement. The first tar exits 1 with a parent-directory change diagnostic while a guest stages in that same build directory. Preserve the failed archive and log; name the completed build members explicitly so the parent itself is not read as an archive member. The second archive succeeds, and its image, configuration, ELF, exports and Makefile match the actual build. Neither the kernel nor a guest is rerun. This checks the retained inputs; moving the SDK and building a module from it remain untested.
 
 The [V unpadded-entry controls and CSV](../../experiments/v-linking/notrace-20261028/analysis.md) repeat an evolving-input problem with a controller rather than a cache: after a passing 49-check preliminary baseline guest, adding verified-BPF controls rebuilt the same controller path before retaining its earlier binary. The preliminary output remains, but its exact controller binary is not recovered or claimed. A second baseline guest uses the final retained controller/module/BPF object and independently passes all 49 checks; only that final matched baseline supports the entry-coverage comparison. Keep each consumed controller under a distinct durable input path before rebuilding it. This changes neither the earlier guest's actual output nor any compiler/verifier verdict.
+
+The V L5 private-user preparation repeats SDK cache loss: generated headers
+survived, but Kbuild's `scripts/basic/fixdep` had disappeared from the node
+cache. The failed module build is retained in
+`results/v-l5-private-users/prepare02.log`; it supplies no compiler or verifier
+verdict. Extracting the already retained
+`/workspaces/v-inputs/l5-pointer-core/generated-sdk.tar.gz` into the original
+build directory restored the tools and headers together. The final module
+sources, prepared images and commands remain under
+`/workspaces/v-inputs/l5-private-users/`; regenerable Kbuild objects stay in
+`/var/tmp`. The lane config names the reusable SDK archive explicitly.

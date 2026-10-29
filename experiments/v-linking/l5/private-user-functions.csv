@@ -1,0 +1,13 @@
+run,function,tier,scope,actual_use
+guest/native,rt_users_read,native,source/compiler trust,ordinary source-built Native versions; helper has a distinct private copy in each of two component versions; only roots are entry targets
+guest/native,rt_users_add,native,source/compiler trust,ordinary source-built Native versions; helper has a distinct private copy in each of two component versions; only roots are entry targets
+guest/native,rt_users_offset,native,source/compiler trust,ordinary source-built Native versions; helper has a distinct private copy in each of two component versions; only roots are entry targets
+guest/native,layout_sum,native,source/compiler trust,ordinary source-built Native versions; helper has a distinct private copy in each of two component versions; only roots are entry targets
+guest/native,v_users_forward,native,source/compiler trust,bounded stack population converter; Native prepare/commit/restore adapters are trusted; actual entry epoch callback
+guest/native,v_users_reverse,native,source/compiler trust,bounded stack population converter; Native prepare/commit/restore adapters are trusted; actual entry epoch callback
+guest/verified,rt_users_read,native,source/compiler trust,ordinary source-built Native versions; helper has a distinct private copy in each of two component versions; only roots are entry targets
+guest/verified,rt_users_add,native,source/compiler trust,ordinary source-built Native versions; helper has a distinct private copy in each of two component versions; only roots are entry targets
+guest/verified,rt_users_offset,native,source/compiler trust,ordinary source-built Native versions; helper has a distinct private copy in each of two component versions; only roots are entry targets
+guest/verified,layout_sum,native,source/compiler trust,ordinary source-built Native versions; helper has a distinct private copy in each of two component versions; only roots are entry targets
+guest/verified,v_users_forward,verified,none of A-F required,bounded stack population converter; Native prepare/commit/restore adapters are trusted; actual entry epoch callback
+guest/verified,v_users_reverse,verified,none of A-F required,bounded stack population converter; Native prepare/commit/restore adapters are trusted; actual entry epoch callback

@@ -3,7 +3,78 @@ from pathlib import Path
 import json
 import subprocess
 
-from runtime.link.link_units import units, transaction
+from runtime.link.link_units import units
+
+
+def _component_users(catalog, prepared, names, inventory):
+    """Close source copies through private holders, then check their entries.
+
+    A private member has no independent text update. Its source accounting is
+    still required, but patchability belongs to the component entries that
+    replace it. Native inline copies outside those holders remain obligations.
+    """
+    by_name={row['function']:row for row in prepared}
+    by_source={};definitions={};members={};entries={}
+    for row in prepared:
+        by_source.setdefault(row['source_name'],[]).append(row)
+        for symbol in row['native_definitions']:
+            definitions.setdefault(symbol,[]).append(row['function'])
+    for component in catalog['components']:
+        for name in set(component['members'])|set(component.get('source_functions',[])):
+            members.setdefault(name,[]).append(component)
+        bindings=component.get('entry_bindings')or[dict(target=n)for n in component['entry_points']]
+        for binding in bindings:entries.setdefault(binding['target'],[]).append(component)
+    unpatchable={}
+    for entry in inventory['entries']:
+        unpatchable.setdefault(entry['symbol'],[]).append(entry['entry_kind'])
+    unpatchable={symbol:kinds[0]for symbol,kinds in unpatchable.items()
+                 if len(kinds)==1 and kinds[0]not in ['ftrace','reserved_instruction']}
+    selected={};pending=list(sorted(names));checked=set()
+    def include(component):
+        if not component['replaceable']:
+            raise ValueError('user component is not replaceable: '+component['id'])
+        if component.get('operations_tables'):
+            raise ValueError('operations-table layout epochs are not implemented')
+        if component['id']not in selected:
+            selected[component['id']]=component
+            pending.extend(component['entry_points'])
+    while pending:
+        name=pending.pop()
+        row=by_name.get(name)
+        if row is None:
+            candidates=by_source.get(name,[])
+            if len({(r['file'],r['line'],r['source_name'])for r in candidates})==1:
+                row=candidates[0]
+        if row is None:
+            raise ValueError('source user unit refused: unknown or ambiguous source function: '+name)
+        if row['function']in checked:continue
+        checked.add(row['function'])
+        # Ignore only the lack of a patchable site, and only after accounting
+        # for that copy through a private member below. Source/range ambiguity
+        # and incomplete inline records must never be hidden by the catalog.
+        failures=[];private_copies=set()
+        for component in members.get(row['function'],[]):include(component)
+        for symbol in row['symbols']:
+            holders=entries.get(symbol,[])
+            if len(holders)>1:raise ValueError('ambiguous user entry: '+symbol)
+            for component in holders:include(component)
+            sources=definitions.get(symbol,[])
+            if len(sources)>1:raise ValueError('ambiguous native copy source: '+symbol)
+            copies=members.get(sources[0],[])if sources else []
+            for component in copies:include(component)
+            if copies and all(sources[0]in c.get('private_members',[])for c in copies):
+                private_copies.add(symbol)
+            if not holders and not copies:
+                raise ValueError('missing user entry or private holder: '+symbol)
+        for failure in row['refusals']:
+            # units() uses the actual entry kind as its patch-site refusal.
+            # Accounting failures remain even when attached to the same copy.
+            if failure['symbol']in private_copies and failure['reason']==unpatchable.get(failure['symbol']):
+                continue
+            failures.append(failure)
+        if failures:
+            raise ValueError('source user unit refused: '+json.dumps(failures))
+    return selected
 
 
 def discover(source, arguments, types, *, plugin, out, compiler='clang-18', cwd=None, log=None):
@@ -59,20 +130,7 @@ def publication(catalog, documents, inventory, types, *, population_users=None):
         functions.update(matches)
     for names in lifetime.values():functions.update(names)
     if not functions:raise ValueError('layout has no resolved live users')
-    plan=transaction(prepared,functions)
-    if plan['status']!='prepared':raise ValueError('source user unit refused: '+json.dumps(plan['refusals']))
-    owners={}
-    for component in catalog['components']:
-        bindings=component.get('entry_bindings')or[dict(target=name)for name in component['entry_points']]
-        for binding in bindings:owners.setdefault(binding['target'],[]).append(component)
-    components={}
-    for name in plan['symbols']:
-        matches=owners.get(name,[])
-        if len(matches)!=1:raise ValueError('missing or ambiguous user entry: '+name)
-        component=matches[0]
-        if not component['replaceable']:raise ValueError('user component is not replaceable: '+component['id'])
-        if component.get('operations_tables'):raise ValueError('operations-table layout epochs are not implemented')
-        components[component['id']]=component
+    components=_component_users(catalog,prepared,functions,inventory)
     targets=set()
     for component in components.values():
         targets.update(b['target']for b in component.get('entry_bindings',[]))

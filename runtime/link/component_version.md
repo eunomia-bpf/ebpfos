@@ -294,7 +294,15 @@ containing records, `sizeof` and `offsetof`, even when LLVM later folds them.
 `components plan-epoch --catalog CATALOG --inventory INVENTORY --source-users USERS
 --type TYPE --out PLAN` joins those source identities to final native link units
 and containing components, including inline copies. Repeat `--source-users` and
-`--type` as needed. Missing users, unaccounted source assembly and layout-dependent
+`--type` as needed. A shared private layout user selects every component that
+holds it; it never needs its own patch site. The planner retains source and
+inline-range accounting for that member, checks every selected entry's complete
+source unit, and includes any further holders reached by that accounting. Only
+the lack of an entry site for an explicitly private copy is discharged by its
+holders. A native-only holder, unresolved range or unsupported component entry
+still refuses the publication. The objects publish in one existing L1 epoch
+transaction; no selection or ordinary call path changes.
+Missing users, unaccounted source assembly and layout-dependent
 data outside functions refuse preparation; operations-table layout epochs remain
 unsupported. Documents must cover the configured sources of the current image.
 This prepares their user publication, not a proof that an omitted translation
