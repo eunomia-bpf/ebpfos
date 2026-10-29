@@ -185,7 +185,10 @@ int main() {
     store i64 %x,ptr %p
     %r=load i64,ptr %q
     ret i64 %r)",8,false);
-  required("unbounded index","%n=zext i1 %c to i64\n%q=getelementptr i64,ptr %p,i64 %n\n%v=load i64,ptr %q\nret i64 %v",16,false);
+  required("bounded Boolean index","%n=zext i1 %c to i64\n%q=getelementptr i64,ptr %p,i64 %n\n%v=load i64,ptr %q\nret i64 %v",16,true);
+  required("Boolean index exceeds short object","%n=zext i1 %c to i64\n%q=getelementptr i64,ptr %p,i64 %n\n%v=load i64,ptr %q\nret i64 %v",8,false);
+  required("unbounded index","%n=load i64,ptr @index\n%q=getelementptr i64,ptr %p,i64 %n\n%v=load i64,ptr %q\nret i64 %v",16,false,
+      "@index=external global i64\n");
   required("both returning branches access",R"(
     br i1 %c,label %left,label %right
   left: %a=load i64,ptr %p

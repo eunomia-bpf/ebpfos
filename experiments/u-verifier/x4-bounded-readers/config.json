@@ -1,0 +1,112 @@
+{
+  "item": "X4",
+  "status": "generic compiler rule merged with this step; complete make test and paired KVM pass; X4 remains active",
+  "failure_class": "unresolved argument size: bounded indexed scalar readers",
+  "reference": "../x4-component-contracts/class-order.csv",
+  "rule": "Reuse the compiler's existing finite-offset analysis to describe and independently check read-only input regions. Complete read-only use graphs with source masks, guards, bounded loops and joins of the same argument supply ranges; every offset must fit without overflow. Forwarded callee roots retain the caller prefix separately. Mandatory incoming memory requirements remain distinct from source non-NULL facts.",
+  "limits": "Every caller proves its actual existing region and read permission, and the upstream verifier checks every callee access. Unknown/negative offsets, foreign-root joins, pointer fields, special roles, address spaces and modeled lifetime keep their existing rules. No source instruction, runtime check, separate verifier or new kernel code is added.",
+  "diagnostics": "The first focused assertions incorrectly expected no default probe tag and no const modifier on unsized source inputs; the test now preserves their original roles and types. The initial KVM fixture used unqualified inputs, which the previous compiler already admitted through fault-handled probe reads; its unknown-offset control also admitted that way. Those are retained diagnostics, not new admissions or a bounded-memory proof. The paired fixture keeps explicit read-only input contracts, whose unsized previous descriptions cannot supply a region. The first full compiler run catches an indexed partial-read description displacing a guarded writer contract; indexed profiles now require the complete read-only use graph. It also catches two changed expectations: a masked character reader now has a sixteen-byte read region, and the previous supposedly unbounded index was a zero-extended Boolean. The latter now tests its complete and short regions, alongside a genuinely unconstrained index. The first full attempt is stopped after the known compiler failures and source repair, so its partial host target is not a pass. A focused launcher initially lacks the repository Python import path; its raw import error is retained. The corrected closed-reader producer and all formerly failing compiler controls pass before the final complete run. The first closed-graph focused attempt leaves const-void views unsized; the recognizer now distinguishes a legitimate qualified void base from an invalid annotated source type. Its successful focused retry precedes the final production KVM pass.",
+  "focused": "Masks, guarded reads, nullable inputs, bounded cursor loops and same-root joins describe32-byte inputs; caller-before-leaf forwarding retains its40-byte complete prefix. Repeated emission preserves BTF and executable IR. Unknown spans, negative offsets and foreign roots retain their previous unsized interfaces.",
+  "gain": "Focused fixture effects only; whole-image gain and Linux-function admission unmeasured. X4 remains active.",
+  "kernel_rule": "c55b45ecfdb6cc7c8b0dc638a9aa56d8fd1c8d99",
+  "image": "/workspaces/u-inputs/x4-readonly-arguments/after/bzImage",
+  "image_source": "e715dbfe557eb1f45ecded7dc6cabfb9ec826edf plus retained c55b45ecf owned patch; not current kernel HEAD",
+  "inputs": "/workspaces/u-inputs/x4-bounded-readers",
+  "raw": "results/u-x4-bounded-readers",
+  "csv": "../runs.csv",
+  "compiler_baseline_sha256": "9680cbd1b1968e6b1ed6515bbb0a8a304553c294252b726034f986e092ab40b0",
+  "compiler_candidate_sha256": "ada7e0ef0b02c97e4cef15ae4fe6649b542724ebeb44f8bad325b81ee2aeb5d5",
+  "execution": "Paired read-only input descriptions: previous producer rejects the masked, joined and bounded-loop inputs with unresolved sizes; candidate executes11,11,9,5,9,32, matching separate native source binaries. Short and NULL mandatory inputs reject their actual bounds and nullability checks; unknown and negative spans retain size refusals. Prior read-only argument, probe, address-space, managed-field and overflow regressions pass in the same image. The final production guest checks the literal rejection reasons too.",
+  "kvm_regressions": "results/u-x4-bounded-readers/kvm-production-exit.json",
+  "kvm_literal": "Literal reasons are checked by the final production guest; an earlier standalone literal-assertion guest remains in kvm-literal as a diagnostic.",
+  "loads": [
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/bounded-readonly/candidate/before.csv.gz",
+      "loads": 3,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/bounded-readonly/candidate/negative.csv.gz",
+      "loads": 4,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/bounded-readonly/candidate/positive.csv.gz",
+      "loads": 6,
+      "admitted": 6
+    },
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/forwarded-profile/candidate/negative.csv.gz",
+      "loads": 2,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/forwarded-profile/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    },
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/mandatory-profile/candidate/negative.csv.gz",
+      "loads": 2,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/mandatory-profile/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    },
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/mandatory-readonly/candidate/negative.csv.gz",
+      "loads": 3,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/mandatory-readonly/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    },
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/nonnull-profile/candidate/negative.csv.gz",
+      "loads": 3,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/nonnull-profile/candidate/positive.csv.gz",
+      "loads": 4,
+      "admitted": 4
+    },
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/qualified-profile/candidate/negative.csv.gz",
+      "loads": 3,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/qualified-profile/candidate/positive.csv.gz",
+      "loads": 5,
+      "admitted": 5
+    },
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/readonly-argument/candidate/negative.csv.gz",
+      "loads": 11,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/readonly-argument/candidate/positive.csv.gz",
+      "loads": 4,
+      "admitted": 4
+    },
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/readonly-profile/candidate/negative.csv.gz",
+      "loads": 2,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-bounded-readers/kvm-production/readonly-profile/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    }
+  ],
+  "KVM_regression_test_wall_seconds": 104.18,
+  "full_test": "results/u-x4-bounded-readers/make-test-final.log",
+  "tests": "Complete make -k -j2 test passes host and compiler targets. Finite-index contracts and caller-before-leaf forwarding survive repeated emission without changing executable IR. Paired KVM and all prior readonly regressions pass, including literal refusal reasons on the final production compiler."
+}

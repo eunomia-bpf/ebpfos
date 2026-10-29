@@ -89,27 +89,31 @@ inline uint64_t byteMemoryExtent(llvm::Argument &argument,llvm::DIType *source,
   const auto &layout=argument.getParent()->getParent()->getDataLayout();
   if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
       argument.hasByValAttr() || argument.hasInAllocaAttr() || argument.hasPreallocatedAttr())return 0;
-  auto strip=[](DIType *type) {
+  bool validSource=true;
+  auto strip=[&](DIType *type) {
     while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
-      if(!derived->getAnnotations().empty())return static_cast<DIType *>(nullptr);
+      if(!derived->getAnnotations().empty()) {validSource=false;return static_cast<DIType *>(nullptr);}
       unsigned tag=derived->getTag();
       if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_volatile_type &&
-          tag!=dwarf::DW_TAG_restrict_type)break;
+          tag!=dwarf::DW_TAG_restrict_type &&
+          !(instructionReader && tag==dwarf::DW_TAG_const_type))break;
       type=derived->getBaseType();
     }
     return type;
   };
   auto *pointer=dyn_cast_or_null<DIDerivedType>(strip(source));
-  if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type || !pointer->getAnnotations().empty() ||
+  if(!validSource || !pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type || !pointer->getAnnotations().empty() ||
       pointer->getSizeInBits()!=layout.getPointerSizeInBits(0))return 0;
   uint64_t element=writableScalarExtent(argument,source);
+  auto *base=strip(pointer->getBaseType());
+  if(!validSource)return 0;
   if(instructionReader) {
     // This reader contract covers scalar bytes, never pointer slots or a
     // nominal record. Qualified source storage keeps its existing contract;
     // a decoded read does not override a proof call's writable-buffer ABI.
     if(pointer->getDWARFAddressSpace())return 0;
-    auto *basic=dyn_cast_or_null<DIBasicType>(strip(pointer->getBaseType()));
-    if(pointer->getBaseType() && (!basic || !basic->getSizeInBits() ||
+    auto *basic=dyn_cast_or_null<DIBasicType>(base);
+    if(base && (!basic || !basic->getSizeInBits() ||
         basic->getSizeInBits()%8 || basic->getSizeInBits()>64 ||
         (basic->getEncoding()!=dwarf::DW_ATE_signed &&
          basic->getEncoding()!=dwarf::DW_ATE_unsigned &&
@@ -117,9 +121,9 @@ inline uint64_t byteMemoryExtent(llvm::Argument &argument,llvm::DIType *source,
          basic->getEncoding()!=dwarf::DW_ATE_unsigned_char)))return 0;
     element=basic ? basic->getSizeInBits()/8 : 0;
   }
-  if(pointer->getBaseType() && !element) {
+  if(base && !element) {
     SmallPtrSet<DIType *,16> active;
-    auto *record=dyn_cast_or_null<DICompositeType>(strip(pointer->getBaseType()));
+    auto *record=dyn_cast_or_null<DICompositeType>(base);
     if(!record || (record->getTag()!=dwarf::DW_TAG_structure_type &&
         !(completeView && record->getTag()==dwarf::DW_TAG_array_type)) ||
         !record->getSizeInBits() || record->getSizeInBits()%8 ||
@@ -151,6 +155,9 @@ inline uint64_t byteMemoryExtent(llvm::Argument &argument,llvm::DIType *source,
         if(!next)return 0;
         pending.push_back({cast<Value>(user),*next});continue;
       }
+      // A source NULL check preserves the nullable read ABI. It supplies no
+      // memory extent and must not let a writer enter this closed read graph.
+      if(auto *compare=dyn_cast<ICmpInst>(user);instructionReader && compare && compare->isEquality())continue;
       // A returned view does not add memory authority. Keep the pointer value
       // and existing result ABI; require its offset within the complete input
       // range (including one-past). The stock verifier still checks the result.
@@ -203,6 +210,7 @@ inline uint64_t byteMemoryExtent(llvm::Argument &argument,llvm::DIType *source,
       // verification still checks every access and every caller's actual bytes.
       if(uint64_t(offset.high)>UINT32_MAX-width)return 0;
       extent=std::max(extent,uint64_t(offset.high)+width);written|=write;
+      instructionRead|=!write;
     }
   }
   bool selected=instructionReader ? instructionRead && !written : written;

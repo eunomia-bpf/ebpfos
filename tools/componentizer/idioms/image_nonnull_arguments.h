@@ -19,6 +19,7 @@
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Operator.h"
 #include "../plan/koperation_result.h"
+#include "bounded_writer_offsets.h"
 #include <functional>
 #include <memory>
 #include <string>
@@ -221,9 +222,9 @@ static inline bool requiresIncomingMemoryObjectImpl(llvm::Argument &argument,uin
     if(width.isScalable() || !width.getFixedValue())continue;
     for(Value *address:pointers) {
       if(address->getType()->getPointerAddressSpace())continue;
-      int64_t offset=0;
-      if(GetPointerBaseWithConstantOffset(address,offset,layout)!=&argument || offset<0 ||
-          uint64_t(offset)>=bytes || width.getFixedValue()>bytes-uint64_t(offset))continue;
+      auto offsets=joinedWriterOffsets(address,argument,layout);
+      if(!offsets || offsets->low<0 || uint64_t(offsets->high)>=bytes ||
+          width.getFixedValue()>bytes-uint64_t(offsets->high))continue;
       if(llvm::all_of(returns,[&](ReturnInst *ret){return dominance.dominates(&instruction,ret);}))return required=true;
       accessBlocks.insert(instruction.getParent());
     }

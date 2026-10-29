@@ -27,32 +27,40 @@ inline bool requiredReadonlyProfile(llvm::Argument &argument) {
 inline bool boundedFixedReadonlyUses(llvm::Argument &argument,uint64_t bytes) {
   using namespace llvm;
   const auto &layout=argument.getParent()->getParent()->getDataLayout();
-  SmallVector<std::pair<Value *,int64_t>,16> pending{{&argument,0}};
-  DenseMap<Value *,int64_t> seen;
+  // Keep each callee's local argument as the root of its offset proof. The
+  // caller prefix remains separate, so joins cannot exchange unrelated roots.
+  struct View {Value *value;Argument *root;WriterOffsets offset,prefix;};
+  SmallVector<View,16> pending{{&argument,&argument,{},{}}};
+  DenseMap<Value *,WriterOffsets> seen;
   bool read=false;
   while(!pending.empty()) {
-    auto [value,offset]=pending.pop_back_val();
+    auto [value,root,offset,prefix]=pending.pop_back_val();
     auto [entry,inserted]=seen.try_emplace(value,offset);
-    if(!inserted) {if(entry->second!=offset)return false;continue;}
+    if(!inserted) {if(!(entry->second==offset))return false;continue;}
     for(Use &use:value->uses()) {
       User *user=use.getUser();if(isa<DbgVariableIntrinsic>(user))continue;
       if(auto *load=dyn_cast<LoadInst>(user)) {
         auto width=layout.getTypeStoreSize(load->getType());
         if(load->getPointerOperand()!=value || !load->getType()->isIntegerTy() ||
-            width.isScalable() || offset<0 || uint64_t(offset)>=bytes ||
-            width.getFixedValue()>bytes-uint64_t(offset))return false;
+            width.isScalable() || offset.low<0 || uint64_t(offset.high)>=bytes ||
+            width.getFixedValue()>bytes-uint64_t(offset.high))return false;
         read=true;
         continue;
       }
       if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
-        APInt next(layout.getIndexSizeInBits(0),offset,true);
-        if(gep->getPointerOperand()!=value || gep->getPointerAddressSpace() ||
-            !gep->accumulateConstantOffset(layout,next) || !next.isSignedIntN(64))return false;
-        pending.push_back({gep,next.getSExtValue()});continue;
+        auto next=offset;
+        if(gep->getPointerOperand()!=value || !advanceWriterOffsets(*gep,layout,next))return false;
+        pending.push_back({gep,root,next,prefix});continue;
       }
       if(isa<BitCastInst>(user) || isa<FreezeInst>(user)) {
         if(!user->getType()->isPointerTy() || user->getType()->getPointerAddressSpace())return false;
-        pending.push_back({cast<Value>(user),offset});continue;
+        pending.push_back({cast<Value>(user),root,offset,prefix});continue;
+      }
+      if(isa<PHINode>(user) || isa<SelectInst>(user)) {
+        auto next=joinedWriterOffsets(cast<Value>(user),*root,layout);
+        if(!next || __builtin_add_overflow(next->low,prefix.low,&next->low) ||
+            __builtin_add_overflow(next->high,prefix.high,&next->high))return false;
+        pending.push_back({cast<Value>(user),root,*next,prefix});continue;
       }
       if(auto *compare=dyn_cast<ICmpInst>(user)) {
         if(!compare->isEquality())return false;
@@ -61,8 +69,8 @@ inline bool boundedFixedReadonlyUses(llvm::Argument &argument,uint64_t bytes) {
       auto *call=dyn_cast<CallBase>(user);
       auto *callee=call ? call->getCalledFunction() : nullptr;
       if(!call || !call->isArgOperand(&use) || call->hasOperandBundles() ||
-          !callee || callee->isInterposable() || callee->isVarArg() || offset<0 ||
-          uint64_t(offset)>=bytes)return false;
+          !callee || callee->isInterposable() || callee->isVarArg() || offset.low<0 ||
+          uint64_t(offset.high)>=bytes)return false;
       unsigned index=call->getArgOperandNo(&use);if(index>=callee->arg_size())return false;
       auto *formal=callee->getArg(index);
       if(!formal->getType()->isPointerTy() || formal->getType()->getPointerAddressSpace() ||
@@ -72,9 +80,9 @@ inline bool boundedFixedReadonlyUses(llvm::Argument &argument,uint64_t bytes) {
         auto extent=callee->getAttributes().getParamAttr(index,FixedReadonlyExtentAttribute);
         uint64_t count=0;
         if(!extent.isStringAttribute() || extent.getValueAsString().getAsInteger(10,count) ||
-            !count || count>bytes-uint64_t(offset))return false;
+            !count || count>bytes-uint64_t(offset.high))return false;
         read=true;
-      } else pending.push_back({formal,offset});
+      } else pending.push_back({formal,formal,offset,offset});
     }
   }
   return read;

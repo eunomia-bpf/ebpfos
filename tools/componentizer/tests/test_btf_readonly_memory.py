@@ -149,7 +149,7 @@ def main():
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
     readers=('required_read','required_read_forward','required_read_outer',
              'mandatory_reader','mandatory_forward','mandatory_outer','read_enum','read_record',
-             'image_record_reader','image_record_outer','wide_read','required_read_offset')
+             'image_record_reader','image_record_outer','wide_read','required_read_offset','read_char')
     for name in readers:
         assert (functions[name][0],'arg:readonly',0) in tags,name
         assert (functions[name][0],'arg:nonnull',0) in tags,name
@@ -159,9 +159,12 @@ def main():
     for name in ('wide_read','required_read_offset'):
         pointer=types[struct.unpack_from('<II',functions[name][1]['payload'])[1]]
         assert storage_size(types,pointer['target'])==16,(name,pointer)
-    for name in ('read_char','required_read_optional',
+    for name in ('required_read_optional',
                  'mandatory_optional','mandatory_nullable'):
         assert (functions[name][0],'arg:readonly',0) not in tags,name
+    # The original byte mask proves the complete sixteen-byte reader ABI.
+    pointer=types[struct.unpack_from('<II',functions['read_char'][1]['payload'])[1]]
+    assert storage_size(types,pointer['target'])==16
     outputs=('atomic_const','forwarded_write','const_write','write_word','write_half','write_enum','write_volatile','read_write_word',
              'write_byte_view','write_bool','conditional_output','atomic_write','atomic_compare',
              'output_leaf','output_forward','output_nested','oversized','atomic_oversized')
