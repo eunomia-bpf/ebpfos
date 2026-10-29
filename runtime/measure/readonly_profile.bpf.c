@@ -15,16 +15,25 @@ __attribute__((noinline)) word read_erased(const void *value)
 {
  return *(const volatile word *)value;
 }
+#ifdef FORWARDED_PROFILE
+__attribute__((noinline)) word forward_pair(const void *value) { return read_pair(value); }
+__attribute__((noinline)) word forward_erased(const void *value) { return read_erased(value); }
+#define CALL_PAIR forward_pair
+#define CALL_ERASED forward_erased
+#else
+#define CALL_PAIR read_pair
+#define CALL_ERASED read_erased
+#endif
 SEC("syscall") int control(void *context)
 {
 #if CASE == 2
- return read_pair(pairs+3);
+ return CALL_PAIR(pairs+3);
 #elif CASE == 3
- return read_pair((void *)0);
+ return CALL_PAIR((void *)0);
 #elif CASE == 4
- return read_erased(choose ? pairs : pairs+2);
+ return CALL_ERASED(choose ? pairs : pairs+2);
 #else
- return read_pair(choose ? pairs : pairs+2);
+ return CALL_PAIR(choose ? pairs : pairs+2);
 #endif
 }
 char LICENSE[] SEC("license")="GPL";

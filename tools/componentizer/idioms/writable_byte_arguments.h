@@ -6,6 +6,7 @@
 #include "same_object_pointer_differences.h"
 #include "numeric_address_uses.h"
 #include "llvm/IR/Operator.h"
+#include "llvm/ADT/ScopeExit.h"
 
 namespace ebpfos {
 // Integer-only records can also form output arrays. Inspect all declared
@@ -211,8 +212,11 @@ inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source
                                    bool completeView=false) {
   return byteMemoryExtent(argument,source,completeView);
 }
-inline uint64_t instructionReaderByteExtent(llvm::Argument &argument,llvm::DIType *source) {
+inline uint64_t instructionReaderByteExtentImpl(llvm::Argument &argument,llvm::DIType *source,
+    llvm::SmallPtrSetImpl<llvm::Argument *> &active) {
   using namespace llvm;
+  if(!active.insert(&argument).second)return 0;
+  auto pop=make_scope_exit([&]{active.erase(&argument);});
   uint64_t extent=byteMemoryExtent(argument,source,false,true);
   if(extent)return extent;
   // An instruction's bounded footprint is a minimum caller requirement,
@@ -296,7 +300,34 @@ inline uint64_t instructionReaderByteExtent(llvm::Argument &argument,llvm::DITyp
       extent=std::max(extent,uint64_t(offset)+memory->bytes);
       instructionRead=true;
     }
+    // A direct reader's required span is also a caller requirement. Retain
+    // the source byte ABI across scalar/void forwarding, without claiming
+    // that the incoming object is valid or that the call is mandatory.
+    auto *callee=call->getCalledFunction();
+    if(!callee || callee->isInterposable() || callee->isVarArg() ||
+        call->hasOperandBundles() || call->getFunctionType()!=callee->getFunctionType())continue;
+    for(unsigned index=0;index<call->arg_size() && index<callee->arg_size();++index) {
+      int64_t offset=0;auto *address=call->getArgOperand(index);
+      if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace() ||
+          GetPointerBaseWithConstantOffset(address,offset,layout)!=&argument || offset<0)continue;
+      auto *formal=callee->getArg(index);
+      if(!formal->getType()->isPointerTy() || formal->getType()->getPointerAddressSpace() ||
+          formal->hasByValAttr() || formal->hasStructRetAttr() ||
+          formal->hasInAllocaAttr() || formal->hasPreallocatedAttr())continue;
+      uint64_t bytes=0;
+      auto retained=callee->getAttributes().getParamAttr(index,"ebpfos.instruction.reader.extent");
+      if(retained.isStringAttribute()) {
+        if(retained.getValueAsString().getAsInteger(10,bytes))continue;
+      } else if(!callee->isDeclaration())
+        bytes=instructionReaderByteExtentImpl(*formal,scalarArgumentSource(*formal),active);
+      if(!bytes || bytes>UINT32_MAX || uint64_t(offset)>UINT32_MAX-bytes)continue;
+      extent=std::max(extent,uint64_t(offset)+bytes);instructionRead=true;
+    }
   }
   return instructionRead ? extent : 0;
+}
+inline uint64_t instructionReaderByteExtent(llvm::Argument &argument,llvm::DIType *source) {
+  llvm::SmallPtrSet<llvm::Argument *,32> active;
+  return instructionReaderByteExtentImpl(argument,source,active);
 }
 } // namespace ebpfos

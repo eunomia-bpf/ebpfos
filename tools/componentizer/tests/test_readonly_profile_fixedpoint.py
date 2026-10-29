@@ -32,13 +32,22 @@ def main():
     parser.add_argument('--plugin',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--source-only',action='store_true')
+    parser.add_argument('--forwarded',action='store_true')
     args=parser.parse_args();out=args.out;out.mkdir(parents=True,exist_ok=True)
     def run(name,argv,env=None):
         result=subprocess.run(list(map(str,argv)),env=env,capture_output=True,text=True)
         (out/(name+'.log')).write_text(result.stdout+result.stderr)
         result.check_returncode()
         return result.stdout
-    source=out/'source.c';source.write_text(SOURCE)
+    forwarded=r'''
+typedef unsigned long word;
+word read_pair(const word *p);
+__attribute__((noinline)) word forward(const void *p) { return read_pair(p); }
+__attribute__((noinline)) word forward_offset(const void *p) { return forward((const word *)p+1); }
+__attribute__((noinline)) word forward_outer(const void *p) { return forward_offset(p); }
+word optional_forward(const void *p) { return p ? forward(p) : 9; }
+'''
+    source=out/'source.c';source.write_text((forwarded if args.forwarded else '')+SOURCE)
     run('source',['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',
         '-emit-llvm','-c',source,'-o',out/'source.bc'])
     run('plain',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/'source.bc','-o',out/'plain.o'])
@@ -50,19 +59,23 @@ def main():
     run('repeat',[*opt,'-passes=ebpfos-btf-call-types,verify',out/'once.bc','-o',out/'twice.bc'],env)
     run('repeat-image',[*opt,'-passes=ebpfos-closed-image-nonnull,ebpfos-btf-call-types,verify',
         out/'twice.bc','-o',out/'again.bc'],env)
-    contracts={name:[] for name in ('read_pair','read_erased')}
+    expected={'read_pair':16,'read_erased':8}
+    if args.forwarded:expected.update(forward=16,forward_offset=24,forward_outer=24)
+    contracts={name:[] for name in expected}
     for label in ('once','twice','again'):
         run(label+'-body',['llvm-diff-18',out/'source.bc',out/(label+'.bc')])
         run(label+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/(label+'.bc'),'-o',out/(label+'.o')])
         types=btf_types(out/(label+'.o'))
-        for name,extent in (('read_pair',16),('read_erased',8)):
+        for name,extent in expected.items():
             identity=next(i for i,t in types.items() if t['kind']==12 and t['name']==name)
             prototype=types[types[identity]['target']]
             pointer=types[struct.unpack_from('<II',prototype['payload'])[1]]
             assert pointer['kind']==2 and storage_size(types,pointer['target'])==extent
             contracts[name].append({t['name'] for t in types.values() if t['kind']==17 and
                 t['target']==identity and struct.unpack('<i',t['payload'])[0]==0})
-        for name in ('optional_pair','conditional_pair','probe_pair'):
+        excluded=['optional_pair','conditional_pair','probe_pair']
+        if args.forwarded:excluded.append('optional_forward')
+        for name in excluded:
             identity=next(i for i,t in types.items() if t['kind']==12 and t['name']==name)
             tags={t['name'] for t in types.values() if t['kind']==17 and
                 t['target']==identity and struct.unpack('<i',t['payload'])[0]==0}
