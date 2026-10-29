@@ -84,6 +84,12 @@ uses its recorded config. Builds use Ubuntu Clang/LLD 18.1.3. Source BPF
 objects retain W2's actual `w2-unreachable/bpf-codegen` and compilation
 recipe in `/workspaces/wk-inputs/w2-context/recipe.json`; they are not
 attributed to a new compiler. Inputs and commands are in [config.json](config.json).
+The image links used AOTLINK's active shared-checkout fixes for native table
+layouts and instruction-relative references. A2 owns publishing those changes;
+A1 does not claim A2 is complete. Their source delta and decoder are retained
+in `results/aot-a1/aotlink-pilot-working.patch` and `aotlink-x86*` alongside
+the raw image run. The committed A1 object interface is the handoff.
+
 
 Two failed image attempts matter. The initial defconfig image used a
 `task_struct` callback offset of 0xb38 against W2 code using 0x7f0 and crashed
