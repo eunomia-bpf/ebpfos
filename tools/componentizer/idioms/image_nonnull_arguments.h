@@ -79,6 +79,13 @@ inline bool checkedNonnullArgument(const llvm::Argument &argument) {
   return false;
 }
 
+// Generated preconditions are checked by the verifier, but cannot seed the
+// original-source caller analysis again after its call graph changes.
+inline bool sourceNonnullArgument(const llvm::Argument &argument) {
+  return !argument.getParent()->getAttributes().hasParamAttr(
+      argument.getArgNo(),InferredMemoryContractAttribute) && checkedNonnullArgument(argument);
+}
+
 // A mandatory bounded access can require an incoming memory object without
 // asserting a source non-null fact. The global call contract checks the actual
 // pointer and its existing extent; do not seed all-caller inference or LLVM's
@@ -623,7 +630,7 @@ inline bool sourceNonnullAt(llvm::Value *value, llvm::Instruction &site,
       }
     }
     if (auto *argument = dyn_cast<Argument>(candidate))
-      result = inferred.count(argument) || checkedNonnullArgument(*argument) ||
+      result = inferred.count(argument) || sourceNonnullArgument(*argument) ||
           (options.checkedNonnull && options.checkedNonnull(*argument));
     else if (auto *load = dyn_cast<LoadInst>(candidate))
       result = options.nonnullGlobalLoad && options.nonnullGlobalLoad(*load);

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "image_nonnull_contracts.h"
+#include "closed_image_nonnull.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"
@@ -58,7 +59,50 @@ static void control(const char *name, std::set<std::string> tags,
   if (ebpfos::describeImageNonnullArguments(module, supported)) std::exit(3);
   ++cases;
 }
+// Re-run the real caller analysis after BTF emission and a changed source
+// caller. A generated non-NULL tag must not become its own source premise.
+static void emittedContractIsNotSource() {
+  LLVMContext context;Module module("changed callers",context);
+  module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+  module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+  auto *word=Type::getInt64Ty(context);auto *pointer=PointerType::getUnqual(context);
+  auto *type=FunctionType::get(word,{pointer},false);
+  auto *reader=Function::Create(type,GlobalValue::ExternalLinkage,"reader",module);
+  auto *outer=Function::Create(type,GlobalValue::ExternalLinkage,"outer",module);
+  IRBuilder<> body(BasicBlock::Create(context,"entry",reader));
+  body.CreateRet(body.CreateLoad(word,reader->getArg(0)));
+  body.SetInsertPoint(BasicBlock::Create(context,"entry",outer));
+  body.CreateRet(body.CreateCall(reader,{outer->getArg(0)}));
+  auto *start=Function::Create(FunctionType::get(word,false),GlobalValue::ExternalLinkage,"start",module);
+  body.SetInsertPoint(BasicBlock::Create(context,"entry",start));
+  auto *cell=new GlobalVariable(module,word,true,GlobalValue::InternalLinkage,ConstantInt::get(word,7),"cell");
+  body.CreateRet(body.CreateCall(outer,{cell}));
+  DIBuilder debug(module);auto *file=debug.createFile("callers.c",".");
+  debug.createCompileUnit(dwarf::DW_LANG_C,file,"test",false,"",0);
+  auto *source=debug.createBasicType("word",64,dwarf::DW_ATE_unsigned);
+  auto *sourcePointer=debug.createPointerType(source,64);
+  auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({source,sourcePointer}));
+  for(Function *function:{reader,outer}) {
+    auto *scope=debug.createFunction(file,function->getName(),function->getName(),file,1,signature,1,
+        DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+    function->setSubprogram(scope);
+    auto *variable=debug.createParameterVariable(scope,"p",1,file,1,sourcePointer,true);
+    debug.insertDbgValueIntrinsic(function->getArg(0),variable,debug.createExpression(),
+        DILocation::get(context,1,1,scope),function->getEntryBlock().getTerminator());
+    for(Instruction &instruction:instructions(function))instruction.setDebugLoc(DILocation::get(context,1,1,scope));
+  }
+  debug.finalize();
+  ebpfos::retainClosedImageNonnullArguments(module);
+  auto fact=[&](Function *function){return function->getAttributes().hasParamAttr(0,ebpfos::ClosedImageNonnullAttribute);};
+  if(!fact(reader)||!fact(outer)||ebpfos::describeImageNonnullArguments(module,true)!=2)std::exit(4);
+  body.SetInsertPoint(start->getEntryBlock().getTerminator());
+  body.CreateCall(outer,{ConstantPointerNull::get(pointer)});
+  ebpfos::retainClosedImageNonnullArguments(module);
+  if(fact(reader)||fact(outer)||reader->getArg(0)->hasNonNullAttr()||verifyModule(module,&errs()))std::exit(5);
+  ++cases;
+}
 int main() {
+  emittedContractIsNotSource();
   control("fixed", {}, false, true);
   control("untrusted old", {"arg:untrusted"}, false, false);
   control("untrusted checked", {"arg:untrusted"}, true, true);

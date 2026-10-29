@@ -72,6 +72,7 @@ inline unsigned describeImageNonnullArguments(llvm::Module &module,
           variable->getName(), variable->getFile(), variable->getLine(),
           variable->getType(), index, variable->getFlags(),
           variable->getAlignInBits(), MDTuple::get(module.getContext(), annotations));
+      argument->addAttr(Attribute::get(module.getContext(),InferredMemoryContractAttribute));
       replacements[variable] = replacement;
       ++count;
       return replacement;

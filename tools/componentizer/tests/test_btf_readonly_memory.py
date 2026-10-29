@@ -75,6 +75,21 @@ word required_read_outer(const word *p) { return required_read_forward(p); }
 word required_read_offset(const word *p) { return required_read(p+1); }
 word required_read_optional(const word *p) { return p ? required_read(p) : 9; }
 word wide_read(const word *p) { return p[0]+p[1]; }
+const struct record image_record={7};
+__attribute__((noinline)) word image_record_reader(const struct record *p) {
+    return *(const volatile word *)&p->value;
+}
+__attribute__((noinline)) word image_record_outer(const struct record *p) {
+    return image_record_reader(p);
+}
+word image_record_start(void) { return image_record_outer(&image_record); }
+struct pointer_record { const word *p; };
+__attribute__((noinline)) word image_pointer_reader(const struct pointer_record *p
+    __attribute__((btf_decl_tag("arg:nonnull")))) {
+    return *(const volatile word *)p->p;
+}
+__attribute__((noinline)) word image_address_only(const struct record *p) { return p!=0; }
+word image_address_start(void) { return image_address_only(&image_record); }
 '''
 
 
@@ -210,6 +225,26 @@ def main():
     before = sections((a.out / 'before.o').read_bytes())[1]
     after = sections((a.out / 'after.o').read_bytes())[1]
     assert all(data == after[name][1] for name, (header, data) in before.items() if header[2] & 4)
+    # Production whole-image caller facts, with no hand-written parameter tag,
+    # also describe complete scalar records. They do not grant pointer fields
+    # or give an address-only interface a memory extent.
+    run('closed-image', ['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),
+        '-passes=ebpfos-closed-image-nonnull,ebpfos-btf-call-types,verify',
+        a.out/'source.bc','-o',a.out/'image.bc'],env)
+    run('closed-image-bodies',['llvm-diff-18',a.out/'source.bc',a.out/'image.bc'])
+    run('closed-image-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
+        a.out/'image.bc','-o',a.out/'image.o'])
+    image_types=btf_types(a.out/'image.o')
+    image_functions={t['name']:i for i,t in image_types.items() if t['kind']==12}
+    image_tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0])
+        for t in image_types.values() if t['kind']==17}
+    for name in ('image_record_reader','image_record_outer'):
+        for tag in ('arg:nonnull','arg:readonly'):
+            assert (image_functions[name],tag,0) in image_tags,(name,tag)
+    for name in ('image_pointer_reader','image_address_only'):
+        assert (image_functions[name],'arg:readonly',0) not in image_tags,name
+    assert all(data==sections((a.out/'image.o').read_bytes())[1][name][1]
+        for name,(header,data) in before.items() if header[2]&4)
     if a.component_plugin:
         # Separate source units retain the actual call: LLVM specialization
         # could otherwise move its store into a new body before the ABI check.

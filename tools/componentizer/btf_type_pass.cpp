@@ -16,6 +16,7 @@
 #include "idioms/native_used_fields.h"
 #include "idioms/readonly_source_types.h"
 #include "idioms/readonly_argument_contracts.h"
+#include "idioms/fixed_readonly_arguments.h"
 #include "idioms/readonly_record_views.h"
 #include "idioms/numeric_address_uses.h"
 #include "idioms/checked_pointer_reads.h"
@@ -2219,7 +2220,8 @@ static bool unobservedPrimitivePointer(Function &function, unsigned index,
 static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused) {
     // Older verifier images reject these new preconditions. Probe the actual
     // image's argument representation before emitting the candidate ABI.
-    auto &context=module.getContext();unsigned tagged=ebpfos::hasBufferSizeArguments(types.image) ?
+    auto &context=module.getContext();unsigned tagged=ebpfos::describeFixedReadonlyArguments(module);
+    tagged+=ebpfos::hasBufferSizeArguments(types.image) ?
         ebpfos::describeBufferSizeArguments(module) + ebpfos::describeForwardedBufferArguments(module) : 0;
     tagged+=ebpfos::describeInlinedScalarOutputs(module);
     for(Function &function:module)tagged+=ebpfos::describeInstructionReaderParameters(function);
@@ -2500,6 +2502,7 @@ struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
     // accesses. These are call requirements, never LLVM pointer facts.
     unsigned exchanges=ebpfos::lowerPointerExchangeValues(module);
     unsigned required=ebpfos::retainRequiredMemoryArguments(module);
+    unsigned readonly=ebpfos::describeFixedReadonlyArguments(module);
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if(!path)report_fatal_error("native object arguments require EBPFOS_TYPE_BTF");
     ImageTypes types(path,module.getDataLayout());
@@ -2525,7 +2528,7 @@ struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
     } while(changed);
     if(verifyModule(module,&errs()))report_fatal_error("invalid native object arguments");
     outs()<<json::Value(json::Object{{"native_object_arguments",count},{"restored_native_calls",restored},
-        {"required_memory_arguments",required},{"pointer_exchanges",exchanges}})<<'\n';
+        {"required_memory_arguments",required},{"fixed_readonly_arguments",readonly},{"pointer_exchanges",exchanges}})<<'\n';
     // Nullable forwarding may also preserve a pointer selection as control
     // flow without adding an argument description.
     return PreservedAnalyses::none();
