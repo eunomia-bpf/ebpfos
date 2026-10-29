@@ -1,5 +1,34 @@
 # F1: local obligations and composition
 
+The byte-effect theory is merged in `113b3b85f980540ac38dc11673daea553ac376cf`.
+`Core/ByteEffects.lean` proves full-byte store commutation, retained-load
+preservation, visible-byte framing and observation-preserving read/read,
+separated read/write and separated write/write independence. Actual byte heaps
+and both original results are preserved; different same-field writes fail the
+condition. A checked overlapping-store example changes the retained read,
+although the starting addresses differ. No runtime access guard is introduced.
+
+`resource_certificates` derives the existing resource theory's own/peer
+obligations from separated source write footprints; `version_composition`
+preserves every admitted version's retained value through arbitrary interleaved
+byte-command histories, keeping the commands and results in the trace.
+`protected_history` and `protected_infinite` cover finite/infinite sequences
+of separated stores. Read authority, original argument lifetime and actual
+compiler/ISA correspondence remain separate obligations.
+
+`make formal` passes. The full root host prerequisite passed (1598 tests,
+10 skips, 83 deselections); its tool session ended during lit. Resuming the
+unfinished Make prerequisite with `make test --old-file=host-test LIT_JOBS=8`
+passed all 346 supported compiler tests, with 201 unsupported. The completed
+host result was reused without repeating unchanged tests. Both parts and the
+resume command are in `results/formal-byte-store-composition/make-test.log`.
+The final frozen sources build in real KVM with zero launch status under
+`results/formal-byte-store-composition/proof/`; `store-config.json` retains
+that source/toolchain recipe. Earlier KVM snapshots under `formal-byte-effects`
+and `formal-byte-local-effects` also passed before the resource-composition
+extension; the final snapshot is the accepted current proof. F2 next closes
+the restricted store instruction/source interface.
+
 The finite-width byte-field extension is merged in
 `bf974f3dd6db382f9b0f0b8ed1b7a71cd5343624`.
 `Core/Bytes.lean` proves little-endian 32-bit extraction and direct loads,
