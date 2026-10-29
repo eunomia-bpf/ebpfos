@@ -11,6 +11,7 @@
 #include "llvm/MC/TargetRegistry.h"
 #include "llvm/Support/TargetSelect.h"
 #include "llvm/Target/TargetMachine.h"
+#include "llvm/TargetParser/Triple.h"
 #include "llvm/Passes/PassBuilder.h"
 namespace {
 unsigned sourceIndex(Record &record,const std::string &name) {
@@ -61,6 +62,7 @@ int main(int argc,char **argv) {
    auto *native=new GlobalVariable(*after,plan.before.global->getValueType(),source->isConstant(),
     GlobalValue::ExternalLinkage,nullptr,object+".native");
    native->setDSOLocal(false);native->setAlignment(plan.before.global->getAlign());
+   nativeStorageBinding(*native,*plan.before.global);
    native->addDebugInfo(plan.before.debug);unit(*after,plan.before.debug);
    auto *description=cast<DICompositeType>(plain(plan.after.debug->getVariable()->getType()));
    for(auto access:plan.memory) {
@@ -87,6 +89,11 @@ int main(int argc,char **argv) {
    source->replaceAllUsesWith(native);source->eraseFromParent();native->setName(object);
   }
   if(verifyModule(*after,&errs()))return 1;
+  // A scope containing only additions has no CO-RE intrinsics to lower. Keep
+  // its target and prepared cached views unchanged for the side-field pass.
+  // Existing BPF preserve-access intrinsics also need the normal pipeline,
+  // even when this invocation adds no relocation of its own.
+  if(!rewritten.empty()||Triple(after->getTargetTriple()).isBPF()) {
   // Upstream BPF's required O0 pipeline lowers preserve-access intrinsics.
   LLVMInitializeBPFTargetInfo();LLVMInitializeBPFTarget();LLVMInitializeBPFTargetMC();
   std::string targetError;
@@ -99,6 +106,7 @@ int main(int argc,char **argv) {
   passes.registerCGSCCAnalyses(calls);passes.registerFunctionAnalyses(functions);
   passes.registerLoopAnalyses(loops);passes.crossRegisterProxies(loops,functions,calls,modules);
   auto pipeline=passes.buildPerModuleDefaultPipeline(OptimizationLevel::O0);pipeline.run(*after,modules);
+  }
   if(verifyModule(*after,&errs()))return 1;
   std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*after,output);output.close();
   raw_fd_ostream report(argv[4],error);if(error)return 2;

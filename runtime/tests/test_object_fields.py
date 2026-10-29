@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import subprocess
+import pytest
 
 from tests.toolchain import build
 
@@ -28,13 +29,13 @@ __attribute__((noinline)) unsigned long step(struct owner *o,unsigned long n) {
 '''
 
 
-def prepare(tmp, new=NEW, defaults=('extra=11',), old=OLD):
+def prepare(tmp, new=NEW, defaults=('extra=11',), old=OLD, flags=()):
     for label, source in [('old', old), ('new', new)]:
         path = tmp / (label + '.c')
         path.write_text(source)
         subprocess.run(['clang-18', '-O2', '-g', '-fno-discard-value-names',
                         '-ftrivial-auto-var-init=zero',
-                        '-emit-llvm', '-c', path, '-o', tmp / (label + '.bc')], check=True)
+                        *flags, '-emit-llvm', '-c', path, '-o', tmp / (label + '.bc')], check=True)
     command = [build('migrate/object_fields.cpp'), tmp / 'old.bc', tmp / 'new.bc',
                tmp / 'fields.bc', tmp / 'fields.json', 'owner', 'private_data',
                'data', 'side_init', *defaults]
@@ -202,3 +203,84 @@ def test_peer_epoch_discards_cached_view_and_initializer(tmp_path, monkeypatch):
     assert result['strategy'] == 'epoch'
     assert any(a['stage']=='object-fields' and a.get('rc')==0 for a in result['attempts'])
     assert all(v['ir']==str(new) and 'object_fields' not in v for v in result['versions'])
+
+
+@pytest.mark.parametrize('kernel', [False, True])
+def test_cached_and_static_added_fields_share_one_native_scope(tmp_path, kernel):
+    from runtime.link.component_version import ComponentVersion
+    from runtime.tests.test_layout_update import tools
+    old = OLD + 'struct shared {unsigned long value;};struct shared shared={7};\n'
+    new = NEW.replace('p->extra+=2*n;',
+        'p->extra+=2*n;shared.value+=n;shared.extra+=3*n;')
+    new = 'struct shared {volatile unsigned long extra;unsigned long value;};struct shared shared={17,999};\n'+new
+    flags = ['-fvisibility=hidden', '-fno-pic', '-mcmodel=kernel'] if kernel else []
+    assert prepare(tmp_path, new, old=old, flags=flags).returncode == 0
+    prepared = tools(tmp_path)
+    (prepared/'object-fields').symlink_to(build('migrate/object_fields.cpp'))
+    version = dict(component={'id': 'step'}, original_ir=tmp_path/'old.bc', new_ir=tmp_path/'new.bc',
+        types={'data': 'data', 'shared': 'shared'}, object_fields={'data': dict(owner='owner',
+            data_field='private_data', initializer='side_init', defaults={'extra': 11})})
+    result = ComponentVersion.prepare_layout_update([version], work=tmp_path/'work', tools=prepared)
+    assert result['strategy'] == 'fields'
+    assert [a['stage'] for a in result['attempts']] == ['object-fields', 'core-fields', 'side-fields']
+    assert result['versions'][0]['object_fields'][0]['side_bytes'] == 16
+    ir = Path(result['versions'][0]['ir'])
+    assert '__side_shared_extra' in subprocess.check_output(['llvm-dis-18', ir, '-o', '-'], text=True)
+    subprocess.run(['clang-18', '-O2', '-Dstep=old_step', '-c', tmp_path/'old.c', '-o', tmp_path/'old.o'], check=True)
+    subprocess.run(['clang-18', '-O2', '-Dstep=oracle', '-Dshared=oracle_shared',
+                    '-c', tmp_path/'new.c', '-o', tmp_path/'oracle.o'], check=True)
+    runner = tmp_path/'mixed.c'
+    runner.write_text(r'''
+#include <assert.h>
+struct cookie {unsigned long first,second;};
+struct original {int *guard;unsigned long value;struct cookie untouched;};
+struct logical {volatile unsigned long extra;struct cookie untouched;unsigned long value;int *guard;};
+struct view {struct original *original;unsigned long extra;};
+struct owner {unsigned long prefix;void *private_data;unsigned long suffix;};
+extern struct {unsigned long value;} shared;
+extern struct {volatile unsigned long extra;unsigned long value;} oracle_shared;
+extern unsigned long __side_shared_extra;
+extern unsigned long step(struct owner *,unsigned long),oracle(struct owner *,unsigned long);
+extern int side_init(void *,void *,void *);
+int main(void) {
+ struct original a={.value=7,.untouched={19,23}};struct logical b={.extra=11,.value=7,.untouched={19,23}};
+ struct view view={0};assert(!side_init(&a,&view,0));
+ struct owner x={29,&view,31},y={29,&b,31};oracle_shared.value=7;
+ for(unsigned long i=0;i<4096;++i) {
+  unsigned long n=i%7+1;shared.value+=5;oracle_shared.value+=5;
+  assert(step(&x,n)==oracle(&y,n));assert(a.value==b.value && view.extra==b.extra);
+  assert(shared.value==oracle_shared.value && __side_shared_extra==oracle_shared.extra);
+ }
+}
+''')
+    if kernel:
+        subprocess.run(['clang-18', *flags, '-c', ir, '-o', tmp_path/'prepared.o'], check=True)
+        relocations = subprocess.check_output(['llvm-readelf-18', '-r', tmp_path/'prepared.o'], text=True)
+        assert 'GOTPCREL' not in relocations
+    subprocess.run(['clang-18', '-O2', *flags, *(['-no-pie'] if kernel else []),
+        runner, ir, tmp_path/'old.o', tmp_path/'oracle.o', '-o', tmp_path/'mixed'], check=True)
+    subprocess.run([tmp_path/'mixed'], check=True)
+    # A remaining static escape cannot publish the already prepared view.
+    escaped = new.replace('shared.value+=n;', 'extern void escape(void *);escape(&shared);shared.value+=n;')
+    assert prepare(tmp_path, escaped, old=old, flags=flags).returncode == 0
+    import pytest
+    with pytest.raises(ValueError, match='epoch requires BTF'):
+        ComponentVersion.prepare_layout_update([version], work=tmp_path/'escape', tools=prepared,
+                                               epoch={'plan': {}, 'populations': []})
+    receipt = json.loads((tmp_path/'escape/layout-update.json').read_text())
+    assert receipt['versions'][0]['ir'] == str(tmp_path/'new.bc')
+    assert receipt['versions'][0]['object_fields'] == []
+
+
+def test_empty_core_rewrite_still_lowers_existing_bpf_access_intrinsics(tmp_path):
+    from runtime.tests.test_layout_update import source
+    body = '''struct __attribute__((preserve_access_index)) data {unsigned long value;};
+struct data state={7};unsigned long step(void){return state.value;}
+'''
+    old, new = source(tmp_path, 'old', body), source(tmp_path, 'new', body)
+    result = tmp_path/'core.bc'
+    subprocess.run([build('migrate/core_fields.cpp'), old, new, result, tmp_path/'core.json'], check=True)
+    assert json.loads((tmp_path/'core.json').read_text())['relocations'] == []
+    ir = subprocess.check_output(['llvm-dis-18', result, '-o', '-'], text=True)
+    assert 'llvm.preserve.struct.access.index' not in ir
+    subprocess.run(['llc-18', '-march=bpf', '-filetype=obj', result, '-o', tmp_path/'core.o'], check=True)

@@ -10,6 +10,7 @@
 #define DF_LOGICAL 1
 #endif
 #define DF_TYPES_ONLY
+#define DF_SHARED_DEFINE
 #include "object_fields_source.h"
 #define COUNT 16
 #define SIDE_ID 0x56444631UL
@@ -32,6 +33,9 @@ module_param(constructed, uint, 0400); module_param(destroyed, uint, 0400);
 module_param(fail_ctor, int, 0600);
 extern unsigned long rt_df_step(struct rt_df_owner *, unsigned long);
 extern unsigned long rt_df_step_next(struct rt_df_owner *, unsigned long);
+#if defined(RT_DF_MIXED) && defined(RT_DF_ORACLE)
+extern unsigned long rt_df_step_original(struct rt_df_owner *, unsigned long);
+#endif
 #ifndef RT_DF_ORACLE
 extern int rt_df_init(void *, void *, void *);
 struct rt_df_view {struct rt_df_state *original; unsigned long extra;};
@@ -100,6 +104,9 @@ static ssize_t control(struct file *file, const char __user *buffer, size_t byte
 	else if (!strcmp(name,"run")) p->last = rt_df_step(&p->owner,amount);
 #ifdef RT_DF_ORACLE
 	else if (!strcmp(name,"run_next")) p->last = rt_df_step_next(&p->owner,amount);
+#ifdef RT_DF_MIXED
+	else if (!strcmp(name,"original_method")) p->last = rt_df_step_original(&p->owner,amount);
+#endif
 #endif
 	else if (!strcmp(name,"return")) p->owner.private_data = p->alias;
 	else if (!strcmp(name,"free")) error = forget(p);
@@ -136,15 +143,42 @@ static ssize_t values(struct file *file,char __user *buffer,size_t bytes,loff_t 
 	kfree(data);return result;
 }
 static const struct proc_ops control_ops = {.proc_write=control},value_ops = {.proc_read=values};
+#ifdef RT_DF_MIXED
+#ifndef RT_DF_ORACLE
+extern unsigned long __side_rt_df_shared_extra;
+#endif
+static ssize_t shared_values(struct file *file,char __user *buffer,size_t bytes,loff_t *offset)
+{
+	u64 data[2];
+	mutex_lock(&owner_lock);
+	data[0] = rt_df_shared.value;
+#ifdef RT_DF_ORACLE
+	data[1] = rt_df_shared.extra;
+#else
+	data[1] = __side_rt_df_shared_extra;
+#endif
+	mutex_unlock(&owner_lock);
+	return simple_read_from_buffer(buffer,bytes,offset,data,sizeof(data));
+}
+static const struct proc_ops shared_ops = {.proc_read=shared_values};
+#endif
 static int __init start(void)
 {
 	if (!proc_create("object_fields_control",0200,NULL,&control_ops)) return -ENOMEM;
 	if (!proc_create("object_fields_values",0400,NULL,&value_ops)) {remove_proc_entry("object_fields_control",NULL);return -ENOMEM;}
+#ifdef RT_DF_MIXED
+	if (!proc_create("object_fields_shared",0400,NULL,&shared_ops)) {
+		remove_proc_entry("object_fields_values",NULL);remove_proc_entry("object_fields_control",NULL);return -ENOMEM;
+	}
+#endif
 	return 0;
 }
 static void __exit finish(void)
 {
 	remove_proc_entry("object_fields_control",NULL);remove_proc_entry("object_fields_values",NULL);
+#ifdef RT_DF_MIXED
+	remove_proc_entry("object_fields_shared",NULL);
+#endif
 	for (unsigned int i=0;i<COUNT;++i) if (objects[i].live) forget(&objects[i]);
 }
 module_init(start);module_exit(finish);MODULE_LICENSE("GPL");

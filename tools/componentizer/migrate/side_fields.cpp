@@ -61,6 +61,7 @@ int main(int argc,char **argv) {
    auto *native=new GlobalVariable(*next,plan.before.global->getValueType(),false,
        GlobalValue::ExternalLinkage,nullptr,object+".native");
    native->setDSOLocal(false);native->setAlignment(plan.before.global->getAlign());
+   nativeStorageBinding(*native,*plan.before.global);
    unit(*next,plan.before.debug);native->addDebugInfo(plan.before.debug);
    // Preserve the original source's writer set, never infer authority from
    // the changed body. The native binder resolves this object before BTF tags.
@@ -70,6 +71,7 @@ int main(int argc,char **argv) {
     auto &field=plan.after.fields.at(name);auto label="__side_"+object+"_"+name;
     auto *value=new GlobalVariable(*next,field.type,false,GlobalValue::ExternalLinkage,
        source->getInitializer()->getAggregateElement(field.index),label);
+    nativeStorageBinding(*value,*source);
     value->setAlignment(layout.getABITypeAlign(field.type));value->setSection(".data.side."+object+"."+name);
     value->setMetadata("ebpfos.side.storage",MDNode::get(context,{ValueAsMetadata::get(native),MDString::get(context,name),MDString::get(context,object)}));
     value->addDebugInfo(debug.createGlobalVariableExpression(cu,label,label,file,1,field.debug,false));

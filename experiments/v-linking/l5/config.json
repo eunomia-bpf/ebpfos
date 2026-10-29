@@ -2691,5 +2691,90 @@
         "lit": "PYTEST_ADDOPTS unset; four workers"
       }
     }
+  },
+  "mixed_cached_static_fields": {
+    "inputs": "/workspaces/v-inputs/l5-mixed-fields",
+    "raw": "/workspaces/repository/results/v-l5-mixed-fields",
+    "prepare": "/workspaces/v-inputs/l5-mixed-fields/prepare.py",
+    "refresh": "/workspaces/v-inputs/l5-mixed-fields/refresh.py",
+    "run": "/workspaces/v-inputs/l5-mixed-fields/run02.py",
+    "compiler": "Clang/LLVM/LLD 18.1.3; pahole 1.31",
+    "image": "/workspaces/v-inputs/l5-module-args/bzImage",
+    "kernel": "matched frozen bee26eb6c2dfd34b722fc32686ef95e0fb37fd2f plus V module argument namespaces/references and cold heap scratch; no new kernel change; not current kernel HEAD",
+    "SDK": "/workspaces/v-inputs/l5-module-args/kernel-source; O=/var/tmp/ebpfos-v-l5-module-args/build",
+    "loader": "retained compatible l5-enum loader; no L6 selection/binding changes",
+    "guest": {
+      "memory_mib": 2048,
+      "cpus": 4,
+      "result": {
+        "command": [
+          "python3",
+          "-m",
+          "pytest",
+          "-q",
+          "--guest",
+          "--kernel-image=/workspaces/v-inputs/l5-module-args/bzImage",
+          "--guest-results=/workspaces/repository/results/v-l5-mixed-fields/guest02",
+          "runtime/tests/test_object_fields_kvm.py"
+        ],
+        "environment": {
+          "RT_OBJECT_FIELDS_INPUTS": "/workspaces/v-inputs/l5-mixed-fields"
+        },
+        "rc": 0,
+        "seconds": 23.350464754737914
+      },
+      "checks": {
+        "native": 399,
+        "oracle": 360
+      }
+    },
+    "objects": 16,
+    "native_program_fds": 2,
+    "shared_static_objects": 1,
+    "shared_values": {
+      "initial": [
+        23,
+        17
+      ],
+      "first": [
+        71,
+        161
+      ],
+      "next": [
+        103,
+        257
+      ],
+      "returned": [
+        119,
+        257
+      ]
+    },
+    "host": "..................                                                       [100%]\n18 passed in 90.54s (0:01:30)",
+    "make_test": {
+      "command": [
+        "make",
+        "-j2",
+        "test",
+        "PYTHON=/workspaces/verify3-inputs/test-venv/bin/python",
+        "LIT_JOBS=4",
+        "LIT=env -u PYTEST_ADDOPTS /workspaces/verify3-inputs/test-venv/bin/python -c 'from lit.main import main; main()'"
+      ],
+      "rc": 2,
+      "seconds": 797.9094853149727,
+      "summaries": [
+        "================= 1762 passed, 20 skipped in 728.70s (0:12:08) =================",
+        "Testing Time: 797.19s",
+        "Total Discovered Tests: 558",
+        "Unsupported: 198 (35.48%)",
+        "Passed     : 359 (64.34%)",
+        "Failed     :   1 (0.18%)"
+      ],
+      "pending": "fresh full make-test04 after source-array idempotence repair"
+    },
+    "data_description_fix": "existing source-array completion reattached already-complete declarations and reported a false change; preserve complete source arrays; focused configured test passes; owned guard is independent of foreign incomplete-array implementation",
+    "initial_failure": "guest01 oracle passes; Native module loader rejects relocation 42 for retained rt_df_shared and generated side global; not a verifier rejection; corrected Native globals preserve source visibility and dso_local binding; BPF import convention retained",
+    "shared_integration": "make-test02 rc2: one collected trusted-entry tier-gate failure;1758 host passed;20 skipped;359 compiler passed;198 unsupported; current shared implementation removed that gate; focused trusted-entry01 passes3; no V changes to that code",
+    "initial_suite": "make-test01 stopped after new compiler repair and kernel-code-model regression were added after collection; partial output and signal receipt retained",
+    "scope": "one supplied source scope mixes cached-object and static added integer fields; retained original allocations and aliases remain current; Native first-use/exclusion/free hooks and complete source/lifetime contracts are supplied; both candidate versions share one Native module static side allocation and same object side payloads through L1 create/update/detach; separate unlowered Native source oracle, including original operations rebuilt against live oracle layout; atomic/volatile accesses and source direct references retained; static escape discards tentative view and requests epoch; existing BPF access intrinsics keep upstream lowering; 0 new verified/trusted admissions and no whole-image gain; general owner discovery, Native mixed offset-only scopes, complete adoption and lifetime/population/image admission remain unfinished"
   }
 }

@@ -3,6 +3,7 @@
 #include "llvm/Analysis/ValueTracking.h"
 #include "../component_link/unit_types.h"
 #include "llvm/IR/DIBuilder.h"
+#include "llvm/TargetParser/Triple.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -13,6 +14,14 @@
 #include <stdexcept>
 using namespace llvm;
 namespace {
+void nativeStorageBinding(GlobalVariable &output,const GlobalVariable &source) {
+ // Kernel Native objects cannot use ELF interposition/GOT data references.
+ // Preserve their source binding; BPF imports keep their existing convention.
+ if(!Triple(output.getParent()->getTargetTriple()).isBPF()) {
+  output.setVisibility(source.getVisibility());
+  output.setDSOLocal(source.isDSOLocal());
+ }
+}
 DIType *plain(DIType *type) {
  while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
   auto tag=derived->getTag();

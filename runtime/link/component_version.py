@@ -183,7 +183,7 @@ class ComponentVersion:
         unmatched names refuse automatic mode. Source scope must be complete.
         epoch.meaning_changes requests conversion even with an unchanged layout.
         object_fields on a version supplies cached owner-slot descriptors for
-        every added-field type in that scope, before the supplied owned epoch.
+        the cached record types in that scope, before the supplied owned epoch.
         Returns compiler IR for the ordinary versions and optional generated
         epoch callback objects. The caller compiles that IR in its selected tier
         and publishes the complete source-user plan through one ComponentEpoch.

@@ -41,6 +41,12 @@ static void snapshot(const char *name)
 	ssize_t n=read(fd,bytes,sizeof(bytes));close(fd);check("values_size",n>=0&&n<=16*80&&n%80==0,1);
 	char path[256];snprintf(path,sizeof(path),"/output/%s.bin",name);FILE *file=fopen(path,"wb");check("output_open",file!=NULL,1);
 	check("output_write",fwrite(bytes,1,n,file),n);fclose(file);
+#ifdef RT_DF_MIXED
+	unsigned long shared[2];fd=open("/proc/object_fields_shared",O_RDONLY);check("shared_open",fd>=0,1);
+	check("shared_read",read(fd,shared,sizeof(shared)),sizeof(shared));close(fd);
+	snprintf(path,sizeof(path),"/output/shared-%s.bin",name);file=fopen(path,"wb");check("shared_output",file!=NULL,1);
+	check("shared_write",fwrite(shared,1,sizeof(shared),file),sizeof(shared));fclose(file);
+#endif
 }
 static int module_fd(void)
 {
@@ -61,7 +67,11 @@ int main(int argc,char **argv)
 	fprintf(checks,"check,expected,actual,passed\n");
 	for(unsigned int i=0;i<16;++i) {
 		check("create",command("create",i,10+i),0);
+#ifdef RT_DF_MIXED
+		check("baseline",command(oracle?"original_method":"run",i,1),0);
+#else
 		check("baseline",command(oracle?"original":"run",i,1),0);
+#endif
 	}
 	snapshot("initial");
 	if(!oracle) {
@@ -98,7 +108,11 @@ int main(int argc,char **argv)
 	}
 	for(unsigned int i=0;i<16;++i) {
 		check("return_original_pointer",command("return",i,0),0);
+#ifdef RT_DF_MIXED
+		check("restored_method",command(oracle?"original_method":"run",i,1),0);
+#else
 		check("restored_method",command(oracle?"original":"run",i,1),0);
+#endif
 	}
 	snapshot("returned");
 	for(unsigned int i=0;i<16;++i)check("free_original",command("free",i,0),0);

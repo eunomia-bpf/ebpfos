@@ -10,6 +10,15 @@ settings; earlier objtool warnings are retained as diagnostics, not successful
 mitigation validation. `kvm-error/module-build.log.gz` and the emitted object
 retain the completed build. The final three-entry KVM differential succeeds.
 
+The L5 mixed cached/static-field case reproduced relocation 42 even with the
+actual Kbuild code model and target flags. Recreating the retained global and
+its added-field global dropped the source's visibility and `dso_local` binding,
+so both acquired `R_X86_64_REX_GOTPCRELX` data references. Preserve those source
+bindings on Native imported and added storage; retain BPF's existing import
+convention. The kernel-code-model host comparison checks that these data
+references do not use the GOT. The real failed module load and subsequent runs
+are retained under `results/v-l5-mixed-fields/` and in the [L5 CSV](../../experiments/v-linking/l5/results.csv).
+
 These are native L1 build requirements, not changes to BPF verification or
 permission to change kernel text. Borrow the actual kernel configuration and
 headers, inspect relocations/objtool output, and keep failed loads distinct

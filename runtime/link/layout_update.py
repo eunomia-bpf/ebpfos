@@ -94,17 +94,19 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
             continue
         current=source;handled=set();complete=True
         objects=version.get('object_fields',{})
+        descriptions=[]
         if objects:
             # The type classifier already ruled out an offset-only solution.
             # Cached object lowering performs retained-offset relocation and
             # added-field splitting together, including Native source IR.
-            # Do not send that Native IR to BPF-only static-field passes.
-            descriptions=[]
-            complete=set(objects)==set(changed)and all(
-                t['strategy']=='side'and t['type']==t['target_type']for t in changed.values())
+            # Other changed types can use the static field passes after this
+            # one. Each pass retains the preceding physical views in its IR.
+            complete=set(objects)<=set(changed)and all(
+                changed[n]['strategy']=='side'and n==changed[n]['target_type']for n in objects)and all(
+                t['strategy']in ['core','side']for t in changed.values())
             if not complete:
                 receipt['attempts'].append(dict(component=ids[index],stage='object-fields',
-                    report=dict(status='inapplicable',reason='complete added-field owner descriptors required; other changes need migration')))
+                    report=dict(status='inapplicable',reason='owner descriptors need added-field types; meaning or representation changes need migration')))
             else:
                 for name,description in sorted(objects.items()):
                     target=folder/('object-'+str(len(descriptions)))
@@ -121,10 +123,12 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
                         complete=False;current=source;break
                     descriptions.append(detail);current=Path(detail['ir'])
                     receipt['attempts'].append(dict(component=ids[index],stage='object-fields',rc=0,report=detail))
-            requires_epoch|=not complete
-            receipt['versions'].append(dict(component=ids[index],ir=str(current),
-                source_ir=str(source),types=types,object_fields=descriptions if complete else[]))
-            save();continue
+            handled.update(objects if complete else [])
+            if not complete or set(changed)<=handled:
+                requires_epoch|=not complete
+                receipt['versions'].append(dict(component=ids[index],ir=str(current),
+                    source_ir=str(source),types=types,object_fields=descriptions if complete else[]))
+                save();continue
         for name,key in [('core-fields','relocations'),('side-fields','storage')]:
             if any(t['strategy']=='epoch'for t in changed.values()):
                 # Representation changes, removals and renamed records cannot
@@ -159,7 +163,9 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
         # in the offset/addition passes and must still reach the epoch.
         complete&=set(changed)<=handled and all(t['strategy']in ['core','side']for t in changed.values())
         requires_epoch|=not complete
-        receipt['versions'].append(dict(component=ids[index],ir=str(current),source_ir=str(source),types=types))
+        prepared=dict(component=ids[index],ir=str(current),source_ir=str(source),types=types)
+        if objects:prepared['object_fields']=descriptions if complete else []
+        receipt['versions'].append(prepared)
     if meaning-set(changes):refuse('meaning change lacks a selected complete source type')
     if not requires_epoch:
         receipt.update(status='prepared',strategy='fields');save();return receipt

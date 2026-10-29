@@ -110,6 +110,14 @@ inline unsigned materializeImageDataDescriptions(llvm::Module &module,
           v->isDefinition() && v->getLinkageName()==global->getName() &&
           v->getAnnotations().empty() && scalarDataDescription(v->getType());
     }
+    // A complete source array already states its extent. Reattaching an image
+    // description must preserve it rather than report another completion.
+    if(!physical)if(auto *array=dyn_cast<ArrayType>(global->getValueType()))
+      if(array->getNumElements() && array->isSized() &&
+          llvm::all_of(old,[&](auto *value) {
+            return scalarDataBits(value->getVariable()->getType())==
+                module.getDataLayout().getTypeAllocSize(array)*8;
+          }))continue;
     if(!physical)continue;
     auto ids=types.image.storageVariables(global->getName());if(ids.size()!=1)continue;
     auto *variable=types.image.type(ids[0]);
