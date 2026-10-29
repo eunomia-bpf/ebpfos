@@ -1,5 +1,35 @@
 # F1: local obligations and composition
 
+The joined byte realization is merged in
+`651ece30e6dd9a26fc795e4e28645feff4d9f840`. `WordPacking.view_encode` and
+`encode_view` prove exact word/byte round trips, including every individual
+byte. `EvolvingBytes` retains one byte heap with the full object, request,
+registry, binding, admission and trust metadata. Stopped epochs preserve
+retained logical state and initialize private words; defaults and ordinary
+writes have static 32-bit bounds. There is no ordinary-path fit or format test.
+
+`physical_step`, `project_next`, `action_result`, `history`, `composition` and
+`infinite_composition` derive scalar transitions and observations from actual
+byte updates and carry the joined model's fixed-operation traces, atomic
+switch histories, scope views and currently admitted representations through
+object/reference/admission/promotion histories, transfer and private writes.
+Post-state agreement is a theorem, not an admission premise. The finite and
+infinite proofs are checked without placeholder proofs or project axioms.
+
+This is the sequentially consistent 32-bit-cell representation model. Its
+whole mathematical heap transformer is not an implemented native allocator,
+population traversal, pointer-rewriting algorithm or general migration
+compiler. Native boundary/ownership, weak memory, extraction and JIT contracts
+remain explicit. A model epoch counts one transition, not constant native work.
+
+`make formal` passes with warnings as failures. Fresh full `make test LIT_JOBS=8`
+passes: 1606 host tests, 10 skips, 83 deselections; 346 supported compiler tests,
+201 unsupported. The raw log is `results/formal-evolving-bytes/make-test.log`.
+The frozen project builds in real KVM with zero launch status under
+`results/formal-evolving-bytes/proof/`; `evolving-bytes-config.json` retains
+source and toolchains. F2 next proves continuation realization and complete
+retained return through the byte representation.
+
 The whole byte-running theory is merged in
 `b0c72f6174f584adf32a9d585c0bf9fb75591492`. `WordMemory` gives logical cells
 disjoint four-byte physical fields. `view_write` and `direct_memory` prove
