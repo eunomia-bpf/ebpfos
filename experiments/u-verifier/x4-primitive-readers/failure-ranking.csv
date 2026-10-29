@@ -1,5 +1,5 @@
 rank,failure_class,source_functions,entry_functions,components,owner
-1,btf_prototype,408,275,275,VERIFY2
+1,btf_prototype,408,275,275,VERIFY3
 2,pointer_provenance,77,41,41,unclaimed
 3,verifier_log_full,9,5,5,unclaimed
 4,native_call_permission,8,8,8,unclaimed
