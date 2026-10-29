@@ -71,3 +71,5 @@ does both; it remains distinct from executed differential comparisons.
 - [Rebuilt PHIs erased saved instruction identities](llvm-rewrite-erased-saved-users.md).
 - [Caller and callee contracts are distinct](caller-callee-contracts-are-distinct.md).
 - [Prepared candidate rules changed the baseline](candidate-preparation-changed-baseline.md).
+
+The U non-NULL forwarding rule repeats this trap through BTF annotations: the first full test run changes its result when definitions are reversed because a newly emitted memory contract is mistaken for an explicit source precondition. The compiler now marks emitted memory contracts and excludes them from source-precondition inference, preserving the distinction through repeated passes and extraction. Existing reversed-order and idempotence controls, the required-memory controls, full make test and paired KVM pass ([lane CSV](../../experiments/u-verifier/runs.csv), raw `results/u-x4-explicit-contracts/`). No source instruction or pointer authority is added.

@@ -1,5 +1,5 @@
 rank,reference_rank,failure_class,recorded_functions,record_source,status
-1,5,btf_prototype: Caller passes invalid args into func## ('<symbol>'),275,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,current class; source requirements across definitions and retained declarations
+1,5,btf_prototype: Caller passes invalid args into func## ('<symbol>'),275,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,current class; required-memory composition and explicit source BTF preconditions
 2,6,pointer_provenance: # invalid mem access 'scalar',228,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
 3,7,"pointer_provenance: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",178,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
 4,8,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,126,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes

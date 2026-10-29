@@ -1,6 +1,6 @@
 {
   "item": "X4",
-  "status": "generic compiler code checkpoint; focused and paired KVM checks pass; detached full make test pending",
+  "status": "generic compiler rule, paired KVM and full make test pass; X4 remains active",
   "class": "caller argument contracts, first in the latest completed verifier ranking",
   "reference": "../x4-required-calls/class-order.csv",
   "rule": "Forward an explicit source BTF arg:nonnull call precondition to an unannotated bounded-memory wrapper, only on mandatory returning paths and for the unchanged argument address. Existing upstream caller checks discharge the stronger entry requirement.",
@@ -11,7 +11,7 @@
   "inputs": "/workspaces/u-inputs/x4-explicit-contracts",
   "raw": "results/u-x4-explicit-contracts",
   "execution": "Old compiler rejects a valid pointer forwarded through wrappers to a source-tagged non-null callee. Candidate executes7; unannotated nullable source executes9. Optional/unsafe NULL requests reject without execution. llvm-diff retains every original executable instruction.",
-  "tests": "Required-memory controls and existing reversed-order/idempotence test pass. Final paired baseline/candidate KVM and prior extracted-declaration KVM regression pass with unchanged executable source IR. Full make test is running detached; no full-suite pass claimed.",
+  "tests": "make test PYTHON=/workspaces/u-inputs/test-venv/bin/python LIT_JOBS=4 passed. Source-query controls now run in the compiler suite. Paired baseline/candidate KVM passed with original executable IR retained by llvm-diff.",
   "gain": "Focused fixture admission only; whole-image gain unmeasured. Continue from completed failure records and re-rank when WK refreshes.",
   "csv": "../runs.csv",
   "diagnostics": "The initial full host suite passed; compiler tests found module-order dependence from consuming newly emitted non-null tags as source preconditions. That failing run was stopped and retained as make-test-order-failure.log. The compiler now marks its emitted memory contracts and excludes those tags from original-source inference; explicit source tags remain eligible.",
