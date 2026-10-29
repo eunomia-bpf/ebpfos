@@ -1,5 +1,50 @@
 # F4: paper and related work
 
+The finite-byte/field-reader paper extension is merged in
+`3acb44ed4bbff11cdb2b08b8f7dfdef340a65075`. The paper names the checked
+finite-width little-endian read/store and retained-field contracts, nonwrapping
+field extent, whole load/return source refinement with environment writes,
+all-byte authority and read-only local obligations. Its original-argument and
+lifetime assumptions are explicit. The return retains the actual loaded value
+after foreign writes; the function-local environment projection cannot erase
+foreign I/O in a whole-system bridge.
+
+Generated whole LLVM/ELF certificates cover the original public 32-bit and
+zero-extended readers and the private-field reader. Every theorem names its
+Lean declaration. The paper joins all-value byte-format compatibility with
+complete public-reader execution and names the negative result: the correctly
+translated private-field reader is not a public-key decoder. The three instance
+interpretations retain their exact native boundaries. The KVM examples compare
+verified/JIT calls against native compilation of the same original C bodies,
+including high-bit values and overlapping private-word updates. Finite executed
+comparisons do not replace the all-value instruction/byte proofs.
+
+The supplied RELWORK positioning and larger-contribution sections explain the
+restricted byte/reader gain without changing the eleven rounds or their
+partial-reading limits. No search or priority claim was added. The frontend,
+LLVM/ELF extraction, original caller ownership/lifetime, JIT correspondence,
+arbitrary producers/serializers and native queues remain explicit interfaces;
+the paper does not assert a general changed-kernel checker or C/weak-memory
+soundness. General compiler correctness and compatibility have separate roles.
+
+`make formal` and host Tectonic pass. The full root suite after the shared
+exporter change passed: 1595 host tests, 10 skips, 81 deselections; 346 supported
+lit tests passed, with 201 unsupported. Its raw log is
+`results/formal-field-instances/make-test.log`; focused wrong-field and dropped-
+source-effect tests also pass. F4 changes only paper/related-work text and the
+retained build configuration, so this unchanged shared-tool suite is reused.
+
+The final frozen proofs and LaTeX build together in real KVM:
+`results/formal-field-paper/paper/status.txt.gz` is `formal=0 paper=0` and
+`launch.rc.gz` is zero. The host log is
+`results/formal-field-paper/host-paper-build.log`; guest proof and paper logs
+are retained beside the status. Tectonic's existing underfull-box and rerun
+warnings remain in the raw logs; the build exits successfully and produces the
+PDF. `field-config.json` records the source and toolchains. The final F3 guest
+separately runs the current proofs, six native illustrations and the actual
+verified/JIT field-reader differential and interleaving test, all successfully.
+F1 through F4 of this extension are merged in order, tested and run in KVM.
+
 The queued-format paper extension is merged in
 `a65fa06ef63d1b23eb16983936ca5fb4e7d132dd`. The paper states local format
 compatibility for in-flight messages, producer shutdown with retained format
