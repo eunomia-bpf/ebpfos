@@ -1,5 +1,53 @@
 # F3: three running-system instances
 
+The byte-layout instances and actual field-code experiment are merged in
+`5d8e375720bd0bec58abb0f162c13173e85a7e53`.
+`Plugin.ByteEpoch.return_after_private_field` constructs one byte execution
+through proof promotion, factory upgrade, post-capture new-layout object birth,
+stopped transfer, private word mutation and a complete five-transition return.
+Both objects, their values and checked proof tiers survive. Source widths and
+initial word bounds are proved. `EBPFOS.ByteEpoch` proves original readers
+observe current retained data after transfer and original stores implement the
+exact logical write. `Generated.EpochOldKey/EpochNewKey/EpochNewWrite` certify
+actual LLVM/ELF bodies at old offset zero and new offset four. `Rolling.ByteEpoch`
+interprets current local payload words without changing distributed storage or
+transport semantics. Native ownership/artifact/allocator, pointer rewriting,
+weak-memory, source extraction and JIT interfaces remain explicit.
+
+The same original C leaf bodies compile natively and for BPF. A native
+illustration and actual KVM driver exercise two finite payload layouts, added
+private default, a real new-layout BPF write and return to old JIT code using
+current data. The driver mutates live new-layout private data before return,
+then takes its backward-transfer input from that live map value. Both returned
+fields are checked against the required current values. The earlier initial
+key-return fixture passed; it only mutated the private oracle locally, which
+was corrected before the accepted final run. The initial binary/source and
+raw run remain retained. Cold C transfer helpers are illustrations, not a
+checked whole-function compiler theorem or general generated migration proof.
+Test anchors/controls add no checks inside original leaves or Linux call paths.
+
+`make formal` passes. The fresh root run initially passed 1606 host cases but
+failed `test_native_kfunc_proto`: the isolated fixture lacked the hook enum
+and lookup stub now used by its extracted current kernel helper. The existing
+shared fixture correction passed its targeted retry and was landed separately
+as prerequisite `6a19fd489ff0dff7502bd71b2dac3c74f072155f`; other lanes' working
+changes were preserved. Resuming `make test --old-file=host-test LIT_JOBS=8`
+passed all 346 supported compiler tests, with 201 unsupported. Initial host
+failure, successful retry and compiler completion are retained respectively in
+`results/formal-byte-epoch-instances/host-initial.log`,
+`native-prototype-retry.log` and `compiler-resume.log`; no failed run is hidden
+or described as uninterrupted success.
+
+The final frozen proofs, seven native illustrations, existing verified/JIT
+field tests and new actual layout-transfer/return fixture all pass together
+in real KVM under `results/formal-byte-epoch-instances/instances/`, with every
+status zero. The initial kernel run under `formal-epoch-kernel-initial/epoch/`
+also passed its stated key-return scope. `evolving-bytes-config.json` retains
+the accepted source/build/certificate/launch inputs and `epoch-initial-config.json`
+the initial executable. Native population traversal, per-format compiled code
+availability and general migration/compiler/JIT correctness are not inferred
+from finite comparisons. F4 next integrates these exact proofs and limits.
+
 The three byte-word instance interpretations are merged in
 `c38243e05d5d4fc4ec37d4f0256a26c251aa476f`. `EBPFOS.WordBridge` constructs
 complete original reader/store instruction executions with exactly the running
