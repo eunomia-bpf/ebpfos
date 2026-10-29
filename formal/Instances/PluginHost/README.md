@@ -229,3 +229,22 @@ interface; no allocator implementation axiom or hot forwarding guard is added.
 serialization between stopped native operations. Its two entries are ordinary
 compiled functions, not generated code or an alternative JIT. The checked TSO
 history proof is `Replacement.X86Switch.switch_linearizability`.
+
+## Late-bound outer decisions
+
+`RuleSelection.lean` uses the same plugin body relation with arbitrary
+operation-context rules. `histories` proves fixed-root trace consistency,
+including queued continuations after rule update/removal. Providers have no
+scope or owner attachment; `same_object_different_choice` demonstrates two
+stable sampling contexts for the same task, cgroup and object selecting
+different versions. `deferred_after_update` constructs a complete history
+whose parent ends before its old callback resumes on another thread after a
+rule change; `deferred_consistent` proves guarantee 1 for that trace.
+
+The creation-pinned object examples remain a draining policy specialization.
+Compatible cached table selections may change at original quiescent
+boundaries in the general model. The native `late_rules.c` example uses
+current shared data, direct cached method pointers and retained callback
+function pointers through update, removal and child work. Work without a
+parent resolves at its own outer boundary. No rule/epoch check is inserted
+in an ordinary plugin method; compiled-C correspondence stays explicit.

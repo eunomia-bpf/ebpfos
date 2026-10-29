@@ -342,3 +342,27 @@ release/acquire completion, CPUID serialization and direct native function
 pointers. It tests the native shared-memory protocol; it neither patches
 kernel instructions nor proves C compilation. The universal ordering result
 is the Lean theorem, rather than an inference from a finite stress run.
+
+## Rule-based outermost selection
+
+`Core/RuleSelection.lean` is the general selection model. A `Provider` is
+unbound code; `Scope` is an observation/ownership label, including arbitrary
+`policy` domains. A pure rule returns a complete entry configuration from an
+operation context. A cache is a lazily resolved result for one stable context
+and rule epoch. Current-cache readiness is an outer-boundary condition; no
+rule or epoch lookup is performed by `action`.
+
+| Checked rule | Implementing code | Exact contract |
+|---|---|---|
+| `RuleSelection.outer_selection/preservation` | `ebpfos_rule_resolve`, `rule_update`, `rule_detach`, `ebpfos_rule_cache_resolve/quiescent` in [kernel_rule.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/kernel_rule.c), with [bpf_kernel_rule.h](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/include/uapi/linux/bpf_kernel_rule.h) and [kernel_rule.c](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/link/kernel_rule.c). | Rules are verified, helper/map-free programs over scalar context. Loaded version sets compose into a complete table choice. Cache context/sampling inputs stay stable; update/removal advance a fresh epoch, with no counter wrap while a cache can survive. Actual rule/source evaluation correspondence remains explicit. |
+| `RuleSelection.guarantee_one/infinite_consistency/inner_choice/origin_history` | `ebpfos_rule_cache_resolve(cache, inherited, ...)` retains an inherited decision instead of evaluating another rule. `ebpfos_rule_operations` chooses the table from retained rule generations. | Outermost callers supply current decisions; every inner binding and queued continuation inherits that exact decision. The generic mechanism exists; production syscall/object/shared-slot and arbitrary callback integration remain L6 work. Mathematical root history is not a runtime lookup. |
+| `RuleSelection.queued_resident/queued_blocks_retirement` | `ebpfos_rule_decision_get/put` retain rule generations and their operations sets. The actual NAPI callback in [kernel_rule_fixture.c](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/tests/kernel_rule_fixture.c) holds a retained decision after rule update/removal. | Existing queue ownership must keep the decision until every callback and descendant finishes. Releasing an outer cache does not release queued work's separate references. No new counter/check is added to an ordinary method by the theory. |
+| `RuleSelection.selected_memory_projection/mixed_composition`, `EBPFOS.Rules.histories/selected_leaf` | Same original certified source/ISA leaves and static field/effect contracts described above; normal table dispatch uses the installed choice directly. | Rule selection alone does not establish representation, scope permission, source or JIT correctness. The selected provider needs the same static/mixed-trust certificates and resident-code contracts. |
+
+The older object-lifetime instance keeps creation-selected tables as one
+draining policy. It does not require every object to keep one choice forever.
+The rule/cache model permits a compatible new choice after quiescence;
+layout changes additionally require the checked transfer and ownership facts.
+A scope label is never an attachment of a provider to a cgroup or object.
+`Instances/EBPFOS/RuleSelection.lean` supplies the new restricted-body instance;
+its source/ISA proof does not claim complete L6 production integration.

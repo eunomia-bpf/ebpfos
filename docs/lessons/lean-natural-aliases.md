@@ -18,3 +18,10 @@ also uses direct Nat bounds lemmas and `List.mem_range'_1` where appropriate.
 
 The final `make formal` and KVM proof build check the repaired statements.
 No arithmetic assumption, address range or executable check was added.
+
+The rule-cache preservation proof hit the same opaque arithmetic shape with
+an updated state record's `.epoch` projection. Before using `omega`,
+`RuleSelection.preservation` changes the goal to explicit bounds over
+`cache.epoch` and `s.epoch + 1`. This unfolds the record projection without
+adding any epoch bound or freshness assumption. The existing cache bound
+then proves that an old cache cannot have the new generation number.

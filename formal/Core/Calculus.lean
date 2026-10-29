@@ -11,10 +11,13 @@ abbrev Address := Nat
 abbrev ThreadId := Nat
 abbrev Heap := Address → Nat
 
+/-- Observation/ownership domains, not intrinsic attachments of versions.
+`policy` covers domains chosen by arbitrary operation-context rules. -/
 inductive Scope where
   | global
   | process (id : Nat)
   | object (id : Nat)
+  | policy (id : Nat)
   deriving DecidableEq, Repr
 
 structure Key where
@@ -22,6 +25,7 @@ structure Key where
   entry : Entry
   deriving DecidableEq, Repr
 
+/-- Unbound code identity: no task, object or scope is part of a version. -/
 structure Provider where
   component : ComponentId
   version : VersionId

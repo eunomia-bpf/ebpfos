@@ -1,0 +1,36 @@
+{
+  "files": {
+    "runtime.tar.gz": "/workspaces/formal-inputs/lean-kvm-runtime.tar.gz",
+    "make": "/usr/bin/make",
+    "source.tar.gz": "/workspaces/formal-inputs/formal-selection.tar.gz",
+    "tex.tar.gz": "/workspaces/formal-inputs/formal-selection-tex-runtime.tar.gz",
+    "late-rules": "/var/tmp/formal-selection/late-rules"
+  },
+  "launch": [
+    "/bin/busybox tar -xzf /runtime.tar.gz -C / || exit 1",
+    "/bin/busybox tar -xzf /tex.tar.gz -C / || exit 1",
+    "/bin/busybox mkdir -p /proof",
+    "/bin/busybox tar -xzf /source.tar.gz -C /proof || exit 1",
+    "/bin/busybox ln -s /bin/busybox /bin/sh",
+    "/bin/busybox ln -s /bin/busybox /bin/uname",
+    "/bin/busybox ln -s /bin/busybox /bin/mkdir",
+    "/bin/busybox ln -s /bin/busybox /bin/mktemp",
+    "/bin/busybox ln -s /bin/busybox /bin/cp",
+    "/bin/busybox ln -s /make /bin/make",
+    "export PATH=/lean/bin:/bin",
+    "export XDG_CACHE_HOME=/tex-cache",
+    "cd /proof/formal || exit 1",
+    "/make formal LAKE=/lean/bin/lake ELAN_HOME=/tmp/elan > /output/formal-build.log 2>&1",
+    "formal_status=$?",
+    "cd paper || exit 1",
+    "/make TECTONIC=/tectonic OUT=/output/paper > /output/paper-build.log 2>&1",
+    "paper_status=$?",
+    "/late-rules > /output/late-rules.log 2>&1",
+    "native_status=$?",
+    "/bin/busybox echo \"formal=$formal_status paper=$paper_status native=$native_status\" > /output/status.txt",
+    "if [ \"$formal_status\" -eq 0 ] && [ \"$paper_status\" -eq 0 ] && [ \"$native_status\" -eq 0 ]; then status=0; else status=1; fi",
+    "/bin/busybox echo \"$status\" > /output/launch.rc",
+    "exit \"$status\""
+  ],
+  "image": "/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage"
+}

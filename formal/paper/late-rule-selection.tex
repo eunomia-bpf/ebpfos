@@ -1,0 +1,111 @@
+\section{Outermost selection and queued continuations}
+\label{sec:late-rules}
+A version identity contains only a component and version. No task, object or
+scope is attached to that identity. A pure rule maps an operation context to
+one complete configuration, namely an observation/ownership domain and a map
+from entries to providers. Context is an arbitrary type: process, cgroup,
+namespace, object and stable sampling inputs are instance choices. The added
+\texttt{Scope.policy} domain label is proof metadata; it neither runs the rule
+nor checks a memory access. The same provider may appear in many domains,
+and one domain may run different configurations for different operations.
+
+\texttt{Core/RuleSelection.lean} separates the rule epoch, caches, active
+operations, queued continuations, resources and resident code. A cold resolver
+runs the current rule for a stable cache context and installs its table.
+A cache can be reused without reevaluating the rule. Epochs are mathematical
+generations; the kernel counter correspondence requires no wrap while a cache
+can survive. Updating or removing a
+rule advances its epoch; removal is update to the default rule. Invalidating
+a stale slot requires its original quiescent boundary. The next outer entry
+uses a current cache and records the whole decision. These readiness and
+lifetime conditions describe the existing boundary protocol, not added tests
+in an ordinary function.
+
+An action reads its operation's actual cached table. Its inner context can
+differ arbitrarily from the root context and does not trigger another rule
+choice. Enqueue copies the same decision and a callback's input into pending
+work. Resume transfers this retained decision to another thread without
+consulting the current rule. The parent may already have finished, and rules
+and outer caches may have changed or been removed. A callback can itself queue
+more work under the same decision. Work without an originating operation
+enters as a new root at its own outer binding point, including an interrupt
+boundary. Independent root operations remain free to interleave.
+
+The reference machine reads each action's provider from its immutable root
+record. The live machine reads the installed operation table. The root record
+and lineage are ghost history; the live path performs no history lookup.
+Both machines keep ordinary body observations, chosen providers, domains,
+root identifiers, boundaries, enqueue, resume and completion events.
+
+\begin{theorem}[Guarantee 1 with late-bound rules]
+\lean{Replacement.RuleSelection.outer_selection} derives that a current cache
+is the current rule result at its stable context.
+\lean{Replacement.RuleSelection.preservation} preserves cache coherence,
+active and queued lineage, and resident selected code.
+\lean{Replacement.RuleSelection.guarantee_one} constructs a reference
+execution with the identical observable trace for every admitted live
+execution. Each root operation, including all work it queues transitively,
+uses the configuration resolved at its outermost binding point.
+\lean{Replacement.RuleSelection.infinite_consistency} gives the same result
+for explicit infinite state and label streams.
+\end{theorem}
+This is trace equivalence with a witnessing execution, not serializability
+of different roots. Rule updates may occur while old work is pending.
+\lean{Replacement.RuleSelection.origin_history} preserves the exact root
+record through those histories, and \lean{Replacement.RuleSelection.inner_choice}
+derives the provider of an inner action from that record rather than its
+inner context.
+
+\begin{theorem}[Queued decision lifetime]
+\lean{Replacement.RuleSelection.queued_resident} proves every provider named
+by pending work remains resident.
+\lean{Replacement.RuleSelection.queued_blocks_retirement} rules out retiring
+such a provider until its pending reference is released. Retained root records
+are ghost history and do not themselves require keeping code forever.
+\end{theorem}
+The heap/resource component stays current: retaining a decision does not
+retain an old data snapshot or replay a completed external effect.
+
+\begin{theorem}[Selected domains and mixed-trust composition]
+\lean{Replacement.RuleSelection.selected_memory_projection} derives the
+original direct command's visible memory effects and result for a statically
+admitted chosen domain, using the existing scope certificate.
+\lean{Replacement.RuleSelection.mixed_composition} joins invariant preservation,
+well-formed histories and fixed-root trace refinement under the existing
+mixed-trust certificates and admitted resident family.
+\end{theorem}
+The local source obligations remain unchanged. A rule selecting an incompatible
+provider or layout is not made safe by selection itself. Original representation,
+ownership, state-transfer and resident-code contracts still apply. No rule
+executes inside the raw command interpreter. These are safety results;
+termination of arbitrary queued work and eventual quiescence are not inferred.
+
+The eBPFOS instance is \lean{Replacement.EBPFOS.Rules.histories};
+\lean{Replacement.EBPFOS.Rules.selected_leaf} supplies the original complete
+MOV/EXIT execution and its source command for the restricted certified leaf
+class. The in-process instance is \lean{Replacement.Plugin.Rules.histories}.
+\lean{Replacement.Plugin.Rules.same_object_different_choice} exhibits two
+contexts with the same task, object and domain but different selected code.
+\lean{Replacement.Plugin.Rules.deferred_after_update} constructs a complete
+nonempty history: resolve, enter, queue, finish the parent, update the rule,
+resume on another thread and execute the old version's answer. Its trace is consistent by
+\lean{Replacement.Plugin.Rules.deferred_consistent}.
+The distributed instance, \lean{Replacement.Rolling.Rules.histories}, joins
+root-request/forwarded-continuation selection with the existing durable
+storage/reply invariant. Its resources remain storage and messages; this is
+not a shared-memory interpretation of the network. A message starting an
+independent request creates a new root; a forwarded continuation of the same
+logical request inherits its origin. Cross-root message formats retain their
+separate compatibility obligations.
+
+The eBPFOS map names \texttt{ebpfos\_rule\_resolve},
+\texttt{ebpfos\_rule\_cache\_resolve/quiescent}, rule-link update/removal and
+retained decision references in \texttt{kernel\_rule.c}. Kernel production
+coverage of arbitrary syscall, object and deferred-work lifecycles remains
+an explicit L6 implementation obligation. The formal update does not claim
+that unfinished integration is present. The separate native
+\texttt{late\_rules.c} example uses direct cached function tables and real
+POSIX callbacks after update/removal, including inherited child work and
+current shared data. Its cold controller tracks decisions; ordinary methods
+contain no rule, epoch or permission test. Native execution is supporting
+evidence, not compiler/JIT correctness or a proof of every Linux cache owner.

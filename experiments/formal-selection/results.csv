@@ -1,0 +1,5 @@
+item,step,status,evidence,scope
+F6,lean_host,passed,results/formal-selection/host/formal-build.log,Pure context rules; lazy cache epochs; outermost complete choices; inherited inner/queued work; direct memory and mixed trust; three instances and nonempty queued-after-update history
+F6,proof_paper_native_guest,passed,results/formal-selection/proof/status.txt.gz,"formal=0 paper=0 native=0; exact outer decisions, inherited child work after update/removal, current memory and independent roots"
+F6,host_pytest,passed,results/formal-selection/host/make-test.log,All host cases pass; full target continues into compiler suite
+F6,compiler_pointer_contracts,blocked,results/formal-selection/host/compiler-retry.log,Needs U pointer-contract compiler fix outside FORMAL: initial definition-order counter mismatch; targeted retry also changes two call contracts on the second pass instead of being idempotent. No compiler or JIT code/test expectation changed.

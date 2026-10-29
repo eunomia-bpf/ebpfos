@@ -149,3 +149,16 @@ This imposes no distributed global stop or atomic remote migration: storage,
 message formats, delivery, crashes and channel ownership remain in their
 separate model. The native one-buffer array example illustrates only this
 local memory conversion, without a network or C/compiler extraction proof.
+
+## Request rules and inherited continuations
+
+`RuleSelection.lean` allows a pure context rule to choose each root request's
+complete configuration instead of permanently attaching a version to a node.
+`Rolling.Rules.histories` proves the identical fixed-root trace through rule
+changes and queued/forwarded continuations, together with preservation of the
+existing durable-store/acknowledgment invariant. The origin's decision travels
+with its continuation; unrelated requests may resolve from different contexts.
+Resources remain storage/messages. This new selection layer does not assert
+that the earlier TCP example implements a general wire format for carrying
+arbitrary decisions, or prove network delivery, process failures or C code.
+The earlier deployment-selected node is one restricted rule policy.

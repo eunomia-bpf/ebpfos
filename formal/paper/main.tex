@@ -46,6 +46,8 @@ copy plans refine those epochs, with exact word-store counts, per-record field
 results, byte frames and return independent of added fields. An executor on
 one current heap also proves static ordering for overlapping conversion and
 return with explicit clearing of retired capacity.
+A rule/cache extension proves outermost selection and inherited queued-work
+decisions across rule updates and removal, without binding versions to owners.
 A native-arena extension proves initialization, closed pointer-graph relocation,
 root rewriting and allocation-free current-data return. A normal x86-TSO
 model proves stopped FIFO publication and switch linearizability with
@@ -58,8 +60,9 @@ the Linux implementation already discharges all these obligations.
 
 \section{The running system}
 Our object is the whole concurrent system, not one change. Its threads execute
-ordinary loads and stores. Scopes select code versions but do not create copies
-of memory. Static proofs and cold publication protocols must therefore carry
+ordinary loads and stores. Rules select complete code configurations from operation contexts;
+scope labels record observations and ownership without attaching versions to
+owners or creating copies of memory. Static proofs and cold publication protocols must therefore carry
 the guarantees normally supplied by separate systems or access mediation.
 ``No run-time checks'' means no added permission, version or invariant test on
 an ordinary memory step; publication and retirement still coordinate updates.
@@ -67,7 +70,9 @@ This is a semantic statement about the modeled command path, not a measured
 zero-overhead claim about the kernel.
 
 \section{Calculus and observations}
-A binding key is a scope and entry; a provider is a component and version.
+The rule/cache model in Section~\ref{sec:late-rules} supplies outermost
+selection and inherited decisions. Inside the earlier fixed-cache fragment,
+a binding key is a scope and entry; a provider is a component and version.
 Operations carry a boundary, a declared entry footprint, local control state,
 and a ghost record of the configuration at entry. An action selects a provider,
 executes a direct read, write, output or pure command, and updates local state.
@@ -91,20 +96,25 @@ For a patch $P$, the publication condition is
  =\varnothing.
 \]
 Dependencies must still match preparation's captured resolution, resulting
-bindings must name resident providers, and existing object scopes cannot be
-rebound. These are conditions on the cold transition, never calls added to
+bindings must name resident providers. This older fragment keeps creation-pinned
+object tables; it is a draining policy instance, not a restriction on all rules.
+The rule/cache model permits compatible tables to invalidate at quiescent
+boundaries. These are conditions on the cold transition, never calls added to
 $\operatorname{read}$ or $\operatorname{write}$.
 
 The live machine resolves against current bindings. The reference machine
 resolves against the operation's entry snapshot. Observations retain scope,
 provider, command, result and operation boundaries. Ordinary memory steps stay
-interleaved. The memory model is sequential consistency; no Linux weak-memory,
-LLVM or JIT soundness theorem is asserted. Formally,
+interleaved. This core command model uses sequential consistency. The separate normal
+x86-TSO ordering result is in Section~\ref{sec:native-tso}; full Linux memory
+semantics, LLVM and JIT correctness are not inferred. Formally,
 \lean{Replacement.VersionConsistent} asks for a reference execution with an
 equivalent observable trace; the proof constructs the very same trace. This is
 a witness for each admitted live execution, not a claim that all unconstrained
 reference schedules are implementable. No reordering makes ordinary operations
 atomic. Infinite results use explicit infinite state and label streams.
+
+\input{late-rule-selection.tex}
 
 \section{Checked foundation}
 Every theorem below names its checked Lean declaration; arguments in prose

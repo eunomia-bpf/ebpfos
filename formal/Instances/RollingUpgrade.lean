@@ -6,3 +6,4 @@ import Instances.RollingUpgrade.Words
 import Instances.RollingUpgrade.ByteEpoch
 import Instances.RollingUpgrade.FiniteTransfer
 import Instances.RollingUpgrade.InPlace
+import Instances.RollingUpgrade.RuleSelection

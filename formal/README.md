@@ -900,3 +900,39 @@ The general allocator and weak-memory interfaces on older pointer-free
 fragments above are therefore narrowed by these additional supported models;
 hidden pointers, arbitrary allocator internals, full Linux memory semantics
 and compiler/JIT extraction remain outside the claims.
+
+## Late-bound rules and queued operation decisions
+
+`Core/RuleSelection.lean` models unbound providers, arbitrary context rules,
+logical epochs, lazy table caches, quiescent invalidation, outermost decisions,
+inner calls and transitive queued continuations. `Scope.policy` adds arbitrary
+observation/ownership domains; providers have no scope field. Scope describes
+an operation's observation/access contract, not a permanent version owner.
+The live action reads its actual operation table. The reference action reads
+the immutable root decision; no root lookup occurs in the live interpreter.
+
+Proved: `preservation`, `outer_selection`, `origin_step/origin_history`,
+`inner_choice`, finite `consistency/guarantee_one`, `infinite_consistency`,
+`queued_resident/queued_blocks_retirement`, `selected_memory_projection` and
+`mixed_composition`. The last result reuses the original local/mixed-trust
+certificates with current raw heap effects. Queue lineage survives outer
+completion, rule update/removal, cache replacement and another thread's
+resume. Root records are ghost history; only real cache/active/queued choices
+hold code resident. Standalone work starts a new root from its own context.
+
+All three `Instances/*/RuleSelection.lean` files instantiate this model.
+The plugin includes a complete nonempty deferred-after-update history. The
+restricted eBPFOS leaf still executes its original certified MOV/EXIT code.
+The rolling instance joins the same root consistency with durable storage
+and acknowledgments, preserving its separate distributed resource semantics.
+The native `late_rules.c` example contains direct version methods and actual
+POSIX callbacks after update/removal; it is a native/trusted illustration,
+not an extracted C or compiler/JIT proof.
+
+Older fixed-scope tables, creation-pinned descriptors and deployment-selected
+rolling nodes remain restricted policy instances. They no longer define the
+general selection model or guarantee 1. Original type/layout compatibility,
+complete queued reference ownership, boundary coverage and fresh epochs
+remain application contracts. Full L6 Linux lifecycle integration is still
+open in its lane; it is not inferred from the new formal model. The paper's
+`late-rule-selection.tex` names the new checked statements and these limits.
