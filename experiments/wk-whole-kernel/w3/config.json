@@ -162,7 +162,8 @@
     }
   ],
   "item": "W3",
-  "whole_kernel_complete": false,
   "memory_mib": 12288,
-  "timeout_seconds": 600
+  "timeout_seconds": 600,
+  "complete_prepared_image_evaluation": true,
+  "completion_commit": "5744bcbc3050a9c341f1f53be4afd1212e8e4fff"
 }
