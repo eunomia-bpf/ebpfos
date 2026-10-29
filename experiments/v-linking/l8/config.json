@@ -1,0 +1,93 @@
+{
+  "item": "L8",
+  "inputs": "/workspaces/ptview-inputs",
+  "raw": "results/ptview-l8",
+  "source": "/workspaces/latebind-inputs/kernel-source",
+  "source_scope": "Retained L6 source snapshot plus the listed L8 kernel overlays; other concurrent kernel edits are excluded",
+  "source_L6_commit": "450481c2964aa758cf69d688596027169d228311",
+  "overlays": [
+    "include/linux/ebpfos_ptview.h",
+    "kernel/ebpfos/ptview.c",
+    "kernel/ebpfos/Kconfig",
+    "kernel/ebpfos/Makefile",
+    "arch/x86/include/asm/mmu.h",
+    "arch/x86/include/asm/mmu_context.h",
+    "arch/x86/mm/pgtable.c",
+    "kernel/softirq.c",
+    "arch/x86/kernel/nmi.c",
+    "kernel/sched/core.c",
+    "kernel/kthread.c"
+  ],
+  "scratch": "/var/tmp/ptview-l8",
+  "kernel_build_log": "results/ptview-l8/build-6.log",
+  "compiler": "Ubuntu clang 18.1.3; LLVM/LLD 18.1.3; native source image, LTO disabled",
+  "kernel_btf": "pahole 1.25",
+  "module_btf": "pahole 1.31 from /workspaces/latebind-inputs/pahole",
+  "module_btf_flags": "-j2 --btf_features=encode_force,var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs,attributes,global_var",
+  "kernel_command": "make -C /var/tmp/ptview-l8/kernel-source O=/var/tmp/ptview-l8/build LLVM=-18 -j8 bzImage modules",
+  "config_base": "/workspaces/latebind-inputs/inheritance-v1/kernel.config",
+  "config_enable": [
+    "LTO_NONE",
+    "BLOCK",
+    "BLK_DEV",
+    "BLK_DEV_LOOP",
+    "EXT4_FS",
+    "OVERLAY_FS",
+    "NAMESPACES",
+    "UTS_NS",
+    "IPC_NS",
+    "PID_NS",
+    "NET_NS",
+    "EBPFOS_PTVIEW",
+    "DEVTMPFS",
+    "DEVTMPFS_MOUNT"
+  ],
+  "config_disable": [
+    "LTO_CLANG_FULL",
+    "LTO_CLANG",
+    "X86_5LEVEL",
+    "MITIGATION_PAGE_TABLE_ISOLATION"
+  ],
+  "guest_cpu": "host,pcid=off,la57=off",
+  "guest_cpus": 4,
+  "guest_mib": 2048,
+  "module_sources": [
+    "runtime/tests/ptview_fixture.c as ptview_owner.c",
+    "runtime/tests/ptview_target.c"
+  ],
+  "module_makefile": "obj-m += ptview_fixture.o\nptview_fixture-y := ptview_owner.o ptview_target.o\nccflags-y += -fno-lto\n",
+  "controller_sources": [
+    "runtime/tests/ptview_check.c",
+    "runtime/link/kernel_rule.c",
+    "runtime/link/entry_bpf.c"
+  ],
+  "controller_command": "clang-18 -D__EXPORTED_HEADERS__ -O2 -static -Wall -Wextra -Werror -I kernel/include/uapi -I kernel/tools/include/uapi -I kernel/tools/lib runtime/tests/ptview_check.c runtime/link/kernel_rule.c runtime/link/entry_bpf.c /workspaces/latebind-inputs/rule-library-v1/libbpf/libbpf.a -lelf -lz -lzstd -o /workspaces/ptview-inputs/controller",
+  "lower": "32 MiB ext4 image, mkfs.ext4 -d, data/shared has 8192 bytes: byte i = 97 + i % 23; writable loop image per boot, same lower directory for both container overlays",
+  "repetitions": "24 alternating trials per arm per boot; 10000 pairs/trial; 1000 separate serialized boundary/instruction/data probes per arm",
+  "native": "Separate boot, native_only=1 skips view preparation and leaves original large/global mappings; peer Native inside the view boot is also measured",
+  "rule": "Ordinary verified L6 cgroup predicate and bpf_link, generated operations map identifies the immutable prepared choice; explicit owner binding ioctl",
+  "limits": [
+    "Native kernel and diagnostic owner; only selection rule is verified eBPF",
+    "Four-level, non-PCID, non-PTI, non-encrypted x86 KVM guest",
+    "Fixed kernel mappings/text on copied paths; no concurrent module/vmalloc/text publication there",
+    "One mm user when changing a choice; drain inherited work first",
+    "Explicit binding boundary; automatic task/object adoption is outside this prototype",
+    "Rollback restores original physical pages; CPA splits and nonglobal bits remain",
+    "Hard IRQ and softirq exercised; NMI hook compiled but not separately triggered; FRED not exercised"
+  ],
+  "final_runs": [
+    "kvm-8",
+    "kvm-9",
+    "kvm-10"
+  ],
+  "kernel_pmu_events": {
+    "dtlb": "AMD family 17h generic read-miss event: 0xf045, L2 DTLB misses/page walks",
+    "itlb": "AMD family 17h generic read-miss event: 0xff85, L1 and L2 ITLB misses"
+  },
+  "timing_summary": "Median of three boot medians; each boot median covers 24 trials; TSC ticks are not actual core cycles",
+  "kernel_commit": "765d0570f91dbc992406fa83b8534f383e6f3583",
+  "validation": {
+    "make_test": "results/ptview-l8/make-test-1.log; host 1709 passed, 16 skipped; compiler 357 passed, 198 unsupported",
+    "final_kvm": "kvm-8, kvm-9 and kvm-10; separate Native and view boots each pass"
+  }
+}

@@ -173,6 +173,13 @@ rewriting history or another lane's work. The same publication's initial
 staged whitespace check stopped on CSV CRLF; normalization to LF preserved
 all 83 extracted data rows before the successful commit. The [October19 WK figure](../../experiments/eval/usefulness-main/RESULTS.md) repeats this with Matplotlib SVG path lines:the untracked export escaped an unstaged diff check,butthe staged check refuses its trailing spaces. The exporter now normalizes line endings/trailing spaces,withall normalized XML attributes/text unchanged;[host readback](../../experiments/eval/usefulness-main/figure-format.csv) retains the refusal and0 new compiler/KVM calls. The whitespace gate remains enabled.
 
+The [L8 extract](../../experiments/v-linking/l8/analysis.md) repeats the CSV
+line-ending trap after an initial normalization: a still-running writer had
+already imported the former CSV default and later appended CRLF rows. The
+private-index whitespace check refused publication before any parent commit.
+Normalizing after all writers completed preserves the measurements and lets
+the same explicit selection publish. The extractor now writes LF explicitly.
+
 WK's [October 11 preparation-cache repair/CSV](../history/wk-runs/wk-20261011T210138Z-preparation-context.md) shares `run.py` with an uncommitted SC binding hunk. A retained dry run confirms Git rejects combining `--only` and `--patch`; neither index nor commit changes. The repair tests the exact owned runner source separately, stages its selected hunk, and uses a patch commit with explicit paths while declining the foreign hunk. Before publication, the staged runner bytes must match that tested source and the other staged paths must be the selected repair. Raw diagnostic and publication output are under `results/wk-20261011T210138Z/preparation-context/`. Explicit file paths alone cannot isolate ownership within a shared source file.
 
 On October 11, PX2's [PTE-store publication](../../experiments/proto/archive/native-abi/pte-preserve-jit/analysis.md)

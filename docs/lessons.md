@@ -7,6 +7,8 @@
 
 - [Private map ownership and userspace mappings](lessons/component-map-mmap-ownership.md) — libbpf's implicit writable mapping blocked the first component program from owning its workspace.
 
+- [Lazy mm borrowers during kernel-half publication](lessons/lazy-mm-kernel-half-publication.md) — A single mm user can still have kernel threads borrowing its kernel mappings.
+
 ## Must read
 
 Start with these lessons for the current work. The grouped catalog below is a reference, not a reading assignment. Recurrences belong in the existing lesson; add a file only for a genuinely new problem.

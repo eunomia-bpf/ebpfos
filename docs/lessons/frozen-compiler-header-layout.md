@@ -1378,6 +1378,13 @@ Raw before/after exports and the gain are retained in
 `results/aotlink-a2/all-export/`, `final-export/` and the
 [A2 analysis/CSV](../../experiments/aot/a2/analysis.md).
 
+The [L8 module fixture](../../experiments/v-linking/l8/analysis.md) repeats
+missing variable metadata with a newer encoder: selecting pahole 1.31 alone
+still leaves its table's BTF VAR absent under the default module flags.
+Passing L6's retained full `--btf_features` recipe, including `var` and
+`global_var`, restores the real table record. The earlier missing-record
+failure stays under `results/ptview-l8/kvm-3/`; it is not an admission failure.
+
 The V L5 module-argument build repeats a moving-base mismatch: its first source
 export stayed at one kernel commit, while an incremental retry read newer HEAD
 versions for only the overridden files. The verifier then named a kernel rule
