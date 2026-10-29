@@ -1,0 +1,11 @@
+case,function,metadata,tier,returncode,programs,raw
+btf-only,FSE_versionNumber,native BTF frames; no legacy section,verified,0,1,results/norefuse/frame-native/frames/btf-only-verified
+btf-only,FSE_versionNumber,native BTF frames; no legacy section,trusted,0,1,results/norefuse/frame-native/frames/btf-only-trusted
+invalid-elf-stack,FSE_versionNumber,native BTF frames; corrupt legacy section,verified,0,1,results/norefuse/frame-native/frames/invalid-elf-stack-verified
+invalid-elf-stack,FSE_versionNumber,native BTF frames; corrupt legacy section,trusted,0,1,results/norefuse/frame-native/frames/invalid-elf-stack-trusted
+no-frame-inputs,FSE_versionNumber,both frame forms absent,verified,0,1,results/norefuse/frame-native/frames/no-frame-inputs-verified
+no-frame-inputs,FSE_versionNumber,both frame forms absent,trusted,-22,1,results/norefuse/frame-native/frames/no-frame-inputs-trusted
+invalid-tsv,FSE_versionNumber,no BTF frames; valid legacy prefix followed by malformed row,verified,0,1,results/norefuse/frame-native/frames/invalid-tsv-verified
+invalid-tsv,FSE_versionNumber,no BTF frames; valid legacy prefix followed by malformed row,trusted,-22,1,results/norefuse/frame-native/frames/invalid-tsv-trusted
+missing-tsv,FSE_versionNumber,native BTF frames; legacy TSV path absent,verified,0,1,results/norefuse/frame-native/frames/missing-tsv-verified
+missing-tsv,FSE_versionNumber,native BTF frames; legacy TSV path absent,trusted,0,1,results/norefuse/frame-native/frames/missing-tsv-trusted

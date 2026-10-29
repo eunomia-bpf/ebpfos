@@ -1,0 +1,7 @@
+before,after,root_loads,scope
+failed_load,failed_load,1202,Program root attempts; no native image transition claim
+failed_load,trusted,32,Program root attempts; no native image transition claim
+trusted,trusted,15570,Program root attempts; no native image transition claim
+trusted,verified,83,Program root attempts; no native image transition claim
+verified,trusted,67,Program root attempts; no native image transition claim
+verified,verified,1590,Program root attempts; no native image transition claim

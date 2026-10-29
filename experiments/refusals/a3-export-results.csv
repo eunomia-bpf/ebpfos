@@ -1,0 +1,3 @@
+cohort,root_loads,distinct_target_names,verified,trusted,failed_loads,non_caller_JIT_records,non_caller_JIT_successes,non_caller_JIT_errors,scope,raw
+current A3 control,18544,18544,1657,15653,1234,18251,18214,37,Detached build context; load/JIT export only; no image boot or invocation claim,results/aotall-a3/call-lifetime-census-export
+current A3 frame fallback,18544,18544,1673,15669,1202,18327,18286,41,Detached build context; load/JIT export only; no image boot or invocation claim,results/norefuse/a3-frames/export

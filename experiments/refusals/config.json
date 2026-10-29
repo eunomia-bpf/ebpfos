@@ -8,7 +8,7 @@
   ],
   "native": {
     "W2": [
-      "/workspaces/extract-inputs/prepared-entry/native.json"
+      "/workspaces/wk-inputs/w6-prepared/native.json"
     ],
     "component-census": [
       "results/extract/component-census/compile/part-0/native.json",
@@ -104,7 +104,8 @@
   },
   "aot_raw": {
     "AOT": [
-      "results/aotall-a3/symbol-census-export"
+      "results/aotall-a3/call-lifetime-census-export",
+      "results/norefuse/a3-frames/export"
     ]
   },
   "removed_sites": [
@@ -245,20 +246,520 @@
       "classification": "duplicated",
       "action": "removed",
       "design_reason": "Normal verification computes stack use. Defer missing trusted frame records to the real trusted prepare callback, which still requires every subprogram record and never guesses zero."
+    },
+    {
+      "site": "tools/aot/replace.py:233@63b35c1c7d",
+      "path": "tools/aot/replace.py",
+      "line": 233,
+      "reason": "JIT operand is absent or ambiguous in the native image:",
+      "classification": "duplicated",
+      "action": "removed",
+      "design_reason": "Keep the original unresolved ELF symbol binding for the real final linker. A linker-defined or later global symbol need not occur in the intermediate native object."
+    },
+    {
+      "site": "tools/aot/link.py:80@63b35c1c7d",
+      "path": "tools/aot/link.py",
+      "line": 80,
+      "reason": "Additional JIT function already has a native definition:",
+      "classification": "stale",
+      "action": "removed",
+      "design_reason": "A prior collection absence flag cannot restrict a later composition. The ordinary final replacement mapper binds a now-existing original definition."
+    },
+    {
+      "site": "tools/aot/prepare_constants.py:29@shared-uncommitted-source",
+      "path": "tools/aot/prepare_constants.py",
+      "line": 29,
+      "reason": "constant preparation needs census program.o inputs",
+      "classification": "policy",
+      "action": "removed in shared working tree; initial module publication pending AOTALL",
+      "design_reason": "A file basename does not determine whether a compiled body can use source constants. The existing names compiler reads the real companion source unit."
+    },
+    {
+      "site": "tools/aot/census_export.py:19@63b35c1c7d",
+      "path": "tools/aot/census_export.py",
+      "line": 19,
+      "reason": "deduplicate all exports by native section",
+      "classification": "stale",
+      "action": "removed",
+      "design_reason": "A section can contain several functions. Only actual aliases at the same section and offset share a body; preserve independent bodies for the final link."
+    },
+    {
+      "site": "runtime/link/image.py:96@63b35c1c7d",
+      "path": "runtime/link/image.py",
+      "line": 96,
+      "reason": "mandatory successful legacy frame decoding before loading",
+      "classification": "duplicated",
+      "action": "removed",
+      "design_reason": "Normal verification computes frames and C4 BTF contracts can supply trusted frames. A decoder failure supplies no guessed legacy array and does not preclude the actual kernel decision."
+    },
+    {
+      "site": "runtime/link/image_link.c:100@63b35c1c7d",
+      "path": "runtime/link/image_link.c",
+      "line": 100,
+      "reason": "trusted func_info count/size required by legacy table construction",
+      "classification": "stale",
+      "action": "removed",
+      "design_reason": "The kernel validates function BTF and can use complete C4 native frame contracts without a legacy size array."
+    },
+    {
+      "site": "runtime/link/image_link.c:108@63b35c1c7d",
+      "path": "runtime/link/image_link.c",
+      "line": 108,
+      "reason": "trusted function type required before kernel BTF/frame decision",
+      "classification": "duplicated",
+      "action": "removed",
+      "design_reason": "Do not preempt actual BTF validation; absent legacy metadata supplies no guessed array."
+    },
+    {
+      "site": "runtime/link/image_link.c:114@63b35c1c7d",
+      "path": "runtime/link/image_link.c",
+      "line": 114,
+      "reason": "no compiler stack size for",
+      "classification": "stale",
+      "action": "removed",
+      "design_reason": "C4 native BTF frame contracts replace the legacy size array. The real kernel consumes those contracts or rejects; no zero size is invented."
+    },
+    {
+      "site": "runtime/link/image_link.c:128@63b35c1c7d",
+      "path": "runtime/link/image_link.c",
+      "line": 128,
+      "reason": "absent legacy TSV aborts before native BTF frame decision",
+      "classification": "duplicated",
+      "action": "removed",
+      "design_reason": "A missing legacy file cannot preclude complete BTF frame contracts. Resource and I/O failures remain job failures."
+    },
+    {
+      "site": "runtime/link/image_link.c:148@63b35c1c7d",
+      "path": "runtime/link/image_link.c",
+      "line": 148,
+      "reason": "malformed legacy TSV aborts before native BTF frame decision",
+      "classification": "duplicated",
+      "action": "removed",
+      "design_reason": "Discard every partially decoded legacy record and let prepare_trusted_kernel decide from complete BTF inputs."
+    },
+    {
+      "site": "runtime/link/image_source.py:75@724e82a7bc",
+      "path": "runtime/link/image_source.py",
+      "line": 75,
+      "reason": "component is not replaceable in the discovered image",
+      "source_revision": "724e82a7bc1e6138a5bf8fa6e84f9334a021de2f",
+      "classification": "policy",
+      "action": "removed; make test and current class controls pass; 814d513233",
+      "role": "Source compilation eligibility screen",
+      "design_reason": "Compile every component; live publication uses actual target resolution and the kernel. A discovery estimate is not an emission decision."
+    },
+    {
+      "site": "tools/componentizer/whole_kernel/trusted_component.cpp:240@724e82a7bc",
+      "path": "tools/componentizer/whole_kernel/trusted_component.cpp",
+      "line": 240,
+      "reason": "if (!component->getBoolean(\"replaceable\").value_or(false)) continue;",
+      "source_revision": "724e82a7bc1e6138a5bf8fa6e84f9334a021de2f",
+      "classification": "policy",
+      "action": "removed; make test and current class controls pass; 814d513233",
+      "role": "Source compilation eligibility screen",
+      "design_reason": "Extract every component for the compiler; live entry replacement eligibility does not decide whether its bodies can emit. The retained Python refusal records the same discovery predicate; listed affected functions overlap both sequential skips and are not additive gains.",
+      "recorded_reasons": [
+        "component is not replaceable in the discovered image"
+      ]
+    },
+    {
+      "site": "tools/componentizer/whole_kernel/trusted_component.cpp:67@724e82a7bc",
+      "path": "tools/componentizer/whole_kernel/trusted_component.cpp",
+      "line": 67,
+      "reason": "members.empty() || entries.empty()",
+      "source_revision": "724e82a7bc1e6138a5bf8fa6e84f9334a021de2f",
+      "classification": "policy",
+      "action": "removed; make test and current class controls pass; 814d513233",
+      "role": "Source compilation eligibility screen",
+      "design_reason": "A nonempty member set can compile without a discovered live entry. Member bodies remain the compiler inputs."
+    },
+    {
+      "site": "tools/componentizer/whole_kernel/component_rebuild_inventory.cpp:25@724e82a7bc",
+      "path": "tools/componentizer/whole_kernel/component_rebuild_inventory.cpp",
+      "line": 25,
+      "reason": "if(!component.getBoolean(\"replaceable\").value_or(false))continue;",
+      "source_revision": "724e82a7bc1e6138a5bf8fa6e84f9334a021de2f",
+      "classification": "policy",
+      "action": "removed; make test and current class controls pass; 814d513233",
+      "role": "Source compilation eligibility screen",
+      "design_reason": "The changed compiler rule applies to affected source components regardless of their estimated live publication eligibility."
+    },
+    {
+      "site": "tools/componentizer/native_set/native_entry_bodies.cpp:181@724e82a7bc",
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "line": 181,
+      "reason": "missing compiler entry properties",
+      "source_revision": "724e82a7bc1e6138a5bf8fa6e84f9334a021de2f",
+      "classification": "duplicated",
+      "action": "removed; make test and current class controls pass; c2bd764ff0",
+      "role": "Redundant compiler entry report",
+      "design_reason": "The alias emitter decodes the actual ENDBR and reserved NOP and checks the real entry reservation. Requiring a second compiler report or matching its offsets repeats that emitted-byte decision. Direct-only callable restrictions and actual alias/slot checks remain."
+    },
+    {
+      "site": "tools/componentizer/native_set/native_entry_bodies.cpp:182@724e82a7bc",
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "line": 182,
+      "reason": "auto parsed=json::parse((*data)->getBuffer());if(!parsed)throw std::runtime_error(toString(parsed.takeError()));",
+      "source_revision": "724e82a7bc1e6138a5bf8fa6e84f9334a021de2f",
+      "classification": "duplicated",
+      "action": "removed; make test and current class controls pass; c2bd764ff0",
+      "role": "Redundant compiler entry report",
+      "design_reason": "The alias emitter decodes the actual ENDBR and reserved NOP and checks the real entry reservation. Requiring a second compiler report or matching its offsets repeats that emitted-byte decision. Direct-only callable restrictions and actual alias/slot checks remain."
+    },
+    {
+      "site": "tools/componentizer/native_set/native_entry_bodies.cpp:184@724e82a7bc",
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "line": 184,
+      "reason": "invalid compiler entry properties",
+      "source_revision": "724e82a7bc1e6138a5bf8fa6e84f9334a021de2f",
+      "classification": "duplicated",
+      "action": "removed; make test and current class controls pass; c2bd764ff0",
+      "role": "Redundant compiler entry report",
+      "design_reason": "The alias emitter decodes the actual ENDBR and reserved NOP and checks the real entry reservation. Requiring a second compiler report or matching its offsets repeats that emitted-byte decision. Direct-only callable restrictions and actual alias/slot checks remain."
+    },
+    {
+      "site": "tools/componentizer/native_set/native_entry_bodies.cpp:186@724e82a7bc",
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "line": 186,
+      "reason": "invalid compiler entry row",
+      "source_revision": "724e82a7bc1e6138a5bf8fa6e84f9334a021de2f",
+      "classification": "duplicated",
+      "action": "removed; make test and current class controls pass; c2bd764ff0",
+      "role": "Redundant compiler entry report",
+      "design_reason": "The alias emitter decodes the actual ENDBR and reserved NOP and checks the real entry reservation. Requiring a second compiler report or matching its offsets repeats that emitted-byte decision. Direct-only callable restrictions and actual alias/slot checks remain."
+    },
+    {
+      "site": "tools/componentizer/native_set/native_entry_bodies.cpp:189@724e82a7bc",
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "line": 189,
+      "reason": "missing compiler entry offset",
+      "source_revision": "724e82a7bc1e6138a5bf8fa6e84f9334a021de2f",
+      "classification": "duplicated",
+      "action": "removed; make test and current class controls pass; c2bd764ff0",
+      "role": "Redundant compiler entry report",
+      "design_reason": "The alias emitter decodes the actual ENDBR and reserved NOP and checks the real entry reservation. Requiring a second compiler report or matching its offsets repeats that emitted-byte decision. Direct-only callable restrictions and actual alias/slot checks remain."
+    },
+    {
+      "site": "tools/componentizer/native_set/native_entry_bodies.cpp:191@724e82a7bc",
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "line": 191,
+      "reason": "missing compiler entry symbol",
+      "source_revision": "724e82a7bc1e6138a5bf8fa6e84f9334a021de2f",
+      "classification": "duplicated",
+      "action": "removed; make test and current class controls pass; c2bd764ff0",
+      "role": "Redundant compiler entry report",
+      "design_reason": "The alias emitter decodes the actual ENDBR and reserved NOP and checks the real entry reservation. Requiring a second compiler report or matching its offsets repeats that emitted-byte decision. Direct-only callable restrictions and actual alias/slot checks remain."
+    },
+    {
+      "site": "tools/componentizer/native_set/native_entry_bodies.cpp:193@724e82a7bc",
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "line": 193,
+      "reason": "reused compiler entry symbol",
+      "source_revision": "724e82a7bc1e6138a5bf8fa6e84f9334a021de2f",
+      "classification": "duplicated",
+      "action": "removed; make test and current class controls pass; c2bd764ff0",
+      "role": "Redundant compiler entry report",
+      "design_reason": "The alias emitter decodes the actual ENDBR and reserved NOP and checks the real entry reservation. Requiring a second compiler report or matching its offsets repeats that emitted-byte decision. Direct-only callable restrictions and actual alias/slot checks remain."
+    },
+    {
+      "site": "tools/componentizer/native_set/native_entry_bodies.cpp:202@724e82a7bc",
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "line": 202,
+      "reason": "machine entry differs from compiler properties:",
+      "source_revision": "724e82a7bc1e6138a5bf8fa6e84f9334a021de2f",
+      "classification": "duplicated",
+      "action": "removed; make test and current class controls pass; c2bd764ff0",
+      "role": "Redundant compiler entry report",
+      "design_reason": "The alias emitter decodes the actual ENDBR and reserved NOP and checks the real entry reservation. Requiring a second compiler report or matching its offsets repeats that emitted-byte decision. Direct-only callable restrictions and actual alias/slot checks remain."
+    },
+    {
+      "site": "tools/componentizer/native_set/native_entry_bodies.cpp:203@724e82a7bc",
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "line": 203,
+      "reason": "entry without ENDBR needs its compiler properties",
+      "source_revision": "724e82a7bc1e6138a5bf8fa6e84f9334a021de2f",
+      "classification": "duplicated",
+      "action": "removed; make test and current class controls pass; c2bd764ff0",
+      "role": "Redundant compiler entry report",
+      "design_reason": "The alias emitter decodes the actual ENDBR and reserved NOP and checks the real entry reservation. Requiring a second compiler report or matching its offsets repeats that emitted-byte decision. Direct-only callable restrictions and actual alias/slot checks remain."
+    },
+    {
+      "site": "tools/eval/whole_image/component_census.py:243@0f6fa5bf6f",
+      "path": "tools/eval/whole_image/component_census.py",
+      "line": 243,
+      "reason": "first discovered alias overrides the compiled target; requires a live entry ordinal",
+      "source_revision": "0f6fa5bf6f9270bc7507cc034be411bf4eefdffb",
+      "classification": "policy",
+      "action": "removed; make test and current class controls pass; 814d513233",
+      "role": "Census load binding selection",
+      "design_reason": "Keep the compiled original target when it is present among bindings, and accept a compiled root without discovery entry ordinals. EXTRACT reports a real missing-alias load for sys_ni_syscall despite successful canonical W2 loading; the changed preference is generic. No new tier movement is claimed without a new load. This is the known observed native refusal; the full set of changed alias choices remains unmeasured.",
+      "observed_functions": {
+        "component-census": [
+          "sys_ni_syscall"
+        ]
+      },
+      "attribution_evidence": "results/extract/component-census/summary.json; experiments/wk-whole-kernel/extract/analysis.md"
+    },
+    {
+      "site": "kernel/tools/lib/bpf/libbpf.c:8812@62307d9cd2",
+      "path": "kernel/tools/lib/bpf/libbpf.c",
+      "line": 8812,
+      "reason": "extern (func ksym) prototype comparison rejects a compiled source component before kernel loading",
+      "source_revision": "kernel:62307d9cd22c3e7b1998f4ab7f6af5bb329c27a8",
+      "classification": "duplicated",
+      "action": "bypassed for compiled source components; ordinary BPF rules remain; WK kernel 2e07af83d3",
+      "role": "Early source import prototype prediction",
+      "design_reason": "The kernel resolves and checks source call arguments during normal loading, then performs trusted fixups after proof rejection. WK removed this prior comparison for source components and measured 127 native-to-trusted source functions in a completed W2 KVM transaction.",
+      "observed_functions": {
+        "W2": [
+          "__arg_track_join",
+          "__check_buffer_access",
+          "__check_ptr_off_reg",
+          "__generic_remap_file_range_prep",
+          "__hid_hw_raw_request",
+          "__hid_request",
+          "__kernfs_setattr",
+          "__kmem_cache_alloc_bulk",
+          "__mark_reg_unknown",
+          "__mutex_lock_interruptible_slowpath",
+          "__mutex_lock_killable_slowpath",
+          "__mutex_lock_slowpath",
+          "__nbcon_context_update_unsafe",
+          "__sort_r",
+          "__tlb_remove_folio_pages",
+          "__tlb_remove_page_size",
+          "__update_reg_bounds",
+          "__x64_sys_execve",
+          "__x64_sys_execveat",
+          "__x64_sys_fspick",
+          "__x64_sys_link",
+          "__x64_sys_linkat",
+          "__x64_sys_mkdir",
+          "__x64_sys_mkdirat",
+          "__x64_sys_mknod",
+          "__x64_sys_mknodat",
+          "__x64_sys_mount_setattr",
+          "__x64_sys_rename",
+          "__x64_sys_renameat",
+          "__x64_sys_renameat2",
+          "__x64_sys_rmdir",
+          "__x64_sys_statx",
+          "__x64_sys_symlink",
+          "__x64_sys_symlinkat",
+          "__x64_sys_unlink",
+          "__x64_sys_unlinkat",
+          "acpi_lid_notify",
+          "acpi_thermal_unregister_thermal_zone",
+          "add_preferred_console",
+          "adjust_ptr_min_max_vals",
+          "anon_inode_create_getfd",
+          "anon_inode_create_getfile",
+          "anon_inode_getfd",
+          "anon_inode_getfile",
+          "anon_inode_getfile_fmode",
+          "arg_track_join",
+          "assign_scalar_id_before_mov",
+          "bcmp",
+          "bpf_btf_find_by_name_kind",
+          "bpf_clear_jmp_history",
+          "bpf_copy_verifier_state",
+          "bpf_core_calc_relo",
+          "bpf_explored_state",
+          "bpf_fd_array_map_clear",
+          "bpf_is_may_goto_insn",
+          "bpf_is_state_visited",
+          "bpf_kfunc_stack_access_bytes",
+          "bpf_local_storage_map_check_btf",
+          "bpf_map_new_fd",
+          "bpf_mark_reg_not_init",
+          "bpf_mark_reg_unknown_imprecise",
+          "bpf_mprog_attach",
+          "bpf_mprog_detach",
+          "bpf_mprog_tuple_relative",
+          "bpf_prog_attach",
+          "bpf_prog_get",
+          "bpf_prog_get_type_dev",
+          "bpf_prog_new_fd",
+          "bpf_prog_test_run",
+          "bpf_raw_tracepoint_open",
+          "btf_array_resolve",
+          "btf_bitfield_show",
+          "btf_datasec_resolve",
+          "btf_decl_tag_resolve",
+          "btf_int_check_kflag_member",
+          "btf_int_show",
+          "btf_is_module",
+          "btf_name_by_offset",
+          "btf_parse_fields",
+          "btf_parse_type_sec",
+          "btf_resolve_size",
+          "btf_scalar_record_return",
+          "btf_str_by_offset",
+          "btf_type_by_id",
+          "btf_type_is_i32",
+          "btf_type_is_i64",
+          "btf_type_is_primitive",
+          "btf_var_resolve",
+          "byd_clear_touch",
+          "cell_integer_record_alignment",
+          "cell_integer_record_alignment.11969",
+          "cell_record_type",
+          "cell_record_type_tags",
+          "cell_register_type",
+          "cell_single_scalar_record_bits",
+          "cgroup1_procs_write",
+          "cgroup1_tasks_write",
+          "cgroup_storage_check_btf",
+          "check_helper_mem_access",
+          "check_ptr_alignment",
+          "check_return_code",
+          "check_stack_access_within_bounds",
+          "check_stack_range_initialized",
+          "check_stack_read",
+          "check_stack_write",
+          "clear_stack_for_all_offs",
+          "copy_xstate_to_uabi_buf",
+          "current_time",
+          "cypress_protocol_handler",
+          "dbg_release_bp_slot",
+          "delayed_getname",
+          "delayed_getname_uflags",
+          "dma_direct_alloc",
+          "dma_direct_alloc_pages",
+          "do_fchmodat",
+          "do_fchownat",
+          "do_readlinkat",
+          "do_swap",
+          "do_utimes",
+          "emit_bpf_dispatcher",
+          "entry_epoch_program",
+          "fd_array_map_delete_elem",
+          "file_modified",
+          "fill_from_stack",
+          "filp_open",
+          "fls",
+          "fls64",
+          "from_vfsgid",
+          "from_vfsuid",
+          "fs_context_for_reconfigure",
+          "fs_lookup_param",
+          "fscontext_create_fd",
+          "getname_flags",
+          "getname_kernel",
+          "getname_maybe_null",
+          "getname_uflags",
+          "hid_alloc_report_buf",
+          "hid_hw_raw_request",
+          "hid_input_report",
+          "hid_safe_input_report",
+          "i8042_shutdown",
+          "in_group_or_capable",
+          "inode_set_ctime_deleg",
+          "insert_pl_to_hlist",
+          "insn_array_check_btf",
+          "irq_affinity_list_proc_write",
+          "irq_affinity_proc_write",
+          "kern_path",
+          "kern_path_parent",
+          "kernel_read_file_from_path",
+          "kernelmode_fixup_or_oops",
+          "kernfs_iop_listxattr",
+          "kmalloc_nolock_noprof",
+          "kmem_cache_refill_sheaf",
+          "ksys_truncate",
+          "make_vfsgid",
+          "memchr_inv",
+          "memcmp",
+          "mntput",
+          "mod_tree_insert",
+          "mod_tree_remove",
+          "mod_tree_remove_init",
+          "nbcon_can_proceed",
+          "open_exec",
+          "path_listxattrat",
+          "path_put",
+          "path_setxattrat",
+          "percpu_area_store16_requirements",
+          "percpu_area_store8_requirements",
+          "print_reg_state",
+          "proc_reconfigure",
+          "prog_assoc_struct_ops",
+          "prog_stream_read",
+          "putname_to_delayed",
+          "release_bp_slot",
+          "remove_mapping",
+          "sanitize_check_bounds",
+          "sched_set_fifo",
+          "sched_set_fifo_low",
+          "sched_set_fifo_secondary",
+          "sched_set_stop_task",
+          "sched_setscheduler",
+          "sched_setscheduler_nocheck",
+          "setattr_copy",
+          "simple_attr_write",
+          "simple_attr_write_signed",
+          "slab_free",
+          "sort_r",
+          "sprint_backtrace",
+          "sprint_backtrace_build_id",
+          "sprint_symbol",
+          "sprint_symbol_build_id",
+          "sprint_symbol_no_offset",
+          "start_creating_path",
+          "start_removing_path",
+          "start_removing_user_path_at",
+          "strcmp",
+          "thermal_zone_device_disable",
+          "tlb_gather_mmu",
+          "tlb_gather_mmu_vma",
+          "tnum_add",
+          "tnum_in",
+          "tnum_is_aligned",
+          "tnum_range",
+          "tnum_sub",
+          "unmap_mapping_folio",
+          "unmap_mapping_pages",
+          "unmap_mapping_range_tree",
+          "unmap_region",
+          "user_path_at",
+          "user_statfs",
+          "vfs_fstatat",
+          "vfs_path_lookup",
+          "vfsgid_in_group_p",
+          "vm_normal_page",
+          "wait_for_completion_io",
+          "wait_for_completion_io_timeout",
+          "wb_update_bandwidth",
+          "wb_update_bandwidth_workfn",
+          "zap_vma_range"
+        ]
+      },
+      "attribution_evidence": "results/norefuse/w2-actual-open/linked/owner.stderr.gz; current running_coverage.native_loader_diagnostics reader; source member copies in tiers.json.gz"
     }
   ],
-  "attribution": "Textual matches identify recorded affected function sets; unattributed means no matched retained diagnostic, not zero. Current component census is incomplete. Unreviewed lexical sites are not asserted necessary.",
+  "attribution": "AOT fields retain observed refusals from the completed current control and frame-fallback export; function names are a union, not additive gains. Per-run results remain separate. Unattributed is not zero; textual matches do not prove a current source file built a frozen compiler.",
   "W2_replay": "/workspaces/extract-inputs/workload-entry.json",
   "validation": "PYTEST_ADDOPTS=\"-n 4\" make -j2 test PYTHON=/workspaces/verify3-inputs/test-venv/bin/python LIT_JOBS=4; LIT clears PYTEST_ADDOPTS",
   "AOT_export_rerun": "results/norefuse/aot-export",
   "AOT_image_rerun": "results/norefuse/aot-detached-boot",
   "W2_actual_link_rerun": "results/norefuse/w2-actual-link",
   "component_census_snapshot": {
-    "complete": false,
+    "complete": true,
     "completed_compile_parts": 84,
     "raw": "results/extract/component-census",
     "compile_complete": true,
-    "phase": "guest component loading; final summary incomplete"
+    "phase": "complete compilation and KVM loads; retained summary is the current finished EXTRACT census",
+    "summary": "results/extract/component-census/summary.json",
+    "function_tiers": {
+      "native": 16729,
+      "trusted": 5845,
+      "verified": 104
+    },
+    "component_tiers": {
+      "native": 14307,
+      "trusted": 6971,
+      "verified": 111
+    }
   },
   "scope_notes": [
     "Static rows remain unreviewed until their call path and design reason are established. No keyword count is asserted to be a count of unnecessary screens.",
@@ -269,7 +770,8 @@
   "aot_admission_context": "Shared detached BPF_PROG_TYPE_SYSCALL with BPF_F_SLEEPABLE; build-only caller is not executed.",
   "aot": {
     "AOT": [
-      "/workspaces/aotall-inputs/export-symbol-census"
+      "results/norefuse/a3-control-collection",
+      "/workspaces/norefuse-inputs/a3-frames/exports"
     ]
   },
   "frame_control": {
@@ -288,11 +790,2024 @@
     "scope": "Same retained real KVM JIT exports; no additional image execution claim."
   },
   "validation_result": {
-    "raw": "results/norefuse/make-test-collector.log",
+    "make_test": "results/norefuse/make-test-published-screens.status.json",
     "returncode": 0,
-    "host_passed": 1757,
-    "host_skipped": 20,
-    "compiler_passed": 359,
-    "compiler_unsupported": 198
+    "host_passed": 1794,
+    "host_skipped": 33,
+    "compiler_passed": 363,
+    "compiler_unsupported": 198,
+    "source_census_controls": "results/norefuse/census-root-controls.log",
+    "native_prefix_controls": "results/norefuse/native-prefix-controls.log",
+    "frame_KVM": "results/norefuse/frame-native/config.json"
+  },
+  "site_reviews": [
+    {
+      "path": "tools/aot/alternatives.py",
+      "reason": "Native alternative range exceeds its code section",
+      "classification": "necessary",
+      "action": "retain link edit",
+      "role": "Final image link",
+      "design_reason": "The editor must not remove alternative bytes beyond their real native section; this is a bound on bytes it edits after JIT emission."
+    },
+    {
+      "path": "tools/aot/bind_koperations.py",
+      "reason": "KOperation has no target image binding:",
+      "classification": "necessary",
+      "action": "retain instruction binding",
+      "role": "Existing KOperation operand emission",
+      "design_reason": "A valid source instruction needs its actual target-image KOperation and unchanged payload codec. Rewriting an unknown ID, absent sidecar or overflowing field can emit a different machine operation; no supported bound instruction exists in that case."
+    },
+    {
+      "path": "tools/aot/bind_koperations.py",
+      "reason": "KOperation lacks its compiler payload sidecar",
+      "classification": "necessary",
+      "action": "retain instruction binding",
+      "role": "Existing KOperation operand emission",
+      "design_reason": "A valid source instruction needs its actual target-image KOperation and unchanged payload codec. Rewriting an unknown ID, absent sidecar or overflowing field can emit a different machine operation; no supported bound instruction exists in that case."
+    },
+    {
+      "path": "tools/aot/bind_koperations.py",
+      "reason": "KOperation payload differs from its declared ID codec",
+      "classification": "necessary",
+      "action": "retain instruction binding",
+      "role": "Existing KOperation operand emission",
+      "design_reason": "A valid source instruction needs its actual target-image KOperation and unchanged payload codec. Rewriting an unknown ID, absent sidecar or overflowing field can emit a different machine operation; no supported bound instruction exists in that case."
+    },
+    {
+      "path": "tools/aot/bind_koperations.py",
+      "reason": "Rebound KOperation ID exceeds its payload field",
+      "classification": "necessary",
+      "action": "retain instruction binding",
+      "role": "Existing KOperation operand emission",
+      "design_reason": "A valid source instruction needs its actual target-image KOperation and unchanged payload codec. Rewriting an unknown ID, absent sidecar or overflowing field can emit a different machine operation; no supported bound instruction exists in that case."
+    },
+    {
+      "path": "tools/aot/boot.py",
+      "reason": "Image tier table differs from final function definitions:",
+      "classification": "diagnostic",
+      "action": "retain result check",
+      "role": "Image/workload measurement",
+      "design_reason": "Checks final image tier accounting or actual guest/workload output after emission. It does not select functions for compilation or retain a source body as native."
+    },
+    {
+      "path": "tools/aot/boot.py",
+      "reason": "Tier CSV is absent from the boot image read-only data",
+      "classification": "diagnostic",
+      "action": "retain result check",
+      "role": "Image/workload measurement",
+      "design_reason": "Checks final image tier accounting or actual guest/workload output after emission. It does not select functions for compilation or retain a source body as native."
+    },
+    {
+      "path": "tools/aot/boot.py",
+      "reason": "{label}: workload launch failed ({status}); raw output retained",
+      "classification": "diagnostic",
+      "action": "retain result check",
+      "role": "Image/workload measurement",
+      "design_reason": "Checks final image tier accounting or actual guest/workload output after emission. It does not select functions for compilation or retain a source body as native."
+    },
+    {
+      "path": "tools/aot/boot.py",
+      "reason": ": workload failed:",
+      "classification": "diagnostic",
+      "action": "retain result check",
+      "role": "Image/workload measurement",
+      "design_reason": "Checks final image tier accounting or actual guest/workload output after emission. It does not select functions for compilation or retain a source body as native."
+    },
+    {
+      "path": "tools/aot/boot.py",
+      "reason": ": expected one timing record",
+      "classification": "diagnostic",
+      "action": "retain result check",
+      "role": "Image/workload measurement",
+      "design_reason": "Checks final image tier accounting or actual guest/workload output after emission. It does not select functions for compilation or retain a source body as native."
+    },
+    {
+      "path": "tools/aot/boot.py",
+      "reason": "AOT/native output mismatch; raw results retained",
+      "classification": "diagnostic",
+      "action": "retain result check",
+      "role": "Image/workload measurement",
+      "design_reason": "Checks final image tier accounting or actual guest/workload output after emission. It does not select functions for compilation or retain a source body as native."
+    },
+    {
+      "path": "tools/aot/boot_bisect.py",
+      "reason": "workload launch returned | launch.rc",
+      "classification": "diagnostic",
+      "action": "retain measurement error",
+      "role": "Bisection measurement",
+      "design_reason": "This reports failed workload launch or a failed native control. It supplies no pre-compiler eligibility decision."
+    },
+    {
+      "path": "tools/aot/boot_bisect.py",
+      "reason": "workload returned nonzero:",
+      "classification": "diagnostic",
+      "action": "retain measurement error",
+      "role": "Bisection measurement",
+      "design_reason": "This reports failed workload launch or a failed native control. It supplies no pre-compiler eligibility decision."
+    },
+    {
+      "path": "tools/aot/boot_bisect.py",
+      "reason": "Native baseline failed; bisection cannot continue",
+      "classification": "diagnostic",
+      "action": "retain measurement error",
+      "role": "Bisection measurement",
+      "design_reason": "This reports failed workload launch or a failed native control. It supplies no pre-compiler eligibility decision."
+    },
+    {
+      "path": "tools/aot/build.py",
+      "reason": "Use an IBT or LTO configuration: the final link must consume vmlinux.o",
+      "classification": "necessary",
+      "action": "retain final-image binding",
+      "role": "Final Kbuild input binding",
+      "design_reason": "The current Kbuild wrapper replaces vmlinux.o; the final link must actually consume that object. Materialized BTF IDs must name the final image types. Otherwise the emitted instructions or their operands do not enter the declared image correctly."
+    },
+    {
+      "path": "tools/aot/build.py",
+      "reason": "Materialized BTF IDs do not match the final image",
+      "classification": "necessary",
+      "action": "retain final-image binding",
+      "role": "Final Kbuild input binding",
+      "design_reason": "The current Kbuild wrapper replaces vmlinux.o; the final link must actually consume that object. Materialized BTF IDs must name the final image types. Otherwise the emitted instructions or their operands do not enter the declared image correctly."
+    },
+    {
+      "path": "tools/aot/capture_sites.py",
+      "reason": "runtime capture needs its original lowered census unit:",
+      "classification": "necessary",
+      "action": "retain source operation binding",
+      "role": "Runtime-constant operand binding",
+      "design_reason": "The source runtime-patch instruction needs its bound captured value. AOTALL observed boot failures from placeholder/codec values; deleting its native patch record without that binding changes the source operation. The final editor enforces the same real obligation after JIT emission."
+    },
+    {
+      "path": "tools/aot/capture_sites.py",
+      "reason": "Native runtime patch has no bound source capture:",
+      "classification": "necessary",
+      "action": "retain source operation binding",
+      "role": "Runtime-constant operand binding",
+      "design_reason": "The source runtime-patch instruction needs its bound captured value. AOTALL observed boot failures from placeholder/codec values; deleting its native patch record without that binding changes the source operation. The final editor enforces the same real obligation after JIT emission."
+    },
+    {
+      "path": "tools/aot/capture_sites.py",
+      "reason": "native runtime patch absent from bound source",
+      "classification": "necessary",
+      "action": "retain source operation binding",
+      "role": "Runtime-constant operand binding",
+      "design_reason": "The source runtime-patch instruction needs its bound captured value. AOTALL observed boot failures from placeholder/codec values; deleting its native patch record without that binding changes the source operation. The final editor enforces the same real obligation after JIT emission."
+    },
+    {
+      "path": "tools/aot/census_export.py",
+      "reason": "incomplete export guests; see transport-failures.json",
+      "classification": "diagnostic",
+      "action": "retain transport failure",
+      "role": "KVM measurement transport",
+      "design_reason": "Incomplete guests are an incomplete measurement, not a compiler/verifier/JIT refusal of a function. This prevents an absent guest result being reported as an admission verdict."
+    },
+    {
+      "path": "tools/aot/census_report.py",
+      "reason": "packaging: unresolved native assembly-role import",
+      "classification": "diagnostic",
+      "action": "retain reporting",
+      "role": "Failure reporting",
+      "design_reason": "Ranks already recorded preparation, verifier, JIT and link results. No reported reason here is fed back into an admission selection."
+    },
+    {
+      "path": "tools/aot/census_report.py",
+      "reason": "packaging: native cursor codec has an unsupported callable interface",
+      "classification": "diagnostic",
+      "action": "retain reporting",
+      "role": "Failure reporting",
+      "design_reason": "Ranks already recorded preparation, verifier, JIT and link results. No reported reason here is fed back into an admission selection."
+    },
+    {
+      "path": "tools/aot/census_report.py",
+      "reason": "compiler output packaging:",
+      "classification": "diagnostic",
+      "action": "retain reporting",
+      "role": "Failure reporting",
+      "design_reason": "Ranks already recorded preparation, verifier, JIT and link results. No reported reason here is fed back into an admission selection."
+    },
+    {
+      "path": "tools/aot/census_report.py",
+      "reason": "transport: missing load receipt",
+      "classification": "diagnostic",
+      "action": "retain reporting",
+      "role": "Failure reporting",
+      "design_reason": "Ranks already recorded preparation, verifier, JIT and link results. No reported reason here is fed back into an admission selection."
+    },
+    {
+      "path": "tools/aot/census_report.py",
+      "reason": "load_error",
+      "classification": "diagnostic",
+      "action": "retain reporting",
+      "role": "Failure reporting",
+      "design_reason": "Ranks already recorded preparation, verifier, JIT and link results. No reported reason here is fed back into an admission selection."
+    },
+    {
+      "path": "tools/aot/census_report.py",
+      "reason": "JIT: no original-body export receipt",
+      "classification": "diagnostic",
+      "action": "retain reporting",
+      "role": "Failure reporting",
+      "design_reason": "Ranks already recorded preparation, verifier, JIT and link results. No reported reason here is fed back into an admission selection."
+    },
+    {
+      "path": "tools/aot/census_report.py",
+      "reason": "JIT: export errno",
+      "classification": "diagnostic",
+      "action": "retain reporting",
+      "role": "Failure reporting",
+      "design_reason": "Ranks already recorded preparation, verifier, JIT and link results. No reported reason here is fed back into an admission selection."
+    },
+    {
+      "path": "tools/aot/census_report.py",
+      "reason": "link: no matching native definition",
+      "classification": "diagnostic",
+      "action": "retain reporting",
+      "role": "Failure reporting",
+      "design_reason": "Ranks already recorded preparation, verifier, JIT and link results. No reported reason here is fed back into an admission selection."
+    },
+    {
+      "path": "tools/aot/census_report.py",
+      "reason": "selected",
+      "classification": "diagnostic",
+      "action": "retain reporting",
+      "role": "Failure reporting",
+      "design_reason": "Ranks already recorded preparation, verifier, JIT and link results. No reported reason here is fed back into an admission selection."
+    },
+    {
+      "path": "tools/aot/census_report.py",
+      "reason": "objtool: BPF scalar exception fixup | can't find new reloc | objtool: other refusal",
+      "classification": "diagnostic",
+      "action": "retain reporting",
+      "role": "Failure reporting",
+      "design_reason": "Ranks already recorded preparation, verifier, JIT and link results. No reported reason here is fed back into an admission selection."
+    },
+    {
+      "path": "tools/aot/census_report.py",
+      "reason": "'link: '+selected['reason']",
+      "classification": "diagnostic",
+      "action": "retain reporting",
+      "role": "Failure reporting",
+      "design_reason": "Ranks already recorded preparation, verifier, JIT and link results. No reported reason here is fed back into an admission selection."
+    },
+    {
+      "path": "tools/aot/census_unit.cpp",
+      "reason": "census-unit LOWERED_BC FUNCTION OUTPUT_BC",
+      "classification": "diagnostic",
+      "action": "retain command usage",
+      "role": "Command invocation",
+      "design_reason": "Only malformed or absent command arguments are rejected; no supplied function is classified as unsupported."
+    },
+    {
+      "path": "tools/aot/census_unit.cpp",
+      "reason": "unrestored native cursor ABI:",
+      "classification": "necessary",
+      "action": "retain lossless ABI restoration",
+      "role": "Compiler ABI emission",
+      "design_reason": "The source body must recover its original native pointer/aggregate/cursor ABI before native callers can use its JIT code. The three A3 growth boot failures show that emitting an integer codec in place of the original pointer/result is a real miscompile, even if the backend emits it."
+    },
+    {
+      "path": "tools/aot/census_unit.cpp",
+      "reason": "unrestored native aggregate result ABI:",
+      "classification": "necessary",
+      "action": "retain lossless ABI restoration",
+      "role": "Compiler ABI emission",
+      "design_reason": "The source body must recover its original native pointer/aggregate/cursor ABI before native callers can use its JIT code. The three A3 growth boot failures show that emitting an integer codec in place of the original pointer/result is a real miscompile, even if the backend emits it."
+    },
+    {
+      "path": "tools/aot/census_unit.cpp",
+      "reason": "unrestored native finite pointer result ABI:",
+      "classification": "necessary",
+      "action": "retain lossless ABI restoration",
+      "role": "Compiler ABI emission",
+      "design_reason": "The source body must recover its original native pointer/aggregate/cursor ABI before native callers can use its JIT code. The three A3 growth boot failures show that emitting an integer codec in place of the original pointer/result is a real miscompile, even if the backend emits it."
+    },
+    {
+      "path": "tools/aot/census_unit.cpp",
+      "reason": "unavailable native import:",
+      "classification": "necessary",
+      "action": "retain lossless ABI restoration",
+      "role": "Compiler ABI emission",
+      "design_reason": "The source body must recover its original native pointer/aggregate/cursor ABI before native callers can use its JIT code. The three A3 growth boot failures show that emitting an integer codec in place of the original pointer/result is a real miscompile, even if the backend emits it."
+    },
+    {
+      "path": "tools/aot/constant_pools.py",
+      "reason": "unsupported BTF header",
+      "classification": "necessary",
+      "action": "retain data relocation semantics",
+      "role": "Compiler data emission",
+      "design_reason": "Only address-insignificant private source constants can be copied. The relocation and BTF decoder must preserve their actual offsets, targets and types; copying live native storage or losing a relocation changes the original function."
+    },
+    {
+      "path": "tools/aot/constant_pools.py",
+      "reason": "invalid BTF type layout",
+      "classification": "necessary",
+      "action": "retain data relocation semantics",
+      "role": "Compiler data emission",
+      "design_reason": "Only address-insignificant private source constants can be copied. The relocation and BTF decoder must preserve their actual offsets, targets and types; copying live native storage or losing a relocation changes the original function."
+    },
+    {
+      "path": "tools/aot/constant_pools.py",
+      "reason": "unsupported constant data relocation",
+      "classification": "necessary",
+      "action": "retain data relocation semantics",
+      "role": "Compiler data emission",
+      "design_reason": "Only address-insignificant private source constants can be copied. The relocation and BTF decoder must preserve their actual offsets, targets and types; copying live native storage or losing a relocation changes the original function."
+    },
+    {
+      "path": "tools/aot/constant_pools.py",
+      "reason": "constant points into non-private source storage",
+      "classification": "necessary",
+      "action": "retain data relocation semantics",
+      "role": "Compiler data emission",
+      "design_reason": "Only address-insignificant private source constants can be copied. The relocation and BTF decoder must preserve their actual offsets, targets and types; copying live native storage or losing a relocation changes the original function."
+    },
+    {
+      "path": "tools/aot/elf.py",
+      "reason": "AOT linking needs little-endian x86-64 ET_REL",
+      "classification": "necessary",
+      "action": "retain format decoder",
+      "role": "ELF input/output format",
+      "design_reason": "The editor must read and write the actual ELF64 machine/section representation used by the JIT and image. These checks reject an unrepresentable input format, not a predicted verifier or JIT capability."
+    },
+    {
+      "path": "tools/aot/elf.py",
+      "reason": "Only relocatable ELF objects can be written",
+      "classification": "necessary",
+      "action": "retain format decoder",
+      "role": "ELF input/output format",
+      "design_reason": "The editor must read and write the actual ELF64 machine/section representation used by the JIT and image. These checks reject an unrepresentable input format, not a predicted verifier or JIT capability."
+    },
+    {
+      "path": "tools/aot/export.py",
+      "reason": "source/image kernel configurations differ; member offsets may be invalid:",
+      "classification": "necessary",
+      "action": "retain observed layout mismatch",
+      "role": "Configured source layout",
+      "design_reason": "A1 booted incorrectly with mismatched source/image member offsets. Preserve the original configured storage layout; this is not an ABI capability prediction."
+    },
+    {
+      "path": "tools/aot/export.py",
+      "reason": "''",
+      "classification": "diagnostic",
+      "action": "retain actual result",
+      "role": "JIT/ELF finishing receipt",
+      "design_reason": "These rows record an actual export/ELF-finishing result or its selection. The normal verifier and JIT have already run; no successful compiled body is screened by this report value."
+    },
+    {
+      "path": "tools/aot/export.py",
+      "reason": "jit_errno_",
+      "classification": "diagnostic",
+      "action": "retain actual result",
+      "role": "JIT/ELF finishing receipt",
+      "design_reason": "These rows record an actual export/ELF-finishing result or its selection. The normal verifier and JIT have already run; no successful compiled body is screened by this report value."
+    },
+    {
+      "path": "tools/aot/export.py",
+      "reason": "not_an_ebpf_program",
+      "classification": "necessary",
+      "action": "retain actual tier meaning",
+      "role": "Actual kernel export type",
+      "design_reason": "Only a real verified or trusted eBPF export can supply an eBPF body; a native/unknown exporter tier must not be relabeled by the host."
+    },
+    {
+      "path": "tools/aot/export.py",
+      "reason": "objtool_or_placement:",
+      "classification": "diagnostic",
+      "action": "retain actual result",
+      "role": "JIT/ELF finishing receipt",
+      "design_reason": "These rows record an actual export/ELF-finishing result or its selection. The normal verifier and JIT have already run; no successful compiled body is screened by this report value."
+    },
+    {
+      "path": "tools/aot/export.py",
+      "reason": "reason",
+      "classification": "diagnostic",
+      "action": "retain actual result",
+      "role": "JIT/ELF finishing receipt",
+      "design_reason": "These rows record an actual export/ELF-finishing result or its selection. The normal verifier and JIT have already run; no successful compiled body is screened by this report value."
+    },
+    {
+      "path": "tools/aot/export.py",
+      "reason": "at least 6 GiB must be available before starting KVM",
+      "classification": "diagnostic",
+      "action": "retain resource constraint",
+      "role": "Guest scheduling",
+      "design_reason": "Repository memory minimum delays a job; it does not classify a function as native."
+    },
+    {
+      "path": "tools/aot/frames.py",
+      "reason": "invalid compiler stack-size record",
+      "classification": "diagnostic",
+      "action": "defer to kernel frame decision",
+      "role": "Optional legacy frame decoding",
+      "design_reason": "The decoder reports malformed legacy metadata. Image preparation now preserves the normal/trusted load attempt without guessed sizes; prepare_trusted_kernel consumes complete C4 BTF frames or rejects missing inputs itself."
+    },
+    {
+      "path": "tools/aot/frames.py",
+      "reason": "compiler stack record has no function",
+      "classification": "diagnostic",
+      "action": "defer to kernel frame decision",
+      "role": "Optional legacy frame decoding",
+      "design_reason": "The decoder reports malformed legacy metadata. Image preparation now preserves the normal/trusted load attempt without guessed sizes; prepare_trusted_kernel consumes complete C4 BTF frames or rejects missing inputs itself."
+    },
+    {
+      "path": "tools/aot/frames.py",
+      "reason": "ambiguous compiler stack size:",
+      "classification": "diagnostic",
+      "action": "defer to kernel frame decision",
+      "role": "Optional legacy frame decoding",
+      "design_reason": "The decoder reports malformed legacy metadata. Image preparation now preserves the normal/trusted load attempt without guessed sizes; prepare_trusted_kernel consumes complete C4 BTF frames or rejects missing inputs itself."
+    },
+    {
+      "path": "tools/aot/jit.py",
+      "reason": "one JIT function per input object is required",
+      "classification": "necessary",
+      "action": "retain emitted patch semantics",
+      "role": "Kernel patch metadata emission",
+      "design_reason": "The actual patch offsets, instruction bytes, relocation slots, flag bits and trampoline codec must describe the emitted instruction. Violating those conditions can make Linux patch unrelated bytes or call the wrong target; the guard is in the metadata emitter after the real JIT."
+    },
+    {
+      "path": "tools/aot/jit.py",
+      "reason": "patch site outside the rewritten program",
+      "classification": "necessary",
+      "action": "retain emitted patch semantics",
+      "role": "Kernel patch metadata emission",
+      "design_reason": "The actual patch offsets, instruction bytes, relocation slots, flag bits and trampoline codec must describe the emitted instruction. Violating those conditions can make Linux patch unrelated bytes or call the wrong target; the guard is in the metadata emitter after the real JIT."
+    },
+    {
+      "path": "tools/aot/jit.py",
+      "reason": "patch range outside the emitted function",
+      "classification": "necessary",
+      "action": "retain emitted patch semantics",
+      "role": "Kernel patch metadata emission",
+      "design_reason": "The actual patch offsets, instruction bytes, relocation slots, flag bits and trampoline codec must describe the emitted instruction. Violating those conditions can make Linux patch unrelated bytes or call the wrong target; the guard is in the metadata emitter after the real JIT."
+    },
+    {
+      "path": "tools/aot/jit.py",
+      "reason": "overlapping kernel patch sites",
+      "classification": "necessary",
+      "action": "retain emitted patch semantics",
+      "role": "Kernel patch metadata emission",
+      "design_reason": "The actual patch offsets, instruction bytes, relocation slots, flag bits and trampoline codec must describe the emitted instruction. Violating those conditions can make Linux patch unrelated bytes or call the wrong target; the guard is in the metadata emitter after the real JIT."
+    },
+    {
+      "path": "tools/aot/jit.py",
+      "reason": "alternative exceeds the reserved native patch range",
+      "classification": "necessary",
+      "action": "retain emitted patch semantics",
+      "role": "Kernel patch metadata emission",
+      "design_reason": "The actual patch offsets, instruction bytes, relocation slots, flag bits and trampoline codec must describe the emitted instruction. Violating those conditions can make Linux patch unrelated bytes or call the wrong target; the guard is in the metadata emitter after the real JIT."
+    },
+    {
+      "path": "tools/aot/jit.py",
+      "reason": "replacement relocation outside its bytes",
+      "classification": "necessary",
+      "action": "retain emitted patch semantics",
+      "role": "Kernel patch metadata emission",
+      "design_reason": "The actual patch offsets, instruction bytes, relocation slots, flag bits and trampoline codec must describe the emitted instruction. Violating those conditions can make Linux patch unrelated bytes or call the wrong target; the guard is in the metadata emitter after the real JIT."
+    },
+    {
+      "path": "tools/aot/jit.py",
+      "reason": "replacement relocation operand must be zero",
+      "classification": "necessary",
+      "action": "retain emitted patch semantics",
+      "role": "Kernel patch metadata emission",
+      "design_reason": "The actual patch offsets, instruction bytes, relocation slots, flag bits and trampoline codec must describe the emitted instruction. Violating those conditions can make Linux patch unrelated bytes or call the wrong target; the guard is in the metadata emitter after the real JIT."
+    },
+    {
+      "path": "tools/aot/jit.py",
+      "reason": "jump label requires the kernel five-byte patch slot",
+      "classification": "necessary",
+      "action": "retain emitted patch semantics",
+      "role": "Kernel patch metadata emission",
+      "design_reason": "The actual patch offsets, instruction bytes, relocation slots, flag bits and trampoline codec must describe the emitted instruction. Violating those conditions can make Linux patch unrelated bytes or call the wrong target; the guard is in the metadata emitter after the real JIT."
+    },
+    {
+      "path": "tools/aot/jit.py",
+      "reason": "jump-label target outside the emitted function",
+      "classification": "necessary",
+      "action": "retain emitted patch semantics",
+      "role": "Kernel patch metadata emission",
+      "design_reason": "The actual patch offsets, instruction bytes, relocation slots, flag bits and trampoline codec must describe the emitted instruction. Violating those conditions can make Linux patch unrelated bytes or call the wrong target; the guard is in the metadata emitter after the real JIT."
+    },
+    {
+      "path": "tools/aot/jit.py",
+      "reason": "invalid static-key flags",
+      "classification": "necessary",
+      "action": "retain emitted patch semantics",
+      "role": "Kernel patch metadata emission",
+      "design_reason": "The actual patch offsets, instruction bytes, relocation slots, flag bits and trampoline codec must describe the emitted instruction. Violating those conditions can make Linux patch unrelated bytes or call the wrong target; the guard is in the metadata emitter after the real JIT."
+    },
+    {
+      "path": "tools/aot/jit.py",
+      "reason": "static call requires a five-byte call or tail jump",
+      "classification": "necessary",
+      "action": "retain emitted patch semantics",
+      "role": "Kernel patch metadata emission",
+      "design_reason": "The actual patch offsets, instruction bytes, relocation slots, flag bits and trampoline codec must describe the emitted instruction. Violating those conditions can make Linux patch unrelated bytes or call the wrong target; the guard is in the metadata emitter after the real JIT."
+    },
+    {
+      "path": "tools/aot/jit.py",
+      "reason": "static-call key must use the kernel symbol convention",
+      "classification": "necessary",
+      "action": "retain emitted patch semantics",
+      "role": "Kernel patch metadata emission",
+      "design_reason": "The actual patch offsets, instruction bytes, relocation slots, flag bits and trampoline codec must describe the emitted instruction. Violating those conditions can make Linux patch unrelated bytes or call the wrong target; the guard is in the metadata emitter after the real JIT."
+    },
+    {
+      "path": "tools/aot/jit.py",
+      "reason": "unsupported kernel patch site:",
+      "classification": "necessary",
+      "action": "retain emitted patch semantics",
+      "role": "Kernel patch metadata emission",
+      "design_reason": "The actual patch offsets, instruction bytes, relocation slots, flag bits and trampoline codec must describe the emitted instruction. Violating those conditions can make Linux patch unrelated bytes or call the wrong target; the guard is in the metadata emitter after the real JIT."
+    },
+    {
+      "path": "tools/aot/ld.py",
+      "reason": "raise SystemExit(main())",
+      "classification": "diagnostic",
+      "action": "forward real linker status",
+      "role": "Kbuild linker wrapper",
+      "design_reason": "The wrapper propagates the actual linker/editor exit; this site is not an independent eligibility screen."
+    },
+    {
+      "path": "tools/aot/link.py",
+      "reason": "Additional object must define its original function:",
+      "classification": "necessary",
+      "action": "retain actual replacement mapping",
+      "role": "Final ELF image edit",
+      "design_reason": "A replacement must identify one original body and its aliases, with one selected body/tier per destination. These checks protect the bytes the editor actually replaces after JIT emission. The stale new-body flag is removed separately."
+    },
+    {
+      "path": "tools/aot/link.py",
+      "reason": "Native object has no nonempty executable function definitions",
+      "classification": "necessary",
+      "action": "retain actual replacement mapping",
+      "role": "Final ELF image edit",
+      "design_reason": "A replacement must identify one original body and its aliases, with one selected body/tier per destination. These checks protect the bytes the editor actually replaces after JIT emission. The stale new-body flag is removed separately."
+    },
+    {
+      "path": "tools/aot/link.py",
+      "reason": "AOT manifest has a duplicate function or invalid tier:",
+      "classification": "necessary",
+      "action": "retain actual replacement mapping",
+      "role": "Final ELF image edit",
+      "design_reason": "A replacement must identify one original body and its aliases, with one selected body/tier per destination. These checks protect the bytes the editor actually replaces after JIT emission. The stale new-body flag is removed separately."
+    },
+    {
+      "path": "tools/aot/link.py",
+      "reason": "AOT manifest has an absent or ambiguous native function:",
+      "classification": "necessary",
+      "action": "retain actual replacement mapping",
+      "role": "Final ELF image edit",
+      "design_reason": "A replacement must identify one original body and its aliases, with one selected body/tier per destination. These checks protect the bytes the editor actually replaces after JIT emission. The stale new-body flag is removed separately."
+    },
+    {
+      "path": "tools/aot/link.py",
+      "reason": "AOT manifest repeats an aliased native body:",
+      "classification": "necessary",
+      "action": "retain actual replacement mapping",
+      "role": "Final ELF image edit",
+      "design_reason": "A replacement must identify one original body and its aliases, with one selected body/tier per destination. These checks protect the bytes the editor actually replaces after JIT emission. The stale new-body flag is removed separately."
+    },
+    {
+      "path": "tools/aot/manifest.py",
+      "reason": "export failed",
+      "classification": "diagnostic",
+      "action": "retain actual export selection",
+      "role": "Export receipt selection",
+      "design_reason": "Reads actual JIT results, chooses the stronger successful copy of a body, and omits only synthetic build callers or an explicitly requested partial cohort. It does not infer compilation/verification from native-name counts."
+    },
+    {
+      "path": "tools/aot/manifest.py",
+      "reason": "Exporter record has no eBPF tier:",
+      "classification": "necessary",
+      "action": "retain export format",
+      "role": "JIT export decoder",
+      "design_reason": "The A1 producer emits one original function and its actual kernel tier per object. The consumer cannot invent a function identity or proof tier for a malformed record."
+    },
+    {
+      "path": "tools/aot/manifest.py",
+      "reason": "Expected one original function per A1 object:",
+      "classification": "necessary",
+      "action": "retain export format",
+      "role": "JIT export decoder",
+      "design_reason": "The A1 producer emits one original function and its actual kernel tier per object. The consumer cannot invent a function identity or proof tier for a malformed record."
+    },
+    {
+      "path": "tools/aot/manifest.py",
+      "reason": "verified export supplies this body",
+      "classification": "diagnostic",
+      "action": "retain actual export selection",
+      "role": "Export receipt selection",
+      "design_reason": "Reads actual JIT results, chooses the stronger successful copy of a body, and omits only synthetic build callers or an explicitly requested partial cohort. It does not infer compilation/verification from native-name counts."
+    },
+    {
+      "path": "tools/aot/manifest.py",
+      "reason": "selected original function",
+      "classification": "diagnostic",
+      "action": "retain actual export selection",
+      "role": "Export receipt selection",
+      "design_reason": "Reads actual JIT results, chooses the stronger successful copy of a body, and omits only synthetic build callers or an explicitly requested partial cohort. It does not infer compilation/verification from native-name counts."
+    },
+    {
+      "path": "tools/aot/patch_probe.py",
+      "reason": "native X86_FEATURE_ALWAYS encoding is unavailable",
+      "classification": "diagnostic",
+      "action": "retain control failure",
+      "role": "Native patcher diagnostic",
+      "design_reason": "This is a focused native patcher control and its result, not an original-function compiler or loader eligibility rule."
+    },
+    {
+      "path": "tools/aot/patch_probe.py",
+      "reason": "fixture must call its original arithmetic function once",
+      "classification": "diagnostic",
+      "action": "retain control failure",
+      "role": "Native patcher diagnostic",
+      "design_reason": "This is a focused native patcher control and its result, not an original-function compiler or loader eligibility rule."
+    },
+    {
+      "path": "tools/aot/patch_probe.py",
+      "reason": "native patcher control failed:",
+      "classification": "diagnostic",
+      "action": "retain control failure",
+      "role": "Native patcher diagnostic",
+      "design_reason": "This is a focused native patcher control and its result, not an original-function compiler or loader eligibility rule."
+    },
+    {
+      "path": "tools/aot/prepare.py",
+      "reason": "Prepared source entries and load plan differ",
+      "classification": "necessary",
+      "action": "retain program/target binding",
+      "role": "Prepared input binding",
+      "design_reason": "The source entry and load plan must refer to the same program and native function, and each guest path must denote one input. Mixing them can install a different body with the same ABI; ordinary prototype checks cannot detect that change."
+    },
+    {
+      "path": "tools/aot/prepare.py",
+      "reason": "Prepared source entry differs from its load plan",
+      "classification": "necessary",
+      "action": "retain program/target binding",
+      "role": "Prepared input binding",
+      "design_reason": "The source entry and load plan must refer to the same program and native function, and each guest path must denote one input. Mixing them can install a different body with the same ABI; ordinary prototype checks cannot detect that change."
+    },
+    {
+      "path": "tools/aot/prepare.py",
+      "reason": "Guest input name has two source files:",
+      "classification": "necessary",
+      "action": "retain program/target binding",
+      "role": "Prepared input binding",
+      "design_reason": "The source entry and load plan must refer to the same program and native function, and each guest path must denote one input. Mixing them can install a different body with the same ABI; ordinary prototype checks cannot detect that change."
+    },
+    {
+      "path": "tools/aot/x86.py",
+      "reason": "Kernel x86 decoder cannot decode native offset {start}",
+      "classification": "necessary",
+      "action": "retain native relocation decoding",
+      "role": "Final native relocation edit",
+      "design_reason": "The upstream x86 decoder must identify the actual instruction end and PC-relative field before an addend is moved. Guessing that boundary changes live native targets."
+    },
+    {
+      "path": "tools/aot/x86.py",
+      "reason": "PC-relative relocation crosses native instruction at {place}",
+      "classification": "necessary",
+      "action": "retain native relocation decoding",
+      "role": "Final native relocation edit",
+      "design_reason": "The upstream x86 decoder must identify the actual instruction end and PC-relative field before an addend is moved. Guessing that boundary changes live native targets."
+    },
+    {
+      "path": "tools/eval/whole_image/admission_losses.py",
+      "reason": "one loss diagnostic exceeds CSV part size; retain raw",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/checkpoint_delta.py",
+      "reason": "unknown verdict scope:",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/checkpoint_delta.py",
+      "reason": "duplicate earlier original",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/checkpoint_delta.py",
+      "reason": "duplicate current original",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/checkpoint_delta.py",
+      "reason": "unmatched current original",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/checkpoint_delta.py",
+      "reason": "baseline must be a completed census",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/closure_events.py",
+      "reason": "expected little-endian ELF64 BPF object",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/closure_events.py",
+      "reason": "unsupported section layout",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/closure_events.py",
+      "reason": "truncated section",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/closure_events.py",
+      "reason": "invalid section name",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/closure_events.py",
+      "reason": "unterminated exception entries",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/closure_events.py",
+      "reason": "partial exception entry",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/closure_events.py",
+      "reason": "invalid exception entry name",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/closure_events.py",
+      "reason": "empty exception entries",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/closure_events.py",
+      "reason": "claimed exception stop has no declared targets",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/compiled_calls.py",
+      "reason": "missing compiled object {index}",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/compiled_calls.py",
+      "reason": "compiled call dependencies:",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/compiled_calls.py",
+      "reason": "unexpected compiled call row {index}",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/compiled_calls.py",
+      "reason": "incomplete compiled call dependencies",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/headline_changes.py",
+      "reason": "new checked entry receipt | positive compiled-entry observation",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/headline_changes.py",
+      "reason": "current checked entry evidence no longer retained | no retained compiled-entry witness",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/headline_changes.py",
+      "reason": "historical source receipts withheld after entry-context tightening; | fresh entry readmission not established",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/headline_changes.py",
+      "reason": "reason",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/headline_changes.py",
+      "reason": "r",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/hint_triage.py",
+      "reason": "why",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/hint_triage.py",
+      "reason": "Actual load-test caller supplies an incompatible address/object representation; repair the caller/entry composition, not a field fact. Original body remains unchecked",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/hint_triage.py",
+      "reason": "Global signature exceeds the BPF argument ABI; original body remains unchecked",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/hint_triage.py",
+      "reason": "Checked caller needs a proved nonnegative scalar range; this is a load-driver obligation, not evidence about later original-body stops",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/hint_triage.py",
+      "reason": "Checked caller needs a proved compatible context extent/permission region; original-body checks remain censored",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/hint_triage.py",
+      "reason": "Actual caller reports ambiguous/mismatched BTF candidates; inspect full types and producer before choosing fact inference versus representation repair",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/hint_triage.py",
+      "reason": "Actual native argument is literal NULL; a non-NULL hint would be false. Repair the checked nullable/NULL boundary composition, retaining valid source behavior",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/hint_triage.py",
+      "reason": "Saved native call receives an actual frame pointer to a pointer-bearing record; requires checked local-record transport/ABI, not a field/type fact",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/hint_triage.py",
+      "reason": "--raw is required without --follow-current",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/hint_triage.py",
+      "reason": "no published whole-image epoch is available",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/hub_board.py",
+      "reason": "row['reason'].replace('|', '/').replace('\\n', ' ')",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/module_readiness.py",
+      "reason": "CSV exceeds 1 MB:",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/object_closure.py",
+      "reason": "published prefix row count differs",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/object_closure.py",
+      "reason": "actual loaded-object recipe mismatch",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/object_closure.py",
+      "reason": "actual verifier receipt unavailable",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/open_image_frontier.py",
+      "reason": "first-stop phase partition differs:",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/open_image_frontier.py",
+      "reason": "published named-body audit disagrees",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/open_image_frontier.py",
+      "reason": "report reparse changed a measured flag",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/open_image_frontier.py",
+      "reason": "published batch count mismatch:",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/running_coverage.py",
+      "reason": "record['reason']",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/running_coverage.py",
+      "reason": "exported['reason']",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scheduler_kinds.py",
+      "reason": "scheduler kind cohorts differ",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_callx_report.py",
+      "reason": "split the CSV:",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_callx_report.py",
+      "reason": "the class experiment is incomplete",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_callx_report.py",
+      "reason": "scope readback is incomplete",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_compiler_report.py",
+      "reason": "comparison has names outside the baseline",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_compiler_report.py",
+      "reason": "comparison before outcome differs from baseline:",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_integer_record_report.py",
+      "reason": "incomplete compiler replay",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_integer_record_report.py",
+      "reason": "incomplete selected cohort",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_integer_record_report.py",
+      "reason": "incomplete emitted scope readback",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_integer_record_report.py",
+      "reason": "incomplete emitted-object comparison",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_integer_record_report.py",
+      "reason": "different native ABI inventories",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_integer_record_report.py",
+      "reason": "failed final KVM control",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_integer_record_report.py",
+      "reason": "incomplete final KVM expectations",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_integer_record_report.py",
+      "reason": "incomplete record result class",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_native_report.py",
+      "reason": "split oversized CSV:",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_native_report.py",
+      "reason": "incomplete compiler cohort",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_native_report.py",
+      "reason": "incomplete emitted-unit scope readback",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_native_report.py",
+      "reason": "missing native entries",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_native_report.py",
+      "reason": "r.get('reason','')",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_native_report.py",
+      "reason": "incomplete final guest control",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_native_report.py",
+      "reason": "failed final guest controls",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_native_report.py",
+      "reason": "native C entry mismatches",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_native_report.py",
+      "reason": "missing callx execution results",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_native_report.py",
+      "reason": "native registration did not complete",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_rank.py",
+      "reason": "raise Pending(str(path)) from error",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_rank.py",
+      "reason": "duplicate source ID:",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_rank.py",
+      "reason": "duplicate function name",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_rank.py",
+      "reason": ": incomplete or changed function inventory",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_rank.py",
+      "reason": "baseline is not a finished whole-image census",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_rank.py",
+      "reason": ": whole-image comparison is unfinished",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_rank.py",
+      "reason": ": comparison uses a different baseline",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_rank.py",
+      "reason": "baseline lacks original or helper outcomes",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_rank.py",
+      "reason": ": summary differs from named rows:",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_rank.py",
+      "reason": "D: duplicate or changed verifier input",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_rank.py",
+      "reason": "D: identical-input report lacks a compiled body",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_rank.py",
+      "reason": "frozen name absent from whole-image comparison",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_report.py",
+      "reason": "source scope reports must cover all originals",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_report.py",
+      "reason": "D report must cover every compiled original",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/source_dependency_frontier.py",
+      "reason": "original inventory has duplicate identities",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/source_dependency_frontier.py",
+      "reason": "census and original inventory populations differ",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/source_dependency_frontier.py",
+      "reason": "internal inventory edge lacks an original body",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/source_dependency_frontier.py",
+      "reason": "split evidence CSV before publication:",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/tiers.py",
+      "reason": "CSV exceeds repository limit:",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/tiers.py",
+      "reason": "duplicate census name:",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/eval/whole_image/tiers.py",
+      "reason": "entry table contains names outside the source census",
+      "classification": "diagnostic",
+      "action": "retain measurement result/error",
+      "role": "Recorded result or graph measurement",
+      "design_reason": "This site reports a saved verdict, graph or measured cohort, or refuses an incomplete measurement. It makes no per-function native eligibility decision; a report failure is not a compiler/verifier/JIT rejection."
+    },
+    {
+      "path": "tools/componentizer/native_set/typed_kernel_globals.h",
+      "reason": "unproved runtime capture",
+      "classification": "diagnostic",
+      "action": "retain binding-attempt result",
+      "role": "Compiler storage representation attempt",
+      "design_reason": "importTypedKernelGlobals declines this representation and records its result; it does not itself stop emission. KernelGlobalStorage later diagnoses any still-live allocation lacking a real kernel reference, preventing private BPF storage from replacing Linux shared state. Source/physical layout or allocation identity must survive the compiler transformation; missing facts cannot justify guessing a storage view."
+    },
+    {
+      "path": "tools/componentizer/native_set/typed_kernel_globals.h",
+      "reason": "runtime capture has non-read uses",
+      "classification": "diagnostic",
+      "action": "retain binding-attempt result",
+      "role": "Compiler storage representation attempt",
+      "design_reason": "importTypedKernelGlobals declines this representation and records its result; it does not itself stop emission. KernelGlobalStorage later diagnoses any still-live allocation lacking a real kernel reference, preventing private BPF storage from replacing Linux shared state. Source/physical layout or allocation identity must survive the compiler transformation; missing facts cannot justify guessing a storage view."
+    },
+    {
+      "path": "tools/componentizer/native_set/typed_kernel_globals.h",
+      "reason": "non-kernel address space",
+      "classification": "diagnostic",
+      "action": "retain binding-attempt result",
+      "role": "Compiler storage representation attempt",
+      "design_reason": "importTypedKernelGlobals declines this representation and records its result; it does not itself stop emission. KernelGlobalStorage later diagnoses any still-live allocation lacking a real kernel reference, preventing private BPF storage from replacing Linux shared state. Source/physical layout or allocation identity must survive the compiler transformation; missing facts cannot justify guessing a storage view."
+    },
+    {
+      "path": "tools/componentizer/native_set/typed_kernel_globals.h",
+      "reason": "missing or ambiguous image VAR",
+      "classification": "diagnostic",
+      "action": "retain binding-attempt result",
+      "role": "Compiler storage representation attempt",
+      "design_reason": "importTypedKernelGlobals declines this representation and records its result; it does not itself stop emission. KernelGlobalStorage later diagnoses any still-live allocation lacking a real kernel reference, preventing private BPF storage from replacing Linux shared state. Source/physical layout or allocation identity must survive the compiler transformation; missing facts cannot justify guessing a storage view."
+    },
+    {
+      "path": "tools/componentizer/native_set/typed_kernel_globals.h",
+      "reason": "no persistent allocation",
+      "classification": "diagnostic",
+      "action": "retain binding-attempt result",
+      "role": "Compiler storage representation attempt",
+      "design_reason": "importTypedKernelGlobals declines this representation and records its result; it does not itself stop emission. KernelGlobalStorage later diagnoses any still-live allocation lacking a real kernel reference, preventing private BPF storage from replacing Linux shared state. Source/physical layout or allocation identity must survive the compiler transformation; missing facts cannot justify guessing a storage view."
+    },
+    {
+      "path": "tools/componentizer/native_set/typed_kernel_globals.h",
+      "reason": "runtime capture is not immutable after boot",
+      "classification": "diagnostic",
+      "action": "retain binding-attempt result",
+      "role": "Compiler storage representation attempt",
+      "design_reason": "importTypedKernelGlobals declines this representation and records its result; it does not itself stop emission. KernelGlobalStorage later diagnoses any still-live allocation lacking a real kernel reference, preventing private BPF storage from replacing Linux shared state. Source/physical layout or allocation identity must survive the compiler transformation; missing facts cannot justify guessing a storage view."
+    },
+    {
+      "path": "tools/componentizer/native_set/typed_kernel_globals.h",
+      "reason": "runtime capture has a second source allocation",
+      "classification": "diagnostic",
+      "action": "retain binding-attempt result",
+      "role": "Compiler storage representation attempt",
+      "design_reason": "importTypedKernelGlobals declines this representation and records its result; it does not itself stop emission. KernelGlobalStorage later diagnoses any still-live allocation lacking a real kernel reference, preventing private BPF storage from replacing Linux shared state. Source/physical layout or allocation identity must survive the compiler transformation; missing facts cannot justify guessing a storage view."
+    },
+    {
+      "path": "tools/componentizer/native_set/typed_kernel_globals.h",
+      "reason": "ambiguous static allocation",
+      "classification": "diagnostic",
+      "action": "retain binding-attempt result",
+      "role": "Compiler storage representation attempt",
+      "design_reason": "importTypedKernelGlobals declines this representation and records its result; it does not itself stop emission. KernelGlobalStorage later diagnoses any still-live allocation lacking a real kernel reference, preventing private BPF storage from replacing Linux shared state. Source/physical layout or allocation identity must survive the compiler transformation; missing facts cannot justify guessing a storage view."
+    },
+    {
+      "path": "tools/componentizer/native_set/typed_kernel_globals.h",
+      "reason": "uncomposed variable contract",
+      "classification": "diagnostic",
+      "action": "retain binding-attempt result",
+      "role": "Compiler storage representation attempt",
+      "design_reason": "importTypedKernelGlobals declines this representation and records its result; it does not itself stop emission. KernelGlobalStorage later diagnoses any still-live allocation lacking a real kernel reference, preventing private BPF storage from replacing Linux shared state. Source/physical layout or allocation identity must survive the compiler transformation; missing facts cannot justify guessing a storage view."
+    },
+    {
+      "path": "tools/componentizer/native_set/typed_kernel_globals.h",
+      "reason": "unproved flexible allocation identity",
+      "classification": "diagnostic",
+      "action": "retain binding-attempt result",
+      "role": "Compiler storage representation attempt",
+      "design_reason": "importTypedKernelGlobals declines this representation and records its result; it does not itself stop emission. KernelGlobalStorage later diagnoses any still-live allocation lacking a real kernel reference, preventing private BPF storage from replacing Linux shared state. Source/physical layout or allocation identity must survive the compiler transformation; missing facts cannot justify guessing a storage view."
+    },
+    {
+      "path": "tools/componentizer/native_set/typed_kernel_globals.h",
+      "reason": "physical layout mismatch",
+      "classification": "diagnostic",
+      "action": "retain binding-attempt result",
+      "role": "Compiler storage representation attempt",
+      "design_reason": "importTypedKernelGlobals declines this representation and records its result; it does not itself stop emission. KernelGlobalStorage later diagnoses any still-live allocation lacking a real kernel reference, preventing private BPF storage from replacing Linux shared state. Source/physical layout or allocation identity must survive the compiler transformation; missing facts cannot justify guessing a storage view."
+    },
+    {
+      "path": "tools/componentizer/native_set/typed_kernel_globals.h",
+      "reason": "unproved flexible allocation access",
+      "classification": "diagnostic",
+      "action": "retain binding-attempt result",
+      "role": "Compiler storage representation attempt",
+      "design_reason": "importTypedKernelGlobals declines this representation and records its result; it does not itself stop emission. KernelGlobalStorage later diagnoses any still-live allocation lacking a real kernel reference, preventing private BPF storage from replacing Linux shared state. Source/physical layout or allocation identity must survive the compiler transformation; missing facts cannot justify guessing a storage view."
+    },
+    {
+      "path": "tools/componentizer/native_set/typed_kernel_globals.h",
+      "reason": "source layout mismatch",
+      "classification": "diagnostic",
+      "action": "retain binding-attempt result",
+      "role": "Compiler storage representation attempt",
+      "design_reason": "importTypedKernelGlobals declines this representation and records its result; it does not itself stop emission. KernelGlobalStorage later diagnoses any still-live allocation lacking a real kernel reference, preventing private BPF storage from replacing Linux shared state. Source/physical layout or allocation identity must survive the compiler transformation; missing facts cannot justify guessing a storage view."
+    },
+    {
+      "path": "tools/componentizer/native_set/typed_kernel_globals.h",
+      "reason": "unsupported storage description",
+      "classification": "diagnostic",
+      "action": "retain binding-attempt result",
+      "role": "Compiler storage representation attempt",
+      "design_reason": "importTypedKernelGlobals declines this representation and records its result; it does not itself stop emission. KernelGlobalStorage later diagnoses any still-live allocation lacking a real kernel reference, preventing private BPF storage from replacing Linux shared state. Source/physical layout or allocation identity must survive the compiler transformation; missing facts cannot justify guessing a storage view."
+    },
+    {
+      "path": "tools/componentizer/native_set/typed_kernel_globals.h",
+      "reason": "encoded value lacks physical storage description",
+      "classification": "diagnostic",
+      "action": "retain binding-attempt result",
+      "role": "Compiler storage representation attempt",
+      "design_reason": "importTypedKernelGlobals declines this representation and records its result; it does not itself stop emission. KernelGlobalStorage later diagnoses any still-live allocation lacking a real kernel reference, preventing private BPF storage from replacing Linux shared state. Source/physical layout or allocation identity must survive the compiler transformation; missing facts cannot justify guessing a storage view."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_c_enums.h",
+      "reason": "cannot capture BTF declaration",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "C declaration emission",
+      "design_reason": "Retain real header emission errors. The writer preserves the BTF enum width and signedness; guessing another C type changes source values. This is C header construction, not per-function eBPF eligibility."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_c_enums.h",
+      "reason": "cannot describe named BTF enum",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "C declaration emission",
+      "design_reason": "Retain real header emission errors. The writer preserves the BTF enum width and signedness; guessing another C type changes source values. This is C header construction, not per-function eBPF eligibility."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_c_enums.h",
+      "reason": "unsupported BTF enum width",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "C declaration emission",
+      "design_reason": "Retain real header emission errors. The writer preserves the BTF enum width and signedness; guessing another C type changes source values. This is C header construction, not per-function eBPF eligibility."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_c_enums.h",
+      "reason": "cannot rewind BTF header",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "C declaration emission",
+      "design_reason": "Retain real header emission errors. The writer preserves the BTF enum width and signedness; guessing another C type changes source values. This is C header construction, not per-function eBPF eligibility."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_c_enums.h",
+      "reason": "cannot retain BTF enum types",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "C declaration emission",
+      "design_reason": "Retain real header emission errors. The writer preserves the BTF enum width and signedness; guessing another C type changes source values. This is C header construction, not per-function eBPF eligibility."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_c_layouts.h",
+      "reason": "cannot describe source C layout",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "C declaration emission",
+      "design_reason": "Retain real header emission errors. The writer preserves zero/flexible arrays and bitfield allocation units from source; silently emitting a different declaration changes the native ABI. This does not assign a function to the native tier."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_c_layouts.h",
+      "reason": "conflicting source bitfield allocation units",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "C declaration emission",
+      "design_reason": "Retain real header emission errors. The writer preserves zero/flexible arrays and bitfield allocation units from source; silently emitting a different declaration changes the native ABI. This does not assign a function to the native tier."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_c_layouts.h",
+      "reason": "missing source bitfield declaration",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "C declaration emission",
+      "design_reason": "Retain real header emission errors. The writer preserves zero/flexible arrays and bitfield allocation units from source; silently emitting a different declaration changes the native ABI. This does not assign a function to the native tier."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_c_layouts.h",
+      "reason": "incomplete source bitfield declaration",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "C declaration emission",
+      "design_reason": "Retain real header emission errors. The writer preserves zero/flexible arrays and bitfield allocation units from source; silently emitting a different declaration changes the native ABI. This does not assign a function to the native tier."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_c_layouts.h",
+      "reason": "conflicting source zero/flexible array bounds",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "C declaration emission",
+      "design_reason": "Retain real header emission errors. The writer preserves zero/flexible arrays and bitfield allocation units from source; silently emitting a different declaration changes the native ABI. This does not assign a function to the native tier."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_c_layouts.h",
+      "reason": "missing source flexible array declaration",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "C declaration emission",
+      "design_reason": "Retain real header emission errors. The writer preserves zero/flexible arrays and bitfield allocation units from source; silently emitting a different declaration changes the native ABI. This does not assign a function to the native tier."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_c_layouts.h",
+      "reason": "incomplete source flexible declaration",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "C declaration emission",
+      "design_reason": "Retain real header emission errors. The writer preserves zero/flexible arrays and bitfield allocation units from source; silently emitting a different declaration changes the native ABI. This does not assign a function to the native tier."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_c_layouts.h",
+      "reason": "cannot rewind C layout header",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "C declaration emission",
+      "design_reason": "Retain real header emission errors. The writer preserves zero/flexible arrays and bitfield allocation units from source; silently emitting a different declaration changes the native ABI. This does not assign a function to the native tier."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_c_layouts.h",
+      "reason": "cannot retain source C layout",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "C declaration emission",
+      "design_reason": "Retain real header emission errors. The writer preserves zero/flexible arrays and bitfield allocation units from source; silently emitting a different declaration changes the native ABI. This does not assign a function to the native tier."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_model.cpp",
+      "reason": "static void fail(const std::string &message) { report_fatal_error(StringRef(message)); }",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "BTF parsing and layout description",
+      "design_reason": "Retain actual parser, input/output and requested-layout errors. This model describes source layouts and callable shapes for composition; it does not choose native versus eBPF for a supplied compiled body."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_model.cpp",
+      "reason": "cannot open",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "BTF parsing and layout description",
+      "design_reason": "Retain actual parser, input/output and requested-layout errors. This model describes source layouts and callable shapes for composition; it does not choose native versus eBPF for a supplied compiled body."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_model.cpp",
+      "reason": "cannot read",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "BTF parsing and layout description",
+      "design_reason": "Retain actual parser, input/output and requested-layout errors. This model describes source layouts and callable shapes for composition; it does not choose native versus eBPF for a supplied compiled body."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_model.cpp",
+      "reason": "cannot write",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "BTF parsing and layout description",
+      "design_reason": "Retain actual parser, input/output and requested-layout errors. This model describes source layouts and callable shapes for composition; it does not choose native versus eBPF for a supplied compiled body."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_model.cpp",
+      "reason": "failed writing",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "BTF parsing and layout description",
+      "design_reason": "Retain actual parser, input/output and requested-layout errors. This model describes source layouts and callable shapes for composition; it does not choose native versus eBPF for a supplied compiled body."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_model.cpp",
+      "reason": "expected matching ELF32/ELF64 image:",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "BTF parsing and layout description",
+      "design_reason": "Retain actual parser, input/output and requested-layout errors. This model describes source layouts and callable shapes for composition; it does not choose native versus eBPF for a supplied compiled body."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_model.cpp",
+      "reason": "missing BTF type",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "BTF parsing and layout description",
+      "design_reason": "Retain actual parser, input/output and requested-layout errors. This model describes source layouts and callable shapes for composition; it does not choose native versus eBPF for a supplied compiled body."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_model.cpp",
+      "reason": "invalid BTF member",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "BTF parsing and layout description",
+      "design_reason": "Retain actual parser, input/output and requested-layout errors. This model describes source layouts and callable shapes for composition; it does not choose native versus eBPF for a supplied compiled body."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_model.cpp",
+      "reason": "enum member index outside BTF declaration",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "BTF parsing and layout description",
+      "design_reason": "Retain actual parser, input/output and requested-layout errors. This model describes source layouts and callable shapes for composition; it does not choose native versus eBPF for a supplied compiled body."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_model.cpp",
+      "reason": "invalid BTF enum name",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "BTF parsing and layout description",
+      "design_reason": "Retain actual parser, input/output and requested-layout errors. This model describes source layouts and callable shapes for composition; it does not choose native versus eBPF for a supplied compiled body."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_model.cpp",
+      "reason": "cyclic BTF modifiers",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "BTF parsing and layout description",
+      "design_reason": "Retain actual parser, input/output and requested-layout errors. This model describes source layouts and callable shapes for composition; it does not choose native versus eBPF for a supplied compiled body."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_model.cpp",
+      "reason": "cannot parse BTF:",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "BTF parsing and layout description",
+      "design_reason": "Retain actual parser, input/output and requested-layout errors. This model describes source layouts and callable shapes for composition; it does not choose native versus eBPF for a supplied compiled body."
+    },
+    {
+      "path": "tools/componentizer/btf/btf_model.cpp",
+      "reason": "expected one BTF layout for",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "BTF parsing and layout description",
+      "design_reason": "Retain actual parser, input/output and requested-layout errors. This model describes source layouts and callable shapes for composition; it does not choose native versus eBPF for a supplied compiled body."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "if(!object)throw std::runtime_error(toString(object.takeError()));return std::move(*object);",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "requires x86-64 ELF",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "unreadable symbol",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "nonunique text function:",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "if(!contents)throw std::runtime_error(toString(contents.takeError()));",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "entry prefix is truncated:",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "entry body does not follow its reserved NOP:",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "invalid BTF",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "nonunique callable type:",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "report write failed",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "aggregate section removed",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "aggregate sections reordered",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "aggregate code or data changed",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "aggregate section added",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "native-entry-bodies AGGREGATE.o IMAGE MANIFEST OUT.btf ALIASES.tsv EXPANDED.tsv REPORT",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "body alias differs:",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "provider without a landing pad lost its direct-only contract",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "incomplete or aliased source binding:",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "provider without a landing pad shares its original indirect prototype",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "cannot retain direct prototype",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "cannot retain direct parameter",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "duplicate source binding",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "unsupported section spelling",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "reused provider or different prototype:",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "body alias collision",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "cannot retain provider direct-entry restriction",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "cannot retain body callable type",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "cannot retain direct entry restriction",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "source entry is not a unique reservation:",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/native_set/native_entry_bodies.cpp",
+      "reason": "provider also supplied as a source",
+      "classification": "diagnostic",
+      "action": "retain actual artifact error",
+      "role": "Native entry alias emission",
+      "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    }
+  ],
+  "native_frame_control": "results/norefuse/frame-native/config.json",
+  "current_A3_frame_export": {
+    "config": "results/norefuse/a3-frames/config.json",
+    "raw": "results/norefuse/a3-frames/export",
+    "producer_build": "results/norefuse/a3-frames/producer-build.json",
+    "output": "/workspaces/norefuse-inputs/a3-frames/exports",
+    "control_raw": "results/aotall-a3/call-lifetime-census-export",
+    "status": "complete real KVM export and current final collection; image boot not measured",
+    "summary": "experiments/refusals/a3-export-results.csv",
+    "transitions": "experiments/refusals/a3-load-transitions.csv",
+    "movements": "experiments/refusals/a3-load-movements.csv",
+    "scope_note": "Same prepared cohort recipe, newer shared loader/SDK. Byte-identical preparation and isolated per-rule effects are not established. The matrix retains normal-verifier gains and losses. No native-image tier change is claimed from export alone."
+  },
+  "completed_A3_control_attribution": {
+    "raw": "results/aotall-a3/call-lifetime-census-export",
+    "retained_collection": "results/norefuse/a3-control-collection",
+    "captured_from": "/workspaces/aotall-inputs/export-symbol-census",
+    "scope": "Completed current prepared A3 control export; this records export/load outcomes, not a booted image or an isolated R1 gain."
+  },
+  "w2_runtime": {
+    "W2": {
+      "tiers": "results/w6/reprepared-w2-prototypes/linked/tiers.json.gz",
+      "native": "/workspaces/wk-inputs/w6-prepared/native.json",
+      "workload": "results/w6/reprepared-w2-prototypes/comparison.csv",
+      "stderr": "results/w6/reprepared-w2-prototypes/linked/owner.stderr.gz",
+      "plan": "/workspaces/wk-inputs/w6-prepared/image.tsv"
+    }
+  },
+  "latest_W2_integration": {
+    "commit": "2d3290abbf",
+    "raw": "results/w6/reprepared-w2-prototypes",
+    "result": "105 verified; 5972 trusted; 16601 native source functions; 127 native-to-trusted after WK defers the libbpf prototype prediction. Real KVM and matching BusyBox; this is WK integration evidence, not an isolated R1 rerun.",
+    "evidence": "experiments/wk-whole-kernel/w6/runs.csv"
+  },
+  "W2_control_for_attribution": {
+    "tiers": "results/norefuse/w2-actual-open/linked/tiers.json.gz",
+    "native": "/workspaces/extract-inputs/prepared-entry/native.json",
+    "stderr": "results/norefuse/w2-actual-open/linked/owner.stderr.gz",
+    "plan": "/workspaces/norefuse-inputs/w2-bundle/image.tsv"
   }
 }

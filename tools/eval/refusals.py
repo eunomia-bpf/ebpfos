@@ -16,7 +16,8 @@ import re
 ROOT = Path(__file__).resolve().parents[2]
 ROOTS = ('tools/componentizer', 'runtime/link', 'tools/aot', 'tools/eval')
 CPP = re.compile(r'throw\s|report_fatal_error|\b(?:refuse|reject|fail)\s*\(|'
-                 r'errs\(\).*|\b(?:reason|status|error)\s*=\s*"|\{"reason",')
+                 r'errs\(\).*|\b(?:reason|status|error|failure|refusal)\s*=\s*"|\{"reason",|'
+                 r'\breturn\s+-E[A-Z0-9_]+')
 LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"|\'((?:[^\'\\]|\\.)*)\'')
 
 
@@ -62,12 +63,13 @@ def sites():
                     if not line.lstrip().startswith(('//', '/*', '*', '#')) and CPP.search(line):
                         if 'errs()' in line and not re.search(r'throw|return\s+[1-9]|refus|reject|violat', '\n'.join(lines[number-1:number+2]), re.I):
                             continue
-                        assignment = re.search(r'\b(?:reason|status|error)\s*=\s*(".*)', line)
+                        assignment = re.search(r'\b(?:reason|status|error|failure|refusal)\s*=\s*(".*)', line)
                         if assignment:
                             line = assignment[1]
                         if literals(line):
                             selected[number] = line.strip()
-                        elif 'throw ' in line or 'report_fatal_error' in line:
+                        elif ('throw ' in line or 'report_fatal_error' in line or
+                              re.search(r'\breturn\s+-E[A-Z0-9_]+', line)):
                             selected[number] = line.strip()
             for number, source in sorted(selected.items()):
                 yield dict(site=str(path.relative_to(ROOT))+':'+str(number),
@@ -112,6 +114,24 @@ def events(config):
                 row = json.loads(read(path))
                 if row.get('failure'):
                     yield cohort, set(row['members']), json.dumps(row['failure']), str(path), set()
+    for cohort, spec in config.get('w2_runtime', {}).items():
+        from tools.eval.whole_image.running_coverage import native_loader_diagnostics
+        diagnostics = native_loader_diagnostics(spec)
+        for row in json.loads(read(spec['tiers']))['functions']:
+            for copy in row['copies']:
+                load = copy.get('load')
+                if not load or load['tier'] != row['tier']:
+                    continue
+                source = spec['tiers']
+                if row['tier'] == 'native':
+                    text = load.get('native_rejection') or load.get('verifier_log') or ''
+                    recorded = diagnostics.get(load['target'])
+                    if recorded and recorded['error'] == load.get('native_error'):
+                        text, source = recorded['diagnostic'], recorded['evidence']
+                else:
+                    text = load.get('rejection') or ''
+                if text:
+                    yield cohort, {row['function']}, text, source, set()
     for cohort, folders in config.get('aot', {}).items():
         for folder in folders:
             for path in sorted(Path(folder).glob('batch-*/objects/functions.csv')):
@@ -185,11 +205,19 @@ def inventory(config, output):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     rows = list(sites())
+    reviews = {(r['path'], r['reason']): r for r in config.get('site_reviews', [])}
+    for row in rows:
+        review = reviews.get((row['path'], row['reason']))
+        if review:
+            row.update({key: value for key, value in review.items()
+                        if key not in {'path', 'reason'}})
     # Include the exact deleted screens beside current sites. Config owns
     # their source revision and wording, rather than inventing current lines.
     rows.extend(config.get('removed_sites', []))
     index_by_needle, index_by_exact = defaultdict(set), defaultdict(set)
     for index, row in enumerate(rows):
+        for recorded in row.get('recorded_reasons', []):
+            index_by_exact[recorded].add(index)
         for needle in row['reason'].split(' | '):
             index_by_exact[needle].add(index)
             # Short words and schema keys match unrelated verifier text. A
@@ -211,11 +239,15 @@ def inventory(config, output):
                 evidence[index, cohort].add(source)
         if ordinal % 1000 == 0:
             print('read failure record '+str(ordinal), flush=True)
+    for index, row in enumerate(rows):
+        for cohort, names in row.get('observed_functions', {}).items():
+            hits[index, cohort].update(names)
     members, records = [], []
     for index, row in enumerate(rows):
         category, action, property_ = disposition(row)
         record = dict(site=row['site'], reason=row['reason'], classification=category,
-                      action=action, design_reason=property_)
+                      action=action, role=row.get('role', 'potential source diagnostic'),
+                      design_reason=property_)
         for cohort in ['W2', 'component-census', 'AOT']:
             names = sorted(hits[index, cohort])
             record[cohort+'_functions'] = (';'.join(names) if len(names) < 16 else
