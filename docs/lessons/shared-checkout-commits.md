@@ -625,3 +625,13 @@ The [October25 RT entry-effects trial/CSV](../../experiments/rt-linking/entry-ef
 The [October25 WK replay/CSV](../../experiments/wk-change-study/analysis.md) also found verified publication postponed by a foreign documentation row: the selected WK row was unchanged, but the whole-file digest changed. Validate each declared owned row and retain full-content checks for code/results. Thirty-nine local controls preserve foreign working and staged edits. They also reproduce Git’s capitalized “Your index contains uncommitted changes” refusal; normalize its case before the existing checked fast-forward fallback, retaining the required pull/rebase attempt and upstream ancestry check. No scientific run is repeated for this publication repair.
 
 The [October27 parallel census measurement](../../experiments/wk-parallel-loads-20261027/analysis.md) repeats the CSV line-ending trap: a copied 44-stop raw table retains CRLF, so the selected-index whitespace check stops before a commit. Normalize the report copy to LF and compare all 44 decoded records unchanged; retain the original raw CSV and failed check. The corrected publication changes no measured outcome, compiler or KVM run.
+
+FORMAL's in-place instance push encountered independent coordinator instruction
+commits on remote main while its source commit was local. A dirty shared
+checkout could not rebase. The committed trees merged cleanly; a two-parent
+main commit integrated both histories through a private index. For the
+append-only instruction document, the missing incoming committed text was
+appended to the live file rather than replacing another lane's pending W4
+paragraph. The index incorporated the incoming committed text while retaining
+foreign staged state. No branch, worktree, stash, reset or foreign text removal
+was needed. The completed instance analysis records both parents' context.

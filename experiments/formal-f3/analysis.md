@@ -1,5 +1,46 @@
 # F3: three running-system instances
 
+One-buffer instances are merged in
+`f1b173a7cbbe0e04f28d850a9d884315f3100f23`, integrated with coordinator
+instructions by `ce720b79bed9e0be6c17f9057b554cefd3a1407d` before push.
+The host's `InPlaceHost.growth_epoch/return_epoch` prove actual joined
+transitions on the same heap. Source support, concrete format/defaults,
+static plan values, distinct target cells and correct uncovered storage are
+discharged for both directions. Accepted return copies current retained
+fields and explicitly zeros retired capacity, preserving complete current
+metadata. The finite owned arena's zero exterior, original operation
+boundary and matching compiled formats remain stated conditions.
+
+`EBPFOS.InPlaceCopy.plan_store` derives a one-current-heap step, complete
+certified original STXW/EXIT execution and full original field authority.
+The code map separates the proved portable algorithm from the product's
+stopped snapshot implementation and names `rt_epoch_snapshot_write`'s real
+managed-tail clear. Arbitrary in-place migration extraction and original
+pointer/allocator, frontend/JIT and weak-memory correspondence remain
+interfaces. `Rolling.InPlaceBatch.payload/current_return` concern stopped
+local payload conversion, retaining separate distributed storage, delivery
+and channel contracts rather than asserting a global distributed stop.
+
+The native `inplace_records.c` receives just one word-array pointer and its
+count. Its cold high-to-low growth, low-to-high compaction and explicit tail
+clear add no ordinary-path checks or source snapshots. The new example
+exercises counts 0 through 257 (33153 records), all retained fields, wrapping
+current key updates, current private writes, unchanged exact zero-tail
+return, added-field independence, untouched compaction capacity and guard
+bytes. Native allocation, C/compiler extraction and pointer graphs remain
+unproved; these finite executions are not the universal algorithm proofs.
+
+`make formal`, strict static native compilation and the host illustration
+pass. Final frozen proofs and native conversion pass together in real KVM
+under `results/formal-inplace-instances/instances/`: formal=0
+inplace_records=0. The recovered F1 full repository suite is reused; only
+the movable formal project and example changed. Old fixtures were not
+replayed. The push race integrated coordinator commits without replacing
+pending W4 text or other lanes' index entries. F4 next names these checked
+results, exactness conditions and remaining interfaces in the paper and
+supplied related-work positioning.
+
+
 Finite-transfer instances and native examples are merged in
 `b282f0b173d56eaf462cd41c54a98794eb1a2b8e`. The in-process host proves all
 fields of every finite record, current-data return and exact unchanged byte
