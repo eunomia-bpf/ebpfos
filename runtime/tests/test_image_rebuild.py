@@ -37,3 +37,20 @@ def test_rebuild_repairs_every_native_holder_and_keeps_other_components(monkeypa
     monkeypatch.setattr(image_rebuild, 'prepare_components', prepare_components)
     image_rebuild.rebuild(previous, {'catalog': 'catalog.json', 'source_ir': 'unchanged.bc'},
                          tmp_path/'rebuilt', 'private source parameters')
+
+
+def test_undefined_symbol_class_selects_every_holder_from_real_objects(tmp_path):
+    import subprocess
+    paths = []
+    for name, source in [('needs helper', 'extern long helper(long) __asm__("p.lift.div64"); long entry(long x){return helper(x);}'),
+                         ('ordinary', 'extern long native(long); long entry(long x){return native(x);}'),
+                         ('defined', 'long helper(long x) __asm__("p.lift.div64"); long helper(long x){return x+1;}')]:
+        text, obj = tmp_path/(name+'.c'), tmp_path/(name+'.o')
+        text.write_text(source)
+        subprocess.run(['clang-18', '-c', text, '-o', obj], check=True)
+        paths.append(str(obj))
+    entries = [dict(object=paths[0], component_id='a'), dict(object=paths[0], component_id='b'),
+               dict(object=paths[1], component_id='other'), dict(object=paths[2], component_id='defined')]
+    assert image_rebuild.unresolved_components(entries, 'p.lift.div64') == {'a', 'b'}
+    assert image_rebuild.unresolved_components(entries[:1], 'p.lift.div64') == {'a'}
+    assert image_rebuild.unresolved_components(entries, 'p.lift.*') == {'a', 'b'}

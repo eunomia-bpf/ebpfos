@@ -26,3 +26,27 @@ def test_native_target_resolution(tmp_path):
     assert result.returncode == 1
     target = json.loads(output.read_text())
     assert target['unbound'] == [dict(source='missing', native_definitions=[], reason='native BTF entry missing')]
+
+
+def test_native_import_preparation_uses_runtime_array_binding(tmp_path):
+    source, image = tmp_path/'source.c', tmp_path/'native.c'
+    source.write_text('extern const unsigned *const slots[32][4] __attribute__((section(".ksyms"))); '
+                      'long native_entry(long x){return *slots[x&31][(x>>5)&3];}')
+    obj, native = tmp_path/'source.o', tmp_path/'native.o'
+    subprocess.run(['clang-18', '-target', 'bpf', '-g', '-O2', '-c', source, '-o', obj], check=True)
+    entries, catalog, output = (tmp_path/(name+'.json') for name in ('entries', 'catalog', 'targets'))
+    entries.write_text(json.dumps([dict(target='native_entry', object=str(obj), program='load', tier='trusted')]))
+    catalog.write_text(json.dumps(dict(functions=[dict(function='native_entry', native_definitions=['native_entry'])])))
+    tool = build('whole_kernel/native_targets.cpp')
+    for count in [128, 127]:
+        image.write_text('const unsigned *const slots['+str(count)+']; long native_entry(long x){return x;}')
+        subprocess.run(['clang-18', '-target', 'bpf', '-g', '-O2', '-c', image, '-o', native], check=True)
+        result = subprocess.run([tool, native, entries, catalog, output])
+        target = json.loads(output.read_text())
+        if count == 128:
+            assert result.returncode == 0 and not target['unbound']
+            assert len(target['entries']) == 1
+        else:
+            assert result.returncode == 1 and not target['entries']
+            assert target['unbound'][0]['imports'] == [
+                dict(symbol='slots', reason='native BTF variable type incompatible')]

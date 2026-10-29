@@ -1,7 +1,7 @@
 {
   "kernel_image": "/workspaces/wk-inputs/w4-paths/recursive-kernel/bzImage",
   "loader": "/workspaces/wk-inputs/w4-paths/image-link-array",
-  "bundle": "/workspaces/wk-inputs/w4-paths/recursive-trusted",
+  "bundle": "/workspaces/wk-inputs/w4-paths/import-trusted",
   "coverage": "prepared_configured_source_C_paths",
   "files": {
     "low-level": "/workspaces/wk-inputs/w4-paths/low-level"

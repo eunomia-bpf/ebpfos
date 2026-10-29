@@ -19,6 +19,17 @@ A compiler-created private helper can have executable bytes and valid call instr
 
 ## What happened
 
+W4 hit the private division helper again in a complete source image load.
+Component packaging deleted its definition because lowering introduced it
+after discovery, so it was absent from the original member list. Libbpf then
+looked for `p.lift.div64` in native BTF and refused before publication. Preserve
+the reachable closure of locally linked helper definitions, including calls
+between helpers, while dropping unrelated bodies. The shared private helper
+producer also retains callable ELF symbols and local BTF records. The packaging
+and normal-producer regressions pass, and KVM loads the repaired helper before
+the next missing native import stops publication. Full-image execution remains pending.
+Raw: `results/wk-w4-recursive-paths/linked/owner.stderr.gz`.
+
 The [scheduler priority-list prototype](../../experiments/proto/archive/loops/rt-pushable-verified-steps/analysis.md),
 October 13, clears source debug records but accidentally includes the newly
 added diagnostic `observed_trap` helper. LLVM emits its instructions and ELF

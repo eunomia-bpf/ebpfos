@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Package compiler-selected resident bodies as one ordinary libbpf object.
 #include "../debug_linkage.h"
+#include "private_subprograms.h"
 #include "llvm/BinaryFormat/Dwarf.h"
+#include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -125,10 +127,41 @@ static int packageIR(const char *catalog, const char *input, const char *output)
   // bodies must not be emitted as unrelated resident subprograms.
   std::set<Function *> programs;
   for (auto &[name,function] : roots) programs.insert(function);
+  // Lowering can add private subprograms after component discovery. Keep
+  // their complete reachable closure; these definitions have no native
+  // import to fall back to. Other component bodies still stay outside.
+  std::set<Function *> resident = programs;
+  for (auto &name : members)
+    if (auto *function = module->getFunction(name); function && !function->isDeclaration())
+      resident.insert(function);
+  SmallVector<Function *, 16> pending(resident.begin(), resident.end());
+  SmallPtrSet<Value *, 32> visited;
+  while (!pending.empty()) {
+    Function *caller = pending.pop_back_val();
+    SmallVector<Value *, 32> operands;
+    for (auto &block : *caller) for (auto &instruction : block)
+      for (auto &operand : instruction.operands()) operands.push_back(operand.get());
+    while (!operands.empty()) {
+      Value *value = operands.pop_back_val();
+      if (!visited.insert(value).second) continue;
+      if (auto *callee = dyn_cast<Function>(value->stripPointerCastsAndAliases())) {
+        if (!callee->isDeclaration() && callee->hasLocalLinkage() && resident.insert(callee).second)
+          pending.push_back(callee);
+      } else if (auto *constant = dyn_cast<Constant>(value)) {
+        for (auto &operand : constant->operands()) operands.push_back(operand.get());
+      }
+    }
+  }
   for (auto &function : *module) if (!function.isDeclaration() &&
-      !members.count(function.getName().str()) && !programs.count(&function)) {
+      !resident.count(&function)) {
     function.deleteBody();function.setSection("");
     function.setLinkage(GlobalValue::ExternalLinkage);
+  }
+  for (auto *function : resident) {
+    if (!function->hasLocalLinkage()) continue;
+    if (function->hasPrivateLinkage()) function->setLinkage(GlobalValue::InternalLinkage);
+    ebpfos::normalizeDebugLinkage(*function);
+    component_link::describePrivateSubprogram(*function);
   }
   if(auto *bindings=component->getArray("entry_bindings")) {
     std::map<std::string,SmallVector<Metadata *,4>> tags;

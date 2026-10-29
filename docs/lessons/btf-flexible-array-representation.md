@@ -29,7 +29,9 @@ binding `inat_group_tables`: LLVM retained nested dimensions and native
 DWARF/BTF flattened them. Native variable binding now compares the checked
 product of nonzero dimensions, the exact positive byte extent and the
 existing leaf-type compatibility rule. Pointer width and pointer target
-mismatches still refuse. General CO-RE field matching is unchanged. The
+mismatches still refuse. The component import preflight uses the same
+compatibility fallbacks as the actual loader, so a stricter preliminary
+comparison cannot discard these valid objects. General CO-RE field matching is unchanged. The
 KVM load passes that import and next refuses trusted source recursion before
 publication; this is no claim that the linked workloads executed.
 Raw: `results/wk-w4-array-paths/linked`.

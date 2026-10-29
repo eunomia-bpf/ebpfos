@@ -39,3 +39,25 @@ __attribute__((noinline)) word entry(word a, word b, word c, word d, word e, wor
                             capture_output=True, text=True)
     assert result.returncode == 1
     assert 'native entry needs physical ABI lowering' in result.stderr
+
+
+def test_trusted_source_retains_recursive_calls(tmp_path):
+    source = tmp_path/'recursive.c'
+    source.write_text('''
+__attribute__((noinline)) static long helper(long x) {
+    return x < 2 ? x : helper(x-1) + helper(x-2);
+}
+__attribute__((noinline)) long entry(long x) { return helper(x); }
+''')
+    original, extracted = tmp_path/'source.bc', tmp_path/'component.bc'
+    subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source, '-o', original], check=True)
+    description = tmp_path/'component.json'
+    description.write_text(json.dumps(dict(members=['entry', 'helper'], entry_points=['entry'])))
+    tool = build('whole_kernel/trusted_component.cpp')
+    subprocess.run([tool, original, description, extracted], check=True)
+    subprocess.run(['opt-18', '-passes=verify', extracted, '-disable-output'], check=True)
+    subprocess.run(['llvm-diff-18', original, extracted], check=True)
+    text = subprocess.check_output(['llvm-dis-18', extracted, '-o', '-'], text=True)
+    helper = subprocess.check_output(['llvm-extract-18', '--func=helper', '-S', extracted, '-o', '-'], text=True)
+    import re
+    assert re.search(r'\bcall\b[^\n]*@helper\(', helper)

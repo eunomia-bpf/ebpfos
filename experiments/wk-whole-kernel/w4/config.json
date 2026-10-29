@@ -12,11 +12,11 @@
   "inputs": "/workspaces/wk-inputs/w4-paths",
   "source_catalog": "/workspaces/compfix-inputs/l2/image/catalog.json",
   "workloads": "experiments/wk-whole-kernel/w4/workloads.json",
-  "native_functions_command": "python3 -m runtime.link.image_native --source /workspaces/wk-inputs/w4-paths/recursive-trusted --out NATIVE_CSV_DIRECTORY --raw RAW_DIRECTORY",
+  "native_functions_command": "python3 -m runtime.link.image_native --source /workspaces/wk-inputs/w4-paths/import-trusted --out NATIVE_CSV_DIRECTORY --raw RAW_DIRECTORY",
   "previous_source_run": "results/wk-20261027T160117Z",
   "compiler_fix": "tools/componentizer/whole_kernel/private_parameter_abi.h",
-  "rebuilt_image": "/workspaces/wk-inputs/w4-paths/recursive-trusted",
-  "execution_status": "make test and full trusted-load KVM regression pass; complete source image gets past recursion and next refuses a dropped compiler-generated private division helper before publication; packaging repair is rebuilding the affected class",
+  "rebuilt_image": "/workspaces/wk-inputs/w4-paths/import-trusted",
+  "execution_status": "Complete source transaction and all C-path workload comparisons pass in KVM, including restoration; full make test passes before removing the obsolete trusted-source recursion refusal; affected source tests pass and the final full suite is rerunning",
   "trusted_recursion_kernel": {
     "source": "/workspaces/wk-inputs/w4-paths/kernel-source",
     "build": "/var/tmp/ebpfos-wk/w4-kernel",
@@ -25,5 +25,9 @@
     "pahole": "/workspaces/wk-inputs/w2-native-encoder/pahole",
     "LD": "ld.lld-18 --threads=2",
     "jobs": 4
-  }
+  },
+  "compiled_source": "/workspaces/wk-inputs/w4-paths/symbol-image",
+  "final_target_resolver": "/workspaces/wk-inputs/w4-paths/native-targets-imports",
+  "final_image_btf": "/workspaces/wk-inputs/w4-paths/recursive-kernel/vmlinux.btf",
+  "rebuild_symbol_class": "p.lift.*"
 }

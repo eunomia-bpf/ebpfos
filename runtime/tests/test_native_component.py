@@ -64,3 +64,41 @@ def test_native_internal_members_do_not_get_descriptor_programs(packager, tmp_pa
         assert version.programs() == [dict(member='first', fd=-1)]
         assert version.verification()['native_members'] == 2
         assert version.verification()['static_members'] == 0
+
+
+def test_private_lowering_helper_closure_stays_in_object(packager, tmp_path):
+    tool, _ = packager
+    component = dict(id='function:entry', members=['entry'], entry_points=['entry'])
+    (tmp_path/'component.json').write_text(json.dumps(component))
+    source = tmp_path/'input.ll'
+    source.write_text('''target triple = "bpf"
+define i64 @entry(i64 %x) section "component/entry" {
+ %result = call i64 @lowered_helper(i64 %x)
+ ret i64 %result
+}
+define private i64 @lowered_helper(i64 %x) noinline {
+ %result = call i64 @lowered_leaf(i64 %x)
+ ret i64 %result
+}
+define private i64 @lowered_leaf(i64 %x) noinline {
+ %result = add i64 %x, 17
+ ret i64 %result
+}
+define internal i64 @unrelated_private(i64 %x) { ret i64 %x }
+define i64 @other_component(i64 %x) { ret i64 %x }
+''')
+    output = tmp_path/'output.bc'
+    subprocess.run([tool, '--ir', tmp_path/'component.json', source, output], check=True)
+    text = subprocess.check_output(['llvm-dis-18', output, '-o', '-'], text=True)
+    assert 'define internal i64 @lowered_helper(' in text
+    assert 'define internal i64 @lowered_leaf(' in text
+    assert '!DISubprogram(name: \"lowered_helper\"' in text
+    assert '!DISubprogram(name: \"lowered_leaf\"' in text
+    assert 'define internal i64 @unrelated_private(' not in text
+    assert 'define i64 @other_component(' not in text
+    obj = tmp_path/'output.o'
+    subprocess.run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', output, '-o', obj], check=True)
+    symbols = subprocess.check_output(['llvm-nm-18', '--undefined-only', obj], text=True)
+    assert 'lowered_helper' not in symbols and 'lowered_leaf' not in symbols
+    defined = subprocess.check_output(['llvm-nm-18', '--defined-only', obj], text=True)
+    assert 'lowered_helper' in defined and 'lowered_leaf' in defined

@@ -1,9 +1,9 @@
 {
   "source_ir": "/workspaces/wk-inputs/w2-context/linked-ir.bc",
   "catalog": "/workspaces/wk-inputs/w4-paths/catalog.json",
-  "extractor": "/workspaces/wk-inputs/w4-paths/trusted-component",
+  "extractor": "/workspaces/wk-inputs/w4-paths/trusted-component-registers",
   "driver": "/workspaces/wk-inputs/w2-current/compiler/batch-driver",
-  "packager": "/workspaces/wk-inputs/w2-text/native-component",
+  "packager": "/workspaces/wk-inputs/w4-paths/native-component-symbols",
   "codegen": "/workspaces/wk-inputs/w2-unreachable/bpf-codegen",
   "lowering": [
     "opt-18",

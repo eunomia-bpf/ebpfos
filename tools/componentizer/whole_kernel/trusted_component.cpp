@@ -5,7 +5,6 @@
 #include "../debug_linkage.h"
 #include "../native_import_names.h"
 #include "private_parameter_abi.h"
-#include "local_recursion.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -62,9 +61,6 @@ static int extractComponent(Module *source, const json::Object *component, Strin
     }
   }
   if (members.empty() || entries.empty()) return 2;
-  if(wk::hasLocalRecursion(*source,members)) {
-    errs()<<"recursive local calls require a native component\n";return 1;
-  }
   auto &context=source->getContext();
   for (auto &name : members) {
     auto *function = source->getFunction(name);

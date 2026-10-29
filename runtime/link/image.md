@@ -187,6 +187,15 @@ Private helpers whose unused arguments were removed by optimization
 keep their original source signature separately and use their actual argument
 list in BTF. Native entry prototypes keep the original C argument layout.
 
+Packaging also retains the reachable closure of private helpers introduced by
+instruction lowering after discovery. Unrelated component bodies stay outside
+that object. `runtime.link.image_rebuild --undefined-symbol 'p.lift.*'` selects
+all compiled holders of the observed missing-helper class for one rebuild.
+
+Native import preparation uses the same variable-type compatibility fallbacks
+as libbpf, including equivalent flattened arrays. Missing or incompatible
+imports retain their complete component natively with the binding reason.
+
 `runtime/tests/test_image_link_kvm.py` exercises multiple objects, real
 nonzero compiler frame records, both eBPF tiers, restoration after workload
 failure and refusal before publication. It is a module fixture, not a

@@ -187,7 +187,9 @@ def test_incompatible_native_data_refuses_all_entries_of_its_component(tmp_path)
         return output
     image = object_file('native','long rows[6]; long first(long x){return x;} '
                         'long second(long x){return x;} long third(long x){return x;}')
-    bad = object_file('nested','extern long rows[2][3] __attribute__((section(".ksyms"))); '
+    # Equal-size flattened array views share storage. This negative needs
+    # a different extent, regardless of the producer's array dimensions.
+    bad = object_file('nested','extern long rows[2][4] __attribute__((section(".ksyms"))); '
                       'long first(long x){return rows[x&1][0];} '
                       'long second(long x){return rows[x&1][1];}')
     good = object_file('flat','extern long rows[6] __attribute__((section(".ksyms"))); '
@@ -207,12 +209,12 @@ def test_incompatible_native_data_refuses_all_entries_of_its_component(tmp_path)
                for row in native[0]['targets'])
 
 
-def test_recursive_private_calls_stay_native_but_external_calls_do_not(tmp_path):
+def test_trusted_recursive_calls_are_retained_and_inventory_still_finds_cycles(tmp_path):
     source=tmp_path/'source.c'
     source.write_text('long b(long); long a(long x){return x?b(x-1)+1:x;} '
         'long b(long x){return x?a(x-1)+1:x;} '
         'long self(long x){return x?self(x-1)+1:x;} long plain(long x){return x+3;} '
-        'long iterate(long (*callback)(long),long); '
+        'long iterate(long (*callback)(long),long x){return callback(x);} '
         'long callback(long x){return iterate(callback,x);}')
     ir=tmp_path/'source.bc'
     subprocess.run(['clang-18','-O1','-fno-optimize-sibling-calls','-g','-emit-llvm','-c',source,'-o',ir],check=True)
@@ -224,8 +226,8 @@ def test_recursive_private_calls_stay_native_but_external_calls_do_not(tmp_path)
     assert [c['id'] for c in json.loads(selected.read_text())['components']]==['a','self','callback']
     out=tmp_path/'extracted'
     subprocess.run([build('whole_kernel/trusted_component.cpp'),'--catalog',ir,catalog,out],check=True)
-    assert [r['returncode'] for r in json.loads((out/'source-status.json').read_text())]==[1,0,1,0,1]
-    assert not (out/'component-0/source.bc').exists()
+    assert [r['returncode'] for r in json.loads((out/'source-status.json').read_text())]==[0,0,0,0,0]
+    assert (out/'component-0/source.bc').exists()
     assert (out/'component-1/source.bc').exists()
 
 

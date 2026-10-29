@@ -2,6 +2,7 @@
 // Resolve source component entries against the execution image's real BTF.
 #include "../btf_image.h"
 #include "../native_import_names.h"
+#include "bpf/native_types.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
@@ -57,6 +58,11 @@ static json::Array nativeImports(ebpfos::BTF &image,const std::string &path) {
       if(targets.empty())continue;
       int compatible=__bpf_core_types_are_compat(local.data,local.strip(declaration->type),
           image.data,image.strip(image.type(targets.front())->type),32);
+      if(!compatible)
+        compatible=bpf_core_types_match(local.data,declaration->type,
+            image.data,image.type(targets.front())->type);
+      if(!compatible && btf_native_array_storage_match(local.data,declaration->type,
+            image.data,image.type(targets.front())->type))compatible=1;
       if(compatible<=0)failures.push_back(json::Object{{"symbol",name},
           {"reason","native BTF variable type incompatible"}});
     }
