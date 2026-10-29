@@ -70,7 +70,8 @@ The design is the frozen baseline. Change it only through a dated entry in `docs
   3. Accept a fix only by its whole-image gain.
 - The headline in `docs/design.md` is fixed. Do not redefine it.
 - Before committing, run `make test`. Lanes do not replay frozen lists, and they do not run readbacks or audits of their own. The whole-image census runs when a milestone finishes (operator, 2026-10-28).
-- An experiment directory holds a config, the results CSV and `analysis.md`. Every PoC and every finished schedule item has this PoC report: the question, the setup (kernel, guest, inputs), a results table, the limits and the conclusion (operator, 2026-10-29). Code goes into the shared tools (`tools/`, `runtime/`).
+- An experiment directory holds a config, the results CSV and `analysis.md`. Every PoC and every finished schedule item has this PoC report: the question, the setup (kernel, guest, inputs), a results table, the limits and the conclusion (operator, 2026-10-29).
+- Coverage is reported only as the six numbers of [docs/measurement.md](docs/measurement.md), from one command run by the MEASURE agent. Agents that build mechanisms do not measure or report counts, and no task asks them for counts. They report the change and its focused tests. The framework changes only with operator approval (operator, 2026-10-29). Code goes into the shared tools (`tools/`, `runtime/`).
 - Regenerable caches and scratch go in `/var/tmp` on the node disk, at most 40 GB per lane. The disk guard may remove them after 12 hours idle. Inputs you will reuse (loaders, frozen inputs, prepared images) stay under `/workspaces`.
 - Start a memory-heavy job (kernel link, full compile, census, KVM guest) only when at least 6 GB is available (`free -g`). Otherwise do other work and retry. Run at most one kernel link per lane at a time.
 - Start every commit subject with the lane name and a colon.
