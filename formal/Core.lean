@@ -20,6 +20,7 @@ import Core.Channels
 import Core.Bytes
 import Core.ByteEffects
 import Core.WordMemory
+import Core.WordPacking
 import Core.WordRunning
 import Core.WordGuarantees
 import Core.ChannelRecovery
@@ -48,3 +49,4 @@ import Core.EvolutionTraceProgress
 import Core.EvolutionTrustProgress
 import Core.HiddenProgress
 import Core.ExecutionProgress
+import Core.EvolvingBytes

@@ -682,3 +682,26 @@ reading with exact logical queue traces after arbitrary admitted histories.
 The distributed storage/message model keeps its own transport semantics;
 this byte interpretation supplies no native serializer, network-progress or
 shared-RAM implementation of remote storage.
+
+## Bytes in the joined evolving machine
+
+`Core/WordPacking.lean` proves `view_encode` for statically bounded words and
+`encode_view` for every byte heap, with exact individual-byte preservation.
+`Core/EvolvingBytes.lean` gives the joined object/request/admission/trust
+machine one byte heap, using the existing retained-field formats. Transfers
+preserve decoded state and initialize declared private words; defaults and
+ordinary writes have static 32-bit bounds. No fit or format check runs on the
+ordinary memory path. Formats describe compiled addresses, not accessors.
+
+`physical_step`, `project_next` and `action_result` derive scalar transitions,
+all running metadata and original observations from actual byte updates.
+`history`, `composition` and `infinite_composition` carry fixed-operation
+traces, atomic switch histories, scope views, growing object/reference state,
+currently admitted representations and mixed-trust evidence through byte
+operations, stopped transfers and private implementation writes. Post-state
+agreement is a theorem, not an admission premise. This is a 32-bit-cell,
+sequentially consistent representation model; it does not implement native
+allocation/population traversal, pointer rewriting or a general migration
+compiler. Native boundary/ownership, weak memory, extraction and JIT contracts
+remain explicit. Epochs count as model transitions, not constant-time native
+migrations or population-size bounds.
