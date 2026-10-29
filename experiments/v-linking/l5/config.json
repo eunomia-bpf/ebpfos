@@ -2759,17 +2759,15 @@
         "LIT_JOBS=4",
         "LIT=env -u PYTEST_ADDOPTS /workspaces/verify3-inputs/test-venv/bin/python -c 'from lit.main import main; main()'"
       ],
-      "rc": 2,
-      "seconds": 797.9094853149727,
+      "rc": 0,
+      "seconds": 1539.1358965672553,
       "summaries": [
-        "================= 1762 passed, 20 skipped in 728.70s (0:12:08) =================",
-        "Testing Time: 797.19s",
+        "================ 1768 passed, 26 skipped in 1105.84s (0:18:25) =================",
+        "Testing Time: 1538.04s",
         "Total Discovered Tests: 558",
         "Unsupported: 198 (35.48%)",
-        "Passed     : 359 (64.34%)",
-        "Failed     :   1 (0.18%)"
-      ],
-      "pending": "fresh full make-test04 after source-array idempotence repair"
+        "Passed     : 360 (64.52%)"
+      ]
     },
     "data_description_fix": "existing source-array completion reattached already-complete declarations and reported a false change; preserve complete source arrays; focused configured test passes; owned guard is independent of foreign incomplete-array implementation",
     "initial_failure": "guest01 oracle passes; Native module loader rejects relocation 42 for retained rt_df_shared and generated side global; not a verifier rejection; corrected Native globals preserve source visibility and dso_local binding; BPF import convention retained",

@@ -77,6 +77,8 @@ One section per trap or learned fact; related records share a topic file. Read a
 
 - [Function-view file types belong to one implementation](lessons/function-view-file-type-per-compilation-unit.md) — A header produced distinct file types across C units; a common owner preserves recognition and leases across producer/consumer reload.
 
+- [Complete array declarations](lessons/complete-array-descriptions.md) — Reapplying Native data descriptions must preserve a completed source extent and report no change.
+
 - [Native LLVM entries need the kernel module code model](lessons/kernel-module-llvm-code-model.md) — Default relocations failed module loading; the native code model and mitigation settings must match the kernel.
 - [Native versions must not repeat boot registrations](lessons/native-version-boot-records.md) — An unrelated initcall record blocked real file-operation extraction; decoded unused records can be removed while selected dependencies still refuse.
 
