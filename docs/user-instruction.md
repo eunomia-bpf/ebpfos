@@ -1115,3 +1115,7 @@ Recorded 2026-10-29.
 > 现在是不是能 80% 都变成 ebpf, 一开始就是 ebpf 跑? 这个先看看能不能做到?
 
 Recorded 2026-10-29. A3 now has an explicit target: at least 80% of C function definitions run as eBPF from boot in the AOT image (verified or trusted), and the image boots and matches native. The census compiles 18,604 of 21,139 functions. A temporary agent, AOTBISECT (A3b), bisects the boot failures in parallel with AOTALL.
+
+> Fix it with one generic, upstreamable verifier rule, with compiler emission where the rule needs facts.
+
+Recorded 2026-10-29, VERIFY3 share of X4: native scalar global write facts and verifier checks. The complete class result is in `experiments/u-verifier/x4-global-writes/analysis.md`.

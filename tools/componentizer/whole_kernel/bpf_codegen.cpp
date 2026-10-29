@@ -6,6 +6,7 @@
 #include "field_ranges.h"
 #include "readonly_results.h"
 #include "record_readonly_results.h"
+#include "global_writes.h"
 #include "../idioms/constant_copy_bytes.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/CodeGen/MachineModuleInfo.h"
@@ -71,6 +72,7 @@ int main(int argc,char **argv) {
   ebpfos::lowerConstantByteCopies(function);
  ebpfos::describeReadonlyResults(*module);
  ebpfos::describeReadonlyRecordResults(*module);
+ ebpfos::describeKernelGlobalWrites(*module);
  std::error_code ec;raw_fd_ostream output(outputPath,ec,sys::fs::OF_None);
  if(ec){errs()<<ec.message()<<'\n';return 5;}
  legacy::PassManager passes;passes.add(createTargetTransformInfoWrapperPass(machine->getTargetIRAnalysis()));

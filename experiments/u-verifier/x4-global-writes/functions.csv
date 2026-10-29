@@ -1,0 +1,12 @@
+component,entry_function,before,after,moved_to_verified,after_diagnostic
+function:acpi_ut_init_stack_ptr_trace,acpi_ut_init_stack_ptr_trace,trusted,trusted,0,R1 cannot write into rdonly_mem
+function:acpi_ut_set_integer_width,acpi_ut_set_integer_width,trusted,verified,1,
+function:acpi_ut_track_stack_ptr,acpi_ut_track_stack_ptr,trusted,trusted,0,R1 cannot write into rdonly_mem
+function:arch_update_cpu_topology,arch_update_cpu_topology,trusted,verified,1,
+function:disable_ioapic_support,disable_ioapic_support,trusted,trusted,0,R1 cannot write into rdonly_mem
+function:rcu_exp_jiffies_till_stall_check,rcu_exp_jiffies_till_stall_check,trusted,verified,1,
+function:rcu_jiffies_till_stall_check,rcu_jiffies_till_stall_check,trusted,verified,1,
+function:rcu_sysrq_end,rcu_sysrq_end,trusted,verified,1,
+function:rcu_sysrq_start,rcu_sysrq_start,trusted,verified,1,
+function:static_call_force_reinit,static_call_force_reinit,trusted,verified,1,
+function:x86_configure_nx,x86_configure_nx,trusted,verified,1,
