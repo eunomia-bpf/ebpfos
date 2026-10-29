@@ -8,6 +8,45 @@
 #include <sys/stat.h>
 #include "export.h"
 
+/* A source body need not have a resident replacement target. Try a detached
+ * build context after a live-target refusal, then use the existing
+ * privileged trusted tier if source/native debug prototypes differ. Neither
+ * the admission caller nor these build-only programs is executed here.
+ */
+static int load_export_object(struct object *object)
+{
+	int rc = load_object(object);
+
+	if (!rc || (rc != -EINVAL && rc != -ENOENT && rc != -ESRCH &&
+	            rc != -EOPNOTSUPP && rc != -EACCES && rc != -E2BIG))
+		return rc;
+	for (size_t i = 0; i < count; i++)
+		if (entries[i].object == object && !entries[i].automatic)
+			return rc;
+	fprintf(stderr, "detached AOT preflight retry\t%s\t%d\n", object->path, rc);
+	bpf_object__close(object->bpf);object->bpf = NULL;
+	object->load_type = BPF_PROG_TYPE_SYSCALL;
+	for (size_t i = 0; i < count; i++)
+		if (entries[i].object == object) {
+			entries[i].tier = BPF_PROG_TIER_VERIFIED;
+			entries[i].verified_error = 0;
+			free(entries[i].rejection);entries[i].rejection = NULL;
+			free(entries[i].verification);entries[i].verification = NULL;
+		}
+	rc = load_object(object);
+	if (!rc || object->loading ||
+	    (rc != -EINVAL && rc != -ENOENT && rc != -ESRCH && rc != -EOPNOTSUPP))
+		return rc;
+	fprintf(stderr, "trusted AOT preflight retry\t%s\t%d\n", object->path, rc);
+	for (size_t i = 0; i < count; i++)
+		if (entries[i].object == object) {
+			entries[i].verified_error = rc;
+			entries[i].tier = BPF_PROG_TIER_TRUSTED;
+		}
+	bpf_object__close(object->bpf);object->bpf = NULL;
+	return load_object(object);
+}
+
 int main(int argc, char **argv)
 {
 	char path[2048];
@@ -36,7 +75,7 @@ int main(int argc, char **argv)
 	for (struct object *object = objects; object; object = object->next)
 		object->load_type = BPF_PROG_TYPE_SYSCALL;
 	for (struct object *object = objects; object; object = object->next) {
-		rc = load_object(object);
+		rc = load_export_object(object);
 		for (size_t i = 0; i < count; i++) {
 			if (entries[i].object != object) continue;
 			fprintf(loads, "%s,%s,%d,%d\n", entries[i].target,

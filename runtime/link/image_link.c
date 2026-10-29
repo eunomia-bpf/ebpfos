@@ -226,9 +226,18 @@ static int load_object_attempt(struct object *object)
   * reference still fails relocation when its map has no file descriptor.
   */
  struct bpf_map *map;
- bpf_object__for_each_map(map, object->bpf)
+ bpf_object__for_each_map(map, object->bpf) {
+  /* This loader exposes program/map descriptors, not skeleton data pointers.
+   * A persistent writable userspace mapping would prevent the first
+   * component from owning its private provider storage.
+   */
+  if (bpf_map__is_internal(map)) {
+   rc = bpf_map__set_map_flags(map, bpf_map__map_flags(map) & ~BPF_F_MMAPABLE);
+   if (rc) return rc;
+  }
   if (bpf_map__type(map) == BPF_MAP_TYPE_OPERATIONS)
    bpf_map__set_autocreate(map, false);
+ }
  bpf_object__for_each_program(program, object->bpf) bpf_program__set_autoload(program, false);
  for (size_t i = 0; i < count; ++i) {
   struct entry *entry = &entries[i];
@@ -301,10 +310,10 @@ static bool retain_native_object(struct object *object, int rc)
 static int load_object(struct object *object)
 {
  int rc = 0;
- bool frames_read = false;
+ bool frames_read = object->nframes != 0;
  for (size_t i = 0; i < count; ++i)
   if (entries[i].object == object && entries[i].tier == BPF_PROG_TIER_TRUSTED) {
-   rc = read_frames(object);frames_read = true;break;
+   rc = frames_read ? 0 : read_frames(object);frames_read = true;break;
   }
  if (rc) return rc;
  object->log = calloc(1, 4U * 1024U * 1024U);

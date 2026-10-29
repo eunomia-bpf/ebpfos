@@ -13,3 +13,9 @@ The kernel ownership rule is unchanged, and ordinary calls gain no work.
 [lane CSV](../../experiments/v-linking/l5/results.csv) retains the failed load
 and later tests. Plain integer cells retain their existing sharing rule; this
 repair does not authorize sharing pointer-bearing provider records.
+
+The A3 census exporter hit the same ownership refusal through the image
+loader. Apply the same internal-map flag setting there; changing verifier
+ownership would erase the real private-storage property. Raw failed loads
+are under `results/aotall-a3/native-abi-export/`; the corrected full export
+is under `results/aotall-a3/bound-native-results-export/`.

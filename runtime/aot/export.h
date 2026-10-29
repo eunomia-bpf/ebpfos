@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
+#include <stdbool.h>
 #include <string.h>
 #include <sys/syscall.h>
 #include <unistd.h>
@@ -22,6 +23,47 @@ static int aot_prog_info(int fd, struct bpf_prog_info *record)
 	return syscall(__NR_bpf, BPF_OBJ_GET_INFO_BY_FD, &attr, sizeof(attr));
 }
 
+/* Retain backend inputs for real export failures. This is build-tool output,
+ * never an interpreter or an additional check in a translated function. */
+static void aot_dump_export_failure(int fd, const char *program, const char *directory,
+				    const struct bpf_func_info *functions, uint32_t count,
+				    const struct btf *types)
+{
+	struct bpf_prog_info info = {};
+	void *insns;
+	char path[2048];
+	FILE *out;
+	uint32_t bytes;
+	const void *btf;
+
+	if (aot_prog_info(fd, &info) || !info.xlated_prog_len)
+		return;
+	bytes = info.xlated_prog_len;
+	insns = malloc(bytes);
+	if (!insns)
+		return;
+	memset(&info, 0, sizeof(info));
+	info.xlated_prog_len = bytes;
+	info.xlated_prog_insns = (uintptr_t)insns;
+	if (!aot_prog_info(fd, &info)) {
+		snprintf(path, sizeof(path), "%s/%s.xlated", directory, program);
+		out = fopen(path, "wb");
+		if (out) { fwrite(insns, info.xlated_prog_len < bytes ? info.xlated_prog_len : bytes, 1, out); fclose(out); }
+	}
+	free(insns);
+	if (functions && count) {
+		snprintf(path, sizeof(path), "%s/%s.funcinfo", directory, program);
+		out = fopen(path, "wb");
+		if (out) { fwrite(functions, sizeof(*functions), count, out); fclose(out); }
+	}
+	btf = types ? btf__raw_data(types, &bytes) : NULL;
+	if (btf) {
+		snprintf(path, sizeof(path), "%s/%s.btf", directory, program);
+		out = fopen(path, "wb");
+		if (out) { fwrite(btf, bytes, 1, out); fclose(out); }
+	}
+}
+
 static inline int aot_export_fd(int fd, const char *program, const char *directory, FILE *records)
 {
 	struct bpf_prog_info record = {};
@@ -30,6 +72,7 @@ static inline int aot_export_fd(int fd, const char *program, const char *directo
 	struct btf *types = NULL;
 	uint32_t nfunctions, btf_id;
 	int result = 0;
+	bool dumped = false;
 
 	if (aot_prog_info(fd, &record)) return -errno;
 	count = record.nr_jited_ksyms;
@@ -82,6 +125,10 @@ static inline int aot_export_fd(int fd, const char *program, const char *directo
 			fclose(out);
 		}
 row:
+		if (err && !dumped) {
+			aot_dump_export_failure(fd, program, directory, functions, nfunctions, types);
+			dumped = true;
+		}
 		fprintf(records, "%s,%u,%s,%u,%d,%s,%u\n", program, i, function,
 			record.tier, err, err ? "" : filename, err ? 0 : record.aot_size);
 		fflush(records);
