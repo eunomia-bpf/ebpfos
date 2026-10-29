@@ -94,6 +94,15 @@ std::string BtfModel::memberName(uint32_t id, unsigned index) const {
   auto *text=btf__name_by_offset(data,btf_members(t)[index].name_off);
   return text ? text : "";
 }
+std::string BtfModel::enumeratorName(uint32_t id,unsigned index) const {
+  auto *t=type(id);
+  if((!btf_is_enum(t)&&!btf_is_enum64(t))||index>=btf_vlen(t))
+    throw std::runtime_error("enum member index outside BTF declaration");
+  unsigned offset=btf_is_enum64(t)?btf_enum64(t)[index].name_off:btf_enum(t)[index].name_off;
+  auto *text=btf__name_by_offset(data,offset);
+  if(!text)throw std::runtime_error("invalid BTF enum name");
+  return text;
+}
 uint32_t BtfModel::resolve(uint32_t id) const {
   std::set<uint32_t> seen;
   while (id && seen.insert(id).second) {

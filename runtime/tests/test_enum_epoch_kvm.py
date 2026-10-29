@@ -1,0 +1,57 @@
+"""BTF enum conversions execute in entry-link epochs, with a separate Native oracle."""
+import csv
+import gzip
+import io
+import json
+import os
+from pathlib import Path
+import struct
+import subprocess
+
+import pytest
+from tools.kvm_guest import guest
+
+
+@pytest.mark.guest
+@pytest.mark.parametrize('mode',['oracle','native','verified'])
+def test_enum_epoch(request,tmp_path,mode):
+    supplied=os.environ.get('RT_ENUM_EPOCH_INPUTS')
+    if not supplied:pytest.skip('set RT_ENUM_EPOCH_INPUTS')
+    inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
+    assert image and raw
+    raw=raw/mode;raw.mkdir(parents=True,exist_ok=True)
+    memory=subprocess.check_output(['free','-g'],text=True);(raw/'memory.txt').write_text(memory)
+    assert int(memory.splitlines()[1].split()[-1])>=6
+    files={name:inputs/name for name in ['controller','fixture.ko','forward.o','reverse.o']}
+    launch='''/bin/busybox ln -s busybox /bin/sh
+/bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
+rc=$?; echo "$rc" > /output/insmod.rc
+if [ "$rc" != 0 ]; then exit "$rc"; fi
+/controller @MODE@ > /output/controller.stdout 2> /output/controller.stderr
+rc=$?; echo "$rc" > /output/controller.rc
+if [ "$rc" != 0 ]; then exit "$rc"; fi
+attempt=0
+while :; do
+ /bin/busybox rmmod enum_epoch_fixture > /output/rmmod.stdout 2> /output/rmmod.stderr
+ module_rc=$?
+ if [ "$module_rc" = 0 ] || [ "$attempt" -ge 100 ]; then break; fi
+ attempt=$((attempt+1)); /bin/busybox sleep 0.1
+done
+echo "$module_rc" > /output/rmmod.rc
+exit "$module_rc"
+'''.replace('@MODE@',''if mode=='verified'else'--'+mode)
+    (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch,
+        scope='six private diagnostic objects; Native ordinary versions and snapshot/commit/restore; generated conversion verified only on verified arm'),indent=2)+'\n')
+    guest(tmp_path,raw,image,files,launch,'run',memory_mib=2048,timeout_seconds=180,retire_staging=True)
+    def read(name):return gzip.decompress((raw/'run'/(name+'.gz')).read_bytes())
+    for name in ['insmod','controller','rmmod']:assert read(name+'.rc').strip()==b'0',read(name+'.stderr').decode()
+    checks=list(csv.DictReader(io.StringIO(read('checks.csv').decode())))
+    assert checks and all(row['passed']=='1'for row in checks)
+    names={row['check']for row in checks}
+    if mode!='oracle':assert {'unknown_old_refused','unknown_new_refused','partial_commit_rollback','reverse_current','detach_current'}<=names
+    if mode=='verified':assert {'callback_tier','no_native_conversion'}<=names
+    old=[-1,7,23];expected=b''.join(struct.pack('<iIQ',old[(i+2)%3],17+i,0)for i in range(6))
+    assert read('final.bin')==expected
+    if mode!='oracle':
+        for before,after in [('invalid-old','after-invalid-old'),('before-partial','after-partial'),('invalid-new','after-invalid-new')]:
+            assert read(before+'.bin')==read(after+'.bin')

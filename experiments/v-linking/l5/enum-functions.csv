@@ -1,0 +1,28 @@
+run,function,tier,scope,actual_use
+oracle,v_enum_read,native,diagnostic original source,separate original oracle
+oracle,v_enum_step,native,diagnostic original source,separate original oracle
+native,v_enum_read,native,diagnostic original source,patched entry to Native version
+native,v_enum_read_v1,native,diagnostic source/compiler trust,actual original-layout or changed-layout body
+native,v_enum_read_v2,native,diagnostic source/compiler trust,actual original-layout or changed-layout body
+native,v_enum_step,native,diagnostic original source,patched entry to Native version
+native,v_enum_step_v1,native,diagnostic source/compiler trust,loaded only; old-layout step not invoked in epoch arm
+native,v_enum_step_v2,native,diagnostic source/compiler trust,actual original-layout or changed-layout body
+native,v_enum_forward,native,Native source/compiler trust,actual epoch callback; generated enum and checked integer conversion; Native conversion counter zero on verified arm
+native,v_enum_reverse,native,Native source/compiler trust,actual epoch callback; generated enum and checked integer conversion; Native conversion counter zero on verified arm
+native,prepare,native,closed diagnostic source population,actual Native snapshot/commit/restore body; no general lifetime or population proof
+native,commit,native,closed diagnostic source population,actual Native snapshot/commit/restore body; no general lifetime or population proof
+native,restore,native,closed diagnostic source population,actual Native snapshot/commit/restore body; no general lifetime or population proof
+verified,v_enum_read,native,diagnostic original source,patched entry to Native version
+verified,v_enum_read_v1,native,diagnostic source/compiler trust,actual original-layout or changed-layout body
+verified,v_enum_read_v2,native,diagnostic source/compiler trust,actual original-layout or changed-layout body
+verified,v_enum_step,native,diagnostic original source,patched entry to Native version
+verified,v_enum_step_v1,native,diagnostic source/compiler trust,loaded only; old-layout step not invoked in epoch arm
+verified,v_enum_step_v2,native,diagnostic source/compiler trust,actual original-layout or changed-layout body
+verified,v_enum_forward,verified,bounded BPF buffers,actual epoch callback; generated enum and checked integer conversion; Native conversion counter zero on verified arm
+verified,v_enum_reverse,verified,bounded BPF buffers,actual epoch callback; generated enum and checked integer conversion; Native conversion counter zero on verified arm
+verified,prepare,native,closed diagnostic source population,actual Native snapshot/commit/restore body; no general lifetime or population proof
+verified,commit,native,closed diagnostic source population,actual Native snapshot/commit/restore body; no general lifetime or population proof
+verified,restore,native,closed diagnostic source population,actual Native snapshot/commit/restore body; no general lifetime or population proof
+verified,bpf_v_enum_prepare,native,bounded-buffer Native kfunc contract,actual Native adapter wrapper called by verified callback
+verified,bpf_v_enum_commit,native,bounded-buffer Native kfunc contract,actual Native adapter wrapper called by verified callback
+verified,bpf_v_enum_restore,native,bounded-buffer Native kfunc contract,actual Native adapter wrapper called by verified callback

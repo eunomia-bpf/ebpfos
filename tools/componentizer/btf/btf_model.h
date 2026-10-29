@@ -44,6 +44,7 @@ public:
   const btf_type *type(uint32_t id) const;
   std::string name(uint32_t id) const;
   std::string memberName(uint32_t id, unsigned index) const;
+  std::string enumeratorName(uint32_t id, unsigned index) const;
   uint32_t resolve(uint32_t id) const;
   int64_t size(uint32_t id) const;
   std::string shape(uint32_t id, bool callable = false);

@@ -37,7 +37,11 @@ static cl::list<std::string> fieldPreserves("field-preserve",
   cl::desc("Leave this unchanged field in place; snapshot and commit must exclude its bytes"));
 static cl::opt<bool> useFieldPaths("field-paths",
   cl::desc("Migrate nested record and fixed-array leaves; policies accept paths and [*] subscripts"));
-struct Copy { e2::Field from,to; bool widen=false,signedValue=false; };
+#include "enum_migration.h"
+struct Copy {
+ e2::Field from,to; bool widen=false,signedValue=false;
+ std::vector<enum_migration::Value> enumeration;
+};
 struct Default { e2::Field field; APInt bits; std::string value; };
 struct Plan {
   e2::Layout from,to;
@@ -126,6 +130,12 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
     if(!renames.emplace(from,to).second) fail("duplicate rename source: "+from);
     if(!renameTargets.insert(to).second) fail("duplicate rename destination: "+to);
   }
+  std::map<std::string,std::string> enumDeclarations;
+  for(const auto &declaration:expandFieldPaths(p.from.fields,fieldEnums,true)) {
+    auto split=StringRef(declaration).split('=');auto name=split.first.str();
+    if(!before.count(name)||split.second.empty()||!enumDeclarations.emplace(name,split.second.str()).second)
+      fail("enum requires a unique old field and explicit enumerator pairs: "+declaration);
+  }
   std::set<std::string> retainedTargets;
   std::set<std::string> widened;
   for(const auto &name:expandFieldPaths(p.from.fields,fieldWidens))
@@ -135,7 +145,7 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
   for(const auto &name:expandFieldPaths(p.from.fields,fieldRemoves)) {
     auto found=before.find(name);
     if(found==before.end() || !removed.insert(name).second || after.count(name) ||
-       renames.count(name) || widened.count(name))
+       renames.count(name) || widened.count(name) || enumDeclarations.count(name))
       fail("remove requires a unique absent old field, without rename or widen: "+name);
     if(!plainInteger(old,found->second)) fail("remove requires a plain full-width integer: "+name);
   }
@@ -143,7 +153,7 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
   for(const auto &name:expandFieldPaths(p.from.fields,fieldPreserves)) {
     auto a=before.find(name),b=after.find(name);
     if(!preserved.insert(name).second || a==before.end() || b==after.end() ||
-       renames.count(name) || widened.count(name) || removed.count(name))
+       renames.count(name) || widened.count(name) || removed.count(name) || enumDeclarations.count(name))
       fail("preserve requires a unique unchanged field, without rename, widen or remove: "+name);
     if(a->second.bits!=b->second.bits || a->second.size!=b->second.size || a->second.type!=b->second.type)
       fail("preserved field must keep its offset, extent and BTF type: "+name);
@@ -155,7 +165,11 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
     auto renamed=renames.find(entry.first);
     auto it=after.find(renamed==renames.end()?entry.first:renamed->second);
     if(it==after.end()) fail("removed field needs migration policy: "+entry.first);
-    if(widened.count(entry.first)) {
+    if(auto enumeration=enumDeclarations.find(entry.first);enumeration!=enumDeclarations.end()) {
+      if(widened.count(entry.first))fail("enum and widen policies overlap: "+entry.first);
+      p.copies.push_back({entry.second,it->second,false,false,
+        enum_migration::mapping(old,entry.second,next,it->second,enumeration->second)});
+    } else if(widened.count(entry.first)) {
       auto *a=plainInteger(old,entry.second),*b=plainInteger(next,it->second);
       if(!a || !b || entry.second.size>=it->second.size ||
          btf_int_encoding(a)!=btf_int_encoding(b))
@@ -169,13 +183,13 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
   for(auto &entry:after) if(!retainedTargets.count(entry.first)) p.added.push_back(entry.second);
   if(!p.preserved.empty()||useFieldPaths) {
     for(auto &copy:p.copies)
-      if(!plainInteger(old,copy.from)||!plainInteger(next,copy.to))
+      if(copy.enumeration.empty()&&(!plainInteger(old,copy.from)||!plainInteger(next,copy.to)))
         fail("managed fields beside preserved state must be plain full-width integers: "+copy.from.name);
     for(auto &field:p.added)if(!plainInteger(next,field))
       fail("added fields beside preserved state must be plain full-width integers: "+field.name);
   }
   bool moved=std::any_of(p.copies.begin(),p.copies.end(),
-      [](const Copy &copy){return copy.widen || copy.from.bits!=copy.to.bits || copy.from.name!=copy.to.name;});
+      [](const Copy &copy){return !copy.enumeration.empty() || copy.widen || copy.from.bits!=copy.to.bits || copy.from.name!=copy.to.name;});
   if(p.added.empty() && p.removed.empty() && !moved)
     fail("migration requires a changed layout");
   p.defaults=declaredDefaults(next,p.added,expandFieldPaths(p.to.fields,fieldDefaults,true));
@@ -202,8 +216,8 @@ public:
                              reverse?"gm_migrate_reverse_generated":"gm_migrate_generated",module);
     auto *source=f->getArg(0),*sourceSize=f->getArg(1),*target=f->getArg(2),*targetSize=f->getArg(3);
     source->setName("source");target->setName("target");
-    bool needsRange=reverse && std::any_of(p.copies.begin(),p.copies.end(),
-        [](const Copy &field){return field.widen;});
+    bool needsRange=std::any_of(p.copies.begin(),p.copies.end(),
+        [&](const Copy &field){return !field.enumeration.empty() || (reverse && field.widen);});
     auto *entry=BasicBlock::Create(ctx,"entry",f);
     auto *check=needsRange?BasicBlock::Create(ctx,"values",f):nullptr;
     auto *copy=BasicBlock::Create(ctx,"copy",f),
@@ -232,6 +246,16 @@ public:
       auto *restored=field.signedValue?b.CreateSExt(small,wide):b.CreateZExt(small,wide);
       outOfRange=b.CreateOr(outOfRange,b.CreateICmpNE(value,restored));
     }
+    for(auto &field:p.copies)if(!field.enumeration.empty()) {
+      const auto &sourceField=reverse?field.to:field.from;
+      auto *type=IntegerType::get(ctx,sourceField.size);
+      auto *src=b.CreateConstGEP1_64(b.getInt8Ty(),source,sourceField.bits/8);
+      auto *value=b.CreateAlignedLoad(type,src,Align(1));
+      Value *known=b.getFalse();
+      for(auto &pair:field.enumeration)
+        known=b.CreateOr(known,b.CreateICmpEQ(value,ConstantInt::get(ctx,reverse?pair.after:pair.before)));
+      outOfRange=b.CreateOr(outOfRange,b.CreateNot(known));
+    }
     b.CreateCondBr(outOfRange,invalid,copy);
     }
     b.SetInsertPoint(copy);
@@ -241,7 +265,15 @@ public:
       const auto &targetField=reverse?field.from:field.to;
       auto *src=b.CreateConstGEP1_64(b.getInt8Ty(),source,sourceField.bits/8);
       auto *dst=b.CreateConstGEP1_64(b.getInt8Ty(),target,targetField.bits/8);
-      if(field.widen) {
+      if(!field.enumeration.empty()) {
+        auto *value=b.CreateAlignedLoad(IntegerType::get(ctx,sourceField.size),src,Align(1));
+        Value *converted=ConstantInt::get(IntegerType::get(ctx,targetField.size),0);
+        for(auto &pair:field.enumeration) {
+          auto *matches=b.CreateICmpEQ(value,ConstantInt::get(ctx,reverse?pair.after:pair.before));
+          converted=b.CreateSelect(matches,ConstantInt::get(ctx,reverse?pair.before:pair.after),converted);
+        }
+        b.CreateAlignedStore(converted,dst,Align(1));
+      } else if(field.widen) {
         auto *value=b.CreateAlignedLoad(IntegerType::get(ctx,sourceField.size),src,Align(1));
         auto *targetType=IntegerType::get(ctx,targetField.size);
         Value *converted=reverse?b.CreateTrunc(value,targetType):
@@ -297,6 +329,17 @@ int main(int argc,char **argv) {
       {"old_bits",copy.from.size},{"new_bits",copy.to.size},{"signed",copy.signedValue},
       {"reverse_requires_representable_current_value",true}});
   report["declared_widens"]=std::move(widened);
+  json::Array enumerations;
+  for(const auto &field:p.copies)if(!field.enumeration.empty()) {
+    json::Array values;
+    for(const auto &pair:field.enumeration)values.push_back(json::Object{
+      {"old_name",pair.beforeName},{"new_name",pair.afterName},
+      {"old_bits",enum_migration::bits(pair.before)},{"new_bits",enum_migration::bits(pair.after)}});
+    enumerations.push_back(json::Object{{"old_field",field.from.name},{"new_field",field.to.name},
+      {"old_width",field.from.size},{"new_width",field.to.size},{"values",std::move(values)},
+      {"unknown_values_refuse_before_stores",true},{"inverse_uses_current_value",true}});
+  }
+  report["declared_enums"]=std::move(enumerations);
   if(!reverseIrPath.empty()) {
     json::Array omitted;
     for(auto &f:p.added) omitted.push_back(json::Array{f.name,f.bits/8,f.size/8});

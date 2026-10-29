@@ -354,6 +354,14 @@ object at its original address, copies converted fields and zeros unused
 storage after a smaller target. Failure restores the full original managed
 extent, including the tail; preserved live bytes are excluded throughout.
 Partial-commit adapters use `rt_epoch_snapshot_write` for the same behavior.
+BTF-generated conversion also accepts an explicit reversible enum-value policy
+(`version_pass.cpp --field-enum FIELD=OLD_NAME:NEW_NAME,...`). Enum/enum64
+widths and signedness come from BTF. Every declared value needs a pair;
+aliases must induce a bijection on numeric values. Both directions reject
+unknown current values before destination stores, and reverse maps current
+state. The same population builder, Native snapshot adapters and atomic
+entry-link update carry these conversions; no ordinary source call changes.
+The policy's semantic meaning and population coverage remain contracts.
 `rt_epoch_snapshot_add` refuses duplicate or overlapping allocation spans before
 copying the proposed payload. It checks the full `storage_bytes`, including
 spare capacity that commit clears or rollback restores. Adjacent spans remain

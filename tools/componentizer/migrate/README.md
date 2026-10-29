@@ -255,13 +255,36 @@ addition eligible for a default. BTF does not infer semantic identity: the
 update contract must justify each declared rename. The report records old/new
 names, offsets and widths; reverse projection preserves the current renamed
 values. Undeclared width/type changes, tag changes, deletions and bitfields
-remain refused.
+remain refused unless an explicit policy below handles them.
+
+`--field-enum FIELD=OLD_NAME:NEW_NAME,...` declares a reversible enum
+representation change. Names resolve through the actual BTF enum or enum64,
+including its width and signedness; typedefs are allowed, qualifiers and tags
+are not discarded. Every named value in both enums needs an explicit pair.
+Aliases are allowed when equal source values map to equal destination values
+and conversely; conflicting aliases or many-to-one numeric mappings refuse
+preparation. No semantic correspondence is inferred from numeric equality.
+The declared update contract supplies that meaning. Nested paths and fixed-array
+wildcards work with `--field-paths`, and an enum field may also be renamed.
+It cannot also be widened, removed or preserved.
+
+The LLVM generator checks every current enum against the declared domain
+before any destination store, in both directions. Unknown values return
+`-EINVAL`; ordinary source functions gain no check or call. Conversion stores
+the matching destination representation. Reverse conversion maps current
+values and combines with the existing checked integer narrowing; it does not
+restore an old success snapshot. The report records exact value bits, widths
+and source/destination enumerator names. This runs through the same BPF
+population builder and entry-link epoch as scalar conversion. Focused KVM
+uses a separate Native oracle, Native ordinary versions and source adapters,
+and either Native or verified conversion callbacks; it supplies no general
+ownership, population or lifetime proof.
 
 `--field-preserve FIELD` declares unchanged live state that stays at its original
 address. The old/new member must keep its name, offset, extent and BTF type;
 rename, widening and removal declarations cannot also select it. In this mode
-all managed fields must be plain full-width integers; pointer, lock, list and
-reference-bearing members must be declared preserved rather than copied.
+all managed fields must be plain full-width integers or explicitly converted
+enums; pointer, lock, list and reference-bearing members must be declared preserved rather than copied.
 The converter omits preserved members and zeros their holes in **temporary**
 records. It does not read those fields or transfer any reference. The report
 records `preserved_in_place`; the layout header emits sorted
