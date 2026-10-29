@@ -15,7 +15,7 @@
     "kernel/kernel/ebpfos/function_entry_epoch.h",
     "experiments/wk-whole-kernel/w2/config.json"
   ],
-  "tests": "latest shared-private ownership focused controls and Native/verified KVM pass; full host suite passes; repeated readonly argument compiler test fails (see private_ownership); earlier outcomes remain recorded",
+  "tests": "module record CO-RE, namespace/ref lifetime KVM and focused layout controls pass; full make test outcome recorded in module_arguments",
   "pending": [
     "dynamic object allocation/free and first-access storage",
     "complete owned-type users and layout-policy integration",
@@ -1161,5 +1161,68 @@
     },
     "initial_inputs": "/workspaces/v-inputs/l5-private-ownership/first-inputs.tar.gz",
     "scope": "one original private source allocator owned in both holders; separate notrace Native helper copies in factory component versions; one bounded heap population and one type migration; Native ordinary entries and population adapters staged; verified or Native epoch callbacks; no general population/lifetime proof, module-record argument support, dynamic side fields or automatic layout policy"
+  },
+  "module_arguments": {
+    "inputs": "/workspaces/v-inputs/l5-module-args",
+    "raw": "results/v-l5-module-args",
+    "prepare": "/workspaces/v-inputs/l5-module-args/prepare.py",
+    "build": "/workspaces/v-inputs/l5-module-args/build.py",
+    "kernel_base": "bee26eb6c2dfd34b722fc32686ef95e0fb37fd2f",
+    "kernel_changes": "kernel-edits.json: module BTF namespaces for direct global arguments, existing used-BTF module references, heap storage for cold argument metadata",
+    "compiler": "Clang/LLVM 18.1.3; stock BPF target, CO-RE and JIT; existing pointer trust, nullable and type matching rules",
+    "native_encoder": "/workspaces/v-inputs/l2-bindings/pahole; v1.31 with prior linkage/static-storage patches",
+    "checks": {
+      "native": 3,
+      "verified": 20,
+      "lifetime": 16
+    },
+    "outputs": {
+      "native": "native_oracle,65,87,73\n",
+      "verified": "native,27,41,35\nrelocated,65,87,73\npinned,65,87,73\nrestored,27,41,35\n"
+    },
+    "relocations": {
+      "relocations": [
+        {
+          "argument": 1,
+          "field": "other",
+          "function": "rt_pointer_core",
+          "native_offset": 32,
+          "source_offset": 16
+        },
+        {
+          "argument": 1,
+          "field": "value",
+          "function": "rt_pointer_core",
+          "native_offset": 0,
+          "source_offset": 32
+        }
+      ],
+      "scope": "static scalar records and scalar record-argument accesses; standard libbpf CO-RE relocation; native pointer contracts retained; no side storage or epoch"
+    },
+    "guest_summary": "...                                                                      [100%]\n3 passed in 33.79s",
+    "host_summary": "....                                                                     [100%]\n4 passed in 8.89s",
+    "make_test": {
+      "rc": 2,
+      "summaries": [
+        "1648 passed, 11 skipped, 99 deselected in 956.58s (0:15:56)",
+        "Failed Tests (2):",
+        "Testing Time: 229.82s",
+        "Total Discovered Tests: 549",
+        "Unsupported: 199 (36.25%)",
+        "Passed     : 348 (63.39%)",
+        "Failed     :   2 (0.36%)"
+      ],
+      "failures": [
+        "FAIL: eBPFOS compiler :: cases/tools__componentizer__native_set__test_fresh_storage.test (1 of 549)",
+        "FAIL: eBPFOS compiler :: cases/tools__componentizer__native_set__test_retained_storage.test (2 of 549)"
+      ]
+    },
+    "scope": "direct global pointers to module records; real object CO-RE with Native oracle, two object identities and repeated alias; wrong trusted pointee refused; unattached syscall program pins type provider; failed load and retired program release provider; trusted non-NULL read body is independently checked under B but not executed by the NULL lifetime harness; actual relocated reads use A; Native oracle and protocol fixture remain staged; native by-value module pointer fields, object lifetime proof, dynamic side fields and general layout policy remain unsupported",
+    "setup_failures": [
+      "incremental builder read newer HEAD overlays over a fixed older source tree; fixed to one source base; no verifier execution",
+      "modules_prepare lacked Module.symvers; normal modules target supplies exports",
+      "socket harness unsupported by CONFIG_NET=n; changed to unattached syscall program; earlier EINVAL was not a pointer rejection",
+      "controller initially assumed synchronous module release after program close; normal deferred retirement now awaited"
+    ]
   }
 }

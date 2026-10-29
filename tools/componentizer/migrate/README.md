@@ -82,10 +82,14 @@ on the function and its parameter variables, preserving annotations and
 qualifiers. The changed type describes standard preserve-access intrinsics;
 only complete scalar loads/stores/atomics are relocated. Original pointer NULL
 tests remain. Representation changes, escapes, added/removed fields, ABI or
-qualifier changes and missing source IR shapes refuse. The current upstream
-global-argument checker still refuses module-defined record types; the KVM case
-uses the real vmlinux `timespec64` type and a separate Native oracle boot. This
-is offset relocation, without ownership, lifetime or new field permissions.
+qualifier changes and missing source IR shapes refuse. Direct global record
+arguments retain their matched kernel BTF object and type ID, including module
+records. The program holds a module reference through the existing used-BTF
+array; pointer trust, nullness and pointee checks keep their existing rules.
+Both vmlinux and module-record CO-RE cases have separate Native oracle boots.
+Pointer words inside native by-value records still require the earlier supported
+vmlinux contracts. This is offset relocation, without object lifetime,
+ownership or new field permissions.
 
 `side_fields.cpp ORIGINAL_SOURCE.bc NEW_SOURCE.bc OUTPUT.bc REPORT.json`
 handles added full-width integer fields in static struct objects. It matches

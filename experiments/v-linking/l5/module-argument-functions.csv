@@ -1,0 +1,9 @@
+run,function,tier,scope,actual_use
+guest-final/verified,rt_pointer_core,verified,A,module record argument and fault-handled scalar reads at live Native entry; original Native pointer DI retained
+guest-final/verified,load_pointer,verified,A through callee,load wrapper; actual Native pointer enters the global subprogram after publication
+guest-final/native,rt_pointer_core,native,source/compiler trust,desired formula against running module layout
+guest-final/lifetime,module_arguments,verified,A through callee,unattached syscall program executes fault-handled NULL record reads
+guest-final/lifetime,module_nullable,verified,B on non-NULL branch,NULL branch executed; non-NULL branch independently checked with trusted module pointee
+guest-final/lifetime,module_trusted_read,verified,B,nonnull callee independently checked; trusted read body not executed by lifetime harness
+guest-final/lifetime,rt_pointer_core,verified,A,NULL fault-handled reads produce zero; scalar return validated
+guest-final/lifetime,module_trusted_read pc_cookie variant,rejected,B requested,pc_object actual pointer does not satisfy pc_cookie formal

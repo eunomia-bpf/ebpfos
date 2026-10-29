@@ -472,9 +472,12 @@ and argument annotations; the changed record survives in standard CO-RE access
 metadata. Original NULL tests and atomic/volatile ordering remain. All fields,
 including untouched pointer and aggregate fields, must retain their types.
 Escaping pointers, added/removed argument fields, representation changes and
-missing complete IR shapes refuse this preparation. The current upstream global
-argument checker admits named vmlinux records here; module-defined argument
-records remain unsupported. This adds no pointer lifetime or write authority.
+missing complete IR shapes refuse this preparation. Direct global arguments
+can name vmlinux or module records: the verifier retains the BTF object with its
+type ID and checks calls in that namespace. A module reference follows the
+program through ordinary BPF retirement. This keeps the type provider alive;
+it establishes no live object, pointer trust or write authority. Native by-value
+record fields containing module-record pointers remain unsupported.
 
 Added scalar fields of static objects can be lowered by
 `migrate/side_fields.cpp` before the ordinary native storage binder and component

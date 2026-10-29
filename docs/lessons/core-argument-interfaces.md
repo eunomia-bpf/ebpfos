@@ -8,12 +8,17 @@ argument annotations; relocation supplies neither pointer trust nor lifetime.
 The shared compiler now uses this separation for complete scalar field accesses.
 
 The first pointer-argument KVM attempt compiled and relocated a module-defined
-record, then the global-argument checker rejected it with `EOPNOTSUPP`: named
-module types are unsupported in that checker. Successful CO-RE resolution alone
-does not establish global-argument admission. The final case uses the actual
-vmlinux `timespec64` type, with surrounding native locks, references and list
-state; a separate Native boot supplies the desired source formula. This does
-not implement module-defined global-argument contracts.
+record, then the global-argument checker rejected it with `EOPNOTSUPP`.
+The later module-argument change retains the matched BTF object with its type ID
+for direct global arguments, including caller matching and independent entry
+state. The existing used-BTF references hold the provider module through program
+retirement; failed loads release their references. An unattached syscall program
+checks that lifetime, so an entry attachment cannot mask a missing type-provider
+reference. Wrong module pointees still reject. Pointer words inside native
+by-value records keep their earlier vmlinux-only contract. Successful CO-RE
+resolution alone still establishes neither object lifetime nor pointer trust.
+The earlier `timespec64` case and the later module record case both use separate
+Native oracle boots and surrounding native protocol state.
 
 The entry harness must also use the native prototype's context slots. With a
 pointer first and a scalar second, slot zero supplies a pointer; treating it as

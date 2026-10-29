@@ -1365,3 +1365,14 @@ configuration restores matching output in KVM. The export driver now compares
 source/image configuration settings before export (excluding only pahole's
 metadata version). The failed boot remains in
 `results/aot-a1/linked-pilot-first/`; it receives no successful image credit.
+
+The V L5 module-argument build repeats a moving-base mismatch: its first source
+export stayed at one kernel commit, while an incremental retry read newer HEAD
+versions for only the overridden files. The verifier then named a kernel rule
+enum absent from that export. Keep the source base fixed across retries and
+apply the owned changes to that same base. The setup failure is retained in
+`results/v-l5-module-args/mixed-base-kernel-build.log`; it supplies no verifier
+or execution result. `modules_prepare` also did not generate `Module.symvers`:
+the fixture build reported missing kernel exports until the normal `modules`
+target produced them. The complete source, commands, generated SDK and tested
+images remain under `/workspaces/v-inputs/l5-module-args/`.
