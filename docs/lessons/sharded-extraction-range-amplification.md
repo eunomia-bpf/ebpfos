@@ -43,3 +43,5 @@ Count actual emitted roots per process and total image parses, rather than treat
 ## Related lessons
 
 [Unused context metadata names](context-metadata-kind-cache-invalidation.md), [explicit unit selection](scoped-unit-selection.md), [offline cache evidence](offline-cache-validity.md).
+
+The [October 29 L2 repair](../../experiments/v-linking/l2-fix/analysis.md) repeats the retained-context failure in the component extractor itself. Keeping one LLVMContext for the whole image ended in SIGKILL. The extractor now destroys its cloned modules and source context, then reparses after 512 eligible components. A fixture compares emitted bitcode across that reset; the complete W2 preparation finishes. This bounds retained batches, rather than establishing a fixed memory limit or a whole-image equivalence proof. Raw failures and resource measurements remain under `results/compfix-l2/`.

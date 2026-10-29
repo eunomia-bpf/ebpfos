@@ -1,0 +1,181 @@
+{
+  "item": "L2: minimal component construction",
+  "lane": "COMPFIX",
+  "inputs": {
+    "source_ir": "/workspaces/wk-inputs/w2-context/linked-ir.bc",
+    "native_image": "/workspaces/wk-inputs/w2-context/vmlinux",
+    "image_btf": "/workspaces/wk-inputs/w2-context/vmlinux.btf"
+  },
+  "catalog": {
+    "baseline": "/workspaces/wk-inputs/w2-context/image/catalog.json",
+    "regenerated": "/workspaces/compfix-inputs/l2/catalog-final.json",
+    "reader": "/workspaces/compfix-inputs/l2/link-units-current",
+    "command": [
+      "/workspaces/compfix-inputs/l2/link-units-current",
+      "/workspaces/wk-inputs/w2-context/linked-ir.bc",
+      "/workspaces/wk-inputs/w2-context/vmlinux",
+      "--components",
+      "--after-initmem"
+    ]
+  },
+  "base_compilation": {
+    "recipe": "/workspaces/compfix-inputs/l2/recipe.json",
+    "recipe_inline": {
+      "source_ir": "/workspaces/wk-inputs/w2-context/linked-ir.bc",
+      "catalog": "/workspaces/compfix-inputs/l2/catalog-final.json",
+      "extractor": "/workspaces/compfix-inputs/l2/trusted-component",
+      "driver": "/workspaces/wk-inputs/w2-current/compiler/batch-driver",
+      "packager": "/workspaces/wk-inputs/w2-text/native-component",
+      "codegen": "/workspaces/wk-inputs/w2-unreachable/bpf-codegen",
+      "lowering": [
+        "opt-18",
+        "-load-pass-plugin=/workspaces/wk-inputs/w2-current/compiler/x86-ir.so",
+        "-passes=p-x86-lower,verify",
+        "{input}",
+        "-o",
+        "{output}"
+      ],
+      "storage": [
+        "opt-18",
+        "-load-pass-plugin=/workspaces/wk-inputs/w2-current/compiler/native-storage.so",
+        "-passes=ebpfos-native-kernel-globals,verify",
+        "{input}",
+        "-o",
+        "{output}"
+      ],
+      "environment": {
+        "EBPFOS_TYPE_BTF": "/workspaces/wk-inputs/w2-context/vmlinux.btf"
+      },
+      "target_resolver": "/workspaces/wk-inputs/w2-current/compiler/native-targets",
+      "image_btf": "/workspaces/wk-inputs/w2-context/vmlinux.btf",
+      "jobs": 4
+    },
+    "programs": "/workspaces/compfix-inputs/l2/image/programs.json",
+    "native": "results/compfix-l2/pre-finalize-native.json",
+    "extractor_context_batch": 512
+  },
+  "class_rebuilds": [
+    {
+      "rule": "private-parameters",
+      "inventory_command": [
+        "/workspaces/compfix-inputs/l2/private-parameter-inventory",
+        "/workspaces/wk-inputs/w2-context/linked-ir.bc",
+        "/workspaces/compfix-inputs/l2/catalog-final.json",
+        "/workspaces/compfix-inputs/l2/private-abi-catalog.json"
+      ],
+      "recipe": "/workspaces/compfix-inputs/l2/private-abi-recipe.json",
+      "programs": "/workspaces/compfix-inputs/l2/private-abi-image/programs.json",
+      "native": "/workspaces/compfix-inputs/l2/private-abi-image/native.json",
+      "current_inventory_command": [
+        "/workspaces/compfix-inputs/l2/component-rebuild-inventory-callbacks",
+        "private-parameters",
+        "/workspaces/wk-inputs/w2-context/linked-ir.bc",
+        "/workspaces/compfix-inputs/l2/catalog-final.json",
+        "/workspaces/compfix-inputs/l2/private-abi-catalog.json"
+      ],
+      "compiler_repair_commit": "18c0e44423833858681dc890893c17951170150c"
+    },
+    {
+      "rule": "local calls and callback references",
+      "inventory_command": [
+        "/workspaces/compfix-inputs/l2/component-rebuild-inventory-callbacks",
+        "local-recursion",
+        "/workspaces/wk-inputs/w2-context/linked-ir.bc",
+        "/workspaces/compfix-inputs/l2/catalog-final.json",
+        "/workspaces/compfix-inputs/l2/callback-catalog.json"
+      ],
+      "recipe": "/workspaces/compfix-inputs/l2/callback-recipe.json",
+      "recipe_inline": {
+        "source_ir": "/workspaces/wk-inputs/w2-context/linked-ir.bc",
+        "catalog": "/workspaces/compfix-inputs/l2/callback-catalog.json",
+        "extractor": "/workspaces/compfix-inputs/l2/trusted-component-callbacks",
+        "driver": "/workspaces/wk-inputs/w2-current/compiler/batch-driver",
+        "packager": "/workspaces/wk-inputs/w2-text/native-component",
+        "codegen": "/workspaces/wk-inputs/w2-unreachable/bpf-codegen",
+        "lowering": [
+          "opt-18",
+          "-load-pass-plugin=/workspaces/wk-inputs/w2-current/compiler/x86-ir.so",
+          "-passes=p-x86-lower,verify",
+          "{input}",
+          "-o",
+          "{output}"
+        ],
+        "storage": [
+          "opt-18",
+          "-load-pass-plugin=/workspaces/wk-inputs/w2-current/compiler/native-storage.so",
+          "-passes=ebpfos-native-kernel-globals,verify",
+          "{input}",
+          "-o",
+          "{output}"
+        ],
+        "environment": {
+          "EBPFOS_TYPE_BTF": "/workspaces/wk-inputs/w2-context/vmlinux.btf"
+        },
+        "target_resolver": "/workspaces/compfix-inputs/l2/native-targets-data",
+        "image_btf": "/workspaces/wk-inputs/w2-context/vmlinux.btf",
+        "jobs": 4
+      },
+      "programs": "/workspaces/compfix-inputs/l2/callback-image/programs.json",
+      "native": "/workspaces/compfix-inputs/l2/callback-image/native.json",
+      "inventory_source": "tools/componentizer/whole_kernel/component_rebuild_inventory.cpp"
+    }
+  ],
+  "finalization": {
+    "api": "runtime.link.image_source.prepare_components",
+    "merge": "Replace every selected component record with its rebuilt programs or whole-component native refusal, in class order.",
+    "catalog": "/workspaces/compfix-inputs/l2/catalog-final.json",
+    "target_resolver": "/workspaces/compfix-inputs/l2/native-targets-imports",
+    "output": "/workspaces/compfix-inputs/l2/imports-final",
+    "entry_tier": "Explicit trusted replay of the original W2 entry transaction; verified count is zero by configuration."
+  },
+  "transaction": {
+    "config": "/workspaces/compfix-inputs/l2/imports-workload.json",
+    "config_inline": {
+      "kernel_image": "/workspaces/wk-inputs/w2-context/bzImage",
+      "loader": "/workspaces/compfix-inputs/l2/image-link",
+      "bundle": "/workspaces/compfix-inputs/l2/imports-trusted-image",
+      "coverage": "prepared_configured_source_transaction",
+      "memory_mib": 12288,
+      "timeout_seconds": 1800,
+      "workloads": [
+        {
+          "name": "busybox",
+          "argv": [
+            "/bin/busybox",
+            "sh",
+            "-c",
+            "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+          ]
+        }
+      ]
+    },
+    "command": [
+      "/workspaces/wk-inputs/w1/venv/bin/python",
+      "-m",
+      "tools.eval",
+      "image-workloads",
+      "--config",
+      "/workspaces/compfix-inputs/l2/imports-workload.json",
+      "--out",
+      "results/compfix-l2/w2-imports"
+    ],
+    "loader_source": "/workspaces/compfix-inputs/l2/loader-source",
+    "loader_libbpf": "/workspaces/wk-inputs/w2-context/census-libbpf.a",
+    "kernel_commit": "d1cb4b20aec446408b4648090350a32e4fc9080d",
+    "kernel_image_sha256": "91e37ebdd188e52cd9e37bc48eab2d7063be68e7ffe6111b4f454eed18f84def"
+  },
+  "validation": {
+    "command": "make test PYTHON=/workspaces/wk-inputs/w1/venv/bin/python",
+    "log": "results/compfix-l2/make-test-imports.log",
+    "counting": "Distinct source members; a function is native if any held copy remains native."
+  },
+  "raw": "results/compfix-l2",
+  "failed_kvm_runs": [
+    "w2-kvm",
+    "w2-trusted",
+    "w2-private-abi",
+    "w2-data-imports",
+    "w2-recursion",
+    "w2-callbacks"
+  ]
+}

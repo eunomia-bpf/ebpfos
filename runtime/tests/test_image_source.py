@@ -112,3 +112,142 @@ def test_catalog_extraction_preserves_components_across_context_refresh(tmp_path
     statuses = json.loads((output/'source-status.json').read_text())
     assert len(statuses) == 513 and all(s['returncode'] == 0 for s in statuses)
     assert (output/'component-0/source.bc').read_bytes() == (output/'component-512/source.bc').read_bytes()
+
+
+def test_missing_native_target_refuses_its_whole_component(tmp_path):
+    import pytest
+    from runtime.link.image_source import prepare_components
+    image_source = tmp_path/'image.c'
+    image_source.write_text('long first(long x){return x;} long third(long x){return x+1;}')
+    image = tmp_path/'image.o'
+    subprocess.run(['clang-18', '-target', 'bpf', '-g', '-O2', '-fstack-size-section',
+                    '-c', image_source, '-o', image], check=True)
+    components = [dict(id='pair', members=['first', 'second'], entry_points=['first', 'second']),
+                  dict(id='other', members=['third'], entry_points=['third'])]
+    catalog = Components(dict(components=components, functions=[]))
+    entries = [dict(object=str(image), program=n, target=n, tier='trusted')
+               for n in ('first', 'second')]
+    other = tmp_path/'other.o'
+    other.write_bytes(image.read_bytes())
+    entries.append(dict(object=str(other), program='third', target='third', tier='trusted'))
+    resolver = build('whole_kernel/native_targets.cpp')
+
+    def inputs(directory):
+        directory.mkdir()
+        (directory/'catalog.json').write_text(json.dumps(catalog.catalog))
+        (directory/'programs.json').write_text(json.dumps(entries))
+        return directory
+
+    output = inputs(tmp_path/'prepared')
+    resolved, native = prepare_components(catalog, entries, [], output,
+                                         target_resolver=resolver, image_btf=image)
+    assert [e['target'] for e in resolved] == ['third']
+    assert len(native) == 1 and native[0]['members'] == ['first', 'second']
+    assert native[0]['targets'][0]['source'] == 'second'
+    assert native[0]['targets'][0]['reason'] == 'native BTF entry missing'
+    assert len((output/'image.tsv').read_text().splitlines()) == 1
+    assert json.loads((output/'native.json').read_text()) == native
+    with pytest.raises(ValueError, match='native or refused holders'):
+        prepare_components(catalog, entries, [], inputs(tmp_path/'update'),
+                           target_resolver=resolver, image_btf=image, require_all=True)
+    assert not (tmp_path/'update/image.tsv').exists()
+    with pytest.raises(subprocess.CalledProcessError):
+        prepare_components(catalog, entries, [], inputs(tmp_path/'bad-image'),
+                           target_resolver=resolver, image_btf=tmp_path/'absent.btf')
+
+
+def test_private_abi_inventory_selects_all_holders_and_excludes_entries(tmp_path):
+    source = tmp_path/'source.c'
+    source.write_text('''
+typedef unsigned long word;
+__attribute__((noinline)) static word helper(word a,word b,word c,word d,word e,word f,_Bool reverse){return reverse?a-b-c-d-e-f:a+b+c+d+e+f;}
+word entry(word a,word b,word c,word d,word e,word f){return helper(a,b,c,d,e,f,0);}
+word peer(word a,word b,word c,word d,word e,word f){return helper(a,b,c,d,e,f,0)+1;}
+word plain(word x){return x+7;}
+''')
+    ir=tmp_path/'source.bc'
+    subprocess.run(['clang-18','-O2','-g','-emit-llvm','-c',source,'-o',ir],check=True)
+    components=[dict(id=name,members=[name,'helper'] if name in ('entry','peer') else [name],
+                     entry_points=[name],replaceable=True) for name in ('entry','peer','plain','helper')]
+    catalog=tmp_path/'catalog.json';catalog.write_text(json.dumps(dict(components=components,scope='complete fixture')))
+    output=tmp_path/'affected.json'
+    subprocess.run([build('whole_kernel/component_rebuild_inventory.cpp'),'private-parameters',ir,catalog,output],check=True)
+    selected=json.loads(output.read_text())
+    assert [c['id'] for c in selected['components']]==['entry','peer']
+    assert selected['scope']=='complete fixture'
+
+
+def test_incompatible_native_data_refuses_all_entries_of_its_component(tmp_path):
+    from runtime.link.image_source import prepare_components
+    def object_file(name, source):
+        path = tmp_path/(name+'.c');path.write_text(source)
+        output = tmp_path/(name+'.o')
+        subprocess.run(['clang-18','-target','bpf','-O2','-g','-fstack-size-section',
+                        '-c',path,'-o',output],check=True)
+        return output
+    image = object_file('native','long rows[6]; long first(long x){return x;} '
+                        'long second(long x){return x;} long third(long x){return x;}')
+    bad = object_file('nested','extern long rows[2][3] __attribute__((section(".ksyms"))); '
+                      'long first(long x){return rows[x&1][0];} '
+                      'long second(long x){return rows[x&1][1];}')
+    good = object_file('flat','extern long rows[6] __attribute__((section(".ksyms"))); '
+                       'long third(long x){return rows[x&1];}')
+    catalog = Components(dict(components=[
+        dict(id='pair',members=['first','second'],entry_points=['first','second']),
+        dict(id='other',members=['third'],entry_points=['third'])]))
+    entries = [dict(object=str(bad),program=name,target=name,tier='trusted')
+               for name in ('first','second')]
+    entries.append(dict(object=str(good),program='third',target='third',tier='trusted'))
+    resolved,native = prepare_components(catalog,entries,[],tmp_path/'prepared',
+        target_resolver=build('whole_kernel/native_targets.cpp'),image_btf=image)
+    assert [e['target'] for e in resolved]==['third']
+    assert len(native)==1 and native[0]['component']=='pair'
+    assert {row['source'] for row in native[0]['targets']}=={'first','second'}
+    assert all(row['imports']==[dict(symbol='rows',reason='native BTF variable type incompatible')]
+               for row in native[0]['targets'])
+
+
+def test_recursive_private_calls_stay_native_but_external_calls_do_not(tmp_path):
+    source=tmp_path/'source.c'
+    source.write_text('long b(long); long a(long x){return x?b(x-1)+1:x;} '
+        'long b(long x){return x?a(x-1)+1:x;} '
+        'long self(long x){return x?self(x-1)+1:x;} long plain(long x){return x+3;} '
+        'long iterate(long (*callback)(long),long); '
+        'long callback(long x){return iterate(callback,x);}')
+    ir=tmp_path/'source.bc'
+    subprocess.run(['clang-18','-O1','-fno-optimize-sibling-calls','-g','-emit-llvm','-c',source,'-o',ir],check=True)
+    components=[dict(id=name,members=['a','b'] if name=='a' else [name],
+                     entry_points=[name],replaceable=True) for name in ('a','b','self','plain','callback')]
+    catalog=tmp_path/'catalog.json';catalog.write_text(json.dumps(dict(components=components)))
+    selected=tmp_path/'recursive.json'
+    subprocess.run([build('whole_kernel/component_rebuild_inventory.cpp'),'local-recursion',ir,catalog,selected],check=True)
+    assert [c['id'] for c in json.loads(selected.read_text())['components']]==['a','self','callback']
+    out=tmp_path/'extracted'
+    subprocess.run([build('whole_kernel/trusted_component.cpp'),'--catalog',ir,catalog,out],check=True)
+    assert [r['returncode'] for r in json.loads((out/'source-status.json').read_text())]==[1,0,1,0,1]
+    assert not (out/'component-0/source.bc').exists()
+    assert (out/'component-1/source.bc').exists()
+
+
+def test_missing_strong_native_import_refuses_component_but_weak_import_is_allowed(tmp_path):
+    from runtime.link.image_source import prepare_components
+    def object_file(name, source):
+        path=tmp_path/(name+'.c');path.write_text(source);out=tmp_path/(name+'.o')
+        subprocess.run(['clang-18','-target','bpf','-O2','-g','-fstack-size-section',
+                        '-c',path,'-o',out],check=True)
+        return out
+    image=object_file('native','long present(long x){return x;} '
+        'long first(long x){return x;} long second(long x){return x;}')
+    bad=object_file('strong','extern long absent(long) __attribute__((section(".ksyms"))); '
+        'long first(long x){return absent(x);}')
+    good=object_file('weak','extern long optional(long) __attribute__((weak,section(".ksyms"))); '
+        'extern long present___flavor(long) __attribute__((section(".ksyms"))); '
+        'long second(long x){return optional?optional(x):present___flavor(x);}')
+    catalog=Components(dict(components=[dict(id=name,members=[name],entry_points=[name])
+                                       for name in ('first','second')]))
+    entries=[dict(object=str(obj),program=name,target=name,tier='trusted')
+             for obj,name in ((bad,'first'),(good,'second'))]
+    resolved,native=prepare_components(catalog,entries,[],tmp_path/'prepared',
+        target_resolver=build('whole_kernel/native_targets.cpp'),image_btf=image)
+    assert [e['target'] for e in resolved]==['second']
+    assert native[0]['targets'][0]['imports']==[dict(symbol='absent',reason='native BTF import missing')]

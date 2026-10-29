@@ -1,0 +1,12 @@
+kind,run,status,replaceable_components,trusted_functions,native_functions,prepared_entries,linked_entries,restored_entries,largest_component_members,host_passed,lit_passed,host_seconds,lit_seconds,raw,note
+baseline,original-w2,passed,5102,2640,20038,2639,2639,2639,15553,,,,,results/wk-w2-current-build/whole-link-16/,Previously completed W2; same 22678-member source cohort
+compiler,unbounded-extraction,SIGKILL,,,,,,,,,,,,results/compfix-l2/prepare-unbounded.log,Sampled extractor RSS 20313860 KiB; no transaction
+tests,component-rule-step,passed,,,,,,,,1629,346,,,results/compfix-l2/make-test-bounded.log,Before commit 2d4ddab8e7
+KVM,w2-kvm,kernel-stack-guard,,,,5058,,,,,,,,results/compfix-l2/w2-kvm/,Verify-first trial on frozen kernel; before publication
+KVM,w2-trusted,refused,,,,5058,0,0,,,,,,results/compfix-l2/w2-trusted/,Private function BTF argument area differs from compiled ABI
+KVM,w2-private-abi,refused,,,,5058,0,0,,,,,,results/compfix-l2/w2-private-abi/,Native array import has incompatible BTF shape
+KVM,w2-data-imports,refused,,,,5045,0,0,,,,,,results/compfix-l2/w2-data-imports/,Recursive local BPF calls
+KVM,w2-recursion,interrupted,,,,5036,,,,,,,,results/compfix-l2/w2-recursion/,Live state proves self callback cycle in stack walk; no final receipt
+KVM,w2-callbacks,refused,,,,5033,0,0,,,,,,results/compfix-l2/w2-callbacks/,Compiler helper import lacks native BTF
+KVM,w2-imports,passed,16887,4200,18478,5032,5032,5032,207,,,,,results/compfix-l2/w2-imports/,0 verified by explicit trusted configuration; BusyBox matches native; untimed
+tests,final-make-test,passed,,,,,,,,1661,350,713.84,616.49,results/compfix-l2/make-test-imports.log,11 host skips; 100 guest deselections; 199 lit unsupported

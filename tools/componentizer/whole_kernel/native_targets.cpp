@@ -1,11 +1,68 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Resolve source component entries against the execution image's real BTF.
 #include "../btf_image.h"
+#include "../native_import_names.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
 #include <set>
+#include <fcntl.h>
+#include <unistd.h>
+#include <gelf.h>
+// Use libbpf's own native-data compatibility rule before building the one
+// image transaction. A bad import leaves its component native, not its peers.
+extern "C" int __bpf_core_types_are_compat(const btf *, unsigned,
+                                          const btf *, unsigned, int);
 using namespace llvm;
+static json::Array nativeImports(ebpfos::BTF &image,const std::string &path) {
+  ebpfos::BTF local(path.c_str());
+  if(!local.data)report_fatal_error(Twine(local.error));
+  json::Array failures;
+  std::set<std::string> configuration;
+  for(unsigned id:local.find(BTF_KIND_DATASEC,".kconfig")) {
+    auto *section=local.type(id);
+    for(unsigned index=0;index<btf_vlen(section);++index)
+      configuration.insert(local.name(btf_var_secinfos(section)[index].type));
+  }
+  // libbpf resolves strong undefined symbols against native BTF. Compiler
+  // helper declarations are imports too; an emitted object is not sufficient
+  // evidence that every helper has a native implementation in this image.
+  int descriptor=open(path.c_str(),O_RDONLY);
+  Elf *object=descriptor<0?nullptr:elf_begin(descriptor,ELF_C_READ,nullptr);
+  if(!object)report_fatal_error("cannot read native import symbols");
+  for(Elf_Scn *section=nullptr;(section=elf_nextscn(object,section));) {
+    GElf_Shdr header;if(!gelf_getshdr(section,&header))report_fatal_error("invalid native import section");
+    if(header.sh_type!=SHT_SYMTAB)continue;
+    Elf_Data *symbols=elf_getdata(section,nullptr);
+    for(size_t index=0;index<header.sh_size/header.sh_entsize;++index) {
+      GElf_Sym symbol;if(!gelf_getsym(symbols,index,&symbol))report_fatal_error("invalid native import symbol");
+      if(symbol.st_shndx!=SHN_UNDEF || GELF_ST_BIND(symbol.st_info)==STB_WEAK)continue;
+      const char *text=elf_strptr(object,header.sh_link,symbol.st_name);
+      if(!text || !*text || configuration.count(text))continue;
+      std::string name(text),essential=ebpfos::nativeEssentialName(name).str();
+      if(image.find(BTF_KIND_VAR,name).empty() && image.find(BTF_KIND_FUNC,essential).empty())
+        failures.push_back(json::Object{{"symbol",name},{"reason","native BTF import missing"}});
+    }
+  }
+  elf_end(object);close(descriptor);
+  for(unsigned id:local.find(BTF_KIND_DATASEC,".ksyms")) {
+    auto *section=local.type(id);
+    for(unsigned index=0;index<btf_vlen(section);++index) {
+      unsigned variable=btf_var_secinfos(section)[index].type;
+      auto *declaration=local.type(variable);
+      if(!btf_is_var(declaration) || btf_var(declaration)->linkage!=BTF_VAR_GLOBAL_EXTERN)continue;
+      std::string name=local.name(variable);auto targets=image.find(BTF_KIND_VAR,name);
+      // Missing weak imports are valid. Leave symbol resolution to libbpf;
+      // this catches the observed incompatible native-data class only.
+      if(targets.empty())continue;
+      int compatible=__bpf_core_types_are_compat(local.data,local.strip(declaration->type),
+          image.data,image.strip(image.type(targets.front())->type),32);
+      if(compatible<=0)failures.push_back(json::Object{{"symbol",name},
+          {"reason","native BTF variable type incompatible"}});
+    }
+  }
+  return failures;
+}
 static json::Value read(const char *path) {
   auto bytes=MemoryBuffer::getFile(path);
   if (!bytes) report_fatal_error("cannot read native target input");
@@ -27,6 +84,7 @@ int main(int argc,char **argv) {
       if(auto text=symbol.getAsString())definitions[name->str()].insert(text->str());
   }
   json::Array resolved,unbound;
+  std::map<std::string,json::Array> imports;
   for(auto &item:*list) {
     auto *entry=item.getAsObject();if(!entry)return 2;
     auto source=entry->getString("target");if(!source)return 2;
@@ -41,6 +99,15 @@ int main(int argc,char **argv) {
       unbound.push_back(json::Object{{"source",source->str()},{"native_definitions",std::move(names)},
           {"reason",ids.empty()?"native BTF entry missing":"native BTF entry ambiguous"}});
       continue;
+    }
+    if(auto object=entry->getString("object")) {
+      auto [import,inserted]=imports.try_emplace(object->str());
+      if(inserted)import->second=nativeImports(image,object->str());
+      if(!import->second.empty()) {
+        unbound.push_back(json::Object{{"source",source->str()},
+            {"reason","native imports refused component"},{"imports",json::Array(import->second)}});
+        continue;
+      }
     }
     auto record=*entry;record["source_function"]=source->str();record["target"]=target;
     record["target_btf_id"]=int64_t(ids.front());resolved.push_back(std::move(record));

@@ -11,7 +11,7 @@ def test_native_target_resolution(tmp_path):
     image = tmp_path/'image.o'
     subprocess.run(['clang-18', '-target', 'bpf', '-g', '-O2', '-c', source, '-o', image], check=True)
     entries, catalog, output = (tmp_path/(name+'.json') for name in ('entries', 'catalog', 'targets'))
-    records = [dict(target='native_entry', object='source.o', program='load', tier='trusted')]
+    records = [dict(target='native_entry', object=str(image), program='load', tier='trusted')]
     entries.write_text(json.dumps(records))
     catalog.write_text(json.dumps(dict(functions=[dict(function='native_entry', native_definitions=['native_entry'])])))
     tool = build('whole_kernel/native_targets.cpp')

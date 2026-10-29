@@ -67,6 +67,14 @@ void offset_forward(word *p, word n) { output_leaf(p+1,n); }
 void tagged_forward(word __attribute__((btf_type_tag("user"))) *p, word n) { output_leaf(p,n); }
 __attribute__((noinline)) void encoded_leaf(word *p, word n) { *(word *)((word)p&~7UL)=n; }
 void encoded_forward(word *p, word n) { encoded_leaf(p,n); }
+__attribute__((noinline)) word required_read(const word *p __attribute__((btf_decl_tag("arg:nonnull")))) {
+    return *(const volatile word *)p;
+}
+__attribute__((noinline)) word required_read_forward(const word *p) { return required_read(p); }
+word required_read_outer(const word *p) { return required_read_forward(p); }
+word required_read_offset(const word *p) { return required_read(p+1); }
+word required_read_optional(const word *p) { return p ? required_read(p) : 9; }
+word wide_read(const word *p) { return p[0]+p[1]; }
 '''
 
 
@@ -117,6 +125,13 @@ def main():
         assert any((functions[name][0], role, 0) in tags for role in ('arg:untrusted', 'arg:nonnull')), name
     for name in ('write_void', 'escape_void', 'returned_void', 'unknown_capture', 'tagged', 'explicit_contract', 'other_contract'):
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
+    readers=('required_read','required_read_forward','required_read_outer')
+    for name in readers:
+        assert (functions[name][0],'arg:readonly',0) in tags,name
+        assert (functions[name][0],'arg:nonnull',0) in tags,name
+        assert (functions[name][0],'arg:untrusted',0) not in tags,name
+    for name in ('read_enum','read_char','wide_read','required_read_offset','required_read_optional'):
+        assert (functions[name][0],'arg:readonly',0) not in tags,name
     outputs=('atomic_const','forwarded_write','const_write','write_word','write_half','write_enum','write_volatile','read_write_word',
              'write_byte_view','write_bool','conditional_output','atomic_write','atomic_compare',
              'output_leaf','output_forward','output_nested','oversized','atomic_oversized')
@@ -140,14 +155,27 @@ def main():
     (a.out/'reversed.ll').write_text(re.sub(r'^define[^\n]*\{\n.*?^}',
         lambda _:next(reversed_definitions),source_ir,flags=re.M|re.S))
     reordered=json.loads(run('reversed-types', [*lower,a.out/'reversed.ll','-o',a.out/'reversed.bc'],env))
-    assert reordered==first, reordered
+    assert reordered['unused_pointer_operands']==0, reordered
+    run('reordered-bodies', ['llvm-diff-18', a.out/'typed.bc', a.out/'reversed.bc'])
     run('reversed-object', ['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
         a.out/'reversed.bc','-o',a.out/'reversed.o'])
     reversed_types=btf_types(a.out/'reversed.o')
     reversed_functions={t['name']:i for i,t in reversed_types.items() if t['kind']==12}
     reversed_tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0])
         for t in reversed_types.values() if t['kind']==17}
+    # Mutation totals can depend on discovery order. The emitted contracts
+    # and instruction bodies must be independent of function order.
+    def named_contracts(function_ids, contracts):
+        names={identity:name for name,identity in function_ids.items()}
+        return {(names[target],tag,index) for target,tag,index in contracts if target in names}
+    assert named_contracts({name:row[0] for name,row in functions.items()},tags)==named_contracts(reversed_functions,reversed_tags)
     assert all((reversed_functions[name],'arg:nonnull',0) in reversed_tags for name in outputs)
+    assert all((reversed_functions[name],'arg:readonly',0) in reversed_tags for name in readers)
+    for name in outputs:
+        original_pointer=types[struct.unpack_from('<II',functions[name][1]['payload'])[1]]
+        reversed_proto=reversed_types[reversed_types[reversed_functions[name]]['target']]
+        reversed_pointer=reversed_types[struct.unpack_from('<II',reversed_proto['payload'])[1]]
+        assert storage_size(types,original_pointer['target'])==storage_size(reversed_types,reversed_pointer['target']),name
     for name in ('null_sensitive',
                  'atomic_null_sensitive','atomic_tagged',
                  'tagged_write','declared_write','guarded_leaf','guarded_forward',

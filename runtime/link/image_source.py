@@ -118,6 +118,23 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
             entries.extend(compiled)
             if refusal is not None:
                 native.append(refusal)
+    return prepare_components(catalog, entries, native, out, target_resolver=target_resolver,
+                              image_btf=image_btf, require_all=require_all)
+
+
+def prepare_components(catalog, entries, native, out, *, target_resolver=None,
+                       image_btf=None, require_all=False):
+    """Resolve compiled component entries and prepare one publication.
+
+    Missing native BTF entries leave their entire component native. Other
+    components continue; an update of a shared member still needs every holder.
+    Compiler outputs can be retained while this final link-preparation step runs.
+    """
+    out = Path(out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    (out/'image.tsv').unlink(missing_ok=True)
+    native = list(native)
+    (out/'catalog.json').write_text(json.dumps(catalog.catalog)+'\n')
     (out/'programs.json').write_text(json.dumps(entries, indent=2)+'\n')
     (out/'native.json').write_text(json.dumps(native, indent=2)+'\n')
     if target_resolver:
@@ -127,8 +144,27 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
                    str(out/'catalog.json'), str(out/'targets.json')]
         (out/'targets-command.json').write_text(json.dumps(command)+'\n')
         with (out/'targets.log').open('wb') as log:
-            subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
-        entries = json.loads((out/'targets.json').read_text())['entries']
+            result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
+        if result.returncode not in (0, 1):
+            raise subprocess.CalledProcessError(result.returncode, command)
+        resolution = json.loads((out/'targets.json').read_text())
+        unbound = resolution['unbound']
+        if result.returncode and not unbound:
+            raise subprocess.CalledProcessError(result.returncode, command)
+        by_entry = {name: c for c in catalog.list() for name in c['entry_points']}
+        refused = {}
+        for row in unbound:
+            component = by_entry[row['source']]
+            refused.setdefault(component['id'], []).append(row)
+        bad_objects = {e['object'] for e in entries
+                       if by_entry[e['target']]['id'] in refused}
+        for component in catalog.list():
+            if component['id'] in refused:
+                native.append(dict(component=component['id'], members=component['members'],
+                    reason='native target resolution refused component',
+                    targets=refused[component['id']], logs=str(out/'targets.log')))
+        entries = [e for e in resolution['entries'] if e['object'] not in bad_objects]
+    (out/'native.json').write_text(json.dumps(native, indent=2)+'\n')
     (out/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
     if require_all and native:
         raise ValueError('shared-member publication has native or refused holders; see native.json')

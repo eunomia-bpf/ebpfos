@@ -53,3 +53,5 @@ it does not strip suffixes, claim those private objects are identical or
 change the product ownership check. A changed private label alone is neither
 a lost accepted binding nor permission to merge allocations. Actual source
 identity remains necessary when a later accepted binding depends on it.
+
+The [October 29 L2 repair](../../experiments/v-linking/l2-fix/analysis.md) exposes another native-import failure after separating private components: an emitted compiler helper has no implementation in the execution image's BTF. Link preparation now resolves every strong undefined object symbol using the existing essential-name rule, and permits absent weak imports. It also applies libbpf's native-data type comparison before preparing publication. Any refused import leaves its entire component native. Fixtures retain a separate valid component and cover missing strong imports, weak imports, flavored names and incompatible array descriptions. Raw load refusals remain under `results/compfix-l2/`.
