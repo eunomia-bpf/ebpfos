@@ -157,7 +157,14 @@ inline unsigned describeFixedReadonlyArguments(llvm::Module &module) {
     for(Argument &argument:function.args())
       if(auto bytes=fixedReadonlyArgumentExtent(argument)) {
         candidates[&argument]=bytes;
-        if(fixedReadonlySourceNonnull(argument))
+        // A mandatory original-source access can impose a checked entry
+        // requirement too. This asserts no source non-NULL fact: callers
+        // still establish the complete region. Do not promote a prior byte
+        // profile on a later pass; that would make its ABI order dependent.
+        bool original=!function.getAttributes().hasParamAttr(
+            argument.getArgNo(),InferredMemoryContractAttribute);
+        if(fixedReadonlySourceNonnull(argument) ||
+            (original && requiresIncomingMemoryObject(argument,bytes)))
           selected[&argument]=bytes;
       }
   }

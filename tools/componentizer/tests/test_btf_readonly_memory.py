@@ -75,6 +75,13 @@ word required_read_outer(const word *p) { return required_read_forward(p); }
 word required_read_offset(const word *p) { return required_read(p+1); }
 word required_read_optional(const word *p) { return p ? required_read(p) : 9; }
 word wide_read(const word *p) { return p[0]+p[1]; }
+__attribute__((noinline)) word mandatory_reader(const word *p) {
+    return *(const volatile word *)p;
+}
+__attribute__((noinline)) word mandatory_forward(const word *p) { return mandatory_reader(p); }
+word mandatory_outer(const word *p) { return mandatory_forward(p); }
+word mandatory_optional(const word *p, word take) { return take ? mandatory_reader(p) : 9; }
+word mandatory_nullable(const word *p) { return p ? mandatory_reader(p) : 9; }
 const struct record image_record={7};
 __attribute__((noinline)) word image_record_reader(const struct record *p) {
     return *(const volatile word *)&p->value;
@@ -140,12 +147,15 @@ def main():
         assert any((functions[name][0], role, 0) in tags for role in ('arg:untrusted', 'arg:nonnull')), name
     for name in ('write_void', 'escape_void', 'returned_void', 'unknown_capture', 'tagged', 'explicit_contract', 'other_contract'):
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
-    readers=('required_read','required_read_forward','required_read_outer')
+    readers=('required_read','required_read_forward','required_read_outer',
+             'mandatory_reader','mandatory_forward','mandatory_outer','read_enum','read_record',
+             'image_record_reader','image_record_outer')
     for name in readers:
         assert (functions[name][0],'arg:readonly',0) in tags,name
         assert (functions[name][0],'arg:nonnull',0) in tags,name
         assert (functions[name][0],'arg:untrusted',0) not in tags,name
-    for name in ('read_enum','read_char','wide_read','required_read_offset','required_read_optional'):
+    for name in ('read_char','wide_read','required_read_offset','required_read_optional',
+                 'mandatory_optional','mandatory_nullable'):
         assert (functions[name][0],'arg:readonly',0) not in tags,name
     outputs=('atomic_const','forwarded_write','const_write','write_word','write_half','write_enum','write_volatile','read_write_word',
              'write_byte_view','write_bool','conditional_output','atomic_write','atomic_compare',
