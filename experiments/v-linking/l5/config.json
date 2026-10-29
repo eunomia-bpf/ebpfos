@@ -2352,6 +2352,18 @@
       ]
     },
     "shared_compiler_failures": "first full run: three helpers compiled while source_static_variables.h constructed string from optional<const char*>; current owner fix dereferences it. Readonly helper still excluded the new sixteen-byte forwarded-offset requirement; its owner updated it. All four focused helpers now pass; no V edit to those files",
-    "scope": "Native owner first-access API, per-allocation generation tag outside payload, one-object BTF conversion workspace; 64 live objects coexist in old/new layouts, preserve payload addresses, and return current fields; old Native frame and free refuse under source owner exclusion, freed slot starts a new generation; errors before prepare, invalid enum values, partial commit and an unrepresentable current inverse retain bytes/tags; verified arm uses normal verified conversion programs through the ordinary multi-target L1 link and has zero Native conversion calls; separate Native oracle and Native conversion boots; ordinary data methods never inspect the tag; owner, control metadata, exclusion/lifetime and snapshot/commit/restore remain Native contracts, no general Linux owner, alias, complete-source or population admission and no whole-image gain; no L6 selection/binding or component construction changes; L5 remains open"
+    "scope": "Native owner first-access API, per-allocation generation tag outside payload, one-object BTF conversion workspace; 64 live objects coexist in old/new layouts, preserve payload addresses, and return current fields; old Native frame and free refuse under source owner exclusion, freed slot starts a new generation; errors before prepare, invalid enum values, partial commit and an unrepresentable current inverse retain bytes/tags; verified arm uses normal verified conversion programs through the ordinary multi-target L1 link and has zero Native conversion calls; separate Native oracle and Native conversion boots; ordinary data methods never inspect the tag; owner, control metadata, exclusion/lifetime and snapshot/commit/restore remain Native contracts, no general Linux owner, alias, complete-source or population admission and no whole-image gain; no L6 selection/binding or component construction changes; L5 remains open",
+    "integration_make_test": {
+      "rc": 0,
+      "seconds": 1250.790508909151,
+      "summaries": [
+        "========= 1706 passed, 13 skipped, 121 deselected in 706.25s (0:11:46) =========",
+        "Testing Time: 542.43s",
+        "Total Discovered Tests: 553",
+        "Unsupported: 198 (35.80%)",
+        "Passed     : 355 (64.20%)"
+      ],
+      "prior_failures": "make-test01.log retains four shared compiler failures; all four registered focused cases passed on current shared sources without V edits to those compiler/control files"
+    }
   }
 }
