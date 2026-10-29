@@ -13,5 +13,3 @@ ENTRY unsigned long rt_users_read(unsigned long unused)
 }
 ENTRY unsigned long rt_users_add(unsigned long value)
 {for(unsigned i=0;i<4;++i)v_users_values[i].a+=value;return value;}
-ENTRY unsigned long rt_users_offset(unsigned long unused)
-{return __builtin_offsetof(struct rt_layout,b);}

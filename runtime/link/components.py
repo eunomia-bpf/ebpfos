@@ -96,6 +96,11 @@ def main(arguments=None):
     discover.add_argument('--out', type=Path, required=True)
     discover.add_argument('--remarks', type=Path, action='append', default=[])
     discover.add_argument('--after-initmem', action='store_true')
+    sources = commands.add_parser('discover-users', help='Compile layout users from every configured archive member')
+    for name in ['build', 'archive', 'plugin', 'work', 'out']:
+        sources.add_argument('--'+name, type=Path, required=True)
+    sources.add_argument('--source-tree', type=Path)
+    sources.add_argument('--type', dest='types', action='append', required=True)
     epoch = commands.add_parser('plan-epoch', help='Include source layout users and their containing entries')
     epoch.add_argument('--catalog', type=Path, required=True)
     epoch.add_argument('--inventory', type=Path, required=True)
@@ -152,6 +157,15 @@ def main(arguments=None):
     unlink.add_argument('--link-pin', type=Path, required=True)
     unlink.add_argument('--library', type=Path)
     args = parser.parse_args(arguments)
+    if args.command == 'discover-users':
+        from runtime.link.layout_sources import scan_archive
+        result = scan_archive(args.build, args.archive, args.types, plugin=args.plugin,
+                              source_tree=args.source_tree, out=args.work)
+        data = (json.dumps(result, indent=2)+'\n').encode()
+        args.out.write_bytes(gzip.compress(data, mtime=0) if args.out.suffix == '.gz' else data)
+        if result['status'] != 'prepared':
+            raise SystemExit(1)
+        return
     if args.command == 'discover':
         Components.discover(args.ir, args.image, work=args.work, remarks=args.remarks,
                             after_initmem=args.after_initmem).write(args.out)

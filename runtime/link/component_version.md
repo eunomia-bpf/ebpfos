@@ -415,6 +415,23 @@ BPF conversion variant verifies the generated scalar conversion body; its
 population snapshot and publication helpers remain native, and its supplied
 closed population is not general owned-type user discovery.
 
+`components discover-users` reads every member of a configured thin image
+archive and runs the source layout-user compiler with each saved `.cmd` recipe.
+Generated headers stay relative to the build; `--source-tree` relocates retained
+source headers while preserving the image's debug prefix maps. Pass its output
+to `components plan-epoch --source-users`. Every source unit must parse before
+that intake can prepare a publication; missing recipes, missing sources and
+assembly members refuse instead of silently reducing the user set. The plan
+includes inline holders and every entry of each containing component, including
+users of layout constants folded before LLVM IR. It supplies users for the
+provided archive, not a proof of ownership, complete live populations, source
+equivalence or compatibility with other images.
+
+```sh
+python3 tools/rt.py components discover-users --build BUILD --archive BUILD/vmlinux.a --source-tree SOURCE --plugin layout-users.so --type TYPE --work WORK --out users.json.gz
+python3 tools/rt.py components plan-epoch --catalog catalog.json.gz --inventory inventory.json.gz --source-users users.json.gz --type TYPE --out epoch.json
+```
+
 Unpadded module entry points can also use the entry link when the source
 contract closes their direct callers within that module. The linker decodes
 and switches the existing CALL and tail-JMP instructions under stop_machine;

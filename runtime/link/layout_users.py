@@ -6,13 +6,13 @@ import subprocess
 from runtime.link.link_units import units, transaction
 
 
-def discover(source, arguments, types, *, plugin, out):
+def discover(source, arguments, types, *, plugin, out, compiler='clang-18', cwd=None, log=None):
     """Use the configured C command's flags; run for every relevant source unit."""
-    command=['clang-18',*map(str,arguments),'-fsyntax-only','-Xclang','-load','-Xclang',str(plugin),
+    command=[str(compiler),*map(str,arguments),'-fsyntax-only','-Xclang','-load','-Xclang',str(plugin),
              '-Xclang','-add-plugin','-Xclang','ebpfos-layout-users']
     for argument in [str(out),*types]:
         command+=['-Xclang','-plugin-arg-ebpfos-layout-users','-Xclang',argument]
-    subprocess.run([*command,str(source)],check=True)
+    subprocess.run([*command,str(source)],check=True,cwd=cwd,stdout=log,stderr=log)
     return json.loads(Path(out).read_text())
 
 
@@ -30,7 +30,11 @@ def publication(catalog, documents, inventory, types):
         key=(str(Path(row['file']).resolve()),row['line'],row['source_name'])
         by_declaration.setdefault(key,[]).append(row['function'])
     records={};users={};functions=set()
+    from runtime.link.layout_sources import documents as source_documents
+    expanded=[]
     for document in documents:
+        expanded.extend(source_documents(document, selected) if 'units' in document else [document])
+    for document in expanded:
         if not document['assembly_complete']:raise ValueError('unaccounted source assembly')
         for record in document['records']:
             if record['name']not in selected:continue
