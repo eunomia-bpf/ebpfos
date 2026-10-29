@@ -24,9 +24,12 @@ struct bpf_prog;
 #define btf_type_is_func btf_is_func
 #define btf_type_is_func_proto btf_is_func_proto
 #define btf_find_by_name_kind btf__find_by_name_kind
-static u32 implicit, missing, flags = KF_IMPLICIT_ARGS;
+enum btf_kfunc_hook { BTF_KFUNC_HOOK_COMMON, BTF_KFUNC_HOOK_STRUCT_OPS, BTF_KFUNC_HOOK_MAX };
+static u32 implicit, missing, restricted, flags = KF_IMPLICIT_ARGS;
 static u32 *btf_kfunc_flags(const struct btf *btf, u32 id, const struct bpf_prog *prog)
 { return id == implicit || id == missing ? &flags : NULL; }
+static u32 *btf_kfunc_id_set_contains(const struct btf *btf, enum btf_kfunc_hook hook, u32 id)
+{ return id == restricted && hook == BTF_KFUNC_HOOK_STRUCT_OPS ? &flags : NULL; }
 '''
     fixture += implementation
     fixture += r'''
@@ -49,6 +52,10 @@ int main(void)
  flags = 0;
  assert(btf_native_func_proto_id(btf, implicit, NULL) == public);
  flags = KF_IMPLICIT_ARGS;
+ /* The dummy source-load program need not share a kfunc's BPF hook. */
+ restricted = btf__add_func(btf, "scheduler", BTF_FUNC_GLOBAL, public);
+ assert(btf__add_func(btf, "scheduler_impl", BTF_FUNC_GLOBAL, native) > 0);
+ assert(btf_native_func_proto_id(btf, restricted, NULL) == native);
  missing = btf__add_func(btf, "missing", BTF_FUNC_GLOBAL, public);
  assert(btf_native_func_proto_id(btf, missing, NULL) == -ENOENT);
  assert(btf_native_func_proto_id(btf, public, NULL) == -EINVAL);
