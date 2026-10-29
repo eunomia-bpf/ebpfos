@@ -16,15 +16,22 @@ def discover(source, arguments, types, *, plugin, out, compiler='clang-18', cwd=
     return json.loads(Path(out).read_text())
 
 
-def publication(catalog, documents, inventory, types):
+def publication(catalog, documents, inventory, types, *, population_users=None):
     """Include inline holders and every entry of each containing component.
 
     Documents must come from the configured sources for the current image.
     This closes those source users; it supplies no ownership, population,
-    differential-effect or arbitrary assembly proof.
+    differential-effect or arbitrary assembly proof. Explicit population users
+    cover opaque allocation/free paths whose signatures erase the selected type.
     """
     selected=set(types)
     if not selected:raise ValueError('changed layout types required')
+    lifetime={}
+    for name,functions in (population_users or {}).items():
+        if name not in selected:raise ValueError('population user names an unselected type: '+name)
+        if not isinstance(functions,(list,tuple)) or any(not isinstance(f,str) or not f for f in functions):
+            raise ValueError('population users need source function names: '+name)
+        lifetime[name]=sorted(set(functions))
     prepared=units(inventory);by_declaration={}
     for row in prepared:
         key=(str(Path(row['file']).resolve()),row['line'],row['source_name'])
@@ -50,6 +57,7 @@ def publication(catalog, documents, inventory, types):
         matches=by_declaration.get(key,[])
         if not matches:raise ValueError('missing final source user: '+user['name'])
         functions.update(matches)
+    for names in lifetime.values():functions.update(names)
     if not functions:raise ValueError('layout has no resolved live users')
     plan=transaction(prepared,functions)
     if plan['status']!='prepared':raise ValueError('source user unit refused: '+json.dumps(plan['refusals']))
@@ -69,19 +77,21 @@ def publication(catalog, documents, inventory, types):
     for component in components.values():
         targets.update(b['target']for b in component.get('entry_bindings',[]))
         if not component.get('entry_bindings'):targets.update(component['entry_points'])
-    return dict(types=sorted(selected),components=sorted(components),targets=sorted(targets),
+    result=dict(types=sorted(selected),components=sorted(components),targets=sorted(targets),
                 users=sorted(functions),source_users=list(users.values()),status='prepared',
-                scope='configured source users and native entry units; ownership, population and compatibility remain obligations')
+                scope='configured source users and declared population users with complete native entry units; ownership, population and compatibility remain obligations')
+    if lifetime:result['population_users']=lifetime
+    return result
 
 
-def owned_publication(catalog, documents, inventory, types):
+def owned_publication(catalog, documents, inventory, types, *, population_users=None):
     """Prepare all source users and include their original-source type owners.
 
     The caller supplies the complete original image to production ownership
     analysis. Positive allocation/closed-writer facts authorize ownership only;
     the live population, its extents, lifetime and compatibility are separate.
     """
-    plan=publication(catalog,documents,inventory,types)
+    plan=publication(catalog,documents,inventory,types,population_users=population_users)
     selected=set(plan['components']);records=[]
     for name in plan['types']:
         matches=[(component,record)for component in catalog['components']

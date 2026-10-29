@@ -170,6 +170,19 @@ int main(int argc,char **argv)
  for(unsigned i=0;i<1000&&value("ready")!=1;++i)usleep(1000);check("old_frame_ready",value("ready"),1);unsigned long applies=value("applies");
  check("old_frame_refused",rc(rt_entry_epoch_update(link,second,first,target_count,callbacks[0],callbacks[1])),-EADDRINUSE);check("no_frame_migration",value("applies"),applies);
  put("hold",0);int status;check("old_wait",waitpid(child,&status,0),child);check("old_return",status,0);
+#ifdef V_LIFETIME
+ put("hold",1);child=fork();if(!child){
+  int probe=open("/proc/dyn_epoch_remove_probe",O_RDONLY);if(probe<0)_exit(10);
+  char byte;errno=0;ssize_t result=read(probe,&byte,1);int error=errno;close(probe);
+  _exit(result==-1&&error==ENOENT?0:11);
+ }
+ check("lifetime_child",child>0,1);
+ for(unsigned i=0;i<1000&&value("ready")!=1;++i)usleep(1000);
+ check("lifetime_frame_ready",value("ready"),1);applies=value("applies");
+ check("lifetime_frame_refused",rc(rt_entry_epoch_update(link,second,first,target_count,callbacks[0],callbacks[1])),-EADDRINUSE);
+ check("no_lifetime_frame_migration",value("applies"),applies);
+ put("hold",0);check("lifetime_wait",waitpid(child,&status,0),child);check("lifetime_return",status,0);
+#endif
  check("forward",update(link,second,first,callbacks[0],callbacks[1]),0);snapshot("forward",1);
  if(grouped){
   put("second",1ULL<<40);second_a[1]=1ULL<<40;unsigned long commits=value("commits");

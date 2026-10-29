@@ -126,6 +126,8 @@ def main(arguments=None):
     epoch.add_argument('--type', dest='types', action='append', required=True)
     epoch.add_argument('--out', type=Path, required=True)
     epoch.add_argument('--owned', action='store_true', help='Require a source owner for every changed type')
+    epoch.add_argument('--population-users', type=Path,
+                       help='JSON mapping of changed type to original source allocation/free or other lifetime users')
     listing = commands.add_parser('list')
     listing.add_argument('--catalog', type=Path)
     listing.add_argument('--kind')
@@ -197,7 +199,8 @@ def main(arguments=None):
         from runtime.link.link_units import read
         prepare=owned_publication if args.owned else publication
         plan = prepare(Components.open(args.catalog).catalog,
-                           [read(path) for path in args.source_users], read(args.inventory), args.types)
+                           [read(path) for path in args.source_users], read(args.inventory), args.types,
+                           population_users=read(args.population_users) if args.population_users else None)
         data = (json.dumps(plan, indent=2)+'\n').encode()
         args.out.write_bytes(gzip.compress(data, mtime=0) if args.out.suffix == '.gz' else data)
         print(json.dumps(plan))

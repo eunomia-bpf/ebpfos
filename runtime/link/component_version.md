@@ -398,6 +398,13 @@ These facts provide neither pointer trust nor a complete ownership inventory.
 `owned_publication` (or `components plan-epoch --owned`) combines those owners
 with the existing source-user and inline-unit closure. Every changed type
 needs one supported owner, and its owner's entries join the transaction.
+Pass `population_users={type_name: [source_function, ...]}` (CLI
+`--population-users FILE.json`) for allocation, free or other lifetime functions
+whose interfaces erase the changed type. Their complete native units and
+containing component entries join the same publication, including inline copies.
+A missing source function, unpatchable unit or unsupported containing component
+refuses the whole plan before publication. These are supplied population
+contracts; the planner does not discover arbitrary opaque lifetime paths.
 `ComponentVersion.build_owned_epoch` accepts that plan and declared disjoint
 live populations, each naming its type, forward/reverse IR, BTF migration
 layout, source capacity and adapter helpers. Its old layout version and size

@@ -7,7 +7,7 @@
     "owned-type migration epoch",
     "refuse"
   ],
-  "implemented": "static CO-RE and added-scalar side storage; verified BTF conversions for supplied live populations; grouped prepare/commit and reverse-order rollback",
+  "implemented": "static CO-RE and added-scalar side storage; source ownership and complete source/declared lifetime units; verified BTF conversions for supplied populations; grouped prepare/commit and reverse rollback",
   "evidence": [
     "tools/componentizer/component_link/minimal_components.h",
     "tools/componentizer/migrate/README.md",
@@ -15,7 +15,7 @@
     "kernel/kernel/ebpfos/function_entry_epoch.h",
     "experiments/wk-whole-kernel/w2/config.json"
   ],
-  "tests": "make test:1568 host passed;5 skipped;346 compiler passed;201 unsupported; KVM guest06 passes",
+  "tests": "latest required make test and Native/verified heap epoch KVM pass: results/v-l5-lifetime; earlier run records retain their own scopes",
   "pending": [
     "dynamic object allocation/free and first-access storage",
     "complete owned-type users and layout-policy integration",
@@ -26,7 +26,7 @@
   "kernel": "current committed 5c3236910 plus V scalar-map sharing and attachment-BTF field authority",
   "compiler": "Clang/LLVM 18.1.3; pahole 1.31 with existing static-storage and linkage-name fixes",
   "prepare": "/workspaces/v-inputs/l5/prepare.py",
-  "scope": "static storage only; two fixture functions; no new Linux body or whole-image admission count",
+  "scope": "implemented static storage and bounded declared live populations; automatic opaque lifetime discovery, general population admission and complete layout-policy integration remain unfinished",
   "kernel_source": "/workspaces/v-inputs/l2-bindings/kernel-source",
   "pinned_storage": {
     "inputs": "/workspaces/v-inputs/l5-pinned",
@@ -497,5 +497,92 @@
       "verified": 50
     },
     "tests": "1610 host passed;10 skipped;346 compiler passed;201 unsupported; final owned-heap and nested/preserved Native/verified KVM pass"
+  },
+  "population_users": {
+    "inputs": "/workspaces/v-inputs/l5-lifetime",
+    "raw": "results/v-l5-lifetime",
+    "image": "/workspaces/v-inputs/l5-bpf-epoch/bzImage",
+    "compiler": "Clang/LLVM 18.1.3; unchanged upstream BPF target/JIT and source BTF converters",
+    "executed_kernel": "a2e8ab443 plus prior V changes and BPF epoch exports through 52160e711; same frozen V image as l5-ownership",
+    "plan": {
+      "types": [
+        "v_epoch_old"
+      ],
+      "components": [
+        "function:v_dyn_add",
+        "function:v_dyn_create",
+        "function:v_dyn_remove",
+        "function:v_dyn_sum"
+      ],
+      "targets": [
+        "v_dyn_add",
+        "v_dyn_create",
+        "v_dyn_remove",
+        "v_dyn_sum"
+      ],
+      "users": [
+        "v_dyn_add",
+        "v_dyn_create",
+        "v_dyn_remove",
+        "v_dyn_sum"
+      ],
+      "source_users": [
+        {
+          "debug_file": "/var/tmp/ebpfos-v-l5-lifetime/module/owned_heap_functions.h",
+          "file": "/var/tmp/ebpfos-v-l5-lifetime/module/owned_heap_functions.h",
+          "line": 21,
+          "name": "v_dyn_sum"
+        },
+        {
+          "debug_file": "/var/tmp/ebpfos-v-l5-lifetime/module/owned_heap_functions.h",
+          "file": "/var/tmp/ebpfos-v-l5-lifetime/module/owned_heap_functions.h",
+          "line": 30,
+          "name": "v_dyn_add"
+        },
+        {
+          "debug_file": "/var/tmp/ebpfos-v-l5-lifetime/module/owned_heap_functions.h",
+          "file": "/var/tmp/ebpfos-v-l5-lifetime/module/owned_heap_functions.h",
+          "line": 36,
+          "name": "v_dyn_create"
+        }
+      ],
+      "status": "prepared",
+      "scope": "original-source owners and configured source users; live population, lifetime, storage extents and compatibility remain obligations",
+      "population_users": {
+        "v_epoch_old": [
+          "v_dyn_remove"
+        ]
+      },
+      "owned_types": [
+        {
+          "bytes": 16,
+          "file": "ebpfos-v-l5-lifetime/module/owned_epoch_types.h",
+          "line": 7,
+          "name": "v_epoch_old",
+          "owner": "v_dyn_create",
+          "owners": [
+            "v_dyn_create"
+          ],
+          "source_btf_id": 5,
+          "version": "1437a92ad52364457fbd16cf68ff14d121778076a6fdfd7430fba3131a854146",
+          "component": "function:v_dyn_create"
+        }
+      ]
+    },
+    "checks": {
+      "native": 672,
+      "verified": 680
+    },
+    "lifetime": "supplied original-source opaque remove joins type users and owner in one transaction; live Native removal frame prevents both Native and verified conversion callbacks from running; update succeeds after it returns",
+    "scope": "bounded single-controller private heap; real payloads and addresses; Native ordinary entries and adapters staged; no automatic opaque-lifetime discovery, population enumeration proof, general concurrency proof or layout-policy completion",
+    "test_summaries": [
+      "========= 1615 passed, 10 skipped, 85 deselected in 752.70s (0:12:32) ==========",
+      "Testing Time: 211.21s",
+      "Total Discovered Tests: 547",
+      "Unsupported: 211 (38.57%)",
+      "Passed     : 336 (61.43%)"
+    ],
+    "guest_summary": "..                                                                       [100%]\n2 passed in 13.36s",
+    "prepare": "/workspaces/v-inputs/l5-lifetime/prepare.py"
   }
 }

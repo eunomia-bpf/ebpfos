@@ -40,4 +40,9 @@ HEAP_ENTRY unsigned long JOIN(v_dyn_create,HEAP_SUFFIX)(unsigned long seed)
  p->a=seed;p->b=7;return v_heap_insert(p);
 }
 HEAP_ENTRY unsigned long JOIN(v_dyn_remove,HEAP_SUFFIX)(unsigned long id)
-{return v_heap_remove(id);}
+{
+#ifdef HEAP_HOLD
+ v_heap_pause();
+#endif
+ return v_heap_remove(id);
+}

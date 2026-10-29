@@ -21,6 +21,15 @@ return, with complete output and module unload. The first transcript, image
 and exact fixture inputs remain in `results/v-owned-epoch-20261028/kvm01/`
 and `/workspaces/v-inputs/owned-epoch-20261028/attempts/`.
 
+The opaque-lifetime epoch fixture repeats this with a parameter **setter**.
+Its removal callback sleeps while the same module mutex protects `ready` and
+`hold`; the V guest was interrupted without assertion or stack credit.
+`results/v-l5-lifetime/guest-sysfs-lock/` records that attempt. Invoking the
+absent-ID removal through a procfs diagnostic avoids the parameter mutex while
+keeping the real old removal frame available to the journal's stack check.
+The [lane CSV](../../experiments/v-linking/l5/results.csv) records the final
+Native/verified pair separately; this does not prove general concurrent free.
+
 Before making a test callback sleep, inspect the locks held by its caller and
 by every progress/release control. A module-parameter getter is not an
 unlocked observation endpoint. No Linux function or ordinary call-path check

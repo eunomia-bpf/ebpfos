@@ -131,6 +131,11 @@ static ssize_t heap_read(struct file *file,char __user *buffer,size_t bytes,loff
  return simple_read_from_buffer(buffer,bytes,offset,heap_addresses,v_heap_live*sizeof(heap_addresses[0]));
 }
 static const struct proc_ops heap_ops={.proc_read=heap_read};
+/* Invoke an opaque lifetime entry without holding the module-parameter lock.
+ * An absent ID keeps this frame diagnostic from changing the live population. */
+static ssize_t remove_probe_read(struct file *file,char __user *buffer,size_t bytes,loff_t *offset)
+{return v_dyn_remove(~0UL)?-EINVAL:-ENOENT;}
+static const struct proc_ops remove_probe_ops={.proc_read=remove_probe_read};
 static ssize_t sum_read(struct file *file,char __user *buffer,size_t bytes,loff_t *offset)
 {char text[32];int count=scnprintf(text,sizeof(text),"%lu\n",v_dyn_sum(0));return simple_read_from_buffer(buffer,bytes,offset,text,count);}
 static const struct proc_ops population_ops={.proc_read=population_read},sum_ops={.proc_read=sum_read};
@@ -142,9 +147,10 @@ static int __init start(void)
  if(!proc_create("dyn_epoch_population",0400,NULL,&population_ops))goto fail;
  if(!proc_create("dyn_epoch_sum",0400,NULL,&sum_ops)){remove_proc_entry("dyn_epoch_population",NULL);goto fail;}
  if(!proc_create("dyn_epoch_heap_addresses",0400,NULL,&heap_ops)){remove_proc_entry("dyn_epoch_sum",NULL);remove_proc_entry("dyn_epoch_population",NULL);goto fail;}
+ if(!proc_create("dyn_epoch_remove_probe",0400,NULL,&remove_probe_ops)){remove_proc_entry("dyn_epoch_heap_addresses",NULL);remove_proc_entry("dyn_epoch_sum",NULL);remove_proc_entry("dyn_epoch_population",NULL);goto fail;}
  return 0;
 fail:while(v_heap_live)v_heap_remove(0);kmem_cache_destroy(object_cache);return -ENOMEM;
 }
 static void __exit finish(void)
-{remove_proc_entry("dyn_epoch_heap_addresses",NULL);remove_proc_entry("dyn_epoch_population",NULL);remove_proc_entry("dyn_epoch_sum",NULL);while(v_heap_live)v_heap_remove(0);kmem_cache_destroy(object_cache);}
+{remove_proc_entry("dyn_epoch_remove_probe",NULL);remove_proc_entry("dyn_epoch_heap_addresses",NULL);remove_proc_entry("dyn_epoch_population",NULL);remove_proc_entry("dyn_epoch_sum",NULL);while(v_heap_live)v_heap_remove(0);kmem_cache_destroy(object_cache);}
 module_init(start);module_exit(finish);MODULE_LICENSE("GPL");MODULE_DESCRIPTION("Original-source owned heap epoch diagnostic");
