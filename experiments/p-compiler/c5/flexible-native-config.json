@@ -23,12 +23,13 @@
     "baseline": "/workspaces/ebpfos-p-inputs/c5/native-pools-v3/vmlinux",
     "kernel_source": "/workspaces/ebpfos-p-inputs/c4/record-result-source",
     "single_build": "/var/tmp/ebpfos-p/c4/result-kernel-build",
-    "codegen": "/workspaces/ebpfos-p-inputs/c5/bit-count-codegen-v2"
+    "codegen": "/workspaces/ebpfos-p-inputs/c5/bit-count-codegen-v2",
+    "baseline_status": "Superseded prepared image removed after its comparison and extract were pushed; raw baseline load failure is retained in flexible-baseline-boot-v8."
   },
   "host": "tools/componentizer/native_set/test_kernel_flexible_storage.py",
   "kvm": "tools/componentizer/native_set/test_flexible_native_guest.py",
   "execution": "Final KVM v12 passes: the original switch reader makes 4096 comparisons with zero errors and 4096 nonzero native observations. flexible_read verifies once independently as an ordinary global subprogram; no static caller-context fallback or scope option.",
-  "test_suite": "Full make test rerunning after production pointer-join rule; focused 11 compiler controls and KVM v12 pass.",
+  "test_suite": "make -j2 test PYTHON=python3 LIT_JOBS=4 passes: 1768 host and 359 compiler cases, 5 host skips, 135 deselected and 198 compiler unsupported; total wall time 1459.53 seconds. Raw results/p-c5/flexible-native/make-test-v3.log.gz.",
   "ranking": [
     "experiments/wk-whole-kernel/census-by-component/results.csv",
     "results/wk-20261029T024158Z/compile.zip"
@@ -61,7 +62,8 @@
   },
   "limitations": [
     "The final rule handles finite PHI/select joins of constant addresses from one original allocation; unknown offsets, mixed objects and cyclic address definitions remain unsupported by this bound proof.",
-    "No current-pipeline whole-image compilation or admission gain has been measured; completed records determine class order only."
+    "No current-pipeline whole-image compilation or admission gain has been measured; completed records determine class order only.",
+    "Function tier rows describe the fixture entry and reader only; no whole-image member-verification census was run by P."
   ],
   "fixture_native_module": "Test-only ioctl oracle reads the same original init_mm fields by their configured C declarations. The original address comes from the booted kernel kallsyms; the compiled BPF call path contains no oracle call.",
   "guest_config": "/var/tmp/ebpfos-p/c5/flexible-guest-v12.json",
@@ -88,9 +90,22 @@
   },
   "compiler_identity": "Ubuntu clang 18.1.3 and modified upstream LLVM BPF 18.1.3 (retained bit-count-codegen-v2); matching modified upstream Linux 7.1.8 native image with existing C3/C4 and verifier rules; patched upstream dwarves v1.31 encoder.",
   "static_fallback_correction": "v10 reader was hidden by configured kernel C flags and verified in caller context; its driver originally printed a hardcoded zero. Final fixture explicitly declares the test reader public and derives the printed fallback count from its actual verifier log. Original v10 output and corrected tier row are retained.",
-  "cleanup_pending": "Remove superseded native-pools-v3 and native-static-v1 prepared images after final extracts are pushed; original linked IR now lives in current native-flexible input family.",
   "pointer_join_rule": "The production compiler proves PHI/select addresses belong to the same allocation at constant offsets, retaining an interval of possible displacements and checking both endpoints through every use. Unknown or mixed origins, cycles and out-of-bounds accesses keep their existing refusal. No instructions are added or rewritten.",
   "pointer_join_production": "tools/componentizer/native_set/typed_kernel_globals.h",
   "pointer_join_host": "tools/componentizer/native_set/test_flexible_kernel_uses.py",
-  "pointer_join_kvm": "results/p-c5/flexible-guest-v12/"
+  "pointer_join_kvm": "results/p-c5/flexible-guest-v12/",
+  "cleanup_completed": {
+    "removed_superseded_images": [
+      "/workspaces/ebpfos-p-inputs/c5/native-static-v1",
+      "/workspaces/ebpfos-p-inputs/c5/native-pools-v3"
+    ],
+    "preserved_original_static_source": "/workspaces/ebpfos-p-inputs/c5/source-baselines/static-linkage.bc",
+    "current_image": "/workspaces/ebpfos-p-inputs/c5/native-flexible",
+    "raw_execution_outputs": "retained under results; C5 is unfinished"
+  },
+  "reusable_guest_config": "/workspaces/ebpfos-p-inputs/c5/native-flexible/guest.json",
+  "reusable_guest_run": "python3 -m pytest -q --guest --guest-config=/workspaces/ebpfos-p-inputs/c5/native-flexible/guest.json --guest-results=results/NEW_RUN tools/componentizer/native_set/test_flexible_native_guest.py",
+  "current_guest_build": "/var/tmp/ebpfos-p/c5/flexible-current",
+  "guest_staging": "Shared guest helper retires regenerable staging after exporting raw results. Historical v12 serial output remains under results/p-c5/flexible-guest-v12/serial.log.gz.",
+  "next_class": "Missing native data declarations remain the largest completed-record compiler class. The existing Clang collector skips incomplete arrays; preserve their original C element types and use actual ELF extents in source-backed native storage completion. A scratch host prototype retains incomplete declarations without changing source operations; it is not landed or KVM evidence."
 }

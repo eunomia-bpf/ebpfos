@@ -76,7 +76,7 @@ def test_flexible_native(guest_arguments):
         'insmod /flexible_native_oracle.ko\n/driver /program.o /output > /output/results.csv 2> /output/stderr\n'
         'echo $? > /output/rc\nrmmod flexible_native_oracle\n',
         'flexible-native', memory_mib=1024, timeout_seconds=180,
-        kernel_args='loglevel=7 earlyprintk=serial,ttyS0,115200')
+        kernel_args='loglevel=7 earlyprintk=serial,ttyS0,115200', retire_staging=True)
     raw = out / 'flexible-native'
     assert gzip.decompress((raw / 'rc.gz').read_bytes()).strip() == b'0'
     rows = list(csv.DictReader(io.StringIO(gzip.decompress((raw / 'results.csv.gz').read_bytes()).decode())))
