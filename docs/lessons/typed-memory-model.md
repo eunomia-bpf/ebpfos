@@ -947,6 +947,12 @@ Argument-only resource checks also miss implicit current-task and global
 arguments. The retained load-only counterexamples release RCU or put the
 current task without an explicit argument. Direct native calls reject while
 the verifier tracks references, locks, RCU, IRQ or preemption resources; those
-effects need registered contracts. Existing registered hook/filter rules and
-typed-callback checks remain independent. Raw inputs and failures stay in
-`results/verify2-native-calls/`.
+effects need registered contracts. Checking only that immediate state missed
+a real composition gap: independently checked global wrappers began with an
+empty resource state and admitted the implicit put and RCU unlock. Neither
+load-only counterexample executed. The repair records held resources at
+global call sites and closes Native effects over visited local calls and
+explicit callback addresses with a linear worklist before acceptance. Pure
+globals and resource-free Native chains remain allowed. Existing registered
+hook/filter rules and typed-callback checks remain independent. Raw inputs
+and failures stay in `results/verify2-native-calls/`.

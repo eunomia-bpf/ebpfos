@@ -31,6 +31,52 @@ extern struct task_struct *bpf_task_acquire(struct task_struct *) __ksym;
 extern void bpf_task_release(struct task_struct *) __ksym;
 extern unsigned long native_call_task(const struct task_struct *) __ksym;
 unsigned long input;
+#if CASE == 24 || CASE == 29
+__attribute__((noinline)) int inner_resource_call(void)
+{
+ native_call_untracked_put();
+ return 17;
+}
+#elif CASE == 25 || CASE == 30
+__attribute__((noinline)) int inner_resource_call(void)
+{
+ native_call_untracked_unlock();
+ return 17;
+}
+#elif CASE == 26 || CASE == 28
+__attribute__((noinline)) int inner_resource_call(void)
+{
+ return native_call_zero();
+}
+#elif CASE == 27
+__attribute__((noinline)) int pure_global(unsigned long value)
+{
+ asm volatile("" : : "r"(value) : "memory");
+ return 17;
+}
+#endif
+#if CASE == 28 || CASE == 29 || CASE == 30
+__attribute__((noinline)) int middle_resource_call(void)
+{
+ return inner_resource_call();
+}
+#endif
+#if CASE == 31 || CASE == 32
+static long native_callback(unsigned long index, void *context)
+{
+#if CASE == 31
+ native_call_untracked_put();
+#else
+ native_call_zero();
+#endif
+ return 0;
+}
+__attribute__((noinline)) int callback_global(void)
+{
+ bpf_loop(1, native_callback, (void *)0, 0);
+ return 17;
+}
+#endif
 SEC("syscall") int entry(void *ctx)
 {
 #if CASE == 0 || CASE == 5
@@ -101,6 +147,46 @@ SEC("syscall") int entry(void *ctx)
  native_call_untracked_put();
  bpf_task_release(task);
  return 0;
+#elif CASE == 24
+ struct task_struct *task = bpf_task_acquire(bpf_get_current_task_btf());
+ if (!task) return 0;
+ int value = inner_resource_call();
+ bpf_task_release(task);
+ return value;
+#elif CASE == 25
+ bpf_rcu_read_lock();
+ int value = inner_resource_call();
+ bpf_rcu_read_unlock();
+ return value;
+#elif CASE == 26
+ return inner_resource_call();
+#elif CASE == 27
+ struct task_struct *task = bpf_task_acquire(bpf_get_current_task_btf());
+ if (!task) return 0;
+ int value = pure_global(input);
+ bpf_task_release(task);
+ return value;
+#elif CASE == 28
+ return middle_resource_call();
+#elif CASE == 29
+ struct task_struct *task = bpf_task_acquire(bpf_get_current_task_btf());
+ if (!task) return 0;
+ int value = middle_resource_call();
+ bpf_task_release(task);
+ return value;
+#elif CASE == 30
+ bpf_rcu_read_lock();
+ int value = middle_resource_call();
+ bpf_rcu_read_unlock();
+ return value;
+#elif CASE == 31
+ struct task_struct *task = bpf_task_acquire(bpf_get_current_task_btf());
+ if (!task) return 0;
+ int value = callback_global();
+ bpf_task_release(task);
+ return value;
+#elif CASE == 32
+ return callback_global();
 #endif
 }
 char LICENSE[] SEC("license") = "GPL";

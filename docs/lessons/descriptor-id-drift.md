@@ -26,6 +26,17 @@ object and diagnostic; no admission or execution belongs to that first load.
 
 ## What happened
 
+The October 29 VERIFY2 Native-call follow-up compiled fresh source objects but
+ran an optional target resolver against the reference-image BTF. Its numeric
+attach IDs were then used in two different execution images. Body checking
+could pass while cold binding failed with `EPROTOTYPE`; those failed setup
+records supply no function gain. The corrected setup takes the shared
+compiler outputs before that image-specific resolution and uses the existing
+loader’s name lookup in each guest. No new identity gate or target policy is
+added. Raw failed and corrected attempts stay in
+`results/verify2-native-calls/transitive-class-{before,after}/` and
+`transitive-class-names-{before,after}/`.
+
 The [October16 RT used-descriptor replay/CSVs](../../experiments/rt-live/descriptor-analysis.md)
 finds the complementary missing-row case: the typed current-task producer
 retains its source FUNC ID but the scalar binding table deliberately excludes

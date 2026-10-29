@@ -15,3 +15,10 @@ def test_native_reference_requires_an_effect_contract():
     diagnostic = 'native prototype cannot transfer a modeled reference'
     assert verifier_failure('3: (85) call task_reader#61100\n' + diagnostic) == (diagnostic, 3)
     assert classify(diagnostic) == 'ownership'
+
+
+def test_native_effects_cannot_hide_behind_a_global_call():
+    diagnostic = 'global function bridge cannot call native code with modeled resources held'
+    raw = '6: (85) call pc+12\nFunc#1 is safe for any args\n' + diagnostic
+    assert verifier_failure(raw) == (diagnostic, 6)
+    assert classify(diagnostic) == 'native_call_context'

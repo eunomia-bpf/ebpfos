@@ -1,7 +1,8 @@
-run,group,cases,admitted,executions,verdict,raw
-boundary-before,positive,9,2,512,pass,results/verify2-native-calls/boundary-before/candidate/positive.csv.gz
-boundary-before,negative,12,0,0,pass,results/verify2-native-calls/boundary-before/candidate/negative.csv.gz
-boundary-before,plain,1,0,0,pass,results/verify2-native-calls/boundary-before/candidate/plain.csv.gz
-boundary-after,positive,9,9,2304,pass,results/verify2-native-calls/boundary-after/candidate/positive.csv.gz
-boundary-after,negative,12,0,0,pass,results/verify2-native-calls/boundary-after/candidate/negative.csv.gz
-boundary-after,plain,1,0,0,pass,results/verify2-native-calls/boundary-after/candidate/plain.csv.gz
+check,verdict,elapsed_seconds,raw
+transitive-final-before,pass,38.321,results/verify2-native-calls/transitive-final-before-exit.json
+transitive-final-after,pass,43.044,results/verify2-native-calls/transitive-final-after-exit.json
+transitive-linux-names,pass,64.564,results/verify2-native-calls/transitive-linux-names-exit.json
+transitive-callx-final,pass,27.52,results/verify2-native-calls/transitive-callx-final-exit.json
+raw diagnostic extraction,pass,,results/verify2-native-calls/transitive-diagnostics-final.log
+Native storage fallback integration,pass,,results/verify2-native-calls/native-storage-final.log
+full make test,running; preceding run hit shared Lean/binding-test changes,,results/verify2-native-calls/make-test-transitive-land-exit.json

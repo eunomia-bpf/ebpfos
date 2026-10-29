@@ -1,23 +1,44 @@
-# Checked ordinary native calls, October 29
+# Checked ordinary Native calls
 
-The generic verifier rule moves **4 functions from trusted to verified** in the complete selected native-call permission class. Fresh compilation emitted all 30 components. All objects were freshly compiled for this class; both matched KVM kernels load those same objects.
+## Question
 
-| Selected class load tiers | Before | After |
-|---|---:|---:|
-| Verified components | 0 | 4 |
-| Trusted components | 30 | 26 |
-| Native components | 0 | 0 |
-| Distinct verified member functions | 0 | 4 |
-| Distinct trusted member functions | 36 | 32 |
+Can ordinary Native calls use their original C ABI while the upstream verifier checks their memory interface and preserves modeled resources across independently verified global functions?
 
-The gained functions are `arch_thaw_secondary_cpus_end`, `native_cpu_disable`, `tick_resume`, `tlb_remove_table_sync_rcu`. There are no losses in this class. These are class counts, not a whole-image or weakest-copy gain: copies outside this class were not measured. Native callees remain separate counted trust dependencies. The remaining 26 components reject for missing complete native memory contracts and load in the trusted tier. [Runs](runs.csv), [functions](functions.csv), [remaining class](class-order.csv).
+## Setup
 
-An administrator-loaded source component may call an ordinary native function with a complete memory interface provided by the native kernel BTF. Zero-input scalar/void calls have a trivial explicit interface. Other providers must declare `native:memory_contract`; their prototype and annotations must describe the memory requirements and satisfy the checker's preservation assumptions. The caller cannot supply this declaration. Arguments, scalar extension, records, bounds and results reuse the existing typed-callback checker. Prototype-only pointer results stay nullable and untrusted. Registered kfuncs keep their hook/filter permissions. Modeled references, locks, RCU, IRQ and preemption resources require registered effect contracts, including effects through implicit current-task or global arguments. The verifier records C/D use against each calling function. Native body safety, preservation of its contract, progress and source context discipline remain mixed-tier assumptions.
+The matched KVM kernels use source `765d0570f91dbc992406fa83b8534f383e6f3583`. The baseline omits the Native-call rule. The candidate adds the complete memory-interface rule and its transitive resource repair, landed as `1b7666c5f37799f3b108c5a7c605bf1d44e77545`. The tested source pair is that base plus the recorded VERIFY2 changes; concurrent unrelated kernel changes are not claimed as tested by these images.
 
-The discarded prototype-only diagnostic admitted one stack byte to a native reader requiring two. It was load-only and never executed; raw admission remains under `fixture-after-retry2/`. The final paired boundary runs pass, including buffer extent, forged caller-tag, ownership, implicit reference consumption, implicit RCU release, hook/filter and ordinary-program controls. Accepted fixture outputs agree with their native oracle. The pre-resource probe did not boot because available memory was below the required minimum; it supplies no admission evidence. [Control extract](controls.csv), [all KVM attempts](attempts.csv).
+The prepared images and fixtures live under `/workspaces/verify2-inputs`, with one kernel build directory. They use the W2 small census configuration, Os and full LTO. `CONFIG_FRAME_WARN=4096` changes a host compiler warning, not a verifier budget. Image/config hashes are in [config.json](config.json); raw QEMU commands retain the actual guest settings. Boundary fixtures use Clang 18's BPF target. The unchanged Linux source body uses the project compiler and Native packager with LLVM 18.1.3; actual executable identities remain in the raw results.
 
-In separate real KVM boots, the unchanged Linux `tlb_remove_table_sync_rcu` body publishes through the production entry link, waits for an actual RCU reader, and restores. The skip control observes the active reader; original, verified and restored calls observe that it finished. Its `synchronize_rcu` callee remains native. These bounded observations do not prove every execution. The existing fourteen-case indirect-call regression and its JIT instruction checks pass. No runtime check, wrapper, private verifier, interpreter, JIT or code cache is added.
+Unsafe fixtures are load-only and never execute. Accepted fixtures execute with expected outputs. Separate KVM checks publish the unchanged Linux `tlb_remove_table_sync_rcu` body through the production entry link, wait for an actual RCU reader, and restore the original entry. Its Native `synchronize_rcu` callee remains trusted. The callx regression uses the existing upstream verifier and JIT.
 
-The matched kernel source is `765d0570f91dbc992406fa83b8534f383e6f3583` plus this rule for the candidate, using one retained build directory and the W2 small census configuration (Os, full LTO). The earlier broad O2 build failed a native liveness frame warning and was replaced. `CONFIG_FRAME_WARN=4096` is a host compiler warning setting, not a raised verifier budget. The compiler recipe and actual recorded tool identities are retained in `results/verify2-native-calls/{class-compile-config,compiler-identities,tool-versions}.json`; these include the repository's modified code generator and native packager, with Ubuntu clang/opt 18.1.3. Concurrent kernel changes outside this paired source are not claimed as KVM-tested by this experiment.
+## Results
 
-Full `make test` passes: `results/verify2-native-calls/make-test-land-exit.json`. The compiler suite passes 361 cases and marks 198 unsupported; unsupported cases are not executed experiments. Earlier full-run failures and focused successful retries remain visible. All raw output is under `results/verify2-native-calls/`, including `boundary-before/`, `boundary-after/`, `class-before/`, `class-after-resources/`, `linux-final/` and `callx-final/`. The experiment configuration links its image hashes, source recipe and receipts. No full-image headline is changed.
+| Focused check | Result |
+|---|---|
+| Matched baseline and candidate boundary fixtures | Pass |
+| Direct and nested global resource consumption | Rejected |
+| Explicit callback resource consumption behind a global | Rejected |
+| Resource-free Native chains and callbacks | Execute with expected results |
+| Pure globals while the caller holds a reference | Execute with expected results |
+| Bounds, ownership, forged caller tags and hook/filter permissions | Reject unsafe controls |
+| Linux RCU entry publication, execution and restoration | Pass |
+| Existing indirect-call and JIT instruction checks | Pass |
+| Raw diagnostic classification and Native storage fallback integration | Pass |
+| Full make test | running; preceding run hit shared Lean/binding-test changes |
+
+[Focused receipts](controls.csv) link to the retained raw output. Current coverage is measured and reported only by MEASURE under [measurement.md](../../../docs/measurement.md). Earlier class diagnostic CSVs in this directory are historical; this report does not refresh them or derive current coverage from them.
+
+The rule requires a complete kernel-owned Native memory interface. Zero-input scalar/void calls have a trivial interface; other providers need a valid `native:memory_contract` and matching argument facts. Caller BTF cannot create that promise. Arguments and results reuse the existing typed-call checker, including bounds and ownership restrictions. Registered kfunc hook/filter permissions remain in force. Prototype-only pointer results remain nullable and untrusted.
+
+An immediate resource check alone missed a real composition bug: a caller held a reference or RCU protection and invoked an independently checked global wrapper around an implicit Native put or unlock. The preceding candidate admitted those load-only counterexamples; neither executed. The repair records held resources at global call sites and propagates visited Native effects through local calls and explicit callback addresses with a linear verifier worklist. It rejects incompatible global calls before acceptance and records C/D use in dependent functions. It does not enumerate indirect-call target sets or change runtime instructions.
+
+Earlier failures remain visible. A broad prototype-only experiment admitted an undersized buffer and was discarded without executing it. A source-entry setup used reference-image numeric BTF IDs in different execution images; the corrected Linux run uses the existing loader's name lookup. A callx retry stopped on an existing scratch directory before boot. Full-test attempts also caught an obsolete storage-refusal expectation and shared Lean/binding-test edits. The current storage control checks emitted Native relocations and preserves source types on physical mismatch; it grants no fabricated typed binding. The full rerun retries only collection races, never assertion failures. Its status at landing is recorded in the table; the preceding interrupted run is a failure and is not presented as a pass.
+
+## Limits
+
+Native callees still carry mixed-tier assumptions about body safety, interface preservation, progress and original context discipline. C/D use is recorded; this is not an unconditional proof of every source execution. Finite KVM runs establish the reported admissions, rejections and execution results. They establish no current whole-image coverage or performance claim. All earlier failed and unsafe load-only attempts remain under `results/verify2-native-calls/`.
+
+## Conclusion
+
+The generic upstream verifier rule now preserves its modeled-resource requirement through independently verified global calls and explicit callbacks. The observed wrapper gap is closed, focused unit/KVM checks pass. The required full make test was run; its current status and earlier shared-checkout failures are recorded above. No runtime check, per-function exception, adapter, separate verifier, interpreter, JIT or code cache is added. Missing complete Native provider contracts remain trusted-tier failures and form the next claimed class.

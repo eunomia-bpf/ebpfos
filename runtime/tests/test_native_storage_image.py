@@ -1,4 +1,4 @@
-"""Native storage uses the declared ELF when compiler BTF is detached."""
+"""Detached Native storage keeps symbol relocations until actual loading."""
 import json
 import os
 import subprocess
@@ -36,9 +36,17 @@ def test_native_storage_image(tmp_path):
         packager=build('component_link/native_component.cpp'),
         environment={'EBPFOS_TYPE_BTF': str(types), 'EBPFOS_NATIVE_IMAGE': ''})
     entries, refused = compile_components(catalog, ir, tmp_path / 'detached', **options)
-    assert not entries and len(refused) == 1
-    assert 'ambiguous static allocation' in (
-        tmp_path / 'detached/component-0/storage.log').read_text()
+    assert not refused and len(entries) == 1
+    bindings = json.loads((tmp_path / 'detached/component-0/storage.log').read_text())
+    assert any(row.get('symbol') == 'target' and row['status'] == 'ambiguous static allocation'
+               for row in bindings['bindings'])
+    assert any(row.get('symbol') == 'target' and row['status'] == 'native symbol relocation'
+               for row in bindings['bindings'])
+    # The compiler emits the unresolved Native reference. It must not replace
+    # that allocation with a private object or predict the loader's verdict.
+    symbols = run(['llvm-readelf-18', '-s', entries[0]['object']]).stdout.decode()
+    target = [line.split() for line in symbols.splitlines() if line.split()[-1:] == ['target']]
+    assert len(target) == 1 and target[0][-2] == 'UND'
     entries, refused = compile_components(catalog, ir, tmp_path / 'complete',
                                          native_image=image, **options)
     assert not refused and len(entries) == 1
@@ -46,8 +54,8 @@ def test_native_storage_image(tmp_path):
     assert any(row.get('symbol') == 'target' and row['status'] == 'typed kernel symbol'
                for row in bindings['bindings'])
     assert entries[0]['tier'] == 'auto'  # The real load decides its tier.
-    # Native identity does not authorize a wrong source type. Keep the
-    # existing refusal on the same production entry point.
+    # A wrong source type must not acquire the matched typed binding.
+    # Keep the source type and unresolved relocation for the actual loader.
     plugin = build('native_set/kernel_global_storage_pass.cpp', plugin=True)
     text = run(['llvm-dis-18', ir, '-o', '-']).stdout.decode()
     mismatch = tmp_path / 'mismatch.ll'
@@ -57,4 +65,11 @@ def test_native_storage_image(tmp_path):
         '-passes=ebpfos-native-kernel-globals,verify', str(mismatch), '-o',
         str(tmp_path / 'mismatch.bc')], capture_output=True,
         env={**os.environ, 'EBPFOS_TYPE_BTF': str(types), 'EBPFOS_NATIVE_IMAGE': str(image)})
-    assert result.returncode != 0 and b'physical layout mismatch' in result.stdout
+    assert result.returncode == 0 and b'physical layout mismatch' in result.stdout
+    bindings = json.loads(result.stdout)
+    assert any(row.get('symbol') == 'target' and row['status'] == 'native symbol relocation'
+               for row in bindings['bindings'])
+    assert not any(row.get('symbol') == 'target' and row['status'] == 'typed kernel symbol'
+                   for row in bindings['bindings'])
+    lowered = run(['llvm-dis-18', tmp_path / 'mismatch.bc', '-o', '-']).stdout.decode()
+    assert '@target = external global i32, section ".ksyms"' in lowered

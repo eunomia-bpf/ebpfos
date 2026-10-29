@@ -2,75 +2,56 @@
   "item": "X4",
   "lane": "VERIFY2",
   "failure_class": "native_call_permission",
-  "ranking": "../x4-component-contracts/class-order.csv",
-  "records": "results/screen-census-components-20261029/per-component.jsonl.gz",
-  "status": "Completed native-call rule; 4 selected-class functions moved from trusted to verified; 26 components still need complete native contracts.",
-  "rule": "Administrator-loaded source components may call an ordinary native function with a complete kernel-owned BTF memory contract, or a trivial zero-input scalar/void interface. The existing typed-callback checker checks arguments and results. Every registered kfunc retains hook/filter and effect restrictions.",
-  "facts": "The native provider BTF owns native:memory_contract: its prototype and argument annotations describe every memory precondition. Caller BTF cannot supply that promise. The original native C ABI is retained; no wrapper or instruction is added.",
-  "safety": "Held modeled references, locks, RCU, IRQ and preemption resources require registered effect contracts, including effects through implicit current-task or global arguments. Direct args cannot transfer managed references. Prototype-only pointer results remain nullable and untrusted. Calling functions record options C and D; native callee safety and progress remain mixed-tier trust assumptions.",
+  "status": "Completed generic Native interface rule and transitive modeled-resource repair; focused unit and KVM checks pass.",
+  "kernel_base": "765d0570f91dbc992406fa83b8534f383e6f3583",
+  "kernel_commit": "eeb888c707c3dc5272b1dff8af1378fa70252ca0",
+  "resource_repair_commit": "1b7666c5f37799f3b108c5a7c605bf1d44e77545",
+  "rule": "Ordinary Native calls use complete kernel-owned memory interfaces and existing typed-call checks. Held modeled resources require registered effect contracts, including through independently checked globals and explicit callbacks.",
   "implementation": [
     "kernel/kernel/bpf/verifier.c",
-    "kernel/kernel/bpf/btf.c",
-    "kernel/include/linux/btf.h",
+    "kernel/kernel/bpf/native_call_resources.h",
     "kernel/include/linux/bpf_verifier.h"
   ],
+  "scope": "Calling and transitively dependent functions record C/D. Native body safety, contract preservation, progress and original context discipline remain mixed-tier trust assumptions.",
   "inputs": "/workspaces/verify2-inputs",
-  "raw": "results/verify2-native-calls",
-  "measurement": "Freshly compile the entire selected failure class. Compare identical emitted objects on matched before/after kernels using the production component loader. This measures the class, not whole-image weakest-copy gains. Execute dedicated fixtures and one unchanged Linux source entry through the production entry-link transaction.",
-  "limits": "Counts cover only the freshly compiled selected class, not whole-image weakest-copy totals. Native callees remain separate trusted dependencies whose bodies and contract preservation are assumed. KVM execution is bounded evidence, not a proof of all source equivalence or progress.",
-  "kernel_base": "765d0570f91dbc992406fa83b8534f383e6f3583",
-  "kernel_config": "Matched W2 small census config, Os and full LTO, CONFIG_FRAME_WARN=4096; no verifier budget change. The earlier broad O2 configuration failed its liveness host-frame warning and was replaced.",
   "build_directory": "/workspaces/verify2-inputs/kernel-build",
-  "compiler_identities": "results/verify2-native-calls/compiler-identities.json",
-  "compile_recipe": "results/verify2-native-calls/class-compile-config.json",
-  "counterexamples": [
-    "An unmarked one-byte buffer passed to a native two-byte reader is rejected; a broad prototype-only diagnostic admitted it and was discarded. Never executed.",
-    "A caller-declared provider tag cannot replace a missing native kernel BTF tag.",
-    "Implicit RCU release and current-task reference consumption are load-only negative controls."
-  ],
-  "test_commands": [
-    "make -j2 test PYTHON=/workspaces/u-inputs/test-venv/bin/python LIT_JOBS=4",
-    "runtime/tests/test_native_call_kvm.py with each matched image",
-    "runtime/tests/test_native_call_linux_kvm.py with original, verified and restored Linux entry",
-    "tools/componentizer/tests/callx/test_guest.py on candidate image"
-  ],
-  "verified_function_gain": 4,
-  "gained_functions": [
-    "arch_thaw_secondary_cpus_end",
-    "native_cpu_disable",
-    "tick_resume",
-    "tlb_remove_table_sync_rcu"
-  ],
-  "remaining_classes": {
-    "native_call_contract": 26
+  "kernel_config": "Matched W2 small census configuration, Os and full LTO; CONFIG_FRAME_WARN=4096 changes a host warning, with no verifier budget change.",
+  "raw": "results/verify2-native-calls",
+  "coverage": "MEASURE alone measures current coverage under docs/measurement.md. Earlier committed class diagnostics remain historical and are not current coverage results.",
+  "make_test_receipt": "results/verify2-native-calls/make-test-transitive-land-exit.json",
+  "make_test": {
+    "rc": 2,
+    "argv": [
+      "make",
+      "-j2",
+      "test",
+      "PYTHON=/workspaces/verify2-inputs/test-python",
+      "LIT_JOBS=4",
+      "LIT=env -u PYTEST_ADDOPTS /workspaces/verify2-inputs/test-venv/bin/python -c 'from lit.main import main; main()'"
+    ],
+    "start": 1793315954.3621893,
+    "end": 1793317261.1610935,
+    "environment": {
+      "PYTEST_ADDOPTS": "-n4 --dist=loadscope"
+    }
   },
-  "make_test_receipt": "results/verify2-native-calls/make-test-land-exit.json",
+  "full_suite_status": "running; preceding run hit shared Lean/binding-test changes",
+  "focused_receipts": [
+    "results/verify2-native-calls/transitive-final-before-exit.json",
+    "results/verify2-native-calls/transitive-final-after-exit.json",
+    "results/verify2-native-calls/transitive-linux-names-exit.json",
+    "results/verify2-native-calls/transitive-callx-final-exit.json"
+  ],
+  "compiler_identities": "results/verify2-native-calls/transitive-compiler-identities.json",
   "kernel_images": {
     "before": {
       "image_sha256": "172e9ce6aee374e6093897bdac6b7416e2053e07b23631b909bce8a3f476cb31",
       "config_sha256": "ab171e76817091f57faa70a7db7be52097af39e8d0000fab2489ef76cd159de9"
     },
     "after": {
-      "image_sha256": "dc04a815500cc56168ce0825408efc1522452d9eae0040292ab59739f4645109",
+      "image_sha256": "c7bd86c3f685236520139a087c5dcbab1cdcce16796158b6598b48a81862cb16",
       "config_sha256": "ab171e76817091f57faa70a7db7be52097af39e8d0000fab2489ef76cd159de9"
     }
   },
-  "scope_record": "functions.csv records observed options; compiler-recipe scope completeness is not asserted",
-  "kernel_commit": "eeb888c707c3dc5272b1dff8af1378fa70252ca0",
-  "make_test": {
-    "rc": 0,
-    "start": 1793309527.5983534,
-    "end": 1793311084.3247867,
-    "argv": [
-      "make",
-      "-j2",
-      "test",
-      "PYTHON=/workspaces/verify2-inputs/test-venv/bin/python",
-      "LIT_JOBS=2",
-      "LIT=env -u PYTEST_ADDOPTS /workspaces/verify2-inputs/test-venv/bin/python -c 'from lit.main import main; main()'"
-    ],
-    "environment": {
-      "PYTEST_ADDOPTS": "-n4 --dist=loadscope"
-    }
-  }
+  "limits": "KVM execution is bounded evidence, not a proof of all source executions or progress. No coverage count is reported by this mechanism lane."
 }

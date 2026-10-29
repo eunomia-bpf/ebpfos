@@ -42,6 +42,8 @@ def classify(text):
         return 'native_call_contract'
     if text == 'native prototype cannot transfer a modeled reference':
         return 'ownership'
+    if re.fullmatch(r'global function \S+ cannot call native code with modeled resources held', text.strip()):
+        return 'native_call_context'
     if re.search(r'^kernel func \S+ requires RCU critical section protection\b',text):
         return 'program_context'
     if re.search(r'^R\d+ tried to subtract pointer from scalar\b',text):

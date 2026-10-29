@@ -39,7 +39,7 @@ def test_native_calls(request, tmp_path):
     run(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/native_call_check.c',
          library, '-lelf', '-lz', '-lzstd', '-o', driver])
     files = {'driver': driver, 'fixture.ko': inputs / 'module/native_call_fixture.ko'}
-    for case in (*range(20), 22, 23):
+    for case in (*range(20), *range(22, 33)):
         obj = tmp_path / f'case-{case}.o'
         run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fno-delete-null-pointer-checks',
              *includes, f'-DCASE={case}', '-c', ROOT / 'runtime/tests/native_call_entry.c',
@@ -47,8 +47,8 @@ def test_native_calls(request, tmp_path):
         files[obj.name] = obj
     # Every failed fixture is load-only. Native Linux source targets are never
     # executed by this test or the separate admission experiment.
-    positive = (0, 1, 2, 3, 4, 9, 13, 14, 16)
-    negative = (6, 7, 8, 10, 11, 12, 15, 17, 18, 19, 22, 23)
+    positive = (0, 1, 2, 3, 4, 9, 13, 14, 16, 26, 27, 28, 32)
+    negative = (6, 7, 8, 10, 11, 12, 15, 17, 18, 19, 22, 23, 24, 25, 29, 30, 31)
     launch = '/bin/busybox insmod /fixture.ko > /output/module.log 2>&1\necho $? > /output/module.rc\n'
     for label, cases, flags in [('positive', positive, '--execute'),
                                 ('negative', negative, ''), ('plain', (5,), '--plain')]:
@@ -76,7 +76,7 @@ def test_native_calls(request, tmp_path):
     for label in ('positive', 'negative', 'plain'):
         assert read(label + '.rc').strip() == '0', read(label + '.log')
     loaded = [r['loaded'] for r in rows('positive.csv')]
-    assert loaded == (['0', '0', '0', '0', '1', '0', '1', '0', '0'] if baseline else ['1'] * 9), loaded
+    assert loaded == (['0', '0', '0', '0', '1', '0', '1', '0', '0', '0', '1', '0', '0'] if baseline else ['1'] * len(positive)), loaded
     for label, count in [('negative', len(negative)), ('plain', 1)]:
         result = rows(label + '.csv')
         assert len(result) == count and all(r['loaded'] == '0' for r in result), result
@@ -90,12 +90,12 @@ def test_native_calls(request, tmp_path):
         assert len(data) == 256
         for row in data:
             value = int(row['input'])
-            if case == 1:
+            if case in (1, 26, 28):
                 expected = 41
             elif case == 2:
                 small = (value & 255) - (256 if value & 128 else 0)
                 expected = (small * 7 + ((value >> 5) & 65535) * 11) & 0xffffffff
-            elif case in (3, 13):
+            elif case in (3, 13, 27, 32):
                 expected = 17
             elif case == 9:
                 expected = 73 if value else 0
@@ -116,5 +116,7 @@ def test_native_calls(request, tmp_path):
     assert 'stack' in read('negative-7.verifier')
     assert 'lock-held target contract' in read('negative-10.verifier')
     assert 'native prototype cannot transfer a modeled reference' in read('negative-11.verifier')
+    for index in range(12, 17):
+        assert 'cannot call native code with modeled resources held' in read(f'negative-{index}.verifier')
     assert "relies on verifier option C" in read('positive-0.verifier')
     assert "relies on verifier option D" in read('positive-0.verifier')
