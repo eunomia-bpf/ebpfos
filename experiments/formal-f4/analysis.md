@@ -1,5 +1,46 @@
 # F4: paper and related work
 
+The in-place transfer paper and supplied positioning update is merged in
+`0674b1d11e1963754a6c8abeb635466ed8b99d52`, integrated with the coordinator's
+approved boot design by `a4f15fae3c69185b911261dc72c654a07843262e` before push.
+The paper names static read/write ordering, exact same-heap refinement,
+wrong-order data-loss witnesses, arbitrary finite record field effects,
+byte frames, source/target bounds and modeled store counts.
+
+Continuation and available epochs retain static plan/default/readiness and
+original global boundary facts. Compaction's current spare capacity is
+separated from a stronger explicit clear. Exact full-byte return states the
+old zero-tail premise; complete added-field independence states retained-input
+and ambient agreement. The concrete host discharges both growth and cleared
+return plan/current-storage obligations. The eBPFOS fragment derives a
+current-heap step from certified original code and original field authority;
+the rolling result remains local payload conversion beside remote-resource
+contracts. Every new theorem names its checked Lean declaration.
+
+The larger-contribution discussion uses these algorithm/refinement results
+with the existing state-transfer and separation foundations. Eleven supplied
+RELWORK rounds, partial-reading qualifications and limits are unchanged; no
+new search, priority claim or reading-coverage claim was added. The native
+same-array example is finite execution evidence, not an allocation, pointer,
+C-loop/compiler, JIT or weak-memory proof. Copy/store counts do not imply
+native instruction or elapsed-time bounds.
+
+`make formal` and a fresh-directory Tectonic build pass. Raw TeX warnings
+remain in `results/formal-inplace-paper/host-paper-build.log`. Final frozen
+Lean and LaTeX sources build together in real KVM under
+`results/formal-inplace-paper/paper/`: formal=0 paper=0. The recovered F1
+host/compiler suite (including retained initial missing-input failures and
+all affected-case retries) and new native same-array KVM run passed; only
+paper/docs/guest recipe changed after F3. No old test list or native fixture
+was replayed, and no generated PDF/cache was committed.
+
+Coordinator commits arriving during push were integrated through committed
+trees while preserving pending C5/L2/W4/F4 rows and raw instruction additions.
+Their boot-design changes do not change the frozen formal project or claim
+a boot proof in this paper. The raw proof/paper source recipe is
+`inplace-config.json`. F1 through F4 of this one-buffer extension are complete.
+
+
 The finite-transfer paper and related-work update is merged in
 `97bff88f1e8a3f1a8c6675cf68fce9ebcd452a49`. The paper names the exact checked
 copy-plan effects, complete byte frames, disjoint-plan order independence,

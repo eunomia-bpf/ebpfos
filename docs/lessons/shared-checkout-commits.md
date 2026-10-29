@@ -634,4 +634,10 @@ append-only instruction document, the missing incoming committed text was
 appended to the live file rather than replacing another lane's pending W4
 paragraph. The index incorporated the incoming committed text while retaining
 foreign staged state. No branch, worktree, stash, reset or foreign text removal
-was needed. The completed instance analysis records both parents' context.
+was needed. The completed instance analysis records both parents' context. A later
+coordinator change also updated clean design files and the shared schedule;
+the committed trees merged independently of pending working rows. Incoming
+design text was integrated, pending schedule rows were retained by their keys,
+and two independent instruction additions were concatenated only after the
+three-way conflict showed an empty base block. No pending text was selected
+for the committed merge or discarded from the working document.

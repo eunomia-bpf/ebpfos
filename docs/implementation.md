@@ -17,7 +17,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 - **Binding.** Binding works per task (through the syscall table) and per object (at open).
 - **Native versions.** Native versions are built from source and relinked live, including syscall entry, page fault, `__switch_to` and virtio-blk.
 - **Components.** The component command packages entry programs with their members. It checks callback selection and link-time compatibility. Disjoint table bindings compose.
-- **Formal.** The movable Lean project proves scoped consistency, local composition, mixed trust and conditional return, with finite byte-copy algorithms and three instance interpretations. The paper names checked declarations; native allocation, compiler/JIT and weak-memory interfaces remain explicit.
+- **Formal.** The movable Lean project proves scoped consistency, local composition, mixed trust and conditional return, including snapshot and in-place byte-copy algorithms. Three instance interpretations and the paper name checked declarations; native allocation, compiler/JIT and weak-memory interfaces remain explicit.
 - **Tooling.** There is one evaluation command, a KVM guest package, and the pytest and lit tests.
 
 ## Schedule
@@ -48,7 +48,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | F1 | **Done:** one-buffer transfer refines snapshot semantics under proved static order; arbitrary finite growth/compaction fields, frames, counts and bounds check; recovered full tests and final KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** one-buffer epoch and available continuation; current-data compaction and explicit retired-tail clearing, exact zero-tail return and added-field independence are proved; recovered full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | **Done:** concrete same-heap growth/return epochs, certified original store steps and local rolling batches are proved; native current-data/clear/exactness guards and final KVM pass with recovered full tests; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
-| F4 | **Done:** paper and supplied RELWORK positioning name finite copy/record algorithms, exact modeled store bounds, continuation/return and three concrete instance obligations; full tests and final proofs/paper KVM pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
+| F4 | **Done:** paper and supplied RELWORK positioning name in-place ordering, bounded record effects, explicit spare-capacity return and three same-buffer interpretations; recovered full tests and final proofs/paper KVM pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 
 Later, and not scheduled now:
 - new KOperations, which are deferred.
