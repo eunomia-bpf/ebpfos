@@ -998,3 +998,9 @@ Recorded 2026-10-28. docs/implementation.md is now a schedule of the features st
 > (about the Longhorn snapshots) 你来删除啊????
 
 Recorded 2026-10-28. The schedule in docs/implementation.md has no dates. Lanes work their items strictly in order and aim to finish tonight. The coordinator deleted the system-generated expansion snapshots of the eBPFOS workspace volume, and Longhorn is purging them.
+
+> 旧报告目录已在清理时删除，所以日报和周报不再写文件，改成每天在聊天里给三行；周报定时任务已删掉 要写文件. 不要删除. 只有这个日报周报
+
+> 讲解完整进度
+
+Recorded 2026-10-29. The daily and weekly reports stay as files in docs/reports/. They were restored from the commit before the cleanup that removed them (a702fb6efb), and the coordinator writes them again. Only these reports are kept; per-step reports stay stopped.
