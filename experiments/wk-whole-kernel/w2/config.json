@@ -156,5 +156,24 @@
     "raw": "results/wk-w2-current-build/whole-link-11",
     "scope": "native boot and BusyBox pass; complete linked preparation clears original helper ABI mismatch then stops on a no-return C subprogram missing a final eBPF boundary before publication",
     "host_tests": "results/wk-w2-current-build/make-test-native-calls.log"
+  },
+  "source_boundaries": {
+    "inputs": "/workspaces/wk-inputs/w2-unreachable",
+    "recipe": "/workspaces/wk-inputs/w2-unreachable/recipe.json",
+    "kernel_image": "same native image and source IR as trusted_native_calls",
+    "backend_patch": "tools/componentizer/whole_kernel/llvm_bpf/unreachable-exit.patch",
+    "rule": "after instruction selection give terminal unreachable IR blocks an eBPF exit before frame lowering; no source execution path gains a check; llvm.trap lowering is unchanged",
+    "regression": "tools/componentizer/whole_kernel/test_unreachable_exit.py",
+    "tests": "results/wk-w2-current-build/unreachable-after-regression-02.log",
+    "scope": "full compilation succeeds; KVM accepts the repaired subprogram boundary then rejects trusted entry replacement under the no-return return-hook restriction before publication",
+    "host_tests": "results/wk-w2-current-build/make-test-unreachable.log"
+  },
+  "noreturn_entries": {
+    "inputs": "/workspaces/wk-inputs/w2-noreturn",
+    "kernel_patch": "/workspaces/wk-inputs/w2-noreturn/noreturn.patch",
+    "recipe": "/workspaces/wk-inputs/w2-noreturn/recipe.json",
+    "rule": "trusted source entry replacement preserves the native no-return contract and installs no return hook; verified replacement and return hooks retain the existing restriction",
+    "scope": "native boot and BusyBox pass; all objects load; full entry transaction returns EPROTOTYPE before publication",
+    "raw": "results/wk-w2-current-build/whole-link-13"
   }
 }

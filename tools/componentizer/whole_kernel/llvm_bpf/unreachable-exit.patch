@@ -1,0 +1,27 @@
+--- a/llvm/lib/Target/BPF/BPFISelDAGToDAG.cpp
++++ b/llvm/lib/Target/BPF/BPFISelDAGToDAG.cpp
+@@ -14,2 +14,3 @@
+ #include "BPF.h"
++#include "BPFInstrInfo.h"
+ #include "BPFRegisterInfo.h"
+@@ -58,3 +59,19 @@
+     Subtarget = &MF.getSubtarget<BPFSubtarget>();
+-    return SelectionDAGISel::runOnMachineFunction(MF);
++    bool Changed = SelectionDAGISel::runOnMachineFunction(MF);
++    // An IR unreachable terminator has no execution semantics. Its machine
++    // block still needs an eBPF boundary instead of falling into the next
++    // subprogram. Do this before frame lowering, including at -O0. Explicit
++    // llvm.trap operations keep their own lowering and are not changed here.
++    for (MachineBasicBlock &MBB : MF) {
++      const BasicBlock *BB = MBB.getBasicBlock();
++      if (!BB || !isa<UnreachableInst>(BB->getTerminator()) || !MBB.succ_empty())
++        continue;
++      auto Last = MBB.getLastNonDebugInstr();
++      if (Last != MBB.end() && Last->isTerminator())
++        continue;
++      DebugLoc DL = Last == MBB.end() ? DebugLoc() : Last->getDebugLoc();
++      BuildMI(MBB, MBB.end(), DL, Subtarget->getInstrInfo()->get(BPF::RET));
++      Changed = true;
++    }
++    return Changed;
+   }
