@@ -46,7 +46,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | F1 | **Done:** finite-width byte read/store, retained-field format compatibility and nonwrapping readable-field containment are proved; full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** whole field-reader ISA/source refinement, captured reads through environment writes, all-byte visibility and read-only local obligations are proved; full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | **Done:** actual LLVM/ELF field-reader certificates and byte decoder contracts are checked; full shared-tool tests, KVM proofs/native examples and verified/JIT native comparisons with interleaved private updates pass; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
-| F4 | **Done:** paper/RELWORK positioning name retained in-flight formats, exact decoder traces, old-reader delivery, neighbor-only failure and joined node/queue/storage return; full tests and final proofs/paper KVM pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
+| F4 | **In progress:** paper and supplied RELWORK positioning name finite byte records, complete exported field readers, interleaved load/return and the private/public decoder distinction; host proofs/paper pass and final combined KVM is running. | FORMAL |
 
 Later, and not scheduled now:
 - bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;

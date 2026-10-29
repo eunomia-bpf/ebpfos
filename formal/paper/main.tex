@@ -33,6 +33,11 @@ private implementation fields and representation return to the same evolving
 system. A resource-parametric result also covers storage and
 messages, including version-labelled rolling-request traces; native object,
 plugin and rolling-node examples exercise the corresponding protocols.
+Finite-width byte proofs also connect retained fields to complete executions
+of a restricted LLVM/eBPF field-reader class, with environment writes allowed
+between load and return. Generated certificates use original source definitions
+and complete ELF function bodies; kernel executions compare the verified/JIT
+readers with native compilation of the same C bodies.
 This draft distinguishes checked results from
 remaining goals and from implementation obligations. It makes no claim that
 the Linux implementation already discharges all these obligations.
@@ -965,13 +970,112 @@ kernel instructions or silently remove surrounding-code contracts.
 The kernel experiment loads both versions in the verified tier, co-runs them
 in separate cgroups, upgrades one scope and returns to its retained old code.
 The other scope keeps its generation and a native peer keeps its results.
-The current Lean project also builds in KVM on the full development kernel.
-Lake segfaulted in the minimal entry-link kernel, so proof compilation and
-actual BPF execution use separate guests. A first program layout passed the
+The Lean project also builds in KVM on the full development kernel.
+Lake segfaulted in the minimal entry-link kernel, so that scalar experiment
+used separate guests for proof compilation and entry-link execution.
+A first program layout passed the
 verifier but failed linking with a prototype mismatch; using the existing
 named-subprogram ABI fixed it without weakening the check. Raw failures and
 the successful run remain recorded. This is a restricted verified-body
 instance under explicit native platform contracts, not whole-kernel verification.
+
+\paragraph{Byte records and original field readers.}
+The constant leaves above do not access memory. A second whole-function class
+does: one ordinary aligned 32-bit load from the original argument plus a
+nonnegative constant field offset, returned as either a 32-bit result or its
+64-bit zero extension. Its instruction body is LDXW followed by EXIT. The
+general byte model lives in \texttt{Core/Bytes.lean}, without kernel imports.
+Bytes have eight bits, retained values have 32 bits, and argument addresses
+have 64 bits. The little-endian model gives one load its four-byte value;
+it does not split a hardware load into four mediated calls.
+
+\begin{theorem}[Finite-width retained fields]
+\lean{Replacement.Bytes.write_read} proves read-after-write for every 32-bit
+value and arbitrary surrounding memory. \lean{Replacement.Bytes.record_value}
+and \lean{Replacement.Bytes.record_compatible} prove that every producer's
+eight-byte record decodes to its retained value, regardless of the following
+private word. \lean{Replacement.Bytes.address_no_wrap} and
+\lean{Replacement.Bytes.field_extent} derive the field's nonwrapping address
+and four-byte containment from the original object's extent.
+\end{theorem}
+
+\begin{theorem}[Interleaved field-reader refinement]
+\lean{Replacement.EBPFOS.FieldReader.source_refinement} maps every certified
+instruction/environment execution from a valid reader state to its load/return
+source trace, under the original nonwrapping object extent and contained field.
+\lean{Replacement.EBPFOS.FieldReader.field_execution} constructs a complete
+two-instruction execution for any initial result register and byte memory.
+\lean{Replacement.EBPFOS.FieldReader.read_then_environment} constructs a load,
+arbitrary environment memory change, and return of the captured load value.
+\end{theorem}
+The source return uses the saved result, never a fresh read at return time.
+Environment steps model other work in this function's projection and may
+change memory even after its load. A whole-system implementation bridge must
+retain that work's own observations; the local projection does not justify
+erasing foreign I/O. These are sequentially consistent instruction semantics,
+not a C data-race, weak-memory or JIT correctness theorem.
+
+\begin{theorem}[Field authority and local obligations]
+\lean{Replacement.EBPFOS.FieldReader.access_readable} derives authority for
+all four accessed bytes from the original readable-object borrow.
+\lean{Replacement.EBPFOS.FieldReader.read_noninterference} proves equal load
+results when all scope-visible bytes agree and the borrow lies in that region.
+\lean{Replacement.EBPFOS.FieldReader.local_certificates} derives own/peer
+invariant preservation and read/read commutation for the direct-read body.
+\lean{Replacement.EBPFOS.FieldReader.compiled_read} connects a complete
+certified execution to that body's actual general-calculus read result, given
+the original argument's resolution.
+\end{theorem}
+Being read-only supplies no authority to observe another scope's private
+bytes. Alignment, extent, ownership and lifetime are semantic facts about the
+original argument. No bounds, permission or version test is added to the reader.
+
+The existing LLVM effects exporter now recognizes this entire source class.
+It follows constant GEPs and bitcasts using the original data layout and checked
+offset arithmetic, and rejects every other executable source instruction.
+It also reads the complete eBPF ELF function extent. Lean checks every emitted
+instruction field against the source offset. Tests reject both a wrong-field
+object and a source store paired with an otherwise matching pure-load object;
+the latter prevents ignoring an unmodeled source effect. Volatile/atomic loads,
+dynamic offsets, extra binary instructions and arbitrary encoders are outside
+the accepted class. This extends the shared proof exporter, without a separate
+kernel verifier, JIT or per-function lowering patch.
+
+\begin{theorem}[Actual exported readers and logical compatibility]
+\lean{Replacement.EBPFOS.Generated.FieldKey32.certificate},
+\lean{Replacement.EBPFOS.Generated.FieldKey64.certificate} and
+\lean{Replacement.EBPFOS.Generated.FieldPrivate32.certificate} certify the
+whole exported reader bodies, at offsets zero, zero and four respectively.
+\lean{Replacement.EBPFOS.FieldRecords.compiled_decoder} constructs the public
+readers' complete executions for every key, private word and valid physical
+base address. \lean{Replacement.EBPFOS.FieldRecords.byte_contract_and_code}
+joins this execution with all-version byte-format compatibility.
+\lean{Replacement.EBPFOS.FieldRecords.compiled_private} proves the private
+reader's execution, whereas
+\lean{Replacement.EBPFOS.FieldRecords.private_is_not_public} proves that
+using it as the public-key decoder violates that compatibility contract.
+\end{theorem}
+The negative result separates correct translation and memory-safe access from
+correct logical interpretation: a reader that returns the private value 12
+cannot decode a public key 11. The byte interpretation is also available to
+the shared-memory and rolling models through
+\lean{Replacement.Plugin.Queued.byte_histories} and
+\lean{Replacement.Rolling.Queued.byte_formats}. It does not extract their
+native queues or serializers.
+
+The C readers in \texttt{Instances/Examples/field\_readers.c} are shared
+unchanged by the standalone byte example, native comparison object and BPF
+fixture. Only the BPF parameters receive static nonnull argument tags. Test
+anchors obtain an original map-value pointer; their setup is outside the leaf
+bodies and is not inserted into a Linux call path. A real KVM run admits these
+functions through the ordinary verifier, observes their JIT code, and compares
+calls with native compilation of the same bodies, including high-bit and
+boundary values. It also reads the retained key while another thread repeatedly
+updates the record's private word. These are finite differential experiments,
+separate from the all-value ISA/byte proofs. They do not prove the JIT, native
+ABI, caller ownership or a whole-kernel execution bridge. LLVM parsing and ELF
+extraction remain trusted inputs to the restricted source interpretation; the
+LLVM/C frontend and original argument lifetime are not mechanized here.
 
 \paragraph{In-process shared memory.}
 \lean{Replacement.Plugin.tenant_guarantees} applies local certificates to
@@ -1195,8 +1299,9 @@ and guest runs exercise separate concerns and are not substituted for proofs.
 The native examples are native/trusted illustrations rather than verified-tier
 instances. Their build recipes and exact limits live with the instance sources.
 
-The eBPFOS scalar instruction/source and entry bridge is checked and exercised
-in the kernel. Extending it to arbitrary bodies remains implementation work,
+The eBPFOS scalar instruction/source and entry bridge and the restricted
+field-reader instruction/byte interpretation are checked and exercised in the
+kernel. Extending them to arbitrary bodies remains implementation work,
 not an external blocker. This paper reports checked sufficient conditions,
 a restricted verified-body instance and the two additional models, not a
 completed static checker for arbitrary changed Linux code. It also makes no universal
@@ -1204,8 +1309,9 @@ priority claim, no proof-size or checking-cost comparison without a current
 measurement, and no runtime performance claim from a proof build.
 Model controller bounds do not establish fairness or eventual quiescence.
 Logical object lifetime, retained method/layout compatibility and draining are
-checked; physical allocation, byte initialization and native ownership
-extraction remain contracts. Unrestricted migration and the Linux memory
+checked. The finite-width record model proves byte initialization and reading
+for its explicit encoder; arbitrary native allocation/initialization and
+ownership extraction remain contracts. Unrestricted migration and the Linux memory
 model remain outside the checked fragment. These are limits on the theorem's
 application, not conclusions inferred from a passing load or finite stress run.
 

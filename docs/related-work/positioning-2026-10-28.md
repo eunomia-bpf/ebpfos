@@ -502,6 +502,22 @@ native queue/serializer or network progress proof. This extends the checked
 resource contract using compatibility and lifetime foundations; it is not a
 priority claim about message-format retention. All eleven supplied rounds and
 their partial-reading limits remain unchanged, with no further search.
+The finite-width extension now proves little-endian four-byte load/store and
+retained-key interpretation for every 32-bit key/private word, with nonwrapping
+original argument addresses. The shared effects exporter accepts a restricted
+whole LLVM field-reader definition and emits its complete ELF instruction
+fields. `FieldReader.source_refinement` handles environment writes between
+load and return by retaining the value actually loaded; `FieldRecords`
+connects generated code to the byte decoder contract. A checked private-field
+reader is still not a public-key decoder, distinguishing correct translation
+and memory safety from logical compatibility. Real verified/JIT calls in KVM
+match native compilation of the same original C bodies, including retained
+reads during private-word updates. These finite experiments do not prove the
+JIT or native C semantics; arbitrary producers/serializers, frontend/extraction,
+caller ownership and whole-system foreign observations remain interfaces.
+This closes a restricted byte/reader gap, not general compiler correctness or
+the full automatic arbitrary-change checker. It adds no runtime access guard,
+priority claim or search round; RELWORK's supplied reading limits are intact.
 Its typed lifetime model connects method selection to a surviving object's
 layout, while ordinary reference ownership permits transfer and final draining.
 Returning the factory preserves objects created since capture. This is part of

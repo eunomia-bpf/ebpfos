@@ -9,8 +9,8 @@ Build the paper here with `make TECTONIC=tectonic`. Output defaults to
 and copies the PDF only after success; an older PDF cannot masquerade as this
 build's output. No generated PDF or TeX cache is committed.
 
-The eBPFOS instance includes compiler-emitted scalar instruction/source
-certificates and a scoped-entry bridge, exercised in the kernel. Native
+The eBPFOS instance includes compiler-emitted scalar and field-reader
+instruction/source certificates and a scoped-entry bridge, exercised in the kernel. Native
 extraction, JIT and lifecycle contracts remain explicit; arbitrary kernel
 bodies are outside that checked fragment.
 
@@ -95,3 +95,17 @@ bytes before each consumer deployment and illustrates both directions without
 a version guard. General native queue, serializer, malformed-input and network
 progress interfaces remain explicit. Supplied RELWORK foundations/reading
 limits are preserved in the larger-contribution section; no search was added.
+
+The byte/reader section names the finite-width little-endian record proofs,
+nonwrapping original field address, complete load/return refinement with
+interleaved environment writes, all-byte authority and read-only local
+certificates. Actual LLVM/ELF readers have checked decoder executions for every
+32-bit retained/private value; the private-field reader supplies a checked
+failure of public-key compatibility despite its correct translation. Original
+C bodies are shared between native and BPF fixtures. KVM comparisons exercise
+verified/JIT calls and overlapping private updates. These finite executions
+do not replace the instruction proofs or discharge frontend, extraction,
+native caller/lifetime, JIT or arbitrary queue/serializer contracts. The
+function-local environment projection must preserve foreign observations when
+lifted to the whole system. The related-work assessment records this restricted
+gain without a new literature search or priority claim.
