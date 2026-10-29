@@ -89,10 +89,26 @@ inside its operation. The owner hands off under its existing mutex, and
 concurrent Native/canary callers retain their respective choices. There is no
 new lock or choice check in the cached method call.
 
+File opens cache the choice in `file->f_op`, separately from the shared inode.
+Socket creation and accept cache it in `socket->ops`, separately from protocol
+state. Object predicates receive the actual file or socket handle identity.
+Accept starts from the listener's original table and resolves the
+accepting operation's choice after the protocol has created the new socket,
+before publishing the handle. The listener retains its own table and lease.
+Open propagates rule-resolution failures instead of silently publishing an
+unselected handle. Cached read, fsync, send, receive and mmap dispatch sites
+are unchanged. Passing or duplicating a descriptor shares that handle and
+its choice; it does not create another binding. Removing a rule affects new
+handles; with no other selection, they are Native. Existing handles retain
+their choices and code leases through release. Shared inode, address-space
+and superblock methods keep their own owner protocols; a handle choice does
+not rewrite those shared pointers.
+
 These are runtime binding protocols, not complete Linux lifetime admission.
-An owner must supply exclusion and a genuine no-operation-in-flight boundary;
-the API does not manufacture either. Other file/inode/socket/scheduler owners
-and automatic work/timer/bio registration require their own source lifetime
-and compiler admission before adopting the protocol; unchanged owners remain
-on their existing Native path. The scalar `process_subtree` field identifies
-the immediate parent; use the context query for arbitrary process ancestry.
+Owners adopting the quiet-boundary cache must supply exclusion and a genuine
+no-operation-in-flight boundary; the API does not manufacture either. Other
+shared inode/socket/scheduler owners and automatic work/timer/bio registration
+require their own source lifetime and compiler admission before adopting that
+protocol; unchanged owners remain on their existing Native path. The scalar
+`process_subtree` field identifies the immediate parent; use the context query
+for arbitrary process ancestry.

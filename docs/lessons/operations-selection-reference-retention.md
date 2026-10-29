@@ -34,3 +34,14 @@ containing the inline `replace_fops` need rebuilding. File and inode
 regressions retain 53/58 checks and 40/46 JIT calls. Direct `f_op` assignments
 outside these hooks remain outside this repair; these scalar controls add no
 Linux-source verifier admission or complete component safety proof.
+
+The [L7 handle controls](../../experiments/v-linking/l7/analysis.md) find a
+different lifetime error in their Native shared-socket fixture. All binding,
+I/O and rollback controls succeed, but module removal cannot finish: its
+permanent `sk_alloc` anchor acquired its own module through `proto.owner`,
+while releasing that anchor required module exit. The private anchor now
+belongs to module lifetime without that self-reference. Each external socket
+handle still pins `proto_ops.owner`, and module exit frees the final anchor
+before unregistering the protocol. The subsequent KVM run also unloads the
+module. Keep internal ownership distinct from external code leases; removing
+the latter to make unload succeed would permit calls into retired code.

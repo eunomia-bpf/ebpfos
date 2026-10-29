@@ -1,0 +1,7 @@
+run,kind,result,checks_passed,checks_failed,skipped,unsupported,deselected,seconds,detail,raw
+kvm-1,KVM,failed,2,1,0,0,0,11.04,devtmpfs already created the control node,results/handle-l7/kvm-1
+kvm-2,KVM,failed,32,1,0,0,0,10.79,UNIX disabled in minimal image; real unix_stream_ops BTF variable absent,results/handle-l7/kvm-2
+kvm-3,KVM,failed,226,0,0,0,0,19.34,functional controls passed; fixture shared-sock anchor pinned its own module,results/handle-l7/kvm-3
+kvm-4,KVM,passed,226,0,0,0,0,8.99,container file and shared-sock choices; Unix accept and I/O; detach and release; module unload,results/handle-l7/kvm-4
+make-test,host,passed,1709,0,16,0,125,1397.19,optional encoder/codegen tests skipped; guest tests deselected,results/handle-l7/make-test.log
+make-test,compiler,passed,357,0,0,198,0,581.54,complete compiler suite,results/handle-l7/make-test.log

@@ -1,0 +1,37 @@
+{
+  "item": "L7",
+  "lane": "HANDLE",
+  "inputs": "/workspaces/handle-inputs",
+  "raw": "results/handle-l7",
+  "kernel_source": "/workspaces/handle-inputs/kernel-source",
+  "kernel_build": "/var/tmp/ebpfos-handle/build",
+  "kernel_baseline": "L6 inheritance-v1 source snapshot based on b0fb7a37caa505845fe548608a0abc83352ab0d2",
+  "compiler": "Clang/LLVM/LLD 18.1.3",
+  "btf_encoder": "/workspaces/latebind-inputs/pahole v1.31",
+  "btf_flags": "-j2 --btf_features=encode_force,var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs,attributes,global_var",
+  "kernel_config_additions": [
+    "OVERLAY_FS",
+    "NAMESPACES",
+    "PID_NS",
+    "NET_NS",
+    "UTS_NS",
+    "IPC_NS",
+    "TMPFS_XATTR",
+    "UNIX"
+  ],
+  "prepare": "runtime/tests/prepare_handle_binding.sh",
+  "kvm_test": "runtime/tests/test_handle_binding_kvm.py",
+  "selection": "verified cgroup rule; three immutable operations maps; Native source-built fixture alternatives",
+  "methods": {
+    "ovl_file_operations.fsync": "handle_fsync: return 0, scoped to read-only lower file",
+    "unix_stream_ops.mmap": "handle_mmap: return -ENODEV, same unsupported mmap result",
+    "handle_shared_socket_ops.mmap": "handle_mmap: return -ENODEV, over one shared Linux-allocated struct sock"
+  },
+  "containers": "separate mount, PID, network and UTS namespaces; separate cgroups; separate overlay mounts with common lower inode; inherited common AF_UNIX listener; controlled Native protocol exposes two handles over the identical struct sock",
+  "rollback": "detach rule; new open/socket/accept handles are Native; retained handles keep their creation choice until release",
+  "scope": "handle creation and lifetime only; no compiled Linux body admission or shared-state proof claim",
+  "status": "KVM and make test passed",
+  "kernel_image_build": 15,
+  "final_run": "results/handle-l7/kvm-4",
+  "kernel_commit": "65ab583f13ac6314a71dde44ff55f84612090dae"
+}
