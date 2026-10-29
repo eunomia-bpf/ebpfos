@@ -23,6 +23,17 @@ claim. The frozen export driver labels failed loads `native`, and failed
 export requests retain default tier fields; these do not describe compiler/JIT
 verdicts.
 
+The October 29 [sixth-argument call-clobber class](../../experiments/p-compiler/c5-call-clobber/analysis.md)
+finds that the extended LLVM target assigned the sixth argument to native
+R9 but omitted its BPF register R12 from call clobbers. Both Linux callers
+emitted and loaded despite the lost value. Adding that register to direct
+and indirect call definitions restores preservation. Fresh old exports
+reproduce the NULL store in `mas_alloc_cyclic`; a two-body fixed image boots
+and matches native workloads, retiring two native exceptions. Paired KVM
+controls change 16,384 incorrect words to zero across 4,096 cases. The larger
+export cohort still needs the rebuilt compiler. Successful emission and
+trusted loading had not established source calling-convention preservation.
+
 The next larger boot exposed the same boundary problem for aggregate results:
 `timestamp_truncate` still wrote the census result buffer while native Linux
 expected RAX/RDX. Restore the recorded `ebpfos.integer.result` storage type

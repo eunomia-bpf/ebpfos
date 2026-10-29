@@ -1,0 +1,8 @@
+run,scope,source_members,verified,trusted,comparisons,fields,mismatches,verdict,seconds,raw
+guest-1/before,bounded four-field C ABI comparison,,0,1,4096,4,16384,wrong-values,,results/compile2-call-clobber/guest-1/call-clobbers
+guest-1/after,bounded four-field C ABI comparison,,0,1,4096,4,0,passed,,results/compile2-call-clobber/guest-1/call-clobbers
+source-export-1,complete known Linux caller class,2,0,2,,,,loaded-and-exported,7.804125744849443,results/compile2-call-clobber/source-export-1/run
+source-export-before-1,old compiler; same complete Linux caller class,2,0,2,,,,loaded-and-exported,14.511640425771475,results/compile2-call-clobber/source-export-before-1/run
+aot-1/native,native oracle,0,0,0,,,,passed,3.1144040329381824,results/compile2-call-clobber/aot-1/native
+aot-1/trial-0000,whole image with the two class members,2,0,2,,,,passed,3.53935869038105,results/compile2-call-clobber/aot-1/trial-0000
+aot-before-1/trial-0000,same two Linux bodies with the old compiler,2,0,2,,,,panic,12.254314460791647,results/compile2-call-clobber/aot-before-1/trial-0000
