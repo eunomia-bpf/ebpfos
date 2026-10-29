@@ -1,3 +1,5 @@
 program,function,tier,verification,scope_options,static_fallbacks,raw
 native-pgd-array,flexible_storage,ordinary,entry,none,0,results/p-c5/source-array-guest-v2/flexible-native/flexible.verifier.gz
 native-pgd-array,flexible_read,ordinary,independent global,none,0,results/p-c5/source-array-guest-v2/flexible-native/flexible.verifier.gz
+native-pgd-array-current-backend,flexible_storage,ordinary,entry,none,0,results/p-c5/source-array-guest-v3/flexible-native/flexible.verifier.gz
+native-pgd-array-current-backend,flexible_read,ordinary,independent global,none,0,results/p-c5/source-array-guest-v3/flexible-native/flexible.verifier.gz

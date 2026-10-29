@@ -50,7 +50,7 @@
     "setup_failure": "v1 stopped before KVM because llvm-extract removes an unused external declaration. Fixture now accepts the configured reader declaration for assembly-defined storage; production compiler and verifier still decide binding.",
     "seconds_including_build": 145.66
   },
-  "full_suite": "v1 passed 1795 host and all 361 compiler cases, with two stale-backend native-varargs failures; both pass on the merged native-varargs backend. v2 stopped to parallelize host tests. v3 make -j2 test PYTHON=/var/tmp/ebpfos-p/c5/parallel-python LIT_JOBS=4 is running with the current backend, the same Python 3.12/pytest 9.2.0 and packages, and four xdist host workers. No C5 completion claim yet.",
+  "full_suite": "make -j2 test PYTHON=/var/tmp/ebpfos-p/c5/parallel-python LIT_JOBS=4 passes: 1826 host and 363 compiler tests, 5 skipped and 198 unsupported. Current native-call-clobber backend; same Python 3.12.3/pytest 9.2.0 plus xdist 3.8.0. Raw results/p-c5/source-array-native/make-test-v5.log.gz. Earlier stale-backend and collection failures remain recorded.",
   "whole_image_gain": "unmeasured; WK owns the next milestone census",
   "preparation_failures": "The first fixture wrapper returned no pahole version and Kbuild disabled BTF. Stopped only that preparation tree; restored the exact lane build configuration and made the fixture wrapper forward --version to the real native encoder. Product compiler and native kernel source unchanged by that repair. A duplicate standalone DWARF scan was stopped while the same producer continued in the final native link.",
   "producer_performance": "A native-address index retains the exact local-symbol, size, uniqueness and overlap decisions. Existing VARs and locations with no native allocation are discarded before their DWARF type graph is resolved, as they already were in the final appender. No controlled timing gain is claimed.",
@@ -68,9 +68,21 @@
     "interrupted_preparations": "v2-v5 were stopped while redundant DWARF/type/symbol scans ran; not passing builds or isolated performance comparisons."
   },
   "function_tiers": "experiments/p-compiler/c5/source-arrays-functions.csv",
-  "full_suite_backend": "/workspaces/compile2-inputs/native-varargs-codegen",
+  "full_suite_backend": "/workspaces/compile2-inputs/native-call-clobber-codegen",
   "backend_selection_controls": {
     "variadic": "results/p-c5/current-varargs-control.log: 7 passed",
     "counts_and_frames": "results/p-c5/current-counts-frame.log: 3 passed"
-  }
+  },
+  "kvm_current_backend": {
+    "raw": "results/p-c5/source-array-guest-v3/flexible-native",
+    "codegen": "/workspaces/compile2-inputs/native-call-clobber-codegen",
+    "comparisons": 4096,
+    "errors": 0,
+    "tier": "ordinary",
+    "scope_options": [],
+    "static_fallbacks": 0,
+    "seconds_including_build": 67.75,
+    "retained_execution_inputs": "/workspaces/ebpfos-p-inputs/c5/native-declarations/array-reader"
+  },
+  "validation_status": "Code merged, full make test passes, real KVM passes. The C array declaration rule is implemented; whole-image acceptance/gain remains unmeasured. C5 remains open."
 }
