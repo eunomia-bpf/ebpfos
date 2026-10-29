@@ -1,7 +1,7 @@
 {
   "item": "X4",
   "class": "return_abi; permanent read-only byte-pointer result subset",
-  "status": "Compiler and upstream verifier rule pushed; focused KVM pass. make -k -j2 test: compiler359pass/198unsupported; host run still in progress with9 certificate setup errors. All9 certificate cases pass on retry; final full-host receipt pending. X4 remains active.",
+  "status": "Compiler and focused KVM checks pass. Fresh complete make -k -j2 test is running; final receipt pending. The preceding complete run had359 compiler passes/198 unsupported and1750 host passes/20 skips/135 deselected, with9 setup errors in FORMAL Core.StateContract. All9 certificate cases subsequently passed on retry; failed logs remain retained. X4 remains active.",
   "failure_order": "../x4-component-contracts/config.json",
   "rule": "ret:ro_kernel_mem:N checks every global-function exit against permanent core read-only storage and actual object bounds. Checked callers retain that lifetime and read-only byte extent. Native byte-pointer exports require this stronger checked result and the existing native prototype contract. Ordinary ret:ro_mem:N program-lifetime results remain valid within BPF programs.",
   "compiler": "Production readonly_results.h emits the stronger tag for in-place native byte arrays and checked call chains, upgrades a satisfied existing span after native binding, preserves invalid/oversized and program-lifetime descriptions, and changes no executable IR.",
@@ -16,7 +16,7 @@
   "validation": {
     "compiler_unit": "readonly-kernel-results.test: source instruction identity, repeated emission, caller ordering, native binding upgrade, mixed lifetimes and explicit oversized spans",
     "KVM": "Two normally verified module entry replacements publish, execute and restore; actual native core pointers and bytes match before/after/restoration across lower/upper arrays and forwarded offsets. Same strong ordinary program rejects the old kernel and executes97 on the new image. A forged permanent private-buffer result rejects its real lifetime check; an ordinary program-held result still executes48. Old weak native result interface and mismatched native char type reject before publication. Other invalid controls retain actual rejections. Prior readonly-native and readonly-result suites pass on this same image.",
-    "make_test": "make -k -j2 test: compiler359pass/198unsupported; host run still in progress with9 certificate setup errors. All9 certificate cases pass on retry; final full-host receipt pending. Initial two complete attempts failed concurrent integration cases;13 initial and9 later targeted retries passed, the next complete run is still in progress. Actual failed receipts and logs remain retained."
+    "make_test": "Fresh complete make -k -j2 test is running; final receipt pending. The preceding complete run had359 compiler passes/198 unsupported and1750 host passes/20 skips/135 deselected, with9 setup errors in FORMAL Core.StateContract. All9 certificate cases subsequently passed on retry; failed logs remain retained."
   },
   "failed_attempts": [
     "First standalone compiler unit lacked a direct Dwarf include; fixed before KVM.",

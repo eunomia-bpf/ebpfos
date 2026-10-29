@@ -1,0 +1,26 @@
+{
+  "item": "X4",
+  "class": "return_abi; NULL-only pointer results",
+  "status": "Generic compiler and upstream verifier rule; production compiler unit and paired KVM pass; full make test running. X4 active.",
+  "kernel_commit": "0f345314b130935b0deec923012cf769e54430c6",
+  "rule": "ret:null on a global pointer result is checked with the existing NULL-register predicate at every independently verified exit. Callers receive scalar zero, with no object, bounds, lifetime or write permission. Callback ABIs retain their existing rules. Conflicting and malformed contracts reject. Native pointer entries reach normal verification; cold publication requires this checked result or the existing permanent read-only result, and the matching native prototype. No runtime instruction or check is added.",
+  "compiler": "Production bpf_codegen invokes null_results.h. Literal NULL returns, complete joins and checked direct-call chains emit the contract. Pointer source/debug types must agree; mixed, nonzero, local, erased aggregate and existing result descriptions are preserved. All original instructions, including stores, remain unchanged.",
+  "failure_source": "experiments/wk-whole-kernel/w6/causes.csv; original component table and10-29 compile table stay in ../x4-component-contracts/; return_abi remains U\u2019s claimed class after VERIFY3\u2019s context class. The retained class includes NULL-only bodies such as single_next; no per-function compiler case or Linux-function admission is claimed.",
+  "kernel_image": {
+    "base": "65ab583f13ac6314a71dde44ff55f84612090dae",
+    "patches": [
+      "/workspaces/u-inputs/x4-native-readonly-results/kernel.patch",
+      "/workspaces/u-inputs/x4-null-results/kernel.patch"
+    ],
+    "image": "/workspaces/u-inputs/x4-null-results/current/bzImage",
+    "build": "One reused output at /var/tmp/ebpfos-u-x1/kernel. Actual image is the retained base plus these owned patches, not later unrelated kernel HEAD changes."
+  },
+  "validation": {
+    "unit": "unit-final.log: instruction identity, idempotence, checked forwarding, opaque pointers, preserved scalar stores, mixed and nonzero results, erased records and explicit contracts.",
+    "KVM": "Final5 tests pass:69 fixture load attempts in8 guests, including15 new NULL controls and54 prior read-only controls. Same ordinary object rejects on the preceding kernel and executes7 on candidate. Three normally verified native entries (void pointer, unsigned-long pointer and byte pointer) publish, execute through volatile original entry addresses and restore; native values match. Nonzero, mixed, stack and helper pointer returns, malformed and conflicting tags, scalar result misuse, incompatible native type, NULL dereference and invalid write reject without execution. Earlier14-load primary NULL run also passed and is excluded from final counts.",
+    "make_test": "Fresh complete make -k -j2 test is running; final receipt pending. The preceding complete run had359 compiler passes/198 unsupported and1750 host passes/20 skips/135 deselected, with9 setup errors in FORMAL Core.StateContract. All9 certificate cases subsequently passed on retry; failed logs remain retained."
+  },
+  "raw": "results/u-x4-null-results",
+  "inputs": "/workspaces/u-inputs/x4-null-results",
+  "limits": "Focused fixtures only. No Linux-function or whole-image gain is claimed. Body memory/resource checks remain ordinary verifier checks; the NULL postcondition grants no memory capability. X4 is not done; no analysis.md is written."
+}

@@ -5,6 +5,7 @@
 #include "owned_types.h"
 #include "field_ranges.h"
 #include "readonly_results.h"
+#include "null_results.h"
 #include "record_readonly_results.h"
 #include "global_writes.h"
 #include "../idioms/constant_copy_bytes.h"
@@ -71,6 +72,7 @@ int main(int argc,char **argv) {
  for(Function &function:*module)if(!function.isDeclaration())
   ebpfos::lowerConstantByteCopies(function);
  ebpfos::describeReadonlyResults(*module);
+ ebpfos::describeNullResults(*module);
  ebpfos::describeReadonlyRecordResults(*module);
  ebpfos::describeKernelGlobalWrites(*module);
  std::error_code ec;raw_fd_ostream output(outputPath,ec,sys::fs::OF_None);
