@@ -1,5 +1,35 @@
 # F2: rollback, transfer and mixed trust
 
+One-buffer continuation and return code is merged in
+`ae844f713cf78b34b6eb25861c346738633b57ab`. `InPlace.prepared_eq/epoch`
+derive the whole stopped epoch from actual current-heap reads/writes and
+static safe-order, plan, default and uncovered-storage conditions.
+`future/available_epoch/available_future` preserve enabled source histories,
+required entries, current tiers and admitted code. Metadata, object references
+and bindings use the same joined state; no physical source buffer or ordinary
+memory guard is added.
+
+The smaller `compact` operation preserves current retained data and leaves
+unused tail words current. A stronger `returnAndClear` explicitly clears
+exactly the retired capacity. `return_safe/return_length` give static ordering
+and three modeled stores per record; `return_retained`, `retired_zero`,
+`return_untouched/return_frame` prove current fields, zeros and every ambient
+byte. `round_trip` restores all bytes when the old spare tail was zero.
+`return_ignores_added` equates complete returns when retained fields and
+ambient storage agree; added fields and retired-tail contents may differ.
+The checked nonzero-spare witness explains why full byte exactness needs its
+zero-tail premise. Accepted current data and past I/O are not rolled back.
+
+`make formal` and the final frozen-source KVM build pass under
+`results/formal-inplace-return/proof/`, using `inplace-config.json`.
+The recovered complete F1 host/compiler suite is reused unchanged; this step
+changes only Lean, README and source recipe. Native machine-address fit,
+allocation/capacity/lifetime, pointer graphs, C/compiler extraction, JIT and
+weak-memory interfaces remain explicit. The bound counts model word stores,
+not native instructions, scheduling or elapsed time. F3 next instantiates
+one-buffer field steps and finite arenas and runs the new native algorithm.
+
+
 Finite-copy continuation and return code is merged in
 `93824f6a511c514aa473eff9ba8ef991828643ec`. `FiniteTransfer.prepared_eq`
 and `preserves_state` derive the whole stopped epoch from static plan and
