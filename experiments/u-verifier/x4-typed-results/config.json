@@ -1,0 +1,40 @@
+{
+  "item": "X4",
+  "class": "return_abi; permanent read-only records with pointer fields",
+  "status": "Compiler unit, full make test and paired KVM regressions pass. Source-class comparison running separately; X4 remains active and whole-image gain is unmeasured.",
+  "kernel_commit": "e0e4500a62f8c77c05c100e6bb2e6c073bc3bbb3",
+  "rule": "ret:ro_kernel_btf requires every exit to return literal NULL or a zero-offset complete record of the uniquely resolved core BTF type, with permanent core read-only lifetime and no modeled reference. Callers receive a nullable read-only BTF pointer. Field loads keep the typed rules and do not inherit the outer object lifetime. Pointer stores cannot erase read-only permission; writes and writable argument contracts remain forbidden. NULL exits mark scalar precision. Native publication checks the complete native pointee layout.",
+  "compiler": "Production typed_readonly_results.h describes named record results from complete zero-offset const .ksyms globals, NULL and previously described direct callees, through complete PHI/select joins. Existing result contracts, nonzero offsets, unknown pointers and shorter-lived storage remain unchanged. The unit proves instruction identity and repeated emission stability. No runtime instruction or check is added.",
+  "kernel_image": {
+    "base": "65ab583f13ac6314a71dde44ff55f84612090dae",
+    "patches": [
+      "/workspaces/u-inputs/x4-native-readonly-results/kernel.patch",
+      "/workspaces/u-inputs/x4-null-results/kernel.patch",
+      "/workspaces/u-inputs/x4-scalar-results/kernel.patch",
+      "/workspaces/u-inputs/x4-typed-results/kernel.patch"
+    ],
+    "image": "/workspaces/u-inputs/x4-typed-results/current/bzImage",
+    "scope": "Retained base plus owned patches; not later unrelated kernel HEAD. One reused output directory at /var/tmp/ebpfos-u-x1/kernel."
+  },
+  "validation": {
+    "unit": "unit.log: scalar/pointer record source graph, forwarding and NULL joins, IR identity/idempotence, preserved explicit descriptions; private/mutable/offset/unknown/loaded-pointer/nonzero/void cases remain untagged.",
+    "KVM": "Final7 tests pass in12 guests,98 fixture load attempts (16 new plus82 previous). The identical ordinary record program rejects on the preceding scalar-only image and executes7 on candidate. Three verified native entries return/forward actual generic_ro_fops or NULL and read its scalar flag; original root and callback pointers and values agree before/during/after publication and restoration over16 choices. Private maps, nonzero/mixed addresses, object offsets, reinterpreted scalar storage and pointer-field lifetime claims reject without execution. Direct writes, NULL dereference, writable global calls and pointer-field publication reject. A source four-byte same-name record passes body verification but fails actual native publication at -EPROTOTYPE. Prior scalar-object, NULL-only, byte-region, offset, lifetime and native ABI regressions pass.",
+    "make_test": "make -k -j2 test rc0:363 compiler passes/198 unsupported;1794 host passes/33 skips/142 deselected. This is a shared-checkout run; focused tests separately cover the final rule. Raw: results/u-x4-typed-results/make-test.log and make-test-exit.json."
+  },
+  "failed_attempts": [
+    "Initial kernel build used the older fixed-offset member name; corrected to this tree's tnum offset representation before KVM.",
+    "First two fixture builds mixed host posix typedefs or omitted helper endian typedefs; final fixture retains actual BTF record declarations.",
+    "First KVM control used an incomplete module return type and stopped at contract parsing. The shared BTF header tool now emits a union of requested prototype closures using one libbpf dumper, so the control reaches its lifetime rejection.",
+    "The production code generator cannot select llvm.bpf.btf.type.id. The allocation-only negative control uses stock Clang18 with explicit result obligations and optnone instead; actual lifetime/write checks reject before execution. This backend limitation is retained, not hidden."
+  ],
+  "source_class": {
+    "record_source": "experiments/wk-whole-kernel/extract/component-failure-classes.csv",
+    "source_ir": "/workspaces/wk-inputs/w2-context/linked-ir.bc",
+    "function": "cgroup_common_func_proto",
+    "compiler": "Current result emitter with the existing production call-contract pass; original source instructions retained. The frozen EXTRACT recipe alone omits its argument interface.",
+    "status": "Build-only so far. Retained U default guest disables CGROUP_BPF. A matched before/after pair enabling it is building; no Linux-entry gain or execution is claimed yet."
+  },
+  "raw": "results/u-x4-typed-results",
+  "inputs": "/workspaces/u-inputs/x4-typed-results",
+  "limits": "Focused fixture execution is not whole-image gain. EXTRACT coverage is a frozen recipe; weakest-copy totals remain WK scope. No analysis.md and no X4 completion claim."
+}
