@@ -119,6 +119,10 @@ program load, the loader orders frame sizes by libbpf's actual BTF function
 records, including linked subprograms. A missing size refuses the load.
 These are trusted compiler inputs, not a proof. The kernel performs its
 ordinary rewriting and JIT preparation and records the actual program tier.
+Trusted calls use ordinary kernel stack frames, including recursive source
+calls. The normal verifier still proves stack depth and rejects recursion;
+trusted preparation instead computes the JIT's tail-call reachability to a
+fixed point without a stack or termination proof.
 
 Build against the same kernel UAPI and libbpf used for W1:
 
@@ -172,7 +176,7 @@ context switches within one image transaction. Unlowerable entries stay native.
 --raw RAW_DIRECTORY` lists each native member with its holder and compiler
 reason, including a native private copy whose other holders compiled.
 
-Private helpers whose constant scalar arguments were removed by optimization
+Private helpers whose unused arguments were removed by optimization
 keep their original source signature separately and use their actual argument
 list in BTF. Native entry prototypes keep the original C argument layout.
 

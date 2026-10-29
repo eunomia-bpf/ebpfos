@@ -24,6 +24,16 @@ Compare storage size as well as subrange encoding. Test the zero-storage form al
 
 ## Nonempty array dimensions, 2026-10-14
 
+The W4 source transaction hit this representation difference again while
+binding `inat_group_tables`: LLVM retained nested dimensions and native
+DWARF/BTF flattened them. Native variable binding now compares the checked
+product of nonzero dimensions, the exact positive byte extent and the
+existing leaf-type compatibility rule. Pointer width and pointer target
+mismatches still refuse. General CO-RE field matching is unchanged. The
+KVM load passes that import and next refuses trusted source recursion before
+publication; this is no claim that the linked workloads executed.
+Raw: `results/wk-w4-array-paths/linked`.
+
 The [October 24 entry repair/CSV](../../experiments/p-asm-files/native-array-entry-20261024/analysis.md)
 finds the same representation difference in emitted entry BTF: xa_node.tags
 is flattened as three elements natively and emitted as 3×1 by LLVM. Matching

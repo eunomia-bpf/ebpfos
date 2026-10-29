@@ -60,7 +60,7 @@ static void run(int fd, uint64_t input, unsigned expected)
  check("return_value",options.retval==expected);
 }
 
-int main(void)
+int main(int argc, char **argv)
 {
  checks=fopen("/output/trusted-load.csv","w");if(!checks)return 1;
  fputs("check,passed\n",checks);
@@ -70,6 +70,29 @@ int main(void)
  check("verified_load",fd>=0);inspect(fd,BPF_PROG_TIER_VERIFIED);run(fd,0,42);
  fd=load("w1_trusted",constant,2,COMPONENT|BPF_F_TRUSTED_KERNEL,zero,1);
  check("trusted_load",fd>=0);inspect(fd,BPF_PROG_TIER_TRUSTED);run(fd,0,42);
+
+ // Native C recursion needs call fixups, but no termination/stack proof.
+ struct bpf_insn recursive[]={
+  I(BPF_LDX|BPF_DW|BPF_MEM,1,1,0,0),
+  I(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_CALL,0,1),
+  I(BPF_JMP|BPF_EXIT,0,0,0,0),
+  I(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,0),
+  I(BPF_JMP|BPF_JEQ|BPF_K,1,0,3,0),
+  I(BPF_ALU64|BPF_SUB|BPF_K,1,0,0,1),
+  I(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_CALL,0,-4),
+  I(BPF_ALU64|BPF_ADD|BPF_K,0,0,0,1),
+  I(BPF_JMP|BPF_EXIT,0,0,0,0)};
+ fd=load("w4_recursive_v",recursive,9,COMPONENT,NULL,0);
+ check("ordinary_recursion_rejected",fd<0);
+ fd=load("w4_recursive_t",recursive,9,COMPONENT|BPF_F_TRUSTED_KERNEL,two,2);
+ check("trusted_recursion_fixup",fd>=0);inspect(fd,BPF_PROG_TIER_TRUSTED);
+ run(fd,0,0);run(fd,13,13);
+
+ if(argc==2 && !strcmp(argv[1],"--recursion-only")) {
+  check("bpftool_inspection",system("/bpftool -j prog show > /output/tiers.json")==0);
+  for(int i=0;i<held_count;i++)close(held[i]);
+  fclose(checks);return 0;
+ }
 
  // The ordinary verifier cannot establish this input's loop-work bound.
  // Trusted execution uses deliberately small, valid inputs, as native code.
