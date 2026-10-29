@@ -2,7 +2,7 @@
 
 - [Kernel BTF resolution caches](lessons/kernel-btf-resolution-caches.md) — Qualified native members need modifier and size resolution that does not require user-BTF caches.
 
-- [Lean indexed state projections](lessons/lean-indexed-state-projections.md) — Formal: eliminate indexed transitions over plain state variables before lifting through containing records.
+- [Lean indexed state projections](lessons/lean-indexed-state-projections.md) and [natural aliases](lessons/lean-natural-aliases.md) — Formal: lift indexed steps over plain states and prove address arithmetic over plain Nat helpers.
 - [Split BTF shared a borrowed string](lessons/btf-shared-base-string-copy.md) — A cold libbpf copy must retain a base name before building its destination string index.
 
 - [Private map ownership and userspace mappings](lessons/component-map-mmap-ownership.md) — libbpf's implicit writable mapping blocked the first component program from owning its workspace.

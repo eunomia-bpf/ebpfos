@@ -279,3 +279,25 @@ private data, and returns using the current live map contents. It tests old/new
 co-resident programs; it does not assert a general native kernel entry/type
 publication proof. Every fixture leaf records its ordinary memory contract
 and needs no additional verifier-scope option or call-path guard.
+
+## Finite stopped copy plans
+
+`FiniteTransfer.lean` supplies `FiniteCopy.plan_store`: a certified original
+STXW/EXIT body implements exactly one finite-copy cursor step and preserves
+its full source field authority. `argument_data` proves that a 32-bit plan
+value survives the original 64-bit argument convention. `deployed_code`
+uses the actual old/new readers and new writer exported from `epoch_words.c`.
+The original pointer-to-field resolution and live allocation remain required.
+
+| Rule | Implementing code | Remaining interface |
+|---|---|---|
+| `FiniteTransfer.written/unwritten/byte_frame/append/commute` | Retained/default field copies are emitted by [core_fields.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/migrate/core_fields.cpp) and [side_fields.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/migrate/side_fields.cpp). [epoch_snapshot.h](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/link/epoch_snapshot.h) holds stopped snapshots and publishes converted records. | The proof executes explicit nonoverlapping four-byte plans on immutable source snapshots. Extracting every generated plan, arbitrary nested/pointer fields, allocator ownership and native copy correctness remain open. |
+| `FiniteTransfer.terminates/remaining/completion_invariant`, `population_word/return_word`, `population_length/return_length` | Finite live counts, frame size/capacity, record snapshots and publication loops are in `rt_epoch_snapshot_begin/add/finish/commit` in `epoch_snapshot.h`; generated population conversion is in `core_fields.cpp`. | The checked count is modeled word stores per supplied plan, not native instructions, elapsed time or discovery of every owned live object. |
+| `FiniteTransfer.epoch/prepared_eq/preserves_state/future/available_epoch/available_future` | Cold migration preparation and original quiescent publication are implemented by `epoch_snapshot.h`, [component_version.py](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/link/component_version.py) and the entry-generation mechanisms above. | Static plan values and correct untouched target storage must be established. The finite pointer-free algorithm theorem does not establish a general native migration compiler or boundary/stack bridge. |
+| `FiniteTransfer.round_trip/return_ignores_added` | Forward/return generated migrations and current-data captured epochs use the same generators and snapshot code. [finite_records.c](../Examples/finite_records.c) illustrates finite current-data conversion. | An accepted return reads current retained data. `rt_epoch_snapshot_restore` instead undoes a failed preparation using its saved backup; it is not claimed to implement current-data return after accepted writes. |
+| `FiniteCopy.argument_data/plan_store/deployed_code` | Actual exported source/ELF certificates through [field_certificate.h](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/effects/field_certificate.h), original `epoch_words.c` store bodies, ordinary BTF contracts and upstream verifier/JIT. | Per-field complete instruction executions are proved. Native/JIT correctness and original caller ownership remain explicit; no arbitrary loop/compiler proof follows. |
+
+`finite-records` is a native cold-loop illustration. Its separate buffers,
+current-data changes, added-field independence and surrounding guards are
+checked in KVM. C loop extraction and native allocation are not proved by
+that finite run; original ordinary reader/writer bodies are unchanged.

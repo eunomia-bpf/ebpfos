@@ -785,3 +785,12 @@ current data. `return_ignores_added` proves equality of all return bytes for
 two current snapshots that agree on retained fields, regardless of their
 added fields. These proofs keep stopped source/target lifetime and compiler
 correspondence as explicit implementation assumptions.
+
+The three `Instances/*/FiniteTransfer.lean` files connect the finite case to
+each interpretation. The host discharges its concrete address inverse,
+finite arena support, defaults, plan values and uncovered target storage to
+derive a joined epoch. The eBPFOS instance derives a plan store and full field
+authority from actual certified original code. The distributed instance keeps
+finite local payload conversion separate from remote storage and delivery.
+`Instances/Examples/finite_records.c` and its example are cold native
+illustrations, with no claimed C-loop extraction or allocation proof.

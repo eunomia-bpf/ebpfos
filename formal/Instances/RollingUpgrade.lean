@@ -4,3 +4,4 @@ import Instances.RollingUpgrade.Consistency
 import Instances.RollingUpgrade.Queued
 import Instances.RollingUpgrade.Words
 import Instances.RollingUpgrade.ByteEpoch
+import Instances.RollingUpgrade.FiniteTransfer

@@ -185,3 +185,16 @@ values and current proof tiers survive. Source body width and initial word
 bounds are proved, with no native safety inference from a model tier.
 The new `epoch-words` native illustration exercises two finite payload layouts
 and current-data return. Its cold C helpers/allocator are not extracted proofs.
+
+`FiniteTransfer.lean` now proves all fields of every finite host record in
+`FiniteCopy.live_record`, current retained data in `current_return`, and every
+byte of an unchanged return in `unchanged_return`. `record_inverse` proves
+the actual two-word/three-word address map. `valid_plan`, `ready_arena` and
+`defaults` discharge the finite arena's static transfer obligations, including
+untouched storage; `finite_epoch` derives an actual joined byte epoch. This
+case has a zero-filled exterior and a source supported on its finite owned
+arena, rather than assuming arbitrary global data can be discarded.
+`finite_records.c` illustrates cold conversions on separate live arrays;
+`finite_records_example.c` checks both retained fields, added-field changes
+and complete surrounding guards. Source/target ownership, native allocation,
+C/compiler extraction and weak-memory interfaces remain explicit.

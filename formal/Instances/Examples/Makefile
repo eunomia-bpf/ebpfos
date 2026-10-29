@@ -2,7 +2,7 @@ CC ?= cc
 OUT ?= /var/tmp/formal-examples
 CFLAGS ?= -O2 -std=c11 -Wall -Wextra -Werror
 .PHONY: all run
-all: $(OUT)/plugin-v1.so $(OUT)/plugin-v2.so $(OUT)/plugin-host $(OUT)/rolling $(OUT)/object-host $(OUT)/retained-fields $(OUT)/control-progress $(OUT)/queued-messages $(OUT)/byte-fields $(OUT)/epoch-words
+all: $(OUT)/plugin-v1.so $(OUT)/plugin-v2.so $(OUT)/plugin-host $(OUT)/rolling $(OUT)/object-host $(OUT)/retained-fields $(OUT)/control-progress $(OUT)/queued-messages $(OUT)/byte-fields $(OUT)/epoch-words $(OUT)/finite-records
 $(OUT):
 	mkdir -p $@
 $(OUT)/plugin-v1.so: plugin.c plugin.h | $(OUT)
@@ -25,6 +25,8 @@ $(OUT)/byte-fields: byte_fields.c field_readers.c field_readers.h | $(OUT)
 	$(CC) $(CFLAGS) byte_fields.c field_readers.c -o $@ -pthread
 $(OUT)/epoch-words: epoch_words_example.c epoch_words.c epoch_words.h | $(OUT)
 	$(CC) $(CFLAGS) epoch_words_example.c epoch_words.c -o $@
+$(OUT)/finite-records: finite_records_example.c finite_records.c finite_records.h epoch_words.c epoch_words.h | $(OUT)
+	$(CC) $(CFLAGS) finite_records_example.c finite_records.c epoch_words.c -o $@
 run: all
 	$(OUT)/plugin-host $(OUT)/plugin-v1.so $(OUT)/plugin-v2.so
 	$(OUT)/rolling
@@ -34,3 +36,4 @@ run: all
 	$(OUT)/queued-messages
 	$(OUT)/byte-fields
 	$(OUT)/epoch-words
+	$(OUT)/finite-records

@@ -14,3 +14,4 @@ import Instances.PluginHost.Implementation
 import Instances.PluginHost.Queued
 import Instances.PluginHost.Words
 import Instances.PluginHost.ByteEpoch
+import Instances.PluginHost.FiniteTransfer

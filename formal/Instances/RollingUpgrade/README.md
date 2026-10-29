@@ -132,3 +132,12 @@ payload words across stopped transfer and representation return. Current
 logical payload state survives; remote storage/delivery remain the separate
 rolling model. The shared native payload-layout illustration does not supply
 a new distributed serializer, network progress or crash-recovery proof.
+
+`FiniteTransfer.lean` interprets a finite stopped local payload batch:
+`FiniteCopy.payload` proves both retained fields of every record survive
+conversion, and `current_batch_return` proves return reads current batch data.
+Source snapshots and destination ownership are local buffer contracts.
+This does not turn a multi-node upgrade into a global stopped epoch; channel
+admission, retained message formats, remote storage, delivery and crashes
+remain governed by the separate rolling model and its stated interfaces.
+The common `finite-records` native example illustrates only local conversion.
