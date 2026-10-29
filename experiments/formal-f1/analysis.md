@@ -1,5 +1,33 @@
 # F1: local obligations and composition
 
+The whole byte-running theory is merged in
+`b0c72f6174f584adf32a9d585c0bf9fb75591492`. `WordMemory` gives logical cells
+disjoint four-byte physical fields. `view_write` and `direct_memory` prove
+actual byte updates and results implement the original calculus for every
+fitting 32-bit value. The width counterexample proves truncation would break
+this simulation without the source obligation. `cell_visible` and
+`physical_noninterference` protect all visible bytes, including read results.
+No runtime width, permission or version check is inserted.
+
+`WordRunning` keeps one byte heap plus original binding, operation and code
+residency metadata. `project_step` derives the source transition from the real
+byte update, rather than requiring post-state simulation as an admission
+premise. `byte_trace_equivalence` constructs the fixed-configuration machine
+on the same byte states, with the same complete observations and interleaving.
+`infinite_byte_consistency` proves this for actual infinite streams as well.
+Both also project to the original version-consistency results. Ordinary effects
+stay interleaved. The fragment has nonoverlapping 32-bit cells and sequential
+consistency; arbitrary overlapping C objects, pointer lifetime/allocation,
+weak memory and native source/JIT extraction remain outside it.
+
+`make formal` passes with warnings as failures. Fresh full `make test LIT_JOBS=8`
+passes: 1604 host tests, 10 skips, 83 deselections; 346 supported compiler tests
+and 201 unsupported. The raw complete log is
+`results/formal-word-running/make-test.log`. The final frozen project builds
+in real KVM with zero launch status under `results/formal-word-running/proof/`.
+`words-config.json` retains the source and toolchains. F2 next joins scope and
+mixed-trust certificates to these derived byte transitions.
+
 The byte-effect theory is merged in `113b3b85f980540ac38dc11673daea553ac376cf`.
 `Core/ByteEffects.lean` proves full-byte store commutation, retained-load
 preservation, visible-byte framing and observation-preserving read/read,
