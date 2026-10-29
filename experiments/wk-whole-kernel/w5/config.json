@@ -367,7 +367,6 @@
   "memory_mib": 12288,
   "timeout_seconds": 900,
   "cycles": 2,
-  "whole_kernel_evaluation_complete": false,
   "setup": [
     "/bin/busybox dd if=/dev/zero of=/tmp/input bs=1048576 count=16 2>/output/input.log",
     "/bin/busybox cat /sys/kernel/sched_ext/state > /output/scheduler-initial"
@@ -411,5 +410,30 @@
     "markers": "two verified syscall fixture bodies make selection visible",
     "rollback": "failed child status 7; source workload before, selected, restored and after global restoration"
   },
-  "merged_hook_lookup_kernel_commit": "b0fb7a37caa505845fe548608a0abc83352ab0d2"
+  "merged_hook_lookup_kernel_commit": "b0fb7a37caa505845fe548608a0abc83352ab0d2",
+  "complete_prepared_image_evaluation": true,
+  "completion": {
+    "code_commit": "02289ff18180ca9f38569cfbf569e43e64fe63b8",
+    "kernel_fix_commit": "b0fb7a37caa505845fe548608a0abc83352ab0d2",
+    "source_counts": {
+      "catalog_members": 23053,
+      "verified_members": 0,
+      "trusted_members": 2712,
+      "native_members": 20341,
+      "entries": 2711,
+      "native_classes": {
+        "component is not replaceable in the discovered image": 17855,
+        "source extraction refused component": 1583,
+        "compiler refused component": 903
+      },
+      "kernel_base": "11a101e08056755e3d3b90bc5122ea3d7ea77321",
+      "kernel_patches": [
+        "kernel-overlay.patch",
+        "hook-prototype.patch"
+      ]
+    },
+    "canary_raw": "results/wk-w5-canary-full-02",
+    "comparison_raw": "results/wk-w5-comparison-01",
+    "tests": "results/wk-w5-build/make-test-implicit.log"
+  }
 }
