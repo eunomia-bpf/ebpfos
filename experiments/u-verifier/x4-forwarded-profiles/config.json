@@ -1,6 +1,6 @@
 {
   "item": "X4",
-  "status": "generic compiler rule and paired KVM ready; complete make test running",
+  "status": "generic compiler rule merged; complete make test and KVM pass; X4 remains active",
   "failure_class": "unresolved argument size; first in completed W2 component transaction",
   "reference": "../x4-component-contracts/class-order.csv",
   "rule": "Propagate scalar-read minimum byte requirements through exact direct calls with constant nonnegative offsets. A void or primitive pointer forwarding entry retains the required physical span. Definitions are followed with cycle detection; extracted declarations use retained reader extents.",
@@ -73,5 +73,8 @@
   "raw": "results/u-x4-forwarded-profiles",
   "inputs": "/workspaces/u-inputs/x4-forwarded-profiles",
   "csv": "../runs.csv",
-  "gain": "Fixture gain only. Whole-image gain and Linux-function admission unmeasured. X4 remains active; continue this leading class and re-rank on WK refresh without waiting."
+  "gain": "Fixture gain only. Whole-image gain and Linux-function admission unmeasured. X4 remains active; continue this leading class and re-rank on WK refresh without waiting.",
+  "full_test": "results/u-x4-forwarded-profiles/make-test.log",
+  "full_test_status": "pass",
+  "tests": "The complete make -k test run succeeds on both host and compiler targets. Focused source-only/whole-image idempotence and forwarding tests pass, and the retained paired KVM tests pass. Earlier failed integration suites remain separate diagnostics."
 }

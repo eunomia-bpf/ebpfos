@@ -1,6 +1,6 @@
 {
   "item": "X4",
-  "status": "code and paired KVM ready; complete make test running",
+  "status": "generic compiler rule merged; complete make test and KVM pass; X4 remains active",
   "failure_class": "caller argument contracts; first in latest completed ranking",
   "reference": "../x4-required-calls/class-order.csv",
   "rule": "The compiler can use a mandatory source scalar-read byte profile as a checked read-only entry requirement without whole-image non-NULL facts. Reuse the upstream fixed read-only bounded-region rule.",
@@ -63,5 +63,9 @@
   "raw": "results/u-x4-mandatory-profiles",
   "inputs": "/workspaces/u-inputs/x4-mandatory-profiles",
   "csv": "../runs.csv",
-  "gain": "Focused fixture gain only; whole-image gain and Linux-function admission unmeasured. X4 remains active, and re-ranks on WK refresh without waiting."
+  "gain": "Focused fixture gain only; whole-image gain and Linux-function admission unmeasured. X4 remains active, and re-ranks on WK refresh without waiting.",
+  "full_test": "results/u-x4-forwarded-profiles/make-test.log",
+  "full_test_status": "pass",
+  "tests": "The complete make -k test run succeeds on both host and compiler targets. Focused source-only/whole-image idempotence and forwarding tests pass, and the retained paired KVM tests pass. Earlier failed integration suites remain separate diagnostics.",
+  "earlier_full_test": "results/u-x4-mandatory-profiles/make-test.log: host failed in the in-progress AOT runtime-capture test, compiler passed; fresh AOT targeted retry and latest complete suite pass."
 }

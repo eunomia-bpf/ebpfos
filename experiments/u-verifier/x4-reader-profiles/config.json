@@ -1,6 +1,6 @@
 {
   "item": "X4",
-  "status": "generic compiler phase fix merged; full compiler and KVM pass; shared-tree make test acceptance pending V L5 integration",
+  "status": "generic compiler rule merged; complete make test and KVM pass; X4 remains active",
   "failure_class": "caller argument contracts, first in latest completed verifier ranking",
   "reference": "../x4-required-calls/class-order.csv",
   "rule": "Settle read-only requirements immediately after scalar byte profiles are emitted. Genuine whole-image caller facts and the actual bounded read-only uses then produce the same argument contract in the first pass and later passes. Reuse the existing upstream fixed-readonly region rule.",
@@ -12,13 +12,14 @@
   "compiler_baseline_sha256": "4d051a13ad401180700f8595b98e2fd0490150b7d884b0121a7a7648f5767529",
   "compiler_candidate_sha256": "5ec8c03653445c4525b48151d04f8e3d8a48bbc67d23312b8c72d23fa601a24b",
   "compiler_identity": "Exact before and candidate shared objects retained; no unverified pure source identity assigned to a cache binary.",
-  "tests": "The LLVM compiler target passes in both full make -k test runs, including the new source-profile fixed-point regression. Paired KVM and both preceding readonly-input regressions pass. The latest full host run fails the unmerged layout-meaning test; its fresh targeted retry passes after a shared working-tree update. No full make test pass claimed.",
+  "tests": "The complete make -k test run succeeds on both host and compiler targets. Focused source-only/whole-image idempotence and forwarding tests pass, and the retained paired KVM tests pass. Earlier failed integration suites remain separate diagnostics.",
   "inputs": "/workspaces/u-inputs/x4-reader-profiles",
   "raw": "results/u-x4-reader-profiles",
   "csv": "../runs.csv",
-  "full_test": "results/u-x4-reader-profiles/make-test-final.log",
+  "full_test": "results/u-x4-forwarded-profiles/make-test.log",
   "gain": "Focused fixture program gain only. Whole-image gain and Linux-function admission unmeasured. X4 remains active and re-ranks on WK refresh without waiting.",
-  "integration_dependency": "V L5 meaning-change preparation: runtime/link/layout_update.py is modified and runtime/tests/test_layout_meaning.py is untracked. Last full suite invokes core-fields for an explicitly unselected meaning change and raises CalledProcessError instead of the expected source-selection refusal. The updated targeted test passes; cohesive integration and a complete full-suite pass remain pending. This does not block further X4 class work.",
+  "integration_dependency": "Resolved by the complete passing full-suite retry. Earlier V meaning-change and private-entry assertions remain in their original failed-run evidence.",
   "diagnostics": "Initial full run captured the older private-helper entry-refusal assertions; the updated targeted ABI checks pass. Latest full run captures the in-progress meaning-change selection case. Earlier failed runs are retained and never credited as full passes. The previous producer independently reproduces the byte-profile ordering bug.",
-  "KVM_test_wall_seconds": 67.122
+  "KVM_test_wall_seconds": 67.122,
+  "full_test_status": "pass"
 }
