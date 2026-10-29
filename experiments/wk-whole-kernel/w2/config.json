@@ -175,5 +175,25 @@
     "rule": "trusted source entry replacement preserves the native no-return contract and installs no return hook; verified replacement and return hooks retain the existing restriction",
     "scope": "native boot and BusyBox pass; all objects load; full entry transaction returns EPROTOTYPE before publication",
     "raw": "results/wk-w2-current-build/whole-link-13"
+  },
+  "entry_abi": {
+    "inputs": "/workspaces/wk-inputs/w2-entry-abi",
+    "kernel_commit": "7f25ebc4eb9b75d2a6768da76f1b297c1670f341",
+    "kernel_overlay": "/workspaces/wk-inputs/w2-entry-abi/kernel-overlay.patch",
+    "recipe": "/workspaces/wk-inputs/w2-entry-abi/recipe.json",
+    "scope": "all objects load; single full entry link rejects bpf_obj_drop because the public BPF prototype omits its metadata argument",
+    "raw": "results/wk-w2-current-build/whole-link-14"
+  },
+  "native_prototype": {
+    "inputs": "/workspaces/wk-inputs/w2-native-prototype",
+    "kernel_commit": "d3ac1da5b8daf35b977f21e9b391d8ebcfb1b2b2",
+    "kernel_overlay": "/workspaces/wk-inputs/w2-native-prototype/kernel-overlay.patch",
+    "recipe": "/workspaces/wk-inputs/w2-native-prototype/recipe.json",
+    "rule": "shared retained C-prototype lookup for native calls and trusted entry attachment; implicit-argument trusted exports compare scalar C conventions and retain context and argument requirements; ordinary public BPF types are unchanged",
+    "regression": "runtime/tests/test_native_kfunc_proto.py",
+    "regression_raw": "results/wk-w2-current-build/native-kfunc-proto-test-02.log",
+    "scope": "native boot and BusyBox pass; all objects load; full entry link clears implicit-argument helper mismatch and then rejects c_start.16707 before publication",
+    "host_tests": "results/wk-w2-current-build/make-test-native-prototype-02.log",
+    "raw": "results/wk-w2-current-build/whole-link-15"
   }
 }
