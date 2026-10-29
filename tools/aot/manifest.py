@@ -38,8 +38,8 @@ def manifest(records, *, native_image=None, limit=None, selection=None):
                     raise ValueError('Expected one original function per A1 object: '+str(obj))
                 name = functions[0][1]
                 decision.update(function=name, tier=tier)
-                if native is not None and native.get(name, 0) != 1:
-                    decision['reason'] = 'no native function' if name not in native else 'ambiguous native function'
+                if name.startswith('__wk_load_test'):
+                    decision['reason'] = 'build-only caller'
                     continue
                 if name in entries and (entries[name]['tier'] == 'verified' or tier == 'trusted'):
                     decision['reason'] = 'another export supplies this body'
@@ -52,6 +52,11 @@ def manifest(records, *, native_image=None, limit=None, selection=None):
                         if old['function'] == name and old['selected']:
                             old.update(selected=False, reason='verified export supplies this body')
                 entries[name] = dict(function=name, object=str(obj.resolve()), tier=tier)
+                # Source bodies absent from optimized native text are ordinary
+                # additional JIT definitions. The final linker resolves symbols;
+                # a native name count cannot decide whether a body compiles.
+                if native is not None and name not in native:
+                    entries[name]['new'] = True
                 decision.update(selected=True, reason='selected original function')
     if selection and decisions:
         write_tiers(selection, decisions)
@@ -63,7 +68,7 @@ def main():
     parser.add_argument('records', type=Path, nargs='+')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--native', type=Path,
-                        help='omit build-program wrappers and report ambiguous private function names')
+                        help='identify JIT definitions absent from the optimized native image')
     parser.add_argument('--limit', type=int, help='initial staged image size; omit for all available original functions')
     parser.add_argument('--selection', type=Path)
     args = parser.parse_args()

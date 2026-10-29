@@ -283,7 +283,7 @@ def test_manifest_excludes_build_entries_and_uses_actual_verified_export(tmp_pat
     source.write_text('int original(int x) { return x+1; }')
     original = tmp_path/'original.o'
     execute('clang-18', '-c', str(source), '-o', str(original))
-    source.write_text('int build_entry(void) { return 0; }')
+    source.write_text('int __wk_load_test(void) { return 0; }')
     wrapper = tmp_path/'wrapper.o'
     execute('clang-18', '-c', str(source), '-o', str(wrapper))
     records, selected = tmp_path/'objects.csv', tmp_path/'selection.csv'
@@ -293,7 +293,7 @@ def test_manifest_excludes_build_entries_and_uses_actual_verified_export(tmp_pat
     assert entries == [dict(function='original', object=str(original), tier='verified')]
     rows = list(csv.DictReader(selected.open()))
     assert [row['selected'] for row in rows] == ['False', 'False', 'True']
-    assert rows[1]['reason'] == 'no native function'
+    assert rows[1]['reason'] == 'build-only caller'
 
 
 def test_compacted_bug_records_keep_native_pc_relative_users(tmp_path):

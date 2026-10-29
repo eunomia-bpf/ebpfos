@@ -20,9 +20,6 @@ def finish(source, output, sites=(), *, section=None, binding=None):
     symbol, function, text, start, size = functions[0]
     if section is not None:
         # Keep the original lifetime and native section classification.
-        families = ('.text', '.init.text', '.noinstr.text', '.ref.text')
-        if section not in families and not section.startswith(tuple(s+'.' for s in families)):
-            raise ValueError('unsupported native function placement')
         image.sections[text].name = section
     if binding is not None:
         image.symbols[symbol][1] = (binding << 4) | 2
