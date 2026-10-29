@@ -1,4 +1,5 @@
 {
+  "build-layout-users": {"kind":"shell","shell":"sh","source":"build-layout-users.sh"},
   "build-link-migration": {
     "kind": "shell",
     "shell": "sh",

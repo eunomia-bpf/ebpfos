@@ -55,6 +55,11 @@ int rt_component_version_update(struct rt_component_version *version, int link,
                                 const struct rt_component_version *expected);
 int rt_component_version_update_epoch(struct rt_component_version *, int link,
  const struct rt_component_version *expected, int migration, int reverse);
+/* Distinct component objects share one global module-local epoch journal.
+ * Entry targets must be unique; update follows the existing journal's BTF order. */
+int rt_component_versions_link_epoch(struct rt_component_version *const *,size_t,const char *module);
+int rt_component_versions_update_epoch(struct rt_component_version *const *,size_t,int link,
+ struct rt_component_version *const *,size_t,int migration,int reverse);
 int rt_component_link_epoch_info(int link, uint32_t *flags, uint32_t *migration, uint32_t *reverse);
 int rt_component_link_open(const char *pin);
 int rt_component_link_pin(int link, const char *pin);

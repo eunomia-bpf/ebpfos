@@ -96,6 +96,12 @@ def main(arguments=None):
     discover.add_argument('--out', type=Path, required=True)
     discover.add_argument('--remarks', type=Path, action='append', default=[])
     discover.add_argument('--after-initmem', action='store_true')
+    epoch = commands.add_parser('plan-epoch', help='Include source layout users and their containing entries')
+    epoch.add_argument('--catalog', type=Path, required=True)
+    epoch.add_argument('--inventory', type=Path, required=True)
+    epoch.add_argument('--source-users', type=Path, action='append', required=True)
+    epoch.add_argument('--type', dest='types', action='append', required=True)
+    epoch.add_argument('--out', type=Path, required=True)
     listing = commands.add_parser('list')
     listing.add_argument('--catalog', type=Path)
     listing.add_argument('--kind')
@@ -149,6 +155,15 @@ def main(arguments=None):
     if args.command == 'discover':
         Components.discover(args.ir, args.image, work=args.work, remarks=args.remarks,
                             after_initmem=args.after_initmem).write(args.out)
+        return
+    if args.command == 'plan-epoch':
+        from runtime.link.layout_users import publication
+        from runtime.link.link_units import read
+        plan = publication(Components.open(args.catalog).catalog,
+                           [read(path) for path in args.source_users], read(args.inventory), args.types)
+        data = (json.dumps(plan, indent=2)+'\n').encode()
+        args.out.write_bytes(gzip.compress(data, mtime=0) if args.out.suffix == '.gz' else data)
+        print(json.dumps(plan))
         return
     if args.command == 'update' and args.migration_component and not args.migration_version_pin:
         parser.error('--migration-component requires --migration-version-pin')

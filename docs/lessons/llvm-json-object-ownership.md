@@ -1,5 +1,12 @@
 # LLVM JSON objects need explicit ownership when reused
 
+V's source layout-user reader repeats the borrowed-name failure: temporary
+Clang `getNameAsString()` results entered JSON as StringRef values. Names were
+truncated and the source-user join refused before publication. Store `.str()`
+in the returned identity object. The failed host run and corrected source/inline
+and folded-offset controls remain in `results/v-l5-users/host.log` and `host02.log`;
+the lane CSV records the separate KVM publication result.
+
 The [October26 scope compiler/CSVs](../../experiments/p-verifier-scope-20261026/analysis.md)
 returned JSON containing native entry `getName()` references after its local
 native Module was destroyed. The full-source report contained invalid UTF-8.

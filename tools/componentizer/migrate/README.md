@@ -1,5 +1,16 @@
 # BTF migration compiler
 
+`layout_users.cpp` is the Clang frontend reader `ebpfos-layout-users`. Its plugin
+arguments are an output path and selected record names. It computes type containment
+over the source AST and records users before optimization, including interfaces,
+casts, sizeof/offsetof and inline bodies. Unaccounted assembly and non-function
+layout values remain explicit. `runtime.link.layout_users.publication` joins
+configured-source facts to final native units and component entries; the public
+`components plan-epoch` command writes the resulting publication. `ComponentEpoch`
+then publishes distinct component BPF objects through one entry journal. This
+closes supplied configured-source users; ownership, live populations and complete
+image-source intake remain separate obligations.
+
 `ComponentVersion.build_migration(component, callback_ir, conversion_ir,
 symbol=..., work=..., out=...)` links a BTF-generated conversion into an
 ordinary BPF epoch callback and packages its entry. `migrate build-link-migration

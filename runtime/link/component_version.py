@@ -442,6 +442,44 @@ class ComponentVersion:
         return self.lib.rt_component_libbpf_version().decode()
 
 
+class ComponentEpoch:
+    """One source-user publication spanning distinct component BPF objects."""
+    def __init__(self, plan, versions):
+        if plan['status'] != 'prepared' or set(versions) != set(plan['components']):
+            raise ValueError('every layout-user component must be supplied')
+        self.plan, self.versions = plan, dict(versions)
+        self.lib = next(iter(versions.values())).lib
+        targets = []
+        for name, version in versions.items():
+            if version.component['id'] != name or version.lib._handle != self.lib._handle:
+                raise ValueError('component identity or library differs')
+            bindings = version.component.get('entry_bindings')
+            targets.extend(b['target'] for b in bindings) if bindings else targets.extend(version.component['entry_points'])
+        if len(targets) != len(set(targets)) or set(targets) != set(plan['targets']):
+            raise ValueError('component entries do not cover the layout users')
+
+    def _handles(self):
+        return (C.c_void_p * len(self.versions))(*[version._open().value for version in self.versions.values()])
+
+    def link(self, *, module):
+        function = _epoch_function(self.lib, 'rt_component_versions_link_epoch')
+        function.argtypes = [C.POINTER(C.c_void_p), C.c_size_t, C.c_char_p]
+        function.restype = C.c_int
+        return ComponentLink(_check(function(self._handles(), len(self.versions), _text(module))), self.lib)
+
+    def update(self, link, *, expected=None, migration, reverse):
+        if expected and expected.plan['targets'] != self.plan['targets']:
+            raise ValueError('expected epoch has different layout users')
+        function = _epoch_function(self.lib, 'rt_component_versions_update_epoch')
+        function.argtypes = [C.POINTER(C.c_void_p), C.c_size_t, C.c_int,
+                             C.POINTER(C.c_void_p), C.c_size_t, C.c_int, C.c_int]
+        function.restype = C.c_int
+        _check(function(self._handles(), len(self.versions), link.fd,
+                        expected._handles() if expected else None,
+                        len(expected.versions) if expected else 0, migration, reverse))
+        return link
+
+
 class ComponentLink:
     def __init__(self, fd, library):
         self.fd, self.lib = fd, library

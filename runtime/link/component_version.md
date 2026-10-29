@@ -275,7 +275,33 @@ its descriptor is loaded. The command reports one staged member for each such
 version. These controls cover a custom protocol fixture; complete Linux protocol
 source/type checks and accept/socketpair inheritance are still pending.
 
-Owned-layout epochs use the same component object, program pins and entry link.
+Owned-layout epochs use the same component objects, program pins and entry link.
+`ComponentEpoch(plan, versions)` accepts a prepared source-user plan and a mapping
+from every required component ID to its loaded `ComponentVersion`. `link(module=...)`
+creates one journal over their distinct BPF objects; `update(link, expected=...,
+migration=fd, reverse=fd)` publishes their entries together. Component ordering
+may change between versions. The C functions `rt_component_versions_link_epoch`
+and `rt_component_versions_update_epoch` supply the same operation. They expand
+native aliases, reject duplicate targets and order each update by the actual
+journal's BTF targets. An equal target count with a different target set refuses
+before migration. Objects retain their separate packaging and program fds.
+
+`migrate build-layout-users` builds the Clang source reader. The plugin
+`ebpfos-layout-users` takes an output path followed by selected record names;
+run it with each configured C translation unit's flags. `runtime.link.layout_users.discover`
+orchestrates that invocation. The reader includes interfaces, pointer casts,
+containing records, `sizeof` and `offsetof`, even when LLVM later folds them.
+`components plan-epoch --catalog CATALOG --inventory INVENTORY --source-users USERS
+--type TYPE --out PLAN` joins those source identities to final native link units
+and containing components, including inline copies. Repeat `--source-users` and
+`--type` as needed. Missing users, unaccounted source assembly and layout-dependent
+data outside functions refuse preparation; operations-table layout epochs remain
+unsupported. Documents must cover the configured sources of the current image.
+This prepares their user publication, not a proof that an omitted translation
+unit has no users. Ownership, populations, effects and layout compatibility still
+require their existing preparation contracts; full-image integration remains open.
+
+
 `version.link(module=..., epoch=True)` creates a `BPF_F_ENTRY_EPOCH` link;
 `link.update(version, expected=..., migration=fd, reverse=fd)` passes both
 callback program fds through libbpf's entry update options. `program_fd(member)`

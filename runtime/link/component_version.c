@@ -617,6 +617,7 @@ int rt_component_version_update(struct rt_component_version *v, int link,
 int rt_component_version_update_epoch(struct rt_component_version *v, int link,
  const struct rt_component_version *expected, int migration, int reverse)
 { return update_link(v,link,expected,migration,reverse); }
+#include "component_epoch.h"
 int rt_component_link_epoch_info(int link, uint32_t *flags, uint32_t *migration, uint32_t *reverse)
 {
  struct bpf_link_info info = {};uint32_t size = sizeof(info);

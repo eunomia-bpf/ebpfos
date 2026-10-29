@@ -151,5 +151,26 @@
     ],
     "scope": "provided bounded population; unchanged protocol fields only; no pointer rebasing, arbitrary allocator discovery, dynamic added-field storage or complete type-user admission",
     "tests": "1584 host passed;8 skipped;346 compiler passed;201 unsupported; Native and verified preserved and ordinary grouped KVM pass"
+  },
+  "source_user_publication": {
+    "inputs": "/workspaces/v-inputs/l5-users",
+    "raw": "results/v-l5-users",
+    "image": "/workspaces/v-inputs/l5-bpf-epoch/bzImage",
+    "executed_kernel_base": "a2e8ab443 plus prior V changes and BPF epoch exports (52160e711)",
+    "compiler": "Clang/LLVM 18.1.3; Clang source AST; upstream BPF target; frozen Native source SDK",
+    "verifier": "Linux 7.1.8 with recorded generic verifier changes; frozen V image",
+    "callback_verifier_options": [],
+    "API": [
+      "components plan-epoch",
+      "ComponentEpoch",
+      "rt_component_versions_link_epoch",
+      "rt_component_versions_update_epoch"
+    ],
+    "source_users": 4,
+    "components": 3,
+    "source": "runtime/tests/type_user_functions.c",
+    "tiers": "main entry versions are staged Native; migration callback tested as Native control and verified eBPF with no Native conversion",
+    "scope": "configured C source and final native units; one module and private static population; full-image source completeness, ownership/population admission and dynamic side fields remain unfinished",
+    "tests": "1586 host passed;10 skipped;346 compiler passed;201 unsupported; Native/verified KVM and CLI pass"
   }
 }

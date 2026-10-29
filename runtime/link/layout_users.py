@@ -1,0 +1,70 @@
+"""Prepare one publication from source layout users and final native units."""
+from pathlib import Path
+import json
+import subprocess
+
+from runtime.link.link_units import units, transaction
+
+
+def discover(source, arguments, types, *, plugin, out):
+    """Use the configured C command's flags; run for every relevant source unit."""
+    command=['clang-18',*map(str,arguments),'-fsyntax-only','-Xclang','-load','-Xclang',str(plugin),
+             '-Xclang','-add-plugin','-Xclang','ebpfos-layout-users']
+    for argument in [str(out),*types]:
+        command+=['-Xclang','-plugin-arg-ebpfos-layout-users','-Xclang',argument]
+    subprocess.run([*command,str(source)],check=True)
+    return json.loads(Path(out).read_text())
+
+
+def publication(catalog, documents, inventory, types):
+    """Include inline holders and every entry of each containing component.
+
+    Documents must come from the configured sources for the current image.
+    This closes those source users; it supplies no ownership, population,
+    differential-effect or arbitrary assembly proof.
+    """
+    selected=set(types)
+    if not selected:raise ValueError('changed layout types required')
+    prepared=units(inventory);by_declaration={}
+    for row in prepared:
+        key=(str(Path(row['file']).resolve()),row['line'],row['source_name'])
+        by_declaration.setdefault(key,[]).append(row['function'])
+    records={};users={};functions=set()
+    for document in documents:
+        if not document['assembly_complete']:raise ValueError('unaccounted source assembly')
+        for record in document['records']:
+            if record['name']not in selected:continue
+            key=(str(Path(record.get('debug_file',record['file'])).resolve()),record['line'],record['name'])
+            records.setdefault(record['name'],set()).add(key)
+            if record['non_function_layout_use']:raise ValueError('layout-dependent data needs publication: '+record['name'])
+            for user in record['users']:
+                key=(str(Path(user.get('debug_file',user['file'])).resolve()),user['line'],user['name'])
+                users[key]=user
+    for name in selected:
+        if len(records.get(name,()))!=1:raise ValueError('missing or ambiguous source type: '+name)
+    for key,user in users.items():
+        matches=by_declaration.get(key,[])
+        if not matches:raise ValueError('missing final source user: '+user['name'])
+        functions.update(matches)
+    if not functions:raise ValueError('layout has no resolved live users')
+    plan=transaction(prepared,functions)
+    if plan['status']!='prepared':raise ValueError('source user unit refused: '+json.dumps(plan['refusals']))
+    owners={}
+    for component in catalog['components']:
+        bindings=component.get('entry_bindings')or[dict(target=name)for name in component['entry_points']]
+        for binding in bindings:owners.setdefault(binding['target'],[]).append(component)
+    components={}
+    for name in plan['symbols']:
+        matches=owners.get(name,[])
+        if len(matches)!=1:raise ValueError('missing or ambiguous user entry: '+name)
+        component=matches[0]
+        if not component['replaceable']:raise ValueError('user component is not replaceable: '+component['id'])
+        if component.get('operations_tables'):raise ValueError('operations-table layout epochs are not implemented')
+        components[component['id']]=component
+    targets=set()
+    for component in components.values():
+        targets.update(b['target']for b in component.get('entry_bindings',[]))
+        if not component.get('entry_bindings'):targets.update(component['entry_points'])
+    return dict(types=sorted(selected),components=sorted(components),targets=sorted(targets),
+                users=sorted(functions),source_users=list(users.values()),status='prepared',
+                scope='configured source users and native entry units; ownership, population and compatibility remain obligations')
