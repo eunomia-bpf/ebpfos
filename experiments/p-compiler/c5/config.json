@@ -1,0 +1,10 @@
+{
+  "status": "blocked",
+  "dependency": "WK refreshed canonical whole-image failure ranking with the completed C4 compiler and kernel",
+  "evidence": "experiments/wk-whole-kernel/w2/analysis.md records the still-running milestone census and its earlier snapshot",
+  "latest_historical_class_table": "experiments/u-verifier/percpu-20261028/native-failure-classes.csv",
+  "reason": "Historical rows include small-return, stack and argument failures now addressed by C3/C4, so their order is not a current class ranking. AGENTS.md assigns the milestone census to WK; P does not run a duplicate census.",
+  "required_kernel": "7eecebfa4ee9dbcae3d6605f2f102233f41f417b",
+  "compiler": "/workspaces/ebpfos-p-inputs/c4/record-buffer-codegen-v2",
+  "next_action": "Take the largest remaining class from the refreshed table and implement one generic compiler or upstream verifier rule. Functions still unlowerable remain native as a whole."
+}

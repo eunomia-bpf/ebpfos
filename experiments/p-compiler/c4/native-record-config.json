@@ -14,7 +14,7 @@
     "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole"
   ],
   "configuration": {
-    "status": "native record result rule passed KVM and make test; C4 milestone publication in progress",
+    "status": "C4 complete; native record result rule passed KVM and make test and is merged",
     "kernel_base": "d3ac1da5b8daf35b977f21e9b391d8ebcfb1b2b2 plus preserved record-result-kernel.patch",
     "kernel_source": "/workspaces/ebpfos-p-inputs/c4/record-result-source",
     "rule": "Native pointer record results retain nullable untrusted BTF field types; read-only probe access records option A. Indirect calls retain option C. No field lifetime or write authority inferred.",
