@@ -25,6 +25,7 @@ int main(int argc,char **argv)
  auto *file=fopen((std::string(argv[2])+"/flexible.verifier").c_str(),"w");if(!file)return 8;
  fputs(log.data(),file);fclose(file);if(rc)return 9;
  unsigned errors=0,nonzero=0;
+ unsigned static_fallbacks=strstr(log.data(),"Validating flexible_read()")?0:1;
  for(unsigned i=0;i<4096;++i){
   unsigned long context[38]{};context[0]=i;
   observation expected{address,i,0};if(ioctl(oracle,1,&expected))return 10;
@@ -32,6 +33,6 @@ int main(int argc,char **argv)
   if(bpf_prog_test_run_opts(bpf_program__fd(program),&run)||run.retval)return 11;
   errors+=context[22]!=expected.result;nonzero+=expected.result!=0;
  }
- printf("program,comparisons,errors,nonzero,tier,static_fallbacks\nflexible_storage,4096,%u,%u,ordinary,0\n",errors,nonzero);
+ printf("program,comparisons,errors,nonzero,tier,static_fallbacks\nflexible_storage,4096,%u,%u,ordinary,%u\n",errors,nonzero,static_fallbacks);
  bpf_object__close(object);close(oracle);return errors||!nonzero?12:0;
 }

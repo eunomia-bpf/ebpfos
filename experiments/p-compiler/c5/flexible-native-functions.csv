@@ -1,1 +1,6 @@
 program,function,tier,verification,scope_options,static_fallbacks,raw
+flexible_storage,flexible_storage,ordinary,entry,none,0,results/p-c5/flexible-guest-v11/flexible-native/flexible.verifier.gz
+flexible_storage,flexible_read,ordinary,independent global,none,0,results/p-c5/flexible-guest-v11/flexible-native/flexible.verifier.gz
+flexible_storage-v10,flexible_read,ordinary,static caller context,none,1,results/p-c5/flexible-guest-v10/flexible-native/flexible.verifier.gz
+flexible-storage-joins,flexible_storage,ordinary,entry,none,0,results/p-c5/flexible-guest-v12/flexible-native/flexible.verifier.gz
+flexible-storage-joins,flexible_read,ordinary,independent global,none,0,results/p-c5/flexible-guest-v12/flexible-native/flexible.verifier.gz

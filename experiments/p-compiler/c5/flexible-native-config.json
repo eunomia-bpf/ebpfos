@@ -1,6 +1,6 @@
 {
   "item": "C5",
-  "class": "native storage: initialized flexible-tail allocations",
+  "class": "native storage: initialized flexible arrays and pointer joins",
   "production": "kernel/tools/bpf/resolve_btfids/storage_vars.h",
   "rule": "Retain the nominal C type; take the initialized allocation extent and DATASEC bound from the unique matching native ELF object and section. Require a final zero-bound array of complete fixed-stride elements; preserve alias, stride, linkage and allocation checks.",
   "observed_objects": {
@@ -27,8 +27,8 @@
   },
   "host": "tools/componentizer/native_set/test_kernel_flexible_storage.py",
   "kvm": "tools/componentizer/native_set/test_flexible_native_guest.py",
-  "execution": "Incomplete: firmware-only output in candidate KVM runs v5 and v6; rebuilding x86 boot wrapper from clean generated files. No execution pass claimed.",
-  "test_suite": "running",
+  "execution": "Final KVM v12 passes: the original switch reader makes 4096 comparisons with zero errors and 4096 nonzero native observations. flexible_read verifies once independently as an ordinary global subprogram; no static caller-context fallback or scope option.",
+  "test_suite": "Full make test rerunning after production pointer-join rule; focused 11 compiler controls and KVM v12 pass.",
   "ranking": [
     "experiments/wk-whole-kernel/census-by-component/results.csv",
     "results/wk-20261029T024158Z/compile.zip"
@@ -60,13 +60,37 @@
     "retained_source": "/workspaces/ebpfos-p-inputs/c4/record-result-source"
   },
   "limitations": [
-    "A switch reader produces a pointer PHI and is refused by the existing flexible-access proof. The producer test uses unconditional original scalar field reads and claims no PHI support.",
+    "The final rule handles finite PHI/select joins of constant addresses from one original allocation; unknown offsets, mixed objects and cyclic address definitions remain unsupported by this bound proof.",
     "No current-pipeline whole-image compilation or admission gain has been measured; completed records determine class order only."
   ],
   "fixture_native_module": "Test-only ioctl oracle reads the same original init_mm fields by their configured C declarations. The original address comes from the booted kernel kallsyms; the compiled BPF call path contains no oracle call.",
-  "guest_config": "/var/tmp/ebpfos-p/c5/flexible-guest-v5.json",
+  "guest_config": "/var/tmp/ebpfos-p/c5/flexible-guest-v12.json",
   "guest_raw": [
     "results/p-c5/flexible-guest-v5/",
-    "results/p-c5/flexible-boot-v6/"
-  ]
+    "results/p-c5/flexible-boot-v6/",
+    "results/p-c5/flexible-guest-v11/",
+    "results/p-c5/flexible-guest-v12/"
+  ],
+  "fixture_reads": [
+    "init_mm.start_code",
+    "init_mm.end_code",
+    "init_mm.end_data",
+    "init_mm.brk"
+  ],
+  "limits": "KVM fixture reads original scalar prefix fields from the restored flexible allocation. Host tests check allocation extents and type preservation; no KVM flexible-tail access or whole-image admission gain is claimed.",
+  "boot_repair": {
+    "failure": "Decompressor VGA: Alignment of LOAD segment is not multiple of 2MB",
+    "cause": "Manual final-helper call omitted vmlinux target-specific LDFLAGS_vmlinux; normal x86 uses max-page-size=0x200000. The injected make target also became a recursive default until .DEFAULT_GOAL was cleared.",
+    "final_link": "results/p-c5/flexible-native/final-link-v4.log",
+    "native_final_recipe": "$(MAKE) -f $(srctree)/scripts/Makefile.vmlinux LDFLAGS_vmlinux=\"$(LDFLAGS_vmlinux)\" vmlinux; boot helper gets its own flags",
+    "rule_suffix": ".DEFAULT_GOAL :=",
+    "kernel_source_change": "none; native Kbuild flags restored"
+  },
+  "compiler_identity": "Ubuntu clang 18.1.3 and modified upstream LLVM BPF 18.1.3 (retained bit-count-codegen-v2); matching modified upstream Linux 7.1.8 native image with existing C3/C4 and verifier rules; patched upstream dwarves v1.31 encoder.",
+  "static_fallback_correction": "v10 reader was hidden by configured kernel C flags and verified in caller context; its driver originally printed a hardcoded zero. Final fixture explicitly declares the test reader public and derives the printed fallback count from its actual verifier log. Original v10 output and corrected tier row are retained.",
+  "cleanup_pending": "Remove superseded native-pools-v3 and native-static-v1 prepared images after final extracts are pushed; original linked IR now lives in current native-flexible input family.",
+  "pointer_join_rule": "The production compiler proves PHI/select addresses belong to the same allocation at constant offsets, retaining an interval of possible displacements and checking both endpoints through every use. Unknown or mixed origins, cycles and out-of-bounds accesses keep their existing refusal. No instructions are added or rewritten.",
+  "pointer_join_production": "tools/componentizer/native_set/typed_kernel_globals.h",
+  "pointer_join_host": "tools/componentizer/native_set/test_flexible_kernel_uses.py",
+  "pointer_join_kvm": "results/p-c5/flexible-guest-v12/"
 }

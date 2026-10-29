@@ -19,6 +19,7 @@
 #include "../side_storage.h"
 #include "program_string_storage.h"
 #include "../scalar_storage_expression.h"
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/InstIterator.h"
@@ -95,6 +96,45 @@ inline bool kernelGlobalEqualityOnly(llvm::GlobalVariable &global) {
   return compared;
 }
 
+// A pointer join retains one allocation only when every incoming address is
+// a constant displacement from that same object. Cache intervals rather than
+// enumerating paths; checking both endpoints covers every possible displacement.
+inline std::optional<std::pair<int64_t,int64_t>> flexibleKernelStorageRange(
+    llvm::Value *value,llvm::GlobalVariable &global,uint64_t bytes,
+    llvm::DenseMap<llvm::Value *,std::pair<int64_t,int64_t>> &known,
+    llvm::SmallPtrSetImpl<llvm::Value *> &active) {
+  using namespace llvm;
+  if(value==&global)return std::pair<int64_t,int64_t>{0,0};
+  if(auto found=known.find(value);found!=known.end())return found->second;
+  if(!active.insert(value).second)return {};
+  struct Remove {SmallPtrSetImpl<Value *> &set;Value *value;~Remove(){set.erase(value);}} remove{active,value};
+  using Range=std::pair<int64_t,int64_t>;
+  std::optional<Range> range;
+  auto merge=[&](Value *incoming) {
+    auto part=flexibleKernelStorageRange(incoming,global,bytes,known,active);
+    if(!part)return false;
+    if(!range)range=part;
+    else {range->first=std::min(range->first,part->first);range->second=std::max(range->second,part->second);}
+    return true;
+  };
+  if(auto *gep=dyn_cast<GEPOperator>(value)) {
+    auto base=flexibleKernelStorageRange(gep->getPointerOperand(),global,bytes,known,active);
+    APInt delta(64,0);int64_t first,last;
+    if(!base || !gep->accumulateConstantOffset(global.getParent()->getDataLayout(),delta) ||
+        __builtin_add_overflow(base->first,delta.getSExtValue(),&first) ||
+        __builtin_add_overflow(base->second,delta.getSExtValue(),&last))return {};
+    range=Range{first,last};
+  } else if(auto *cast=dyn_cast<BitCastOperator>(value)) {
+    if(!cast->getType()->isPointerTy() || !merge(cast->getOperand(0)))return {};
+  } else if(auto *phi=dyn_cast<PHINode>(value)) {
+    for(Value *incoming:phi->incoming_values())if(!merge(incoming))return {};
+  } else if(auto *select=dyn_cast<SelectInst>(value)) {
+    if(!merge(select->getTrueValue()) || !merge(select->getFalseValue()))return {};
+  } else return {};
+  if(!range || range->first<0 || uint64_t(range->second)>bytes)return {};
+  known[value]=*range;return range;
+}
+
 // BTF's flexible-array walk does not carry a static allocation's tail bound.
 // Retain that bound in the compiler. Only constant, in-allocation direct
 // accesses and whole-object checked calls/publications are supported here;
@@ -104,6 +144,8 @@ inline bool flexibleKernelStorageUses(llvm::GlobalVariable &global,uint64_t byte
   const DataLayout &layout=global.getParent()->getDataLayout();
   SmallVector<std::pair<Value *,int64_t>,16> pending{{&global,0}};
   std::set<std::pair<Value *,int64_t>> seen;
+  DenseMap<Value *,std::pair<int64_t,int64_t>> joined;
+  SmallPtrSet<Value *,16> active;
   auto within=[&](int64_t offset,Type *type) {
     if(offset<0 || !type->isSized())return false;
     auto size=layout.getTypeStoreSize(type);
@@ -125,6 +167,13 @@ inline bool flexibleKernelStorageUses(llvm::GlobalVariable &global,uint64_t byte
       if(auto *cast=dyn_cast<BitCastOperator>(user)) {
         if(!cast->getType()->isPointerTy())return false;
         pending.push_back({cast,offset});continue;
+      }
+      if(isa<PHINode>(user) || isa<SelectInst>(user)) {
+        auto range=flexibleKernelStorageRange(user,global,bytes,joined,active);
+        if(!range)return false;
+        pending.push_back({user,range->first});
+        if(range->second!=range->first)pending.push_back({user,range->second});
+        continue;
       }
       if(auto *load=dyn_cast<LoadInst>(user)) {
         if(load->getPointerOperand()!=value || !within(offset,load->getType()))return false;
