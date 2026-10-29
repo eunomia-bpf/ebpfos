@@ -1,4 +1,4 @@
-"""Private BTF follows IPO's physical arguments; native entries keep C ABI."""
+"""Extraction preserves IPO's physical arguments and the logical source ABI."""
 import json
 import subprocess
 import pytest
@@ -33,12 +33,16 @@ __attribute__((noinline)) word entry(word a, word b, word c, word d, word e, wor
     subprocess.run(['llvm-diff-18', str(original), str(extracted)], check=True)
     text = subprocess.check_output(['llvm-dis-18', str(extracted), '-o', '-'], text=True)
     assert '!ebpfos.source.value-abi' in text
-    # The native symbol cannot receive the private, optimized argument layout.
+    # Selecting the optimized body as an entry is still an exact cut, not
+    # permission to call it through the original C prototype. Native entry
+    # binding validates its physical ABI after compilation.
     description.write_text(json.dumps(dict(members=['entry', 'helper'], entry_points=['helper'])))
-    result = subprocess.run([str(tool), str(original), str(description), str(tmp_path/'bad.bc')],
+    entry = tmp_path/'entry.bc'
+    result = subprocess.run([str(tool), str(original), str(description), str(entry)],
                             capture_output=True, text=True)
-    assert result.returncode == 1
-    assert 'native entry needs physical ABI lowering' in result.stderr
+    assert result.returncode == 0, result.stderr
+    subprocess.run(['opt-18', '-passes=verify', entry, '-disable-output'], check=True)
+    subprocess.run(['llvm-diff-18', original, entry], check=True)
 
 
 def test_trusted_source_retains_recursive_calls(tmp_path):

@@ -1,0 +1,5 @@
+rank,reason,components,distinct_functions,source
+1,native import needs its original C register ABI,6892,9011,"/workspaces/compfix-inputs/l2/{image,private-abi-image,callback-image}/extract.log"
+2,native entry needs physical ABI lowering,844,1490,"/workspaces/compfix-inputs/l2/{image,private-abi-image,callback-image}/extract.log"
+3,recursive local calls require a native component,596,1497,"/workspaces/compfix-inputs/l2/{image,private-abi-image,callback-image}/extract.log"
+4,private source parameters do not describe the compiled ABI,26,74,"/workspaces/compfix-inputs/l2/{image,private-abi-image,callback-image}/extract.log"

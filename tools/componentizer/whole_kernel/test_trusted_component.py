@@ -60,7 +60,7 @@ def test_component_keeps_internal_calls(tmp_path):
     assert 'define ' in text and '@member(' in text and 'section ".ksyms"' not in text
 
 
-def test_specialized_native_import_stays_native(tmp_path):
+def test_specialized_native_import_keeps_physical_parameters(tmp_path):
     source = tmp_path/'source.c'
     source.write_text('''
     static __attribute__((noinline)) long native(long unused, long x) { return x*3; }
@@ -72,9 +72,13 @@ def test_specialized_native_import_stays_native(tmp_path):
     component.write_text(json.dumps(dict(members=['entry'], entry_points=['entry'])))
     result = subprocess.run([build('whole_kernel/trusted_component.cpp'), ir, component,
                              tmp_path/'after.bc'], capture_output=True, text=True)
-    assert result.returncode == 1
-    assert 'native import needs its original C register ABI: native' in result.stderr
-    assert not (tmp_path/'after.bc').exists()
+    assert result.returncode == 0, result.stderr
+    text = subprocess.check_output(['llvm-dis-18', tmp_path/'after.bc', '-o', '-'], text=True)
+    declaration = next(line for line in text.splitlines() if line.startswith('declare ') and '@native(' in line)
+    assert 'fastcc' in declaration and declaration.count('i64') == 2
+    assert 'section ".ksyms"' in declaration and '!ebpfos.source.value-abi' in declaration
+    assert 'arg: 2' not in text
+    subprocess.run(['opt-18', '-passes=verify', tmp_path/'after.bc', '-disable-output'], check=True)
 
 
 def test_hidden_native_storage_declaration(tmp_path):
@@ -91,7 +95,7 @@ def test_hidden_native_storage_declaration(tmp_path):
     assert 'external' in declaration.split() and 'hidden' not in declaration
 
 
-def test_optimized_entry_interface_stays_native(tmp_path):
+def test_optimized_entry_keeps_physical_interface(tmp_path):
     source = tmp_path/'source.c'
     source.write_text('''
     static __attribute__((noinline)) long specialized(long unused, long x) { return x*3; }
@@ -103,6 +107,73 @@ def test_optimized_entry_interface_stays_native(tmp_path):
     component.write_text(json.dumps(dict(members=['specialized'], entry_points=['specialized'])))
     result = subprocess.run([build('whole_kernel/trusted_component.cpp'), ir, component,
                              tmp_path/'after.bc'], capture_output=True, text=True)
-    assert result.returncode == 1
-    assert 'native entry needs physical ABI lowering' in result.stderr
-    assert not (tmp_path/'after.bc').exists()
+    assert result.returncode == 0, result.stderr
+    text = subprocess.check_output(['llvm-dis-18', tmp_path/'after.bc', '-o', '-'], text=True)
+    definition = next(line for line in text.splitlines() if line.startswith('define ') and '@specialized(' in line)
+    assert 'fastcc' in definition and definition.count('i64') == 2
+    assert '!ebpfos.source.value-abi' in definition
+    subprocess.run(['opt-18', '-passes=verify', tmp_path/'after.bc', '-disable-output'], check=True)
+
+
+@pytest.mark.parametrize('declaration,body', [
+    ('long native(long, ...);', 'return native(x, x+1, x+2);'),
+    ('struct pair { long a,b; }; struct pair native(long);', 'return native(x).b;'),
+    ('long native(long,long,long,long,long,long,long);', 'return native(x,2,3,4,5,6,7);'),
+])
+def test_component_import_accepts_census_abi_forms(tmp_path, declaration, body):
+    source = tmp_path/'source.c'
+    source.write_text(declaration + '\nlong entry(long x) {' + body + '}')
+    before, after = tmp_path/'source.bc', tmp_path/'after.bc'
+    subprocess.run(['clang-18', '-g', '-O2', '-emit-llvm', '-c', source, '-o', before], check=True)
+    component = tmp_path/'component.json'
+    component.write_text(json.dumps(dict(members=['entry'], entry_points=['entry'])))
+    subprocess.run([build('whole_kernel/trusted_component.cpp'), before, component, after], check=True)
+    for name, path in [('before', before), ('after', after)]:
+        subprocess.run(['llvm-extract-18', '--func=entry', path, '-o', tmp_path/(name+'.root.bc')], check=True)
+    subprocess.run(['llvm-diff-18', tmp_path/'before.root.bc', tmp_path/'after.root.bc'], check=True)
+    text = subprocess.check_output(['llvm-dis-18', after, '-o', '-'], text=True)
+    assert 'section ".ksyms"' in next(line for line in text.splitlines() if line.startswith('declare ') and '@native(' in line)
+
+
+def test_component_import_retains_source_contracts(tmp_path):
+    source = tmp_path/'source.c'
+    source.write_text('''
+    __attribute__((noinline, btf_decl_tag("loop:kernel_protocol")))
+    long native(long *p __attribute__((btf_decl_tag("arg:nonnull")))) { return *p; }
+    long entry(long *p) { return native(p)+1; }
+    ''')
+    before, after = tmp_path/'source.bc', tmp_path/'after.bc'
+    subprocess.run(['clang-18', '-g', '-O2', '-emit-llvm', '-c', source, '-o', before], check=True)
+    component = tmp_path/'component.json'
+    component.write_text(json.dumps(dict(members=['entry'], entry_points=['entry'])))
+    subprocess.run([build('whole_kernel/trusted_component.cpp'), before, component, after], check=True)
+    text = subprocess.check_output(['llvm-dis-18', after, '-o', '-'], text=True)
+    assert '"arg:nonnull"' in text and '"loop:kernel_protocol"' in text
+    assert 'retainedNodes:' in text and 'annotations:' in text
+    subprocess.run(['opt-18', '-passes=verify', after, '-disable-output'], check=True)
+
+
+@pytest.mark.parametrize('value', ['global', 'callback'])
+def test_import_constant_formal_symbols_belong_to_the_cut(tmp_path, value):
+    source = tmp_path/'source.c'
+    bodies = {
+        'global': 'static __attribute__((noinline)) long native(long *p,long x) { return *p+x; } '
+                  'long entry(long x) { return native(&state,x)+7; }',
+        'callback': '__attribute__((noinline)) long callback(long x) { return state+x; } '
+                    'static __attribute__((noinline)) long native(long (*p)(long),long x) { return p(x)+1; } '
+                    'long entry(long x) { return native(callback,x)+7; }',
+    }
+    source.write_text('long state;\n'+bodies[value])
+    before, after = tmp_path/'source.bc', tmp_path/'after.bc'
+    subprocess.run(['clang-18', '-g', '-O2', '-emit-llvm', '-c', source, '-o', before], check=True)
+    component = tmp_path/'component.json'
+    component.write_text(json.dumps(dict(members=['entry'], entry_points=['entry'])))
+    subprocess.run([build('whole_kernel/trusted_component.cpp'), before, component, after], check=True)
+    subprocess.run(['opt-18', '-passes=verify', after, '-o', tmp_path/'roundtrip.bc'], check=True)
+    text = subprocess.check_output(['llvm-dis-18', after, '-o', '-'], text=True)
+    declaration = next(line for line in text.splitlines() if line.startswith('declare ') and '@native(' in line)
+    assert '!ebpfos.native.constant-formals' in declaration
+    assert ('@state' if value == 'global' else '@callback') in text
+    for name, path in [('before', before), ('after', after)]:
+        subprocess.run(['llvm-extract-18', '--func=entry', path, '-o', tmp_path/(name+'.root.bc')], check=True)
+    subprocess.run(['llvm-diff-18', tmp_path/'before.root.bc', tmp_path/'after.root.bc'], check=True)

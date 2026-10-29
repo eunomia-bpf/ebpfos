@@ -4,13 +4,15 @@
 #include "../native_set/native_entry_convention.h"
 #include "../debug_linkage.h"
 #include "../native_import_names.h"
-#include "private_parameter_abi.h"
+#include "../component_link/parameter_debug.h"
+#include "../component_link/value_debug.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/JSON.h"
+#include "llvm/Support/InitLLVM.h"
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/FileSystem.h"
@@ -23,13 +25,15 @@ class TrustedReferences : public ValueMaterializer {
   Module &module;
 public:
   SmallVector<std::pair<GlobalVariable *, GlobalVariable *>,16> globals;
+  SmallVector<std::pair<Function *, Function *>,16> functions;
   explicit TrustedReferences(Module &module) : module(module) {}
   Value *materialize(Value *value) override {
     if (auto *function=dyn_cast<Function>(value)) {
       auto *copy=Function::Create(function->getFunctionType(),GlobalValue::ExternalLinkage,
           function->getAddressSpace(),function->getName(),&module);
       copy->copyAttributesFrom(function);copy->setLinkage(GlobalValue::ExternalLinkage);
-      copy->setComdat(nullptr);copy->setSection("");return copy;
+      copy->setComdat(nullptr);copy->setSection("");
+      functions.emplace_back(function,copy);return copy;
     }
     if (auto *global=dyn_cast<GlobalVariable>(value)) {
       auto *copy=new GlobalVariable(module,global->getValueType(),global->isConstant(),
@@ -69,23 +73,6 @@ static int extractComponent(Module *source, const json::Object *component, Strin
     }
   }
   for (auto &name : entries) if (!members.count(name)) return 2;
-  for (auto &name:entries) {
-    auto *function=source->getFunction(name);auto *scope=function->getSubprogram();
-    auto *signature=scope?scope->getType():nullptr;
-    bool compatible=signature && !function->isVarArg() &&
-        signature->getTypeArray().size()==function->arg_size()+1;
-    if (compatible) {
-      auto types=signature->getTypeArray();
-      compatible=ebpfos::native_set::NativeEntryConvention::sourceRegister(
-          function->getReturnType(),dyn_cast_or_null<DIType>(types[0]));
-      for (auto &argument:function->args())
-        compatible &= ebpfos::native_set::NativeEntryConvention::sourceRegister(
-            argument.getType(),dyn_cast_or_null<DIType>(types[argument.getArgNo()+1]));
-    }
-    if (!compatible) {
-      errs()<<"native entry needs physical ABI lowering: "<<name<<'\n';return 1;
-    }
-  }
   auto module=std::make_unique<Module>(source->getModuleIdentifier(),context);
   module->setSourceFileName(source->getSourceFileName());
   module->setTargetTriple(source->getTargetTriple());module->setDataLayout(source->getDataLayout());
@@ -106,8 +93,21 @@ static int extractComponent(Module *source, const json::Object *component, Strin
     CloneFunctionInto(cast<Function>(map[original]),original,map,
         CloneFunctionChangeType::DifferentModule,returns,"",nullptr,nullptr,&references);
   }
-  for (size_t index=0;index<references.globals.size();++index) {
-    auto [original,copy]=references.globals[index];
+  size_t functionIndex=0,globalIndex=0;
+  while (functionIndex<references.functions.size() || globalIndex<references.globals.size()) {
+    if (functionIndex<references.functions.size()) {
+      auto [original,copy]=references.functions[functionIndex++];
+      if (!copy->isDeclaration()) continue;
+      SmallVector<std::pair<unsigned,MDNode *>,8> metadata;
+      original->getAllMetadata(metadata);
+      // Constant-formal and other source facts can contain symbol operands.
+      // Remap them like instruction operands; a source-module value in the
+      // clone's metadata can pass IR verification and crash BitcodeWriter.
+      for (auto [kind,node]:metadata) if (kind!=LLVMContext::MD_dbg)
+        copy->setMetadata(kind,MapMetadata(node,map,RF_None,nullptr,&references));
+      continue;
+    }
+    auto [original,copy]=references.globals[globalIndex++];
     // Only source constants with insignificant addresses can be local
     // values. Named Linux storage is left for the existing native binder.
     if (original->hasInitializer() && original->isConstant() &&
@@ -132,20 +132,40 @@ static int extractComponent(Module *source, const json::Object *component, Strin
     if (function.isIntrinsic()) continue;
     auto *original=source->getFunction(function.getName());
     auto *scope=original ? original->getSubprogram() : nullptr;
-    // A specialized physical prototype must not be advertised as its old C
-    // prototype. Leave that function native until its ABI lowering is ready.
-    if (!original || original->getCallingConv()!=CallingConv::C || !scope ||
-        !ebpfos::native_set::NativeEntryConvention::sourceSignature(*original)) {
-      errs()<<"native import needs its original C register ABI: "<<function.getName()<<'\n';return 1;
-    }
-    auto *declaration=debug.createFunction(scope->getScope(),function.getName(),
+    // Cutting a body is not an ABI conversion. Retain its actual LLVM
+    // prototype, calling convention and source description, just as the
+    // census does. The shared lowerings and native linker handle the ABI;
+    // requiring the old six-scalar C subset here rejected supported calls.
+    if (scope && scope->getType()) {
+      auto pending=DISubprogram::getTemporary(context,scope->getScope(),function.getName(),
         function.getName(),scope->getFile(),scope->getLine(),scope->getType(),
-        scope->getScopeLine(),DINode::FlagPrototyped,DISubprogram::SPFlagZero);
-    function.setSubprogram(declaration);
-    for (auto &argument : function.args()) {
-      auto *type=cast<DIType>(scope->getType()->getTypeArray()[argument.getArgNo()+1]);
-      debug.createParameterVariable(declaration,"arg"+Twine(argument.getArgNo()).str(),
-          argument.getArgNo()+1,scope->getFile(),scope->getLine(),type,true);
+        scope->getScopeLine(),scope->getContainingType(),scope->getVirtualIndex(),
+        scope->getThisAdjustment(),scope->getFlags() & ~DINode::FlagAllCallsDescribed,
+        DISubprogram::SPFlagZero,nullptr,scope->getTemplateParams(),scope->getDeclaration(),
+        nullptr,scope->getThrownTypes(),scope->getAnnotations(),scope->getTargetFuncName());
+      auto *declaration=pending.get();
+      auto types=scope->getType()->getTypeArray();
+      SmallVector<Metadata *,8> parameters;
+      for (auto &argument : function.args()) {
+        unsigned index=argument.getArgNo()+1;
+        bool described=false;
+        for (DINode *node:scope->getRetainedNodes()) if (auto *variable=dyn_cast<DILocalVariable>(node))
+          if (variable->getScope()==scope && variable->getArg()==index) {
+            parameters.push_back(debug.createParameterVariable(declaration,variable->getName(),index,
+                variable->getFile(),variable->getLine(),variable->getType(),false,
+                variable->getFlags(),variable->getAnnotations()));
+            described=true;
+          }
+        if (described) continue;
+        if (index<types.size()) if (auto *type=dyn_cast_or_null<DIType>(types[index]))
+          parameters.push_back(debug.createParameterVariable(declaration,"arg"+Twine(argument.getArgNo()).str(),
+              index,scope->getFile(),scope->getLine(),type,false));
+      }
+      // DIBuilder does not retain variables for a declaration automatically.
+      declaration->replaceRetainedNodes(MDTuple::get(context,parameters));
+      declaration=MDNode::replaceWithUniqued(std::move(pending));
+      declaration->resolveCycles();
+      function.setSubprogram(declaration);
     }
     function.setSection(".ksyms");function.setDSOLocal(false);
     function.setVisibility(GlobalValue::DefaultVisibility);
@@ -164,12 +184,6 @@ static int extractComponent(Module *source, const json::Object *component, Strin
     global.setVisibility(GlobalValue::DefaultVisibility);global.setDSOLocal(false);
   }
   debug.finalize();
-  for(auto &function:*module)if(!function.isDeclaration() && !entries.count(function.getName().str())) {
-    if(wk::hasPrunedRegisterParameters(function) && !wk::describePrunedPrivateParameters(function)) {
-      errs()<<"private source parameters do not describe the compiled ABI: "<<function.getName()<<'\n';
-      return 1;
-    }
-  }
   // A literal ___ in a native symbol is not a BTF type flavor. Use the
   // shared import spelling so libbpf retains the entire actual symbol.
   for (auto &function:*module) if (function.isDeclaration() && function.getSection()==".ksyms") {
@@ -183,6 +197,7 @@ static int extractComponent(Module *source, const json::Object *component, Strin
 }
 
 int main(int argc, char **argv) {
+  InitLLVM init(argc,argv);
   bool batch=argc==5 && StringRef(argv[1])=="--catalog";
   if (!batch && argc!=4) {
     errs()<<"trusted-component [--catalog] SOURCE_IR COMPONENT_JSON OUTPUT\n";return 2;
@@ -195,6 +210,14 @@ int main(int argc, char **argv) {
     SMDiagnostic diagnostic;
     source=parseIRFile(argv[first],diagnostic,*context);
     if (!source) {diagnostic.print(argv[0],errs());return false;}
+    // Use the census's debug-only physical-parameter projection while the
+    // real bodies and callers still exist. No argument or call is rewritten.
+    component_link::PointerSourceDescriptions pointers(*source);
+    for (auto &function:*source) if (!function.isIntrinsic()) {
+      component_link::normalizeFragmentParameters(function);
+      component_link::normalizePrivateParameters(function,&pointers,true);
+      component_link::retainSourceParameters(function);
+    }
     // Keep signatures and locations; unrelated inventories dominate cloning.
     if (auto *units=source->getNamedMetadata("llvm.dbg.cu"))
       for (auto *node:units->operands()) if (auto *unit=dyn_cast<DICompileUnit>(node)) {

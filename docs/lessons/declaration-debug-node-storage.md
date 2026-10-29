@@ -2,6 +2,19 @@
 
 LLVM function declarations use uniqued debug subprogram nodes, while definitions use distinct nodes. Updating a recovered prototype cannot mutate a uniqued node or replace it with a distinct declaration without failing LLVM validation.
 
+EXTRACT's W2 preparation repeats this when retaining native-import parameter
+contracts. DIBuilder does not automatically retain a declaration's parameter
+variables. Adding their tuple to an already uniqued scope can make a later
+zero-argument import distinct when the context is reused. Build the scope and
+its parameter cycle as temporary metadata, finish it with
+`MDNode::replaceWithUniqued`, and resolve its cycles before attaching it. Keep
+the source function annotations and parameter tags. The source-component
+batch control now includes tagged imports, a zero-argument import and private
+members across a context refresh. The failed preparation remains in
+`results/extract/compile-declaration-failure.log` and the retained
+`/workspaces/extract-inputs/declaration-cut/extract.log`. The failure classes
+are recorded in [the extraction work](../../experiments/wk-whole-kernel/extract/class-order.csv).
+
 ## What happened
 
 On 2026-10-05, 7be0c44c retained two failed scope constructions: mutation of a uniqued declaration and attachment of a distinct declaration. The final import recovery created a new uniqued declaration preserving source fields, recovered parameter types and scope; real definitions retained their distinct scope. The matching replay recovered 143 additional import occurrences but stayed 747 emitted/20 admitted; the original replay stayed 784/9. Raw failures and final outputs: results/v-btf-field-access-20261005.tar.gz. [Whole registered-import report](https://github.com/eunomia-bpf/ebpfos/blob/97dd32bf/experiments/v-verifier/BTF-REGISTERED-IMPORTS.md), [source repair](https://github.com/eunomia-bpf/ebpfos/commit/7be0c44c).

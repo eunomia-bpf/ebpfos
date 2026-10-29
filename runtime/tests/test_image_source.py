@@ -101,10 +101,17 @@ def test_shared_member_republishes_all_private_holders(tmp_path):
 
 def test_catalog_extraction_preserves_components_across_context_refresh(tmp_path):
     source = tmp_path/'source.c'
-    source.write_text('long entry(long x){return x+7;}')
+    source.write_text('''
+    long state;
+    __attribute__((noinline,btf_decl_tag("loop:kernel_protocol")))
+    long native(long *p __attribute__((btf_decl_tag("arg:nonnull")))) { return *p; }
+    __attribute__((noinline)) long zero(void) { return state; }
+    __attribute__((noinline)) long member(long x) { return native(&state)+zero()+x; }
+    long entry(long x) { return member(x)+7; }
+    ''')
     ir = tmp_path/'source.bc'
     subprocess.run(['clang-18', '-g', '-O2', '-emit-llvm', '-c', source, '-o', ir], check=True)
-    component = dict(id='function:entry', members=['entry'], entry_points=['entry'], replaceable=True)
+    component = dict(id='function:entry', members=['entry','member'], entry_points=['entry'], replaceable=True)
     catalog = tmp_path/'catalog.json'
     catalog.write_text(json.dumps(dict(components=[component] * 513)))
     output = tmp_path/'cut'
@@ -112,6 +119,8 @@ def test_catalog_extraction_preserves_components_across_context_refresh(tmp_path
     statuses = json.loads((output/'source-status.json').read_text())
     assert len(statuses) == 513 and all(s['returncode'] == 0 for s in statuses)
     assert (output/'component-0/source.bc').read_bytes() == (output/'component-512/source.bc').read_bytes()
+    text = subprocess.check_output(['llvm-dis-18', output/'component-0/source.bc', '-o', '-'], text=True)
+    assert '"arg:nonnull"' in text and '"loop:kernel_protocol"' in text
 
 
 def test_missing_native_target_refuses_its_whole_component(tmp_path):

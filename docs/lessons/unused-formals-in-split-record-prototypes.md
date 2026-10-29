@@ -41,6 +41,11 @@ uses direct frontend argument bindings for the private physical prototype and
 retains the original source signature separately. Address escapes, ambiguous
 bindings and removed explicitly annotated contracts remain unsupported; unused
 unannotated pointer formals can be removed with their scalar neighbors. Native entry
-prototypes are unchanged. The regression compares instruction bodies and refuses
-using the private layout at a native entry. Raw failure:
+prototypes are unchanged. The original regression compared instruction bodies
+and refused extraction with the private layout at a native entry. EXTRACT
+now leaves that ABI decision to the compiler and native linker: extraction
+uses the census's shared physical-parameter descriptions, retains the logical
+source prototype and preserves the actual argument slots and instructions.
+Its entry control compares those bodies instead of treating a source cut as
+native invocation permission. Raw W4 failure:
 `results/wk-w4-paths-02/linked/owner.stderr.gz`.

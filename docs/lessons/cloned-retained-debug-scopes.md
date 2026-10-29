@@ -1,5 +1,16 @@
 # Cloned retained debug variables still belonged to the original function
 
+EXTRACT's W2 preparation repeats the ownership problem in constant-formal
+metadata. Copying an imported function's metadata nodes directly can leave
+global or callback operands in the original module. IR verification accepted
+the cut, but BitcodeWriter crashed. Remap these nodes through the same value
+map and materializer as instruction operands, following the new function and
+global references until both worklists are complete. The recorded crash and
+its repaired serialization are in `results/extract/extractor-crash.log` and
+`results/extract/extractor-crash-repair.log`. Global and callback constant
+formals now have extraction, serialization and unchanged-body controls. The
+bounded compilation replay preserves completed groups if a later group fails.
+
 The October27 [P scope-record repair/CSVs](../../experiments/p-verifier-scope-20261026/current-source/scope-metadata-repair/analysis.md)
 finds the same function-replacement boundary dropping non-debug metadata:
 `copyAttributesFrom` does not copy `ebpfos.verifier.scope`. Scalar argument

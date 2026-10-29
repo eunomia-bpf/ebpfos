@@ -1,0 +1,135 @@
+{
+  "item": "EXTRACT",
+  "baseline_catalog": "/workspaces/compfix-inputs/l2/catalog-final.json",
+  "baseline_transaction": "/workspaces/compfix-inputs/l2/imports-final",
+  "baseline_logs": [
+    "/workspaces/compfix-inputs/l2/image/extract.log",
+    "/workspaces/compfix-inputs/l2/private-abi-image/extract.log",
+    "/workspaces/compfix-inputs/l2/callback-image/extract.log"
+  ],
+  "source_ir": "/workspaces/wk-inputs/w2-context/linked-ir.bc",
+  "raw": "results/extract",
+  "inputs": "/workspaces/extract-inputs",
+  "catalog": "/workspaces/extract-inputs/catalog.json",
+  "catalog_command": [
+    "/workspaces/compfix-inputs/l2/link-units-final",
+    "/workspaces/wk-inputs/w2-context/linked-ir.bc",
+    "/workspaces/wk-inputs/w2-context/vmlinux",
+    "--components",
+    "--after-initmem"
+  ],
+  "compilation": {
+    "source_ir": "/workspaces/wk-inputs/w2-context/linked-ir.bc",
+    "catalog": "/workspaces/extract-inputs/refused-catalog.json",
+    "extractor": "/workspaces/extract-inputs/trusted-component",
+    "driver": "/workspaces/wk-inputs/w2-current/compiler/batch-driver",
+    "packager": "/workspaces/wk-inputs/w2-text/native-component",
+    "codegen": "/workspaces/wk-inputs/w2-unreachable/bpf-codegen",
+    "lowering": [
+      "opt-18",
+      "-load-pass-plugin=/workspaces/wk-inputs/w2-current/compiler/x86-ir.so",
+      "-passes=p-x86-lower,verify",
+      "{input}",
+      "-o",
+      "{output}"
+    ],
+    "storage": [
+      "opt-18",
+      "-load-pass-plugin=/workspaces/wk-inputs/w2-current/compiler/native-storage.so",
+      "-passes=ebpfos-native-kernel-globals,verify",
+      "{input}",
+      "-o",
+      "{output}"
+    ],
+    "environment": {
+      "EBPFOS_TYPE_BTF": "/workspaces/wk-inputs/w2-context/vmlinux.btf"
+    },
+    "target_resolver": "/workspaces/compfix-inputs/l2/native-targets-imports",
+    "image_btf": "/workspaces/wk-inputs/w2-context/vmlinux.btf",
+    "jobs": 4,
+    "window": 256
+  },
+  "replay": {
+    "catalog": "/workspaces/extract-inputs/catalog.json",
+    "baseline": "/workspaces/compfix-inputs/l2/imports-final",
+    "rebuilds": [
+      "/workspaces/extract-inputs/refused-windowed"
+    ],
+    "target_resolver": "/workspaces/tier-inputs/w2/v4-tools/native-targets",
+    "image_btf": "/workspaces/tier-inputs/w2/native-v10/vmlinux.btf",
+    "bundle": "/workspaces/extract-inputs/run-bundle"
+  },
+  "replay_command": [
+    "/workspaces/wk-inputs/w1/venv/bin/python",
+    "-m",
+    "tools.eval.whole_image.component_replay",
+    "--config",
+    "/workspaces/extract-inputs/replay.json",
+    "--out",
+    "/workspaces/extract-inputs/prepared"
+  ],
+  "workload": {
+    "kernel_image": "/workspaces/tier-inputs/w2/native-v10/bzImage",
+    "loader": "/workspaces/tier-inputs/w2/image-link-v5",
+    "bundle": "/workspaces/extract-inputs/run-bundle",
+    "coverage": "prepared_configured_source_transaction",
+    "memory_mib": 12288,
+    "timeout_seconds": 7200,
+    "workloads": [
+      {
+        "name": "busybox",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-c",
+          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+        ]
+      }
+    ]
+  },
+  "workload_command": [
+    "/workspaces/wk-inputs/w1/venv/bin/python",
+    "-m",
+    "tools.eval",
+    "image-workloads",
+    "--config",
+    "/workspaces/extract-inputs/workload.json",
+    "--out",
+    "results/extract/w2-kvm"
+  ],
+  "validation": {
+    "command": "make test PYTHON=/workspaces/wk-inputs/w1/venv/bin/python",
+    "log": "results/extract/make-test-final.log",
+    "focused": "results/extract/focused-final-v2.log"
+  },
+  "execution_kernel": {
+    "base": "d1cb4b20aec446408b4648090350a32e4fc9080d",
+    "image": "/workspaces/tier-inputs/w2/native-v10/bzImage",
+    "btf": "/workspaces/tier-inputs/w2/native-v10/vmlinux.btf",
+    "preparation": "experiments/wk-whole-kernel/w2-tiers/config.json",
+    "loader": "/workspaces/tier-inputs/w2/image-link-v5"
+  },
+  "compiler": {
+    "extractor": "/workspaces/extract-inputs/trusted-component",
+    "host_compiler": "Ubuntu clang 18.1.3 (1ubuntu1)",
+    "BPF_codegen": "/workspaces/wk-inputs/w2-unreachable/bpf-codegen",
+    "recipe": "W2 frozen lowering, storage, driver and BPF backend; current shared C++ source extractor"
+  },
+  "compile_command": [
+    "/workspaces/wk-inputs/w1/venv/bin/python",
+    "-m",
+    "tools.eval.whole_image.component_replay",
+    "--compile-config",
+    "/workspaces/extract-inputs/windowed-recipe.json",
+    "--resume",
+    "--out",
+    "/workspaces/extract-inputs/refused-windowed"
+  ],
+  "interrupted_preparation": {
+    "log": "results/extract/compile.log",
+    "extract_log": "/workspaces/extract-inputs/refused-image/extract.log",
+    "signal": "SIGSEGV",
+    "diagnostic": "results/extract/extractor-crash.log",
+    "repair": "remap symbol operands in source function metadata"
+  }
+}
