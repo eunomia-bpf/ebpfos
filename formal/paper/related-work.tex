@@ -131,6 +131,17 @@ restricted reader/byte interface, while general producers, serializers, native
 ownership, extraction and JIT correspondence remain explicit. It is not a new
 compiler-correctness foundation or a universal translation-validation result;
 the supplied reading limits and eleven search rounds remain unchanged.
+The store extension now derives byte-command own/peer certificates and retained
+invariant composition from complete field separation. It preserves both
+observations when commands commute and explicitly rejects conflicting
+same-field writes. Actual LLVM/ELF store bodies construct the explicit record
+through two certified primitive executions; private stores frame retained
+reads, including in native and verified/JIT interleaving experiments. The
+store/return proof keeps foreign writes current rather than replaying a store
+at return. This extends the restricted executing-code boundary, not the
+foundations of interference reasoning or general encoder/compiler correctness.
+Native ownership, extraction, JIT and arbitrary queue/serializer interfaces
+remain explicit; no literature claim or reading limit changes.
 Local two-version checks are its proof method. The resource interpretation
 shows what part survives outside shared memory. Existing work supplies
 substantial foundations for each ingredient. The larger implemented result

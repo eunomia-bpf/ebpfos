@@ -518,6 +518,23 @@ caller ownership and whole-system foreign observations remain interfaces.
 This closes a restricted byte/reader gap, not general compiler correctness or
 the full automatic arbitrary-change checker. It adds no runtime access guard,
 priority claim or search round; RELWORK's supplied reading limits are intact.
+The original-store extension now derives byte-resource own/peer certificates
+and retained-invariant composition from separated four-byte write footprints.
+Commutation preserves both command observations and complete final bytes;
+different same-field writes fail the condition. `FieldWriter` proves complete
+store/void-return traces and original all-byte write authority, keeping later
+foreign writes current at return. The existing whole LLVM/ELF exporter now
+certifies original store functions as well as readers. `FieldStores.construct_record`
+constructs the explicit record through two complete primitive executions,
+and `private_store` joins actual code with retained-read preservation. Native
+and verified/JIT examples interleave original private-field stores with retained
+readers and compare both updated fields against native source bodies. These
+are restricted execution/representation results, not an arbitrary enclosing
+encoder, queue publication, frontend, ownership or JIT proof. Retained-value
+composition also does not admit conflicting writers as fully independent.
+This uses the supplied interference and validation foundations without adding
+a priority claim or search; all eleven rounds and partial-reading limits stay
+unchanged.
 Its typed lifetime model connects method selection to a surviving object's
 layout, while ordinary reference ownership permits transfer and final draining.
 Returning the factory preserves objects created since capture. This is part of

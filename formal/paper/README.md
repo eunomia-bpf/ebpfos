@@ -109,3 +109,15 @@ native caller/lifetime, JIT or arbitrary queue/serializer contracts. The
 function-local environment projection must preserve foreign observations when
 lifted to the whole system. The related-work assessment records this restricted
 gain without a new literature search or priority claim.
+
+The store extension names observation-preserving byte effects and resource
+composition, whole STXW/void-return refinement, current foreign memory at return,
+all-byte original authority and actual source/object store certificates.
+`FieldStores.construct_record` proves complete execution of the two original
+store primitives and the resulting retained/private values, without claiming
+an arbitrary enclosing encoder or queue publication proof. Conflicting
+same-field writes remain distinct from independent commands. The native and
+verified/JIT examples now interleave actual original private stores with
+retained reads and compare the stored bytes. The paper and supplied positioning
+keep the native ownership, frontend/extraction, ABI/JIT and general serializer
+interfaces explicit, with no new literature search.

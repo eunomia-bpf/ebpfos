@@ -34,10 +34,10 @@ system. A resource-parametric result also covers storage and
 messages, including version-labelled rolling-request traces; native object,
 plugin and rolling-node examples exercise the corresponding protocols.
 Finite-width byte proofs also connect retained fields to complete executions
-of a restricted LLVM/eBPF field-reader class, with environment writes allowed
-between load and return. Generated certificates use original source definitions
+of restricted LLVM/eBPF field-read and field-store classes, with environment writes allowed
+between memory access and return. Generated certificates use original source definitions
 and complete ELF function bodies; kernel executions compare the verified/JIT
-readers with native compilation of the same C bodies.
+loads and stores with native compilation of the same C bodies.
 This draft distinguishes checked results from
 remaining goals and from implementation obligations. It makes no claim that
 the Linux implementation already discharges all these obligations.
@@ -979,7 +979,7 @@ named-subprogram ABI fixed it without weakening the check. Raw failures and
 the successful run remain recorded. This is a restricted verified-body
 instance under explicit native platform contracts, not whole-kernel verification.
 
-\paragraph{Byte records and original field readers.}
+\paragraph{Byte records and original field accesses.}
 The constant leaves above do not access memory. A second whole-function class
 does: one ordinary aligned 32-bit load from the original argument plus a
 nonnegative constant field offset, returned as either a 32-bit result or its
@@ -1076,6 +1076,85 @@ separate from the all-value ISA/byte proofs. They do not prove the JIT, native
 ABI, caller ownership or a whole-kernel execution bridge. LLVM parsing and ELF
 extraction remain trusted inputs to the restricted source interpretation; the
 LLVM/C frontend and original argument lifetime are not mechanized here.
+
+\begin{theorem}[Observation-preserving byte effects]
+\lean{Replacement.ByteEffects.writes_commute} proves equality of the complete
+byte heaps after swapping disjoint four-byte stores.
+\lean{Replacement.ByteEffects.read_write_independent} and
+\lean{Replacement.ByteEffects.writes_independent} preserve both original
+command results as well as final bytes. The static write footprint also frames
+every visible byte outside its authority
+(\lean{Replacement.ByteEffects.write_visible_frame}).
+\lean{Replacement.ByteEffects.resource_certificates} derives own/peer
+resource obligations, and \lean{Replacement.ByteEffects.version_composition}
+preserves initially accepted retained values for all admitted versions through interleaved byte
+commands, retaining actual commands and results in the trace.
+\end{theorem}
+This last statement is retained-invariant composition, rather than full
+independence for conflicting writers.
+\lean{Replacement.ByteEffects.different_same_field_writes_conflict} refutes
+independence of different values stored to the same field.
+\lean{Replacement.ByteEffects.overlapping_write_changes_read} also gives a
+store that changes a retained read despite different starting addresses.
+\lean{Replacement.ByteEffects.protected_history} and
+\lean{Replacement.ByteEffects.protected_infinite} preserve that retained read
+through finite and infinite histories whose complete stored fields are disjoint.
+
+\begin{theorem}[Original store instructions and authority]
+From a valid initial control state, a nonwrapping original object extent and
+a contained field,
+\lean{Replacement.EBPFOS.FieldWriter.source_refinement} preserves complete
+store/void-return traces, including actual addresses and low 32-bit values,
+through arbitrary interleaved environment writes.
+\lean{Replacement.EBPFOS.FieldWriter.field_execution} constructs complete
+STXW/EXIT execution. \lean{Replacement.EBPFOS.FieldWriter.store_then_environment}
+keeps a later foreign memory change at return, without replaying its own store.
+\lean{Replacement.EBPFOS.FieldWriter.access_authorized} derives writable
+extent and source authority for every accessed byte from the original writable
+object and field-authority contract.
+\lean{Replacement.EBPFOS.FieldWriter.instruction_effect} derives the exact
+byte update from each decoded instruction;
+\lean{Replacement.EBPFOS.FieldWriter.instruction_scope_frame} frames every
+visible byte when original field authority is private.
+\end{theorem}
+The source class is one aligned ordinary i32 store of the original second
+argument through a constant field of its original first pointer, followed by
+void return. It excludes volatile/atomic operations and additional executable
+effects. The shared exporter uses the same layout and whole-ELF path as the
+readers. Its tests reject a different destination, a changed stored value and
+a second source store paired with a single-store object. No extra permission,
+bounds or version test executes inside the original store bodies.
+
+\begin{theorem}[Exported stores construct the byte record]
+\lean{Replacement.EBPFOS.Generated.FieldSetKey32.certificate} and
+\lean{Replacement.EBPFOS.Generated.FieldSetPrivate32.certificate} certify the
+actual whole store bodies.
+\lean{Replacement.EBPFOS.FieldStores.construct_record} constructs complete
+executions of both original store primitives, initializing the retained and
+private fields for every 32-bit value at a valid original base in arbitrary
+surrounding memory. Both final fields decode to their supplied values.
+\lean{Replacement.EBPFOS.FieldStores.private_store} joins actual code execution
+with retained-read preservation.
+\lean{Replacement.EBPFOS.FieldStores.public_read_private_write} and
+\lean{Replacement.EBPFOS.FieldStores.public_private_writes} derive the
+corresponding observation-preserving byte-command obligations.
+\end{theorem}
+The constructor result concerns two certified primitive invocations, not an
+arbitrary enclosing encoder body or its queue publication protocol.
+\lean{Replacement.Plugin.Queued.byte_private_stores} and
+\lean{Replacement.Rolling.Queued.byte_private_stores} give the retained-value
+history contract for the other byte-resource interpretations. Native queue,
+storage, network and serializer bridges remain separate.
+
+The updated native example calls the original private-store C function while
+its other thread calls both retained readers. The KVM controller uses the same
+C bodies for native comparison and ordinary verified/JIT execution; it checks
+both updated fields, then interleaves actual private BPF stores with retained
+reads and checks the final private value. This concurrent writer changes only
+its private field, rather than replacing the whole record through a host map
+update. Test counters and synchronization remain outside the original leaves.
+These finite experiments support the restricted instance and do not discharge
+the frontend, extraction, native ownership/ABI or JIT correspondence contracts.
 
 \paragraph{In-process shared memory.}
 \lean{Replacement.Plugin.tenant_guarantees} applies local certificates to
@@ -1300,7 +1379,7 @@ The native examples are native/trusted illustrations rather than verified-tier
 instances. Their build recipes and exact limits live with the instance sources.
 
 The eBPFOS scalar instruction/source and entry bridge and the restricted
-field-reader instruction/byte interpretation are checked and exercised in the
+field-read/store instruction/byte interpretations are checked and exercised in the
 kernel. Extending them to arbitrary bodies remains implementation work,
 not an external blocker. This paper reports checked sufficient conditions,
 a restricted verified-body instance and the two additional models, not a
