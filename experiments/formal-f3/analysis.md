@@ -1,5 +1,44 @@
 # F3: three running-system instances
 
+Finite-transfer instances and native examples are merged in
+`b282f0b173d56eaf462cd41c54a98794eb1a2b8e`. The in-process host proves all
+fields of every finite record, current-data return and exact unchanged byte
+return. Its concrete two-word/three-word address map has a proved inverse;
+`valid_plan`, `defaults` and `ready_arena` discharge the static plan and
+untouched-storage obligations for a finite supported owned arena with a zero
+exterior. `finite_epoch` then constructs a joined byte transition, with the
+original operation boundary. Other live global data is not silently discarded.
+
+`EBPFOS.FiniteCopy.plan_store` derives one finite-copy byte step, a complete
+original STXW/EXIT execution and its full field authority from the exported
+certificate and original borrow. `argument_data` proves exact 32-to-64-bit
+argument transport. Concrete certificates are the actual old/new readers and
+new writer. The code map names field generators, bounded snapshot population
+loops, stopped publication, original verifier/JIT and current-data return.
+It distinguishes failed-preparation backup restoration from accepted return;
+no arbitrary C-loop, pointer/allocator, frontend or JIT correctness is inferred.
+The distributed interpretation proves local finite batch payload conversion
+and current-data return; storage/delivery/channel obligations remain separate.
+
+The native cold `finite_records.c` loops reuse original forward/backward
+payload helpers. The example checks sizes 0 through 257 (33153 records), both
+retained fields, exact unchanged byte return, wrapping current key updates,
+current private updates, independence from changed added fields and full
+neighboring guards. It uses separate live arrays, with allocation and C-loop
+extraction explicitly unproved. These are finite experiments, not universal
+native proofs. No original hot-path leaf or runtime policy check changed.
+
+`make formal`, the strict static native build and the host illustration pass.
+Frozen proofs and the new native example pass together in real KVM under
+`results/formal-finite-instances/instances/`: formal=0 finite_records=0.
+The fresh full repository suite from F1 is reused unchanged; only the movable
+formal project, example, code map and Lean toolchain lesson changed. Existing
+unaltered native/JIT fixtures were not replayed. The new lesson records a
+Lean 4.19 address-alias arithmetic failure and its plain-Nat helper repair.
+F4 next integrates these checked statements and limits into the paper and
+supplied related-work positioning.
+
+
 The byte-layout instances and actual field-code experiment are merged in
 `5d8e375720bd0bec58abb0f162c13173e85a7e53`.
 `Plugin.ByteEpoch.return_after_private_field` constructs one byte execution
