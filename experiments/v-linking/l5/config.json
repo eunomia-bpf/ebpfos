@@ -2896,10 +2896,23 @@
     "initializer": null,
     "host": ".................                                                        [100%]\n17 passed in 51.62s",
     "make_test": {
-      "status": "running",
-      "pid": 1758938,
-      "log": "/var/tmp/ebpfos-v-l5-opaque-offsets/make-test01.log",
-      "summaries": []
+      "command": [
+        "make",
+        "-j2",
+        "test",
+        "PYTHON=/workspaces/verify3-inputs/test-venv/bin/python",
+        "LIT_JOBS=4",
+        "LIT=env -u PYTEST_ADDOPTS /workspaces/verify3-inputs/test-venv/bin/python -c 'from lit.main import main; main()'"
+      ],
+      "rc": 0,
+      "seconds": 816.9181519122794,
+      "summaries": [
+        "================= 1797 passed, 33 skipped in 735.39s (0:12:15) =================",
+        "Testing Time: 816.08s",
+        "Total Discovered Tests: 561",
+        "Unsupported: 198 (35.29%)",
+        "Passed     : 363 (64.71%)"
+      ]
     },
     "diagnostics": {
       "host01": "assertion confused unused preserve-access declaration with call; BPF object emitted successfully; assertion now excludes calls",
