@@ -25,6 +25,15 @@ and a verified BPF conversion, with full population comparisons and a zero
 native-conversion counter. This does not complete arbitrary owned-type users
 or dynamic object lifetimes.
 
+The same BTF conversion can run at object first access through
+`runtime/link/object_epoch.h`. A Native owner tags each allocation with its
+prepared layout/conversion generation and supplies a one-object adapter. The
+ordinary L1 entry link admits Native or verified conversion programs; a workspace
+of one record does not copy the complete live population. The owner must drain
+old operations/aliases before conversion and isolate undo state before any
+failure. This path changes no selection rule or ordinary method, and supplies
+no general Linux lifetime proof. See `runtime/link/component_version.md`.
+
 `ComponentVersion.build_population_migration(conversion_ir, layout, entry=...,
 max_objects=..., helpers=..., reverse=..., work=..., out=...)` compiles the shared
 `runtime/link/epoch_population.bpf.c` template and links the BTF conversion.

@@ -2286,5 +2286,72 @@
       ]
     },
     "scope": "no selected changed layout or declared meaning means no field transform; classifier still runs, and a missing requested meaning refuses after considering all scopes; exact candidate IR retained, with no lowering/tier/ownership claim; paired previous/current orchestration over identical Native provider IR and tools: previous BPF-only core-fields target error, current complete epoch; real KVM transaction has two changed-meaning entries and one unchanged Native assembly dependency, called by the original and versioned source, all three entries publish/update/restore together; Native ordinary bodies and source population adapters, Native and verified conversion arms, separate Native oracle; host pointer-recursive Native source no-op diagnostic is not a new KVM pointer admission; no selection/binding/component construction change, no ordinary checks and no whole-image gain; L5 remains open"
+  },
+  "first_access_object_epoch": {
+    "inputs": "/workspaces/v-inputs/l5-object-epoch",
+    "raw": "/workspaces/repository/results/v-l5-object-epoch",
+    "prepare": "/workspaces/v-inputs/l5-object-epoch/prepare.py",
+    "run": "/workspaces/v-inputs/l5-object-epoch/run03.py",
+    "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "kernel": "frozen l5-module-args image: bee26eb6c2dfd34b722fc32686ef95e0fb37fd2f plus V module argument namespaces/references and cold heap scratch; matching frozen SDK; no kernel change",
+    "loader": "compatible l5-enum loader retained under inputs/loader; L6 selection neither changed nor exercised",
+    "layout_versions": {
+      "old": "bb202e2350c7c2ad69cd1e6c605f4359cbaa6a1140ee7a76e047bae50edf2ba8",
+      "new": "42aff24f0911809e61f53197b9922d29e4182f45c1cce979b2e6ea9242f800f5",
+      "source_type": "v_enum_old",
+      "target_type": "v_enum_new",
+      "old_bytes": 16,
+      "new_bytes": 16
+    },
+    "generation_ids": {
+      "1": "bb202e2350c7c2ad69cd1e6c605f4359cbaa6a1140ee7a76e047bae50edf2ba8",
+      "2": "42aff24f0911809e61f53197b9922d29e4182f45c1cce979b2e6ea9242f800f5"
+    },
+    "live_objects": 64,
+    "callback_capacity": 1,
+    "host": ".                                                                        [100%]\n1 passed in 2.62s",
+    "guest": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "--guest",
+        "--kernel-image=/workspaces/v-inputs/l5-object-epoch/bzImage",
+        "--guest-results=/workspaces/repository/results/v-l5-object-epoch/guest03",
+        "runtime/tests/test_object_epoch_kvm.py"
+      ],
+      "environment": {
+        "RT_OBJECT_EPOCH_INPUTS": "/workspaces/v-inputs/l5-object-epoch"
+      },
+      "rc": 0,
+      "seconds": 19.716680807061493
+    },
+    "checks": {
+      "guest03/native/run/checks.csv.gz": 778,
+      "guest03/oracle/run/checks.csv.gz": 396,
+      "guest03/verified/run/checks.csv.gz": 786
+    },
+    "diagnostics": {
+      "prepare01": "fixture variable current collided with Linux current macro; renamed pending_object; subsequent provider builds pass",
+      "host01": "initial fake callback added in both directions; replaced by paired +/-100 actions before final tests",
+      "guest01": "initial Native/verified/oracle runs passed; then retained task reference through kthread_stop_put and added failure-before-prepare control",
+      "guest02": "all modes passed with the retained task reference and early-failure control",
+      "final_header": "removed same-generation/null-action no-op rejection; focused host test rerun, provider rebuilt and guest03 rerun; no callback runs when the desired tag is already present"
+    },
+    "make_test": {
+      "rc": 2,
+      "seconds": 1524.7924014553428,
+      "summaries": [
+        "========= 1702 passed, 13 skipped, 119 deselected in 783.81s (0:13:03) =========",
+        "Testing Time: 738.51s",
+        "Total Discovered Tests: 552",
+        "Unsupported: 198 (35.87%)",
+        "Passed     : 350 (63.41%)",
+        "Failed     :   4 (0.72%)"
+      ]
+    },
+    "shared_compiler_failures": "first full run: three helpers compiled while source_static_variables.h constructed string from optional<const char*>; current owner fix dereferences it. Readonly helper still excluded the new sixteen-byte forwarded-offset requirement; its owner updated it. All four focused helpers now pass; no V edit to those files",
+    "scope": "Native owner first-access API, per-allocation generation tag outside payload, one-object BTF conversion workspace; 64 live objects coexist in old/new layouts, preserve payload addresses, and return current fields; old Native frame and free refuse under source owner exclusion, freed slot starts a new generation; errors before prepare, invalid enum values, partial commit and an unrepresentable current inverse retain bytes/tags; verified arm uses normal verified conversion programs through the ordinary multi-target L1 link and has zero Native conversion calls; separate Native oracle and Native conversion boots; ordinary data methods never inspect the tag; owner, control metadata, exclusion/lifetime and snapshot/commit/restore remain Native contracts, no general Linux owner, alias, complete-source or population admission and no whole-image gain; no L6 selection/binding or component construction changes; L5 remains open"
   }
 }

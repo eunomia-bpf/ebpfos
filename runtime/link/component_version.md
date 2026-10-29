@@ -505,6 +505,47 @@ operations with one returns `EOPNOTSUPP` without falling back to an ordinary
 link or update. The existing C entry helpers use the same BPF commands; no
 journal ioctl or separate control interface is introduced.
 
+## First-access object migration
+
+`runtime/link/object_epoch.h` implements a Native owner's version tag for
+one-object migration. `rt_epoch_object_init` records an allocation's actual
+initial generation, and `rt_epoch_object_forget` invalidates it at release.
+These generation IDs name the owner's prepared layouts/conversions; their BTF
+hashes remain in the link plan. Different meaning generations may share a BTF
+layout hash. Metadata stays outside the managed payload.
+
+At first access, `rt_epoch_object_migrate(tag, from, to, action, context)` returns
+immediately for the desired generation. Otherwise it requires the stated source
+generation, invalidates the tag during `action(context, RT_EPOCH_APPLY)`, and
+publishes the desired tag only after success. Failure calls the same action with
+`RT_EPOCH_UNDO`; successful undo restores the source tag. Failed undo leaves zero,
+so the owner must refuse ordinary methods until recovery or safe destruction.
+Actions return zero or a negative Linux error. Reentrant/unknown generations
+refuse without running another conversion.
+
+Build the conversion through `build_population_migration(..., max_objects=1)`.
+The Native prepare/commit/restore adapters address only the current object.
+Native or verified callback programs can replace those adapter entry functions
+through the ordinary L1 link; no new execution engine is involved. On the
+verified arm, the field conversion runs as eBPF while the source owner and
+population adapters remain Native. Before APPLY can fail, the action must discard
+any previous object's undo readiness; otherwise an early failure can rewind a
+different object's current state. The fixture exercises this failure before
+prepare, partial commit, invalid enum values and a current-value inverse refusal.
+
+The owner supplies its existing exclusion, a genuine boundary with no operation
+or alias using the old layout, complete source users, live storage and matching
+BTF conversion policies. It invokes this helper only at first access and uses
+ordinary source methods directly afterwards; those methods read no version tag.
+An old method held on a kernel thread prevents migration/free until it returns.
+A new lifetime initializes its own tag, even when storage is reused. The helper
+does not select a version, alter L6 binding, discover Linux owners, manufacture
+quietness, or turn a one-object adapter into an eager complete-population epoch.
+The KVM owner has a private pool with mixed layouts and a one-record workspace;
+this is not automatic whole-image or arbitrary alias/lifetime admission.
+
+## Ordered layout preparation
+
 `ComponentVersion.prepare_layout_update(versions, work=..., tools=...,
 epoch=..., migration_tool=...)` connects field preparation to owned migration.
 Each version supplies its `component`, `original_ir`, `new_ir`, and a `types`

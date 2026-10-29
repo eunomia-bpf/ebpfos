@@ -15,6 +15,16 @@ selection could finish. Such scopes now retain their candidate IR, including
 an opaque Native component in the same live transaction. This does not skip
 classification or satisfy a missing declared meaning change.
 
+The [L5 first-access object CSV](../../experiments/v-linking/l5/results.csv)
+keeps a version tag separate from payload storage. A tag is neither a lifetime
+lease nor proof that old aliases drained; the Native owner establishes both
+before conversion. Undo readiness must be reset before APPLY can fail: otherwise
+a previous object's snapshot can overwrite its newer current state when another
+object fails before prepare. The KVM owner retains the blocked kernel thread's
+task reference until `kthread_stop_put`; a completion alone does not keep a task
+that can exit alive. Ordinary data methods do no tag test. Native owner and
+adapter contracts remain distinct from the verified one-record conversion.
+
 A function compiled for a different record order needs the changed record on
 its preserve-access intrinsics. Its native entry still receives the running
 kernel's record. Keep the original pointed-to type on both the function's
