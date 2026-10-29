@@ -156,11 +156,18 @@ exit:
         result=run(mode+'-transform',['opt-18','-load-pass-plugin='+str(a.plugin),'-passes=ebpfos-native-kernel-globals,verify',d/'source.ll','-o',d/'after.bc'],True,env)
         transformed=b'bounded native linker arrays'in result.stdout
         assert transformed==positive,(mode,result.stdout.decode(),result.stderr.decode()[-1500:])
-        assert (result.returncode==0)==positive,(mode,result.stderr.decode()[-1500:])
+        # Missing array facts still forbid the bounded rewrite. The generic
+        # scalar-address import may compile the original loop without granting
+        # an array extent; its memory access remains a load-time obligation.
+        if positive:assert result.returncode==0,(mode,result.stderr.decode()[-1500:])
         checks=0
         if positive:
             run(mode+'-text',['llvm-dis-18',d/'after.bc','-o',d/'after.ll'])
-            after=(d/'after.ll').read_text();assert after.count('section ".ksyms"')==n
+            after=(d/'after.ll').read_text()
+            # Typeless boundary-address imports do not provide array storage.
+            # Count the actual object declarations, including mixed definitions.
+            members=[line for line in after.splitlines() if line.startswith('@item_')]
+            assert len(members)==n and all('section ".ksyms"'in line for line in members)
             if writable:assert after.count('external global %struct.entry')==n
             assert 'kernel.object.index = phi i32'in after and 'kernel.object.next = add nuw i32'in after
             assert f'icmp {predicate} i32 %kernel.object.next, {n}'in after

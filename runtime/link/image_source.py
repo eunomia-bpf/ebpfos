@@ -1,7 +1,7 @@
 """Compile discovered source components for a trusted image transaction.
 
 Source transformations run only in the shared C++ compiler tools. A failed
-component stays native as a whole, including its inseparable inline holders.
+component stays native as a whole, including its private members.
 The result lists both executable entries and the explicit native exceptions.
 """
 import argparse
@@ -19,23 +19,37 @@ from .image import compile_trusted, prepare
 
 def compile_components(catalog, source, out, *, extractor, lowering, storage,
                        driver, packager, codegen='llc-18', environment=None,
-                       target_resolver=None, image_btf=None, jobs=1):
+                       target_resolver=None, image_btf=None, jobs=1, changed_members=None):
     """Use V's component membership and packager, P's lowering and native data binding.
 
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
     {output} path placeholders. Every command and raw compiler refusal is kept.
     No failed group contributes entries to the publication transaction.
     ``jobs`` bounds independent compiler processes; results keep catalog order.
+    ``changed_members`` selects every component holding those source members.
+    An update requires all holders to compile before its one L1 transaction.
     """
+    if changed_members is not None:
+        changed = set(changed_members)
+        if not changed:
+            raise ValueError('shared-member publication needs changed members')
+        selected = [c for c in catalog.list() if changed.intersection(
+            set(c['members']) | set(c.get('source_functions', [])))]
+        found = {m for c in selected for m in c['members'] + c.get('source_functions', [])}
+        if changed - found:
+            raise ValueError('changed members absent from catalog: ' + ', '.join(sorted(changed - found)))
+        # A shared source body can occur in several independent objects. Select
+        # every holder before preparing the single entry transaction.
+        catalog = Components({**catalog.catalog, 'components': selected})
     with tempfile.TemporaryDirectory(prefix='wk-source-', dir='/var/tmp') as work:
         return _compile_components(catalog, source, out, Path(work), extractor=extractor,
             lowering=lowering, storage=storage, driver=driver, packager=packager,
             codegen=codegen, environment=environment, target_resolver=target_resolver,
-            image_btf=image_btf, jobs=jobs)
+            image_btf=image_btf, jobs=jobs, require_all=changed_members is not None)
 
 
 def _compile_components(catalog, source, out, work, *, extractor, lowering, storage,
-                        driver, packager, codegen, environment, target_resolver, image_btf, jobs):
+                        driver, packager, codegen, environment, target_resolver, image_btf, jobs, require_all):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     (out/'image.tsv').unlink(missing_ok=True)
@@ -116,6 +130,8 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
             subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
         entries = json.loads((out/'targets.json').read_text())['entries']
     (out/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
+    if require_all and native:
+        raise ValueError('shared-member publication has native or refused holders; see native.json')
     if entries:
         prepare(entries, out)
     return entries, native

@@ -181,28 +181,38 @@ int main(int argc, char **argv) {
     errs()<<"trusted-component [--catalog] SOURCE_IR COMPONENT_JSON OUTPUT\n";return 2;
   }
   unsigned first=batch?2:1;
-  LLVMContext context;SMDiagnostic diagnostic;
-  auto source=parseIRFile(argv[first],diagnostic,context);
-  if (!source) {diagnostic.print(argv[0],errs());return 2;}
-  // Do this before cloning, once per source image. Cloning the unrelated
-  // whole-image debug inventories for each group dominates component cuts.
-  // Signatures, instruction locations and attached variable types remain.
-  if (auto *units=source->getNamedMetadata("llvm.dbg.cu"))
-    for (auto *node:units->operands()) if (auto *unit=dyn_cast<DICompileUnit>(node)) {
-      unit->replaceEnumTypes(nullptr);unit->replaceRetainedTypes(nullptr);
-      unit->replaceGlobalVariables(nullptr);unit->replaceImportedEntities(nullptr);
-      unit->replaceMacros(nullptr);
-    }
+  std::unique_ptr<LLVMContext> context;
+  std::unique_ptr<Module> source;
+  auto reload=[&]() {
+    source.reset();context=std::make_unique<LLVMContext>();
+    SMDiagnostic diagnostic;
+    source=parseIRFile(argv[first],diagnostic,*context);
+    if (!source) {diagnostic.print(argv[0],errs());return false;}
+    // Keep signatures and locations; unrelated inventories dominate cloning.
+    if (auto *units=source->getNamedMetadata("llvm.dbg.cu"))
+      for (auto *node:units->operands()) if (auto *unit=dyn_cast<DICompileUnit>(node)) {
+        unit->replaceEnumTypes(nullptr);unit->replaceRetainedTypes(nullptr);
+        unit->replaceGlobalVariables(nullptr);unit->replaceImportedEntities(nullptr);
+        unit->replaceMacros(nullptr);
+      }
+    return true;
+  };
+  if (!reload()) return 2;
   auto bytes=MemoryBuffer::getFile(argv[first+1]);if (!bytes) return 2;
   auto value=json::parse((*bytes)->getBuffer());
   auto *document=value?value->getAsObject():nullptr;if (!document) return 2;
   if (!batch) return extractComponent(source.get(),document,argv[first+2]);
   auto *components=document->getArray("components");if (!components) return 2;
-  json::Array statuses;unsigned ordinal=0;
+  json::Array statuses;unsigned ordinal=0,attempted=0;
   for (auto &item:*components) {
     auto *component=item.getAsObject();if (!component) return 2;
     unsigned index=ordinal++;
     if (!component->getBoolean("replaceable").value_or(false)) continue;
+    // Destroying a clone does not release its context's uniqued metadata.
+    // Refresh the source context in bounded batches rather than retaining
+    // every component's debug graph for the lifetime of a whole-image cut.
+    if (attempted==512) {if (!reload()) return 2;attempted=0;}
+    ++attempted;
     std::string directory=(Twine(argv[first+2])+"/component-"+Twine(index)).str();
     if (sys::fs::create_directories(directory)) return 2;
     errs()<<"COMPONENT "<<index<<' '<<component->getString("id").value_or("")<<'\n';

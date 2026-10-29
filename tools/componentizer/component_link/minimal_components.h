@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include <numeric>
 #include <vector>
 
 // The existing reader supplies final native owners and transitive inline
-// copies. Partition them once; indirect calls remain open native boundaries.
+// copies. Attach private copies without merging their holders; indirect calls
+// remain open native boundaries.
 static llvm::json::Object minimalComponents(llvm::Module &module,
  const llvm::json::Array &functions, const llvm::json::Array &entries,
  const std::set<std::string> &assemblyReferences, bool assemblyComplete) {
@@ -39,13 +39,12 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   for(auto &symbol:node.definitions)owners[symbol].insert(id);
   nodes.push_back(std::move(node));
  }
- std::vector<unsigned> parent(nodes.size());std::iota(parent.begin(),parent.end(),0);
- auto root=[&](unsigned id) {while(parent[id]!=id){parent[id]=parent[parent[id]];id=parent[id];}return id;};
- auto join=[&](unsigned a,unsigned b) {a=root(a);b=root(b);if(a!=b)parent[std::max(a,b)]=std::min(a,b);};
- // A native holder and every source body copied into it are one version.
- // Freed init copies do not constrain a post-boot replacement.
+ // Edges point from a holder to its private source members. Sharing a
+ // member never makes the holders members of one another.
+ std::vector<std::set<unsigned>> privateMembers(nodes.size());
  for(unsigned id=0;id<nodes.size();++id)for(auto &copy:nodes[id].copies)
-  if(kinds[copy]!="discarded_text")for(auto owner:owners[copy])join(id,owner);
+  if(kinds[copy]!="discarded_text")for(auto owner:owners[copy])
+   if(owner!=id)privateMembers[owner].insert(id);
  std::vector<std::set<unsigned>> incoming(nodes.size());
  for(auto &function:module)if(!function.isDeclaration()) {
   auto found=index.find(function.getName().str());if(found==index.end())continue;
@@ -57,30 +56,52 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    incoming[next->second].insert(found->second);
   }
  }
- for(unsigned id=0;id<nodes.size();++id)if(nodes[id].body&&!nodes[id].boot) {
-  bool patchable=!nodes[id].definitions.empty();
-  for(auto &symbol:nodes[id].definitions)
-   patchable&=kinds[symbol]=="ftrace"||kinds[symbol]=="reserved_instruction";
-  if(!patchable)for(auto caller:incoming[id])if(!nodes[caller].boot)join(id,caller);
+ std::set<unsigned> seeds;
+ for(unsigned id=0;id<nodes.size();++id) {
+  bool patchable=nodes[id].body&&!nodes[id].definitions.empty(),hasEntry=false;
+  for(auto &symbol:nodes[id].definitions) {
+   bool available=kinds[symbol]=="ftrace"||kinds[symbol]=="reserved_instruction";
+   patchable&=available;hasEntry|=available;
+  }
+  if(nodes[id].body) {
+   auto *function=module.getFunction(nodes[id].name);
+   if(hasEntry||incoming[id].empty()||function->hasAddressTaken()||assemblyReferences.count(nodes[id].name))
+    seeds.insert(id);
+   if(!patchable&&!nodes[id].boot)
+    for(auto caller:incoming[id])if(!nodes[caller].boot)privateMembers[caller].insert(id);
+  } else if(!nodes[id].boot&&!nodes[id].definitions.empty()&&!privateMembers[id].empty()) {
+   // A missing native holder constrains its own component, not its peers.
+   seeds.insert(id);
+  }
  }
  std::map<unsigned,std::set<unsigned>> groups;
- for(unsigned id=0;id<nodes.size();++id)groups[root(id)].insert(id);
+ std::set<unsigned> covered;
+ auto attach=[&](unsigned seed) {
+  auto &ids=groups[seed];std::vector<unsigned> pending{seed};
+  while(!pending.empty()) {
+   unsigned id=pending.back();pending.pop_back();
+   if(!ids.insert(id).second)continue;
+   covered.insert(id);
+   pending.insert(pending.end(),privateMembers[id].begin(),privateMembers[id].end());
+  }
+ };
+ for(auto seed:seeds)attach(seed);
+ // Retain disconnected private cycles as explicit native exceptions.
+ for(unsigned id=0;id<nodes.size();++id)if(nodes[id].body&&!covered.count(id))attach(id);
  auto tableAnalysis=Tables(module).run({});
  const auto &tableRows=*tableAnalysis.getAsObject()->getArray("tables");
  json::Array components,assignments;
  for(auto &[group,ids]:groups) {
   std::set<std::string> members,sourceMembers,entryNames,imports,unbound,nativeHolders;
-  bool missing=!assemblyComplete,boot=true;unsigned indirect=0,assembly=0;
+  bool missing=!assemblyComplete,boot=nodes[group].boot;unsigned indirect=0,assembly=0;
   for(auto id:ids) {
    sourceMembers.insert(nodes[id].name);missing|=nodes[id].missing;
-   if(!nodes[id].body){if(!nodes[id].boot)nativeHolders.insert(nodes[id].definitions.begin(),nodes[id].definitions.end());continue;}
+   if(!nodes[id].body){if(id==group&&!nodes[id].boot)nativeHolders.insert(nodes[id].definitions.begin(),nodes[id].definitions.end());continue;}
    members.insert(nodes[id].name);boot&=nodes[id].boot;
   }
-  if(members.empty())continue; // Native-only DWARF declarations are not BPF bodies.
   for(auto id:ids)if(nodes[id].body) {
    auto *function=module.getFunction(nodes[id].name);
-   bool entry=incoming[id].empty()||function->hasAddressTaken()||assemblyReferences.count(nodes[id].name);
-   for(auto caller:incoming[id])entry|=root(caller)!=group;
+   bool entry=id==group;
    if(entry&&!nodes[id].boot) {
     entryNames.insert(nodes[id].name);
     if(nodes[id].definitions.empty())unbound.insert(nodes[id].name);
@@ -93,7 +114,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
     if(!target){++indirect;continue;}
     if(target->isIntrinsic())continue;
     auto next=index.find(target->getName().str());
-    if(next==index.end()||root(next->second)!=group)imports.insert(target->getName().str());
+    if(next==index.end()||!ids.count(next->second))imports.insert(target->getName().str());
    }
   }
   // A native-only inline holder is still a member and an entry obligation.
@@ -103,7 +124,10 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    members.insert(holder);entryNames.insert(holder);
    if(kinds[holder]!="ftrace"&&kinds[holder]!="reserved_instruction")unbound.insert(holder);
   }
-  std::string name="function:"+*members.begin();
+  if(members.empty())continue;
+  std::string rootName=nodes[group].body?nodes[group].name:*nodes[group].definitions.begin();
+  std::string name="function:"+rootName;
+  std::set<std::string> privateNames=members;privateNames.erase(rootName);
   for(auto &member:members)assignments.push_back(json::Object{{"function",member},{"component",name}});
   json::Array tables,bindings,tableRefusals,entryBindings;
   for(auto id:ids)if(nodes[id].body&&entryNames.count(nodes[id].name))
@@ -128,6 +152,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    }
   }
   components.push_back(json::Object{{"id",name},{"kind","function"},
+   {"root_function",rootName},{"private_members",strings(privateNames)},
    {"members",strings(members)},{"source_functions",strings(sourceMembers)},
    {"entry_points",strings(entryNames)},{"entry_bindings",std::move(entryBindings)},{"imports",strings(imports)},
    {"unbound_entries",strings(unbound)},{"native_only_holders",strings(nativeHolders)},{"boot_only",boot},
@@ -138,6 +163,6 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    {"replaceable",!boot&&!missing&&unbound.empty()&&nativeHolders.empty()&&!entryNames.empty()}});
  }
  return json::Object{{"components",std::move(components)},{"component_assignments",std::move(assignments)},
-  {"component_rule","one function, joined transitively with inline holders and callers of unpatchable entries"},
+  {"component_rule","one function with private transitive inline, noinstr and unpatchable members; shared updates republish all holders"},
   {"indirect_calls","open; no target-set inference"}};
 }

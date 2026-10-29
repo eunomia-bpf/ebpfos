@@ -1019,6 +1019,17 @@ Recorded 2026-10-29. The dependency screen still runs in the census: `refuse_mis
 
 Recorded 2026-10-29. Two temporary high-priority agents now run outside the lane schedule. COMPFIX fixes the minimal component construction (L2, reopened). SCREEN deletes the census dependency screen and moves the census to components. V and WK no longer carry these tasks. Each agent stops itself when its task is done.
 
+
+## COMPFIX: reopened L2 (2026-10-29)
+
+Operator: "A function that cannot be replaced on its own, because it lacks a patchable entry, is inlined or is noinstr, becomes a private copy inside each component that calls or holds it. It never merges its callers into one component."
+
+"Each function with a patchable entry stays its own component."
+
+"A new version of a shared member republishes every component that holds it, in one L1 transaction."
+
+"A native-only holder or an unpatchable entry makes only its own component non-replaceable."
+
 > 还有没有啥不符我们设计的需要修的高优先级?
 
 Recorded 2026-10-29. The whole-image transaction loaded every component in the trusted tier (runtime/link/image_source.py), even though functions that pass the verifier should load as verified. A third temporary agent, TIER, fixes this.
