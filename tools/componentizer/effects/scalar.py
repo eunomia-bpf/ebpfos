@@ -1,4 +1,4 @@
-"""Export and check a whole scalar leaf or field reader's LLVM/ELF refinement certificate.
+"""Export and check a whole scalar leaf or field access's LLVM/ELF refinement certificate.
 
 This invokes the shared LLVM tool and Lean before deployment. It neither
 loads programs nor replaces the upstream kernel's safety verifier.
@@ -12,7 +12,7 @@ from .contract import checker
 
 def certify(ir, object_file, function, namespace, project, output, kind="scalar"):
     project, output = Path(project).resolve(), Path(output).resolve()
-    command = {'scalar': '--lean-scalar', 'field': '--lean-field'}[kind]
+    command = {'scalar': '--lean-scalar', 'field': '--lean-field', 'store': '--lean-store'}[kind]
     proof = subprocess.check_output([str(checker()), command, str(Path(ir).resolve()),
                                      str(Path(object_file).resolve()), function, namespace])
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -30,7 +30,7 @@ def certify(ir, object_file, function, namespace, project, output, kind="scalar"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--kind', choices=['scalar', 'field'], default='scalar')
+    parser.add_argument('--kind', choices=['scalar', 'field', 'store'], default='scalar')
     parser.add_argument('--ir', type=Path, required=True)
     parser.add_argument('--object', type=Path, required=True)
     parser.add_argument('--function', required=True)

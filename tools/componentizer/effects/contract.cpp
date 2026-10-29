@@ -5,6 +5,8 @@
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
 int main(int argc,char **argv) {
+  if(argc==6 && llvm::StringRef(argv[1])=="--lean-store")
+    return ebpfos::effects::fieldCertificate(argv[2],argv[3],argv[4],argv[5],true);
   if(argc==6 && llvm::StringRef(argv[1])=="--lean-field")
     return ebpfos::effects::fieldCertificate(argv[2],argv[3],argv[4],argv[5]);
   if(argc==6 && llvm::StringRef(argv[1])=="--lean-scalar")

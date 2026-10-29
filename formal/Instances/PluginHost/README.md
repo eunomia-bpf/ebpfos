@@ -161,3 +161,11 @@ It is a concrete illustration, with no extracted compiler or allocator proof.
 public readers, with the private query distinct. This fixed-layout example
 retains its native ABI/compiler interface; the general queue/allocator bridge
 is not supplied by the field-load certificate.
+
+`Queued.byte_private_stores` proves retained-byte interpretation survives
+arbitrary statically separated private-store histories. The shared byte theory
+also proves observation-preserving read/write and write/write commutation.
+The in-process `byte_fields.c` now executes original store bodies concurrently
+with retained reads; the eBPFOS fixture separately validates those same bodies.
+This does not extract the distributed queue/storage implementation or infer
+its network, publication, native ownership or serializer contracts.

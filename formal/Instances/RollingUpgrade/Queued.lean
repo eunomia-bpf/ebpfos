@@ -1,3 +1,4 @@
+import Core.ByteEffects
 import Instances.RollingUpgrade.Consistency
 
 namespace Replacement.Rolling.Queued
@@ -130,5 +131,11 @@ theorem rollback_after_history {s current trace} (wf : WellFormed s)
 This is the byte resource interpretation, not a TCP/serializer extraction. -/
 theorem byte_formats (privateWord : Provider → Bytes.Word → Bytes.Word) (writer reader : Provider) :
     Channels.Compatible (Bytes.recordFormat privateWord) writer reader := Bytes.record_compatible privateWord writer reader
+
+/-- Retained wire/shared-record interpretation survives any statically
+separated private stores. This does not extract a native queue/serializer. -/
+theorem byte_private_stores {before after : Bytes.Memory} {trace}
+    (run : Execution (ByteEffects.Step 0) before trace after) :
+    Bytes.read after 0 = Bytes.read before 0 := ByteEffects.protected_history run
 
 end Replacement.Rolling.Queued

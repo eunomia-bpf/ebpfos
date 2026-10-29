@@ -44,3 +44,14 @@ program objects retained. The running kernel and its JIT, syscall boundary
 selection, binding ABI and retirement mechanisms remain trusted platform and
 cold-lifecycle contracts. The instance is not a proof of arbitrary Linux code,
 full LLVM transformations, the entire verifier, or the Linux memory model.
+
+The same command also accepts `--kind field` for one aligned original i32
+load/return (optionally zero-extended to i64), and `--kind store` for a void
+function storing its i32 second argument to one field of its original first
+pointer. Both classes use the LLVM data layout and constant argument-derived
+GEP offset, and validate the complete ELF function extent in Lean. Other source
+instructions, volatile/atomic operations, wrong fields, changed stored values
+and lost second source stores receive no certificate. Field argument lifetime
+and source authority remain original caller contracts; the exporter adds no
+runtime guard. The store instance is in `FieldWriter.lean`/`FieldStores.lean`;
+the common native/BPF C bodies are in `formal/Instances/Examples/field_readers.c`.

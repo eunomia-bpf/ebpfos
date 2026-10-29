@@ -22,7 +22,7 @@ $(OUT)/control-progress: control_progress.c | $(OUT)
 $(OUT)/queued-messages: queued_messages.c | $(OUT)
 	$(CC) $(CFLAGS) queued_messages.c -o $@ -pthread
 $(OUT)/byte-fields: byte_fields.c field_readers.c field_readers.h | $(OUT)
-	$(CC) $(CFLAGS) byte_fields.c field_readers.c -o $@
+	$(CC) $(CFLAGS) byte_fields.c field_readers.c -o $@ -pthread
 run: all
 	$(OUT)/plugin-host $(OUT)/plugin-v1.so $(OUT)/plugin-v2.so
 	$(OUT)/rolling

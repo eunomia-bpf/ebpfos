@@ -1,3 +1,4 @@
+import Core.ByteEffects
 import Core
 
 namespace Replacement.Plugin.Queued
@@ -30,5 +31,11 @@ theorem byte_histories (privateWord : Provider → Bytes.Word → Bytes.Word) {s
     (run : Execution (Channels.Step .live (Bytes.recordFormat privateWord)) s trace u) :
     Channels.WellFormed (Bytes.recordFormat privateWord) u ∧
       Execution (Channels.Step .fixed (Bytes.recordFormat privateWord)) s trace u := Channels.composition wf run
+
+/-- Retained wire/shared-record interpretation survives any statically
+separated private stores. This does not extract a native queue/serializer. -/
+theorem byte_private_stores {before after : Bytes.Memory} {trace}
+    (run : Execution (ByteEffects.Step 0) before trace after) :
+    Bytes.read after 0 = Bytes.read before 0 := ByteEffects.protected_history run
 
 end Replacement.Plugin.Queued

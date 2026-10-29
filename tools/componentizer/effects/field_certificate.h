@@ -5,11 +5,11 @@
 #include <llvm/IR/GetElementPtrTypeIterator.h>
 
 namespace ebpfos::effects {
-// Recognize one entire ordinary i32 field read, optionally zero-extended to
-// i64. The proof data uses the original LLVM layout and full ELF function.
+// Recognize one entire ordinary i32 field read/return or argument store/void
+// return. Proof data uses the original LLVM layout and full ELF function.
 // This exports a semantic certificate; it is not another runtime verifier.
 inline int fieldCertificate(llvm::StringRef ir, llvm::StringRef object,
-                            llvm::StringRef name, llvm::StringRef label) {
+                            llvm::StringRef name, llvm::StringRef label, bool writing=false) {
  using namespace llvm;
  auto refuse=[](StringRef message){errs()<<"field certificate: "<<message<<'\n';return 1;};
  if(label.empty() || !std::all_of(label.begin(),label.end(),[](char c){
@@ -19,11 +19,11 @@ inline int fieldCertificate(llvm::StringRef ir, llvm::StringRef object,
  auto module=parseIRFile(ir,diagnostic,context);
  if(!module){diagnostic.print("field-certificate",errs());return 2;}
  auto *function=module->getFunction(name);
- if(!function || function->isDeclaration() || function->size()!=1 || function->arg_size()!=1 ||
+ if(!function || function->isDeclaration() || function->size()!=1 || function->arg_size()!=(writing?2U:1U) ||
     function->isVarArg() || function->getCallingConv()!=CallingConv::C ||
     !function->getArg(0)->getType()->isPointerTy() || function->getArg(0)->hasByValAttr() ||
     function->getArg(0)->hasStructRetAttr() || function->getArg(0)->hasInAllocaAttr() ||
-    function->getArg(0)->hasPreallocatedAttr())return refuse("requires one pointer argument and one whole C definition");
+    function->getArg(0)->hasPreallocatedAttr())return refuse("requires the original pointer argument and one whole C definition");
  const auto &layout=module->getDataLayout();
  if(!layout.isLittleEndian() || layout.getPointerSizeInBits(0)!=64 ||
     cast<PointerType>(function->getArg(0)->getType())->getAddressSpace()!=0)
@@ -32,6 +32,18 @@ inline int fieldCertificate(llvm::StringRef ir, llvm::StringRef object,
  auto *returned=dyn_cast<ReturnInst>(block.getTerminator());
  if(!returned)return refuse("missing return");
  SmallPtrSet<const Instruction *,16> allowed;allowed.insert(returned);
+ Value *pointer=nullptr;uint64_t offset=0;
+ if(writing) {
+  if(!function->getReturnType()->isVoidTy() || !function->getArg(1)->getType()->isIntegerTy(32))
+   return refuse("requires a void store of the original i32 second argument");
+  StoreInst *stored=nullptr;
+  for(auto &instruction:block)if(auto *candidate=dyn_cast<StoreInst>(&instruction)) {
+   if(stored)return refuse("more than one source store");stored=candidate;
+  }
+  if(!stored || stored->getValueOperand()!=function->getArg(1) || stored->isVolatile() || stored->isAtomic() ||
+     stored->getAlign().value()<4)return refuse("requires one aligned ordinary store of the original argument");
+  allowed.insert(stored);pointer=stored->getPointerOperand();
+ } else {
  Value *value=returned->getReturnValue();
  if(function->getReturnType()->isIntegerTy(64)) {
   auto *extended=dyn_cast_or_null<ZExtInst>(value);
@@ -42,7 +54,8 @@ inline int fieldCertificate(llvm::StringRef ir, llvm::StringRef object,
  if(!loaded || !loaded->getType()->isIntegerTy(32) || loaded->isVolatile() || loaded->isAtomic() ||
     loaded->getAlign().value()<4)return refuse("requires one aligned ordinary i32 load");
  allowed.insert(loaded);
- Value *pointer=loaded->getPointerOperand();uint64_t offset=0;
+  pointer=loaded->getPointerOperand();
+ }
  // Compute nonnegative constant offsets with checked integer arithmetic.
  // Do not let modular APInt accumulation hide an overflowing source GEP.
  while(pointer!=function->getArg(0)) {
@@ -93,7 +106,8 @@ inline int fieldCertificate(llvm::StringRef ir, llvm::StringRef object,
   bytes=contents->substr(start,size);break;
  }
  if(bytes.empty() || bytes.size()%8)return refuse("missing aligned whole function");
- outs()<<"import Instances.EBPFOS.FieldReader\n\nnamespace Replacement.EBPFOS.Generated."<<label<<"\n\n";
+ const char *model=writing?"FieldWriter":"FieldReader";
+ outs()<<"import Instances.EBPFOS."<<model<<"\n\nnamespace Replacement.EBPFOS.Generated."<<label<<"\n\n";
  outs()<<"def code : Scalar.Program := [\n";
  for(size_t i=0;i<bytes.size();i+=8) {
   const auto *p=reinterpret_cast<const unsigned char *>(bytes.data()+i);
@@ -102,20 +116,36 @@ inline int fieldCertificate(llvm::StringRef ir, llvm::StringRef object,
         <<(i+8<bytes.size() ? ",\n" : "\n");
  }
  outs()<<"]\n\ndef sourceOffset : Nat := "<<offset<<"\n\n"
-         "theorem certificate : FieldReader.Certificate code sourceOffset := by decide\n\n"
-         "theorem source_refinement {s u trace} (initial : FieldReader.Invariant s) (size : Nat)\n"
-         "    (extent : s.argument.toNat + size ≤ 2^64) (inside : sourceOffset + 4 ≤ size)\n"
-         "    (run : Replacement.Execution (FieldReader.Step code) s trace u) :\n"
-         "    FieldReader.Invariant u ∧ u.argument = s.argument ∧\n"
-         "    Replacement.Execution (FieldReader.SourceStep sourceOffset) (FieldReader.decode s) trace (FieldReader.decode u) :=\n"
-         "  FieldReader.source_refinement certificate initial size extent inside run\n\n"
-         "theorem execution (bytes : Replacement.Bytes.Memory) (argument result : FieldReader.Word) (size : Nat)\n"
-         "    (extent : argument.toNat + size ≤ 2^64) (inside : sourceOffset + 4 ≤ size) :\n"
-         "    Replacement.Execution (FieldReader.Step code) ⟨0, result, argument, bytes, false⟩\n"
-         "      [Replacement.Bytes.readNat bytes (argument.toNat + sourceOffset)]\n"
-         "      ⟨2, BitVec.ofNat 64 (Replacement.Bytes.readNat bytes (argument.toNat + sourceOffset)), argument, bytes, true⟩ :=\n"
-         "  FieldReader.field_execution certificate bytes argument result size extent inside\n\n"
-         "end Replacement.EBPFOS.Generated."<<label<<"\n";
+         "theorem certificate : "<<model<<".Certificate code sourceOffset := by decide\n\n"
+         ;
+ if(writing) {
+  outs()<<"theorem source_refinement {s u trace} (initial : FieldWriter.Invariant s) (size : Nat)\n"
+          "    (extent : s.argument.toNat + size ≤ 2^64) (inside : sourceOffset + 4 ≤ size)\n"
+          "    (run : Replacement.Execution (FieldWriter.Step code) s trace u) :\n"
+          "    FieldWriter.Invariant u ∧ u.argument = s.argument ∧ u.value = s.value ∧\n"
+          "    Replacement.Execution (FieldWriter.SourceStep sourceOffset) (FieldWriter.decode s) trace (FieldWriter.decode u) :=\n"
+          "  FieldWriter.source_refinement certificate initial size extent inside run\n\n"
+          "theorem execution (bytes : Replacement.Bytes.Memory) (argument value : FieldWriter.Word) (size : Nat)\n"
+          "    (extent : argument.toNat + size ≤ 2^64) (inside : sourceOffset + 4 ≤ size) :\n"
+          "    Replacement.Execution (FieldWriter.Step code) ⟨0, argument, value, bytes, false⟩\n"
+          "      [(argument.toNat + sourceOffset, FieldWriter.data value)]\n"
+          "      ⟨2, argument, value, Replacement.Bytes.write bytes (argument.toNat + sourceOffset) (FieldWriter.data value), true⟩ :=\n"
+          "  FieldWriter.field_execution certificate bytes argument value size extent inside\n\n";
+ } else {
+  outs()<<"theorem source_refinement {s u trace} (initial : FieldReader.Invariant s) (size : Nat)\n"
+          "    (extent : s.argument.toNat + size ≤ 2^64) (inside : sourceOffset + 4 ≤ size)\n"
+          "    (run : Replacement.Execution (FieldReader.Step code) s trace u) :\n"
+          "    FieldReader.Invariant u ∧ u.argument = s.argument ∧\n"
+          "    Replacement.Execution (FieldReader.SourceStep sourceOffset) (FieldReader.decode s) trace (FieldReader.decode u) :=\n"
+          "  FieldReader.source_refinement certificate initial size extent inside run\n\n"
+          "theorem execution (bytes : Replacement.Bytes.Memory) (argument result : FieldReader.Word) (size : Nat)\n"
+          "    (extent : argument.toNat + size ≤ 2^64) (inside : sourceOffset + 4 ≤ size) :\n"
+          "    Replacement.Execution (FieldReader.Step code) ⟨0, result, argument, bytes, false⟩\n"
+          "      [Replacement.Bytes.readNat bytes (argument.toNat + sourceOffset)]\n"
+          "      ⟨2, BitVec.ofNat 64 (Replacement.Bytes.readNat bytes (argument.toNat + sourceOffset)), argument, bytes, true⟩ :=\n"
+          "  FieldReader.field_execution certificate bytes argument result size extent inside\n\n";
+ }
+ outs()<<"end Replacement.EBPFOS.Generated."<<label<<"\n";
  return 0;
 }
 }

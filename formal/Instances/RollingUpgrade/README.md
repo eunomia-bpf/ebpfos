@@ -110,3 +110,11 @@ serialized payloads rather than unbounded Nat fields. It is a byte resource
 interpretation, not an extraction of the TCP encoder/decoder or an extension
 of the native storage service's bounded-key input contract. Delivery and
 crash-durability assumptions remain unchanged.
+
+`Queued.byte_private_stores` proves retained-byte interpretation survives
+arbitrary statically separated private-store histories. The shared byte theory
+also proves observation-preserving read/write and write/write commutation.
+The in-process `byte_fields.c` now executes original store bodies concurrently
+with retained reads; the eBPFOS fixture separately validates those same bodies.
+This does not extract the distributed queue/storage implementation or infer
+its network, publication, native ownership or serializer contracts.

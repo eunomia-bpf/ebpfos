@@ -612,3 +612,18 @@ private-field authority protects every visible byte. `retained_value` joins
 complete code execution with the separated retained-load contract. These are
 checked restricted ISA/source-model results; actual LLVM/ELF store exports,
 native caller lifetime and JIT correspondence remain instance obligations.
+
+The store class now has complete source/object exports through the same shared
+LLVM tool (`--lean-store`, `effects.scalar --kind store`).
+`Generated.FieldSetKey32/FieldSetPrivate32` certify the original two-argument
+void functions. `FieldStores.construct_record` gives complete executions of
+both functions and the resulting eight-byte retained/private values, in any
+surrounding heap; caller/publication ownership remains separate.
+`private_store` joins actual code execution with retained-field preservation;
+`public_read_private_write` and `public_private_writes` discharge byte-level
+observation-preserving commutation. Wrong destinations, changed values and
+lost second source stores are rejected. The native example and BPF fixture
+use the same original C leaf bodies; concurrent BPF private stores preserve
+both retained readers. The two other byte-resource interpretations expose
+`Queued.byte_private_stores`. General native queue/encoder, frontend/ELF,
+caller/lifetime and JIT contracts remain explicit.
