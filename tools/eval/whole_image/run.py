@@ -814,18 +814,50 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
     # inventory entries; retain the existing range for fewer workers.
     reader_window = min(2048, max(512, 128 * shards))
     semaphore = threading.Semaphore(jobs * 2)
+    failed = []
+    readers = set()
+
+    def stop_readers():
+        # These are this compilation's extractors, never another run's jobs.
+        for reader in readers:
+            if reader.poll() is None:
+                reader.terminate()
+
+    def completed(future):
+        try:
+            with lock:
+                if not future.cancelled() and future.exception() is not None and not failed:
+                    failed.append(future)
+                    stop_readers()
+        finally:
+            semaphore.release()
+
+    def submit(index, source_hash=None):
+        semaphore.acquire()
+        with lock:
+            if failed:
+                semaphore.release()
+                failed[0].result()
+        try:
+            data = CACHE.read_blob(source_hash) if source_hash is not None else None
+            future = compilers.submit(compile_one, index, data)
+        except BaseException:
+            semaphore.release()
+            raise
+        future.add_done_callback(completed)
+        with lock:
+            futures.append(future)
+
     with ThreadPoolExecutor(max_workers=jobs) as compilers:
         futures = []
         if extraction_key and prior:
             CACHE.count('extraction',True)
             for index in names:
                 if index in cached: continue
-                semaphore.acquire()
                 # Validate the saved extracted input in memory. A terminal
                 # hit needs neither an IR file nor a working directory; only
                 # a miss materializes the actual input for compiler tools.
-                f = compilers.submit(compile_one,index,CACHE.read_blob(source_units[str(index)]))
-                f.add_done_callback(lambda _:semaphore.release()); futures.append(f)
+                submit(index, source_units[str(index)])
             for f in as_completed(futures): f.result()
             CACHE.snapshot()
             if NATIVE_UNITS: NATIVE_UNITS.update_graph(sys.modules[__name__], run, inventory, rows)
@@ -845,17 +877,31 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
                 logpath = work/f'extract-{index}-{start}.log'
                 with logpath.open('wb') as log:
                     p = subprocess.Popen(list(map(str, argv)), stdout=subprocess.PIPE, stderr=log, text=True)
-                    for line in p.stdout:
-                        unit_id = int(line.strip())
-                        if unit_id in cached:
-                            (work/f'{unit_id}.bc').unlink(missing_ok=True)
-                            continue
-                        semaphore.acquire()
-                        f = compilers.submit(compile_one, unit_id)
-                        f.add_done_callback(lambda _: semaphore.release())
-                        with lock: futures.append(f)
-                    rc = p.wait()
-                packed(run/'extraction'/f'{index}-{start}.gz', logpath.read_bytes()); logpath.unlink()
+                    with lock:
+                        readers.add(p)
+                        if failed:
+                            stop_readers()
+                    try:
+                        for line in p.stdout:
+                            unit_id = int(line.strip())
+                            if unit_id in cached:
+                                (work/f'{unit_id}.bc').unlink(missing_ok=True)
+                                continue
+                            submit(unit_id)
+                        rc = p.wait()
+                    finally:
+                        with lock:
+                            readers.discard(p)
+                        if p.poll() is None:
+                            p.terminate()
+                        p.stdout.close()
+                        p.wait()
+                        log.flush()
+                        packed(run/'extraction'/f'{index}-{start}.gz', logpath.read_bytes())
+                        logpath.unlink()
+                with lock:
+                    if failed:
+                        failed[0].result()
                 if rc: raise RuntimeError(f'extractor shard {index} range {start} exited {rc}')
         with ThreadPoolExecutor(max_workers=shards) as extractors:
             for f in as_completed([extractors.submit(shard, i) for i in range(shards)]): f.result()

@@ -72,6 +72,7 @@ class Results(unittest.TestCase):
                 class Extractor:
                     def __init__(self,text): self.stdout=io.StringIO(text)
                     def wait(self): return 0
+                    def poll(self): return 0
                 def extract(argv,**kwargs):
                     shard=int(argv[argv.index('--shard')+1]);shards=int(argv[argv.index('--shards')+1])
                     start=int(argv[argv.index('--start')+1]);count=int(argv[argv.index('--count')+1])

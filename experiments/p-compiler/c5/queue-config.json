@@ -1,0 +1,21 @@
+{
+  "tools/eval/whole_image": [
+    "--work",
+    "/var/tmp/ebpfos-p/c5/queue-v1",
+    "--out",
+    "/workspaces/repository/results/p-c5/queue-v1",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/native-record-v2-image/bzImage",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c4/record-buffer-codegen-v2"
+  ],
+  "configuration": {
+    "scope": "Fixture extraction and queue use production code; lower uses the production x86 lowering and LLVM BPF compiler with a fixture-sized stage recipe; three emitted functions execute in KVM. Not a Linux whole-image gain.",
+    "reason": "Worker infrastructure errors were held until extraction finished. Propagate the first exception and stop only the current compilation's extractors; ordinary compiler refusals remain normal per-function rows.",
+    "census_dependency": "WK still owns the current frozen full run and remaining complete failure ranking. This source fix does not mutate that running controller.",
+    "full_suite": "results/p-c5/make-test-queue-v2.log",
+    "initial_suite_failure": "results/p-c5/make-test-queue-v1.log; extractor double and checkpoint fixture corrected; no product-code change after KVM",
+    "focused_tests": "results/p-c5/failure-tests-v4.log",
+    "validation": "KVM queue fixture and final make test passed; C5 remains open for WK complete failure ranking"
+  }
+}

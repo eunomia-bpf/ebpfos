@@ -6,5 +6,13 @@
   "reason": "Historical rows include small-return, stack and argument failures now addressed by C3/C4, so their order is not a current class ranking. AGENTS.md assigns the milestone census to WK; P does not run a duplicate census.",
   "required_kernel": "7eecebfa4ee9dbcae3d6605f2f102233f41f417b",
   "compiler": "/workspaces/ebpfos-p-inputs/c4/record-buffer-codegen-v2",
-  "next_action": "Take the largest remaining class from the refreshed table and implement one generic compiler or upstream verifier rule. Functions still unlowerable remain native as a whole."
+  "next_action": "Take the largest remaining class from the refreshed table and implement one generic compiler or upstream verifier rule. Functions still unlowerable remain native as a whole.",
+  "recovery": {
+    "code": "tools/eval/whole_image/run.py::compile_all",
+    "scope": "Stop the current compilation extractors after a worker infrastructure exception; preserve the first exception and completed rows. No native Linux function or refusal policy changes.",
+    "observed_infrastructure": "WK cache budget exhausted; workers serialized at cache publication while exceptions were deferred until extraction finished.",
+    "focused_tests": "tools/eval/whole_image/test_compile_failure.py",
+    "KVM_config": "queue-config.json",
+    "running_snapshot": "WK owns recovery of the frozen current census; this source change is for the normal driver and resume path."
+  }
 }
