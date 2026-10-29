@@ -556,3 +556,16 @@ all four accessed bytes stay within an original readable-object contract.
 No executable bounds or version test is added. These statements are proved;
 actual pointer lifetime, concurrent environment and compiler/ISA correspondence
 remain separate obligations for a field-reader instance.
+
+`Instances/EBPFOS/FieldReader.lean` proves functional refinement for the complete
+LDXW-from-first-argument/EXIT instruction class with a nonnegative constant
+offset. `source_refinement`, `field_execution` and `read_then_environment`
+observe the read at the load and retain that captured value through later
+environment writes. The class's original readable-object contract supplies
+field bounds, alignment and stable ownership; `access_readable` covers all four
+bytes and `read_noninterference` protects invisible bytes. `local_certificates`
+discharges the read-only body's own/peer and commuting-read obligations;
+`compiled_read` produces the general calculus's direct-read result.
+These are proved ISA/source-model statements. Actual LLVM/ELF extraction,
+argument decoding, native ownership and JIT correspondence still need instance
+certificates. No runtime bounds, permission or version guard is introduced.
