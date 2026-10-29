@@ -1,0 +1,10 @@
+reason,affected_roots,instances,population,qualification
+missing or ambiguous image VAR,1875,17597,Completed 10-29 function compilation diagnostics; causes overlap,Observed error; may coexist with earlier errors; not measured compiler gain
+physical layout mismatch,487,990,Completed 10-29 function compilation diagnostics; causes overlap,Observed error; may coexist with earlier errors; not measured compiler gain
+no persistent allocation,304,677,Completed 10-29 function compilation diagnostics; causes overlap,Observed error; may coexist with earlier errors; not measured compiler gain
+runtime capture is not immutable after boot,218,218,Completed 10-29 function compilation diagnostics; causes overlap,Observed error; may coexist with earlier errors; not measured compiler gain
+original per-CPU storage,77,77,Completed 10-29 function compilation diagnostics; causes overlap,informational binding row
+source layout mismatch,65,73,Completed 10-29 function compilation diagnostics; causes overlap,Observed error; may coexist with earlier errors; not measured compiler gain
+live kernel symbol address,53,75,Completed 10-29 function compilation diagnostics; causes overlap,informational binding row
+unproved runtime capture,6,6,Completed 10-29 function compilation diagnostics; causes overlap,Observed error; may coexist with earlier errors; not measured compiler gain
+runtime capture has non-read uses,5,6,Completed 10-29 function compilation diagnostics; causes overlap,Observed error; may coexist with earlier errors; not measured compiler gain

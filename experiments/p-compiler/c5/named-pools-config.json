@@ -53,6 +53,6 @@
   "source_selection_input": "/workspaces/ebpfos-p-inputs/c5/native-static-v1/linked-ir.bc",
   "KVM_result": "4096 separate-native comparisons match against the final image, reading the actual native allocation in place; raw results/p-c5/named-pools-guest-v3/function-static/.",
   "ranking_refresh": "experiments/wk-whole-kernel/census-by-component/results.csv",
-  "intermediate_inputs": "To relieve workspace pressure, native-pools-v1/v2 and native-runtime-v1/v2 linked-ir.bc and vmlinux inputs are retained losslessly as .gz beside their original paths; decompress to restore old recorded commands. Final native-pools-v3 and the original native-static-v1 baseline remain directly usable.",
+  "intermediate_inputs": "Superseded native-pools-v1/v2 and native-runtime-v1/v2 builds were deleted per operator disk instruction; recipes remain in history. Current native-pools-v3 and the native-static-v1 baseline remain directly usable.",
   "full_suite": "make -j2 test PYTHON=python3 LIT_JOBS=4 passes: 1720 host and 357 compiler tests; 5 skipped, 127 deselected and 198 unsupported. WK_NATIVE_CODEGEN selects retained bit-count-codegen-v2; WK_NATIVE_PAHOLE selects the updated native encoder. Raw results/p-c5/make-test-named-pools-v4.log.gz; pytest cache and primary diagnostics stay on node disk."
 }

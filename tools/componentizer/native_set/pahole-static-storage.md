@@ -68,9 +68,13 @@ scalar array at the nominal record end can have a larger real allocation,
 containing a whole number of elements. Its VAR keeps the C record type and
 linkage while DATASEC keeps the exact ELF extent. Aliases and extern-only
 descriptions refuse; smaller or otherwise incompatible allocations still refuse.
-The compiler separately checks source layouts and direct accesses against the
-real extent, and refuses unproved offsets. This changes no pointer or store
-contract. [Default preparation check](../../../experiments/u-imports/fresh-flexible-storage-20261015/analysis.md).
+The upstream kernel `resolve_btfids` normalizer also preserves initialized
+flexible tails before publishing native image BTF. It requires a final zero-bound
+array of complete fixed-stride elements, including records containing pointers,
+and a distinct matching ELF object. The nominal C type stays unchanged; the
+VAR cell and DATASEC bounds describe the actual object and section. The compiler
+separately checks source layouts and direct accesses against the real extent,
+and refuses unproved offsets. This changes no pointer or store contract. [Default preparation check](../../../experiments/u-imports/fresh-flexible-storage-20261015/analysis.md).
 
 The retained path needs LLVM18 development libraries to build the projector.
 Without `--storage-btf`, retained storage-view refresh and fresh image

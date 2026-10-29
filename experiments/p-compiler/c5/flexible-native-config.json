@@ -1,0 +1,72 @@
+{
+  "item": "C5",
+  "class": "native storage: initialized flexible-tail allocations",
+  "production": "kernel/tools/bpf/resolve_btfids/storage_vars.h",
+  "rule": "Retain the nominal C type; take the initialized allocation extent and DATASEC bound from the unique matching native ELF object and section. Require a final zero-bound array of complete fixed-stride elements; preserve alias, stride, linkage and allocation checks.",
+  "observed_objects": {
+    "init_mm": {
+      "nominal_bytes": 1216,
+      "allocation_bytes": 1224,
+      "historical_missing_VAR_roots": 443
+    },
+    "init_struct_pid": {
+      "nominal_bytes": 128,
+      "allocation_bytes": 144,
+      "historical_missing_VAR_roots": 370
+    }
+  },
+  "whole_image_effect": "Native image producer retains 10922 VAR cells and omits 13; preceding identical-source producer retained 10919 and omitted 16. Three recovered descriptions; no measured function compilation or verification gain.",
+  "inputs": {
+    "source": "/workspaces/ebpfos-p-inputs/c5/native-flexible/linked-ir.bc",
+    "image": "/workspaces/ebpfos-p-inputs/c5/native-flexible/bzImage",
+    "vmlinux": "/workspaces/ebpfos-p-inputs/c5/native-flexible/vmlinux",
+    "baseline": "/workspaces/ebpfos-p-inputs/c5/native-pools-v3/vmlinux",
+    "kernel_source": "/workspaces/ebpfos-p-inputs/c4/record-result-source",
+    "single_build": "/var/tmp/ebpfos-p/c4/result-kernel-build",
+    "codegen": "/workspaces/ebpfos-p-inputs/c5/bit-count-codegen-v2"
+  },
+  "host": "tools/componentizer/native_set/test_kernel_flexible_storage.py",
+  "kvm": "tools/componentizer/native_set/test_flexible_native_guest.py",
+  "execution": "Incomplete: firmware-only output in candidate KVM runs v5 and v6; rebuilding x86 boot wrapper from clean generated files. No execution pass claimed.",
+  "test_suite": "running",
+  "ranking": [
+    "experiments/wk-whole-kernel/census-by-component/results.csv",
+    "results/wk-20261029T024158Z/compile.zip"
+  ],
+  "raw": "results/p-c5/flexible-native/",
+  "runtime_change": "none; existing native storage address and original field loads; oracle ioctl is test-only and outside compiled call path",
+  "cleanup": {
+    "removed_superseded": [
+      "/workspaces/ebpfos-p-inputs/c4/kernel-source",
+      "/workspaces/ebpfos-p-inputs/c5/native-pools-v1",
+      "/workspaces/ebpfos-p-inputs/c5/native-pools-v2",
+      "/workspaces/ebpfos-p-inputs/c5/native-runtime-v1",
+      "/workspaces/ebpfos-p-inputs/c5/native-runtime-v2",
+      "/workspaces/ebpfos-p-inputs/c4/verified-stack-v2-image",
+      "/workspaces/ebpfos-p-inputs/c4/verified-stack-v3-image",
+      "/workspaces/ebpfos-p-inputs/c4/verified-stack-v4-image",
+      "/workspaces/ebpfos-p-inputs/c4/verified-stack-v5-image",
+      "/workspaces/ebpfos-p-inputs/c4/record-argument-v1-image",
+      "/workspaces/ebpfos-p-inputs/c4/record-argument-v2-image",
+      "/workspaces/ebpfos-p-inputs/c4/record-result-v1-image",
+      "/workspaces/ebpfos-p-inputs/c4/record-result-v3-image",
+      "/workspaces/ebpfos-p-inputs/c4/record-result-v6-image",
+      "/workspaces/ebpfos-p-inputs/c4/pointer-calls-v1-image",
+      "/workspaces/ebpfos-p-inputs/c4/native-record-v1-image",
+      "/workspaces/ebpfos-p-inputs/c5/bit-count-codegen-v1"
+    ],
+    "retained_current": "/workspaces/ebpfos-p-inputs/c5/native-pools-v3",
+    "retained_baseline": "/workspaces/ebpfos-p-inputs/c5/native-static-v1",
+    "retained_source": "/workspaces/ebpfos-p-inputs/c4/record-result-source"
+  },
+  "limitations": [
+    "A switch reader produces a pointer PHI and is refused by the existing flexible-access proof. The producer test uses unconditional original scalar field reads and claims no PHI support.",
+    "No current-pipeline whole-image compilation or admission gain has been measured; completed records determine class order only."
+  ],
+  "fixture_native_module": "Test-only ioctl oracle reads the same original init_mm fields by their configured C declarations. The original address comes from the booted kernel kallsyms; the compiled BPF call path contains no oracle call.",
+  "guest_config": "/var/tmp/ebpfos-p/c5/flexible-guest-v5.json",
+  "guest_raw": [
+    "results/p-c5/flexible-guest-v5/",
+    "results/p-c5/flexible-boot-v6/"
+  ]
+}
