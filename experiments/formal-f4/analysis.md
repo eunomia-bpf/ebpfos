@@ -1,5 +1,55 @@
 # F4: paper and related work
 
+The joined byte-epoch paper extension is merged in
+`a64ad74b173f14f1677d505f8dc594c2c7bf1ac9`. Every new theorem names its
+checked Lean declaration. The paper states exact individual-byte packing,
+whole joined byte transition/observation simulation, finite/infinite
+object/admission/trust histories through stopped epochs, exact private-word
+defaults, constructive logical continuations after transfer, retained-state
+round trip and complete retained-format/binding return. Required entries,
+current objects/references, admitted family, proof tiers and retained words
+survive under the stated scope, boundary, dependency and retained-code facts.
+The model count includes an epoch; no constant native migration/population or
+wall-time bound is claimed. No ordinary-path fit or format check is inserted.
+
+The instance section names the promoted two-layout byte witness, original
+field read/write execution after transfer and actual old/new-offset source/ELF
+certificates. The native/JIT finite-payload fixture initializes an added word,
+performs a real new-layout write, changes live private data and returns using
+current map contents. Both returned fields are checked. Cold C copies remain
+illustrations, not a checked whole-function compiler or arbitrary migration
+generator theorem. The distributed interpretation concerns local payload
+words and preserves its separate storage/delivery semantics. Native
+allocation/population/pointer work, per-format artifacts, ownership, weak
+memory, extraction and JIT correspondence remain explicit. The earlier
+same-byte-state core result is distinguished from decoded retained-word
+histories across layout epochs.
+
+The supplied RELWORK positioning and larger-contribution sections record this
+representation result using existing transfer/refinement/interference
+foundations. All eleven search rounds and their partial-reading limits remain
+unchanged. No search, priority claim or broader reading claim was added.
+
+`make formal` and host Tectonic pass. Final frozen proofs and paper build
+together in real KVM under `results/formal-byte-epoch-paper/paper/`: status
+`formal=0 paper=0`, launch zero. The host log is
+`results/formal-byte-epoch-paper/host-paper-build.log`; existing underfull/rerun
+warnings remain in raw successful logs. `evolving-bytes-config.json` retains
+the source/toolchain recipe.
+
+The initial fresh F1 suite passed under `results/formal-evolving-bytes/make-test.log`.
+The later F3 root run passed 1606 host tests and exposed a native-prototype
+fixture dependency; the existing shared correction was landed as prerequisite
+`6a19fd489ff0dff7502bd71b2dac3c74f072155f`, its targeted retry passed, and
+resuming the remaining make test prerequisite passed 346 compiler tests with
+201 unsupported. The original failure, retry and completion remain under
+`results/formal-byte-epoch-instances/` and are not described as uninterrupted
+success. The accepted F3 guest passed the current proofs, seven native
+illustrations, existing field interleavings and the new verified/JIT layout
+transfer/current-data return fixture. F4 changes only paper/positioning and
+configuration, so that recovered host/compiler suite is reused. F1 through F4
+of this joined-byte extension are merged in order, tested and run in KVM.
+
 The running byte-word paper extension is merged in
 `2ed6c6c178acda215d52dcdeb8da4c73468b52fa`. Every added theorem names its
 checked Lean declaration. The paper states exact four-byte/source-cell memory
