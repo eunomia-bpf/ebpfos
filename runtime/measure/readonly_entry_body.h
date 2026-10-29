@@ -47,9 +47,18 @@ ENTRY_BODY RESULT_TAG RESULT_TYPE u_readonly_result(unsigned choice)
 }
 
 #if CASE == 0
+#ifdef INVALID_OFFSET
+__attribute__((btf_decl_tag("ret:ro_kernel_mem:2")))
+#endif
 ENTRY_BODY RESULT_TYPE u_readonly_forward(unsigned choice)
 {
+#ifdef INVALID_OFFSET
+ return u_readonly_result(choice)+(choice&31);
+#elif defined(BOUNDED_OFFSET)
+ return u_readonly_result(choice)+(choice&15);
+#else
  return u_readonly_result(choice)+10;
+#endif
 }
 
 #endif

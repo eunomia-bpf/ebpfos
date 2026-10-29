@@ -23,10 +23,22 @@ const u32 ebpfos_native_entry_function_count=ARRAY_SIZE(entries);
 static int show(struct seq_file *stream,void *unused)
 {
  unsigned i;
- for(i=0;i<4;++i) {
+ for(i=0;i<
+#ifdef BOUNDED_OFFSET
+ 32
+#else
+ 4
+#endif
+ ;++i) {
   const char *a=u_readonly_result(i),*b=u_readonly_forward(i);
   const char *expected=i&1 ? hex_asc_upper : hex_asc;
-  seq_printf(stream,"%u:%u:%d:%d\n",(unsigned char)a[0],(unsigned char)b[0],a==expected,b==expected+10);
+  unsigned offset=
+#ifdef BOUNDED_OFFSET
+   i&15;
+#else
+   10;
+#endif
+  seq_printf(stream,"%u:%u:%d:%d\n",(unsigned char)a[0],(unsigned char)b[0],a==expected,b==expected+offset);
  }
  return 0;
 }

@@ -15,12 +15,19 @@ ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
 def test_readonly_entry(request,tmp_path):
-    supplied=os.environ.get('EBPFOS_READONLY_ENTRY_INPUTS')
+    run_readonly_entry(request,tmp_path,os.environ.get('EBPFOS_READONLY_ENTRY_INPUTS'))
+
+@pytest.mark.guest
+def test_readonly_offset_entry(request,tmp_path):
+    run_readonly_entry(request,tmp_path,os.environ.get('EBPFOS_READONLY_OFFSET_INPUTS'),offsets=True)
+
+def run_readonly_entry(request,tmp_path,supplied,offsets=False):
     if not supplied:pytest.skip('set EBPFOS_READONLY_ENTRY_INPUTS to the source-built module and image-link')
-    inputs=Path(supplied);image=request.config.getoption('--kernel-image');output=request.config.getoption('--guest-results')/'readonly-entry'
+    inputs=Path(supplied);image=request.config.getoption('--kernel-image');output=request.config.getoption('--guest-results')/('readonly-offset'if offsets else'readonly-entry')
     output.mkdir(parents=True,exist_ok=True);library=libbpf();generator=build('whole_kernel/bpf_codegen.cpp');commands=[]
     files={'fixture.ko':inputs/'module/readonly_entry_native.ko','image-link':inputs/'image-link'}
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(ROOT/'runtime/measure')]
+    if offsets:includes.append('-DBOUNDED_OFFSET')
     def run(argv):
         argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
         commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr));(output/'build.json').write_text(json.dumps(commands,indent=2));r.check_returncode()
@@ -29,7 +36,7 @@ def test_readonly_entry(request,tmp_path):
         run(['clang-18','-target','bpf','-O2','-g','-funsigned-char',f'-DCASE={case}',*includes,'-emit-llvm','-c',ROOT/'runtime/measure/readonly_entry.bpf.c','-o',bc])
         run((['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',bc,'-o',obj]) if case==9 else [generator,'-mcpu=v3',bc,'-o',obj])
         tags={t['name'] for t in btf_types(obj).values()if t['kind']==17}
-        if case==0:assert {'ret:ro_kernel_mem:17','ret:ro_kernel_mem:7'}<=tags,tags
+        if case==0:assert {'ret:ro_kernel_mem:17','ret:ro_kernel_mem:'+('2'if offsets else'7')}<=tags,tags
         if case==3:assert 'ret:ro_mem:18'in tags and not any(t.startswith('ret:ro_kernel_mem:')for t in tags),tags
         entries=[dict(object=str(obj),program='load_result',target='u_readonly_result',tier='verified')]
         if case==0:entries.append(dict(object=str(obj),program='load_forward',target='u_readonly_forward',tier='verified'))
@@ -44,9 +51,20 @@ def test_readonly_entry(request,tmp_path):
         bc=tmp_path/(label+'.bc');obj=tmp_path/(label+'.o')
         run(['clang-18','-target','bpf','-O2','-g','-funsigned-char','-DPROGRAM_ENTRY',f'-DCASE={case}',*includes,'-emit-llvm','-c',ROOT/'runtime/measure/readonly_entry.bpf.c','-o',bc])
         run([generator,'-mcpu=v3',bc,'-o',obj]);files[label+'.o']=obj
-    baseline=os.environ.get('BPF_READONLY_ENTRY_BASELINE_IMAGE')
+    if offsets:
+        bc=tmp_path/'invalid-offset.bc';obj=tmp_path/'invalid-offset.o'
+        run(['clang-18','-target','bpf','-O2','-g','-funsigned-char','-DPROGRAM_ENTRY','-DINVALID_OFFSET',*includes,'-emit-llvm','-c',ROOT/'runtime/measure/readonly_entry.bpf.c','-o',bc])
+        run([generator,'-mcpu=v3',bc,'-o',obj]);files['invalid-offset.o']=obj
+    baseline=os.environ.get('BPF_READONLY_ENTRY_BASELINE_IMAGE');before_obj=program_obj
+    if offsets:
+        prior=os.environ.get('BPF_READONLY_OFFSET_BASELINE_CODEGEN')
+        assert prior,'set BPF_READONLY_OFFSET_BASELINE_CODEGEN to the preceding production compiler'
+        before_obj=tmp_path/'before.o';run([prior,'-mcpu=v3',program_bc,'-o',before_obj])
+        tags={t['name']for t in btf_types(before_obj).values()if t['kind']==17}
+        assert 'ret:ro_kernel_mem:17'in tags and 'ret:ro_kernel_mem:2'not in tags,tags
+        baseline=str(image.resolve())
     if baseline:
-        guest(tmp_path/'baseline',output,Path(baseline),{'loader':loader,'program.o':program_obj},
+        guest(tmp_path/'baseline',output,Path(baseline),{'loader':loader,'program.o':before_obj},
               '/loader /program.o > /output/result.csv 2> /output/loader.log\n','baseline',memory_mib=2048,timeout_seconds=180,retire_staging=True)
         text=gzip.decompress((output/'baseline/result.csv.gz').read_bytes()).decode()
         assert list(csv.DictReader(io.StringIO(text)))[0]['loaded']=='0',text
@@ -59,6 +77,10 @@ mv /output/control-0.verifier /output/private.verifier
 /loader --execute /program.o > /output/program.csv 2> /output/program.log
 /bin/busybox insmod /fixture.ko
 /bin/busybox cat /proc/u_readonly_result > /output/native.txt
+'''
+    if offsets:
+        launch+='''/loader /invalid-offset.o > /output/invalid-offset.csv 2> /output/invalid-offset.log
+mv /output/control-0.verifier /output/invalid-offset.verifier
 '''
     for case in range(1,10):
         launch+=f'''set +e
@@ -78,11 +100,12 @@ set -e
     weak=list(csv.DictReader(io.StringIO(read('weak-program.csv'))))[0]
     assert weak['loaded']=='1' and weak['run_error']=='0' and weak['return_value']=='48',weak
     program=list(csv.DictReader(io.StringIO(read('program.csv'))))[0]
-    assert program['loaded']=='1' and program['run_error']=='0' and program['return_value']=='97',program
+    assert program['loaded']=='1' and program['run_error']=='0' and program['return_value']==('48'if offsets else'97'),program
     linked=json.loads(read('linked.json'))
     assert linked['returncode']==0 and linked['linked_entries']==linked['restored_entries']==2,linked
     assert linked['loaded_programs']==dict(verified=2,trusted=0),linked
-    expected='48:97:1:1\n48:65:1:1\n'*2
+    expected=(''.join(f'48:{ord(("0123456789ABCDEF"if i&1 else"0123456789abcdef")[i&15])}:1:1\n'for i in range(32))
+              if offsets else '48:97:1:1\n48:65:1:1\n'*2)
     assert read('native.txt')==read('linked.txt')==read('restored.txt')==expected
     for case in range(1,10):
         assert read(f'negative-{case}.rc').strip()=='1'
@@ -90,3 +113,7 @@ set -e
         assert result['returncode']<0 and result['linked_entries']==result['restored_entries']==0,result
         assert result['loaded_programs']==dict(verified=0,trusted=0),result
         if case in (8,9):assert result['returncode']==-91,result
+    if offsets:
+        result=list(csv.DictReader(io.StringIO(read('invalid-offset.csv'))))[0]
+        assert result['loaded']=='0',result
+        assert 'invalid access to memory' in read('invalid-offset.verifier')

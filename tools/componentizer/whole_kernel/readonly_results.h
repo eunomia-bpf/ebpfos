@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../debug_linkage.h"
+#include "../idioms/bounded_writer_offsets.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/ADT/ScopeExit.h"
@@ -19,9 +20,24 @@ inline std::optional<uint64_t> readonlyResultExtent(llvm::Value *value,
       if(!active.insert(value).second)return {};
       auto pop=make_scope_exit([&]{active.erase(value);});
       int64_t offset=0;Value *base=GetPointerBaseWithConstantOffset(value,offset,layout);
-      if(offset<0)return {};
       uint64_t bytes=UINT64_MAX;
-      if(auto *global=dyn_cast<GlobalVariable>(base)) {
+      if(auto *gep=dyn_cast<GetElementPtrInst>(base)) {
+        WriterOffsets range{offset,offset};
+        do {
+          if(!advanceWriterOffsets(*gep,layout,range))return {};
+          int64_t prefix=0;
+          base=GetPointerBaseWithConstantOffset(gep->getPointerOperand(),prefix,layout);
+          if(__builtin_add_overflow(range.low,prefix,&range.low) ||
+              __builtin_add_overflow(range.high,prefix,&range.high))return {};
+          gep=dyn_cast<GetElementPtrInst>(base);
+        } while(gep);
+        auto count=remaining(base);
+        // Describe the suffix common to every original-source offset. The
+        // verifier proves the actual pointer and bounds independently.
+        if(!count || range.low<0 ||
+            uint64_t(range.high)>=*count)return {};
+        return *count-uint64_t(range.high);
+      } else if(auto *global=dyn_cast<GlobalVariable>(base)) {
         Type *storage=global->getValueType();
         // The native binder may retain a one-field scalar storage view.
         // Its zero-offset field must occupy the complete allocation.
@@ -67,12 +83,12 @@ inline std::optional<uint64_t> readonlyResultExtent(llvm::Value *value,
           bytes=std::min(bytes,*count);
         }
       }
-      if(uint64_t(offset)>=bytes)return {};
+      if(offset<0 || uint64_t(offset)>=bytes)return {};
       return bytes-uint64_t(offset);
     };
   return remaining(value);
 }
-// Describe actual constant byte-array results. The verifier checks every
+// Describe actual byte-array results and their bounded suffixes. The verifier checks every
 // return against stable storage; the tag never establishes provenance.
 inline unsigned describeReadonlyResults(llvm::Module &module) {
   using namespace llvm;

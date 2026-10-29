@@ -13,6 +13,7 @@
     "load_stage": "ENOSPC at16:30; no successful per-function load census or gain inferred"
   },
   "diagnostic_rule": "Retain primary failure and nested verified failure for failed trusted loads; join raw invalid-context diagnostics with the program_context family. Preserve other published classes and stages. No compiler, loader or census is run.",
-  "status": "The leading verifier class is context slot access, addressed by merged generic compiler alignment. Next is return_abi; implement one checked permanent native read-only result contract. Compiler/discovery classes remain separately ranked and are P scope. EXTRACT refresh is running; re-rank on its completed pushed result. Whole-image gain unmeasured.",
-  "limits": "Frozen W2 component producer differs from the current compiler; component and per-function compile units are separate and no causal before/after delta is claimed."
+  "status": "Latest W6 ranks program_context first among verifier causes (claimed by VERIFY3 after U native slot-alignment rule). U continues the next class, return_abi, with permanent result contracts and finite original-source offsets. The other native-call class is VERIFY2. W6 cohorts and the older10-29 compile records remain separate. EXTRACT refreshed transaction gain remains unmeasured.",
+  "limits": "Frozen W2 component producer differs from the current compiler; component and per-function compile units are separate and no causal before/after delta is claimed.",
+  "latest_published_rank": "experiments/wk-whole-kernel/w6/causes.csv"
 }

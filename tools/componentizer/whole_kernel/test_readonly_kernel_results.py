@@ -24,6 +24,16 @@ const char *mutable_result(void){return mutable_bytes;}
 struct pointer_record { const char *value; };
 extern const struct pointer_record typed __attribute__((section(".ksyms")));
 const char *typed_result(void){return (const char *)&typed;}
+const char *masked_offset(unsigned n){return hex_asc+(n&15);}
+const char *guarded_offset(unsigned n){if(n>7)return hex_asc;return hex_asc+n;}
+const char *masked_forward(unsigned n){return native_bytes()+(n&3);}
+const char *scaled_offset(unsigned n){return hex_asc+2*(n&3);}
+const char *backward_offset(unsigned n){return hex_asc+16-(n&3);}
+const char *joined_offset(unsigned n){return (n&32 ? hex_asc : local_bytes)+(n&3);}
+const char *unknown_offset(unsigned n){return hex_asc+n;}
+const char *negative_offset(unsigned n){return hex_asc-(n&3);}
+const char *one_past_offset(unsigned n){return hex_asc+(n%18);}
+const char *overflow_offset(unsigned long n){return hex_asc+(n<<63);}
 '''
 
 def test_readonly_kernel_results(tmp_path):
@@ -40,6 +50,14 @@ def test_readonly_kernel_results(tmp_path):
         assert tags['explicit_oversize']=='ret:ro_mem:18'
         assert tags['local_result']==tags['mixed_result']=='ret:ro_mem:8'
         assert 'mutable_result'not in tags and 'typed_result'not in tags
+        assert tags['masked_offset']=='ret:ro_kernel_mem:2'
+        assert tags['guarded_offset']=='ret:ro_kernel_mem:10'
+        assert tags['masked_forward']=='ret:ro_kernel_mem:14'
+        assert tags['scaled_offset']=='ret:ro_kernel_mem:11'
+        assert tags['backward_offset']=='ret:ro_kernel_mem:1'
+        assert tags['joined_offset']=='ret:ro_mem:5'
+        for name in ('unknown_offset','negative_offset','one_past_offset','overflow_offset'):
+            assert name not in tags
     assert phases[0]['late_result']=='ret:ro_mem:8'
     assert phases[0]['late_forward']=='ret:ro_mem:6'
     assert phases[1]['late_result']=='ret:ro_kernel_mem:8'
