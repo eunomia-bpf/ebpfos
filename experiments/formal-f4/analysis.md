@@ -1,5 +1,50 @@
 # F4: paper and related work
 
+The byte-store paper extension is merged in
+`9d23cd8cdf29ea88a6871dcd7d3ae220bbd18d52`. Every new theorem names its checked
+Lean declaration: byte-command observation preservation and complete heap
+commutation, all-byte visible framing, derived resource own/peer certificates,
+retained-invariant version composition, whole original store/void-return
+refinement, exact instruction effects and source authority, and complete
+execution of the two exported record-initialization primitives. Counterexamples
+separate overlapping fields and conflicting same-field writers from independent
+commands. Original extent and authority premises are explicit. Return retains
+current foreign memory and does not replay an earlier store.
+
+The instance section names complete original LLVM/ELF store certificates and
+all-value record construction, while distinguishing two certified primitive
+invocations from an arbitrary enclosing encoder or queue publication proof.
+The private-store contracts interpret shared-memory and rolling resources;
+the actual kernel and native example execute the same original C leaves.
+The new concurrent kernel writer uses its private-store BPF function, without
+rewriting the retained field through a host map update. Finite differential
+runs do not replace universal ISA/byte proofs or prove native ownership,
+frontend/extraction, ABI/JIT or general serializer/queue correspondence.
+
+The supplied RELWORK positioning and larger-contribution sections explain this
+restricted code/representation gain, preserving all eleven rounds and their
+partial-reading limits. No search or priority claim was added. Retained-value
+composition is not reported as full independence for conflicting writers;
+existing interference and validation foundations remain credited.
+
+`make formal` and the final host Tectonic build pass. The final frozen proof
+project and paper build together in real KVM: status is `formal=0 paper=0` and
+launch status is zero under `results/formal-store-paper/paper/`. The host paper
+log is `results/formal-store-paper/host-paper-build.log`. Existing underfull-box
+and bibliography-rerun warnings remain in the raw successful build logs.
+`store-config.json` retains the source/toolchain/launch recipe.
+
+The fresh full root `make test LIT_JOBS=8` under
+`results/formal-store-instances/make-test.log` passed 1603 host tests with
+10 skips and 83 deselections; lit passed 346 with 201 unsupported. Its nine
+focused source/object tests also pass. F4 only changes paper/positioning text
+and the retained build configuration, so this unchanged shared-tool suite is
+reused. The final F3 KVM run also passed the current proofs, six native examples
+and actual verified/JIT native comparisons and private-store interleavings.
+F1 through F4 of this original-store extension are merged in order, tested and
+run in KVM. General native/extraction/JIT/encoder interfaces remain open in the
+proof index and paper rather than being asserted as completed theorems.
+
 The finite-byte/field-reader paper extension is merged in
 `3acb44ed4bbff11cdb2b08b8f7dfdef340a65075`. The paper names the checked
 finite-width little-endian read/store and retained-field contracts, nonwrapping
