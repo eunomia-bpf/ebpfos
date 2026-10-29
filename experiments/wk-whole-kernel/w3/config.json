@@ -1,16 +1,11 @@
 {
-  "kernel_image": "/workspaces/v-inputs/l1/bzImage",
-  "loader": "/workspaces/wk-inputs/w2/image-link",
-  "bundle": "/workspaces/wk-inputs/w2/trusted",
-  "module": "entry_link_fixture",
-  "coverage": "module_fixture_only",
+  "kernel_image": "/workspaces/wk-inputs/w2-context/bzImage",
+  "loader": "/workspaces/wk-inputs/w2-context/image-link",
+  "bundle": "/workspaces/wk-inputs/w2-context/image",
+  "coverage": "prepared_configured_source_transaction",
   "files": {
-    "fixture.ko": "/workspaces/wk-inputs/w2/fixture.ko",
-    "low-level": "/workspaces/wk-inputs/w2/low-level"
+    "low-level": "/workspaces/wk-inputs/w3/low-level"
   },
-  "setup": [
-    "/bin/busybox insmod /fixture.ko"
-  ],
   "workloads": [
     {
       "name": "busybox",
@@ -59,9 +54,115 @@
         1,
         2
       ]
+    },
+    {
+      "name": "getpid-cost-1",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-2",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-3",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-4",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-5",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-6",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-7",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
     }
   ],
   "item": "W3",
   "whole_kernel_complete": false,
-  "blocker": "W2 has no complete whole-image transaction; these workloads exercise the runner with module fixture bindings only"
+  "memory_mib": 12288,
+  "timeout_seconds": 600
 }

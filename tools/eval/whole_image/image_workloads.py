@@ -82,11 +82,14 @@ def run(config, raw, work):
                        nanoseconds='', operations=case.get('operations', ''), ns_per_operation='',
                        unit=case.get('unit', ''), coverage=config['coverage'])
             data = read(case['name']+'.stdout')
-            if 'elapsed_column' in case:
-                records = list(csv.reader(io.StringIO(data)))
+            if 'elapsed_column' in case or 'elapsed_field' in case:
+                timing = read(case['timing_csv']) if 'timing_csv' in case else data
+                reader = csv.DictReader if 'elapsed_field' in case else csv.reader
+                records = list(reader(io.StringIO(timing)))
                 if len(records) != 1:
                     raise ValueError('timed workload must emit one CSV row: ' + case['name'])
-                row['nanoseconds'] = int(records[0][case['elapsed_column']])
+                column = case['elapsed_field'] if 'elapsed_field' in case else case['elapsed_column']
+                row['nanoseconds'] = int(records[0][column])
                 if case.get('operations'):
                     row['ns_per_operation'] = row['nanoseconds']/case['operations']
             results.append(row)

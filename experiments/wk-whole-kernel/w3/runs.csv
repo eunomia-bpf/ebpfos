@@ -1,3 +1,6 @@
 item,run,result,kvm_runs,seconds,reason,raw
 W3,kvm01,runner_fixture_pass,2,17.79,separate native/linked guests; no whole-kernel or compiled low-level execution claim,results/wk-w3/kvm01
 W3,whole-kernel,blocked,0,,complete whole-image transaction is unavailable (W2),experiments/wk-whole-kernel/w2/runs.csv
+W3,full-image-01,full_prepared_transaction_workloads_pass,2,,"BusyBox, functional syscall/page-fault/context-switch outputs and seven getpid aggregates match; trusted/native tier scope is W2, not a verified kernel",results/wk-w3-full-image-01
+W3,source-calls-01,trusted_source_direct_calls_pass,2,,All lcm checksums match across separate native and full-linked boots; nine samples per arm with first two excluded; complete transaction restores,results/wk-w3-source-calls-01
+W3,hash-01,parallel_hash_workload_pass,2,,All three 512MiB jobs per arm return 32 expected SHA256 digests; native and full-linked outputs match; full entry set restores,results/wk-w3-hash-01

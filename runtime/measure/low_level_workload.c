@@ -49,6 +49,26 @@ static uint64_t syscalls(void)
  require(syscall(0x7fffffff) == -1 && errno == ENOSYS, "unknown syscall result");
  return 32769;
 }
+static uint64_t syscall_cost(uint64_t *elapsed)
+{
+ const unsigned calls = 1048576;
+ cpu_set_t allowed, pinned;
+ require(sched_getaffinity(0, sizeof(allowed), &allowed) == 0, "timing affinity");
+ CPU_ZERO(&pinned);
+ for (unsigned cpu = 0; cpu < CPU_SETSIZE; ++cpu)
+  if (CPU_ISSET(cpu, &allowed)) { CPU_SET(cpu, &pinned); break; }
+ require(sched_setaffinity(0, sizeof(pinned), &pinned) == 0, "pin timing CPU");
+ long expected = syscall(SYS_getpid);
+ require(expected > 0, "timing getpid");
+ uint64_t sum = 0, start = now();
+ /* The window includes the userspace loop and syscall wrapper. Check the
+  * aggregate afterwards; the functional workload checks individual results. */
+ for (unsigned i = 0; i < calls; ++i) sum += syscall(SYS_getpid);
+ *elapsed = now() - start;
+ require(sum == (uint64_t)expected * calls, "timing getpid aggregate");
+ require(sched_setaffinity(0, sizeof(allowed), &allowed) == 0, "restore timing affinity");
+ return calls;
+}
 static uint64_t faults(void)
 {
  const size_t pages = 512, page = (size_t)sysconf(_SC_PAGESIZE);
@@ -152,13 +172,14 @@ static uint64_t block_io(const char *device)
 int main(int argc, char **argv)
 {
  if (argc < 2 || argc > 3) return 2;
- uint64_t start = now(), value;
- if (!strcmp(argv[1], "syscall")) value = syscalls();
+ uint64_t start = now(), value, elapsed;
+ if (!strcmp(argv[1], "syscall-cost")) value = syscall_cost(&elapsed);
+ else if (!strcmp(argv[1], "syscall")) value = syscalls();
  else if (!strcmp(argv[1], "page-fault")) value = faults();
  else if (!strcmp(argv[1], "context-switch")) value = switches();
  else if (!strcmp(argv[1], "virtio-blk") && argc == 3) value = block_io(argv[2]);
  else return 2;
- uint64_t elapsed = now() - start;
+ if (strcmp(argv[1], "syscall-cost")) elapsed = now() - start;
  printf("%s,%u,%llu,%llu\n", argv[1], checks,
         (unsigned long long)value, (unsigned long long)elapsed);
  return 0;

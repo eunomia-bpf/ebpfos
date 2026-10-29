@@ -1,0 +1,172 @@
+{
+  "kernel_image": "/workspaces/wk-inputs/w2-context/bzImage",
+  "loader": "/workspaces/wk-inputs/w2-context/image-link",
+  "bundle": "/workspaces/wk-inputs/w2-context/image",
+  "coverage": "prepared_configured_source_transaction",
+  "memory_mib": 12288,
+  "timeout_seconds": 600,
+  "workloads": [
+    {
+      "name": "lcm-cost-1",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "lcm-cost-2",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "lcm-cost-3",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "lcm-cost-4",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "lcm-cost-5",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "lcm-cost-6",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "lcm-cost-7",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "lcm-cost-8",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "lcm-cost-9",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    }
+  ],
+  "files": {
+    "image_call_probe.ko": "/workspaces/wk-inputs/w3/call-probe/image_call_probe.ko"
+  },
+  "item": "W3",
+  "warm_samples_excluded": 2,
+  "source_member": "lcm",
+  "call_probe_build": [
+    "make",
+    "-C",
+    "/var/tmp/ebpfos-wk/w2-entry-abi/kernel",
+    "LLVM=-18",
+    "LLVM_IAS=1",
+    "PAHOLE=/workspaces/wk-inputs/w2-native-encoder/pahole",
+    "M=/workspaces/wk-inputs/w3/call-probe",
+    "-j2",
+    "modules"
+  ],
+  "call_probe_source": "runtime/measure/image_call_probe.c"
+}

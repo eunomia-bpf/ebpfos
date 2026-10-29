@@ -1,0 +1,67 @@
+{
+  "kernel_image": "/workspaces/wk-inputs/w2-context/bzImage",
+  "loader": "/workspaces/wk-inputs/w2-context/image-link",
+  "bundle": "/workspaces/wk-inputs/w2-context/image",
+  "coverage": "prepared_configured_source_transaction",
+  "memory_mib": 12288,
+  "timeout_seconds": 600,
+  "workloads": [
+    {
+      "name": "hash-1",
+      "argv": [
+        "/control",
+        "job",
+        "/output/hash-1.time",
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "for worker in 1 2 3 4 5 6 7 8; do\n (for iteration in 1 2 3 4; do /bin/busybox sha256sum /tmp/input; done) &\ndone\nwait"
+      ],
+      "timing_csv": "hash-1.time",
+      "elapsed_field": "wall_ns",
+      "operations": 1,
+      "unit": "ns/512MiB-hash-workload"
+    },
+    {
+      "name": "hash-2",
+      "argv": [
+        "/control",
+        "job",
+        "/output/hash-2.time",
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "for worker in 1 2 3 4 5 6 7 8; do\n (for iteration in 1 2 3 4; do /bin/busybox sha256sum /tmp/input; done) &\ndone\nwait"
+      ],
+      "timing_csv": "hash-2.time",
+      "elapsed_field": "wall_ns",
+      "operations": 1,
+      "unit": "ns/512MiB-hash-workload"
+    },
+    {
+      "name": "hash-3",
+      "argv": [
+        "/control",
+        "job",
+        "/output/hash-3.time",
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "for worker in 1 2 3 4 5 6 7 8; do\n (for iteration in 1 2 3 4; do /bin/busybox sha256sum /tmp/input; done) &\ndone\nwait"
+      ],
+      "timing_csv": "hash-3.time",
+      "elapsed_field": "wall_ns",
+      "operations": 1,
+      "unit": "ns/512MiB-hash-workload"
+    }
+  ],
+  "files": {
+    "control": "/workspaces/wk-inputs/w3/control"
+  },
+  "setup": [
+    "/bin/busybox dd if=/dev/zero of=/tmp/input bs=1048576 count=16 2>/output/input.log"
+  ],
+  "item": "W3",
+  "workload_bytes": 536870912,
+  "comparison_workload": "Same eight-worker, four-iteration 16MiB SHA-256 job as the sched_ext baseline"
+}

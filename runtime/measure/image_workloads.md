@@ -16,10 +16,30 @@ Each workload has a simple `name` and an `argv` array. Output is compared
 byte for byte by default. For timed CSV output, `stable_csv_columns` names
 the result columns to compare and `elapsed_column` names the nanosecond
 column. Optional `operations` and `unit` describe that measurement window.
+`timing_csv` can name a separate file under `/output`, keeping the complete
+workload output available for comparison. For a CSV with a header,
+`elapsed_field` selects its nanosecond field instead of `elapsed_column`.
 For example, the existing low-level syscall workload emits one CSV row
 whose first three columns are stable, whose fourth is elapsed nanoseconds,
 and whose operation count is 32769. Its per-operation average includes the
 entire measured syscall workload, not an isolated kernel function's cost.
+
+`low-level syscall-cost` measures 1,048,576 `getpid` calls on one allowed
+CPU. Its timer surrounds only the call loop; affinity setup and the result
+check happen outside it. The first three CSV columns remain comparable
+across boots. The average includes the userspace loop and libc's syscall
+wrapper. Repeated cases retain individual samples. This measures calls in
+the configured mixed image, including its declared native functions; it
+does not establish that the syscall handler itself ran as eBPF.
+
+`image_call_probe.c` supplies a native module caller for the original `lcm`
+export, which belongs to the prepared trusted set. Module insertion records
+one batch of 131,072 varying calls, with preemption disabled and interrupts
+enabled. The module exposes its checksum, call count and elapsed nanoseconds
+in sysfs. Compare checksums across arms and divide elapsed time by the call
+count; the window includes the common loop and XOR. This measures the whole
+function including its original native imports, without subtracting an
+empty loop or claiming an isolated entry-jump cost.
 
 BusyBox commands and the existing low-level page-fault/context-switch
 workloads can run through the same command. Those workloads do not prove
