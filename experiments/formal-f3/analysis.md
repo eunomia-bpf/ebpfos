@@ -1,5 +1,49 @@
 # F3: three running-system instances
 
+The original store certificates and three byte-resource interpretations are
+merged in `a5691adf5267b3a6f9ca73b747f7445375225569`. The existing C++ LLVM
+exporter now accepts one entire aligned ordinary i32 store of the original
+second argument, through a constant field of the original first pointer,
+followed by void return. It validates the complete ELF function fields in
+Lean. The shared parser/layout/ELF path also continues to certify the readers.
+No lowering, verifier, JIT, runtime interpreter or call-path guard was added.
+
+`Generated.FieldSetKey32/FieldSetPrivate32` are actual whole-function exports.
+`FieldStores.construct_record` constructs complete executions of both original
+store primitives for every 32-bit retained/private value and arbitrary valid
+original base and surrounding memory. The resulting eight-byte record decodes
+correctly. `private_store` and the read/write and write/write theorems join
+actual code and byte separation. This does not certify an arbitrary enclosing
+encoder or queue publication protocol. Shared-memory and rolling byte
+interpretations expose private-store history preservation; their native queue,
+serializer and transport contracts remain explicit. The eBPFOS map names the
+shared exporter, original sources, source field analysis, normal writable BTF
+argument checks and upstream x86 JIT for each new rule.
+
+The standalone native byte example calls the same original C store while its
+other thread reads the retained field. The real KVM controller loads all five
+original read/store functions through ordinary verified loading, observes JIT
+code, compares both stored fields against native calls of the same bodies for
+boundary/high-bit values, and interleaves actual private BPF stores with public
+reads. It checks the exact final private word after joining the writer. The
+writer no longer rewrites a whole record through host map updates. Test setup,
+counters and joins stay outside the original leaf bodies and Linux call paths.
+Finite executions are separate from universal ISA/byte proofs.
+
+`make formal` passes. Focused tests pass (nine cases), including wrong store
+destination, changed source value and lost second source store. The fresh
+uninterrupted full `make test LIT_JOBS=8` passes: 1603 host tests, 10 skips,
+83 deselections; 346 supported lit tests, 201 unsupported. Raw logs are under
+`results/formal-store-instances/make-test.log` and
+`store-certificate-tests.log`. The initial actual kernel/native run under
+`results/formal-store-kernel-initial/field/` passes. The final frozen sources,
+six native examples and actual verifier/JIT store tests all pass in one real
+KVM run under `results/formal-store-instances/instances/`; the status file has
+all zero results. `store-config.json` retains the current source, build and
+launch. LLVM/frontend/ELF extraction, caller lifetime/ownership, native ABI,
+JIT correspondence and general queue/encoder bridges remain explicit.
+F4 next states these exact proved and executed results in the paper/positioning.
+
 The real field-reader certificates are merged in
 `316350c17097da190dd8595338fd2337ce0fdc02`. The existing shared LLVM tool now
 exports --lean-field certificates for a complete one-pointer, constant-offset,
