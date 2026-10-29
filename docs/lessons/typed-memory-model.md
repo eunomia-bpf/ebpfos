@@ -715,7 +715,29 @@ RT’s [composed-cohort refusal and PX2 lock-cost readback](../history/wk-runs/w
 
 The [October16 record-input comparison/CSVs](../../experiments/u-imports/record-inputs-20261016/analysis.md) catches stale native argument positions after register packing: an unchanged count of opaque pointer registers does not preserve the original C prototype. The type pass and write-table tool must both use the revised physical source formals or refuse; otherwise an actual cpumask output can acquire task_struct write coordinates. Paired controls reproduce and remove the wrong type/write descriptions. Final eleven write sets remain equal, the missing-permission negative rejects, and two original body checks advance without any newly loadable complete object. Unrelated pointer producers and pointer returns also cannot suppress an otherwise closed argument-use proof; all call, NULL, lifetime and stored-value checks remain.
 
-The [October16 source-static storage comparison/CSVs](../../experiments/u-imports/source-static-storage-20261016/analysis.md) recovers one renamed file-static read in the complete scheduler audit, reducing seven live unbound allocations to six without losing a binding. Numeric compiler suffixes are not declaration identities: require matching source-file checksum, C name and line, file scope in both debug descriptions, one real persistent unaliased native allocation, and all existing physical type/extent checks. A function-static declaration whose native lexical scope was lost remains refused. That initial identity path was restricted to non-escaping reads; it supplied neither write authority nor loaded-pointer lifetime. The two retained WK regression logs still expose untrusted rq.rd consumers after the checked CPU-instance producer, so a NULL check alone cannot restore the prior trusted/writable state.
+The [October16 source-static storage comparison/CSVs](../../experiments/u-imports/source-static-storage-20261016/analysis.md) recovers one renamed file-static read in the complete scheduler audit, reducing seven live unbound allocations to six without losing a binding. Numeric compiler suffixes are not declaration identities: require matching source-file checksum, C name and line, file scope in both debug descriptions, one real persistent unaliased native allocation, and all existing physical type/extent checks. A function-static declaration whose native lexical scope was lost then remained refused. That initial identity path was restricted to non-escaping reads; it supplied neither write authority nor loaded-pointer lifetime. The two retained WK regression logs still expose untrusted rq.rd consumers after the checked CPU-instance producer, so a NULL check alone cannot restore the prior trusted/writable state.
+
+The completed W4 storage failures include function-local static arrays. The
+original declaration-based name lookup accepts file statics only. Extending it with the
+enclosing function's checksum, line and source name works for ordinary and
+nested C statics, but the prepared kernel exposes another case: LLVM emits
+`arithmetic_requirements.semantics` under an unnamed `DW_TAG_subprogram` after
+fully inlining its enclosing function. The actual allocation and the variable's
+own source declaration survive. Do not infer a function identity from its
+compiler-generated symbol spelling or select another same-shaped allocation.
+
+The default native preparation pass retains each surviving function-static
+allocation's final linkage name in its ordinary debug declaration. The source
+IR and native DWARF then carry the same explicit identity. The binder checks
+the source checksum, declaration line and C name, plus that linkage or an
+available enclosing-function declaration, and still requires one exact native
+allocation with matching layout and lifetime. Only requested source
+declarations enter its location cache; automatic variables do not populate a
+whole-kernel cache. Header instances with an optimized-out competing allocation
+remain ambiguous. The preparation changes debug data alone; the host test
+compares native text and constant bytes unchanged. Focused compilation and KVM
+outcomes, including the initial unnamed-scope refusal, are retained in
+[P's lane CSV](../../experiments/p-compiler/results.csv).
 
 The [October18 complete source-static class comparison/CSVs](../../experiments/u-imports/source-static-uses-20261018/analysis.md) separates declaration identity from address uses: calls, stores and publication do not change which original native allocation a declaration denotes. Retain the same unique source/native identity and full physical layout checks, then check every actual access and stored value normally. A header static can have one allocated native instance and another optimized-out declaration; dropping the latter falsely makes the first unique. Retain all undecodable or unlocated matching declarations as unresolved. The native host counterexample returns 1 and 2; the old lookup selects the wrong instance, while the corrected strict lookup refuses without emitting an object. The incorrect BPF is never executed. Eighteen paired controls pass. The complete 780-root class plus 52 controls resolves 473 live refusals in 469 roots and advances 462, but later native bindings and verifier checks leave admissions at 41 in both arms. No field read hint, pointer capability, writer authority or verifier limit follows from storage identity.
 

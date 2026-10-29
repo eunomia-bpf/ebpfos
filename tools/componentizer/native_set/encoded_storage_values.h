@@ -56,17 +56,22 @@ class EncodedStorageValues {
     if(!valid || !expression || !expression->factor || expression->bytes>*size)return {};
     return Native{*address,unsigned(*size*8),unsigned(*encoding),name,*expression};
   }
-  void load() {
+  void load(llvm::Module &module,const Key &wanted) {
     using namespace llvm;
     loaded=true;if(!path || !*path)return;
     auto object=object::ObjectFile::createObjectFile(path);
     if(!object){consumeError(object.takeError());return;}
     auto context=DWARFContext::create(*object->getBinary());
+    std::set<Key> requested{wanted};
+    for(auto &global:module.globals()) {
+      SmallVector<DIGlobalVariableExpression *,2> source;sourceDescriptions(global,source);
+      if(auto key=SourceStaticVariables::sourceKey(source,true,global.getName()))requested.insert(*key);
+    }
     for(auto &unit:context->compile_units()) {
       auto *line=context->getLineTableForUnit(unit.get());
       std::function<void(DWARFDie,unsigned)> visit=[&](DWARFDie die,unsigned depth) {
         if(depth>128)return;
-        if(auto key=SourceStaticVariables::nativeKey(die,line)) {
+        if(auto key=SourceStaticVariables::nativeKey(die,line);key && requested.count(*key)) {
           std::optional<Native> value;auto locations=die.getLocations(dwarf::DW_AT_location);
           if(!locations)consumeError(locations.takeError());
           else if(locations->size()==1 && !locations->front().Range)
@@ -127,7 +132,7 @@ public:
       expression=parsed;
     }
     if(!expression)return false;
-    if(!loaded)load();
+    if(!loaded)load(*global.getParent(),*key);
     auto found=descriptions.find(*key);
     if(found==descriptions.end() || conflicts.count(*key))return false;
     auto &native=found->second;

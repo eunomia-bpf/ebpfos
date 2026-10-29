@@ -21,6 +21,49 @@ struct NativeLinkageNames : PassInfoMixin<NativeLinkageNames> {
           scope->getAnnotations(),scope->getTargetFuncName());
       ebpfos::rebaseDebugSubprogram(function,replacement);changed=true;
     }
+    // A fully inlined function can leave only an unnamed DW_TAG_subprogram
+    // containing its static variables. Retain each surviving allocation's
+    // actual linkage name in its ordinary debug declaration before emission.
+    // No instruction, allocation or source type changes.
+    DenseMap<DIGlobalVariable *,GlobalVariable *> owners;
+    for(GlobalVariable &global:module.globals())if(global.hasInitializer()) {
+      SmallVector<DIGlobalVariableExpression *,2> descriptions;global.getDebugInfo(descriptions);
+      for(auto *description:descriptions) {
+        auto *variable=description->getVariable();
+        if(!variable->isLocalToUnit() || !isa_and_nonnull<DILocalScope>(variable->getScope()))continue;
+        auto [where,inserted]=owners.try_emplace(variable,&global);
+        if(!inserted && where->second!=&global)where->second=nullptr;
+      }
+    }
+    DenseMap<DIGlobalVariableExpression *,DIGlobalVariableExpression *> replacements;
+    for(auto &[variable,global]:owners) {
+      if(!global || variable->getLinkageName()==global->getName())continue;
+      auto *next=DIGlobalVariable::getDistinct(module.getContext(),variable->getScope(),
+          variable->getName(),global->getName(),variable->getFile(),variable->getLine(),
+          variable->getType(),variable->isLocalToUnit(),variable->isDefinition(),
+          variable->getStaticDataMemberDeclaration(),variable->getTemplateParams(),
+          variable->getAlignInBits(),variable->getAnnotations());
+      SmallVector<DIGlobalVariableExpression *,2> descriptions;global->getDebugInfo(descriptions);
+      global->eraseMetadata(LLVMContext::MD_dbg);
+      for(auto *description:descriptions) {
+        auto *replacement=description;
+        if(description->getVariable()==variable) {
+          replacement=DIGlobalVariableExpression::get(module.getContext(),next,description->getExpression());
+          replacements[description]=replacement;
+        }
+        global->addDebugInfo(replacement);
+      }
+      changed=true;
+    }
+    if(auto *units=module.getNamedMetadata("llvm.dbg.cu"))for(auto *operand:units->operands()) {
+      auto *unit=cast<DICompileUnit>(operand);SmallVector<Metadata *,16> globals;
+      bool revised=false;
+      for(auto *description:unit->getGlobalVariables()) {
+        auto found=replacements.find(description);revised|=found!=replacements.end();
+        globals.push_back(found==replacements.end()?description:found->second);
+      }
+      if(revised)unit->replaceGlobalVariables(MDTuple::get(module.getContext(),globals));
+    }
     return changed?PreservedAnalyses::none():PreservedAnalyses::all();
   }
 };

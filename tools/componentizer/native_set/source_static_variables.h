@@ -17,14 +17,14 @@
 
 namespace ebpfos::native_set {
 // Compiler-local symbol suffixes are not C declaration identities. Match only
-// a file-static declaration with an exact source checksum,
-// C name and line, then require one real native allocation. Ordinary storage
-// binding still checks its complete BTF/source type, section and extent.
+// a static declaration with an exact source checksum, C name and line,
+// including its enclosing function or retained native linkage. Ordinary
+// binding still checks one real allocation, complete BTF/source type and extent.
 // Calls, stores and escaping addresses do not change that identity. Their
 // ordinary value, access, lifetime and writer checks remain separate.
 class SourceStaticVariables {
 public:
-  using Key=std::tuple<std::string,unsigned,std::string>;
+  using Key=std::tuple<std::string,unsigned,std::string,std::string>;
 private:
   const char *path;
   const StaticDataIdentities &allocations;
@@ -56,9 +56,19 @@ public:
       if((!variable->isLocalToUnit() &&
           (externalSymbol.empty() || linkage!=externalSymbol)) || variable->getName().empty() ||
           !variable->getLine() || !checksum || checksum->Kind!=DIFile::CSK_MD5 ||
-          (!isa_and_nonnull<DICompileUnit>(variable->getScope()) && !isa_and_nonnull<DIFile>(variable->getScope())) ||
           (!valueExpression && description->getExpression()->getNumElements()))return {};
-      Key key{checksum->Value.str(),variable->getLine(),variable->getName().str()};
+      std::string function;
+      if(auto *local=dyn_cast_or_null<DILocalScope>(variable->getScope())) {
+        auto *scope=local->getSubprogram();auto *file=scope?scope->getFile():nullptr;
+        auto checksum=file?file->getChecksum():std::nullopt;
+        if(!scope || scope->getName().empty() || !scope->getLine() || !checksum ||
+            checksum->Kind!=DIFile::CSK_MD5)return {};
+        function=variable->getLinkageName().empty() ?
+            checksum->Value.str()+":"+std::to_string(scope->getLine())+":"+scope->getName().str():
+            "linkage:"+variable->getLinkageName().str();
+      } else if(!isa_and_nonnull<DICompileUnit>(variable->getScope()) &&
+          !isa_and_nonnull<DIFile>(variable->getScope()))return {};
+      Key key{checksum->Value.str(),variable->getLine(),variable->getName().str(),function};
       if(result && *result!=key)return {};
       result=key;
     }
@@ -68,29 +78,48 @@ public:
       const llvm::DWARFDebugLine::LineTable *line) {
     using namespace llvm;
     if(!line || !line->Prologue.ContentTypes.HasMD5 ||
-        die.getTag()!=dwarf::DW_TAG_variable || !die.getParent() ||
-        die.getParent().getTag()!=dwarf::DW_TAG_compile_unit)return {};
+        die.getTag()!=dwarf::DW_TAG_variable || !die.getParent())return {};
+    std::string function;
+    auto scope=die.getParent();
+    while(scope && scope.getTag()==dwarf::DW_TAG_lexical_block)scope=scope.getParent();
+    if(scope && scope.getTag()==dwarf::DW_TAG_subprogram) {
+      auto linkage=dwarf::toString(die.find(dwarf::DW_AT_linkage_name));
+      if(linkage && *linkage && **linkage)function="linkage:"+std::string(*linkage);
+      else {
+        auto file=dwarf::toUnsigned(scope.findRecursively({dwarf::DW_AT_decl_file}));
+        auto number=dwarf::toUnsigned(scope.findRecursively({dwarf::DW_AT_decl_line}));
+        auto *name=scope.getName(DINameKind::ShortName);
+        if(!file || !number || !*number || *number>UINT32_MAX || !name || !*name ||
+            !line->Prologue.hasFileAtIndex(*file))return {};
+        function=line->Prologue.getFileNameEntry(*file).Checksum.digest().str().str()+
+            ":"+std::to_string(*number)+":"+name;
+      }
+    } else if(!scope || scope.getTag()!=dwarf::DW_TAG_compile_unit)return {};
     auto file=dwarf::toUnsigned(die.find(dwarf::DW_AT_decl_file));
     auto number=dwarf::toUnsigned(die.find(dwarf::DW_AT_decl_line));
     auto *name=die.getName(DINameKind::ShortName);
     if(!file || !number || !*number || *number>UINT32_MAX || !name ||
         !line->Prologue.hasFileAtIndex(*file))return {};
     auto &entry=line->Prologue.getFileNameEntry(*file);
-    return Key{entry.Checksum.digest().str().str(),unsigned(*number),name};
+    return Key{entry.Checksum.digest().str().str(),unsigned(*number),name,function};
   }
 private:
-  void load() {
+  void load(llvm::Module &module) {
     using namespace llvm;
     loaded=true;if(!path || !*path)return;
     auto object=object::ObjectFile::createObjectFile(path);
     if(!object){consumeError(object.takeError());return;}
     auto context=DWARFContext::create(*object->getBinary());
+    // Only declarations in this input can bind. In particular, automatic
+    // locals in the image must not populate a whole-kernel location cache.
+    std::set<Key> requested;
+    for(auto &global:module.globals())if(auto key=sourceKey(global))requested.insert(*key);
     for(auto &unit:context->compile_units()) {
       auto *line=context->getLineTableForUnit(unit.get());
       if(!line || !line->Prologue.ContentTypes.HasMD5)continue;
       std::function<void(DWARFDie,unsigned)> visit=[&](DWARFDie die,unsigned depth) {
         if(depth>128)return;
-        if(auto key=nativeKey(die,line)) {
+        if(auto key=nativeKey(die,line);key && requested.count(*key)) {
             // Header statics can have this same declaration key in distinct
             // translation units. An optimized-out or encoded instance must
             // not disappear and leave another unit's allocation as a match.
@@ -149,7 +178,7 @@ public:
     auto key=sourceKey(global);if(!key)return {};
     for(auto &other:global.getParent()->globals())
       if(&other!=&global && sourceKey(other)==key)return {};
-    if(!loaded)load();
+    if(!loaded)load(*global.getParent());
     auto found=addresses.find(*key);
     if(found==addresses.end() || found->second.size()!=1 || unresolved.count(*key))return {};
     auto &layout=global.getParent()->getDataLayout();

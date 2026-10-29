@@ -15,7 +15,7 @@
     "running_snapshot": "WK owns recovery of the frozen current census; this source change is for the normal driver and resume path."
   },
   "ranking_source": "experiments/wk-whole-kernel/w4/analysis.md",
-  "selected_class": "native frame and return address in completed W4 failures",
+  "selected_class": "renamed function-static native allocations",
   "recorded_class_functions": 213,
   "current_rule": "Native linker labels keep scalar address bits for every source use; source operands and global mutability are preserved. LLVM treats data addresses and interior function addresses as indirect callees.",
   "rule_configuration": "kernel-symbol-config.json",
@@ -37,5 +37,7 @@
   "bit_count_rule": "LLVM BPF expands CTTZ/CTLZ and their undefined-zero forms at both legal integer widths. Population count uses LLVM standard arithmetic expansion through the target custom-lowering entry to prevent the generic trailing-zero expander from choosing a constant-pool table.",
   "bit_count_configuration": "bit-count-config.json",
   "frame_rule": "p-x86-lower finishes depth-zero frameaddress/returnaddress through existing KOperations. If no supplied table exists and matching image BTF is provided, shared descriptor ABI discovery supplies the same full known-instruction table as the earlier pass. Supplied bindings stay authoritative.",
-  "frame_configuration": "frame-config.json"
+  "frame_configuration": "frame-config.json",
+  "function_static_rule": "Match renamed function statics by source declaration and enclosing function, or explicit native debug linkage retained by default native preparation. Require one exact native allocation and unchanged existing type, extent, lifetime and ambiguity checks.",
+  "function_static_configuration": "function-static-config.json"
 }

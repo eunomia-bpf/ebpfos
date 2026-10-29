@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renamed file-static storage binds to the same native C declaration."""
+"""Renamed file and function statics bind to the same native C declaration."""
 import argparse
 import gzip
 import json
@@ -42,6 +42,7 @@ def main():
                'publication':'scalar','atomic':'scalar','volatile-store':'scalar',
                'pointer-store':'record'}
     for case in ['poc','unrelated-spelling','existing','checksum','line','name','local-scope',
+                 'nested-scope','wrong-function','wrong-function-line','same-line-functions',
                  *use_cases,'duplicate-source','extent','type']:
         folder=args.out/case;folder.mkdir(exist_ok=True);source=SOURCE
         if case=='writer':source+='void change(void){scalar=0;}\n'
@@ -51,7 +52,13 @@ def main():
         if case=='atomic':source+='word atomic_change(word v){return __atomic_fetch_add(&scalar,v,__ATOMIC_RELAXED);}\n'
         if case=='volatile-store':source+='void volatile_change(word v){*(volatile word *)&scalar=v;}\n'
         if case=='pointer-store':source+='void pointer_change(const char *v){record.name=v;}\n'
-        if case=='local-scope':source=source.replace('static word scalar=41;','').replace('word observe(word i){','word observe(word i){static word scalar=41;')
+        if case in ['local-scope','nested-scope','wrong-function','wrong-function-line']:
+            source=source.replace('static word scalar=41;','').replace('word observe(word i){','word observe(word i){static word scalar=41;')
+        if case=='nested-scope':
+            source=source.replace('word observe(word i){static word scalar=41;',
+                'word observe(word i){if(i<1000){static word scalar=41;').replace('+scalar;}','+scalar;}return 0;}')
+        if case=='same-line-functions':
+            source+='word alpha(void){static word stamp=43;return stamp;} word beta(void){static word stamp=47;return stamp;}\n'
         file=folder/'source.c';file.write_text(source)
         run(case+'-native',['clang-18','-g','-gdwarf-5','-O0','-no-pie',file,'-o',folder/'native'])
         run(case+'-vocabulary',[generator,folder/'native','poc',folder/'vocabulary.btf'])
@@ -60,13 +67,17 @@ def main():
         run(case+'-native-types',['llvm-objcopy-18','--update-section=.BTF='+str(folder/'native.btf'),folder/'image',folder/'typed-image'])
         run(case+'-source',['clang-18','-target','bpf','-g','-O0','-S','-emit-llvm',file,'-o',folder/'source.ll'])
         text=(folder/'source.ll').read_text();spelling={}
-        for index,name in enumerate(sorted(names)):
-            actual='observe.scalar'if case=='local-scope'and name=='scalar'else name
+        case_names=names|({'alpha.stamp','beta.stamp'}if case=='same-line-functions'else set())
+        for index,name in enumerate(sorted(case_names)):
+            actual='observe.scalar'if case in ['local-scope','nested-scope','wrong-function','wrong-function-line']and name=='scalar'else name
             renamed=actual if case=='existing'else 'compiler_'+str(index)if case=='unrelated-spelling'else actual+'.source.314'
             spelling[actual]=renamed;text=re.sub(r'@'+re.escape(actual)+r'(?=[^a-zA-Z0-9_.$]|$)','@'+renamed,text)
         if case=='checksum':text=re.sub(r'checksum: "[0-9a-f]{32}"','checksum: "'+('c'*32)+'"',text)
         if case=='line':text=re.sub(r'(!DIGlobalVariable\([^\n]*line: )(\d+)',lambda m:m[1]+str(int(m[2])+1),text)
         if case=='name':text=text.replace('!DIGlobalVariable(name: "scalar",','!DIGlobalVariable(name: "other",')
+        if case=='wrong-function':text=text.replace('!DISubprogram(name: "observe",','!DISubprogram(name: "different",')
+        if case=='wrong-function-line':
+            text=re.sub(r'(!DISubprogram\(name: "observe",[^\n]*?line: )(\d+)',lambda m:m[1]+str(int(m[2])+1),text)
         if case=='extent':text,count=re.subn(r'(@scalar.source.314 = internal global )i64',r'\1i32',text);assert count==1
         if case=='type':
             text,count=re.subn(r'(!DIGlobalVariable\(name: "scalar",[^\n]*type: )!\d+',r'\1!999999',text);assert count==1
@@ -77,7 +88,9 @@ def main():
             text=text[:start]+line.replace('@scalar.source.314','@another_source_allocation',1)+'\n'+text[start:]
         (folder/'input.ll').write_text(text)
         functions=re.findall(r'^define [^\n]*@(\w+)\(',text,re.M)
-        expected=names if case in ['poc','unrelated-spelling','existing',*use_cases]else set()if case in ['checksum','line']else names-{'scalar'}
+        expected=names if case in ['poc','unrelated-spelling','existing','local-scope','nested-scope',*use_cases]else set()if case in ['checksum','line']else names-{'scalar'}
+        if case=='same-line-functions':expected=case_names
+        if 'observe.scalar' in spelling and 'scalar' in expected:expected=(expected-{'scalar'})|{'observe.scalar'}
         for arm,tool in [('before',args.before),('after',args.after)]:
             if tool is None:continue
             output=folder/(arm+'.bc');result=run(case+'-'+arm,[tool.resolve(),folder/'input.ll',folder/'typed-image',output])
@@ -94,7 +107,7 @@ def main():
             (folder/(arm+'-projected.ll')).write_text(restored)
             run(case+'-'+arm+'-functions',['llvm-diff-18',folder/'input.ll',folder/(arm+'-projected.ll'),*functions])
             strict=folder/(arm+'-strict.bc');result=run(case+'-'+arm+'-strict',[tool.resolve(),folder/'input.ll',folder/'typed-image',strict,'--require-bound'],True)
-            assert (result.returncode==0)==(wanted==names),(case,arm,result.returncode)
+            assert (result.returncode==0)==(wanted==set(spelling)),(case,arm,result.returncode)
             if result.returncode:assert result.returncode==6 and not strict.exists()
             repeat=folder/(arm+'-repeat.bc');run(case+'-'+arm+'-repeat',[tool.resolve(),output,folder/'typed-image',repeat])
             run(case+'-'+arm+'-idempotent',['llvm-diff-18',output,repeat])
@@ -102,37 +115,41 @@ def main():
     # One header declaration can denote different objects in different TUs.
     # Keep the optimized-out native instance as unresolved evidence, rather
     # than selecting the other TU's sole allocated copy.
-    folder=args.out/'header-instance';folder.mkdir(exist_ok=True)
-    (folder/'shared.h').write_text('static unsigned long common = INITIAL;\n')
-    (folder/'one.c').write_text('#define INITIAL 1\n#include "shared.h"\nunsigned long one(void){return *(volatile unsigned long *)&common;}\n')
-    (folder/'two.c').write_text('#define INITIAL 2\n#include "shared.h"\nunsigned long two(void){return common;}\n')
-    (folder/'main.c').write_text('#include <stdio.h>\nunsigned long one(void),two(void); int main(void){printf("%lu,%lu\\n",one(),two());return 0;}\n')
-    run('header-native',['clang-18','-O2','-g','-gdwarf-5','-no-pie',
-        folder/'one.c',folder/'two.c',folder/'main.c','-o',folder/'native'])
-    assert run('header-native-values',[folder/'native']).stdout==b'1,2\n'
-    run('header-vocabulary',[generator,folder/'native','poc',folder/'vocabulary.btf'])
-    run('header-image',['llvm-objcopy-18','--add-section=.BTF='+str(folder/'vocabulary.btf'),folder/'native',folder/'image'])
-    run('header-encoder',[args.encoder.resolve(),folder/'image',folder/'vocabulary.btf',folder/'native.btf'])
-    run('header-native-types',['llvm-objcopy-18','--update-section=.BTF='+str(folder/'native.btf'),folder/'image',folder/'typed-image'])
-    run('header-source',['clang-18','-target','bpf','-O0','-g','-S','-emit-llvm',folder/'two.c','-o',folder/'source.ll'])
-    text=re.sub(r'@common(?=[^a-zA-Z0-9_.$]|$)','@common.source.instance',(folder/'source.ll').read_text())
-    (folder/'input.ll').write_text(text)
-    for arm,tool in [('before',args.before),('after',args.after)]:
-        if tool is None:continue
-        output=folder/(arm+'.bc')
-        result=run('header-'+arm,[tool.resolve(),folder/'input.ll',folder/'typed-image',output])
-        bindings=json.loads(result.stdout)
-        bound=[r for r in bindings if r['status']=='typed kernel symbol']
-        unsafe=arm=='before'and args.before_has_source_lookup
-        assert len(bound)==int(unsafe),(arm,bindings)
-        restored=run('header-'+arm+'-text',['llvm-dis-18',output,'-o','-']).stdout.decode()
-        if bound:restored=re.sub(r'@common(?=[^a-zA-Z0-9_.$]|$)','@common.source.instance',restored)
-        (folder/(arm+'-projected.ll')).write_text(restored)
-        run('header-'+arm+'-body',['llvm-diff-18',folder/'input.ll',folder/(arm+'-projected.ll'),'two'])
-        result=run('header-'+arm+'-strict',[tool.resolve(),folder/'input.ll',folder/'typed-image',folder/(arm+'-strict.bc'),'--require-bound'],True)
-        assert result.returncode==(0 if unsafe else 6),(arm,result.returncode)
-        assert unsafe or not(folder/(arm+'-strict.bc')).exists()
-        rows.append(dict(case='header-instance',arm=arm,bound=len(bound),
-                         source_functions_preserved=1,strict_rc=result.returncode,executed=False))
+    for case in ['header-instance','header-function-instance']:
+        folder=args.out/case;folder.mkdir(exist_ok=True)
+        (folder/'shared.h').write_text('static unsigned long common = INITIAL;\n' if case=='header-instance' else
+            'static unsigned long read_header(void){static unsigned long common=INITIAL;return READ;}\n')
+        for unit,initial,expression in [('one',1,'*(volatile unsigned long *)&common'),('two',2,'common')]:
+            body=expression if case=='header-instance' else 'read_header()'
+            (folder/(unit+'.c')).write_text(f'#define INITIAL {initial}\n#define READ ({expression})\n#include \"shared.h\"\nunsigned long {unit}(void){{return {body};}}\n')
+        (folder/'main.c').write_text('#include <stdio.h>\nunsigned long one(void),two(void); int main(void){printf("%lu,%lu\\n",one(),two());return 0;}\n')
+        run(case+'-native',['clang-18','-O2','-g','-gdwarf-5','-no-pie',
+            folder/'one.c',folder/'two.c',folder/'main.c','-o',folder/'native'])
+        assert run(case+'-native-values',[folder/'native']).stdout==b'1,2\n'
+        run(case+'-vocabulary',[generator,folder/'native','poc',folder/'vocabulary.btf'])
+        run(case+'-image',['llvm-objcopy-18','--add-section=.BTF='+str(folder/'vocabulary.btf'),folder/'native',folder/'image'])
+        run(case+'-encoder',[args.encoder.resolve(),folder/'image',folder/'vocabulary.btf',folder/'native.btf'])
+        run(case+'-native-types',['llvm-objcopy-18','--update-section=.BTF='+str(folder/'native.btf'),folder/'image',folder/'typed-image'])
+        run(case+'-source',['clang-18','-target','bpf','-O0','-g','-S','-emit-llvm',folder/'two.c','-o',folder/'source.ll'])
+        symbol='common' if case=='header-instance' else 'read_header.common'
+        text=re.sub(r'@'+re.escape(symbol)+r'(?=[^a-zA-Z0-9_.$]|$)','@common.source.instance',(folder/'source.ll').read_text())
+        (folder/'input.ll').write_text(text)
+        for arm,tool in [('before',args.before),('after',args.after)]:
+            if tool is None:continue
+            output=folder/(arm+'.bc')
+            result=run(case+'-'+arm,[tool.resolve(),folder/'input.ll',folder/'typed-image',output])
+            bindings=json.loads(result.stdout)
+            bound=[r for r in bindings if r['status']=='typed kernel symbol']
+            unsafe=case=='header-instance'and arm=='before'and args.before_has_source_lookup
+            assert len(bound)==int(unsafe),(arm,bindings)
+            restored=run(case+'-'+arm+'-text',['llvm-dis-18',output,'-o','-']).stdout.decode()
+            if bound:restored=re.sub(r'@common(?=[^a-zA-Z0-9_.$]|$)','@common.source.instance',restored)
+            (folder/(arm+'-projected.ll')).write_text(restored)
+            run(case+'-'+arm+'-body',['llvm-diff-18',folder/'input.ll',folder/(arm+'-projected.ll'),'two'])
+            result=run(case+'-'+arm+'-strict',[tool.resolve(),folder/'input.ll',folder/'typed-image',folder/(arm+'-strict.bc'),'--require-bound'],True)
+            assert result.returncode==(0 if unsafe else 6),(arm,result.returncode)
+            assert unsafe or not(folder/(arm+'-strict.bc')).exists()
+            rows.append(dict(case=case,arm=arm,bound=len(bound),
+                             source_functions_preserved=1,strict_rc=result.returncode,executed=False))
     (args.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n')
     print(json.dumps(rows))
