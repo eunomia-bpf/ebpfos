@@ -1,5 +1,31 @@
 # F2: rollback, transfer and mixed trust
 
+Byte continuation and complete retained return are merged in
+`c9ee62f6ce1b45c1ec74efcf722dbe26a104629a`. `EvolvingBytes.running_width`
+derives width from source bodies through object, registry, admission and trust
+wrappers. `realize_history` and `migration_future` construct every accepted
+logical continuation as byte steps, including after a representation transfer.
+`private_default` proves exact private-word initialization; `representation_return`
+proves retained-state round-trip correctness with fitting captured defaults.
+
+`complete_return` constructs the stopped captured-format epoch followed by the
+whole retained-binding invocation/preparation/response episode after arbitrary
+joined byte histories. Required entries remain runnable at every step, current
+objects/references and proof tiers survive, and the current admitted family,
+retained words and untouched bindings are preserved. The inverse-edit count
+plus four includes a model epoch and does not bound native migration
+instructions, population traversal, blocking waits or wall-clock time. Native
+compiled-artifact availability, pointer/allocation ownership, source extraction
+and JIT correspondence remain explicit implementation interfaces.
+
+`make formal` passes with warnings as failures. Final frozen sources build in
+real KVM with zero launch status under `results/formal-evolving-byte-return/proof/`;
+`evolving-bytes-config.json` records inputs. Fresh complete host/compiler tests
+passed under `results/formal-evolving-bytes/make-test.log`. Only Lean/README
+changes follow that suite, so it is reused. F3 next instantiates physical byte
+transfer/return on the promoted two-layout host and actual field instruction
+families, with a native/JIT payload-layout experiment.
+
 The byte-system certificates and return are merged in
 `7ee8838f66c136fe3635296573088ac40aa65e33`. `WordRunning.certified_history`
 derives certified logical histories from actual byte transitions and static
