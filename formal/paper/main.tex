@@ -41,7 +41,9 @@ loads and stores with native compilation of the same C bodies.
 A byte-word realization also derives core and joined object/admission/trust
 transitions, scope guarantees and retained return through layout epochs from
 physical memory effects, without a second logical heap. Accepted logical
-continuations have constructive byte realizations after transfer.
+continuations have constructive byte realizations after transfer. Finite stopped
+copy plans refine those epochs, with exact word-store counts, per-record field
+results, byte frames and return independent of added fields.
 This draft distinguishes checked results from
 remaining goals and from implementation obligations. It makes no claim that
 the Linux implementation already discharges all these obligations.
@@ -895,8 +897,9 @@ decoded joined state through a stopped transfer whose defaults fit 32 bits.
 \lean{Replacement.EvolvingBytes.private_default} proves exact initialization
 of each unmapped private word.
 \end{theorem}
-The transfer is a mathematical heap transformer; it is not an implemented
-allocator, finite-population traversal or pointer-rewriting algorithm.
+The transfer rule itself is a mathematical heap transformer. The finite-copy
+refinement below implements a pointer-free finite traversal case; native
+allocation, pointer rewriting and general compiler extraction remain interfaces.
 
 \begin{theorem}[Joined byte histories]
 \lean{Replacement.EvolvingBytes.physical_step} and
@@ -939,6 +942,88 @@ It does not bound native migration instructions, population work, source waits
 or wall time. Matching compiled artifacts for each format, native ownership,
 pointer rewriting, weak memory, extraction and JIT correspondence remain
 implementation interfaces; no arbitrary migration compiler is claimed.
+
+\subsection{Finite stopped transfer and return}
+A transfer plan is a finite list of destination word cells and input recipes.
+Each input is either a word read from a stopped immutable source snapshot or
+a declared constant. Source and destination buffers are held separately.
+The executor performs the actual four-byte stores, one per plan entry; it
+contains no compatibility or permission test. Destination bounds and source
+lifetime are original caller obligations. The cursor is cold preparation;
+only the completed target is published by the joined epoch rule.
+
+\begin{theorem}[Finite copy effects and composition]
+\lean{Replacement.FiniteTransfer.written} proves each planned word has its
+specified value when destination cells are distinct.
+\lean{Replacement.FiniteTransfer.unwritten} and
+\lean{Replacement.FiniteTransfer.byte_frame} preserve every untouched word
+and every byte outside the destination fields.
+\lean{Replacement.FiniteTransfer.append} composes plans;
+\lean{Replacement.FiniteTransfer.commute} proves disjoint plans on immutable
+source snapshots can execute in either order with identical final bytes.
+\end{theorem}
+The commutation statement compares the two complete plan orders; it is not a
+new arbitrary native-thread or weak-memory scheduling theorem.
+
+\begin{theorem}[Finite traversal and exact epoch refinement]
+\lean{Replacement.FiniteTransfer.terminates} constructs a complete cursor run
+with exactly the plan length in modeled word stores.
+\lean{Replacement.FiniteTransfer.remaining} reduces the remaining move count
+at every copy step, and
+\lean{Replacement.FiniteTransfer.completion_invariant} preserves the specified
+completion. \lean{Replacement.FiniteTransfer.exact} gives equality of every
+final byte when the plan values match the target and untouched storage is
+already correct. \lean{Replacement.FiniteTransfer.migrated_word} derives the
+required target word from the source format and declared defaults.
+\lean{Replacement.FiniteTransfer.epoch} then constructs the joined byte epoch
+from static plan validity, distinct destinations, fitting defaults, correct
+uncovered target storage and global operation quiescence.
+\end{theorem}
+Correct uncovered storage is the explicit \texttt{Ready} premise; the copy loop
+does not initialize an unbounded heap. The theorem does not discover live
+objects or allocate buffers. Nor does its count establish native instruction
+counts, waiting time, scheduling fairness or elapsed migration time.
+
+For a concrete finite layout class, the old record has two retained 32-bit
+words and the new record has an added word followed by those retained words.
+The forward and return plans cover all records, including an empty population;
+they do not truncate traversal at a work budget.
+\begin{theorem}[All finite record fields and arena frames]
+\lean{Replacement.FiniteTransfer.population_unique} and
+\lean{Replacement.FiniteTransfer.return_unique} establish distinct destination
+words. \lean{Replacement.FiniteTransfer.population_length} and
+\lean{Replacement.FiniteTransfer.return_length} give respectively $3n$ and
+$2n$ modeled word stores for $n$ records.
+\lean{Replacement.FiniteTransfer.population_word} proves every field of every
+live record after forward conversion, for arbitrary source bytes, offsets,
+counts and added words. \lean{Replacement.FiniteTransfer.return_word} proves
+both retained fields return from the current new-layout snapshot.
+\lean{Replacement.FiniteTransfer.population_frame} and
+\lean{Replacement.FiniteTransfer.return_frame} preserve each byte outside the
+respective target arena.
+\end{theorem}
+
+\begin{theorem}[Continuation, availability and exact finite return]
+\lean{Replacement.FiniteTransfer.prepared_eq} and
+\lean{Replacement.FiniteTransfer.preserves_state} derive the whole completed
+epoch state from finite copying. \lean{Replacement.FiniteTransfer.future}
+constructs a byte realization of every accepted source continuation from
+that state. \lean{Replacement.FiniteTransfer.available_epoch} and
+\lean{Replacement.FiniteTransfer.available_future} keep required entries
+runnable, current proof tiers and admitted providers through the epoch and a
+counted available continuation, including retained-binding return witnesses.
+\lean{Replacement.FiniteTransfer.round_trip} restores every byte when retained
+data is unchanged and return reuses the original buffer.
+\lean{Replacement.FiniteTransfer.source_agreement} and
+\lean{Replacement.FiniteTransfer.return_ignores_added} prove complete equality
+of return bytes for current snapshots agreeing on retained fields, regardless
+of their added fields or other unread source bytes.
+\end{theorem}
+After accepted retained-data changes, return preserves those current values;
+it does not restore the old data snapshot or undo emitted I/O. The epoch uses
+the same object, reference, binding, request, admitted-code and proof-tier
+metadata. Native allocation, ownership, pointer graphs, general source-loop
+extraction and JIT/weak-memory correspondence remain implementation contracts.
 
 \section{Instances and implementation boundary}
 The self-contained project puts the general theory in \texttt{Core/} and
@@ -1321,6 +1406,23 @@ the cold C copy helpers have no asserted whole-function compiler proof. The
 fixture does not establish arbitrary native kernel entry/type publication,
 all-population migration, allocation or pointer correspondence.
 
+\begin{theorem}[Certified original code implements a finite plan store]
+\lean{Replacement.EBPFOS.FiniteCopy.argument_data} proves exact transport of a
+32-bit plan word through the original 64-bit argument convention.
+\lean{Replacement.EBPFOS.FiniteCopy.plan_store} constructs a complete original
+STXW/EXIT execution and the corresponding finite-copy cursor step, with the
+same exact byte store and full original field write authority.
+\lean{Replacement.EBPFOS.FiniteCopy.deployed_code} uses the actual old/new
+reader and new-writer source/ELF certificates.
+\end{theorem}
+Original live argument extent, write authority and the compiled destination's
+resolution remain required. This is a per-field instruction bridge; it does
+not extract an arbitrary generated C migration loop. The code map names
+\texttt{core\_fields.cpp}, \texttt{side\_fields.cpp} and the finite snapshot
+loops in \texttt{epoch\_snapshot.h} as migration counterparts. Failed
+preparation restores its backup; accepted return instead reads current data.
+Those two operations are not silently identified by the proof.
+
 \paragraph{In-process shared memory.}
 \lean{Replacement.Plugin.ByteEpoch.upgrade_and_transfer} constructs a byte
 witness through promotion, factory publication, new-layout object birth,
@@ -1330,6 +1432,27 @@ the complete five-transition return with both objects, their retained values
 and the promoted proof tier preserved. Source width and initial word bounds
 are proved; native allocation/compiler correspondence is not inferred from
 the model's proof-tier annotation.
+
+\begin{theorem}[Concrete finite host arena]
+\lean{Replacement.Plugin.FiniteCopy.live_record},
+\lean{Replacement.Plugin.FiniteCopy.current_return} and
+\lean{Replacement.Plugin.FiniteCopy.unchanged_return} prove all retained and
+added record fields, current-data return and exact unchanged return.
+\lean{Replacement.Plugin.FiniteCopy.record_inverse} proves the concrete
+two-word/three-word address inverse.
+\lean{Replacement.Plugin.FiniteCopy.valid_plan},
+\lean{Replacement.Plugin.FiniteCopy.defaults} and
+\lean{Replacement.Plugin.FiniteCopy.ready_arena} discharge the plan, defaults
+and uncovered-storage obligations for a supported finite owned arena with a
+zero-filled exterior. \lean{Replacement.Plugin.FiniteCopy.finite_epoch}
+constructs the joined byte epoch from these facts and original quiescence.
+\end{theorem}
+This concrete arena case does not discard arbitrary live global data. The
+native \texttt{finite\_records.c} loops illustrate stopped conversions using
+original payload helpers and separate arrays. In KVM the example exercises
+counts zero through 257, exact unchanged byte return, updates of both current
+retained fields, changed added fields and neighboring guards. These are finite
+experiments; native allocation and C-loop/compiler extraction remain open.
 
 \lean{Replacement.Plugin.Words.source_widths} discharges source width for the
 existing tenant body. \lean{Replacement.Plugin.Words.tenant_byte_guarantees}
@@ -1567,6 +1690,13 @@ local payload words through byte transfer and representation return. They
 preserve the separate distributed storage/delivery semantics and do not
 supply a new serializer, crash-recovery or network-progress theorem.
 
+\lean{Replacement.Rolling.FiniteCopy.payload} proves retained fields of every
+record in a finite stopped local payload batch.
+\lean{Replacement.Rolling.FiniteCopy.current_batch_return} proves return uses
+current retained batch data. Buffer ownership is local: these results do not
+impose a global stopped epoch on the distributed system or replace its separate
+channel, storage, acknowledgment, delivery and crash assumptions.
+
 \section{Mechanization and evaluation}
 Lean 4.19.0 checks the project using \texttt{lake build --wfail}, without
 third-party proof libraries, project axioms or placeholder proofs. The host
@@ -1587,7 +1717,8 @@ measurement, and no runtime performance claim from a proof build.
 Model controller bounds do not establish fairness or eventual quiescence.
 Logical object lifetime, retained method/layout compatibility and draining are
 checked. The finite-width record model proves byte initialization and reading
-for its explicit encoder; arbitrary native allocation/initialization and
+and finite population traversal for explicit pointer-free plans; arbitrary
+native allocation/initialization and
 ownership extraction remain contracts. Unrestricted migration and the Linux memory
 model remain outside the checked fragment. These are limits on the theorem's
 application, not conclusions inferred from a passing load or finite stress run.

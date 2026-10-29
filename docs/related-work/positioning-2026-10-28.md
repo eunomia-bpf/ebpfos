@@ -568,6 +568,25 @@ a general migration compiler, weak memory, extraction and JIT correspondence
 remain interfaces. This narrows representation work using existing transfer,
 refinement and interference foundations; it adds no priority claim, search or
 reading-coverage claim. All eleven supplied rounds retain their reading limits.
+The finite-copy refinement now implements one explicit stopped traversal
+case: `FiniteTransfer.written/byte_frame/commute` establish exact fields,
+frames and disjoint-plan order independence; `terminates` counts actual
+modeled stores, and `epoch` derives the joined transfer from static plan and
+correct uncovered-storage facts. Forward/return population plans cover every
+record for arbitrary finite counts, with three/two word stores per record.
+`future/available_future` preserve enabled continuations and required code;
+`round_trip/return_ignores_added` distinguish exact unchanged return from
+current-data return independent of added fields. The concrete host arena
+discharges its address inverse, finite support, defaults and target facts;
+the eBPFOS instance derives one exact plan store from original certified code.
+The distributed interpretation concerns local payload conversion and retains
+its separate storage/message obligations. Native cold-loop population runs
+are finite illustrations, not proofs of C-loop extraction or allocation.
+This narrows the algorithm boundary using existing transfer and separation
+foundations; native population discovery, pointer graphs, general compiler
+extraction, weak memory and JIT correspondence remain interfaces. There is no
+new search, priority claim or expanded reading coverage; all eleven rounds
+and their partial-reading limits remain unchanged.
 Its typed lifetime model connects method selection to a surviving object's
 layout, while ordinary reference ownership permits transfer and final draining.
 Returning the factory preserves objects created since capture. This is part of

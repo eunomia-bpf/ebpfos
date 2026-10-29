@@ -163,8 +163,17 @@ host witness and original old/new-offset field certificates instantiate these
 results; native/JIT payload experiments exercise current-data return. These
 narrow the representation boundary within the declared 32-bit-cell model;
 they do not originate state transfer or supply native allocation, population
-traversal, pointer rewriting, a general migration compiler or JIT correctness.
+discovery/traversal, pointer rewriting, a general migration compiler or JIT correctness.
 No new literature search, priority claim or reading-coverage claim is added.
+The finite-copy refinement additionally proves an explicit stopped traversal:
+all records and surrounding bytes, disjoint-plan order independence, exact
+modeled store counts and unchanged/current-data return. A concrete host arena
+discharges the plan and uncovered-storage conditions; a certified original
+field store supplies one instruction-level plan step. These are restricted
+algorithm/representation results, using the existing state-transfer and
+separation foundations. They do not prove native live-population discovery,
+allocation, arbitrary pointer conversion or a general migration compiler,
+and add no search round, priority claim or reading-coverage claim.
 Local two-version checks are its proof method. The resource interpretation
 shows what part survives outside shared memory. Existing work supplies
 substantial foundations for each ingredient. The larger implemented result

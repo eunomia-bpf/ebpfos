@@ -145,3 +145,15 @@ payload experiment checks current live data on return; cold C copies are not
 claimed as a verified migration compiler. Packed/overlapping objects, native
 allocation/pointers, per-format artifacts, extraction, weak memory and JIT
 correspondence remain explicit. Supplied RELWORK reading limits stay unchanged.
+
+The finite-transfer section names exact copy-plan effects, surrounding-byte
+frames, disjoint-plan order independence, exact modeled store counts and
+all-record forward/return field proofs. The completed plan derives the joined
+epoch and realizes source/available continuations. Exact unchanged byte return
+is distinguished from current-data return independent of added fields. The
+host's supported finite arena discharges its concrete static plan and target
+conditions; the eBPFOS instance derives an exact plan store from original
+certified instructions; the distributed case remains a local payload-batch
+interpretation. Native population illustrations do not establish allocation,
+source/C-loop extraction, arbitrary pointer or JIT correctness. The supplied
+eleven RELWORK rounds and reading qualifications are preserved.
