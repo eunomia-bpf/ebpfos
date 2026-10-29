@@ -1,0 +1,2 @@
+obj-m += p_native_record.o
+p_native_record-y := native_record_module.o

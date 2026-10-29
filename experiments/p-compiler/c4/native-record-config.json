@@ -1,0 +1,33 @@
+{
+  "tools/componentizer/tests/native_abi": [
+    "--work",
+    "/var/tmp/ebpfos-p/c4/native-record-v2",
+    "--out",
+    "/workspaces/repository/results/p-c4/native-record-v2",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/native-record-v2-image/bzImage",
+    "--kernel-build",
+    "/var/tmp/ebpfos-p/c4/result-kernel-build",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c4/record-buffer-codegen-v2",
+    "--pahole",
+    "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole"
+  ],
+  "configuration": {
+    "status": "native record result rule passed KVM and make test; C4 milestone publication in progress",
+    "kernel_base": "d3ac1da5b8daf35b977f21e9b391d8ebcfb1b2b2 plus preserved record-result-kernel.patch",
+    "kernel_source": "/workspaces/ebpfos-p-inputs/c4/record-result-source",
+    "rule": "Native pointer record results retain nullable untrusted BTF field types; read-only probe access records option A. Indirect calls retain option C. No field lifetime or write authority inferred.",
+    "native_encoder": "dwarves v1.31 plus native argument-register, linkage-name and static-storage patches; kernel rebuilt with CONFIG_PAHOLE_VERSION=131 and global_var BTF encoding",
+    "tier": "A on probe reads; C on field-typed callx; unsafe strong global result rejected",
+    "compiler": "/workspaces/ebpfos-p-inputs/c4/record-buffer-codegen-v2",
+    "kernel_commit": "7eecebfa4ee9dbcae3d6605f2f102233f41f417b; merged source; actual image is d3ac1da5 base plus listed P patches, excluding concurrent WK changes",
+    "kernel_patch": "/workspaces/ebpfos-p-inputs/c4/native-record-kernel.patch",
+    "full_suite": "results/p-c4/make-test-native-record-v1.log",
+    "kernel_patches": [
+      "/workspaces/ebpfos-p-inputs/c4/record-result-kernel.patch",
+      "/workspaces/ebpfos-p-inputs/c4/record-buffer-kernel.patch",
+      "/workspaces/ebpfos-p-inputs/c4/native-record-kernel.patch"
+    ]
+  }
+}

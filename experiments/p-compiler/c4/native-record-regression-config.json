@@ -1,0 +1,22 @@
+{
+  "tools/componentizer/tests/native_abi": [
+    "--work",
+    "/var/tmp/ebpfos-p/c4/native-record-aggregate-v1",
+    "--out",
+    "/workspaces/repository/results/p-c4/native-record-aggregate-v1",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/native-record-v2-image/bzImage",
+    "--kernel-build",
+    "/var/tmp/ebpfos-p/c4/result-kernel-build",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c4/record-buffer-codegen-v2",
+    "--pahole",
+    "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole"
+  ],
+  "configuration": {
+    "rule": "Regression for existing integer record results and record arguments after prototype-typed pointer result support",
+    "image_scope": "Same actual preserved native-record-v2 image as native-record-config.json",
+    "kernel_patch": "/workspaces/ebpfos-p-inputs/c4/native-record-kernel.patch",
+    "compiler": "/workspaces/ebpfos-p-inputs/c4/record-buffer-codegen-v2"
+  }
+}
