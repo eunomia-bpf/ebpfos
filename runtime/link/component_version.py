@@ -189,6 +189,31 @@ class ComponentVersion:
         return prepare(versions,work=work,tools=tools,epoch=epoch,migration_tool=migration_tool)
 
     @classmethod
+    def prepare_object_fields(cls, original_ir, new_ir, *, owner, data_field,
+                              state, initializer, defaults, work, tool=None):
+        """Lower cached opaque-slot accesses, without choosing a code version.
+
+        The Native owner supplies first use/free, exclusion, complete users and
+        a live original allocation. Ordinary methods access retained fields in
+        that allocation and additions in the cached side payload. The compiler
+        emits the constructor; this wrapper only invokes it and returns IR.
+        No pointer trust, ownership proof or general dynamic policy is inferred.
+        """
+        work = Path(work).resolve()
+        work.mkdir(parents=True, exist_ok=True)
+        if tool is None:
+            tool = work/'object-fields'
+            subprocess.run(['python3', ROOT/'tools/compiler.py', 'migrate',
+                            'build-object-fields', tool], check=True)
+        output, report = work/'object-fields.bc', work/'object-fields.json'
+        subprocess.run([Path(tool).resolve(), Path(original_ir).resolve(),
+                        Path(new_ir).resolve(), output, report, owner, data_field,
+                        state, initializer,
+                        *(f'{name}={value}' for name, value in sorted(defaults.items()))],
+                       check=True)
+        return dict(json.loads(report.read_text()), ir=str(output))
+
+    @classmethod
     def build_layout(cls, component, original_ir, new_ir, *, image, work, out, tools=None):
         """Try static/argument field CO-RE, then additions, before native binding.
 

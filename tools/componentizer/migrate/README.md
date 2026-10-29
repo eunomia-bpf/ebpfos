@@ -138,6 +138,17 @@ its objects and cannot sleep under the shadow spinlock. This API neither
 rewrites field accesses nor discovers Linux lifetime hooks. Automatic dynamic
 side-field preparation remains unsupported. See `runtime/link/component_version.md`.
 
+`migrate build-object-fields OUTPUT` builds `object_fields.cpp`.
+`ComponentVersion.prepare_object_fields` lowers a declared owner's cached opaque
+data slot, generates a direct-call Native initialization helper and returns its
+physical field report and IR. Retained fields stay in the original allocation;
+added integer fields use the cached view. Volatile/atomic ordering survives and
+stale logical alias metadata is discarded. It refuses unaccounted state views,
+escapes, representation changes and incompatible interfaces. Native first-use,
+free, complete users and quietness remain owner contracts; ordinary methods get
+no helper or check. This is explicit source/owner preparation, not general Linux
+lifetime discovery or new pointer trust. See `runtime/link/component_version.md`.
+
 `ComponentVersion.build_layout(component, original_ir, new_ir, image=...,
 work=..., out=...)` runs `core_fields.cpp`, then `side_fields.cpp`, then the
 native storage binder and the existing component packager. Original IR and

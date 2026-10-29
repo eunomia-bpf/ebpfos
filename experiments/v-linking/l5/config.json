@@ -2529,5 +2529,74 @@
         "======== 1709 passed, 16 skipped, 127 deselected in 1092.48s (0:18:12) ========="
       ]
     }
+  },
+  "cached_object_field_lowering": {
+    "inputs": "/workspaces/v-inputs/l5-object-fields",
+    "raw": "/workspaces/repository/results/v-l5-object-fields",
+    "prepare": "/workspaces/v-inputs/l5-object-fields/prepare.py",
+    "run": "/workspaces/v-inputs/l5-object-fields/run.py",
+    "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "kernel_image": "/workspaces/v-inputs/l5-module-args/bzImage",
+    "kernel": "matched frozen l5-module-args image and SDK: bee26eb6c2dfd34b722fc32686ef95e0fb37fd2f plus V module-argument namespaces/references and cold heap scratch; not current submodule HEAD; no kernel change",
+    "loader": "retained compatible l5-enum loader, after ioctl removal; no L6 selection code changed",
+    "owner": "rt_df_owner",
+    "data_field": "private_data",
+    "state": "rt_df_state",
+    "side_bytes": 16,
+    "side_alignment": 8,
+    "side_fields": [
+      {
+        "field": "extra",
+        "offset": 8,
+        "bytes": 8,
+        "default_bits": 11
+      }
+    ],
+    "original_bytes": 32,
+    "logical_bytes": 40,
+    "objects": 16,
+    "native_programs": 2,
+    "host": "...                                                                      [100%]\n3 passed in 41.16s",
+    "guest": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "--guest",
+        "--kernel-image=/workspaces/v-inputs/l5-module-args/bzImage",
+        "--guest-results=/workspaces/repository/results/v-l5-object-fields/guest02",
+        "runtime/tests/test_object_fields_kvm.py"
+      ],
+      "environment": {
+        "RT_OBJECT_FIELDS_INPUTS": "/workspaces/v-inputs/l5-object-fields"
+      },
+      "rc": 0,
+      "seconds": 38.53164913225919
+    },
+    "checks": {
+      "native": 375,
+      "oracle": 340
+    },
+    "deleted_superseded": [
+      "/workspaces/v-inputs/l5-object-side/fixture.ko",
+      "/workspaces/v-inputs/l5-object-fields/old.bc",
+      "/workspaces/v-inputs/l5-object-fields/new.bc",
+      "/workspaces/v-inputs/l5-object-fields/fields.bc",
+      "/workspaces/v-inputs/l5-object-fields/fields.json",
+      "/workspaces/v-inputs/l5-object-fields/old.c",
+      "/workspaces/v-inputs/l5-object-fields/new.c"
+    ],
+    "diagnostics": {
+      "prepare01": "direct standalone .bc make target was not forwarded to external Kbuild; always-y builds the source inputs with actual c_flags",
+      "prepare02": "noinline macro expanded inside attribute; fixture uses __noinline__ and declares source prototypes",
+      "prepare03": "kernel trivial-auto-init emits NULL debug value; generic source-variable closure now accepts NULL debug locations without pointer permissions",
+      "prepare04": "passed, with oversized diagnostic read stack warning; read snapshot moved to temporary Native heap storage",
+      "prepare06": "constructor preserves target attributes and no-red-zone",
+      "prepare08": "public compiler build command used",
+      "final": "prepare09 uses complete source local pointer types, drops old logical pointer facts and preserves unrelated equal-shape source records; host04 and guest02 pass",
+      "backend": "Clang reports vendor-only target-triple override from x86_64-unknown-linux-gnu to x86_64-pc-linux-gnu during IR backend build; actual Kbuild ABI/code-model/target flags retained; raw warning retained"
+    },
+    "scope": "generic C++ LLVM cached-owner field pass and public runtime/compiler API; source-local pointer type selects requested named state, old/new complete IR shapes and owner ABI checked; retained scalar/atomic accesses and pointer loads stay in original allocation, untouched pointer/aggregate fields and native lock/ref/list state stay in place; added integers use cached side storage; LLVM constructor helper called directly by normally compiled Native wrapper; explicit default bit patterns; ordinary methods have no lookup/helper/new check; real Native program type and L1 create/update/detach, current aliases/added state and return to original method, separate unlowered-source Native oracle; invalid fields, escapes, unaccounted typed state and defaults refuse; complete configured source/opaque user closure, owner exclusion/lifetime/module retention and original/side separation remain Native contracts; no automatic Linux owner adoption, general dynamic ordered policy, eBPF pointer/verifier admission or whole-image gain; no selection/binding/component construction/kernel changes; L5 remains in progress"
   }
 }

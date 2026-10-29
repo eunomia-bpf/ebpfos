@@ -25,6 +25,20 @@ task reference until `kthread_stop_put`; a completion alone does not keep a task
 that can exit alive. Ordinary data methods do no tag test. Native owner and
 adapter contracts remain distinct from the verified one-record conversion.
 
+The cached object-field compiler must also discard the logical record's TBAA
+and alias-scope tags after splitting its accesses across two physical bases.
+Retained fields still alias the original native record. Equal LLVM struct
+shapes do not identify a source record: a typed local pointer selects the
+requested state while another driver using the same opaque slot stays intact.
+Logical pointer size/alignment facts are discarded for the smaller side view.
+The kernel frontend's
+zero-initialization mode emits a NULL debug value before the actual data-slot
+load; that debug location is not another live state access. Accepting it adds
+no pointer permission or executable instruction. The Native callback wrapper
+calls the generated initialization helper directly, so the normal frontend
+supplies callback instrumentation; layout preparation itself grants no native
+pointer or code-lifetime proof.
+
 A function compiled for a different record order needs the changed record on
 its preserve-access intrinsics. Its native entry still receives the running
 kernel's record. Keep the original pointed-to type on both the function's

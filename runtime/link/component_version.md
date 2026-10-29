@@ -550,6 +550,46 @@ verified-pointer/lifetime admission. The ordered compiler policy still handles
 static side fields only; dynamic field lowering and owner adoption remain L5
 work. Selection and binding code are unchanged.
 
+## Cached object-field compiler
+
+`ComponentVersion.prepare_object_fields(original_ir, new_ir, owner=...,
+data_field=..., state=..., initializer=..., defaults=..., work=..., tool=...)`
+invokes `migrate/object_fields.cpp`. The source owner has an unchanged named
+record and an existing `void *` data slot. Its Native quiet boundary creates
+side storage and replaces that data pointer with the returned cached view.
+The compiler lowers methods loading that slot: retained scalar accesses and
+pointer loads address the original allocation through the view's original
+pointer; added integer fields address the view directly. Untouched pointer and
+aggregate members retain their source types and storage. Volatile and atomic
+operations retain their ordering; an insufficient atomic alignment refuses.
+Old logical TBAA and alias-scope metadata is removed from rewritten memory
+operations, because their physical bases and offsets have changed.
+
+The pass also emits an `int(void *, void *, void *)` initialization helper.
+A normally compiled Native constructor calls it directly and supplies the
+usual callback instrumentation and module lifetime. Explicit unsigned default
+bit patterns initialize every added integer field. The report gives the
+payload size, alignment and field offsets; the owner supplies that capacity
+to `rt_side_first`. Native code generation keeps the input module's ABI and
+code-model flags and the methods' target attributes. Ordinary methods receive
+no table lookup, accessor call or new check. The owner may return its data slot
+to the retained original pointer only at another complete quiet boundary.
+
+Preparation requires matching source layouts and unchanged owner interfaces.
+The local pointer's complete source type selects a record; equal LLVM shapes
+do not select another source type using that owner slot. Old logical pointer
+size/alignment promises on the slot load are also discarded for the new view.
+Escaping payload pointers, direct state arguments/results, state globals,
+other allocations/locals in the supplied IR, changed retained representations
+and unsupported accesses refuse this path. Compiler-added NULL debug locations
+are not live state accesses and add no pointer fact. Complete configured source
+users, opaque aliases, original/side lifetime and exclusion remain Native owner
+contracts; this does not discover arbitrary Linux ownership or free hooks.
+The resulting IR still needs its actual program-tier checks. Native ordinary
+versions use the existing privileged program type and L1 link. This API neither
+changes L6 selection nor establishes new eBPF verifier admission. General
+automatic dynamic policy selection and complete owner adoption remain L5 work.
+
 ## First-access object migration
 
 `runtime/link/object_epoch.h` implements a Native owner's version tag for
