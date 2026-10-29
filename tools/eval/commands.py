@@ -5,6 +5,7 @@ process exit status. Handlers that only printed their result still exit zero.
 """
 CENSUS = {
     'image-workloads': ('image_workloads', False),
+    'image-tiers': ('image_tiers', False),
     'trusted': ('trusted', False),
     'admitted-sources': ('admitted_sources', False),
     'benchmark-cache': ('benchmark_cache', False),

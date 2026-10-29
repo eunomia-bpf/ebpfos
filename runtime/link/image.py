@@ -27,6 +27,12 @@ def compile_trusted(entries, out, *, driver, codegen, packager=None, environment
         components.setdefault(Path(entry['ir']).resolve(strict=True), []).append(entry)
     prepared = []
     for index, (ir, group) in enumerate(components.items()):
+        scopes = {}
+        contract_recipe = (environment or {}).get('EBPFOS_IMAGE_CONTRACTS')
+        if contract_recipe:
+            from .image_contracts import prepare_component
+            ir, scopes = prepare_component(ir, out, index,
+                json.loads(Path(contract_recipe).read_text()), environment=environment)
         roots = out/f'component-{index}.entries'
         roots.write_text(''.join(e['function']+'\n' for e in group))
         load = out/f'component-{index}.load.bc'
@@ -54,7 +60,11 @@ def compile_trusted(entries, out, *, driver, codegen, packager=None, environment
                                stdout=stream, stderr=subprocess.STDOUT, check=True)
         for ordinal, entry in enumerate(group):
             record = {k: v for k, v in entry.items() if k not in ('ir', 'function', 'component')}
-            record.update(object=str(obj), program=f'__wk_load_test_{ordinal}')
+            record.update(object=str(obj), program=f'__wk_load_test_{ordinal}', tier='auto')
+            if component is not None:
+                record.update(component_id=component['id'], members=component['members'])
+            if scopes:
+                record['scope_records'] = scopes
             prepared.append(record)
     return prepared
 
@@ -65,7 +75,7 @@ def prepare(entries, out, *, readelf='llvm-readelf-18'):
     objects = {}
     targets = set()
     for entry in entries:
-        if entry['tier'] not in ('verified', 'trusted'):
+        if entry['tier'] not in ('verified', 'trusted', 'auto'):
             raise ValueError('image entries must be compiled eBPF')
         target = (entry['target'], entry.get('target_btf_id', 0))
         if target in targets:
@@ -84,7 +94,7 @@ def prepare(entries, out, *, readelf='llvm-readelf-18'):
         else:
             destination.symlink_to(path)
         frames = '-'
-        if any(e['tier'] == 'trusted' for e in group):
+        if any(e['tier'] in ('trusted', 'auto') for e in group):
             result = subprocess.run([readelf, '--elf-output-style=JSON', '--stack-sizes', path],
                                     check=True, capture_output=True, text=True)
             records = json.loads(result.stdout)[0]['StackSizes']
@@ -111,6 +121,22 @@ def prepare(entries, out, *, readelf='llvm-readelf-18'):
             lines.append('\t'.join(fields) + '\n')
     plan = out / 'image.tsv'
     plan.write_text(''.join(lines))
+    # A private source member can occur in several component objects. Keep
+    # those copies so the transaction reports the weakest resident tier once
+    # per function, rather than counting entry programs as source functions.
+    members = []
+    for index, (_, group) in enumerate(objects.items()):
+        for entry in group:
+            for name in entry.get('members', [entry['target']]):
+                scope = entry.get('scope_records', {}).get(name)
+                members.append((name, f'object-{index}.o', entry['program'], '',
+                                json.dumps(scope, separators=(',', ':'))))
+    native = out/'native.json'
+    if native.exists():
+        for refusal in json.loads(native.read_text()):
+            for name in refusal['members']:
+                members.append((name, '-', '-', refusal['reason'], 'null'))
+    (out/'functions.tsv').write_text(''.join('\t'.join(row)+'\n' for row in sorted(set(members))))
     return plan
 
 

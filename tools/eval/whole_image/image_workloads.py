@@ -70,7 +70,8 @@ def run(config, raw, work):
                   *baseline.get('setup', [])]
         command = ['/bin/busybox', 'sh', '/workloads.sh']
         if arm == 'linked':
-            command = ['/image-link', *(['--module', config['module']] if config.get('module') else []),
+            command = ['/image-link', '--result', '/output/tiers.json',
+                       *(['--module', config['module']] if config.get('module') else []),
                        '/image/image.tsv', '--', *command]
         launch += ['set +e', shlex.join(command)+' > /output/owner.stdout 2> /output/owner.stderr',
                    'status=$?', 'echo "$status" > /output/owner.rc', 'set -e',

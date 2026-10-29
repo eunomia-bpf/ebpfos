@@ -6,10 +6,10 @@
 
 namespace wk {
 // This caller makes a source function reachable by the upstream JIT. It is
-// never installed at a native entry and must never be executed: its raw
-// context words are not a valid invocation contract. The entry link selects the
-// source subprogram itself. Do not create verifier test maps or add checks to
-// the source body for the privileged trusted tier.
+// never installed at a native entry or executed. Normal loading checks this
+// caller and the independently contracted source globals; the entry link
+// selects the source subprogram and checks its native invocation interface.
+// Do not create verifier test maps or add checks to the source body.
 inline llvm::Function *appendTrustedEntry(llvm::Module &module,
                                          llvm::Function &source,
                                          llvm::StringRef section,
@@ -28,11 +28,21 @@ inline llvm::Function *appendTrustedEntry(llvm::Module &module,
   for (Argument &argument : source.args()) {
     auto *type = argument.getType();
     auto *address = builder.CreateGEP(builder.getInt8Ty(), entry->getArg(0), builder.getInt64(offset));
-    auto *value = builder.CreateLoad(type, address);
-    value->setVolatile(true);
-    value->setAlignment(Align(1));
-    arguments.push_back(value);
-    offset += module.getDataLayout().getTypeAllocSize(type).getFixedValue();
+    // Native tracing contexts use one 64-bit slot for each scalar or pointer
+    // argument, including C bool/char/short. Preserve the source register type
+    // after reading that slot; reading only a byte is not a valid ctx access.
+    if (type->isPointerTy() || (type->isIntegerTy() && type->getIntegerBitWidth() <= 64)) {
+      auto *word = builder.CreateLoad(builder.getInt64Ty(), address);
+      word->setVolatile(true);word->setAlignment(Align(8));
+      arguments.push_back(type->isPointerTy() ? builder.CreateIntToPtr(word,type) :
+                          builder.CreateZExtOrTrunc(word,type));
+      offset += 8;
+    } else {
+      auto *value = builder.CreateLoad(type, address);
+      value->setVolatile(true);value->setAlignment(Align(1));
+      arguments.push_back(value);
+      offset += module.getDataLayout().getTypeAllocSize(type).getFixedValue();
+    }
   }
   auto *call = builder.CreateCall(&source, arguments);
   call->setCallingConv(source.getCallingConv());

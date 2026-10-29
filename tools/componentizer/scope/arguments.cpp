@@ -293,6 +293,24 @@ static json::Object inspect(Function &function,ebpfos::ImageTypes &types,StringR
       {"indirect_calls",indirect},{"cpu_named_calls",percpu},{"arguments",std::move(arguments)}};
 }
 int main(int argc,char **argv) {
+  if(argc==4 && StringRef(argv[1])=="--component-records") {
+    LLVMContext context;SMDiagnostic diagnostic;auto data=unpack(argv[3]);
+    auto buffer=MemoryBuffer::getMemBufferCopy(data,argv[3]);
+    auto module=parseIR(buffer->getMemBufferRef(),diagnostic,context);
+    if(!module){diagnostic.print(argv[0],errs());return 4;}
+    ebpfos::ImageTypes types(argv[2],module->getDataLayout());
+    ebpfos::scope::BodyScope bodies(*module);
+    ebpfos::scope::SourceContext contexts(*module,types);
+    for(auto &function:*module)if(!function.isDeclaration()) {
+      auto report=scopeRecord(function,bodies);
+      report["D_candidate"]=!contexts.sources[&function].empty();
+      json::Array sources;
+      for(auto &source:contexts.sources[&function])sources.push_back(source);
+      report["D_context_sources"]=std::move(sources);
+      outs()<<json::Value(std::move(report))<<'\n';
+    }
+    return 0;
+  }
   if(argc==3 && StringRef(argv[1])=="--records")return scopeRecords(argv[2],argv[0]);
   if(argc==6 && StringRef(argv[1])=="--image") {
     StringRef mode=argv[4];if(mode!="inventory" && mode!="A" && mode!="B")return 2;

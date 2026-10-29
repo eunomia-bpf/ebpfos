@@ -29,12 +29,18 @@ struct object {
  size_t nframes;
  int *handlers;
  size_t nhandlers;
+ struct entry *loading;
+ char *log;
  struct object *next;
 };
 struct entry {
  struct object *object;
  char *program, *target;
  unsigned tier;
+ bool automatic;
+ bool fd_owned;
+ int verified_error;
+ char *rejection, *verification;
  uint32_t target_id;
  int fd;
  uint32_t *sizes;
@@ -73,6 +79,13 @@ static int prepare_program(struct bpf_program *program,
   if (entries[i].object == object && !strcmp(entries[i].program, bpf_program__name(program)))
    entry = &entries[i];
  if (!entry) return -ENOENT;
+ if (object->loading && object->loading != entry && object->loading->automatic) {
+  free(object->loading->verification);
+  object->loading->verification = strdup(object->log);
+  if (!object->loading->verification) return -ENOMEM;
+ }
+ object->loading = entry;
+ if (entry->automatic) object->log[0] = 0;
  if (entry->target_id) {
   opts->attach_btf_id = entry->target_id;
   opts->attach_btf_obj_fd = source_fd;
@@ -149,7 +162,8 @@ static int read_plan(const char *path)
    if (!field[i] || !*field[i]) rc = -EINVAL;
   if (rc) break;
   unsigned tier = !strcmp(field[3], "trusted") ? BPF_PROG_TIER_TRUSTED : BPF_PROG_TIER_VERIFIED;
-  if (strcmp(field[3], "trusted") && strcmp(field[3], "verified")) {rc = -EINVAL;break;}
+  bool automatic = !strcmp(field[3], "auto");
+  if (strcmp(field[3], "trusted") && strcmp(field[3], "verified") && !automatic) {rc = -EINVAL;break;}
   for (size_t i = 0; i < count; ++i)
    if ((!strcmp(entries[i].target, field[2]) && entries[i].target_id == target_id) ||
        (!strcmp(entries[i].object->path, field[0]) && !strcmp(entries[i].program, field[1]))) rc = -EINVAL;
@@ -168,7 +182,8 @@ static int read_plan(const char *path)
   if (!grown) {rc = -ENOMEM;break;}
   entries = grown;
   entries[count] = (struct entry){.object = object, .program = strdup(field[1]),
-                 .target = strdup(field[2]), .tier = tier, .target_id = target_id, .fd = -1};
+                 .target = strdup(field[2]), .tier = tier, .automatic = automatic,
+                 .target_id = target_id, .fd = -1};
   ++count;
   if (!entries[count-1].program || !entries[count-1].target) {rc = -ENOMEM;break;}
  }
@@ -176,10 +191,9 @@ static int read_plan(const char *path)
  free(line);fclose(file);return rc ?: (count ? 0 : -EINVAL);
 }
 
-static int load_object(struct object *object)
+static int load_object_attempt(struct object *object)
 {
- int rc = read_frames(object);
- if (rc) return rc;
+ int rc = 0;
  struct bpf_object *probe = bpf_object__open_file(object->path, NULL);
  if (libbpf_get_error(probe)) return libbpf_get_error(probe);
  struct bpf_program *program;
@@ -217,9 +231,19 @@ static int load_object(struct object *object)
   bpf_program__set_autoload(program, true);
   bpf_program__set_flags(program, BPF_F_EBPFOS_COMPONENT |
                        (entry->tier == BPF_PROG_TIER_TRUSTED ? BPF_F_TRUSTED_KERNEL : 0));
+  /* One reusable buffer bounds memory independently of image size. Preserve
+   * each rejected program's raw log before reopening the object for retry. */
+  if (entry->automatic) {
+   bpf_program__set_log_buf(program, object->log, 4U * 1024U * 1024U);
+   /* Stats plus unconditional diagnostics retain scope uses and failures
+    * without an instruction trace that can overflow on a successful proof. */
+   bpf_program__set_log_level(program, 4);
+  }
   rc = bpf_program__set_attach_target(program, 0, entry->target);
   if (rc) return rc;
  }
+ object->loading = NULL;
+ object->log[0] = 0;
  rc = bpf_object__load(object->bpf);
  /* A loaded object will only be closed, never auto-attached or reloaded.
   * Drop these handlers before opening the next object with the same sections.
@@ -227,6 +251,12 @@ static int load_object(struct object *object)
  for (size_t i = 0; i < object->nhandlers; ++i) libbpf_unregister_prog_handler(object->handlers[i]);
  object->nhandlers = 0;
  if (rc) return rc;
+ if (object->loading && object->loading->automatic) {
+  free(object->loading->verification);
+  object->loading->verification = strdup(object->log);
+  if (!object->loading->verification) return -ENOMEM;
+ }
+ object->loading = NULL;
  for (size_t i = 0; i < count; ++i) {
   struct entry *entry = &entries[i];
   if (entry->object != object) continue;
@@ -238,6 +268,41 @@ static int load_object(struct object *object)
          info.tier == BPF_PROG_TIER_TRUSTED ? "trusted" : "verified", info.id, info.jited_prog_len);
  }
  return 0;
+}
+
+static int load_object(struct object *object)
+{
+ int rc = 0;
+ bool frames_read = false;
+ for (size_t i = 0; i < count; ++i)
+  if (entries[i].object == object && entries[i].tier == BPF_PROG_TIER_TRUSTED) {
+   rc = read_frames(object);frames_read = true;break;
+  }
+ if (rc) return rc;
+ object->log = calloc(1, 4U * 1024U * 1024U);
+ if (!object->log) return -ENOMEM;
+ for (;;) {
+  rc = load_object_attempt(object);
+  struct entry *failed = object->loading;
+  if (!rc || !failed || !failed->automatic || failed->tier != BPF_PROG_TIER_VERIFIED)
+   break;
+  /* Only a kernel program-load refusal permits the privileged retry. An
+   * open, relocation or resource failure does not change the program tier. */
+  if (rc != -EACCES && rc != -EINVAL && rc != -E2BIG && rc != -EOPNOTSUPP)
+   break;
+  failed->verified_error = rc;
+  failed->rejection = strdup(*object->log ? object->log : strerror(-rc));
+  if (!failed->rejection) {rc = -ENOMEM;break;}
+  fprintf(stderr, "verified rejection\t%s\t%d\n%s\n", failed->target, rc, failed->rejection);
+  failed->tier = BPF_PROG_TIER_TRUSTED;
+  bpf_object__close(object->bpf);object->bpf = NULL;
+  if (!frames_read) {
+   rc = read_frames(object);frames_read = true;
+   if (rc) break;
+  }
+ }
+ free(object->log);object->log = NULL;
+ return rc;
 }
 
 static int source_btf(const char *module, struct btf **types)
@@ -264,13 +329,21 @@ static int source_btf(const char *module, struct btf **types)
  return found;
 }
 
+#include "image_tiers.h"
+
 int main(int argc, char **argv)
 {
- const char *module = NULL;char *cgroup = NULL;
+ const char *module = NULL;char *cgroup = NULL, *result_path = NULL;
  int arg = 1, rc = 0, link = -1, btf_fd = -1, cgroup_fd = -1;
  struct btf *types = NULL;uint32_t *targets = NULL;int *programs = NULL;
  struct rlimit workload_files;
  bool restore_files = false;
+ bool published = false, restored = false;
+ if (argc > 3 && !strcmp(argv[arg], "--result")) {
+  result_path = absolute_result_path(argv[arg+1]);
+  if (!result_path) {perror("result path");return 1;}
+  arg += 2;
+ }
  if (argc > 3 && !strcmp(argv[arg], "--module")) {module = argv[arg+1];arg += 2;}
  else if (argc > 3 && !strcmp(argv[arg], "--cgroup")) {
   cgroup = realpath(argv[arg+1], NULL);
@@ -290,6 +363,8 @@ int main(int argc, char **argv)
  char *slash = strrchr(folder, '/');
  if (slash) {*slash = 0;if (chdir(*folder ? folder : "/")) rc = -errno;}
  free(folder);
+ if (rc) goto done;
+ rc = read_function_members();
  if (rc) goto done;
  btf_fd = source_btf(module, &types);
  if (btf_fd < 0) {rc = btf_fd;goto done;}
@@ -315,12 +390,22 @@ int main(int argc, char **argv)
  for (struct object *object = objects; object; object = object->next) {
   rc = load_object(object);
   if (rc) {fprintf(stderr, "load %s: %s (%d)\n", object->path, strerror(-rc), rc);goto done;}
+  /* The program descriptors retain the kernel programs, maps and BTF. Drop
+   * libbpf's userspace relocation/type data before opening the next object;
+   * retaining a vmlinux BTF copy per component does not scale to the image. */
+  for (size_t i = 0; i < count; ++i) if (entries[i].object == object) {
+   int fd = fcntl(entries[i].fd, F_DUPFD_CLOEXEC, 0);
+   if (fd < 0) {rc = -errno;goto done;}
+   entries[i].fd = fd;entries[i].fd_owned = true;
+  }
+  bpf_object__close(object->bpf);object->bpf = NULL;
  }
  for (size_t i = 0; i < count; ++i) programs[i] = entries[i].fd;
  link = cgroup ? rt_entry_link_create_cgroup(cgroup_fd, targets, programs, count) :
                  rt_entry_link_create(btf_fd, targets, programs, count);
  if (link < 0) {rc = -errno;goto done;}
  printf("linked\t%zu\n", count);
+ published = true;
  pid_t child = fork();
  if (child < 0) {rc = -errno;goto done;}
  if (!child) {
@@ -343,22 +428,31 @@ int main(int argc, char **argv)
 done:
  if (link >= 0) {
   if (bpf_link_detach(link)) {perror("detach");if (!rc) rc = -errno;}
-  else printf("restored\t%zu\n", count);
+  else {printf("restored\t%zu\n", count);restored = true;}
   close(link);
  }
+ if (result_path) {
+  int report = write_tier_result(result_path, rc, published, restored);
+  if (report && !rc) rc = report;
+ }
+ free_function_members();
  for (struct object *object = objects, *next; object; object = next) {
   next = object->next;bpf_object__close(object->bpf);
   for (size_t i = 0; i < object->nhandlers; ++i) libbpf_unregister_prog_handler(object->handlers[i]);
   for (size_t i = 0; i < object->nframes; ++i) free(object->frames[i].name);
   free(object->frames);free(object->handlers);free(object->path);free(object->frames_path);free(object);
  }
- for (size_t i = 0; i < count; ++i) {free(entries[i].program);free(entries[i].target);free(entries[i].sizes);}
+ for (size_t i = 0; i < count; ++i) {
+  if (entries[i].fd_owned) close(entries[i].fd);
+  free(entries[i].program);free(entries[i].target);free(entries[i].sizes);
+  free(entries[i].rejection);free(entries[i].verification);
+ }
  free(entries);free(targets);free(programs);
  struct btf *base = module && types && !libbpf_get_error(types) ? (struct btf *)btf__base_btf(types) : NULL;
  if (!libbpf_get_error(types)) btf__free(types);
  btf__free(base);if (btf_fd > 0) close(btf_fd);
  if (cgroup_fd >= 0) close(cgroup_fd);
- free(cgroup);
+ free(cgroup);free(result_path);
  if (rc < 0) {fprintf(stderr, "image-link: %s (%d)\n", strerror(-rc), rc);return 1;}
  return rc;
 }

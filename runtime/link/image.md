@@ -11,7 +11,11 @@ Each record names a compiler-produced entry program and its native function.
 `target_btf_id` can name the exact target in the running kernel's BTF when
 several local functions share a name. It is used for both program loading and
 the entry link; the name must match that BTF function.
-Tiers are `verified` and `trusted`. Native exceptions stay in place. The
+Load policies are `auto`, `verified` and `trusted`. `auto` tries the normal
+verifier first and uses the privileged trusted path only after a program-load
+rejection. Accepted programs keep the kernel's verified tier. A failed open,
+relocation or resource allocation aborts preparation. Explicit tiers remain
+available for diagnostics. Native exceptions stay in place. The
 compiler's complete component membership, source/ABI checks and dependency
 bindings must already be prepared; this loader does not discover components
 or turn a partial list into a whole-image claim.
@@ -22,10 +26,11 @@ Entries sharing an IR file belong to one component. Pass `--driver PATH`
 (the shared whole-kernel load driver) and optionally
 `--codegen PATH`. Preparation uses the compiler's `--trusted-entry` mode and
 emits one object per IR file, with one program per entry. These records must
-use the trusted tier. The generated callers only make source members
+use the trusted input mode; the resulting transaction uses `auto`. The generated callers only make source members
 reachable for JIT preparation; the entry link calls the source subprograms
-directly. The callers never run and supply no verifier proof or valid source
-invocation contract. Architecture lowering, native storage/import binding and
+directly. The callers never run. Normal loading checks them and the reachable
+source bodies under their contracts; native entry compatibility is checked
+separately at publication. Architecture lowering, native storage/import binding and
 component membership must already be complete in the supplied IR.
 
 `python3 -m runtime.link.image_source --config RECIPE.json --out OUTPUT`
@@ -38,6 +43,23 @@ lowering and native kernel storage passes, with the matching image BTF.
 The extractor is built by
 `tools/compiler.py whole-kernel build-trusted-component OUTPUT_EXECUTABLE`.
 The packager is V's `component-link build-native-component` tool.
+For a whole-image catalog, `python3 -m tools.eval image-tiers --config RECIPE.json
+--out OUTPUT` uses SCREEN's bounded batch compiler. It keeps each component
+intact and releases LLVM metadata between batches. `--resume` reuses completed
+batches of the same preparation.
+
+Source preparation uses the existing whole-image `units --prepare
+--preserve-source-bodies` compiler mode to retain argument contracts and the
+default E/F policy before cutting components. The scope compiler applies C,
+then the A/B argument rules to that source. D is observed from the compiled
+operations. `environment.EBPFOS_IMAGE_CONTRACTS` can name a JSON recipe with
+`commands` (compiler command arrays using `{input}` and `{output}`),
+`scope_tool` and `image_btf`. These commands emit the existing BTF contracts
+before entry packaging. The scope tool's `--component-records IMAGE_BTF IR`
+mode records every member's own policy, options and context assumptions in
+one read. Missing metadata remains unrecorded. Scope records accompany each
+function copy in the transaction result; they do not replace verifier
+acceptance or prove native callees.
 
 The C++ extractor reads source IR once and cuts catalog members together,
 copying only their bodies and referenced values.
@@ -86,7 +108,7 @@ actual native entry without changing component source identities.
 
 ```sh
 python3 -m runtime.link.image entries.json --out /workspaces/image
-image-link /workspaces/image/image.tsv -- /bin/busybox sh /workload
+image-link --result /output/tiers.json /workspaces/image/image.tsv -- /bin/busybox sh /workload
 ```
 
 Preparation references the object files through symlinks and writes a tabular
@@ -130,6 +152,16 @@ Relative paths in the plan resolve beside it; the workload
 also starts in that directory. The owner retains every program until after
 detach. Kernel stack-checked retirement can finish later, so unloading a
 target module may temporarily return `EAGAIN`.
+
+`--result PATH`, before other options, writes the transaction status, published
+and restored entry counts, and one tier per source function. `functions.tsv`
+records every component copy and the declared native exceptions. A function
+with several private copies takes the weakest copy's tier. Each trusted copy
+keeps its normal-load error and raw verifier rejection. Successful loads retain
+the verifier's scope-use diagnostics and summary without an instruction trace.
+Without membership
+metadata the receipt describes entry functions only. The workload runner saves
+this result alongside its raw KVM output.
 
 `runtime/tests/test_image_link_kvm.py` exercises multiple objects, real
 nonzero compiler frame records, both eBPF tiers, restoration after workload

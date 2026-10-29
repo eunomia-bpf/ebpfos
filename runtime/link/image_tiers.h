@@ -1,0 +1,138 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Transaction receipts. No code here runs on a kernel call path. */
+struct function_member { char *name, *reason, *scope; struct entry *entry; };
+static struct function_member *function_members;
+static size_t nfunction_members;
+
+static char *absolute_result_path(const char *path)
+{
+ if (*path == '/') return strdup(path);
+ char *cwd = getcwd(NULL, 0), *result = NULL;
+ if (cwd && asprintf(&result, "%s/%s", cwd, path) < 0) result = NULL;
+ free(cwd);return result;
+}
+
+static void json_string(FILE *file, const char *value)
+{
+ fputc('"', file);
+ for (const unsigned char *p = (const void *)(value ?: ""); *p; ++p) {
+  if (*p == '"' || *p == '\\') {fputc('\\', file);fputc(*p, file);}
+  else if (*p < 32 || *p >= 127) fprintf(file, "\\u%04x", *p);
+  else fputc(*p, file);
+ }
+ fputc('"', file);
+}
+
+static int compare_members(const void *left, const void *right)
+{
+ const struct function_member *a = left, *b = right;
+ return strcmp(a->name, b->name);
+}
+
+static int append_member(const char *name, struct entry *entry, const char *reason, const char *scope)
+{
+ struct function_member *grown = reallocarray(function_members, nfunction_members + 1, sizeof(*grown));
+ if (!grown) return -ENOMEM;
+ function_members = grown;
+ struct function_member *member = &function_members[nfunction_members++];
+ *member = (struct function_member){strdup(name), strdup(reason), strdup(scope ?: "null"), entry};
+ return member->name && member->reason && member->scope ? 0 : -ENOMEM;
+}
+
+static int read_function_members(void)
+{
+ FILE *file = fopen("functions.tsv", "re");
+ if (!file) {
+  if (errno != ENOENT) return -errno;
+  for (size_t i = 0; i < count; ++i) {
+   int rc = append_member(entries[i].target, &entries[i], "", NULL);
+   if (rc) return rc;
+  }
+ } else {
+  char *line = NULL;size_t capacity = 0;int rc = 0;
+  while (getline(&line, &capacity, file) >= 0) {
+   line[strcspn(line, "\r\n")] = 0;
+   char *cursor = line, *name = strsep(&cursor, "\t"), *object = strsep(&cursor, "\t"),
+        *program = strsep(&cursor, "\t"), *reason = strsep(&cursor, "\t"), *scope = cursor;
+   if (!name || !*name || !object || !program || !reason) {rc = -EINVAL;break;}
+   struct entry *entry = NULL;
+   if (strcmp(object, "-")) {
+    for (size_t i = 0; i < count; ++i)
+     if (!strcmp(entries[i].object->path, object) && !strcmp(entries[i].program, program)) {entry = &entries[i];break;}
+    if (!entry) {rc = -ENOENT;break;}
+   }
+   rc = append_member(name, entry, reason, scope);
+   if (rc) break;
+  }
+  if (ferror(file)) rc = -EIO;
+  free(line);fclose(file);
+  if (rc) return rc;
+ }
+ qsort(function_members, nfunction_members, sizeof(*function_members), compare_members);
+ return 0;
+}
+
+static unsigned member_tier(const struct function_member *member)
+{
+ if (!member->entry || member->entry->fd < 0) return 2;
+ return member->entry->tier == BPF_PROG_TIER_TRUSTED ? 1 : 0;
+}
+
+static void entry_receipt(FILE *file, const struct entry *entry)
+{
+ fprintf(file, "{\"target\":");json_string(file, entry->target);
+ fprintf(file, ",\"program\":");json_string(file, entry->program);
+ fprintf(file, ",\"tier\":");json_string(file, entry->fd < 0 ? "native" :
+         entry->tier == BPF_PROG_TIER_TRUSTED ? "trusted" : "verified");
+ fprintf(file, ",\"verified_error\":%d,\"rejection\":", entry->verified_error);
+ if (entry->rejection) json_string(file, entry->rejection);else fputs("null", file);
+ fputs(",\"verifier_log\":", file);
+ if (entry->verification) json_string(file, entry->verification);else fputs("null", file);
+ fputc('}', file);
+}
+
+static int write_tier_result(const char *path, int rc, bool published, bool restored)
+{
+ FILE *file = fopen(path, "we");
+ if (!file) return -errno;
+ const char *tiers[] = {"verified", "trusted", "native"};
+ size_t counts[3] = {}, loaded[2] = {};
+ for (size_t i = 0; i < count; ++i) if (entries[i].fd >= 0)
+  ++loaded[entries[i].tier == BPF_PROG_TIER_TRUSTED ? 1 : 0];
+ fprintf(file, "{\"returncode\":%d,\"linked_entries\":%zu,\"restored_entries\":%zu,"
+         "\"loaded_programs\":{\"verified\":%zu,\"trusted\":%zu},\"functions\":[",
+         rc, published ? count : 0, restored ? count : 0, loaded[0], loaded[1]);
+ for (size_t i = 0; i < nfunction_members;) {
+  size_t end = i + 1;unsigned tier = member_tier(&function_members[i]);
+  while (end < nfunction_members && !strcmp(function_members[i].name, function_members[end].name)) {
+   unsigned copy = member_tier(&function_members[end++]);
+   if (copy > tier) tier = copy;
+  }
+  ++counts[tier];
+  if (i) fputc(',', file);
+  fputs("{\"function\":", file);json_string(file, function_members[i].name);
+  fputs(",\"tier\":", file);json_string(file, tiers[tier]);
+  fputs(",\"copies\":[", file);
+  for (size_t j = i; j < end; ++j) {
+   if (j != i) fputc(',', file);
+   if (function_members[j].entry) {
+    fputs("{\"load\":", file);entry_receipt(file, function_members[j].entry);
+    fputs(",\"scope_record\":", file);fputs(function_members[j].scope, file);fputc('}', file);
+   }
+   else {fputs("{\"tier\":\"native\",\"reason\":", file);json_string(file, function_members[j].reason);fputc('}', file);}
+  }
+  fputs("]}", file);i = end;
+ }
+ fprintf(file, "],\"function_counts\":{\"verified\":%zu,\"trusted\":%zu,\"native\":%zu}}\n",
+         counts[0], counts[1], counts[2]);
+ int result = ferror(file) ? -EIO : 0;
+ if (fclose(file) && !result) result = -errno;
+ printf("functions\tverified\t%zu\ttrusted\t%zu\tnative\t%zu\n", counts[0], counts[1], counts[2]);
+ return result;
+}
+
+static void free_function_members(void)
+{
+ for (size_t i = 0; i < nfunction_members; ++i) {free(function_members[i].name);free(function_members[i].reason);free(function_members[i].scope);}
+ free(function_members);
+}
