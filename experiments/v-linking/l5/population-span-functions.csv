@@ -1,0 +1,25 @@
+run,function,tier,scope,actual_use
+guest/native,v_dyn_sum,native,source/compiler trust,ordinary scalar versions unchanged; source allocator/list remain staged Native
+guest/native,v_dyn_add,native,source/compiler trust,ordinary scalar versions unchanged; source allocator/list remain staged Native
+guest/native,v_dyn_create,native,source/compiler trust,ordinary scalar versions unchanged; source allocator/list remain staged Native
+guest/native,v_dyn_remove,native,source/compiler trust,ordinary scalar versions unchanged; source allocator/list remain staged Native
+guest/native,v_dyn_forward,native,source/compiler trust,actual generated group conversion callback; Native prepare/commit/restore and object enumeration
+guest/native,v_dyn_reverse,native,source/compiler trust,actual generated group conversion callback; Native prepare/commit/restore and object enumeration
+guest/native,bpf_v_dyn_prepare,native,trusted Native source adapter,span admission only during stopped preparation; no added ordinary-call check; no proof of allocation/lifetime/population completeness
+guest/native,bpf_v_second_prepare,native,trusted Native source adapter,span admission only during stopped preparation; no added ordinary-call check; no proof of allocation/lifetime/population completeness
+guest/native,bpf_v_dyn_commit,native,trusted Native source adapter,span admission only during stopped preparation; no added ordinary-call check; no proof of allocation/lifetime/population completeness
+guest/native,bpf_v_second_commit,native,trusted Native source adapter,span admission only during stopped preparation; no added ordinary-call check; no proof of allocation/lifetime/population completeness
+guest/native,bpf_v_dyn_restore,native,trusted Native source adapter,span admission only during stopped preparation; no added ordinary-call check; no proof of allocation/lifetime/population completeness
+guest/native,bpf_v_second_restore,native,trusted Native source adapter,span admission only during stopped preparation; no added ordinary-call check; no proof of allocation/lifetime/population completeness
+guest/verified,v_dyn_sum,native,source/compiler trust,ordinary scalar versions unchanged; source allocator/list remain staged Native
+guest/verified,v_dyn_add,native,source/compiler trust,ordinary scalar versions unchanged; source allocator/list remain staged Native
+guest/verified,v_dyn_create,native,source/compiler trust,ordinary scalar versions unchanged; source allocator/list remain staged Native
+guest/verified,v_dyn_remove,native,source/compiler trust,ordinary scalar versions unchanged; source allocator/list remain staged Native
+guest/verified,v_dyn_forward,verified,standard bounded buffer contracts,actual generated group conversion callback; Native prepare/commit/restore and object enumeration
+guest/verified,v_dyn_reverse,verified,standard bounded buffer contracts,actual generated group conversion callback; Native prepare/commit/restore and object enumeration
+guest/verified,bpf_v_dyn_prepare,native,trusted Native source adapter,span admission only during stopped preparation; no added ordinary-call check; no proof of allocation/lifetime/population completeness
+guest/verified,bpf_v_second_prepare,native,trusted Native source adapter,span admission only during stopped preparation; no added ordinary-call check; no proof of allocation/lifetime/population completeness
+guest/verified,bpf_v_dyn_commit,native,trusted Native source adapter,span admission only during stopped preparation; no added ordinary-call check; no proof of allocation/lifetime/population completeness
+guest/verified,bpf_v_second_commit,native,trusted Native source adapter,span admission only during stopped preparation; no added ordinary-call check; no proof of allocation/lifetime/population completeness
+guest/verified,bpf_v_dyn_restore,native,trusted Native source adapter,span admission only during stopped preparation; no added ordinary-call check; no proof of allocation/lifetime/population completeness
+guest/verified,bpf_v_second_restore,native,trusted Native source adapter,span admission only during stopped preparation; no added ordinary-call check; no proof of allocation/lifetime/population completeness

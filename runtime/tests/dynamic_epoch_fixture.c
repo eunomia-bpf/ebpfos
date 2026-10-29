@@ -36,6 +36,10 @@ static struct kmem_cache *object_cache;
 static unsigned long next_id=1;
 static unsigned int live,layout,applies,undoes,native_conversions,commits;
 static int hold,ready,fail_after,bad_count;
+#ifdef RT_DYNAMIC_SPANS
+static int overlap_population;
+module_param(overlap_population,int,0600);
+#endif
 module_param(live,uint,0400);module_param(layout,uint,0400);
 module_param(commits,uint,0400);module_param(applies,uint,0400);module_param(undoes,uint,0400);
 module_param(native_conversions,uint,0400);module_param(hold,int,0600);
@@ -143,7 +147,12 @@ static int prepare(void *buffer,unsigned int bytes)
  int error=rt_epoch_snapshot_begin(&snapshot,buffer,bytes);if(error)return error;
  saved_layout=layout;++applies;
  list_for_each_entry(object,&objects,node){
-  error=rt_epoch_snapshot_add(&snapshot,buffer,&object->value);if(error)return error;
+  void *payload=&object->value;
+#ifdef RT_DYNAMIC_SPANS
+  if(READ_ONCE(overlap_population)&&snapshot.count==1)
+   payload=(unsigned char *)saved_objects[0]+(overlap_population==2?BYTES/2:0);
+#endif
+  error=rt_epoch_snapshot_add(&snapshot,buffer,payload);if(error)return error;
  }
  rt_epoch_snapshot_finish(&snapshot,buffer);
 #ifdef RT_DYNAMIC_PRESERVE

@@ -54,8 +54,17 @@ only populations reached by that transaction, in reverse order, including a
 partially prepared or committed population. This avoids restoring an unvisited
 population's stale snapshot after a later epoch fails early. All populations
 must be disjoint, all helpers must honor the stopped-transaction protocol,
-and their users must be published together by the entry link. The builder
-does not infer these ownership, allocation or complete-user obligations.
+and their users must be published together by the entry link. Native source
+adapters using `epoch_snapshot.h` reject overlapping spans within one
+population. For each later population, `rt_epoch_snapshot_add_disjoint` checks
+every earlier finished snapshot before copying a proposed object. Spans use
+allocator `storage_bytes`, including spare capacity, rather than only current
+field bytes. Duplicate, partial-overlap, NULL and wrapping spans refuse during
+stopped preparation; valid adjacent objects and later address reuse remain
+allowed. The caller must supply every earlier population in this transaction;
+the helper proves no general alias discovery, ownership or lifetime fact.
+Temporary storage must also remain separate from live objects.
+The builder does not infer these ownership, allocation or complete-user obligations.
 Native population adapters remain staged exceptions. The focused KVM case
 uses a private allocation list and a second independent scalar population;
 it does not establish whole-image layout coverage.

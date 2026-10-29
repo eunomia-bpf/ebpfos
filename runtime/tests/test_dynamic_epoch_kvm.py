@@ -70,6 +70,13 @@ exit "$module_rc"
     phases=['initial','before','after-count-refusal','after-partial','forward',
         'new-objects','before-range-refusal','after-range-refusal','reverse-current','old-objects',
          'before-detach','after-detach','empty-old','empty-new','after-empty-create','after-last-close']
+    spans=bool(os.environ.get('RT_DYNAMIC_EPOCH_SPANS'))
+    if spans:
+        phases[phases.index('forward'):phases.index('forward')]=['after-duplicate','after-overlap']
+        phases.insert(phases.index('before-range-refusal'),'after-reverse-overlap')
+        assert {'duplicate_object_refused','overlapping_objects_refused','reverse_overlap_refused'}<=names
+        for phase in ['after-duplicate','after-overlap']:assert read(phase+'.bin')==read('before.bin')
+        assert read('after-reverse-overlap.bin')==read('new-objects.bin')
     if nested:
         phases[phases.index('reverse-current'):phases.index('reverse-current')]=['before-nested-range','after-nested-range']
         assert 'nested_reverse_range_refused'in names
@@ -78,6 +85,15 @@ exit "$module_rc"
         phases[phases.index('forward'):phases.index('forward')]=['after-second-count','after-second-partial']
         phases.insert(phases.index('forward')+1,'after-second-range')
         phases.insert(phases.index('old-objects'),'after-early-failure')
+        if spans:
+            phases[phases.index('forward'):phases.index('forward')]=['after-cross-duplicate','after-cross-overlap']
+            phases.insert(phases.index('before-range-refusal'),'after-reverse-cross-duplicate')
+            assert {'duplicate_population_refused','overlapping_populations_refused','reverse_cross_duplicate_refused'}<=names
+            for phase in ['after-cross-duplicate','after-cross-overlap']:
+                assert read(phase+'.bin')==read('before.bin')
+                assert read(phase+'.secondary.bin')==read('before.secondary.bin')
+            assert read('after-reverse-cross-duplicate.bin')==read('new-objects.bin')
+            assert read('after-reverse-cross-duplicate.secondary.bin')==read('new-objects.secondary.bin')
         assert {'second_count_bound','prepare_all_before_commit','second_partial_failure',
                 'second_conversion_refused','convert_all_before_commit','unvisited_not_restored'}<=names
         for phase in phases:assert len(read(phase+'.secondary.bin'))==48

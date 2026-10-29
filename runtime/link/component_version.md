@@ -354,6 +354,20 @@ object at its original address, copies converted fields and zeros unused
 storage after a smaller target. Failure restores the full original managed
 extent, including the tail; preserved live bytes are excluded throughout.
 Partial-commit adapters use `rt_epoch_snapshot_write` for the same behavior.
+`rt_epoch_snapshot_add` refuses duplicate or overlapping allocation spans before
+copying the proposed payload. It checks the full `storage_bytes`, including
+spare capacity that commit clears or rollback restores. Adjacent spans remain
+valid. NULL and wrapping spans refuse preparation as well.
+For grouped populations, use `rt_epoch_snapshot_add_disjoint(snapshot, frame,
+payload, previous, previous_count)` with every earlier population's snapshot.
+Those snapshots must have been finished earlier in this same stopped
+transaction. The helper checks their allocation spans before touching the
+proposed object; an overlap returns `-EEXIST`, so the link update aborts before
+any population commits. Begin discards previous enumeration addresses, allowing
+freed addresses to be reused in later epochs. These checks run only in Native
+epoch preparation. They do not discover other aliases, prove live allocation
+extents, or establish ownership, population coverage and temporary-storage
+separation; those remain source-adapter contracts.
 This supports layouts fitting declared spare capacity; allocator discovery,
 allocation replacement and rebasing aliases remain separate work.
 

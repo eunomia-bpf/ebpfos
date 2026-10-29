@@ -15,7 +15,7 @@
     "kernel/kernel/ebpfos/function_entry_epoch.h",
     "experiments/wk-whole-kernel/w2/config.json"
   ],
-  "tests": "ordered requested-layout preparation passes focused compiler/API tests and CO-RE/static-side/owned-epoch KVM; full make outcome in ordered_layout",
+  "tests": "requested-layout preparation and stopped population span admission pass focused/KVM checks; latest full make outcome in population_spans",
   "pending": [
     "dynamic object allocation/free and first-access storage",
     "complete owned-type users and layout-policy integration",
@@ -1325,5 +1325,56 @@
       "custom Kbuild flags retained -flto, so localization received bitcode; final explicit Native object flags use -fno-lto"
     ],
     "scope": "requested type map and supplied configured complete users; complete source/BTF descriptions and conversion hashes checked; static fields stay in place; full old-layout relocations discarded on epoch; ordinary heap versions remain Native; population completeness, lifetime, object extents and semantic migration contract remain supplied; dynamic first-use side fields, lazy migration and whole-image type-change discovery remain incomplete"
+  },
+  "population_spans": {
+    "inputs": "/workspaces/v-inputs/l5-population-spans",
+    "raw": "results/v-l5-population-spans",
+    "prepare": "/workspaces/v-inputs/l5-population-spans/prepare.py",
+    "run": "/workspaces/v-inputs/l5-population-spans/run.py",
+    "compiler": "Clang/LLVM 18.1.3; unchanged generated group BPF migration callbacks and BTF conversions reused from l5-group; Native source-adapter span admission compiled from epoch_snapshot.h; no kernel or verifier change",
+    "kernel": "a2e8ab443 plus earlier V entry-link and epoch changes; frozen l5-bpf-epoch image with matching l2-bindings SDK",
+    "before_fix_host": "overlapping_span_admission,0\nfirst_object_overwritten_by_second,1\n",
+    "before_fix_scope": "host-only diagnostic using saved original header; two overlapping valid arena spans admitted; second commit overwrites first converted object; no pre-fix guest execution claimed",
+    "checks": {
+      "guest/native/run/checks.csv.gz": 1010,
+      "guest/verified/run/checks.csv.gz": 1017
+    },
+    "guest": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "--guest",
+        "--kernel-image=/workspaces/v-inputs/l5-population-spans/bzImage",
+        "--guest-results=/workspaces/repository/results/v-l5-population-spans/guest",
+        "runtime/tests/test_dynamic_epoch_kvm.py"
+      ],
+      "environment": {
+        "RT_DYNAMIC_EPOCH_INPUTS": "/workspaces/v-inputs/l5-population-spans",
+        "RT_DYNAMIC_EPOCH_GROUP": "1",
+        "RT_DYNAMIC_EPOCH_SPANS": "1"
+      },
+      "rc": 0,
+      "seconds": 12.23981701862067
+    },
+    "guest_summary": "..                                                                       [100%]\n2 passed in 11.97s",
+    "make_test": {
+      "rc": 2,
+      "summaries": [
+        "========= 1660 passed, 11 skipped, 100 deselected in 769.22s (0:12:49) =========",
+        "FAIL: eBPFOS compiler :: cases/tools__componentizer__tests__test_btf_readonly_memory.test (1 of 549)",
+        "FAIL: eBPFOS compiler :: cases/tools__componentizer__tests__test_btf_unobserved_arguments.test (2 of 549)",
+        "FAIL: eBPFOS compiler :: cases/tools__componentizer__tests__test_btf_renamed_functions.test (3 of 549)",
+        "FAIL: eBPFOS compiler :: cases/tools__componentizer__tests__test_btf_readonly_records.test (142 of 549)",
+        "Failed Tests (4):",
+        "Testing Time: 192.74s",
+        "Total Discovered Tests: 549",
+        "Unsupported: 199 (36.25%)",
+        "Passed     : 346 (63.02%)",
+        "Failed     :   4 (0.73%)"
+      ]
+    },
+    "scope": "Native snapshot preparation validates declared full storage spans within a population and against supplied prior prepared populations; duplicate/partial overlaps refuse before copying candidate; grouped forward/reverse update aborts before commit; ordinary source versions and enumeration/snapshot/commit/restore remain Native; BTF conversion callbacks verified on verified arm; current addresses, capacities, complete population, lifetime and separate temporary storage remain source contracts; no general alias, allocation or ownership proof"
   }
 }

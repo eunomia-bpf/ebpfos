@@ -7,13 +7,25 @@ struct second_frame {struct rt_epoch_population_header header;unsigned char data
 static struct second_frame second_source,second_target;
 static unsigned int second_layout,second_saved_layout,second_applies,second_undoes;
 static int fail_second,bad_second;
+#ifdef RT_DYNAMIC_SPANS
+static int overlap_second;
+module_param(overlap_second,int,0600);
+#endif
 module_param(second_layout,uint,0400);module_param(second_applies,uint,0400);module_param(second_undoes,uint,0400);
 module_param(fail_second,int,0600);module_param(bad_second,int,0600);
 static int second_prepare(void *buffer,unsigned int bytes)
 {
  int error=rt_epoch_snapshot_begin(&second_snapshot,buffer,bytes);if(error)return error;
  second_saved_layout=second_layout;++second_applies;
- for(unsigned int i=0;i<3;++i){error=rt_epoch_snapshot_add(&second_snapshot,buffer,&second_objects[i]);if(error)return error;}
+ struct rt_epoch_snapshot *previous[]={&snapshot};
+ for(unsigned int i=0;i<3;++i){
+  void *payload=&second_objects[i];
+#ifdef RT_DYNAMIC_SPANS
+  if(READ_ONCE(overlap_second)&&i==0&&snapshot.count)
+   payload=(unsigned char *)snapshot.targets[0]+(overlap_second==2?BYTES/2:0);
+#endif
+  error=rt_epoch_snapshot_add_disjoint(&second_snapshot,buffer,payload,previous,1);if(error)return error;
+ }
  rt_epoch_snapshot_finish(&second_snapshot,buffer);
  if(READ_ONCE(bad_second))((struct second_frame *)buffer)->header.count=4;
  return 0;

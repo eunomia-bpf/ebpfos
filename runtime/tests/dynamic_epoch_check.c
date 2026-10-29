@@ -168,12 +168,28 @@ int main(int argc,char **argv)
  create(5);remove_object(2);create(9);snapshot("before",0);
  put("bad_count",1);check("count_bound",update(link,second,first,callbacks[0],callbacks[1]),-E2BIG);snapshot("after-count-refusal",0);put("bad_count",0);
  put("fail_after",2);check("partial_failure",update(link,second,first,callbacks[0],callbacks[1]),-ECANCELED);snapshot("after-partial",0);put("fail_after",0);
+#ifdef V_SPANS
+ for(unsigned i=1;i<=2;++i){
+  unsigned long commits=value("commits");put("overlap_population",i);
+  check(i==1?"duplicate_object_refused":"overlapping_objects_refused",update(link,second,first,callbacks[0],callbacks[1]),-EEXIST);
+  check("no_overlapping_commit",value("commits"),commits);
+  snapshot(i==1?"after-duplicate":"after-overlap",0);put("overlap_population",0);
+ }
+#endif
  if(grouped){
   unsigned long commits=value("commits");
   put("bad_second",1);check("second_count_bound",update(link,second,first,callbacks[0],callbacks[1]),-E2BIG);
   check("prepare_all_before_commit",value("commits"),commits);snapshot("after-second-count",0);put("bad_second",0);
   put("fail_second",2);check("second_partial_failure",update(link,second,first,callbacks[0],callbacks[1]),-ECANCELED);
   snapshot("after-second-partial",0);put("fail_second",0);
+#ifdef V_SPANS
+  for(unsigned i=1;i<=2;++i){
+   unsigned long commits=value("commits");put("overlap_second",i);
+   check(i==1?"duplicate_population_refused":"overlapping_populations_refused",update(link,second,first,callbacks[0],callbacks[1]),-EEXIST);
+   check("no_cross_population_commit",value("commits"),commits);
+   snapshot(i==1?"after-cross-duplicate":"after-cross-overlap",0);put("overlap_second",0);
+  }
+#endif
  }
  put("hold",1);pid_t child=fork();if(!child){unsigned long result=value("sum");_exit(result==sum()?0:9);}check("old_child",child>0,1);
  for(unsigned i=0;i<1000&&value("ready")!=1;++i)usleep(1000);check("old_frame_ready",value("ready"),1);unsigned long applies=value("applies");
@@ -200,6 +216,15 @@ int main(int argc,char **argv)
   put("second",53);second_a[1]=53;
  }
  create(11);add(3);uint64_t reused=remove_object(5);uint64_t fresh=create(13);remove_object(6);snapshot("new-objects",1);
+#ifdef V_SPANS
+ unsigned long span_commits=value("commits");put("overlap_population",2);
+ check("reverse_overlap_refused",update(link,first,second,callbacks[1],callbacks[0]),-EEXIST);
+ check("no_reverse_overlap_commit",value("commits"),span_commits);snapshot("after-reverse-overlap",1);put("overlap_population",0);
+ if(grouped){
+  put("overlap_second",1);check("reverse_cross_duplicate_refused",update(link,first,second,callbacks[1],callbacks[0]),-EEXIST);
+  check("no_reverse_cross_commit",value("commits"),span_commits);snapshot("after-reverse-cross-duplicate",1);put("overlap_second",0);
+ }
+#endif
  for(unsigned i=0;i<count;++i)if(model[i].id==fresh)check("address_reused",model[i].address,reused);
  model[count-1].b=1ULL<<40;put("last",1ULL<<40);snapshot("before-range-refusal",1);
  check("reverse_range_refused",update(link,first,second,callbacks[1],callbacks[0]),-EINVAL);snapshot("after-range-refusal",1);

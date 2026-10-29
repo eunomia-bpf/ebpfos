@@ -81,9 +81,47 @@ static inline int rt_epoch_snapshot_begin(struct rt_epoch_snapshot *snapshot,voi
  }
  header->count=0;header->reserved=0;return 0;
 }
-static inline int rt_epoch_snapshot_add(struct rt_epoch_snapshot *snapshot,void *frame,void *payload)
+/* Allocation spans, including spare capacity, must be exclusive. Checking only
+ * live field bytes would miss commit's tail clear and rollback's full extent.
+ * Address arithmetic belongs to the stopped Native adapter, never an ordinary
+ * version. It does not prove that an address denotes a live owned allocation.
+ */
+static inline int rt_epoch_snapshot_span(const void *payload,unsigned int bytes)
 {
- if(snapshot->count==snapshot->capacity)return -7;
+ __UINTPTR_TYPE__ address=(__UINTPTR_TYPE__)payload;
+ return !address||!bytes||bytes>(~(__UINTPTR_TYPE__)0)-address?-22:0;
+}
+static inline int rt_epoch_snapshot_overlaps(const struct rt_epoch_snapshot *snapshot,
+                                            const void *payload,unsigned int bytes)
+{
+ unsigned int extent=rt_epoch_snapshot_storage_bytes(snapshot);
+ __UINTPTR_TYPE__ start=(__UINTPTR_TYPE__)payload;
+ for(unsigned int i=0;i<snapshot->count;++i){
+  const void *other=snapshot->targets[i];
+  int error=rt_epoch_snapshot_span(other,extent);if(error)return error;
+  __UINTPTR_TYPE__ base=(__UINTPTR_TYPE__)other;
+  if(start<=base?base-start<bytes:start-base<extent)return -17;
+ }
+ return 0;
+}
+/* Previous populations must have been enumerated and finished earlier in this
+ * same stopped transaction. Supply every prior population before this one can
+ * commit. The grouped callback prepares all of them before its first commit.
+ */
+static inline int rt_epoch_snapshot_add_disjoint(struct rt_epoch_snapshot *snapshot,void *frame,void *payload,
+                                                 struct rt_epoch_snapshot *const *previous,unsigned int previous_count)
+{
+ if(snapshot->ready||!snapshot->targets||!snapshot->backup||(previous_count&&!previous))return -22;
+ if(snapshot->count>=snapshot->capacity)return -7;
+ unsigned int extent=rt_epoch_snapshot_storage_bytes(snapshot);
+ int error=rt_epoch_snapshot_span(payload,extent);if(error)return error;
+ error=rt_epoch_snapshot_overlaps(snapshot,payload,extent);if(error)return error;
+ for(unsigned int i=0;i<previous_count;++i){
+  struct rt_epoch_snapshot *other=previous[i];
+  if(!other||other==snapshot||!other->ready||other->count>other->capacity||
+     (other->count&&!other->targets))return -22;
+  error=rt_epoch_snapshot_overlaps(other,payload,extent);if(error)return error;
+ }
  unsigned int offset=snapshot->count*snapshot->record_bytes;
  snapshot->targets[snapshot->count]=payload;
  rt_epoch_snapshot_copy_bytes(snapshot,snapshot->backup+snapshot->count*rt_epoch_snapshot_storage_bytes(snapshot),
@@ -91,6 +129,8 @@ static inline int rt_epoch_snapshot_add(struct rt_epoch_snapshot *snapshot,void 
  rt_epoch_snapshot_copy(snapshot,rt_epoch_records(frame)+offset,payload);
  ++snapshot->count;return 0;
 }
+static inline int rt_epoch_snapshot_add(struct rt_epoch_snapshot *snapshot,void *frame,void *payload)
+{return rt_epoch_snapshot_add_disjoint(snapshot,frame,payload,0,0);}
 static inline void rt_epoch_snapshot_finish(struct rt_epoch_snapshot *snapshot,void *frame)
 {
  ((struct rt_epoch_population_header *)frame)->count=snapshot->count;snapshot->ready=1;

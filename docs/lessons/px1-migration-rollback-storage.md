@@ -31,6 +31,23 @@ The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and p
 
 Prototype work is listed in [implementation.md](../implementation.md); native/host controls do not establish compiled component execution.
 
+The L5 stopped-snapshot adapter had a related alias failure: a second target
+could start inside the first target's allocation. The host reproduction accepted
+that population and the second commit overwrote part of the first converted
+record. Bounds on each copy and a backup per target did not make those writes
+independent. `epoch_snapshot.h` now rejects overlapping full allocator spans
+before snapshotting the proposed target; grouped source adapters provide all
+previously prepared populations to the same check. Field bounds alone would
+miss overlap in the spare capacity cleared at commit or restored on failure.
+The focused Native/verified-callback KVM cases exercise refusal before commit,
+unchanged live bytes, normal adjacent objects, current-value reversal and
+address reuse. The overlap checks belong to Native link/update preparation,
+not ordinary source calls. Caller-provided lifetimes, allocation extents,
+complete populations and separate temporary storage remain contracts.
+`results/v-l5-population-spans/` and the [lane CSV](../../experiments/v-linking/l5/results.csv)
+retain the actual host failure and KVM outcomes; this is not a general alias or
+ownership proof.
+
 ## Notice it early
 
 Inject failures at several migration offsets and test both state bytes and old dispatch after abort.
