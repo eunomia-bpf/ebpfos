@@ -1,0 +1,23 @@
+{
+  "item": "C5",
+  "status": "in_progress",
+  "class": "native frame and return address; completed W4 first stops",
+  "production_rule": "p-x86-lower finishes depth-zero frameaddress/returnaddress through existing KOperations. If no supplied table exists and matching image BTF is provided, shared descriptor ABI discovery supplies the same full known-instruction table as the earlier pass. Supplied bindings stay authoritative.",
+  "source": "experiments/wk-whole-kernel/w4/native-functions",
+  "recorded_component_entries": 39,
+  "shared_ABI_matcher": "tools/componentizer/idioms/koperation_descriptors.h",
+  "architecture_pass": "tools/componentizer/plan/x86_ir_pass.cpp",
+  "new_KOperations": 0,
+  "runtime_checks_added": 0,
+  "result_contract": "raw unsigned scalar bits; no pointer capability, ownership, lifetime or memory-access permission",
+  "kernel_image": "/workspaces/ebpfos-p-inputs/c5/native-runtime-v2/bzImage",
+  "matching_image_BTF": "/workspaces/ebpfos-p-inputs/c5/native-runtime-v2/vmlinux",
+  "codegen": "/workspaces/ebpfos-p-inputs/c5/bit-count-codegen-v2",
+  "compiler": "modified upstream LLVM BPF18.1.3; Clang Ubuntu18.1.3 frontend",
+  "native_oracle": "frame_probe.c compiled separately for native x86; compare address relations rather than numeric addresses of distinct code/stack instances",
+  "host_test": "tools/componentizer/whole_kernel/test_frame_probe.py",
+  "KVM_test": "tools/componentizer/whole_kernel/test_frame_probe_guest.py",
+  "raw": "results/p-c5/frame-guest-v5",
+  "function_tiers": "frame-functions.csv",
+  "whole_image_gain": "unmeasured; WK owns census and no duplicate whole-image or frozen-list run was started"
+}

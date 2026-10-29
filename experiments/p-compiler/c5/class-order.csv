@@ -2,7 +2,7 @@ rank,compiler_stage,recorded_failures,population,record_source,action
 1,native-import-register-ABI-description,7439,W4 components with overlapping private holders,experiments/wk-whole-kernel/w4/analysis.md,EXTRACT generic C ABI descriptions are merged in 6c30cc66b7; C4 lowering implemented; fresh gain unmeasured
 2,native-entry-availability,4502,W4 components with overlapping private holders,experiments/wk-whole-kernel/w4/analysis.md,Live entry and attached or boot-only packaging; AOTALL covers boot/source preparation
 3,kernel-globals,2335,W4 components with overlapping private holders,experiments/wk-whole-kernel/w4/analysis.md,Native ELF binding and generic storage rules landed; actual type and lifetime mismatches stay native; whole-image gain unmeasured
-4,codegen,1178,W4 components with overlapping private holders,experiments/wk-whole-kernel/w4/analysis.md,Current generic rule: register-only integer zero counts; see bit-count-classes.csv. Unlowerable assembly remains whole native.
+4,codegen,1178,W4 components with overlapping private holders,experiments/wk-whole-kernel/w4/analysis.md,Integer zero counts merged; frame/return-address intrinsics now use existing KOperations in production; see bit-count-classes.csv; whole-image gain unmeasured
 5,native-entry-physical-ABI,873,W4 components with overlapping private holders,experiments/wk-whole-kernel/w4/analysis.md,C4 lowering and EXTRACT metadata repair are merged; fresh gain unmeasured
 6,native-BTF-entry,47,W4 components with overlapping private holders,experiments/wk-whole-kernel/w4/analysis.md,Native declaration intake
 7,native-import-binding,2,W4 components with overlapping private holders,experiments/wk-whole-kernel/w4/analysis.md,Native boundary bindings

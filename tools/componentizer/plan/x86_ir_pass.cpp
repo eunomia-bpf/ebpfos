@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Inventory target-dependent calls in normal x86 Kbuild IR.
 #include "../idioms/local_suffix_sets.h"
+#include "../idioms/frame_addresses.h"
+#include "../idioms/koperation_descriptors.h"
 #include "../scope/callx.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/DIBuilder.h"
@@ -1202,6 +1204,23 @@ struct Lower : PassInfoMixin<Lower> {
         }
     }
     const bool x86Source = Triple(M.getTargetTriple()).getArch() == Triple::x86_64;
+    // Direct source-component compilation can reach these intrinsics without
+    // the earlier whole-image descriptor pass. Use that same ABI matcher;
+    // a supplied binding table remains authoritative, including missing IDs.
+    if (x86Source && !M.getNamedMetadata("ebpfos.koperation.bindings")) {
+      bool frames=false;
+      for (Function &function:M) {
+        for (Instruction &instruction:instructions(function))
+          if (auto *call=dyn_cast<IntrinsicInst>(&instruction))
+            frames |= call->getIntrinsicID()==Intrinsic::frameaddress ||
+                      call->getIntrinsicID()==Intrinsic::returnaddress;
+        if (frames)break;
+      }
+      if (frames)if (const char *path=std::getenv("EBPFOS_TYPE_BTF")) {
+        ebpfos::BTF image(path);
+        if (image.data)koperation_data::bindDescriptors(M,image);
+      }
+    }
     // Record source DF facts before replacing any calls or changing the CFG.
     // C entries establish DF=0; set/unknown paths cannot authorize MOVS/STOS.
     SmallPtrSet<const CallBase *,32> clearDirectionSites;
@@ -1231,6 +1250,7 @@ struct Lower : PassInfoMixin<Lower> {
     }
     unsigned pushf64BtfId = koperation_data::descriptorId(M, "pushf64");
     unsigned changed = ebpfos::lowerBufferSuffixSets(M), unmapped = 0;
+    if (x86Source) changed += x86_effects::lowerFrameAddresses(M);
     if (x86Source) changed += runtime_constants::lower(M);
     if (x86Source)
       for (Function &function : M)

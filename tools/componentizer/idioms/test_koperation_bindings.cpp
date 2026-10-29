@@ -56,22 +56,22 @@ int main(int argc, char **argv) {
   if (!image.data) return 4;
   unsigned checks = 0;
   auto expect = [&](bool actual, bool wanted) { ++checks; if (actual != wanted) std::abort(); };
-  expect(matchesAbi(image, cpuid, "u64(u32,u32,u64*)"), true);
-  expect(matchesAbi(image, bit64, "u64(u64*,u64)"), true);
-  expect(matchesAbi(image, recordFunction, "u64(struct10{0:u16;2:u64}*)"), true);
-  expect(matchesAbi(image, paddedFunction, "u64(struct10{0:u16;2:u64}*)"), false);
-  expect(matchesAbi(image, signedFunction, "u64(struct10{0:u16;2:u64}*)"), false);
+  expect(koperation_data::matchesDescriptorAbi(image, cpuid, "u64(u32,u32,u64*)"), true);
+  expect(koperation_data::matchesDescriptorAbi(image, bit64, "u64(u64*,u64)"), true);
+  expect(koperation_data::matchesDescriptorAbi(image, recordFunction, "u64(struct10{0:u16;2:u64}*)"), true);
+  expect(koperation_data::matchesDescriptorAbi(image, paddedFunction, "u64(struct10{0:u16;2:u64}*)"), false);
+  expect(koperation_data::matchesDescriptorAbi(image, signedFunction, "u64(struct10{0:u16;2:u64}*)"), false);
   for (StringRef abi : {"u64(struct9{0:u16;2:u64}*)", "u64(struct10{0:u16;3:u64}*)",
                        "u64(struct10{0:u32;2:u64}*)", "u64(struct10{0:u16}*)",
                        "u64(struct10{0:u16;2:u64})", "u64(struct10{bad:u16;2:u64}*)"})
-    expect(matchesAbi(image, recordFunction, abi), false);
+    expect(koperation_data::matchesDescriptorAbi(image, recordFunction, abi), false);
   for (StringRef abi : {"u32(u64*,u64)", "u64(u32*,u64)", "u64(u64*,u32)",
                         "u64(u64,u64)", "u64(u64*)"})
-    expect(matchesAbi(image, bit64, abi), false);
+    expect(koperation_data::matchesDescriptorAbi(image, bit64, abi), false);
   for (StringRef abi : {"u32(u32,u32,u64*)", "u64(u64,u32,u64*)",
                         "u64(u32,u32,u32*)", "u64(u32,u32,u64)",
                         "u64(u32,u32)", "u64(u32,u32,u64*)suffix"})
-    expect(matchesAbi(image, cpuid, abi), false);
+    expect(koperation_data::matchesDescriptorAbi(image, cpuid, abi), false);
   setenv("EBPFOS_TYPE_BTF", argv[1], 1);
   setenv("P_X86_KOP_CPUID_BTF_ID", "777", 1);
   setenv("P_X86_KOP_PUSHF64_BTF_ID", "777", 1);

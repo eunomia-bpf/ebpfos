@@ -45,6 +45,11 @@ connects a discovered component catalog to that preparation. The recipe gives
 path placeholders. `environment` supplies compiler inputs such as
 `EBPFOS_TYPE_BTF`; `codegen` defaults to `llc-18`. Use the shared architecture
 lowering and native kernel storage passes, with the matching image BTF.
+The architecture pass also finishes depth-zero frame and return-address
+intrinsics through their existing KOperations. With matching-image BTF and
+no supplied binding table, it uses the shared descriptor ABI matcher; a
+supplied table stays authoritative. The results remain raw scalar address
+bits and grant no object or stack access permission.
 Set `native_image` to the matching `vmlinux` ELF when the type input is detached
 BTF. The compiler passes it as `EBPFOS_NATIVE_IMAGE`; the storage pass reads
 that image's BTF, local symbols, allocation extents and DWARF together.

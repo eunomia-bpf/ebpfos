@@ -1,0 +1,6 @@
+function,tier,scope_options_used,verification,static_caller_context_fallback,contract
+frame_probe,ordinary,none,entry,0,source context; frame observations only
+frame_bits,ordinary,none,global verified once,0,scalar parameter and raw scalar result; no pointer capability
+return_bits,ordinary,none,global verified once,0,scalar parameter and raw scalar result; no pointer capability
+same_site,ordinary,none,global verified once,0,scalar parameter and raw scalar result; no pointer capability
+frame_dereference,not_loaded,none,ordinary verifier rejects raw scalar dereference,0,no memory capability from frame address

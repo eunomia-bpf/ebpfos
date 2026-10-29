@@ -27,3 +27,13 @@ protocol instead of a version or identity check. The final existing-image
 replays exercise both old and new cgroup-info layouts; they do not establish
 operations-map execution on the blocked new image. Repository execution
 requirements remain in [AGENTS.md](../../AGENTS.md).
+
+The P frame-address guest hit the inverse form in `bpf_prog_info`: its first
+query filled several array counts, but its second request allocated only JIT
+bytes, function lengths and function records. Reusing the first structure
+left other nonzero counts without output buffers and returned `EFAULT` after
+the program had verified. A fresh zeroed structure requesting only the
+allocated outputs completes the native frame comparison and the rejected raw
+pointer read. This repairs the guest query, not the compiled function. Both
+failed requests and the final run are retained in [P's CSV](../../experiments/p-compiler/results.csv)
+under `p-c5/frame-guest-v3` through `p-c5/frame-guest-v5`.
