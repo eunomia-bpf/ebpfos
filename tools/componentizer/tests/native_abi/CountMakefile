@@ -1,0 +1,2 @@
+obj-m += p_count_calls.o
+p_count_calls-y := count_module.o

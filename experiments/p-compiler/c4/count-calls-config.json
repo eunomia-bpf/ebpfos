@@ -1,0 +1,25 @@
+{
+  "tools/componentizer/tests/native_abi": [
+    "--work",
+    "/var/tmp/ebpfos-p/c4/count-calls-v2",
+    "--out",
+    "/workspaces/repository/results/p-c4/count-calls-v2",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/count-calls-v1-image/bzImage",
+    "--kernel-build",
+    "/var/tmp/ebpfos-p/c4/kernel-build",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c4/production-codegen",
+    "--pahole",
+    "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole"
+  ],
+  "configuration": {
+    "tier": "ordinary verifier; source argument indices mapped to native ABI register/stack locations",
+    "status": "C4 pointer-bearing record contracts remain open",
+    "kernel_commit": "b1b0c9e7a68da9fa2ff9a4e3b0415d1825c045d6; merged source; preserved image excludes concurrent U/V changes",
+    "kernel_source": "/workspaces/ebpfos-p-inputs/c4/kernel-source",
+    "kernel_patch": "/workspaces/ebpfos-p-inputs/c4/count-calls-kernel.patch",
+    "image": "/workspaces/ebpfos-p-inputs/c4/count-calls-v1-image",
+    "full_suite": "results/p-c4/make-test-count-calls-v1.log"
+  }
+}
