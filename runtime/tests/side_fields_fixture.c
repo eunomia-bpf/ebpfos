@@ -4,6 +4,22 @@
 #include <linux/proc_fs.h>
 #define SIDE_ENTRY __attribute__((__noinline__,patchable_function_entry(5,0))) __visible notrace
 #include "side_fields_functions.h"
+#ifdef SIDE_RETAINED
+#include <linux/spinlock.h>
+#include <linux/refcount.h>
+#include <linux/list.h>
+struct side_guard {spinlock_t lock;refcount_t refs;struct list_head node;};
+static struct side_guard guard;
+static unsigned int retained_checks;
+module_param(retained_checks,uint,0400);
+static int retained_valid(void)
+{
+ if(rt_side_state.guard!=&guard||rt_side_state.cookie.magic!=0xfeed1234UL||
+    rt_side_state.cookie.inverse!=~0xfeed1234UL||refcount_read(&guard.refs)!=1||
+    !list_empty(&guard.node)||!spin_trylock(&guard.lock))return 0;
+ spin_unlock(&guard.lock);++retained_checks;return 1;
+}
+#endif
 struct side_operations {
  unsigned long prefix;
  side_word (*add)(side_word);
@@ -25,10 +41,21 @@ NOKPROBE_SYMBOL(rt_side_add);NOKPROBE_SYMBOL(rt_side_read);
 static ssize_t values(struct file *file,char __user *buffer,size_t count,loff_t *position)
 {
  char text[96];side_word result=rt_side_add(3),read=rt_side_read(0);
+#ifdef SIDE_RETAINED
+ if(!retained_valid())return -EUCLEAN;
+#endif
  int size=scnprintf(text,sizeof(text),"%lu,%lu,%lu\n",rt_side_state.value,result,read);
  return simple_read_from_buffer(buffer,count,position,text,size);
 }
 static const struct proc_ops operations={.proc_read=values};
-static int __init start(void){return proc_create("rt_side_probe",0400,NULL,&operations)?0:-ENOMEM;}
+static int __init start(void)
+{
+#ifdef SIDE_RETAINED
+ spin_lock_init(&guard.lock);refcount_set(&guard.refs,1);INIT_LIST_HEAD(&guard.node);
+ rt_side_state.guard=&guard;
+ rt_side_state.cookie.magic=0xfeed1234UL;rt_side_state.cookie.inverse=~0xfeed1234UL;
+#endif
+ return proc_create("rt_side_probe",0400,NULL,&operations)?0:-ENOMEM;
+}
 static void __exit finish(void){remove_proc_entry("rt_side_probe",NULL);}
 module_init(start);module_exit(finish);MODULE_LICENSE("GPL");

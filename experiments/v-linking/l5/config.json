@@ -384,5 +384,25 @@
       "group-guest-native": 758,
       "group-guest-verified": 766
     }
+  },
+  "retained_static_fields": {
+    "inputs": "/workspaces/v-inputs/l5-retained",
+    "raw": "results/v-l5-retained",
+    "image": "/workspaces/v-inputs/l5-bpf-epoch/bzImage",
+    "executed_kernel_base": "a2e8ab443 plus prior V changes and BPF epoch exports (52160e711)",
+    "compiler": "Clang/LLVM 18.1.3; LLVM source/IR type comparison reused from component_link/unit_types.h; standard BPF target and libbpf CO-RE",
+    "policy": "ComponentVersion.build_layout: CO-RE then static scalar side storage then native binding; no migration fallback without its separate contract",
+    "retained": "unaccessed pointer to a native guard and an aggregate cookie stay in the bound native object; guard has an initialized Linux spinlock, refcount and list",
+    "tiers": "changed ordinary entry versions verified eBPF; native object, guard initialization and diagnostic probe remain staged; no native conversion involved",
+    "scope": "closed scalar static-object users with unchanged source/IR types for unused fields; no arbitrary pointer/aggregate access, owned-population discovery, dynamic added fields or whole-image gain",
+    "checks": {
+      "side-guest02": 77,
+      "core-guest": 16
+    },
+    "native_guard_checks": {
+      "side-guest02": 9,
+      "core-guest": 4
+    },
+    "tests": "1606 host passed;10 skipped;346 compiler passed;201 unsupported; both focused KVM runs pass"
   }
 }

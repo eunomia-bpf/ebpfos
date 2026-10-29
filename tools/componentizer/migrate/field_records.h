@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "llvm/Analysis/ValueTracking.h"
+#include "../component_link/unit_types.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/IRBuilder.h"
@@ -38,6 +39,18 @@ std::map<std::string,uint64_t> offsets(GlobalVariable &global) {
  return result;
 }
 struct Field {std::string name;uint64_t offset,size;unsigned index;DIType *debug;Type *type;};
+bool scalarInteger(const Field &field) {
+ auto *scalar=dyn_cast_or_null<DIBasicType>(plain(field.debug));
+ return scalar && (field.size==1||field.size==2||field.size==4||field.size==8) &&
+  scalar->getSizeInBits()==field.size*8 && field.type->isIntegerTy(field.size*8) &&
+  (scalar->getEncoding()==dwarf::DW_ATE_unsigned||scalar->getEncoding()==dwarf::DW_ATE_signed);
+}
+bool sameFieldType(const Field &a,const Field &b) {
+ std::set<std::pair<DIType *,DIType *>> seen;
+ std::set<std::pair<Type *,Type *>> irSeen;
+ return a.size==b.size && component_link::sameUnitType(a.type,b.type,irSeen) &&
+  component_link::sameSourceType(a.debug,b.debug,seen);
+}
 struct Record {GlobalVariable *global;DIGlobalVariableExpression *debug;std::map<std::string,Field> fields;};
 Record record(GlobalVariable &global,const DataLayout &layout) {
  auto *type=dyn_cast<StructType>(global.getValueType());
@@ -49,20 +62,20 @@ Record record(GlobalVariable &global,const DataLayout &layout) {
  Record result{&global,info[0],{}};auto *positions=layout.getStructLayout(type);
  for(auto *node:debug->getElements())if(auto *member=dyn_cast<DIDerivedType>(node)) {
   if(member->getTag()!=dwarf::DW_TAG_member)continue;
-  auto *scalar=dyn_cast_or_null<DIBasicType>(plain(member->getBaseType()));
   auto bits=member->getSizeInBits();
-  if(!scalar||!member->getName().size()||member->isBitField()||member->getOffsetInBits()%8||
-     (bits!=8&&bits!=16&&bits!=32&&bits!=64)||scalar->getSizeInBits()!=bits||
-     (scalar->getEncoding()!=dwarf::DW_ATE_unsigned&&scalar->getEncoding()!=dwarf::DW_ATE_signed))
-   throw std::runtime_error("field relocation requires byte-aligned full-width integers");
+  if(!member->getBaseType()||!member->getName().size()||member->isBitField()||
+     member->getOffsetInBits()%8||!bits||bits%8)
+   throw std::runtime_error("field relocation needs named complete byte-aligned members");
   unsigned index=type->getNumElements();
   for(unsigned i=0;i<type->getNumElements();++i)
-   if(positions->getElementOffsetInBits(i)==member->getOffsetInBits()&&type->getElementType(i)->isIntegerTy(bits))index=i;
+   if(positions->getElementOffsetInBits(i)==member->getOffsetInBits()&&type->getElementType(i)->isSized()&&
+      !layout.getTypeAllocSizeInBits(type->getElementType(i)).isScalable()&&
+      layout.getTypeAllocSizeInBits(type->getElementType(i))==bits)index=i;
   if(index==type->getNumElements())throw std::runtime_error("source field has no exact IR cell");
   Field field{member->getName().str(),member->getOffsetInBits()/8,bits/8,index,member->getBaseType(),type->getElementType(index)};
   if(!result.fields.emplace(field.name,field).second)throw std::runtime_error("ambiguous field name");
  }
- if(result.fields.empty())throw std::runtime_error("empty scalar record");
+ if(result.fields.empty())throw std::runtime_error("empty source record");
  return result;
 }
 bool retention(User *value,std::set<User *> seen={}) {
@@ -93,7 +106,7 @@ std::vector<Access> accesses(Record &record,const DataLayout &layout) {
    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(pointer,offset,layout);
    Field *field=nullptr;
    for(auto &[name,candidate]:record.fields)if(offset>=0&&candidate.offset==uint64_t(offset)&&
-      candidate.size*8==type->getIntegerBitWidth())field=&candidate;
+      candidate.size*8==type->getIntegerBitWidth()&&scalarInteger(candidate))field=&candidate;
    if(base!=record.global||!field)throw std::runtime_error("access is not one complete scalar field");
    result.push_back({memory,field});
   }

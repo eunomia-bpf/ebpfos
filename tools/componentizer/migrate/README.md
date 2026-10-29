@@ -67,7 +67,7 @@ the image BTF describe the running allocation. Both transforms share source
 record/access discovery and the original writer collector in `field_records.h`.
 `migrate build-layout-fields DIRECTORY` builds the three compiler tools.
 
-`core_fields.cpp` handles named static scalar records with the same fields at
+`core_fields.cpp` handles scalar users of named static records with the same fields at
 changed offsets. It emits standard preserve-access intrinsics and runs LLVM's
 upstream BPF O0 pipeline to produce CO-RE relocation constants. libbpf resolves
 them against live kernel/module BTF before verification. Only the original
@@ -84,7 +84,13 @@ source member names and rewrites every retained access to the original native
 object, including changed offsets; only additions become `.data.side.*`
 integer cells. Atomic and volatile instructions retain their ordering. It
 refuses escaping addresses, partial/aggregate accesses and changed retained
-representations; unrelated unchanged globals do not block this class. The
+representations; unrelated unchanged globals do not block this class.
+Unaccessed retained pointer and aggregate fields are allowed when their source
+and IR types match in both versions. This includes unchanged qualifiers,
+address spaces and complete nested layouts; source typedef aliases remain
+aliases. These members stay in native storage. The passes still lower only
+whole integer field accesses; pointer/aggregate accesses and non-integer
+additions refuse, rather than acquiring new pointer authority. The
 original source's writes are carried to the native storage binder, which emits
 function BTF tags only after resolving the original allocation. The component
 loader binds those tags to final `func_info` owners before verification.

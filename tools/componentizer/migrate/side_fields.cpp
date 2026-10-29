@@ -42,10 +42,10 @@ int main(int argc,char **argv) {
    for(auto &[name,field]:before.fields) {
     auto found=after.fields.find(name);
     if(found==after.fields.end())throw std::runtime_error("removed field requires migration");
-    auto *a=cast<DIBasicType>(plain(field.debug)),*b=cast<DIBasicType>(plain(found->second.debug));
-    if(field.size!=found->second.size||a->getEncoding()!=b->getEncoding())throw std::runtime_error("changed field representation requires migration");
+    if(!sameFieldType(field,found->second))throw std::runtime_error("changed field representation requires migration");
    }
    for(auto &[name,field]:after.fields)if(!before.fields.count(name)) {
+    if(!scalarInteger(field))throw std::runtime_error("added side field needs a full-width integer");
     if(!isa_and_nonnull<ConstantInt>(global.getInitializer()->getAggregateElement(field.index)))
      throw std::runtime_error("added scalar needs a constant initial value");
     added.insert(name);

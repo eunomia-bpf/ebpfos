@@ -44,8 +44,7 @@ int main(int argc,char **argv) {
    bool moved=false;
    for(auto &[name,field]:old.fields) {
     auto &other=next.fields.at(name);
-    auto *a=cast<DIBasicType>(plain(field.debug)),*b=cast<DIBasicType>(plain(other.debug));
-    if(field.size!=other.size||a->getEncoding()!=b->getEncoding())
+    if(!sameFieldType(field,other))
      throw std::runtime_error("changed field representation requires migration");
     moved|=field.offset!=other.offset;
    }

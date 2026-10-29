@@ -38,9 +38,15 @@ echo "$module_rc" > /output/rmmod.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 exit "$module_rc"
 '''
+    if os.environ.get('RT_CORE_FIELDS_RETAINED'):
+        launch=launch.replace('attempt=0',
+            '/bin/busybox cat /sys/module/side_fields_fixture/parameters/retained_checks > /output/retained-checks.txt\nattempt=0')
     (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch),indent=2)+'\n')
     guest(tmp_path,raw,image,files,launch,'run',memory_mib=2048,timeout_seconds=180,retire_staging=True)
     def read(name):return gzip.decompress((raw/'run'/(name+'.gz')).read_bytes()).decode()
     for name in ['insmod','controller','rmmod']:assert read(name+'.rc').strip()=='0',read(name+'.stderr')
     checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
     assert checks and all(row['passed']=='1'for row in checks)
+    if os.environ.get('RT_CORE_FIELDS_RETAINED'):
+        probes=[line for line in read('controller.stdout').splitlines() if len(line.split(','))==4]
+        assert probes and int(read('retained-checks.txt'))>=len(probes)

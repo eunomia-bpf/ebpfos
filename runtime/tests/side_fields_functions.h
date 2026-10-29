@@ -1,5 +1,9 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 typedef unsigned long side_word;
+#ifdef SIDE_RETAINED
+struct side_guard;
+struct side_cookie {side_word magic,inverse;};
+#endif
 struct side_object {
 #if defined(SIDE_CORE_LAYOUT) && SIDE_CORE_LAYOUT
  side_word other;
@@ -14,6 +18,10 @@ struct side_object {
 #endif
 #endif
  side_word value;
+#ifdef SIDE_RETAINED
+ struct side_guard *guard;
+ struct side_cookie cookie;
+#endif
 #if defined(SIDE_CORE_LAYOUT) && !SIDE_CORE_LAYOUT
  side_word other;
 #endif

@@ -414,6 +414,13 @@ the running objects. The optional `tools` directory comes from
 `migrate build-layout-fields`; the default builds it in the supplied work
 directory. Changed representations and escaping objects refuse preparation;
 a migration still requires the existing epoch API and its ownership contract.
+The surrounding record may retain pointer and aggregate members. Their source
+and IR field types must match, including pointer qualifiers and nested layouts;
+only complete integer field accesses are lowered by these two static passes.
+An unused retained member stays in the native object, even when its source
+offset changes around an added or relocated scalar. No pointer, aggregate,
+lock, list or reference state is copied to side storage. Added non-integer
+fields and accesses through these retained members still refuse this path.
 
 Added scalar fields of static objects can be lowered by
 `migrate/side_fields.cpp` before the ordinary native storage binder and component
