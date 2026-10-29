@@ -1,5 +1,36 @@
 # F4: paper and related work
 
+The queued-format paper extension is merged in
+`a65fa06ef63d1b23eb16983936ca5fb4e7d132dd`. The paper states local format
+compatibility for in-flight messages, producer shutdown with retained format
+contracts, drained format retirement, finite decoder/reference trace equality
+and infinite refinement. It names retained-reader delivery without queue/state
+rewind and the checked neighbor-only compatibility counterexample. Each added
+theorem names its completed Lean proof. The shared-record/retained-field and
+joined node/queue/acknowledged-storage instances state their exact interfaces.
+
+The supplied RELWORK positioning and larger-contribution section explain why
+retained formats count as coexisting state even after code stops. They preserve
+all eleven rounds and partial-reading limits, add no literature search and
+make no priority claim for backward compatibility or message-format retention.
+The native fixed-layout queued-message example demonstrates both deployment
+directions and the 11-to-12 mismatch; it supplies no extracted C/serializer,
+general native queue, malformed-input or network progress proof. A compatible
+old reader enables one model delivery step, not a delivery-time guarantee.
+
+`make formal` and host Tectonic pass. The host log is
+`results/formal-queued-paper/host-paper-build.log`. Final frozen proofs and
+paper build together in real KVM at `results/formal-queued-paper/paper/`, with
+formal=0 and paper=0; queued-config.json retains source/runtime inputs and
+launch. Existing underfull/rerun warnings remain in the raw output. Full root
+tests passed at `results/formal-channels/make-test.log`: 1,581 host passes,
+eight skips, 76 deselections, 346 lit passes and 201 unsupported. The added
+standalone C example builds with -Wall -Wextra -Werror -static and passes KVM;
+the final instance guest at `results/formal-queued-instances/instances/` checks
+all new proofs and exits zero for all five native illustrations. This completes
+F1 through F4 for the queued-resource extension, with general native queue and
+serializer correspondences still recorded as open instance work.
+
 The mixed-trust/private-work paper extension is merged in
 `f1e9586163145c8480c581fc374d14676bfc6bf7`. The paper names the mixed-trust
 fair/bounded response theorem and checked-obligation persistence from any
