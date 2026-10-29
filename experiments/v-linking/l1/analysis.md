@@ -1,30 +1,55 @@
-L1 is merged and passes make test and real KVM transactions. Inactive ftrace entry NOPs and compiler-reserved entries use the same journal batch, including mixed sets. Cold ownership refuses conflicting tracing, filter changes and probes; detach restores the original text and releases that ownership. Native, verified and trusted program objects share create/update/detach/pin, with native ABI checks and stack-checked retirement. Trusted pointer results carry no verifier proof. The lane CSV records the successful final runs, the earlier trusted-pointer load failure and its fix, two kernel compile failures and the preparation failures. The final standard suite passes 1,554 host tests and 346 lit tests, with five skips, 48 guest deselections and 201 unsupported lit cases explicit. These are source-built fixtures, not whole-image execution or new Linux verification claims. WK W2 owns whole-image publication. Raw output remains under results/v-l1 until this milestone extract is pushed; reusable source, images, SDK and modules are under /workspaces/v-inputs/l1.
+# L1: entry-replacement bpf_link
 
-The question was whether one entry-replacement bpf_link could publish Native,
-verified and trusted versions through the existing journal, including reserved
-and ftrace sites, while supporting update, detach and pin without retaining the
-ioctl interface.
+## Question
 
-The setup used the source-built x86-64 KVM image and modules in
-`/workspaces/v-inputs/l1`, kernel `76d86bdc9dd778db004f5b45515bfdbeb5e7f248`,
-Clang/LLVM/LLD 18.1.3 and pahole 1.31. The fixtures use two entry targets and five
-staged Native programs per final run. The saved [configuration](config.json)
-and [CSV](results.csv) describe these historical runs; no new guest or census
-was executed for this report. The configuration does not record guest RAM or
-vCPU counts, so this report assigns neither retrospectively.
+Can one entry-replacement `bpf_link` publish Native, verified and trusted
+programs over the existing journal, with multi-target create, update, detach
+and pin, while removing the ioctl interface?
 
-| Final KVM case | Targets | Staged Native programs | Assertions | Result |
-|---|---:|---:|---:|---|
-| Reserved entries | 2 | 5 | 200 | Pass |
-| Ftrace entries | 2 | 5 | 287 | Pass |
-| Mixed entries | 2 | 5 | 287 | Pass |
-| Trusted arm | 2 | 5 | 300 | Pass |
-| Final make test | — | — | 1,554 host; 346 compiler | Pass; 5 host skips, 48 guest deselections, 201 unsupported compiler cases |
+## Setup
 
-The limits are fixture scope, Native source trust and trusted-program load
-without a verifier safety proof. The initial trusted pointer ABI rejection,
-SDK/module preparation errors and failed builds remain in the CSV; the final
-success does not erase them. Whole-image publication and Linux-function tier
-counts belong to WK W2. The conclusion is that L1's entry-link interface is
-implemented and exercised in KVM; it establishes no whole-kernel verification
-or general layout-migration result.
+The recorded x86-64 KVM runs used kernel
+`76d86bdc9dd778db004f5b45515bfdbeb5e7f248`, parent implementation
+`b0a337a6fa6516a1ed0f495ba55ffe8194bc1f5b`, Clang/LLVM/LLD 18.1.3 and pahole
+1.31. Source, image, SDK and modules were retained under
+`/workspaces/v-inputs/l1`; raw output was recorded under `results/v-l1`.
+Each final guest case used two entry targets, one link and five staged Native
+programs. The [configuration](config.json) does not record RAM or vCPU counts;
+they are not reconstructed here. This report uses the existing [CSV](results.csv)
+and evidence; it adds no execution or census.
+
+## Results
+
+| Existing CSV run | KVM assertions | Targets / links | Result |
+|---|---:|---:|---|
+| `final/reserved` | 200 | 2 / 1 | Pass |
+| `final/ftrace` | 287 | 2 / 1 | Pass |
+| `final/mixed` | 287 | 2 / 1 | Pass |
+| `final/trusted` | 300 | 2 / 1 | Pass |
+| `make-test-pointer` | 1,554 host; 346 compiler | — | Pass; 5 host skips, 48 guest deselections, 201 unsupported compiler cases |
+
+Reserved entries and leased ftrace entry NOPs use the same journal batch,
+including mixed sets. Create, expected-version update, detach and pin operate
+through program and link fds. Cold preparation refuses conflicting tracing,
+filters and probes; detach restores the original text. Stack checks govern
+retirement. Native ABI checks and trusted pointer results use the same link
+interface. The ioctl journal interface is removed.
+
+## Limits
+
+These are source-built fixtures, not whole-image execution. Native bodies
+remain staged exceptions; trusted loading supplies no verifier safety proof.
+WK W2 owns whole-image publication and its function counts. General layout
+migration is outside L1.
+
+The CSV retains two kernel compile failures, the initial trusted pointer ABI
+rejection and SDK/module preparation failures. The SDK header-install stderr
+was overwritten by a later build, as the CSV explicitly records; this report
+cannot supply that lost log. Final success does not erase those failures.
+
+## Conclusion
+
+The recorded KVM transactions establish L1's journal-backed entry-link
+operations for the tested reserved, ftrace and mixed entries. The implementation
+is merged and its recorded `make test` passed; no whole-kernel verification
+claim follows from these fixtures.
