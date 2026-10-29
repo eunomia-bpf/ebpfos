@@ -2468,7 +2468,25 @@
       "rc": 2,
       "seconds": 1091.9652988910675,
       "reason": "compiler phase passed 357/555 with 198 unsupported; host failed stale .noinstr.text assertion while AOT owner added per-function section families; owner has updated current test and kernel .noinstr wildcard; V does not edit AOT source/test"
-    }
+    },
+    "make_test": {
+      "command": [
+        "make",
+        "-j2",
+        "test",
+        "LIT_JOBS=4"
+      ],
+      "rc": 0,
+      "seconds": 1095.8994780872017,
+      "summaries": [
+        "Testing Time: 589.34s",
+        "Total Discovered Tests: 555",
+        "Unsupported: 198 (35.68%)",
+        "Passed     : 357 (64.32%)",
+        "======== 1709 passed, 16 skipped, 127 deselected in 1092.48s (0:18:12) ========="
+      ]
+    },
+    "aot_current_controls": "..                                                                       [100%]\n2 passed in 21.70s"
   },
   "native_side_group_preparation": {
     "inputs": "/workspaces/v-inputs/l5-object-side-batch",
@@ -2493,6 +2511,23 @@
       "seconds": 14.658598399721086
     },
     "checks": 677,
-    "scope": "Native first-use side-group preparation under complete owner exclusion and alias drain; late constructor failure removes newly created groups in reverse order, keeps existing groups/current fields and all outputs; compatible shared group IDs reuse one payload; successful group state survives later representation refusal; ordinary methods unchanged; allocation/cleanup and callback lifetime remain Native contracts; no selection/binding or compiler field lowering; no new eBPF admission or whole-image count; L5 stays in progress"
+    "scope": "Native first-use side-group preparation under complete owner exclusion and alias drain; late constructor failure removes newly created groups in reverse order, keeps existing groups/current fields and all outputs; compatible shared group IDs reuse one payload; successful group state survives later representation refusal; ordinary methods unchanged; allocation/cleanup and callback lifetime remain Native contracts; no selection/binding or compiler field lowering; no new eBPF admission or whole-image count; L5 stays in progress",
+    "make_test": {
+      "command": [
+        "make",
+        "-j2",
+        "test",
+        "LIT_JOBS=4"
+      ],
+      "rc": 0,
+      "seconds": 1095.8994780872017,
+      "summaries": [
+        "Testing Time: 589.34s",
+        "Total Discovered Tests: 555",
+        "Unsupported: 198 (35.68%)",
+        "Passed     : 357 (64.32%)",
+        "======== 1709 passed, 16 skipped, 127 deselected in 1092.48s (0:18:12) ========="
+      ]
+    }
   }
 }
