@@ -42,8 +42,8 @@ Nothing is inserted on an ordinary call path that the original Linux
 function did not run. Checks happen at load or link time. Compiler and linker
 rules are generic, with one framework for all versions and bindings.
 A compiled function stays native only when the LLVM BPF backend cannot emit
-it, when it needs an instruction with no eBPF form and no existing KOperation,
-or when the JIT cannot emit it. A verifier rejection places it in the trusted
+it or the JIT cannot emit it. Inline assembly is carried as native instruction
+bytes in the trusted tier; a KOperation is needed only for the verified tier. A verifier rejection places it in the trusted
 tier, not in native. No tool refuses a function or component before the
 compiler, verifier or JIT decides. A check that predicts or repeats their
 decision, keeps a stale limit, or encodes a policy with no design reason is

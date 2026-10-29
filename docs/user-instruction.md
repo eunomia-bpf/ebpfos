@@ -1133,3 +1133,13 @@ Recorded 2026-10-29, VERIFY3 share of X4: native scalar global write facts and v
 ## 2026-10-29 AOTALL storage correction
 
 > Urgent: /workspaces is 99% full (5G free) and every lane is failing writes. /workspaces/aotall-inputs holds 80G: all 24G, native-abi 13G, native-results 13G, lean-v2 13G, lean 2.3G, bound-* and native-results-* about 10G. Keep only the build you are using now and the source tree. Record anything an analysis needs into your CSV, delete every superseded build directory now, and confirm df. From now on, reuse one build directory per variant, and delete each build as soon as it is replaced. Then continue A3.
+
+> 放开不放开应该只和 verifier 有关? trust 不就可以了? 编译器要确保内联汇编正常编译啊
+> 用到的内核全局变量找不到真实存储 8,747 ... 这个啥意思?
+> 只在启动时运行 1,764 ... aot 做好了吗?
+> Try again
+
+Recorded 2026-10-29.
+- Inline assembly is compiled as native bytes into trusted-tier programs, and KOperations are only for the verified tier. A temporary agent, INLINEASM, does this (C6).
+- Kernel global storage: references become ordinary relocations against the original symbols. The AOT link resolves them in the original object, and the AOT image exports the addresses that runtime linking needs. The storage refusal is removed.
+- AOT is not finished. The boot and init functions are not yet running as eBPF; A3 is in progress.
