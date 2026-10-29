@@ -1104,3 +1104,10 @@ Recorded 2026-10-29.
 > 已停的: WK(W1–W5)、FORMAL(F1–F6)、COMPFIX(L2)、TIER、SCREEN、AOTJIT(A1)、AOTLINK(A2)、LATEBIND(L6)、HANDLE(L7)。干嘛停了?
 
 Recorded 2026-10-29. Finished lanes no longer stop and leave capacity idle. WK takes W6 (running-image coverage) and FORMAL takes F7 (state-compatibility contracts), both in fresh sessions. VERIFY2 and VERIFY3 share X4 with U, and COMPILE2 shares C5 with P, claiming one class at a time (5ab89a44fd).
+
+> (on the L8 recommendation: page-table views for tasks that stay in their view, L6 handoff for objects that alternate, retest with PCID) 你先继续重新测试. 每次写 poc 都需要有 poc report 对吧?
+
+Recorded 2026-10-29.
+- PTVIEW reruns L8 with PCID and INVPCID exposed and PTI on and off (L8b).
+- AGENTS.md now requires a PoC report for every PoC and every finished item: the question, setup, results table, limits and conclusion.
+- L1, L3 and L4 were missing their reports, and V writes them.
