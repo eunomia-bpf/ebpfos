@@ -43,7 +43,9 @@ transitions, scope guarantees and retained return through layout epochs from
 physical memory effects, without a second logical heap. Accepted logical
 continuations have constructive byte realizations after transfer. Finite stopped
 copy plans refine those epochs, with exact word-store counts, per-record field
-results, byte frames and return independent of added fields.
+results, byte frames and return independent of added fields. An executor on
+one current heap also proves static ordering for overlapping conversion and
+return with explicit clearing of retired capacity.
 This draft distinguishes checked results from
 remaining goals and from implementation obligations. It makes no claim that
 the Linux implementation already discharges all these obligations.
@@ -1025,6 +1027,84 @@ the same object, reference, binding, request, admitted-code and proof-tier
 metadata. Native allocation, ownership, pointer graphs, general source-loop
 extraction and JIT/weak-memory correspondence remain implementation contracts.
 
+\subsection{Stopped transfer in the same buffer}
+A separate snapshot is sufficient for finite copying but is not required by
+the algorithm result. The in-place executor reads each input from its current
+byte heap, stores the field directly and continues on that same heap. Its
+static condition forbids an earlier store to any word read by a later move;
+a move may read its own destination before writing. Neither the ordering
+condition nor a version/permission test is executed by the copy loop.
+The initial heap used in the proof is ghost specification data, not a second
+physical source buffer required by the executor.
+
+\begin{theorem}[In-place refinement from static ordering]
+\lean{Replacement.InPlace.input_frame} proves allowed stores preserve each
+later input. \lean{Replacement.InPlace.refines} derives exact snapshot-copy
+agreement whenever current bytes agree with the specification on remaining
+inputs; \lean{Replacement.InPlace.snapshot} specializes this to the initial
+heap. \lean{Replacement.InPlace.terminates} constructs a complete run with
+one modeled word store per move, and \lean{Replacement.InPlace.remaining}
+strictly decreases the remaining work. The checked counterexamples
+\lean{Replacement.InPlace.wrong_order_loses_input} and
+\lean{Replacement.InPlace.forward_order_loses_fields} show actual retained
+value loss when the ordinary snapshot order is reused in place.
+\end{theorem}
+These are stopped preparation steps: ordinary operations do not observe the
+partially converted heap. Quiescence, ownership, capacity and original live
+machine addresses remain required. No arbitrary overlapping byte fields,
+weak memory or pointer-graph conversion is inferred from word-cell ordering.
+
+\begin{theorem}[Safe record growth and compaction]
+\lean{Replacement.InPlace.grow_safe} and
+\lean{Replacement.InPlace.compact_safe} discharge the dependency condition
+for every finite record count. Growth copies high fields first, both retained
+words before the added constant; compaction reads low records first.
+\lean{Replacement.InPlace.grow_snapshot} and
+\lean{Replacement.InPlace.compact_snapshot} equate these executions with their
+snapshot specifications. \lean{Replacement.InPlace.grow_word} and
+\lean{Replacement.InPlace.compact_word} prove every field;
+\lean{Replacement.InPlace.grow_frame} and
+\lean{Replacement.InPlace.compact_frame} preserve surrounding bytes.
+\lean{Replacement.InPlace.grow_bounds} and
+\lean{Replacement.InPlace.compact_bounds} bound every actual input and stored
+cell by the declared arena. \lean{Replacement.InPlace.grow_length} and
+\lean{Replacement.InPlace.compact_length} give $3n$ and $2n$ modeled stores.
+\end{theorem}
+Compaction preserves current retained fields but leaves the old allocation's
+unused tail current. It therefore does not assert complete byte restoration
+of that tail. When the original representation requires zeros there, a
+separate explicit finite clear follows compaction.
+
+\begin{theorem}[Joined continuation and capacity-aware return]
+\lean{Replacement.InPlace.prepared_eq} and \lean{Replacement.InPlace.epoch}
+derive the joined byte epoch from the actual same-heap result, static order,
+plan values, distinct destinations, defaults, correct uncovered current
+storage and the original global boundary.
+\lean{Replacement.InPlace.future},
+\lean{Replacement.InPlace.available_epoch} and
+\lean{Replacement.InPlace.available_future} preserve enabled source and
+counted available continuations, required entries, current tiers and admitted
+code. The object, reference and other joined metadata remain current.
+\lean{Replacement.InPlace.return_safe} and
+\lean{Replacement.InPlace.return_length} prove the cleared return's order
+and $3n$ modeled stores, including $n$ actual clear stores.
+\lean{Replacement.InPlace.return_retained} copies current retained data;
+\lean{Replacement.InPlace.retired_zero} proves the tail zeros, and
+\lean{Replacement.InPlace.return_untouched} and
+\lean{Replacement.InPlace.return_frame} preserve every ambient word and byte.
+\lean{Replacement.InPlace.round_trip} restores all bytes after unchanged
+growth/return when the original spare tail was zero.
+\lean{Replacement.InPlace.return_ignores_added} equates complete returns when
+retained input fields and the ambient frame agree, despite different added
+fields. \lean{Replacement.InPlace.clearing_changes_nonzero_spare} checks the
+necessity of the zero-tail premise for the stronger byte-exact claim.
+\end{theorem}
+Accepted retained data is not reverted to checkpoint values, and emitted I/O
+is not undone. Clearing is counted stopped work, not an implicit state reset.
+The bounds do not cover native instructions, allocation, waiting or elapsed
+time. Native ownership, compiled format availability, C/compiler extraction,
+JIT and memory-model correspondence remain explicit implementation interfaces.
+
 \section{Instances and implementation boundary}
 The self-contained project puts the general theory in \texttt{Core/} and
 instances in \texttt{Instances/}. It can move unchanged into another repository;
@@ -1423,6 +1503,16 @@ loops in \texttt{epoch\_snapshot.h} as migration counterparts. Failed
 preparation restores its backup; accepted return instead reads current data.
 Those two operations are not silently identified by the proof.
 
+\lean{Replacement.EBPFOS.InPlaceCopy.plan_store} derives a one-current-heap
+copy step, complete certified original store execution and the same full
+field authority. Its original borrow and compiled field resolution remain
+required; static whole-plan ordering is separate from the instruction proof.
+The portable \texttt{inplace\_records.c} implements the proved recipe as a
+native illustration. Product snapshot conversion remains separate, while
+\texttt{rt\_epoch\_snapshot\_write} explicitly zeros the managed tail after
+publishing converted live bytes. This correspondence is not a general
+in-place migration compiler or pointer-ownership proof.
+
 \paragraph{In-process shared memory.}
 \lean{Replacement.Plugin.ByteEpoch.upgrade_and_transfer} constructs a byte
 witness through promotion, factory publication, new-layout object birth,
@@ -1453,6 +1543,29 @@ original payload helpers and separate arrays. In KVM the example exercises
 counts zero through 257, exact unchanged byte return, updates of both current
 retained fields, changed added fields and neighboring guards. These are finite
 experiments; native allocation and C-loop/compiler extraction remain open.
+
+\begin{theorem}[Concrete joined in-place host epochs]
+\lean{Replacement.Plugin.InPlaceHost.grow_unique} and
+\lean{Replacement.Plugin.InPlaceHost.growth_ready} discharge distinct
+locations and actual uncovered current storage.
+\lean{Replacement.Plugin.InPlaceHost.growth_epoch} constructs the joined
+growth step without a separate physical source/target heap.
+\lean{Replacement.Plugin.InPlaceHost.return_targets} and
+\lean{Replacement.Plugin.InPlaceHost.return_unique} establish the cleared
+return's finite destinations;
+\lean{Replacement.Plugin.InPlaceHost.return_values} and
+\lean{Replacement.Plugin.InPlaceHost.return_ready} prove its source values
+and untouched storage. \lean{Replacement.Plugin.InPlaceHost.return_epoch}
+constructs return to the original format on the same heap, with current
+retained data and complete current metadata.
+\end{theorem}
+The concrete host has a finite supported owned arena with a zero exterior
+and original operation quiescence. It does not discard other arbitrary live
+global state. The native same-array example exercises counts zero through 257,
+both retained fields, wrapping current updates, unchanged byte-exact return
+from zero spare capacity, compaction's retained tail, explicit clearing,
+added-field independence and neighboring guards. These are finite native
+experiments, not a proof of C-loop extraction or allocation/pointer lifetimes.
 
 \lean{Replacement.Plugin.Words.source_widths} discharges source width for the
 existing tenant body. \lean{Replacement.Plugin.Words.tenant_byte_guarantees}
@@ -1696,6 +1809,12 @@ record in a finite stopped local payload batch.
 current retained batch data. Buffer ownership is local: these results do not
 impose a global stopped epoch on the distributed system or replace its separate
 channel, storage, acknowledgment, delivery and crash assumptions.
+
+\lean{Replacement.Rolling.InPlaceBatch.payload} and
+\lean{Replacement.Rolling.InPlaceBatch.current_return} prove retained fields
+for in-place local batch growth and current-data cleared return. The node's
+buffer is stopped locally; no global distributed quiescence, atomic remote
+conversion, new storage/delivery guarantee or C/network extraction is asserted.
 
 \section{Mechanization and evaluation}
 Lean 4.19.0 checks the project using \texttt{lake build --wfail}, without

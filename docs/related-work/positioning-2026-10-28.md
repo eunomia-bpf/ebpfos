@@ -587,6 +587,24 @@ foundations; native population discovery, pointer graphs, general compiler
 extraction, weak memory and JIT correspondence remain interfaces. There is no
 new search, priority claim or expanded reading coverage; all eleven rounds
 and their partial-reading limits remain unchanged.
+The same-heap extension removes the finite executor's physical source
+snapshot. `InPlace.refines/snapshot` derive exact saved-value specification
+agreement from a static earlier-write/later-read condition, while checked
+wrong-order witnesses show retained value loss without it. Arbitrary finite
+record growth and compaction have proved ordering, all-field effects, ambient
+byte frames, bounds and store counts. Compaction alone leaves spare capacity
+current; the stronger return explicitly clears it and states the initial
+zero-tail condition for exact byte return. Added-field independence requires
+retained inputs and the ambient frame to agree. Concrete host growth/return
+epochs discharge the plan and actual current-storage obligations, while the
+eBPFOS fragment derives a current-heap step from original certified stores.
+The rolling instance remains local batch conversion beside separate remote
+resource contracts. Native same-array tests are illustrations, not universal
+C-loop, allocation or pointer proofs. This uses existing transfer, refinement
+and separation foundations without a priority claim for overlap-safe copying.
+Native population discovery, pointer graphs, compiler/JIT extraction and weak
+memory remain interfaces; all eleven search rounds and partial-reading limits
+stay unchanged.
 Its typed lifetime model connects method selection to a surviving object's
 layout, while ordinary reference ownership permits transfer and final draining.
 Returning the factory preserves objects created since capture. This is part of

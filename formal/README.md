@@ -834,7 +834,7 @@ order and three modeled stores per record, `return_retained` preserves current
 retained words, `retired_zero` establishes zeros and `return_untouched/return_frame` keep
 every ambient word and byte. `round_trip` restores every byte when the old spare tail
 was zero. `return_ignores_added` equates complete returns when retained fields
-and the ambient frame agree, despite different added fields/tail contents.
+and the ambient frame agree, despite different added fields.
 `clearing_changes_nonzero_spare` checks why the zero-tail premise is needed.
 There is no implicit clearing, old-data replay, source-buffer copy or added
 ordinary-path policy test. Native lifetimes, capacity and compiler/JIT/weak

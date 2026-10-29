@@ -157,3 +157,14 @@ certified instructions; the distributed case remains a local payload-batch
 interpretation. Native population illustrations do not establish allocation,
 source/C-loop extraction, arbitrary pointer or JIT correctness. The supplied
 eleven RELWORK rounds and reading qualifications are preserved.
+
+The same-buffer section names static no-clobber refinement, arbitrary record
+growth/compaction effects, arena bounds and surrounding frames. Joined epoch
+and source/available future results retain their plan/readiness and original
+boundary conditions. Compaction is separated from explicit retired-capacity
+clearing. Exact unchanged byte return states the old zero-tail premise;
+complete added-field independence also states ambient agreement. Concrete
+host growth/return epochs, original certified current-heap stores and local
+rolling batches name checked declarations. Native array experiments remain
+finite illustrations; pointer graphs, allocator, C/compiler, JIT and weak-memory
+interfaces and the eleven RELWORK rounds' reading limits remain explicit.
