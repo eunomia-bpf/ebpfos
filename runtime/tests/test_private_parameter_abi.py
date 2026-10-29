@@ -1,22 +1,27 @@
 """Private BTF follows IPO's physical arguments; native entries keep C ABI."""
 import json
 import subprocess
+import pytest
 
 from tests.toolchain import build
 
 
-def test_pruned_scalar_formal_changes_only_private_debug_abi(tmp_path):
+@pytest.mark.parametrize('formal,expression,actual', [
+    ('_Bool reverse', 'reverse ? a-b-c-d-e-f : a+b+c+d+e+f', '0'),
+    ('const void *unused', 'a+b+c+d+e+f', '(void *)0'),
+])
+def test_pruned_formal_changes_only_private_debug_abi(tmp_path, formal, expression, actual):
     source = tmp_path/'source.c'
     source.write_text('''
 typedef unsigned long word;
 __attribute__((noinline)) static word helper(word a, word b, word c,
-        word d, word e, word f, _Bool reverse) {
-    return reverse ? a-b-c-d-e-f : a+b+c+d+e+f;
+        word d, word e, word f, FORMAL) {
+    return EXPRESSION;
 }
 __attribute__((noinline)) word entry(word a, word b, word c, word d, word e, word f) {
-    return helper(a,b,c,d,e,f,0);
+    return helper(a,b,c,d,e,f,ACTUAL);
 }
-''')
+'''.replace('FORMAL', formal).replace('EXPRESSION', expression).replace('ACTUAL', actual))
     original, extracted = tmp_path/'source.bc', tmp_path/'component.bc'
     subprocess.run(['clang-18', '-O2', '-g', '-emit-llvm', '-c', str(source),
                     '-o', str(original)], check=True)

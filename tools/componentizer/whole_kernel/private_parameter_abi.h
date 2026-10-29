@@ -7,7 +7,7 @@
 #include "llvm/IR/InstIterator.h"
 
 namespace wk {
-inline bool hasPrunedScalarParameters(llvm::Function &function) {
+inline bool hasPrunedRegisterParameters(llvm::Function &function) {
   using namespace llvm;
   using ABI=ebpfos::native_set::NativeEntryConvention;
   auto *scope=function.getSubprogram();auto *signature=scope ? scope->getType() : nullptr;
@@ -24,7 +24,7 @@ inline bool hasPrunedScalarParameters(llvm::Function &function) {
   }
   return true;
 }
-// IPO can remove a constant scalar formal from a private function while its
+// IPO can remove an unused formal from a private function while its
 // source debug prototype keeps that slot. BTF must describe the actual calls,
 // or the JIT's incoming stack area disagrees with the source prototype.
 // Native entries are excluded by the caller; address escapes refuse this cut.
@@ -68,10 +68,13 @@ inline bool describePrunedPrivateParameters(llvm::Function &function) {
         !positions.try_emplace(original[index],index+1).second)return false;
   for(unsigned index=1;index<types.size();++index)if(!positions.count(index)) {
     auto *type=ABI::unqualifiedSource(dyn_cast_or_null<DIType>(types[index]));
-    if(!type || !type->getSizeInBits() || type->getSizeInBits()>64 ||
-        !ABI::sourceRegister(IntegerType::get(function.getContext(),type->getSizeInBits()),type))return false;
+    auto *pointer=dyn_cast_or_null<DIDerivedType>(type);
+    bool erasedPointer=pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type;
+    if(!erasedPointer && (!type || !type->getSizeInBits() || type->getSizeInBits()>64 ||
+        !ABI::sourceRegister(IntegerType::get(function.getContext(),type->getSizeInBits()),type)))return false;
     for(DINode *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))
-      if(variable->getArg()==index && !variable->getAnnotations().empty())return false;
+      if(variable->getScope()==scope && variable->getArg()==index &&
+          !variable->getAnnotations().empty())return false;
   }
   auto &context=function.getContext();
   if(!function.getMetadata("ebpfos.source.value-abi"))
