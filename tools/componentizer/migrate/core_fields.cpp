@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Emit standard field CO-RE relocations for static scalar record users.
 #include "field_records.h"
-#include "pointer_core.h"
+#include "object_roots.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
@@ -58,6 +58,7 @@ int main(int argc,char **argv) {
    plans.push_back({std::move(old),std::move(next),std::move(memory),std::move(previous)});
   }
   json::Array rewritten;
+  auto ownerViews=relocateOwnerFields(*before,*after,rewritten);
   relocatePointerFields(*before,*after,rewritten);
   for(auto &plan:plans) {
    auto *source=plan.after.global;auto object=source->getName().str();
@@ -67,6 +68,9 @@ int main(int argc,char **argv) {
    nativeStorageBinding(*native,*plan.before.global);
    native->addDebugInfo(plan.before.debug);unit(*after,plan.before.debug);
    auto *description=cast<DICompositeType>(plain(plan.after.debug->getVariable()->getType()));
+   ownerViews.oldStates.insert(cast<DICompositeType>(plain(plan.before.debug->getVariable()->getType())));
+   ownerViews.newStates.insert(description);
+   ownerViews.shapes.insert(cast<StructType>(source->getValueType()));
    for(auto access:plan.memory) {
     IRBuilder<> builder(access.instruction);
     auto *pointer=relocatedFieldPointer(builder,*after,source->getValueType(),native,*access.field,
@@ -92,6 +96,7 @@ int main(int argc,char **argv) {
     &plan.originalCalls.calls,&plan.originalCalls.arguments);
    source->replaceAllUsesWith(native);source->eraseFromParent();native->setName(object);
   }
+  completeFieldViews(*after,ownerViews);
   if(verifyModule(*after,&errs()))return 1;
   // Native fields already use the live offsets. BPF preserve-access intrinsics
   // need the normal pipeline, including those present in the original input.
@@ -101,7 +106,7 @@ int main(int argc,char **argv) {
   raw_fd_ostream report(argv[4],error);if(error)return 2;
   report<<json::Value(json::Object{{"relocations",std::move(rewritten)},
    {"mode",Triple(after->getTargetTriple()).isBPF()?"bpf-core":"native-layout"},
-   {"scope","scalar accesses and retained pointer loads of static records and record arguments; BPF uses standard libbpf CO-RE, Native uses live field offsets; original pointer contracts retained; no side storage or epoch"}})<<'\n';
+   {"scope","scalar accesses and retained pointer loads of static records, record arguments and source-discovered opaque owner slots; BPF uses standard libbpf CO-RE, Native uses live field offsets; original pointer contracts retained; no side storage or epoch"}})<<'\n';
  }catch(const std::runtime_error &error){
   errs()<<error.what()<<'\n';std::error_code io;raw_fd_ostream report(argv[4],io);
   if(io)return 2;

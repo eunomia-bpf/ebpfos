@@ -6,117 +6,8 @@
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
-#include "field_records.h"
-#include "pointer_core.h"
+#include "object_roots.h"
 
-namespace {
-bool containsState(DIType *type,DICompositeType *state,std::set<DIType *> &seen) {
- if(!type||!seen.insert(type).second)return false;
- if(type==state)return true;
- if(auto *derived=dyn_cast<DIDerivedType>(type))return containsState(derived->getBaseType(),state,seen);
- if(auto *record=dyn_cast<DICompositeType>(type)) {
-  if(containsState(record->getBaseType(),state,seen))return true;
-  for(auto *node:record->getElements())if(auto *member=dyn_cast<DIDerivedType>(node))
-   if(containsState(member->getBaseType(),state,seen))return true;
- }
- return false;
-}
-DICompositeType *description(Module &module,StringRef name) {
- DebugInfoFinder finder;finder.processModule(module);DICompositeType *result=nullptr;
- for(auto *type:finder.types())if(auto *record=dyn_cast<DICompositeType>(type))
-  if(record->getTag()==dwarf::DW_TAG_structure_type&&!record->isForwardDecl()&&record->getName()==name) {
-   if(result&&result!=record)throw std::runtime_error("ambiguous source record");
-   result=record;
-  }
- if(!result)throw std::runtime_error("missing complete source record");
- return result;
-}
-StructType *rootShape(Value *root,DICompositeType *debug,const DataLayout &layout) {
- StructType *result=nullptr;SmallVector<Value *,8> pending{root};std::set<Value *> seen;
- while(!pending.empty()) {
-  auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
-  for(auto *user:value->users())if(auto *gep=dyn_cast<GEPOperator>(user)) {
-   if(gep->getPointerOperand()!=value)continue;
-   int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(gep->getPointerOperand(),offset,layout);
-   auto *type=dyn_cast<StructType>(gep->getSourceElementType());
-   if(base==root&&!offset&&type&&type->isSized()&&layout.getTypeAllocSizeInBits(type)==debug->getSizeInBits()) {
-    recordFields(type,debug,layout);
-    if(result&&result!=type)throw std::runtime_error("ambiguous cached record shape");
-    result=type;
-   }
-   pending.push_back(cast<Value>(user));
-  }
- }
- if(!result)throw std::runtime_error("cached record has no complete source IR shape");
- return result;
-}
-DICompositeType *rootRecord(Value *root) {
- DICompositeType *result=nullptr;
- auto inspect=[&](auto &value) {
-  if(!llvm::is_contained(value.location_ops(),root))return;
-  auto *record=pointerRecord(value.getVariable()->getType());if(!record)return;
-  if(result&&result!=record)throw std::runtime_error("ambiguous cached source pointer type");
-  result=record;
- };
- for(auto &instruction:instructions(*cast<Instruction>(root)->getFunction())) {
-  if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))inspect(*value);
-  for(auto &value:instruction.getDbgValueRange())inspect(value);
- }
- if(!result)throw std::runtime_error("cached pointer needs its complete source variable type");
- return result;
-}
-std::vector<LoadInst *> roots(Function &function,StringRef owner,StringRef member) {
- std::vector<LoadInst *> result;auto *scope=function.getSubprogram();
- if(function.isDeclaration()||!scope||!scope->getType())return result;
- auto signature=scope->getType()->getTypeArray();
- if(signature.size()!=function.arg_size()+1)throw std::runtime_error("incomplete source function signature");
- const auto &layout=function.getParent()->getDataLayout();
- for(auto &argument:function.args()) {
-  auto *record=pointerRecord(signature[argument.getArgNo()+1]);
-  if(!record||record->getName()!=owner)continue;
-  auto fields=recordFields(argumentShape(argument,record),record,layout);
-  auto found=fields.find(member.str());
-  if(found==fields.end())throw std::runtime_error("owner data field is absent");
-  auto *pointer=dyn_cast_or_null<DIDerivedType>(plain(found->second.debug));
-  if(!pointer||pointer->getTag()!=dwarf::DW_TAG_pointer_type||plain(pointer->getBaseType())||
-     !pointerField(found->second,layout))throw std::runtime_error("owner data slot must be an ordinary void pointer");
-  for(auto &instruction:instructions(function))if(auto *load=dyn_cast<LoadInst>(&instruction)) {
-   int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,layout);
-   if(base==&argument&&offset>=0&&uint64_t(offset)==found->second.offset) {
-    if(load->getType()!=found->second.type)throw std::runtime_error("owner data slot requires a complete pointer load");
-    result.push_back(load);
-   }
-  }
- }
- return result;
-}
-void debugRoot(Function &function,Value *root,DIType *type) {
- DenseMap<DILocalVariable *,DILocalVariable *> replacements;
- auto retain=[&](DILocalVariable *variable) {
-  if(!replacements.count(variable))replacements[variable]=DILocalVariable::get(function.getContext(),
-   variable->getScope(),variable->getName(),variable->getFile(),variable->getLine(),type,
-   variable->getArg(),variable->getFlags(),variable->getAlignInBits(),variable->getAnnotations());
- };
- for(auto &instruction:instructions(function)) {
-  if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))
-   if(llvm::is_contained(value->location_ops(),root))retain(value->getVariable());
-  for(auto &value:instruction.getDbgValueRange())
-   if(llvm::is_contained(value.location_ops(),root))retain(value.getVariable());
- }
- for(auto &instruction:instructions(function)) {
-  if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))
-   if(auto found=replacements.find(value->getVariable());found!=replacements.end())value->setVariable(found->second);
-  for(auto &value:instruction.getDbgValueRange())
-   if(auto found=replacements.find(value.getVariable());found!=replacements.end())value.setVariable(found->second);
- }
- auto *scope=function.getSubprogram();SmallVector<Metadata *,8> retained;
- for(auto *node:scope->getRetainedNodes()) {
-  auto found=isa<DILocalVariable>(node)?replacements.find(cast<DILocalVariable>(node)):replacements.end();
-  retained.push_back(found==replacements.end()?node:found->second);
- }
- scope->replaceRetainedNodes(MDTuple::get(function.getContext(),retained));
-}
-}
 
 int main(int argc,char **argv) {
  if(argc<9){errs()<<"object-fields OLD.bc NEW.bc OUT.bc REPORT.json OWNER DATA_FIELD STATE INITIALIZER [FIELD=INTEGER ...]\n";return 2;}
@@ -214,36 +105,11 @@ int main(int argc,char **argv) {
   if(additions.empty()) {
    // An opaque owner slot still contains the original allocation. Rebuild
    // addresses only; there is no side view, constructor or first-use change.
-   DIBuilder debug(*after,true);auto *pointer=debug.createPointerType(oldState,64);
    json::Array rewritten;
-   for(auto &plan:plans) {
-    for(auto kind:{LLVMContext::MD_dereferenceable,LLVMContext::MD_dereferenceable_or_null,
-                   LLVMContext::MD_align,LLVMContext::MD_nonnull})plan.root->setMetadata(kind,nullptr);
-    debugRoot(*plan.root->getFunction(),plan.root,pointer);
-    auto *shape=rootShape(plan.root,newState,layout);
-    for(auto access:plan.memory) {
-     IRBuilder<> builder(access.instruction);auto &old=plan.oldFields.at(access.field->name);
-     auto *address=relocatedFieldPointer(builder,*after,shape,plan.root,*access.field,old,
-      memberIndex(newState,access.field->name),newState);
-     Align available=commonAlignment(layout.getABITypeAlign(plan.oldShape),old.offset);
-     auto *instruction=access.instruction;
-     if(auto *load=dyn_cast<LoadInst>(instruction)) {
-      if(load->isAtomic()&&load->getAlign()>available)throw std::runtime_error("retained atomic field alignment is insufficient");
-      load->setOperand(0,address);load->setAlignment(std::min(load->getAlign(),available));
-     }else if(auto *store=dyn_cast<StoreInst>(instruction)) {
-      if(store->isAtomic()&&store->getAlign()>available)throw std::runtime_error("retained atomic field alignment is insufficient");
-      store->setOperand(1,address);store->setAlignment(std::min(store->getAlign(),available));
-     }else {
-      auto alignment=isa<AtomicRMWInst>(instruction)?cast<AtomicRMWInst>(instruction)->getAlign():cast<AtomicCmpXchgInst>(instruction)->getAlign();
-      if(alignment>available)throw std::runtime_error("retained atomic field alignment is insufficient");
-      instruction->setOperand(0,address);
-     }
-     clearFieldAliases(*instruction);
-     rewritten.push_back(json::Object{{"function",instruction->getFunction()->getName()},{"field",access.field->name},
-      {"side",false},{"source_offset",int64_t(access.field->offset)},{"native_offset",int64_t(old.offset)}});
-    }
-   }
-   debug.finalize();lowerFieldRelocations(*after);
+   for(auto &plan:plans)
+    relocateRootFields(*after,plan.root,oldState,newState,plan.oldShape,
+     rootShape(plan.root,newState,layout),plan.oldFields,plan.memory,rewritten);
+   lowerFieldRelocations(*after);
    if(verifyModule(*after,&errs()))return 2;
    std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*after,output);output.close();
    raw_fd_ostream report(argv[4],error);if(error)return 2;

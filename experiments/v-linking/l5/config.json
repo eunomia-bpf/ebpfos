@@ -2919,5 +2919,77 @@
       "guest01": "Native execution passed; oracle fixture direct original write leaves stored last-method return unchanged; expected return record corrected; retained values and aliases already matched"
     },
     "scope": "declared opaque owner slots with offset-only changes retain original pointer/allocation; Native direct live offsets and BPF standard CO-RE; no side view/constructor/first-use allocation; actual Native L1 create/update/detach and separate Native source oracle; retained pointer/aggregate/atomic fields and original aliases preserved; no verified eBPF execution or whole-image gain; complete source users/lifetime/exclusion remain explicit owner contracts; general ownership, adoption, population/lifetime and image intake remain unfinished"
+  },
+  "source_owner_offsets": {
+    "inputs": "/workspaces/v-inputs/l5-owner-discovery",
+    "raw": "/workspaces/repository/results/v-l5-owner-discovery",
+    "prepare": "/workspaces/v-inputs/l5-owner-discovery/prepare.py",
+    "run": "/workspaces/v-inputs/l5-owner-discovery/run02.py",
+    "kernel_image": "/workspaces/v-inputs/l5-module-args/bzImage",
+    "kernel": "matched frozen bee26eb6c2dfd34b722fc32686ef95e0fb37fd2f plus V module argument namespace/reference and cold heap scratch; no new kernel change; not current kernel HEAD",
+    "compiler": "Clang/LLVM/LLD 18.1.3; pahole 1.31; matched Kbuild c_flags; retained compatible pre-L6 loader",
+    "sdk_recovery": {
+      "archive": "/workspaces/v-inputs/l5-module-args/generated-sdk.tar.gz",
+      "vmlinux": "/workspaces/v-inputs/l5-module-args/vmlinux",
+      "initial_failure": "generated cpufeaturemasks.h and .config missing from node cache; prepare alone lacked config; restore retained matched module SDK and vmlinux; preparation now restores missing cache inputs"
+    },
+    "guest": {
+      "memory_mib": 2048,
+      "cpus": 4,
+      "result": {
+        "command": [
+          "python3",
+          "-m",
+          "pytest",
+          "-q",
+          "--guest",
+          "--kernel-image=/workspaces/v-inputs/l5-module-args/bzImage",
+          "--guest-results=/workspaces/repository/results/v-l5-owner-discovery/guest02",
+          "runtime/tests/test_object_fields_kvm.py"
+        ],
+        "environment": {
+          "RT_OBJECT_FIELDS_INPUTS": "/workspaces/v-inputs/l5-owner-discovery"
+        },
+        "rc": 0,
+        "seconds": 71.02134834975004
+      },
+      "checks": {
+        "native": 367,
+        "oracle": 340
+      }
+    },
+    "objects": 16,
+    "population": "fixture-owned static records in one Native module; logical owner release and module unload; no heap/free-hook discovery",
+    "side_bytes": 0,
+    "owner_descriptors": false,
+    "host": ".........                                                                [100%]\n9 passed in 92.08s (0:01:32)",
+    "field_regressions": {
+      "status": "running",
+      "log": "/workspaces/repository/results/v-l5-owner-discovery/fields04.log"
+    },
+    "initial_host": ".....................                                                    [100%]\n21 passed in 120.51s (0:02:00)",
+    "initial_make_test": {
+      "command": [
+        "make",
+        "-j2",
+        "test",
+        "PYTHON=/workspaces/verify3-inputs/test-venv/bin/python",
+        "LIT_JOBS=4",
+        "LIT=env -u PYTEST_ADDOPTS /workspaces/verify3-inputs/test-venv/bin/python -c 'from lit.main import main; main()'"
+      ],
+      "rc": 0,
+      "seconds": 1695.3575552860275
+    },
+    "make_test": {
+      "status": "running",
+      "pid": 2512291,
+      "log": "/var/tmp/ebpfos-v-l5-owner-discovery/make-test02.log",
+      "summaries": []
+    },
+    "diagnostics": {
+      "unaccounted_view": "initial type-level coverage accepted an unnamed direct record access without relocation; negative regression now routes that scope to the owned epoch; no unsafe guest run",
+      "cpp_api": "LLVM18 DITypeRefArray has size(), no empty(); initial helper build failed; corrected API spelling; final focused regression passes"
+    },
+    "scope": "automatic offset-only owner-slot discovery from unchanged source owner arguments and complete local payload pointer descriptions; same original argument and named slot/payload; Native direct live offsets, BPF standard CO-RE; multiple slots and retained aliases; remaining typed record accesses, variables and result interfaces require a completed rewrite after owner/argument/global rebasing or use the owned epoch; complete raw opaque users remain source contracts; no side storage, constructor, new helper call or run-time check; Native L1 create/update/detach and separate Native oracle; no new verifier admission or whole-image gain; complete source users, validity/lifetime and exclusion remain existing contracts; automatic addition defaults, owner adoption and migration populations remain unfinished"
   }
 }

@@ -8,6 +8,10 @@
 #include "llvm/Passes/PassBuilder.h"
 
 namespace {
+struct FieldViews {
+ std::set<Value *> roots;std::set<StructType *> shapes;
+ std::set<DICompositeType *> oldStates,newStates;
+};
 void lowerFieldRelocations(Module &module) {
  if(Triple(module.getTargetTriple()).isBPF()) {
   // Upstream BPF's required O0 pipeline lowers preserve-access intrinsics.
@@ -157,7 +161,7 @@ void pointerSignature(Function &function,const std::map<unsigned,DIType *> &repl
   scope->getType()->getCC(),MDTuple::get(context,signature)));
  scope->replaceRetainedNodes(MDTuple::get(context,retained));
 }
-void relocatePointerFields(Module &before,Module &after,json::Array &rewritten) {
+void relocatePointerFields(Module &before,Module &after,json::Array &rewritten,FieldViews *views=nullptr) {
  auto &layout=after.getDataLayout();
  // Freeze call bindings before rebasing any callee's debug signature. A later
  // caller must still be interpreted using its original candidate source type.
@@ -226,6 +230,7 @@ void relocatePointerFields(Module &before,Module &after,json::Array &rewritten) 
      {"field",access.field->name},{"source_offset",int64_t(access.field->offset)},
      {"native_offset",int64_t(previous.at(access.field->name).offset)}});
    }
+   if(views){views->oldStates.insert(old);views->newStates.insert(next);views->shapes.insert(newShape);}
    replacements[index]=oldSignature[index];
   }
   if(!replacements.empty())pointerSignature(function,replacements);

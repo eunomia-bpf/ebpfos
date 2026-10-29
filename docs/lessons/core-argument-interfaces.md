@@ -132,6 +132,17 @@ unsupported same-BTF change in both automatic and explicit modes. Source
 allocation alignment is not proved by BTF's layout hash. Its before/after
 host artifacts stay under `l5-type-intake/alignment`; no unsafe guest is claimed.
 
+Automatic opaque-slot discovery initially counted one relocated access as enough
+for its named type. A direct cast in another function had no local pointer debug
+description, so its record GEP kept the candidate offset while preparation
+reported success. `test_unnamed_owner_access_does_not_publish_mixed_offsets`
+reproduced that acceptance (`results/v-l5-owner-discovery/unaccounted01.log`);
+no unsafe guest was run. Preparation now considers remaining typed locals, record
+GEPs and result interfaces after argument/global rebasing. A view must belong to
+a completed rewrite, or the source scope needs the owned epoch. Existing raw
+opaque users and complete source/population intake remain owner contracts. This
+check protects shared layout compatibility and makes no program-tier decision.
+
 The [lane CSV](../../experiments/v-linking/l5/results.csv) retains these failures,
 the final Native/verified KVM pair and the scoped compiler controls. This is
 field-offset relocation, not a general population, migration or alias proof.

@@ -164,7 +164,17 @@ storage together before the supplied owned epoch. Added volatile integers retain
 retained representation/qualifier or meaning changes still require migration.
 Unsupported views discard tentative output and use the epoch; compiler errors
 never become a successful fallback. General owner/source/lifetime discovery
-and complete Linux owner adoption remain unfinished.
+and complete Linux owner adoption remain unfinished. The ordinary CO-RE pass
+can discover offset-only opaque slots without these descriptors: matching
+old/new source functions bind the same owner argument, slot and named payload.
+Several slots and an offset-zero slot can retain aliases to the same allocation.
+The owner layout remains unchanged, no side initializer is inferred, and the
+resulting code still needs its ordinary tier checks. Unknown payload escapes,
+added fields and representation changes retain their existing policy path.
+After argument and global rebasing, remaining typed locals, record GEPs and result interfaces
+are checked for a completed rewrite. An unnamed direct cast cannot keep candidate
+offsets beside relocated accesses. Unaccounted views select the owned epoch;
+this is layout compatibility, separate from code compilation and program tiers.
 
 `ComponentVersion.build_layout(component, original_ir, new_ir, image=...,
 work=..., out=...)` runs `core_fields.cpp`, then `side_fields.cpp`, then the

@@ -612,7 +612,21 @@ CO-RE and side-field passes. Native static records and record arguments use the 
 directly, including scopes that also prepare cached/static additions. Their
 argument descriptions are rebased to the original layout. Native code needs no
 CO-RE intrinsic or accessor; BPF still emits standard CO-RE and lowers existing
-preserve-access intrinsics through the upstream pipeline. Rewritten accesses
+preserve-access intrinsics through the upstream pipeline. The same field pass
+also discovers offset-only opaque owner slots from argument source types and
+complete local pointer descriptions. The matching original function must load
+the same named state through the same owner argument and slot; the owner layout
+stays unchanged. Several slots can refer to the same original allocation.
+Slot discovery uses complete source member descriptions, including a first
+member whose address needs no LLVM struct GEP. No descriptor, side allocation
+or constructor is needed for this case. Retained representation changes and
+unknown escapes still need the separately specified layout policy; discovery
+does not infer initialization, ownership or population lifetime. After argument
+and global rebasing, remaining typed payload locals, record GEPs and result
+interfaces must correspond to a completed rewrite or use the migration policy.
+One rewritten access cannot authorize a different access at the candidate offset;
+a direct cast without a local pointer description therefore needs that policy.
+Rewritten accesses
 discard logical-layout alias metadata while retaining atomic/volatile ordering
 and the original storage binding. Defined typed helper calls can forward a
 whole record within the supplied old/new source scope; their arguments are
