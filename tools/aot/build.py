@@ -28,7 +28,7 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
             ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', 'core', 'passes'], text=True))
         subprocess.run(['clang++-18', '-shared', '-fPIC', '-O2',
                         str(ROOT/'tools/aot/function_sections.cpp'), *flags,
-                        '-o', str(plugin)], check=True)
+                        '-o', str(inputs/'lto-sections.so' if function_pass else plugin)], check=True)
         shutil.copyfile(config, work/'.config')
         subprocess.run([*make, 'olddefconfig'], check=True)
     if 'CONFIG_X86_KERNEL_IBT=y\n' not in (work/'.config').read_text() and not any(
@@ -42,7 +42,8 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
     if not link_only:
         # Save the relocatable native input before objtool mutates it, while
         # allowing the original native link to continue without replacement.
-        path.write_text(json.dumps(dict(native_object=str(native), capture_native=True))+'\n')
+        path.write_text(json.dumps(dict(native_object=str(native), capture_native=True,
+                                        lto_pass=str(inputs/'lto-sections.so' if function_pass else plugin)))+'\n')
         wait_for_guest_memory()
         (work/'vmlinux.o').unlink(missing_ok=True)
         subprocess.run([*make, 'LD='+str(ROOT/'tools/aot/ld.py'),

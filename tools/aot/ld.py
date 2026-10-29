@@ -26,7 +26,8 @@ def main():
     selected = output == 'vmlinux.o' and '-r' in args
     config = json.loads(Path(os.environ['AOTLINK_CONFIG']).read_text()) if selected else {}
     if not config.get('reuse_native'):
-        result = subprocess.run([real_ld, *args])
+        result = subprocess.run([real_ld,
+            *(['--load-pass-plugin='+config['lto_pass']] if config.get('lto_pass') else []), *args])
         if result.returncode:
             return result.returncode
     if not selected:

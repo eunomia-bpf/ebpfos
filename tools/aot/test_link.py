@@ -199,7 +199,7 @@ void *old_sites[] __attribute__((section("__mcount_loc"))) = { target, caller };
     subprocess.run([binary], check=True)
 
 
-def test_clang_pass_splits_init_and_ref_and_preserves_other_sections(tmp_path):
+def test_clang_pass_splits_special_kernel_function_sections(tmp_path):
     plugin = tmp_path/'sections.so'
     flags = shlex.split(execute('llvm-config-18', '--cxxflags', '--ldflags', '--libs', 'core', 'passes'))
     execute('clang++-18', '-shared', '-fPIC', '-O2',
@@ -219,7 +219,7 @@ int ordinary(int x) { return x+4; }
     sections = {name: elf.sections[sec].name for _, name, sec, _, _ in elf.functions()}
     assert sections == dict(boot_a='.init.text.boot_a', boot_b='.init.text.boot_b',
                             retained='.ref.text.retained',
-                            special='.noinstr.text', ordinary='.text.ordinary')
+                            special='.noinstr.text.special', ordinary='.text.ordinary')
 
 
 def test_objtool_recomputes_imported_sites_after_native_callers_join(tmp_path):
