@@ -20,7 +20,7 @@
 #include "epoch_snapshot.h"
 #define CAPACITY 32
 #ifdef RT_DYNAMIC_PRESERVE
-#define BYTES GM_OLD_SIZE
+#define BYTES (GM_OLD_SIZE>GM_NEW_SIZE?GM_OLD_SIZE:GM_NEW_SIZE)
 #else
 #define BYTES 16
 #endif
@@ -137,6 +137,9 @@ static unsigned int saved_layout;
 static int prepare(void *buffer,unsigned int bytes)
 {
  struct frame *frame=buffer;struct dyn_object *object;
+ snapshot.record_bytes=layout?sizeof(struct v_epoch_new):sizeof(struct v_epoch_old);
+ snapshot.target_bytes=layout?sizeof(struct v_epoch_old):sizeof(struct v_epoch_new);
+ snapshot.storage_bytes=sizeof(((struct dyn_object *)0)->value);
  int error=rt_epoch_snapshot_begin(&snapshot,buffer,bytes);if(error)return error;
  saved_layout=layout;++applies;
  list_for_each_entry(object,&objects,node){
@@ -154,9 +157,9 @@ static int commit(const void *buffer,unsigned int bytes,unsigned int reverse)
  const struct frame *frame=buffer;unsigned int i;int error;++commits;
  if(reverse>1)return -EINVAL;
  if(READ_ONCE(fail_after)){
-  if(!snapshot.ready||bytes!=sizeof(*frame)||frame->header.count!=snapshot.count)return -EINVAL;
+  if(!snapshot.ready||rt_epoch_snapshot_frame_bytes(&snapshot,snapshot.target_bytes,bytes)||frame->header.count!=snapshot.count)return -EINVAL;
   for(i=0;i<snapshot.count;++i){
-   rt_epoch_snapshot_copy(&snapshot,snapshot.targets[i],frame->data+i*BYTES);
+   rt_epoch_snapshot_write(&snapshot,snapshot.targets[i],frame->data+i*snapshot.target_bytes);
    if(READ_ONCE(fail_after)==i+1)return -ECANCELED;
   }
  }
@@ -173,19 +176,23 @@ extern int gm_migrate_reverse_generated(const void *,size_t,void *,size_t);
 static int conversion(unsigned int action,bool reverse)
 {
  unsigned int i;int error;
+ unsigned int source=reverse?sizeof(struct v_epoch_new):sizeof(struct v_epoch_old);
+ unsigned int target=reverse?sizeof(struct v_epoch_old):sizeof(struct v_epoch_new);
+ unsigned int source_bytes=sizeof(native_source.header)+CAPACITY*source;
+ unsigned int target_bytes=sizeof(native_target.header)+CAPACITY*target;
  if(action==RT_EPOCH_UNDO)return restore();
- if(action==RT_EPOCH_COMMIT_ONLY)return commit(&native_target,sizeof(native_target),reverse);
+ if(action==RT_EPOCH_COMMIT_ONLY)return commit(&native_target,target_bytes,reverse);
  if(action!=RT_EPOCH_APPLY&&action!=RT_EPOCH_PREPARE_ONLY)return -EINVAL;
- error=prepare(&native_source,sizeof(native_source));if(error)return error;
+ error=prepare(&native_source,source_bytes);if(error)return error;
  if(native_source.header.count>CAPACITY)return -E2BIG;
  native_target.header=native_source.header;
  for(i=0;i<native_source.header.count;++i){
   ++native_conversions;
-  error=reverse?gm_migrate_reverse_generated(native_source.data+i*BYTES,BYTES,native_target.data+i*BYTES,BYTES):
-   gm_migrate_generated(native_source.data+i*BYTES,BYTES,native_target.data+i*BYTES,BYTES);
+  error=reverse?gm_migrate_reverse_generated(native_source.data+i*source,source,native_target.data+i*target,target):
+   gm_migrate_generated(native_source.data+i*source,source,native_target.data+i*target,target);
   if(error)return error;
  }
- return action==RT_EPOCH_PREPARE_ONLY?0:commit(&native_target,sizeof(native_target),reverse);
+ return action==RT_EPOCH_PREPARE_ONLY?0:commit(&native_target,target_bytes,reverse);
 }
 #ifdef RT_DYNAMIC_GROUP
 #include "group_epoch_fixture.h"

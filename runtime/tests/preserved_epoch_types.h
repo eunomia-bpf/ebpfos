@@ -19,6 +19,9 @@ struct v_preserved_old {unsigned int a,b;struct v_preserved_state stable;
  struct v_nested_old_payload data;unsigned long long spare[3];};
 struct v_preserved_new {unsigned long long a;struct v_preserved_state stable;
  struct v_nested_new_payload data;unsigned long long b;};
+#elif defined(RT_DYNAMIC_GROW)
+struct v_preserved_old {unsigned int a,b;struct v_preserved_state stable;};
+struct v_preserved_new {unsigned long long a;struct v_preserved_state stable;unsigned long long b;};
 #else
 struct v_preserved_old {unsigned int a,b;struct v_preserved_state stable;unsigned long long spare;};
 struct v_preserved_new {unsigned long long a;struct v_preserved_state stable;unsigned long long b;};

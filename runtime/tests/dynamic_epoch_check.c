@@ -18,7 +18,7 @@
 #include "../link/entry_bpf.h"
 #ifdef V_PRESERVE
 #include "migration-data.h"
-#define BYTES GM_OLD_SIZE
+#define BYTES (GM_OLD_SIZE>GM_NEW_SIZE?GM_OLD_SIZE:GM_NEW_SIZE)
 #else
 #define BYTES 16
 #endif

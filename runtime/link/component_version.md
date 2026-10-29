@@ -335,6 +335,20 @@ Objects created after publication and objects reusing freed addresses enter the
 next snapshot. This handles supplied bounded populations, while allocator and
 complete type-user discovery remain separate preparation work.
 
+`rt_epoch_snapshot` separates the current `record_bytes`, converted `target_bytes`
+and allocator `storage_bytes`. Zero optional sizes retain the equal-size mode.
+The adapter must supply the actual private storage extent and a backup of
+`capacity * storage_bytes`; growing a record never grows that allocation.
+Preparation refuses either layout beyond its storage, malformed frame sizes,
+overflowing capacities or preserved ranges outside either layout. Source and
+converted frames pack their respective record sizes. Commit leaves every
+object at its original address, copies converted fields and zeros unused
+storage after a smaller target. Failure restores the full original managed
+extent, including the tail; preserved live bytes are excluded throughout.
+Partial-commit adapters use `rt_epoch_snapshot_write` for the same behavior.
+This supports layouts fitting declared spare capacity; allocator discovery,
+allocation replacement and rebasing aliases remain separate work.
+
 When a generated layout declares `preserved_in_place`, its source adapters
 must exclude those ranges from snapshots, commits and rollback. The BTF emitter's
 `GM_PRESERVED_RANGES` and `GM_PRESERVED_COUNT` initialize the optional

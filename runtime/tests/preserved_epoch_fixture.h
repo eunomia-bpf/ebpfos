@@ -38,7 +38,7 @@ static int preserved_frame(const struct rt_epoch_snapshot *snapshot,const void *
  for(unsigned int i=0;i<snapshot->count;++i)for(unsigned int r=0;r<snapshot->preserved_count;++r)
   for(unsigned int j=0;j<snapshot->preserved[r].bytes;++j){
    unsigned int at=i*snapshot->record_bytes+snapshot->preserved[r].offset+j;
-   if(data[at]||snapshot->backup[at])return -EUCLEAN;
+   if(data[at]||snapshot->backup[i*rt_epoch_snapshot_storage_bytes(snapshot)+snapshot->preserved[r].offset+j])return -EUCLEAN;
   }
  return 0;
 }

@@ -24,8 +24,9 @@ def test_dynamic_epoch(request,tmp_path,mode):
     assert int(memory.splitlines()[1].split()[-1])>=6
     files={name:inputs/name for name in ['controller','fixture.ko','forward.o','reverse.o']}
     preserved=bool(os.environ.get('RT_DYNAMIC_EPOCH_PRESERVE'))
-    layout=json.loads((inputs/'layout.json').read_text())if preserved else{}
-    record_bytes=layout['old_size']if preserved else 16
+    growing=bool(os.environ.get('RT_DYNAMIC_EPOCH_GROW'))
+    layout=json.loads((inputs/'layout.json').read_text())if preserved or growing else{}
+    record_bytes=max(layout['old_size'],layout['new_size'])if layout else 16
     grouped=bool(os.environ.get('RT_DYNAMIC_EPOCH_GROUP'))
     nested=bool(os.environ.get('RT_DYNAMIC_EPOCH_NESTED'))
     command='/controller'+(' --native'if mode=='native'else'')+(' --group'if grouped else'')

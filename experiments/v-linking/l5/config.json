@@ -348,5 +348,41 @@
     "tiers": "ordinary source entries staged Native; migration callback Native control or verified eBPF; population helpers Native; verified callback Native conversion count is zero",
     "scope": "declared private population and schema policies; no inferred ownership, arbitrary allocator discovery, pointer rebasing, dynamic side fields or whole-image admission gain",
     "tests": "1598 host passed;10 skipped;346 compiler passed;201 unsupported; nested and grouped Native/verified KVM pairs pass"
+  },
+  "allocation_capacity_migration": {
+    "inputs": "/workspaces/v-inputs/l5-capacity",
+    "raw": "results/v-l5-capacity",
+    "image": "/workspaces/v-inputs/l5-bpf-epoch/bzImage",
+    "executed_kernel_base": "a2e8ab443 plus prior V changes and BPF epoch exports (52160e711)",
+    "compiler": "Clang/LLVM 18.1.3; upstream BPF target; existing BTF-to-LLVM migration pass",
+    "callback_codegen_flags": [
+      "-disable-lsr"
+    ],
+    "verifier_options": [],
+    "layouts": [
+      {
+        "source": 8,
+        "target": 16,
+        "allocation": 16
+      },
+      {
+        "source": 40,
+        "target": 48,
+        "allocation": 48,
+        "preserved_bytes": 32
+      }
+    ],
+    "protocol": "source and target packed frames; full allocator-extent backup; excluded live fields; managed target-tail zero; same-address publish and full rollback",
+    "tiers": "ordinary entries and population adapters Native; migration callback Native control or verified eBPF; verified callback Native conversion count zero",
+    "scope": "source-supplied bounded private populations with explicitly sufficient allocation capacity; no general ownership, allocator discovery, alias rebasing or Linux image gain",
+    "tests": "1604 host passed;10 skipped;346 compiler passed;201 unsupported; three Native/verified KVM pairs pass",
+    "checks": {
+      "guest-native": 479,
+      "guest-verified": 487,
+      "preserved-guest-native": 511,
+      "preserved-guest-verified": 518,
+      "group-guest-native": 758,
+      "group-guest-verified": 766
+    }
   }
 }

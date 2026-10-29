@@ -60,3 +60,10 @@ def test_preserved_fields_are_not_converted(tmp_path):
     unmanaged=schema('unmanaged','unsigned long a;struct stable state,second;unsigned long b;')
     refused=generate('state',target=unmanaged)
     assert refused.returncode and 'added fields beside preserved state'in refused.stderr
+
+
+def test_snapshot_uses_allocator_capacity_for_layout_growth(tmp_path):
+    binary=tmp_path/'resized-snapshot'
+    subprocess.run(['clang-18','-O2','-Wall','-Wextra','-Werror',
+                    ROOT/'runtime/tests/resized_snapshot_check.c','-o',binary],check=True)
+    subprocess.run([binary],check=True)
