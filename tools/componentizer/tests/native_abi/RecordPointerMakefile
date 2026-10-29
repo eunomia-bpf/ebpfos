@@ -1,0 +1,2 @@
+obj-m += p_record_pointer.o
+p_record_pointer-y := record_pointer_module.o

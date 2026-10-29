@@ -1,0 +1,27 @@
+{
+  "tools/componentizer/tests/native_abi": [
+    "--work",
+    "/var/tmp/ebpfos-p/c4/record-argument-v5",
+    "--out",
+    "/workspaces/repository/results/p-c4/record-argument-v5",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/record-argument-v4-image/bzImage",
+    "--kernel-build",
+    "/var/tmp/ebpfos-p/c4/kernel-build",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c4/production-codegen",
+    "--pahole",
+    "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole"
+  ],
+  "configuration": {
+    "tier": "ordinary independent global verification; typed non-NULL record pointers preserve pointee const and address space",
+    "status": "C4 pointer record result contracts remain open",
+    "kernel_source": "/workspaces/ebpfos-p-inputs/c4/kernel-source",
+    "kernel_patch": "/workspaces/ebpfos-p-inputs/c4/record-argument-kernel.patch",
+    "full_suite": "results/p-c4/make-test-record-argument-v1.log",
+    "llvm": "/workspaces/ebpfos-p-inputs/c4/production-codegen; upstream LLVM 18.1.3 BPF target with native-abi and stack-args patches",
+    "native_encoder": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole; upstream dwarves v1.31 plus native argument-register, static-storage and linkage-name patches",
+    "kernel_commit": "d3ac1da5b8daf35b977f21e9b391d8ebcfb1b2b2; merged source; preserved image built from P archive excluding concurrent U/V changes",
+    "native_entry": "Matching native and compiled record field layout, including the existing nonnull BTF type tag; uncontracted record pointer fields refuse bare native entry"
+  }
+}

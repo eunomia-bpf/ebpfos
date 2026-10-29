@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "integer_record_result.h"
+#include "native_record_words.h"
 #include <llvm/IR/Function.h>
 
 namespace ebpfos::native_set {
@@ -22,7 +22,8 @@ inline bool nativeValueABI(llvm::Function &function, const btf *types,
         !storage(buffer.getParamStructRetType(), prototype->type))return false;
     registers = 1;
   } else if (!scalar(function.getReturnType(), prototype->type) &&
-             !integerRecordResult(types, function.getReturnType(), prototype->type))return false;
+             !integerRecordResult(types, function.getReturnType(), prototype->type) &&
+             !nativeRecordResult(types, function.getReturnType(), prototype->type))return false;
   for (unsigned logical = 0; logical < btf_vlen(prototype); ++logical) {
     unsigned id = btf_params(prototype)[logical].type;
     auto *type = component_link::scalarRecordType(types, id);
@@ -32,29 +33,26 @@ inline bool nativeValueABI(llvm::Function &function, const btf *types,
       if ((!btf_is_struct(type) && !btf_is_union(type)) ||
           !storage(argument.getParamByValType(), id))return false;
       if (type->size <= 16) {
-        if (!integerRecordResultBits(types,id))return false;
-        std::array<unsigned,2> occupied{};
-        integerRecordWords(types,id,0,occupied);
-        unsigned words=(occupied[0]!=0)+(occupied[1]!=0);
-        if (registers+words<=6)return false;
+        std::array<NativeWord,2> occupied{};
+        if (nativeRecordWords(types,id,0,occupied)) {
+          unsigned words=(occupied[0].bits!=0)+(occupied[1].bits!=0);
+          if(registers+words<=6)return false;
+        }
       }
       ++physical;
       continue;
     }
     if (btf_is_struct(type) || btf_is_union(type)) {
-      unsigned bits = integerRecordResultBits(types, id);
-      if (!bits)return false;
-      std::array<unsigned, 2> occupied{};
-      integerRecordWords(types, id, 0, occupied);
-      unsigned words = (occupied[0] != 0) + (occupied[1] != 0);
-      if (registers + words > 6)return false;
-      for (unsigned width : occupied) {
-        if (!width)continue;
-        if (physical == function.arg_size())return false;
-        auto &word = *function.getArg(physical++);
-        auto *integer = dyn_cast<IntegerType>(word.getType());
-        if (!integer || word.hasByValAttr() || word.hasStructRetAttr() ||
-            integer->getBitWidth() < width || integer->getBitWidth() > 64)return false;
+      std::array<NativeWord,2> occupied{};
+      if(!nativeRecordWords(types,id,0,occupied))return false;
+      unsigned words=(occupied[0].bits!=0)+(occupied[1].bits!=0);
+      if(registers+words>6)return false;
+      for(auto &part:occupied) {
+        if(!part.bits)continue;
+        if(physical==function.arg_size())return false;
+        auto &word=*function.getArg(physical++);
+        if(word.hasByValAttr() || word.hasStructRetAttr() ||
+           !nativeWordMatches(word.getType(),part))return false;
       }
       registers += words;
     } else {
