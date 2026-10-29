@@ -30,13 +30,13 @@ the property, the hard part, and the decision that answers it.
 | P7 | **Correct execution contexts** | SMP, preemption, interrupts, softirq, NMI, sleeping rules | Each entry is typed with its context; the verifier's existing context rules (sleepable versus not, IRQ and RCU state, lock state) apply; a component's allowed operations follow from its context type |
 | P8 | **Hardware and bootstrap** | Boot, exception/interrupt/syscall entry, page tables, MMIO, DMA; verifying the verifier | The image is built ahead of time from eBPF and boots running it; entries are KOperations plus compiled code; page-table and device accesses are typed fields and KOperations; the verifier and JIT are themselves compiled components |
 | P9 | **Whole-kernel scale** | Thousands of functions, tens of thousands of types, build and verification cost | One whole-program LTO build; per-function compilation units, per-component verification, content-addressed caching; failures clustered and fixed once in the compiler |
-| P10 | **Per-process kernels** | Objects shared between processes, interrupts and kernel threads, layouts of shared types, two implementations running interleaved on the same objects | Kernel views bound at task entries and at object operations; three levels of difference, each with its correctness condition (see "Per-process kernels") |
+| P10 | **Per-process kernels** | Objects shared between processes, interrupts and kernel threads, layouts of shared types, two implementations running interleaved on the same objects | Kernel views resolved late, by rule, at task entries, object operations and deferred work; three levels of difference, each with its correctness condition (see "Per-process kernels") |
 
 ## Architecture
 
 ```
 hardware entry (boot, syscall, exception, interrupt)  ── KOperations
-        │   task entries dispatch through the current task's kernel view
+        │   binding points resolve the kernel view late, by rule
         ▼
 eBPF components  ── compiled from Linux C, verified, JIT-compiled
    │   calls inside a component: direct BPF calls
@@ -263,11 +263,13 @@ syscall latency and throughput, and BusyBox and benchmark run time.
 ## Per-process kernels
 
 Different processes can run different kernels inside one running system. A
-**kernel view** is a set of component versions. Every task carries the view
-it runs in (a field owned by the runtime component); `fork` inherits it,
-`exec` may select one for the program being executed, and the runtime can
-change one task's view at a quiescent point of that task while every other
-task keeps its own.
+**kernel view** is a set of component versions. Views are bound to no task, cgroup or object.
+A binding rule, a verified eBPF program, chooses the view of each logical
+operation from its context. The choice is resolved late: once per binding
+point and rule epoch, at first use, and then cached in the pointer Linux
+already dispatches through ([linking.md](design/linking.md)). A rule change
+advances its epoch. Each task or object switches at its next quiescent point,
+while every other keeps its own.
 
 Binding happens at two places, both already present in Linux:
 

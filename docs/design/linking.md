@@ -14,8 +14,8 @@ these objects; its ioctl interface is replaced, not kept in parallel.
 | Switching versions | `BPF_LINK_UPDATE` | It swaps every target of the link atomically, which is the journal's generation switch. A layout change in an owned type runs the migration epoch inside the update ([shared-data.md](shared-data.md)). |
 | Rolling back | detach (closing the last reference) | Every target returns to the original native code. Old code is retired only after the stack check. |
 | Keeping a link without a process | pin in bpffs | |
-| Per-process selection | a cgroup attachment of the link | Tasks in the cgroup use the selected versions at their syscall boundary and for objects they create. This replaces the separate per-task table. Interrupts and kernel threads use the global binding. |
-| Per-object selection | an operations-table object in the style of struct_ops | Its type is generated automatically from the Linux structure's BTF (`file_operations`, `inode_operations`, `sched_class`, `proto`, …), so no interface is written by hand. An object resolves its table once at creation, from its creator's cgroup selection or the global one. |
+| Selection | a binding rule, resolved late | A rule is a verified eBPF program that maps an operation's context (task, cgroup, process subtree, netns, object, sampling) to a set of versions. Versions are bound to nothing. At the first use of a binding point after a rule change, a resolver runs the rule once and writes the result into the pointer Linux already dispatches through. Binding points are the syscall entry, operations-table pointers, and deferred-work function pointers. Later calls go there directly. Changing or removing a rule advances its epoch, and cached pointers fall back to the resolver at quiescent points. A logical operation resolves once, at its outermost binding point. Inner binding points and the deferred work it queues inherit that decision. A cgroup attachment is one way to write a rule. |
+| Per-object selection | an operations-table object in the style of struct_ops | Its type is generated automatically from the Linux structure's BTF (`file_operations`, `inode_operations`, `sched_class`, `proto`, …), so no interface is written by hand. The rule resolves an object's table at its first use, and the table is cached in the object's operations pointer. |
 | Inspection | bpftool | `bpftool prog`, `link` and `map` show every version, binding and table. Native versions are marked as staged. |
 
 ## Transaction and link-time checks
@@ -56,8 +56,9 @@ no separate entry patch, including their `notrace`, `noinstr` and inline code.
 - **Per-process internal direct calls.** Include the private caller chain up
   to its syscall or operations-table binding point. This is the needed chain,
   not a private whole callee graph. Calls inside it stay direct; the cost is
-  code size. Interrupts, softirqs and shared workers use the global binding;
-  object work follows its object's binding.
+  code size. Deferred work (softirq, workqueue, timer and I/O
+  completion) carries the decision of the operation that queued it. Work
+  with no originating operation is resolved by the rule from its own context.
 
 ## Packaging and verification
 
