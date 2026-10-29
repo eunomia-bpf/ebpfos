@@ -319,7 +319,7 @@ inline uint64_t instructionReaderByteExtentImpl(llvm::Argument &argument,llvm::D
       if(retained.isStringAttribute()) {
         if(retained.getValueAsString().getAsInteger(10,bytes))continue;
       } else if(!callee->isDeclaration())
-        bytes=instructionReaderByteExtentImpl(*formal,scalarArgumentSource(*formal),active);
+        bytes=instructionReaderByteExtentImpl(*formal,scalarArgumentSource(*formal,false,true),active);
       if(!bytes || bytes>UINT32_MAX || uint64_t(offset)>UINT32_MAX-bytes)continue;
       extent=std::max(extent,uint64_t(offset)+bytes);instructionRead=true;
     }

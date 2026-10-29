@@ -15,12 +15,12 @@ from tools.kvm_guest import guest
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode',('whole-image','source-only','forwarded'))
+@pytest.mark.parametrize('mode',('whole-image','source-only','forwarded','nonnull'))
 def test_readonly_profile(request,tmp_path,mode):
     source_only=mode!='whole-image'
     image=request.config.getoption('--kernel-image');output=request.config.getoption('--guest-results')
     if image is None or output is None:pytest.fail('provide --kernel-image and --guest-results')
-    output=output/('forwarded-profile' if mode=='forwarded' else 'mandatory-profile' if source_only else 'readonly-profile');output.mkdir(parents=True,exist_ok=True)
+    output=output/('nonnull-profile' if mode=='nonnull' else 'forwarded-profile' if mode=='forwarded' else 'mandatory-profile' if source_only else 'readonly-profile');output.mkdir(parents=True,exist_ok=True)
     library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
     def run(argv,env=None,expected=0):
@@ -33,11 +33,12 @@ def test_readonly_profile(request,tmp_path,mode):
     run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader])
     plugin=output/'producer.so';shutil.copy2(build('btf_type_pass.cpp',plugin=True),plugin)
     files={'loader':loader};baseline=os.environ.get(
+        'BPF_NONNULL_PROFILE_BASELINE' if mode=='nonnull' else
         'BPF_FORWARDED_PROFILE_BASELINE' if mode=='forwarded' else
         'BPF_MANDATORY_PROFILE_BASELINE' if source_only else 'BPF_READONLY_PROFILE_BASELINE')
-    defines=['-DFORWARDED_PROFILE'] if mode=='forwarded' else []
+    defines=['-DFORWARDED_PROFILE'] if mode=='forwarded' else ['-DNONNULL_PROFILE'] if mode=='nonnull' else []
     passes='-passes='+('' if source_only else 'ebpfos-closed-image-nonnull,')+'ebpfos-btf-call-types,verify'
-    for case in range(5):
+    for case in range(7 if mode=='nonnull' else 5):
         original=tmp_path/f'case-{case}.bc';plain=tmp_path/f'plain-{case}.o';typed=tmp_path/f'typed-{case}.bc';obj=tmp_path/f'case-{case}.o'
         run(['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',f'-DCASE={case}',*defines,*includes,'-emit-llvm','-c',source,'-o',original])
         run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',original,'-o',plain])
@@ -45,23 +46,27 @@ def test_readonly_profile(request,tmp_path,mode):
         run(['opt-18','-load-pass-plugin='+str(plugin),passes,original,'-o',typed],env)
         run(['llvm-diff-18',original,typed])
         run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',typed,'-o',obj]);files[obj.name]=obj
-        if case in (0,1,4):
+        if case in (0,1,4,6):
             native=tmp_path/f'native-{case}'
             run(['clang-18','-O2',f'-DCASE={case}','-DNATIVE_ORACLE',*defines,*includes,source,'-o',native])
-            run([native],expected={0:20,1:12,4:9}[case])
+            run([native],expected={0:20,1:12,4:9,6:7}[case])
         if case in (0,4) and baseline:
             before=tmp_path/f'before-{case}.bc';before_obj=tmp_path/f'before-{case}.o'
             run(['opt-18','-load-pass-plugin='+baseline,passes,original,'-o',before],env)
             run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',before,'-o',before_obj]);files[before_obj.name]=before_obj
     launch=''
     if baseline:launch+='/loader /before-0.o /before-4.o > /output/before.csv 2> /output/before.log\nmv /output/control-0.verifier /output/before-0.verifier\nmv /output/control-1.verifier /output/before-4.verifier\n'
-    launch+='/loader --execute /case-0.o /case-1.o /case-4.o > /output/positive.csv 2> /output/positive.log\nmv /output/control-0.verifier /output/low.verifier\nmv /output/control-1.verifier /output/high.verifier\nmv /output/control-2.verifier /output/erased.verifier\n'
-    launch+='/loader /case-2.o /case-3.o > /output/negative.csv 2> /output/negative.log\n'
+    launch+='/loader --execute /case-0.o /case-1.o /case-4.o'+(' /case-6.o' if mode=='nonnull' else '')+' > /output/positive.csv 2> /output/positive.log\nmv /output/control-0.verifier /output/low.verifier\nmv /output/control-1.verifier /output/high.verifier\nmv /output/control-2.verifier /output/erased.verifier\n'
+    launch+='/loader /case-2.o /case-3.o'+(' /case-5.o' if mode=='nonnull' else '')+' > /output/negative.csv 2> /output/negative.log\n'
     guest(tmp_path/'guest',output,image.resolve(),files,launch,'candidate',memory_mib=2048,timeout_seconds=240,retire_staging=True)
     def rows(name):return list(csv.DictReader(io.StringIO(gzip.decompress((output/'candidate'/name).read_bytes()).decode())))
-    positive=rows('positive.csv.gz');assert len(positive)==3
-    for row,value in zip(positive,('20','12','9')):assert row['loaded']=='1' and row['run_error']=='0' and row['return_value']==value,row
-    negative=rows('negative.csv.gz');assert len(negative)==2 and all(row['loaded']=='0' for row in negative),negative
+    expected=('20','12','9','7') if mode=='nonnull' else ('20','12','9')
+    positive=rows('positive.csv.gz');assert len(positive)==len(expected)
+    for row,value in zip(positive,expected):assert row['loaded']=='1' and row['run_error']=='0' and row['return_value']==value,row
+    negative=rows('negative.csv.gz');assert len(negative)==(3 if mode=='nonnull' else 2) and all(row['loaded']=='0' for row in negative),negative
+    if mode=='nonnull':
+        log=gzip.decompress((output/'candidate/control-2.verifier.gz').read_bytes()).decode()
+        assert 'expected to be non-NULL' in log,log[-3000:]
     if baseline:
         before=rows('before.csv.gz');assert len(before)==2 and all(row['loaded']=='0' for row in before),before
         for case in (0,4):

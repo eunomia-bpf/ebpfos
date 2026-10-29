@@ -33,6 +33,7 @@ def main():
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--source-only',action='store_true')
     parser.add_argument('--forwarded',action='store_true')
+    parser.add_argument('--nonnull',action='store_true')
     args=parser.parse_args();out=args.out;out.mkdir(parents=True,exist_ok=True)
     def run(name,argv,env=None):
         result=subprocess.run(list(map(str,argv)),env=env,capture_output=True,text=True)
@@ -47,7 +48,13 @@ __attribute__((noinline)) word forward_offset(const void *p) { return forward((c
 __attribute__((noinline)) word forward_outer(const void *p) { return forward_offset(p); }
 word optional_forward(const void *p) { return p ? forward(p) : 9; }
 '''
-    source=out/'source.c';source.write_text((forwarded if args.forwarded else '')+SOURCE)
+    text=(forwarded if args.forwarded else '')+SOURCE
+    if args.nonnull:
+        tag=' __attribute__((btf_decl_tag("arg:nonnull")))'
+        text=text.replace('word read_pair(const word *p) {','word read_pair(const word *p'+tag+') {')
+        text=text.replace('word read_erased(const void *p) {','word read_erased(const void *p'+tag+') {')
+        text+='\nword nonnull_conditional(const void *p'+tag+',unsigned enabled) { return enabled ? *(const volatile word *)p : 9; }\n'
+    source=out/'source.c';source.write_text(text)
     run('source',['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',
         '-emit-llvm','-c',source,'-o',out/'source.bc'])
     run('plain',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/'source.bc','-o',out/'plain.o'])
@@ -61,9 +68,15 @@ word optional_forward(const void *p) { return p ? forward(p) : 9; }
         out/'twice.bc','-o',out/'again.bc'],env)
     expected={'read_pair':16,'read_erased':8}
     if args.forwarded:expected.update(forward=16,forward_offset=24,forward_outer=24)
+    if args.nonnull:expected['nonnull_conditional']=8
     contracts={name:[] for name in expected}
     for label in ('once','twice','again'):
         run(label+'-body',['llvm-diff-18',out/'source.bc',out/(label+'.bc')])
+        if args.nonnull:
+            ir=run(label+'-ir',['llvm-dis-18',out/(label+'.bc'),'-o','-'])
+            for name in ('read_pair','read_erased','nonnull_conditional'):
+                definition=next(line for line in ir.splitlines() if line.startswith('define ') and '@'+name+'(' in line)
+                assert '"ebpfos.inferred.memory.contract"' not in definition,definition
         run(label+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/(label+'.bc'),'-o',out/(label+'.o')])
         types=btf_types(out/(label+'.o'))
         for name,extent in expected.items():

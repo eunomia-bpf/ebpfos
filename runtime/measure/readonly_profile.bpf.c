@@ -5,13 +5,18 @@
 #define CASE 0
 #endif
 typedef unsigned long word;
+#ifdef NONNULL_PROFILE
+#define INPUT_NONNULL __attribute__((btf_decl_tag("arg:nonnull")))
+#else
+#define INPUT_NONNULL
+#endif
 const word pairs[4]={7,5,9,11};
-volatile unsigned choose=CASE==1;
-__attribute__((noinline)) word read_pair(const word *value)
+volatile unsigned choose=CASE==1 || CASE==6;
+__attribute__((noinline)) word read_pair(const word *value INPUT_NONNULL)
 {
  return *(const volatile word *)value+*(const volatile word *)(value+1);
 }
-__attribute__((noinline)) word read_erased(const void *value)
+__attribute__((noinline)) word read_erased(const void *value INPUT_NONNULL)
 {
  return *(const volatile word *)value;
 }
@@ -24,6 +29,12 @@ __attribute__((noinline)) word forward_erased(const void *value) { return read_e
 #define CALL_PAIR read_pair
 #define CALL_ERASED read_erased
 #endif
+#ifdef NONNULL_PROFILE
+__attribute__((noinline)) word nonnull_conditional(const void *value INPUT_NONNULL,unsigned enabled)
+{
+ return enabled ? *(const volatile word *)value : 9;
+}
+#endif
 SEC("syscall") int control(void *context)
 {
 #if CASE == 2
@@ -32,6 +43,10 @@ SEC("syscall") int control(void *context)
  return CALL_PAIR((void *)0);
 #elif CASE == 4
  return CALL_ERASED(choose ? pairs : pairs+2);
+#elif CASE == 5 && defined(NONNULL_PROFILE)
+ return nonnull_conditional((void *)0,choose);
+#elif CASE == 6 && defined(NONNULL_PROFILE)
+ return nonnull_conditional(choose ? pairs : pairs+2,choose);
 #else
  return CALL_PAIR(choose ? pairs : pairs+2);
 #endif

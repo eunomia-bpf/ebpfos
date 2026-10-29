@@ -18,10 +18,10 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
       !scope || !scope->getType())return 0;
   auto signature=scope->getType()->getTypeArray();
   if(signature.size()!=function.arg_size()+1)return 0;
-  struct Requirement {unsigned index;uint64_t extent;bool nonnull;DIType *source;bool byteWriter;};
+  struct Requirement {unsigned index;uint64_t extent;bool nonnull;DIType *source;bool byteWriter;bool sourceNonnull;};
   SmallVector<Requirement,4> writers;
   for(Argument &argument:function.args()) {
-    auto *source=scalarArgumentSource(argument);
+    auto *source=scalarArgumentSource(argument,false,instructionReaders);
     auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(source));
     if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
         pointer->getDWARFAddressSpace())continue;
@@ -43,8 +43,19 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
       // for its normal checker; it grants no new stored-value/lifetime fact.
       bool annotated=false;
       auto inspect=[&](DILocalVariable *variable) {
-        if(variable->getScope()==scope && variable->getArg()==argument.getArgNo()+1 &&
-            !variable->getAnnotations().empty())annotated=true;
+        if(variable->getScope()!=scope || variable->getArg()!=argument.getArgNo()+1 ||
+            variable->getAnnotations().empty())return;
+        // Non-NULL alone supplies no byte extent or special object role.
+        // Keep this precondition while describing the actual scalar reads.
+        bool nonnullOnly=instructionReaders && checkedNonnullArgument(argument) &&
+            variable->getAnnotations().size()==1;
+        if(nonnullOnly) {
+          auto *tag=dyn_cast<MDNode>(variable->getAnnotations()->getOperand(0));
+          auto *kind=tag && tag->getNumOperands()==2 ? dyn_cast<MDString>(tag->getOperand(0)):nullptr;
+          auto *value=kind ? dyn_cast<MDString>(tag->getOperand(1)):nullptr;
+          nonnullOnly=kind && value && kind->getString()=="btf_decl_tag" && value->getString()=="arg:nonnull";
+        }
+        annotated|=!nonnullOnly;
       };
       for(DINode *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))
         inspect(variable);
@@ -55,7 +66,8 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
       if(annotated)continue;
     }
     if(extent)writers.push_back({argument.getArgNo()+1,extent,
-        !instructionReaders || requiresIncomingMemoryObject(argument,extent),source,byteWriter});
+        !instructionReaders || checkedNonnullArgument(argument) ||
+            requiresIncomingMemoryObject(argument,extent),source,byteWriter,sourceNonnullArgument(argument)});
   }
   if(writers.empty())return 0;
   auto &context=function.getContext();
@@ -69,7 +81,7 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
   auto *byte=debug.createBasicType("unsigned char",8,dwarf::DW_ATE_unsigned_char);
   DenseMap<unsigned,DIType *> replacements;
   DenseMap<unsigned,bool> nonnull;
-  for(auto [index,extent,required,source,byteWriter]:writers) {
+  for(auto [index,extent,required,source,byteWriter,sourceNonnull]:writers) {
     DIType *storage=debug.createArrayType(extent*8,8,byte,
         debug.getOrCreateArray({debug.getOrCreateSubrange(0,extent)}));
     if(instructionReaders) {
@@ -114,9 +126,9 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
   scope->replaceType(DISubroutineType::get(context,scope->getType()->getFlags(),
       scope->getType()->getCC(),debug.getOrCreateTypeArray(physical).get()));
   scope->replaceRetainedNodes(debug.getOrCreateArray(retained));debug.finalize();
-  for(auto [index,extent,required,source,byteWriter]:writers) {
+  for(auto [index,extent,required,source,byteWriter,sourceNonnull]:writers) {
     // A generated entry requirement is not an original source non-NULL fact.
-    if(required)
+    if(required && !sourceNonnull)
       function.getArg(index-1)->addAttr(Attribute::get(context,InferredMemoryContractAttribute));
     if(instructionReaders)
       function.getArg(index-1)->addAttr(Attribute::get(context,"ebpfos.instruction.reader.extent",std::to_string(extent)));

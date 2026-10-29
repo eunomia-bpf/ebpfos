@@ -1,0 +1,120 @@
+{
+  "item": "X4",
+  "status": "generic compiler rule merged with this step; complete make test and paired KVM pass; X4 remains active",
+  "failure_class": "unresolved argument size: scalar readers with an existing non-NULL argument tag",
+  "reference": "../x4-component-contracts/class-order.csv",
+  "rule": "A sole checked arg:nonnull tag does not prevent a scalar-read byte description. Preserve its non-NULL precondition while carrying the actual bounded byte extent. Keep genuine source preconditions distinct from compiler-generated ones; preserve the same rule through direct forwarding.",
+  "limits": "Only the existing non-NULL tag is compatible with this refinement. Probe, typed-object, address-space and other roles remain unchanged. The original precondition stays required even when a source path skips the read. Every caller still proves extent and read permission. No instruction, runtime check, separate verifier or pointer/lifetime authority is added.",
+  "evidence": "The old producer leaves a wider scalar reader at its source pointee size and a void reader unsized when an existing non-NULL tag is present. Candidate emits16/8-byte read-only interfaces, including the conditional reader, and retains the genuine source tag across repeated emission and whole-image analysis. Combined caller-before-leaf forwarding produces16/24-byte requirements with unchanged executable IR. Optional and explicit probe controls retain their original roles.",
+  "execution": "Final paired KVM on the unchanged retained upstream image rejects both previous producer programs and executes candidate20,12,9,7 matching separate native source executables, including the conditional reader. Short regions and NULL reject. A NULL call to the conditional reader rejects its original non-NULL entry requirement even on a path that could skip the read. Earlier full KVM runs retain the preceding readonly regressions.",
+  "kernel_rule": "c55b45ecfdb6cc7c8b0dc638a9aa56d8fd1c8d99",
+  "image": "/workspaces/u-inputs/x4-readonly-arguments/after/bzImage",
+  "image_source": "e715dbfe557eb1f45ecded7dc6cabfb9ec826edf plus retained c55b45ecf owned patch; not current kernel HEAD",
+  "compiler_baseline_sha256": "a8cc984079b32098ce8f3960f108d8c3446b0be1491ba1cc3f844577b8c9045e",
+  "compiler_candidate_sha256": "cf6a0116814e6b7cf4824ce22168aa029416373b0b10d8a109c59051609979d7",
+  "KVM_final_wall_seconds": 7.068,
+  "loads": [
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm/forwarded-profile/candidate/negative.csv.gz",
+      "loads": 2,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm/forwarded-profile/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm/mandatory-profile/candidate/negative.csv.gz",
+      "loads": 2,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm/mandatory-profile/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm/mandatory-readonly/candidate/negative.csv.gz",
+      "loads": 3,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm/mandatory-readonly/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm/nonnull-profile/candidate/before.csv.gz",
+      "loads": 2,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm/nonnull-profile/candidate/negative.csv.gz",
+      "loads": 3,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm/nonnull-profile/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm/readonly-argument/candidate/negative.csv.gz",
+      "loads": 11,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm/readonly-argument/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm/readonly-profile/candidate/negative.csv.gz",
+      "loads": 2,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm/readonly-profile/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm-final/nonnull-profile/candidate/before.csv.gz",
+      "loads": 2,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm-final/nonnull-profile/candidate/negative.csv.gz",
+      "loads": 3,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm-final/nonnull-profile/candidate/positive.csv.gz",
+      "loads": 3,
+      "admitted": 3
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm-complete/nonnull-profile/candidate/before.csv.gz",
+      "loads": 2,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm-complete/nonnull-profile/candidate/negative.csv.gz",
+      "loads": 3,
+      "admitted": 0
+    },
+    {
+      "path": "results/u-x4-nonnull-reader-profiles/kvm-complete/nonnull-profile/candidate/positive.csv.gz",
+      "loads": 4,
+      "admitted": 4
+    }
+  ],
+  "tests": "Complete make -k test passes both host and compiler targets. Source-only and combined caller-before-leaf forwarding preserve original tags, physical extents and executable IR across BTF-only and whole-image reruns. Final paired KVM and the preceding readonly regression suites pass.",
+  "inputs": "/workspaces/u-inputs/x4-nonnull-reader-profiles",
+  "raw": "results/u-x4-nonnull-reader-profiles",
+  "csv": "../runs.csv",
+  "gain": "Focused fixture gain only; whole-image gain and Linux-function admission unmeasured. X4 remains active and re-ranks on WK refresh without waiting.",
+  "full_test": "results/u-x4-nonnull-reader-profiles/make-test-final.log",
+  "earlier_full_test": "The initial complete compiler target passes, while host checks catch an AOT cursor-codec assertion during shared-tree changes. Its fresh targeted retry passes. Earlier full-suite output remains under results/u-x4-nonnull-reader-profiles/make-test.log."
+}
