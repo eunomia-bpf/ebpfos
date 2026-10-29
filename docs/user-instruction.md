@@ -1022,3 +1022,11 @@ Recorded 2026-10-29. The whole-image transaction loaded every component in the t
 > L3 按 cgroup 选版本；等等, 我们这个干嘛按 cgroup? 是不是不应该按 cgroup 或者进程吗而是自己一套? 你想想? 实际的需求?
 
 Recorded 2026-10-29. The operator is questioning whether versions should be selected per cgroup. The coordinator proposed keeping the kernel view as the selection mechanism, with cgroup only as one way to assign views, and making views follow objects and deferred work. That proposal awaits the operator's decision.
+
+> 1,764 个只在启动时运行的函数保持原生，这符合"P8 以后再做"的排期。这个干嘛不是也编译成 ebpf? 类似 aot? 不可以吗? 我们的启动路径能不能一开始就支持 ebpf os 启动? 你想想?
+
+> 我觉得不应该和任何东西直接 bind? 是不是有一个 late bind 之类的模型?
+
+> (approving the AOT proposal) 我觉得现在就派 assistant 去做?
+
+Recorded 2026-10-29. The kernel image is built ahead of time from eBPF, with verification and JIT compilation at build time, and boots from it. This replaces the P8 loader and handoff. Two temporary assistant agents start now: AOTJIT works on the JIT's AOT mode (A1) and AOTLINK on the image link and boot (A2). The coordinator also proposed a late-binding model for version selection; that proposal still awaits the operator's decision.

@@ -52,7 +52,7 @@ no separate entry patch, including their `notrace`, `noinstr` and inline code.
   without a patchable entry and `noinstr` functions join their caller's
   component; callers holding inline copies join the inlined function's
   component.
-- **Init code.** Count freed `__init` text as boot only; it cannot be relinked.
+- **Init code.** `__init` functions run as eBPF from the ahead-of-time image and are freed after boot as usual; they are not relinked.
 - **Per-process internal direct calls.** Include the private caller chain up
   to its syscall or operations-table binding point. This is the needed chain,
   not a private whole callee graph. Calls inside it stay direct; the cost is

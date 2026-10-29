@@ -28,7 +28,7 @@ the property, the hard part, and the decision that answers it.
 | P5 | **Components: discovered, composed, safely replaceable at run time** | Shared types across components, live state, many versions, calls and waits in flight, references to old code, switching the components the switch itself uses | Components by field ownership and ops tables; linking by BTF type and type version; the switching rules in "Safety" (verified before switch, abstract state preserved, whole-call epochs, rebound entries, restartable waits, rollback) |
 | P6 | **Performance close to native** (see Performance) | Cross-component calls, lost cross-component inlining, verification and load time at kernel scale, memory | Calls inside a component are direct BPF calls; calls across components are bound at publication to direct calls; inlining and linking happen inside components; verification is per component and cached by content |
 | P7 | **Correct execution contexts** | SMP, preemption, interrupts, softirq, NMI, sleeping rules | Each entry is typed with its context; the verifier's existing context rules (sleepable versus not, IRQ and RCU state, lock state) apply; a component's allowed operations follow from its context type |
-| P8 | **Hardware and bootstrap** | Boot, exception/interrupt/syscall entry, page tables, MMIO, DMA; verifying the verifier | Boot hands off to the eBPF kernel once; entries are KOperations plus compiled code; page-table and device accesses are typed fields and KOperations; the verifier and JIT are themselves compiled components after handoff |
+| P8 | **Hardware and bootstrap** | Boot, exception/interrupt/syscall entry, page tables, MMIO, DMA; verifying the verifier | The image is built ahead of time from eBPF and boots running it; entries are KOperations plus compiled code; page-table and device accesses are typed fields and KOperations; the verifier and JIT are themselves compiled components |
 | P9 | **Whole-kernel scale** | Thousands of functions, tens of thousands of types, build and verification cost | One whole-program LTO build; per-function compilation units, per-component verification, content-addressed caching; failures clustered and fixed once in the compiler |
 | P10 | **Per-process kernels** | Objects shared between processes, interrupts and kernel threads, layouts of shared types, two implementations running interleaved on the same objects | Kernel views bound at task entries and at object operations; three levels of difference, each with its correctness condition (see "Per-process kernels") |
 
@@ -161,10 +161,13 @@ MMIO access, atomics without an eBPF form) are KOperations.
 
 ### Bootstrap
 
-A loader brings up the machine, the upstream verifier and JIT admit and
-compile every component of the configured kernel, and control passes once to
-the eBPF kernel. After handoff, the verifier and JIT that admit new components
-are themselves compiled components. Nothing of the loader keeps running.
+The upstream verifier and JIT run at build time on every component of the
+configured kernel. The JIT emits relocatable machine code, which is linked
+into the image in place of the native function bodies, with each function's
+tier recorded. The machine boots that image, so the eBPF-compiled code runs
+from the first C function; only assembly entry code and KOperations stay
+native. After boot the same verifier and JIT, themselves compiled components,
+admit new versions. There is no separate loader or handoff.
 
 ## Safety
 
