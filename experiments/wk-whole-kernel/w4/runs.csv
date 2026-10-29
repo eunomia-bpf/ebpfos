@@ -2,3 +2,4 @@ item,function,result,reason,evidence
 W4,do_syscall_64,blocked,assembly: opcode=STI; effect instruction requires its lowering: STI,results/wk-20261027T160117Z/compilation-only.jsonl.gz#id=118
 W4,__switch_to,blocked,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",results/wk-20261027T160117Z/compilation-only.jsonl.gz#id=744
 W4,do_user_addr_fault,blocked,assembly: typed CPU/context storage binding required,results/wk-20261027T160117Z/compilation-only.jsonl.gz#id=2432
+W4,low-level-C-paths,blocked_operator_action,do_syscall_64 requires STI; the approved compilation plan says no existing KOperation for STI/CLI and defers new KOperations. Operator must permit that work before W4 can finish. W3 functional runs do not establish compiled low-level execution.,docs/design/compilation.md; results/wk-20261027T160117Z/compilation-only.jsonl.gz#id=118

@@ -7,5 +7,12 @@
     "__switch_to",
     "do_user_addr_fault"
   ],
-  "new_koperations": "deferred by staged plan"
+  "new_koperations": "deferred by staged plan",
+  "blocker": {
+    "kind": "operator_action",
+    "requirement": "permit new privileged-instruction KOperations",
+    "operation": "STI",
+    "policy": "docs/design/compilation.md",
+    "evidence": "results/wk-20261027T160117Z/compilation-only.jsonl.gz#id=118"
+  }
 }
