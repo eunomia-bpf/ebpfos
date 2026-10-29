@@ -21,6 +21,7 @@
 #include <linux/uaccess.h>
 #include <linux/workqueue.h>
 #include <asm/tsc.h>
+#include <asm/tlbflush.h>
 #include "ptview_fixture.h"
 #define BODY __attribute__((__noinline__,optnone)) __visible
 struct l8_methods { long (*step)(long); };
@@ -62,7 +63,6 @@ static enum hrtimer_restart hard_timer_fn(struct hrtimer *timer)
 
 static struct task_struct *lazy_thread;
 static struct completion lazy_ready;
-static atomic_t lazy_go = ATOMIC_INIT(0);
 static struct l8_lazy_result lazy_result;
 static int lazy_borrower(void *opaque)
 {
@@ -71,7 +71,7 @@ static int lazy_borrower(void *opaque)
  kthread_use_mm(mm);kthread_unuse_mm(mm);
  lazy_result.before = l8_direct_caller(7);
  complete(&lazy_ready);
- while (!atomic_read(&lazy_go)) cpu_relax();
+ while (!kthread_should_stop()) cpu_relax();
  lazy_result.after = l8_direct_caller(7);
  preempt_enable();return 0;
 }
@@ -248,16 +248,23 @@ static long l8_ioctl(struct file *file, unsigned int command, unsigned long arg)
  if (!capable(CAP_SYS_ADMIN)) return -EPERM;
  mutex_lock(&owner_lock);
  switch (command) {
+ case L8_CAPS: {
+  struct l8_caps caps = {.cr3 = __native_read_cr3(), .cr4 = native_read_cr4(),
+   .pcid = boot_cpu_has(X86_FEATURE_PCID), .invpcid = boot_cpu_has(X86_FEATURE_INVPCID),
+   .pti = boot_cpu_has(X86_FEATURE_PTI), .la57 = pgtable_l5_enabled()};
+  error = copy_to_user((void __user *)arg, &caps, sizeof(caps)) ? -EFAULT : 0;
+  break;
+ }
  case L8_LAZY_START:
   if (lazy_thread) {error = -EBUSY;break;}
-  init_completion(&lazy_ready);atomic_set(&lazy_go, 0);
+  init_completion(&lazy_ready);
   lazy_thread = kthread_create(lazy_borrower, current->mm, "ptview-lazy");
   if (IS_ERR(lazy_thread)) {error = PTR_ERR(lazy_thread);lazy_thread = NULL;break;}
   kthread_bind(lazy_thread, 2);wake_up_process(lazy_thread);
   wait_for_completion(&lazy_ready);break;
  case L8_LAZY_END:
   if (!lazy_thread) {error = -ENOENT;break;}
-  atomic_set(&lazy_go, 1);kthread_stop(lazy_thread);lazy_thread = NULL;
+  kthread_stop(lazy_thread);lazy_thread = NULL;
   error = copy_to_user((void __user *)arg, &lazy_result, sizeof(lazy_result)) ? -EFAULT : 0;
   break;
  case L8_BIND: error = bind_rule();break;
@@ -340,7 +347,7 @@ static int __init l8_init(void)
 }
 static void __exit l8_exit(void)
 {
- atomic_set(&lazy_go, 1);if (lazy_thread) kthread_stop(lazy_thread);
+ if (lazy_thread) kthread_stop(lazy_thread);
  complete(&work_gate);flush_work(&selected_work);timer_delete_sync(&selected_timer);hrtimer_cancel(&hard_timer);
  misc_deregister(&device);ebpfos_ptview_put(selected_view);
 }

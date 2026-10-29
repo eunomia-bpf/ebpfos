@@ -1,0 +1,5 @@
+attempt,requested,verdict,pcid,invpcid,la57,raw
+host-enforce,"host,+pcid,+invpcid,enforce",unsupported,0,0,,results/ptview-l8-pcid/capability/forced.stderr
+epyc-enforce,"EPYC,+pcid,+invpcid,enforce",unsupported,0,0,,results/ptview-l8-pcid/capability/epyc.stderr
+la57-enforce,"host,+la57,enforce",unsupported,,,0,results/ptview-l8-pcid/capability/la57.stderr
+filtered-boot,"host,+pcid,+invpcid",booted_without_requested_features,0,0,0,results/ptview-l8-pcid/capability/filtered/forced-filtered/guest-cpuinfo.gz

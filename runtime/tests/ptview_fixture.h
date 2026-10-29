@@ -3,6 +3,8 @@
 #define PTVIEW_FIXTURE_H
 #include <linux/types.h>
 #include <linux/ioctl.h>
+#define L8_CAPS _IOR('8', 9, struct l8_caps)
+struct l8_caps { __u64 cr3, cr4; __u32 pcid, invpcid, pti, la57; };
 #define L8_BIND _IO('8', 1)
 #define L8_PROBE _IOR('8', 2, struct l8_probe)
 #define L8_QUEUE _IO('8', 3)

@@ -39,6 +39,21 @@ controller invocation options change. Image configuration and verifier budgets
 stay unchanged. Diagnose registration/configuration before counting a load
 errno as the intended source-loop rejection.
 
+The [L8b retest](../../experiments/v-linking/l8-pcid/analysis.md) repeats
+requested-versus-active capability drift outside BPF. KVM rejects forced
+PCID/INVPCID with `enforce`; without it, QEMU boots after filtering those
+features out. Guest flags and CR4.PCIDE remain clear. A requested `+pcid`
+argument therefore supplies no tagged-switch execution credit. LA57 is also
+rejected on this node. Raw requests and the actual guest flags remain under
+`results/ptview-l8-pcid/capability/`.
+
+Its Native read control separately stops before timing because
+`CLOCK_PROCESS_CPUTIME_ID` returns EINVAL with `CONFIG_POSIX_TIMERS=n`.
+The same image supports the monotonic wall clock and `getrusage`; those
+interfaces complete the corrected read control. The clock probe and the
+failed first reader boots remain in the raw output. This changes the
+measurement fixture, not kernel compilation, admission or I/O behavior.
+
 ## Root cause
 
 U's [October18 alias-writer fixture](../../experiments/u-imports/writer-aliases-20261018/analysis.md)

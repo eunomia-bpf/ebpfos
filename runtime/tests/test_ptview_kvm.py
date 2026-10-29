@@ -10,7 +10,7 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['native', 'views'])
+@pytest.mark.parametrize('mode', ['native', 'views'] + (['whole-native', 'whole-views'] if os.environ.get('EBPFOS_PTVIEW_WHOLE') else []))
 def test_ptview(request, tmp_path, mode):
     supplied = os.environ.get('EBPFOS_PTVIEW_INPUTS')
     if not supplied:
@@ -21,7 +21,12 @@ def test_ptview(request, tmp_path, mode):
     assert image and output
     output.mkdir(parents=True, exist_ok=True)
     files = {name: inputs / name for name in ('controller', 'fixture.ko', 'lower.img')}
-    native = mode == 'native'
+    native = mode in ('native', 'whole-native')
+    whole = mode.startswith('whole-')
+    pti = os.environ.get('EBPFOS_PTVIEW_PTI')
+    controller_env = ('L8_NATIVE_ONLY=1 ' if native else '') + ('L8_WHOLE_ONLY=1 ' if whole else '')
+    if pti:
+        controller_env += 'L8_EXPECT_PTI=' + str(int(pti == 'on')) + ' '
     launch = '''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox mkdir -p /lower /upper /merged /sys/fs/cgroup
 /bin/busybox losetup /dev/loop0 /lower.img
@@ -34,7 +39,7 @@ if [ "$rc" != 0 ]; then exit "$rc"; fi
 ''' + f'/bin/busybox insmod /fixture.ko native_only={int(native)}' + ''' > /output/insmod.stdout 2> /output/insmod.stderr
 rc=$?; echo "$rc" > /output/insmod.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
-''' + ('L8_NATIVE_ONLY=1 ' if native else '') + '''/controller > /output/controller.stdout 2> /output/controller.stderr
+''' + controller_env + '''/controller > /output/controller.stdout 2> /output/controller.stderr
 rc=$?; echo "$rc" > /output/controller.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 attempt=0
@@ -49,7 +54,8 @@ echo "$rc" > /output/rmmod.rc
 exit "$rc"
 '''
     guest(tmp_path, output, image, files, launch, mode, memory_mib=2048,
-          extra_qemu_args=('-cpu', 'host,pcid=off,la57=off'),
+          extra_qemu_args=('-cpu', os.environ.get('EBPFOS_PTVIEW_CPU', 'host,pcid=off,la57=off')),
+          kernel_args=('pti=' + pti + ' mitigations=off' if pti else ''),
           timeout_seconds=180, retire_staging=True)
 
     def read(name):
@@ -57,9 +63,22 @@ exit "$rc"
 
     for phase in ('lower', 'insmod', 'controller', 'rmmod'):
         assert read(phase + '.rc').strip() == '0', read(phase + '.stderr')
-    for name in (['checks.csv'] if native else ['checks.csv', 'checks-0.csv', 'checks-1.csv']):
+    if pti or whole:
+        capabilities = list(csv.DictReader(io.StringIO(read('capabilities.csv'))))
+        assert len(capabilities) == 1
+        if pti:
+            assert capabilities[0]['pti'] == str(int(pti == 'on'))
+    checks_files = ['checks.csv', 'read-checks-0.csv', 'read-checks-1.csv'] if whole else (
+        ['checks.csv'] if native else ['checks.csv', 'checks-0.csv', 'checks-1.csv'])
+    for name in checks_files:
         rows = list(csv.DictReader(io.StringIO(read(name))))
         assert rows and all(row['passed'] == '1' for row in rows), name
+    if whole:
+        rows = list(csv.DictReader(io.StringIO(read('read-cost.csv'))))
+        assert len(rows) == 24
+        assert {r['container'] for r in rows} == {'0', '1'}
+        assert all(r['iterations'] == '10000' for r in rows)
+        return
     costs = list(csv.DictReader(io.StringIO(read('cost-0.csv'))))
     assert len(costs) == 24
     if not native:

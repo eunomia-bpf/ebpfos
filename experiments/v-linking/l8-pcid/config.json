@@ -1,0 +1,82 @@
+{
+  "item": "L8b",
+  "question": "Can PCID/INVPCID retain translations across kernel-view changes, with PTI on/off, and what is the end-to-end read(2) cost?",
+  "inputs": "/workspaces/ptview-pcid-inputs",
+  "scratch": "/var/tmp/ptview-l8 (reused; one source/build/module tree)",
+  "reused_lower": "/workspaces/ptview-inputs/lower.img",
+  "source": "Retained L6 snapshot plus L8 overlays and the L8b PTI enablement; concurrent other-lane kernel changes excluded",
+  "build_log": "results/ptview-l8-pcid/build.log",
+  "config_changes": [
+    "CPU_MITIGATIONS=y",
+    "MITIGATION_PAGE_TABLE_ISOLATION=y",
+    "other MITIGATION_* settings disabled"
+  ],
+  "compiler": "Clang/LLVM/LLD 18.1.3, native source image, LTO disabled",
+  "kernel_btf": "pahole 1.25",
+  "module_btf": "pahole 1.31 with L6 full var/global_var flags",
+  "guest_cpu_requested": "host for final controls; host,+pcid,+invpcid and EPYC,+pcid,+invpcid tried separately",
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "guest_boot_modes": [
+    "pti=off mitigations=off",
+    "pti=on mitigations=off"
+  ],
+  "capability_evidence": "results/ptview-l8-pcid/capability",
+  "capability_result": "KVM rejects PCID and INVPCID with enforce; ordinary forced feature request boots with both filtered out; host also rejects LA57",
+  "micro": "same L8 Native, same-view, change-and-return and L6 inherited owner-handoff arms; 24 trials x 10000 pairs; existing PMU TLB events",
+  "whole": "two mount/UTS namespaces and cgroups; separate overlay upper/work directories; same ext4 lower file and two page-cache PFNs; CPU0/CPU1; 12 synchronized trials x 10000 iterations per child; iteration is lseek(0), read(8192), full memcmp, sampled checksum",
+  "native": "separate boots with native_only=1, skipping page-copy preparation; same image and module for PTI off/on",
+  "limits": [
+    "No PCID/INVPCID hardware exposed by this KVM node; all runnable measurements must be labelled without PCID",
+    "LA57 conditional skipped: host reports 48-bit virtual addresses and KVM rejects la57",
+    "Native mapping prototype and Native read wrapper with a diagnostic counter; only the L6 rule is verified eBPF",
+    "The explicit owner binding and frozen mapping/lifetime restrictions from L8 remain",
+    "Read control measures a warm 8 KiB file and includes offset reset and byte comparison; not storage throughput"
+  ],
+  "final_runs": [
+    "kvm-off-9",
+    "kvm-off-10",
+    "kvm-off-11",
+    "kvm-on-9",
+    "kvm-on-10",
+    "kvm-on-11"
+  ],
+  "final_guest_tests": "24 passed (six cohorts, four modes each)",
+  "micro_clock": "ktime elapsed + constant-rate TSC; serialized 1000-sample probes",
+  "whole_clocks": "CLOCK_MONOTONIC wall; getrusage user+system CPU time; CONFIG_POSIX_TIMERS=n process clock rejected",
+  "fixture_build_log": "results/ptview-l8-pcid/fixture-build-2.log",
+  "controller_build_log": "results/ptview-l8-pcid/controller-build-3.log",
+  "fixture_repairs": [
+    "borrower waits for kthread_should_stop so kthread_stop acquires reference before worker returns",
+    "both children finish cold borrower setup before PMU setup; no added timed-path check"
+  ],
+  "reusable_input_size": "7.0 MiB; lower.img symlink to existing input",
+  "scratch_size": "2.8 GiB; reused tree",
+  "kernel_paths": [
+    "kernel/ebpfos/Kconfig",
+    "kernel/ebpfos/ptview.c",
+    "include/linux/ebpfos_ptview.h"
+  ],
+  "reporting": "median of three final boot medians; range of those boot medians; no PCID/no-flush result",
+  "failures": {
+    "kvm-off-1": "whole modes stopped: process CPU clock unavailable; use monotonic/getrusage on same image",
+    "kvm-off-2, kvm-off-5, kvm-off-6": "regular views mode incomplete; worker-reference hazard repaired, later register capture still showed borrower spinning; cold setup barrier added; exact wait cycle not established"
+  },
+  "hardware_probe_commands": "results/ptview-l8-pcid/capability/{forced,epyc,la57}.{stdout,stderr,rc}",
+  "pcid_implementation": "Existing cold PCID refusal retained; tagged mode is not enabled or validated",
+  "native_baseline_limit": "Same prototype-enabled Native source image, not a separate unmodified upstream image",
+  "kernel_change": "f49e4002861a9e364005abf5bbb3a8ec94350035",
+  "validation": {
+    "make_test_log": "results/ptview-l8-pcid/make-test-retry.log",
+    "make_test_exit": 0,
+    "host_passed": 1739,
+    "host_skipped": 20,
+    "guest_deselected_in_host_run": 135,
+    "compiler_passed": 359,
+    "compiler_unsupported": 198,
+    "initial_full_log": "results/ptview-l8-pcid/make-test.log",
+    "initial_full_result": "six failures in other-lane tests changing during the run; retained raw failure output",
+    "focused_retry_log": "results/ptview-l8-pcid/focused-retry.log",
+    "focused_retry_passed": 27
+  }
+}

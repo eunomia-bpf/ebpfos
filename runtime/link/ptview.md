@@ -22,11 +22,12 @@ existing temporary-mm path. An explicitly resolved, non-sleeping callback can
 use `ebpfos_ptview_work_enter` and restore its token afterward. NMI entry saves
 and restores raw CR3 separately, since it can interrupt mm-switch bookkeeping.
 
-The prototype admits four-level paging with PCID and PTI disabled. A changed
+The prototype admits four-level paging with PCID disabled. PTI can be on or
+off; L8b records the active mode from the guest, using one image for both. A changed
 choice requires one mm user and owner exclusion; queued work is drained first.
 All mappings and original text on the copied paths must remain fixed while a
 view is attached. This leaves dynamic vmalloc/module/text updates, shared-mm
-choices, PCID, PTI, five-level paging and automatic owner/task adoption as later
+choices, PCID, five-level paging and automatic owner/task adoption as later
 work. The Native owner supplies code lifetime; mm destruction releases private
 tables and its module lease. Rollback restores original physical mappings.
 CPA's page splits and cleared global bits remain until boot ends, so the
@@ -56,3 +57,20 @@ view. Separate serialized probes measure one boundary, one instruction entry
 and one table load, including their timestamp and access overhead. Hardware
 TLB counts carry the actual PMU error when unavailable. These probes describe
 the scoped cost, not a whole-kernel performance bound or a static safety proof.
+
+The L8b runner adds synchronized `read(2)` controls and capability-labelled
+results. It uses a controller/module pair built together with `L8_CAPS`.
+The original L8 inputs remain usable by the original two-mode test path.
+
+```
+python3 -m tools.eval.ptview_pcid --inputs /workspaces/ptview-pcid-inputs \
+  --raw results/ptview-l8-pcid/<run> --pti on --cpu host
+```
+
+Use `--pti off` for the paired boot. The read iteration resets the offset,
+reads the shared 8-KiB file and compares its bytes; both containers start each
+trial together. Wall time uses the available monotonic clock and CPU time
+uses `getrusage`, so a minimal kernel without POSIX process clocks can run it.
+The CSV distinguishes requested CPU flags from active PCID, INVPCID and
+CR4.PCIDE. This node filters PCID/INVPCID out of the guest; successful controls
+are labelled `pass_without_pcid`. They supply no tagged-switch timing.

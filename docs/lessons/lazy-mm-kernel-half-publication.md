@@ -29,7 +29,20 @@ the global root has no user half. This keeps the existing NMI user-access
 guard conservative. The NMI path was compiled, but was not separately
 triggered by this control.
 
-This establishes the stated four-level, non-PCID, non-PTI prototype controls.
-It supplies neither a general Linux mm-lifetime proof nor support for mutable
+L8b review during repeated fixture hangs also found a thread-lifetime race:
+a separate go flag let the Native borrower return before `kthread_stop()`
+acquired its task reference. The fixture now waits for
+`kthread_should_stop()`, so the stop caller owns its reference before the
+worker can return. A later guest still stalled. Its QMP register capture
+shows that borrower spinning while the other CPUs are idle; it does not
+establish the blocked task's stack or the exact wait cycle. The final fixture
+also waits for both children to finish cold borrower setup before either
+starts PMU setup under the shared owner mutex. Earlier incomplete guests
+remain in the L8b raw output. These repairs concern fixture lifetime and
+setup ordering, not admission of arbitrary Linux owners.
+
+The original L8 controls cover four-level, non-PCID, non-PTI operation;
+[L8b](../../experiments/v-linking/l8-pcid/analysis.md) adds PTI-on controls.
+They supply neither a general Linux mm-lifetime proof nor support for mutable
 kernel mapping paths. [AGENTS.md](../../AGENTS.md) owns the existing execution
 evidence and call-path rules; no additional publication gate is introduced.

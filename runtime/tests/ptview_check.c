@@ -17,6 +17,8 @@
 #include <sys/stat.h>
 #include <sys/sysmacros.h>
 #include <sys/wait.h>
+#include <sys/resource.h>
+#include <time.h>
 #include <unistd.h>
 #include "../link/entry_bpf.h"
 #include "../link/kernel_rule.h"
@@ -148,7 +150,7 @@ static void child(int selected, int to_parent, int from_parent)
  check("entry_mapping_private", !!((active.entry_leaf ^ active.original_entry_leaf) & pfn_mask), selected);
  check("table_not_global", !!(active.table_leaf & global_bit), 0);
  check("entry_not_global", !!(active.entry_leaf & global_bit), 0);
- check("unchanged_neighbour_stays_global", !!(active.neighbour_leaf & global_bit), 1);
+ check("unchanged_neighbour_stays_global", !!(active.neighbour_leaf & global_bit), !!(active.original_neighbour_leaf & global_bit));
  check("unchanged_neighbour_same_page", (active.neighbour_leaf ^ active.original_neighbour_leaf) & pfn_mask, 0);
  FILE *leaves;snprintf(name, sizeof(name), "/output/leaves-%d.csv", selected);
  leaves = fopen(name, "w");require("leaf_output", !!leaves, 1);
@@ -167,6 +169,9 @@ static void child(int selected, int to_parent, int from_parent)
  struct child_result result = {.pfn = {page_pfn(mapping), page_pfn((char *)mapping + 4096)},
   .table_va = active.table_va, .entry_va = active.entry_va};
  require("nonzero_shared_pfn", result.pfn[0] != 0 && result.pfn[1] != 0, 1);
+ /* Finish the preemption-disabled borrower control in both children before
+  * either starts PMU setup under the shared fixture owner mutex. */
+ byte_out(to_parent, 'b');require("micro_cold_setup_complete", byte_in(from_parent), 'b');
  benchmarks(control, selected);
  if (selected) require("queue_inherited_work", ioctl(control, L8_QUEUE), 0);
  result.failures = failures;
@@ -197,24 +202,8 @@ static void child(int selected, int to_parent, int from_parent)
  munmap(mapping, 8192);close(file);close(control);fclose(checks);_exit(failures ? 2 : 0);
 }
 
-int main(void)
+static int prepare_choice(uint64_t cgroup)
 {
- checks = fopen("/output/checks.csv", "w");if (!checks) return 2;
- fputs("check,expected,actual,passed\n", checks);
- FILE *dev = fopen("/sys/class/misc/l8-ptview/dev", "r");require("device_description", !!dev, 1);
- unsigned int major, minor;require("device_numbers", fscanf(dev, "%u:%u", &major, &minor), 2);fclose(dev);
- require("device_node", !mknod("/dev/l8-ptview", S_IFCHR | 0600, makedev(major,minor)) || errno == EEXIST, 1);
- if (getenv("L8_NATIVE_ONLY")) {
-  pin_cpu(1);
-  int control = open("/dev/l8-ptview", O_RDWR);require("native_device", control >= 0, 1);
-  require("native_entry", probe(control).direct_result, 24);
-  int input = open("/lower/data/shared", O_RDONLY);require("native_file", input >= 0, 1);
-  read_file(input);benchmarks(control, 0);close(input);close(control);fclose(checks);return failures ? 2 : 0;
- }
- require("mount_cgroups", mount("none", "/sys/fs/cgroup", "cgroup2", 0, NULL), 0);
- require("canary_group", mkdir("/sys/fs/cgroup/canary", 0755), 0);
- require("peer_group", mkdir("/sys/fs/cgroup/peer", 0755), 0);
- struct stat info;require("canary_id", stat("/sys/fs/cgroup/canary", &info), 0);
  struct btf *base = btf__parse("/sys/kernel/btf/vmlinux", NULL);
  require("kernel_types", libbpf_get_error(base), 0);
  struct btf *types = btf__parse_split("/sys/kernel/btf/ptview_fixture", base);
@@ -227,9 +216,61 @@ int main(void)
  int program = rt_native_program_load(btf, func, "l8_selected");require("load_native_version", program >= 0, 1);
  int map = rt_operations_map_create(btf, type, var, 8, "l8_selection");require("prepare_table", map >= 0, 1);
  uint32_t key = 0;uint64_t value = program;require("populate_table", bpf_map_update_elem(map, &key, &value, BPF_ANY), 0);
- int policy = rule(info.st_ino);require("verified_rule", policy >= 0, 1);
+ int policy = rule(cgroup);require("verified_rule", policy >= 0, 1);
  struct bpf_kernel_rule_version version = {.operations_count = 1, .operations_fds = (uintptr_t)&map};
  int link = rt_kernel_rule_link(policy, &version, 1);require("rule_link", link >= 0, 1);
+ close(policy);close(map);close(program);close(btf);btf__free(types);btf__free(base);
+ return link;
+}
+
+static void capabilities(int fd)
+{
+ struct l8_caps caps;
+ require("capability_query", ioctl(fd, L8_CAPS, &caps), 0);
+ FILE *output = fopen("/output/capabilities.csv", "w");require("capability_file", !!output, 1);
+ fputs("pcid,invpcid,pcide,pti,la57,cr3,cr4\n", output);
+ fprintf(output, "%u,%u,%u,%u,%u,%llu,%llu\n", caps.pcid, caps.invpcid,
+  (unsigned)((caps.cr4 >> 17) & 1), caps.pti, caps.la57,
+  (unsigned long long)caps.cr3, (unsigned long long)caps.cr4);fclose(output);
+ FILE *clocks = fopen("/output/clocks.csv", "w");require("clock_probe_file", !!clocks, 1);
+ fputs("clock,return_code,errno\n", clocks);
+ const clockid_t ids[] = {CLOCK_MONOTONIC, CLOCK_MONOTONIC_RAW, CLOCK_PROCESS_CPUTIME_ID};
+ const char *names[] = {"monotonic", "monotonic_raw", "process_cputime"};
+ for (size_t i = 0; i < sizeof(ids)/sizeof(ids[0]); ++i) {
+  struct timespec time;errno = 0;int result = clock_gettime(ids[i], &time);
+  fprintf(clocks, "%s,%d,%d\n", names[i], result, errno);
+ }
+ fclose(clocks);
+ if (getenv("L8_EXPECT_PTI")) check("requested_pti_active", caps.pti, atoi(getenv("L8_EXPECT_PTI")));
+ if (getenv("L8_REQUIRE_PCID")) {
+  check("requested_pcid_active", caps.pcid && caps.invpcid && ((caps.cr4 >> 17) & 1), 1);
+ }
+}
+
+#include "ptview_read_check.h"
+
+int main(void)
+{
+ checks = fopen("/output/checks.csv", "w");if (!checks) return 2;
+ fputs("check,expected,actual,passed\n", checks);
+ FILE *dev = fopen("/sys/class/misc/l8-ptview/dev", "r");require("device_description", !!dev, 1);
+ unsigned int major, minor;require("device_numbers", fscanf(dev, "%u:%u", &major, &minor), 2);fclose(dev);
+ require("device_node", !mknod("/dev/l8-ptview", S_IFCHR | 0600, makedev(major,minor)) || errno == EEXIST, 1);
+ int caps_fd = open("/dev/l8-ptview", O_RDWR);require("capability_device", caps_fd >= 0, 1);
+ capabilities(caps_fd);close(caps_fd);
+ if (getenv("L8_WHOLE_ONLY")) return whole_reads(getenv("L8_NATIVE_ONLY") != NULL);
+ if (getenv("L8_NATIVE_ONLY")) {
+  pin_cpu(1);
+  int control = open("/dev/l8-ptview", O_RDWR);require("native_device", control >= 0, 1);
+  require("native_entry", probe(control).direct_result, 24);
+  int input = open("/lower/data/shared", O_RDONLY);require("native_file", input >= 0, 1);
+  read_file(input);benchmarks(control, 0);close(input);close(control);fclose(checks);return failures ? 2 : 0;
+ }
+ require("mount_cgroups", mount("none", "/sys/fs/cgroup", "cgroup2", 0, NULL), 0);
+ require("canary_group", mkdir("/sys/fs/cgroup/canary", 0755), 0);
+ require("peer_group", mkdir("/sys/fs/cgroup/peer", 0755), 0);
+ struct stat info;require("canary_id", stat("/sys/fs/cgroup/canary", &info), 0);
+ int link = prepare_choice(info.st_ino);
  int to_parent[2][2], from_parent[2][2];pid_t children[2];
  for (int i = 0; i < 2; ++i) {
   require("pipe_to_parent", pipe(to_parent[i]), 0);require("pipe_from_parent", pipe(from_parent[i]), 0);
@@ -245,6 +286,8 @@ int main(void)
   }
  }
  for (int i = 0; i < 2; ++i) {close(to_parent[i][1]);close(from_parent[i][0]);}
+ for (int i = 0; i < 2; ++i) require("micro_child_ready", byte_in(to_parent[i][0]), 'b');
+ for (int i = 0; i < 2; ++i) byte_out(from_parent[i][1], 'b');
  struct child_result state[2];
  for (int i = 0; i < 2; ++i) require("container_finished_reads", read(to_parent[i][0], &state[i], sizeof(state[i])), sizeof(state[i]));
  check("same_lower_page_0", state[0].pfn[0], state[1].pfn[0]);
@@ -261,6 +304,6 @@ int main(void)
  require("remove_rule", bpf_link_detach(link), 0);
  for (int i = 0; i < 2; ++i) byte_out(from_parent[i][1], 'r');
  for (int i = 0; i < 2; ++i) {int status;require("wait_container", waitpid(children[i], &status, 0), children[i]);check("container_passed", WIFEXITED(status) ? WEXITSTATUS(status) : -1, 0);}
- close(link);close(policy);close(map);close(program);close(btf);btf__free(types);btf__free(base);
+ close(link);
  fclose(checks);return failures ? 2 : 0;
 }
