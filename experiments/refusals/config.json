@@ -1,0 +1,195 @@
+{
+  "item": "R1",
+  "source_roots": [
+    "tools/componentizer",
+    "runtime/link",
+    "tools/aot",
+    "tools/eval"
+  ],
+  "native": {
+    "W2": [
+      "/workspaces/extract-inputs/prepared-entry/native.json"
+    ],
+    "component-census": [
+      "results/extract/component-census/compile/part-0/native.json",
+      "results/extract/component-census/compile/part-1/native.json",
+      "results/extract/component-census/compile/part-10/native.json",
+      "results/extract/component-census/compile/part-11/native.json",
+      "results/extract/component-census/compile/part-12/native.json",
+      "results/extract/component-census/compile/part-13/native.json",
+      "results/extract/component-census/compile/part-14/native.json",
+      "results/extract/component-census/compile/part-15/native.json",
+      "results/extract/component-census/compile/part-16/native.json",
+      "results/extract/component-census/compile/part-17/native.json",
+      "results/extract/component-census/compile/part-18/native.json",
+      "results/extract/component-census/compile/part-19/native.json",
+      "results/extract/component-census/compile/part-2/native.json",
+      "results/extract/component-census/compile/part-20/native.json",
+      "results/extract/component-census/compile/part-21/native.json",
+      "results/extract/component-census/compile/part-22/native.json",
+      "results/extract/component-census/compile/part-23/native.json",
+      "results/extract/component-census/compile/part-24/native.json",
+      "results/extract/component-census/compile/part-25/native.json",
+      "results/extract/component-census/compile/part-26/native.json",
+      "results/extract/component-census/compile/part-27/native.json",
+      "results/extract/component-census/compile/part-28/native.json",
+      "results/extract/component-census/compile/part-29/native.json",
+      "results/extract/component-census/compile/part-3/native.json",
+      "results/extract/component-census/compile/part-30/native.json",
+      "results/extract/component-census/compile/part-31/native.json",
+      "results/extract/component-census/compile/part-32/native.json",
+      "results/extract/component-census/compile/part-33/native.json",
+      "results/extract/component-census/compile/part-34/native.json",
+      "results/extract/component-census/compile/part-35/native.json",
+      "results/extract/component-census/compile/part-36/native.json",
+      "results/extract/component-census/compile/part-37/native.json",
+      "results/extract/component-census/compile/part-38/native.json",
+      "results/extract/component-census/compile/part-39/native.json",
+      "results/extract/component-census/compile/part-4/native.json",
+      "results/extract/component-census/compile/part-40/native.json",
+      "results/extract/component-census/compile/part-41/native.json",
+      "results/extract/component-census/compile/part-42/native.json",
+      "results/extract/component-census/compile/part-43/native.json",
+      "results/extract/component-census/compile/part-44/native.json",
+      "results/extract/component-census/compile/part-45/native.json",
+      "results/extract/component-census/compile/part-46/native.json",
+      "results/extract/component-census/compile/part-47/native.json",
+      "results/extract/component-census/compile/part-5/native.json",
+      "results/extract/component-census/compile/part-6/native.json",
+      "results/extract/component-census/compile/part-7/native.json",
+      "results/extract/component-census/compile/part-8/native.json",
+      "results/extract/component-census/compile/part-9/native.json"
+    ]
+  },
+  "components": {
+    "component-census": [
+      "results/extract/component-census"
+    ]
+  },
+  "aot_raw": {
+    "AOT": [
+      "results/aotall-a3/detached-census-export"
+    ]
+  },
+  "removed_sites": [
+    {
+      "site": "tools/aot/jit.py:23@22b76c27c2",
+      "path": "tools/aot/jit.py",
+      "line": 23,
+      "reason": "unsupported native function placement"
+    },
+    {
+      "site": "tools/aot/manifest.py:42@22b76c27c2",
+      "path": "tools/aot/manifest.py",
+      "line": 42,
+      "reason": "no native function | ambiguous native function"
+    },
+    {
+      "site": "tools/componentizer/whole_kernel/trusted_component.cpp@2d4ddab8e7",
+      "path": "tools/componentizer/whole_kernel/trusted_component.cpp",
+      "line": 0,
+      "reason": "native entry needs physical ABI lowering | native import needs its original C register ABI | recursive local calls require a native component",
+      "classification": "stale",
+      "action": "removed by EXTRACT before R1",
+      "design_reason": "The current extractor passes original LLVM prototypes and cycles to the compiler and verifier; EXTRACT rebuilt these classes in its W2 transaction."
+    },
+    {
+      "site": "tools/componentizer/whole_kernel/native_targets.cpp:46@8799cbe3fc",
+      "path": "tools/componentizer/whole_kernel/native_targets.cpp",
+      "line": 46,
+      "reason": "native BTF import missing",
+      "classification": "duplicated",
+      "action": "removed",
+      "design_reason": "Use the execution image libbpf relocation and kernel load decision; failed objects never publish."
+    },
+    {
+      "site": "tools/componentizer/whole_kernel/native_targets.cpp:64@8799cbe3fc",
+      "path": "tools/componentizer/whole_kernel/native_targets.cpp",
+      "line": 64,
+      "reason": "native BTF function prototype incompatible",
+      "classification": "duplicated",
+      "action": "removed",
+      "design_reason": "Use the execution image libbpf relocation and kernel load decision; failed objects never publish."
+    },
+    {
+      "site": "tools/componentizer/whole_kernel/native_targets.cpp:86@8799cbe3fc",
+      "path": "tools/componentizer/whole_kernel/native_targets.cpp",
+      "line": 86,
+      "reason": "native BTF variable type incompatible",
+      "classification": "duplicated",
+      "action": "removed",
+      "design_reason": "Use the execution image libbpf relocation and kernel load decision; failed objects never publish."
+    },
+    {
+      "site": "tools/componentizer/whole_kernel/native_targets.cpp:134@8799cbe3fc",
+      "path": "tools/componentizer/whole_kernel/native_targets.cpp",
+      "line": 134,
+      "reason": "native imports refused component",
+      "classification": "duplicated",
+      "action": "removed",
+      "design_reason": "Use the execution image libbpf relocation and kernel load decision; failed objects never publish."
+    },
+    {
+      "site": "runtime/aot/image_export.c:36@8799cbe3fc",
+      "path": "runtime/aot/image_export.c",
+      "line": 36,
+      "reason": "source_btf(NULL, &types) | source_fd < 0",
+      "classification": "policy",
+      "action": "removed",
+      "design_reason": "AOT export creates no live link and uses the shared detached load mode; imports still resolve normally."
+    },
+    {
+      "site": "tools/componentizer/component_link/entry_points.cpp:133@14ebbb9077",
+      "path": "tools/componentizer/component_link/entry_points.cpp",
+      "line": 133,
+      "reason": "replacement_result_not_scalar_or_void",
+      "classification": "stale",
+      "action": "removed",
+      "design_reason": "The old scalar-only tracing screen predicts ABI support. The compiled-contract linker comparison remains, including the C4 INTEGER/MEMORY support. No live-image gain is attributed to this cold planner alone."
+    },
+    {
+      "site": "runtime/link/imports.py:148@14ebbb9077",
+      "path": "runtime/link/imports.py",
+      "line": 148,
+      "reason": "ordinary_call_abi filter before native prototype registration",
+      "classification": "stale",
+      "action": "removed",
+      "design_reason": "The legacy five-word transport is not the implemented C4 ABI. Forward existing declarations to the compiler and authoritative BTF registrar. Pending source contracts and existing flags remain intact."
+    },
+    {
+      "site": "runtime/link/imports.py:184@14ebbb9077",
+      "path": "runtime/link/imports.py",
+      "line": 184,
+      "reason": "requires_native_abi_adapter",
+      "classification": "stale",
+      "action": "removed",
+      "design_reason": "The legacy five-word transport is not the implemented C4 ABI. Forward existing declarations to the compiler and authoritative BTF registrar. Pending source contracts and existing flags remain intact."
+    },
+    {
+      "site": "runtime/link/imports.py:142@14ebbb9077",
+      "path": "runtime/link/imports.py",
+      "line": 142,
+      "reason": "image prototype registration needs a BTF function probe",
+      "classification": "duplicated",
+      "action": "removed",
+      "design_reason": "The authoritative registrar reads image BTF; a separate preliminary probe is optional. When supplied, it only checks that a FUNC declaration exists, without predicting supported ABI forms."
+    }
+  ],
+  "attribution": "Textual matches identify recorded affected function sets; unattributed means no matched retained diagnostic, not zero. Current component census is incomplete. Unreviewed lexical sites are not asserted necessary.",
+  "W2_replay": "/workspaces/extract-inputs/workload-entry.json",
+  "validation": "PYTEST_ADDOPTS=\"-n 4\" make -j2 test PYTHON=/workspaces/verify3-inputs/test-venv/bin/python LIT_JOBS=4; LIT clears PYTEST_ADDOPTS",
+  "AOT_export_rerun": "results/norefuse/aot-export",
+  "AOT_image_rerun": "results/norefuse/aot-detached-boot",
+  "W2_actual_link_rerun": "results/norefuse/w2-actual-link",
+  "component_census_snapshot": {
+    "complete": false,
+    "completed_compile_parts": 48,
+    "raw": "results/extract/component-census"
+  },
+  "scope_notes": [
+    "Static rows remain unreviewed until their call path and design reason are established. No keyword count is asserted to be a count of unnecessary screens.",
+    "AOT replay uses the last completed booting A2 image inputs. The newer A3 image and census remain active work in AOTALL.",
+    "Whole-image KVM measurements use the shared live loader/exporter/linker, including concurrent AOT changes; the AOT movement is a combined result, not an isolated claim for one deleted screen."
+  ],
+  "aot_admission_context": "Shared detached BPF_PROG_TYPE_SYSCALL with BPF_F_SLEEPABLE; build-only caller is not executed."
+}

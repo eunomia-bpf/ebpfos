@@ -1,0 +1,231 @@
+"""Inventory refusal diagnostics and match them to retained function failures.
+
+This is a report reader, never an admission screen. Unmatched diagnostics are
+unattributed, not zero affected functions. Site matches are textual evidence,
+not proof that the source file was used to build a retained compiler.
+"""
+import argparse
+import ast
+from collections import defaultdict
+import csv
+import gzip
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[2]
+ROOTS = ('tools/componentizer', 'runtime/link', 'tools/aot', 'tools/eval')
+CPP = re.compile(r'throw\s|report_fatal_error|\b(?:refuse|reject|fail)\s*\(|'
+                 r'errs\(\).*|\b(?:reason|status|error)\s*=\s*"|\{"reason",')
+LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"|\'((?:[^\'\\]|\\.)*)\'')
+
+
+def read(path):
+    path = Path(path)
+    data = path.read_bytes()
+    return gzip.decompress(data).decode(errors='replace') if path.suffix == '.gz' else data.decode(errors='replace')
+
+
+def literals(text):
+    values = []
+    for match in LITERAL.finditer(text):
+        value = match[1] if match[1] is not None else match[2]
+        value = value.replace('\\n', '').replace('\\t', ' ').strip()
+        if len(value) >= 8 and re.search('[a-zA-Z]', value):
+            values.append(value)
+    return values
+
+
+def sites():
+    for root in ROOTS:
+        for path in sorted((ROOT/root).rglob('*')):
+            if path.suffix not in {'.py', '.cpp', '.h', '.c'} or any(
+                    p.startswith('test') or p in {'fixtures', '__pycache__'} for p in path.relative_to(ROOT).parts):
+                continue
+            text = path.read_text()
+            lines = text.splitlines()
+            selected = {}
+            if path.suffix == '.py':
+                tree = ast.parse(text)
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.Raise) and node.exc is not None:
+                        selected[node.lineno] = ast.get_source_segment(text, node)
+                    elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+                        targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                        names = [n.id for target in targets for n in ast.walk(target) if isinstance(n, ast.Name)]
+                        if {'reason', 'refusal'} & set(names):
+                            selected[node.lineno] = ast.get_source_segment(text, node.value)
+                    elif isinstance(node, ast.Call) and any(k.arg == 'reason' for k in node.keywords):
+                        selected[node.lineno] = ast.get_source_segment(text, next(k.value for k in node.keywords if k.arg == 'reason'))
+            else:
+                for number, line in enumerate(lines, 1):
+                    if not line.lstrip().startswith(('//', '/*', '*', '#')) and CPP.search(line):
+                        if 'errs()' in line and not re.search(r'throw|return\s+[1-9]|refus|reject|violat', '\n'.join(lines[number-1:number+2]), re.I):
+                            continue
+                        assignment = re.search(r'\b(?:reason|status|error)\s*=\s*(".*)', line)
+                        if assignment:
+                            line = assignment[1]
+                        if literals(line):
+                            selected[number] = line.strip()
+                        elif 'throw ' in line or 'report_fatal_error' in line:
+                            selected[number] = line.strip()
+            for number, source in sorted(selected.items()):
+                yield dict(site=str(path.relative_to(ROOT))+':'+str(number),
+                           path=str(path.relative_to(ROOT)), line=number,
+                           reason=' | '.join(literals(source)) or source.strip(),
+                           source=' '.join(source.split()))
+
+
+def events(config):
+    """Yield complete recorded failures, preserving the source-function scope."""
+    for cohort, paths in config.get('native', {}).items():
+        for path in paths:
+            path = Path(path)
+            if not path.exists():
+                continue
+            for row in json.loads(read(path)):
+                # Discovery contains optional table-analysis barriers and
+                # source-name keys. Those are not the component's refusal.
+                text = json.dumps({key: row[key] for key in ('reason', 'targets') if key in row}, sort_keys=True)
+                logs = Path(row.get('logs', ''))
+                if row.get('reason') == 'source extraction refused component' and logs.is_file():
+                    body = read(logs)
+                    ordinal = row.get('census_local_index')
+                    marker = 'COMPONENT '+str(ordinal)+' ' if ordinal is not None else None
+                    if marker and marker in body:
+                        text += body.split(marker, 1)[1].split('\nCOMPONENT ', 1)[0]
+                elif row.get('command') and logs.is_dir():
+                    for recipe in logs.glob('*.json'):
+                        try:
+                            if json.loads(read(recipe)) == row['command']:
+                                log = recipe.with_suffix('.log')
+                                if log.is_file():
+                                    text += read(log)
+                        except (OSError, ValueError):
+                            pass
+                yield cohort, set(row['members']), text, str(path)
+    for cohort, folders in config.get('components', {}).items():
+        for folder in folders:
+            for path in sorted(Path(folder).glob('components/*.json.gz')):
+                row = json.loads(read(path))
+                if row.get('failure'):
+                    yield cohort, set(row['members']), json.dumps(row['failure']), str(path)
+    for cohort, folders in config.get('aot', {}).items():
+        for folder in folders:
+            for path in sorted(Path(folder).glob('batch-*/objects/functions.csv')):
+                for row in csv.DictReader(path.open()):
+                    if row.get('reason'):
+                        yield cohort, {row['function']}, row['reason'], str(path)
+    for cohort, folders in config.get('aot_raw', {}).items():
+        for folder in folders:
+            for path in sorted(Path(folder).glob('batch-*/run/objects/loads.csv.gz')):
+                stderr = path.parent.parent/'export.stderr.gz'
+                body = read(stderr) if stderr.exists() else ''
+                diagnostics, previous = [], 0
+                for match in re.finditer(r'^load (object-\d+\.o): (-?\d+)$', body, re.M):
+                    diagnostics.append(body[previous:match.end()])
+                    previous = match.end()
+                failures = [r for r in csv.DictReader(read(path).splitlines()) if r.get('load_error') != '0']
+                for ordinal, row in enumerate(failures):
+                    text = diagnostics[ordinal] if len(failures) == len(diagnostics) else ''
+                    yield cohort, {row['function']}, text+json.dumps(row), str(path)
+                exports = path.with_name('objects.csv.gz')
+                if exports.exists():
+                    for row in csv.DictReader(read(exports).splitlines()):
+                        if row['error'] != '0':
+                            yield cohort, {row['function']}, 'jit_errno_'+row['error'], str(exports)
+
+
+def disposition(row):
+    path, text = row['path'], row['reason'].lower()
+    if row.get('classification'):
+        return row['classification'], row['action'], row['design_reason']
+    if path == 'tools/aot/jit.py' and 'unsupported native function placement' in text:
+        return 'policy', 'removed', 'Native ELF section placement belongs to Kbuild and objtool.'
+    if path == 'tools/aot/manifest.py' and ('no native function' in text or 'ambiguous native function' in text):
+        return 'duplicated', 'removed', 'The final ELF linker binds definitions; absent native text permits a new JIT definition.'
+    if path == 'tools/componentizer/whole_kernel/native_targets.cpp' and 'native btf entry' in text:
+        return 'necessary', 'retain', 'A live entry transaction must identify the original function being replaced. AOT has no such target requirement.'
+    if path == 'tools/aot/export.py' and 'source/image kernel configurations differ' in text:
+        return 'necessary', 'retain', 'A1 observed a boot failure from mismatched source/image member offsets; see tools/aot/test_export.py.'
+    if path == 'tools/componentizer/native_set/kernel_global_storage_pass.cpp' and 'live linux allocation lacks real kernel storage' in text:
+        return 'necessary', 'retain', 'P4: unbound mutable Linux storage must not silently become a private BPF map. The compiler must preserve the original allocation; see typed_kernel_globals.h:unboundKernelStorage.'
+    if path == 'tools/componentizer/idioms/percpu_symbol_types.h' and 'initializer violates field obligation' in text:
+        return 'unreviewed', 'pending', 'The non-NULL field fact needs justification for normal verification. Establish whether extraction lost initializer evidence or the native image already supplies the checked fact; removing the guard alone must not grant an unproved fact.'
+    if path == 'tools/componentizer/plan/x86_ir_pass.cpp' and 'layout mismatch' in text:
+        return 'necessary', 'retain', 'P4: lifted instructions must retain the source storage width and layout; metadata mismatch cannot authorize different machine effects.'
+    if path == 'runtime/link/image_source.py' and text == 'compiler refused component':
+        return 'necessary', 'retain', 'Records the actual failing compiler command and diagnostic; this wrapper does not predict emission or replace a verifier verdict.'
+    if path == 'runtime/link/image_source.py' and text == 'component is not replaceable in the discovered image':
+        return 'unreviewed', 'pending', 'Live publication needs real surviving entry sites and every private holder. The compiler is still skipped here; separating that requirement from compilation remains R1 work. AOT does not consume this gate.'
+    # A lexical hit does not establish reachability from the production entry,
+    # or that a failed optional lowering refuses the function. Keep that review
+    # explicit; never auto-label every compiler check safe to retain or delete.
+    return 'unreviewed', 'pending', 'Requires call-path and safety-property review; no necessity or removal claim from a keyword match.'
+
+
+def write(path, rows):
+    with Path(path).open('w') as stream:
+        writer = csv.DictWriter(stream, list(rows[0]), lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def inventory(config, output):
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    rows = list(sites())
+    # Include the exact deleted screens beside current sites. Config owns
+    # their source revision and wording, rather than inventing current lines.
+    rows.extend(config.get('removed_sites', []))
+    index_by_needle = defaultdict(set)
+    for index, row in enumerate(rows):
+        for needle in row['reason'].split(' | '):
+            # Short words and schema keys match unrelated verifier text. A
+            # match must carry a diagnostic phrase, not just a shared token.
+            if len(needle) >= 24 and ' ' in needle:
+                index_by_needle[needle].add(index)
+    diagnostics = re.compile(r'error|invalid|unsupported|refus|reject|failed|cannot|missing|incompatible|unavailable', re.I)
+    print('source scan complete', flush=True)
+    hits, evidence = defaultdict(set), defaultdict(set)
+    for ordinal, (cohort, names, text, source) in enumerate(events(config)):
+        text = '\n'.join(line for line in text.splitlines() if diagnostics.search(line))
+        for needle in index_by_needle:
+            if needle not in text:
+                continue
+            for index in index_by_needle[needle]:
+                hits[index, cohort].update(names)
+                evidence[index, cohort].add(source)
+        if ordinal % 1000 == 0:
+            print('read failure record '+str(ordinal), flush=True)
+    members, records = [], []
+    for index, row in enumerate(rows):
+        category, action, property_ = disposition(row)
+        record = dict(site=row['site'], reason=row['reason'], classification=category,
+                      action=action, design_reason=property_)
+        for cohort in ['W2', 'component-census', 'AOT']:
+            names = sorted(hits[index, cohort])
+            record[cohort+'_functions'] = (';'.join(names) if len(names) < 16 else
+                                            '@affected-functions.csv:site='+row['site']+';cohort='+cohort) if names else 'unattributed'
+            record[cohort+'_count'] = len(names) if names else ''
+            for name in names:
+                members.append(dict(site=row['site'], cohort=cohort, function=name))
+        records.append(record)
+    write(output/'inventory.csv', records)
+    if members:
+        # Keep each extract under the repository's CSV size limit.
+        from tools.aot.link import write_tiers
+        write_tiers(output/'affected-functions.csv', members)
+    return records
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    args = parser.parse_args()
+    inventory(json.loads(args.config.read_text()), args.out)
+
+
+if __name__ == '__main__':
+    main()

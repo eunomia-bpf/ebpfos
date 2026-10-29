@@ -1,0 +1,6 @@
+run,kind,returncode,verified,trusted,native,native_to_verified,native_to_trusted,trusted_to_verified,added_functions,published,restored,workload_matches,raw,scope
+w2-control,KVM transaction,0,105,5845,16728,,,,,7083,7083,1,results/norefuse/w2-transaction,Unchanged EXTRACT prepared transaction and frozen loader
+w2-actual-link,KVM transaction,-2,,,,,,,,0,0,,results/norefuse/w2-actual-link,Actual libbpf open rejected missing __SCT__x86_pmu_start_scheduling before publication; no movement credited
+aot-control,KVM image,0,148,2460,20601,,,,,,,11,results/norefuse/aot-boot,Unchanged A2 image; ELF function-definition counts
+aot-detached,KVM image,0,218,2437,20562,1,38,69,8,,,11,results/norefuse/aot-detached-boot,"Same prepared A2 objects and native.o; detached first load plus current shared exporter/linker; combined delta, includes aliases"
+w2-actual-open,KVM transaction,0,105,5845,16728,0,0,0,0,7083,7083,1,results/norefuse/w2-actual-open,Same prepared EXTRACT bodies; imports decided in the guest; no weakest-copy source tier change
