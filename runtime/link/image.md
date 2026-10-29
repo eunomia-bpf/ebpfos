@@ -115,6 +115,17 @@ kernel's existing cgroup syscall binding and supports its syscall targets;
 it is not global whole-image replacement. Detach restores the previous
 selection even after a failed canary command.
 
+The canary KVM test accepts `EBPFOS_IMAGE_GLOBAL_BUNDLE` for a prepared full
+entry set. It keeps that global transaction installed while the two syscall
+canary versions are selected, a peer stays on its original selection, and a
+failed canary command rolls back. It then restores the global entries too.
+The canary plan can also include a complete source component selected from
+that image. Supplying `source-probe` in the test inputs runs its page-fault
+workload before selection, inside the canary, after cgroup rollback and
+after global restoration. W5 uses the original compiled `mmap` component
+alongside the two marker versions, so the selected workload also exercises
+a real Linux syscall body.
+
 Relative paths in the plan resolve beside it; the workload
 also starts in that directory. The owner retains every program until after
 detach. Kernel stack-checked retirement can finish later, so unloading a

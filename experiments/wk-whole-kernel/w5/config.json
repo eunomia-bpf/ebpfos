@@ -1,15 +1,415 @@
 {
+  "kernel_image": "/workspaces/wk-inputs/w5-scx-implicit/bzImage",
+  "loader": "/workspaces/wk-inputs/w2-context/image-link",
+  "bundle": "/workspaces/wk-inputs/w5-scx-implicit/image",
+  "coverage": "full_prepared_sched_ext_configured_source_transaction",
+  "files": {
+    "low-level": "/workspaces/wk-inputs/w3/low-level",
+    "image_call_probe.ko": "/workspaces/wk-inputs/w5-scx-implicit/modules/image_call_probe.ko",
+    "image_call_livepatch.ko": "/workspaces/wk-inputs/w5-scx-implicit/modules/image_call_livepatch.ko",
+    "control": "/workspaces/wk-inputs/w3/control",
+    "scx_simple": "/workspaces/wk-inputs/w5-scx-implicit/scx_simple"
+  },
+  "workloads": [
+    {
+      "name": "busybox",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+      ]
+    },
+    {
+      "name": "syscalls",
+      "argv": [
+        "/low-level",
+        "syscall"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 32769,
+      "unit": "ns/syscall-workload-operation"
+    },
+    {
+      "name": "page-faults",
+      "argv": [
+        "/low-level",
+        "page-fault"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1,
+      "unit": "ns/page-fault-workload"
+    },
+    {
+      "name": "context-switches",
+      "argv": [
+        "/low-level",
+        "context-switch"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 2048,
+      "unit": "ns/pipe-roundtrip-workload-operation"
+    },
+    {
+      "name": "getpid-cost-1",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-2",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-3",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-4",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-5",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-6",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-7",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "lcm-cost-1",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "lcm-cost-2",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "lcm-cost-3",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "lcm-cost-4",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "lcm-cost-5",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "lcm-cost-6",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "lcm-cost-7",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "lcm-cost-8",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "lcm-cost-9",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\n/bin/busybox insmod /image_call_probe.ko\n/bin/busybox printf '%s,%s,%s\\n' \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/checksum)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/calls)\" \"$(/bin/busybox cat /sys/module/image_call_probe/parameters/elapsed)\"\n/bin/busybox rmmod image_call_probe"
+      ],
+      "stable_csv_columns": [
+        0,
+        1
+      ],
+      "elapsed_column": 2,
+      "operations": 131072,
+      "unit": "ns/lcm-with-call-loop"
+    },
+    {
+      "name": "hash-1",
+      "argv": [
+        "/control",
+        "job",
+        "/output/hash-1.time",
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "for worker in 1 2 3 4 5 6 7 8; do\n (for iteration in 1 2 3 4; do /bin/busybox sha256sum /tmp/input; done) &\ndone\nwait"
+      ],
+      "timing_csv": "hash-1.time",
+      "elapsed_field": "wall_ns",
+      "operations": 1,
+      "unit": "ns/512MiB-hash-workload"
+    },
+    {
+      "name": "hash-2",
+      "argv": [
+        "/control",
+        "job",
+        "/output/hash-2.time",
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "for worker in 1 2 3 4 5 6 7 8; do\n (for iteration in 1 2 3 4; do /bin/busybox sha256sum /tmp/input; done) &\ndone\nwait"
+      ],
+      "timing_csv": "hash-2.time",
+      "elapsed_field": "wall_ns",
+      "operations": 1,
+      "unit": "ns/512MiB-hash-workload"
+    },
+    {
+      "name": "hash-3",
+      "argv": [
+        "/control",
+        "job",
+        "/output/hash-3.time",
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "for worker in 1 2 3 4 5 6 7 8; do\n (for iteration in 1 2 3 4; do /bin/busybox sha256sum /tmp/input; done) &\ndone\nwait"
+      ],
+      "timing_csv": "hash-3.time",
+      "elapsed_field": "wall_ns",
+      "operations": 1,
+      "unit": "ns/512MiB-hash-workload"
+    }
+  ],
   "item": "W5",
-  "inputs": "/workspaces/wk-inputs/w2",
-  "image": "/workspaces/v-inputs/l1/bzImage",
-  "scope": "cgroup syscall fixture; no whole-kernel performance claim",
-  "loader": "runtime/link/image_link.c --cgroup",
-  "programs": "runtime/tests/cgroup_entry_versions.bpf.c",
-  "probe": "runtime/tests/image_canary_probe.c",
-  "test": "runtime/tests/test_image_canary_kvm.py",
+  "memory_mib": 12288,
+  "timeout_seconds": 900,
+  "cycles": 2,
   "whole_kernel_evaluation_complete": false,
-  "blocker": "no complete W2 image for matched whole-kernel, livepatch and sched_ext comparisons",
-  "target_btf_id": {
-    "__x64_sys_getpgid": 28182
-  }
+  "setup": [
+    "/bin/busybox dd if=/dev/zero of=/tmp/input bs=1048576 count=16 2>/output/input.log",
+    "/bin/busybox cat /sys/kernel/sched_ext/state > /output/scheduler-initial"
+  ],
+  "baseline_arms": {
+    "livepatch": {
+      "setup": [
+        "/control install /image_call_livepatch.ko image_call_livepatch > /output/livepatch-install.csv"
+      ],
+      "teardown": [
+        "/control disable unused image_call_livepatch > /output/livepatch-disable.csv",
+        "/control unload unused image_call_livepatch > /output/livepatch-unload.csv"
+      ]
+    },
+    "sched_ext": {
+      "setup": [
+        "/scx_simple > /output/scx-policy.log 2>&1 & scheduler=$!",
+        "attempt=0; while [ \"$(/bin/busybox cat /sys/kernel/sched_ext/state)\" != enabled ]; do attempt=$((attempt+1)); [ \"$attempt\" -lt 100 ] || exit 1; /bin/busybox sleep 0.1; done",
+        "/bin/busybox cat /sys/kernel/sched_ext/state > /output/scheduler-before"
+      ],
+      "teardown": [
+        "kill -TERM \"$scheduler\"",
+        "wait \"$scheduler\"",
+        "/bin/busybox cat /sys/kernel/sched_ext/state > /output/scheduler-after",
+        "[ \"$(/bin/busybox cat /sys/kernel/sched_ext/state)\" = disabled ]"
+      ]
+    }
+  },
+  "source_recipe": "/workspaces/wk-inputs/w5-scx-implicit/recipe.json",
+  "scope_notes": [
+    "Trusted source bodies plus declared whole native exceptions; no all-verified claim",
+    "Livepatch replaces the original lcm body; sched_ext uses upstream scx_simple; these arms replace different amounts of kernel code",
+    "Two separate boots per arm, rotating arm order; first two of nine direct-call samples excluded per boot"
+  ],
+  "source_patch": "/workspaces/wk-inputs/w5-scx-implicit/hook-prototype.patch",
+  "canary": {
+    "inputs": "/workspaces/wk-inputs/w5-scx-implicit",
+    "global_bundle": "/workspaces/wk-inputs/w5-scx-implicit/image",
+    "source_component": "__x64_sys_mmap",
+    "workload": "page-fault with anonymous mapping and copy-on-write",
+    "markers": "two verified syscall fixture bodies make selection visible",
+    "rollback": "failed child status 7; source workload before, selected, restored and after global restoration"
+  },
+  "merged_hook_lookup_kernel_commit": "b0fb7a37caa505845fe548608a0abc83352ab0d2"
 }

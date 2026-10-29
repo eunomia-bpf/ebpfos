@@ -59,26 +59,34 @@ def run(config, raw, work):
     files['workloads.sh'] = script
     (raw/'config.json').write_text(json.dumps(config, indent=2)+'\n')
     results = []
-    for arm in ('native', 'linked'):
-        launch = ['set -e', '/bin/busybox ln -s busybox /bin/sh', *config.get('setup', [])]
+    baselines = config.get('baseline_arms', {})
+    arms = ['native', 'linked', *baselines]
+    cycles = config.get('cycles', 1)
+    for cycle, arm in ((cycle, arm) for cycle in range(cycles)
+                       for arm in arms[cycle % len(arms):] + arms[:cycle % len(arms)]):
+        label = f'c{cycle:02d}-{arm}' if cycles > 1 else arm
+        baseline = baselines.get(arm, {})
+        launch = ['set -e', '/bin/busybox ln -s busybox /bin/sh', *config.get('setup', []),
+                  *baseline.get('setup', [])]
         command = ['/bin/busybox', 'sh', '/workloads.sh']
         if arm == 'linked':
             command = ['/image-link', *(['--module', config['module']] if config.get('module') else []),
                        '/image/image.tsv', '--', *command]
         launch += ['set +e', shlex.join(command)+' > /output/owner.stdout 2> /output/owner.stderr',
-                   'status=$?', 'echo "$status" > /output/owner.rc', 'exit "$status"']
-        guest(work/arm, raw, Path(config['kernel_image']), files, '\n'.join(launch)+'\n', arm,
+                   'status=$?', 'echo "$status" > /output/owner.rc', 'set -e',
+                   *baseline.get('teardown', []), 'exit "$status"']
+        guest(work/label, raw, Path(config['kernel_image']), files, '\n'.join(launch)+'\n', label,
               memory_mib=config.get('memory_mib', 2048), timeout_seconds=config.get('timeout_seconds', 300),
               retire_staging=True)
 
         def read(name):
-            return gzip.decompress((raw/arm/(name+'.gz')).read_bytes()).decode()
+            return gzip.decompress((raw/label/(name+'.gz')).read_bytes()).decode()
 
         status = int(read('launch.rc'))
         if status:
-            raise RuntimeError(f'{arm} workload owner failed ({status}); raw output: {raw/arm}')
+            raise RuntimeError(f'{label} workload owner failed ({status}); raw output: {raw/label}')
         for case in config['workloads']:
-            row = dict(arm=arm, workload=case['name'], returncode=int(read(case['name']+'.rc')),
+            row = dict(cycle=cycle, arm=arm, workload=case['name'], returncode=int(read(case['name']+'.rc')),
                        nanoseconds='', operations=case.get('operations', ''), ns_per_operation='',
                        unit=case.get('unit', ''), coverage=config['coverage'])
             data = read(case['name']+'.stdout')
@@ -94,11 +102,14 @@ def run(config, raw, work):
                     row['ns_per_operation'] = row['nanoseconds']/case['operations']
             results.append(row)
     comparisons = []
-    for case in config['workloads']:
-        def output(arm):
-            return gzip.decompress((raw/arm/(case['name']+'.stdout.gz')).read_bytes()).decode()
-        comparisons.append(dict(workload=case['name'], matched=compare_output(case, output('native'), output('linked')),
-                                coverage=config['coverage']))
+    for cycle in range(cycles):
+        for arm in arms[1:]:
+            for case in config['workloads']:
+                def output(which):
+                    label = f'c{cycle:02d}-{which}' if cycles > 1 else which
+                    return gzip.decompress((raw/label/(case['name']+'.stdout.gz')).read_bytes()).decode()
+                comparisons.append(dict(cycle=cycle, arm=arm, workload=case['name'],
+                    matched=compare_output(case, output('native'), output(arm)), coverage=config['coverage']))
     for name, rows in [('timings.csv', results), ('comparison.csv', comparisons)]:
         with (raw/name).open('w') as stream:
             writer = csv.DictWriter(stream, list(rows[0]), lineterminator='\n')

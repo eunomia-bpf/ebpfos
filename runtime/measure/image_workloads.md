@@ -12,6 +12,15 @@ An optional `module` selects module targets. `coverage` names the actual
 tested scope, such as `module_fixture_only`; a partial binding does not
 establish whole-kernel execution.
 
+Optional `baseline_arms` maps additional arm names to shell `setup` and
+`teardown` lines, for example installing and disabling an upstream livepatch
+or starting and stopping `scx_simple`. Each arm runs the same workloads in
+its own boot. Teardown runs after the workload even when the workload fails;
+a failed teardown fails that boot. `cycles` repeats the complete comparison,
+rotating arm order by one each cycle. Raw directories and CSV rows retain
+the cycle and arm. Every additional arm's output is compared with the native
+arm from its own cycle.
+
 Each workload has a simple `name` and an `argv` array. Output is compared
 byte for byte by default. For timed CSV output, `stable_csv_columns` names
 the result columns to compare and `elapsed_column` names the nanosecond
