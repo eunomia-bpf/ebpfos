@@ -30,11 +30,13 @@ static unsigned long parameter(const char *name)
 	FILE *file=fopen(path,"r");unsigned long value=0;
 	check("parameter_read",file&&fscanf(file,"%lu",&value)==1,1);fclose(file);return value;
 }
+#ifndef RT_DF_PLAIN
 static void failure(unsigned int enabled)
 {
 	int fd=open("/sys/module/object_fields_fixture/parameters/fail_ctor",O_WRONLY);check("failure_open",fd>=0,1);
 	check("failure_write",write(fd,enabled?"1":"0",1),1);close(fd);
 }
+#endif
 static void snapshot(const char *name)
 {
 	unsigned char bytes[16*80+1];int fd=open("/proc/object_fields_values",O_RDONLY);check("values_open",fd>=0,1);
@@ -92,14 +94,23 @@ int main(int argc,char **argv)
 		}
 		uint32_t target=btf__find_by_name_kind(types,"rt_df_step",BTF_KIND_FUNC);check("target",target>0,1);
 		link=rt_entry_link_create(btf,&target,&programs[0],1);check("entry_link",link>=0,1);
+#ifndef RT_DF_PLAIN
 		failure(1);check("constructor_refused",command("first",0,0),-ECANCELED);snapshot("refused");
 		check("no_constructor_published",parameter("constructed"),0);failure(0);
+#else
+		snapshot("refused");
+#endif
 	}
 	for(unsigned int i=0;i<16;++i) {
 		check("first_use",command("first",i,0),0);check("first_method",command("run",i,3),0);
 	}
 	snapshot("first");
-	if(!oracle)check("constructed_population",parameter("constructed"),16);
+#ifdef RT_DF_PLAIN
+	const unsigned int side_count=0;
+#else
+	const unsigned int side_count=16;
+#endif
+	if(!oracle)check("constructed_population",parameter("constructed"),side_count);
 	for(unsigned int i=0;i<16;++i)check("native_alias_current",command("original",i,5),0);
 	if(!oracle)check("entry_update",rt_entry_link_update(link,&programs[1],&programs[0],1),0);
 	for(unsigned int i=0;i<16;++i) {
@@ -108,7 +119,7 @@ int main(int argc,char **argv)
 	}
 	snapshot("next");
 	if(!oracle) {
-		check("no_reinitialization",parameter("constructed"),16);
+		check("no_reinitialization",parameter("constructed"),side_count);
 		check("entry_detach",bpf_link_detach(link),0);close(link);link=-1;
 	}
 	for(unsigned int i=0;i<16;++i) {
@@ -123,7 +134,7 @@ int main(int argc,char **argv)
 	for(unsigned int i=0;i<16;++i)check("free_original",command("free",i,0),0);
 	snapshot("empty");
 	if(!oracle) {
-		check("destroyed_population",parameter("destroyed"),16);
+		check("destroyed_population",parameter("destroyed"),side_count);
 		for(unsigned int i=0;i<2;++i)close(programs[i]);close(btf);btf__free(types);btf__free(base);
 	}
 	fclose(checks);return 0;

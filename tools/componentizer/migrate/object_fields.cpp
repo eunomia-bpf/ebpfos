@@ -169,7 +169,7 @@ int main(int argc,char **argv) {
     oldFields=recordFields(oldShape,oldState,before->getDataLayout());
    }
   }
-  if(plans.empty()||additions.empty())throw std::runtime_error("no cached added-field accesses");
+  if(plans.empty())throw std::runtime_error("no cached object field accesses");
   std::set<Value *> allowed;std::set<StructType *> shapes;
   for(auto &plan:plans){allowed.insert(plan.root);shapes.insert(rootShape(plan.root,newState,layout));}
   // Do not publish a partially lowered supplied module. Direct state
@@ -210,6 +210,48 @@ int main(int argc,char **argv) {
   for(auto &[name,field]:additions) {
    auto found=defaults.find(name);
    if(found==defaults.end()||found->second.getActiveBits()>field.size*8)throw std::runtime_error("field default is missing or out of range");
+  }
+  if(additions.empty()) {
+   // An opaque owner slot still contains the original allocation. Rebuild
+   // addresses only; there is no side view, constructor or first-use change.
+   DIBuilder debug(*after,true);auto *pointer=debug.createPointerType(oldState,64);
+   json::Array rewritten;
+   for(auto &plan:plans) {
+    for(auto kind:{LLVMContext::MD_dereferenceable,LLVMContext::MD_dereferenceable_or_null,
+                   LLVMContext::MD_align,LLVMContext::MD_nonnull})plan.root->setMetadata(kind,nullptr);
+    debugRoot(*plan.root->getFunction(),plan.root,pointer);
+    auto *shape=rootShape(plan.root,newState,layout);
+    for(auto access:plan.memory) {
+     IRBuilder<> builder(access.instruction);auto &old=plan.oldFields.at(access.field->name);
+     auto *address=relocatedFieldPointer(builder,*after,shape,plan.root,*access.field,old,
+      memberIndex(newState,access.field->name),newState);
+     Align available=commonAlignment(layout.getABITypeAlign(plan.oldShape),old.offset);
+     auto *instruction=access.instruction;
+     if(auto *load=dyn_cast<LoadInst>(instruction)) {
+      if(load->isAtomic()&&load->getAlign()>available)throw std::runtime_error("retained atomic field alignment is insufficient");
+      load->setOperand(0,address);load->setAlignment(std::min(load->getAlign(),available));
+     }else if(auto *store=dyn_cast<StoreInst>(instruction)) {
+      if(store->isAtomic()&&store->getAlign()>available)throw std::runtime_error("retained atomic field alignment is insufficient");
+      store->setOperand(1,address);store->setAlignment(std::min(store->getAlign(),available));
+     }else {
+      auto alignment=isa<AtomicRMWInst>(instruction)?cast<AtomicRMWInst>(instruction)->getAlign():cast<AtomicCmpXchgInst>(instruction)->getAlign();
+      if(alignment>available)throw std::runtime_error("retained atomic field alignment is insufficient");
+      instruction->setOperand(0,address);
+     }
+     clearFieldAliases(*instruction);
+     rewritten.push_back(json::Object{{"function",instruction->getFunction()->getName()},{"field",access.field->name},
+      {"side",false},{"source_offset",int64_t(access.field->offset)},{"native_offset",int64_t(old.offset)}});
+    }
+   }
+   debug.finalize();lowerFieldRelocations(*after);
+   if(verifyModule(*after,&errs()))return 2;
+   std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*after,output);output.close();
+   raw_fd_ostream report(argv[4],error);if(error)return 2;
+   report<<json::Value(json::Object{{"side_bytes",0},{"side_alignment",1},{"storage",json::Array()},
+    {"owner",argv[5]},{"data_field",argv[6]},{"state",argv[7]},{"initializer",nullptr},
+    {"accesses",std::move(rewritten)},{"mode",Triple(after->getTargetTriple()).isBPF()?"bpf-core":"native-layout"},
+    {"scope","opaque owner slot retains its original allocation; offset relocation only; complete source users, lifetime and exclusion remain owner contracts"}})<<'\n';
+   return 0;
   }
   std::vector<Type *> cells{PointerType::get(context,0)};std::map<std::string,unsigned> indexes;
   for(auto &[name,field]:additions){indexes[name]=cells.size();cells.push_back(field.type);}

@@ -60,7 +60,14 @@ exit "$module_rc"
         assert len(data) == 16 * 80
         return {row[0]: row for row in struct.iter_unpack('<10Q', data)}
     initial, first, following, returned = [records(name) for name in ['initial', 'first', 'next', 'returned']]
+    plain = (inputs/'opaque-offsets.json').exists()
     for i in range(16):
+        if plain:
+            assert first[i][2:] == (14+i, 0, i%2, 19+i, 23, 29, 31, 14+i+i%2)
+            assert following[i][2:] == (21+i, 0, i%2, 19+i, 23, 29, 31, 21+i+i%2)
+            assert returned[i][2:] == (22+i, 0, i%2, 19+i, 23, 29, 31, (22 if mode == 'native' else 21)+i+i%2)
+            assert {initial[i][1], first[i][1], following[i][1], returned[i][1]} == {initial[i][1]}
+            continue
         assert first[i][2:] == (14+i, 17, i%2, 19+i, 23, 29, 31, 31+i+i%2)
         assert following[i][2:] == (21+i, 23, i%2, 19+i, 23, 29, 31, 44+i+i%2)
         assert returned[i][2] == 22+i

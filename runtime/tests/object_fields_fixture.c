@@ -36,7 +36,7 @@ extern unsigned long rt_df_step_next(struct rt_df_owner *, unsigned long);
 #if defined(RT_DF_MIXED) && defined(RT_DF_ORACLE)
 extern unsigned long rt_df_step_original(struct rt_df_owner *, unsigned long);
 #endif
-#ifndef RT_DF_ORACLE
+#if !defined(RT_DF_ORACLE) && !defined(RT_DF_PLAIN)
 extern int rt_df_init(void *, void *, void *);
 struct rt_df_view {struct rt_df_state *original; unsigned long extra;};
 static int construct(void *object, void *data, void *context)
@@ -54,7 +54,7 @@ static const struct rt_side_layout layout = {
 #endif
 static int first(struct object *p)
 {
-#ifndef RT_DF_ORACLE
+#if !defined(RT_DF_ORACLE) && !defined(RT_DF_PLAIN)
 	void *data;
 	int error = rt_side_first(&p->state, &layout, GFP_KERNEL, NULL, &data);
 	if (error) return error;
@@ -74,7 +74,7 @@ const u8 *const ebpfos_native_entry_offsets = offsets;
 static int forget(struct object *p)
 {
 	p->owner.private_data = NULL;
-#ifndef RT_DF_ORACLE
+#if !defined(RT_DF_ORACLE) && !defined(RT_DF_PLAIN)
 	rt_side_forget(&p->state, SIDE_ID);
 #endif
 	p->live = false;
@@ -94,7 +94,7 @@ static ssize_t control(struct file *file, const char __user *buffer, size_t byte
 		memset(p,0,sizeof(*p));spin_lock_init(&p->lock);refcount_set(&p->refs,1);INIT_LIST_HEAD(&p->node);
 		p->state.value = amount;p->state.guard = slot%2 ? &guard_word : NULL;
 		p->state.untouched.first = 19 + slot;p->state.untouched.second = 23;
-#ifdef RT_DF_ORACLE
+#if defined(RT_DF_ORACLE) && !defined(RT_DF_PLAIN)
 		p->state.extra = 11;
 #endif
 		p->alias = &p->state;p->owner = (struct rt_df_owner){29,&p->state,31};p->live = true;
@@ -125,7 +125,9 @@ static ssize_t values(struct file *file,char __user *buffer,size_t bytes,loff_t 
 		struct object *p = &objects[i];if (!p->live) continue;
 		if (p->alias != &p->state || refcount_read(&p->refs) != 1 || !list_empty(&p->node) || !spin_trylock(&p->lock)) {error=-EUCLEAN;break;}
 		spin_unlock(&p->lock);unsigned long extra;
-#ifdef RT_DF_ORACLE
+#ifdef RT_DF_PLAIN
+		extra = 0;
+#elif defined(RT_DF_ORACLE)
 		extra = p->state.extra;
 #else
 		if (p->owner.private_data && p->owner.private_data != p->alias) {
@@ -144,7 +146,7 @@ static ssize_t values(struct file *file,char __user *buffer,size_t bytes,loff_t 
 }
 static const struct proc_ops control_ops = {.proc_write=control},value_ops = {.proc_read=values};
 #ifdef RT_DF_MIXED
-#ifndef RT_DF_ORACLE
+#if !defined(RT_DF_ORACLE) && !defined(RT_DF_PLAIN)
 extern unsigned long __side_rt_df_shared_extra;
 #endif
 static ssize_t shared_values(struct file *file,char __user *buffer,size_t bytes,loff_t *offset)

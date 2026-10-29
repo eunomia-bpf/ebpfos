@@ -151,7 +151,11 @@ lifetime discovery or new pointer trust. See `runtime/link/component_version.md`
 
 For ordered preparation, `prepare_layout_update` accepts `object_fields` on a
 version: `{source_type: {owner, data_field, initializer, defaults}}`. Each cached
-record needs added-integer classification. Other changed static records in that
+record needs offset-only or added-integer classification. For offset-only
+records the slot retains its original pointer, Native accesses use live offsets
+and BPF emits standard CO-RE. The report has zero `side_bytes`, empty `storage`
+and a null `initializer`: no constructor or owner first-use change is needed.
+Other changed static records in that
 source scope continue through the static CO-RE and side-field passes, retaining
 the cached views. Cached/static additions and offset changes can share a Native source scope
 without a BPF target pipeline; BPF's existing access intrinsics still receive
@@ -160,7 +164,7 @@ storage together before the supplied owned epoch. Added volatile integers retain
 retained representation/qualifier or meaning changes still require migration.
 Unsupported views discard tentative output and use the epoch; compiler errors
 never become a successful fallback. General owner/source/lifetime discovery
-and opaque owner slots with offset-only changes remain unfinished.
+and complete Linux owner adoption remain unfinished.
 
 `ComponentVersion.build_layout(component, original_ir, new_ir, image=...,
 work=..., out=...)` runs `core_fields.cpp`, then `side_fields.cpp`, then the

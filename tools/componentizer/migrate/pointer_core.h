@@ -2,8 +2,28 @@
 #pragma once
 #include "../debug_linkage.h"
 #include "llvm/Support/JSON.h"
+#include "llvm/MC/TargetRegistry.h"
+#include "llvm/Support/TargetSelect.h"
+#include "llvm/Target/TargetMachine.h"
+#include "llvm/Passes/PassBuilder.h"
 
 namespace {
+void lowerFieldRelocations(Module &module) {
+ if(Triple(module.getTargetTriple()).isBPF()) {
+  // Upstream BPF's required O0 pipeline lowers preserve-access intrinsics.
+  LLVMInitializeBPFTargetInfo();LLVMInitializeBPFTarget();LLVMInitializeBPFTargetMC();
+  std::string targetError;
+  const auto *target=TargetRegistry::lookupTarget(module.getTargetTriple(),targetError);
+  if(!target){errs()<<targetError<<'\n';throw std::runtime_error(targetError);}
+  std::unique_ptr<TargetMachine> machine(target->createTargetMachine(module.getTargetTriple(),"generic","",TargetOptions(),std::nullopt));
+  LoopAnalysisManager loops;FunctionAnalysisManager functions;
+  CGSCCAnalysisManager calls;ModuleAnalysisManager modules;
+  PassBuilder passes(machine.get());passes.registerModuleAnalyses(modules);
+  passes.registerCGSCCAnalyses(calls);passes.registerFunctionAnalyses(functions);
+  passes.registerLoopAnalyses(loops);passes.crossRegisterProxies(loops,functions,calls,modules);
+  auto pipeline=passes.buildPerModuleDefaultPipeline(OptimizationLevel::O0);pipeline.run(module,modules);
+  }
+}
 Value *relocatedFieldPointer(IRBuilder<> &builder,Module &module,Type *source,
  Value *base,const Field &field,const Field &native,unsigned index,DICompositeType *description) {
  if(Triple(module.getTargetTriple()).isBPF())

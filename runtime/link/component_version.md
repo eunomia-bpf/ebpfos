@@ -555,8 +555,13 @@ work. Selection and binding code are unchanged.
 `ComponentVersion.prepare_object_fields(original_ir, new_ir, owner=...,
 data_field=..., state=..., initializer=..., defaults=..., work=..., tool=...)`
 invokes `migrate/object_fields.cpp`. The source owner has an unchanged named
-record and an existing `void *` data slot. Its Native quiet boundary creates
-side storage and replaces that data pointer with the returned cached view.
+record and an existing `void *` data slot. For an offset-only change the slot
+keeps its original pointer: Native uses the live field offsets and BPF uses
+standard CO-RE. No side view, constructor or first-use hook is generated.
+The report has `side_bytes: 0`, empty `storage` and `initializer: null`; the
+supplied initializer name is unused and defaults must be empty. Added fields
+instead need the Native quiet boundary to create side storage and replace
+that data pointer with the returned cached view.
 The compiler lowers methods loading that slot: retained scalar accesses and
 pointer loads address the original allocation through the view's original
 pointer; added integer fields address the view directly. Untouched pointer and
@@ -593,9 +598,10 @@ automatic dynamic policy selection and complete owner adoption remain L5 work.
 The same preparation is available inside `prepare_layout_update`. A version's
 `object_fields` map names each changed source type and supplies `owner`,
 `data_field`, `initializer` and `defaults`. The source layout classifier first
-establishes that every selected change is added integer fields with retained
-representations. An offset-only change cannot satisfy additions by itself;
-the cached-view pass relocates retained offsets and splits additions together.
+establishes that every selected change is offset-only or adds integer fields
+with retained representations. Offset-only owner slots retain their original
+allocation. When fields are added, the cached-view pass relocates retained
+offsets and splits additions together.
 Added volatile integers qualify because both side-field passes preserve their
 access ordering. Retained qualifier or representation changes keep the epoch
 path, as do explicit `meaning_changes`, even if an owner descriptor is present.

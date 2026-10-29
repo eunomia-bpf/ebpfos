@@ -200,6 +200,8 @@ class ComponentVersion:
         a live original allocation. Ordinary methods access retained fields in
         that allocation and additions in the cached side payload. The compiler
         emits the constructor; this wrapper only invokes it and returns IR.
+        For offset-only changes the slot keeps the original pointer, side_bytes
+        is zero and initializer is None: no owner setup or first-use hook runs.
         No pointer trust, ownership proof or general dynamic policy is inferred.
         """
         work = Path(work).resolve()

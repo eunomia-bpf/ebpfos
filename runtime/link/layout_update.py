@@ -96,17 +96,16 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
         objects=version.get('object_fields',{})
         descriptions=[]
         if objects:
-            # The type classifier already ruled out an offset-only solution.
-            # Cached object lowering performs retained-offset relocation and
-            # added-field splitting together, including Native source IR.
+            # Owner-slot lowering first relocates offset-only records in place.
+            # Added fields instead split a cached side view, including Native IR.
             # Other changed types can use the static field passes after this
             # one. Each pass retains the preceding physical views in its IR.
             complete=set(objects)<=set(changed)and all(
-                changed[n]['strategy']=='side'and n==changed[n]['target_type']for n in objects)and all(
+                changed[n]['strategy']in ['core','side']and n==changed[n]['target_type']for n in objects)and all(
                 t['strategy']in ['core','side']for t in changed.values())
             if not complete:
                 receipt['attempts'].append(dict(component=ids[index],stage='object-fields',
-                    report=dict(status='inapplicable',reason='owner descriptors need added-field types; meaning or representation changes need migration')))
+                    report=dict(status='inapplicable',reason='owner descriptors need offset-only or added-field types; meaning or representation changes need migration')))
             else:
                 for name,description in sorted(objects.items()):
                     target=folder/('object-'+str(len(descriptions)))

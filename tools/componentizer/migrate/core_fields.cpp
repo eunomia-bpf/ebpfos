@@ -95,20 +95,7 @@ int main(int argc,char **argv) {
   if(verifyModule(*after,&errs()))return 1;
   // Native fields already use the live offsets. BPF preserve-access intrinsics
   // need the normal pipeline, including those present in the original input.
-  if(Triple(after->getTargetTriple()).isBPF()) {
-  // Upstream BPF's required O0 pipeline lowers preserve-access intrinsics.
-  LLVMInitializeBPFTargetInfo();LLVMInitializeBPFTarget();LLVMInitializeBPFTargetMC();
-  std::string targetError;
-  const auto *target=TargetRegistry::lookupTarget(after->getTargetTriple(),targetError);
-  if(!target){errs()<<targetError<<'\n';return 2;}
-  std::unique_ptr<TargetMachine> machine(target->createTargetMachine(after->getTargetTriple(),"generic","",TargetOptions(),std::nullopt));
-  LoopAnalysisManager loops;FunctionAnalysisManager functions;
-  CGSCCAnalysisManager calls;ModuleAnalysisManager modules;
-  PassBuilder passes(machine.get());passes.registerModuleAnalyses(modules);
-  passes.registerCGSCCAnalyses(calls);passes.registerFunctionAnalyses(functions);
-  passes.registerLoopAnalyses(loops);passes.crossRegisterProxies(loops,functions,calls,modules);
-  auto pipeline=passes.buildPerModuleDefaultPipeline(OptimizationLevel::O0);pipeline.run(*after,modules);
-  }
+  lowerFieldRelocations(*after);
   if(verifyModule(*after,&errs()))return 1;
   std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*after,output);output.close();
   raw_fd_ostream report(argv[4],error);if(error)return 2;

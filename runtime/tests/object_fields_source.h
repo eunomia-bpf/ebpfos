@@ -21,7 +21,9 @@ struct rt_df_cookie {unsigned long first, second;};
 struct rt_df_owner {unsigned long prefix; void *private_data; unsigned long suffix;};
 #if DF_LOGICAL
 struct rt_df_state {
+#if DF_ADDITIONS
 	volatile unsigned long extra;
+#endif
 	struct rt_df_cookie untouched;
 	unsigned long value;
 	int *guard;
