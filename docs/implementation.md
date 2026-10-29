@@ -46,7 +46,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | F1 | **Done:** exact byte-to-word memory simulation, full-byte scope visibility and same-byte-state finite/infinite fixed-configuration executions are proved; fresh full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** byte executions carry finite/infinite scope and local-pair/mixed-trust guarantees, exact current-byte rollback and required-entry availability; full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | **Done:** original exported loads/stores construct byte-system actions; tenant byte scopes and exact retained queued-word traces are proved; full tests and combined proof/native/verified-JIT KVM pass; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
-| F4 | **In progress:** paper/RELWORK positioning name whole byte-word traces, scope/mixed-trust and exact-byte return, plus three instance bridges; host proofs/paper pass and final combined KVM is running. | FORMAL |
+| F4 | **Done:** paper/RELWORK positioning name exact byte-word runs, scope/mixed-trust contracts and current-byte return with three instance bridges; fresh full tests and final proof/paper KVM pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 
 Later, and not scheduled now:
 - bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;

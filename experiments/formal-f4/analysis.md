@@ -1,5 +1,46 @@
 # F4: paper and related work
 
+The running byte-word paper extension is merged in
+`2ed6c6c178acda215d52dcdeb8da4c73468b52fa`. Every added theorem names its
+checked Lean declaration. The paper states exact four-byte/source-cell memory
+simulation, all-byte scope visibility and non-interference, the source-width
+obligation and its checked truncation counterexample, same-byte-state finite
+and infinite fixed-configuration executions, local-pair/mixed-trust scope and
+data guarantees, and an actual cold return preserving all current bytes and
+untouched bindings. Required-entry availability has its saved/current runnable
+target premises. No second logical heap, access wrapper or runtime fit test is
+introduced; ordinary effects retain their original interleaving and full trace.
+
+The instance results construct original field instruction executions and
+admitted byte-system actions from original source/binding/argument facts,
+apply the tenant body's actual source widths/local pairs/scopes to bytes,
+and interpret exact queued words after arbitrary admitted format histories.
+The void-store event records written data, not an invented C return. The
+rolling result concerns local payload bytes, preserving the distributed
+transport/storage semantics and their interfaces. Native pointer/ownership,
+complete operation footprints, extraction and JIT correspondence stay explicit.
+
+The paper distinguishes this core nonoverlapping-word realization from the
+joined logical object-growth/layout-epoch results and their separate concrete
+implementation obligations. Arbitrary packed/overlapping objects, allocation
+and weak memory are outside the byte-word fragment. The supplied RELWORK
+positioning and larger-contribution section explain the representation gain
+without changing the eleven search rounds or partial-reading limits. No
+search, priority claim or general compiler/native execution proof was added.
+
+`make formal` and host Tectonic pass. The final frozen Lean project and paper
+build together in real KVM under `results/formal-word-paper/paper/`: status is
+`formal=0 paper=0` and launch status is zero. The host log is
+`results/formal-word-paper/host-paper-build.log`; existing underfull/rerun
+warnings remain in raw successful TeX logs. `words-config.json` retains the
+source/toolchain recipe. The fresh full root suite under
+`results/formal-word-running/make-test.log` passed 1604 host tests with 10 skips
+and 83 deselections; compiler tests passed 346 with 201 unsupported. Later
+steps change only Lean/docs/configuration, so the unchanged suite is reused.
+The final F3 KVM also passed the current proofs, six native illustrations and
+actual ordinary verified/JIT field read/store tests. F1 through F4 of this
+byte-word extension are merged in order, tested and run in KVM.
+
 The byte-store paper extension is merged in
 `9d23cd8cdf29ea88a6871dcd7d3ae220bbd18d52`. Every new theorem names its checked
 Lean declaration: byte-command observation preservation and complete heap
