@@ -1,4 +1,9 @@
 {
+  "build-state-contract": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-state-contract.sh"
+  },
   "build-fields": {
     "kind": "shell",
     "shell": "sh",

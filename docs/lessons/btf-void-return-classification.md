@@ -21,3 +21,10 @@ Void results reached argument/effect analysis and unsupported effects remained e
 ## Notice it early
 
 Test zero result IDs separately from invalid nonzero IDs. Keep argument mutability, lifetime and context decisions visible after recognizing void, and compare emitted registrations rather than just label counts. [Whole U void-authority record](../history/2026-10-10-u-imports-rounds.md), [classifier commit](https://github.com/eunomia-bpf/ebpfos/commit/e56bbea8).
+
+F7's source/BTF shared-state reader hit the same zero sentinel while describing
+an inode's qualified `void *` members. libbpf's `btf__resolve_type` returns an
+error when a modifier chain ends at void. Pointer-target layout descriptions
+now walk modifiers before recognizing zero as void, retaining nonzero missing
+types as errors. The failed derivation is in
+`results/formal-f7/prepare-1.log`; no code was published by that preparation.

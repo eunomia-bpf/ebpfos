@@ -57,7 +57,7 @@ An operational semantics with:
 ## Proof method
 
 1. **Local two-version obligations.** A version is checked only against the version it runs beside or replaces:
-   - **Shared invariants.** Each version preserves the other's representation invariant on every shared key it writes. This is a two-version rely-guarantee.
+   - **Shared invariants.** Each version preserves the other's representation invariant on every shared key it writes. This is a two-version rely-guarantee. Source/BTF scalar contracts now check matching layouts, field meanings, entry protocols and accepted intervals, with every store inside both peers' intervals (`Core/StateContract.lean`, `runtime/link/state_contract.md`); complete writers, initial state and original locking/lifetime remain explicit owner obligations.
    - **Effects.** On shared keys, the two versions' effects are identical or they commute. Otherwise the effects are confined to keys the version owns.
    - **Backward compatibility.** Every state the new version can write is one the old version accepts, so rollback can resume from it.
    - **Boundaries and retirement.** Switching happens only at operation boundaries. Binding follows objects. Old code is retired only after quiescence.

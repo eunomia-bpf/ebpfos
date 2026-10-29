@@ -959,3 +959,14 @@ arena is full. It adds no checks to ordinary methods. Global drain coverage,
 complete roots, retained native ownership and method/layout compatibility
 remain stated original contracts. No callback termination, arbitrary Linux
 queue discovery, compiler or JIT theorem is inferred.
+
+## Shared state across scopes
+
+`Core/StateContract.lean` supplies a finite scalar interval check, mutual peer
+preservation, family coverage, and guarantee 3 for finite and infinite
+interleavings. The private-memory theorem is relational. The source/BTF
+reader and runtime integration are documented in
+[`runtime/link/state_contract.md`](../runtime/link/state_contract.md).
+Native/trusted bodies, complete writers, initialization, original locks,
+lifetime and the compiler/JIT connection remain explicit premises. The C
+checker is an implementation of the Lean specification, not extracted code.

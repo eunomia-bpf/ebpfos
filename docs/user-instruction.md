@@ -1119,3 +1119,13 @@ Recorded 2026-10-29. A3 now has an explicit target: at least 80% of C function d
 > Fix it with one generic, upstreamable verifier rule, with compiler emission where the rule needs facts.
 
 Recorded 2026-10-29, VERIFY3 share of X4: native scalar global write facts and verifier checks. The complete class result is in `experiments/u-verifier/x4-global-writes/analysis.md`.
+
+## 2026-10-29 FORMAL F7
+
+> Your item is F7, state-compatibility contracts. When two versions share object state, through a shared object in L6, a shared inode or sock in L7, or shared data across views in L8, each must accept the state the other leaves. Define:
+> - the contract form: layout, field meanings and the invariants each version assumes and preserves;
+> - its derivation from the two versions' source and BTF;
+> - a static checker that L6, L7 and L8 call at link admission;
+> - the Lean theorem that a checked contract gives guarantee 3, cross-scope non-interference.
+>
+> Wire the checker into runtime admission with V. Test it in KVM on a real shared ext4 inode and a real shared socket, one compatible change and one incompatible change. The subject prefix is "FORMAL: ".

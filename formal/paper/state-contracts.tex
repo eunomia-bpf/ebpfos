@@ -1,0 +1,50 @@
+\subsection{Checked contracts for shared object state}
+A shared object contract contains its BTF representation, the meaning of each
+field, the owner's entry lock and lifetime protocol, the states each version
+accepts, and the states each can write. Meanings and entry protocols are
+specifications; BTF describes representation and cannot infer their meaning.
+For the implemented scalar class, a field's invariant is an unsigned interval.
+Source analysis covers every load and store in the supplied bodies and uses
+LLVM known bits to bound every stored value. Source member names, offsets and
+widths must agree with the native BTF. Unknown effects require another
+certificate; they do not cause code to be classified as Native.
+Immutable scalar table reads additionally require the accepted field range
+to bound each index. The original test methods use eight-entry successor
+tables: admitting a peer that writes outside this domain would permit an
+out-of-bounds source read, not merely violate an arbitrary policy label.
+
+The finite checker \lean{Replacement.StateContract.check} requires matching
+representations, meanings, entry protocols and accepted envelopes. Every
+possible store must lie within that common envelope. Equal accepted envelopes
+establish admission of existing data without reading it. The original owner
+must establish the envelope initially, cover every writer and retain the
+original lock and lifetime discipline. A family includes every coexisting
+version, including retained handles and views; checking only the adjacent
+release is insufficient.
+
+\begin{theorem}[Checked shared-state non-interference]
+\lean{Replacement.StateContract.checked_peer_preservation} derives preservation
+of a peer's accepted state from the finite check and source-store coverage.
+\lean{Replacement.StateContract.checked_family_covers} lifts this to all
+admitted versions.
+With memory separation, \lean{Replacement.StateContract.checked_cross_scope_noninterference}
+then preserves the accepted shared-state envelope and projects every scope to
+its own execution, allowing foreign writes only through declared shared data.
+\lean{Replacement.StateContract.checked_infinite_noninterference} proves the
+same statement at every point of an infinite interleaving.
+\end{theorem}
+The relational private-memory statement is
+\lean{Replacement.StateContract.private_memory_unobservable}. These statements
+use the original unmediated \lean{Replacement.execute}; the contract is never
+consulted by an executing method. The runtime C checker runs after program
+loading and before publication of L6 rules, L7 handles or L8 view choices.
+A failed state contract leaves the old rule unchanged and does not alter a
+program's verified, trusted or Native tier.
+
+The source reader and C implementation are trusted implementations of the
+Lean contract, not verified extracted code. Complete writer discovery,
+initialization, locking, lifetime and the source-to-instruction connection
+remain explicit premises. Memory separation is conditional on the recorded
+verifier guarantees; trusted and Native code assume it. Scalar intervals do
+not establish arbitrary relational invariants, commutation or equivalence of
+changed implementations.

@@ -31,6 +31,7 @@ def build_library(work, *, kernel_source=None):
                         '-I'+str(kernel/'include/uapi'),
                         '-I'+str(kernel/'tools/lib'), ROOT/'runtime/link/component_version.c',
                         ROOT/'runtime/link/kernel_rule.c', ROOT/'runtime/link/cgroup_rule.c',
+                        ROOT/'runtime/link/state_contract.c',
                         archive, '-lelf', '-lz', '-lzstd', '-lpthread', '-o', temporary], check=True)
         os.replace(temporary, library)
     return library
@@ -518,7 +519,12 @@ class ComponentVersion:
                     if epoch else self.lib.rt_component_version_link)
         return ComponentLink(_check(function(self._open(), _text(module))), self.lib)
 
-    def bind(self, *, scope='global', module=None, cgroup=None, epoch=False):
+    def bind(self, *, scope='global', module=None, cgroup=None, epoch=False, state_families=()):
+        if state_families:
+            if any(program['fd'] < 0 for program in self.programs()):
+                raise OSError(errno.EBADF, 'load programs before shared-state admission')
+            from runtime.link.state_contract import admit
+            admit(self.lib, state_families)
         if epoch and scope != 'global':
             raise OSError(errno.EOPNOTSUPP, 'layout epochs require global binding')
         if scope == 'object':
@@ -609,7 +615,12 @@ class ComponentLink:
         _check(self.lib.rt_component_link_pin(self.fd, _text(path)))
         return self
 
-    def update(self, version, *, expected=None, migration=None, reverse=None):
+    def update(self, version, *, expected=None, migration=None, reverse=None, state_families=()):
+        if state_families:
+            if any(program['fd'] < 0 for program in version.programs()):
+                raise OSError(errno.EBADF, 'load programs before shared-state admission')
+            from runtime.link.state_contract import admit
+            admit(self.lib, state_families)
         previous = expected._open() if expected else None
         if migration is not None or reverse is not None:
             function = _epoch_function(self.lib, 'rt_component_version_update_epoch')

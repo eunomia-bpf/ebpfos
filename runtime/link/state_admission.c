@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "state_admission.h"
+#include <errno.h>
+int rt_state_families(const struct rt_state_family *families, size_t count,
+                     struct rt_state_error *out)
+{
+ if (count && !families) {errno = EINVAL;return -1;}
+ for (size_t k = 0; k < count; k++) {
+  const struct rt_state_family *f = &families[k];
+  if (!f->count || !f->versions) {errno = EINVAL;return -1;}
+  for (size_t i = 0; i < f->count; i++)
+   for (size_t j = 0; j <= i; j++)
+    if (rt_state_compatible(f->versions[i], f->versions[j], out)) return -1;
+ }
+ return 0;
+}
+int rt_kernel_rule_link_state(int program, const struct bpf_kernel_rule_version *versions,
+ uint32_t count, const struct rt_state_family *families, size_t family_count,
+ struct rt_state_error *out)
+{
+ if (rt_state_families(families, family_count, out)) return -1;
+ return rt_kernel_rule_link(program, versions, count);
+}
