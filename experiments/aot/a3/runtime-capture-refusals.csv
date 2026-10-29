@@ -1,0 +1,2 @@
+function,reason,required,bound
+bpf_prog_test_run_syscall,native runtime patch absent from bound source,runtime_ptr_USER_PTR_MAX,
