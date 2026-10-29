@@ -1,5 +1,34 @@
 # Equal physical arguments did not supply a typed source import
 
+EXTRACT's W2 replay reached an existing libbpf refusal for an imported
+function prototype before publication. Presence in native BTF was insufficient;
+the preparation resolver had compared data imports but not function imports.
+It now uses the loader's compatibility, exact-type, source scalar-ABI and
+retained `_impl` comparisons during the same component binding step. An
+incompatible import keeps its entire component native while other components
+continue. Optional weak imports keep the loader's existing treatment. The
+first failure remains in `results/extract/w2-kvm/linked/owner.stderr.gz`;
+matching, incompatible, weak, opaque-pointer and retained-C-prototype controls
+exercise the shared comparison without changing its admission rules.
+
+The same full transaction then reached a native variadic-call refusal during
+program loading. Extraction and object emission do not establish JIT support.
+For initial images, the explicit `--keep-native` preparation option now keeps
+the complete refused object native, records its final raw error, and allows
+independent components to publish together. Default transactions and changed-
+member updates remain strict. This happens before publication, without a
+call-path fallback. The whole-object and shared-member receipt controls
+keep these failed components separate from loaded or verified source copies.
+
+After all objects loaded, entry publication found a compiled scalar argument
+whose width differed from the native callable BTF. Reuse the existing kernel
+entry-address contract after JIT preparation during component program loading;
+publication still applies that same contract. Its raw load refusal can then
+keep the entire component native before independent components are assembled
+into one transaction. No separate host ABI gate or per-function exclusion is
+needed. The failed full publication remains under
+`results/extract/w2-kvm-retain/`, including the kernel's named diagnostic.
+
 The trusted source loader also needs the original C prototype when
 `resolve_btfids` removes implicit arguments from a public BPF kfunc signature.
 Use the retained `_impl` prototype for native C calls and trusted entry ABI

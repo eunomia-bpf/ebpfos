@@ -41,8 +41,28 @@ static json::Array nativeImports(ebpfos::BTF &image,const std::string &path) {
       const char *text=elf_strptr(object,header.sh_link,symbol.st_name);
       if(!text || !*text || configuration.count(text))continue;
       std::string name(text),essential=ebpfos::nativeEssentialName(name).str();
-      if(image.find(BTF_KIND_VAR,name).empty() && image.find(BTF_KIND_FUNC,essential).empty())
+      auto functions=image.find(BTF_KIND_FUNC,essential);
+      if(image.find(BTF_KIND_VAR,name).empty() && functions.empty())
         failures.push_back(json::Object{{"symbol",name},{"reason","native BTF import missing"}});
+      auto declarations=local.find(BTF_KIND_FUNC,name);
+      if(!functions.empty() && !declarations.empty()) {
+        unsigned source=local.type(declarations.front())->type;
+        unsigned target=image.type(functions.front())->type;
+        // The source loader already applies these libbpf comparisons. Resolve
+        // the same whole-component binding failure here, alongside data
+        // imports, so one incompatible function does not abort every holder.
+        int compatible=__bpf_core_types_are_compat(local.data,source,image.data,target,32);
+        if(!compatible)compatible=bpf_core_types_match(local.data,source,image.data,target);
+        if(!compatible && btf_native_scalar_proto_match(local.data,source,image.data,target))
+          compatible=1;
+        if(!compatible) {
+          auto implementation=image.find(BTF_KIND_FUNC,essential+"_impl");
+          if(!implementation.empty() && btf_native_scalar_proto_match(local.data,source,
+              image.data,image.type(implementation.front())->type))compatible=1;
+        }
+        if(compatible<=0)failures.push_back(json::Object{{"symbol",name},
+            {"reason","native BTF function prototype incompatible"}});
+      }
     }
   }
   elf_end(object);close(descriptor);

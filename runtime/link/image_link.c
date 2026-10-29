@@ -32,6 +32,8 @@ struct object {
  size_t nhandlers;
  struct entry *loading;
  char *log;
+ int native_error;
+ char *native_rejection;
  struct object *next;
 };
 struct entry {
@@ -50,6 +52,7 @@ static struct object *objects;
 static struct entry *entries;
 static size_t count;
 static int source_fd;
+static bool keep_native_components;
 
 static bool reserve_file_descriptors(struct rlimit *original)
 {
@@ -271,6 +274,21 @@ static int load_object_attempt(struct object *object)
  return 0;
 }
 
+static bool retain_native_object(struct object *object, int rc)
+{
+ /* This is an existing program-load refusal, before publication. Resource,
+  * plan and relocation errors still abort; no individual entry of a failed
+  * object may be published. Explicit update transactions stay strict. */
+ if (!object->loading || (rc != -EACCES && rc != -EINVAL &&
+                         rc != -E2BIG && rc != -EOPNOTSUPP && rc != -EPROTOTYPE)) return false;
+ object->native_rejection = strdup(*object->log ? object->log : strerror(-rc));
+ if (!object->native_rejection) return false;
+ object->native_error = rc;
+ for (size_t i = 0; i < count; ++i)
+  if (entries[i].object == object) entries[i].fd = -1;
+ return true;
+}
+
 static int load_object(struct object *object)
 {
  int rc = 0;
@@ -289,7 +307,7 @@ static int load_object(struct object *object)
    break;
   /* Only a kernel program-load refusal permits the privileged retry. An
    * open, relocation or resource failure does not change the program tier. */
-  if (rc != -EACCES && rc != -EINVAL && rc != -E2BIG && rc != -EOPNOTSUPP)
+  if (rc != -EACCES && rc != -EINVAL && rc != -E2BIG && rc != -EOPNOTSUPP && rc != -EPROTOTYPE)
    break;
   failed->verified_error = rc;
   failed->rejection = strdup(*object->log ? object->log : strerror(-rc));
@@ -303,6 +321,11 @@ static int load_object(struct object *object)
   }
  }
  if (rc && *object->log) fprintf(stderr, "load diagnostic\t%s\t%d\n%s\n", object->path, rc, object->log);
+ if (rc && keep_native_components && retain_native_object(object, rc)) {
+  fprintf(stderr, "retained native component\t%s\t%d\n", object->path, rc);
+  bpf_object__close(object->bpf);object->bpf = NULL;
+  rc = 0;
+ }
  free(object->log);object->log = NULL;
  return rc;
 }
@@ -341,11 +364,13 @@ int main(int argc, char **argv)
  struct rlimit workload_files;
  bool restore_files = false;
  bool published = false, restored = false;
+ size_t linked_count = 0;
  if (argc > 3 && !strcmp(argv[arg], "--result")) {
   result_path = absolute_result_path(argv[arg+1]);
   if (!result_path) {perror("result path");return 1;}
   arg += 2;
  }
+ if (argc > arg && !strcmp(argv[arg], "--keep-native")) {keep_native_components = true;++arg;}
  if (argc > 3 && !strcmp(argv[arg], "--module")) {module = argv[arg+1];arg += 2;}
  else if (argc > 3 && !strcmp(argv[arg], "--cgroup")) {
   cgroup = realpath(argv[arg+1], NULL);
@@ -353,7 +378,7 @@ int main(int argc, char **argv)
   arg += 2;
  }
  if (argc < arg+3 || strcmp(argv[arg+1], "--")) {
-  fprintf(stderr, "usage: image-link [--module NAME | --cgroup PATH] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
+  fprintf(stderr, "usage: image-link [--result PATH] [--keep-native] [--module NAME | --cgroup PATH] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
  }
  setvbuf(stdout, NULL, _IOLBF, 0);
  rc = read_plan(argv[arg]);
@@ -392,6 +417,7 @@ int main(int argc, char **argv)
  for (struct object *object = objects; object; object = object->next) {
   rc = load_object(object);
   if (rc) {fprintf(stderr, "load %s: %s (%d)\n", object->path, strerror(-rc), rc);goto done;}
+  if (object->native_error) continue;
   /* The program descriptors retain the kernel programs, maps and BTF. Drop
    * libbpf's userspace relocation/type data before opening the next object;
    * retaining a vmlinux BTF copy per component does not scale to the image. */
@@ -402,14 +428,16 @@ int main(int argc, char **argv)
   }
   bpf_object__close(object->bpf);object->bpf = NULL;
  }
- for (size_t i = 0; i < count; ++i) programs[i] = entries[i].fd;
+ for (size_t i = 0; i < count; ++i) if (entries[i].fd >= 0) {
+  targets[linked_count] = targets[i];programs[linked_count++] = entries[i].fd;
+ }
  if (cgroup) {
-  struct bpf_kernel_rule_version version = {.function_count=count,
+  struct bpf_kernel_rule_version version = {.function_count=linked_count,
    .function_btf_ids=(uintptr_t)targets,.function_prog_fds=(uintptr_t)programs};
   link = rt_cgroup_rule_create(cgroup_fd, &version, 1, NULL, 0);
- } else link = rt_entry_link_create(btf_fd, targets, programs, count);
+ } else link = rt_entry_link_create(btf_fd, targets, programs, linked_count);
  if (link < 0) {rc = -errno;goto done;}
- printf("linked\t%zu\n", count);
+ printf("linked\t%zu\n", linked_count);
  published = true;
  pid_t child = fork();
  if (child < 0) {rc = -errno;goto done;}
@@ -433,7 +461,7 @@ int main(int argc, char **argv)
 done:
  if (link >= 0) {
   if (bpf_link_detach(link)) {perror("detach");if (!rc) rc = -errno;}
-  else {printf("restored\t%zu\n", count);restored = true;}
+  else {printf("restored\t%zu\n", linked_count);restored = true;}
   close(link);
  }
  if (result_path) {
@@ -445,6 +473,7 @@ done:
   next = object->next;bpf_object__close(object->bpf);
   for (size_t i = 0; i < object->nhandlers; ++i) libbpf_unregister_prog_handler(object->handlers[i]);
   for (size_t i = 0; i < object->nframes; ++i) free(object->frames[i].name);
+  free(object->native_rejection);
   free(object->frames);free(object->handlers);free(object->path);free(object->frames_path);free(object);
  }
  for (size_t i = 0; i < count; ++i) {

@@ -6,6 +6,15 @@ native entries. A load or preparation failure publishes nothing. Workload
 failure still detaches, and its exit status is returned. This uses the shared
 entry-link client and journal, with no new call-path code.
 
+For an initial image, `image-link --keep-native IMAGE.tsv -- COMMAND` can
+retain an entire component when its final program load is refused. This
+option follows `--result PATH` when a receipt is requested. Independent
+components still publish in one transaction; the receipt counts the refused
+component's functions as native and preserves its final load error and log.
+Open, relocation and resource failures still abort. Updates that require all
+holders of a changed member use the default strict transaction. The shared
+`image-workloads` recipe enables this option with `keep_native: true`.
+
 The input is a JSON array of `object`, `program`, `target` and `tier` records.
 Each record names a compiler-produced entry program and its native function.
 `target_btf_id` can name the exact target in the running kernel's BTF when

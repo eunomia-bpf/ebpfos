@@ -88,6 +88,8 @@ static void entry_receipt(FILE *file, const struct entry *entry)
  if (entry->rejection) json_string(file, entry->rejection);else fputs("null", file);
  fputs(",\"verifier_log\":", file);
  if (entry->verification) json_string(file, entry->verification);else fputs("null", file);
+ fprintf(file, ",\"native_error\":%d,\"native_rejection\":", entry->object->native_error);
+ if (entry->object->native_rejection) json_string(file, entry->object->native_rejection);else fputs("null", file);
  fputc('}', file);
 }
 
@@ -101,7 +103,7 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
   ++loaded[entries[i].tier == BPF_PROG_TIER_TRUSTED ? 1 : 0];
  fprintf(file, "{\"returncode\":%d,\"linked_entries\":%zu,\"restored_entries\":%zu,"
          "\"loaded_programs\":{\"verified\":%zu,\"trusted\":%zu},\"functions\":[",
-         rc, published ? count : 0, restored ? count : 0, loaded[0], loaded[1]);
+         rc, published ? loaded[0]+loaded[1] : 0, restored ? loaded[0]+loaded[1] : 0, loaded[0], loaded[1]);
  for (size_t i = 0; i < nfunction_members;) {
   size_t end = i + 1;unsigned tier = member_tier(&function_members[i]);
   while (end < nfunction_members && !strcmp(function_members[i].name, function_members[end].name)) {
