@@ -1,5 +1,32 @@
 # F2: rollback, transfer and mixed trust
 
+The byte-system certificates and return are merged in
+`7ee8838f66c136fe3635296573088ac40aa65e33`. `WordRunning.certified_history`
+derives certified logical histories from actual byte transitions and static
+scope/provider membership facts. `mixed_guarantees`, `local_pair_guarantees`
+and `infinite_mixed_guarantees` keep fixed-configuration byte runs, accepted
+representations and per-scope reference traces together. Native/trusted
+contracts remain the original explicit evidence; no memory-safety fact is
+invented from the tier. `Widths` and `source_action` discharge scalar width
+once from a source body, with no executable fit test.
+
+`reify_cold` gives current-byte implementations for silent core publication,
+load and retirement. `byte_rollback_available` derives an actual byte-state
+return under original scope, quiescence and retained-code conditions.
+`byte_rollback_exactness` restores touched bindings while preserving all
+current bytes and untouched bindings. `byte_rollback_runnable` retains
+required entries when saved touched targets and current untouched targets are
+runnable. This is the core byte-word fragment; it does not extract native
+pointer/lifetime, arbitrary object layouts, weak memory or JIT correspondence.
+
+`make formal` passes with warnings as failures. The final frozen project
+builds in real KVM with zero launch status under
+`results/formal-word-guarantees/proof/`; `words-config.json` retains inputs.
+The fresh complete host/compiler suite already passed under
+`results/formal-word-running/make-test.log`. F2 changes only Lean/README, so
+the unchanged root suite is reused. F3 next connects actual exported field
+instructions, the shared-memory tenant body and distributed payload words.
+
 The original field-store model is merged in
 `6c42f1fc43d19f1a2490a304f28629a4a711ede2`.
 `FieldWriter.source_refinement` proves whole STXW-from-second-argument/void-EXIT
