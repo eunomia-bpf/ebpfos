@@ -2,10 +2,9 @@
 import argparse
 import json
 from pathlib import Path
-import subprocess
 
 from runtime.link.components import Components
-from runtime.link.image import prepare
+from runtime.link.image_source import prepare_components
 from tools.eval.whole_image.component_census import compile_catalog
 
 
@@ -18,17 +17,46 @@ def build(config, out, *, resume=False):
     image_btf = config.pop('image_btf', None)
     out = Path(out).resolve()
     entries, native = compile_catalog(catalog, source, out, jobs=jobs, resume=resume, **config)
-    (out/'programs.json').write_text(json.dumps(entries)+'\n')
-    if resolver:
-        command = [resolver, image_btf, str(out/'programs.json'), str(out/'catalog.json'), str(out/'targets.json')]
-        (out/'targets-command.json').write_text(json.dumps(command)+'\n')
-        with (out/'targets.log').open('wb') as log:
-            subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
-        entries = json.loads((out/'targets.json').read_text())['entries']
-    (out/'entries.json').write_text(json.dumps(entries)+'\n')
-    if entries:
-        prepare(entries, out)
-    return entries, native
+    return prepare_components(catalog, entries, native, out,
+                              target_resolver=resolver, image_btf=image_btf)
+
+
+def prepare_compiled(config, compiled, out):
+    """Apply the shared link preparation to completed compiler outputs.
+
+    Read compiler refusals from the batches so an earlier target-resolution
+    refusal does not survive a corrected link preparation.
+    """
+    compiled = Path(compiled).resolve()
+    entries = json.loads((compiled/'programs.json').read_text())
+    native = []
+    for part in sorted(compiled.glob('part-*/native.json'),
+                       key=lambda p: int(p.parent.name.removeprefix('part-'))):
+        native.extend(json.loads(part.read_text()))
+    return prepare_components(Components.open(config['catalog']), entries, native,
+                              Path(out).resolve(),
+                              target_resolver=config.get('target_resolver'),
+                              image_btf=config.get('image_btf'))
+
+
+def recompile_compiled(config, compiled, out):
+    """Rebuild the compiled side after a compiler refusal rule changes."""
+    compiled, out = Path(compiled).resolve(), Path(out).resolve()
+    catalog = Components.open(config['catalog'])
+    programs = json.loads((compiled/'programs.json').read_text())
+    selected = {p['component_id'] for p in programs}
+    out.mkdir(parents=True, exist_ok=True)
+    subset = out/'recompile-catalog.json'
+    Components({**catalog.catalog, 'components': [c for c in catalog.list()
+               if c['id'] in selected]}).write(subset)
+    recipe = dict(config, catalog=str(subset))
+    resolver = recipe.pop('target_resolver', None)
+    image_btf = recipe.pop('image_btf', None)
+    entries, native = build(recipe, out/'recompiled')
+    for part in sorted(compiled.glob('part-*/native.json')):
+        native.extend(json.loads(part.read_text()))
+    return prepare_components(catalog, entries, native, out,
+                              target_resolver=resolver, image_btf=image_btf)
 
 
 def main():
@@ -36,5 +64,16 @@ def main():
     parser.add_argument('--config', required=True, type=Path)
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--compiled', type=Path,
+                        help='prepare a new bundle from completed component compiler output')
+    parser.add_argument('--recompile', action='store_true',
+                        help='rebuild the compiled side using the configured compiler')
     args = parser.parse_args()
-    build(json.loads(args.config.read_text()), args.out, resume=args.resume)
+    config = json.loads(args.config.read_text())
+    if args.compiled:
+        if args.recompile:
+            recompile_compiled(config, args.compiled, args.out)
+        else:
+            prepare_compiled(config, args.compiled, args.out)
+    else:
+        build(config, args.out, resume=args.resume)

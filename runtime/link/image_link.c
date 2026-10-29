@@ -301,6 +301,7 @@ static int load_object(struct object *object)
    if (rc) break;
   }
  }
+ if (rc && *object->log) fprintf(stderr, "load diagnostic\t%s\t%d\n%s\n", object->path, rc, object->log);
  free(object->log);object->log = NULL;
  return rc;
 }

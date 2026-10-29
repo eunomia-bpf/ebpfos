@@ -46,7 +46,13 @@ The packager is V's `component-link build-native-component` tool.
 For a whole-image catalog, `python3 -m tools.eval image-tiers --config RECIPE.json
 --out OUTPUT` uses SCREEN's bounded batch compiler. It keeps each component
 intact and releases LLVM metadata between batches. `--resume` reuses completed
-batches of the same preparation.
+batches of the same preparation. `--compiled COMPLETED_OUTPUT --out NEW_BUNDLE`
+uses the completed programs and compiler refusals with the shared component
+link preparation. This permits an updated native target resolver without
+repeating compilation or retaining earlier link-preparation refusals.
+Adding `--recompile` rebuilds the previously compiled components with an
+updated compiler refusal rule and retains the existing native exceptions.
+The source image and recorded contracts stay fixed for this rebuild.
 
 Source preparation uses the existing whole-image `units --prepare
 --preserve-source-bodies` compiler mode to retain argument contracts and the
