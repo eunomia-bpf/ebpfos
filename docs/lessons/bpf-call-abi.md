@@ -1038,3 +1038,13 @@ The [October26 A/B compiler retries and CSVs](../../experiments/p-verifier-scope
 The October26 [scope-C module-result control/CSVs](../../experiments/p-verifier-scope-20261026/current-source/native-return-width/analysis.md) repeats the narrow native return bug at a module kfunc: requiring a vmlinux entry-ID metadata record skipped the existing width conversion for generated field interfaces. The real KVM Boolean control executes 2,048 callbacks with 1,024 wrong results before the repair and zero afterward; long results match and owner/context rejections remain. Treat typed `.ksyms` declarations as native return boundaries even when their BTF IDs are assigned at module load, preserving logical prototypes and the existing late conversion. All 17,026 baseline compiled units have identical before/after normalization outputs; six newly compiled C units change and still emit objects, with zero losses on both frozen compiler lists. Two fixture typedef-description mismatches reject before execution, and an obsolete global-control expectation aborts; those raw diagnostics remain separate from the successful execution. Whole-image C admission gain and actual frozen bindings remain pending.
 
 2026-10-29 [verifier-first W2/CSV](../../experiments/wk-whole-kernel/w2-tiers/analysis.md): source contracts can refine an opaque pointer into a record pointer or describe its containing record and interior offset. Requiring those verifier profiles to match native pointee declarations prevented trusted source publication even when the argument and return calling convention was unchanged. Trusted binding now compares that value convention under its stated source/compiler trust; verified binding keeps the pointer and argument checks. The KVM control publishes, executes and restores the matching source interface, while a mismatched argument count refuses publication. Raw: `results/tier-abi-regression-04/`.
+
+2026-10-29 A3 found that split BPF functions borrowed their root's native-call
+descriptor table after `bpf_prog_jit_attempt_done()` had freed it. AOT export
+reuses the upstream JIT and still needs those KOperation payloads and native
+call models. Keep the root-owned table until final program release, where
+it is already freed; no translated call-path check is added. The same KVM
+probe exports all 115 functions after the repair, versus 61 successful and
+54 `ENOENT` exports before it. Raw: `results/aotall-a3/jit-call-lifetime/`;
+[control extract](../../experiments/aot/a3/controls.csv). Regenerate earlier
+exports as well, since dangling descriptors could affect successful output.

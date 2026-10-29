@@ -1,0 +1,52 @@
+utc,directory,action,evidence
+2026-10-29T17:51:51Z,/workspaces/aotall-inputs/all,deleted superseded build,preparation.csv;preparation-001.csv;entries.json
+2026-10-29T17:52:00Z,/workspaces/aotall-inputs/boot-pilot,deleted superseded build,entries.json
+2026-10-29T17:52:00Z,/workspaces/aotall-inputs/bound-koperations,deleted superseded build,
+2026-10-29T17:52:00Z,/workspaces/aotall-inputs/bound-native-results,deleted superseded build,entries.json
+2026-10-29T17:52:05Z,/workspaces/aotall-inputs/bound-native-results-constants,deleted superseded build,entries.json;pools.json
+2026-10-29T17:52:10Z,/workspaces/aotall-inputs/bound-v6,deleted superseded build,entries.json
+2026-10-29T17:52:12Z,/workspaces/aotall-inputs/compiler-cursor-offset,deleted superseded build,
+2026-10-29T17:52:12Z,/workspaces/aotall-inputs/compiler-lean,deleted superseded build,
+2026-10-29T17:52:12Z,/workspaces/aotall-inputs/compiler-lean-v2,deleted superseded build,
+2026-10-29T17:52:12Z,/workspaces/aotall-inputs/compiler-metadata,deleted superseded build,
+2026-10-29T17:52:12Z,/workspaces/aotall-inputs/compiler-native-abi,deleted superseded build,
+2026-10-29T17:52:12Z,/workspaces/aotall-inputs/compiler-symbol-abi,deleted superseded build,
+2026-10-29T17:52:12Z,/workspaces/aotall-inputs/constant-test,deleted superseded build,
+2026-10-29T17:52:12Z,/workspaces/aotall-inputs/constant-test2,deleted superseded build,
+2026-10-29T17:52:12Z,/workspaces/aotall-inputs/cursor-offset,deleted superseded build,preparation.csv;preparation-001.csv;entries.json
+2026-10-29T17:52:16Z,/workspaces/aotall-inputs/drivers,deleted superseded build,
+2026-10-29T17:52:16Z,/workspaces/aotall-inputs/drivers-detached,deleted superseded build,
+2026-10-29T17:52:16Z,/workspaces/aotall-inputs/drivers-map-ownership,deleted superseded build,
+2026-10-29T17:52:16Z,/workspaces/aotall-inputs/drivers-native-abi,deleted superseded build,
+2026-10-29T17:52:16Z,/workspaces/aotall-inputs/drivers-v2,deleted superseded build,
+2026-10-29T17:52:16Z,/workspaces/aotall-inputs/export,deleted superseded build,manifest.json;transport-failures.json
+2026-10-29T17:52:17Z,/workspaces/aotall-inputs/export-abi,deleted superseded build,manifest.json;transport-failures.json
+2026-10-29T17:52:17Z,/workspaces/aotall-inputs/export-bound-native-results,deleted superseded build,manifest.json;manifest-captures.json;transport-failures.json
+2026-10-29T17:52:18Z,/workspaces/aotall-inputs/export-constant-census,deleted superseded build,manifest.json;transport-failures.json
+2026-10-29T17:52:20Z,/workspaces/aotall-inputs/export-detached-census,deleted superseded build,manifest.json;transport-failures.json
+2026-10-29T17:52:21Z,/workspaces/aotall-inputs/export-native-abi,deleted superseded build,manifest.json;manifest-captures.json;transport-failures.json
+2026-10-29T17:52:22Z,/workspaces/aotall-inputs/failed-aggregate-result,deleted superseded build,tiers.csv;tiers-001.csv
+2026-10-29T17:52:22Z,/workspaces/aotall-inputs/failed-growth,deleted superseded build,tiers.csv;tiers-001.csv
+2026-10-29T17:52:22Z,/workspaces/aotall-inputs/failed-native-abi,deleted superseded build,tiers.csv;tiers-001.csv
+2026-10-29T17:52:22Z,/workspaces/aotall-inputs/growth-1,deleted superseded build,manifest.json
+2026-10-29T17:52:22Z,/workspaces/aotall-inputs/growth-full,deleted superseded build,backing-captures.json;manifest.json;manifest-captures.json
+2026-10-29T17:52:22Z,/workspaces/aotall-inputs/image,deleted superseded build,tiers.csv;tiers-001.csv;init-boot.json;link.json;counts.json
+2026-10-29T17:52:22Z,/workspaces/aotall-inputs/image-v2,deleted superseded build,tiers.csv;tiers-001.csv;link.json;counts.json
+2026-10-29T17:52:22Z,/workspaces/aotall-inputs/image-v3,deleted superseded build,tiers.csv;tiers-001.csv;link.json;counts.json;growth-boot.json
+2026-10-29T17:52:22Z,/workspaces/aotall-inputs/image-v4,deleted superseded build,tiers.csv;tiers-001.csv;link.json;counts.json
+2026-10-29T17:52:22Z,/workspaces/aotall-inputs/image-v5,deleted superseded build,tiers.csv;tiers-001.csv;link.json;counts.json;growth-boot.json
+2026-10-29T17:52:22Z,/workspaces/aotall-inputs/image-v6,deleted superseded build,tiers.csv;tiers-001.csv;aggregate-boot.json;link.json;counts.json
+2026-10-29T17:52:22Z,/workspaces/aotall-inputs/image-v7,deleted superseded build,tiers.csv;tiers-001.csv;link.json;counts.json
+2026-10-29T17:52:22Z,/workspaces/aotall-inputs/image-v8,deleted superseded build,tiers.csv;tiers-001.csv;link.json;counts.json
+2026-10-29T17:52:22Z,/workspaces/aotall-inputs/init,deleted superseded build,preparation.csv;entries.json
+2026-10-29T17:52:23Z,/workspaces/aotall-inputs/native-results,deleted superseded build,preparation.csv;preparation-001.csv;entries.json
+2026-10-29T17:52:27Z,/workspaces/aotall-inputs/native-results-constants,deleted superseded build,entries.json;pools.json
+2026-10-29T17:52:32Z,/workspaces/aotall-inputs/native-results-imports,deleted superseded build,
+2026-10-29T17:52:34Z,/workspaces/aotall-inputs/native-results-imports-v2,deleted superseded build,imports.csv;preparation.csv;preparation-001.csv;entries.json
+2026-10-29T17:52:39Z,/workspaces/aotall-inputs/native-symbols,deleted superseded build,preparation.csv;preparation-001.csv;entries.json
+2026-10-29T17:54:38Z,/workspaces/aotall-inputs/varargs,deleted completed control build,experiments/aot/a3/controls.csv
+2026-10-29T17:54:38Z,/workspaces/aotall-inputs/constant-control,deleted completed control build,experiments/aot/a3/controls.csv
+2026-10-29T17:51:57Z,/workspaces/aotall-inputs/lean,deleted superseded preparation,superseded preparation; counts in class-order CSVs
+2026-10-29T17:51:59Z,/workspaces/aotall-inputs/lean-v2,deleted superseded preparation,superseded preparation; counts in class-order CSVs
+2026-10-29T17:52:10Z,/workspaces/aotall-inputs/native-abi,deleted superseded preparation,superseded preparation; counts in class-order CSVs
+2026-10-29T17:58:08Z,/workspaces/aotall-inputs/native-symbols-imports,deleted replaced active preparation,preparation and imports extracts retained in native-symbols-resolved

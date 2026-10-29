@@ -1129,3 +1129,7 @@ Recorded 2026-10-29, VERIFY3 share of X4: native scalar global write facts and v
 > - the Lean theorem that a checked contract gives guarantee 3, cross-scope non-interference.
 >
 > Wire the checker into runtime admission with V. Test it in KVM on a real shared ext4 inode and a real shared socket, one compatible change and one incompatible change. The subject prefix is "FORMAL: ".
+
+## 2026-10-29 AOTALL storage correction
+
+> Urgent: /workspaces is 99% full (5G free) and every lane is failing writes. /workspaces/aotall-inputs holds 80G: all 24G, native-abi 13G, native-results 13G, lean-v2 13G, lean 2.3G, bound-* and native-results-* about 10G. Keep only the build you are using now and the source tree. Record anything an analysis needs into your CSV, delete every superseded build directory now, and confirm df. From now on, reuse one build directory per variant, and delete each build as soon as it is replaced. Then continue A3.

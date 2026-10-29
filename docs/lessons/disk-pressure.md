@@ -108,6 +108,18 @@ the same publication, age and active-use checks. The linked retirement CSV
 records those removals and the documented reasons for retaining other raw.
 No canonical inputs or active WK output were touched.
 
+The October 29 A3 preparation repeated this problem: independent ABI repair
+stages retained about 80 GB under `/workspaces/aotall-inputs`, leaving the
+shared volume at 99% usage and stopping other lanes' writes. The operator
+required immediate retirement of superseded builds. Active inputs first
+retained their referenced files with hard links; old preparations and kernel
+images were then removed, with stage extracts and deletion records retained
+in [the A3 cleanup CSV](../../experiments/aot/a3/cleanup.csv). The first
+completed cleanup left 69 GB free (81% usage), and retained about 16 GB of
+active inputs and source. Reuse one build directory per variant and retire
+each preparation when its successor is ready; archiving every superseded
+expanded build only postpones the capacity problem.
+
 ## Options and trade-offs
 
 Keeping everything expanded eases inspection but consumes capacity. Per-run canonical copies improve local convenience while multiplying the largest assets. Reusing durable originals and compressing completed output costs archive/read effort, preserves raw evidence and avoids verifier/runtime changes. Keeping compact historical tables while limiting full raw runs trades deep old diagnostics for reliable ongoing work; cited unavailable artifacts must remain honestly identified. The [October20 retirement-order repair](../history/wk-runs/wk-retirement-order-20261020.md) mistakenly kept generated units, objects and load-objects as durable inputs; preserving those trees materialized cached links on the shared volume. The normal retirement order removes completed output trees first, then preserves only consumed inputs and tools. Its corrected keep set retains both measured compilers and admitted-source archives; no compiler/verifier result changed.
