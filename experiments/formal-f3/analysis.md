@@ -1,5 +1,40 @@
 # F3: three running-system instances
 
+The three byte-word instance interpretations are merged in
+`c38243e05d5d4fc4ec37d4f0256a26c251aa476f`. `EBPFOS.WordBridge` constructs
+complete original reader/store instruction executions with exactly the running
+byte model's effects/results. `read_action/store_action` construct admitted
+byte-system actions from original source body, active operation, binding and
+argument-resolution facts; selected-body admissibility and byte post-state
+agreement are derived. Concrete public-reader/private-writer corollaries use
+the actual generated LLVM/ELF certificate family. Void-store observations
+record written data, not an invented C return value. Each rule maps the shared
+exporter, original source, normal BTF argument checking and existing native
+scope/boundary/return counterparts. General native extraction, lifetime,
+operation footprint and JIT correspondence remain explicit.
+
+`Plugin.Words` discharges the existing tenant source's width contract, lifts
+its actual local-pair and scope evidence to byte runs, and rejects every byte
+of another tenant's private cell. Shared flag acceptance, scope traces and the
+same-byte fixed-configuration execution hold for arbitrary admitted histories.
+`Rolling.Words.record_words` identifies the two serialized payload fields;
+`queued_word_after_history` joins exact queued-word reading with the complete
+reference message trace after arbitrary admitted format histories. It models
+local payload bytes, retaining the existing distributed transport/storage
+semantics and native serializer/progress contracts. Remote storage is not
+silently replaced with shared memory.
+
+`make formal` passes. The final frozen project, six native illustrations and
+actual ordinary verified/JIT field load/store comparisons and interleavings
+pass together in real KVM under `results/formal-word-instances/instances/`.
+The status file and launch status are all zero. Existing original C functions,
+LLVM/ELF data and fixture binaries are reused unchanged; no runtime guard or
+lowering is added. `words-config.json` retains the current source and launch.
+Fresh full host/compiler tests passed under
+`results/formal-word-running/make-test.log`; only Lean/README/configuration
+changed, so the unchanged suite is reused. F4 next states this precise
+running-system representation result and the remaining native interfaces.
+
 The original store certificates and three byte-resource interpretations are
 merged in `a5691adf5267b3a6f9ca73b747f7445375225569`. The existing C++ LLVM
 exporter now accepts one entire aligned ordinary i32 store of the original
