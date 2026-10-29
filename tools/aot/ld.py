@@ -7,6 +7,7 @@ including final layout, kallsyms, BTF and boot compression, use Kbuild's tools.
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -22,21 +23,26 @@ def main():
     output = args[args.index('-o')+1] if '-o' in args else None
     if output and (output.startswith(('.tmp_vmlinux', 'vmlinux'))):
         wait_for_guest_memory()
-    result = subprocess.run([real_ld, *args])
-    if result.returncode:
-        return result.returncode
-    if output != 'vmlinux.o' or '-r' not in args:
+    selected = output == 'vmlinux.o' and '-r' in args
+    config = json.loads(Path(os.environ['AOTLINK_CONFIG']).read_text()) if selected else {}
+    if not config.get('reuse_native'):
+        result = subprocess.run([real_ld, *args])
+        if result.returncode:
+            return result.returncode
+    if not selected:
         return 0
-    config = json.loads(Path(os.environ['AOTLINK_CONFIG']).read_text())
     native = Path(config['native_object'])
     native.parent.mkdir(parents=True, exist_ok=True)
-    Path(output).replace(native)
+    if not config.get('reuse_native'):
+        shutil.copyfile(output, native)
+    if config.get('capture_native'):
+        return 0
     entries = json.loads(Path(config['manifest']).read_text()) if config.get('manifest') else None
     names = required_ids(entries)
     ids = resolve(config.get('btf_ids_tool'), config.get('btf_image'), names)
     widths = record_sizes(config['btf_ids_tool'], config['btf_image']) if entries else None
     counts = link(native, output, config['tiers_csv'], census=config.get('census_csv'),
-                  replacements=entries, btf_ids=ids, record_sizes=widths)
+                  replacements=entries, btf_ids=ids, record_sizes=widths, decoder=config.get('x86_decoder'))
     if ids:
         counts['btf_ids'] = ids
     Path(config['counts_json']).write_text(json.dumps(counts, indent=2)+'\n')

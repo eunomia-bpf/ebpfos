@@ -19,9 +19,9 @@ def finish(source, output, sites=(), *, section=None, binding=None):
         raise ValueError('one JIT function per input object is required')
     symbol, function, text, start, size = functions[0]
     if section is not None:
-        # A2 supplies the original native placement: .init.text.*, .noinstr.text.*,
-        # or the ordinary .text.* section. This retains init lifetime/noinstr.
-        if section not in ('.text', '.init.text', '.noinstr.text') and not section.startswith(('.text.', '.init.text.', '.noinstr.text.')):
+        # Keep the original lifetime and native section classification.
+        families = ('.text', '.init.text', '.noinstr.text', '.ref.text')
+        if section not in families and not section.startswith(tuple(s+'.' for s in families)):
             raise ValueError('unsupported native function placement')
         image.sections[text].name = section
     if binding is not None:

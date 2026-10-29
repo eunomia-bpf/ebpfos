@@ -1,5 +1,12 @@
 # Canonical inputs disappeared from /tmp
 
+The October 29 A2 build captures its pre-objtool native object under
+`/workspaces` for later image links. Its first attempt used a rename from
+`/var/tmp` and failed with `EXDEV`: those paths are different filesystems.
+Copy the input while keeping the original Kbuild output in place. The failed
+link is retained in `results/aotlink-a2/ref-native-build-v2.log`; this setup
+failure receives no boot or verifier credit.
+
 The FORMAL in-place suite also found the retired
 `.build/wk-link-image/image/vmlinux` still named by the compiler case catalog.
 BTF readers failed with ENOENT; those are missing-input failures, not compiler

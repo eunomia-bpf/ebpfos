@@ -1366,6 +1366,16 @@ source/image configuration settings before export (excluding only pahole's
 metadata version). The failed boot remains in
 `results/aot-a1/linked-pilot-first/`; it receives no successful image credit.
 
+The A2 full prepared-image export then finds a metadata part of the same
+recipe mismatch: pahole 1.25 omits ordinary global-variable BTF, blocking
+428 entries at native data import. Passing the source recipe's pahole 1.31
+restores the existing global-variable feature and removes all missing-variable
+failures. Together with the generic ref-section split, the final KVM image
+gains 417 replacement bodies; other loader/emitter refusals remain native.
+Raw before/after exports and the gain are retained in
+`results/aotlink-a2/all-export/`, `final-export/` and the
+[A2 analysis/CSV](../../experiments/aot/a2/analysis.md).
+
 The V L5 module-argument build repeats a moving-base mismatch: its first source
 export stayed at one kernel commit, while an incremental retry read newer HEAD
 versions for only the overridden files. The verifier then named a kernel rule

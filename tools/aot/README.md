@@ -20,9 +20,9 @@ identity replacement. Offline census results are inputs, not a reason to
 repeat the census. Only a supplied, successfully rewritten JIT object can
 become trusted; a verifier rejection alone does not supply such an object.
 
-`function_sections.cpp` is a Clang pass for explicitly placed init functions.
+`function_sections.cpp` is a Clang pass for explicitly placed init and ref functions.
 Use it together with `-ffunction-sections`; the native linker script keeps
-its existing init lifetime. Ordinary compiler emission and kernel objtool
+its existing init lifetime and ref-section permissions. Ordinary compiler emission and kernel objtool
 remain in charge of native metadata in the identity stage.
 
 `ld.py` wraps the relocatable `vmlinux.o` link, before the kernel's existing
@@ -46,6 +46,11 @@ the original ELF function name and the program's actual verified/trusted
 tier. Export failures stay in the original CSV. Pass the resulting JSON as
 `--manifest` to `link.py` or `build.py`, or as `manifest` in `AOTLINK_CONFIG`.
 Functions without a supplied object retain their whole native bodies.
+`prepare.py --source PREPARED_IMAGE --output INPUTS` prepares every retained
+source entry for export, using the production loader's verifier-first tier
+selection. `--limit` supports the initial pilot. Export uses the source
+configuration and the matching native guest; changing record layouts can
+otherwise leave compiled field offsets pointing inside the wrong object.
 Use `manifest.py --native VMLINUX_OR_OBJECT --limit 300` for the first staged
 image. This excludes the census program's build-only entry wrappers and
 reports private names which need a source-unit match. Repeated exports of
@@ -63,6 +68,13 @@ tables over the final code, including its native callers. A grouped native
 section or an unresolved interior instruction reference is reported as a
 link failure, rather than keeping a native body behind a trusted tier.
 
+Native patch-table compaction also moves references from retained code to
+retained records. Record widths come from the image BTF where needed.
+`x86_length.c` calls the upstream kernel x86 decoder to find the instruction
+end for PC-relative fields, including displacements followed by immediates.
+Stale native instruction annotations are removed with the old instructions.
+No decoder or extra check runs in the booted image.
+
 `boot.py` boots the two images separately through the shared KVM launcher,
 runs the existing evaluation commands, compares their stable outputs, and
 records their own per-operation timing windows. It checks the image's tier
@@ -76,3 +88,12 @@ them as absolute scalar symbols. `build.py` compares the used IDs with final
 BTF and relinks against that BTF if its ordering changed. It refuses to emit
 a completed image with mismatched IDs. Guest IDs are never copied as final
 constants. The lower-level `link.py` accepts `--btf-image` and `--btf-tool`.
+
+`build.py --link-only` reuses the native relocatable input in `INPUTS/native.o`
+and runs the normal final Kbuild stages again. When reusing a prepared build,
+`--function-pass` keeps its original pass path in the compiler flags so the
+link step does not recompile unchanged inputs. Retain the matching native
+images beside that input; only the new AOT images and tier files are replaced.
+The initial native build captures that input before the ordinary objtool pass.
+Pass the source recipe's encoder with `--pahole`; older encoders can omit the
+ordinary global-variable BTF needed by native data imports.

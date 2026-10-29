@@ -1,0 +1,12 @@
+stage,class,selected_functions,objects,treatment,evidence
+first-full-export,native variable absent from BTF,428,421,restore source recipe pahole 1.31 global-variable BTF,results/aotlink-a2/all-export/run/export.stderr.gz
+first-full-export,other load or import preparation refusal,32,32,retain whole native body,results/aotlink-a2/all-export/run/export.stderr.gz
+first-full-export,JIT export EOPNOTSUPP,29,29,retain whole native body; emitter or instance-owned storage needs upstream support,/workspaces/aotlink-inputs/all/objects/functions.csv
+first-full-export,noreturn import not represented for objtool,3,3,retain whole native body; generic JIT noreturn emission remains,/workspaces/aotlink-inputs/all/objects/functions.csv
+first-full-export,shared explicit ref text section,3,3,split ref bodies with the common compiler pass and preserve linker classification,/workspaces/aotlink-inputs/all/objects/functions.csv
+first-full-export,native function absent from BTF,1,1,retain whole native body,results/aotlink-a2/all-export/run/export.stderr.gz
+final-export,other load or import preparation refusal,44,44,retain whole native body,results/aotlink-a2/final-export/run/export.stderr.gz
+final-export,JIT export EOPNOTSUPP,30,30,retain whole native body,/workspaces/aotlink-inputs/census-pilot/objects/functions.csv
+final-export,noreturn import not represented for objtool,3,3,retain whole native body,/workspaces/aotlink-inputs/census-pilot/objects/functions.csv
+final-export,native function import preparation refused,1,1,retain whole native body,results/aotlink-a2/final-export/run/export.stderr.gz
+final-export,exception table missing fixup relocation for objtool,1,1,retain whole native body,/workspaces/aotlink-inputs/census-pilot/objects/functions.csv

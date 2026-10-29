@@ -22,6 +22,19 @@ The failures and repairs are in `results/aotlink-a2/metadata-*.log` and
 `focused-objtool*.log`. [AGENTS.md](../../AGENTS.md) owns the evidence and
 static-checking rules; [the AOT tools](../../tools/aot/README.md) own this link.
 
+The larger October 29 A2 link exposed native `.discard.annotate_insn` entries
+for instructions already replaced. Final objtool rejected an annotation of
+type 8 at a stale offset. Remove those records with the old code, alongside
+the native patch records. The same image's `bug_entry` is 16 bytes, including
+its format field; assuming the older 12-byte layout corrupts compaction.
+Use the native BTF layout. Retained code also references retained BUG records:
+when compaction moves a record, retarget its symbols and relocations. The
+upstream x86 decoder supplies the instruction end for PC-relative fields;
+an immediate after a displacement makes the bias eight bytes rather than
+four. The host regression executes both forms after compaction. Failed links
+remain in `results/aotlink-a2/jit-pilot-build-v2.log` and
+`pilot-link-diagnostic-*.log`; the completed A2 image supplies KVM evidence.
+
 The October 29 [A1 native-patcher control](../../experiments/aot/a1/analysis.md)
 repeats the table duplication in a module containing four real JIT exports.
 The combined module objtool refuses the per-object tables. Using the same

@@ -2,3 +2,10 @@ run,mode,verified,trusted,native,cycles,outputs,metric,native_median,image_media
 results/aotlink-a2/identity-boot,identity,0,0,53060,3,match,getpid-loop,157.651123046875,213.26507759094238,ns/call-with-user-loop
 results/aotlink-a2/identity-extra-boot,identity,0,0,53060,3,match,lcm-call-loop,32.00798034667969,56.14616394042969,ns/call-with-kernel-loop
 results/aotlink-a2/identity-extra-boot,identity,0,0,53060,3,match,parallel-sha256,416016585.0,523836211.0,ns/512MiB-workload
+results/aotlink-a2/jit-pilot-boot,jit-defconfig-mismatch,,,,0,aot-panic-task-release,boot-panic,,15.511638,guest-seconds-to-panic
+results/aotlink-a2/all-boot,jit-pahole125,146,2045,21018,3,match,getpid-loop,65.40671920776367,63.19285297393799,ns/call-with-user-loop
+results/aotlink-a2/all-extra-boot,jit-pahole125,146,2045,21018,3,match,lcm-call-loop,63.33324432373047,33.651649475097656,ns/call-with-kernel-loop
+results/aotlink-a2/all-extra-boot,jit-pahole125,146,2045,21018,3,match,parallel-sha256,949508591.0,601736172.0,ns/512MiB-workload
+results/aotlink-a2/final-boot,jit-final,148,2460,20601,3,match,getpid-loop,62.48715591430664,68.78931903839111,ns/call-with-user-loop
+results/aotlink-a2/final-extra-boot,jit-final,148,2460,20601,3,match,lcm-call-loop,28.94335174560547,30.399795532226562,ns/call-with-kernel-loop
+results/aotlink-a2/final-extra-boot,jit-final,148,2460,20601,3,match,parallel-sha256,207491731.0,261375007.0,ns/512MiB-workload

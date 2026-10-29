@@ -3,7 +3,9 @@
 The normal kernel linker resolves the result. Original boot patch records
 belong to the removed instructions; JIT objects supply their own records.
 """
+from bisect import bisect_left
 from tools.aot.elf import ELF, RELA
+from tools.aot.x86 import instruction_biases
 
 
 # x86-64 kernel table record sizes (the layouts used by native assembly).
@@ -14,6 +16,7 @@ SITE_RECORDS = {
     '.call_sites': 4, '.ibt_endbr_seal': 4, '.cfi_sites': 4,
     '.discard.reachable': 4, '.discard.unreachable': 4,
     '.discard.intra_function_calls': 4, '.discard.retpoline_safe': 4,
+    '.discard.annotate_insn': 8,
 }
 
 # A1 runs objtool on each emitted object. Its complete-image conclusions must
@@ -48,7 +51,8 @@ def remap_addrsig(data, symbols):
     return bytes(output)
 
 
-def remove_native_sites(image, replaced, record_sizes):
+def remove_native_sites(image, replaced, record_sizes, decoder):
+    original = list(zip(image.symbol_sections, (s[4] for s in image.symbols)))
     removed = {}
     for rel in image.sections:
         if rel.header[1] != 4:
@@ -73,7 +77,15 @@ def remove_native_sites(image, replaced, record_sizes):
         target.data = b''.join(target.data[n*width:(n+1)*width] for n in kept)
         rel.data = b''.join(RELA.pack(offsets[offset//width]*width+offset%width, info, addend)
                             for offset, info, addend in records if offset//width not in dead)
-        removed[target_index] = (width, offsets, dead)
+        removed[target_index] = (width, offsets, sorted(dead))
+
+    def position(section, value):
+        width, offsets, dead = removed[section]
+        record, within = divmod(value, width)
+        if record in dead:
+            raise ValueError('Reference to removed native patch record: '+image.sections[section].name)
+        return (record-bisect_left(dead, record))*width+within
+
     # Table symbols may name boundaries or entries, rather than section bases.
     for index, symbol in enumerate(image.symbols):
         section = image.symbol_sections[index]
@@ -86,36 +98,62 @@ def remove_native_sites(image, replaced, record_sizes):
             image.symbol_sections[index] = 0xfff1
             symbol[4] = symbol[5] = 0
         else:
-            symbol[4] = sum(n < record for n in offsets)*width+within
-    # Rebinding a live pointer into a compacted patch table requires a separate
-    # table relocation, not a guessed offset. Current Linux tables have none.
+            symbol[4] = position(section, symbol[4])
+    queries = {}
     for rel in image.sections:
-        if rel.header[1] != 4:
+        if rel.header[1] != 4 or rel.header[7] in replaced:
             continue
         source = image.sections[rel.header[7]]
-        for _, info, addend in relocations(rel):
+        if not source.header[2] & 4:
+            continue
+        for offset, info, _ in relocations(rel):
+            if original[info >> 32][0] in removed and info & 0xffffffff in (2, 4):
+                queries.setdefault(rel.header[7], set()).add(offset)
+    if queries and not decoder:
+        raise ValueError('Native PC-relative patch-table references need the kernel x86 decoder')
+    biases = {section: instruction_biases(decoder, image.sections[section].data, places)
+              for section, places in queries.items()}
+    for rel in image.sections:
+        if rel.header[1] != 4 or rel.header[7] in replaced:
+            continue
+        source = image.sections[rel.header[7]]
+        records = relocations(rel)
+        for record in records:
+            offset, info, addend = record
             index = info >> 32
-            if image.symbol_sections[index] in removed and image.symbols[index][1] & 15 == 3:
+            section, value = original[index]
+            if section not in removed:
+                continue
+            bias = biases.get(rel.header[7], {}).get(offset, 0)
+            try:
+                translated = position(section, value+addend+bias)
+            except ValueError:
                 if source.header[2] & 2:
-                    raise ValueError('Live reference into compacted native patch table: '+source.name)
+                    raise
+                continue  # Discarded local debug locations are not live references.
+            record[2] = translated-image.symbols[index][4]-bias
+        rel.data = b''.join(RELA.pack(*r) for r in records)
 
 
-def replace_functions(image, entries, *, record_sizes=None):
+def replace_functions(image, entries, *, record_sizes=None, decoder=None):
     """entries: native symbol name -> JIT object path; returns replaced names.
 
     Aliases share the same new body. Native entry padding stays before its
     original symbol; no native body or executable adapter remains at the entry.
     """
-    native = {}
+    native, by_section, names = {}, {}, {}
     for index, name, section, offset, size in image.functions():
         native.setdefault(name, []).append((index, section, offset, size))
+        by_section.setdefault(section, []).append((index, name, offset, size))
+    for number, symbol in enumerate(image.symbols):
+        names.setdefault(image.symbol_name(symbol), []).append(number)
     plan = []
     for name, path in entries.items():
         choices = native.get(name, [])
         if len(choices) != 1:
             raise ValueError('Native function is absent or ambiguous: '+name)
         index, section, prefix, _ = choices[0]
-        aliases = [(i, n, o, size) for i, n, s, o, size in image.functions() if s == section]
+        aliases = by_section[section]
         if any(offset != prefix for _, _, offset, _ in aliases):
             raise ValueError('Native section contains multiple bodies: '+name)
         if any(section == p[2] for p in plan):
@@ -126,7 +164,7 @@ def replace_functions(image, entries, *, record_sizes=None):
             raise ValueError('JIT object must define its original function at offset zero: '+name)
         plan.append((name, index, section, prefix, aliases, jit, roots[0]))
     replaced = {p[2] for p in plan}
-    remove_native_sites(image, replaced, record_sizes or {})
+    remove_native_sites(image, replaced, record_sizes or {}, decoder)
     # Native metadata which names an interior instruction must be regenerated.
     allowed = {'__patchable_function_entries', '.discard.addressable'}
     starts = {p[2]: p[3] for p in plan}
@@ -172,9 +210,6 @@ def replace_functions(image, entries, *, record_sizes=None):
                       if section.header[1] == 4 and section.header[7] in section_map
                       for _, info, _ in relocations(section)}
         symbol_map = {0: 0, root_index: native_index}
-        names = {}
-        for number, symbol in enumerate(image.symbols):
-            names.setdefault(image.symbol_name(symbol), []).append(number)
         strings = image.sections[image.sections[image.symtab].header[6]]
         for number, symbol in enumerate(jit.symbols):
             if number in symbol_map:
@@ -206,6 +241,7 @@ def replace_functions(image, entries, *, record_sizes=None):
                 copied[4] += prefix
             copied[3] = mapped if mapped < 0xff00 else 0xffff
             symbol_map[number] = len(image.symbols)
+            names.setdefault(spelling, []).append(len(image.symbols))
             image.symbols.append(copied)
             image.symbol_sections.append(mapped)
         for section in jit.sections:

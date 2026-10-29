@@ -119,7 +119,7 @@ void *old_sites[] __attribute__((section("__mcount_loc"))) = { target, caller };
     subprocess.run([binary], check=True)
 
 
-def test_clang_pass_splits_init_and_preserves_other_sections(tmp_path):
+def test_clang_pass_splits_init_and_ref_and_preserves_other_sections(tmp_path):
     plugin = tmp_path/'sections.so'
     flags = shlex.split(execute('llvm-config-18', '--cxxflags', '--ldflags', '--libs', 'core', 'passes'))
     execute('clang++-18', '-shared', '-fPIC', '-O2',
@@ -128,6 +128,7 @@ def test_clang_pass_splits_init_and_preserves_other_sections(tmp_path):
     source.write_text('''
 __attribute__((section(".init.text"))) int boot_a(int x) { return x+1; }
 __attribute__((section(".init.text"))) int boot_b(int x) { return x+2; }
+__attribute__((section(".ref.text"))) int retained(int x) { return x+5; }
 __attribute__((section(".noinstr.text"))) int special(int x) { return x+3; }
 int ordinary(int x) { return x+4; }
 ''')
@@ -137,6 +138,7 @@ int ordinary(int x) { return x+4; }
     elf = ELF(obj)
     sections = {name: elf.sections[sec].name for _, name, sec, _, _ in elf.functions()}
     assert sections == dict(boot_a='.init.text.boot_a', boot_b='.init.text.boot_b',
+                            retained='.ref.text.retained',
                             special='.noinstr.text', ordinary='.text.ordinary')
 
 
@@ -212,3 +214,71 @@ def test_manifest_excludes_build_entries_and_uses_actual_verified_export(tmp_pat
     rows = list(csv.DictReader(selected.open()))
     assert [row['selected'] for row in rows] == ['False', 'False', 'True']
     assert rows[1]['reason'] == 'no native function'
+
+
+def test_compacted_bug_records_keep_native_pc_relative_users(tmp_path):
+    root = Path(__file__).resolve().parents[2]
+    work = root/'.build/kernel-x86_64'
+    if not (work/'tools/objtool/arch/x86/lib/inat-tables.c').is_file():
+        pytest.skip('kernel instruction tables are not built')
+    from tools.aot.x86 import build_decoder
+    from tools.aot.replace import replace_functions, relocations
+    decoder = tmp_path/'decoder.so'
+    build_decoder(root/'kernel', work, decoder)
+    source, native = tmp_path/'native.S', tmp_path/'native.o'
+    source.write_text('''
+.section .text.target,"ax",@progbits
+.globl target
+.type target,@function
+target:
+.rept 20
+nop
+.endr
+.Lold_return:
+mov $1,%eax
+ret
+.size target,.-target
+.section .text.keeper,"ax",@progbits
+.globl keeper
+.type keeper,@function
+keeper:
+movl $0x7badbeef,.Lbase+16(%rip)
+movl .Lbase+16(%rip),%eax
+ret
+.size keeper,.-keeper
+.section __bug_table,"aw",@progbits
+.Lbase:
+.long target-.,0,0
+.word 1,2
+.globl kept_entry
+.type kept_entry,@object
+kept_entry:
+.long keeper-.,0,0
+.word 3,4
+.size kept_entry,.-kept_entry
+.section .discard.annotate_insn,"",@progbits
+.long .Lold_return-.
+.long 8
+.section .note.GNU-stack,"",@progbits
+''')
+    execute('clang-18', '-c', str(source), '-o', str(native))
+    image = ELF(native)
+    refs = next(s for s in image.sections if s.name == '.rela.text.keeper')
+    assert [a for _, _, a in relocations(refs)] == [8, 12]
+    assert all(image.symbols[info >> 32][1] & 15 == 3 for _, info, _ in relocations(refs))
+    source = tmp_path/'jit.c'
+    source.write_text('int target(void) { return 2; }')
+    jit = tmp_path/'jit.o'
+    execute('clang-18', '-fno-addrsig', '-fno-asynchronous-unwind-tables',
+            '-c', str(source), '-o', str(jit))
+    replace_functions(image, {'target': jit}, record_sizes={'__bug_table': 16}, decoder=decoder)
+    combined = tmp_path/'combined.o'
+    image.write(combined)
+    assert len(next(s.data for s in ELF(combined).sections if s.name == '__bug_table')) == 16
+    assert not next(s.data for s in ELF(combined).sections if s.name == '.discard.annotate_insn')
+    main = tmp_path/'main.c'
+    main.write_text('extern int target(void),keeper(void); extern unsigned kept_entry;\n'
+                    'int main(void) { return target()==2 && keeper()==0x7badbeef && kept_entry==0x7badbeef ? 0 : 1; }')
+    binary = tmp_path/'test'
+    execute('clang-18', '-no-pie', str(main), str(combined), '-o', str(binary))
+    subprocess.run([binary], check=True)

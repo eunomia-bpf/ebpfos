@@ -9,34 +9,52 @@ import subprocess
 
 from tools.kvm_guest import wait_for_guest_memory
 from tools.aot.btf import required_ids, resolve
+from tools.aot.x86 import build_decoder
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def build(source, work, inputs, config, *, jobs=8, manifest=None):
+def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=False,
+          function_pass=None, pahole=None):
     source, work, inputs = (Path(p).resolve() for p in (source, work, inputs))
     work.mkdir(parents=True, exist_ok=True)
     inputs.mkdir(parents=True, exist_ok=True)
-    plugin = inputs/'init-sections.so'
-    flags = shlex.split(subprocess.check_output(
-        ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', 'core', 'passes'], text=True))
-    subprocess.run(['clang++-18', '-shared', '-fPIC', '-O2',
-                    str(ROOT/'tools/aot/function_sections.cpp'), *flags,
-                    '-o', str(plugin)], check=True)
-    shutil.copyfile(config, work/'.config')
+    plugin = Path(function_pass).resolve() if function_pass else inputs/'init-sections.so'
     make = ['make', '-C', str(source), 'O='+str(work), 'LLVM=-18', f'-j{jobs}']
-    subprocess.run([*make, 'olddefconfig'], check=True)
+    if pahole:
+        make.append('PAHOLE='+str(Path(pahole).resolve()))
+    if not link_only:
+        flags = shlex.split(subprocess.check_output(
+            ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', 'core', 'passes'], text=True))
+        subprocess.run(['clang++-18', '-shared', '-fPIC', '-O2',
+                        str(ROOT/'tools/aot/function_sections.cpp'), *flags,
+                        '-o', str(plugin)], check=True)
+        shutil.copyfile(config, work/'.config')
+        subprocess.run([*make, 'olddefconfig'], check=True)
     if 'CONFIG_X86_KERNEL_IBT=y\n' not in (work/'.config').read_text() and not any(
             line in (work/'.config').read_text() for line in
             ('CONFIG_LTO_CLANG_FULL=y\n', 'CONFIG_LTO_CLANG_THIN=y\n')):
         raise ValueError('Use an IBT or LTO configuration: the final link must consume vmlinux.o')
     make.append('KCFLAGS=-ffunction-sections -fpass-plugin='+str(plugin))
-    wait_for_guest_memory()
-    subprocess.run([*make, 'bzImage', 'vmlinux'], check=True)
-    shutil.copyfile(work/'vmlinux', inputs/'native.vmlinux')
-    shutil.copyfile(work/'arch/x86/boot/bzImage', inputs/'native.bzImage')
-    settings = dict(native_object=str(work/'vmlinux.native.o'),
-                    tiers_csv=str(inputs/'tiers.csv'), counts_json=str(inputs/'counts.json'))
+    native = inputs/'native.o'
+    path = inputs/'link.json'
+    env = dict(os.environ, AOTLINK_CONFIG=str(path))
+    if not link_only:
+        # Save the relocatable native input before objtool mutates it, while
+        # allowing the original native link to continue without replacement.
+        path.write_text(json.dumps(dict(native_object=str(native), capture_native=True))+'\n')
+        wait_for_guest_memory()
+        (work/'vmlinux.o').unlink(missing_ok=True)
+        subprocess.run([*make, 'LD='+str(ROOT/'tools/aot/ld.py'),
+                        'bzImage', 'vmlinux'], env=env, check=True)
+        shutil.copyfile(work/'vmlinux', inputs/'native.vmlinux')
+        shutil.copyfile(work/'arch/x86/boot/bzImage', inputs/'native.bzImage')
+    legacy = work/'vmlinux.native.o'
+    if link_only and not native.exists() and legacy.is_file():
+        shutil.copyfile(legacy, native)
+    settings = dict(native_object=str(native),
+                    tiers_csv=str(inputs/'tiers.csv'), counts_json=str(inputs/'counts.json'),
+                    reuse_native=native.is_file())
     names = set()
     if manifest:
         settings['manifest'] = str(Path(manifest).resolve())
@@ -49,9 +67,10 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None):
                         str(work/'tools/bpf/resolve_btfids/libbpf/libbpf.a'),
                         '-lelf', '-lz', '-lzstd', '-o', str(tool)], check=True)
         settings.update(btf_ids_tool=str(tool), btf_image=str(inputs/'native.vmlinux'))
-    path = inputs/'link.json'
+        decoder = inputs/'native-insn.so'
+        build_decoder(source, work, decoder)
+        settings['x86_decoder'] = str(decoder)
     path.write_text(json.dumps(settings, indent=2)+'\n')
-    env = dict(os.environ, AOTLINK_CONFIG=str(path))
     wait_for_guest_memory()
     # The manifest/JSON contents are not Kbuild prerequisites. Force the
     # wrapper to consume this invocation's inputs even when LD is unchanged.
@@ -86,9 +105,14 @@ def main():
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--manifest', type=Path)
     parser.add_argument('--jobs', type=int, default=8)
+    parser.add_argument('--link-only', action='store_true', help='reuse the prepared native baseline after linker-only changes')
+    parser.add_argument('--function-pass', type=Path,
+                        help='reuse the native build\'s pass path and avoid changing its compiler flags')
+    parser.add_argument('--pahole', type=Path, help='BTF encoder from the source-image recipe')
     args = parser.parse_args()
     print(json.dumps(build(args.kernel_source, args.work, args.inputs, args.config,
-                           jobs=args.jobs, manifest=args.manifest)))
+                           jobs=args.jobs, manifest=args.manifest, link_only=args.link_only,
+                           function_pass=args.function_pass, pahole=args.pahole)))
 
 
 if __name__ == '__main__':

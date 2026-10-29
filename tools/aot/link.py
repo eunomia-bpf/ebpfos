@@ -50,7 +50,7 @@ def read_tiers(path):
     return rows
 
 
-def link(source, output, record, *, census=None, replacements=None, btf_ids=None, record_sizes=None):
+def link(source, output, record, *, census=None, replacements=None, btf_ids=None, record_sizes=None, decoder=None):
     image = ELF(source)
     functions = list(image.functions())
     selected = {section for _, _, section, _, _ in functions
@@ -92,7 +92,7 @@ def link(source, output, record, *, census=None, replacements=None, btf_ids=None
             row['offline_tier'] = next(iter(values)) if len(values) == 1 else ''
     # Read-only image data: no checks or counters run.
     if objects:
-        replace_functions(image, objects, record_sizes=record_sizes)
+        replace_functions(image, objects, record_sizes=record_sizes, decoder=decoder)
         # Aliases of a replaced body have the same tier and the new size.
         sizes = {(name, sec): size for _, name, sec, _, size in image.functions()}
         for row, (_, name, sec, _, _) in zip(rows, (f for f in functions if f[2] in selected)):
@@ -120,6 +120,7 @@ def main():
                         help='JSON list of function, object and offline tier from the AOT exporter')
     parser.add_argument('--btf-image', type=Path)
     parser.add_argument('--btf-tool', type=Path)
+    parser.add_argument('--x86-decoder', type=Path)
     args = parser.parse_args()
     entries = json.loads(args.manifest.read_text()) if args.manifest else None
     from tools.aot.btf import required_ids, resolve, record_sizes
@@ -129,7 +130,7 @@ def main():
     ids = resolve(args.btf_tool, args.btf_image, names)
     widths = record_sizes(args.btf_tool, args.btf_image) if args.btf_image and args.btf_tool else None
     print(json.dumps(link(args.native, args.output, args.tiers, census=args.census,
-                          replacements=entries, btf_ids=ids, record_sizes=widths)))
+                          replacements=entries, btf_ids=ids, record_sizes=widths, decoder=args.x86_decoder)))
 
 
 if __name__ == '__main__':

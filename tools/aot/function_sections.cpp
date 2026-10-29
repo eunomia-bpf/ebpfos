@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Clang -ffunction-sections does not split explicitly placed __init bodies.
+// Clang -ffunction-sections does not split explicitly placed kernel bodies.
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -10,8 +10,9 @@ namespace {
 struct InitSections : PassInfoMixin<InitSections> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
     for (Function &F : M)
-      if (!F.isDeclaration() && F.getSection() == ".init.text")
-        F.setSection((Twine(".init.text.") + F.getName()).str());
+      if (!F.isDeclaration() &&
+          (F.getSection() == ".init.text" || F.getSection() == ".ref.text"))
+        F.setSection((Twine(F.getSection()) + "." + F.getName()).str());
     return PreservedAnalyses::all();
   }
 };
