@@ -60,6 +60,17 @@ failed/final logs are `original-copy.verifiers.tar.gz` and
 
 ## Existing kernel VAR versus missing caller-object VAR, 2026-10-13
 
+The C4 record-result fixture repeats this with `hex_asc`: libbpf's extern
+lookup error referred to the BPF object's missing declaration, even after the
+native image had its VAR. Use the production native-global binder with the
+source definition's retained debug type. Its refusal also exposed a signed
+`char` source against the kernel's unsigned `char`; keep the kernel's compiler
+flags. Whole-module optimization can replace a returned pointer at its caller,
+so this ABI fixture optimizes within each function and consumes the actual
+result registers. Failed imports remain map-backed and are correctly refused
+by the permanent-native-storage result contract. [P's CSV](../../experiments/p-compiler/results.csv)
+records the distinct failures under `p-c4/record-result-v1` through `v7`.
+
 The [CPU-context caller/CSV](../../experiments/p-asm-files/native-cpu-getters-20261013.md)
 emits `x86_fsbase_read_task`, then KVM libbpf reports missing BTF for
 `boot_cpu_data`. Binary readback finds image VAR 34760 but caller-object VAR

@@ -1,0 +1,2 @@
+obj-m += p_record_result.o
+p_record_result-y := record_result_module.o

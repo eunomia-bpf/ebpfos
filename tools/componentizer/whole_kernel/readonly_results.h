@@ -9,45 +9,10 @@
 #include <optional>
 
 namespace ebpfos {
-// Describe actual constant byte-array results. The verifier checks every
-// return against stable storage; the tag never establishes provenance.
-inline unsigned describeReadonlyResults(llvm::Module &module) {
+// Infer only an extent. The verifier independently checks storage and lifetime.
+inline std::optional<uint64_t> readonlyResultExtent(llvm::Value *value,
+                                                   const llvm::DataLayout &layout) {
   using namespace llvm;
-  unsigned changed=0;const auto &layout=module.getDataLayout();
-  bool progress;
-  do {
-  progress=false;
-  for(Function &function:module) {
-    auto *scope=function.getSubprogram();
-    if(function.isDeclaration() || function.hasLocalLinkage() || !scope ||
-        !function.getReturnType()->isPointerTy() ||
-        function.getReturnType()->getPointerAddressSpace())continue;
-    // A physical pointer with an erased/debug scalar result is not this ABI.
-    auto plain=[](DIType *type) {
-      while(auto *part=dyn_cast_or_null<DIDerivedType>(type)) {
-        unsigned tag=part->getTag();
-        if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
-            tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
-        type=part->getBaseType();
-      }
-      return type;
-    };
-    if(!scope->getType() || !scope->getType()->getTypeArray().size())continue;
-    auto *pointer=dyn_cast_or_null<DIDerivedType>(plain(dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[0])));
-    auto *byte=pointer ? dyn_cast_or_null<DIBasicType>(plain(pointer->getBaseType())):nullptr;
-    if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
-        pointer->getDWARFAddressSpace() || pointer->getSizeInBits()!=layout.getPointerSizeInBits(0) ||
-        !byte || byte->getSizeInBits()!=8)continue;
-    uint64_t extent=UINT64_MAX;bool valid=true,returned=false,existing=false;
-    SmallVector<Metadata *,4> tags;
-    if(auto *annotations=dyn_cast_or_null<MDNode>(scope->getRawAnnotations()))
-      for(const auto &operand:annotations->operands()) {
-        tags.push_back(operand.get());
-        auto *pair=dyn_cast_or_null<MDNode>(operand.get());
-        auto *value=pair && pair->getNumOperands()==2 ? dyn_cast_or_null<MDString>(pair->getOperand(1)):nullptr;
-        existing|=value && value->getString().starts_with("ret:ro_mem:");
-      }
-    if(existing)continue;
     SmallPtrSet<Value *,16> active;
     std::function<std::optional<uint64_t>(Value *)> remaining=[&](Value *value)->std::optional<uint64_t> {
       if(!active.insert(value).second)return {};
@@ -102,8 +67,49 @@ inline unsigned describeReadonlyResults(llvm::Module &module) {
       if(uint64_t(offset)>=bytes)return {};
       return bytes-uint64_t(offset);
     };
+  return remaining(value);
+}
+// Describe actual constant byte-array results. The verifier checks every
+// return against stable storage; the tag never establishes provenance.
+inline unsigned describeReadonlyResults(llvm::Module &module) {
+  using namespace llvm;
+  unsigned changed=0;const auto &layout=module.getDataLayout();
+  bool progress;
+  do {
+  progress=false;
+  for(Function &function:module) {
+    auto *scope=function.getSubprogram();
+    if(function.isDeclaration() || function.hasLocalLinkage() || !scope ||
+        !function.getReturnType()->isPointerTy() ||
+        function.getReturnType()->getPointerAddressSpace())continue;
+    // A physical pointer with an erased/debug scalar result is not this ABI.
+    auto plain=[](DIType *type) {
+      while(auto *part=dyn_cast_or_null<DIDerivedType>(type)) {
+        unsigned tag=part->getTag();
+        if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+            tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+        type=part->getBaseType();
+      }
+      return type;
+    };
+    if(!scope->getType() || !scope->getType()->getTypeArray().size())continue;
+    auto *pointer=dyn_cast_or_null<DIDerivedType>(plain(dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[0])));
+    auto *byte=pointer ? dyn_cast_or_null<DIBasicType>(plain(pointer->getBaseType())):nullptr;
+    if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+        pointer->getDWARFAddressSpace() || pointer->getSizeInBits()!=layout.getPointerSizeInBits(0) ||
+        !byte || byte->getSizeInBits()!=8)continue;
+    uint64_t extent=UINT64_MAX;bool valid=true,returned=false,existing=false;
+    SmallVector<Metadata *,4> tags;
+    if(auto *annotations=dyn_cast_or_null<MDNode>(scope->getRawAnnotations()))
+      for(const auto &operand:annotations->operands()) {
+        tags.push_back(operand.get());
+        auto *pair=dyn_cast_or_null<MDNode>(operand.get());
+        auto *value=pair && pair->getNumOperands()==2 ? dyn_cast_or_null<MDString>(pair->getOperand(1)):nullptr;
+        existing|=value && value->getString().starts_with("ret:ro_mem:");
+      }
+    if(existing)continue;
     for(Instruction &instruction:instructions(function))if(auto *ret=dyn_cast<ReturnInst>(&instruction)) {
-      returned=true;auto count=remaining(ret->getReturnValue());
+      returned=true;auto count=readonlyResultExtent(ret->getReturnValue(),layout);
       if(!count) {valid=false;break;}
       extent=std::min(extent,*count);
     }

@@ -1,0 +1,28 @@
+{
+  "tools/componentizer/tests/native_abi": [
+    "--work",
+    "/var/tmp/ebpfos-p/c4/record-result-v7",
+    "--out",
+    "/workspaces/repository/results/p-c4/record-result-v7",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/record-result-v7-image/bzImage",
+    "--kernel-build",
+    "/var/tmp/ebpfos-p/c4/result-kernel-build",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c4/record-result-codegen",
+    "--pahole",
+    "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole"
+  ],
+  "configuration": {
+    "status": "C4 in progress; pointer fields in large hidden result buffers and general native record result contracts remain open",
+    "kernel_base": "d3ac1da5b8daf35b977f21e9b391d8ebcfb1b2b2",
+    "kernel_source": "/workspaces/ebpfos-p-inputs/c4/record-result-source",
+    "rule": "Each pointer word has a bounded read-only byte contract; every global exit must establish permanent native storage. Array-map lifetime alone does not satisfy a record result that can cross a native entry.",
+    "native_encoder": "dwarves v1.31 plus native argument-register, linkage-name and static-storage patches; kernel rebuilt with CONFIG_PAHOLE_VERSION=131 and global_var BTF encoding",
+    "kernel_commit": "40eac94189b1629fa3a375809802fb9b114f7656; merged source; image uses recorded d3ac1da5 base plus record-result-kernel.patch",
+    "kernel_patch": "/workspaces/ebpfos-p-inputs/c4/record-result-kernel.patch",
+    "full_suite": "results/p-c4/make-test-record-result-v2.log",
+    "tier": "ordinary independently verified global functions; no static caller-context fallback in the four accepted members",
+    "compiler": "upstream LLVM 18.1.3 BPF target with native-abi and stack-args patches plus current source metadata emitters; /workspaces/ebpfos-p-inputs/c4/record-result-codegen"
+  }
+}
