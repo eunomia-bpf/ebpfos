@@ -104,10 +104,9 @@ def compiled_imports(receipts,base,catalog,out,native_functions=()):
  return wanted,members
 
 def ordinary_call_abi(row):
- """The ordinary kfunc transport has five scalar/pointer argument words.
+ """Describe the legacy five-word transport for historical reports only.
 
- Other native ABIs need their existing adapters; a code symbol alone cannot
- authorize a variadic, aggregate, floating or stack-argument call.
+ Import selection leaves ABI support to the compiler and actual load.
  """
  signature=row.get('abi_signature','')
  match=re.fullmatch(r'(void|ptr|i1|i8|i16|i32|i64) \((.*)\)',signature)
@@ -134,17 +133,19 @@ def probe_call_abis(probe,image,names,receipt):
  return {r['symbol']:r for r in csv.DictReader(io.StringIO(result.stdout),delimiter='\t')}
 
 def extend_image_catalog(catalog,image,report,pending,probe,registrar,out):
- """Ask the existing registrar for missing, ordinary live FUNC prototypes.
+ """Ask the existing registrar for missing live FUNC prototypes.
 
  Never derive a callable contract from an ELF symbol alone. The registrar
  retains existing flags/tags and rejects absent, ambiguous, expired or
- originally registered kfuncs. Other ABIs keep requiring their adapters.
+ originally registered kfuncs. The compiler decides which ABI forms emit.
  """
- if not probe:raise ValueError('image prototype registration needs a BTF function probe')
  names={r['function']for r in report if r['status']=='missing_checked_declaration'}-pending
  if not names:return catalog.read_text()
- abis=probe_call_abis(probe,image,names,out/'prototype-abis.json.gz')
- names={n for n in names if ordinary_call_abi(abis.get(n,{}))}
+ if probe:
+  abis=probe_call_abis(probe,image,names,out/'prototype-abis.json.gz')
+  # A declaration needs an actual BTF FUNC, including ABI forms this old
+  # reporter cannot describe. Its word count is not an eligibility test.
+  names={n for n in names if abis.get(n,{}).get('status') in {'abi_shape','unsupported_abi'}}
  if not names:return catalog.read_text()
  requested=out/'prototype-requests.txt';requested.write_text(''.join(n+'\n'for n in sorted(names)))
  extended=out/'prototype-catalog.def'
@@ -176,19 +177,6 @@ def prepare_imports(base,catalog,receipts,image,out,objects=(),context_reports=(
  if register_prototypes:
   catalog_text=extend_image_catalog(catalog,image,report,pending,function_probe,register_prototypes,out)
   text,report=select_imports(base_text,catalog_text,failures,defined,imports,members,pending)
- if function_probe:
-  selected={r['entry']for r in report if r['status']=='selected'}
-  if selected:
-   abis=probe_call_abis(function_probe,image,selected,out/'call-abis.json.gz')
-   unsupported={n for n in selected if not ordinary_call_abi(abis.get(n,{}))}
-   # Reuse the original selector to carry only the retained flags, aliases
-   # and complete argument contracts of the supported declarations.
-   filtered='\n'.join(line for line,kind,parts in records(catalog_text)
-       if kind not in REGISTRATIONS or parts[1]not in unsupported)
-   text,_=select_imports(base_text,filtered,failures,defined,imports,members,pending)
-   for row in report:
-    if row['status']=='selected' and row['entry']in unsupported:
-     row['status']='requires_native_abi_adapter'
  target=out/'native-set.def';target.write_text(text)
  with(out/'refusals.csv').open('w')as stream:
   fields=['function','roots','affected','status','entry','flags'];writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(report)

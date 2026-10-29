@@ -30,8 +30,10 @@ struct object {
  size_t nframes;
  int *handlers;
  size_t nhandlers;
+ enum bpf_prog_type load_type; /* zero selects the native tracing context */
  struct entry *loading;
  char *log;
+ int load_error;
  int native_error;
  char *native_rejection;
  struct object *next;
@@ -90,7 +92,7 @@ static int prepare_program(struct bpf_program *program,
  }
  object->loading = entry;
  if (entry->automatic) object->log[0] = 0;
- if (entry->target_id) {
+ if (entry->target_id && object->load_type != BPF_PROG_TYPE_SYSCALL) {
   opts->attach_btf_id = entry->target_id;
   opts->attach_btf_obj_fd = source_fd;
  }
@@ -199,14 +201,15 @@ static int load_object_attempt(struct object *object)
 {
  int rc = 0;
  struct bpf_object *probe = bpf_object__open_file(object->path, NULL);
- if (libbpf_get_error(probe)) return libbpf_get_error(probe);
+ if (libbpf_get_error(probe)) return object->load_error = libbpf_get_error(probe);
  struct bpf_program *program;
  bpf_object__for_each_program(program, probe) {
   struct libbpf_prog_handler_opts opts = {
    .sz = sizeof(opts), .cookie = (long)object, .prog_prepare_load_fn = prepare_program,
   };
   int id = libbpf_register_prog_handler(bpf_program__section_name(program),
-                          BPF_PROG_TYPE_TRACING, BPF_TRACE_REPLACE, &opts);
+                          object->load_type ?: BPF_PROG_TYPE_TRACING,
+                          object->load_type == BPF_PROG_TYPE_SYSCALL ? 0 : BPF_TRACE_REPLACE, &opts);
   if (id < 0) {rc = id;break;}
   int *ids = reallocarray(object->handlers, object->nhandlers + 1, sizeof(*ids));
   if (!ids) {libbpf_unregister_prog_handler(id);rc = -ENOMEM;break;}
@@ -216,7 +219,7 @@ static int load_object_attempt(struct object *object)
  if (rc) return rc;
  object->bpf = bpf_object__open_file(object->path, NULL);
  rc = libbpf_get_error(object->bpf);
- if (rc) {object->bpf = NULL;return rc;}
+ if (rc) {object->bpf = NULL;object->load_error = rc;return rc;}
  /* Entry replacement keeps native operations tables and their function
   * addresses. The packager's operations maps are placeholders for table
   * version publication, which this owner does not request. A real program
@@ -234,7 +237,8 @@ static int load_object_attempt(struct object *object)
   if (!program) return -ENOENT;
   bpf_program__set_autoload(program, true);
   bpf_program__set_flags(program, BPF_F_EBPFOS_COMPONENT |
-                       (entry->tier == BPF_PROG_TIER_TRUSTED ? BPF_F_TRUSTED_KERNEL : 0));
+                       (entry->tier == BPF_PROG_TIER_TRUSTED ? BPF_F_TRUSTED_KERNEL : 0) |
+                       (object->load_type == BPF_PROG_TYPE_SYSCALL ? BPF_F_SLEEPABLE : 0));
   /* One reusable buffer bounds memory independently of image size. Preserve
    * each rejected program's raw log before reopening the object for retry. */
   if (entry->automatic) {
@@ -243,12 +247,14 @@ static int load_object_attempt(struct object *object)
     * without an instruction trace that can overflow on a successful proof. */
    bpf_program__set_log_level(program, 4);
   }
-  rc = bpf_program__set_attach_target(program, 0, entry->target);
-  if (rc) return rc;
+  if (object->load_type != BPF_PROG_TYPE_SYSCALL) {
+   rc = bpf_program__set_attach_target(program, 0, entry->target);
+   if (rc) return rc;
+  }
  }
  object->loading = NULL;
  object->log[0] = 0;
- rc = bpf_object__load(object->bpf);
+ object->load_error = rc = bpf_object__load(object->bpf);
  /* A loaded object will only be closed, never auto-attached or reloaded.
   * Drop these handlers before opening the next object with the same sections.
   */
@@ -276,11 +282,14 @@ static int load_object_attempt(struct object *object)
 
 static bool retain_native_object(struct object *object, int rc)
 {
- /* This is an existing program-load refusal, before publication. Resource,
-  * plan and relocation errors still abort; no individual entry of a failed
-  * object may be published. Explicit update transactions stay strict. */
- if (!object->loading || (rc != -EACCES && rc != -EINVAL &&
-                         rc != -E2BIG && rc != -EOPNOTSUPP && rc != -EPROTOTYPE)) return false;
+ /* Keep only an actual libbpf/kernel load failure, before publication.
+  * The execution image decides native import compatibility; a host BTF
+  * prediction cannot replace its relocation decision. Resource and plan
+  * errors still abort. No entry of a failed object may be published, and
+  * explicit update transactions stay strict. */
+ if (!object->load_error || object->load_error != rc ||
+     (rc != -EACCES && rc != -EINVAL && rc != -E2BIG &&
+      rc != -EOPNOTSUPP && rc != -EPROTOTYPE && rc != -ENOENT && rc != -ESRCH)) return false;
  object->native_rejection = strdup(*object->log ? object->log : strerror(-rc));
  if (!object->native_rejection) return false;
  object->native_error = rc;
@@ -301,6 +310,7 @@ static int load_object(struct object *object)
  object->log = calloc(1, 4U * 1024U * 1024U);
  if (!object->log) return -ENOMEM;
  for (;;) {
+  object->load_error = 0;
   rc = load_object_attempt(object);
   struct entry *failed = object->loading;
   if (!rc || !failed || !failed->automatic || failed->tier != BPF_PROG_TIER_VERIFIED)
@@ -316,6 +326,7 @@ static int load_object(struct object *object)
   failed->tier = BPF_PROG_TIER_TRUSTED;
   bpf_object__close(object->bpf);object->bpf = NULL;
   if (!frames_read) {
+   object->load_error = 0;
    rc = read_frames(object);frames_read = true;
    if (rc) break;
   }

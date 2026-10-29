@@ -33,13 +33,15 @@ int main(int argc, char **argv) {
  entries=set;count=3;
  failed.log="unsupported native call";
  failed.loading=&set[0];
- /* Missing files/relocations and resource exhaustion remain fatal. */
+ /* A plan error before a real load and resource exhaustion remain fatal. */
  assert(!retain_native_object(&failed,-ENOENT));
  assert(!retain_native_object(&failed,-ENOMEM));
  assert(!failed.native_error && set[1].fd==44);
  failed.loading=NULL;
  assert(!retain_native_object(&failed,-EINVAL));
- failed.loading=&set[0];
+ /* Libbpf can reject native imports while opening the object, before its
+  * program callback runs. The actual error still keeps this whole object. */
+ failed.load_error=refusal;
  assert(retain_native_object(&failed,refusal));
  assert(set[0].fd==-1 && set[1].fd==-1 && set[2].fd==55);
  assert(failed.native_error==refusal);

@@ -114,23 +114,11 @@ int main(int argc,char**argv) {
   // status and acceptance decision, but report every cold obligation.
   json::Array obligations;
   auto refuse=[&](std::string reason){obligations.push_back(std::move(reason));};
-  // Mirror the existing native replacement interface before advertising a
-  // cold-link candidate. Matching pointer prototypes alone does not make
-  // pointer results supported by BPF_TRACE_REPLACE.
+  // The linker checks the emitted native contract. Do not predict its
+  // result-ABI support from an older scalar-only tracing subset.
   const auto *prototype=image.type(image.type(f[0])->type);
-  auto *result=prototype->type?image.type(image.strip(prototype->type)):nullptr;
+  const auto *result=prototype->type?image.type(image.strip(prototype->type)):nullptr;
   unsigned recordResult=ebpfos::component_link::singleScalarRecordBits(image.data,prototype->type);
-  bool result2=false;
-  if(compiled) {
-   auto ids=compiled->find(BTF_KIND_FUNC,name);
-   if(ids.size()==1) {
-    auto *cp=compiled->type(compiled->type(ids[0])->type);
-    result2=ebpfos::component_link::nativeResult2Register(image.data,prototype->type,compiled->data,cp->type,ids[0]);
-   }
-  }
-  if(prototype->type && !result2 && !recordResult && (!result || !(btf_is_int(result)||btf_is_enum(result)||btf_is_enum64(result)) ||
-     !result->size || result->size>8))
-   refuse("replacement_result_not_scalar_or_void");
   if(compiled){
    auto functions=compiled->find(BTF_KIND_FUNC,name);
    auto reason=functions.size()==1?ebpfos::component_link::entryTypeRefusal(image.data,f[0],compiled->data,functions[0]):"function";

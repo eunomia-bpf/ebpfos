@@ -12,7 +12,6 @@ int main(int argc, char **argv)
 {
 	char path[2048];
 	struct rlimit original;
-	struct btf *types = NULL;
 	FILE *records, *loads;
 	int rc, result = 0;
 
@@ -32,8 +31,10 @@ int main(int argc, char **argv)
 	rc = read_plan(argv[1]);
 	if (rc) return 2;
 	reserve_file_descriptors(&original);
-	source_fd = source_btf(NULL, &types);
-	if (source_fd < 0) return 2;
+	/* Build artifacts have no live replacement target. Native BTF imports
+	 * still resolve through libbpf, and load_object keeps verifier-first tiers. */
+	for (struct object *object = objects; object; object = object->next)
+		object->load_type = BPF_PROG_TYPE_SYSCALL;
 	for (struct object *object = objects; object; object = object->next) {
 		rc = load_object(object);
 		for (size_t i = 0; i < count; i++) {

@@ -186,7 +186,7 @@ word plain(word x){return x+7;}
     assert selected['scope']=='complete fixture'
 
 
-def test_incompatible_native_data_refuses_all_entries_of_its_component(tmp_path):
+def test_native_data_compatibility_is_left_to_the_execution_image(tmp_path):
     from runtime.link.image_source import prepare_components
     def object_file(name, source):
         path = tmp_path/(name+'.c');path.write_text(source)
@@ -211,11 +211,8 @@ def test_incompatible_native_data_refuses_all_entries_of_its_component(tmp_path)
     entries.append(dict(object=str(good),program='third',target='third',tier='trusted'))
     resolved,native = prepare_components(catalog,entries,[],tmp_path/'prepared',
         target_resolver=build('whole_kernel/native_targets.cpp'),image_btf=image)
-    assert [e['target'] for e in resolved]==['third']
-    assert len(native)==1 and native[0]['component']=='pair'
-    assert {row['source'] for row in native[0]['targets']}=={'first','second'}
-    assert all(row['imports']==[dict(symbol='rows',reason='native BTF variable type incompatible')]
-               for row in native[0]['targets'])
+    assert [e['target'] for e in resolved]==['first','second','third']
+    assert not native
 
 
 def test_trusted_recursive_calls_are_retained_and_inventory_still_finds_cycles(tmp_path):
@@ -240,7 +237,7 @@ def test_trusted_recursive_calls_are_retained_and_inventory_still_finds_cycles(t
     assert (out/'component-1/source.bc').exists()
 
 
-def test_missing_strong_native_import_refuses_component_but_weak_import_is_allowed(tmp_path):
+def test_native_import_presence_is_left_to_the_execution_image(tmp_path):
     from runtime.link.image_source import prepare_components
     def object_file(name, source):
         path=tmp_path/(name+'.c');path.write_text(source);out=tmp_path/(name+'.o')
@@ -260,5 +257,5 @@ def test_missing_strong_native_import_refuses_component_but_weak_import_is_allow
              for obj,name in ((bad,'first'),(good,'second'))]
     resolved,native=prepare_components(catalog,entries,[],tmp_path/'prepared',
         target_resolver=build('whole_kernel/native_targets.cpp'),image_btf=image)
-    assert [e['target'] for e in resolved]==['second']
-    assert native[0]['targets'][0]['imports']==[dict(symbol='absent',reason='native BTF import missing')]
+    assert [e['target'] for e in resolved]==['first','second']
+    assert not native
