@@ -85,3 +85,13 @@ specialization. The model safety predicate and outstanding native simulation,
 safety, finite-work and scheduler certificates are explicit. The larger
 contribution section preserves the supplied related-work foundations and
 reading limits; no additional search was performed.
+
+The queued-resource section names static format compatibility, producer shutdown
+with pending messages, drained format retirement, finite trace equivalence and
+infinite refinement, retained-reader delivery and the checked neighboring-only
+counterexample. The instances name retained shared fields and the joined
+node/queue/acknowledged-storage return. The new shared-memory/TCP example queues
+bytes before each consumer deployment and illustrates both directions without
+a version guard. General native queue, serializer, malformed-input and network
+progress interfaces remain explicit. Supplied RELWORK foundations/reading
+limits are preserved in the larger-contribution section; no search was added.

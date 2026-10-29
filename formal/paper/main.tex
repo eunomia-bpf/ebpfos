@@ -229,6 +229,58 @@ supply another interpretation below. This theorem concerns representation
 preservation. It does not assert distributed consensus or the memory calculus's
 operation boundaries for an arbitrary resource interpretation.
 
+\subsection{In-flight messages}
+Stopping a producer does not erase the format of its queued messages.
+\lean{Replacement.Channels.State} separates active producers, retained format
+contracts, retained readers and pending messages. For original encoder $E_w$
+and decoder $D_r$, \lean{Replacement.Channels.Compatible} requires
+$D_r(E_w(v))=v$ for every logical value $v$. A new version proves its self pair,
+its writer against all retained readers, and its reader against all retained
+producer formats. That last set includes stopped producers with pending data.
+A format may be forgotten only after its producer stops and its messages drain.
+The format contract is static evidence, not a requirement to keep the producer
+process alive.
+
+\begin{theorem}[Static compatibility of queued values]
+\lean{Replacement.Channels.preservation} preserves these conditions across
+sending, receiving, admission, producer shutdown and drained format retirement.
+\lean{Replacement.Channels.queued_value} derives correct decoding of any
+pending message by any retained reader. No decoder equality is a receive-step
+premise. \lean{Replacement.Channels.trace_equivalence} proves equality of
+finite actual-decoder and logical-value reference traces in both directions;
+\lean{Replacement.Channels.infinite_composition} refines arbitrary infinite
+actual histories to the same reference.
+\end{theorem}
+The logical value and producer provenance are ghost history. The implementation
+carries ordinary wire data and executes its selected original decoder. It adds
+no compatibility guard or version discriminator. These claims concern the
+declared logical-value observations and admitted producers; arbitrary malformed
+input, native serializers and queue ownership still need instance contracts.
+
+\begin{theorem}[Delivery after retained-reader return]
+\lean{Replacement.Channels.history_reader_retained} preserves a held old
+reader through later histories. \lean{Replacement.Channels.delivery_after_history}
+constructs its delivery of any current queued value, including one sent after
+capture. Only that slot is cleared; the other queue contents, formats and
+producer/reader sets remain current.
+\end{theorem}
+This is availability of one model step, not eventual network delivery or a
+latency bound. No old queue is restored and no completed I/O is replayed.
+
+\begin{theorem}[Neighboring checks are insufficient]
+\lean{Replacement.Channels.NeighborCounterexample.stopped_wellFormed} gives
+a well-formed state with an inactive producer's queued message.
+\lean{Replacement.Channels.NeighborCounterexample.neighbor_only_is_insufficient}
+proves that pairs $1/2$ and $2/3$ pass in both directions, and all active
+producers pass reader 3, but a retained oldest format fails: reader 3 turns
+logical value 11 into 12 by using a formerly private word.
+\end{theorem}
+The full retained-format admission premise is false in this state. The example
+checks a semantic failure of an active-only or neighboring-only criterion;
+it does not claim that a native deployment checker was run. Two-version
+obligations must cover formats that still coexist in state, not only code
+that still runs.
+
 \section{Objects, layouts and draining}
 Extend the running state to $W=(S,O,F)$, where $O$ maps live object identities
 to descriptors and $F$ maps existing ownership references to objects.
@@ -829,6 +881,17 @@ The scalar compiler evidence discharges body obligations only. Native cold-step
 simulation, safety and progress certificates are still explicit; no numeric
 kernel-loop or blocking-wait bound is supplied by this specialization.
 
+\begin{theorem}[Retained-field queue interpretation]
+\lean{Replacement.EBPFOS.Queued.retained_field_contract} proves compatibility
+when every retained callback directly reads the common field and producers may
+vary a private word. \lean{Replacement.EBPFOS.Queued.queued_history} lifts this
+resource interpretation through queued histories.
+\end{theorem}
+The code map names ordinary queue ownership, producer shutdown, draining,
+field authority and cold publication counterparts. A general native
+queue/serializer/compiler bridge and retained-format semantic checker remain
+open. BTF type compatibility alone is not this logical interpretation proof.
+
 \begin{theorem}[Exported scalar instructions after transfer]
 \lean{Replacement.EBPFOS.Memory.certified_after_transfer} constructs the
 complete instruction execution from the deployed LLVM/ELF certificate family
@@ -1056,6 +1119,16 @@ releases that operation. No version or permission test is added to the
 operation. Its KVM execution supplies no C-to-Lean bridge or POSIX scheduling
 bound; the proved gap belongs to the chosen Lean stream.
 
+\begin{theorem}[Queued shared records]
+\lean{Replacement.Plugin.Queued.compatible} proves the direct retained-field
+contract for shared records. \lean{Replacement.Plugin.Queued.histories}
+lifts it through admitted histories, and
+\lean{Replacement.Plugin.Queued.retained_reader} constructs old-reader delivery
+without rewinding other queued records.
+\end{theorem}
+The ownership and compiler correspondence for actual shared records remains an
+instance interface, as for the other native host illustrations.
+
 \paragraph{Distributed rolling upgrade.}
 \lean{Replacement.Rolling.rolling_composition} instantiates resource
 composition with stored keys and outgoing replies. A reply is enabled only
@@ -1079,15 +1152,39 @@ Live actions select current code; reference actions select captured code.
 Their equality follows from initial coherence and drained replacement, rather
 than an equality test required on every action.
 
+\begin{theorem}[Joined queued rolling history and return]
+\lean{Replacement.Rolling.Queued.composition} and
+\lean{Replacement.Rolling.Queued.infinite_composition} join captured request
+versions, exact queued logical keys, local format admission and acknowledged
+storage in one state stream. Live actions use current code and direct decoding;
+the reference uses captured code and the queued logical value. Both views are
+derived from initial conditions and the actual transition rules.
+\lean{Replacement.Rolling.Queued.rollback_after_history} returns a drained
+node to its old retained reader, preserving the current queue and storage and
+proving that reader accepts every pending message.
+\end{theorem}
+Queue delivery and its stored-key update form one resource transition at this
+calculus's granularity. No atomic native storage transaction or network
+progress theorem is inferred from that model step.
+
 The native illustration runs separate TCP nodes and a storage service.
 Concurrent clients use different node versions; one drained node upgrades and
 returns while storage outlives it. Data retention across worker replacement is
 tested by reading it before any new writes. The workers have separate compiled
 implementations selected at deployment, without a per-message version guard.
-Storage-service or machine crashes, arbitrary wire/schema changes,
+Storage-service or machine crashes, arbitrary native wire/schema conversion,
 partitions, eventual delivery and consensus are outside this fragment.
 No C-to-Lean bridge is claimed. Shared resources here are storage and messages;
 this case is separate from the direct-memory plugin host.
+
+The additional \texttt{queued\_messages.c} illustration first retains shared
+records for another version's reader thread. It then submits TCP bytes before
+deploying the consumer on the existing listening socket: old producer/new
+reader, followed by new producer/old reader. The storage service preserves
+both acknowledged keys across these changes. The incompatible original decoder
+separately reproduces the 11-to-12 mismatch. The fixed-layout uint32 protocol
+adds no per-message version discriminator. Its KVM run is an execution
+illustration, not an extracted C, arbitrary serializer or delivery-time proof.
 
 \section{Mechanization and evaluation}
 Lean 4.19.0 checks the project using \texttt{lake build --wfail}, without

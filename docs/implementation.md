@@ -46,7 +46,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | F1 | **Done:** retained in-flight format contracts and local admission prove finite trace equivalence and infinite decoding refinement through shutdown and drained retirement; full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** old retained readers deliver current queued values without state rewind; checked neighbor-only counterexample exposes stopped-producer incompatibility; full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | **Done:** node/queue/storage return and three resource interpretations are proved; new shared-memory/TCP queued deliveries pass KVM with all prior examples; full tests pass and native/compiler limits remain explicit; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
-| F4 | **Done:** paper/RELWORK positioning name mixed-trust response, finite private work and conditional executing-code endpoints with model/native limits; full tests and final proofs/paper KVM builds pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
+| F4 | **In progress:** paper/RELWORK positioning name in-flight format retention, exact decoder traces, retained-reader delivery, neighbor-only failure and joined node/queue/storage return; final joint KVM build is running. | FORMAL |
 
 Later, and not scheduled now:
 - bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;

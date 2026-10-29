@@ -486,6 +486,22 @@ The scalar/native eBPFOS specialization still requires native execution and
 progress certificates. This is a stronger conditional interface, not a claim
 to originate weighted descent or refinement, and it proves no network delivery
 or Linux timing bound. All supplied RELWORK reading limits remain unchanged.
+The in-flight-message extension makes a second lifetime explicit: an old
+producer may stop while its format remains in queued state. `Channels` proves
+local admission and exact finite decoder/logical-value trace equivalence,
+with infinite reference refinement. `delivery_after_history` lets a held old
+reader consume current messages without restoring an old queue. The checked
+neighbor counterexample passes pairs 1/2 and 2/3 and every active producer,
+but reader 3 misinterprets a stopped producer's old message. Thus the local
+criterion ranges over retained formats as well as live code. `Rolling.Queued`
+joins this contract with request-version consistency and acknowledged storage;
+return preserves the current messages and stored keys. The new native shared-
+record/TCP example queues data before consumer deployment in both directions
+and reproduces the incompatible decoder arithmetic, but supplies no general
+native queue/serializer or network progress proof. This extends the checked
+resource contract using compatibility and lifetime foundations; it is not a
+priority claim about message-format retention. All eleven supplied rounds and
+their partial-reading limits remain unchanged, with no further search.
 Its typed lifetime model connects method selection to a surviving object's
 layout, while ordinary reference ownership permits transfer and final draining.
 Returning the factory preserves objects created since capture. This is part of
