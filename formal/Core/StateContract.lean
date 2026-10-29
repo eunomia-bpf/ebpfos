@@ -227,6 +227,35 @@ theorem checked_family_covers {body : Body} (base : Contract)
   exact checked_peer_preservation (by exact decide_eq_true pair.1)
     (source p member e l c r n run) initial
 
+/-- Components can provide separate fragments for one live object domain.
+The first original for the domain is supplied as base. Check every member
+across the fragments, rather than checking each fragment in isolation. -/
+def checkDomain (base : Contract) (groups : List (List Contract)) : Bool :=
+  groups.all fun group => group.all fun peer =>
+    if peer.object == base.object then checkAdmission base peer else true
+
+theorem checked_domain_member {base peer : Contract} {groups : List (List Contract)}
+    (checked : checkDomain base groups = true) {group : List Contract}
+    (fragment : group ∈ groups) (member : peer ∈ group)
+    (domain : peer.object = base.object) : checkAdmission base peer = true := by
+  have fragmentChecked := List.all_eq_true.mp checked group fragment
+  have peerChecked := List.all_eq_true.mp fragmentChecked peer member
+  simpa [domain] using peerChecked
+
+/-- The source-user set may span components. Every member of every fragment
+in the same object domain contributes to the common invariant certificate. -/
+theorem checked_grouped_family_covers {body : Body} (base : Contract)
+    (groups : List (List Contract)) (contracts : Provider → Contract) (members : Provider → Prop)
+    (checked : checkDomain base groups = true)
+    (coverage : ∀ p, members p → ∃ group ∈ groups,
+      contracts p ∈ group ∧ (contracts p).object = base.object)
+    (source : ∀ p, members p → ∀ e l c r n, body p e l c r n → Describes (contracts p) c) :
+    Covered body (envelope base members) := by
+  apply checked_family_covers base contracts members _ source
+  intro p hp
+  obtain ⟨group, fragment, member, domain⟩ := coverage p hp
+  exact checked_domain_member checked fragment member domain
+
 /-- Guarantee 3: foreign private memory is invisible, and shared writes
 preserve the checked envelope. The projection permits only declared shared
 writes; the invariant theorem restricts their values. Separation comes from
@@ -245,6 +274,25 @@ theorem checked_cross_scope_noninterference {body : Body}
     (execution_weaken (fun _ _ _ h => h.2) run)
   exact ⟨accepted, (fun p hp => checked_initial_acceptance (checked p hp) accepted),
     fun sc => per_scope_refinement scope sc wf (execution_weaken (fun _ _ _ h => h.1) run)⟩
+
+/-- A finite domain check over separately supplied component fragments gives
+guarantee 3 for their combined source-user set, without a run-time check. -/
+theorem checked_grouped_cross_scope_noninterference {body : Body}
+    (scope : ScopeCertificate body) (base : Contract)
+    (groups : List (List Contract)) (contracts : Provider → Contract) (members : Provider → Prop)
+    (checked : checkDomain base groups = true)
+    (coverage : ∀ p, members p → ∃ group ∈ groups,
+      contracts p ∈ group ∧ (contracts p).object = base.object)
+    (source : ∀ p, members p → ∀ e l c r n, body p e l c r n → Describes (contracts p) c)
+    {s u : State} {trace : List Event} (wf : WellFormed s) (initial : Accepted base s.heap)
+    (run : Execution (CertifiedRunningStep scope (envelope base members)) s trace u) :
+    Accepted base u.heap ∧ (∀ p, members p → Accepted (contracts p) u.heap) ∧
+    (∀ sc, Execution (IsolatedStep body scope.regions sc) (scopeView scope.regions sc s)
+      (trace.filter (fun e => eventScope e == sc)) (scopeView scope.regions sc u)) := by
+  apply checked_cross_scope_noninterference scope base contracts members _ source wf initial run
+  intro p hp
+  obtain ⟨group, fragment, member, domain⟩ := coverage p hp
+  exact checked_domain_member checked fragment member domain
 
 /-- Relational form: arbitrary foreign private changes cannot affect an own
 step's observation or its resulting visible memory. -/
@@ -294,5 +342,10 @@ example : check (counter 7 7) (counter 15 15) = false := by decide
 example : checkAdmission (counter 7 7) (counter 15 3) = true := by decide
 example : check (counter 15 3) (counter 7 7) = true := by decide
 example : checkAdmission (counter 15 3) (counter 7 7) = false := by decide
+-- Each singleton is safe alone, but their union over the same object is not.
+example : checkAdmission (counter 7 7) (counter 7 7) = true := by decide
+example : checkAdmission (counter 15 15) (counter 15 15) = true := by decide
+example : checkDomain (counter 7 7) [[counter 7 7], [counter 15 15]] = false := by decide
+example : checkDomain (counter 7 7) [[counter 7 7], [counter 15 3]] = true := by decide
 
 end Replacement.StateContract

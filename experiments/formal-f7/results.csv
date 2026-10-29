@@ -11,3 +11,4 @@ results/formal-f7/kvm-9,passed,15612,L6;L7;L8,7680,17.739,verified rule; Native 
 results/formal-f7/kvm-10,passed,17148,L6;L7;L8,7680,11.032,verified rule; Native methods; controlled owner and scalar contracts
 results/formal-f7/kvm-11,passed,17148,L6;L7;L8,7680,18.041,verified rule; Native methods; controlled owner and scalar contracts
 results/formal-f7-distinct/kvm-1,passed,17150,L6;L7;L8,7680,14.592,verified rule; Native methods; controlled owner and scalar contracts
+results/formal-f7-domains/kvm-1,passed,17153,L6;L7;L8,7680,28.993,verified rule; Native methods; controlled owner and scalar contracts

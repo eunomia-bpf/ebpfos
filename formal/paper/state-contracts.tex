@@ -25,7 +25,11 @@ The original owner
 must establish the envelope initially, cover every writer and retain the
 original lock and lifetime discipline. A family includes every coexisting
 version, including retained handles and views; checking only the adjacent
-release is insufficient.
+release is insufficient. Separate component fragments naming the same object
+are checked against its first supplied original. Checking each fragment in
+isolation could admit incompatible writers even when each fragment is valid
+alone. \lean{Replacement.StateContract.checkDomain} checks their combined
+members; unrelated object domains keep their own original.
 
 \begin{theorem}[Checked shared-state non-interference]
 \lean{Replacement.StateContract.checked_mutual_preservation} derives preservation
@@ -34,11 +38,15 @@ of each peer's accepted state from the finite check and source-store coverage.
 peer's entry condition from the original accepted state.
 \lean{Replacement.StateContract.checked_family_covers} lifts this to all
 admitted versions.
+\lean{Replacement.StateContract.checked_grouped_family_covers} proves this
+coverage when components supply separate fragments for one domain.
 With memory separation, \lean{Replacement.StateContract.checked_cross_scope_noninterference}
 then preserves the original and every peer's accepted states and projects every scope to
 its own execution, allowing foreign writes only through declared shared data.
 \lean{Replacement.StateContract.checked_infinite_noninterference} proves the
 same statement at every point of an infinite interleaving.
+\lean{Replacement.StateContract.checked_grouped_cross_scope_noninterference}
+connects the finite domain check to guarantee 3 for the combined source-user set.
 \end{theorem}
 The relational private-memory statement is
 \lean{Replacement.StateContract.private_memory_unobservable}. These statements

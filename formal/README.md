@@ -965,7 +965,10 @@ queue discovery, compiler or JIT theorem is inferred.
 `Core/StateContract.lean` supplies finite scalar checks for mutual writes and
 initial-state implication, permitting different accepted intervals. It proves
 mutual peer preservation, admission of current data, family coverage, and
-guarantee 3 for finite and infinite
+coverage across separately supplied component fragments sharing an object
+domain. `checkDomain` and `checked_grouped_cross_scope_noninterference` connect
+the finite domain check to guarantee 3 for their combined source-user set.
+It proves guarantee 3 for finite and infinite
 interleavings. The private-memory theorem is relational. The source/BTF
 reader and runtime integration are documented in
 [`runtime/link/state_contract.md`](../runtime/link/state_contract.md).

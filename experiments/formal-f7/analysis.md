@@ -10,7 +10,9 @@ F7 is complete for the scalar contract form below. The source reader, runtime
 admission hooks and Lean theorem are committed in `9fec3f75b7`. This report
 records the real-object fixture and its limits. The continuation admits different
 input invariants by separating mutual write preservation from initial-state
-implication; equal accepted ranges are no longer required.
+implication; equal accepted ranges are no longer required. The latest repair
+checks all fragments naming one object against its first original, so separate
+components cannot hide an incompatible writer in a locally valid family.
 
 ## Setup
 
@@ -63,7 +65,10 @@ stronger certificate. This does not change compilation or a program's tier.
 separately proves that the original invariant implies the peer's entry
 condition. Families start with the original: every writer stays within its
 envelope, which establishes every peer's accepted states. This proves peer
-preservation without assuming transitivity between adjacent releases. A
+preservation without assuming transitivity between adjacent releases. Separate
+component fragments naming the same object share the first original, even
+when other object domains occur between them. Both the C rule-link checker
+and V's Python binding/update admission apply this rule. A
 read-only original and a narrower peer can have compatible future stores yet
 fail initial-state implication; the host control rejects that admission.
 
@@ -79,6 +84,10 @@ directions from the finite contract check and source-store coverage.
 `checked_initial_acceptance` establishes the peer's entry condition without
 reading live data.
 `checked_family_covers` supplies the common invariant certificate.
+`checkDomain` checks the combined members of separately supplied component
+fragments. `checked_grouped_family_covers` and
+`checked_grouped_cross_scope_noninterference` connect that finite check to
+the combined source-user set and guarantee 3.
 `checked_cross_scope_noninterference` and `checked_infinite_noninterference`
 prove guarantee 3 for finite and infinite histories, preserving both the
 original and every peer's invariant, conditional on memory separation and
@@ -88,13 +97,15 @@ original unmediated `execute`; no contract lookup occurs in it.
 
 ## Results
 
-The final execution is `results/formal-f7-distinct/kvm-1/`; its command, serial stream,
+The final execution is `results/formal-f7-domains/kvm-1/`; its command, serial stream,
 exported output, verifier log and seven check CSVs remain untracked there.
 Each attempt is retained in [results.csv](results.csv).
 
 | Check | Result |
 |---|---|
 | Different accepted ranges admitted through the real rule link | Original 0..7; peer 0..15 with stores 0..3; pass |
+| Separate component fragments naming the same object, interleaved with another domain | Compatible inode/socket fragments admitted; incompatible singleton writers refused, EPROTO |
+| Independent object with a wider accepted/write range (host) | Admitted without conflating domains |
 | Compatible future stores but insufficient initial-state implication (host) | Rejected before publication |
 | Inode and socket incompatible versions valid alone, rejected beside old | Pass, EPROTO with peer-invariant reason |
 | Rejection preserves rule epoch, program and both initial object values | Pass |
@@ -103,8 +114,8 @@ Each attempt is retained in [results.csv](results.csv).
 | Concurrent updates preserve both accepted-state contracts | Pass |
 | Current data remains accepted after rule removal; views restore and module unloads | Pass |
 | Workload state updates | 7,680, plus two retained-data rollback updates |
-| Exported guest checks | 17,150 passed |
-| Full `make test` | Exit 0: 1,765 host tests passed, 26 skipped; 360 compiler tests passed, 198 unsupported |
+| Exported guest checks | 17,153 passed |
+| Full `make test` | Exit 0: 1,794 host tests passed, 33 skipped; 363 compiler tests passed, 198 unsupported |
 | Current source/BTF reader controls, Lean and paper builds | Pass |
 
 The workload has 128 alternating rounds and 512 concurrent updates per scope,
@@ -134,6 +145,28 @@ The continuation's full run passes in
 `results/formal-f7-distinct/make-test.log`; its focused C/Python, Lean and paper
 logs are in that same raw directory.
 
+The fragment regression first failed in
+`results/formal-f7-domains/before.log`: an incompatible singleton family
+reached the host publication stub, despite naming the same object as the old
+reader. This is a host diagnostic, not execution of unsafe kernel methods.
+The corrected guest supplies four interleaved fragments for the two real
+objects. Compatible fragments publish; locally valid incompatible inode and
+socket writers are refused before the rule link changes. The same concurrent,
+visibility and retained-data rollback workload then passes.
+
+The first full run for this repair failed while native-entry, AOT-constant
+and guest-memory tests or their source changed in the shared checkout.
+Their current focused recovery passes in `results/formal-f7-domains/recovery.log`.
+The next full run passed its host tests but two compiler tests read NUL bytes
+in the shared kernel BTF header. The subsequent focused compiler retry passed
+without an F7 code change; the current header was intact. Both failures remain
+in `make-test.log` and `make-test-final.log`. The final complete command exits
+zero in `results/formal-f7-domains/make-test-verified.log`. The focused F7,
+Lean and paper results are respectively `focused-final.log`, `formal-final.log`
+and `paper-verified.log` in that directory. The paper's first two launch
+attempts used an unavailable executable name and then its directory; the
+retained executable path succeeds.
+
 ## Limits
 
 This is a scalar interval checker. It does not prove arbitrary relational
@@ -150,13 +183,16 @@ Memory separation must follow from the actual recorded verifier guarantees,
 or be assumed for Native/trusted code. The observation model excludes timing,
 scheduler and termination channels. Privileged raw BPF syscalls and legacy
 interfaces do not enforce honest source summaries or complete supplied
-families; automatic discovery of all Linux writers is not established.
+families; automatic discovery of all Linux writers is not established. Grouping
+covers the families supplied in one admission. Owners must name aliases with
+the same object domain and include every retained writer.
 
 ## Conclusion
 
 For the supported contract form, separately checking mutual writes and
 initial-state implication admits distinct accepted intervals, preserves every
 peer's invariant and gives guarantee 3
-under the explicit source and ownership premises. Real inode and socket
+under the explicit source and ownership premises. Separate component
+fragments share one original invariant for each object domain. Real inode and socket
 execution exercises this through all three binding paths, including rejection
 of a self-consistent change that the retained old reader cannot accept.

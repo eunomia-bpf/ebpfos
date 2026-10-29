@@ -40,8 +40,10 @@ first source argument. Locks and lifetime are obligations of its original
 caller, not inferred or added by this reader.
 
 After code loading, `rt_kernel_rule_link_state` checks each version against
-the original in its `rt_state_family`. A family starts with the original,
-then every version that can run beside it, including retained
+the first original supplied for its object domain. Families supplied by
+different components can name the same object; they share that original
+instead of being checked in isolation. A family starts with the original,
+then versions that can run beside it, including retained
 handles, queued work and cached views. Fields have a canonical common order.
 `rt_state_compatible` requires equal layouts, meanings and entry protocols,
 and checks every store against both versions' accepted ranges. The accepted
@@ -71,6 +73,11 @@ malicious privileged loader are not established by this interface.
 steps preserve the original invariant and every admitted peer's invariant,
 and each scope projects to its own
 execution with only declared shared writes from other scopes.
+`checkDomain` checks every member across component fragments naming the same
+object; `checked_grouped_family_covers` and
+`checked_grouped_cross_scope_noninterference` connect that finite domain check
+to the combined source-user set and guarantee 3. A locally valid singleton
+cannot hide a writer that violates another fragment's reader invariant.
 `private_memory_unobservable` gives the relational private-memory result.
 The source-summary connection, complete writer coverage, initial invariant,
 locking/atomicity, object lifetime and compiler/JIT correctness are explicit

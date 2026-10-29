@@ -115,6 +115,27 @@ int main(void) {
  assert(rt_kernel_rule_link_state(1, 0, 1, &family, 1, &error) == -1);
  assert(errno == EPROTO && calls == 1);
  assert(!strcmp(error.reason, "writer leaves peer invariant"));
+ /* Independent component families can name the same live object. Splitting
+  * the incompatible writer into its own family must not publish it. */
+ const struct rt_state_contract *alone[] = {&incompatible};
+ struct rt_state_family split[] = {{good, 2}, {alone, 1}};
+ assert(rt_kernel_rule_link_state(1, 0, 1, split, 2, &error) == -1);
+ assert(errno == EPROTO && calls == 1);
+ assert(!strcmp(error.reason, "writer leaves peer invariant"));
+ const struct rt_state_contract *peer[] = {&compatible};
+ split[1].versions = peer;
+ assert(rt_kernel_rule_link_state(1, 0, 1, split, 2, &error) == 42);
+ assert(calls == 2);
+ /* An independent object may use a wider state range. Domain grouping must
+  * cross interleaved fragments without conflating different allocations. */
+ struct rt_state_contract other = incompatible;other.object = "other-object";
+ const struct rt_state_contract *independent[] = {&other};
+ struct rt_state_family interleaved[] = {{good, 2}, {independent, 1}, {peer, 1}};
+ assert(rt_kernel_rule_link_state(1, 0, 1, interleaved, 3, &error) == 42);
+ assert(calls == 3);
+ interleaved[2].versions = alone;
+ assert(rt_kernel_rule_link_state(1, 0, 1, interleaved, 3, &error) == -1);
+ assert(errno == EPROTO && calls == 3);
  /* Post-state compatibility alone is insufficient for current data. A
   * read-only original can retain 4..7 even if future writes stay in 0..3. */
  struct rt_state_field readonly = original.fields[0], narrow = compatible.fields[0];
@@ -154,3 +175,12 @@ int main(void) {
         admit(library, [[summaries['compatible'], summaries['original']]])
     with pytest.raises(OSError, match='writer leaves peer invariant'):
         admit(library, [[summaries['original'], summaries['compatible'], summaries['incompatible']]])
+    admit(library, [[summaries['original']], [summaries['compatible']]])
+    with pytest.raises(OSError, match='writer leaves peer invariant'):
+        admit(library, [[summaries['original']], [summaries['incompatible']]])
+    independent = dict(summaries['incompatible'], object='other-object')
+    admit(library, [[summaries['original']], [independent], [summaries['compatible']]])
+    with pytest.raises(OSError, match='writer leaves peer invariant'):
+        admit(library, [[summaries['original']], [independent], [summaries['incompatible']]])
+    with pytest.raises(OSError, match='does not establish peer entry'):
+        admit(library, [[summaries['compatible']], [summaries['original']]])

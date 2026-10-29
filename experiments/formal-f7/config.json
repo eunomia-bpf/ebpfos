@@ -13,7 +13,7 @@
   "source": "runtime/tests/state_contract_methods.c",
   "compiler": "clang/LLVM 18.1.3",
   "btf": "immutable /workspaces/ptview-inputs/vmlinux checked against source member layouts; module encoded by pahole 1.31",
-  "changes": "original accepts 0..7; compatible peer accepts 0..15 and writes 0..3; incompatible peer accepts/writes 0..15. Mutual post-states and initial-state implication are checked separately.",
+  "changes": "original accepts 0..7; compatible peer accepts 0..15 and writes 0..3; incompatible peer accepts/writes 0..15. Mutual post-states and initial-state implication are checked separately. Separate component fragments naming one object share its first original, including interleaved domains; incompatible singleton families cannot evade the peer check.",
   "objects": "same live ext4 inode, held by controlled L7 inode handles and real ext4 opens for L6/L8; same Linux sk_alloc sock through distinct socket handles",
   "modes": [
     "L6 explicit owner resolution",
@@ -22,17 +22,18 @@
   ],
   "trust": "Native source methods; owner locking, lifetime, complete writers and initial-state obligations; verified selection rule",
   "limits": "scalar intervals; source reader and C checker not verified extraction; complete automatic Linux intake not claimed; retained vmlinux omits ext4_file_operations BTF VAR, so L7 uses a module handle table retaining the actual ext4 inode",
-  "final_run": "results/formal-f7-distinct/kvm-1",
+  "final_run": "results/formal-f7-domains/kvm-1",
   "verified_rule_programs": 1,
   "native_method_programs": 12,
   "trusted_method_programs": 0,
   "workload_method_steps": 7680,
   "retained_rollback_method_steps": 2,
-  "validated_guest_checks": 17150,
+  "validated_guest_checks": 17153,
   "validation": {
-    "make_test": "results/formal-f7-distinct/make-test.log: exit 0; host 1765 passed, 26 skipped; compiler 360 passed, 198 unsupported",
-    "focused": "results/formal-f7-distinct/focused-1.log: passed",
-    "formal": "results/formal-f7-distinct/formal-verified.log: passed",
-    "paper": "results/formal-f7-distinct/paper.log: passed"
+    "make_test": "results/formal-f7-domains/make-test-verified.log: exit 0; host 1794 passed, 33 skipped; compiler 363 passed, 198 unsupported",
+    "focused": "results/formal-f7-domains/focused-final.log: passed",
+    "formal": "results/formal-f7-domains/formal-final.log: passed",
+    "paper": "results/formal-f7-domains/paper-verified.log: passed",
+    "recovery": "results/formal-f7-domains/recovery.log and compiler-recovery.log: passed; both preceding complete failures retained"
   }
 }

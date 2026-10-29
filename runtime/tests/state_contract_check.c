@@ -150,9 +150,14 @@ int main(void)
   {.code=BPF_JMP|BPF_EXIT}};
  char log[65536]={};int rule=rt_kernel_rule_load(insns,sizeof(insns)/sizeof(insns[0]),log,sizeof(log),"f7_scope_rule");
  FILE *logs=fopen("/output/verifier.log","w");fputs(log,logs);fclose(logs);check("normal_verified_rule",rule>=0,1);
- const struct rt_state_contract *inode_ok[]={&inode_old,&inode_good},*sock_ok[]={&sock_old,&sock_good};
- const struct rt_state_contract *inode_no[]={&inode_old,&inode_bad},*sock_no[]={&sock_old,&sock_bad};
- struct rt_state_family families[]={{inode_ok,2},{sock_ok,2}};struct rt_state_error error;
+ /* Separate component fragments still describe the same two live objects.
+  * Every peer, including a locally valid bad singleton, must be compared
+  * against the original of its object across these interleaved fragments. */
+ const struct rt_state_contract *inode_original[]={&inode_old},*sock_original[]={&sock_old};
+ const struct rt_state_contract *inode_peer[]={&inode_good},*sock_peer[]={&sock_good};
+ const struct rt_state_contract *inode_no[]={&inode_bad},*sock_no[]={&sock_bad};
+ struct rt_state_family families[]={{inode_original,1},{sock_original,1},{inode_peer,1},{sock_peer,1}};
+ struct rt_state_error error;
  check("compatible_inode_accepts_more_inputs",inode_good.fields[0].accept_max>inode_old.fields[0].accept_max,1);
  check("compatible_sock_accepts_more_inputs",sock_good.fields[0].accept_max>sock_old.fields[0].accept_max,1);
  check("incompatible_inode_valid_alone",rt_state_compatible(&inode_bad,&inode_bad,&error),0);
@@ -160,14 +165,17 @@ int main(void)
  int file=open("/lower/data/shared",O_RDONLY),socketfd=socket(AF_MAX-2,SOCK_STREAM,0);
  check("initial_inode_open",file>=0,1);check("initial_sock_open",socketfd>=0,1);
  probe(file,0,F7_INIT);probe(socketfd,0,F7_INIT);
- int link=rt_kernel_rule_link_state(rule,versions,2,families,2,&error);check("compatible_rule_admitted",link>=0,1);
+ int link=rt_kernel_rule_link_state(rule,versions,2,families,4,&error);check("compatible_rule_admitted",link>=0,1);
+ check("compatible_split_domains_admitted",link>=0,1);
  struct bpf_link_info before={},after={};uint32_t size=sizeof(before);
  check("before_rule_info",bpf_link_get_info_by_fd(link,&before,&size),0);
- versions[1].operations_fds=(uintptr_t)maps[2];families[0].versions=inode_no;
- check("incompatible_inode_refused",rt_kernel_rule_link_state(rule,versions,2,families,2,&error),-1);
+ versions[1].operations_fds=(uintptr_t)maps[2];families[2].versions=inode_no;
+ check("incompatible_inode_refused",rt_kernel_rule_link_state(rule,versions,2,families,4,&error),-1);
+ check("incompatible_split_inode_refused",!strcmp(error.object,inode_old.object),1);
  check("inode_contract_errno",errno,EPROTO);check("inode_reason",!strcmp(error.reason,"writer leaves peer invariant"),1);
- families[0].versions=inode_ok;families[1].versions=sock_no;
- check("incompatible_sock_refused",rt_kernel_rule_link_state(rule,versions,2,families,2,&error),-1);
+ families[2].versions=inode_peer;families[3].versions=sock_no;
+ check("incompatible_sock_refused",rt_kernel_rule_link_state(rule,versions,2,families,4,&error),-1);
+ check("incompatible_split_sock_refused",!strcmp(error.object,sock_old.object),1);
  check("sock_contract_errno",errno,EPROTO);check("sock_reason",!strcmp(error.reason,"writer leaves peer invariant"),1);
  size=sizeof(after);check("after_rule_info",bpf_link_get_info_by_fd(link,&after,&size),0);
  check("failed_admission_keeps_epoch",after.kernel_rule.epoch,before.kernel_rule.epoch);

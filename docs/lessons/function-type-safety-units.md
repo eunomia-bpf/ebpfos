@@ -2,6 +2,18 @@
 
 Grouping Linux functions by subsystem or ops table is useful for loading and performance, but cannot grant memory write authority or decide all users of a shared layout.
 
+F7 reproduced the same boundary error in shared-state admission on October 29:
+two separately valid contract families named one object, but one writer left
+values outside the other reader's table bound. Independent family checks
+reached the publication stub in the host control. The C rule-link checker and
+V's Python admission now compare every fragment naming that object with its
+first original contract; unrelated domains retain their own original.
+The real ext4 inode/socket KVM control rejects the unsafe split and keeps the
+active rule and data unchanged. The finite-domain Lean check covers their
+combined source-user set. Evidence and trust limits are in
+[F7's completed report](../../experiments/formal-f7/analysis.md), with the
+before-fix failure retained in `results/formal-f7-domains/before.log`.
+
 ## What happened
 
 [b741552c](https://github.com/eunomia-bpf/ebpfos/commit/b741552c) on 2026-10-06 described functional components with owned data; [7a03732b](https://github.com/eunomia-bpf/ebpfos/commit/7a03732b) the same day made functions and types the safety units. The [M3 discovery history](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md) records ambiguous writers and field-name corrections. Current [design Components, data and versions](../design.md) explicitly says grouping grants no safety authority. Its Safety item 3 still uses component-owned-field wording; that residual wording is a documentation inconsistency, not evidence of a different implemented permission model.

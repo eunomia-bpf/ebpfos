@@ -35,7 +35,9 @@ def _contract(data):
 
 
 def admit(library, families):
-    """Each family starts with its original, then all retained co-running summaries.
+    """The first family for an object supplies its original. All later fragments
+    naming that object are checked against the same original, so splitting a
+    writer set across components cannot hide incompatible stores.
 
     Called only after actual program loading. Failure rejects a publication,
     never a compiled function or its verifier-selected tier.
@@ -43,13 +45,15 @@ def admit(library, families):
     check = library.rt_state_admit_peer
     check.argtypes = [C.POINTER(Contract), C.POINTER(Contract), C.POINTER(Error)]
     check.restype = C.c_int
+    originals = {}
     for family in families:
         if not family:
             raise ValueError('a shared-state family must include its original')
         contracts = [_contract(row) for row in family]
+        original = originals.setdefault(contracts[0].object, contracts[0])
         for peer in contracts:
             error = Error()
-            if check(C.byref(contracts[0]), C.byref(peer), C.byref(error)):
+            if check(C.byref(original), C.byref(peer), C.byref(error)):
                 detail = ': '.join(value.decode() for value in
                                    (error.object, error.field, error.reason) if value)
                 raise OSError(errno.EPROTO, detail)
