@@ -49,7 +49,7 @@ The entry harness must also use the native prototype's context slots. With a
 pointer first and a scalar second, slot zero supplies a pointer; treating it as
 the scalar produced `R2 is not a scalar`. The corrected harness takes the scalar
 from slot one. The independently checked global receives the actual native
-pointer when the journal publishes its entry; its wrapper is load scaffolding.
+pointer when the journal publishes its entry; its wrapper is load scaffolding. Native slots also require full-word alignment at code generation. The completed extraction transaction's frozen producer expanded an unaligned pointer slot into eight byte loads; allowing its first byte as scalar would neither admit offset one nor recover a typed pointer. The production codegen pass now retains the native slot alignment for full-word entry loads, while ordinary pointers and partial loads keep their original alignment. The first KVM fixture also tried narrowing a spilled typed pointer and failed the register-fill check; the corrected fixture compares whole pointer words and uses separate scalar values for observation. The withdrawn verifier proposal and failed fixture remain under `results/u-x4-context-scalars/` and `results/u-x4-context-slots/kvm/`; the passing run is `results/u-x4-context-slots/kvm-final/`. The old frozen producer and current entry builder differ, so these focused results establish no whole-image gain.
 
 The collection callback also exposed a prepared-image distinction: the older
 frozen epoch image rejected a later `R6` read after the Native prepare call.

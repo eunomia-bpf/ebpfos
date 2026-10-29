@@ -1,0 +1,1 @@
+# RUN: %python -c "import subprocess; from tests.toolchain import build; subprocess.run([str(build('whole_kernel/test_native_context_alignment.cpp'))],check=True)"

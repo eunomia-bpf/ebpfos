@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "bpf_spill_layout.h"
 #include "native_scalar_results.h"
+#include "native_context_alignment.h"
 #include "owned_types.h"
 #include "field_ranges.h"
 #include "readonly_results.h"
@@ -62,6 +63,7 @@ int main(int argc,char **argv) {
  if(!Triple(module->getTargetTriple()).isBPF() || module->getDataLayout()!=machine->createDataLayout()) {
   errs()<<"BPF codegen requires the lowered target and data layout\n";return 4;
  }
+ ebpfos::retainNativeContextSlotAlignment(*module);
  ebpfos::normalizeNarrowScalarResults(*module);
  ebpfos::owned_types::emit(*module);
  ebpfos::field_ranges::emit(*module);

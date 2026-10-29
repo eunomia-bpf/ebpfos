@@ -1,12 +1,14 @@
 {
   "item": "X4",
   "scope": "Latest completed verifier-first whole-image component transaction; distinct load targets, not the prior per-function source census or a new census.",
-  "source": "results/tier-w2/w2-transaction-v10/linked/tiers.json.gz",
-  "completed_source": "experiments/wk-whole-kernel/w2-tiers/analysis.md",
-  "unit": "normal-verifier rejected loaded entry programs",
-  "denominator": 3657,
+  "source": "results/extract/w2-kvm-entry/linked/tiers.json.gz",
+  "completed_source": "experiments/wk-whole-kernel/extract/runs.csv: w2-kvm-entry (completed raw transaction; final lane integration remains separate)",
+  "unit": "distinct load targets with a normal-verifier rejection, including whole native targets after both load attempts fail",
+  "denominator": 7577,
   "class_order": "class-order.csv",
-  "diagnostic_rule": "Use the retained verifier diagnostic. When fixed memory cannot erase typed write authority follows an optional BTF-description failure, rank that later actual caller check instead of the earlier nonterminating note. Keep all original raw diagnostics. A leading callx contract diagnostic is retained when the legacy parser would otherwise return statistics alone.",
-  "status": "The leading unresolved argument-size class remains active. Generic mandatory read profiles and void-pointer forwarding rules are merged, pass make test and work in KVM; whole-image gain remains unmeasured.",
-  "limits": "Component failure counts are not independent source-function verdicts or whole-image gain. No execution, replay or readback is run by this classification."
+  "diagnostic_rule": "Use explicit terminal context, replacement-result, implicit-native-argument and callx diagnostics after optional setup notes; otherwise use the shared verifier diagnostic parser. Normalize register numbers, numeric offsets and native callee symbols. Keep every raw diagnostic.",
+  "status": "The latest completed extraction transaction leads with context slot byte expansion. Its frozen producer differs from current trusted_entry.h, which already emits aligned slots. The generic production codegen rule repairs full-word unaligned loads at native context entries; fixture gain only, whole-image gain unmeasured. Earlier unresolved-size work remains merged.",
+  "limits": "Includes606 whole native targets after their trusted load also fails, alongside6971 trusted loaded targets. Neither category is an independent source-function count. Counts are from an existing completed receipt, not a new census, replay or admission delta.",
+  "loaded_trusted_targets": 6971,
+  "native_load_failure_targets": 606
 }

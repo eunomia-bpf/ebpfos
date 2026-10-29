@@ -1,86 +1,19 @@
 rank,failure_class,rejected_programs,record_source,status
-1,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,881,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,current class: preserve bounded scalar requirements through void-pointer forwarding
-2,native_call_permission: calling kernel function <symbol> is not allowed,684,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-3,return_abi: replacement requires a scalar or void result,510,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-4,btf_prototype: arg## fixed memory cannot erase typed write authority,503,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-5,callx_contract: callx requires a non-NULL function pointer loaded from a trusted BTF field,273,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-6,pointer_provenance: R# invalid mem access '<symbol>',252,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-7,field_authority: pointer store: field authority missing for func# type=# off=# size=#,172,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-8,"pointer_provenance: R# pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",55,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-9,memory_write_authority: pointer store: destination is not writable,40,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-10,"offset_bounds: R# unbounded memory access, make sure to bounds check any such access",32,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-11,memory_write_authority: R# cannot write into rdonly_untrusted_mem,25,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-12,offset_bounds: math between rdonly_mem pointer and register with unbounded min value is not allowed,25,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-13,memory_write_authority: R# cannot write into rdonly_mem,21,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-14,"pointer_provenance: R# pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",18,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-15,verifier_limit: The sequence of # jumps is too complex.,18,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-16,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,11,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-17,loop_bound: infinite loop detected at insn #,10,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-18,memory_bounds: access beyond struct rb_node at off # size #,8,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-19,no_diagnostic: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,8,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-20,ownership: R# must be referenced or trusted,7,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-21,"pointer_provenance: R# pointer arithmetic on ptr_or_null_ prohibited, null-check it first",6,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-22,"offset_bounds: R# is ptr_cpumask invalid variable offset: off=#, var_off=(0x0; 0x1ffffff8)",5,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-23,verifier_limit: BPF program is too large. Processed # insn,5,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-24,other: R# is ptr_rb_node invalid negative access: off=-#,4,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-25,attachment: Attaching fexit/fsession/fmod_ret to __noreturn function '<symbol>' is rejected.,3,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-26,memory_bounds: access beyond struct attribute at off # size #,3,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-27,memory_bounds: access beyond struct kobject at off # size #,3,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-28,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",3,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-29,offset_bounds: value -# makes rdonly_mem pointer be out of bounds,3,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-30,other: R# is ptr_callback_head invalid negative access: off=-#,3,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-31,other: R# is ptr_work_struct invalid negative access: off=-#,3,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-32,memory_bounds: access beyond struct bpf_map at off # size #,2,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-33,memory_bounds: access beyond struct bpf_operations_set at off # size #,2,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-34,memory_bounds: access beyond struct elf64_phdr at off # size #,2,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-35,memory_bounds: access beyond struct fwnode_handle at off # size #,2,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-36,"offset_bounds: R# is ptr_elf64_shdr invalid variable offset: off=#, var_off=(0x0; 0x3fffc0)",2,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-37,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,2,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-38,other: R# is ptr_device invalid negative access: off=-#,2,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-39,other: R# is ptr_fwnode_handle invalid negative access: off=-#,2,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-40,other: R# is ptr_kobject invalid negative access: off=-#,2,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-41,btf_prototype: Caller passes invalid args into func# ('<symbol>'),1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-42,"btf_prototype: arg## pointer type UNKNOWN  must point to scalar, or struct with scalar",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-43,memory_bounds: access beyond struct acpi_table_madt at off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-44,memory_bounds: access beyond struct btf_type at off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-45,memory_bounds: access beyond struct bus_dma_region at off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-46,memory_bounds: access beyond struct callback_head at off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-47,memory_bounds: access beyond struct constant_table at off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-48,memory_bounds: access beyond struct e820_table at off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-49,memory_bounds: access beyond struct list_head at off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-50,memory_bounds: access beyond struct pmu at off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-51,memory_bounds: access beyond struct power_supply_battery_ocv_table at off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-52,memory_bounds: access beyond struct power_supply_resistance_temp_table at off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-53,memory_bounds: access beyond struct power_supply_vbat_ri_table at off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-54,memory_bounds: access beyond struct serio_device_id at off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-55,memory_bounds: access beyond struct task_struct at off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-56,memory_bounds: access beyond struct vfsmount at off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-57,memory_bounds: access beyond the end of member frame (mend:#) in struct arg_track with off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-58,memory_bounds: access beyond the end of member nr_zones (mend:#) in struct pglist_data with off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-59,"offset_bounds: R# is ptr_acpi_device invalid variable offset: off=#, var_off=(0x0; 0x1fffffffe0)",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-60,"offset_bounds: R# is ptr_bpf_operations_set invalid variable offset: off=#, var_off=(0x0; 0x7fffffff8)",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-61,"offset_bounds: R# is ptr_btf_field_info invalid variable offset: off=#, var_off=(0x0; 0x1ffffffff8)",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-62,"offset_bounds: R# is ptr_bts_buffer invalid variable offset: off=#, var_off=(0x0; 0x1fffffffe0)",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-63,"offset_bounds: R# is ptr_cpumask invalid variable offset: off=#, var_off=(0x0; 0xffffff8)",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-64,"offset_bounds: R# is ptr_hid_parser invalid variable offset: off=#, var_off=(0x0; 0xffffffff)",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-65,"offset_bounds: R# is ptr_input_dev invalid variable offset: off=#, var_off=(0x0; 0x1ffffff8)",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-66,"offset_bounds: R# is ptr_insn invalid variable offset: off=#, var_off=(0x0; 0xff)",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-67,"offset_bounds: R# is ptr_pglist_data invalid variable offset: off=#, var_off=(0x0; 0x7ffffffffc0)",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-68,"offset_bounds: R# is ptr_pid invalid variable offset: off=#, var_off=(0x0; 0xffffffff0)",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-69,"offset_bounds: R# is ptr_pt_regs invalid variable offset: off=#, var_off=(0x0; 0xff)",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-70,"offset_bounds: R# is ptr_range invalid variable offset: off=#, var_off=(0x8; 0x7fffffff0)",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-71,"offset_bounds: R# is ptr_task_struct invalid variable offset: off=#, var_off=(0x0; 0x18)",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-72,"offset_bounds: R# is ptr_topo_scan invalid variable offset: off=#, var_off=(0x0; 0x3fffffffc)",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-73,"offset_bounds: R# is ptr_ucounts invalid variable offset: off=#, var_off=(0x0; 0x7fffffff8)",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-74,"offset_bounds: R# is ptr_uni_pagedict invalid variable offset: off=#, var_off=(0x0; 0xf8)",1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-75,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-76,other: R# is ptr_device_driver invalid negative access: off=-#,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-77,other: R# is ptr_inode invalid negative access: off=-#,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-78,other: R# is ptr_lruvec invalid negative access: off=-#,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-79,other: R# is ptr_sched_entity invalid negative access: off=-#,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-80,other: R# is ptr_timer_list invalid negative access: off=-#,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-81,pointer_member_access: cannot access ptr member prog with moff # in struct bpf_verifier_env with off # size #,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-82,pointer_provenance: R# tried to subtract pointer from scalar,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-83,return_abi: At subprogram exit R# is not a scalar result (untrusted_ptr_),1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-84,return_abi: Global function __xas_next() return value not void or scalar. Only those are supported.,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-85,return_abi: Global function __xas_prev() return value not void or scalar. Only those are supported.,1,results/tier-w2/w2-transaction-v10/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+1,program_context: invalid bpf_context access off=# size=#,6215,results/extract/w2-kvm-entry/linked/tiers.json.gz,current class: retain full native context slot loads in production codegen
+2,return_abi: replacement requires a scalar or void result,700,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+3,variadic_abi: The function <symbol> with variable args is unsupported.,549,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+4,native_call_permission: calling kernel function <symbol> is not allowed,47,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+5,call_structure: recursive call from <symbol> to <symbol>,15,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+6,memory_write_authority: R# cannot write into rdonly_mem,11,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+7,pointer_provenance: R# invalid mem access '<symbol>',9,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+8,native_argument_contract: source C call <symbol> requires an implicit-argument contract,8,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+9,callx_contract: callx requires a non-NULL function pointer loaded from a trusted BTF field,7,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+10,attachment: Attaching fexit/fsession/fmod_ret to __noreturn function '<symbol>' is rejected.,4,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+11,no_diagnostic: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,3,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+12,"pointer_provenance: R# pointer arithmetic on ptr_or_null_ prohibited, null-check it first",2,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+13,"offset_bounds: R# unbounded memory access, make sure to bounds check any such access",2,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+14,ownership: R# must be referenced or trusted,1,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+15,offset_bounds: value -# makes rdonly_mem pointer be out of bounds,1,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+16,field_authority: pointer store: field authority missing for func## type=# off=# size=#,1,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+17,loop_bound: infinite loop detected at insn #,1,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+18,other: R# is ptr_hlist_node invalid negative access: off=-#,1,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes

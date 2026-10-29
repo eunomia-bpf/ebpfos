@@ -1,0 +1,31 @@
+{
+  "item": "X4",
+  "status": "Production compiler rule merged with complete make test and focused KVM passing; X4 and whole-image gain remain open.",
+  "failure_records": "../x4-component-contracts/config.json",
+  "leading_class": "6215 context-access failures among7577 distinct normally rejected load targets:6971 remain trusted and606 stay native after both load attempts fail. Trusted loaded targets alone contribute6163 of those context failures.",
+  "cause": "The saved FSE_buildDTable_wksp object reconstructs native pointer slots from eight byte loads. Its frozen producer emits unaligned full-word IR loads. Current trusted_entry.h already uses aligned loads; this rule also preserves the ABI at final production codegen for other full-word entry loads.",
+  "rule": "Retain eight-byte alignment for full i64/pointer loads at constant nonnegative eight-byte offsets from the sole native tracing context argument. Only exclusive native-context entry definitions qualify. Ordinary functions, callable/escaped entries, freplace buffer arguments, narrow/atomic reads, non-context bases and unaligned offsets are excluded. The upstream verifier still checks slot existence and pointer type.",
+  "implementation": [
+    "tools/componentizer/whole_kernel/native_context_alignment.h",
+    "tools/componentizer/whole_kernel/bpf_codegen.cpp"
+  ],
+  "compiler": "Shared production LLVM BPF driver, LLVM 18; candidate source commit supplies header and hook. Stock llc-18 is the paired previous unaligned producer, not an archived whole-image compiler.",
+  "kernel": {
+    "image": "/workspaces/u-inputs/x4-readonly-arguments/after/bzImage",
+    "source": "e715dbfe557eb1f45ecded7dc6cabfb9ec826edf plus retained c55b45ecf patch",
+    "change": "None for this rule; unchanged prepared KVM image. Current shared kernel HEAD is not the tested image identity."
+  },
+  "inputs": "/workspaces/u-inputs/x4-context-slots",
+  "raw": "results/u-x4-context-slots",
+  "focused": {
+    "unit": "20 C++ cases; unchanged IR instruction count/volatile/type, idempotence and ABI exclusions",
+    "KVM": "13 loads in one guest: three aligned references and three repaired packed loads execute eight vfs_getattr observations each, no mismatch; three old packed objects and four unsafe contexts reject without execution. Native C packed reads over three aligned words preserve complete values. This checks slot reads and typed pointer equality, not a whole Linux function equivalence."
+  },
+  "failed_attempts": [
+    "results/u-x4-context-scalars: proposed scalar-context verifier rule withdrawn and reverted when actual object byte reconstruction showed it would not repair pointer slots; stopped build/suite have no completed verdict or candidate guest.",
+    "results/u-x4-context-slots/kvm: fixture tried partial stack reads of a typed spilled pointer and rejected invalid size of register fill; corrected fixture keeps every pointer word whole.",
+    "Initial full make test stopped without verdict after the compiler result collector disappeared and pool progress stalled; retained make-test-stopped.json and partial make-test.log. Workspace disk pressure was observed but no ENOSPC cause was established. Final suite logs on the node disk and copies completed output to results."
+  ],
+  "limits": "No new verifier, kernel code, product runtime instruction or runtime check. No whole-image gain or source-function admission claim. The largest class remains active until the authoritative refreshed transaction measures it. No X4 milestone analysis is written.",
+  "make_test": "results/u-x4-context-slots/make-test-final-exit.json; both host and compiler targets completed successfully"
+}
