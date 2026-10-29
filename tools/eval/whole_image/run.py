@@ -276,12 +276,19 @@ def packed_compiler_output(path, data, share=False):
         return packed(path, data)
     from cache import InvalidBlob
     identity = CACHE.blob(data)
+    def preserve_raw():
+        CACHE.atomic(path, lambda temporary: temporary.write_bytes(gzip.compress(data, compresslevel=6)))
+    if not CACHE.path('blobs', identity, '.gz').is_file():
+        return preserve_raw()
     try:
         body = CACHE.read_packed_blob(identity)
     except (InvalidBlob, FileNotFoundError):
         # The producer's real bytes are available here. Preserve damaged
         # cache evidence and repair it; never substitute an older output.
-        body = CACHE.read_packed_blob(CACHE.blob(data))
+        try:
+            body = CACHE.read_packed_blob(CACHE.blob(data))
+        except (InvalidBlob, FileNotFoundError):
+            return preserve_raw()
     if share:
         # Finished emitted units and load ELF inputs have no later rewrite. Replace
         # the output path, never write through an older cache-blob link.
@@ -868,6 +875,9 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
             # than letting one full-image reader consume all shared memory.
             from tools.eval.whole_image.function_selection import extraction_ranges
             for start,count,selected in extraction_ranges(inventory,reader_window):
+                if not selected and all(unit_id in cached for unit_id in range(start,start+count)
+                                        if unit_id in names):
+                    continue
                 argv = [build/'units', '--input', prepared, '--out', work, '--shard', str(index),
                     '--shards', str(shards)]
                 if selected:argv += ['--select',selected]
@@ -1997,6 +2007,54 @@ def resume_report(args):
     return identity['source_key']
 
 
+def resume_compilation(args):
+    """Finish an interrupted compile with its retained compiler and real rows."""
+    global CACHE, FROZEN_STAGES
+    run = args.resume_compilation.resolve()
+    previous_failure = run/'batch-failure.json.gz'
+    if previous_failure.exists():
+        previous_failure.rename(run/f'compilation-recovery-failure-{time.time_ns()}.json.gz')
+    build = ROOT/'.build/wk-whole-kernel'/run.name.removeprefix('wk-')
+    with gzip.open(run/'identity.json.gz', 'rt') as stream:
+        identity = json.load(stream)
+    with gzip.open(run/'prepared-image.json.gz', 'rt') as stream:
+        prepared_record = json.load(stream)
+    configure_image(args, identity)
+    args.verifier_scope = identity.get('verifier_scope', [])
+    from componentizer.scope.prepare import validate_options
+    validate_options(args)
+    from single_pass_benchmark import restore
+    FROZEN_STAGES = restore(build, run, {})
+    from cache import Cache
+    CACHE = Cache(ROOT/'results/wk-cache', run)
+    CACHE.context = prepared_record['context']
+    prepared = build/'resumed-prepared.bc'
+    try:
+        prepared.write_bytes(CACHE.read_blob(prepared_record['sha256']))
+    except FileNotFoundError:
+        # The bounded cache can omit this derived input while the active
+        # build still retains its original producer output.
+        prepared = next((path for path in build.rglob('*.bc')
+                         if path.stat().st_size == prepared_record['bytes'] and
+                         CACHE.file(path) == prepared_record['sha256']), None)
+        if prepared is None:
+            raise FileNotFoundError('retained prepared compilation input is missing')
+    with gzip.open(run/'functions.tsv.gz', 'rt') as stream:
+        inventory = list(csv.DictReader(stream, delimiter='\t'))
+    original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
+    completed = {}
+    for path in (run/'rows').glob('*.json.gz'):
+        with gzip.open(path, 'rt') as stream:
+            row = json.load(stream)
+        completed[int(row['id'])] = row
+    packed(run/'compilation-recovery.json.gz', json.dumps(dict(
+        completed_rows=len(completed), compiler_source_key=identity['source_key'],
+        protocol='retain the compiler, prepared input and completed rows; compile missing rows')).encode())
+    print(f'resume compilation {run}; retain {len(completed)} completed rows', flush=True)
+    rows = compile_all(build, run, prepared, inventory, args.jobs, args.limit, completed)
+    return finish_run(args, run, build, prepared, original, inventory, rows, identity['source_key'])
+
+
 def main():
     global CACHE
     p = argparse.ArgumentParser(description=__doc__)
@@ -2026,6 +2084,7 @@ def main():
     p.add_argument('--watch', action='store_true', help='rerun after tools/componentizer compiler changes')
     p.add_argument('--publish', action='store_true', help='commit and push the completed one-page report; --watch does this automatically')
     p.add_argument('--resume', type=Path, help='recover load preparation from a completed compilation checkpoint after a batch-driver repair')
+    p.add_argument('--resume-compilation', type=Path, help='restore the retained compiler and finish only missing compilation rows')
     p.add_argument('--resume-verification', type=Path, help='recover completed KVM loads and retry results lost by interrupted serial transport')
     p.add_argument('--resume-report', type=Path, help='report and audit saved completed KVM work; no compilation or new loads')
     args = p.parse_args()
@@ -2051,7 +2110,8 @@ def main():
         verification_after_failure = None
         try:
             key = source_key()
-            key = resume_report(args) if args.resume_report else resume_verification(args) if args.resume_verification else resume_loads(args) if args.resume else run_once(args)
+            key = resume_compilation(args) if args.resume_compilation else resume_report(args) if args.resume_report else resume_verification(args) if args.resume_verification else resume_loads(args) if args.resume else run_once(args)
+            args.resume_compilation = None
             args.resume_report = None
             if args.compare_stock:
                 # The paired arm freezes one compiler. Subsequent L1 watch

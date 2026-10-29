@@ -74,11 +74,12 @@ class CompileResults:
             graph = logdir/'native-source-graph.json.gz'
             if graph.is_file():
                 logs[graph.name] = graph.read_bytes()
-            self.cache.put(self.prefix_identity(input_hash),
+            saved = self.cache.put(self.prefix_identity(input_hash),
                            dict(kind='function-lowering-prefix',
                                 outputs=dict(unit=self.cache.file(output)),
                                 origin=str(self.cache.run)), logs)
-            self.cache.count('function_prefix_saved', False)
+            if saved:
+                self.cache.count('function_prefix_saved', False)
         return completed
 
     def resume(self, input_hash, work, logdir):
@@ -176,6 +177,5 @@ class CompileResults:
         if row['compiled']:
             outputs = dict(object=self.cache.blob(object_bytes), unit=self.cache.blob(unit_bytes))
         identity = self.identity(row['input_ir_hash'], self.prefixes[count-1])
-        self.cache.put(identity, dict(kind='function-compilation', row=row,
+        return self.cache.put(identity, dict(kind='function-compilation', row=row,
                                      outputs=outputs, origin=str(self.cache.run)), payload)
-        return True

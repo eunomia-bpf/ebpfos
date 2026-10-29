@@ -16,7 +16,7 @@ import time
 import uuid
 from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
 
-from tools.eval.whole_image.cache_budget import Budget, DEFAULT_BYTES
+from tools.eval.whole_image.cache_budget import Budget, CacheCapacityError, DEFAULT_BYTES
 MAX_CACHE_BYTES = DEFAULT_BYTES
 
 
@@ -303,6 +303,7 @@ class Cache:
             if backing.is_symlink() and not backing.exists():
                 backing.unlink()
         self.budget = Budget(self.root)
+        self.writes_disabled = False
         self.command_outputs = os.environ.get('EBPFOS_WK_CACHE_POLICY', 'full') != 'terminal'
 
     def file(self, path):
@@ -355,6 +356,9 @@ class Cache:
         return self.root/category/identity[:2]/(identity+suffix)
 
     def atomic(self, target, write):
+        cached = Path(target).absolute().is_relative_to(self.root.absolute())
+        if cached and self.writes_disabled:
+            return False
         # A partially migrated record backing can have a missing scratch
         # shard. Reads miss; a new measured record must still be writable.
         if target.parent.is_symlink() and not target.parent.exists():
@@ -363,7 +367,16 @@ class Cache:
         temporary = target.with_name(target.name+'.'+uuid.uuid4().hex+'.tmp')
         try:
             write(temporary)
-            self.budget.install(temporary, target)
+            try:
+                self.budget.install(temporary, target)
+            except CacheCapacityError:
+                # Offline reuse is optional. Keep producing real outputs in
+                # the run directory after the cache reaches its own budget.
+                with self.lock:
+                    self.writes_disabled = True
+                    self.counts['capacity_write_bypassed'] += 1
+                return False
+            return True
         finally:
             temporary.unlink(missing_ok=True)
 
@@ -483,8 +496,10 @@ class Cache:
                 archive.writestr('record.json', json.dumps(record, sort_keys=True),compress_type=ZIP_DEFLATED)
                 for name, data in (payload or {}).items():
                     archive.writestr(name,data,compress_type=ZIP_STORED if name.endswith('.gz') else ZIP_DEFLATED)
-        self.atomic(self.path('records', identity, '.zip'), write)
-        with self.lock: self.used.add(identity)
+        saved = self.atomic(self.path('records', identity, '.zip'), write)
+        if saved:
+            with self.lock: self.used.add(identity)
+        return saved
 
     def count(self, name, hit):
         with self.lock: self.counts[name+('_reused' if hit else '_executed')] += 1

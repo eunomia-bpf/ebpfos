@@ -71,6 +71,7 @@ class Results(unittest.TestCase):
                 inventory[519]['function']='interrupted'
                 class Extractor:
                     def __init__(self,text): self.stdout=io.StringIO(text)
+                    def poll(self): return 0
                     def wait(self): return 0
                     def poll(self): return 0
                 def extract(argv,**kwargs):

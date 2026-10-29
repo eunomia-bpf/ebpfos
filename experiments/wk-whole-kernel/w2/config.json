@@ -221,6 +221,7 @@
   "milestone_census": {
     "command": "EBPFOS_LIBBPF_ARCHIVE=/workspaces/wk-inputs/w2-context/census-libbpf.a python3 -m tools.eval run --kernel-build /workspaces/wk-inputs/w2-context/census-kernel --bpf-cpu v4 --verifier-scope A --verifier-scope B --verifier-scope C --verifier-scope D --verifier-scope E --verifier-scope F --jobs 4 --load-jobs 2 --guest-jobs 1 --batch-size 128 --retain-build",
     "raw": "results/wk-20261029T024158Z",
-    "scope": "separate canonical source compiler/verifier census; running"
+    "scope": "separate canonical source compiler/verifier census; running",
+    "recovery_command": "EBPFOS_LIBBPF_ARCHIVE=/workspaces/wk-inputs/w2-context/census-libbpf.a python3 -m tools.eval run --resume-compilation results/wk-20261029T024158Z --kernel-build /workspaces/wk-inputs/w2-context/census-kernel --bpf-cpu v4 --verifier-scope A --verifier-scope B --verifier-scope C --verifier-scope D --verifier-scope E --verifier-scope F --jobs 4 --load-jobs 2 --guest-jobs 1 --batch-size 128 --retain-build"
   }
 }
