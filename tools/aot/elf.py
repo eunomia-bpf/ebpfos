@@ -54,6 +54,22 @@ class ELF:
                                 if sym[3] == XINDEX else sym[3]
                                 for i, sym in enumerate(self.symbols)]
 
+    @classmethod
+    def empty(cls):
+        """Create a data-only native relocatable object."""
+        result = cls.__new__(cls)
+        ident = b'\x7fELF\x02\x01\x01' + b'\0'*9
+        result.header = [ident, 1, 62, 1, 0, 0, 0, 0, EHDR.size, 0, 0,
+                         SHDR.size, 4, 1]
+        result.sections = [Section([0]*10, b''),
+                           Section([0, 3, 0, 0, 0, 1, 0, 0, 1, 0], b'\0', '.shstrtab'),
+                           Section([0, 3, 0, 0, 0, 1, 0, 0, 1, 0], b'\0', '.strtab'),
+                           Section([0, 2, 0, 0, 0, SYM.size, 2, 1, 8, SYM.size],
+                                   b'\0'*SYM.size, '.symtab')]
+        result.shstr, result.symtab, result.extended = 1, 3, None
+        result.symbols, result.symbol_sections = [[0]*6], [0]
+        return result
+
     @staticmethod
     def string(data, offset):
         return data[offset:data.index(b'\0', offset)].decode('utf-8', errors='surrogateescape')

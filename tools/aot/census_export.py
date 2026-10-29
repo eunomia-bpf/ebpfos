@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 
 from tools.aot.elf import ELF
@@ -10,6 +11,7 @@ from tools.aot.elf import ELF
 
 def run(args):
     files = json.loads(args.files.read_text())
+    pools = json.loads(args.constant_pools.read_text()) if args.constant_pools else {}
     plan = Path(files['image.tsv']).read_text().splitlines()
     args.output.mkdir(parents=True, exist_ok=True)
     args.run.mkdir(parents=True, exist_ok=True)
@@ -21,9 +23,11 @@ def run(args):
         folder = args.output/label
         folder.mkdir(exist_ok=True)
         lines = plan[start:start + args.batch_size]
-        inputs = {}
-        for line in lines:
+        inputs, batch_pools = {}, {}
+        for index, line in enumerate(lines):
             fields = line.split('\t')
+            if files[fields[0]] in pools:
+                batch_pools[f'entry-{index}'] = pools[files[fields[0]]]
             for name in (fields[0], fields[4]):
                 if name != '-':
                     inputs[name] = files[name]
@@ -36,10 +40,23 @@ def run(args):
                    '--native', str(args.native), '--objtool', str(args.objtool),
                    '--config', str(args.config), '--source-config', str(args.source_config),
                    '--memory-mib', str(args.memory_mib), '--timeout-seconds', str(args.timeout_seconds)]
-        if args.collect_only:
+        if batch_pools:
+            (folder/'pools.json').write_text(json.dumps(batch_pools)+'\n')
+            command.extend(['--constant-pools', str(folder/'pools.json')])
+        timing_path = args.run/label/'timing.json'
+        completed = timing_path.is_file() and 'guest_seconds' in json.loads(timing_path.read_text())
+        collect = args.collect_only or (args.resume and completed)
+        if args.resume and not collect and (args.run/label).exists():
+            # A cancelled extraction can contain export.rc before the object
+            # files have arrived. Preserve it and run the unfinished guest.
+            suffix = 0
+            while (args.run/(label+f'.incomplete-{suffix:03d}')).exists():
+                suffix += 1
+            shutil.move(args.run/label, args.run/(label+f'.incomplete-{suffix:03d}'))
+        if collect:
             command.append('--collect-only')
-        (folder/('collect-command.json' if args.collect_only else 'command.json')).write_text(json.dumps(command)+'\n')
-        log_name = label+('-collect.log' if args.collect_only else '.log')
+        (folder/('collect-command.json' if collect else 'command.json')).write_text(json.dumps(command)+'\n')
+        log_name = label+('-collect.log' if collect else '.log')
         with (args.run/log_name).open('w') as stream:
             rc = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT).returncode
         if rc:
@@ -67,10 +84,13 @@ def main():
     for name in ('files', 'driver', 'kernel-image', 'run', 'output', 'native', 'objtool',
                  'config', 'source-config'):
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--constant-pools', type=Path)
     parser.add_argument('--batch-size', type=int, default=2048)
     parser.add_argument('--memory-mib', type=int, default=4096)
     parser.add_argument('--timeout-seconds', type=int, default=1200)
     parser.add_argument('--collect-only', action='store_true')
+    parser.add_argument('--resume', action='store_true',
+                        help='finish completed guest outputs and run only unfinished batches')
     args = parser.parse_args()
     if min(args.batch_size, args.memory_mib, args.timeout_seconds) <= 0:
         parser.error('batch size, memory and timeout must be positive')

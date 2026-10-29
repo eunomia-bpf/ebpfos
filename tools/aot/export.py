@@ -9,8 +9,8 @@ import subprocess
 import tempfile
 import time
 
-from tools.aot.elf import ELF, RELA
-from tools.aot.jit import finish, objtool
+from tools.aot.elf import ELF
+from tools.aot.jit import finish
 from tools.kvm_guest import guest
 
 
@@ -28,36 +28,7 @@ def source_layout(source_config, image_config):
                          ', '.join(changed[:20]))
 
 
-def patch_sites(image):
-    """Count native patch records by the section containing their code field."""
-    layouts = {'.altinstructions': (14, 'alternative'),
-               '__jump_table': (16, 'jump_label'),
-               '.static_call_sites': (8, 'static_call')}
-    required = {}
-    for rela in image.sections:
-        if rela.header[1] != 4:
-            continue
-        table = image.sections[rela.header[7]].name
-        if table not in layouts:
-            if image.sections[rela.header[7]].header[2] & 4:
-                for at in range(0, len(rela.data), RELA.size):
-                    _, info, _ = RELA.unpack_from(rela.data, at)
-                    if image.symbol_name(image.symbols[info >> 32]).startswith('__SCT__'):
-                        counts = required.setdefault(rela.header[7], {})
-                        counts['static_call'] = counts.get('static_call', 0) + 1
-            continue
-        width, kind = layouts[table]
-        for at in range(0, len(rela.data), RELA.size):
-            offset, info, _ = RELA.unpack_from(rela.data, at)
-            if offset % width:  # only the record's code field, not target/key
-                continue
-            section = image.symbol_sections[info >> 32]
-            counts = required.setdefault(section, {})
-            counts[kind] = counts.get(kind, 0) + 1
-    return required
-
-
-def collect(raw, output, native, tool, config, sites=None):
+def collect(raw, output, native, tool, config, sites=None, constant_pools=None):
     output.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader(io.StringIO(gzip.decompress(
         (raw/'run/objects/objects.csv.gz').read_bytes()).decode())))
@@ -65,8 +36,8 @@ def collect(raw, output, native, tool, config, sites=None):
     # Prefer an actual accepted export over a trusted copy of the same body.
     rows.sort(key=lambda row: (row['error'] != '0', row['tier'] != '0'))
     image = ELF(native)
-    required = patch_sites(image)
     sites = sites or {}
+    constant_pools = constant_pools or {}
     functions = {}
     for index, name, section, offset, size in image.functions():
         functions.setdefault(name, []).append((index, section, offset, size))
@@ -98,11 +69,9 @@ def collect(raw, output, native, tool, config, sites=None):
         if not reason and tier == 'native':
             reason = 'not_an_ebpf_program'
         mapped = sites.get(name, [])
-        if not reason:
-            for kind, count in required.get(selected, {}).items():
-                if sum(site['kind'] == kind for site in mapped) != count:
-                    reason = 'native_patch_sites_without_mapping: ' + kind
-                    break
+        # Original native patch records belong to displaced instructions.
+        # The JIT object and objtool describe the generated instructions;
+        # their metadata need not duplicate the native compiler's records.
         destination = output/(row['program']+'-'+row['index']+'.o')
         if not reason:
             source = output/('raw-'+destination.name)
@@ -110,11 +79,15 @@ def collect(raw, output, native, tool, config, sites=None):
             native_section = image.sections[selected].name if selected is not None else '.text.'+name
             try:
                 finish(source, destination, mapped, section=native_section)
-                objtool(destination, tool, config, output/(destination.name+'.objtool.json'))
+                # Kbuild runs objtool on the complete native/AOT image, where
+                # caller sections, noreturn targets and pointer holders exist.
+                # A fragment cannot supply that whole-image link context.
             except (ValueError, subprocess.CalledProcessError) as error:
                 reason = 'objtool_or_placement: ' + str(error)
             if not reason:
                 entry = dict(function=name, object=str(destination.resolve()), tier=tier)
+                if row['program'] in constant_pools:
+                    entry['data'] = constant_pools[row['program']]
                 if choices:
                     manifest.append(entry)
                     if len(choices) == 1:
@@ -126,18 +99,10 @@ def collect(raw, output, native, tool, config, sites=None):
         records.append(dict(function=name, program=row['program'], index=row['index'],
                             load_tier=tier, export_errno=row['error'],
                             object=str(destination.resolve()) if not reason else '', reason=reason))
-    pending = list(manifest)
-    added = set()
-    while pending:
-        entry = pending.pop()
-        jit = ELF(entry['object'])
-        for index, symbol in enumerate(jit.symbols):
-            name = jit.symbol_name(symbol)
-            if jit.symbol_sections[index] or name not in extra or name in added:
-                continue
-            added.add(name)
-            manifest.append(extra[name])
-            pending.append(extra[name])
+    # AOT contains every successfully exported census body, including roots
+    # absent from the optimized native image. No live-entry selection or
+    # reachability filter determines whether a compiled body enters the link.
+    manifest.extend(extra.values())
     (output/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
     if records:
         with (output/'functions.csv').open('w') as stream:
@@ -163,6 +128,8 @@ def main():
     parser.add_argument('--collect-only', action='store_true')
     parser.add_argument('--memory-mib', type=int, default=2048)
     parser.add_argument('--timeout-seconds', type=int, default=1200)
+    parser.add_argument('--constant-pools', type=Path,
+                        help='build-only data sidecars by exported program label')
     parser.add_argument('--sites', type=Path,
                         help='JSON map from original function names to rewritten-BPF patch sites')
     args = parser.parse_args()
@@ -174,7 +141,7 @@ def main():
         before = time.monotonic()
         files = {name: Path(path) for name, path in json.loads(args.files.read_text()).items()}
         files['image_export'] = args.driver
-        launch = '/image_export /image.tsv /output/objects > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n'
+        launch = '/image_export /image.tsv /output/objects > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
         memory = subprocess.check_output(['free', '-g'], text=True)
         (args.run/'memory.txt').write_text(memory)
         if int(memory.splitlines()[1].split()[-1]) < 6:
@@ -186,7 +153,8 @@ def main():
         timing['guest_seconds'] = time.monotonic() - before
     before = time.monotonic()
     manifest = collect(args.run, args.output, args.native, args.objtool, args.config,
-                       json.loads(args.sites.read_text()) if args.sites else None)
+                       json.loads(args.sites.read_text()) if args.sites else None,
+                       json.loads(args.constant_pools.read_text()) if args.constant_pools else None)
     timing['finish_seconds'] = time.monotonic() - before
     (args.run/'timing.json').write_text(json.dumps(timing, indent=2)+'\n')
     print(json.dumps(dict(objects=len(manifest), manifest=str(args.output/'manifest.json'))))

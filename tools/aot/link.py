@@ -4,6 +4,8 @@ import csv
 import io
 import json
 from pathlib import Path
+import subprocess
+import tempfile
 
 from tools.aot.elf import ELF
 from tools.aot.replace import replace_functions
@@ -51,7 +53,20 @@ def read_tiers(path):
 
 
 def link(source, output, record, *, census=None, replacements=None, btf_ids=None, record_sizes=None, decoder=None):
-    image = ELF(source)
+    # Resolve shared data groups with the ordinary ELF linker before editing
+    # function sections. Data is never compiled by this metadata editor.
+    pools = sorted({entry['data'] for entry in replacements or [] if entry.get('data')})
+    if pools:
+        with tempfile.TemporaryDirectory(prefix='aot-data-', dir='/var/tmp') as temporary:
+            base = Path(temporary)/'native-data.o'
+            flat = Path(temporary)/'constant-data.o'
+            subprocess.run(['ld.bfd', '-r', '--force-group-allocation',
+                            *pools, '-o', str(flat)], check=True)
+            subprocess.run(['ld.lld-18', '-r', str(source), str(flat),
+                            '-o', str(base)], check=True)
+            image = ELF(base)
+    else:
+        image = ELF(source)
     # Compiler-created subprograms have no displaced native definition. Seed
     # their actual exported text and symbols before resolving the complete
     # object set, then import their relocations through the same merge path.
