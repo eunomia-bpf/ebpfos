@@ -524,6 +524,19 @@ must cover the requested changed types. Each version then also supplies
 layouts and the migration report's source and destination layout hashes.
 Names and sizes alone are insufficient. All tentative old-layout relocations
 are discarded; the returned IR describes the requested physical layout.
+For a changed field meaning, add its source type to `epoch.meaning_changes`.
+The ordered preparation then requires the supplied owned population and
+conversion even if the source type and BTF hash are unchanged. It retains the
+structural classification as `layout_strategy` and selects `epoch`; neither
+offset relocation nor side storage implements a meaning conversion. For
+example, one unchanged enum can reinterpret its existing numeric values:
+`--field-enum` declares their reversible correspondence. The old and new BTF
+hashes remain equal; no semantic fact is inferred from them. Every named type
+must be selected explicitly or present in automatic discovery through the
+population's type correspondence. All its users must publish together.
+Omitting `meaning_changes` retains structural preparation, so merely supplying
+fallback epoch artifacts does not require an otherwise unnecessary conversion.
+
 `callbacks` names the generated forward/reverse BPF objects. Compile the
 ordinary versions and publish the full plan with these callbacks in one
 `ComponentEpoch`, using the existing entry-link operations.

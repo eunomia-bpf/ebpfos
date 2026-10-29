@@ -8,6 +8,7 @@ import struct
 import subprocess
 from tools.componentizer.tests.test_abi_frame_types import btf_types
 from tools.componentizer.tests.test_elf_types import sections
+from tests.compiler.btf import storage_size
 
 
 def main():
@@ -40,7 +41,7 @@ def main():
         ('forward', 'struct record; unsigned long read_record(const struct record *p) { return p != 0; }\n', True, 1),
         ('no-native-symbol', native.read_text().replace('read_record', 'unrelated'), True, 1),
         ('linked-symbol', native.read_text(), False, 1),
-        ('linked-void', 'unsigned long read_record(const void *p) { return *(const unsigned long *)p; }\n', False, 1),
+        ('linked-void', 'unsigned long read_record(const void *p) { return *(const unsigned long *)p; }\n', False, 2),
         ('linked-writer', 'struct record { unsigned long value; }; void read_record(struct record *p,unsigned long n) { p->value+=n; }\n', False, 1),
         ('linked-optional-writer', 'struct record { unsigned long value; }; void read_record(struct record *p,unsigned long n) { if(p)p->value+=n; }\n', False, 0),
         ('linked-tagged', 'unsigned long read_record(const unsigned long __attribute__((btf_type_tag("user"))) *p) { return *p; }\n', False, 0),
@@ -69,7 +70,17 @@ def main():
         types = btf_types(a.out / (label + '.o'))
         primary = {i for i,t in types.items() if t['kind']==12 and not t['name'].startswith('__ebpfos_')}
         tags = [entry for entry in types.values() if entry['kind'] == 17 and entry['target'] in primary and entry['name'] in ('arg:untrusted','arg:nonnull')]
-        assert len(tags) == expected and all(struct.unpack('<i', t['payload'])[0] == 0 for t in tags), (label,tags,expected)
+        # One pointer parameter can gain both non-NULL and read-only facts;
+        # the counter counts facts, while this list selects nullness tags only.
+        assert len(tags) == bool(expected) and all(struct.unpack('<i', t['payload'])[0] == 0 for t in tags), (label,tags,expected)
+        if label=='linked-void':
+            function=next(t for i,t in types.items()if i in primary)
+            prototype=types[function['target']]
+            pointer=types[struct.unpack_from('<II',prototype['payload'])[1]]
+            roles={t['name']for t in types.values()if t['kind']==17 and t['target']in primary}
+            assert {'arg:nonnull','arg:readonly'}<=roles,(label,roles)
+            assert storage_size(types,pointer['target'])==8,(label,pointer)
+
         assert not any(t['name']=='arg:trusted' for t in types.values() if t['kind']==17)
         run(label + '-before-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', a.out / (label + '.ll'), '-o', a.out / (label + '-before.o')])
         before = sections((a.out / (label + '-before.o')).read_bytes())[1]

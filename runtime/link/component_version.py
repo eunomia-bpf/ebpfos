@@ -180,6 +180,7 @@ class ComponentVersion:
         A version without a types map discovers changed named struct layouts
         from its old/new source BTF. Migration reports supply explicit renames;
         unmatched names refuse automatic mode. Source scope must be complete.
+        epoch.meaning_changes requests conversion even with an unchanged layout.
         Returns compiler IR for the ordinary versions and optional generated
         epoch callback objects. The caller compiles that IR in its selected tier
         and publishes the complete source-user plan through one ComponentEpoch.

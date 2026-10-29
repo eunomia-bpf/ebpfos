@@ -41,7 +41,7 @@ static void raw(const char *name,unsigned char bytes[96])
 static void snapshot(const char *name,int wide,unsigned int steps,unsigned int total)
 {
  unsigned char bytes[96];raw(name,bytes);unsigned long expected=0;
- static const int64_t old[]={-1,7,23},next[]={-9,1LL<<40,1LL<<41};
+ static const int64_t old[]={V_OLD_IDLE,V_OLD_READY,V_OLD_BUSY},next[]={V_NEW_IDLE,V_NEW_READY,V_NEW_BUSY};
  for(unsigned int i=0;i<6;++i){
   unsigned int phase=(i+steps)%3;unsigned long count=10+i+total;int64_t status;uint64_t observed;
   if(wide){struct v_enum_new value;memcpy(&value,bytes+i*16,16);status=value.status;observed=value.count;}

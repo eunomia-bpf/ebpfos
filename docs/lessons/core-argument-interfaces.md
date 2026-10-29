@@ -1,5 +1,15 @@
 # CO-RE access descriptions and native argument interfaces differ
 
+The [L5 meaning-conversion CSV](../../experiments/v-linking/l5/results.csv)
+retains a same-type, same-hash enum conversion that structural preparation
+previously treated as unchanged even with a supplied fallback epoch. BTF
+layout equality establishes no semantic equality. `epoch.meaning_changes`
+now requests the declared conversion explicitly; preparation retains the
+unchanged structural verdict and requires the existing ownership, complete
+publication and population contracts. The Native and verified conversion
+arms are separate from the Native ordinary versions. The enum correspondence
+is supplied meaning, not an inferred equivalence proof.
+
 A function compiled for a different record order needs the changed record on
 its preserve-access intrinsics. Its native entry still receives the running
 kernel's record. Keep the original pointed-to type on both the function's

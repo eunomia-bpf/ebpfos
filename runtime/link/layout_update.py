@@ -12,6 +12,8 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
     named structs from matching old/new BTF. New or removed names need explicit
     correspondences from the supplied migration reports, or explicit mode.
     The modules must contain exactly the source scope intended for that version.
+    epoch.meaning_changes explicitly requests conversion for types whose field
+    meanings change, including unchanged BTF layouts. BTF cannot infer meaning.
     All affected source users
     must be supplied. An epoch additionally needs the existing original-source
     ownership/publication plan and complete, disjoint population adapters.
@@ -23,8 +25,12 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
     if not versions:raise ValueError('layout versions required')
     ids=[v['component']['id']for v in versions]
     if len(set(ids))!=len(ids):raise ValueError('one version per component required')
+    meaning=epoch.get('meaning_changes',[])if epoch is not None else []
+    if not isinstance(meaning,(list,tuple))or any(not isinstance(n,str)or not n for n in meaning)or len(set(meaning))!=len(meaning):
+        raise ValueError('meaning changes need distinct source type names')
+    meaning=set(meaning)
     automatic=any('types'not in v for v in versions)
-    if not automatic and not any(v.get('types')for v in versions):raise ValueError('requested layout types required')
+    if not automatic and not meaning and not any(v.get('types')for v in versions):raise ValueError('requested layout types required')
     if automatic and any('types'not in v and not(v.get('old_btf')and v.get('new_btf'))for v in versions):
         raise ValueError('automatic layout discovery requires old and new source BTF')
     correspondences={}
@@ -45,7 +51,9 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
         (work/'layout-update.json').write_text(json.dumps(receipt,indent=2)+'\n')
     def refuse(reason):
         receipt.update(status='refused',reason=reason);save();raise ValueError(reason)
-    changes={};requires_epoch=False
+    if meaning and meaning-set(p['type']for p in epoch['populations']):
+        refuse('every meaning change needs a supplied migration population')
+    changes={};requires_epoch=bool(meaning)
     for index,version in enumerate(versions):
         folder=work/str(index);folder.mkdir(exist_ok=True)
         reference=Path(version['original_ir']).resolve();source=Path(version['new_ir']).resolve()
@@ -58,6 +66,13 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
         subprocess.run([tools/'layout-types',reference,source,report,
                         *(a+'='+b for a,b in sorted(requested.items())),*(['--discover']if discover else[]),*btf],check=True)
         types=json.loads(report.read_text())['types']
+        for record in types:
+            if record['type']in meaning:
+                # A layout hash says nothing about a field's meaning. Offset
+                # relocation and side storage cannot implement a declared
+                # semantic conversion, even when every byte layout is equal.
+                record.update(layout_strategy=record['strategy'],strategy='epoch',
+                              reason='declared meaning change requires migration')
         changed={t['type']:t for t in types if t['strategy']!='unchanged'}
         for name,record in changed.items():
             if name in changes and changes[name]!=record:
@@ -69,7 +84,7 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
                 # Representation changes, removals and renamed records cannot
                 # satisfy either earlier alternative, regardless of accesses.
                 receipt['attempts'].append(dict(component=ids[index],stage=name,
-                    report=dict(status='inapplicable',reason='requested representation needs migration')))
+                    report=dict(status='inapplicable',reason='requested meaning or representation needs migration')))
                 complete=False
                 continue
             output=folder/(name+'.bc');report=folder/(name+'.json')
@@ -99,6 +114,7 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
         complete&=set(changed)<=handled and all(t['strategy']in ['core','side']for t in changed.values())
         requires_epoch|=not complete
         receipt['versions'].append(dict(component=ids[index],ir=str(current),source_ir=str(source),types=types))
+    if meaning-set(changes):refuse('meaning change lacks a selected complete source type')
     if not requires_epoch:
         receipt.update(status='prepared',strategy='fields');save();return receipt
     if not changes:refuse('unsupported source use without a declared changed layout')

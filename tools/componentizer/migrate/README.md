@@ -89,7 +89,13 @@ With `--btf OLD.btf NEW.btf`, the shared source/BTF matcher also checks their
 complete native descriptions and returns the same layout hashes used by the
 migration generator. The Python orchestration passes IR to existing compiler
 tools; it emits no program bodies. A same-offset representation change cannot
-be mistaken for a successful empty relocation. Unsupported field uses can
+be mistaken for a successful empty relocation. `epoch.meaning_changes` names
+explicit meaning conversions that require the supplied owned epoch even when
+the source layouts and BTF hashes are identical. Structural equality is kept
+as `layout_strategy`, not treated as a proof of equal meaning. An enum-value
+correspondence can convert such a state and invert its current values through
+the existing BTF generator; source semantics and complete users remain caller
+contracts. Unsupported field uses can
 advance to a complete owned epoch; compiler crashes, malformed IR and backend
 failures cannot. An epoch discards tentative old-layout relocations in every
 component and returns the requested IR plus generated migration callback objects.

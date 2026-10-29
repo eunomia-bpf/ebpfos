@@ -52,6 +52,18 @@ exit "$module_rc"
     if mode=='verified':assert {'callback_tier','no_native_conversion'}<=names
     old=[-1,7,23];expected=b''.join(struct.pack('<iIQ',old[(i+2)%3],17+i,0)for i in range(6))
     assert read('final.bin')==expected
+    if os.environ.get('RT_ENUM_EPOCH_MEANING'):
+        layout=json.loads((inputs/'layout.json').read_text())
+        assert layout['old_type']==layout['new_type']=='v_enum_state'
+        assert layout['from']==layout['to']and layout['old_size']==layout['new_size']==16
+        receipt=json.loads((inputs/'layout-update.json').read_text())
+        assert receipt['strategy']=='epoch'
+        assert all(t['layout_strategy']=='unchanged'and t['old_version']==t['new_version']
+                   for v in receipt['versions']for t in v['types'])
+        if mode!='oracle':
+            forward=b''.join(struct.pack('<iIQ',[23,-1,7][i%3],10+i,0)for i in range(6))
+            assert read('forward.bin')==forward
+            assert read('forward.bin')!=read('repaired-old.bin')
     if mode!='oracle':
         for before,after in [('invalid-old','after-invalid-old'),('before-partial','after-partial'),('invalid-new','after-invalid-new')]:
             assert read(before+'.bin')==read(after+'.bin')

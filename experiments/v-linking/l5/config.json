@@ -2107,5 +2107,107 @@
       ]
     },
     "scope": "one index per supplied source module; retained complete named struct layouts and explicit migration type pairs; changed source/BTF descriptions matched before policy; existing BTF version hashes keep named pointers nominal, so changed pointees do not force holder storage migration; unmatched new/removed or ambiguous changed named records refuse automatic mode; stronger source alignment/member contracts not represented by a BTF layout change refuse; explicit maps retain selected-source behavior; auto inputs must cover the intended version, no anonymous/opaque or missing-source discovery and no ownership/lifetime/population proof; no selection/binding or ordinary-call changes; actual CO-RE and side-field ordinary bodies verified, separate Native argument oracle; epoch ordinary versions and source population adapters remain Native, with Native/verified callback arms; no whole-image census or gain claimed"
+  },
+  "declared_meaning_epoch": {
+    "inputs": "/workspaces/v-inputs/l5-meaning",
+    "raw": "/workspaces/repository/results/v-l5-meaning",
+    "source": "/workspaces/v-inputs/l5-module-args/kernel-source",
+    "kernel_image": "/workspaces/v-inputs/l5-meaning/bzImage",
+    "sdk": "/workspaces/v-inputs/l1/sdk",
+    "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "kernel": "frozen l5-module-args image: bee26eb6c2dfd34b722fc32686ef95e0fb37fd2f plus V module-argument namespaces/references and cold heap scratch; matching frozen SDK; no kernel change",
+    "loader": "compatible l5-enum loader retained under inputs/loader; current L6 selection code is neither edited nor exercised",
+    "layout": {
+      "type": "v_enum_state",
+      "old_version": "783239eb122dbc0442a17dcc02c9782b7168de2cb53fbea59ef75a2e607aced2",
+      "new_version": "783239eb122dbc0442a17dcc02c9782b7168de2cb53fbea59ef75a2e607aced2",
+      "old_bytes": 16,
+      "new_bytes": 16,
+      "declared_enums": [
+        {
+          "inverse_uses_current_value": true,
+          "new_field": "status",
+          "new_width": 32,
+          "old_field": "status",
+          "old_width": 32,
+          "unknown_values_refuse_before_stores": true,
+          "values": [
+            {
+              "new_bits": "23",
+              "new_name": "V_STATUS_BUSY",
+              "old_bits": "4294967295",
+              "old_name": "V_STATUS_IDLE"
+            },
+            {
+              "new_bits": "4294967295",
+              "new_name": "V_STATUS_IDLE",
+              "old_bits": "7",
+              "old_name": "V_STATUS_READY"
+            },
+            {
+              "new_bits": "7",
+              "new_name": "V_STATUS_READY",
+              "old_bits": "23",
+              "old_name": "V_STATUS_BUSY"
+            }
+          ]
+        }
+      ]
+    },
+    "host_before": {
+      "strategy": "fields",
+      "callbacks": false
+    },
+    "host_after": {
+      "strategy": "epoch",
+      "versions": 1
+    },
+    "publication_versions": 2,
+    "failures": {
+      "host_before": "initial diagnostic used Native schema IR; the BPF-only CO-RE pass stopped before the structural no-op; final canonical before/after uses matching BPF source IR",
+      "host01": "9 passed; the unselected-type diagnostic used Native schema IR and hit that same target refusal; schema corrected, host02 passed",
+      "first_make_test": "native-storage image packaging stopped with BPF IR required; 1 failed, 1689 passed, 11 skipped; compiler lit phase not reached; current-source focused rerun passed without V storage/packager changes, no exclusive cause assigned to the mutable shared checkout",
+      "prepare01": "missing enum tag aliases in optional meaning fixture; corrected",
+      "prepare02": "recompiling IR with C-only include flags tripped -Werror=unused-command-line-argument; diagnostic backend now suppresses only that irrelevant flag warning"
+    },
+    "contract_controls": "{\"cases\": [{\"case\": \"plain\", \"call_parameters\": 1, \"prototypes_recovered\": 0}, {\"case\": \"renamed\", \"call_parameters\": 1, \"prototypes_recovered\": 0}, {\"case\": \"wrong-field\", \"call_parameters\": 1, \"prototypes_recovered\": 0}, {\"case\": \"forward\", \"call_parameters\": 1, \"prototypes_recovered\": 0}, {\"case\": \"no-native-symbol\", \"call_parameters\": 1, \"prototypes_recovered\": 0}, {\"case\": \"linked-symbol\", \"call_parameters\": 1, \"prototypes_recovered\": 0}, {\"case\": \"linked-void\", \"call_parameters\": 2, \"prototypes_recovered\": 0}, {\"case\": \"linked-writer\", \"call_parameters\": 1, \"prototypes_recovered\": 0}, {\"case\": \"linked-optional-writer\", \"call_parameters\": 0, \"prototypes_recovered\": 0}, {\"case\": \"linked-tagged\", \"call_parameters\": 0, \"prototypes_recovered\": 0}, {\"case\": \"linked-escape\", \"call_parameters\": 1, \"prototypes_recovered\": 0}], \"executable_bytes_unchanged\": true, \"no_native_trust_added\": true, \"writer_nonnull_requirement_preserved\": true, \"optional_and_qualified_views_excluded\": true, \"escaping_memory_receives_no_native_identity\": true, \"unmatched_records_gain_no_native_identity\": true, \"linked_private_spellings_supported\": true, \"forward_source_record_retained\": true, \"idempotent_contracts\": true, \"stock_admission_claim\": false}\nPASS: tools/componentizer/tests/test_btf_renamed_functions.py\n{\"readonly_primitive_inputs\": 6, \"executable_bytes_unchanged\": true, \"addresses_and_null_calls_preserved\": true, \"source_tagged_inputs_keep_their_contracts\": true, \"writable_scalar_outputs\": 18, \"conditional_stores_preserved\": true, \"closed_writer_calls_preserved\": true, \"mismatched_and_offset_callees_excluded\": true, \"module_order_independent\": true, \"atomic_operations_and_ordering_preserved\": true, \"null_sensitive_outputs_excluded\": true, \"no_IR_nonnull_inference\": true, \"source_pointees_and_widths_retained\": true, \"idempotent\": true, \"stock_admission_claim\": false, \"active_and_inactive_null_calls_refused\": false, \"required_ABI_survives_one_body_extraction\": false}\nPASS: tools/componentizer/tests/test_btf_readonly_memory.py",
+    "compiler_phase_failure": "readonly and renamed-function controls still expected the previous pre-profile contracts; updated controls assert exact eight/sixteen-byte bounds, nullness and unchanged code and pass the registered helpers; no U rule changed",
+    "host": "...........                                                              [100%]\n11 passed in 21.92s",
+    "guest": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "--guest",
+        "--kernel-image=/workspaces/v-inputs/l5-meaning/bzImage",
+        "--guest-results=/workspaces/repository/results/v-l5-meaning/guest01",
+        "runtime/tests/test_enum_epoch_kvm.py"
+      ],
+      "environment": {
+        "RT_ENUM_EPOCH_INPUTS": "/workspaces/v-inputs/l5-meaning",
+        "RT_ENUM_EPOCH_MEANING": "1"
+      },
+      "rc": 0,
+      "seconds": 14.76938949432224
+    },
+    "checks": {
+      "guest01/native/run/checks.csv.gz": 267,
+      "guest01/oracle/run/checks.csv.gz": 83,
+      "guest01/verified/run/checks.csv.gz": 275
+    },
+    "make_test": {
+      "rc": 2,
+      "seconds": 1394.6316051660106,
+      "summaries": [
+        "========= 1691 passed, 11 skipped, 110 deselected in 845.17s (0:14:05) =========",
+        "Testing Time: 546.34s",
+        "Total Discovered Tests: 550",
+        "Unsupported: 198 (36.00%)",
+        "Passed     : 350 (63.64%)",
+        "Failed     :   2 (0.36%)"
+      ]
+    },
+    "scope": "explicit meaning_changes with source/BTF-matched types in supplied modules; same enum, record, offsets and BTF hash, but declared reversible numeric interpretation; caller-supplied diagnostic ownership/publication plan and six private static objects; actual returned whole Native provider IR compiled through the normal backend, linked with BTF-generated Native conversions; separate Native oracle, Native epoch and verified epoch boots; snapshot/commit/restore and ordinary versions remain Native; verified arm has two verified callback programs and zero Native conversions; cold preparation only, no selection/binding/component construction changes and no ordinary checks; no inferred meaning, ownership, full-source intake, complete lifetime/population proof or whole-image gain"
   }
 }
