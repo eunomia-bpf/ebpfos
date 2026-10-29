@@ -27,7 +27,7 @@ if(NOT LLVM_BPF_SOURCE OR LLVM_BPF_SOURCE STREQUAL "auto")
   file(REMOVE_RECURSE "${LLVM_BPF_SOURCE}")
   file(MAKE_DIRECTORY "${LLVM_BPF_SOURCE}")
   file(COPY "${upstream}/" DESTINATION "${LLVM_BPF_SOURCE}")
-  foreach(name native-abi.patch enum-forward.patch stack-args.patch unreachable-exit.patch bit-counts.patch native-varargs.patch)
+  foreach(name native-abi.patch enum-forward.patch stack-args.patch unreachable-exit.patch bit-counts.patch native-varargs.patch native-call-clobbers.patch)
     execute_process(COMMAND patch --batch -p5 -i "${CMAKE_CURRENT_SOURCE_DIR}/${name}"
                     WORKING_DIRECTORY "${LLVM_BPF_SOURCE}" RESULT_VARIABLE error)
     if(error)

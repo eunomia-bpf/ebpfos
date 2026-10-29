@@ -45,3 +45,8 @@ existing native stack-argument calling convention carries extra arguments.
 Definitions without a live `va_start` need only their fixed prefix. Other
 argument-list layouts reach a backend diagnostic. Full variadic BTF prototypes
 are retained; their frame layout currently requires trusted preparation.
+
+`native-call-clobbers.patch` includes the sixth native argument register in
+the implicit definitions of direct and indirect calls. Register allocation
+then preserves incoming values that remain in use after a call, including
+32-bit aliases. The native x86 ABI places this caller-clobbered value in R9.
