@@ -1158,3 +1158,10 @@ Recorded 2026-10-29.
 - docs/measurement.md now fixes the six numbers: definitions, compiled, running as eBPF from boot, verified, live-replaceable and native by cause.
 - MEASURE runs the one command; it is a dedicated agent that builds no mechanism.
 - Mechanism agents no longer measure or report counts, and the coordinator's tasks no longer ask them to.
+
+> 现在还有啥没做? 重复在测量的能不能停掉重新派发任务? 任务整理一下?
+
+Recorded 2026-10-29.
+- WK's re-measurement census is stopped.
+- Every active agent's task file is rewritten as one clean item, with the earlier layered instructions removed.
+- The roster is in docs/implementation.md (Lanes). FORMAL takes F8, execution contexts.
