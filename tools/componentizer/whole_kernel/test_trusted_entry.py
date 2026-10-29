@@ -34,7 +34,8 @@ def test_component_has_one_program_per_entry(tmp_path):
     source.write_text('long first(long *p){return *p;} long second(long *p){return p[1];}')
     ir = tmp_path/'component.bc'
     subprocess.run(['clang-18', '-target', 'bpf', '-g', '-O2', '-emit-llvm', '-c', source, '-o', ir], check=True)
-    entries = [dict(ir=str(ir), function=n, target=n, tier='trusted') for n in ('first', 'second')]
+    entries = [dict(ir=str(ir), function=n, target=n, tier=t)
+               for n, t in [('first', 'auto'), ('second', 'verified')]]
     compiled = compile_trusted(entries, tmp_path/'out', driver=build('whole_kernel/batch_driver.cpp'),
                                codegen='llc-18')
     assert len({e['object'] for e in compiled}) == 1

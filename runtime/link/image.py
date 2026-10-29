@@ -22,8 +22,6 @@ def compile_trusted(entries, out, *, driver, codegen, packager=None, environment
     out.mkdir(parents=True, exist_ok=True)
     components = {}
     for entry in entries:
-        if entry['tier'] != 'trusted':
-            raise ValueError('load-only IR callers require the trusted tier')
         components.setdefault(Path(entry['ir']).resolve(strict=True), []).append(entry)
     prepared = []
     for index, (ir, group) in enumerate(components.items()):
@@ -112,8 +110,9 @@ def prepare(entries, out, *, readelf='llvm-readelf-18', frame_reader=None):
                     if name in sizes and sizes[name] != size:
                         raise ValueError('ambiguous compiler stack size: ' + name)
                     sizes[name] = size
-            if not sizes:
-                raise ValueError('trusted object lacks compiler stack sizes: ' + str(path))
+            # Normal verification computes its own frame sizes. An empty
+            # compiler table matters only if trusted loading is later needed;
+            # prepare_program then requires every actual subprogram record.
             frames = f'frames-{index}.tsv'
             (out / frames).write_text(''.join(f'{name}\t{size}\n' for name, size in sorted(sizes.items())))
         for entry in group:

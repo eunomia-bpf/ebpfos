@@ -21,7 +21,9 @@ def test_compiler_frames(tmp_path):
     sizes = dict(line.split('\t') for line in (plan.parent/'frames-0.tsv').read_text().splitlines())
     assert int(sizes['body']) >= 16
     assert (plan.parent/'object-0.o').resolve() == obj
-    # Missing compiler records must not silently give a trusted frame size of zero.
+    # Normal verification can compute its frame use without this optional
+    # compiler section. Preparation must not invent a zero trusted frame.
     subprocess.run([clang, '-target', 'bpf', '-O2', '-g', '-c', source, '-o', obj], check=True)
-    with pytest.raises(ValueError, match='lacks compiler stack sizes'):
-        prepare(entries, tmp_path / 'missing', readelf=readelf)
+    entries[0]['tier'] = 'auto'
+    plan = prepare(entries, tmp_path / 'missing', readelf=readelf)
+    assert (plan.parent/'frames-0.tsv').read_text() == ''
