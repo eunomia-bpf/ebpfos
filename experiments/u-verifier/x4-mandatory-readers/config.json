@@ -1,6 +1,6 @@
 {
   "item": "X4",
-  "status": "compiler code checkpoint; focused and paired KVM pass; full make test integration retry pending; X4 active",
+  "status": "generic compiler requirement emission merged; full make test and paired KVM pass; X4 active",
   "failure_class": "caller argument contracts: first in latest completed verifier ranking",
   "reference": "../x4-required-calls/class-order.csv",
   "rule": "The existing fixed-readonly upstream rule also serves mandatory original-source scalar reads. The compiler describes the complete source object as a checked read-only entry requirement, including direct call chains, before other argument profiles are emitted.",
@@ -13,12 +13,12 @@
   "kernel_scope": "The recorded patched upstream image is reused unchanged; no new verifier, kernel build or runtime check.",
   "execution": "Unannotated scalar forwarding executes7, original nullable source executes9 and scalar-record forwarding executes12, matching separate native source executables. The retained previous compiler rejects the scalar forwarding object on the same image. Required NULL, short map extent and explicit probe-only provenance reject without execution. The previous read-only argument regression also passes.",
   "ir": "llvm-diff preserves original executable source operations; the host test retains machine-byte, idempotence and reversed-module-order checks.",
-  "diagnostic": "Earlier full runs hit component UAPI/native_types.h include updates and an outdated equal-storage array negative. The corrected array negative uses a different extent. The last full host run fails only the old retained-pointer-load negative, which conflicts with the current migration implementation/test. The latest retry is pending. Initial specialized-record input and explicitly stopped known-stale suite remain separate from final KVM evidence.",
+  "diagnostic": "Earlier suites captured transient UAPI/native_types.h include updates and stale array/retained-pointer negative fixtures. The native-array negative now uses a genuinely different byte extent; the current migration negative matches retained-pointer-load support. A known-stale suite was explicitly stopped and supplies no full verdict. The final full retry passes. The initial specialized record input supplied no execution evidence; the final forwarding input executes successfully.",
   "raw": "results/u-x4-mandatory-readers",
   "release": "results/u-x4-mandatory-readers/kvm-final",
   "inputs": "/workspaces/u-inputs/x4-mandatory-readers",
   "full_test": "results/u-x4-mandatory-readers/make-test-latest.log",
   "gain": "Focused unannotated scalar forwarding fixture gain only. Whole-image gain and Linux-function admission unmeasured. X4 remains active; re-rank on WK refresh without waiting.",
   "csv": "../runs.csv",
-  "tests": "Focused caller/source-fact and readonly-memory controls pass, including optional and nullable exclusions, source bounds, machine bytes, module order and idempotence. Final paired compiler KVM and the preceding readonly-argument regression pass. Full make test has been run; its last failure is the retained-layout migration test, which was updated in the shared tree after this run imported it. A complete make -k test retry is running; no full-suite pass claimed."
+  "tests": "make -k test PYTHON=/workspaces/u-inputs/test-venv/bin/python LIT_JOBS=4 completed successfully: host and compiler targets pass. Focused caller/source-fact and readonly-memory checks, original executable IR/bytes, optional/nullable exclusions, module order and idempotence pass. Final paired compiler KVM and preceding readonly-argument regression pass."
 }
