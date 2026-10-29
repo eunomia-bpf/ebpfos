@@ -1030,3 +1030,7 @@ Recorded 2026-10-29. The operator is questioning whether versions should be sele
 > (approving the AOT proposal) 我觉得现在就派 assistant 去做?
 
 Recorded 2026-10-29. The kernel image is built ahead of time from eBPF, with verification and JIT compilation at build time, and boots from it. This replaces the P8 loader and handoff. Two temporary assistant agents start now: AOTJIT works on the JIT's AOT mode (A1) and AOTLINK on the image link and boot (A2). The coordinator also proposed a late-binding model for version selection; that proposal still awaits the operator's decision.
+
+> (approving the late-binding proposal) 就这样, 也去做
+
+Recorded 2026-10-29. Version selection is late binding: versions are bound to nothing, a verified rule program chooses versions per operation, and binding points resolve lazily and cache the result in place, with epoch invalidation. A temporary assistant agent, LATEBIND, implements it (L6).

@@ -10,7 +10,7 @@ Superseded wording stays in git history. The Lean development is indexed in [REA
 
 The subject is a running system with these properties:
 - it is concurrent and shares memory;
-- several versions of its code run at once, each bound in a scope: global, per process or cgroup, or per object;
+- several versions of its code run at once. A binding rule over each operation's context (global, per process or cgroup, per object, or any other rule) selects among them, resolved late at binding points;
 - versions are switched and rolled back while the system runs.
 
 The questions are which guarantees such a system keeps, and whether they can be obtained by static checks alone, with nothing checked or mediated at run time.
@@ -33,7 +33,7 @@ The full positioning is in [../docs/related-work/](../docs/related-work/).
 
 Each guarantee below is obtained by static checks, with no run-time checks.
 
-1. **Spatiotemporal version consistency (the floor).** Every execution is equivalent to one in which each logical operation runs entirely under one version configuration, the one of its scope. A logical operation is a syscall, an operations-table call on an object, or an interrupt handler.
+1. **Spatiotemporal version consistency (the floor).** Every execution is equivalent to one in which each logical operation runs entirely under one version configuration, the one resolved at its outermost binding point. A logical operation is a syscall, an operations-table call on an object, or an interrupt handler, together with the deferred work it queues.
 2. **Per-scope refinement.** Each scope behaves as if it had its own system running its own versions. Shared state interacts only through declared contracts.
 3. **Cross-scope non-interference.** A version bound in one scope cannot change what another scope observes, except through declared shared data and within its contract. This needs memory safety, which the verified tier provides. For the trusted and native tiers it holds under a stated trust assumption.
 4. **Switch linearizability.** A switch takes effect at one instant per scope. Every logical operation lies entirely before it or entirely after it.
@@ -94,7 +94,7 @@ Every obligation is checked automatically on real code at link or deploy time. I
 | inverse held by the runtime | Unlink and rollback: the previous generation of each entry, the old tables, inverse migrations, and code kept until the stack check retires it. |
 | fiber and lifecycle | One binding of a component version in a scope. Inactive = loaded; Reloading = link transaction in progress; Active = linked; Unloading = unlink or rollback. |
 | committed view | The resolution, at link time, of each callee entry and type version the version depends on. |
-| realms | Binding scopes. |
+| realms | Binding rules and the operations they resolve. |
 | ordering theorem | A version links only when every dependency is provided. A provider is not unlinked while a linked dependent resolves it. |
 | resolution coherence | A link transaction aborts and rolls back if a dependency changes underneath it. |
 
