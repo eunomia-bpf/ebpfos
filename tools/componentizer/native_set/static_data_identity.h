@@ -17,6 +17,7 @@ class StaticDataIdentities {
   std::map<std::string,Area> areas;
   struct Interval { std::string name; uint64_t address,bytes; };
   std::vector<Interval> intervals;
+  std::map<uint64_t,std::vector<std::string>> localAddresses;
   bool valid=false,staticSymbols=false;
 public:
   explicit StaticDataIdentities(const char *path) {
@@ -62,6 +63,8 @@ public:
       entry.valid=entry.allocated && kind==ELF::STT_OBJECT && native.getBinding()==ELF::STB_LOCAL;
       if(entry.allocated && kind==ELF::STT_OBJECT && entry.bytes)intervals.push_back({name->str(),entry.address,entry.bytes});
     }
+    for(auto &[name,entry]:symbols)
+      if(entry.valid && entry.count==1 && entry.bytes)localAddresses[entry.address].push_back(name);
     valid=true;
   }
   bool contains(llvm::StringRef name,uint64_t bytes)const {
@@ -154,8 +157,8 @@ public:
   std::optional<StaticAllocation> allocationAt(uint64_t address,uint64_t bytes)const {
     if(!valid || !bytes)return {};
     std::optional<StaticAllocation> result;
-    for(auto &[name,entry]:symbols)if(entry.valid && entry.count==1 &&
-        entry.address==address && entry.bytes==bytes) {
+    auto found=localAddresses.find(address);if(found==localAddresses.end())return {};
+    for(auto &name:found->second)if(auto &entry=symbols.at(name);entry.bytes==bytes) {
       if(result)return {};
       result=StaticAllocation{name,entry.section,entry.offset,bytes};
     }
@@ -166,12 +169,9 @@ public:
   }
   std::optional<StaticAllocation> allocationAt(uint64_t address)const {
     if(!valid)return {};
-    uint64_t bytes=0;
-    for(auto &[name,entry]:symbols)if(entry.valid && entry.count==1 &&
-        entry.address==address && entry.bytes) {
-      if(bytes)return {};
-      bytes=entry.bytes;
-    }
+    auto found=localAddresses.find(address);
+    if(found==localAddresses.end() || found->second.size()!=1)return {};
+    uint64_t bytes=symbols.at(found->second[0]).bytes;
     // Resolve the actual ELF extent, retaining the existing identity and
     // overlap checks. The caller must separately prove its storage layout.
     return allocationAt(address,bytes);

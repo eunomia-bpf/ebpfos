@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Keep the original initialized Linux object and its C declaration. Readers
-// bind that native allocation; no initializer is installed in a private map.
+// Keep original IR storage when present and the configured C declaration.
+// Assembly-defined objects need only the declaration; storage stays native.
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Verifier.h"
@@ -14,8 +14,7 @@ int main(int argc,char **argv)
  LLVMContext context;SMDiagnostic error;
  auto source=parseIRFile(argv[1],error,context),reader=parseIRFile(argv[2],error,context);
  if(!source||!reader)return 3;
- auto *global=source->getGlobalVariable(argv[3],true);
- if(!global||!reader->getGlobalVariable(argv[3],true))return 4;
+ if(!reader->getGlobalVariable(argv[3],true))return 4;
  if(Linker::linkModules(*source,std::move(reader))||verifyModule(*source,&errs()))return 5;
  std::error_code ec;raw_fd_ostream output(argv[4],ec);if(ec)return 6;
  WriteBitcodeToFile(*source,output);return 0;

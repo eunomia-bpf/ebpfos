@@ -71,9 +71,13 @@ inline std::vector<ComputedScalar> computedScalarVariables(const char *path,BTF 
           located=!dwarf_getlocation_attr(&location,ops,&absolute) &&
               !dwarf_formaddr(&absolute,&address);
         }
-        // Stack/register locations cannot describe a native allocation.
-        // Avoid resolving their entire type graphs only to discard them below.
-        unsigned id=!located?0:count==1?directTypes.find(type):scalarType(scalarType,type,0);
+        auto directAllocation=located && count==1?allocations.allocationAt(address):
+            std::optional<StaticAllocation>{};
+        // The caller already keeps an existing VAR. Neither a local location
+        // nor an already described allocation needs its DWARF graph resolved.
+        bool needed=located && (count!=1 || (directAllocation &&
+            image.find(BTF_KIND_VAR,directAllocation->name).empty()));
+        unsigned id=!needed?0:count==1?directTypes.find(type):scalarType(scalarType,type,0);
         auto bytes=id?btf__resolve_size(image.data,id):0;
         std::vector<StorageValueOperation> expression;
         for(size_t i=1;i<count;++i)expression.push_back({ops[i].atom,ops[i].number});
@@ -97,7 +101,7 @@ inline std::vector<ComputedScalar> computedScalarVariables(const char *path,BTF 
           else id=0;
         }
         if(located && id && bytes>0 && (count==1 || encoded || identityScalarStorage(expression,bytes)))
-          if(auto allocation=count==1?allocations.allocationAt(address):allocations.allocationAt(address,bytes);
+          if(auto allocation=count==1?directAllocation:allocations.allocationAt(address,bytes);
               allocation && (count!=1 || allocatedStorageExtent(image,id,allocation->bytes))) {
             auto [entry,inserted]=selected.emplace(allocation->name,ComputedScalar{*allocation,id,count==1,encoded});
             if(!inserted && (entry->second.type!=id || entry->second.encoded!=encoded))ambiguous.insert(allocation->name);

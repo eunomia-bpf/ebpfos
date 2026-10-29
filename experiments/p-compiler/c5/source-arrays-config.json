@@ -5,7 +5,9 @@
     "component_records": "experiments/wk-whole-kernel/census-by-component/results.csv",
     "function_records": "results/wk-20261029T024158Z/compile.zip",
     "class_table": "experiments/p-compiler/c5/class-order.csv",
-    "qualification": "Completed component and function records keep native storage first for P. Cause counts overlap. No replay or new whole-image gain is claimed."
+    "qualification": "EXTRACT now reaches native storage in 6412 component failures involving 8747 functions; storage remains P first. Retained W2 compilation and overlapping component memberships do not measure this current rule or sum to unique-function admission gains.",
+    "refreshed_component_records": "experiments/wk-whole-kernel/extract/component-failure-classes.csv",
+    "refresh_commit": "145dd8739759463c208339237c20d1ff25ea79b2"
   },
   "rule": "Retain the original configured C array declaration, including an unspecified outer bound. Derive that bound from one real sized native ELF allocation. Match the C element type against the native BTF type graph; append ARRAY/modifier/VAR/DATASEC records before native ID resolution. Complete the source declaration in the compiler while retaining its source scope, attributes and executable uses. No initializer or accessor is installed.",
   "limits": "Missing/ambiguous native allocations or C element types still supply no typed description. This class checkpoint is not a completed whole-image census or a completed C5 item.",
@@ -28,8 +30,8 @@
   ],
   "host_controls": {
     "command": "WK_NATIVE_PAHOLE=/workspaces/ebpfos-p-inputs/c5/native-pool-encoder/pahole python3 -m pytest tools/componentizer/native_set/test_source_array_storage.py",
-    "raw": "results/p-c5/array-host-v7.log",
-    "result": "7 passed; correct ordinary/incomplete/multidimensional/typedef/merged-section storage; wrong bounds, element layout, aliases and tags do not override the native type or affect independent readers"
+    "raw": "results/p-c5/array-host-v8.log",
+    "result": "7 passed after address indexing; original C types and ELF bounds, dimensions, typedefs, merged sections, conflicting layouts/bounds and aliases/tags; unchanged reader IR"
   },
   "prepared_inputs": {
     "candidate": "/workspaces/ebpfos-p-inputs/c5/native-declarations",
@@ -38,11 +40,37 @@
     "kernel_source": "/workspaces/ebpfos-p-inputs/c4/record-result-source",
     "kernel_build": "/var/tmp/ebpfos-p/c4/result-kernel-build",
     "declaration_source": "tools/componentizer/native_set/array_native_reader.c",
-    "codegen": "/workspaces/ebpfos-p-inputs/c5/bit-count-codegen-v2"
+    "codegen": "/workspaces/ebpfos-p-inputs/c5/bit-count-codegen-v2",
+    "native_encoder": "/workspaces/ebpfos-p-inputs/c5/native-pool-encoder/pahole"
   },
-  "kvm": "pending: independently verified page-table-array reader compared with native C against actual init_top_pgt, with no copied allocation",
-  "full_suite": "make -j2 test PYTHON=python3 LIT_JOBS=4 running; primary log /var/tmp/ebpfos-p/c5/make-test-source-arrays-v1.log",
+  "kvm": {
+    "raw": "results/p-c5/source-array-guest-v2/flexible-native",
+    "result": "4096 native/BPF comparisons, no errors; 4096 nonzero native results; ordinary tier; independent global reader; scope options none; zero static caller-context fallbacks",
+    "source_array": "init_top_pgt: actual configured pgd_t declaration and actual native allocation, no copied initializer",
+    "setup_failure": "v1 stopped before KVM because llvm-extract removes an unused external declaration. Fixture now accepts the configured reader declaration for assembly-defined storage; production compiler and verifier still decide binding.",
+    "seconds_including_build": 145.66
+  },
+  "full_suite": "v1 passed 1795 host and all 361 compiler cases, with two stale-backend native-varargs failures; both pass on the merged native-varargs backend. v2 stopped to parallelize host tests. v3 make -j2 test PYTHON=/var/tmp/ebpfos-p/c5/parallel-python LIT_JOBS=4 is running with the current backend, the same Python 3.12/pytest 9.2.0 and packages, and four xdist host workers. No C5 completion claim yet.",
   "whole_image_gain": "unmeasured; WK owns the next milestone census",
   "preparation_failures": "The first fixture wrapper returned no pahole version and Kbuild disabled BTF. Stopped only that preparation tree; restored the exact lane build configuration and made the fixture wrapper forward --version to the real native encoder. Product compiler and native kernel source unchanged by that repair. A duplicate standalone DWARF scan was stopped while the same producer continued in the final native link.",
-  "producer_performance": "Resolve a DWARF type graph only after an actual native-address location exists. The old code discarded every stack/register variable later; this moves that same condition ahead of type lookup. No new storage candidate is added by the optimization."
+  "producer_performance": "A native-address index retains the exact local-symbol, size, uniqueness and overlap decisions. Existing VARs and locations with no native allocation are discarded before their DWARF type graph is resolved, as they already were in the final appender. No controlled timing gain is claimed.",
+  "direct_storage_controls": {
+    "raw": "results/p-c5/source-arrays-direct-storage-v2.log",
+    "result": "18 cases pass; native DWARF type/layout/qualifier/alias controls preserve exact bindings and reader bodies",
+    "seconds": 17.41
+  },
+  "image_preparation": {
+    "raw": "results/p-c5/source-array-native/link-v7.log",
+    "seconds": 137.85,
+    "source": "same native vmlinux.o and frozen full source IR; no Linux body change",
+    "producer": "clang++-18 -O2, same production C++ storage completer; address index retains original exact identity/overlap rules",
+    "resolver": "Existing production retained-BTF path: --preserve-ids, existing native contracts and per-CPU layout retained, ordinary ID patching still runs. Fresh preparation tried to append the same per-CPU view and failed (-22) in v6.",
+    "interrupted_preparations": "v2-v5 were stopped while redundant DWARF/type/symbol scans ran; not passing builds or isolated performance comparisons."
+  },
+  "function_tiers": "experiments/p-compiler/c5/source-arrays-functions.csv",
+  "full_suite_backend": "/workspaces/compile2-inputs/native-varargs-codegen",
+  "backend_selection_controls": {
+    "variadic": "results/p-c5/current-varargs-control.log: 7 passed",
+    "counts_and_frames": "results/p-c5/current-counts-frame.log: 3 passed"
+  }
 }

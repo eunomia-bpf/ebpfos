@@ -28,6 +28,12 @@ before the final helper ran. Forward that query to the real configured native
 encoder, and restore the saved configuration after such a failed preparation.
 The retained-type completion itself still uses the existing C++ storage tool.
 
+Starting from finalized native BTF also requires the existing retained-resolution
+path: preserve its IDs and retain its native contracts and per-CPU layout.
+Fresh resolution tried to append the same per-CPU view again and refused it.
+ID resolution and patching still run; the production relinker already selects
+this mode when it receives retained BTF.
+
 These are build-command errors, separate from native BTF allocation descriptions
 and verifier acceptance. Preserve the failed guests and actual helper commands;
 a host link or a larger reservation does not establish a working KVM image.
