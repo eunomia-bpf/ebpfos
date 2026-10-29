@@ -9,6 +9,8 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import struct
+import sys
 
 
 def compile_trusted(entries, out, *, driver, codegen, packager=None, environment=None):
@@ -93,26 +95,34 @@ def prepare(entries, out, *, readelf='llvm-readelf-18', frame_reader=None):
             destination.symlink_to(path)
         frames = '-'
         if any(e['tier'] in ('trusted', 'auto') for e in group):
-            if frame_reader:
-                sizes = frame_reader(path)
-                records = []
-            else:
-                result = subprocess.run([readelf, '--elf-output-style=JSON', '--stack-sizes', path],
-                                    check=True, capture_output=True, text=True)
-                records = json.loads(result.stdout)[0]['StackSizes']
+            try:
+                if frame_reader:
+                    sizes = frame_reader(path)
+                    records = []
+                else:
+                    result = subprocess.run([readelf, '--elf-output-style=JSON', '--stack-sizes', path],
+                                        check=True, capture_output=True, text=True)
+                    records = json.loads(result.stdout)[0]['StackSizes']
+                    sizes = {}
+                for record in records:
+                    value = record['Entry']
+                    for name in value['Functions']:
+                        size = value['Size']
+                        if not isinstance(size, int) or not 0 <= size <= 0xffffffff:
+                            raise ValueError('invalid compiler stack size: ' + name)
+                        if name in sizes and sizes[name] != size:
+                            raise ValueError('ambiguous compiler stack size: ' + name)
+                        sizes[name] = size
+            except (ValueError, KeyError, IndexError, TypeError, StopIteration,
+                    struct.error, FileNotFoundError, subprocess.CalledProcessError) as error:
+                # This legacy table is optional for normal verification and
+                # for C4's complete BTF frame contracts. Never retain partial
+                # or guessed sizes after a decoder failure.
+                print(f'{path}: legacy compiler frames unavailable: {error}', file=sys.stderr)
                 sizes = {}
-            for record in records:
-                value = record['Entry']
-                for name in value['Functions']:
-                    size = value['Size']
-                    if not isinstance(size, int) or not 0 <= size <= 0xffffffff:
-                        raise ValueError('invalid compiler stack size: ' + name)
-                    if name in sizes and sizes[name] != size:
-                        raise ValueError('ambiguous compiler stack size: ' + name)
-                    sizes[name] = size
             # Normal verification computes its own frame sizes. An empty
-            # compiler table matters only if trusted loading is later needed;
-            # prepare_program then requires every actual subprogram record.
+            # compiler table matters only when trusted loading needs it;
+            # the kernel can also consume complete native BTF frame records.
             frames = f'frames-{index}.tsv'
             (out / frames).write_text(''.join(f'{name}\t{size}\n' for name, size in sorted(sizes.items())))
         for entry in group:

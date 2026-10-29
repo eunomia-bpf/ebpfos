@@ -97,27 +97,33 @@ static int prepare_program(struct bpf_program *program,
   opts->attach_btf_obj_fd = source_fd;
  }
  if (entry->tier != BPF_PROG_TIER_TRUSTED) return 0;
+ opts->trusted_stack_sizes = NULL;opts->trusted_stack_size_cnt = 0;
  if (!opts->func_info_cnt || opts->func_info_rec_size < sizeof(struct bpf_func_info))
-  return -EINVAL;
+  return 0; /* The kernel validates BTF and may supply native frame records. */
  free(entry->sizes);
  entry->sizes = calloc(opts->func_info_cnt, sizeof(*entry->sizes));
  if (!entry->sizes) return -ENOMEM;
  for (uint32_t i = 0; i < opts->func_info_cnt; ++i) {
   const struct bpf_func_info *info = (const void *)((const char *)opts->func_info + i * opts->func_info_rec_size);
   const struct btf_type *type = btf__type_by_id(bpf_object__btf(object->bpf), info->type_id);
-  if (!type || !btf_is_func(type)) return -EINVAL;
+  if (!type || !btf_is_func(type)) goto kernel_frames;
   const char *name = btf__name_by_offset(bpf_object__btf(object->bpf), type->name_off);
   size_t j;
   for (j = 0; j < object->nframes; ++j)
    if (!strcmp(name, object->frames[j].name)) break;
   if (j == object->nframes) {
-   fprintf(stderr, "%s: no compiler stack size for %s\n", object->path, name);
-   return -ENOENT;
+   fprintf(stderr, "%s: no legacy compiler stack size for %s; kernel checks BTF frames\n", object->path, name);
+   goto kernel_frames;
   }
   entry->sizes[i] = object->frames[j].size;
  }
  opts->trusted_stack_sizes = entry->sizes;
  opts->trusted_stack_size_cnt = opts->func_info_cnt;
+ return 0;
+kernel_frames:
+ /* C4 emits complete frame contracts in BTF. Supply no guessed legacy
+  * sizes; prepare_trusted_kernel accepts those contracts or rejects. */
+ free(entry->sizes);entry->sizes = NULL;
  return 0;
 }
 
@@ -125,7 +131,11 @@ static int read_frames(struct object *object)
 {
  if (!strcmp(object->frames_path, "-")) return 0;
  FILE *file = fopen(object->frames_path, "r");
- if (!file) return -errno;
+ if (!file) {
+  if (errno != ENOENT) return -errno;
+  fprintf(stderr, "%s: legacy frame file absent; kernel checks BTF frames\n", object->frames_path);
+  return 0;
+ }
  char *line = NULL;size_t length = 0;int rc = 0;
  while (getline(&line, &length, file) >= 0) {
   char *tab = strchr(line, '\t'), *end;
@@ -145,7 +155,14 @@ static int read_frames(struct object *object)
   object->frames[object->nframes++] = (struct frame){name, size};
  }
  if (ferror(file)) rc = -EIO;
- free(line);fclose(file);return rc;
+ free(line);fclose(file);
+ if (rc == -EINVAL) {
+  fprintf(stderr, "%s: invalid legacy frame table; kernel checks BTF frames\n", object->frames_path);
+  for (size_t i = 0; i < object->nframes; ++i) free(object->frames[i].name);
+  free(object->frames);object->frames = NULL;object->nframes = 0;
+  return 0;
+ }
+ return rc;
 }
 
 static int read_plan(const char *path)

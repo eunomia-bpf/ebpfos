@@ -30,3 +30,17 @@ def test_compiler_frames(tmp_path):
     entries[0]['tier'] = 'auto'
     plan = prepare(entries, tmp_path / 'missing', readelf=readelf)
     assert (plan.parent/'frames-0.tsv').read_text() == ''
+
+    # A malformed legacy section must not block a real load which can use
+    # verifier-computed or C4 BTF frames. Both metadata decoders leave an
+    # empty legacy table, rather than retaining an incomplete record.
+    from tools.aot.frames import frames
+    damaged = tmp_path/'invalid-stack.bin'
+    damaged.write_bytes(b'\xff'*40)
+    corrupt = tmp_path/'invalid.o'
+    subprocess.run(['llvm-objcopy-18', '--add-section=.stack_sizes='+str(damaged),
+                    obj, corrupt], check=True)
+    entries[0]['object'] = str(corrupt)
+    for label, reader in [('readelf', None), ('ELF', frames)]:
+        plan = prepare(entries, tmp_path/label, readelf=readelf, frame_reader=reader)
+        assert (plan.parent/'frames-0.tsv').read_text() == ''
