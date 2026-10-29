@@ -29,3 +29,19 @@ SEC("socket") int smoke(void *context)
 	return aot_smoke(123) + aot_branch(123) + aot_frame(123);
 }
 char _license[] SEC("license") = "GPL";
+
+SEC("socket") int numeric(void *context)
+{
+	volatile unsigned long value = 0x7abc0123456789deUL;
+
+	asm volatile("" : : "r"(&value) : "memory");
+	return value;
+}
+
+SEC("socket") int data_reference(void *context)
+{
+	volatile unsigned long value = 0x7abc0123456789deUL;
+
+	asm volatile("" : : "r"(&value) : "memory");
+	return value;
+}

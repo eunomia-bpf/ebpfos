@@ -1,0 +1,14 @@
+run,kind,status,objects,verified,trusted,native,guest_seconds,finish_seconds,evidence,note
+smoke,kvm_export,failed,,,,,,,results/aot-a1/smoke,Export info returned lengths were accidentally reused with null buffers; fixed before smoke-2.
+smoke-2,kvm_export,failed,,,,,,,results/aot-a1/smoke-2,CPU-selected retbleed return thunk was frozen; replaced with canonical thunk relocation.
+smoke-3,kvm_export,passed,,,,,,,results/aot-a1/smoke-3,Original JIT smoke and strict objtool.
+scalar-before,kvm_regression,failed_expected,,,,,,,results/aot-a1/scalar-before,Integer equal to __bpf_call_base address was incorrectly relocated.
+scalar-after,kvm_regression,test_failed,,,,,,,results/aot-a1/scalar-after,Scalar origin fixed; test wrongly required movabs and rejected valid sign-extended imm32.
+scalar-after-2,kvm_regression,fixture_failed,,,,,,,results/aot-a1/scalar-after-2,nr_cpu_ids is absent from this kernel BTF.
+scalar-after-3,kvm_regression,fixture_failed,,,,,,,results/aot-a1/scalar-after-3,Incomplete rq forward declaration is not libbpf-compatible with native rq.
+scalar-after-4,kvm_regression,passed,,,,,,,results/aot-a1/scalar-after-4,Scalar/BTF-ID/value-preservation checks and per-CPU relocation.
+scalar-after-5,kvm_regression,passed,,,,,,,results/aot-a1/scalar-after-5,Per-CPU symbolic reference in a nonzero-index subprogram.
+pilot,kvm_batch_export,passed,359,7,352,,,,results/aot-a1/pilot,384 selected W2 entry rows; output objects are not execution or whole-image admission claims.
+pilot-symbolic,kvm_batch_export,passed,359,7,352,,38.20209151506424,7.73502929136157,results/aot-a1/pilot-symbolic,Checked objects match pilot byte for byte; producer includes symbolic-origin fix.
+linked-pilot-first,kvm_linked_image,boot_failed,359,7,352,52711,,,results/aot-a1/linked-pilot-first,W2 source task_struct offset differs from defconfig native; raw panic retained.
+symbolic-complete,kvm_regression,passed,,,,,,,results/aot-a1/symbolic-complete,"Producer SDK drivers; symbolic native data R64, BTF scalar ID, per-CPU subprogram, scalar preservation, live result before/after export."

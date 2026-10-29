@@ -10,7 +10,7 @@
 #include <unistd.h>
 #include <linux/bpf.h>
 #include <bpf/btf.h>
-#include "../../kernel/include/uapi/linux/bpf_aot.h"
+#include <linux/bpf_aot.h>
 
 static int aot_prog_info(int fd, struct bpf_prog_info *record)
 {

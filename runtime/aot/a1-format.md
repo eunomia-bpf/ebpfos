@@ -91,10 +91,47 @@ unconditional branch/NOP slots instead of shortening or removing them.
 The site descriptions still supply the kernel key, branch orientation and
 BPF target index. This changes encoding width, with no inserted check.
 
-The current x86 kernel's native `struct bug_entry` also contains a format
-pointer displacement before the verbose file/line fields. With this image's
-relative pointers and verbose BUG records it occupies 16 bytes, as specified
-by `arch/x86/include/asm/bug.h` and `include/asm-generic/bug.h`. AOTLINK's native
-record removal must use that layout. The first source-batch link refusal is
-retained in `results/aot-a1/link.log` (`Incomplete native patch table:
-__bug_table`); the emitted objects remain available for the repaired link.
+Native patch-table layouts come from the image's BTF, including its
+configured `struct bug_entry`. AOTLINK now resolves those layouts and rebases
+references into compacted native tables. The earlier layout refusals remain
+in `results/aot-a1/link.log` and `link-2.log`; `link-3.log` records the repaired
+host link.
+
+The verifier retains a bitmap of resolved symbolic ldimm64 operands before
+clearing their pseudo source tags. The AOT path uses that bitmap rather than
+classifying an integer by its numeric address range. An untagged integer
+whose bits happen to equal a kernel address stays an integer. Explicit
+symbolic operand requests still undergo the value checks above.
+
+The refreshed pilot input is
+`/workspaces/aotjit-inputs/objects-symbolic/manifest.json`; every checked
+object matches the earlier `/workspaces/aotjit-inputs/objects/` batch byte for
+byte. Its producer uses `/workspaces/aotjit-inputs/source`, based on the
+published f8028eed89ee kernel commit plus the symbolic-origin fix published
+as kernel commit 01e888d2e074. The
+matched image also includes AOTLINK's bee26eb6c2df init-section tool fix;
+that changes modpost/objtool section handling and leaves the JIT unchanged.
+
+The first boot of AOTLINK's defconfig pilot failed in task release:
+`__put_task_struct_rcu_cb` in the W2 source input subtracts 0x7f0, while the
+defconfig native body subtracts 0xb38. This is a real source-layout mismatch,
+not a JIT relocation or frame failure. Raw output and both disassemblies are
+in `results/aot-a1/linked-pilot-first/` and `task-release-{aot,native}.txt`.
+The repair is to build the pilot from the source input's W2 configuration,
+with the same current JIT source. That build is in progress under
+`/var/tmp/aot-a1/image`, with durable outputs under
+`/workspaces/aotjit-inputs/image`. A fresh guest export against that image
+will use `/workspaces/aotjit-inputs/pilot-matched/files.json`, the original
+focused batch plus `lcm` for the existing native direct-call probe, and write
+`/workspaces/aotjit-inputs/objects-matched/manifest.json` as the final input; keep the failed boot as evidence.
+`tools.aot.export` now requires `--source-config` and rejects source/image
+configuration differences before running a guest. Pahole's version number is
+metadata and is excluded; its capability settings are compared normally.
+This catches the configuration mismatch observed in that failed boot.
+
+Build guest tools with `python3 -m tools.aot.build_export --kernel-source
+KERNEL_SOURCE --output INPUTS`. This builds the producer kernel's libbpf and
+uses its UAPI headers, including the mirrored AOT request header. Then run
+`python3 -m tools.aot.export --help` for the focused export/objtool command.
+The original prepared input plan, source configuration and real load tiers
+remain inputs; the export driver does not attach or replace live functions.

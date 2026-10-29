@@ -1,0 +1,130 @@
+"""Export a focused source-function batch through the image's verifier and JIT."""
+import argparse
+import csv
+import gzip
+import io
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import time
+
+from tools.aot.elf import ELF
+from tools.aot.jit import finish, objtool
+from tools.kvm_guest import guest
+
+
+def source_layout(source_config, image_config):
+    def values(path):
+        return dict(line.split('=', 1) for line in Path(path).read_text().splitlines()
+                    if line.startswith('CONFIG_') and '=' in line and
+                    not line.startswith('CONFIG_PAHOLE_VERSION='))
+
+    source, image = values(source_config), values(image_config)
+    changed = sorted(key for key in source.keys() | image.keys()
+                     if source.get(key) != image.get(key))
+    if changed:
+        raise ValueError('source/image kernel configurations differ; member offsets may be invalid: ' +
+                         ', '.join(changed[:20]))
+
+
+def collect(raw, output, native, tool, config):
+    output.mkdir(parents=True, exist_ok=True)
+    rows = list(csv.DictReader(io.StringIO(gzip.decompress(
+        (raw/'run/objects/objects.csv.gz').read_bytes()).decode())))
+    image = ELF(native)
+    functions = {}
+    sections = {}
+    for index, name, section, offset, size in image.functions():
+        functions.setdefault(name, []).append((index, section, offset, size))
+        sections.setdefault(section, set()).add(offset)
+    manifest, records = [], []
+    used_sections = set()
+    for row in rows:
+        name = row['function']
+        choices = functions.get(name, [])
+        # Measurement wrappers are not native image functions.
+        if not choices:
+            continue
+        reason = ''
+        selected = None
+        if row['error'] != '0':
+            reason = 'jit_errno_' + row['error']
+        elif len(choices) != 1:
+            reason = 'ambiguous_native_symbol'
+        else:
+            _, section, _, _ = choices[0]
+            if len(sections[section]) != 1:
+                reason = 'shared_native_section'
+            elif section in used_sections:
+                continue  # already selected one body, including its native aliases
+            else:
+                selected = section
+        tier = {0: 'verified', 1: 'trusted'}.get(int(row['tier']), 'native')
+        if not reason and tier == 'native':
+            reason = 'not_an_ebpf_program'
+        destination = output/(row['program']+'-'+row['index']+'.o')
+        if not reason:
+            source = output/('raw-'+destination.name)
+            source.write_bytes(gzip.decompress((raw/'run/objects'/(row['file']+'.gz')).read_bytes()))
+            native_section = image.sections[selected].name
+            try:
+                finish(source, destination, section=native_section)
+                objtool(destination, tool, config, output/(destination.name+'.objtool.json'))
+            except (ValueError, subprocess.CalledProcessError) as error:
+                reason = 'objtool_or_placement: ' + str(error)
+            if not reason:
+                manifest.append(dict(function=name, object=str(destination.resolve()), tier=tier))
+                used_sections.add(selected)
+        records.append(dict(function=name, program=row['program'], index=row['index'],
+                            load_tier=tier, export_errno=row['error'],
+                            object=str(destination.resolve()) if not reason else '', reason=reason))
+    (output/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
+    if records:
+        with (output/'functions.csv').open('w') as stream:
+            writer = csv.DictWriter(stream, records[0], lineterminator='\n')
+            writer.writeheader(); writer.writerows(records)
+    return manifest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--files', type=Path, required=True,
+                        help='JSON map of guest input names to prepared source files; includes image.tsv')
+    parser.add_argument('--driver', type=Path, required=True)
+    parser.add_argument('--kernel-image', type=Path, required=True)
+    parser.add_argument('--run', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--native', type=Path, required=True,
+                        help='AOTLINK native vmlinux.o before its objtool pass')
+    parser.add_argument('--objtool', type=Path, required=True)
+    parser.add_argument('--config', type=Path, required=True)
+    parser.add_argument('--source-config', type=Path, required=True,
+                        help='configuration used to compile the source BPF inputs')
+    parser.add_argument('--collect-only', action='store_true')
+    args = parser.parse_args()
+    source_layout(args.source_config, args.config)
+    args.run.mkdir(parents=True, exist_ok=True)
+    timing = {}
+    if not args.collect_only:
+        before = time.monotonic()
+        files = {name: Path(path) for name, path in json.loads(args.files.read_text()).items()}
+        files['image_export'] = args.driver
+        launch = '/image_export /image.tsv /output/objects > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n'
+        memory = subprocess.check_output(['free', '-g'], text=True)
+        (args.run/'memory.txt').write_text(memory)
+        if int(memory.splitlines()[1].split()[-1]) < 6:
+            raise RuntimeError('at least 6 GiB must be available before starting KVM')
+        with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir='/var/tmp') as temporary:
+            guest(Path(temporary), args.run, args.kernel_image, files, launch, 'run',
+                  memory_mib=2048, timeout_seconds=1200, retire_staging=True)
+        timing['guest_seconds'] = time.monotonic() - before
+    before = time.monotonic()
+    manifest = collect(args.run, args.output, args.native, args.objtool, args.config)
+    timing['finish_seconds'] = time.monotonic() - before
+    (args.run/'timing.json').write_text(json.dumps(timing, indent=2)+'\n')
+    print(json.dumps(dict(objects=len(manifest), manifest=str(args.output/'manifest.json'))))
+
+
+if __name__ == '__main__':
+    main()

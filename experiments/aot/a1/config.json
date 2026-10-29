@@ -1,14 +1,20 @@
 {
   "scope": "A1 x86 JIT build export and focused pre-image pilot",
   "kernel_source": "/workspaces/aotjit-inputs/source",
-  "kernel_base": "/workspaces/aotjit-inputs/kernel-base.commit",
-  "kernel_build": "/var/tmp/aot-a1/kernel",
-  "kernel_image": "/workspaces/aotjit-inputs/bzImage",
+  "kernel_base": "/workspaces/aotjit-inputs/kernel-symbolic-base.commit",
+  "kernel_build": "/var/tmp/aot-a1/image",
+  "kernel_image": "/workspaces/aotjit-inputs/image/native.bzImage",
   "toolchain": "kernel LLVM=-18; source BPF objects retain their original recorded compiler",
-  "inputs": "/workspaces/aotjit-inputs/pilot/files.json",
+  "inputs": "/workspaces/aotjit-inputs/pilot-matched/files.json",
   "source_inputs": "/workspaces/wk-inputs/w2-context/image/image.tsv",
   "loader": "runtime/aot/image_export.c includes the production component loader",
   "object_contract": "runtime/aot/a1-format.md",
   "raw": "results/aot-a1/",
-  "native_exceptions": "Functions whose opaque emitter or instance-owned storage cannot be relocated are refused as whole functions. Their source bodies remain native."
+  "native_exceptions": "Functions whose opaque emitter or instance-owned storage cannot be relocated are refused as whole functions. Their source bodies remain native.",
+  "kernel_config": "/workspaces/aotjit-inputs/image/kernel.config",
+  "source_config": "/workspaces/wk-inputs/w2-context/kernel.config",
+  "output": "/workspaces/aotjit-inputs/objects-matched/manifest.json",
+  "kernel_jit_commit": "01e888d2e0742e9b70431f6b8a18332bb67d6aef",
+  "driver_build": "python3 -m tools.aot.build_export --kernel-source /workspaces/aotjit-inputs/source --output /workspaces/aotjit-inputs/drivers",
+  "source_selection": "First 384 source entry rows, plus lcm for the existing native direct-call probe; no per-function repair."
 }
