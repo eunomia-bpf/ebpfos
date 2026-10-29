@@ -522,6 +522,14 @@ cached pointer unchanged. A failed constructor cleans up its own partial
 resources and restores any original/external state it touched; callbacks return
 zero or a negative Linux error. Payload alignment is at most that of `unsigned long long`.
 
+`rt_side_first_many(object, requests, count, flags, out)` prepares several
+field groups before returning any data pointers. Failure removes only groups
+created by this attempt, in reverse order, retaining preexisting current state
+and every output element. Repeated IDs can share one group. Constructors keep
+the descriptors and existing groups unchanged and undo their own external
+failure effects. Temporary preparation memory is released on either outcome.
+The owner may publish/cache the resulting pointers only after full success.
+
 The source owner calls this helper only at first access or update, under its
 existing exclusion after all old operations/aliases have drained. It caches
 the returned pointer for ordinary methods, which do no table lookup or added

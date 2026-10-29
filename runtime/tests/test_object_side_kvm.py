@@ -50,4 +50,7 @@ exit "$rc"
             'changed_size_refused', 'changed_layout_refused', 'constructor_failure',
             'failure_unpublished', 'constructor_retry', 'held_first_refused',
             'held_free_refused', 'held_current_state', 'fresh_lifetime_defaults',
-            'one_destructor_per_lifetime'} <= {row['check'] for row in rows}
+            'one_destructor_per_lifetime', 'batch_later_failure',
+            'batch_outputs_unchanged', 'batch_only_new_undone', 'batch_success',
+            'batch_shared_group', 'batch_existing_survives',
+            'batch_all_lifetimes_freed'} <= {row['check'] for row in rows}

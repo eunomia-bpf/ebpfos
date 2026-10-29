@@ -102,4 +102,62 @@ static inline void rt_side_forget(void *object, unsigned long id)
 	klp_shadow_free(object, id, rt_side_destruct);
 }
 
+struct rt_side_request {
+	const struct rt_side_layout *layout;
+	void *context;
+};
+
+struct rt_side_prepared {
+	void *data;
+	unsigned long id;
+	bool created;
+};
+
+/* Prepare a complete added-field set at the same owner quiet boundary. On an
+ * error, destroy newly created groups in reverse order, retain preexisting
+ * groups and leave every out element unchanged. Repeated group IDs may share
+ * one payload. Only after success may the owner publish these data pointers.
+ * requests/out must have count live elements; constructors keep descriptors
+ * and existing groups unchanged and undo their own external failure effects.
+ */
+static inline int rt_side_first_many(void *object,
+		const struct rt_side_request *requests, size_t count, gfp_t flags,
+		void **out)
+{
+	struct rt_side_prepared *prepared;
+	size_t done;
+	int error;
+
+	if (!count)
+		return 0;
+	if (!object || !requests || !out)
+		return -EINVAL;
+	prepared = kcalloc(count, sizeof(*prepared), flags);
+	if (!prepared)
+		return -ENOMEM;
+	for (done = 0; done < count; ++done) {
+		const struct rt_side_layout *layout = requests[done].layout;
+
+		if (!layout) { error = -EINVAL; goto undo; }
+		prepared[done].id = layout->id;
+		prepared[done].created = !klp_shadow_get(object, layout->id);
+		error = rt_side_first(object, layout, flags, requests[done].context,
+				&prepared[done].data);
+		if (error)
+			goto undo;
+	}
+	for (done = 0; done < count; ++done)
+		out[done] = prepared[done].data;
+	kfree(prepared);
+	return 0;
+undo:
+	while (done) {
+		--done;
+		if (prepared[done].created)
+			rt_side_forget(object, prepared[done].id);
+	}
+	kfree(prepared);
+	return error;
+}
+
 #endif

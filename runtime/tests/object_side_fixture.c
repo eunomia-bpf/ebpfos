@@ -63,6 +63,42 @@ static const struct rt_side_layout layout = {
 	.init = construct, .destroy = destroy,
 };
 
+static unsigned int batch_created, batch_destroyed;
+static int batch_construct(void *object, void *data, void *context)
+{
+	u64 value = *(u64 *)context;
+	if (value == U64_MAX) return -ECANCELED;
+	*(u64 *)data = value; ++batch_created; return 0;
+}
+static void batch_destroy(void *object, void *data) { ++batch_destroyed; }
+static void batch_exercise(struct owner *p)
+{
+	const struct rt_side_layout a = { .id = OTHER_ID + 1, .version = 31, .bytes = 8,
+		.init = batch_construct, .destroy = batch_destroy };
+	const struct rt_side_layout b = { .id = OTHER_ID + 2, .version = 32, .bytes = 8,
+		.init = batch_construct, .destroy = batch_destroy };
+	u64 first = 5, second = U64_MAX;
+	struct rt_side_request requests[] = {{&layout, &first}, {&a, &first}, {&b, &second}};
+	void *out[] = {(void *)1, (void *)2, (void *)3};
+	CHECK("batch_later_failure", rt_side_first_many(p->original, requests, 3, GFP_KERNEL, out) == -ECANCELED);
+	CHECK("batch_outputs_unchanged", out[0] == (void *)1 && out[1] == (void *)2 && out[2] == (void *)3);
+	CHECK("batch_only_new_undone", batch_created == 1 && batch_destroyed == 1 &&
+		!klp_shadow_get(p->original, a.id) && !klp_shadow_get(p->original, b.id) && p->cached->added == 27);
+	second = 7;
+	CHECK("batch_success", !rt_side_first_many(p->original, requests, 3, GFP_KERNEL, out));
+	CHECK("batch_current_and_defaults", out[0] == p->cached && *(u64 *)out[1] == 5 && *(u64 *)out[2] == 7);
+	*(u64 *)out[1] = 123;
+	/* Shared members may request the same already-created field group. */
+	requests[2] = requests[1];
+	CHECK("batch_shared_group", !rt_side_first_many(p->original, requests, 3, GFP_KERNEL, out) &&
+		out[1] == out[2] && *(u64 *)out[2] == 123 && batch_created == 3);
+	struct rt_side_layout wrong = a; ++wrong.version; requests[2].layout = &wrong;
+	CHECK("batch_existing_refusal", rt_side_first_many(p->original, requests, 3, GFP_KERNEL, out) == -ESTALE);
+	CHECK("batch_existing_survives", *(u64 *)out[1] == 123 && batch_destroyed == 1);
+	rt_side_forget(p->original, a.id); rt_side_forget(p->original, b.id);
+	CHECK("batch_all_lifetimes_freed", batch_created == batch_destroyed);
+}
+
 static void init_original(struct original *p, u64 value)
 {
 	memset(p, 0, sizeof(*p));
@@ -163,6 +199,7 @@ static void exercise(void)
 	struct side *cached = p->cached;
 	CHECK("compatible_reuse", !first_access(p, 999) && p->cached == cached);
 	CHECK("current_added_state", cached->added == 27 && cached->calls == 2 && created == 1);
+	batch_exercise(p);
 	changed.bytes += 8;
 	CHECK("changed_size_refused", rt_side_first(p->original, &changed, GFP_KERNEL, &defaults, &data) == -ESTALE);
 	CHECK("refusal_keeps_cache", data == (void *)1 && p->cached == cached && cached->added == 27);

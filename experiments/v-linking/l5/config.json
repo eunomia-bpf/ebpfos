@@ -2406,6 +2406,93 @@
       "compiler_last": [
         "PASS: eBPFOS compiler :: cases/tools__componentizer__idioms__test_stack_record_choices.test (79 of 554)"
       ]
+    },
+    "shared_integration_failure": {
+      "command": [
+        "make",
+        "test"
+      ],
+      "rc": 2,
+      "seconds": 923.1861843345687,
+      "reason": "test_compiled_calls collected a now-deleted shared test; it required def refuse_missing_calls in compiled_calls.py while the owner removed that load-screening path; current shared test file is deleted; V neither restores the gate nor edits these files",
+      "host": "1 failed, 1713 passed, 13 skipped, 123 deselected in 920.96s",
+      "compiler_phase": "not reached"
+    },
+    "later_interrupted_make_test": {
+      "status": "interrupted",
+      "rc": null,
+      "reason": "detached runner PID1740924 no longer exists; partial host log ends without a result or exit status; no cause assigned",
+      "last_lines": [
+        "tools/componentizer/scope/test_argument_preparation.py ..                [ 50%]",
+        "tools/componentizer/tests/test_driver.py ...                             [ 50%]",
+        "tools/componentizer/tests/test_driver_snapshot.py .                      [ 50%"
+      ]
+    },
+    "disk_recovery": {
+      "status": "incomplete",
+      "rc": null,
+      "reason": "fourth run left zero-byte log and result; runner absent and no signal receipt; /workspaces then observed at 100 percent with seven MB free; filesystem exhaustion is observed, no exit status or retrospective cause assigned to earlier losses",
+      "recovery": "shared identical immutable image copies; retained older l1 and l2-bindings SDK source trees as complete kernel-source.tar.gz archives under their original /workspaces/v-inputs directories; current l5-module-args SDK unchanged",
+      "archives": [
+        {
+          "source": "/workspaces/v-inputs/l1/kernel-source",
+          "archive": "/workspaces/v-inputs/l1/kernel-source.tar.gz",
+          "restore": [
+            "tar",
+            "xzf",
+            "/workspaces/v-inputs/l1/kernel-source.tar.gz",
+            "-C",
+            "/workspaces/v-inputs/l1"
+          ]
+        },
+        {
+          "source": "/workspaces/v-inputs/l2-bindings/kernel-source",
+          "archive": "/workspaces/v-inputs/l2-bindings/kernel-source.tar.gz",
+          "restore": [
+            "tar",
+            "xzf",
+            "/workspaces/v-inputs/l2-bindings/kernel-source.tar.gz",
+            "-C",
+            "/workspaces/v-inputs/l2-bindings"
+          ]
+        }
+      ]
+    },
+    "make_test_attempt05": {
+      "command": [
+        "make",
+        "-j2",
+        "test",
+        "LIT_JOBS=4"
+      ],
+      "rc": 2,
+      "seconds": 1091.9652988910675,
+      "reason": "compiler phase passed 357/555 with 198 unsupported; host failed stale .noinstr.text assertion while AOT owner added per-function section families; owner has updated current test and kernel .noinstr wildcard; V does not edit AOT source/test"
     }
+  },
+  "native_side_group_preparation": {
+    "inputs": "/workspaces/v-inputs/l5-object-side-batch",
+    "raw": "/workspaces/repository/results/v-l5-object-side-batch",
+    "prepare": "/workspaces/v-inputs/l5-object-side-batch/prepare.py",
+    "run": "/workspaces/v-inputs/l5-object-side-batch/run.py",
+    "guest": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "--guest",
+        "--kernel-image=/workspaces/v-inputs/l5-module-args/bzImage",
+        "--guest-results=/workspaces/repository/results/v-l5-object-side-batch/guest01",
+        "runtime/tests/test_object_side_kvm.py"
+      ],
+      "environment": {
+        "RT_OBJECT_SIDE_INPUTS": "/workspaces/v-inputs/l5-object-side-batch"
+      },
+      "rc": 0,
+      "seconds": 14.658598399721086
+    },
+    "checks": 677,
+    "scope": "Native first-use side-group preparation under complete owner exclusion and alias drain; late constructor failure removes newly created groups in reverse order, keeps existing groups/current fields and all outputs; compatible shared group IDs reuse one payload; successful group state survives later representation refusal; ordinary methods unchanged; allocation/cleanup and callback lifetime remain Native contracts; no selection/binding or compiler field lowering; no new eBPF admission or whole-image count; L5 stays in progress"
   }
 }
