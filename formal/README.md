@@ -943,7 +943,7 @@ open in its lane; it is not inferred from the new formal model. The paper's
 with inherited operation decisions. `Drained` includes active and queued work;
 cache `Quiet` alone is insufficient. Proved: `publish_preserves`,
 `caches_stale`, `queued_blocks_transfer`, `preservation`, `reference_step`,
-`consistency`, `allocated_graph`, `retained_graph` and `failure_available`.
+`consistency/infinite_consistency`, `allocated_graph`, `retained_graph` and `failure_available`.
 The fixed-root trace includes concrete allocated migrations, current-data
 return without another allocation and failures with the entire state intact.
 Publication advances the rule epoch, making old cached selections stale.

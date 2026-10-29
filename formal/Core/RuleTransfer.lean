@@ -115,6 +115,20 @@ theorem consistency {Context Observation} {body : Behavior Resource Observation}
     obtain ⟨formed, tail⟩ := ih (preservation wf first)
     exact ⟨formed, .cons (reference_step wf first) tail⟩
 
+/-- The same state/label stream refines the fixed-root machine, including
+arbitrarily many completed, failed or returned native epochs. -/
+theorem infinite_consistency {Context Observation} {body : Behavior Resource Observation}
+    (states : Nat → RuleSelection.State Context Resource)
+    (labels : Nat → Option (RuleSelection.Event Observation))
+    (wf : RuleSelection.WellFormed (states 0)) (run : Run (Step body .live) states labels) :
+    (∀ n, RuleSelection.WellFormed (states n)) ∧ Run (Step body .fixed) states labels := by
+  have formed : ∀ n, RuleSelection.WellFormed (states n) := by
+    intro n
+    induction n with
+    | zero => exact wf
+    | succ n ih => exact preservation ih (run n)
+  exact ⟨formed, fun n => reference_step (formed n) (run n)⟩
+
 theorem allocated_graph {Context objects fields} (s : RuleSelection.State Context Resource)
     (rule : Context → Choice) (old : Placement objects fields) (layout : Layout fields)
     (next : Placement objects fields) (after : Arena) (kind : Index objects fields → Kind)
