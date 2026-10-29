@@ -46,6 +46,12 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
         tools=work/'tools'
         subprocess.run(['python3',ROOT/'tools/compiler.py','migrate','build-layout-fields',tools],check=True)
     tools=Path(tools).resolve()
+    object_tool=tools/'object-fields'
+    if any(v.get('object_fields')for v in versions)and not object_tool.is_file():
+        # Supplied/frozen tool directories are inputs, never build into them.
+        object_tool=work/'object-fields'
+        subprocess.run(['python3',ROOT/'tools/compiler.py','migrate',
+                        'build-object-fields',object_tool],check=True)
     receipt=dict(status='preparing',strategy=None,versions=[],attempts=[])
     def save():
         (work/'layout-update.json').write_text(json.dumps(receipt,indent=2)+'\n')
@@ -79,12 +85,46 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
                 refuse('conflicting requested source layouts: '+name)
             changes[name]=record
         if not changed:
+            if version.get('object_fields'):
+                refuse('cached object fields require selected changed source types')
             # Layout preparation has no work for this source scope. In
             # particular, Native/opaque holders need no BPF-only field pass.
             receipt['versions'].append(dict(component=ids[index],ir=str(source),
                 source_ir=str(source),types=types))
             continue
         current=source;handled=set();complete=True
+        objects=version.get('object_fields',{})
+        if objects:
+            # The type classifier already ruled out an offset-only solution.
+            # Cached object lowering performs retained-offset relocation and
+            # added-field splitting together, including Native source IR.
+            # Do not send that Native IR to BPF-only static-field passes.
+            descriptions=[]
+            complete=set(objects)==set(changed)and all(
+                t['strategy']=='side'and t['type']==t['target_type']for t in changed.values())
+            if not complete:
+                receipt['attempts'].append(dict(component=ids[index],stage='object-fields',
+                    report=dict(status='inapplicable',reason='complete added-field owner descriptors required; other changes need migration')))
+            else:
+                for name,description in sorted(objects.items()):
+                    target=folder/('object-'+str(len(descriptions)))
+                    try:
+                        detail=ComponentVersion.prepare_object_fields(reference,current,
+                            owner=description['owner'],data_field=description['data_field'],
+                            state=name,initializer=description['initializer'],
+                            defaults=description['defaults'],work=target,tool=object_tool)
+                    except subprocess.CalledProcessError as error:
+                        report=target/'object-fields.json'
+                        detail=json.loads(report.read_text())if report.exists()else{}
+                        receipt['attempts'].append(dict(component=ids[index],stage='object-fields',rc=error.returncode,report=detail))
+                        if error.returncode!=1 or detail.get('status')!='unsupported':raise
+                        complete=False;current=source;break
+                    descriptions.append(detail);current=Path(detail['ir'])
+                    receipt['attempts'].append(dict(component=ids[index],stage='object-fields',rc=0,report=detail))
+            requires_epoch|=not complete
+            receipt['versions'].append(dict(component=ids[index],ir=str(current),
+                source_ir=str(source),types=types,object_fields=descriptions if complete else[]))
+            save();continue
         for name,key in [('core-fields','relocations'),('side-fields','storage')]:
             if any(t['strategy']=='epoch'for t in changed.values()):
                 # Representation changes, removals and renamed records cannot
@@ -150,7 +190,11 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
         refuse(str(error))
     # Migration changes the physical layout. Discard every tentative relocation
     # to the old allocation, even in components whose earlier attempts succeeded.
-    for version in receipt['versions']:version['ir']=version['source_ir']
+    for version in receipt['versions']:
+        version['ir']=version['source_ir']
+        # The initializer belongs to the discarded physical side view. An
+        # epoch uses the candidate's real layout, including added fields.
+        version.pop('object_fields',None)
     receipt.update(status='prepared',strategy='epoch',publication=plan,
                    callbacks={k:str(v)for k,v in callbacks.items()})
     save();return receipt

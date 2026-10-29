@@ -38,6 +38,18 @@ no pointer permission or executable instruction. The Native callback wrapper
 calls the generated initialization helper directly, so the normal frontend
 supplies callback instrumentation; layout preparation itself grants no native
 pointer or code-lifetime proof.
+Native IR input recipes use external Kbuild's `always-y` with its actual
+`c_flags`; a standalone custom `.bc` target is not forwarded by the top-level
+kernel makefile. Use `__noinline__` inside a GNU attribute, since the kernel's
+`noinline` macro otherwise expands inside that attribute. Generated helpers
+retain the source methods' target attributes and no-red-zone setting.
+
+The ordered classifier must agree with the memory instructions supported by its
+field pass. It previously sent added volatile integers to an epoch even though
+the static and cached-view passes preserve volatile accesses. Volatility on a
+new integer field now qualifies without weakening retained-field qualifier or
+representation matching. A declared meaning change still selects migration;
+its presence cannot be discharged by an owner-slot descriptor.
 
 A function compiled for a different record order needs the changed record on
 its preserve-access intrinsics. Its native entry still receives the running

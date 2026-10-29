@@ -7,6 +7,7 @@ mkdir -p "$output/libbpf"
 output=$(CDPATH='' cd -- "$output" && pwd)
 python3 "$root/tools/compiler.py" migrate build-core-fields "$output/core-fields"
 python3 "$root/tools/compiler.py" migrate build-side-fields "$output/side-fields"
+python3 "$root/tools/compiler.py" migrate build-object-fields "$output/object-fields"
 python3 "$root/tools/compiler.py" migrate build-layout-types "$output/layout-types"
 make -s -C "$root/kernel/tools/lib/bpf" OUTPUT="$output/libbpf/" \
  EXTRA_CFLAGS=-fPIC "$output/libbpf/libbpf.a"

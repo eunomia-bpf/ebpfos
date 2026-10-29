@@ -149,6 +149,16 @@ free, complete users and quietness remain owner contracts; ordinary methods get
 no helper or check. This is explicit source/owner preparation, not general Linux
 lifetime discovery or new pointer trust. See `runtime/link/component_version.md`.
 
+For ordered preparation, `prepare_layout_update` accepts `object_fields` on a
+version: `{source_type: {owner, data_field, initializer, defaults}}`. Every
+changed record in that scope needs a descriptor and added-integer classification.
+Cached-view lowering then handles retained offsets and side storage together,
+before the supplied owned epoch. Added volatile integers retain their ordering;
+retained representation/qualifier or meaning changes still require migration.
+Unsupported views discard tentative output and use the epoch; compiler errors
+never become a successful fallback. General owner/source/lifetime discovery
+and mixed static/dynamic scope preparation remain unfinished.
+
 `ComponentVersion.build_layout(component, original_ir, new_ir, image=...,
 work=..., out=...)` runs `core_fields.cpp`, then `side_fields.cpp`, then the
 native storage binder and the existing component packager. Original IR and

@@ -67,11 +67,13 @@ std::map<std::string,DIDerivedType *> fields(DICompositeType *record) {
  return result;
 }
 bool integer(DIDerivedType *field) {
- // Added side fields must be plain, full-width scalar integers. Qualifiers,
- // enums, bitfields, pointers and aggregate state need another policy.
+ // Added side fields must be full-width scalar integers. Volatile changes
+ // accesses, not representation; both side-field lowerings retain that order.
+ // Other qualifiers, enums, bitfields, pointers and aggregates need a policy.
  DIType *type=field->getBaseType();
  while(auto *alias=dyn_cast<DIDerivedType>(type)) {
-  if(alias->getTag()!=dwarf::DW_TAG_typedef||!alias->getAnnotations().empty())return false;
+  if((alias->getTag()!=dwarf::DW_TAG_typedef&&alias->getTag()!=dwarf::DW_TAG_volatile_type)||
+     !alias->getAnnotations().empty())return false;
   type=alias->getBaseType();
  }
  auto *basic=dyn_cast_or_null<DIBasicType>(type);auto bits=field->getSizeInBits();

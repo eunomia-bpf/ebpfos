@@ -590,6 +590,26 @@ versions use the existing privileged program type and L1 link. This API neither
 changes L6 selection nor establishes new eBPF verifier admission. General
 automatic dynamic policy selection and complete owner adoption remain L5 work.
 
+The same preparation is available inside `prepare_layout_update`. A version's
+`object_fields` map names each changed source type and supplies `owner`,
+`data_field`, `initializer` and `defaults`. The source layout classifier first
+establishes that every selected change is added integer fields with retained
+representations. An offset-only change cannot satisfy additions by itself;
+the cached-view pass relocates retained offsets and splits additions together.
+Added volatile integers qualify because both side-field passes preserve their
+access ordering. Retained qualifier or representation changes keep the epoch
+path, as do explicit `meaning_changes`, even if an owner descriptor is present.
+
+Current cached-view policy requires descriptors for every changed type in that
+version's supplied source scope. Other mixtures need the owned epoch rather
+than a partial field rewrite. A structured unsupported cached-view result
+falls back to that epoch; a compiler failure remains a compiler failure.
+Tentative object views are discarded when migration is selected. Successful
+receipts return the generated helper and physical field reports with each
+version's IR. Supplied frozen tool directories remain inputs: a missing object
+compiler is built in the work directory. This still relies on the declared
+owner/lifetime/source closure and does not discover arbitrary Linux slots.
+
 ## First-access object migration
 
 `runtime/link/object_epoch.h` implements a Native owner's version tag for
