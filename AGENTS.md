@@ -82,7 +82,7 @@ Execution claims require a real KVM run (host builds and mocks are
 diagnostics) with raw output under `results/<run>/` (untracked). Each run appends its key
 data (counts, verdicts, timings) to the lane's CSV, at most 1 MB per file.
 One analysis.md is written only when a milestone finishes; there are no
-per-step reports, and numbers are reported only when a task is finished (operator, 2026-10-28). Raw output is
+per-step reports, and numbers are reported only when a task is finished (operator, 2026-10-28). The daily and weekly reports in `docs/reports/` are kept (operator, 2026-10-29). Raw output is
 deleted only after its analysis and extract are pushed. Add no check,
 gate, signature, identity binding or provenance list that does not protect a
 real safety property or catch a real observed bug; delete such checks when
