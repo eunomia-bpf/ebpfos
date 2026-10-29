@@ -17751,5 +17751,33 @@
       "compiler",
       "loops"
     ]
+  },
+  {
+    "path": "tools/componentizer/native_set/test_constant_local_initializers.py",
+    "required": [
+      {
+        "options": [
+          "--tool"
+        ],
+        "dest": "tool"
+      },
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "tool": {
+        "source": "native_set/test_constant_local_initializers.cpp",
+        "plugin": false
+      },
+      "out": {
+        "temporary": "out"
+      }
+    },
+    "external": [],
+    "unknown": []
   }
 ]

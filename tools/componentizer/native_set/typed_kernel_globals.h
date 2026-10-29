@@ -7,6 +7,7 @@
 #include "static_data_identity.h"
 #include "source_static_variables.h"
 #include "encoded_storage_values.h"
+#include "constant_local_initializers.h"
 #include "kernel_percpu_storage.h"
 #include "kernel_symbol_addresses.h"
 #include "kernel_linker_arrays.h"
@@ -215,6 +216,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   // Recover a genuine matching-image scalar description for line-zero LLVM
   // storage placeholders before the ordinary source/layout comparison. This
   // consumes an allocated VAR; it cannot create one from physical bits.
+  unsigned localInitializers=foldConstantCopies(module);
   materializeImageDataDescriptions<DebugTypes>(module,types,storageMatches);
   bool cpuSources=llvm::any_of(module.globals(),[](auto &global) {
     return global.getSection().starts_with(".data..percpu");
@@ -233,6 +235,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   SourceStaticVariables sourceStatics(imagePath,locals);
   EncodedStorageValues encodedValues(imagePath,locals);
   json::Array rows;
+  if(localInitializers)rows.push_back(json::Object{{"status","constant local initializers"},{"copies",localInitializers}});
   if(linkerArrays)rows.push_back(json::Object{{"status","bounded native linker arrays"},{"loops",linkerArrays}});
   auto storageUses=kernelStorageUses(module);
   for(auto &row:importKernelSymbolAddresses(module,types.image,imagePath,

@@ -1,0 +1,3 @@
+function,tier,role,comparisons,static_caller_context_fallbacks,scope
+local_initializer,ordinary,syscall entry,4096,0,original C copy fixture; not a Linux function gain
+local_template,ordinary,independent global member,0,0,original C copy fixture; not a Linux function gain

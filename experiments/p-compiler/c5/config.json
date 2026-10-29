@@ -20,5 +20,8 @@
   "current_rule": "Native linker labels keep scalar address bits for every source use; source operands and global mutability are preserved. LLVM treats data addresses and interior function addresses as indirect callees.",
   "rule_configuration": "kernel-symbol-config.json",
   "encoded_storage_rule": "Removed run-time encoding guard and its exception-unwinder/callback refusals; existing representation proof and native allocation matching retained.",
-  "encoded_storage_configuration": "encoded-values-config.json"
+  "encoded_storage_configuration": "encoded-values-config.json",
+  "constant_copy_rule": "Fold known bytes from immutable definitions into the original copy, with unchanged destination obligations and no source allocation import.",
+  "constant_copy_configuration": "constant-copies-config.json",
+  "next_known_issue": "Clang can split native array initializers into contiguous packed prefix and zero-tail segments. Check every original element type and stride; do not flatten pointers into bytes."
 }

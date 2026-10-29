@@ -1,0 +1,25 @@
+{
+  "rule": "Fold memcpy from definitive, immutable LLVM definitions into constant stores when every copied byte is known. Preserve original destination bounds and write obligations, length, byte order, alignment and source semantics. Destination need not be on the stack, and unrelated source-address observations remain untouched.",
+  "exclusions": "Volatile copies, interposable or externally initialized data, unknown lengths, out-of-bounds source ranges, nonconstant relocations and indeterminate bits remain unchanged. No new compiler refusal is added.",
+  "production": "tools/componentizer/native_set/constant_local_initializers.h; importTypedKernelGlobals runs it before storage binding",
+  "selection": "The current recorded kernel-global failure class contains unbound compiler initializer templates. A complete-array object is not invented for an automatic local initializer.",
+  "host_test": "tools/componentizer/native_set/test_constant_local_initializers.py",
+  "guest_test": "tools/componentizer/native_set/test_local_initializer_guest.py",
+  "guest_arguments": [
+    "--work",
+    "/var/tmp/ebpfos-p/c5/local-initializer-v3",
+    "--out",
+    "/workspaces/repository/results/p-c5/local-initializer-v3",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/native-record-v2-image/bzImage",
+    "--vmlinux",
+    "/var/tmp/ebpfos-p/c4/result-kernel-build/vmlinux",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c5/linker-address-codegen-v1",
+    "--before",
+    "/var/tmp/ebpfos-p/c5/local-before/typed-globals"
+  ],
+  "execution_scope": "The actual production binder lowers a compiler-generated initializer from the original C fixture. The previous compiler refuses its absent native allocation. The new BPF helper verifies once as a global, runs its local record initialization, and agrees with the same C compiled independently for x86. This is a generic copy fixture, not a Linux-source function admission count.",
+  "members": "local_template is an independent ordinary global member; local_initializer is the ordinary syscall entry; zero static caller-context fallbacks.",
+  "whole_image_effect": "Not measured; no source/admission gain is inferred from the historical class size or fixture. WK owns the whole-image measurement."
+}
