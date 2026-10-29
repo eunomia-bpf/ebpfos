@@ -110,8 +110,17 @@ static inline bool storedAddressBitsOnly(llvm::PtrToIntInst &cast) {
   }
   return stored;
 }
-static inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_t bytes) {
+static inline bool requiresIncomingMemoryObjectImpl(llvm::Argument &argument,uint64_t bytes,
+    llvm::SmallPtrSetImpl<llvm::Argument *> &active,
+    llvm::DenseMap<std::pair<llvm::Argument *,uint64_t>,bool> &known) {
   using namespace llvm;
+  // A recursive call supplies no new source requirement. Keep these facts
+  // local to this query; the source graph and its contracts are still mutable.
+  auto key=std::make_pair(&argument,bytes);
+  if(auto found=known.find(key);found!=known.end())return found->second;
+  if(!active.insert(&argument).second)return false;
+  bool required=false;
+  auto pop=make_scope_exit([&]{active.erase(&argument);known[key]=required;});
   if(!bytes || !argument.getType()->isPointerTy() ||
       argument.getType()->getPointerAddressSpace() || argument.hasByValAttr() ||
       argument.hasStructRetAttr() || argument.hasInAllocaAttr() ||
@@ -163,6 +172,23 @@ static inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_
       for(Use &use:call->args())if(auto memory=koperationMemoryAccess(*call,use)) {
         pointer=use.get();operationBytes=memory->bytes;break;
       }
+      // Forwarding does not make a mandatory source access optional. Inspect
+      // the actual direct callee body, retaining the same null-observation,
+      // bounded-access and returning-path conditions as a local access.
+      // Declarations, interposable definitions and unknown call targets grant
+      // no fact, regardless of optimizer-only pointer attributes.
+      auto *callee=call->getCalledFunction();
+      if(callee && !callee->isDeclaration() && !callee->isInterposable())
+        for(unsigned index=0;index<call->arg_size() && index<callee->arg_size();++index) {
+          Value *address=call->getArgOperand(index);
+          if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace())continue;
+          int64_t offset=0;
+          if(GetPointerBaseWithConstantOffset(address,offset,layout)!=&argument ||
+              offset<0 || uint64_t(offset)>=bytes ||
+              !requiresIncomingMemoryObjectImpl(*callee->getArg(index),bytes-uint64_t(offset),active,known))continue;
+          if(llvm::all_of(returns,[&](ReturnInst *ret){return dominance.dominates(call,ret);}))return required=true;
+          accessBlocks.insert(instruction.getParent());
+        }
     }
     if(pointer)pointers.push_back(pointer);
     if(!operationBytes && (!access || !access->isSized()))continue;
@@ -173,7 +199,7 @@ static inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_
       int64_t offset=0;
       if(GetPointerBaseWithConstantOffset(address,offset,layout)!=&argument || offset<0 ||
           uint64_t(offset)>=bytes || width.getFixedValue()>bytes-uint64_t(offset))continue;
-      if(llvm::all_of(returns,[&](ReturnInst *ret){return dominance.dominates(&instruction,ret);}))return true;
+      if(llvm::all_of(returns,[&](ReturnInst *ret){return dominance.dominates(&instruction,ret);}))return required=true;
       accessBlocks.insert(instruction.getParent());
     }
   }
@@ -188,7 +214,12 @@ static inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_
     if(isa<ReturnInst>(block->getTerminator()))return false;
     for(BasicBlock *next:successors(block))blocks.push_back(next);
   }
-  return !accessBlocks.empty();
+  return required=!accessBlocks.empty();
+}
+static inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_t bytes) {
+  llvm::SmallPtrSet<llvm::Argument *,32> active;
+  llvm::DenseMap<std::pair<llvm::Argument *,uint64_t>,bool> known;
+  return requiresIncomingMemoryObjectImpl(argument,bytes,active,known);
 }
 
 // Preserve this checked source requirement before scalar packets introduce

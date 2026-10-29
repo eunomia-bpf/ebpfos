@@ -1,0 +1,23 @@
+{
+  "item": "X4",
+  "status": "generic compiler rule merged; full make test retry pending; X4 continues from completed records",
+  "class": "btf_prototype: Caller passes invalid args",
+  "recorded_functions": 275,
+  "count_scope": "Latest completed whole-image reference; the rule addresses a concrete non-null forwarding cause within this class, not every member. No new census or whole-image admission count.",
+  "failure_source": "experiments/wk-whole-kernel/source-census-final-20261027/failures.csv",
+  "saved_source_failure": "FSE_readNCount_bmi2: caller R2=mem_or_null(sz=4) reaches FSE_readNCount_body_bmi2 arg#1 expected non-NULL. Raw retained in results/wk-20261027T160117Z/parallel-compact-stream-07-3x128/kvm/batch-parallel-1/15702.records.tar.gz.gz.",
+  "rule": "Carry a mandatory bounded source memory requirement through direct callees with available non-interposable definitions. Preserve NULL observations, optional paths, bounds and recursive-call uncertainty. Calls are still checked by the ordinary upstream verifier.",
+  "compiler": "tools/componentizer/idioms/image_nonnull_arguments.h; production btf-call-types and pre-extraction retention use the same query. Metadata only, no LLVM nonnull optimization fact.",
+  "baseline_compiler": "Previously built repository btf_type_pass.so cached before the edit, copied unchanged to /workspaces/u-inputs/x4-required-calls/before.so; exact binary retained, not reconstructed from a claimed source revision.",
+  "baseline_compiler_sha256": "233ad1c9d0443b4dc43a89e04febadb6fdd9e307706ed62188b35e8bd72e3867",
+  "image": "/workspaces/u-inputs/x4-native-results/bzImage",
+  "inputs": "/workspaces/u-inputs/x4-required-calls",
+  "raw": "results/u-x4-required-calls",
+  "gain": "Whole-image gain pending WK; operator directs use of completed failure records without waiting.",
+  "safety": "No instruction, run-time check, pointer trust, write permission or lifetime fact is added. Every caller proves the resulting non-null/extent contract through the existing upstream checks.",
+  "focused_tests": "Source-query host controls pass, including guarded callees, optional calls, offsets, declarations, recursion and interposable definitions. KVM before compiler rejects and after compiler executes7; nullable source executes9; optional/unsafe null requests reject and never execute. llvm-diff reports identical executable source IR.",
+  "tests": "Host required-memory controls and final paired-compiler KVM passed. Initial full make test failed shared component-publication and pointer-relocation diagnostic tests during concurrent changes; current full retry is running. No full-suite pass claimed.",
+  "raw_release": "results/u-x4-required-calls/kvm-release",
+  "analysis_work": "Per-query memoization shares repeated callee/extent proofs, including a shared-branch call graph; cycles supply no new fact. No new verifier implementation is built.",
+  "class_order": "class-order.csv; update when WK publishes refreshed results, without blocking this lane."
+}

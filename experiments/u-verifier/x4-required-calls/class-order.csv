@@ -1,0 +1,70 @@
+rank,reference_rank,failure_class,recorded_functions,record_source,status
+1,5,btf_prototype: Caller passes invalid args into func## ('<symbol>'),275,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,current class; direct-callee required-memory contract
+2,6,pointer_provenance: # invalid mem access 'scalar',228,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+3,7,"pointer_provenance: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",178,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+4,8,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,126,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+5,9,pointer_provenance: # invalid mem access '<symbol>',101,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+6,10,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",90,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+7,11,loop_bound: infinite loop detected at insn #,88,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+8,14,pointer_provenance: # invalid mem access 'mem_or_null',70,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+9,15,pointer_provenance: # type=scalar expected=fp,52,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+10,16,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,42,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+11,18,verifier_limit: The sequence of # jumps is too complex.,36,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+12,19,"memory_bounds: invalid access to map value, value_size=# off=# size=#",34,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+13,24,return_abi: At subprogram exit the register # is not a scalar value (map_value),24,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+14,25,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",22,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+15,26,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",19,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+16,27,btf_prototype: arg## fixed memory cannot erase typed write authority,18,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+17,28,call_structure: recursive call,15,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+18,31,memory_write_authority: pointer store: destination is not writable,13,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+19,32,"pointer_provenance: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",12,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+20,33,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",11,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+21,34,return_abi: At subprogram exit the register # is not a scalar value (mem),11,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+22,36,verifier_limit: BPF program is too large. Processed # insn,10,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+23,37,btf_metadata: pointer store: stored value is not a BTF pointer,9,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+24,40,"offset_bounds: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",9,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+25,41,pointer_provenance: # bitwise operator |= on pointer prohibited,9,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+26,44,memory_write_authority: # cannot write into rdonly_untrusted_mem,8,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+27,45,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,8,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+28,46,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,8,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+29,47,"pointer_provenance: # pointer arithmetic on ptr_or_null_ prohibited, null-check it first",8,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+30,48,"pointer_provenance: # type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",8,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+31,51,field_authority: pointer store: field authority missing for func## type=# off=# size=#,7,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+32,52,memory_alignment: misaligned access off (#; #)+# size #,7,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+33,53,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",7,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+34,55,"pointer_provenance: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",6,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+35,56,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),6,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+36,58,btf_prototype: arg## byte buffer cannot erase untrusted provenance,5,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+37,59,memory_bounds: access beyond BTF type bounds,5,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+38,60,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",5,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+39,61,offset_bounds: value -# makes map_value pointer be out of bounds,5,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+40,62,pointer_provenance: Possibly NULL pointer passed to trusted arg0,5,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+41,70,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,4,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+42,71,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,4,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+43,72,return_abi: At subprogram exit the register # is not a scalar value (mem_or_null),4,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+44,73,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),4,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+45,77,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",3,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+46,78,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,3,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+47,80,"pointer_provenance: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",3,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+48,81,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),3,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+49,89,btf_prototype: arg## has invalid combination of tags,2,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+50,91,offset_bounds: value -# makes mem pointer be out of bounds,2,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+51,92,offset_bounds: value -# makes ptr_ pointer be out of bounds,2,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+52,95,"pointer_provenance: # pointer arithmetic on rdonly_mem_or_null prohibited, null-check it first",2,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+53,96,pointer_provenance: nonzero byte count requires a non-NULL buffer,2,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+54,97,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),2,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+55,111,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,1,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+56,112,btf_prototype: arg## probe-only provenance cannot establish nonnull,1,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+57,118,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",1,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+58,120,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,1,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+59,121,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,1,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+60,123,"pointer_provenance: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",1,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+61,124,"pointer_provenance: # type=ptr_ expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted",1,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+62,125,"pointer_provenance: # type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",1,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+63,126,"pointer_provenance: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+64,127,return_abi: At subprogram exit the register # is not a scalar value (ptr_),1,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+65,128,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),1,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+66,129,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),1,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+67,130,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+68,131,stack: invalid variable-offset write to stack # var_off=(#; #) off=# size=#,1,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes
+69,132,stack: invalid write to stack # off=# size=#,1,experiments/wk-whole-kernel/source-census-final-20261027/failures.csv,reference order; re-rank when WK refreshes

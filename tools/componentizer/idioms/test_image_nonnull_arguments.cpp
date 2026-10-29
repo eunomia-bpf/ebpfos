@@ -39,10 +39,10 @@ static void test(StringRef name, StringRef source, std::set<std::string> expecte
   ++cases;
 }
 int main() {
-  auto required=[&](StringRef name,StringRef body,uint64_t bytes,bool expected) {
+  auto required=[&](StringRef name,StringRef body,uint64_t bytes,bool expected,StringRef callees="") {
     LLVMContext context;SMDiagnostic diagnostic;
     auto module=parseAssemblyString("define i64 @entry(ptr %p,i1 %c) null_pointer_is_valid {\n"+
-        body.str()+"\n}\n",diagnostic,context);
+        body.str()+"\n}\n"+callees.str(),diagnostic,context);
     if(!module || verifyModule(*module,&errs()))std::exit(11);
     module->setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
     auto *function=module->getFunction("entry");std::string before;raw_string_ostream stream(before);
@@ -93,6 +93,33 @@ int main() {
   required("outside object","%q=getelementptr i8,ptr %p,i64 8\n%v=load i64,ptr %q\nret i64 %v",8,false);
   required("short object","%v=load i64,ptr %p\nret i64 %v",4,false);
   required("unknown object","%v=load i64,ptr %p\nret i64 %v",0,false);
+  const char *leaf="define i64 @leaf(ptr %q) { %v=load i64,ptr %q\nret i64 %v }\n";
+  required("mandatory direct callee","%v=call i64 @leaf(ptr %p)\nret i64 %v",8,true,leaf);
+  required("callee exceeds object","%v=call i64 @leaf(ptr %p)\nret i64 %v",4,false,leaf);
+  required("bounded callee offset","%q=getelementptr i8,ptr %p,i64 8\n%v=call i64 @leaf(ptr %q)\nret i64 %v",16,true,leaf);
+  required("callee offset exceeds object","%q=getelementptr i8,ptr %p,i64 8\n%v=call i64 @leaf(ptr %q)\nret i64 %v",8,false,leaf);
+  required("transitive mandatory callee","%v=call i64 @middle(ptr %p)\nret i64 %v",8,true,
+      std::string(leaf)+"define i64 @middle(ptr %q) { %v=call i64 @leaf(ptr %q)\nret i64 %v }\n");
+  required("optional call","br i1 %c,label %read,label %done\nread: %v=call i64 @leaf(ptr %p)\nret i64 %v\ndone: ret i64 0",8,false,leaf);
+  required("NULL-sensitive callee","%v=call i64 @leaf(ptr %p)\nret i64 %v",8,false,
+      "define i64 @leaf(ptr %q) null_pointer_is_valid { %n=icmp eq ptr %q,null\nbr i1 %n,label %done,label %read\nread: %v=load i64,ptr %q\nret i64 %v\ndone: ret i64 0 }\n");
+  required("unknown callee attribute is no source proof","%v=call i64 @leaf(ptr %p)\nret i64 %v",8,false,
+      "declare i64 @leaf(ptr nonnull dereferenceable(8))\n");
+  required("recursive call supplies no access","%v=call i64 @leaf(ptr %p)\nret i64 %v",8,false,
+      "define i64 @leaf(ptr %q) { %v=call i64 @leaf(ptr %q)\nret i64 %v }\n");
+  required("interposable callee supplies no access","%v=call i64 @leaf(ptr %p)\nret i64 %v",8,false,
+      "define weak i64 @leaf(ptr %q) { %v=load i64,ptr %q\nret i64 %v }\n");
+  std::string shared=leaf;
+  std::string previous="leaf";
+  for(unsigned depth=0;depth<24;++depth) {
+    std::string name="shared"+std::to_string(depth);
+    std::string args=depth ? "ptr %q,i1 %choice" : "ptr %q";
+    shared+="define i64 @"+name+"(ptr %q,i1 %choice) { br i1 %choice,label %left,label %right\n"
+      "left: %a=call i64 @"+previous+"("+args+")\nret i64 %a\n"
+      "right: %b=call i64 @"+previous+"("+args+")\nret i64 %b }\n";
+    previous=name;
+  }
+  required("shared forwarding branches","%v=call i64 @shared23(ptr %p,i1 %c)\nret i64 %v",8,true,shared);
   required("optional access",R"(
     br i1 %c,label %read,label %done
   read: %v=load i64,ptr %p
