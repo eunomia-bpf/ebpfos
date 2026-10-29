@@ -47,7 +47,11 @@ bytes in the trusted tier; a KOperation is needed only for the verified tier. A 
 tier, not in native. No tool refuses a function or component before the
 compiler, verifier or JIT decides. A check that predicts or repeats their
 decision, keeps a stale limit, or encodes a policy with no design reason is
-not added, and is deleted when found.
+not added, and is deleted when found. Every mechanism applies to all
+instances at once: all functions, all binding points, all types and all
+objects, derived automatically from the source and BTF. No mechanism is
+adopted, configured or reviewed one instance at a time. A failure class is
+fixed by one generic rule, however small the class.
 [Shared data](shared-data.md) describes the separately specified update and
 first-access migration work.
 

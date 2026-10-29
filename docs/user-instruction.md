@@ -1165,3 +1165,10 @@ Recorded 2026-10-29.
 - WK's re-measurement census is stopped.
 - Every active agent's task file is rewritten as one clean item, with the earlier layered instructions removed.
 - The roster is in docs/implementation.md (Lanes). FORMAL takes F8, execution contexts.
+
+> 延迟绑定接入真实 Linux 对象... 去做啊? 等等, 延迟绑定 不是应该自动全面生效的, 不需要一个个做? 还有啥你可能在一个个做? 任何都不应该一个个做吧?
+
+Recorded 2026-10-29.
+- Nothing is done one instance at a time; this is now a design constraint and in AGENTS.md.
+- AUTOBIND (L9) makes late binding automatic and complete.
+- The tasks for INLINEASM, ASMJIT, NOREFUSE, V (L5) and FORMAL (F8) are rewritten so that each covers all instances generically.
