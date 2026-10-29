@@ -1,6 +1,6 @@
 {
   "status": "in_progress",
-  "evidence": "experiments/wk-whole-kernel/w2/analysis.md records the still-running milestone census and its earlier snapshot",
+  "evidence": "Completed W4 source failure records rank storage as the largest remaining P compiler class after the ABI extraction repair now merged by EXTRACT.",
   "latest_historical_class_table": "experiments/u-verifier/percpu-20261028/native-failure-classes.csv",
   "reason": "Operator directs P to use the latest completed failure records now and re-rank when WK publishes its refreshed measurement. The measurement is not a blocker.",
   "required_kernel": "7eecebfa4ee9dbcae3d6605f2f102233f41f417b",
@@ -14,7 +14,7 @@
     "KVM_config": "queue-config.json",
     "running_snapshot": "WK owns recovery of the frozen current census; this source change is for the normal driver and resume path."
   },
-  "ranking_source": "experiments/p-native-record-20261028/failure-classes.csv",
+  "ranking_source": "experiments/wk-whole-kernel/w4/analysis.md",
   "selected_class": "kernel-globals: live Linux allocation lacks real kernel storage",
   "recorded_class_functions": 213,
   "current_rule": "Native linker labels keep scalar address bits for every source use; source operands and global mutability are preserved. LLVM treats data addresses and interior function addresses as indirect callees.",
@@ -29,5 +29,9 @@
   "named_declaration_rule": "Recover the real named C declaration beside an anonymous merged byte literal; retain source/native object identity, all named contracts and physical matching.",
   "named_declaration_configuration": "named-alias-config.json",
   "runtime_constant_rule": "Keep original native runtime-constant instructions and boot patch loops. At each recognized original initialization point, store the same value into one permanent native capture cell per group. Mark it read-only after init only when all patch-bound uses are recognized. Compiled readers import that cell, never a later read of the mutable source variable.",
-  "runtime_constant_configuration": "runtime-constants-config.json"
+  "runtime_constant_configuration": "runtime-constants-config.json",
+  "native_image_rule": "Production storage pass consumes EBPFOS_NATIVE_IMAGE, including its BTF, ELF allocation extents and DWARF. Source recipes pass native_image through the existing compiler environment; detached BTF remains available to other passes.",
+  "native_image_configuration": "native-image-config.json",
+  "recorded_class_components": 2335,
+  "recorded_class_functions_scope": "213 historical own-function rows, separate from W4 overlapping component counts"
 }

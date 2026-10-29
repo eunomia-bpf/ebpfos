@@ -1,0 +1,4 @@
+function,tier,scope_options_used,verification,static_caller_context_fallback,execution
+runtime_candidate,ordinary,none,entry,0,actual kernel native boot capture cells; compared with separate original native instructions
+p_runtime_native_word,ordinary,none,global verified once,0,actual kernel native boot capture cells; compared with separate original native instructions
+p_runtime_native_shift,ordinary,none,global verified once,0,actual kernel native boot capture cells; compared with separate original native instructions

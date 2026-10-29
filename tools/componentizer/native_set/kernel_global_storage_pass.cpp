@@ -11,7 +11,12 @@ using ebpfos::Address;
 namespace {
 struct KernelGlobalStorage : PassInfoMixin<KernelGlobalStorage> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
-    const char *path=std::getenv("EBPFOS_TYPE_BTF");
+    // Storage needs the executable's allocation and DWARF records as well as
+    // its BTF. A detached type graph alone has no local-symbol inventory.
+    // Read all binding facts from the explicitly supplied native image;
+    // other compiler passes can keep using the detached type input.
+    const char *path=std::getenv("EBPFOS_NATIVE_IMAGE");
+    if(!path || !*path)path=std::getenv("EBPFOS_TYPE_BTF");
     if(!path)report_fatal_error("kernel storage requires matching-image BTF");
     ImageTypes types(path,module.getDataLayout());
     if(!types.image.data)report_fatal_error(Twine(types.image.error));

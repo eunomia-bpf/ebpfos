@@ -4,6 +4,7 @@ import csv
 import gzip
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import pytest
@@ -22,8 +23,8 @@ def test_runtime_constants(guest_arguments):
     work.mkdir(parents=True, exist_ok=True);out.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
 
-    def run(label, argv, failed=False):
-        result = subprocess.run(list(map(str, argv)), capture_output=True)
+    def run(label, argv, failed=False, env=None):
+        result = subprocess.run(list(map(str, argv)), capture_output=True, env=env)
         (out / (label + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
         if not failed:
             result.check_returncode()
@@ -44,10 +45,24 @@ def test_runtime_constants(guest_arguments):
     binder = build('native_set/typed_kernel_globals.cpp')
     rows = json.loads(run('bind', [binder, work / 'selected.bc', args.vmlinux.resolve(), work / 'bound.bc', '--require-bound']).stdout)
     assert sum(row['status'] == 'typed kernel symbol' for row in rows) == 2
+    # The production pass must also work when ordinary compiler types come
+    # from detached BTF: ELF allocation/immutability facts come from the image.
+    run('detached-types', ['llvm-objcopy-18', '--dump-section=.BTF=' + str(work / 'native.btf'), args.vmlinux.resolve(), '/dev/null'])
+    storage = build('native_set/kernel_global_storage_pass.cpp', plugin=True)
+    command = ['opt-18', '-load-pass-plugin=' + str(storage),
+        '-passes=ebpfos-native-kernel-globals,verify', work / 'selected.bc', '-o', work / 'production.bc']
+    env = {key: value for key, value in os.environ.items() if key != 'EBPFOS_NATIVE_IMAGE'}
+    env['EBPFOS_TYPE_BTF'] = str(work / 'native.btf')
+    refused = run('detached-storage', command, failed=True, env=env)
+    assert refused.returncode != 0 and b'runtime capture is not immutable after boot' in refused.stdout
+    env['EBPFOS_NATIVE_IMAGE'] = str(args.vmlinux.resolve())
+    production = json.loads(run('production-storage', command, env=env).stdout)
+    assert sum(row['status'] == 'typed kernel symbol' for row in production['bindings']) == 2
+    run('production-equivalence', ['llvm-diff-18', work / 'bound.bc', work / 'production.bc'])
     source = here / 'runtime_constant_program.c'
     flags = ['clang-18', '-O2', '-g', '-I/usr/include/x86_64-linux-gnu', '-I' + str(ROOT / 'kernel/tools/lib')]
     run('entry', [*flags, '-target', 'bpf', '-emit-llvm', '-c', source, '-o', work / 'entry.bc'])
-    run('link', ['llvm-link-18', work / 'bound.bc', work / 'entry.bc', '-o', work / 'program.bc'])
+    run('link', ['llvm-link-18', work / 'production.bc', work / 'entry.bc', '-o', work / 'program.bc'])
     run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'program.bc', '-o', work / 'candidate.o'])
     run('oracle', [*flags, '-target', 'bpf', '-DNATIVE_ORACLE', '-c', source, '-o', work / 'oracle.o'])
     run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'),

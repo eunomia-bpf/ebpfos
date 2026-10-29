@@ -19,16 +19,22 @@ from .image import compile_trusted, prepare
 
 def compile_components(catalog, source, out, *, extractor, lowering, storage,
                        driver, packager, codegen='llc-18', environment=None,
-                       target_resolver=None, image_btf=None, jobs=1, changed_members=None):
+                       target_resolver=None, image_btf=None, native_image=None,
+                       jobs=1, changed_members=None):
     """Use V's component membership and packager, P's lowering and native data binding.
 
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
     {output} path placeholders. Every command and raw compiler refusal is kept.
     No failed group contributes entries to the publication transaction.
     ``jobs`` bounds independent compiler processes; results keep catalog order.
+    ``native_image`` supplies the matching ELF and its BTF to storage binding,
+    including local allocations and source declarations absent in detached BTF.
     ``changed_members`` selects every component holding those source members.
     An update requires all holders to compile before its one L1 transaction.
     """
+    if native_image is not None:
+        environment = {**(environment or {}),
+                       'EBPFOS_NATIVE_IMAGE': str(Path(native_image).resolve(strict=True))}
     if changed_members is not None:
         changed = set(changed_members)
         if not changed:

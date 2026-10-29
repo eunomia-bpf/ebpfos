@@ -45,6 +45,10 @@ connects a discovered component catalog to that preparation. The recipe gives
 path placeholders. `environment` supplies compiler inputs such as
 `EBPFOS_TYPE_BTF`; `codegen` defaults to `llc-18`. Use the shared architecture
 lowering and native kernel storage passes, with the matching image BTF.
+Set `native_image` to the matching `vmlinux` ELF when the type input is detached
+BTF. The compiler passes it as `EBPFOS_NATIVE_IMAGE`; the storage pass reads
+that image's BTF, local symbols, allocation extents and DWARF together.
+Detached BTF alone cannot identify local allocations or boot-frozen storage.
 The extractor is built by
 `tools/compiler.py whole-kernel build-trusted-component OUTPUT_EXECUTABLE`.
 The packager is V's `component-link build-native-component` tool.

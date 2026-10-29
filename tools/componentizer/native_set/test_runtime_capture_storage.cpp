@@ -15,7 +15,7 @@ int main(int argc,char **argv) {
   unsigned pointer=btf__add_ptr(b,node);
   unsigned type=mode=="signed"?signedWord:mode=="alias"?alias:
       mode=="const"?qualified:mode=="pointer"?pointer:word;
-  unsigned variable=btf__add_var(b,"target",BTF_VAR_GLOBAL_ALLOCATED,type);
+  unsigned variable=btf__add_var(b,"target",mode=="static"?BTF_VAR_STATIC:BTF_VAR_GLOBAL_ALLOCATED,type);
   if(mode=="contract")btf__add_decl_tag(b,"source-contract",variable,-1);
   elf_version(EV_CURRENT);int fd=open(argv[1],O_RDONLY);Elf *elf=elf_begin(fd,ELF_C_READ,nullptr);size_t names;
   if(!elf || elf_getshdrstrndx(elf,&names))return 3;

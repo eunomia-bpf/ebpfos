@@ -1,0 +1,19 @@
+{
+  "item": "C5",
+  "status": "in_progress",
+  "compiler_pass": "tools/componentizer/native_set/kernel_global_storage_pass.cpp",
+  "production_driver": "runtime/link/image_source.py::compile_components",
+  "rule": "Use explicitly supplied native ELF and its own BTF for native allocation and source identity; do not treat detached type records as an ELF inventory.",
+  "failure_records": "experiments/wk-whole-kernel/w4/native-functions",
+  "observed_cause": "W4 supplied EBPFOS_TYPE_BTF=/workspaces/wk-inputs/w2-context/vmlinux.btf to the native-storage pass. Its static allocation lookup therefore had no ELF records, despite actual unique local objects in vmlinux.",
+  "representative_record": "results/wk-w4-import-paths/native-reasons/component-10661/storage.log",
+  "native_image": "/workspaces/ebpfos-p-inputs/c5/native-runtime-v2/vmlinux",
+  "codegen": "/workspaces/ebpfos-p-inputs/c5/linker-address-codegen-v1",
+  "compiler_version": "modified upstream LLVM 18.1.3; Clang Ubuntu 18.1.3",
+  "host_test": "runtime/tests/test_native_storage_image.py",
+  "KVM_test": "tools/componentizer/native_set/test_runtime_constant_guest.py",
+  "raw": "results/p-c5/native-image-guest-v2",
+  "whole_image_gain": "unmeasured; WK owns census; completed W4 diagnostics select this rule without starting a duplicate image run",
+  "function_tiers": "native-image-functions.csv",
+  "kernel_image": "/workspaces/ebpfos-p-inputs/c5/native-runtime-v2/bzImage"
+}

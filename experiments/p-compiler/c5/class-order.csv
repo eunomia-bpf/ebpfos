@@ -1,5 +1,13 @@
-rank,compiler_stage,recorded_failures,record_source,action
-1,kernel-globals,213,experiments/p-native-record-20261028/failure-classes.csv,current class
-2,native-boundary,82,experiments/p-native-record-20261028/failure-classes.csv,C4 rules now implemented; re-rank on refreshed census
-3,codegen,60,experiments/p-native-record-20261028/failure-classes.csv,C3/C4 rules now implemented; re-rank on refreshed census
-4,types,2,experiments/p-native-record-20261028/failure-classes.csv,after larger remaining classes
+rank,compiler_stage,recorded_failures,population,record_source,action
+1,native-import-register-ABI-description,7439,W4 components with overlapping private holders,experiments/wk-whole-kernel/w4/analysis.md,EXTRACT generic C ABI descriptions are merged in 6c30cc66b7; C4 lowering implemented; fresh gain unmeasured
+2,native-entry-availability,4502,W4 components with overlapping private holders,experiments/wk-whole-kernel/w4/analysis.md,Live entry and attached or boot-only packaging; AOTALL covers boot/source preparation
+3,kernel-globals,2335,W4 components with overlapping private holders,experiments/wk-whole-kernel/w4/analysis.md,Current P compiler class; consume real native ELF allocation and DWARF records alongside detached type inputs
+4,codegen,1178,W4 components with overlapping private holders,experiments/wk-whole-kernel/w4/analysis.md,Next P compiler class after storage; C3/C4 rules already implemented but new whole-image gain unmeasured
+5,native-entry-physical-ABI,873,W4 components with overlapping private holders,experiments/wk-whole-kernel/w4/analysis.md,C4 lowering and EXTRACT metadata repair are merged; fresh gain unmeasured
+6,native-BTF-entry,47,W4 components with overlapping private holders,experiments/wk-whole-kernel/w4/analysis.md,Native declaration intake
+7,native-import-binding,2,W4 components with overlapping private holders,experiments/wk-whole-kernel/w4/analysis.md,Native boundary bindings
+8,private-source-parameter-map,1,W4 components with overlapping private holders,experiments/wk-whole-kernel/w4/analysis.md,EXTRACT source parameter mapping
+1,kernel-globals,213,historical compiled-function records,experiments/p-native-record-20261028/failure-classes.csv,current class
+2,native-boundary,82,historical compiled-function records,experiments/p-native-record-20261028/failure-classes.csv,C4 rules now implemented; re-rank on refreshed census
+3,codegen,60,historical compiled-function records,experiments/p-native-record-20261028/failure-classes.csv,C3/C4 rules now implemented; re-rank on refreshed census
+4,types,2,historical compiled-function records,experiments/p-native-record-20261028/failure-classes.csv,after larger remaining classes
