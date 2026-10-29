@@ -77,5 +77,6 @@ word only_dynamic(unsigned cpu){return ((struct sample *)((word)cpu_handle+__per
  # A physical/source mismatch must never acquire the section capability.
  image('mismatch',native.replace('unsigned count; word full','word count; unsigned full'))
  r=subprocess.run([str(a.tool.resolve()),str(a.out/'source.bc'),str(a.out/'mismatch.btf'),str(a.out/'mismatch.bc'),'--require-bound'],capture_output=True,text=True)
- (a.out/'mismatch-refusal.log').write_text(r.stdout+r.stderr);assert r.returncode==6,r
- print(json.dumps(dict(source_functions=9,selected_instances=6,retained_wide_index=1,retained_volatile_offset=1,retained_volatile_field=1,retained_volatile_template=1,ordinary_pointer_not_selected=1,mutable_offsets_not_selected=1,layout_mismatch_refused=1,repeat_identical=True,trust_tags_added=0)))
+ (a.out/'mismatch-refusal.log').write_text(r.stdout+r.stderr);assert r.returncode==0,r
+ assert any(x['status']=='native symbol relocation' for x in json.loads(r.stdout)),r.stdout
+ print(json.dumps(dict(source_functions=9,selected_instances=6,retained_wide_index=1,retained_volatile_offset=1,retained_volatile_field=1,retained_volatile_template=1,ordinary_pointer_not_selected=1,mutable_offsets_not_selected=1,layout_mismatch_not_typed=1,repeat_identical=True,trust_tags_added=0)))

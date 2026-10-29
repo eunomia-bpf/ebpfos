@@ -76,7 +76,7 @@ def main():
     functions=['read_'+name for name in names]+['set_'+name for name in names]+['via_ordinary','main']
     run(case+'-'+arm+'-bodies',['llvm-diff-18',folder/'input.ll',folder/(arm+'.bc'),*functions])
    strict=run(case+'-'+arm+'-strict',[tool.resolve(),folder/'input.ll',folder/'typed-image',folder/(arm+'-strict.bc'),'--require-bound'],True)
-   if expected==names:assert strict.returncode==0
+   if arm=='after' or expected==names:assert strict.returncode==0
    else:assert strict.returncode==6 and not(folder/(arm+'-strict.bc')).exists()
    rows.append(dict(case=case,arm=arm,bound=len(bound),widened_loads=checks,widened_stores=writes,strict_rc=strict.returncode,executed=False))
  # The physical write table revalidates the source/native encoding and each

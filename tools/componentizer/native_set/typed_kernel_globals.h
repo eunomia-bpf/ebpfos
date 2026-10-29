@@ -59,24 +59,6 @@ inline KernelStorageUses kernelStorageUses(llvm::Module &module) {
   }
   return uses;
 }
-inline llvm::json::Array unboundKernelStorage(llvm::Module &module) {
-  using namespace llvm;
-  auto uses=kernelStorageUses(module);
-  json::Array failures;
-  for(GlobalVariable &global:module.globals()) {
-    if(global.getSection()==".ksyms" || global.getSection()==".maps" ||
-        anonymousKernelConstant(global) || ebpfos::isProgramStorage(global) ||
-        ebpfos::isBPFFieldRelocation(global) ||
-        ebpfos::isSideStorage(global,true))continue;
-    SmallVector<DIGlobalVariableExpression *,2> source;ebpfos::sourceGlobalDebug(global,source);
-    if(!uses.live.contains(&global) &&
-        (global.isDeclaration() || !uses.opaque || source.empty()))continue;
-    failures.push_back(json::Object{{"symbol",global.getName().str()},
-        {"status","live allocation is not bound to kernel storage"}});
-  }
-  return failures;
-}
-
 // Pointer equality observes the allocation address, not any stored field or
 // callback signature. Keep the physical extent and unique native allocation
 // checks below; permit this observation only when every executable use is an

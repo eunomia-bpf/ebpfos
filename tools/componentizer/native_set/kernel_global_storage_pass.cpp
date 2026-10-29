@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-#include "typed_kernel_globals.h"
+#include "native_symbol_relocations.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -22,15 +22,11 @@ struct KernelGlobalStorage : PassInfoMixin<KernelGlobalStorage> {
     if(!types.image.data)report_fatal_error(Twine(types.image.error));
     auto bindings=ebpfos::native_set::importTypedKernelGlobals(module,types,path,
         [&](Type *value,unsigned id){return x86_effects::matchesStorage(types,value,id);});
-    auto failures=ebpfos::native_set::unboundKernelStorage(module);
-    bool incomplete=!failures.empty();
+    for(auto &row:ebpfos::native_set::importNativeSymbolRelocations(module,path))
+      bindings.push_back(std::move(row));
     outs()<<json::Value(json::Object{{"native_kernel_storage",true},
         {"bindings",std::move(bindings)}})<<'\n';
     outs().flush();
-    if(incomplete) {
-      errs()<<json::Value(json::Object{{"unbound_kernel_storage",std::move(failures)}})<<'\n';
-      report_fatal_error("live Linux allocation lacks real kernel storage");
-    }
     if(verifyModule(module,&errs()))report_fatal_error("invalid kernel storage binding");
     return PreservedAnalyses::none();
   }

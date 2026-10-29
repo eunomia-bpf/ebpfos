@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Generated input maps cannot exempt an original Linux allocation.
-#include "../native_set/typed_kernel_globals.h"
+#include "../native_set/native_symbol_relocations.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Module.h"
@@ -39,16 +39,19 @@ int main() {
   source->eraseMetadata(LLVMContext::MD_dbg);
   source->setMetadata("ebpfos.source.global.debug",MDNode::get(context,description));
   assert(!ebpfos::isProgramStorage(*source));
-  // Exercise the actual publication guard: a marker on a source-backed
-  // allocation is still refused; generated names have no special meaning.
+  // Exercise production emission: a marker cannot make original Linux
+  // storage private. Generated caller inputs and their aliases stay private.
   auto *function=Function::Create(FunctionType::get(word,false),
       GlobalValue::ExternalLinkage,"read",module);
   IRBuilder<> builder(BasicBlock::Create(context,"entry",function));
   input->setInitializer(ConstantInt::get(word,0));
-  auto *a=builder.CreateLoad(word,input),*b=builder.CreateLoad(word,source);
+  auto *alias=GlobalAlias::create(word,0,GlobalValue::InternalLinkage,"caller_alias",input,&module);
+  auto *a=builder.CreateLoad(word,alias),*b=builder.CreateLoad(word,source);
   builder.CreateRet(builder.CreateAdd(a,b));
-  auto failures=ebpfos::native_set::unboundKernelStorage(module);
-  assert(failures.size()==1);
-  auto *failure=failures.front().getAsObject();
-  assert(failure && failure->getString("symbol")=="linux_object");
+  auto rows=ebpfos::native_set::importNativeSymbolRelocations(module,nullptr);
+  assert(rows.size()==1);
+  assert(rows.front().getAsObject()->getString("symbol")=="linux_object");
+  assert(!source->hasInitializer() && source->getSection()==".ksyms");
+  assert(input->hasInitializer() && input->hasLocalLinkage());
+  assert(module.getNamedAlias("caller_alias")==alias);
 }

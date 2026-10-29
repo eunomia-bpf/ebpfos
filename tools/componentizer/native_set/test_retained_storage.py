@@ -55,7 +55,7 @@ def main():
     if case in missing:wanted.remove('retained_anchor')
    assert bound==wanted,(case,arm,bound,wanted)
    if arm=='after'and case in missing:
-    run(case+'-strict-absent',[a.globals,d/'source.bc',d/(arm+'-image'),d/'strict.bc','--require-bound'],6)
+    run(case+'-strict-absent',[a.globals,d/'source.bc',d/(arm+'-image'),d/'strict.bc','--require-bound'])
    run(case+'-'+arm+'-bodies',['llvm-diff-18',d/'source.bc',d/(arm+'.bc'),*[x+'_cell'for x in ['signed','byte','array','record','const','bool']],'retained_entry','main'])
    native=btf_types(d/(arm+'-image'))
    if arm=='before':before=native

@@ -51,9 +51,9 @@ int main() {
   auto module=parseAssemblyString(text,error,context);
   if(!module) {error.print(test.name,errs());return 1;}
   if(verifyModule(*module,&errs()))return 2;
-  auto failures=ebpfos::native_set::unboundKernelStorage(*module);
-  if(failures.empty()!=test.accepted) {errs()<<test.name<<" unexpected publication result\n";return 3;}
-  std::cout<<test.name<<",accepted="<<failures.empty()<<'\n';++count;
+  bool accepted=ebpfos::native_set::anonymousKernelConstant(*module->getGlobalVariable("g",true));
+  if(accepted!=test.accepted) {errs()<<test.name<<" unexpected constant storage role\n";return 3;}
+  std::cout<<test.name<<",accepted="<<accepted<<'\n';++count;
  }
  std::cout<<"COMPLETED,"<<count<<",errors,0\n";
 }

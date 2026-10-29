@@ -1,0 +1,32 @@
+{
+  "item": "C5: compiler storage relocations; ongoing",
+  "claim": "experiments/p-compiler/claims.csv: P ordinary native-symbol relocations",
+  "assignment": "docs/implementation.md: Lanes (P compiler side). COMPILE2 owns native symbol exports and loader binding.",
+  "ranking": "Existing completed component and function diagnostics in class-order.csv. No mechanism-lane measurement or coverage claim.",
+  "rule": "Keep successful typed kernel storage bindings. Emit the remaining live native storage references as upstream const-void ksym relocations to their original symbols. Recover exact local symbol identities from original C/DWARF where available; the linker resolves the symbol. Replace data aliases by external references when their targets become external. Linux owns the initializer; no private copy, runtime check, pointer capability, extent or lifetime is added.",
+  "removed_refusals": [
+    "Production pass fatal error: live Linux allocation lacks real kernel storage",
+    "Diagnostic driver --require-bound failure before emission when no typed allocation description exists",
+    "Deleted the unused unboundKernelStorage audit helper; role regressions now test production relocation emission and legitimate private BPF inputs."
+  ],
+  "typed_descriptions": "Existing layout, bounds, source-type, lifetime and encoding checks still determine whether a typed pointer description can be emitted. Failure to construct that description emits an untyped relocation and leaves the actual verifier/JIT/linker decision intact.",
+  "raw": "results/p-c5/native-relocations-guest",
+  "tests": {
+    "host": "Missing descriptions, physical/source mismatch, missing symbols, live/unused data aliases and absent debug info emit BPF relocations; reader instructions are unchanged. Unit alias operand comparison ignores debug-only records.",
+    "compiler_controls": "Direct native storage, per-CPU typing, encoded values, source static identity and retained storage controls pass. Typed capability and source layout rejection controls remain effective; strict emission now succeeds via untyped native relocations.",
+    "make_test": "Full suite pending. The v3 host run failed an old expected-abort assertion in test_native_storage_image while that test changed in the shared tree. Other host cases passed; its compiler phase is still running. Current test rerun pending. Raw results/p-c5/native-relocations-controls/make-test-native-relocations-v3.log.gz.",
+    "kvm": "Production fallback emits a const-void relocation for init_top_pgt against the preceding native image lacking its BTF VAR. Normal verification rejects direct access to the scalar address; privileged trusted load uses actual compiler stack sizes. Execution matches native C. Raw normal and trusted logs retained.",
+    "kvm_current_backend": "Passes with the current native-word-memory backend. Same real native allocation, scalar-address rejection retained, trusted execution matches native C. Raw results/p-c5/native-relocations-guest-current-backend.",
+    "private_storage": "Production helper preserves generated BPF caller storage and its aliases, while source-backed Linux objects become external native references. Anonymous-constant role controls pass.",
+    "backend": "Current word-memory, native call-clobber, variadic, bit-count and frame controls pass."
+  },
+  "scope": "No whole-image coverage measurement. MEASURE owns the one running-image measurement. C5 remains open.",
+  "inputs": "/workspaces/ebpfos-p-inputs/c5/native-relocations",
+  "kernel": "/workspaces/ebpfos-p-inputs/c5/native-flexible/bzImage",
+  "vmlinux": "/workspaces/ebpfos-p-inputs/c5/native-flexible/vmlinux",
+  "codegen": "/workspaces/compile2-inputs/native-word-memory-codegen",
+  "failures": "Earlier alias comparisons and an unused data alias revealed fixture equivalence and LLVM declaration-validity issues. Both corrected. The first full run was stopped after an outdated strict-refusal expectation; current full suite is pending. Raw logs remain under native-relocations-controls.",
+  "function_tiers": "experiments/p-compiler/c5/native-relocations-functions.csv",
+  "raw_current_backend": "results/p-c5/native-relocations-guest-current-backend",
+  "status": "Compiler rule implemented; focused compiler controls and real KVM pass. Full-suite completion remains pending. C5 remains open for other compiler and integration classes. No mechanism-lane coverage measurement."
+}

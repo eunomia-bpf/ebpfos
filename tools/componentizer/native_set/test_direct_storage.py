@@ -50,8 +50,10 @@ int main(void){return observe(1);}
   bindings=json.loads(result.stdout);bound={x['symbol']for x in bindings if x['status']=='typed kernel symbol'}
   assert bound==added,(mode,bound,added,bindings)
   run(mode+'-unchanged',['llvm-diff-18',d/'source.bc',d/'bound.bc','observe','main'])
-  strict=run(mode+'-strict',[a.globals.resolve(),d/'source.bc',d/'updated-image',d/'strict.bc','--require-bound'],fail=bool(refused))
-  if refused:assert strict.returncode==6 and not(d/'strict.bc').exists(),(mode,strict.returncode)
+  strict=run(mode+'-strict',[a.globals.resolve(),d/'source.bc',d/'updated-image',d/'strict.bc','--require-bound'])
+  assert strict.returncode==0 and (d/'strict.bc').exists(),(mode,strict.returncode)
+  strict_rows=json.loads(strict.stdout)
+  assert refused <= {x['symbol'] for x in strict_rows if x['status']=='native symbol relocation'},(mode,strict_rows)
   repeat=d/'repeat.btf';result=run(mode+'-repeat',[a.encoder.resolve(),d/'updated-image',d/'old.btf',repeat]);assert not result.stdout and repeat.read_bytes()==(d/'new.btf').read_bytes(),mode
   rows.append(dict(case=mode,added=len(added),refused=len(refused),source_functions_unchanged=2,executed=False))
  (a.out/'summary.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))

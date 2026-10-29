@@ -1,0 +1,84 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "typed_kernel_globals.h"
+
+namespace ebpfos::native_set {
+// A missing typed view is not a compilation failure. Use the upstream
+// const-void ksym form: it relocates an address without claiming a memory
+// extent, pointee type or lifetime. The normal verifier decides whether its
+// uses verify; the trusted path and final linker can still consume the body.
+// Linux owns every original initializer, including those of section-placed
+// objects and statics. Never emit a private copy in the BPF object.
+inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
+    const char *imagePath) {
+  using namespace llvm;
+  auto uses=kernelStorageUses(module);
+  StaticDataIdentities allocations(imagePath);
+  SourceStaticVariables statics(imagePath,allocations);
+  DIBuilder debug(module,true);
+  auto *file=debug.createFile("native-symbol-relocations","/");
+  DICompileUnit *unit=nullptr;
+  SmallPtrSet<DIGlobalVariableExpression *,16> removed;
+  json::Array rows;
+  auto privateStorage=[](GlobalVariable &global) {
+    return global.getSection()==".maps" || global.getSection()=="license" ||
+        global.getName().starts_with("llvm.") || anonymousKernelConstant(global) ||
+        ebpfos::isProgramStorage(global) || ebpfos::isBPFFieldRelocation(global) ||
+        ebpfos::isSideStorage(global);
+  };
+  auto declaration=[&](GlobalVariable &global) {
+    SmallVector<DIGlobalVariableExpression *,2> source;
+    ebpfos::sourceGlobalDebug(global,source);
+    if(!source.empty()) {
+      SmallVector<Metadata *,2> saved(source.begin(),source.end());
+      global.setMetadata("ebpfos.source.global.debug",MDNode::get(module.getContext(),saved));
+      for(auto *old:source)removed.insert(old);
+    }
+    global.eraseMetadata(LLVMContext::MD_dbg);
+    if(!unit)unit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,
+        "native symbol relocation",true,"",0);
+    global.addDebugInfo(debug.createGlobalVariableExpression(unit,global.getName(),
+        global.getName(),file,0,debug.createQualifiedType(dwarf::DW_TAG_const_type,nullptr),
+        false,false,debug.createExpression()));
+    global.setInitializer(nullptr);global.setLinkage(GlobalValue::ExternalLinkage);
+    global.setSection(".ksyms");global.setDSOLocal(false);
+    global.setVisibility(GlobalValue::DefaultVisibility);
+    global.setComdat(nullptr);global.setUnnamedAddr(GlobalValue::UnnamedAddr::None);
+    rows.push_back(json::Object{{"symbol",global.getName().str()},
+        {"status","native symbol relocation"}});
+  };
+  // LLVM aliases must name definitions. A native data alias is another
+  // original symbol reference, rather than an alias to an external BPF VAR.
+  for(GlobalAlias &alias:make_early_inc_range(module.aliases())) {
+    auto *target=dyn_cast_or_null<GlobalVariable>(alias.getAliaseeObject());
+    if(!target || privateStorage(*target) ||
+        (target->getSection()!=".ksyms" && !target->isDeclaration() &&
+         !uses.live.contains(target) && !uses.opaque))continue;
+    bool live=uses.live.contains(&alias) || uses.opaque;
+    auto *global=new GlobalVariable(module,alias.getValueType(),false,
+        GlobalValue::ExternalLinkage,nullptr,"",nullptr,GlobalValue::NotThreadLocal,
+        alias.getAddressSpace());
+    global->takeName(&alias);alias.replaceAllUsesWith(global);alias.eraseFromParent();
+    if(live)declaration(*global);
+  }
+  for(GlobalVariable &global:module.globals()) {
+    if(global.getSection()==".ksyms" || privateStorage(global))continue;
+    if(!uses.live.contains(&global) && !uses.opaque)continue;
+    std::string original=global.getName().str();
+    if(global.hasLocalLinkage())
+      if(auto native=statics.find(global);native && !module.getNamedValue(*native))
+        global.setName(*native);
+    declaration(global);
+    if(global.getName()!=original)rows.back().getAsObject()->insert({"source_symbol",original});
+  }
+  debug.finalize();
+  if(!removed.empty())if(auto *units=module.getNamedMetadata("llvm.dbg.cu"))
+    for(auto *node:units->operands()) {
+      auto *old=cast<DICompileUnit>(node);SmallVector<Metadata *,16> retained;
+      for(auto *description:old->getGlobalVariables())
+        if(!removed.contains(description))retained.push_back(description);
+      old->replaceGlobalVariables(MDTuple::get(module.getContext(),retained));
+    }
+  return rows;
+}
+} // namespace ebpfos::native_set

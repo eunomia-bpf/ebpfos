@@ -11,6 +11,7 @@ import subprocess
 import pytest
 from tests.toolchain import ROOT, WORK, build, libbpf
 from tools.kvm_guest import guest
+from tools.aot.frames import frames
 
 
 @pytest.mark.guest
@@ -22,6 +23,7 @@ def test_flexible_native(guest_arguments):
     parser.add_argument('--reader', type=Path)
     parser.add_argument('--symbol', default='init_mm')
     parser.add_argument('--array', action='store_true')
+    parser.add_argument('--native-relocation', action='store_true')
     args = parser.parse_args(guest_arguments)
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
@@ -72,10 +74,13 @@ def test_flexible_native(guest_arguments):
     if args.before_image:
         result = run('before-storage', [*command, '-o', work / 'before.bc'], allow_failure=True,
             env={**os.environ, 'EBPFOS_NATIVE_IMAGE': str(args.before_image.resolve())})
-        assert result.returncode and b'missing or ambiguous image VAR' in result.stdout
+        assert result.returncode == 0
+        before_rows = json.loads(result.stdout)['bindings']
+        assert any(row.get('symbol') == args.symbol and row['status'] == 'native symbol relocation'
+            for row in before_rows)
     result = json.loads(run('storage', [*command, '-o', work / 'bound.bc'],
         env={**os.environ, 'EBPFOS_NATIVE_IMAGE': str(args.vmlinux.resolve())}).stdout)
-    assert any(row.get('symbol') == args.symbol and row['status'] == 'typed kernel symbol'
+    assert any(row.get('symbol') == args.symbol and row['status'] == ('native symbol relocation' if args.native_relocation else 'typed kernel symbol')
         for row in result['bindings'])
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-fshort-wchar', '-I/usr/include/x86_64-linux-gnu', '-I' + str(ROOT / 'kernel/tools/lib')]
     run('entry', [*flags, '-target', 'bpf', '-emit-llvm', '-c', here / 'flexible_native_program.c',
@@ -88,9 +93,12 @@ def test_flexible_native(guest_arguments):
     run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'),
         '-I' + str(ROOT / 'kernel/tools/lib'), here / 'flexible_native_driver.cpp', libbpf(),
         '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    frame_file = work/'frames.tsv'
+    frame_file.write_text(''.join(f'{name}\t{size}\n' for name,size in frames(work/'program.o').items()))
     guest(work / 'guest', out, args.image.resolve(), {'driver': work / 'driver',
-        'program.o': work / 'program.o', 'flexible_native_oracle.ko': native / 'flexible_native_oracle.ko'},
+        'program.o': work / 'program.o', 'frames.tsv': frame_file, 'flexible_native_oracle.ko': native / 'flexible_native_oracle.ko'},
         'insmod /flexible_native_oracle.ko\n/driver /program.o /output ' + args.symbol +
+        (' /frames.tsv' if args.native_relocation else '') +
         ' > /output/results.csv 2> /output/stderr\n'
         'echo $? > /output/rc\nrmmod flexible_native_oracle\n',
         'flexible-native', memory_mib=1024, timeout_seconds=180,
@@ -101,6 +109,11 @@ def test_flexible_native(guest_arguments):
     assert rows[0]['comparisons'] == '4096' and rows[0]['errors'] == '0'
     assert int(rows[0]['nonzero']) > 0
     log = gzip.decompress((raw / 'flexible.verifier.gz').read_bytes()).decode()
-    assert log.count('Validating flexible_read()') == 1
-    assert "('flexible_read') is safe for any args that match its prototype" in log
-    assert 'relies on verifier option' not in log
+    if args.native_relocation:
+        assert rows[0]['tier'] == 'trusted'
+        assert 'invalid mem access' in log
+        assert (raw/'flexible.trusted.gz').is_file()
+    else:
+        assert log.count('Validating flexible_read()') == 1
+        assert "('flexible_read') is safe for any args that match its prototype" in log
+        assert 'relies on verifier option' not in log

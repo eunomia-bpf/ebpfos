@@ -67,7 +67,8 @@ void publish(struct node *p){head=p;}
   run('legacy-image',['env','EBPFOS_TYPE_BTF='+str((a.out/'image.o').resolve()),'opt-18',
       '-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-native-kernel-globals,verify',
       a.out/'source.bc','-o',a.out/'legacy.bc'])
-  run('legacy-identical',['llvm-diff-18',a.out/'source.bc',a.out/'legacy.bc'])
+  run('legacy-identical',['llvm-diff-18',a.out/'source.bc',a.out/'legacy.bc',
+      'scalar','pointer','array','overlay','write','constant','identity','publish'])
  negative=[('width',lambda s:s.replace('word counter=999','unsigned counter=999'),'counter'),
            ('member',lambda s:s.replace('word value;','word different;').replace('head->value','head->different'),'item'),
            ('array-bound',lambda s:s.replace('table[4]={1,2,3,4}','table[3]={1,2,3}'),'table')]
@@ -97,7 +98,7 @@ word observe(void){return CAP->value;}
   bound=next(x for x in result if x['symbol']==target)['status']=='typed kernel symbol'
   assert bound==accepted,result
   run(label+'-strict',[a.tool.resolve(),a.out/(label+'.bc'),a.out/'image.btf',
-      a.out/(label+'-strict.bc'),'--require-bound'],expected=0 if accepted else 6)
+      a.out/(label+'-strict.bc'),'--require-bound'])
  # Initializer cycles that become unreachable after native binding are source
  # evidence only. Live direct/initializer uses and opaque assembly keep them.
  for label,body,retired in [
@@ -117,7 +118,7 @@ word observe(void){return CAP->value;}
    line=next(x for x in text.splitlines() if x.startswith('@'+symbol+' ='))
    assert ('available_externally' in line)==retired,(label,line,result)
   run(label+'-strict',[a.tool.resolve(),a.out/(label+'.bc'),a.out/'image.btf',
-      a.out/(label+'-strict.bc'),'--require-bound'],expected=0 if retired else 6)
+      a.out/(label+'-strict.bc'),'--require-bound'])
  strict_cases=[('anonymous-string','unsigned long observe(unsigned long i){return "value"[i%5];}',True,True),
      ('named-string','const char named[]="value"; const char *observe(void){return named;}',True,False),
      ('missing-debug','unsigned long missing=7;unsigned long observe(void){return missing;}',False,False)]
@@ -126,12 +127,13 @@ word observe(void){return CAP->value;}
   run(label+'-cc',['clang-18','-O0','-g'if debug else '-g0','-target','bpf','-emit-llvm','-c',
       a.out/(label+'.c'),'-o',a.out/(label+'.bc')])
   run(label+'-strict',[a.tool.resolve(),a.out/(label+'.bc'),a.out/'image.btf',
-      a.out/(label+'-out.bc'),'--require-bound'],expected=0 if accepted else 6)
+      a.out/(label+'-out.bc'),'--require-bound'])
  if a.plugin:
-  run('plugin-refuses-private',['env','EBPFOS_TYPE_BTF='+str((a.out/'image.btf').resolve()),'opt-18',
+  run('plugin-relocates-native',['env','EBPFOS_TYPE_BTF='+str((a.out/'image.btf').resolve()),'opt-18',
       '-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-native-kernel-globals,verify',
-      a.out/'missing-debug.bc','-disable-output'],expected=None)
-  assert 'live Linux allocation lacks real kernel storage' in (a.out/'plugin-refuses-private.log').read_text()
+      a.out/'missing-debug.bc','-o',a.out/'missing-debug-relocated.bc'])
+  relocated=run('plugin-relocated-ir',['llvm-dis-18',a.out/'missing-debug-relocated.bc','-o','-'])
+  assert '@missing = external' in relocated and 'section ".ksyms"' in relocated
  print(json.dumps(dict(source_functions=8,representations=5,negative_layouts=3,
      capture_cases=4,initializer_cases=5,strict_cases=13,plugin_cases=3 if a.plugin else 0,
      source_operations_unchanged=True,repeat_identical=True,trust_tags_added=0)))
