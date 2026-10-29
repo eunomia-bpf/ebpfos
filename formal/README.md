@@ -742,3 +742,33 @@ function compiler certificates or a general verified migration generator.
 No check or version discriminator is added inside a leaf. Native allocation,
 all-population/pointer migration, operation ownership and JIT correspondence
 remain explicit interfaces.
+
+Finite stopped transfers are now executable in `Core/FiniteTransfer.lean`.
+`written` and `unwritten` prove every planned word and every untouched word;
+`byte_frame` preserves all bytes outside the target fields. `append` composes
+plans; `commute` proves disjoint plans on immutable sources can run in either
+order with exactly the same bytes. `terminates`
+constructs exactly one modeled four-byte store per move. `remaining` and
+`completion_invariant` describe every copy step. `epoch` derives the joined
+byte epoch from a static `Valid` plan, distinct destinations and `Ready`
+uncovered storage. Source words are a stopped immutable snapshot, held in a
+separate buffer; constants initialize new fields. This is a finite transfer
+algorithm proof, with no policy checks in the copy loop. Allocation, finite
+arena discovery, source/target lifetime and compiler correspondence remain
+implementation contracts. `Ready` requires correct untouched storage; it does
+not execute an infinite initialization or prove arbitrary allocation correct.
+
+`Core/FiniteRecords.lean` constructs plans for any finite population of
+records with two retained 32-bit words and an added word. `population_unique`
+and `population_length` discharge destination separation and the complete
+three-stores-per-record bound. `population_word` proves all fields of every
+live record for arbitrary input bytes, base offsets, added values and counts;
+`population_frame` protects every byte outside the target arena. This is a
+pointer-free sequentially consistent layout case; no native allocation,
+pointer rewriting, compiler or weak-memory result follows from it.
+
+The same module constructs `returnPopulation`: `return_word` copies both
+current retained words of every record, `return_unique` and `return_length`
+give distinct destinations and two stores per record, and `return_frame`
+protects all bytes outside the original-layout arena. The current snapshot,
+rather than the saved pre-upgrade data, is the source of a return.

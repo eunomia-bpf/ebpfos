@@ -51,3 +51,5 @@ import Core.HiddenProgress
 import Core.ExecutionProgress
 import Core.EvolvingBytes
 import Core.EvolvingByteReturn
+import Core.FiniteTransfer
+import Core.FiniteRecords
