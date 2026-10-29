@@ -9,8 +9,10 @@ Repository work and evidence rules live in [AGENTS.md](../../AGENTS.md).
 1. **Dyn link of the running kernel.** Replace component versions live,
    globally, per process or per object, with rollback. The interfaces and
    checks are in [linking.md](linking.md).
-2. **Whole kernel in eBPF form.** Compile unmodified source and link every
-   compiled function through that interface. Run a workload and compare it
+2. **Whole kernel in eBPF form.** Compile unmodified source and build the
+   image ahead of time: the verifier and JIT run at build time, and their
+   machine code replaces the native body of every compiled function, boot
+   code included. Run a workload and compare it
    with native Linux. Uncompilable functions remain whole native functions,
    under [compilation.md](compilation.md).
 3. **Grow the verified tier.** Expand independent function proofs and complete

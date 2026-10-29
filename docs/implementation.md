@@ -43,13 +43,14 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | W3 | **Done.** Full prepared source image boots, runs BusyBox and evaluation workloads, matches separate native Linux outputs, and compares direct trusted-source call cost, mixed-image syscall cost and parallel hash throughput. Merged; make test and KVM pass. [Evidence](../experiments/wk-whole-kernel/w3/analysis.md). | WK |
 | W4 | **Blocked on operator action.** do_syscall_64 requires STI, for which the approved plan has no existing KOperation and explicitly defers new KOperations. The low-level C paths remain native; W3 functional workloads are not eBPF-path evidence. [Blocker](../experiments/wk-whole-kernel/w4/runs.csv). | WK |
 | W5 | **Done.** Source mmap cgroup canary with peer selection and rollback under the full prepared image; matching native/eBPF/livepatch/sched_ext workloads and whole-image performance across separate boots. Merged; make test and KVM pass. Native exceptions remain. [Evidence](../experiments/wk-whole-kernel/w5/analysis.md). | WK |
+| A1 | AOT mode in the kernel x86 BPF JIT: relocatable ELF output with relocations for calls, global data, per-CPU offsets and BTF IDs; alternatives, static keys and jump labels handled; objtool generates ORC and checks ENDBR | AOTJIT |
+| A2 | Ahead-of-time image: verified or trusted eBPF of every compiled function, boot code included, JIT-compiled at build time and linked in place of the native bodies with tiers recorded; the image boots in KVM and runs BusyBox and the evaluation workloads, matching native Linux | AOTLINK |
 | F1 | **Done:** one-buffer transfer refines snapshot semantics under proved static order; arbitrary finite growth/compaction fields, frames, counts and bounds check; recovered full tests and final KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** one-buffer epoch and available continuation; current-data compaction and explicit retired-tail clearing, exact zero-tail return and added-field independence are proved; recovered full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | **Done:** concrete same-heap growth/return epochs, certified original store steps and local rolling batches are proved; native current-data/clear/exactness guards and final KVM pass with recovered full tests; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
 | F4 | **Done:** paper and supplied RELWORK positioning name finite copy/record algorithms, exact modeled store bounds, continuation/return and three concrete instance obligations; full tests and final proofs/paper KVM pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 
 Later, and not scheduled now:
-- bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;
 - new KOperations, which are deferred.
 
 ## Lanes
