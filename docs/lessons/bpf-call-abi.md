@@ -787,8 +787,13 @@ pointer stores, wrong records, leaks and use after release; omitting authority
 also rejects. A field table is not pointer provenance or a lifetime proof.
 
 The initial kernel C build expands Linux's `noinline` macro inside an attribute;
-use `__noinline__`/`__used__` attribute spellings. Image BTF marks registered
-functions with `bpf_kfunc`: that marker alone is not an argument contract.
+use `__noinline__`/`__used__` attribute spellings. The V owned-heap preparation
+repeats this in `results/v-l5-ownership/prepare.log`; Linux also defines
+`__alloc_size__` as a macro, so the portable fixture uses bare `alloc_size`
+inside its attribute list (`prepare02.log`). Both are compiler preparation
+failures, not verifier or KVM failures; final portable declarations keep the
+allocator contract. Image BTF marks registered functions with `bpf_kfunc`:
+that marker alone is not an argument contract.
 Preserve semantic declaration/type tags and acquire/release effects rather than
 moving them into unchecked fields. All 80 module APIs are processed, 60 generated
 and 20 conservatively retained/refused; caller wiring and original native ABI

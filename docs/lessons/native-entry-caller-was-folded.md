@@ -1,5 +1,16 @@
 # An entry patch had no caller left to observe it
 
+The [owned-heap CSV](../../experiments/v-linking/l5/results.csv) records another
+preparation mismatch: a standalone host image inlined two Native adapters
+that the original kernel C unit imports across a translation-unit boundary.
+The component reader correctly required those missing Native-only holders and
+refused the epoch plan. Keeping the host adapters out of line restores the
+actual boundary for this focused diagnostic. Ownership uses the kernel-built
+original IR and module-derived BTF; the standalone image supplies absolute
+DWARF/entry addresses only. KVM uses the real module, its Native adapters and
+the prepared target set. This is not a whole-kernel closure proof. Raw refusal:
+`results/v-l5-ownership/prepare03.log`.
+
 P C4's [record-return controls](../../experiments/p-compiler/results.csv) repeat
 this in a verifier fixture: Clang propagated a constant second result and
 removed the noinline call, so the first negative case never exercised the

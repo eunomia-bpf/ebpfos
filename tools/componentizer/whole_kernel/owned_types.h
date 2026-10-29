@@ -39,11 +39,13 @@ inline llvm::DICompositeType *record(llvm::DIType *type,bool pointer) {
 // Run on the complete source image before extraction or native imports erase
 // allocation sites. An allocation contract is independent of pointer trust:
 // the verifier still checks the actual pointer, extent and lifetime at use.
-// Multiple allocating functions leave the type shared. A component merger
-// can prove additional owners later; an isolated function cannot do so.
-inline unsigned analyze(llvm::Module &module) {
+// Without a component partition, multiple allocating functions leave the type
+// shared. A supplied partition must include every observed allocator/writer;
+// positive facts then require all of them in one component.
+inline unsigned analyze(llvm::Module &module,const char *path=nullptr,
+    const std::map<std::string,std::string> *components=nullptr) {
   using namespace llvm;
-  const char *path=std::getenv("EBPFOS_TYPE_BTF");
+  if(!path)path=std::getenv("EBPFOS_TYPE_BTF");
   if (!path || module.getNamedMetadata("ebpfos.owned.types")) return 0;
   ImageTypes types(path,module.getDataLayout());
   std::map<unsigned,std::map<std::string,DICompositeType *>> owners,writers;
@@ -131,11 +133,19 @@ inline unsigned analyze(llvm::Module &module) {
   auto &context=module.getContext();unsigned count=0;
   // Even an empty result records that the complete image was considered.
   auto *facts=module.getOrInsertNamedMetadata("ebpfos.owned.types");
-  for (auto &[id,functions]:owners) if (functions.size()==1 && !ambiguous.count(id)) {
-    auto &[name,type]=*functions.begin();
-    facts->addOperand(MDNode::get(context,{MDString::get(context,name),
-      ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),id)),type}));
-    ++count;
+  for (auto &[id,functions]:owners) if (!functions.empty() && !ambiguous.count(id)) {
+    std::set<std::string> groups;bool missing=false;
+    for(auto &[name,type]:functions) {
+      if(!components)groups.insert(name);
+      else if(auto found=components->find(name);found!=components->end())groups.insert(found->second);
+      else missing=true;
+    }
+    if(missing||groups.size()!=1)continue;
+    for(auto &[name,type]:functions) {
+      facts->addOperand(MDNode::get(context,{MDString::get(context,name),
+        ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),id)),type}));
+      ++count;
+    }
   }
   return count;
 }

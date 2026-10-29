@@ -72,3 +72,33 @@ def publication(catalog, documents, inventory, types):
     return dict(types=sorted(selected),components=sorted(components),targets=sorted(targets),
                 users=sorted(functions),source_users=list(users.values()),status='prepared',
                 scope='configured source users and native entry units; ownership, population and compatibility remain obligations')
+
+
+def owned_publication(catalog, documents, inventory, types):
+    """Prepare all source users and include their original-source type owners.
+
+    The caller supplies the complete original image to production ownership
+    analysis. Positive allocation/closed-writer facts authorize ownership only;
+    the live population, its extents, lifetime and compatibility are separate.
+    """
+    plan=publication(catalog,documents,inventory,types)
+    selected=set(plan['components']);records=[]
+    for name in plan['types']:
+        matches=[(component,record)for component in catalog['components']
+                 for record in component.get('owned_types',[])if record['name']==name]
+        if len(matches)!=1:
+            raise ValueError('missing or ambiguous original-source owner: '+name)
+        component,record=matches[0]
+        if not component['replaceable'] or component.get('operations_tables'):
+            raise ValueError('type owner has no supported epoch entries: '+component['id'])
+        owners=record.get('owners',[record['owner']])
+        if not record.get('version') or not record.get('bytes') or not owners or not set(owners)<=set(component['members']):
+            raise ValueError('invalid source ownership: '+name)
+        selected.add(component['id']);records.append(dict(record,component=component['id']))
+    targets=set()
+    for component in catalog['components']:
+        if component['id']not in selected:continue
+        bindings=component.get('entry_bindings')or[dict(target=n)for n in component['entry_points']]
+        targets.update(binding['target']for binding in bindings)
+    return dict(plan,components=sorted(selected),targets=sorted(targets),owned_types=records,
+                scope='original-source owners and configured source users; live population, lifetime, storage extents and compatibility remain obligations')

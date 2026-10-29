@@ -38,6 +38,23 @@ class Components:
             command.append("--after-initmem")
         return cls(json.loads(subprocess.check_output(command)))
 
+    def with_owned_types(self, original_ir, native_btf, *, work, tool=None):
+        """Attach positive production ownership facts from the complete original IR.
+
+        This is original-image preparation, before extraction or Native imports;
+        it supplies no live population, lifetime or differential contract.
+        """
+        work=Path(work).resolve();work.mkdir(parents=True,exist_ok=True)
+        if tool is None:
+            tool=work/'owned-components'
+            subprocess.run([sys.executable,ROOT/'tools/compiler.py','migrate',
+                            'build-owned-components',tool],check=True)
+        catalog=work/'components.json';self.write(catalog)
+        output=work/'owned-components.json'
+        subprocess.run([Path(tool).resolve(),Path(original_ir).resolve(),
+                        Path(native_btf).resolve(),catalog,output],check=True)
+        return Components.open(output)
+
     def list(self, *, kind=None):
         return [c for c in self.catalog['components'] if kind is None or c['kind'] == kind]
 
@@ -96,6 +113,7 @@ def main(arguments=None):
     discover.add_argument('--out', type=Path, required=True)
     discover.add_argument('--remarks', type=Path, action='append', default=[])
     discover.add_argument('--after-initmem', action='store_true')
+    discover.add_argument('--type-btf', type=Path, help='Original native BTF for production ownership analysis')
     sources = commands.add_parser('discover-users', help='Compile layout users from every configured archive member')
     for name in ['build', 'archive', 'plugin', 'work', 'out']:
         sources.add_argument('--'+name, type=Path, required=True)
@@ -107,6 +125,7 @@ def main(arguments=None):
     epoch.add_argument('--source-users', type=Path, action='append', required=True)
     epoch.add_argument('--type', dest='types', action='append', required=True)
     epoch.add_argument('--out', type=Path, required=True)
+    epoch.add_argument('--owned', action='store_true', help='Require a source owner for every changed type')
     listing = commands.add_parser('list')
     listing.add_argument('--catalog', type=Path)
     listing.add_argument('--kind')
@@ -167,13 +186,17 @@ def main(arguments=None):
             raise SystemExit(1)
         return
     if args.command == 'discover':
-        Components.discover(args.ir, args.image, work=args.work, remarks=args.remarks,
-                            after_initmem=args.after_initmem).write(args.out)
+        catalog=Components.discover(args.ir, args.image, work=args.work, remarks=args.remarks,
+                                    after_initmem=args.after_initmem)
+        if args.type_btf:
+            catalog=catalog.with_owned_types(args.ir,args.type_btf,work=args.work/'ownership')
+        catalog.write(args.out)
         return
     if args.command == 'plan-epoch':
-        from runtime.link.layout_users import publication
+        from runtime.link.layout_users import publication, owned_publication
         from runtime.link.link_units import read
-        plan = publication(Components.open(args.catalog).catalog,
+        prepare=owned_publication if args.owned else publication
+        plan = prepare(Components.open(args.catalog).catalog,
                            [read(path) for path in args.source_users], read(args.inventory), args.types)
         data = (json.dumps(plan, indent=2)+'\n').encode()
         args.out.write_bytes(gzip.compress(data, mtime=0) if args.out.suffix == '.gz' else data)

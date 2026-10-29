@@ -23,6 +23,8 @@ def test_dynamic_epoch(request,tmp_path,mode):
     memory=subprocess.check_output(['free','-g'],text=True);(raw/'memory.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1])>=6
     files={name:inputs/name for name in ['controller','fixture.ko','forward.o','reverse.o']}
+    if os.environ.get('RT_DYNAMIC_EPOCH_PLAN'):
+        files['targets.txt']=inputs/'targets.txt'
     preserved=bool(os.environ.get('RT_DYNAMIC_EPOCH_PRESERVE'))
     growing=bool(os.environ.get('RT_DYNAMIC_EPOCH_GROW'))
     layout=json.loads((inputs/'layout.json').read_text())if preserved or growing else{}
@@ -58,6 +60,8 @@ exit "$module_rc"
     assert {'count_bound','partial_failure','address_reused','old_frame_refused','reverse_range_refused',
             'reverse_current','detach_inverse','empty_forward'}<=names
     assert ('no_native_conversion'if mode=='verified'else'native_conversion_executed')in names
+    if os.environ.get('RT_DYNAMIC_EPOCH_PLAN'):
+        assert 'planned_targets'in names and 'heap_address'in names
     states=list(csv.DictReader(io.StringIO(read('states.csv').decode())))
     phases=['initial','before','after-count-refusal','after-partial','forward',
         'new-objects','before-range-refusal','after-range-refusal','reverse-current','old-objects',
@@ -104,5 +108,14 @@ exit "$module_rc"
                 ('before-detach','after-detach'),('after-empty-create','after-last-close')]:
             assert retained(before)==retained(after)
         assert any(any(values)for values in retained('before').values())
+    if os.environ.get('RT_DYNAMIC_EPOCH_PLAN'):
+        heap_by_id={}
+        for row in states:
+            phase=row['phase'];data=read(phase+'.bin');heap=read(phase+'.heap.bin')
+            assert len(heap)==int(row['objects'])*8
+            for index in range(int(row['objects'])):
+                identity,=struct.unpack_from('<Q',data,index*(16+record_bytes))
+                address,=struct.unpack_from('<Q',heap,index*8);assert address
+                assert heap_by_id.setdefault(identity,address)==address
     assert read('before.bin')==read('after-count-refusal.bin')==read('after-partial.bin')
     assert read('before-range-refusal.bin')==read('after-range-refusal.bin')

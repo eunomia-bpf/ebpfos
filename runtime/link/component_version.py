@@ -288,6 +288,50 @@ class ComponentVersion:
         return cls.build(dict(members=[entry]+[m['entry'] for m in members], entry_points=[entry]),
                          linked, work=work/'package', out=out, codegen_flags=('-disable-lsr',))
 
+    @classmethod
+    def build_owned_epoch(cls, plan, populations, *, forward, reverse, work, out, tool=None):
+        """Build epoch callbacks for a prepared original-source ownership plan.
+
+        Every changed type needs a supplied disjoint, complete live population.
+        Ownership and the running BTF layout are checked here; enumeration,
+        lifetime, conversion meaning and version compatibility remain caller
+        contracts. This explicit epoch API does not replace earlier CO-RE or
+        side-field preparation.
+        """
+        if isinstance(plan,(str,os.PathLike)):
+            plan=json.loads(Path(plan).read_text())
+        owned=plan.get('owned_types',[])
+        if plan.get('status')!='prepared' or not owned:
+            raise ValueError('prepared owned-type publication required')
+        types={record['name']:record for record in owned}
+        if len(types)!=len(owned) or set(types)!=set(plan['types']):
+            raise ValueError('one original-source owner per changed type required')
+        prepared=[];covered=set()
+        for population in populations:
+            name=population['type'];record=types.get(name)
+            if record is None:
+                raise ValueError('population has no selected type owner: '+name)
+            layout=population['layout']
+            if isinstance(layout,(str,os.PathLike)):
+                layout=json.loads(Path(layout).read_text())
+            if layout['from']!=record['version'] or layout['old_size']!=record['bytes']:
+                raise ValueError('population migration differs from running owned type: '+name)
+            prepared.append(dict(population,layout=layout));covered.add(name)
+        if covered!=set(types):
+            raise ValueError('live populations required for every changed type')
+        work=Path(work).resolve();out=Path(out).resolve();out.mkdir(parents=True,exist_ok=True)
+        if tool is None:
+            work.mkdir(parents=True,exist_ok=True);tool=work/'link-migration'
+            subprocess.run(['python3',ROOT/'tools/compiler.py','migrate',
+                            'build-link-migration',tool],check=True)
+        result={}
+        for name,entry,undo in [('forward',forward,False),('reverse',reverse,True)]:
+            selected=[dict(population,conversion_ir=population[
+                'reverse_ir' if undo else 'conversion_ir'])for population in prepared]
+            result[name]=cls.build_population_epoch(selected,entry=entry,reverse=undo,
+                work=work/name,out=out/(name+'.o'),tool=tool)
+        return result
+
     def __init__(self, component, path, *, library=None, pinned=False):
         self.component = component
         self.lib = _library(library)

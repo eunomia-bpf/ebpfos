@@ -8,7 +8,7 @@ layout values remain explicit. `runtime.link.layout_users.publication` joins
 configured-source facts to final native units and component entries; the public
 `components plan-epoch` command writes the resulting publication. `ComponentEpoch`
 then publishes distinct component BPF objects through one entry journal. This
-closes supplied configured-source users; ownership, live populations and complete
+closes supplied configured-source users; live populations and complete
 image-source intake remain separate obligations.
 
 `ComponentVersion.build_migration(component, callback_ir, conversion_ir,
@@ -106,6 +106,17 @@ representation. Existing program/module references retain static storage.
 Dynamic objects still need allocation/free integration; this does not complete
 the CO-RE, side-table, migration, refusal policy for arbitrary owned types.
 
+
+`owned_components.cpp ORIGINAL_SOURCE.bc NATIVE.btf COMPONENTS.json OUTPUT.json`
+connects the existing production ownership analysis to final component members.
+It recomputes on original bodies, retaining all observed allocators/writers;
+only a single containing component yields a positive type fact. Its native
+BTF version and source owners accompany the component. Unknown ownership stays
+unknown, and no verifier permission or live-object inventory follows from a
+catalog entry. `Components.with_owned_types`, `owned_publication` and
+`ComponentVersion.build_owned_epoch` use these facts for explicit epoch
+preparation; population/lifetime and source-equivalence contracts remain
+separate. This does not complete the general owned-type layout policy.
 
 `source_population.cpp` is a Clang frontend plugin named
 `ebpfos-source-population`. Its first plugin argument is an output JSON path.

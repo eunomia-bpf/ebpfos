@@ -386,6 +386,30 @@ population's stale snapshot. Disjoint populations, source capacities and the
 complete users of their owned types remain caller obligations. This composes
 existing stopped migration work and adds nothing to ordinary calls.
 
+`Components.with_owned_types(original_ir, native_btf, work=...)` reuses the
+production allocation/closed-writer analysis on the complete original bodies.
+It attaches positive type owners and native BTF layout versions to their final
+components. Allocators or writers may share ownership inside one component;
+a type observed in several components, or with an unmapped owner, stays
+unresolved. The existing per-function analysis keeps its default behavior.
+These facts provide neither pointer trust nor a complete ownership inventory.
+`components discover --type-btf` exposes this preparation.
+
+`owned_publication` (or `components plan-epoch --owned`) combines those owners
+with the existing source-user and inline-unit closure. Every changed type
+needs one supported owner, and its owner's entries join the transaction.
+`ComponentVersion.build_owned_epoch` accepts that plan and declared disjoint
+live populations, each naming its type, forward/reverse IR, BTF migration
+layout, source capacity and adapter helpers. Its old layout version and size
+must match the selected owner's native BTF; every changed type needs a supplied
+population. It builds forward/reverse stopped callbacks through the existing
+grouped migration builder. Native versions remain staged; this preparation
+still relies on the caller's complete original sources, complete live
+population, lifetime/quiescence, conversion meaning and co-running-version
+contracts. It does not infer arbitrary untyped aliases or perform the earlier
+CO-RE/side-field policy selection.
+
+
 For the command, add `--epoch` to `components link` (or global `bind`). Update
 accepts `--migration-member` and `--reverse-member`; the members normally come
 from the new pinned version. An explicit reversal must reuse the retained
