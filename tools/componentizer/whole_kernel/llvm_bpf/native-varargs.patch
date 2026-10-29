@@ -1,0 +1,127 @@
+--- a/llvm/lib/Target/BPF/BPFMachineFunctionInfo.h
++++ b/llvm/lib/Target/BPF/BPFMachineFunctionInfo.h
+@@ -6,6 +6,9 @@
+ class BPFMachineFunctionInfo : public MachineFunctionInfo {
+ public:
+   uint64_t IncomingStack = 0, OutgoingStack = 0;
++  bool NativeVarArgs = false;
++  unsigned VarArgsGPStart = 0;
++  int VarArgsSaveArea = 0, VarArgsOverflowArea = 0;
+   Register SRetReturnReg;
+   BPFMachineFunctionInfo(const Function &, const TargetSubtargetInfo *) {}
+ };
+--- a/llvm/lib/Target/BPF/BPFISelLowering.h
++++ b/llvm/lib/Target/BPF/BPFISelLowering.h
+@@ -78,6 +78,7 @@
+   SDValue LowerBR_CC(SDValue Op, SelectionDAG &DAG) const;
+   SDValue LowerSELECT_CC(SDValue Op, SelectionDAG &DAG) const;
+   SDValue LowerGlobalAddress(SDValue Op, SelectionDAG &DAG) const;
++  SDValue LowerVASTART(SDValue Op, SelectionDAG &DAG) const;
+
+   // Lower the result values of a call, copying them out of physregs into vregs
+   SDValue LowerCallResult(SDValue Chain, SDValue InGlue,
+--- a/llvm/lib/Target/BPF/BPFISelLowering.cpp
++++ b/llvm/lib/Target/BPF/BPFISelLowering.cpp
+@@ -25,6 +25,8 @@
+ #include "llvm/CodeGen/ValueTypes.h"
+ #include "llvm/IR/DiagnosticInfo.h"
+ #include "llvm/IR/DiagnosticPrinter.h"
++#include "llvm/IR/InstIterator.h"
++#include "llvm/IR/IntrinsicInst.h"
+ #include "llvm/Support/Debug.h"
+ #include "llvm/Support/ErrorHandling.h"
+ #include "llvm/Support/MathExtras.h"
+@@ -75,6 +77,7 @@
+   setOperationAction(ISD::DYNAMIC_STACKALLOC, MVT::i64, Custom);
+   setOperationAction(ISD::STACKSAVE, MVT::Other, Expand);
+   setOperationAction(ISD::STACKRESTORE, MVT::Other, Expand);
++  setOperationAction(ISD::VASTART, MVT::Other, Custom);
+
+   // Set unsupported atomic operations as Custom so
+   // we can emit better error messages than fatal error
+@@ -310,6 +313,8 @@
+     return expandCTPOP(Op.getNode(), DAG);
+   case ISD::BR_CC:
+     return LowerBR_CC(Op, DAG);
++  case ISD::VASTART:
++    return LowerVASTART(Op, DAG);
+   case ISD::GlobalAddress:
+     return LowerGlobalAddress(Op, DAG);
+   case ISD::SELECT_CC:
+@@ -404,13 +409,74 @@
+       }
+     }
+   }
+-  if (IsVarArg)
+-    fail(DL, DAG, "variadic functions are not supported");
++  if (IsVarArg) {
++    // A definition that never materializes its argument list needs only its
++    // fixed prefix. Otherwise the source ABI must describe the list layout.
++    bool HasVAStart = llvm::any_of(instructions(MF.getFunction()),
++        [](const Instruction &I) {
++          auto *Call = dyn_cast<IntrinsicInst>(&I);
++          return Call && Call->getIntrinsicID() == Intrinsic::vastart;
++        });
++    if (HasVAStart &&
++        (!MF.getFunction().hasFnAttribute("bpf-native-varargs") ||
++         MF.getFunction().getFnAttribute("bpf-native-varargs").getValueAsString() !=
++             "sysv-gpr")) {
++      fail(DL, DAG, "variadic argument list requires a supported source ABI");
++    } else if (HasVAStart) {
++      static const MCPhysReg ArgRegs[] = {
++          BPF::R1, BPF::R2, BPF::R3, BPF::R4, BPF::R5, BPF::R12};
++      auto *Info = MF.getInfo<BPFMachineFunctionInfo>();
++      auto &Frame = MF.getFrameInfo();
++      unsigned First = CCInfo.getFirstUnallocated(ArgRegs);
++      Info->NativeVarArgs = true;
++      Info->VarArgsGPStart = First * 8;
++      Info->VarArgsSaveArea = Frame.CreateStackObject(48, Align(8), false);
++      Info->VarArgsOverflowArea = Frame.CreateFixedObject(
++          1, 16 + CCInfo.getStackSize(), true);
++      EVT PtrVT = getPointerTy(MF.getDataLayout());
++      SDValue SaveArea = DAG.getFrameIndex(Info->VarArgsSaveArea, PtrVT);
++      for (unsigned I = First; I < std::size(ArgRegs); ++I) {
++        Register Saved = RegInfo.createVirtualRegister(&BPF::GPRRegClass);
++        RegInfo.addLiveIn(ArgRegs[I], Saved);
++        SDValue Value = DAG.getCopyFromReg(Chain, DL, Saved, MVT::i64);
++        SDValue Address = DAG.getNode(ISD::ADD, DL, PtrVT, SaveArea,
++            DAG.getConstant(I * 8, DL, PtrVT));
++        Chain = DAG.getStore(Value.getValue(1), DL, Value, Address,
++            MachinePointerInfo::getFixedStack(MF, Info->VarArgsSaveArea, I * 8),
++            Align(8));
++      }
++    }
++  }
+   if (MF.getFunction().hasStructRetAttr()) {
+     Register Result = RegInfo.createVirtualRegister(&BPF::GPRRegClass);
+     MF.getInfo<BPFMachineFunctionInfo>()->SRetReturnReg = Result;
+     Chain = DAG.getCopyToReg(Chain, DL, Result, InVals.front());
+   }
+
++  return Chain;
++}
++
++SDValue BPFTargetLowering::LowerVASTART(SDValue Op, SelectionDAG &DAG) const {
++  auto &MF = DAG.getMachineFunction();
++  auto *Info = MF.getInfo<BPFMachineFunctionInfo>();
++  SDValue Chain = Op.getOperand(0);
++  const SDLoc DL(Op);
++  if (!Info->NativeVarArgs) {
++    fail(DL, DAG, "variadic argument list requires a supported source ABI");
++    return Chain;
++  }
++  EVT PtrVT = getPointerTy(MF.getDataLayout());
++  SDValue List = Op.getOperand(1);
++  const Value *Source = cast<SrcValueSDNode>(Op.getOperand(2))->getValue();
++  auto Store = [&](SDValue Value, unsigned Offset, Align Alignment) {
++    SDValue Address = DAG.getNode(ISD::ADD, DL, PtrVT, List,
++        DAG.getConstant(Offset, DL, PtrVT));
++    Chain = DAG.getStore(Chain, DL, Value, Address,
++                        MachinePointerInfo(Source, Offset), Alignment);
++  };
++  Store(DAG.getConstant(Info->VarArgsGPStart, DL, MVT::i32), 0, Align(8));
++  Store(DAG.getConstant(48, DL, MVT::i32), 4, Align(4));
++  Store(DAG.getFrameIndex(Info->VarArgsOverflowArea, PtrVT), 8, Align(8));
++  Store(DAG.getFrameIndex(Info->VarArgsSaveArea, PtrVT), 16, Align(8));
+   return Chain;
+ }

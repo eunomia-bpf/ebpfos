@@ -1,0 +1,50 @@
+"""Native integer argument lists retain their ABI through BPF selection."""
+import os
+import subprocess
+from pathlib import Path
+
+import pytest
+from tests.toolchain import build
+
+
+@pytest.mark.parametrize('features,convention,described', [
+    ('-sse,-sse2,-mmx,-x87', '', True),
+    ('+sse,+sse2,-mmx,-x87', '', False),
+    ('-sse,-sse2,-mmx,-x87,+avx', '', False),
+    ('', '', False),
+    ('-sse,-sse2,-mmx,-x87', 'win64cc ', False),
+])
+def test_native_varargs_source_abi(tmp_path, features, convention, described):
+    source, lowered = tmp_path / 'source.ll', tmp_path / 'lowered.ll'
+    source.write_text('target triple = "x86_64-pc-linux-gnu"\n'
+        'target datalayout = "e-m:e-p:64:64-i64:64-n8:16:32:64-S128"\n'
+        f'define {convention}i64 @unused(i64 %value, ...) #0 {{ ret i64 %value }}\n'
+        f'attributes #0 = {{ "target-features"="{features}" }}\n')
+    plugin = build('plan/x86_ir_pass.cpp', plugin=True)
+    subprocess.run(['opt-18', '-load-pass-plugin=' + str(plugin),
+        '-passes=p-x86-lower,verify', source, '-S', '-o', lowered], check=True)
+    assert ('"bpf-native-varargs"="sysv-gpr"' in lowered.read_text()) == described
+
+
+@pytest.mark.parametrize('native', [True, False])
+def test_native_varargs_backend(tmp_path, native):
+    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    if not codegen:
+        pytest.skip('set WK_NATIVE_CODEGEN to the upstream BPF target under test')
+    source, lowered, obj = (tmp_path / name for name in ['source.bc', 'lowered.bc', 'program.o'])
+    fixture = Path(__file__).with_name('native_varargs_fixture.c')
+    flags = ['-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387'] if native else []
+    subprocess.run(['clang-18', '-O2', '-g', '-emit-llvm', '-c', *flags,
+        fixture, '-o', source], check=True)
+    plugin = build('plan/x86_ir_pass.cpp', plugin=True)
+    subprocess.run(['opt-18', '-load-pass-plugin=' + str(plugin),
+        '-passes=p-x86-lower,default<O2>,verify', source, '-o', lowered], check=True)
+    result = subprocess.run([codegen, lowered, '-o', obj], capture_output=True)
+    if native:
+        result.check_returncode()
+        symbols = subprocess.check_output(['llvm-nm-18', obj], text=True)
+        assert all(name in symbols for name in ['native_va_sum', 'native_va_six',
+            'native_va_eight', 'native_va_unused', 'native_va_mixed'])
+    else:
+        assert result.returncode and b'variadic argument list requires a supported source ABI' in result.stderr
+        assert not obj.exists()

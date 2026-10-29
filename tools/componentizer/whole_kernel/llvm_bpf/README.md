@@ -36,3 +36,12 @@ the operand width at zero; the undefined-zero variants retain their source
 precondition. The target routes population count through LLVM's register-only
 expansion, avoiding an unsupported constant-pool lookup. These operations use
 ordinary BPF arithmetic, without a helper call or a run-time safety check.
+
+`native-varargs.patch` lowers `va_start` for the Linux x86-64 integer-only
+source ABI described by the shared source pass. It saves the remaining six
+native argument registers and initializes the original SysV argument-list
+record, including the overflow area after the named stack arguments. The
+existing native stack-argument calling convention carries extra arguments.
+Definitions without a live `va_start` need only their fixed prefix. Other
+argument-list layouts reach a backend diagnostic. Full variadic BTF prototypes
+are retained; their frame layout currently requires trusted preparation.
