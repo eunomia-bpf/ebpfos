@@ -73,3 +73,131 @@ int main(void) {
 ''')
     subprocess.run(['clang-18','-Wno-override-module',main,native,'-o',tmp_path/'check'],check=True)
     subprocess.run([tmp_path/'check'],check=True)
+
+
+def test_original_null_branch_keeps_native_result_comparison(tmp_path):
+    source = tmp_path/'source.c'
+    source.write_text('''
+__attribute__((noinline)) const void *maybe(unsigned n,const void *p) {
+ return n&1 ? p : 0;
+}
+int caller(unsigned n,const void *p) {
+ if(!p)return 0;
+ return maybe(n,p)!=0;
+}
+''')
+    before, encoded, optimized, native = [tmp_path/(name+'.bc')
+        for name in ('before', 'encoded', 'optimized', 'native')]
+    subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source,
+                    '-o', before], check=True)
+    subprocess.run([build('../aot/test_symbol_driver.cpp'), before, encoded], check=True)
+    subprocess.run(['opt-18', '-passes=instcombine,simplifycfg,correlated-propagation,instcombine',
+                    encoded, '-o', optimized], check=True)
+    subprocess.run([build('../aot/census_unit.cpp'), optimized, 'caller', native], check=True)
+    main = tmp_path/'main.c'
+    main.write_text('''
+extern int caller(unsigned,const void *);
+int main(void) {
+ unsigned value=17;
+ for(unsigned n=0;n<4096;n++)
+  if(caller(n,0)!=0 || caller(n,&value)!=(int)(n&1))return 1;
+ return 0;
+}
+''')
+    subprocess.run(['clang-18', '-Wno-override-module', main, native,
+                    '-o', tmp_path/'check'], check=True)
+    subprocess.run([tmp_path/'check'], check=True)
+
+
+def test_pointer_result_comparisons_keep_nullable_aliases(tmp_path):
+    source = tmp_path/'source.c'
+    source.write_text('''
+__attribute__((noinline)) const void *maybe(unsigned n,const void *p) {
+ return n&1 ? p : 0;
+}
+int caller(unsigned n,const void *p) { return maybe(n,p)==p; }
+''')
+    before, encoded, optimized, native = [tmp_path/(name+'.bc')
+        for name in ('before', 'encoded', 'optimized', 'native')]
+    subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source,
+                    '-o', before], check=True)
+    subprocess.run([build('../aot/test_symbol_driver.cpp'), before, encoded], check=True)
+    subprocess.run(['opt-18', '-passes=instcombine,simplifycfg,correlated-propagation,instcombine',
+                    encoded, '-o', optimized], check=True)
+    subprocess.run([build('../aot/census_unit.cpp'), optimized, 'caller', native], check=True)
+    main = tmp_path/'main.c'
+    main.write_text('''
+extern int caller(unsigned,const void *);
+int main(void) {
+ unsigned value=17;
+ for(unsigned n=0;n<4096;n++)
+  if(caller(n,0)!=1 || caller(n,&value)!=(int)(n&1))return 1;
+ return 0;
+}
+''')
+    subprocess.run(['clang-18', '-Wno-override-module', main, native,
+                    '-o', tmp_path/'check'], check=True)
+    subprocess.run([tmp_path/'check'], check=True)
+
+
+def test_switch_edge_constants_restore_pointer_result_phi(tmp_path):
+    source = tmp_path/'source.c'
+    source.write_text('''
+const unsigned data[9]={17,23,31,47,61,73,89,97,101};
+__attribute__((noinline)) const unsigned *choose(unsigned n) {
+ switch(n) {
+ case 1:return data+8;case 3:return data+7;case 4:return data+6;
+ case 5:return data+5;case 12:return data+4;case 7:return data+3;
+ case 2:return data+2;case 0xefffffff:return data+1;default:return data;
+ }
+}
+''')
+    before, encoded, optimized, native = [tmp_path/(name+'.bc')
+        for name in ('before', 'encoded', 'optimized', 'native')]
+    subprocess.run(['clang-18', '-O1', '-g', '-fno-jump-tables', '-emit-llvm',
+                    '-c', source, '-o', before], check=True)
+    subprocess.run([build('../aot/test_symbol_driver.cpp'), before, encoded], check=True)
+    subprocess.run(['opt-18', '-passes=instcombine,simplifycfg,correlated-propagation,instcombine',
+                    encoded, '-o', optimized], check=True)
+    subprocess.run([build('../aot/census_unit.cpp'), optimized, 'choose', native], check=True)
+    main = tmp_path/'main.c'
+    main.write_text('''
+extern const unsigned data[9],*choose(unsigned);
+int main(void) {
+ for(unsigned n=0;n<4096;n++) {
+  unsigned i=n==1?8:n==3?7:n==4?6:n==5?5:n==12?4:n==7?3:n==2?2:0;
+  if(choose(n)!=data+i)return 1;
+ }
+ return choose(0xefffffff)!=data+1;
+}
+''')
+    subprocess.run(['clang-18', '-Wno-override-module', main, native,
+                    '-o', tmp_path/'check'], check=True)
+    subprocess.run([tmp_path/'check'], check=True)
+
+
+def test_outlined_scalar_index_keeps_native_array_address(tmp_path):
+    source = tmp_path/'source.c'
+    source.write_text('''
+const unsigned data[6]={17,23,31,47,61,73};
+__attribute__((noinline)) const unsigned *choose(unsigned n) { return data+(n%6); }
+''')
+    before, encoded, native = [tmp_path/(name+'.bc')
+        for name in ('before', 'encoded', 'native')]
+    subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source,
+                    '-o', before], check=True)
+    subprocess.run([build('../aot/test_symbol_driver.cpp'), before, encoded, '--outline'], check=True)
+    text = subprocess.check_output(['llvm-dis-18', encoded, '-o', '-'], text=True)
+    assert '__ebpfos_scalar_computation.' in text
+    subprocess.run([build('../aot/census_unit.cpp'), encoded, 'choose', native], check=True)
+    main = tmp_path/'main.c'
+    main.write_text('''
+extern const unsigned data[6],*choose(unsigned);
+int main(void) {
+ for(unsigned n=0;n<4096;n++)if(choose(n)!=data+(n%6))return 1;
+ return choose(~0u)!=data+((~0u)%6);
+}
+''')
+    subprocess.run(['clang-18', '-Wno-override-module', main, native,
+                    '-o', tmp_path/'check'], check=True)
+    subprocess.run([tmp_path/'check'], check=True)

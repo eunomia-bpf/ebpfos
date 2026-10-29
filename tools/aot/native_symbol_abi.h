@@ -2,7 +2,6 @@
 #pragma once
 #include "../componentizer/debug_linkage.h"
 #include "llvm/Analysis/AssumptionCache.h"
-#include "llvm/Analysis/InstructionSimplify.h"
 #include "llvm/Analysis/LazyValueInfo.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
@@ -108,6 +107,8 @@ inline bool restoreSymbolResult(llvm::Function &old) {
     auto &item = choices[index];
     return item.argument >= 0 ? (call ? call->getArgOperand(item.argument) : next->getArg(item.argument)) : item.fixed;
   };
+  AssumptionCache returnAssumptions(*next);
+  LazyValueInfo returnValues(&returnAssumptions, &module.getDataLayout());
   DenseMap<Value *, Value *> decoded;
   auto decode = [&](auto &&self, Value *value) -> Value * {
     if (auto *number = dyn_cast<ConstantInt>(value))
@@ -118,7 +119,11 @@ inline bool restoreSymbolResult(llvm::Function &old) {
                                           "native.symbol", phi);
       decoded[value] = replacement;
       for (unsigned i = 0; i < phi->getNumIncomingValues(); i++) {
-        auto *incoming = self(self, phi->getIncomingValue(i));
+        Value *encoded = phi->getIncomingValue(i);
+        if (auto *known = returnValues.getConstantOnEdge(encoded,
+                phi->getIncomingBlock(i), phi->getParent()))
+          encoded = known;
+        auto *incoming = self(self, encoded);
         if (!incoming) return nullptr;
         replacement->addIncoming(incoming, phi->getIncomingBlock(i));
       }
@@ -142,6 +147,43 @@ inline bool restoreSymbolResult(llvm::Function &old) {
       builder.SetInsertPoint(instruction->getNextNode());
       return decoded[value] = builder.CreateSelect(
           builder.CreateTrunc(value, builder.getInt1Ty()), choice(1), choice(0));
+    }
+    auto *call = dyn_cast<CallInst>(value);
+    auto *callee = call ? call->getCalledFunction() : nullptr;
+    if (callee && !callee->isDeclaration() && value->getType()->isIntegerTy(32) &&
+        !callee->hasFnAttribute("ebpfos.symbol.results")) {
+      // A scalar computation can retain the original array index after the
+      // pointer result was encoded. LLVM's return ranges delimit the same
+      // existing choices; reconstruct their affine address without a guard.
+      AssumptionCache assumptions(*callee);
+      LazyValueInfo ranges(&assumptions, &module.getDataLayout());
+      auto possible = ConstantRange::getEmpty(32);
+      for (Instruction &item : instructions(callee))
+        if (auto *ret = dyn_cast<ReturnInst>(&item))
+          possible = possible.unionWith(ranges.getConstantRange(ret->getReturnValue(), ret, false));
+      if (possible.isEmptySet() || possible.isFullSet() ||
+          possible.getUnsignedMax().uge(choices.size())) return nullptr;
+      unsigned first = possible.getUnsignedMin().getZExtValue();
+      unsigned last = possible.getUnsignedMax().getZExtValue();
+      SmallVector<APInt, 8> offsets;
+      Value *base = nullptr;
+      for (unsigned i = first; i <= last; i++) {
+        if (choices[i].argument >= 0) return nullptr;
+        APInt offset(64, 0);
+        auto *source = choice(i)->stripAndAccumulateConstantOffsets(
+            module.getDataLayout(), offset, true);
+        if (!isa<GlobalVariable>(source) || (base && source != base)) return nullptr;
+        base = source;offsets.push_back(offset);
+      }
+      APInt stride = offsets.size() > 1 ? offsets[1]-offsets[0] : APInt(64, 0);
+      for (unsigned i = 0; i < offsets.size(); i++)
+        if (offsets[i] != offsets[0]+stride*i) return nullptr;
+      builder.SetInsertPoint(instruction->getNextNode());
+      Value *index = builder.CreateZExt(value, builder.getInt64Ty());
+      index = builder.CreateSub(index, builder.getInt64(first));
+      Value *offset = builder.CreateAdd(builder.CreateMul(index,
+          ConstantInt::get(context, stride)), ConstantInt::get(context, offsets[0]));
+      return decoded[value] = builder.CreateGEP(builder.getInt8Ty(), base, offset);
     }
     return nullptr;
   };
@@ -232,15 +274,9 @@ inline bool restoreSymbolResult(llvm::Function &old) {
             number->getZExtValue() >= choices.size()) continue;
         unsigned index = number->getZExtValue();
         Value *expected = choice(index, call);
-        bool distinct = true;
-        SimplifyQuery query(module.getDataLayout(), compare);
-        for (unsigned i = 0; i < choices.size(); i++) {
-          if (i == index) continue;
-          auto *different = dyn_cast_or_null<ConstantInt>(simplifyICmpInst(
-              ICmpInst::ICMP_NE, expected, choice(i, call), query));
-          distinct &= different && different->isOne();
-        }
-        if (!distinct) continue;
+        // This integer is a compiler-owned pointer codec. Restore its
+        // logical pointer comparison, including when two choices alias.
+        // The original C caller could not observe an ordinal distinction.
         builder.SetInsertPoint(compare);
         builder.SetCurrentDebugLocation(compare->getDebugLoc());
         compare->replaceAllUsesWith(builder.CreateICmp(compare->getPredicate(), replacement, expected));
