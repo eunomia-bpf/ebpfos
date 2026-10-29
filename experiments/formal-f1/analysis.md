@@ -1,5 +1,31 @@
 # F1: local obligations and composition
 
+Finite transfer code is merged in `9e4c489670d0d5f7be0ba97f8c66eead8a2e4826`.
+`FiniteTransfer.written`, `unwritten`, `byte_frame`, `append` and `commute`
+prove exact fields, surrounding bytes and disjoint immutable-source plan
+composition. `terminates`, `remaining` and `completion_invariant` give a
+finite copy cursor and exactly one modeled word store per move. Static
+`Valid` and `Ready` facts let `epoch` derive the joined stopped byte epoch.
+The latter requires correct untouched target storage; no infinite
+initialization executes. Source snapshots are stopped and held separately.
+
+`FiniteRecords.population_word` and `return_word` cover every field of
+every record for arbitrary finite counts, offsets and 32-bit data. Distinct
+destinations, exact three/two stores per record and byte frames around
+both arenas are proved. This closes a pointer-free finite traversal case,
+not allocation, source/target lifetime, arbitrary pointer graphs, compiler
+extraction or weak-memory correspondence. No ordinary-path policy test
+is added, and all finished theorems are checked without placeholders or
+project axioms.
+
+`make formal` and fresh full `make test LIT_JOBS=8` pass: 1610 host tests,
+10 skips and 84 deselections; 346 compiler tests and 201 unsupported.
+Raw tests are `results/formal-finite-records-return/make-test.log`. Final
+sources build in real KVM under `results/formal-finite-records-return/proof/`.
+The earlier plan and forward-only source/guest recipes are retained
+separately; `finite-transfer-config.json` selects the final return source.
+F2 next connects finite preparation to continuation and current-data return.
+
 The joined byte realization is merged in
 `651ece30e6dd9a26fc795e4e28645feff4d9f840`. `WordPacking.view_encode` and
 `encode_view` prove exact word/byte round trips, including every individual
