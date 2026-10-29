@@ -45,7 +45,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance. Pending the preceding items; the cgroup canary is implemented and KVM tested. | WK |
 | F1 | **Done:** finite-width byte read/store, retained-field format compatibility and nonwrapping readable-field containment are proved; full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** whole field-reader ISA/source refinement, captured reads through environment writes, all-byte visibility and read-only local obligations are proved; full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
-| F3 | **Done:** node/queue/storage return and three resource interpretations are proved; new shared-memory/TCP queued deliveries pass KVM with all prior examples; full tests pass and native/compiler limits remain explicit; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
+| F3 | **In progress:** actual LLVM/ELF field-reader exports and byte decoder contracts are proved; full shared-tool tests pass; final KVM checks proofs, original native/BPF comparisons and concurrent private-field updates. | FORMAL |
 | F4 | **Done:** paper/RELWORK positioning name retained in-flight formats, exact decoder traces, old-reader delivery, neighbor-only failure and joined node/queue/storage return; full tests and final proofs/paper KVM pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 
 Later, and not scheduled now:

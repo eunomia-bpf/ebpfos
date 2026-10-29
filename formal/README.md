@@ -569,3 +569,15 @@ discharges the read-only body's own/peer and commuting-read obligations;
 These are proved ISA/source-model statements. Actual LLVM/ELF extraction,
 argument decoding, native ownership and JIT correspondence still need instance
 certificates. No runtime bounds, permission or version guard is introduced.
+
+The restricted field class now has actual whole-definition LLVM/ELF proof
+exports: the shared effects tool's `--lean-field` command and
+`effects.scalar --kind field` emit and check the full signed instruction fields
+and source layout offset. `Generated.FieldKey32/FieldKey64/FieldPrivate32` are
+checked exports. `FieldRecords.byte_contract_and_code` connects the public
+exports to the byte-record format for every 32-bit value; `compiled_private`
+and `private_is_not_public` distinguish a correctly compiled private query
+from the public decoder contract. The same original C bodies compile natively
+and for BPF. Native queue/encoder, argument lifetime, frontend/extraction and
+JIT/ABI interfaces remain explicit. Function-local environment traces project
+other work; whole-system bridges must retain foreign observations.

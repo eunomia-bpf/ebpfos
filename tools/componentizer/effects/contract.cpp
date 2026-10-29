@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "contract.h"
 #include "scalar_certificate.h"
+#include "field_certificate.h"
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
 int main(int argc,char **argv) {
+  if(argc==6 && llvm::StringRef(argv[1])=="--lean-field")
+    return ebpfos::effects::fieldCertificate(argv[2],argv[3],argv[4],argv[5]);
   if(argc==6 && llvm::StringRef(argv[1])=="--lean-scalar")
     return ebpfos::effects::scalarCertificate(argv[2],argv[3],argv[4],argv[5]);
   if(argc==5 && llvm::StringRef(argv[1])=="--self-image" && llvm::StringRef(argv[3])=="--names") {

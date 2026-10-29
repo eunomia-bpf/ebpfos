@@ -104,3 +104,9 @@ reader arithmetic. This fixed uint32 protocol has an unchanged common layout;
 it is not a serializer/C-to-Lean, arbitrary schema-change, crash durability,
 partition tolerance or delivery-time proof. No version discriminator is added
 to either original consumer body. The formal message provenance is ghost data.
+
+`Queued.byte_formats` checks the same compatibility law on finite-width
+serialized payloads rather than unbounded Nat fields. It is a byte resource
+interpretation, not an extraction of the TCP encoder/decoder or an extension
+of the native storage service's bounded-key input contract. Delivery and
+crash-durability assumptions remain unchanged.

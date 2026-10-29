@@ -126,4 +126,9 @@ theorem rollback_after_history {s current trace} (wf : WellFormed s)
   exact ⟨u, .replace current node 1 idle (Or.inl rfl) available, by simp [u, put], rfl, rfl,
     fun slot message found => Channels.queued_value (composition wf run).1.queued slot message found _ available⟩
 
+/-- Finite-width serialized payloads satisfy the same local compatibility law.
+This is the byte resource interpretation, not a TCP/serializer extraction. -/
+theorem byte_formats (privateWord : Provider → Bytes.Word → Bytes.Word) (writer reader : Provider) :
+    Channels.Compatible (Bytes.recordFormat privateWord) writer reader := Bytes.record_compatible privateWord writer reader
+
 end Replacement.Rolling.Queued

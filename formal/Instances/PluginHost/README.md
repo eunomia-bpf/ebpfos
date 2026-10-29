@@ -154,3 +154,10 @@ records through later admission/return histories. The shared-memory part of
 `queued_messages.c` keeps producer-owned records until another module's reader
 thread completes; both directions use ordinary join/ownership ordering.
 It is a concrete illustration, with no extracted compiler or allocator proof.
+
+`Queued.byte_histories` gives the retained-format trace result on explicit
+32-bit little-endian bytes. The standalone `byte_fields.c` links the original
+`field_readers.c` bodies and checks native record representation and both
+public readers, with the private query distinct. This fixed-layout example
+retains its native ABI/compiler interface; the general queue/allocator bridge
+is not supplied by the field-load certificate.

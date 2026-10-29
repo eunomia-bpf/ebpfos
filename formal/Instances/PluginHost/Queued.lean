@@ -24,4 +24,11 @@ theorem retained_reader {s current trace} (wf : Channels.WellFormed format s)
       u.active = current.active ∧ u.formats = current.formats ∧ u.readers = current.readers :=
   Channels.delivery_after_history wf run reader held slot record pending
 
+/-- The retained record contract also holds on explicit finite-width bytes. -/
+theorem byte_histories (privateWord : Provider → Bytes.Word → Bytes.Word) {s u trace}
+    (wf : Channels.WellFormed (Bytes.recordFormat privateWord) s)
+    (run : Execution (Channels.Step .live (Bytes.recordFormat privateWord)) s trace u) :
+    Channels.WellFormed (Bytes.recordFormat privateWord) u ∧
+      Execution (Channels.Step .fixed (Bytes.recordFormat privateWord)) s trace u := Channels.composition wf run
+
 end Replacement.Plugin.Queued
