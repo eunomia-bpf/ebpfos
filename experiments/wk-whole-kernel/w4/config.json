@@ -16,7 +16,7 @@
   "previous_source_run": "results/wk-20261027T160117Z",
   "compiler_fix": "tools/componentizer/whole_kernel/private_parameter_abi.h",
   "rebuilt_image": "/workspaces/wk-inputs/w4-paths/import-trusted",
-  "execution_status": "Complete source transaction and all C-path workload comparisons pass in KVM, including restoration; full make test passes before removing the obsolete trusted-source recursion refusal; affected source tests pass and the final full suite is rerunning",
+  "execution_status": "complete: merged code, final make test pass, full source KVM transaction with matching C-path outputs and restoration",
   "trusted_recursion_kernel": {
     "source": "/workspaces/wk-inputs/w4-paths/kernel-source",
     "build": "/var/tmp/ebpfos-wk/w4-kernel",
@@ -29,5 +29,9 @@
   "compiled_source": "/workspaces/wk-inputs/w4-paths/symbol-image",
   "final_target_resolver": "/workspaces/wk-inputs/w4-paths/native-targets-imports",
   "final_image_btf": "/workspaces/wk-inputs/w4-paths/recursive-kernel/vmlinux.btf",
-  "rebuild_symbol_class": "p.lift.*"
+  "rebuild_symbol_class": "p.lift.*",
+  "execution_raw": "results/wk-w4-import-paths",
+  "final_make_test": "results/wk-w4-trusted-recursion/make-test-final.log",
+  "native_function_list": "experiments/wk-whole-kernel/w4/native-functions",
+  "census_status": "prior milestone census still active; no duplicate reader or unfinished-result publication"
 }
