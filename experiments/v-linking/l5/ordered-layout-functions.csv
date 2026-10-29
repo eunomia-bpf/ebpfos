@@ -1,0 +1,24 @@
+run,function,tier,scope,actual_use
+epoch/native,v_dyn_sum,native,source/compiler trust,returned requested source IR compiled as Native; allocator helper privately copied per factory; ownership metadata is not object lifetime proof
+epoch/native,v_dyn_add,native,source/compiler trust,returned requested source IR compiled as Native; allocator helper privately copied per factory; ownership metadata is not object lifetime proof
+epoch/native,v_dyn_create,native,source/compiler trust,returned requested source IR compiled as Native; allocator helper privately copied per factory; ownership metadata is not object lifetime proof
+epoch/native,v_dyn_create_peer,native,source/compiler trust,returned requested source IR compiled as Native; allocator helper privately copied per factory; ownership metadata is not object lifetime proof
+epoch/native,v_dyn_remove,native,source/compiler trust,returned requested source IR compiled as Native; allocator helper privately copied per factory; ownership metadata is not object lifetime proof
+epoch/native,v_heap_record,native,source/compiler trust,returned requested source IR compiled as Native; allocator helper privately copied per factory; ownership metadata is not object lifetime proof
+epoch/native,v_dyn_forward,native,source/compiler trust,generated conversion with Native prepare/commit/restore; actually published entry epoch callback
+epoch/native,v_dyn_reverse,native,source/compiler trust,generated conversion with Native prepare/commit/restore; actually published entry epoch callback
+epoch/verified,v_dyn_sum,native,source/compiler trust,returned requested source IR compiled as Native; allocator helper privately copied per factory; ownership metadata is not object lifetime proof
+epoch/verified,v_dyn_add,native,source/compiler trust,returned requested source IR compiled as Native; allocator helper privately copied per factory; ownership metadata is not object lifetime proof
+epoch/verified,v_dyn_create,native,source/compiler trust,returned requested source IR compiled as Native; allocator helper privately copied per factory; ownership metadata is not object lifetime proof
+epoch/verified,v_dyn_create_peer,native,source/compiler trust,returned requested source IR compiled as Native; allocator helper privately copied per factory; ownership metadata is not object lifetime proof
+epoch/verified,v_dyn_remove,native,source/compiler trust,returned requested source IR compiled as Native; allocator helper privately copied per factory; ownership metadata is not object lifetime proof
+epoch/verified,v_heap_record,native,source/compiler trust,returned requested source IR compiled as Native; allocator helper privately copied per factory; ownership metadata is not object lifetime proof
+epoch/verified,v_dyn_forward,verified,bounded scalar conversion; standard global buffer contracts,generated conversion with Native prepare/commit/restore; actually published entry epoch callback
+epoch/verified,v_dyn_reverse,verified,bounded scalar conversion; standard global buffer contracts,generated conversion with Native prepare/commit/restore; actually published entry epoch callback
+core/verified,rt_pointer_core,verified,A through scalar record reads,returned field-prepared IR; live Native object entry; module type interface retained; Native oracle separate boot
+core/verified,load_pointer,verified,A through scalar record reads,returned field-prepared IR; live Native object entry; module type interface retained; Native oracle separate boot
+core/native,rt_pointer_core,native,source/compiler trust,desired formula compiled against running module layout
+side,rt_side_add,verified,original-source field authority; no added verifier scope option,returned side-field IR; original static Native fields and shared added storage; pin/update/detach; retained pointer and aggregate state Native
+side,rt_side_read,verified,original-source field authority; no added verifier scope option,returned side-field IR; original static Native fields and shared added storage; pin/update/detach; retained pointer and aggregate state Native
+side,add,verified,original-source field authority; no added verifier scope option,returned side-field IR; original static Native fields and shared added storage; pin/update/detach; retained pointer and aggregate state Native
+side,read_value,verified,original-source field authority; no added verifier scope option,returned side-field IR; original static Native fields and shared added storage; pin/update/detach; retained pointer and aggregate state Native

@@ -60,6 +60,22 @@ Native population adapters remain staged exceptions. The focused KVM case
 uses a private allocation list and a second independent scalar population;
 it does not establish whole-image layout coverage.
 
+`ComponentVersion.prepare_layout_update` tries CO-RE and static side fields
+before preparing an explicitly supplied owned epoch. `layout_types.cpp` compares
+requested original/target named source records, including unaccessed members.
+With `--btf OLD.btf NEW.btf`, the shared source/BTF matcher also checks their
+complete native descriptions and returns the same layout hashes used by the
+migration generator. The Python orchestration passes IR to existing compiler
+tools; it emits no program bodies. A same-offset representation change cannot
+be mistaken for a successful empty relocation. Unsupported field uses can
+advance to a complete owned epoch; compiler crashes, malformed IR and backend
+failures cannot. An epoch discards tentative old-layout relocations in every
+component and returns the requested IR plus generated migration callback objects.
+The caller compiles the returned ordinary versions and publishes all source
+users together. Requested types, complete users, population lifetime and
+conversion meaning remain explicit contracts. Dynamic first-use side fields
+are still unsupported. See the API in `runtime/link/component_version.md`.
+
 `ComponentVersion.build_layout(component, original_ir, new_ir, image=...,
 work=..., out=...)` runs `core_fields.cpp`, then `side_fields.cpp`, then the
 native storage binder and the existing component packager. Original IR and

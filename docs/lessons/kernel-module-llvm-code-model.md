@@ -31,3 +31,16 @@ results, actual map/program IDs and module retirement provide the bounded KVM
 evidence here; native call counters remain unmeasured. Neither source-module
 construction nor this execution establishes source/shared-type contracts or
 verifier admission for those native bodies.
+
+
+The L5 layout-policy Native fixture exposed two pre-guest build failures.
+`llvm-extract` promoted its private helper to external hidden linkage, so
+compiling one returned source object per component produced duplicate helper
+symbols. The fixture preserves each private helper's local binding after Native
+ELF code generation; its entry symbols stay external. A custom Kbuild rule using
+`KBUILD_CFLAGS` still inherited `-flto`, despite `ccflags-y += -fno-lto`, so the
+first localization attempt received bitcode instead of ELF. The explicit Native
+object rule ends its flags with `-fno-lto` before localization. These failures
+precede program loading and are not verifier verdicts. The build logs and exact
+preparation recipe are retained in `results/v-l5-layout-policy/` and
+`/workspaces/v-inputs/l5-layout-policy/`; the lane CSV records their outcomes.

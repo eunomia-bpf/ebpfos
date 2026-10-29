@@ -7,6 +7,7 @@ mkdir -p "$output/libbpf"
 output=$(CDPATH='' cd -- "$output" && pwd)
 python3 "$root/tools/compiler.py" migrate build-core-fields "$output/core-fields"
 python3 "$root/tools/compiler.py" migrate build-side-fields "$output/side-fields"
+python3 "$root/tools/compiler.py" migrate build-layout-types "$output/layout-types"
 make -s -C "$root/kernel/tools/lib/bpf" OUTPUT="$output/libbpf/" \
  EXTRA_CFLAGS=-fPIC "$output/libbpf/libbpf.a"
 ${CXX:-clang++-18} "$root/tools/componentizer/native_set/typed_kernel_globals.cpp" \

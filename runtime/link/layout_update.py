@@ -1,0 +1,117 @@
+"""Prepare requested layouts in CO-RE, side-field, then owned-epoch order."""
+import json
+from pathlib import Path
+import subprocess
+
+
+def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
+    """Return source IR and, if needed, one publication's epoch callbacks.
+
+    Each version supplies its component, original/new compiler IR and a map of
+    requested source type names to target type names. All affected source users
+    must be supplied. An epoch additionally needs the existing original-source
+    ownership/publication plan and complete, disjoint population adapters.
+    Compile the returned IR in its selected tier and publish it with the returned
+    callbacks in one ComponentEpoch. This prepares no binding or selection rule.
+    """
+    from runtime.link.component_version import ComponentVersion, ROOT
+    work=Path(work).resolve();work.mkdir(parents=True,exist_ok=True)
+    if not versions:raise ValueError('layout versions required')
+    ids=[v['component']['id']for v in versions]
+    if len(set(ids))!=len(ids):raise ValueError('one version per component required')
+    if not any(v.get('types')for v in versions):raise ValueError('requested layout types required')
+    if tools is None:
+        tools=work/'tools'
+        subprocess.run(['python3',ROOT/'tools/compiler.py','migrate','build-layout-fields',tools],check=True)
+    tools=Path(tools).resolve()
+    receipt=dict(status='preparing',strategy=None,versions=[],attempts=[])
+    def save():
+        (work/'layout-update.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    def refuse(reason):
+        receipt.update(status='refused',reason=reason);save();raise ValueError(reason)
+    changes={};requires_epoch=False
+    for index,version in enumerate(versions):
+        folder=work/str(index);folder.mkdir(exist_ok=True)
+        reference=Path(version['original_ir']).resolve();source=Path(version['new_ir']).resolve()
+        requested=version.get('types',{})
+        report=folder/'types.json'
+        btf=[]
+        if version.get('old_btf')or version.get('new_btf'):
+            btf=['--btf',Path(version['old_btf']).resolve(),Path(version['new_btf']).resolve()]
+        subprocess.run([tools/'layout-types',reference,source,report,
+                        *(a+'='+b for a,b in sorted(requested.items())),*btf],check=True)
+        types=json.loads(report.read_text())['types']
+        changed={t['type']:t for t in types if t['strategy']!='unchanged'}
+        for name,record in changed.items():
+            if name in changes and changes[name]!=record:
+                refuse('conflicting requested source layouts: '+name)
+            changes[name]=record
+        current=source;handled=set();complete=True
+        for name,key in [('core-fields','relocations'),('side-fields','storage')]:
+            if any(t['strategy']=='epoch'for t in changed.values()):
+                # Representation changes, removals and renamed records cannot
+                # satisfy either earlier alternative, regardless of accesses.
+                receipt['attempts'].append(dict(component=ids[index],stage=name,
+                    report=dict(status='inapplicable',reason='requested representation needs migration')))
+                complete=False
+                continue
+            output=folder/(name+'.bc');report=folder/(name+'.json')
+            # A previous refusal must not turn a stale output into success.
+            output.unlink(missing_ok=True);report.unlink(missing_ok=True)
+            command=list(map(str,[tools/name,reference,current,output,report]))
+            result=subprocess.run(command,capture_output=True,text=True)
+            (folder/(name+'.stdout')).write_text(result.stdout)
+            (folder/(name+'.stderr')).write_text(result.stderr)
+            detail=json.loads(report.read_text())if report.exists()else{}
+            receipt['attempts'].append(dict(component=ids[index],stage=name,rc=result.returncode,report=detail))
+            save()
+            if result.returncode:
+                if result.returncode!=1 or detail.get('status')!='unsupported':
+                    result.check_returncode()
+                complete=False
+                # Side fields cannot consume a partial CO-RE rewrite. Try the
+                # original candidate, retaining the earlier refusal. Its success
+                # alone cannot discharge that refused source contract.
+                current=source
+            else:
+                current=output
+                handled.update(row['type']for row in detail[key])
+        # Empty transformation reports do not establish layout compatibility.
+        # In particular, same-offset representation changes can be silent no-ops
+        # in the offset/addition passes and must still reach the epoch.
+        complete&=set(changed)<=handled and all(t['strategy']in ['core','side']for t in changed.values())
+        requires_epoch|=not complete
+        receipt['versions'].append(dict(component=ids[index],ir=str(current),source_ir=str(source),types=types))
+    if not requires_epoch:
+        receipt.update(status='prepared',strategy='fields');save();return receipt
+    if not changes:refuse('unsupported source use without a declared changed layout')
+    if epoch is None:refuse('layout needs an owned migration epoch')
+    if any('old_version'not in t or 'new_version'not in t for t in changes.values()):
+        refuse('epoch requires BTF matching every requested source layout')
+    plan=epoch['plan']
+    if isinstance(plan,(str,Path)):plan=json.loads(Path(plan).read_text())
+    if set(plan.get('components',[]))!=set(ids):
+        refuse('epoch versions must include every publication component exactly once')
+    if set(plan.get('types',[]))!=set(changes):
+        refuse('epoch ownership plan must cover exactly the requested changed types')
+    populations=[]
+    for population in epoch['populations']:
+        layout=population['layout']
+        if isinstance(layout,(str,Path)):layout=json.loads(Path(layout).read_text())
+        record=changes.get(population['type'])
+        if record is None or layout.get('from')!=record['old_version']or layout.get('to')!=record['new_version']or (
+                layout.get('old_type'),layout.get('new_type'))!=(record['type'],record['target_type'])or (
+                layout['old_size'],layout['new_size'])!=(record['old_bytes'],record['new_bytes']):
+            refuse('migration differs from requested source layouts: '+population['type'])
+        populations.append(dict(population,layout=layout))
+    try:
+        callbacks=ComponentVersion.build_owned_epoch(plan,populations,forward=epoch['forward'],reverse=epoch['reverse'],
+            work=work/'epoch',out=work/'callbacks',tool=migration_tool)
+    except ValueError as error:
+        refuse(str(error))
+    # Migration changes the physical layout. Discard every tentative relocation
+    # to the old allocation, even in components whose earlier attempts succeeded.
+    for version in receipt['versions']:version['ir']=version['source_ir']
+    receipt.update(status='prepared',strategy='epoch',publication=plan,
+                   callbacks={k:str(v)for k,v in callbacks.items()})
+    save();return receipt

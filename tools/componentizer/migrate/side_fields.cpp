@@ -74,7 +74,8 @@ int main(int argc,char **argv) {
     value->setMetadata("ebpfos.side.storage",MDNode::get(context,{ValueAsMetadata::get(native),MDString::get(context,name),MDString::get(context,object)}));
     value->addDebugInfo(debug.createGlobalVariableExpression(cu,label,label,file,1,field.debug,false));
     sides[name]=value;
-    storage.push_back(json::Object{{"object",object},{"field",name},{"symbol",label},
+    auto *description=cast<DICompositeType>(plain(plan.after.debug->getVariable()->getType()));
+    storage.push_back(json::Object{{"object",object},{"type",description->getName()},{"field",name},{"symbol",label},
        {"bytes",int64_t(field.size)},{"section",value->getSection().str()}});
    }
    for(auto access:plan.memory) {
@@ -106,6 +107,10 @@ int main(int argc,char **argv) {
   raw_fd_ostream report(argv[4],error);if(error)return 2;
   report<<json::Value(json::Object{{"storage",std::move(storage)},{"accesses",std::move(rewritten)},
    {"scope","static scalar objects; retained fields stay native; allocation/free and map sharing belong to the loader"}})<<'\n';
- } catch(const std::exception &error){errs()<<error.what()<<'\n';return 1;}
+ } catch(const std::runtime_error &error){
+  errs()<<error.what()<<'\n';std::error_code io;raw_fd_ostream report(argv[4],io);
+  if(io)return 2;
+  report<<json::Value(json::Object{{"status","unsupported"},{"reason",error.what()}})<<'\n';return 1;
+ }catch(const std::exception &error){errs()<<error.what()<<'\n';return 2;}
  return 0;
 }

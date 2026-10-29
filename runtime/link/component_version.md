@@ -451,6 +451,36 @@ operations with one returns `EOPNOTSUPP` without falling back to an ordinary
 link or update. The existing C entry helpers use the same BPF commands; no
 journal ioctl or separate control interface is introduced.
 
+`ComponentVersion.prepare_layout_update(versions, work=..., tools=...,
+epoch=..., migration_tool=...)` connects field preparation to owned migration.
+Each version supplies its `component`, `original_ir`, `new_ir`, and a `types`
+map from requested original record names to target record names. The LLVM
+`layout-types` reader compares complete source descriptions. CO-RE and static
+side-field transforms are tried in that order. Unsupported representations do
+not become compatible merely because those passes have nothing to rewrite;
+compiler failures without a structured unsupported-layout result stop preparation.
+
+The returned `versions[].ir` is compiler input, to be compiled in the selected
+tier. On the field path, bind its native storage with `typed-kernel-globals`
+and package it normally. If physical migration is required, `epoch` supplies
+`plan`, `populations`, `forward` and `reverse` for `build_owned_epoch`. Every
+publication component must have one version, and the original ownership plan
+must cover the requested changed types. Each version then also supplies
+`old_btf` and `new_btf`: the shared source/BTF matcher checks complete source
+layouts and the migration report's source and destination layout hashes.
+Names and sizes alone are insufficient. All tentative old-layout relocations
+are discarded; the returned IR describes the requested physical layout.
+`callbacks` names the generated forward/reverse BPF objects. Compile the
+ordinary versions and publish the full plan with these callbacks in one
+`ComponentEpoch`, using the existing entry-link operations.
+
+The method prepares artifacts; it does not load programs or publish versions.
+The caller supplies all requested changed types, configured source users,
+disjoint populations, their lifetime and storage extents, and the conversion's
+state-preservation contract. This is not automatic whole-image change discovery,
+a general side-table lifetime implementation or an alias proof. The result and
+earlier-stage refusals are retained in `layout-update.json`.
+
 `ComponentVersion.build_layout` prepares scalar global and record-argument layouts
 in the required order: standard CO-RE field relocation, added-field storage, then
 native binding and component packaging. Its `original_ir` and `image` describe

@@ -80,7 +80,7 @@ int main(int argc,char **argv) {
     } else if((isa<AtomicRMWInst>(access.instruction)&&cast<AtomicRMWInst>(access.instruction)->getAlign()>available)||
               (isa<AtomicCmpXchgInst>(access.instruction)&&cast<AtomicCmpXchgInst>(access.instruction)->getAlign()>available))
      throw std::runtime_error("native atomic field alignment is insufficient");
-    rewritten.push_back(json::Object{{"object",object},{"field",access.field->name},
+    rewritten.push_back(json::Object{{"object",object},{"type",description->getName()},{"field",access.field->name},
      {"source_offset",int64_t(access.field->offset)},{"native_offset",int64_t(plan.before.fields.at(access.field->name).offset)}});
    }
    originalWrites(plan.before,before->getDataLayout(),native,*after);
@@ -91,7 +91,7 @@ int main(int argc,char **argv) {
   LLVMInitializeBPFTargetInfo();LLVMInitializeBPFTarget();LLVMInitializeBPFTargetMC();
   std::string targetError;
   const auto *target=TargetRegistry::lookupTarget(after->getTargetTriple(),targetError);
-  if(!target)throw std::runtime_error(targetError);
+  if(!target){errs()<<targetError<<'\n';return 2;}
   std::unique_ptr<TargetMachine> machine(target->createTargetMachine(after->getTargetTriple(),"generic","",TargetOptions(),std::nullopt));
   LoopAnalysisManager loops;FunctionAnalysisManager functions;
   CGSCCAnalysisManager calls;ModuleAnalysisManager modules;
@@ -104,6 +104,10 @@ int main(int argc,char **argv) {
   raw_fd_ostream report(argv[4],error);if(error)return 2;
   report<<json::Value(json::Object{{"relocations",std::move(rewritten)},
    {"scope","static scalar records and scalar record-argument accesses; standard libbpf CO-RE relocation; native pointer contracts retained; no side storage or epoch"}})<<'\n';
- }catch(const std::exception &error){errs()<<error.what()<<'\n';return 1;}
+ }catch(const std::runtime_error &error){
+  errs()<<error.what()<<'\n';std::error_code io;raw_fd_ostream report(argv[4],io);
+  if(io)return 2;
+  report<<json::Value(json::Object{{"status","unsupported"},{"reason",error.what()}})<<'\n';return 1;
+ }catch(const std::exception &error){errs()<<error.what()<<'\n';return 2;}
  return 0;
 }

@@ -21,6 +21,11 @@
     "shell": "sh",
     "source": "build-core-fields.sh"
   },
+  "build-layout-types": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-layout-types.sh"
+  },
   "build-layout-fields": {
     "kind": "shell",
     "shell": "sh",

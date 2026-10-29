@@ -131,7 +131,7 @@ void relocatePointerFields(Module &before,Module &after,json::Array &rewritten) 
     } else if((isa<AtomicRMWInst>(access.instruction)&&cast<AtomicRMWInst>(access.instruction)->getAlign()>available)||
               (isa<AtomicCmpXchgInst>(access.instruction)&&cast<AtomicCmpXchgInst>(access.instruction)->getAlign()>available))
      throw std::runtime_error("native atomic argument alignment is insufficient");
-    rewritten.push_back(json::Object{{"function",function.getName()},{"argument",int64_t(index)},
+    rewritten.push_back(json::Object{{"function",function.getName()},{"type",next->getName()},{"argument",int64_t(index)},
      {"field",access.field->name},{"source_offset",int64_t(access.field->offset)},
      {"native_offset",int64_t(previous.at(access.field->name).offset)}});
    }

@@ -170,6 +170,17 @@ class ComponentVersion:
         return out
 
     @classmethod
+    def prepare_layout_update(cls, versions, *, work, tools=None, epoch=None, migration_tool=None):
+        """Try field preparation before a supplied complete owned epoch.
+
+        Returns compiler IR for the ordinary versions and optional generated
+        epoch callback objects. The caller compiles that IR in its selected tier
+        and publishes the complete source-user plan through one ComponentEpoch.
+        """
+        from runtime.link.layout_update import prepare
+        return prepare(versions,work=work,tools=tools,epoch=epoch,migration_tool=migration_tool)
+
+    @classmethod
     def build_layout(cls, component, original_ir, new_ir, *, image, work, out, tools=None):
         """Try static/argument field CO-RE, then additions, before native binding.
 
