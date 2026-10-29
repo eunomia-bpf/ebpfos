@@ -57,6 +57,20 @@ kernel's record. Keep the original pointed-to type on both the function's
 subroutine description and its parameter variables. Preserve qualifiers and
 argument annotations; relocation supplies neither pointer trust nor lifetime.
 The shared compiler now uses this separation for complete scalar field accesses.
+Native field rebuilding uses direct live offsets rather than BPF preserve-access
+intrinsics, retaining the original symbol binding and atomic/volatile accesses.
+
+A Native field scope first treated passing a global to a defined typed helper
+as an escape. Complete old/new source definitions allow the compiler to rebase
+the helper argument together with the global, while carrying the original
+writer facts. Analyze every operand derived from that record together: one
+whole-record argument cannot authorize a separate interior pointer. The first
+forwarding tests also exposed order dependence: a callee's debug signature was
+already rebased when its caller was analyzed. Collect call bindings before
+rebasing any signature. The failed preparation/host cases, corrected host
+comparisons and Native KVM runs are retained under `results/v-l5-native-offsets/`
+and in the [L5 CSV](../../experiments/v-linking/l5/results.csv). Source closure,
+exclusion, lifetime and pointer trust remain separate obligations.
 
 The first pointer-argument KVM attempt compiled and relocated a module-defined
 record, then the global-argument checker rejected it with `EOPNOTSUPP`.

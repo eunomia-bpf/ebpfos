@@ -608,7 +608,13 @@ argument descriptions are rebased to the original layout. Native code needs no
 CO-RE intrinsic or accessor; BPF still emits standard CO-RE and lowers existing
 preserve-access intrinsics through the upstream pipeline. Rewritten accesses
 discard logical-layout alias metadata while retaining atomic/volatile ordering
-and the original storage binding. A structured unsupported view or
+and the original storage binding. Defined typed helper calls can forward a
+whole record within the supplied old/new source scope; their arguments are
+rebased in the same pass. Every use of that record in a call is considered
+together, so a whole-record argument does not authorize another interior
+pointer. Original writer facts follow those source calls. Source call bindings
+are collected before any callee debug signature is rebased, preserving caller
+interpretation independently of function order. A structured unsupported view or
 static use falls back to the owned epoch; a compiler failure remains a compiler
 failure. No partial mixture is published: a static refusal discards its earlier
 cached view, and any selected epoch discards every view and initializer.

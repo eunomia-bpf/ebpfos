@@ -2831,7 +2831,25 @@
       ]
     },
     "host": "..................                                                       [100%]\n18 passed in 55.07s",
-    "make_test": "fresh make-test02 active; initial run superseded after source-call handling was added",
+    "make_test": {
+      "command": [
+        "make",
+        "-j2",
+        "test",
+        "PYTHON=/workspaces/verify3-inputs/test-venv/bin/python",
+        "LIT_JOBS=4",
+        "LIT=env -u PYTEST_ADDOPTS /workspaces/verify3-inputs/test-venv/bin/python -c 'from lit.main import main; main()'"
+      ],
+      "rc": 0,
+      "seconds": 558.1779704438522,
+      "summaries": [
+        "================= 1786 passed, 33 skipped in 525.88s (0:08:45) =================",
+        "Testing Time: 556.96s",
+        "Total Discovered Tests: 559",
+        "Unsupported: 198 (35.42%)",
+        "Passed     : 361 (64.58%)"
+      ]
+    },
     "diagnostics": {
       "prepare01": "compiler treated a global passed to a defined typed helper as an escape; typed source calls now follow the same source record and preserve original writer facts",
       "calls01": "two forwarding cases failed; a callee debug signature had already been rebased before its caller was examined",
