@@ -118,9 +118,12 @@ the CO-RE, side-table, migration, refusal policy for arbitrary owned types.
 
 `owned_components.cpp ORIGINAL_SOURCE.bc NATIVE.btf COMPONENTS.json OUTPUT.json`
 connects the existing production ownership analysis to final component members.
-It recomputes on original bodies, retaining all observed allocators/writers;
-only a single containing component yields a positive type fact. Its native
-BTF version and source owners accompany the component. Unknown ownership stays
+It recomputes on original bodies, retaining all observed allocators/writers.
+All owners must have the same set of containing components; identical private
+copies then carry the fact in each holder. Partially overlapping owner sets
+remain unresolved. Its native BTF version and original source owners accompany
+each component, and an owned publication joins all holders in one type record.
+Unknown ownership stays
 unknown, and no verifier permission or live-object inventory follows from a
 catalog entry. `Components.with_owned_types`, `owned_publication` and
 `ComponentVersion.build_owned_epoch` use these facts for explicit epoch

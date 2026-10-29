@@ -47,13 +47,21 @@ void v_heap_pause(void)
 {if(READ_ONCE(hold)){WRITE_ONCE(ready,1);while(READ_ONCE(hold))msleep(10);WRITE_ONCE(ready,0);}}
 extern unsigned long v_dyn_sum(unsigned long),v_dyn_add(unsigned long),v_dyn_create(unsigned long),v_dyn_remove(unsigned long);
 NOKPROBE_SYMBOL(v_dyn_sum);NOKPROBE_SYMBOL(v_dyn_add);NOKPROBE_SYMBOL(v_dyn_create);NOKPROBE_SYMBOL(v_dyn_remove);
-static const void *const entries[]={v_dyn_sum,v_dyn_add,v_dyn_create,v_dyn_remove};
+#ifdef HEAP_PRIVATE_ALLOC
+extern unsigned long v_dyn_create_peer(unsigned long);
+NOKPROBE_SYMBOL(v_dyn_create_peer);
+#endif
+static const void *const entries[]={v_dyn_sum,v_dyn_add,v_dyn_create,v_dyn_remove,
+#ifdef HEAP_PRIVATE_ALLOC
+v_dyn_create_peer,
+#endif
+};
 const void *const *const ebpfos_native_entry_functions=entries;
 const u32 ebpfos_native_entry_function_count=ARRAY_SIZE(entries);
 #ifdef CONFIG_X86_KERNEL_IBT
-static const u8 offsets[]={4,4,4,4};
+static const u8 offsets[ARRAY_SIZE(entries)]={[0 ... ARRAY_SIZE(entries)-1]=4};
 #else
-static const u8 offsets[]={0,0,0,0};
+static const u8 offsets[ARRAY_SIZE(entries)]={};
 #endif
 const u8 *const ebpfos_native_entry_offsets=offsets;
 struct frame {struct rt_epoch_population_header header;unsigned char data[CAPACITY*BYTES];};
@@ -106,8 +114,22 @@ BTF_ID_FLAGS(func,bpf_v_dyn_commit)
 BTF_ID_FLAGS(func,bpf_v_dyn_restore)
 BTF_KFUNCS_END(heap_kfunc_ids)
 static const struct btf_kfunc_id_set heap_kfunc_set={.owner=THIS_MODULE,.set=&heap_kfunc_ids};
+#ifdef HEAP_PRIVATE_ALLOC
+static unsigned int primary_allocations,peer_allocations;
+module_param(primary_allocations,uint,0400);module_param(peer_allocations,uint,0400);
+#endif
 static int create_set(const char *text,const struct kernel_param *unused)
-{unsigned long value;int error=kstrtoul(text,10,&value);if(error)return error;return v_dyn_create(value)?0:-ENOMEM;}
+{unsigned long value;int error=kstrtoul(text,10,&value);if(error)return error;if(!v_dyn_create(value))return -ENOMEM;
+#ifdef HEAP_PRIVATE_ALLOC
+ ++primary_allocations;
+#endif
+ return 0;}
+#ifdef HEAP_PRIVATE_ALLOC
+static int peer_set(const char *text,const struct kernel_param *unused)
+{unsigned long value;int error=kstrtoul(text,10,&value);if(error)return error;if(!v_dyn_create_peer(value))return -ENOMEM;++peer_allocations;return 0;}
+static const struct kernel_param_ops peer_ops={.set=peer_set};
+module_param_cb(create_peer,&peer_ops,NULL,0200);
+#endif
 static int remove_set(const char *text,const struct kernel_param *unused)
 {unsigned long value;int error=kstrtoul(text,10,&value);if(error)return error;return v_dyn_remove(value)?0:-ENOENT;}
 static int add_set(const char *text,const struct kernel_param *unused)

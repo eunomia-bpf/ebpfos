@@ -154,15 +154,30 @@ def owned_publication(catalog, documents, inventory, types, *, population_users=
     for name in plan['types']:
         matches=[(component,record)for component in catalog['components']
                  for record in component.get('owned_types',[])if record['name']==name]
-        if len(matches)!=1:
+        if not matches:
             raise ValueError('missing or ambiguous original-source owner: '+name)
-        component,record=matches[0]
-        if not component['replaceable'] or component.get('operations_tables'):
-            raise ValueError('type owner has no supported epoch entries: '+component['id'])
+        _,record=matches[0]
         owners=record.get('owners',[record['owner']])
-        if not record.get('version') or not record.get('bytes') or not owners or not set(owners)<=set(component['members']):
+        if not record.get('version') or not record.get('bytes') or not owners or record['owner']not in owners:
             raise ValueError('invalid source ownership: '+name)
-        selected.add(component['id']);records.append(dict(record,component=component['id']))
+        identity=('version','bytes','source_btf_id','file','line')
+        holding={c['id']for c in catalog['components']if set(owners)&set(c['members'])}
+        if {c['id']for c,_ in matches}!=holding:
+            raise ValueError('missing or ambiguous original-source owner: '+name)
+        for component,copy in matches:
+            # The source fact may appear in several objects only when they
+            # contain the same original allocators/writers and native layout.
+            # Distinct allocations in unrelated components stay shared.
+            if set(copy.get('owners',[copy['owner']]))!=set(owners)or any(
+                    copy.get(key)!=record.get(key)for key in identity)or not set(owners)<=set(component['members']):
+                raise ValueError('missing or ambiguous original-source owner: '+name)
+            if not component['replaceable'] or component.get('operations_tables'):
+                raise ValueError('type owner has no supported epoch entries: '+component['id'])
+            selected.add(component['id'])
+        original=dict(record)
+        if len(matches)==1:original['component']=matches[0][0]['id']
+        else:original['components']=sorted(holding)
+        records.append(original)
     targets=set()
     for component in catalog['components']:
         if component['id']not in selected:continue

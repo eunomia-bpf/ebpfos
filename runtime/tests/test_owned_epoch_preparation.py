@@ -31,6 +31,10 @@ void *make_b(unsigned x){struct owned *p=allocate(sizeof(*p));if(p)p->b=x;return
     assert all(not c['owned_types']for c in apart['components'])
     missing=analyze('missing',[component('a',['make_a'])])
     assert not missing['components'][0]['owned_types']
+    private=analyze('private',[component('a',['make_a','make_b']),component('b',['make_a','make_b'])])
+    assert all(c['owned_types']==[record]for c in private['components'])
+    partial=analyze('partial',[component('a',['make_a','make_b']),component('b',['make_a'])])
+    assert all(not c['owned_types']for c in partial['components'])
 
 
 def test_owned_epoch_requires_running_layout_and_each_population(tmp_path,monkeypatch):

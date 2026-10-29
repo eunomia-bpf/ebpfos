@@ -305,7 +305,7 @@ class ComponentVersion:
             raise ValueError('prepared owned-type publication required')
         types={record['name']:record for record in owned}
         if len(types)!=len(owned) or set(types)!=set(plan['types']):
-            raise ValueError('one original-source owner per changed type required')
+            raise ValueError('one original-source ownership record per changed type required')
         prepared=[];covered=set()
         for population in populations:
             name=population['type'];record=types.get(name)

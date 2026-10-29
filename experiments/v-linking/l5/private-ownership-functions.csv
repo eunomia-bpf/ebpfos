@@ -1,0 +1,17 @@
+run,function,tier,scope,actual_use
+guest03/native,v_dyn_sum,native,source/compiler trust,ordinary source-built Native versions; allocator helper copied privately into each factory version; JSON ownership fact supplies no pointer trust or verifier proof
+guest03/native,v_dyn_add,native,source/compiler trust,ordinary source-built Native versions; allocator helper copied privately into each factory version; JSON ownership fact supplies no pointer trust or verifier proof
+guest03/native,v_dyn_create,native,source/compiler trust,ordinary source-built Native versions; allocator helper copied privately into each factory version; JSON ownership fact supplies no pointer trust or verifier proof
+guest03/native,v_dyn_create_peer,native,source/compiler trust,ordinary source-built Native versions; allocator helper copied privately into each factory version; JSON ownership fact supplies no pointer trust or verifier proof
+guest03/native,v_dyn_remove,native,source/compiler trust,ordinary source-built Native versions; allocator helper copied privately into each factory version; JSON ownership fact supplies no pointer trust or verifier proof
+guest03/native,v_heap_record,native,source/compiler trust,ordinary source-built Native versions; allocator helper copied privately into each factory version; JSON ownership fact supplies no pointer trust or verifier proof
+guest03/native,v_dyn_forward,native,source/compiler trust,bounded stack population converter; trusted Native prepare/commit/restore; actual entry epoch callback
+guest03/native,v_dyn_reverse,native,source/compiler trust,bounded stack population converter; trusted Native prepare/commit/restore; actual entry epoch callback
+guest03/verified,v_dyn_sum,native,source/compiler trust,ordinary source-built Native versions; allocator helper copied privately into each factory version; JSON ownership fact supplies no pointer trust or verifier proof
+guest03/verified,v_dyn_add,native,source/compiler trust,ordinary source-built Native versions; allocator helper copied privately into each factory version; JSON ownership fact supplies no pointer trust or verifier proof
+guest03/verified,v_dyn_create,native,source/compiler trust,ordinary source-built Native versions; allocator helper copied privately into each factory version; JSON ownership fact supplies no pointer trust or verifier proof
+guest03/verified,v_dyn_create_peer,native,source/compiler trust,ordinary source-built Native versions; allocator helper copied privately into each factory version; JSON ownership fact supplies no pointer trust or verifier proof
+guest03/verified,v_dyn_remove,native,source/compiler trust,ordinary source-built Native versions; allocator helper copied privately into each factory version; JSON ownership fact supplies no pointer trust or verifier proof
+guest03/verified,v_heap_record,native,source/compiler trust,ordinary source-built Native versions; allocator helper copied privately into each factory version; JSON ownership fact supplies no pointer trust or verifier proof
+guest03/verified,v_dyn_forward,verified,none of A-F required,bounded stack population converter; trusted Native prepare/commit/restore; actual entry epoch callback
+guest03/verified,v_dyn_reverse,verified,none of A-F required,bounded stack population converter; trusted Native prepare/commit/restore; actual entry epoch callback

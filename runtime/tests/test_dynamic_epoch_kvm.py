@@ -64,6 +64,8 @@ exit "$module_rc"
         assert 'planned_targets'in names and 'heap_address'in names
     if os.environ.get('RT_DYNAMIC_EPOCH_LIFETIME'):
         assert {'lifetime_frame_refused','no_lifetime_frame_migration','lifetime_return'}<=names
+    if os.environ.get('RT_DYNAMIC_EPOCH_SHARED_OWNER'):
+        assert {'peer_allocation','primary_allocation'}<=names
     states=list(csv.DictReader(io.StringIO(read('states.csv').decode())))
     phases=['initial','before','after-count-refusal','after-partial','forward',
         'new-objects','before-range-refusal','after-range-refusal','reverse-current','old-objects',

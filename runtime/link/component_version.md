@@ -397,15 +397,20 @@ existing stopped migration work and adds nothing to ordinary calls.
 `Components.with_owned_types(original_ir, native_btf, work=...)` reuses the
 production allocation/closed-writer analysis on the complete original bodies.
 It attaches positive type owners and native BTF layout versions to their final
-components. Allocators or writers may share ownership inside one component;
-a type observed in several components, or with an unmapped owner, stays
-unresolved. The existing per-function analysis keeps its default behavior.
+components. Allocators or writers may share ownership inside one component.
+A private source owner also supplies its fact to every holder, when all observed
+owners have the same holder set. Different or partially overlapping owner sets,
+or an unmapped owner, stay unresolved. The existing per-function analysis keeps
+its default behavior.
 These facts provide neither pointer trust nor a complete ownership inventory.
 `components discover --type-btf` exposes this preparation.
 
 `owned_publication` (or `components plan-epoch --owned`) combines those owners
 with the existing source-user and inline-unit closure. Every changed type
-needs one supported owner, and its owner's entries join the transaction.
+needs one original-source ownership record, and every holder's entries join the
+transaction. Shared copies retain the same source owners and native layout;
+the plan records their `components` together instead of choosing one arbitrary
+owner. A missing holder fact or conflicting native layout refuses preparation.
 Pass `population_users={type_name: [source_function, ...]}` (CLI
 `--population-users FILE.json`) for allocation, free or other lifetime functions
 whose interfaces erase the changed type. Their complete native units and

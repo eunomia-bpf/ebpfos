@@ -111,7 +111,16 @@ static void snapshot(const char *name,int wide)
  fprintf(states,"%s,%u,%u,%lu\n",name,count,wide,sum());fflush(states);second_snapshot(name,wide);
 }
 static uint64_t create(unsigned long seed)
-{put("create",seed);uint64_t id=next_id++;model[count++]=(struct expected){.id=id,.a=seed,.b=7};return id;}
+{
+#ifdef V_SHARED_OWNER
+ unsigned long before=value(next_id&1?"peer_allocations":"primary_allocations");
+ put(next_id&1?"create_peer":"create",seed);
+ check(next_id&1?"peer_allocation":"primary_allocation",value(next_id&1?"peer_allocations":"primary_allocations"),before+1);
+#else
+ put("create",seed);
+#endif
+ uint64_t id=next_id++;model[count++]=(struct expected){.id=id,.a=seed,.b=7};return id;
+}
 static uint64_t remove_object(uint64_t id)
 {
  unsigned i=0;for(;i<count;++i)if(!id||model[i].id==id)break;check("model_remove",i<count,1);
@@ -142,12 +151,12 @@ int main(int argc,char **argv)
  for(unsigned i=0;i<count;++i)model[i]=(struct expected){.id=i+1,.a=3,.b=7};snapshot("initial",0);
  struct btf *base=btf__parse("/sys/kernel/btf/vmlinux",NULL);check("base_btf",libbpf_get_error(base),0);
  struct btf *types=btf__parse_split("/sys/kernel/btf/dynamic_epoch_fixture",base);check("module_btf",libbpf_get_error(types),0);int btf=module_btf();check("module_fd",btf>=0,1);
- const char *entries[]={"v_dyn_sum","v_dyn_add","v_dyn_create","v_dyn_remove"};
- char names[4][128];FILE *plan=fopen("/targets.txt","r");
- if(plan){target_count=0;while(target_count<4&&fgets(names[target_count],sizeof(names[0]),plan)){
+ const char *entries[8]={"v_dyn_sum","v_dyn_add","v_dyn_create","v_dyn_remove"};
+ char names[8][128];FILE *plan=fopen("/targets.txt","r");
+ if(plan){target_count=0;while(target_count<8&&fgets(names[target_count],sizeof(names[0]),plan)){
   names[target_count][strcspn(names[target_count],"\n")]=0;entries[target_count]=names[target_count];++target_count;
  }check("planned_targets",target_count>0&&(feof(plan)||fgetc(plan)==EOF),1);fclose(plan);}
- uint32_t targets[4];int first[4],second[4];
+ uint32_t targets[8];int first[8],second[8];
  for(unsigned i=0;i<target_count;++i){char name[128];targets[i]=btf__find_by_name_kind(types,entries[i],BTF_KIND_FUNC);check("target",targets[i]>0,1);snprintf(name,sizeof(name),"%s_v1",entries[i]);first[i]=load_native(btf,types,name);snprintf(name,sizeof(name),"%s_v2",entries[i]);second[i]=load_native(btf,types,name);}
  int callbacks[2];struct rt_component_version *versions[2]={};const char *callback_names[]={"v_dyn_forward","v_dyn_reverse"};
  for(unsigned i=0;i<2;++i){

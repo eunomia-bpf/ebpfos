@@ -14,20 +14,33 @@ int main(int argc,char **argv) {
   auto value=e2::readJson(argv[3]);auto *catalog=value.getAsObject();
   auto *components=catalog?catalog->getArray("components"):nullptr;
   if(!components)throw std::runtime_error("component catalog required");
-  std::map<std::string,json::Object *> owners;
+  std::map<std::string,std::vector<json::Object *>> owners;
   std::map<std::string,std::string> groups;
+  std::map<std::string,std::set<std::string>> holders;
   for(auto &item:*components){auto *component=item.getAsObject();
    auto *members=component?component->getArray("members"):nullptr;
-   if(!members)throw std::runtime_error("component members required");
+   auto id=component?component->getString("id"):std::nullopt;
+   if(!members||!id||id->empty())throw std::runtime_error("component identity and members required");
+   std::string componentId=id->str();
    (*component)["owned_types"]=json::Array{};
    // Positive source facts do not establish a complete inventory of unknown
    // allocators, opaque writers or source types lost before this input.
    (*component)["owned_types_complete"]=false;
+   members=component->getArray("members");
    for(auto &member:*members){auto name=member.getAsString();
-    if(!name||!owners.emplace(name->str(),component).second)
-     throw std::runtime_error("function belongs to multiple components");
-    groups[name->str()]=component->getString("id")->str();
+    if(!name||!holders[name->str()].insert(componentId).second)
+     throw std::runtime_error("duplicate component member");
+    owners[name->str()].push_back(component);
    }
+  }
+  // The original-source rule still requires all observed allocators/writers
+  // to have the same owners. Shared private copies have a set of holders,
+  // rather than a single partition label. Equal sets preserve that rule;
+  // partially overlapping or missing owners remain unproved.
+  for(auto &[name,components]:holders) {
+   std::string group;
+   for(auto &id:components)group+=std::to_string(id.size())+":"+id;
+   groups[name]=std::move(group);
   }
   // Recompute from the complete original bodies so a previous per-function
   // analysis cannot suppress ownership jointly held by component members.
@@ -50,12 +63,14 @@ int main(int argc,char **argv) {
     throw std::runtime_error("source ownership differs from native type");
    const auto &layout=native.oneLayout(record->getName().str());
    auto *file=record->getFile();
-   auto key=std::make_pair(owner->second,number);
-   if(!records.count(key))records.emplace(key,json::Object{
-    {"name",record->getName()},{"version",layout.version},{"bytes",layout.size},
-    {"source_btf_id",number},{"owner",name->getString()},
-    {"file",file?file->getFilename():StringRef()},{"line",record->getLine()},{"owners",json::Array{}}});
-   records.at(key).getArray("owners")->push_back(name->getString());
+   for(auto *component:owner->second) {
+    auto key=std::make_pair(component,number);
+    if(!records.count(key))records.emplace(key,json::Object{
+     {"name",record->getName()},{"version",layout.version},{"bytes",layout.size},
+     {"source_btf_id",number},{"owner",name->getString()},
+     {"file",file?file->getFilename():StringRef()},{"line",record->getLine()},{"owners",json::Array{}}});
+    records.at(key).getArray("owners")->push_back(name->getString());
+   }
   }
   for(auto &[key,record]:records)key.first->getArray("owned_types")->push_back(std::move(record));
   (*catalog)["ownership_scope"]="positive original-source allocation or closed-writer facts from the production ownership analysis; complete original image input required; populations, pointer trust, lifetime and compatibility remain separate";

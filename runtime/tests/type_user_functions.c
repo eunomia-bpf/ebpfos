@@ -4,7 +4,7 @@ extern struct rt_layout v_users_values[4];
 extern void v_users_pause(void);
 #define ENTRY __attribute__((__noinline__,no_instrument_function,patchable_function_entry(5,0)))
 #ifdef RT_USERS_PRIVATE
-static __attribute__((__noinline__)) unsigned long layout_sum(const struct rt_layout *object)
+static __attribute__((__noinline__,__no_instrument_function__)) unsigned long layout_sum(const struct rt_layout *object)
 {v_users_pause();return (unsigned long)object->a+object->b;}
 #else
 static __attribute__((always_inline)) inline unsigned long layout_sum(const struct rt_layout *object)
