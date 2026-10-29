@@ -10,6 +10,7 @@
 #include <linux/bpf.h>
 #include <linux/btf.h>
 #include <sys/wait.h>
+#include <sys/resource.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <errno.h>
@@ -42,6 +43,26 @@ static struct object *objects;
 static struct entry *entries;
 static size_t count;
 static int source_fd;
+
+static bool reserve_file_descriptors(struct rlimit *original)
+{
+ if (getrlimit(RLIMIT_NOFILE, original)) return false;
+ struct rlimit limit = *original;
+ limit.rlim_cur = limit.rlim_max;
+ FILE *file = fopen("/proc/sys/fs/nr_open", "re");
+ unsigned long long ceiling;
+ if (file) {
+  if (fscanf(file, "%llu", &ceiling) == 1 && ceiling > limit.rlim_cur) {
+   limit.rlim_cur = ceiling;limit.rlim_max = ceiling;
+  }
+  fclose(file);
+ }
+ if (setrlimit(RLIMIT_NOFILE, &limit)) {
+  limit = *original;limit.rlim_cur = limit.rlim_max;
+  (void)setrlimit(RLIMIT_NOFILE, &limit);
+ }
+ return true;
+}
 
 static int prepare_program(struct bpf_program *program,
                            struct bpf_prog_load_opts *opts, long cookie)
@@ -248,6 +269,8 @@ int main(int argc, char **argv)
  const char *module = NULL;char *cgroup = NULL;
  int arg = 1, rc = 0, link = -1, btf_fd = -1, cgroup_fd = -1;
  struct btf *types = NULL;uint32_t *targets = NULL;int *programs = NULL;
+ struct rlimit workload_files;
+ bool restore_files = false;
  if (argc > 3 && !strcmp(argv[arg], "--module")) {module = argv[arg+1];arg += 2;}
  else if (argc > 3 && !strcmp(argv[arg], "--cgroup")) {
   cgroup = realpath(argv[arg+1], NULL);
@@ -260,6 +283,7 @@ int main(int argc, char **argv)
  setvbuf(stdout, NULL, _IOLBF, 0);
  rc = read_plan(argv[arg]);
  if (rc) goto done;
+ restore_files = reserve_file_descriptors(&workload_files);
  /* Relative object/frame paths in the plan resolve beside the plan. */
  char *folder = strdup(argv[arg]);
  if (!folder) {rc = -ENOMEM;goto done;}
@@ -307,6 +331,9 @@ int main(int argc, char **argv)
    int procs = openat(cgroup_fd, "cgroup.procs", O_WRONLY | O_CLOEXEC);
    if (procs < 0 || write(procs, "0", 1) != 1) {perror("join canary cgroup");_exit(126);}
    close(procs);close(cgroup_fd);
+  }
+  if (restore_files && setrlimit(RLIMIT_NOFILE, &workload_files)) {
+   perror("workload file limit");_exit(126);
   }
   execvp(argv[arg+2], &argv[arg+2]);perror("workload");_exit(127);
  }

@@ -123,5 +123,38 @@
     "scope": "parallel source preparation succeeds and KVM loads past cold-text relocation; next failure is immutable array map ownership before publication",
     "raw": "results/wk-w2-current-build",
     "host_tests": "results/wk-w2-current-build/make-test-parallel.log.gz"
+  },
+  "readonly_source": {
+    "inputs": "/workspaces/wk-inputs/w2-readonly",
+    "kernel_base": "e22a4e48169b8eb5de59610270925aca1e3adc2f",
+    "kernel_overlay": "/workspaces/wk-inputs/w2-readonly/kernel-overlay.patch",
+    "recipe": "/workspaces/wk-inputs/w2-readonly/recipe.json",
+    "source_compiler": "/workspaces/wk-inputs/w2-enum/bpf-codegen-auto",
+    "map_rule": "frozen untyped array maps carry no typed ownership facts and may be shared by component entries",
+    "loader_files": "raise file allowance for preparation; restore original allowance before workload exec",
+    "raw": "results/wk-w2-current-build/whole-link-09 and whole-link-10",
+    "scope": "native arm boots and runs BusyBox; linked arm resolves shared immutable maps and descriptor pressure but stops on original C versus public kfunc argument mismatch before publication"
+  },
+  "complete_native_encoder": {
+    "binary": "/workspaces/wk-inputs/w2-native-encoder/pahole",
+    "patch_order": [
+      "pahole-static-storage.patch",
+      "pahole-native-abi.patch",
+      "pahole-linkage-name.patch"
+    ],
+    "focused_tests": "results/wk-w2-current-build/encoder-focused-complete.log"
+  },
+  "trusted_native_calls": {
+    "inputs": "/workspaces/wk-inputs/w2-native-calls",
+    "recipe": "/workspaces/wk-inputs/w2-native-calls/recipe.json",
+    "source_image": "matching native image and full-LTO IR from the read-only source base plus preserved overlay",
+    "kernel_overlay": "/workspaces/wk-inputs/w2-native-calls/kernel-overlay.patch",
+    "libbpf_patch": "/workspaces/wk-inputs/w2-native-calls/libbpf.patch",
+    "native_signature": "trusted-only scalar ABI matching accepts full retained C prototypes for helpers with public implicit arguments",
+    "call_resolution": "trusted C calls retain their supplied arguments and original callee; verified programs retain public helper specialization",
+    "regression": "runtime/tests/test_native_call_types.py",
+    "raw": "results/wk-w2-current-build/whole-link-11",
+    "scope": "native boot and BusyBox pass; complete linked preparation clears original helper ABI mismatch then stops on a no-return C subprogram missing a final eBPF boundary before publication",
+    "host_tests": "results/wk-w2-current-build/make-test-native-calls.log"
   }
 }
