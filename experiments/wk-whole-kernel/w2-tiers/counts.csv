@@ -1,0 +1,9 @@
+date,run,status,verified_functions,trusted_functions,native_functions,verified_programs,trusted_programs,linked_entries,restored_entries,busybox_stdout_match,busybox_stderr_match,busybox_rc_match,returncode,transaction_error,seconds,timing_scope,raw
+2026-10-29,baseline-transaction,failed_before_publication,,,,,,0,0,,,,1,-22,29.363113,linked_guest,results/tier-w2/baseline-transaction
+2026-10-29,baseline-transaction-v2,failed_before_publication,,,,0,0,0,0,,,,1,-22,41.088174,linked_guest,results/tier-w2/baseline-transaction-v2
+2026-10-29,w2-transaction-v4,failed_before_publication,,,,330,1689,0,0,,,,1,-22,176.621822,paired_run,results/tier-w2/w2-transaction-v4
+2026-10-29,w2-transaction-v5,failed_before_publication,,,,1363,3668,0,0,,,,1,-91,362.470172,paired_run,results/tier-w2/w2-transaction-v5
+2026-10-29,w2-transaction-v7,failed_before_publication,,,,1363,3668,0,0,,,,1,-91,316.090052,paired_run,results/tier-w2/w2-transaction-v7
+2026-10-29,w2-transaction-v8,failed_before_publication,,,,1363,3668,0,0,,,,1,-95,326.920258,paired_run,results/tier-w2/w2-transaction-v8
+2026-10-29,w2-transaction-v9,failed_before_publication,,,,1363,3657,0,0,,,,1,-95,328.778568,paired_run,results/tier-w2/w2-transaction-v9
+2026-10-29,w2-transaction-v10,completed,1235,2952,18491,1363,3657,5020,5020,1,1,1,0,0,331.840076,paired_run,results/tier-w2/w2-transaction-v10

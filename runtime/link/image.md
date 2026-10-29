@@ -28,8 +28,13 @@ Entries sharing an IR file belong to one component. Pass `--driver PATH`
 emits one object per IR file, with one program per entry. These records must
 use the trusted input mode; the resulting transaction uses `auto`. The generated callers only make source members
 reachable for JIT preparation; the entry link calls the source subprograms
-directly. The callers never run. Normal loading checks them and the reachable
-source bodies under their contracts; native entry compatibility is checked
+directly. The callers never run. Source components are checked without a
+tracing runner's implicit RCU scope; explicit locks still supply their scope.
+Trusted exports retain the native argument and return calling convention.
+Source-derived pointer profiles do not become verifier-proven native caller
+requirements in that tier. Verified exports keep the full pointer checks.
+Normal loading checks the reachable source bodies under their contracts;
+native entry compatibility is checked
 separately at publication. Architecture lowering, native storage/import binding and
 component membership must already be complete in the supplied IR.
 

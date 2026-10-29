@@ -1,0 +1,104 @@
+{
+  "item": "TIER",
+  "source_preparation": [
+    "/workspaces/tier-inputs/w2/v3-tools/units",
+    "--input",
+    "/workspaces/tier-inputs/w2/native-v3/linked-ir.bc",
+    "--out",
+    "/workspaces/tier-inputs/w2/v3/prepared",
+    "--prepare",
+    "--preserve-source-bodies"
+  ],
+  "scope_options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "source_scope_reports": [
+    "/workspaces/tier-inputs/w2/v3/source-C.json",
+    "/workspaces/tier-inputs/w2/v3/source-A.jsonl",
+    "/workspaces/tier-inputs/w2/v3/source-B.jsonl"
+  ],
+  "recipe": "/workspaces/tier-inputs/w2/v5/recipe.json",
+  "contracts": {
+    "commands": [
+      [
+        "opt-18",
+        "-load-pass-plugin=/workspaces/tier-inputs/w2/v3-tools/types.so",
+        "-passes=ebpfos-btf-native-object-arguments,ebpfos-btf-object-types,verify",
+        "{input}",
+        "-o",
+        "{output}"
+      ],
+      [
+        "opt-18",
+        "-load-pass-plugin=/workspaces/tier-inputs/w2/v3-tools/subprograms.so",
+        "-passes=ebpfos-component-subprograms,verify",
+        "{input}",
+        "-o",
+        "{output}"
+      ]
+    ],
+    "scope_tool": "/workspaces/tier-inputs/w2/v3-tools/scope-arguments",
+    "image_btf": "/workspaces/tier-inputs/w2/native-v3/vmlinux.btf"
+  },
+  "component_catalog": "/workspaces/tier-inputs/w2/v3/catalog.json",
+  "image": "/workspaces/tier-inputs/w2/native-v10/bzImage",
+  "loader": "/workspaces/tier-inputs/w2/image-link-v5",
+  "tier_rule": "normal verifier first; trusted only after rejection; weakest private copy per source function",
+  "raw": "results/tier-w2",
+  "kernel_base": "d1cb4b20aec446408b4648090350a32e4fc9080d",
+  "prepare_command": [
+    "python3",
+    "-m",
+    "tools.eval",
+    "image-tiers",
+    "--config",
+    "/workspaces/tier-inputs/w2/v5/recipe.json",
+    "--compiled",
+    "/workspaces/tier-inputs/w2/v4/image",
+    "--recompile",
+    "--out",
+    "/workspaces/tier-inputs/w2/v5/bundle"
+  ],
+  "make_test": "results/tier-w2/make-test-completion-v3.log",
+  "kernel_patches": [
+    "/workspaces/tier-inputs/w2/normal-c-abi.patch",
+    "/workspaces/tier-inputs/w2/liveness-stack.patch",
+    "/workspaces/tier-inputs/w2/native-entry-context.patch"
+  ],
+  "window": 1024,
+  "extractor_fix": "18c0e44423833858681dc890893c17951170150c",
+  "workload_config": "/workspaces/tier-inputs/w2/v10/workload.json",
+  "runtime_bundle": "/workspaces/tier-inputs/w2/v10/run-bundle",
+  "prepared_bundle": "/workspaces/tier-inputs/w2/v10/bundle",
+  "final_target_resolver": "/workspaces/tier-inputs/w2/v4-tools/native-targets",
+  "kernel_liveness_commit": "e018c0a2ef6909de3ef9ae3c7de5d898c0db2d13",
+  "make_test_status": "results/tier-w2/make-test-completion-v3.status.json",
+  "component_construction_fix": "3e7d315ab6",
+  "workload_command": [
+    "python3",
+    "-m",
+    "tools.eval",
+    "image-workloads",
+    "--config",
+    "/workspaces/tier-inputs/w2/v10/workload.json",
+    "--out",
+    "results/tier-w2/w2-transaction-v10"
+  ],
+  "source_image": "/workspaces/tier-inputs/w2/native-v3/bzImage",
+  "execution_btf": "/workspaces/tier-inputs/w2/native-v10/vmlinux.btf",
+  "final_preparation": "/workspaces/tier-inputs/w2/v10/prepare-and-run.py",
+  "abi_regression": "results/tier-abi-regression-04",
+  "abi_regression_status": "results/tier-w2/abi-regression-04.status.json",
+  "kernel_build_log": "results/tier-w2/kernel-build-v10.log",
+  "native_encoder": "/workspaces/wk-inputs/w2-native-encoder/pahole",
+  "native_linkage_plugin": "/workspaces/wk-inputs/w2-linkage/native-linkage-names.so",
+  "extraction_fix_commit": "3e7d315ab6",
+  "raw_transaction": "results/tier-w2/w2-transaction-v10",
+  "source_compiler_cohort": "Original full compile native exceptions retained; all previously compiled components rebuilt through the shared recursive-component refusal rule.",
+  "kernel_change_commit": "32dc72e823265110b7f8520c841df5720da9b197"
+}
