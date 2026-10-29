@@ -22,7 +22,6 @@ int main(int argc,char **argv) {
   json::Array selected;
   for(auto &item:*components) {
     auto &component=*item.getAsObject();
-    if(!component.getBoolean("replaceable").value_or(false))continue;
     std::set<std::string> entries,members;
     for(auto &name:*component.getArray("entry_points"))entries.insert(name.getAsString()->str());
     bool affected=false;

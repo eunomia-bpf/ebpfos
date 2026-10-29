@@ -17,6 +17,10 @@ from .components import Components
 from .image import compile_trusted, prepare
 
 
+def compilation_entries(component):
+    return component['entry_points'] or [component.get('root_function', component['members'][0])]
+
+
 def compile_components(catalog, source, out, *, extractor, lowering, storage,
                        driver, packager, codegen='llc-18', environment=None,
                        target_resolver=None, image_btf=None, native_image=None,
@@ -72,10 +76,6 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
     def compile_component(item):
         ordinal, component = item
         members = component['members']
-        if not component['replaceable']:
-            return [], dict(component=component['id'], members=members,
-                               reason='component is not replaceable in the discovered image',
-                               discovery=component)
         directory = out/f'component-{ordinal}'
         directory.mkdir(exist_ok=True)
         if extracted_status[ordinal]:
@@ -97,8 +97,14 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
                 with (directory/(step+'.log')).open('wb') as log:
                     subprocess.run(command, env={**os.environ, **(environment or {})},
                                    stdout=log, stderr=subprocess.STDOUT, check=True)
-            roots = [dict(ir=str(bound), function=name, target=name, tier='trusted', component=component)
-                     for name in component['entry_points']]
+            # Live entry discovery does not decide whether source can compile.
+            # Boot-only or fully private groups still have their real bodies;
+            # make those reachable for compilation and let target resolution
+            # and the actual loader decide any later publication attempt.
+            names = compilation_entries(component)
+            compilation = {**component, 'entry_points': names}
+            roots = [dict(ir=str(bound), function=name, target=name, tier='trusted', component=compilation)
+                     for name in names]
             compiled = compile_trusted(roots, scratch, driver=driver, packager=packager,
                                        codegen=codegen, environment=environment)
         except subprocess.CalledProcessError as error:
@@ -157,7 +163,7 @@ def prepare_components(catalog, entries, native, out, *, target_resolver=None,
         unbound = resolution['unbound']
         if result.returncode and not unbound:
             raise subprocess.CalledProcessError(result.returncode, command)
-        by_entry = {name: c for c in catalog.list() for name in c['entry_points']}
+        by_entry = {name: c for c in catalog.list() for name in compilation_entries(c)}
         refused = {}
         for row in unbound:
             component = by_entry[row['source']]

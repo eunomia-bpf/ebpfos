@@ -10,12 +10,14 @@ from tests.toolchain import build
 def test_source_components_transaction(tmp_path):
     source = tmp_path/'source.c'
     source.write_text('long native(long x){return x*3;} '
-                      'long entry(long x){while(x>=64){__asm__("":"+rm"(x));x-=64;}return native(x)+7;}')
+                      'long entry(long x){while(x>=64){__asm__("":"+rm"(x));x-=64;}return native(x)+7;} '
+                      'long holder(long x){return native(x)+8;}')
     ir = tmp_path/'source.bc'
     subprocess.run(['clang-18', '-g', '-O2', '-fno-inline', '-emit-llvm', '-c', source, '-o', ir], check=True)
     components = [dict(id='function:'+name, members=[name], entry_points=[name], replaceable=True)
                   for name in ('native', 'entry', 'missing')]
-    components.append(dict(id='function:holder', members=['holder'], entry_points=['holder'], replaceable=False))
+    components.append(dict(id='function:holder', root_function='holder',
+                           members=['holder', 'native'], entry_points=[], replaceable=False))
     lower = build('plan/x86_ir_pass.cpp', plugin=True)
     output = tmp_path/'image'
     entries, native = compile_components(Components(dict(components=components)), ir, output,
@@ -24,10 +26,11 @@ def test_source_components_transaction(tmp_path):
         storage=['opt-18', '-passes=verify', '{input}', '-o', '{output}'],
         driver=build('whole_kernel/batch_driver.cpp'),
         packager=build('component_link/native_component.cpp'), jobs=2)
-    assert [e['target'] for e in entries] == ['native', 'entry']
-    assert len({e['object'] for e in entries}) == 2
-    assert [e['members'] for e in native] == [['missing'], ['holder']]
-    assert len((output/'image.tsv').read_text().splitlines()) == 2
+    assert [e['target'] for e in entries] == ['native', 'entry', 'holder']
+    assert len({e['object'] for e in entries}) == 3
+    assert [e['members'] for e in native] == [['missing']]
+    assert len((output/'image.tsv').read_text().splitlines()) == 3
+    assert json.loads((output/'catalog.json').read_text())['components'][-1]['entry_points'] == []
     assert json.loads((output/'entries.json').read_text()) == entries
     assert not list(output.glob('component-*/*.bc'))
     assert 'missing source member' in (output/'extract.log').read_text()
@@ -91,8 +94,14 @@ def test_shared_member_republishes_all_private_holders(tmp_path):
     for entry in entries:
         symbols = subprocess.check_output(['llvm-nm-18', entry['object']], text=True)
         assert any(line.split()[-2:] == ['T', 'shared'] for line in symbols.splitlines())
-    # A refusal by one holder cannot publish a partial shared-member update.
+    # Discovery's old publication estimate cannot suppress compilation.
     components[1]['replaceable'] = False
+    compiled, native = compile_components(Components(dict(components=components)), ir,
+                                         tmp_path/'estimated-unreplaceable',
+                                         changed_members=['shared'], **options)
+    assert len(compiled) == 2 and not native
+    # A real missing source body still cannot publish a partial update.
+    components[1]['members'].append('missing')
     with pytest.raises(ValueError, match='native or refused holders'):
         compile_components(Components(dict(components=components)), ir, tmp_path/'refused',
                            changed_members=['shared'], **options)
@@ -132,7 +141,7 @@ def test_missing_native_target_refuses_its_whole_component(tmp_path):
     subprocess.run(['clang-18', '-target', 'bpf', '-g', '-O2', '-fstack-size-section',
                     '-c', image_source, '-o', image], check=True)
     components = [dict(id='pair', members=['first', 'second'], entry_points=['first', 'second']),
-                  dict(id='other', members=['third'], entry_points=['third'])]
+                  dict(id='other', members=['third'], entry_points=[])]
     catalog = Components(dict(components=components, functions=[]))
     entries = [dict(object=str(image), program=n, target=n, tier='trusted')
                for n in ('first', 'second')]

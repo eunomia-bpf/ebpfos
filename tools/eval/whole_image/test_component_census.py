@@ -161,9 +161,15 @@ def test_interrupted_load_keeps_other_components_and_tries_trusted_in_a_fresh_gu
             for kind in ('libbpf', 'verifier'):
                 census.packed(output/label/f'{index}.{tier}.{kind}.gz', b'')
     monkeypatch.setattr(census, 'guest', guest)
-    monkeypatch.setattr(census, 'prepare', lambda entries, directory: None)
+    prepared_targets = []
+    def prepare(entries, directory):
+        prepared_targets.extend(entry['target'] for entry in entries)
+        assert all(entry['target'] in {'a', 'b'} for entry in entries)
+    monkeypatch.setattr(census, 'prepare', prepare)
     (tmp_path/'kvm').mkdir()
-    components = [dict(members=['a'], entry_points=['a']), dict(members=['b'], entry_points=['b'])]
+    components = [dict(members=['a'], entry_points=['a'], entry_bindings=[
+                      dict(function='a', target='first_alias'), dict(function='a', target='a')]),
+                  dict(members=['b', 'private'], entry_points=[])]
     result = census.measure_batch(components, {0: [dict(target='a')], 1: [dict(target='b')]},
                                   [0, 1], tmp_path/'loader', tmp_path/'image', tmp_path,
                                   tmp_path, 'test', load_timeout=.01)
@@ -171,3 +177,4 @@ def test_interrupted_load_keeps_other_components_and_tries_trusted_in_a_fresh_gu
     assert result[0]['tier'] == 'trusted'
     assert result[0]['failure']['failure_class'] == 'verified_load_'+outcome
     assert result[1]['tier'] == 'verified'
+    assert set(prepared_targets) == {'a', 'b'}

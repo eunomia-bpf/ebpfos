@@ -239,8 +239,11 @@ def measure_batch(components, entries, indices, loader, image, run, scratch, num
         bindings = defaultdict(list)
         for binding in component.get('entry_bindings', ()):
             bindings[binding['function']].append(binding['target'])
-        for ordinal, entry in enumerate(entries[index]):
-            target = next(iter(bindings[component['entry_points'][ordinal]]), entry['target'])
+        for entry in entries[index]:
+            target = entry['target']
+            candidates = bindings[target]
+            if candidates and target not in candidates:
+                target = candidates[0]
             # Census attempts are explicit. The runtime's optional "auto"
             # publication mode must not turn a trusted retry into a recorded
             # successful proof attempt.

@@ -64,7 +64,7 @@ static int extractComponent(Module *source, const json::Object *component, Strin
       (StringRef(key)=="members" ? members : entries).insert(text->str());
     }
   }
-  if (members.empty() || entries.empty()) return 2;
+  if (members.empty()) return 2;
   auto &context=source->getContext();
   for (auto &name : members) {
     auto *function = source->getFunction(name);
@@ -237,7 +237,6 @@ int main(int argc, char **argv) {
   for (auto &item:*components) {
     auto *component=item.getAsObject();if (!component) return 2;
     unsigned index=ordinal++;
-    if (!component->getBoolean("replaceable").value_or(false)) continue;
     // Destroying a clone does not release its context's uniqued metadata.
     // Refresh the source context in bounded batches rather than retaining
     // every component's debug graph for the lifetime of a whole-image cut.
