@@ -142,6 +142,18 @@ at return. This extends the restricted executing-code boundary, not the
 foundations of interference reasoning or general encoder/compiler correctness.
 Native ownership, extraction, JIT and arbitrary queue/serializer interfaces
 remain explicit; no literature claim or reading limit changes.
+The core running machine now also has a concrete byte-word realization:
+actual four-byte effects derive source-cell updates and fixed-configuration
+traces on the same byte states, without a second logical heap. Scope and
+local-pair/mixed-trust guarantees lift with their original premises; retained
+return preserves all current bytes. Exported field primitives construct the
+corresponding byte actions, the tenant instance protects every private byte,
+and the distributed interpretation retains exact queued-word decoding. This
+narrows a representation bridge, not general compiler correctness or native
+execution for arbitrary objects. Overlapping/packed fields, native ownership,
+weak memory, extraction and JIT correspondence remain interfaces. Existing
+refinement and interference foundations and the supplied reading limits remain
+unchanged.
 Local two-version checks are its proof method. The resource interpretation
 shows what part survives outside shared memory. Existing work supplies
 substantial foundations for each ingredient. The larger implemented result

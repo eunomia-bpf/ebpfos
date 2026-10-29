@@ -121,3 +121,15 @@ verified/JIT examples now interleave actual original private stores with
 retained reads and compare the stored bytes. The paper and supplied positioning
 keep the native ownership, frontend/extraction, ABI/JIT and general serializer
 interfaces explicit, with no new literature search.
+
+The running byte-word subsection now names exact cell/byte simulation,
+all-byte scope visibility, same-byte-state finite/infinite fixed runs,
+local-pair/mixed-trust scope guarantees, and exact retained return on current
+bytes. The width counterexample and original source-width obligation are
+explicit; no executable range test is inserted. Instance results connect
+actual exported field primitives to byte-system actions, apply the tenant
+local pairs and protect every private byte, and preserve exact queued-word
+decoding without replacing distributed storage with shared RAM. Core byte
+realization is distinguished from the joined logical object/layout results
+and their remaining native implementation obligations. The supplied RELWORK
+discussion records this representation gain with unchanged reading limits.

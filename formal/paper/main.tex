@@ -38,6 +38,9 @@ of restricted LLVM/eBPF field-read and field-store classes, with environment wri
 between memory access and return. Generated certificates use original source definitions
 and complete ELF function bodies; kernel executions compare the verified/JIT
 loads and stores with native compilation of the same C bodies.
+A byte-word realization also derives the core running-system transitions,
+scope and mixed-trust guarantees, and current-byte-preserving retained return
+from those physical memory effects, without a second logical heap.
 This draft distinguishes checked results from
 remaining goals and from implementation obligations. It makes no claim that
 the Linux implementation already discharges all these obligations.
@@ -812,6 +815,68 @@ classification. The successful return still requires retained saved providers,
 affected operation boundaries and released dependency leases; the counts are
 scheduled controller transitions, with the timing limits stated earlier.
 
+\subsection{A running byte-word realization}
+The scalar-cell calculus can now be realized by disjoint four-byte cells in
+one little-endian byte heap. A logical cell $a$ occupies bytes $4a$ through
+$4a+3$. This is a static proof map; it inserts no multiply, division, accessor
+or validity test into an original compiled function. The byte machine retains
+bindings, active operations and resident code, without storing a second
+logical heap that must be synchronized at run time.
+
+\begin{theorem}[Exact byte-word memory]
+\lean{Replacement.WordMemory.view_write} and
+\lean{Replacement.WordMemory.direct_memory} derive the source cell update and
+result of each direct byte command, with source writes fitting 32 bits.
+\lean{Replacement.WordMemory.cell_visible} assigns all four bytes the cell's
+declared scope; \lean{Replacement.WordMemory.physical_noninterference}
+preserves results and updated visible bytes when visible input bytes agree
+and the source command has scope authority.
+\end{theorem}
+\lean{Replacement.WordMemory.wide_write_is_not_source_write} proves that
+omitting scalar-width evidence breaks the source-cell simulation.
+\lean{Replacement.WordRunning.Widths} states that evidence over the source
+body and \lean{Replacement.WordRunning.source_action} discharges it at
+admission. The byte executor contains no executable fit test.
+
+\begin{theorem}[Running byte traces and scope contracts]
+\lean{Replacement.WordRunning.project_step} derives the original calculus's
+transition from each admitted byte transition. Post-state agreement is proved,
+not required as an admission premise.
+\lean{Replacement.WordRunning.byte_trace_equivalence} constructs a
+fixed-configuration execution on the same byte states and full trace from an
+initially well-formed byte run; ordinary effects retain their interleaving.
+\lean{Replacement.WordRunning.infinite_byte_consistency} proves this on
+infinite state/label streams as well.
+\lean{Replacement.WordRunning.local_pair_guarantees} and
+\lean{Replacement.WordRunning.mixed_guarantees} additionally preserve accepted
+representations and each scope's isolated trace, given the original local-pair
+or mixed-trust evidence and initially accepted data.
+\lean{Replacement.WordRunning.infinite_mixed_guarantees} keeps the byte run,
+representations and scope traces together on infinite executions.
+\end{theorem}
+Observations still include operation boundaries, provider identities, reads,
+writes and output. The theorem constructs a matching fixed-configuration run;
+it does not claim every unconstrained reference schedule is admissible.
+Native/trusted contracts remain explicit, and proof-tier annotations do not
+establish native pointer memory safety.
+
+\begin{theorem}[Retained return keeps current bytes]
+\lean{Replacement.WordRunning.reify_cold} realizes silent core publication,
+load and retirement around the current byte heap.
+\lean{Replacement.WordRunning.byte_rollback_available} constructs an actual
+byte-state return from the original scope, boundary and retained-code facts.
+\lean{Replacement.WordRunning.byte_rollback_exactness} restores touched
+bindings while preserving every current byte and untouched binding.
+\lean{Replacement.WordRunning.byte_rollback_runnable} preserves required
+entries when saved touched targets and current untouched targets are runnable.
+\end{theorem}
+This realization covers the core operation/publication/residency rules on
+nonoverlapping 32-bit cells under sequential consistency. The joined logical
+results for growing object populations and layout epochs retain their
+separate concrete implementation obligations. Arbitrary packed/overlapping
+C objects, allocation/lifetime extraction and weak-memory/JIT correspondence
+are not supplied by this word-cell representation.
+
 \section{Instances and implementation boundary}
 The self-contained project puts the general theory in \texttt{Core/} and
 instances in \texttt{Instances/}. It can move unchanged into another repository;
@@ -1156,7 +1221,32 @@ update. Test counters and synchronization remain outside the original leaves.
 These finite experiments support the restricted instance and do not discharge
 the frontend, extraction, native ownership/ABI or JIT correspondence contracts.
 
+\begin{theorem}[Exported fields realize byte-system actions]
+\lean{Replacement.EBPFOS.WordBridge.read_primitive} and
+\lean{Replacement.EBPFOS.WordBridge.store_primitive} construct complete original
+instruction executions with the byte model's actual effects and results,
+given the original argument extent and physical-address-to-cell relation.
+\lean{Replacement.EBPFOS.WordBridge.read_action} and
+\lean{Replacement.EBPFOS.WordBridge.store_action} additionally construct the
+admitted byte-system action from original body, binding and active-operation
+facts. Selected-body admissibility and the byte post-state are derived.
+\lean{Replacement.EBPFOS.WordBridge.public_reader} and
+\lean{Replacement.EBPFOS.WordBridge.private_writer} use the actual exported
+certificate family.
+\end{theorem}
+The store event records data written; it does not invent a result returned by
+a void C function. Pointer resolution, original caller lifetime, complete
+operation footprints and native boundary/JIT correspondence remain explicit.
+
 \paragraph{In-process shared memory.}
+\lean{Replacement.Plugin.Words.source_widths} discharges source width for the
+existing tenant body. \lean{Replacement.Plugin.Words.tenant_byte_guarantees}
+applies its proved local pairs and scope evidence to byte executions, retaining
+the same-byte fixed run, shared flag acceptance and isolated scope traces.
+\lean{Replacement.Plugin.Words.cross_tenant_byte_rejected} rejects each of
+the four bytes in the other tenant's private cell. These are model proofs;
+the native host still needs its source/ABI and ownership bridge.
+
 \lean{Replacement.Plugin.tenant_guarantees} applies local certificates to
 arbitrary admitted histories, with either version in either tenant.
 A provider denotes a bound closure, including its tenant-private pointer;
@@ -1368,6 +1458,16 @@ both acknowledged keys across these changes. The incompatible original decoder
 separately reproduces the 11-to-12 mismatch. The fixed-layout uint32 protocol
 adds no per-message version discriminator. Its KVM run is an execution
 illustration, not an extracted C, arbitrary serializer or delivery-time proof.
+
+For the distributed payload interpretation,
+\lean{Replacement.Rolling.Words.record_words} identifies both serialized
+record fields as exact word cells.
+\lean{Replacement.Rolling.Words.queued_word_after_history} preserves the full
+reference message trace and proves that a retained decoder's current word read
+equals its queued key after arbitrary admitted format histories. This concerns
+local payload bytes and retains the separate storage/message semantics; it
+does not replace remote storage with shared RAM or prove a native serializer
+or network progress guarantee.
 
 \section{Mechanization and evaluation}
 Lean 4.19.0 checks the project using \texttt{lake build --wfail}, without

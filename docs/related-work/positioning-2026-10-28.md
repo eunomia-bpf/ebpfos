@@ -535,6 +535,23 @@ composition also does not admit conflicting writers as fully independent.
 This uses the supplied interference and validation foundations without adding
 a priority claim or search; all eleven rounds and partial-reading limits stay
 unchanged.
+The core running machine now has a proved byte-word realization.
+`WordMemory.direct_memory` derives source-cell updates and results from actual
+four-byte effects, with an essential static source-width premise.
+`WordRunning.byte_trace_equivalence` and `infinite_byte_consistency` construct
+fixed-configuration executions on the same byte states and full observations;
+no shadow logical heap or effect serialization is introduced. The scope and
+local-pair/mixed-trust results lift their original evidence, and actual cold
+return preserves every current byte while restoring touched bindings. Exported
+field primitives construct the corresponding byte-system actions; the tenant
+instance protects every private byte, and the rolling payload interpretation
+preserves exact queued-word decoding. This narrows the representation bridge,
+not general native execution or compiler correctness. Core byte-word realization
+is distinct from the joined logical object/layout results: arbitrary packed
+or overlapping objects, allocation/lifetime, native operation footprints,
+weak memory, frontend/extraction and JIT correspondence retain their explicit
+interfaces. No runtime guard, priority claim or search round is added; the
+supplied interference/refinement foundations and reading limits are unchanged.
 Its typed lifetime model connects method selection to a surviving object's
 layout, while ordinary reference ownership permits transfer and final draining.
 Returning the factory preserves objects created since capture. This is part of
