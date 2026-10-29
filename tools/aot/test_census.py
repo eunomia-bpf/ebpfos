@@ -81,6 +81,10 @@ define ptr @caller(ptr %p, i32 %n) !dbg !8 {
   %decoded = getelementptr i8, ptr %p, i64 %offset
   ret ptr %decoded
 }
+define i64 @length(ptr %p, i32 %n) {
+  %offset = call i64 @writer(ptr %p, i32 %n)
+  ret i64 %offset
+}
 attributes #0 = { "ebpfos.cursor.result"="0" }
 !llvm.dbg.cu = !{!0}
 !llvm.module.flags = !{!9}
@@ -106,9 +110,11 @@ attributes #0 = { "ebpfos.cursor.result"="0" }
                     '-o', tmp_path/'packaged.o'], check=True)
     (tmp_path/'main.c').write_text('''
 extern char *writer(char *, int), *caller(char *, int);
+extern unsigned long length(char *, int);
 int main(void) {
   char data[16] = {0};
   if (writer(data, 1) != data+8 || caller(data, 2) != data+8 || data[0] != 42) return 1;
+  if (length(data, 3) != 8) return 3;
   for (int i=1; i<16; ++i) if (data[i]) return 2;
   return 0;
 }
@@ -116,8 +122,23 @@ int main(void) {
     subprocess.run(['clang-18', tmp_path/'main.c', tmp_path/'packaged.o', '-o',
                     tmp_path/'check'], check=True)
     subprocess.run([tmp_path/'check'], check=True)
-    source.write_text(source.read_text().replace('%decoded = getelementptr i8, ptr %p, i64 %offset',
-        '%decoded = inttoptr i64 %offset to ptr'))
+    declaration = source.read_text().replace('''define i64 @writer(ptr %p, i32 %n) #0 !dbg !7 !ebpfos.source.value-abi !10 {
+  store i8 42, ptr %p
+  ret i64 8
+}''', '''declare !dbg !7 !ebpfos.source.value-abi !10 i64 @writer(ptr, i32) #0''').replace(
+        '!7 = distinct !DISubprogram', '!7 = !DISubprogram').replace(
+        'line: 1, type: !5, scopeLine: 1, spFlags: DISPFlagDefinition, unit: !0)',
+        'line: 1, type: !5, scopeLine: 1, spFlags: 0)')
+    (tmp_path/'declaration.ll').write_text(declaration)
+    subprocess.run([build('../aot/census_unit.cpp'), tmp_path/'declaration.ll',
+                    'caller', tmp_path/'declaration.bc'], check=True)
+    subprocess.run(['clang-18', '-Wno-override-module', '-x', 'ir', '-c',
+                    tmp_path/'declaration.bc', '-o', tmp_path/'declaration.o'], check=True)
+    (tmp_path/'native.c').write_text('char *writer(char *p, int n) { *p=42; return p+8; }')
+    subprocess.run(['clang-18', tmp_path/'main.c', tmp_path/'native.c', tmp_path/'declaration.o',
+                    '-o', tmp_path/'check-declaration'], check=True)
+    subprocess.run([tmp_path/'check-declaration'], check=True)
+    source.write_text(source.read_text()+'\n@escaped = global ptr @writer\n')
     result = subprocess.run([build('../aot/census_unit.cpp'), source, 'caller', packaged],
                             capture_output=True, text=True)
     assert result.returncode and 'unrestored native cursor ABI: writer' in result.stderr

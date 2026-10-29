@@ -27,12 +27,6 @@ inline bool restoreCursorResult(llvm::Function &old) {
     auto *call = dyn_cast<CallInst>(use.getUser());
     if (!call || !call->isCallee(&use) || call->getFunctionType() != old.getFunctionType() ||
         call->hasOperandBundles() || call->isMustTailCall()) return false;
-    for (User *user : call->users()) {
-      auto *decoder = dyn_cast<GetElementPtrInst>(user);
-      if (!decoder || !decoder->getSourceElementType()->isIntegerTy(8) ||
-          decoder->getNumIndices() != 1 || decoder->getOperand(1) != call ||
-          decoder->getPointerOperand() != call->getArgOperand(base)) return false;
-    }
     calls.push_back(call);
   }
   auto &module = *old.getParent();
@@ -63,10 +57,24 @@ inline bool restoreCursorResult(llvm::Function &old) {
   auto signature = scope->getType()->getTypeArray();
   SmallVector<Metadata *, 8> types(signature.begin(), signature.end());
   types[0] = logical->getTypeArray()[0];
-  auto *revised = MDNode::replaceWithDistinct(scope->clone());
-  ebpfos::rebaseDebugSubprogram(*next, revised);
-  revised->replaceType(DISubroutineType::get(module.getContext(), scope->getType()->getFlags(),
-      scope->getType()->getCC(), MDTuple::get(module.getContext(), types)));
+  auto *physical = DISubroutineType::get(module.getContext(), scope->getType()->getFlags(),
+      scope->getType()->getCC(), MDTuple::get(module.getContext(), types));
+  auto pending = DISubprogram::getTemporary(module.getContext(), scope->getScope(),
+      scope->getName(), scope->getLinkageName(), scope->getFile(), scope->getLine(),
+      physical, scope->getScopeLine(), scope->getContainingType(), scope->getVirtualIndex(),
+      scope->getThisAdjustment(), scope->getFlags(), scope->getSPFlags(), scope->getUnit(),
+      scope->getTemplateParams(), scope->getDeclaration(), nullptr, scope->getThrownTypes(),
+      scope->getAnnotations(), scope->getTargetFuncName());
+  if (next->isDeclaration()) {
+    // Declaration scopes must be uniqued, including their retained formals.
+    ebpfos::rebaseDebugSubprogram(*next, pending.get());
+    auto *revised = MDNode::replaceWithUniqued(std::move(pending));
+    revised->resolveCycles();
+    next->setSubprogram(revised);
+  } else {
+    auto *revised = MDNode::replaceWithDistinct(std::move(pending));
+    ebpfos::rebaseDebugSubprogram(*next, revised);
+  }
   old.setSubprogram(nullptr);
   for (CallInst *call : calls) {
     IRBuilder<> builder(call);
@@ -78,10 +86,20 @@ inline bool restoreCursorResult(llvm::Function &old) {
     replacement->copyMetadata(*call);
     SmallVector<User *, 4> decoders(call->users());
     for (User *user : decoders) {
-      auto *decoder = cast<GetElementPtrInst>(user);
+      auto *decoder = dyn_cast<GetElementPtrInst>(user);
+      if (!decoder || !decoder->getSourceElementType()->isIntegerTy(8) ||
+          decoder->getNumIndices() != 1 || decoder->getOperand(1) != call ||
+          decoder->getPointerOperand() != call->getArgOperand(base)) continue;
       decoder->replaceAllUsesWith(replacement);
       decoder->eraseFromParent();
     }
+    // Optimization can consume the encoded offset directly, for example as
+    // the length returned by the original source pointer subtraction. Keep
+    // that value while still making the one existing call use the native ABI.
+    if (!call->use_empty())
+      call->replaceAllUsesWith(builder.CreateSub(
+          builder.CreatePtrToInt(replacement, builder.getInt64Ty()),
+          builder.CreatePtrToInt(arguments[base], builder.getInt64Ty()), "cursor.offset"));
     call->eraseFromParent();
   }
   old.eraseFromParent();

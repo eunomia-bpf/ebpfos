@@ -5,6 +5,8 @@
 #include "../componentizer/debug_linkage.h"
 #include "../componentizer/native_import_names.h"
 #include "native_cursor_abi.h"
+#include "native_result_abi.h"
+#include "native_symbol_abi.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
@@ -18,8 +20,10 @@
 using namespace llvm;
 
 int main(int argc, char **argv) {
+  bool refreshSymbols = argc == 5 && StringRef(argv[1]) == "--refresh-symbols";
   bool capturesOnly = argc == 5 && StringRef(argv[1]) == "--captures";
-  if (capturesOnly) { --argc; ++argv; }
+  bool bindingsOnly = argc == 5 && StringRef(argv[1]) == "--bindings";
+  if (capturesOnly || bindingsOnly || refreshSymbols) { --argc; ++argv; }
   if (argc != 4) {
     errs() << "census-unit LOWERED_BC FUNCTION OUTPUT_BC\n";
     return 2;
@@ -31,6 +35,22 @@ int main(int argc, char **argv) {
   auto *root = module->getFunction(argv[2]);
   if (!root || root->isDeclaration() || !Triple(module->getTargetTriple()).isBPF())
     return 2;
+  if (bindingsOnly) {
+    std::error_code error;
+    raw_fd_ostream output(argv[3], error);
+    if (error) return 2;
+    if (auto *table = module->getNamedMetadata("ebpfos.koperation.bindings"))
+      for (MDNode *row : table->operands()) {
+        auto *name = row->getNumOperands() == 2 ? dyn_cast<MDString>(row->getOperand(0)) : nullptr;
+        auto *id = name ? mdconst::dyn_extract<ConstantInt>(row->getOperand(1)) : nullptr;
+        if (!name || !id || id->getBitWidth() != 32) return 1;
+        output << id->getZExtValue() << '\t' << name->getString() << '\n';
+      }
+    return 0;
+  }
+  if (refreshSymbols && llvm::none_of(*module, [](Function &function) {
+        return function.hasFnAttribute("ebpfos.symbol.results");
+      })) return 3;
   SmallVector<Constant *, 32> captureWork{root};
   SmallPtrSet<Constant *, 32> captureSeen;
   std::set<std::string> captures;
@@ -69,11 +89,34 @@ int main(int argc, char **argv) {
     output << json::Value(std::move(groups)) << '\n';
     return 0;
   }
+  // A retained admission object can supply already compiled callees. Its old
+  // build-only caller is regenerated after all physical ABI restoration.
+  SmallVector<Function *, 4> admissionCallers;
+  for (Function &function : *module)
+    if (function.getName().starts_with("__wk_load_test")) admissionCallers.push_back(&function);
+  for (Function *function : admissionCallers) {
+    if (!function->use_empty()) return 1;
+    function->eraseFromParent();
+  }
   SmallVector<Function *, 16> functions;
   for (Function &function : *module) functions.push_back(&function);
   for (Function *function : functions)
     if (!aot::restoreCursorResult(*function)) {
       errs() << "unrestored native cursor ABI: " << function->getName() << '\n';
+      return 1;
+    }
+  functions.clear();
+  for (Function &function : *module) functions.push_back(&function);
+  for (Function *function : functions)
+    if (!aot::restoreIntegerResult(*function)) {
+      errs() << "unrestored native aggregate result ABI: " << function->getName() << '\n';
+      return 1;
+    }
+  functions.clear();
+  for (Function &function : *module) functions.push_back(&function);
+  for (Function *function : functions)
+    if (!aot::restoreSymbolResult(*function)) {
+      errs() << "unrestored native finite pointer result ABI: " << function->getName() << '\n';
       return 1;
     }
   root = module->getFunction(argv[2]);
