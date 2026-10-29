@@ -2,13 +2,45 @@
 
 `python3 -m tools.eval --help` lists the census subcommands.
 `python3 -m tools.eval baseline --help` lists the six baseline subcommands.
-The files in `whole_image/` and `baselines/` are importable library modules;
-subcommands keep their existing arguments, defaults, outputs and exit status.
+The files in `whole_image/` and `baselines/` are importable library modules.
+Historical replays keep their recorded inputs and outputs.
 For example, `python3 -m tools.eval baseline summary --help` describes the
 retained baseline comparison. Hyphens replace underscores in command names.
 
-`python3 -m tools.eval run` compiles the whole image and orchestrates stock-verifier
-admission. `python3 -m tools.eval link-census` schedules compilation and checks in-place
+Fresh whole-image runs use the componentizer catalog and the source-image
+compiler recipe:
+
+```sh
+python3 -m tools.eval run --component-config RECIPE.json \
+  --kernel-build KERNEL_BUILD --component-output results/COMPONENT_RUN \
+  --jobs 4 --batch-size 32
+python3 -m tools.eval run --resume-components results/COMPONENT_RUN
+```
+
+The recipe names `source_ir`, `catalog`, `extractor`, `lowering`, `storage`,
+`driver`, `packager`, `codegen` and the matching static `libbpf` archive.
+`--component-catalog` selects another catalog for a fresh census. A recipe
+beside `--kernel-build` is discovered automatically. Each catalog component
+is compiled into one BPF object, with one program per entry and private
+members inside that object. A compile failure or two failed load attempts leave the whole
+component native and retain the compiler or verifier diagnostic naming the
+failed member when one is available. There is no host call-dependency screen.
+
+The KVM census attempts verification, then a trusted load after failed or
+interrupted verification.
+Only successful loads receive the corresponding tier. A load exceeding the
+host deadline or crashing the kernel is recorded as a measurement failure,
+separately from a verifier rejection; other components continue in fresh guests. The other tier is
+tried in a fresh guest after an interrupted load. Reports keep each
+component result and assign each function the weakest tier across its copies:
+`verified`, `trusted` or `native`. Inlined private members follow their object.
+Retained recipes without scope-option records stay explicitly unrecorded.
+Raw compiler outputs, KVM logs and per-function/per-component tables remain
+under the selected results directory. `--resume-components` reuses that run's
+completed compilation groups and measured components. Frozen historical
+replays and bounded diagnostics retain their existing formats.
+
+`python3 -m tools.eval link-census` schedules compilation and checks in-place
 bindings through the shared runtime. Reports and small extracts remain under
 `experiments/wk-whole-kernel/`; raw evidence remains under `results/`.
 
@@ -33,12 +65,12 @@ the snapshot's source layout without replacing its compiler.
 
 `binding_domains.py` measures syscall, object and asynchronous binding domains from retained whole-image inputs; its output is static evidence, not binding admission.
 
-`whole_image/tiers.py` projects saved outcomes by each function's explicit
+`whole_image/tiers.py` projects historical entry-census outcomes by each function's explicit
 `verifier_scope_options` list (`A` through `F`). An empty list means no scope
 option is recorded as required; an absent or invalid list stays `unrecorded`.
 Neither value establishes the original fully proven definition. Source
 admission, source closure and checked entry bindings have separate columns.
-The entry census writes the projection in its report's `tiers/` directory.
+Historical entry-census reports retain the projection in their `tiers/` directories.
 A standalone projection is:
 
 ```sh

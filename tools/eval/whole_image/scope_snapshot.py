@@ -13,7 +13,6 @@ from pathlib import Path
 
 from scope_failures import rank, writer_coverage
 from verifier_diagnostics import classify
-from compiled_calls import apply_missing_call_refusal
 
 
 def records(path):
@@ -54,8 +53,12 @@ def before_rows(compiler, preparation, loads):
         name = receipt['function']
         if name in result:
             raise ValueError('preparation refusal overlaps compiler failure: '+name)
-        row = dict(receipt, compiled=True)
-        apply_missing_call_refusal(row, receipt['callees'])
+        # Decode an archived host-refusal receipt. This historical reader
+        # neither decides admission nor schedules a program load.
+        row = dict(receipt, compiled=True, verification='dependency_not_compiled',
+                   own_body_verdict='not_checked', dependency_status='dependency not compiled',
+                   verifier_class='uncompiled_callee', verifier_message='',
+                   stock_verifier_attempted=False, emitted_uncompiled_callees=receipt['callees'])
         result[name] = row
     for row in loads:
         name = row['function']

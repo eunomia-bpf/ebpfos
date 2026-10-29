@@ -12,5 +12,10 @@
   "catalog_origin": "/workspaces/compfix-inputs/l2/catalog-final.json",
   "resume_command": "EBPFOS_LIBBPF_ARCHIVE=/workspaces/wk-inputs/w2-context/census-libbpf.a python3 -m tools.eval run --resume-components results/screen-census-components-20261029 --jobs 4 --batch-size 32",
   "load_deadline_seconds": 120,
-  "timeout_policy": "retain timeout or kernel fault as measurement failure with no invented errno; retry the other tier and continue remaining components in fresh KVM guests"
+  "timeout_policy": "retain timeout or kernel fault as measurement failure with no invented errno; retry the other tier and continue remaining components in fresh KVM guests",
+  "initial_controller": "python3 -m tools.eval.whole_image.component_census (see raw launch-attempt-*.json for executed arguments)",
+  "final_controller_log": "results/screen-census-components-20261029/final-main-cli.log",
+  "prior_census_end": "WK controller 3300997 exited in load preparation with OSError Errno 28. No replacement controller was present when SCREEN applied the switch. Original failure output preserved; no successful WK census result claimed.",
+  "test_command": "PATH=/workspaces/wk-inputs/w1/venv/bin:$PATH make -j2 test LIT_JOBS=4",
+  "test_log": "results/screen-development/make-test-06.log"
 }

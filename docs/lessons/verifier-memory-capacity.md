@@ -35,3 +35,15 @@ The September RAM adjustment exposed the actual unchanged-million-instruction re
 Record the guest memory allocation, actual checker limit, completed syscall outcome and raw failure separately. If no complete verdict exists, retain an incomplete measurement and inspect guest diagnostics rather than infer success from process exit or finite counters. Compare the actual checker identity before comparing admitted counts. [October 1 change and evidence](https://github.com/eunomia-bpf/ebpfos/commit/522f8519), [successor retrospective](../history/successor-retrospective.md).
 
 Compare guest allocation failures and unreclaimable slabs with the actual load verdict, then inspect the wrapper's later timeout separately. Retain input/image identity when comparing RAM sizes, without inventing a new product identity gate. These are suggested diagnostics, not new KVM runs here. [September 20 retained diagnosis](https://github.com/eunomia-bpf/ebpfos/blob/e7320d7caf2a342e8ef237afcdf8afa65d941d9a/results/jit-publish-typed-write-priority-65ff-8g-kvm-20260920/diagnosis.txt).
+
+The [October 29 component census](../../experiments/wk-whole-kernel/census-by-component/analysis.md)
+records another incomplete-verdict case in the W2 kernel. A retained CPU sample
+locates a slow load in `check_max_stack_depth_subprog`; a later guest prints
+`BUG: TASK stack guard page was hit` with recursive `analyze_subprog` frames.
+The former establishes where the sampled CPU was running, not nontermination.
+The latter is a kernel fault, not a semantic verifier rejection. Per-load
+serial markers let the host retain the failed attempt, try the other tier in
+a fresh KVM guest, and continue other components. Deadline and kernel-fault
+records have no invented errno. A component gets a loaded tier only after a
+real successful load. This recovery preserves the faults; it does not repair
+the upstream stack analysis or establish source execution.

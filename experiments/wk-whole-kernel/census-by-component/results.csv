@@ -1,0 +1,39 @@
+kind,stage,class,components,functions
+total,,,21389,22678
+emitted,compile,,5061,5199
+tier,,verified,111,104
+tier,,trusted,4924,4099
+tier,,native,16354,18475
+failure,extract,native_import_abi,7439,9881
+failure,verified_load,program_context,3910,4089
+failure,discovery,unbound_entry,2737,3734
+failure,storage,storage: LLVM ERROR: live Linux allocation lacks real kernel storage,2336,2874
+failure,discovery,boot_only,1764,1764
+failure,codegen,codegen: x86 inline assembly reached BPF backend,1005,1301
+failure,extract,native_entry_abi,873,1614
+failure,verified_load,return_abi,516,574
+failure,verified_load,other,405,434
+failure,codegen,codegen: unimplemented opcode,161,258
+failure,verifier,native_call_permission,30,36
+failure,measurement,verified_load_kernel_fault,29,45
+failure,verified_load,unresolved_symbol,15,23
+failure,verifier,memory_write_authority,11,12
+failure,verifier,pointer_provenance,10,12
+failure,trusted_load,call_structure,9,17
+failure,verified_load,call_structure,8,16
+failure,codegen,codegen: unsupported LLVM opcode,7,18
+failure,trusted_load,unresolved_symbol,7,15
+failure,verifier,no_diagnostic,7,7
+failure,codegen,codegen: A call to built-in function '<symbol>' is not supported.,4,6
+failure,trusted_load,other,4,7
+failure,verified_load,attachment,3,3
+failure,measurement,trusted_load_timeout,3,6
+failure,verifier,offset_bounds,3,3
+failure,measurement,trusted_load_kernel_fault,3,14
+failure,codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills add_range_wit",1,2
+failure,verifier,ownership,1,1
+failure,verifier,field_authority,1,1
+failure,verifier,loop_bound,1,1
+failure,discovery,native_only_holder,1,2

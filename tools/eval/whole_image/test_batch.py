@@ -331,7 +331,7 @@ class Results(unittest.TestCase):
         class Reload(Exception): pass
         with tempfile.TemporaryDirectory() as tmp:
             raw = Path(tmp)/'wk-complete-compile'; raw.mkdir()
-            run.packed(raw/'load-dependency-refusals.json.gz', b'{"functions":1}')
+            run.packed(raw/'compiled-calls.tsv.gz', b'id\tcallees\n')
             lease = SimpleNamespace(run=raw, close=lambda complete: None)
             with patch('sys.argv', ['run.py','--watch','--jobs','1']), \
                  patch.object(run, 'CACHE', lease), patch.object(run.os, 'chdir'), \

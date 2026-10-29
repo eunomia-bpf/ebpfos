@@ -28,7 +28,7 @@ class ResumeVerification(unittest.TestCase):
             run.packed(raw/'functions.tsv.gz', table)
             (build/'original/functions-0.tsv').write_bytes(table)
             run.packed(raw/'rows/1.json.gz', b'{"id":1,"function":"f","compiled":true}')
-            run.packed(raw/'load-dependency-refusals.json.gz', b'{"functions":0}')
+            run.packed(raw/'compiled-calls.tsv.gz', b'id\tcallees\n')
             run.packed(raw/'prepared-image.json.gz', b'{"context":{"image":"same image"}}')
             run.packed(raw/'cache-metrics.json.gz', json.dumps(dict(elapsed_seconds=100,
                 observed_unix=1000, operations={'function_result_executed':1},
@@ -63,7 +63,7 @@ class ResumeVerification(unittest.TestCase):
                 p.mkdir(parents=True, exist_ok=True)
             identity = dict(source_key='frozen', lowering_stages=[], compiler={})
             (raw/'identity.json.gz').write_bytes(gzip.compress(json.dumps(identity).encode()))
-            table = 'id\tfunction\n1\tf\n2\tg\n3\tcached\n4\trefused\n5\tmissing_callee\n'
+            table = 'id\tfunction\n1\tf\n2\tg\n3\tcached\n4\tnext_load\n5\tnot_compiled\n'
             (raw/'functions.tsv.gz').write_bytes(gzip.compress(table.encode()))
             (build/'original/functions-0.tsv').write_text(table)
             row = dict(id=1, function='f', compiled=True, admitted=False)
@@ -72,7 +72,7 @@ class ResumeVerification(unittest.TestCase):
             row2 = dict(id=2, function='g', compiled=True, admitted=False)
             (raw/'rows/2.json.gz').write_bytes(gzip.compress(json.dumps(row2).encode()))
             (raw/'load-objects/2.o.gz').write_bytes(gzip.compress(b'other prepared object'))
-            for index,name,compiled in [(3,'cached',True),(4,'refused',True),(5,'missing_callee',False)]:
+            for index,name,compiled in [(3,'cached',True),(4,'next_load',True),(5,'not_compiled',False)]:
                 (raw/'rows'/f'{index}.json.gz').write_bytes(gzip.compress(json.dumps(dict(id=index,function=name,compiled=compiled,admitted=False)).encode()))
             (raw/'load-objects/3.o.gz').write_bytes(gzip.compress(b'cached object'))
             from cache import content, verdict_key
@@ -80,7 +80,7 @@ class ResumeVerification(unittest.TestCase):
             object_protocol=dict(verifier_log_level=2,section_layout='ordinary BPF sections')
             cache_inputs=dict(objects={'3':content(b'cached object')},image='same image',btf='same btf',loader='same loader',protocol=protocol,object_protocols={'3':object_protocol})
             (raw/'verdict-cache-inputs.json.gz').write_bytes(gzip.compress(json.dumps(cache_inputs).encode()))
-            (raw/'load-dependency-refusals.json.gz').write_bytes(gzip.compress(json.dumps(dict(functions=1,rows=[dict(id=4,function='refused',callees=['missing_callee'])])).encode()))
+            run.packed(raw/'load-objects/4.o.gz', b'prepared pending object')
             cached_records={'3.json':json.dumps(dict(rc=0,stage='load')).encode(),
                             '3.verifier':b"Func#1 ('cached') is safe for any args that match its prototype\n",
                             '3.libbpf':b'loaded\n'}
@@ -120,12 +120,10 @@ class ResumeVerification(unittest.TestCase):
                  patch.object(run, 'configure_image'), patch('pipeline.recorded_stages', return_value=[]), \
                  patch.object(run, 'verify_all') as verify, patch('report.publish') as publish:
                 self.assertEqual(run.resume_verification(args), 'frozen')
-                self.assertEqual(verify.call_args.args[2], [])
+                self.assertEqual(verify.call_args.args[2], [4])
                 results = publish.call_args.args[1];result=results[0]
-                refused=next(r for r in results if r['id']==4)
-                self.assertEqual(refused['verification'],'dependency_not_compiled')
-                self.assertFalse(refused['stock_verifier_attempted'])
-                self.assertEqual(refused['emitted_uncompiled_callees'],['missing_callee'])
+                pending=next(r for r in results if r['id']==4)
+                self.assertEqual(pending['verification'],'ready')
                 cached=next(r for r in results if r['id']==3)
                 self.assertTrue(cached['admitted'])
                 self.assertTrue(cached['verdict_cached'])
@@ -265,7 +263,7 @@ class PreparationInputRecovery(unittest.TestCase):
     def test_missing_historical_inputs_stop_before_allocating_a_run(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            args = argparse.Namespace(compiler_snapshot=None)
+            args = argparse.Namespace(compiler_snapshot=None, limit=1)
             with patch.object(run,'ROOT',root), patch.object(run,'CANONICAL',root/'canonical'), \
                  patch.object(run,'configure_image'), \
                  patch.object(run,'source_key',side_effect=AssertionError('new run key allocated')), \

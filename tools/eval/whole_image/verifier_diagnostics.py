@@ -23,7 +23,8 @@ def classify(text):
         return 'memory_alignment'
     if re.search(r'^callback function not static\b|^[\w.$]+\(\) is not a global function$|^Cannot replace static functions$', text, re.I):
         return 'global_linkage'
-    if re.search(r'^arg\d+ in \S+\(\) is not a pointer to context$', text):
+    if (re.search(r'^arg\d+ in \S+\(\) is not a pointer to context$', text) or
+            re.fullmatch(r"func '[^']+' size \d+ must be 8", text.strip())):
         return 'program_context'
     if re.search(r'^last insn is not an exit or jmp\b',text,re.I):
         return 'instruction'

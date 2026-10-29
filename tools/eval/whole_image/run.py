@@ -1451,6 +1451,11 @@ def require_preparation_inputs():
 
 def run_once(args):
     global FROZEN_STAGES, CACHE
+    if not getattr(args, 'limit', 0) and not getattr(args, 'functions_file', None) and not getattr(args, 'compiler_snapshot', None):
+        from tools.eval.whole_image.component_census import run_from_args
+        run_from_args(args)
+        args.component_census_mode = True
+        return source_key()
     FROZEN_STAGES = None
     configure_image(args)
     snapshot = getattr(args,'compiler_snapshot',None)
@@ -1811,7 +1816,7 @@ def resume_loads(args):
         rows[index].update(admitted=False, verification='pending')
     shutil.rmtree(build/'loads', ignore_errors=True)
     old_driver = (build/'driver').read_bytes()
-    if (run/'load-dependency-refusals.json.gz').is_file() and digest(build/'driver') == identity['compiler']['driver']:
+    if (run/'compiled-calls.tsv.gz').is_file() and digest(build/'driver') == identity['compiler']['driver']:
         # A reporting failure after the complete compile join needs no fresh
         # driver or compiler. Restore the offline cache lease and clock too.
         from cache import Cache
@@ -1919,12 +1924,6 @@ def resume_verification(args):
     FROZEN_STAGES = recorded_stages(run, identity)
     with gzip.open(run/'functions.tsv.gz', 'rt') as stream: inventory = list(csv.DictReader(stream, delimiter='\t'))
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
-    refusals = run/'load-dependency-refusals.json.gz'
-    saved_refusals = {}
-    if refusals.exists():
-        with gzip.open(refusals,'rt') as stream:
-            saved_refusals = {item['id']:item for item in json.load(stream).get('rows', [])}
-    from compiled_calls import apply_missing_call_refusal
     from retention import RawDirectory, bundle_raw
     rows = {}
     with RawDirectory(run/'link') as saved_preparations:
@@ -1932,9 +1931,7 @@ def resume_verification(args):
             index = int(record['id'])
             with gzip.open(run/'rows'/f'{index}.json.gz', 'rt') as stream: row = json.load(stream)
             row['verification'] = 'not_compiled' if not row['compiled'] else 'ready'
-            if row['compiled'] and index in saved_refusals:
-                apply_missing_call_refusal(row,saved_refusals[index]['callees'])
-            elif row['compiled'] and not (run/'load-objects'/f'{index}.o.gz').exists():
+            if row['compiled'] and not (run/'load-objects'/f'{index}.o.gz').exists():
                 # The interrupted run completed preparation. Retain its real first
                 # source/driver/lowering failure rather than inventing a load.
                 row['verification'] = 'pending'
@@ -2071,10 +2068,14 @@ def main():
     p.add_argument('--native-support', type=Path, help='retain named admitted bodies from this audited scoped run as real eBPF callees')
     p.add_argument('--field-authority', type=Path, help='compiler --load-table output for the selected L1 descriptor BTF; bound to each final function before load')
     p.add_argument('--compare-stock', type=Path, help='freeze this audited stock run compiler and publish both-arm verdicts after fresh matching-L1 compilation; requires --kernel-build')
-    p.add_argument('--jobs', type=int, default=os.cpu_count())
+    p.add_argument('--component-config', type=Path, help='matching source-image compiler recipe for a fresh component census')
+    p.add_argument('--component-catalog', type=Path, help='componentizer catalog override for a fresh census')
+    p.add_argument('--component-output', type=Path, help='raw component census directory')
+    p.add_argument('--resume-components', type=Path, help='continue the saved component census and its frozen catalog')
+    p.add_argument('--jobs', type=int, default=2)
     p.add_argument('--load-jobs', type=int, help='concurrent whole-image linkers (default --jobs)')
     p.add_argument('--guest-jobs', type=int, help='concurrent four-vCPU KVM guests (default: one per four host CPUs, capped by --jobs)')
-    p.add_argument('--batch-size', type=int, default=128)
+    p.add_argument('--batch-size', type=int, default=32)
     p.add_argument('--limit', type=int, default=0, help='diagnostic prefix, never a whole-image result')
     p.add_argument('--functions-file',type=Path,help='diagnostic named roots plus real callee closure; never update the whole-image headline')
     p.add_argument('--compiler-snapshot',type=Path,help='restore retained compiler artifacts and their saved pass recipe')
@@ -2096,6 +2097,13 @@ def main():
         args.compare_stock = args.compare_stock.resolve()
         args.compiler_snapshot = args.compare_stock
     os.chdir(ROOT)
+    fresh_components = not (args.limit or args.functions_file or args.compiler_snapshot or
+                            args.resume or args.resume_compilation or args.resume_verification or args.resume_report)
+    if args.resume_components or (not args.watch and
+                                  (args.component_config or args.component_catalog or fresh_components)):
+        from tools.eval.whole_image.component_census import run_from_args
+        run_from_args(args)
+        return
     if args.resume_report and args.limit:
         p.error('--resume-report requires a whole-image run')
     # A failed alternate-image attempt must wait on that image's source key,
@@ -2118,7 +2126,7 @@ def main():
                 # rounds must adopt compiler fixes rather than freeze forever.
                 args.compare_stock = None
                 args.compiler_snapshot = None
-            if args.watch:
+            if args.watch and not getattr(args, 'component_census_mode', False):
                 from single_pass_benchmark import pending
                 pending(args, sys.modules[__name__])
         except Exception as error:
@@ -2143,7 +2151,7 @@ def main():
                 # than starting another expensive full image on a source edit.
                 if (failed_run/'per-function.jsonl.gz').is_file():
                     args.resume_report = failed_run
-                elif (failed_run/'load-dependency-refusals.json.gz').is_file():
+                elif (failed_run/'compiled-calls.tsv.gz').is_file():
                     # The emitted-call join requires every terminal compile
                     # row. Retain that completed phase across report repairs.
                     resume_after_failure = failed_run
@@ -2170,6 +2178,8 @@ def main():
             time.sleep(30)
         # Reload pass wiring and orchestration changes as well as C++ sources.
         argv = [*evaluation_command(str(Path(__file__).resolve())), '--jobs', str(args.jobs), '--batch-size', str(args.batch_size), '--watch']
+        if args.component_config: argv.extend(['--component-config', str(args.component_config)])
+        if args.component_catalog: argv.extend(['--component-catalog', str(args.component_catalog)])
         if args.limit: argv.extend(['--limit', str(args.limit)])
         if args.publish: argv.append('--publish')
         if args.resume_report: argv.extend(['--resume-report', str(args.resume_report)])
