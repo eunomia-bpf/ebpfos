@@ -1,0 +1,2 @@
+lane,failure_class,rank,source,status,claimed_at,note
+U,return_abi,8,results/screen-census-components-20261029/per-component.jsonl.gz,claimed,2026-10-29T18:48:25.154602+00:00,Checked permanent native read-only byte-pointer results; compiler emits and forwards the contract. Context slot alignment already merged; no whole-image gain claimed.

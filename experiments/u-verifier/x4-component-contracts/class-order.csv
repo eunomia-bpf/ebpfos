@@ -1,19 +1,34 @@
-rank,failure_class,rejected_programs,record_source,status
-1,program_context: invalid bpf_context access off=# size=#,6215,results/extract/w2-kvm-entry/linked/tiers.json.gz,current class: retain full native context slot loads in production codegen
-2,return_abi: replacement requires a scalar or void result,700,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-3,variadic_abi: The function <symbol> with variable args is unsupported.,549,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-4,native_call_permission: calling kernel function <symbol> is not allowed,47,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-5,call_structure: recursive call from <symbol> to <symbol>,15,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-6,memory_write_authority: R# cannot write into rdonly_mem,11,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-7,pointer_provenance: R# invalid mem access '<symbol>',9,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-8,native_argument_contract: source C call <symbol> requires an implicit-argument contract,8,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-9,callx_contract: callx requires a non-NULL function pointer loaded from a trusted BTF field,7,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-10,attachment: Attaching fexit/fsession/fmod_ret to __noreturn function '<symbol>' is rejected.,4,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-11,no_diagnostic: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,3,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-12,"pointer_provenance: R# pointer arithmetic on ptr_or_null_ prohibited, null-check it first",2,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-13,"offset_bounds: R# unbounded memory access, make sure to bounds check any such access",2,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-14,ownership: R# must be referenced or trusted,1,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-15,offset_bounds: value -# makes rdonly_mem pointer be out of bounds,1,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-16,field_authority: pointer store: field authority missing for func## type=# off=# size=#,1,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-17,loop_bound: infinite loop detected at insn #,1,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
-18,other: R# is ptr_hlist_node invalid negative access: off=-#,1,results/extract/w2-kvm-entry/linked/tiers.json.gz,reference order; re-rank when WK refreshes
+rank,stage,failure_class,affected_components,affected_functions,record_source,status
+1,extract,native_import_abi,7439,9881,results/screen-census-components-20261029/per-component.jsonl.gz,compiler/component discovery; separate from U verifier classes
+2,verified_load,program_context,4311,4481,results/screen-census-components-20261029/per-component.jsonl.gz,U: generic slot-alignment rule merged; whole-image gain unmeasured
+3,discovery,unbound_entry,2737,3734,results/screen-census-components-20261029/per-component.jsonl.gz,compiler/component discovery; separate from U verifier classes
+4,storage,storage: LLVM ERROR: live Linux allocation lacks real kernel storage,2336,2874,results/screen-census-components-20261029/per-component.jsonl.gz,compiler/component discovery; separate from U verifier classes
+5,discovery,boot_only,1764,1764,results/screen-census-components-20261029/per-component.jsonl.gz,compiler/component discovery; separate from U verifier classes
+6,codegen,codegen: x86 inline assembly reached BPF backend,1005,1301,results/screen-census-components-20261029/per-component.jsonl.gz,compiler/component discovery; separate from U verifier classes
+7,extract,native_entry_abi,873,1614,results/screen-census-components-20261029/per-component.jsonl.gz,compiler/component discovery; separate from U verifier classes
+8,verified_load,return_abi,516,574,results/screen-census-components-20261029/per-component.jsonl.gz,U current: permanent read-only byte-pointer results; no whole-image gain claimed
+9,codegen,codegen: unimplemented opcode,161,258,results/screen-census-components-20261029/per-component.jsonl.gz,compiler/component discovery; separate from U verifier classes
+10,verifier,native_call_permission,30,36,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+11,measurement,verified_load_kernel_fault,29,45,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+12,verified_load,unresolved_symbol,15,23,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+13,verifier,memory_write_authority,11,12,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+14,verifier,pointer_provenance,10,12,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+15,trusted_load,call_structure,9,17,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+16,verified_load,call_structure,8,16,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+17,codegen,codegen: unsupported LLVM opcode,7,18,results/screen-census-components-20261029/per-component.jsonl.gz,compiler/component discovery; separate from U verifier classes
+18,trusted_load,unresolved_symbol,7,15,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+19,verifier,no_diagnostic,7,7,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+20,codegen,codegen: A call to built-in function '<symbol>' is not supported.,4,6,results/screen-census-components-20261029/per-component.jsonl.gz,compiler/component discovery; separate from U verifier classes
+21,trusted_load,other,4,7,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+22,verified_load,other,4,7,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+23,measurement,trusted_load_kernel_fault,3,14,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+24,measurement,trusted_load_timeout,3,6,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+25,verified_load,attachment,3,3,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+26,verifier,offset_bounds,3,3,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+27,codegen,"codegen: A call to built-in function '<symbol>' is not supported.
+
+bpf_natural_spills add_range_wit",1,2,results/screen-census-components-20261029/per-component.jsonl.gz,compiler/component discovery; separate from U verifier classes
+28,discovery,native_only_holder,1,2,results/screen-census-components-20261029/per-component.jsonl.gz,compiler/component discovery; separate from U verifier classes
+29,verifier,field_authority,1,1,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+30,verifier,loop_bound,1,1,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection
+31,verifier,ownership,1,1,results/screen-census-components-20261029/per-component.jsonl.gz,U verifier; retained rejection

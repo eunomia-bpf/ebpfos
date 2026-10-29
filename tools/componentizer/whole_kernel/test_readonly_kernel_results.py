@@ -1,0 +1,46 @@
+"""Permanent result descriptions preserve the existing program-lifetime ABI."""
+import csv
+import io
+import subprocess
+from tests.toolchain import build
+
+SOURCE=r'''
+extern const char hex_asc[17] __attribute__((section(".ksyms")));
+const char late_bytes[8]="1234567";
+const char local_bytes[8]="abcdefg";
+extern char mutable_bytes[8] __attribute__((section(".ksyms")));
+const char *native_bytes(void);
+const char *forward_bytes(void){return native_bytes()+10;}
+const char *native_bytes(void){return hex_asc;}
+const char *late_result(void){return late_bytes;}
+const char *late_forward(void){return late_result()+2;}
+const char *local_result(void){return local_bytes;}
+const char *mixed_result(unsigned n){return n ? hex_asc : local_bytes;}
+__attribute__((btf_decl_tag("ret:ro_mem:5")))
+const char *explicit_short(void){return hex_asc;}
+__attribute__((btf_decl_tag("ret:ro_mem:18")))
+const char *explicit_oversize(void){return hex_asc;}
+const char *mutable_result(void){return mutable_bytes;}
+struct pointer_record { const char *value; };
+extern const struct pointer_record typed __attribute__((section(".ksyms")));
+const char *typed_result(void){return (const char *)&typed;}
+'''
+
+def test_readonly_kernel_results(tmp_path):
+    source=tmp_path/'source.c';source.write_text(SOURCE)
+    bc=tmp_path/'source.bc'
+    subprocess.run(['clang-18','-target','bpf','-O2','-g','-fno-inline','-emit-llvm','-c',source,'-o',bc],check=True)
+    result=subprocess.run([build('whole_kernel/test_readonly_kernel_results.cpp'),bc],check=True,capture_output=True,text=True)
+    rows=list(csv.reader(io.StringIO(result.stdout)))
+    phases=[{name:tag for phase,name,tag in rows if phase==str(index)}for index in range(2)]
+    for tags in phases:
+        assert tags['native_bytes']=='ret:ro_kernel_mem:17'
+        assert tags['forward_bytes']=='ret:ro_kernel_mem:7'
+        assert tags['explicit_short']=='ret:ro_kernel_mem:5'
+        assert tags['explicit_oversize']=='ret:ro_mem:18'
+        assert tags['local_result']==tags['mixed_result']=='ret:ro_mem:8'
+        assert 'mutable_result'not in tags and 'typed_result'not in tags
+    assert phases[0]['late_result']=='ret:ro_mem:8'
+    assert phases[0]['late_forward']=='ret:ro_mem:6'
+    assert phases[1]['late_result']=='ret:ro_kernel_mem:8'
+    assert phases[1]['late_forward']=='ret:ro_kernel_mem:6'

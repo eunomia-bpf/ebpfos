@@ -1,0 +1,1 @@
+# RUN: %python -m pytest -q %S/../../tools/componentizer/whole_kernel/test_readonly_kernel_results.py

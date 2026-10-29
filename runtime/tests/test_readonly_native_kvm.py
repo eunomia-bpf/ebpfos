@@ -35,13 +35,13 @@ def test_readonly_native(request,tmp_path):
         run([generator,bc,'-o',obj]);files[obj.name]=obj
         types=btf_types(obj);tags={}
         for item in types.values():
-            if item['kind']==17 and item['name'].startswith('ret:ro_mem:'):
+            if item['kind']==17 and item['name'].startswith(('ret:ro_mem:','ret:ro_kernel_mem:')):
                 tags[types[item['target']]['name']]=item['name']
         if case<4:
-            assert tags['native_bytes']=='ret:ro_mem:17',tags
-            assert tags['forward_bytes']==f'ret:ro_mem:{7 if case==1 else 17}',tags
-        elif case==5:assert tags['native_bytes']=='ret:ro_mem:2048',tags
-        elif case==7:assert tags['native_bytes']==tags['forward_bytes']=='ret:ro_mem:16',tags
+            assert tags['native_bytes']=='ret:ro_kernel_mem:17',tags
+            assert tags['forward_bytes']==f'ret:ro_kernel_mem:{7 if case==1 else 17}',tags
+        elif case==5:assert tags['native_bytes']=='ret:ro_kernel_mem:2048',tags
+        elif case==7:assert tags['native_bytes']==tags['forward_bytes']=='ret:ro_kernel_mem:16',tags
     baseline=os.environ.get('BPF_NATIVE_RESULT_BASELINE_IMAGE')
     arms=[('baseline',Path(baseline),False)] if baseline else []
     arms.append(('candidate',image,True))
@@ -59,13 +59,13 @@ def test_readonly_native(request,tmp_path):
             if accepted:assert row['run_error']=='0' and row['return_value']==str([48,97,0][case]),row
         if not accepted:
             log=gzip.decompress((output/label/'control-0.verifier.gz').read_bytes()).decode()
-            assert 'read-only result requires stable unmanaged array storage' in log,log[-3000:]
+            assert ('read-only result requires stable unmanaged array storage' in log or 'return value not void or scalar' in log),log[-3000:]
         else:
             rejected=rows(output/label/'negative.csv.gz')
             assert len(rejected)==7 and all(row['loaded']=='0' for row in rejected),rejected
             for case in (5,6):
                 log=gzip.decompress((output/label/f'control-{case-2}.verifier.gz').read_bytes()).decode()
-                assert 'read-only result requires stable unmanaged array storage' in log,log[-3000:]
+                assert ('record pointer result requires permanent native storage' if case==5 else 'read-only result requires stable unmanaged array storage') in log,log[-3000:]
 
             log=gzip.decompress((output/label/'control-5.verifier.gz').read_bytes()).decode()
             assert 'read-only result overlaps typed or managed fields' in log,log[-3000:]

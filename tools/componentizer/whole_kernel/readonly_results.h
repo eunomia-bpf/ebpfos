@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../debug_linkage.h"
+#include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/ADT/ScopeExit.h"
 #include "llvm/IR/Operator.h"
@@ -11,7 +12,7 @@
 namespace ebpfos {
 // Infer only an extent. The verifier independently checks storage and lifetime.
 inline std::optional<uint64_t> readonlyResultExtent(llvm::Value *value,
-                                                   const llvm::DataLayout &layout) {
+                                                   const llvm::DataLayout &layout, bool kernelOnly=false) {
   using namespace llvm;
     SmallPtrSet<Value *,16> active;
     std::function<std::optional<uint64_t>(Value *)> remaining=[&](Value *value)->std::optional<uint64_t> {
@@ -33,7 +34,7 @@ inline std::optional<uint64_t> readonlyResultExtent(llvm::Value *value,
         auto *array=dyn_cast<ArrayType>(storage);
         // A native declaration describes an extent, never its lifetime.
         // The verifier establishes that fact from the resolved storage.
-        if(!global->isConstant() ||
+        if((kernelOnly && global->getSection()!=".ksyms") || !global->isConstant() ||
             (!global->hasInitializer() && global->getSection()!=".ksyms") || global->isThreadLocal() ||
             global->getAddressSpace() || !array || !array->getElementType()->isIntegerTy(8))return {};
         bytes=array->getNumElements();
@@ -48,7 +49,9 @@ inline std::optional<uint64_t> readonlyResultExtent(llvm::Value *value,
           auto *value=kind ? dyn_cast_or_null<MDString>(pair->getOperand(1)):nullptr;
           if(!kind || kind->getString()!="btf_decl_tag" || !value)continue;
           StringRef text=value->getString();uint64_t count;
-          if(!text.consume_front("ret:ro_mem:"))continue;
+          bool kernel=text.consume_front("ret:ro_kernel_mem:");
+          if(!kernel && !text.consume_front("ret:ro_mem:"))continue;
+          if(kernelOnly && !kernel)return {};
           if(++found!=1 || text.getAsInteger(10,count) || !count || count>UINT32_MAX)return {};
           bytes=count;
         }
@@ -98,25 +101,43 @@ inline unsigned describeReadonlyResults(llvm::Module &module) {
     if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
         pointer->getDWARFAddressSpace() || pointer->getSizeInBits()!=layout.getPointerSizeInBits(0) ||
         !byte || byte->getSizeInBits()!=8)continue;
-    uint64_t extent=UINT64_MAX;bool valid=true,returned=false,existing=false;
+    uint64_t extent=UINT64_MAX,declared=0;bool valid=true,returned=false,kernelResult=true;
+    unsigned weakCount=0;bool strong=false;unsigned weakIndex=0;
     SmallVector<Metadata *,4> tags;
     if(auto *annotations=dyn_cast_or_null<MDNode>(scope->getRawAnnotations()))
       for(const auto &operand:annotations->operands()) {
         tags.push_back(operand.get());
         auto *pair=dyn_cast_or_null<MDNode>(operand.get());
         auto *value=pair && pair->getNumOperands()==2 ? dyn_cast_or_null<MDString>(pair->getOperand(1)):nullptr;
-        existing|=value && value->getString().starts_with("ret:ro_mem:");
+        if(value) {
+          StringRef text=value->getString();
+          strong|=text.starts_with("ret:ro_kernel_mem:");
+          if(text.consume_front("ret:ro_mem:")) {
+            ++weakCount;weakIndex=tags.size()-1;
+            if(text.getAsInteger(10,declared))valid=false;
+          }
+        }
       }
-    if(existing)continue;
+    if(strong || weakCount>1 || !valid || (weakCount && !declared))continue;
     for(Instruction &instruction:instructions(function))if(auto *ret=dyn_cast<ReturnInst>(&instruction)) {
       returned=true;auto count=readonlyResultExtent(ret->getReturnValue(),layout);
       if(!count) {valid=false;break;}
       extent=std::min(extent,*count);
+      kernelResult &= readonlyResultExtent(ret->getReturnValue(),layout,true).has_value();
     }
     if(!valid || !returned || !extent || extent>UINT32_MAX)continue;
-    tags.push_back(MDTuple::get(module.getContext(),{
+    // Upgrade only a satisfied existing extent. Never shrink an explicit
+    // pre-existing result contract to make a shorter buffer pass.
+    if(weakCount) {
+      if(!kernelResult || extent<declared)continue;
+      extent=declared;
+    }
+    auto *tag=MDTuple::get(module.getContext(),{
         MDString::get(module.getContext(),"btf_decl_tag"),
-        MDString::get(module.getContext(),"ret:ro_mem:"+std::to_string(extent))}));
+        MDString::get(module.getContext(),
+          (kernelResult ? "ret:ro_kernel_mem:" : "ret:ro_mem:")+std::to_string(extent))});
+    if(weakCount)tags[weakIndex]=tag;
+    else tags.push_back(tag);
     auto *next=DISubprogram::getDistinct(module.getContext(),scope->getScope(),scope->getName(),
         scope->getLinkageName(),scope->getFile(),scope->getLine(),scope->getType(),
         scope->getScopeLine(),scope->getContainingType(),scope->getVirtualIndex(),
