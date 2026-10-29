@@ -23,6 +23,9 @@ def test_dynamic_epoch(request,tmp_path,mode):
     memory=subprocess.check_output(['free','-g'],text=True);(raw/'memory.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1])>=6
     files={name:inputs/name for name in ['controller','fixture.ko','forward.o','reverse.o']}
+    preserved=bool(os.environ.get('RT_DYNAMIC_EPOCH_PRESERVE'))
+    layout=json.loads((inputs/'layout.json').read_text())if preserved else{}
+    record_bytes=layout['old_size']if preserved else 16
     grouped=bool(os.environ.get('RT_DYNAMIC_EPOCH_GROUP'))
     command='/controller'+(' --native'if mode=='native'else'')+(' --group'if grouped else'')
     launch='''/bin/busybox ln -s busybox /bin/sh
@@ -43,7 +46,7 @@ echo "$module_rc" > /output/rmmod.rc
 exit "$module_rc"
 '''.replace('@COMMAND@',command)
     (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch,
-        mode=mode,scope='bounded source allocator and private live list; native enumeration and snapshot/commit/restore; general ownership discovery unfinished'),indent=2)+'\n')
+        mode=mode,record_bytes=record_bytes,preserved_fields=layout.get('preserved_in_place',[]),scope='bounded source allocator and private live list; native enumeration and snapshot/commit/restore; general ownership discovery unfinished'),indent=2)+'\n')
     guest(tmp_path,raw,image,files,launch,'run',memory_mib=2048,timeout_seconds=180,retire_staging=True)
     def read(name):return gzip.decompress((raw/'run'/(name+'.gz')).read_bytes())
     for name in ['insmod','controller','rmmod']:assert read(name+'.rc').strip()==b'0',read(name+'.stderr').decode()
@@ -69,14 +72,31 @@ exit "$module_rc"
             assert read('before.secondary.bin')==read(phase+'.secondary.bin')
     assert [row['phase']for row in states]==phases
     for row in states:
-        data=read(row['phase']+'.bin');assert len(data)==int(row['objects'])*32
+        data=read(row['phase']+'.bin');stride=16+record_bytes;assert len(data)==int(row['objects'])*stride
         total=0
-        for at in range(0,len(data),32):
+        for at in range(0,len(data),stride):
             _,address=struct.unpack_from('<QQ',data,at);assert address
-            if row['layout']=='1':a,b=struct.unpack_from('<QQ',data,at+16)
+            if row['layout']=='1':
+                a,=struct.unpack_from('<Q',data,at+16)
+                b,=struct.unpack_from('<Q',data,at+16+(record_bytes-8 if preserved else 8))
             else:
-                a,b,spare=struct.unpack_from('<IIQ',data,at+16);assert spare==0
+                a,b=struct.unpack_from('<II',data,at+16)
+                spare,=struct.unpack_from('<Q',data,at+16+record_bytes-8);assert spare==0
             total+=a+b
         assert total==int(row['sum'])
+    if preserved:
+        assert 'preserved_state'in names
+        def retained(phase):
+            data=read(phase+'.bin');stride=16+record_bytes;result={}
+            for at in range(0,len(data),stride):
+                identity,=struct.unpack_from('<Q',data,at)
+                result[identity]=b''.join(data[at+16+field['offset']:at+16+field['offset']+field['bytes']]
+                    for field in layout['preserved_in_place'])
+            return result
+        for before,after in [('before','forward'),('before','after-partial'),
+                ('before-range-refusal','after-range-refusal'),('before-range-refusal','reverse-current'),
+                ('before-detach','after-detach'),('after-empty-create','after-last-close')]:
+            assert retained(before)==retained(after)
+        assert any(any(values)for values in retained('before').values())
     assert read('before.bin')==read('after-count-refusal.bin')==read('after-partial.bin')
     assert read('before-range-refusal.bin')==read('after-range-refusal.bin')

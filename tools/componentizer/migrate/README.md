@@ -175,6 +175,33 @@ names, offsets and widths; reverse projection preserves the current renamed
 values. Undeclared width/type changes, tag changes, deletions and bitfields
 remain refused.
 
+`--field-preserve FIELD` declares unchanged live state that stays at its original
+address. The old/new member must keep its name, offset, extent and BTF type;
+rename, widening and removal declarations cannot also select it. In this mode
+all managed fields must be plain full-width integers; pointer, lock, list and
+reference-bearing members must be declared preserved rather than copied.
+The converter omits preserved members and zeros their holes in **temporary**
+records. It does not read those fields or transfer any reference. The report
+records `preserved_in_place`; the layout header emits sorted
+`GM_PRESERVED_RANGES` and `GM_PRESERVED_COUNT` data.
+
+A source adapter must install those ranges in `rt_epoch_snapshot.preserved`
+and `preserved_count`. The shared native helper validates the ranges once at
+snapshot begin, clears temporary holes, and copies only their complement
+when preparing, committing or restoring. This helper keeps one fixed record
+stride; layouts with different extents need another capacity-aware adapter or
+are refused. The source allocator must provide space for the target layout.
+A whole-record commit is invalid:
+it would replace live state with the temporary zeros. Ordinary object calls
+are unchanged. A protected-page host diagnostic catches reads and writes
+through excluded storage; the KVM population uses actual linked lists,
+spinlocks, reference counts and non-null owner pointers across migration,
+rollback and object lifetime changes. Native adapters remain staged exceptions.
+The update contract must establish unchanged meaning and valid aliases for
+preserved fields. Pointers into moved fields need another migration; this
+option never rebases them. Neither BTF shape matching nor this frame discipline
+establishes complete users, ownership or arbitrary reference-graph migration.
+
 `--field-remove OLD_FIELD` declares a removed full-width plain integer,
 absent from the destination. Qualifiers/tags, character/boolean encodings,
 enums, pointers, arrays, records and bitfields are refused; removal cannot be

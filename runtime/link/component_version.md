@@ -309,6 +309,15 @@ Objects created after publication and objects reusing freed addresses enter the
 next snapshot. This handles supplied bounded populations, while allocator and
 complete type-user discovery remain separate preparation work.
 
+When a generated layout declares `preserved_in_place`, its source adapters
+must exclude those ranges from snapshots, commits and rollback. The BTF emitter's
+`GM_PRESERVED_RANGES` and `GM_PRESERVED_COUNT` initialize the optional
+`preserved`/`preserved_count` fields in `rt_epoch_snapshot`. These fields can
+contain live locks, list links, references and pointers with unchanged BTF
+layout and meaning. Their bytes never enter temporary storage and never move;
+only the other integer fields are converted. This neither rebases aliases
+into moved fields nor establishes full owned-type users.
+
 This first kernel mode is global and module-local, supports reserved entries and
 the supported direct callers of `noinstr` entries, and excludes operations
 maps and cgroup layouts.

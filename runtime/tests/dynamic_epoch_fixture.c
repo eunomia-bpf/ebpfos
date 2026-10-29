@@ -9,10 +9,21 @@
 #include <linux/bpf.h>
 #include <linux/btf.h>
 #include <linux/btf_ids.h>
+#ifdef RT_DYNAMIC_PRESERVE
+#include "preserved_epoch_types.h"
+#include "migration-data.h"
+#define v_epoch_old v_preserved_old
+#define v_epoch_new v_preserved_new
+#else
 #include "owned_epoch_types.h"
+#endif
 #include "epoch_snapshot.h"
 #define CAPACITY 32
+#ifdef RT_DYNAMIC_PRESERVE
+#define BYTES GM_OLD_SIZE
+#else
 #define BYTES 16
+#endif
 #define BODY __attribute__((__noinline__,optnone)) __visible
 #define ENTRY BODY __attribute__((patchable_function_entry(5,0))) notrace
 struct dyn_object {
@@ -29,6 +40,9 @@ module_param(live,uint,0400);module_param(layout,uint,0400);
 module_param(commits,uint,0400);module_param(applies,uint,0400);module_param(undoes,uint,0400);
 module_param(native_conversions,uint,0400);module_param(hold,int,0600);
 module_param(ready,int,0400);module_param(fail_after,int,0600);module_param(bad_count,int,0600);
+#ifdef RT_DYNAMIC_PRESERVE
+#include "preserved_epoch_fixture.h"
+#endif
 static unsigned long sum(bool wide)
 {
  struct dyn_object *object;unsigned long result=0;
@@ -41,7 +55,12 @@ static unsigned long add(unsigned long value,bool wide)
 {
  struct dyn_object *object;
  list_for_each_entry(object,&objects,node)
+ {
+#ifdef RT_DYNAMIC_PRESERVE
+  preserved_change(object);
+#endif
   if(wide)object->value.next.a+=value;else object->value.old.a+=value;
+ }
  return sum(wide);
 }
 static unsigned long create(unsigned long seed,bool wide)
@@ -50,6 +69,9 @@ static unsigned long create(unsigned long seed,bool wide)
  if(live==CAPACITY)return 0;
  object=kmem_cache_zalloc(object_cache,GFP_KERNEL);if(!object)return 0;
  object->id=next_id++;
+#ifdef RT_DYNAMIC_PRESERVE
+ preserved_create(object);
+#endif
  if(wide){object->value.next.a=seed;object->value.next.b=7;}
  else {object->value.old.a=seed;object->value.old.b=7;}
  list_add_tail(&object->node,&objects);++live;return object->id;
@@ -58,7 +80,11 @@ static unsigned long remove_object(unsigned long id)
 {
  struct dyn_object *object,*next;
  list_for_each_entry_safe(object,next,&objects,node)if(!id||object->id==id){
-  unsigned long removed=object->id;list_del(&object->node);--live;kmem_cache_free(object_cache,object);return removed;
+  unsigned long removed=object->id;
+#ifdef RT_DYNAMIC_PRESERVE
+  preserved_remove(object);
+#endif
+  list_del(&object->node);--live;kmem_cache_free(object_cache,object);return removed;
  }
  return 0;
 }
@@ -92,7 +118,11 @@ NOKPROBE_SYMBOL(v_dyn_create);NOKPROBE_SYMBOL(v_dyn_remove);
 struct frame {struct rt_epoch_population_header header;unsigned char data[CAPACITY*BYTES];};
 static void *saved_objects[CAPACITY];
 static unsigned char backup[CAPACITY*BYTES];
-static struct rt_epoch_snapshot snapshot={.targets=saved_objects,.backup=backup,.capacity=CAPACITY,.record_bytes=BYTES};
+static struct rt_epoch_snapshot snapshot={.targets=saved_objects,.backup=backup,.capacity=CAPACITY,.record_bytes=BYTES
+#ifdef RT_DYNAMIC_PRESERVE
+ ,.preserved=preserved_ranges,.preserved_count=GM_PRESERVED_COUNT
+#endif
+};
 static struct frame native_source,native_target;
 static unsigned int saved_layout;
 static int prepare(void *buffer,unsigned int bytes)
@@ -104,6 +134,9 @@ static int prepare(void *buffer,unsigned int bytes)
   error=rt_epoch_snapshot_add(&snapshot,buffer,&object->value);if(error)return error;
  }
  rt_epoch_snapshot_finish(&snapshot,buffer);
+#ifdef RT_DYNAMIC_PRESERVE
+ error=preserved_frame(&snapshot,buffer);if(error)return error;
+#endif
  if(READ_ONCE(bad_count))frame->header.count=CAPACITY+1;
  return 0;
 }
@@ -114,7 +147,7 @@ static int commit(const void *buffer,unsigned int bytes,unsigned int reverse)
  if(READ_ONCE(fail_after)){
   if(!snapshot.ready||bytes!=sizeof(*frame)||frame->header.count!=snapshot.count)return -EINVAL;
   for(i=0;i<snapshot.count;++i){
-   memcpy(snapshot.targets[i],frame->data+i*BYTES,BYTES);
+   rt_epoch_snapshot_copy(&snapshot,snapshot.targets[i],frame->data+i*BYTES);
    if(READ_ONCE(fail_after)==i+1)return -ECANCELED;
   }
  }

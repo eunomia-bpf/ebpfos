@@ -33,6 +33,8 @@ static cl::list<std::string> fieldRemoves("field-remove",
   cl::desc("Declared removal of a plain integer old field; contract proves it discardable"));
 static cl::list<std::string> reverseFieldDefaults("reverse-field-default",
   cl::desc("Declared recreated removed integer default: NAME=DECIMAL (required for reverse)"));
+static cl::list<std::string> fieldPreserves("field-preserve",
+  cl::desc("Leave this unchanged field in place; snapshot and commit must exclude its bytes"));
 struct Copy { e2::Field from,to; bool widen=false,signedValue=false; };
 struct Default { e2::Field field; APInt bits; std::string value; };
 struct Plan {
@@ -42,6 +44,7 @@ struct Plan {
   std::vector<Default> defaults;
   std::vector<e2::Field> removed;
   std::vector<Default> reverseDefaults;
+  std::vector<e2::Field> preserved;
 };
 static void fail(const std::string &message) { report_fatal_error(StringRef(message)); }
 static void ranges(const std::vector<e2::Field> &fields,unsigned bytes) {
@@ -98,7 +101,7 @@ static std::vector<Default> declaredDefaults(e2::BtfModel &model,
   return result;
 }
 static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
-  Plan p{old.oneLayout(oldName),next.oneLayout(newName),{}, {}, {}, {}, {}};
+  Plan p{old.oneLayout(oldName),next.oneLayout(newName),{}, {}, {}, {}, {}, {}};
   ranges(p.from.fields,p.from.size); ranges(p.to.fields,p.to.size);
   std::map<std::string,e2::Field> before,after;
   for(auto &f:p.from.fields) if(!before.emplace(f.name,f).second) fail("duplicate old field: "+f.name);
@@ -130,7 +133,18 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
       fail("remove requires a unique absent old field, without rename or widen: "+name);
     if(!plainInteger(old,found->second)) fail("remove requires a plain full-width integer: "+name);
   }
+  std::set<std::string> preserved;
+  for(const auto &name:fieldPreserves) {
+    auto a=before.find(name),b=after.find(name);
+    if(!preserved.insert(name).second || a==before.end() || b==after.end() ||
+       renames.count(name) || widened.count(name) || removed.count(name))
+      fail("preserve requires a unique unchanged field, without rename, widen or remove: "+name);
+    if(a->second.bits!=b->second.bits || a->second.size!=b->second.size || a->second.type!=b->second.type)
+      fail("preserved field must keep its offset, extent and BTF type: "+name);
+    p.preserved.push_back(a->second);
+  }
   for(auto &entry:before) {
+    if(preserved.count(entry.first)){retainedTargets.insert(entry.first);continue;}
     if(removed.count(entry.first)) {p.removed.push_back(entry.second);continue;}
     auto renamed=renames.find(entry.first);
     auto it=after.find(renamed==renames.end()?entry.first:renamed->second);
@@ -147,6 +161,13 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
     retainedTargets.insert(it->first);
   }
   for(auto &entry:after) if(!retainedTargets.count(entry.first)) p.added.push_back(entry.second);
+  if(!p.preserved.empty()) {
+    for(auto &copy:p.copies)
+      if(!plainInteger(old,copy.from)||!plainInteger(next,copy.to))
+        fail("managed fields beside preserved state must be plain full-width integers: "+copy.from.name);
+    for(auto &field:p.added)if(!plainInteger(next,field))
+      fail("added fields beside preserved state must be plain full-width integers: "+field.name);
+  }
   bool moved=std::any_of(p.copies.begin(),p.copies.end(),
       [](const Copy &copy){return copy.widen || copy.from.bits!=copy.to.bits || copy.from.name!=copy.to.name;});
   if(p.added.empty() && p.removed.empty() && !moved)
@@ -246,6 +267,10 @@ int main(int argc,char **argv) {
     defaults.push_back(json::Object{{"field",value.field.name},{"value",value.value},
       {"offset",value.field.bits/8},{"bytes",value.field.size/8}});
   report["declared_defaults"]=std::move(defaults);
+  json::Array preserved;
+  for(const auto &field:p.preserved)
+    preserved.push_back(json::Object{{"field",field.name},{"offset",field.bits/8},{"bytes",field.size/8},{"type",field.type}});
+  report["preserved_in_place"]=std::move(preserved);
   json::Array removed,reverseDefaults;
   for(const auto &field:p.removed)
     removed.push_back(json::Array{field.name,field.bits/8,field.size/8});
@@ -321,6 +346,13 @@ int main(int argc,char **argv) {
     std::map<std::string,std::string> sorted;
     for(auto &constant:constants) sorted[constant.first.str()]=e2::canonical(constant.second);
     for(auto &constant:sorted) header<<"#define "<<constant.first<<' '<<constant.second<<'\n';
+    if(!p.preserved.empty()) {
+      auto ordered=p.preserved;
+      std::sort(ordered.begin(),ordered.end(),[](auto &a,auto &b){return a.bits<b.bits;});
+      header<<"#define GM_PRESERVED_COUNT "<<ordered.size()<<"\n#define GM_PRESERVED_RANGES {";
+      for(unsigned i=0;i<ordered.size();++i){if(i)header<<',';header<<'{'<<ordered[i].bits/8<<','<<ordered[i].size/8<<'}';}
+      header<<"}\n";
+    }
     if(path==headerPath) {
       header<<"#include <stddef.h>\nint gm_migrate_generated(const void *,size_t,void *,size_t);\n";
       if(!reverseIrPath.empty())

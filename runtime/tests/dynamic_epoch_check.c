@@ -16,8 +16,14 @@
 #include <errno.h>
 #include "../link/component_version.h"
 #include "../link/entry_bpf.h"
+#ifdef V_PRESERVE
+#include "migration-data.h"
+#define BYTES GM_OLD_SIZE
+#else
+#define BYTES 16
+#endif
 struct expected {uint64_t id,a,b,address;};
-struct observed {uint64_t id,address;unsigned char value[16];};
+struct observed {uint64_t id,address;unsigned char value[BYTES];};
 static struct expected model[32];static unsigned count=4;static uint64_t next_id=5;
 static FILE *checks,*states;static int create_fd,remove_fd,grouped;
 static uint64_t second_a[3]={31,32,33};
@@ -60,11 +66,25 @@ static void snapshot(const char *name,int wide)
  for(unsigned i=0;i<count;++i){
   check("object_id",actual[i].id,model[i].id);
   if(model[i].address)check("object_address",actual[i].address,model[i].address);else model[i].address=actual[i].address;
-  unsigned char expected[16]={};
-  if(wide){uint64_t fields[]={model[i].a,model[i].b};memcpy(expected,fields,16);}
+  unsigned char expected[BYTES]={};
+  if(wide){
+#ifdef V_PRESERVE
+   memcpy(expected,&model[i].a,8);memcpy(expected+BYTES-8,&model[i].b,8);
+#else
+   uint64_t fields[]={model[i].a,model[i].b};memcpy(expected,fields,16);
+#endif
+  }
   else {uint32_t fields[]={model[i].a,model[i].b};memcpy(expected,fields,8);}
-  check("object_representation",memcmp(actual[i].value,expected,16),0);
+#ifdef V_PRESERVE
+  static const struct {unsigned offset,bytes;} ranges[]=GM_PRESERVED_RANGES;
+  for(unsigned j=0;j<GM_PRESERVED_COUNT;++j)
+   memcpy(expected+ranges[j].offset,actual[i].value+ranges[j].offset,ranges[j].bytes);
+#endif
+  check("object_representation",memcmp(actual[i].value,expected,BYTES),0);
  }
+#ifdef V_PRESERVE
+ check("preserved_state",value("preserved_valid"),1);
+#endif
  check("observed_sum",value("sum"),sum());check("live_count",value("live"),count);check("layout",value("layout"),wide);
  char path[256];snprintf(path,sizeof(path),"/output/%s.bin",name);FILE *file=fopen(path,"wb");check("snapshot_file",file!=NULL,1);check("snapshot_write",fwrite(actual,1,at,file),at);fclose(file);
  fprintf(states,"%s,%u,%u,%lu\n",name,count,wide,sum());fflush(states);second_snapshot(name,wide);
