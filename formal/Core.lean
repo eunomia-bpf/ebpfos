@@ -19,6 +19,8 @@ import Core.Resources
 import Core.Channels
 import Core.Bytes
 import Core.ByteEffects
+import Core.WordMemory
+import Core.WordRunning
 import Core.ChannelRecovery
 import Core.Admission
 import Core.Capabilities

@@ -627,3 +627,25 @@ use the same original C leaf bodies; concurrent BPF private stores preserve
 both retained readers. The two other byte-resource interpretations expose
 `Queued.byte_private_stores`. General native queue/encoder, frontend/ELF,
 caller/lifetime and JIT contracts remain explicit.
+
+## Running systems on byte words
+
+`Core/WordMemory.lean` supplies a proved representation for nonoverlapping
+four-byte cells in one little-endian byte heap. `view_write` and `direct_memory`
+derive actual load/store effects and results for every fitting 32-bit value.
+Different logical cells occupy disjoint complete fields. `cell_visible` assigns
+all four bytes the declared cell scope; `physical_noninterference` preserves
+results and updated visible bytes. Word width is a static source obligation;
+`wide_write_is_not_source_write` proves it cannot be omitted. No fit, permission
+or version test is executed on a memory access.
+
+`Core/WordRunning.lean` defines byte executions with original bindings,
+operations, publication, residency and retirement, without a second logical
+heap. `project_step` derives the calculus's transition from the actual byte
+update; post-state agreement is not an admission assumption.
+`byte_trace_equivalence` constructs a fixed-configuration run on the same byte
+states and complete trace, and also derives the original calculus's version
+consistency. `infinite_byte_consistency` proves both readings for infinite
+interleavings. The current fragment uses nonoverlapping 32-bit cells and
+sequential consistency. Arbitrary unaligned/overlapping C objects, native
+allocation/lifetime, weak memory and source/JIT extraction stay outside it.
