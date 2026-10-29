@@ -123,15 +123,27 @@ word declared_view(const struct member *p) { return p->value; }
         assert any((functions[name][0], role, 0) in tags for role in ('arg:untrusted', 'arg:nonnull')), name
         proto = functions[name][1]
         _, parameter = struct.unpack('<II', proto['payload'][:8])
-        assert types[parameter]['kind'] == 2 and types[parameter]['target'] == 0, name
+        assert types[parameter]['kind'] == 2, name
+        if name == 'view_inside':
+            # A matching native record with a fixed, required scalar read now
+            # keeps its read-only contract. The out-of-record controls above
+            # still erase identity and gain no record access authority.
+            assert (functions[name][0], 'arg:nonnull', 0) in tags
+            assert (functions[name][0], 'arg:readonly', 0) in tags
+            target = types[parameter]['target']
+            while types[target]['kind'] in (8, 9, 10, 11):
+                target = types[target]['target']
+            assert types[target]['kind'] == 4 and types[target]['name'] == 'member'
+        else:
+            assert types[parameter]['target'] == 0, name
     for offset in (0,8):
         _, parameter=struct.unpack_from('<II',functions['described_forward'][1]['payload'],offset)
         assert types[parameter]['kind']==2 and types[parameter]['target']==0
     assert (functions['described_forward'][0],'arg:untrusted',1) in tags
     assert (functions['read_volatile_primitive'][0], 'arg:nonnull', 0) in tags
-    # A matching native record also supplies no capability to a closed scalar
-    # reader. Its logical source identity remains in the linking metadata.
-    assert re.search(r'^define[^\n]*@view_inside\([^\n]*!ebpfos.source.value-abi', ir, re.M)
+    # Erased out-of-record views still retain their source identity for
+    # linking. The bounded view keeps its ordinary record description.
+    assert re.search(r'^define[^\n]*@view_before\([^\n]*!ebpfos.source.value-abi', ir, re.M)
     for name in ('write_view', 'escape_view', 'declared_view'):
         _, parameter = struct.unpack('<II', functions[name][1]['payload'][:8])
         target = types[parameter]['target']

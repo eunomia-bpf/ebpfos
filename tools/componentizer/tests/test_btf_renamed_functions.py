@@ -79,8 +79,16 @@ def main():
             function=next(t for t in types.values() if t['kind']==12)
             prototype=types[function['target']]
             pointer=types[struct.unpack_from('<II',prototype['payload'])[1]]
-            assert pointer['kind']==2 and pointer['target']==0, (label,pointer)
-            assert 'ebpfos.source.value-abi' in run(label+'-source-contract',['llvm-dis-18',a.out/(label+'.bc'),'-o','-'])
+            assert pointer['kind']==2, (label,pointer)
+            if pointer['target']:
+                # A fixed scalar read retains a read-only memory contract,
+                # including when its source record differs from native BTF.
+                # It gains no native trusted-pointer authority.
+                roles={t['name']for t in types.values()if t['kind']==17 and t['target']in primary}
+                assert {'arg:nonnull','arg:readonly'}<=roles, (label,roles)
+                assert 'arg:trusted'not in roles
+            else:
+                assert 'ebpfos.source.value-abi' in run(label+'-source-contract',['llvm-dis-18',a.out/(label+'.bc'),'-o','-'])
         if a.baseline_plugin and (label in ('wrong-field','no-native-symbol') or label.startswith('linked-')):
             previous = json.loads(run(label + '-baseline', ['opt-18', '-load-pass-plugin=' + str(a.baseline_plugin.resolve()),
                 '-passes=ebpfos-btf-call-types,verify', a.out / (label + '.ll'), '-disable-output'], env))

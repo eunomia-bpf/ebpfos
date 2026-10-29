@@ -10,10 +10,13 @@
 #define L6_COST 0x605
 #define L6_ORPHAN 0x606
 #define L6_INNER 0x607
+#define L6_CURRENT 0x608
+#define L6_RESERVED 0x609
 struct l6_cost {
  __u64 native_ns, cached_ns, iterations, result;
  __u64 native_cycles, cached_cycles, native_instructions, cached_instructions;
  __u64 native_enabled, native_running, cached_enabled, cached_running;
  __u64 order;
+ __u64 bound_fields;
 };
 #endif

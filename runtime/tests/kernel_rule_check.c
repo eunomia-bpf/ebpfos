@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #define _GNU_SOURCE
 #include "../link/kernel_rule.h"
+#include "../link/cgroup_rule.h"
 #include "../link/entry_bpf.h"
 #include "kernel_rule_fixture.h"
 #include <bpf/bpf.h>
@@ -18,6 +19,7 @@
 #include <sys/stat.h>
 #include <sys/sysmacros.h>
 #include <sys/syscall.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 static FILE *checks;
@@ -30,6 +32,16 @@ static void write_text(const char *path, const char *value)
 {
  int fd = open(path, O_WRONLY);check("write_open", fd >= 0, 1);
  check("write", write(fd, value, strlen(value)), strlen(value));close(fd);
+}
+static int wait_task_ready(void)
+{
+ for(int attempt=0;attempt<500;++attempt){
+  FILE *input=fopen("/sys/module/kernel_rule_fixture/parameters/task_ready","r");
+  int ready=0;if(input){if(fscanf(input,"%d",&ready)!=1)ready=0;fclose(input);}
+  if(ready)return 1;
+  usleep(10000);
+ }
+ return 0;
 }
 static int module_btf(void)
 {
@@ -79,6 +91,7 @@ static int object(void)
 {int fd=open("/dev/l6-rules",O_RDWR);check("open",fd>=0,1);return fd;}
 static uint32_t sampling_hash(uint64_t identity)
 {return (identity * UINT64_C(0x61c8864680b583eb)) >> 32;}
+#include "kernel_rule_context_check.h"
 int main(void)
 {
  checks=fopen("/output/checks.csv","w");if(!checks)return 2;fputs("check,expected,actual,passed\n",checks);
@@ -215,24 +228,121 @@ int main(void)
  check("restored_set_boundary",ioctl(plain,L6_QUIESCENT,0),0);check("restored_second_set",ioctl(plain,L6_STEP,0),217);
  close(link);check("last_close_boundary",ioctl(plain,L6_QUIESCENT,0),0);check("last_close_rollback",ioctl(plain,L6_STEP,0),17);
  close(second);close(joined);close(empty);close(other_map);close(next_map);close(next_programs[0]);close(next_programs[1]);
+ /* The real x64 task table is a binding point too. No ioctl chooses its
+  * version; rule publication and ordinary cgroup movement arm it. */
+ int syscall_source=btf__find_by_name_kind(base,"__x64_sys_getpgid",BTF_KIND_FUNC);
+ check("syscall_source",syscall_source>0,1);uint32_t syscall_id=syscall_source;
+ int task_program=rt_native_program_load(btf,btf__find_by_name_kind(types,"l6_task_canary",BTF_KIND_FUNC),"l6_syscall");
+ check("syscall_version",task_program>=0,1);
+ struct bpf_kernel_rule_version task_version=version;
+ task_version.function_count=1;task_version.function_btf_ids=(uintptr_t)&syscall_id;
+ task_version.function_prog_fds=(uintptr_t)&task_program;
+ long native_group=syscall(SYS_getpgid,0);
+ link=rt_kernel_rule_link(cg_rule,&task_version,1);check("task_rule_create",link>=0,1);
+ epoch=link_info(link).kernel_rule.epoch;
+ struct bpf_kernel_rule_version function_only_version=task_version;
+ function_only_version.operations_count=0;
+ check("task_overlapping_rule_refused",rt_kernel_rule_link(cg_rule,&function_only_version,1),-1);
+ check("task_overlapping_rule_errno",errno,EBUSY);
+ check("task_overlap_preserves_epoch",link_info(link).kernel_rule.epoch,epoch);
+ int control_source=btf__find_by_name_kind(base,"__x64_sys_bpf",BTF_KIND_FUNC);
+ check("task_control_source",control_source>0,1);uint32_t control_id=control_source;
+ struct bpf_kernel_rule_version control_version=task_version;
+ control_version.operations_count=0;control_version.function_btf_ids=(uintptr_t)&control_id;
+ check("task_control_replacement_refused",rt_kernel_rule_link(cg_rule,&control_version,1),-1);
+ check("task_control_replacement_errno",errno,EBUSY);
+ check("task_peer_native",syscall(SYS_getpgid,0),native_group);
+ write_text("/sys/fs/cgroup/canary/cgroup.procs",pid);
+ check("task_cgroup_canary",syscall(SYS_getpgid,0),100001);
+ int other_source=btf__find_by_name_kind(base,"__x64_sys_getsid",BTF_KIND_FUNC);
+ check("task_disjoint_source",other_source>0,1);uint32_t other_syscall_id=other_source;
+ long native_session=syscall(SYS_getsid,0);
+ struct bpf_kernel_rule_version other_task_version=task_version;
+ other_task_version.operations_count=0;other_task_version.function_btf_ids=(uintptr_t)&other_syscall_id;
+ int other_task_link=rt_kernel_rule_link(cg_rule,&other_task_version,1);
+ check("task_disjoint_rule",other_task_link>=0,1);
+ check("task_disjoint_syscall",syscall(SYS_getsid,0),100001);
+ check("task_composed_syscall",syscall(SYS_getpgid,0),100001);
+ check("task_disjoint_remove",bpf_link_detach(other_task_link),0);close(other_task_link);
+ check("task_disjoint_rollback",syscall(SYS_getsid,0),native_session);
+ check("task_remaining_syscall",syscall(SYS_getpgid,0),100001);
+ int task_object=object();check("task_inner_object",ioctl(task_object,L6_STEP,0),117);
+ check("task_existing_operations_api",ioctl(task_object,L6_CURRENT,0),117);
+ check("task_reserved_operations_api",ioctl(task_object,L6_RESERVED,0),117);
+ check("task_prepare_async",ioctl(task_object,L6_PREPARE,0),0);
+ int child=fork();check("task_fork",child>=0,1);
+ if(!child)_exit(syscall(SYS_getpgid,0)==100001?0:3);
+ int child_status;check("task_wait",waitpid(child,&child_status,0),child);
+ check("task_child_inherits_rule",child_status,0);
+ int legacy_group=open("/sys/fs/cgroup/canary",O_RDONLY|O_DIRECTORY);
+ check("legacy_group_fd",legacy_group>=0,1);
+ check("task_conflicting_legacy_refused",rt_entry_link_create_cgroup(legacy_group,&syscall_id,&task_program,1),-1);
+ check("task_conflicting_legacy_errno",errno,EBUSY);
+ int none=constant_rule(0);
+ write_text("/sys/module/kernel_rule_fixture/parameters/task_hold","1");
+ child=fork();check("task_sleeping_fork",child>=0,1);
+ if(!child){long old_result=syscall(SYS_getpgid,0),next_result=syscall(SYS_getpgid,0);_exit(old_result==100001&&next_result==native_group?0:4);}
+ check("task_sleeping_frame_ready",wait_task_ready(),1);
+ check("task_rule_update",rt_kernel_rule_update(link,none,cg_rule),0);
+ check("task_update_native",syscall(SYS_getpgid,0),native_group);
+ write_text("/sys/module/kernel_rule_fixture/parameters/task_hold","0");
+ check("task_sleeping_wait",waitpid(child,&child_status,0),child);
+ check("task_sleeping_operation_keeps_version",child_status,0);
+ check("task_existing_operations_updated",ioctl(task_object,L6_CURRENT,0),17);
+ check("task_reserved_operations_updated",ioctl(task_object,L6_RESERVED,0),17);
+ check("task_async_keeps_operation",ioctl(task_object,L6_ASYNC,0),110);
+ check("task_object_boundary",ioctl(task_object,L6_QUIESCENT,0),0);
+ check("task_object_updated",ioctl(task_object,L6_STEP,0),17);
+ check("task_rule_restore",rt_kernel_rule_update(link,cg_rule,none),0);
+ check("task_restored_canary",syscall(SYS_getpgid,0),100001);
+ write_text("/sys/fs/cgroup/cgroup.procs",pid);
+ check("task_move_native",syscall(SYS_getpgid,0),native_group);
+ write_text("/sys/fs/cgroup/canary/cgroup.procs",pid);
+ check("task_move_canary",syscall(SYS_getpgid,0),100001);
+ check("task_rule_remove",bpf_link_detach(link),0);
+ check("task_rule_rollback",syscall(SYS_getpgid,0),native_group);close(link);
+ int legacy=rt_entry_link_create_cgroup(legacy_group,&syscall_id,&task_program,1);
+ check("legacy_still_available",legacy>=0,1);
+ check("task_conflicting_rule_refused",rt_kernel_rule_link(cg_rule,&task_version,1),-1);
+ check("task_conflicting_rule_errno",errno,EBUSY);
+ check("legacy_detach",bpf_link_detach(legacy),0);close(legacy);close(legacy_group);
+ link=rt_kernel_rule_link(cg_rule,&task_version,1);check("task_after_legacy",link>=0,1);
+ check("task_last_close_canary",syscall(SYS_getpgid,0),100001);close(link);
+ check("task_last_close_rollback",syscall(SYS_getpgid,0),native_group);
+ write_text("/sys/fs/cgroup/cgroup.procs",pid);
+ close(none);close(task_object);close(task_program);
+ context_checks(base,types,btf,&version,syscall_id);
+ /* Select a different operations-map object containing the exact native
+  * bodies. The timing comparison therefore exercises an actual selected
+  * version with identical called code, rather than an empty selection. */
+ const char *cost_bodies[]={"l6_step_original","l6_poll_original"};int cost_programs[2];
+ for(int i=0;i<2;++i){cost_programs[i]=rt_native_program_load(btf,btf__find_by_name_kind(types,cost_bodies[i],BTF_KIND_FUNC),cost_bodies[i]);check("cost_native_version",cost_programs[i]>=0,1);value[i]=cost_programs[i];}
+ int cost_map=rt_operations_map_create(btf,type,variable,16,"l6_cost");check("cost_version_table",cost_map>=0,1);
+ check("populate_cost_table",bpf_map_update_elem(cost_map,&key,value,BPF_ANY),0);
+ struct bpf_kernel_rule_version cost_version={.operations_count=1,.operations_fds=(uintptr_t)&cost_map};
+ int cost_rule=constant_rule(1);link=rt_kernel_rule_link(cost_rule,&cost_version,1);
+ check("cost_rule_link",link>=0,1);check("cost_object_boundary",ioctl(plain,L6_QUIESCENT,0),0);
  struct l6_cost cost;FILE *timings=fopen("/output/cost.csv","w");
- fputs("trial,order,iterations,native_ns,cached_ns,native_cycles,cached_cycles,native_instructions,cached_instructions,native_enabled,native_running,cached_enabled,cached_running,result\n",timings);
+ fputs("trial,order,iterations,native_ns,cached_ns,native_cycles,cached_cycles,native_instructions,cached_instructions,native_enabled,native_running,cached_enabled,cached_running,result,bound_fields\n",timings);
  for(int i=0;i<32;++i){
   cost=(struct l6_cost){.iterations=100000,.order=i&1};
   check("cached_cost",ioctl(plain,L6_COST,&cost),0);
   check("native_counter_active",cost.native_cycles>0&&cost.native_instructions>0&&cost.native_running==cost.native_enabled,1);
   check("cached_counter_active",cost.cached_cycles>0&&cost.cached_instructions>0&&cost.cached_running==cost.cached_enabled,1);
   check("cost_result",cost.result,UINT64_C(5000950000));
-  fprintf(timings,"%d,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu\n",i,
+  check("cost_selected_map",cost.bound_fields,2);
+  fprintf(timings,"%d,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu\n",i,
    (unsigned long long)cost.order,(unsigned long long)cost.iterations,
    (unsigned long long)cost.native_ns,(unsigned long long)cost.cached_ns,
    (unsigned long long)cost.native_cycles,(unsigned long long)cost.cached_cycles,
    (unsigned long long)cost.native_instructions,(unsigned long long)cost.cached_instructions,
    (unsigned long long)cost.native_enabled,(unsigned long long)cost.native_running,
    (unsigned long long)cost.cached_enabled,(unsigned long long)cost.cached_running,
-   (unsigned long long)cost.result);
+   (unsigned long long)cost.result,(unsigned long long)cost.bound_fields);
  }
  fclose(timings);
+ check("cost_rule_remove",bpf_link_detach(link),0);close(link);close(cost_rule);close(cost_map);
+ close(cost_programs[0]);close(cost_programs[1]);
  /* The upstream verifier must reject writes and out-of-context reads. */
  struct bpf_insn invalid[]={INS(BPF_ST|BPF_MEM|BPF_DW,1,0,0,1),INS(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,0),INS(BPF_JMP|BPF_EXIT,0,0,0,0)};
  char log[65536]={};check("context_write_refused",rt_kernel_rule_load(invalid,3,log,sizeof(log),"bad_write"),-1);

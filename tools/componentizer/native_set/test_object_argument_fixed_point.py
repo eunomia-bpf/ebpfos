@@ -33,7 +33,9 @@ long explicit_read(struct scalar *p __attribute__((btf_decl_tag("arg:untrusted")
   records=btf_types(a.out/(label+'.o'));names={i:x['name']for i,x in records.items()if x['kind']==12};tags.append({(names.get(x['target']),x['name'],struct.unpack('<i',x['payload'])[0])for x in records.values()if x['kind']==17})
  expected={('unseeded','arg:trusted',0),('outer','arg:trusted',0)}
  assert expected<=tags[1],tags
- assert ('read_only','arg:untrusted',0)in tags[1]and('explicit_read','arg:untrusted',0)in tags[1]
+ assert ('read_only','arg:nonnull',0)in tags[1]and('read_only','arg:readonly',0)in tags[1]
+ assert ('explicit_read','arg:untrusted',0)in tags[1]
+ assert ('read_only','arg:trusted',0)not in tags[1]
  assert ('explicit_read','arg:trusted',0)not in tags[1]
  if a.counterexample:
   assert not expected<=tags[0]and counts[1]>0,(counts,tags)

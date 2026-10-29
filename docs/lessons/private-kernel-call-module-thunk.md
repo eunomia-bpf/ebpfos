@@ -1,5 +1,12 @@
 # A private native call referenced an unavailable module thunk
 
+L6 repeated the export-file mismatch after adding its task-decision API:
+the completed image and `vmlinux.symvers` exported the symbol, while an older
+`Module.symvers` made fixture modpost report it undefined. Running the normal
+kernel `modules` target refreshes the combined table. The initial failure
+and repair remain under `results/latebind-l6/{fixture-task-final-build,kernel-task-modules-build,fixture-task-retry-build}.log`.
+No modpost error was suppressed and no substitute export was invented.
+
 The AOTLINK call-probe build initially reported ordinary exported functions
 as undefined because a `bzImage vmlinux` build supplies `vmlinux.symvers`,
 not the combined `Module.symvers`. Supplying that actual kernel export file

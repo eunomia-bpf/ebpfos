@@ -4,8 +4,10 @@
 #include <linux/bpf_operations.h>
 #include <linux/ebpfos_operations.h>
 #include <linux/ebpfos_rule_cache.h>
+#include <linux/ebpfos_task_rule.h>
 #include <linux/btf_ids.h>
 #include <linux/completion.h>
+#include <linux/delay.h>
 #include <linux/etherdevice.h>
 #include <linux/fs.h>
 #include <linux/miscdevice.h>
@@ -15,6 +17,7 @@
 #include <linux/slab.h>
 #include <linux/uaccess.h>
 #include <net/net_namespace.h>
+#include <asm/ptrace.h>
 #include "kernel_rule_fixture.h"
 #define BODY __attribute__((__noinline__,optnone)) __visible
 struct l6_object;
@@ -34,9 +37,17 @@ struct l6_object {
 static struct net_device *network;
 static atomic64_t object_ids = ATOMIC64_INIT(0);
 static u32 methods_type;
+static int task_hold;
+static atomic_t task_ready = ATOMIC_INIT(0);
+module_param(task_hold, int, 0600);
+static int task_ready_get(char *buffer, const struct kernel_param *unused)
+{ return scnprintf(buffer, PAGE_SIZE, "%d\n", atomic_read(&task_ready)); }
+static const struct kernel_param_ops task_ready_ops = {.get=task_ready_get};
+module_param_cb(task_ready, &task_ready_ops, NULL, 0400);
 long l6_step_original(struct l6_object *, long);
 long l6_step_canary(struct l6_object *, long);
 long l6_step_next(struct l6_object *, long);
+long l6_task_canary(const struct pt_regs *);
 int l6_poll_original(struct napi_struct *, int);
 int l6_poll_canary(struct napi_struct *, int);
 int l6_poll_next(struct napi_struct *, int);
@@ -49,6 +60,15 @@ static int complete_poll(struct napi_struct *napi, int value)
 BODY long l6_step_original(struct l6_object *object, long value) { return value + 10; }
 BODY long l6_step_canary(struct l6_object *object, long value) { return value + 110; }
 BODY long l6_step_next(struct l6_object *object, long value) { return value + 210; }
+BODY long l6_task_canary(const struct pt_regs *regs)
+{
+ if (READ_ONCE(task_hold)) {
+  atomic_set(&task_ready, 1);
+  while (READ_ONCE(task_hold)) msleep(10);
+  atomic_set(&task_ready, 0);
+ }
+ return 100001;
+}
 BODY int l6_poll_original(struct napi_struct *napi, int budget) { return complete_poll(napi, 10); }
 BODY int l6_poll_canary(struct napi_struct *napi, int budget) { return complete_poll(napi, 110); }
 BODY int l6_poll_next(struct napi_struct *napi, int budget) { return complete_poll(napi, 210); }
@@ -73,7 +93,7 @@ static long unresolved_step(struct l6_object *object, long value)
 {
  int error;
  ebpfos_rule_context(&object->cache.context, object->identity, L6_STEP);
- error = ebpfos_rule_cache_resolve(&object->cache, NULL, GFP_KERNEL);
+ error = ebpfos_rule_cache_resolve(&object->cache, ebpfos_task_rule_decision(), GFP_KERNEL);
  return error ? error : object->methods->step(object, value);
 }
 static const struct l6_methods l6_resolver = {.step=unresolved_step,.poll=l6_poll_original};
@@ -147,6 +167,7 @@ static int measure_cost(struct l6_object *object, void __user *output)
  instructions = perf_event_create_kernel_counter(&attr, -1, current, NULL, NULL);
  if (IS_ERR(instructions)) {error = PTR_ERR(instructions);goto release_cycles;}
  selected = object->methods;
+ cost.bound_fields = object->cache.operations ? ebpfos_operations_bound(object->cache.operations) : 0;
  perf_event_enable(cycles);perf_event_enable(instructions);
  /* Native publication and rule publication use the SAME object field,
   * loop, code address and data placement. Alternate which runs first. */
@@ -181,6 +202,19 @@ static long command(struct file *file, unsigned int number, unsigned long argume
  }
  switch (number) {
  case L6_STEP: result = object->methods->step(object, 7);break;
+ case L6_CURRENT: {
+  struct ebpfos_operations *operations = ebpfos_operations_current(&l6_original,
+   methods_type, sizeof(l6_original), THIS_MODULE);
+  const struct l6_methods *methods = operations ? ebpfos_operations_table(operations) : &l6_original;
+  result = methods->step(object, 7);ebpfos_operations_put(operations);break;
+ }
+ case L6_RESERVED: {
+  struct ebpfos_operations_owner *owner = ebpfos_operations_reserve(methods_type, GFP_KERNEL);
+  const struct l6_methods *methods;
+  if (IS_ERR(owner)) {result = PTR_ERR(owner);break;}
+  methods = ebpfos_operations_resolve(owner, &l6_original);
+  result = methods->step(object, 7);ebpfos_operations_owner_put(owner);break;
+ }
  case L6_INNER: {
   struct ebpfos_rule_cache inner_cache;
   const struct l6_methods *inner;

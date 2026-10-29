@@ -7,16 +7,25 @@ The kernel implementation is `kernel/kernel/ebpfos/kernel_rule.c`.
 
 A rule reads a read-only context of scalar identities and returns a prepared
 set ID: zero or an unlisted ID is the empty set, and ID `i` selects entry
-`i-1`. A set contains the versions in its generated operations maps. Versions
+`i-1`. A set contains generated operations maps and optional syscall graphs.
+For a syscall graph, `function_btf_ids` names actual vmlinux functions and
+`function_prog_fds` supplies their versions. The existing entry ABI checks
+admit the complete graph; its syscall roots fill the task table. `bpf` itself
+cannot be replaced. A graph with no syscall root refuses. Versions
 have no cgroup or object attachment. Alternative sets within one rule may
 replace the same table. Separate rules own disjoint tables; an overlapping
-rule refuses with `EBUSY` before publication. This preserves the existing L4
+rule refuses with `EBUSY` before publication. Syscall roots have the same
+exclusive ownership across rules. This preserves the existing L4
 whole-table ownership limit; selected fields can be combined in one map.
 There are at most 32 prepared sets per rule. Updating the program keeps these
 sets and advances the epoch; creating or removing a rule advances it too.
-Rule programs have no helpers or map inputs. External BTF data refuses at
-link time, and the verifier refuses kfunc calls, so choices come from the
-supplied context. Rules cannot use the trusted load path.
+Rule programs have no classic helpers or map inputs. External BTF data
+refuses at link time. The verifier admits only the read-only context kfuncs
+`bpf_kernel_rule_task_under(ctx, root)` and
+`bpf_kernel_rule_cgroup_under(ctx, root)`; every other kfunc refuses. Both
+queries use the supplied operation's identity, including when it differs
+from the worker executing the resolver. Rules cannot use the trusted load
+path. Process roots use global process IDs, like the context's task identity.
 
 The kernel's decision record retains the exact rule generations and their
 tables. A caller resolves once at its outer operation boundary, passes that
@@ -33,12 +42,30 @@ resolver table if the epoch changed. It does no work on ordinary calls.
 The owner supplies the operation context at resolution; its object identity
 and sampling hash stay stable across re-resolution.
 
-This is the rule and cache mechanism, not general Linux lifecycle coverage.
+The x64 task table uses typed first-use resolver entries. Updating or removing
+a rule, moving a task between cgroups, replacing its namespaces, or changing
+its ancestry requests invalidation at return to user mode. Reparenting also
+invalidates descendants whose immediate parent did not change. Fork starts with a
+resolver for the child's context. Cached calls use the existing task table
+lookup. An active syscall graph retains the complete decision, which inner
+bindings can obtain through `ebpfos_task_rule_decision()`. The existing
+operations lookup and reserve/resolve interfaces inherit that decision.
+Object-only rules resolve at their object binding instead of retaining a
+task choice. The old L3 publisher and syscall rules exclude one another at
+link time while the old path remains.
+
+`cgroup_rule.c` constructs a verified cgroup-ancestry predicate and an ordinary
+rule link. It reads the cgroup directory's identity, then closes the policy
+program FD after creating the link. No cgroup FD is supplied as a version's
+attachment target. `rt_cgroup_rule_program` can instead return a program
+selecting another prepared set for `BPF_LINK_UPDATE`.
+
+General Linux object lifecycle coverage remains open.
 The focused fixture supplies an operation mutex and an explicit safe
-boundary, and passes its decision to an actual NET_RX NAPI callback. Task
-syscall boundaries, arbitrary file/inode/socket/scheduler objects, shared
+boundary, and passes its decision to an actual NET_RX NAPI callback.
+Arbitrary file/inode/socket/scheduler objects, shared
 generated-table slots, and general work/timer/bio registration still need
 their production integration. The existing L3 path remains until the rule
-path covers it. The default context's process field identifies the parent
-process; arbitrary process-subtree matching also remains to be implemented.
+path covers it. The scalar `process_subtree` field identifies the immediate
+parent; use the context query for arbitrary process ancestry.
 These limits keep L6 open in `docs/implementation.md`.

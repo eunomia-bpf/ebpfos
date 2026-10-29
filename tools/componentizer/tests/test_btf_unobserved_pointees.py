@@ -85,7 +85,14 @@ def main():
     for name in ('called_callback', 'captured_callback', 'encoded_callback', 'ordered_incomplete',
                  'required', 'tagged', 'explicit_contract', 'other_contract'):
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
-    assert not any(t['name'] in ('arg:trusted', 'arg:nonnull') for t in types.values() if t['kind'] == 17)
+    # The observed fixed scalar reader now keeps a native read-only contract.
+    # None of the ignored/compared pointer controls gains that authority.
+    reader = functions['read_record'][0]
+    assert (reader, 'arg:nonnull', 0) in tags
+    assert (reader, 'arg:readonly', 0) in tags
+    assert not any(role == 'arg:trusted' or
+                   (role == 'arg:nonnull' and (target, index) != (reader, 0))
+                   for target, role, index in tags)
     before = sections((a.out / 'before.o').read_bytes())[1]
     after = sections((a.out / 'after.o').read_bytes())[1]
     assert all(data == after[name][1] for name, (header, data) in before.items() if header[2] & 4)

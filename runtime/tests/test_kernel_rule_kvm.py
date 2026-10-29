@@ -69,6 +69,16 @@ exit "$rc"
             'rule_kfunc_refused', 'same_table_rule_refused',
             'disjoint_table_rule', 'joined_first_table', 'joined_second_table',
             'context_from_first_use',
+            'task_cgroup_canary', 'task_child_inherits_rule', 'task_rule_rollback',
+            'task_last_close_rollback',
+            'task_async_keeps_operation', 'task_move_native', 'task_move_canary',
+            'task_sleeping_operation_keeps_version',
+            'context_subtree_grandchild', 'context_subtree_reparent',
+            'context_subtree_async', 'context_cgroup_descendant',
+            'context_cgroup_async', 'context_cgroup_orphan_native',
+            'context_fake_pointer_refused',
+            'task_existing_operations_api', 'task_reserved_operations_api',
+            'task_existing_operations_updated', 'task_reserved_operations_updated',
             'context_write_refused', 'context_overread_refused'} <= names
     links = json.loads(read('links.json'))
     rules = [link for link in links if link['type'] == 'kernel_rule']
@@ -76,6 +86,7 @@ exit "$rc"
     assert not rules[0]['detached']
     cost = list(csv.DictReader(io.StringIO(read('cost.csv'))))
     assert len(cost) == 32 and all(int(row['iterations']) == 100_000 for row in cost)
+    assert all(int(row['bound_fields']) == 2 for row in cost)
     assert {row['order'] for row in cost} == {'0', '1'}
     for name in ('checks.csv', 'sampling.csv', 'cost.csv', 'links.json'):
         (output / name).write_text(read(name))

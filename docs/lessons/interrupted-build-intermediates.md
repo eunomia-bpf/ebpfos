@@ -1,5 +1,15 @@
 # An interrupted incremental build left unusable kernel products
 
+L6 repeated the preserved-timestamp case when copying an edited source into
+its protected build tree after the preceding build had already compiled that
+file. `copy2` kept a source timestamp older than the old object. KVM reached
+the new task binding but its operations lookup still ran the old body
+(`results/latebind-l6/kvm-8/`). The retained
+`results/latebind-l6/stale-operations-disassembly.txt` shows that body. Refresh
+the changed C inputs' timestamps before the ordinary incremental build;
+the repair is recorded in `kernel-task-fresh-overlay-build.log`. A successful
+link alone did not establish that the intended edit was compiled.
+
 Existing generated output is not necessarily a completed build product. Reusing an interrupted intermediate or an image without source dependencies can fail or run stale code.
 
 The [October26 protocol-loop candidate/CSVs](../../experiments/u-imports/protocol-loops-20261026/analysis.md) repeats this with a truncated `vmlinux.bin.xz`: resuming Kbuild exits zero but packages a 461 KiB image that never reaches Linux. Preserve that image and remove only the owned compressed intermediate before rebuilding. The repaired stream decodes exactly to `vmlinux.bin`; its four trailing bytes are Linux's uncompressed-size suffix, so plain `xz -t` alone misleadingly reports an unexpected end even for the complete stream. The repaired image reaches the verifier. Later stalled execution is a separate updater-affinity mistake, retained alongside the successful paired KVM controls; neither failed attempt is an admission or execution result.
