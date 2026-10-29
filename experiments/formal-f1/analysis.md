@@ -1,5 +1,42 @@
 # F1: local obligations and composition
 
+The one-buffer transfer theory is merged in
+`c42d9abe605a24ade993ca4de65fee67b6080378`. `InPlace.execute` reads and
+writes the current byte heap; it needs no physical source snapshot.
+`input_frame`, `refines` and `snapshot` derive exact immutable-source
+specification agreement from a static no-earlier-write/later-read condition.
+`terminates/remaining` count actual modeled word stores. The checked
+wrong-order witnesses lose original values when snapshot order is reused
+with overlapping source and target bytes.
+
+`grow_safe/compact_safe` discharge ordering for arbitrary finite arrays,
+high-to-low for expansion and low-to-high for compaction.
+`grow_snapshot/compact_snapshot`, word/frame/length results and
+`grow_bounds/compact_bounds` cover every field, every surrounding byte and
+all source/target cells within the declared arenas. This remains a stopped
+32-bit-cell algorithm; native machine-address fit, capacity/lifetime,
+pointer graphs, compiler extraction, JIT and weak-memory correspondence
+remain interfaces. Compaction preserves unused current tail capacity; it
+does not implicitly restore that capacity to an old zero state.
+
+Final `make formal` and frozen-source KVM compilation pass under
+`results/formal-inplace-bounds/proof/`. The earlier order-only guest and
+its source recipe are retained separately. The fresh root suite's host
+phase passes 1615 tests (10 skips, 85 deselections), while its compiler
+phase finds 10 missing-input failures: the catalog still named a retired
+`.build/wk-link-image/image/vmlinux`. Input repair
+`487c80eaf964178dcbc3612377347da2848df20b` selects the current full image
+and retains original LLVM helper IR with copied BTF for the stock-helper
+case. The affected-case retry passes nine runnable cases; its remaining
+helper failure then passes with the proper source IR fixture. Together
+with the unchanged initial 336 compiler passes, all 346 supported cases
+pass; 201 remain unsupported. The original failure and both retry logs are
+retained, not presented as an uninterrupted successful root command.
+No compiler matcher, kernel rule or original source body was weakened.
+F2 next connects one-buffer preparation, current-data return and explicit
+clearing of retired capacity where a stronger old representation needs it.
+
+
 Finite transfer code is merged in `9e4c489670d0d5f7be0ba97f8c66eead8a2e4826`.
 `FiniteTransfer.written`, `unwritten`, `byte_frame`, `append` and `commute`
 prove exact fields, surrounding bytes and disjoint immutable-source plan
