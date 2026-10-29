@@ -1151,3 +1151,10 @@ Recorded 2026-10-29.
 - docs/measurement.md now fixes one definition, one command (`tools.eval measure`) and one owner (WK). It runs at item completion or at most daily, and other lanes use focused tests.
 - Changes need operator approval.
 - Item M1 implements this and explains the verified drop.
+
+> 口径的话可以报5-6个数字, 但必须统一框架做? 禁止做机制的 agent 来做统计和测量/ 不能要求 agent 报数?
+
+Recorded 2026-10-29.
+- docs/measurement.md now fixes the six numbers: definitions, compiled, running as eBPF from boot, verified, live-replaceable and native by cause.
+- MEASURE runs the one command; it is a dedicated agent that builds no mechanism.
+- Mechanism agents no longer measure or report counts, and the coordinator's tasks no longer ask them to.

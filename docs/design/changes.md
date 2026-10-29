@@ -124,3 +124,5 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
   - There is one command and one owner, WK, which runs it when an item finishes or at most daily.
   - Other numbers are diagnostics.
   - Changes need operator approval.
+
+- **2026-10-29** (operator: "口径的话可以报5-6个数字, 但必须统一框架做? 禁止做机制的 agent 来做统计和测量/ 不能要求 agent 报数?"): coverage is reported as six numbers from one framework: definitions, compiled, running as eBPF from boot, verified, live-replaceable and native by cause. A dedicated MEASURE agent, which builds no mechanism, runs the one command. Mechanism agents neither measure nor report counts, and tasks do not ask them for counts.
