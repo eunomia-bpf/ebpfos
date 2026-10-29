@@ -4,6 +4,18 @@ Linux uses linker symbols to identify boundaries and numeric addresses without d
 
 ## What happened
 
+The C5 recurrence retained a comparison-only compiler audit for these scalar
+imports and required byte-array declarations and an address within a section's
+extent. Source stores, scalar arguments and padded boundary labels such
+as `__end_rodata` therefore failed before the verifier could type their uses.
+The generic import now preserves the real linker value as an upstream
+const-void ksym, with no memory extent or callable prototype; source global
+mutability remains unchanged. The real KVM controls execute numeric uses and
+reject scalar reads, writes and calls. The call control also found LLVM
+mistaking a data `GlobalAddress` for a direct function: only zero-offset
+function-typed symbols are direct, while data and interior function addresses
+emit callx. [Configuration and scope](../../experiments/p-compiler/c5/kernel-symbol-config.json).
+
 The completed 2026-10-05 round's two remaining missing-VAR failures were `alloc_vfsmnt`'s `__end_rodata` and `free_percpu`'s `__per_cpu_start`. The matching image already had **9,523 VARs /ten DATASECs /zero overlaps**; these boundary symbols were not missing variable definitions. [I Step 42](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md)
 
 [15d54c1c](https://github.com/eunomia-bpf/ebpfos/commit/15d54c1c), 2026-10-06, distinguished external unsized arrays backed by global, zero-sized `STT_NOTYPE` symbols in allocated sections of an executable image, with matching addresses and no BTF VAR. It bound those numeric values as scalars and retained all original loads/stores. A focused four-vCPU KVM fixture loaded and executed the address comparison; the stock verifier rejected a raw byte load with **R1 invalid mem access 'scalar'**, -13. Raw: `results/i-native-address-symbols-20261006.tar.gz`. [I Step 43](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md)

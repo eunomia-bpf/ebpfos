@@ -5,43 +5,15 @@
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/DIBuilder.h"
-#include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
-#include "llvm/IR/Operator.h"
 #include "llvm/Object/ELFObjectFile.h"
 #include "llvm/Support/JSON.h"
 
 namespace ebpfos::native_set {
-// A linker label denotes an address, not a C allocation. Its source uses must
-// end in comparisons: no load, store, escaping address or pointer recovery is
-// licensed by the typeless ksym interface. The ordinary verifier sees a scalar.
-inline bool comparedSymbolAddress(llvm::GlobalVariable &global) {
-  using namespace llvm;
-  SmallVector<Value *,16> pending{&global};SmallPtrSet<Value *,32> seen;
-  bool compared=false;
-  while(!pending.empty()) {
-    Value *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
-    for(User *user:value->users()) {
-      if(isa<ICmpInst>(user)) {compared=true;continue;}
-      if(auto *op=dyn_cast<Operator>(user)) {
-        unsigned opcode=op->getOpcode();
-        if(opcode==Instruction::ICmp) {compared=true;continue;}
-        if(opcode==Instruction::GetElementPtr || opcode==Instruction::PtrToInt ||
-            opcode==Instruction::BitCast ||
-            (op->getType()->isIntegerTy() && Instruction::isBinaryOp(opcode)) ||
-            (op->getType()->isIntegerTy() && (opcode==Instruction::Trunc ||
-             opcode==Instruction::ZExt || opcode==Instruction::SExt))) {
-          pending.push_back(op);continue;
-        }
-      }
-      if(isa<PHINode>(user) || isa<SelectInst>(user)) {pending.push_back(user);continue;}
-      if(isa<DbgInfoIntrinsic>(user))continue;
-      return false;
-    }
-  }
-  return compared;
-}
-
+// A linker label denotes its live native address, not a C allocation.
+// The upstream const-void ksym representation gives the verifier a scalar;
+// it grants no memory extent, pointer permission or callable prototype.
+// Keep source operations and let ordinary load-time checks decide their use.
 inline llvm::json::Array importKernelSymbolAddresses(llvm::Module &module,
     const ebpfos::BTF &types,const char *imagePath,bool opaqueAssembly) {
   using namespace llvm;
@@ -61,39 +33,42 @@ inline llvm::json::Array importKernelSymbolAddresses(llvm::Module &module,
     auto &entry=symbols[name->str()];++entry.first;
     object::ELFSymbolRef native(symbol);
     if(native.getELFType()!=ELF::STT_NOTYPE || native.getBinding()!=ELF::STB_GLOBAL ||
-        native.getSize() || *area==elf->section_end())continue;
-    auto address=symbol.getAddress();
-    if(!address) {consumeError(address.takeError());return rows;}
-    auto flags=object::ELFSectionRef(**area).getFlags();
-    uint64_t start=(**area).getAddress(),bytes=(**area).getSize();
-    entry.second=(flags&ELF::SHF_ALLOC) && !(flags&ELF::SHF_TLS) &&
-        *address>=start && *address-start<=bytes;
+        native.getSize())continue;
+    auto flags=symbol.getFlags();
+    if(!flags) {consumeError(flags.takeError());return rows;}
+    if(*flags&object::SymbolRef::SF_Undefined)continue;
+    // Linker boundary values can be rounded beyond their owning section,
+    // or absolute. They still name only scalar address bits, not storage.
+    if(*flags&object::SymbolRef::SF_Absolute) {entry.second=true;continue;}
+    if(*area==elf->section_end())continue;
+    auto areaFlags=object::ELFSectionRef(**area).getFlags();
+    entry.second=(areaFlags&ELF::SHF_ALLOC) && !(areaFlags&ELF::SHF_TLS);
   }
   DIBuilder debug(module,true);auto *fileInfo=debug.createFile("kernel-symbol-addresses","/");
   DICompileUnit *unit=nullptr;SmallPtrSet<DIGlobalVariableExpression *,16> removed;
   for(GlobalVariable &global:make_early_inc_range(module.globals())) {
     auto *array=dyn_cast<ArrayType>(global.getValueType());
     auto found=symbols.find(global.getName().str());
-    if(!array || array->getNumElements() || !array->getElementType()->isIntegerTy(8) ||
+    if(!array || array->getNumElements() ||
         !global.isDeclaration() || !global.hasExternalLinkage() || global.isThreadLocal() ||
         global.getAddressSpace() || global.isExternallyInitialized() ||
         global.getSection()==".ksyms" || found==symbols.end() ||
         found->second.first!=1 || !found->second.second ||
-        !types.find(BTF_KIND_VAR,global.getName()).empty() || !comparedSymbolAddress(global))continue;
+        !types.find(BTF_KIND_VAR,global.getName()).empty())continue;
     SmallVector<DIGlobalVariableExpression *,2> source;ebpfos::sourceGlobalDebug(global,source);
     if(any_of(source,[](auto *description) {
       return description->getExpression()->getNumElements() ||
           !description->getVariable()->getAnnotations().empty();
     }))continue;
     if(!unit)unit=debug.createCompileUnit(dwarf::DW_LANG_C11,fileInfo,
-        "live kernel address comparison",true,"",0);
+        "live kernel symbol address",true,"",0);
     // This is the upstream const-void ksym representation. libbpf resolves
     // the live address through kallsyms, including relocation; no native
     // numeric address or fabricated allocated VAR is embedded in the program.
     auto *description=debug.createGlobalVariableExpression(unit,global.getName(),
         global.getName(),fileInfo,0,debug.createQualifiedType(dwarf::DW_TAG_const_type,nullptr),
         false,false,debug.createExpression());
-    auto *replacement=new GlobalVariable(module,global.getValueType(),true,
+    auto *replacement=new GlobalVariable(module,global.getValueType(),global.isConstant(),
         GlobalValue::ExternalLinkage,nullptr,"");
     replacement->setSection(".ksyms");replacement->setAlignment(Align(1));
     replacement->addDebugInfo(description);replacement->takeName(&global);

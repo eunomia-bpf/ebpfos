@@ -1,0 +1,24 @@
+{
+  "tools/componentizer/native_set": [
+    "--work",
+    "/var/tmp/ebpfos-p/c5/kernel-symbol-v4",
+    "--out",
+    "/workspaces/repository/results/p-c5/kernel-symbol-v4",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/native-record-v2-image/bzImage",
+    "--vmlinux",
+    "/var/tmp/ebpfos-p/c4/result-kernel-build/vmlinux",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c5/linker-address-codegen-v1"
+  ],
+  "configuration": {
+    "class": "Kernel-global storage: linker labels with no C allocation",
+    "rule": "Emit the upstream const-void ksym representation for every use of a defined zero-sized global ELF linker label, including padded boundaries and absolute values. The verifier sees scalar address bits, with no extent, pointer permission or callable prototype. No runtime check is added.",
+    "kernel_image": "Preserved C4 native-record-v2 image; same source/build described in c4/native-record-config.json",
+    "cohort": "Latest completed p-native-record class table: 213 kernel-global failures in the 6829-function recorded comparison. WK measurement will re-rank later.",
+    "backend_rule": "A zero-offset FunctionType global is a direct call; data addresses and interior function addresses stay indirect and emit callx.",
+    "class_result": "Seven additional recorded functions clear the storage-binding pass, with zero losses across the 213-function recorded class. This is a storage-stage result, not a full compiler, Linux verification or whole-image admission count.",
+    "independent_members": "keep_label_addr is independently verified as a global member; zero static caller-context fallbacks in this fixture",
+    "full_suite": "results/p-c5/make-test-kernel-symbol-v2.log"
+  }
+}

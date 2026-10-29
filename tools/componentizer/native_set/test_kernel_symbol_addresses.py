@@ -12,6 +12,7 @@ def main():
     p = argparse.ArgumentParser(__doc__)
     for name in ('before', 'after', 'plugin', 'out'):
         p.add_argument('--' + name, type=Path, required=True)
+    p.add_argument("--before-has-address-import", action="store_true")
     a = p.parse_args()
     a.out.mkdir(exist_ok=True, parents=True)
     root = Path(__file__).resolve().parents[3]
@@ -36,6 +37,8 @@ marker_alias:
 .byte 0x90
 .globl marker_end
 marker_end:
+.globl padded_marker
+.set padded_marker,marker_end+4096
 .globl sized_marker
 sized_marker:
 .space 8
@@ -89,7 +92,7 @@ tls_marker:
         source.write_text(declarations + 'unsigned long observe(unsigned long x){' + body + '}\n')
         unit, before, after = [a.out / (label + suffix) for suffix in ('.bc', '-before.bc', '-after.bc')]
         run(label + '-cc', ['clang-18', '-O0', '-g', '-target', 'bpf', '-emit-llvm', '-c', source, '-o', unit])
-        run(label + '-before', [a.before, unit, image, before, '--require-bound'], 6)
+        run(label + '-before', [a.before, unit, image, before, '--require-bound'], 0 if a.before_has_address_import else 6)
         rows = json.loads(run(label + '-after', [a.after, unit, image, after, '--require-bound']))
         assert rows and all(row['status'] == 'live kernel symbol address' for row in rows), rows
         run(label + '-operations', ['llvm-diff-18', unit, after, 'observe'])
@@ -99,16 +102,34 @@ tls_marker:
             '-load-pass-plugin=' + str(a.plugin.resolve()), '-passes=ebpfos-native-kernel-globals,verify', unit,
             '-o', a.out / (label + '-plugin.bc')])
         run(label + '-plugin-identical', ['llvm-diff-18', after, a.out / (label + '-plugin.bc')])
-        summary.append(dict(case=label, before_rc=6, after_rc=0, original_operations_equal=True, executed_original=False))
-    negatives = {
+        summary.append(dict(case=label, before_rc=0 if a.before_has_address_import else 6, after_rc=0, original_operations_equal=True, executed_original=False))
+    uses = {
         'read': declarations + 'unsigned long observe(unsigned long x){return marker[x];}',
         'write': declarations + 'void observe(unsigned long x){marker[x]=1;}',
         'pointer-return': declarations + 'void *observe(void){return marker;}',
         'integer-return': declarations + 'unsigned long observe(void){return (unsigned long)marker;}',
         'call-escape': declarations + 'extern int consume(void*);int observe(void){return consume(marker);}',
         'integer-escape': declarations + 'extern int consume(unsigned long);int observe(void){return consume((unsigned long)marker);}',
-        'stored-address': declarations + 'unsigned long sink;int observe(unsigned long x){sink=(unsigned long)marker;return x==sink;}',
+        'stored-address': declarations + 'void observe(unsigned long *sink){*sink=(unsigned long)marker;}',
         'recovered-pointer': declarations + 'unsigned long observe(unsigned long x){return *(volatile char *)((unsigned long)marker+x);}',
+        'word-array': 'extern unsigned long marker[];unsigned long observe(void){return (unsigned long)marker;}',
+        'pointer-array': 'extern void (*marker[])(void);unsigned long observe(void){return (unsigned long)marker;}',
+        'absolute-label': 'extern char absolute_marker[];unsigned long observe(void){return (unsigned long)absolute_marker;}',
+        'padded-label': 'extern char padded_marker[];unsigned long observe(void){return (unsigned long)padded_marker;}',
+    }
+    for label, source in uses.items():
+        path, unit = a.out / (label + '.c'), a.out / (label + '.bc')
+        path.write_text(source)
+        run(label + '-cc', ['clang-18', '-O0', '-g', '-target', 'bpf', '-emit-llvm', '-c', path, '-o', unit])
+        run(label + '-before', [a.before, unit, image, a.out / (label + '-before.bc'), '--require-bound'], 6)
+        output = a.out / (label + '-out.bc')
+        bindings = json.loads(run(label + '-strict', [a.after, unit, image, output, '--require-bound']))
+        assert any(row['status'] == 'live kernel symbol address' for row in bindings), bindings
+        run(label + '-operations', ['llvm-diff-18', unit, output, 'observe'])
+        text = subprocess.check_output(['llvm-dis-18', output, '-o', '-'], text=True)
+        assert any(' = external global ' in line and 'section \".ksyms\"' in line for line in text.splitlines()), text
+        summary.append(dict(case=label, after_rc=0, original_operations_equal=True, executed_original=False))
+    negatives = {
         'global-assembly': '__asm__(".byte 0");\n' + declarations + 'int observe(unsigned long x){return x<(unsigned long)marker;}',
         'opaque-assembly': declarations + 'int observe(unsigned long x){__asm__ volatile(".byte 0");return x<(unsigned long)marker;}',
         'contract': 'extern char marker[] __attribute__((btf_decl_tag("source-contract")));int observe(unsigned long x){return x<(unsigned long)marker;}',
@@ -117,7 +138,6 @@ tls_marker:
         'zero-data-object': 'extern char zero_object_marker[];int observe(unsigned long x){return x<(unsigned long)zero_object_marker;}',
         'local-label': 'extern char local_marker[];int observe(unsigned long x){return x<(unsigned long)local_marker;}',
         'missing-label': 'extern char absent_marker[];int observe(unsigned long x){return x<(unsigned long)absent_marker;}',
-        'absolute-label': 'extern char absolute_marker[];int observe(unsigned long x){return x<(unsigned long)absolute_marker;}',
         'tls-label': 'extern char tls_marker[];int observe(unsigned long x){return x<(unsigned long)tls_marker;}',
     }
     for label, source in negatives.items():

@@ -1,0 +1,9 @@
+program,load_rc,expected_admission,passed,comparisons,errors,tier,role
+label_address,0,1,1,512,0,ordinary,entry
+label_delta,0,1,1,512,0,ordinary,entry
+label_store,0,1,1,512,0,ordinary,entry
+label_call,0,1,1,512,0,ordinary,entry
+bad_label_read,-13,0,1,0,0,rejected,entry
+bad_label_write,-13,0,1,0,0,rejected,entry
+bad_label_call,-13,0,1,0,0,rejected,entry
+keep_label_addr,0,1,1,0,0,ordinary,global member verified independently in label_call; executions counted in entry

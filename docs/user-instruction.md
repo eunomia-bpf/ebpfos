@@ -1,5 +1,9 @@
 你看看 namei ext 有没有新的 branch? 那个 branch 上面是 ebpfos 的, 去创建一个 git repo, ebpfos, private 在 eunomia-bpf
 
+> Do not wait for WK's refreshed census: it is a measurement, not an item. Pick the largest remaining failure class from the latest completed whole-image failure records now, land its generic rule, and re-rank when WK's census is pushed.
+
+Recorded 2026-10-29. P uses the completed failure records to select C5 work; the refreshed census is a later measurement.
+
 ---
 
 然后把东西搬进来, 去迭代继续实现这个 idea; 也需要 fork 一个 ebpfos-linux 的 kernel tree, 作为 submodule, ebpfos 目标类似 wasm componet model, 把整个 OS 变成动态可组合可替换的, 把整个 OS 都替换成 eBPF, 不是只是 xxx ext 而是全部都替换, 这样原先的 linux 就是 bootloader, 启动之后边跑边换成一个从 0 开始的新系统, 应用还能继续跑, 底下的 kernel 已经动态迭代到最合适的形态. 演化裁剪到你要有一个漂亮的数学模型, 而不是从 schedext 那样的渐进, 从文件系统, kernel driver, 到各种策略到 sys call都要能替换. 你从 research 和真正的生产环境的优势思考一下, 如何才能最快速度, 最少 enginner effort, 最 smart 的实现这个问题, 做到一个看起来不可能的科幻的事情? 最好能更 cracy 一点.

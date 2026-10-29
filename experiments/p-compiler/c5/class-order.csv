@@ -1,0 +1,5 @@
+rank,compiler_stage,recorded_failures,record_source,action
+1,kernel-globals,213,experiments/p-native-record-20261028/failure-classes.csv,current class
+2,native-boundary,82,experiments/p-native-record-20261028/failure-classes.csv,C4 rules now implemented; re-rank on refreshed census
+3,codegen,60,experiments/p-native-record-20261028/failure-classes.csv,C3/C4 rules now implemented; re-rank on refreshed census
+4,types,2,experiments/p-native-record-20261028/failure-classes.csv,after larger remaining classes
