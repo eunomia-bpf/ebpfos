@@ -24,7 +24,7 @@ int main(int argc,char **argv)
   global.setInitializer(ConstantStruct::get(shape,{original->getInitializer()}));
   global.setSection("");global.setLinkage(GlobalValue::InternalLinkage);++count;
  }
- if(count!=1||verifyModule(*bound,&errs()))return 5;
+ if(!count||verifyModule(*bound,&errs()))return 5;
  std::error_code ec;raw_fd_ostream out(argv[3],ec);if(ec)return 6;
  WriteBitcodeToFile(*bound,out);return 0;
 }

@@ -1,0 +1,3 @@
+function,tier,verification_unit,static_caller_context,execution_scope
+named_alias,ordinary,entry,0,independent map fixture
+alias_step,ordinary,global function,0,independent map fixture

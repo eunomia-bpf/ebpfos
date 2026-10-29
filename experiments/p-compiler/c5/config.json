@@ -23,7 +23,9 @@
   "encoded_storage_configuration": "encoded-values-config.json",
   "constant_copy_rule": "Fold known bytes from immutable definitions into the original copy, with unchanged destination obligations and no source allocation import.",
   "constant_copy_configuration": "constant-copies-config.json",
-  "next_known_issue": "A merged constant can carry both named C and anonymous debug descriptions. Anonymous descriptions currently prevent recovering its named native allocation.",
+  "next_known_issue": "Remaining native-global failures include source/native layout mismatches, discarded init storage and runtime-constant captures. These require their actual storage/lifetime semantics; current census measurement remains WK work.",
   "array_storage_rule": "Match contiguous constructor segments against the original array element type and stride, with identical extent and preserved pointer slots.",
-  "array_storage_configuration": "array-segments-config.json"
+  "array_storage_configuration": "array-segments-config.json",
+  "named_declaration_rule": "Recover the real named C declaration beside an anonymous merged byte literal; retain source/native object identity, all named contracts and physical matching.",
+  "named_declaration_configuration": "named-alias-config.json"
 }

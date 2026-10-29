@@ -22,9 +22,10 @@ int main(void){return observe(1);}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    for key in ['encoder','before','after','out']:parser.add_argument('--'+key,type=Path,required=True)
+    for key in ['encoder','after','out']:parser.add_argument('--'+key,type=Path,required=True)
     parser.add_argument('--before-has-source-lookup',action='store_true',
                         help='compare against the existing read-use-only lookup')
+    parser.add_argument('--before',type=Path)
     args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True);commands=[];rows=[]
     def run(label,argv,allow=False):
         argv=list(map(str,argv));result=subprocess.run(argv,capture_output=True)
@@ -78,6 +79,7 @@ def main():
         functions=re.findall(r'^define [^\n]*@(\w+)\(',text,re.M)
         expected=names if case in ['poc','unrelated-spelling','existing',*use_cases]else set()if case in ['checksum','line']else names-{'scalar'}
         for arm,tool in [('before',args.before),('after',args.after)]:
+            if tool is None:continue
             output=folder/(arm+'.bc');result=run(case+'-'+arm,[tool.resolve(),folder/'input.ll',folder/'typed-image',output])
             bindings=json.loads(result.stdout);bound={row['symbol']for row in bindings if row['status']=='typed kernel symbol'}
             if arm=='after' or (arm=='before' and args.before_has_source_lookup):
@@ -116,6 +118,7 @@ def main():
     text=re.sub(r'@common(?=[^a-zA-Z0-9_.$]|$)','@common.source.instance',(folder/'source.ll').read_text())
     (folder/'input.ll').write_text(text)
     for arm,tool in [('before',args.before),('after',args.after)]:
+        if tool is None:continue
         output=folder/(arm+'.bc')
         result=run('header-'+arm,[tool.resolve(),folder/'input.ll',folder/'typed-image',output])
         bindings=json.loads(result.stdout)

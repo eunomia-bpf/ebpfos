@@ -43,6 +43,10 @@ public:
     std::optional<Key> result;
     for(auto *description:descriptions) {
       auto *variable=description->getVariable();auto *file=variable->getFile();
+      // ConstantMerge can retain an anonymous literal's debug description
+      // beside the named C declaration. It contributes no object identity;
+      // every named or linkage-bearing declaration must still agree.
+      if(variable->getName().empty() && variable->getLinkageName().empty())continue;
       auto checksum=file ? file->getChecksum():std::nullopt;
       // Representation matching may also identify an original external C
       // declaration which whole-image optimization has compressed. Unlike
@@ -116,6 +120,28 @@ private:
     }
   }
 public:
+  // A merged byte literal is a representation, not another declaration of
+  // the named C object. Keep every real declaration and any expression or
+  // annotation that still needs checking.
+  static void sourceDeclarations(llvm::GlobalVariable &global,
+      llvm::SmallVectorImpl<llvm::DIGlobalVariableExpression *> &descriptions) {
+    using namespace llvm;
+    auto *array=dyn_cast<ArrayType>(global.getValueType());
+    if(!global.isConstant() || !global.hasDefinitiveInitializer() ||
+        global.isExternallyInitialized() || !array || !array->getElementType()->isIntegerTy(8) ||
+        !llvm::any_of(descriptions,[](auto *description) {
+          auto *v=description->getVariable();return !v->getName().empty() || !v->getLinkageName().empty();
+        }))return;
+    llvm::erase_if(descriptions,[&](auto *description) {
+      auto *v=description->getVariable();auto *type=dyn_cast_or_null<DICompositeType>(v->getType());
+      auto *byte=type?dyn_cast_or_null<DIBasicType>(type->getBaseType()):nullptr;
+      return v->getName().empty() && v->getLinkageName().empty() && v->getAnnotations().empty() &&
+          !description->getExpression()->getNumElements() && type && type->getAnnotations().empty() &&
+          type->getTag()==dwarf::DW_TAG_array_type && type->getSizeInBits()==array->getNumElements()*8 &&
+          byte && byte->getSizeInBits()==8 &&
+          (byte->getEncoding()==dwarf::DW_ATE_signed_char || byte->getEncoding()==dwarf::DW_ATE_unsigned_char);
+    });
+  }
   SourceStaticVariables(const char *image,const StaticDataIdentities &objects):path(image),allocations(objects) {}
   std::optional<std::string> find(llvm::GlobalVariable &global) {
     if(global.getAddressSpace() || global.isThreadLocal() ||

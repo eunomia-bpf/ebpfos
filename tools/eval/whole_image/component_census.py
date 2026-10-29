@@ -174,6 +174,7 @@ def build_loader(config, out):
     command = ['clang-18', '-O2', '-static', '-ffunction-sections', '-Wl,--gc-sections',
                '-I'+str(ROOT/'kernel/tools/lib'),
                '-I'+str(ROOT/'kernel/tools/include/uapi'),
+               '-I'+str(ROOT/'kernel/include/uapi'),
                ROOT/'tools/eval/whole_image/component_load.c', library,
                '-lelf', '-lz', '-lzstd', '-o', binary]
     (out/'loader-build.json').write_text(json.dumps(list(map(str, command)))+'\n')

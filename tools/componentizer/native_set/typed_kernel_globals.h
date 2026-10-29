@@ -251,6 +251,8 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   auto bindGlobal=[&](GlobalVariable &global) {
     SmallVector<DIGlobalVariableExpression *,2> source;
     ebpfos::sourceGlobalDebug(global,source);
+    auto originalSource=source;
+    SourceStaticVariables::sourceDeclarations(global,source);
     // Opaque assembly can still name a source allocation after its last
     // ordinary IR use disappears. The liveness check retains that obligation;
     // bind it to the real object under the same layout/allocation checks.
@@ -351,7 +353,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
         SmallVector<Metadata *,4> witness(source.begin(),source.end());
         global.setMetadata("ebpfos.source.encoded.value",MDNode::get(module.getContext(),witness));
       }
-      for(auto *old:source)removed.insert(old);
+      for(auto *old:originalSource)removed.insert(old);
       auto *old=source.front()->getVariable();
       if(!storageUnit)storageUnit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,
           "matching-image storage representation",true,"",0);
@@ -370,6 +372,10 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       for(auto [kind,node]:metadata)replacement->setMetadata(kind,node);
       replacement->takeName(&global);global.replaceAllUsesWith(replacement);
       global.eraseFromParent();bound=replacement;
+    } else if(source.size()!=originalSource.size()) {
+      global.eraseMetadata(LLVMContext::MD_dbg);
+      for(auto *description:source)global.addDebugInfo(description);
+      for(auto *old:originalSource)if(!is_contained(source,old))removed.insert(old);
     }
     // The running kernel owns initialization and storage. This is a reference
     // to that original symbol, never a private initializer or map allocation.

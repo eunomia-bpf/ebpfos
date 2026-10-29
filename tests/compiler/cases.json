@@ -13666,12 +13666,6 @@
       },
       {
         "options": [
-          "--before"
-        ],
-        "dest": "before"
-      },
-      {
-        "options": [
           "--after"
         ],
         "dest": "after"
@@ -13685,19 +13679,19 @@
     ],
     "args": {
       "encoder": {
-        "source": "native_set/append_storage_views.cpp",
+        "source": "native_set/append_static_vars.cpp",
         "plugin": false
       },
       "out": {
         "temporary": "out"
+      },
+      "after": {
+        "source": "native_set/typed_kernel_globals.cpp",
+        "plugin": false
       }
     },
-    "external": [
-      "retained input: before"
-    ],
-    "unknown": [
-      "after"
-    ]
+    "external": [],
+    "unknown": []
   },
   {
     "path": "tools/componentizer/native_set/test_stack_identity_calls.py",

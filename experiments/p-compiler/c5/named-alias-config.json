@@ -1,0 +1,30 @@
+{
+  "rule": "Recover a named file-static C declaration when ConstantMerge also retains an anonymous byte literal. Anonymous descriptions contribute no declaration identity. For complete immutable byte arrays, discard only plain anonymous byte-literal descriptions without annotations or value expressions; keep all named C contracts and the existing source/native layout and allocation checks.",
+  "production": [
+    "tools/componentizer/native_set/source_static_variables.h",
+    "tools/componentizer/native_set/typed_kernel_globals.h"
+  ],
+  "host_tests": [
+    "tools/componentizer/native_set/test_merged_storage.py",
+    "tools/componentizer/native_set/test_source_static_variables.py"
+  ],
+  "guest_test": "tools/componentizer/native_set/test_named_alias_guest.py",
+  "guest_arguments": [
+    "--work",
+    "/var/tmp/ebpfos-p/c5/named-alias-v4",
+    "--out",
+    "/workspaces/repository/results/p-c5/named-alias-v4",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/native-record-v2-image/bzImage",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c5/linker-address-codegen-v1",
+    "--pahole",
+    "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+    "--before",
+    "/var/tmp/ebpfos-p/c5/aliases-before/typed-globals"
+  ],
+  "source_class": "Saved missing-VAR failures include compiler-renamed literals retaining anonymous descriptions beside an actual named declaration. The rule uses source declarations and physical storage, never a symbol list.",
+  "execution_scope": "Production binding first proves actual native fixture allocations from ELF, DWARF and BTF. A fixture helper then restores their initializers in independent map cells. The KVM comparison uses separately compiled native C; this is not shared Linux data execution.",
+  "members": "Ordinary entry and one independently verified global member; zero static caller-context fallbacks in the final guest.",
+  "whole_image_effect": "Not measured. WK owns the current census; fixture and binding outcomes are not whole-image gains."
+}
