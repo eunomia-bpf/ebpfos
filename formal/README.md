@@ -705,3 +705,21 @@ allocation/population traversal, pointer rewriting or a general migration
 compiler. Native boundary/ownership, weak memory, extraction and JIT contracts
 remain explicit. Epochs count as model transitions, not constant-time native
 migrations or population-size bounds.
+
+`Core/EvolvingByteReturn.lean` derives ordinary write bounds from the source
+body through all object/system/admission/trust wrappers. `realize_history`
+and `migration_future` construct a byte realization for every accepted logical
+continuation, including after a transfer. Thus the representation preserves
+enabled histories as well as projecting byte runs. `private_default` proves
+the initialized private word exactly; `representation_return` gives the
+retained-state round trip with fitting captured defaults.
+
+`complete_return` constructs the stopped representation epoch and whole
+retained-binding request/preparation/response episode after arbitrary joined
+byte histories. Required entries remain runnable at every step; current
+objects, references, admitted family and proof tiers survive, together with
+current retained words and untouched bindings. The count is inverse-edit
+length plus four model transitions, including the epoch. It does not bound
+native population traversal, migration instructions, waits or wall-clock time.
+Native compiled-artifact availability for each format, allocation/lifetime,
+pointer rewriting, extraction and JIT correspondence remain interfaces.
