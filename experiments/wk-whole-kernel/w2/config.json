@@ -194,6 +194,17 @@
     "regression_raw": "results/wk-w2-current-build/native-kfunc-proto-test-02.log",
     "scope": "native boot and BusyBox pass; all objects load; full entry link clears implicit-argument helper mismatch and then rejects c_start.16707 before publication",
     "host_tests": "results/wk-w2-current-build/make-test-native-prototype-02.log",
-    "raw": "results/wk-w2-current-build/whole-link-15"
+    "raw": "results/wk-w2-current-build/whole-link-15",
+    "next_entry_failure": "c_start.16707 retains the original console-list mutex transfer annotation; verified-summary gate currently rejects that trusted source export"
+  },
+  "trusted_context": {
+    "inputs": "/workspaces/wk-inputs/w2-context",
+    "kernel_commit": "11a101e08056755e3d3b90bc5122ea3d7ea77321",
+    "kernel_overlay": "/workspaces/wk-inputs/w2-context/kernel-overlay.patch",
+    "recipe": "/workspaces/wk-inputs/w2-context/recipe.json",
+    "rule": "trusted unmodified source retains original Linux context transfers under source/compiler trust; context annotations remain and do not establish verified summaries; verified exports keep existing requirements",
+    "scope": "full entry transaction publishes every prepared entry; BusyBox matches native Linux; all entries restored",
+    "raw": "results/wk-w2-current-build/whole-link-16",
+    "host_tests": "results/wk-w2-current-build/make-test-context.log"
   }
 }

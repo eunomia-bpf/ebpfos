@@ -70,3 +70,5 @@ W2,native-prototype-host-first,superseded,0,,,,interrupted after static SDK test
 W2,native-prototype-build-second,host_build_failure,0,,,,native ABI register-count constant corrected to the public kernel spelling MAX_BPF_FUNC_REG_ARGS,results/wk-w2-current-build/native-prototype-image-build-02.log
 W2,native-prototype-host-tests,host_test_pass,0,,,,make test passes with shared retained C prototype lookup and its regression,results/wk-w2-current-build/make-test-native-prototype-02.log
 W2,whole-link-15,later_entry_export_mismatch,2,0,0,,all objects load; full entry transaction clears bpf_obj_drop implicit argument mismatch and next rejects c_start.16707; no publication,results/wk-w2-current-build/whole-link-15
+W2,whole-link-16,full_entry_transaction_pass,2,2639,0,,all prepared entries published in one L1 link; BusyBox native and linked outputs match; all entries restored; trusted is not verified,results/wk-w2-current-build/whole-link-16
+W2,trusted-context-host-tests,host_test_pass,0,,,,make test passes with trusted-source context behavior separated from verified transfer-summary requirements,results/wk-w2-current-build/make-test-context.log
