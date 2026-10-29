@@ -10,7 +10,7 @@
 
 namespace ebpfos {
 // Describe actual constant byte-array results. The verifier checks every
-// return against stable array storage; the tag never establishes provenance.
+// return against stable storage; the tag never establishes provenance.
 inline unsigned describeReadonlyResults(llvm::Module &module) {
   using namespace llvm;
   unsigned changed=0;const auto &layout=module.getDataLayout();
@@ -56,8 +56,20 @@ inline unsigned describeReadonlyResults(llvm::Module &module) {
       if(offset<0)return {};
       uint64_t bytes=UINT64_MAX;
       if(auto *global=dyn_cast<GlobalVariable>(base)) {
-        auto *array=dyn_cast<ArrayType>(global->getValueType());
-        if(!global->isConstant() || !global->hasInitializer() || global->isThreadLocal() ||
+        Type *storage=global->getValueType();
+        // The native binder may retain a one-field scalar storage view.
+        // Its zero-offset field must occupy the complete allocation.
+        while(auto *record=dyn_cast<StructType>(storage)) {
+          if(record->isOpaque() || !record->isSized() || record->getNumElements()!=1 ||
+              layout.getStructLayout(record)->getElementOffset(0) ||
+              layout.getTypeAllocSize(record)!=layout.getTypeAllocSize(record->getElementType(0)))break;
+          storage=record->getElementType(0);
+        }
+        auto *array=dyn_cast<ArrayType>(storage);
+        // A native declaration describes an extent, never its lifetime.
+        // The verifier establishes that fact from the resolved storage.
+        if(!global->isConstant() ||
+            (!global->hasInitializer() && global->getSection()!=".ksyms") || global->isThreadLocal() ||
             global->getAddressSpace() || !array || !array->getElementType()->isIntegerTy(8))return {};
         bytes=array->getNumElements();
       } else if(auto *call=dyn_cast<CallBase>(base)) {

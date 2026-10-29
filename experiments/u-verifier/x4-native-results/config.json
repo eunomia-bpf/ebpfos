@@ -1,0 +1,19 @@
+{
+  "item": "X4",
+  "status": "code merged; X4 whole-image acceptance remains open",
+  "rule": "A resolved native symbol gains a stable lifetime only when its complete BTF extent lies within permanent vmlinux read-only data. Typed symbol pointers stay typed; conversion of a record result requires a complete scalar-only region proof. Existing bounded-memory checks validate the result extent.",
+  "compiler": "The production codegen emits ret:ro_mem:N for constant byte-array .ksyms declarations, including complete one-field scalar storage views; metadata only.",
+  "safety": "No module, init, mutable or per-CPU allocation gains this lifetime fact; const qualifiers alone grant none. Native records with pointer or managed fields cannot become scalar result regions. No pointer trust, write permission or run-time check is added.",
+  "failure_source": "Existing X4 read-only result class; production native-global binding removes initializers, so the previous emitter skipped named native arrays. Current whole-image ranking/gain still requires WK.",
+  "inputs": "/workspaces/u-inputs/x4-native-results",
+  "raw": "results/u-x4-native-results",
+  "gain": "not measured",
+  "image_base": "c6cdcd13f1c1003ccdacf0e404681bd0804b0f69",
+  "kernel_commit": "e42fab403cbcea1f133c6e5d3dc0cad1326d0feb",
+  "tests": "make test passed; real KVM native-result release passed; previous checked-map-result and composed-result regressions passed in the preceding run against the identical image.",
+  "execution": "Existing hex_asc and guid_null allocations are read in place through checked calls and a bounded offset. The same tagged object rejects on the preceding image. Bounds, writes, init data, mutable data and native pointer fields reject; no negative control executes.",
+  "raw_release": "results/u-x4-native-results/kvm-release",
+  "raw_regressions": "results/u-x4-native-results/kvm",
+  "diagnostics": "The initial attempted write to a known constant was optimized away. An empty assembly output plus volatile store retains the fixture operation without target instructions from the assembly. A mutable-scalar forwarder needed its explicit result contract to reach the lifetime check; a forward-only map-ops declaration stopped in libbpf. The final forged scalar record view resolves the actual native BTF and is rejected for its pointer fields. Initial diagnostics and source snapshots remain retained.",
+  "image_scope": "Immutable recorded kernel base plus verifier.patch; later concurrent kernel changes included in the merged commit are not claimed as executed."
+}
