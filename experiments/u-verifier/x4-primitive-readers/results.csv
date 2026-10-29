@@ -1,0 +1,358 @@
+component,function,members,before,after,trusted_to_verified,before_verifier_rc,after_verifier_rc,after_trusted_rc,failure_class,proof_failure_class,diagnostic
+function:FSE_buildDTable_wksp,FSE_buildDTable_wksp,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('FSE_buildDTable_wksp')
+function:HUF_decompress1X_usingDTable,HUF_decompress1X_usingDTable,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('HUF_decompress1X_usingDTable')
+function:LZ4_decompress_fast_usingDict,LZ4_decompress_fast_usingDict,1,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:LZ4_decompress_safe_usingDict,LZ4_decompress_safe_usingDict,1,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:ZSTD_DCtx_selectFrameDDict,ZSTD_DCtx_selectFrameDDict,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:ZSTD_DDictHashSet_emplaceDDict,ZSTD_DDictHashSet_emplaceDDict,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('ZSTD_DDictHashSet_emplaceDDict')
+function:ZSTD_decodeFrameHeader,ZSTD_decodeFrameHeader,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('ZSTD_decodeFrameHeader')
+function:ZSTD_decompressionMargin,ZSTD_decompressionMargin,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('ZSTD_decompressionMargin')
+function:ZSTD_estimateDStreamSize_fromFrame,ZSTD_estimateDStreamSize_fromFrame,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('ZSTD_estimateDStreamSize_fromFrame')
+function:ZSTD_findDecompressedSize,ZSTD_findDecompressedSize,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('ZSTD_findDecompressedSize')
+function:ZSTD_findFrameSizeInfo,ZSTD_findFrameSizeInfo,2,trusted_loaded,trusted_loaded,0,-13,-13,0,other,other,invalid bpf_context access off=24 size=8
+function:ZSTD_frameHeaderSize,ZSTD_frameHeaderSize,1,trusted_loaded,trusted_loaded,0,-22,-13,0,native_call_permission,native_call_permission,calling kernel function ZSTD_frameHeaderSize_internal is not allowed
+function:ZSTD_getDecompressedSize,ZSTD_getDecompressedSize,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('ZSTD_getDecompressedSize')
+function:ZSTD_getDictID_fromDict,ZSTD_getDictID_fromDict,1,trusted_loaded,verified,1,-22,0,,,,
+function:ZSTD_getDictID_fromFrame,ZSTD_getDictID_fromFrame,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('ZSTD_getDictID_fromFrame')
+function:ZSTD_getFrameHeader_advanced,ZSTD_getFrameHeader_advanced,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:ZSTD_isFrame,ZSTD_isFrame,1,trusted_loaded,verified,1,-22,0,,,,
+function:ZSTD_isSkippableFrame,ZSTD_isSkippableFrame,1,trusted_loaded,verified,1,-22,0,,,,
+function:ZSTD_readSkippableFrame,ZSTD_readSkippableFrame,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('ZSTD_readSkippableFrame')
+function:ZSTD_safecopyDstBeforeSrc,ZSTD_safecopyDstBeforeSrc,1,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:__acpi_node_get_property_reference,__acpi_node_get_property_reference,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:__bpf_strtoull,__bpf_strtoull,4,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R4 type=scalar expected=fp
+function:__device_set_driver_override,__device_set_driver_override,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:__find_kallsyms_symbol_value,__find_kallsyms_symbol_value,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:__lapic_timer_propagate_broadcast,__lapic_timer_propagate_broadcast,1,trusted_loaded,trusted_loaded,0,-22,-13,0,native_call_permission,native_call_permission,calling kernel function tick_broadcast_control is not allowed
+function:__platform_get_irq_byname,__platform_get_irq_byname,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:__power_supply_changed_work,__power_supply_changed_work,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:__power_supply_is_supplied_by,__power_supply_is_supplied_by,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:__show_smap,__show_smap,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:__tty_insert_flip_string_flags,__tty_insert_flip_string_flags,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:__vfs_getxattr,__vfs_getxattr,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__vfs_getxattr')
+function:__vfs_removexattr,__vfs_removexattr,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__vfs_removexattr')
+function:__vfs_setxattr,__vfs_setxattr,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__vfs_setxattr')
+function:acpi_ac_battery_notify,acpi_ac_battery_notify,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_battery_get_property,acpi_battery_get_property,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_data_get_property,acpi_data_get_property,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_dev_match_cb,acpi_dev_match_cb,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('acpi_dev_match_cb')
+function:acpi_dev_uid_to_integer,acpi_dev_uid_to_integer,6,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_ex_pci_cls_to_string,acpi_ex_pci_cls_to_string,2,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:acpi_fan_remove,acpi_fan_remove,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_fan_speed_cmp,acpi_fan_speed_cmp,1,trusted_loaded,verified,1,-22,0,,,,
+function:acpi_fwnode_get_reference_args,acpi_fwnode_get_reference_args,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_fwnode_property_present,acpi_fwnode_property_present,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_fwnode_property_read_int_array,acpi_fwnode_property_read_int_array,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('acpi_fwnode_property_read_int_array')
+function:acpi_fwnode_property_read_string_array,acpi_fwnode_property_read_string_array,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_get_handle,acpi_get_handle,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('acpi_get_handle')
+function:acpi_get_ref_args,acpi_get_ref_args,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_get_table,acpi_get_table,1,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R3 type=scalar expected=fp
+function:acpi_get_table_header,acpi_get_table_header,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#2 fixed memory cannot erase typed write authority
+function:acpi_info_matches_ids,acpi_info_matches_ids,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_install_interface,acpi_install_interface,1,trusted_loaded,trusted_loaded,0,-22,-13,0,native_call_permission,native_call_permission,calling kernel function acpi_os_wait_semaphore is not allowed
+function:acpi_match_platform_list,acpi_match_platform_list,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_node_prop_get,acpi_node_prop_get,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_node_prop_read,acpi_node_prop_read,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('acpi_node_prop_read')
+function:acpi_ns_get_device_callback,acpi_ns_get_device_callback,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('acpi_ns_get_device_callback')
+function:acpi_of_match_device,acpi_of_match_device,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_processor_thermal_exit,acpi_processor_thermal_exit,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_quirk_skip_serdev_enumeration,acpi_quirk_skip_serdev_enumeration,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_remove_interface,acpi_remove_interface,1,trusted_loaded,trusted_loaded,0,-22,-13,0,native_call_permission,native_call_permission,calling kernel function acpi_os_wait_semaphore is not allowed
+function:acpi_res_consumer_cb,acpi_res_consumer_cb,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('acpi_res_consumer_cb')
+function:acpi_rs_encode_bitmask,acpi_rs_encode_bitmask,2,trusted_loaded,trusted_loaded,0,-22,-13,0,memory_write_authority,memory_write_authority,R3 cannot write into rdonly_mem
+function:acpi_rs_match_vendor_resource,acpi_rs_match_vendor_resource,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('acpi_rs_match_vendor_resource')
+function:acpi_rs_set_resource_source,acpi_rs_set_resource_source,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_table_show,acpi_table_show,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('acpi_table_show')
+function:acpi_tb_get_rsdp_length,acpi_tb_get_rsdp_length,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_tb_validate_rsdp,acpi_tb_validate_rsdp,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:acpi_ut_ascii_to_hex_byte,acpi_ut_ascii_to_hex_byte,2,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R2 type=scalar expected=fp
+function:acpi_ut_check_and_repair_ascii,acpi_ut_check_and_repair_ascii,1,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R2 type=scalar expected=fp
+function:acpi_ut_convert_decimal_string,acpi_ut_convert_decimal_string,1,trusted_loaded,trusted_loaded,0,-22,-13,0,native_call_permission,native_call_permission,calling kernel function acpi_ut_insert_digit is not allowed
+function:acpi_ut_convert_hex_string,acpi_ut_convert_hex_string,1,trusted_loaded,trusted_loaded,0,-22,-13,0,native_call_permission,native_call_permission,calling kernel function acpi_ut_insert_digit is not allowed
+function:acpi_ut_convert_octal_string,acpi_ut_convert_octal_string,1,trusted_loaded,trusted_loaded,0,-22,-13,0,native_call_permission,native_call_permission,calling kernel function acpi_ut_insert_digit is not allowed
+function:acpi_ut_get_descriptor_length,acpi_ut_get_descriptor_length,4,trusted_loaded,trusted_loaded,0,-22,-13,0,memory_write_authority,memory_write_authority,R2 cannot write into rdonly_mem
+function:acpi_ut_is_pci_root_bridge,acpi_ut_is_pci_root_bridge,2,trusted_loaded,trusted_loaded,0,-22,-22,0,loop_bound,loop_bound,infinite loop detected at insn 30
+function:acpi_ut_remove_interface,acpi_ut_remove_interface,2,trusted_loaded,trusted_loaded,0,-22,-13,0,pointer_provenance,pointer_provenance,R7 invalid mem access 'scalar'
+function:acpi_ut_safe_strcat,acpi_ut_safe_strcat,3,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:acpi_ut_safe_strcpy,acpi_ut_safe_strcpy,3,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:acpi_ut_safe_strncat,acpi_ut_safe_strncat,3,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:acpi_ut_stricmp,acpi_ut_stricmp,1,trusted_loaded,trusted_loaded,0,-22,-22,0,loop_bound,loop_bound,infinite loop detected at insn 22
+function:alps_decode_buttons_v3,alps_decode_buttons_v3,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:alps_decode_dolphin,alps_decode_dolphin,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:alps_decode_packet_v7,alps_decode_packet_v7,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:alps_decode_pinnacle,alps_decode_pinnacle,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:alps_decode_rushmore,alps_decode_rushmore,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:alps_decode_ss4_v2,alps_decode_ss4_v2,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:alps_get_pkt_id_ss4_v2,alps_get_pkt_id_ss4_v2,1,trusted_loaded,verified,1,-22,0,,,,
+function:alps_report_bare_ps2_packet,alps_report_bare_ps2_packet,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:arch_uprobe_copy_ixol,arch_uprobe_copy_ixol,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:atkbd_set_extra,atkbd_set_extra,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:atkbd_set_force_release,atkbd_set_force_release,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:atkbd_set_scroll,atkbd_set_scroll,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:atkbd_set_set,atkbd_set_set,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:atkbd_set_softraw,atkbd_set_softraw,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:atkbd_set_softrepeat,atkbd_set_softrepeat,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:bind_mode_store,bind_mode_store,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:bpf_array_get_next_key,bpf_array_get_next_key,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('bpf_array_get_next_key')
+function:bpf_core_essential_name_len,bpf_core_essential_name_len,2,trusted_loaded,trusted_loaded,0,-22,-28,0,verifier_log_full,verifier_log_full,The sequence of 32769 jumps is too complex.
+function:bpf_core_names_match,bpf_core_names_match,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('bpf_core_names_match')
+function:bpf_cpumask_populate,bpf_cpumask_populate,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:bpf_get_kfunc_addr,bpf_get_kfunc_addr,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:bpf_iter_kmem_cache_show_fdinfo,bpf_iter_kmem_cache_show_fdinfo,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:bpf_map_fd_sys_lookup_elem,bpf_map_fd_sys_lookup_elem,1,trusted_loaded,verified,1,-22,0,,,,
+function:bpf_obj_name_cpy,bpf_obj_name_cpy,1,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:bpf_obj_pin_uptrs,bpf_obj_pin_uptrs,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('bpf_obj_pin_uptrs')
+function:bpf_pid_task_storage_delete_elem,bpf_pid_task_storage_delete_elem,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:bpf_pid_task_storage_update_elem,bpf_pid_task_storage_update_elem,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('bpf_pid_task_storage_update_elem')
+function:bpf_prog_fill_jited_linfo,bpf_prog_fill_jited_linfo,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:bpf_prog_seq_stop,bpf_prog_seq_stop,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:bpf_prog_update_insn_ptrs,bpf_prog_update_insn_ptrs,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('bpf_prog_update_insn_ptrs')
+function:bpf_raw_tp_link_fill_link_info,bpf_raw_tp_link_fill_link_info,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:bpf_struct_ops_id,bpf_struct_ops_id,1,trusted_loaded,verified,1,-22,0,,,,
+function:bpf_struct_ops_map_get_next_key,bpf_struct_ops_map_get_next_key,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('bpf_struct_ops_map_get_next_key')
+function:bpf_struct_ops_map_seq_show_elem,bpf_struct_ops_map_seq_show_elem,5,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:bpf_symlink,bpf_symlink,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('bpf_symlink')
+function:bprm_change_interp,bprm_change_interp,1,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:btf_check_and_fixup_fields,btf_check_and_fixup_fields,6,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:btf_check_iter_arg,btf_check_iter_arg,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:btf_check_sorted,btf_check_sorted,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:btf_field_cmp.11449,btf_field_cmp.11449,1,unloaded,unloaded,0,-3,-3,-3,unresolved_symbol,unresolved_symbol,libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+function:btf_find_dtor_kfunc,btf_find_dtor_kfunc,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:btf_find_next_decl_tag,btf_find_next_decl_tag,6,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:btf_is_projection_of,btf_is_projection_of,2,trusted_loaded,trusted_loaded,0,-22,-22,0,loop_bound,loop_bound,infinite loop detected at insn 35
+function:btf_kfunc_kop_desc_cmp,btf_kfunc_kop_desc_cmp,1,trusted_loaded,verified,1,-22,0,,,,
+function:btf_param_match_suffix,btf_param_match_suffix,5,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:btf_parse_graph_root,btf_parse_graph_root,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:btf_record_equal,btf_record_equal,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:btf_sec_info_cmp,btf_sec_info_cmp,1,trusted_loaded,verified,1,-22,0,,,,
+function:btf_seq_show,btf_seq_show,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:btf_type_ids_nocast_alias,btf_type_ids_nocast_alias,8,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:cell_export_name,cell_export_name,6,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('cell_export_name')
+function:cell_untrusted_address_input,cell_untrusted_address_input,6,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('cell_untrusted_address_input')
+function:cgroup_freeze_write,cgroup_freeze_write,11,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:cgroup_kill_write,cgroup_kill_write,13,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:cgroup_max_depth_write,cgroup_max_depth_write,12,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:cgroup_max_descendants_write,cgroup_max_descendants_write,12,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:cgroup_sane_behavior_show,cgroup_sane_behavior_show,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('cgroup_sane_behavior_show')
+function:cgroup_show_options,cgroup_show_options,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('cgroup_show_options')
+function:cgroup_storage_get_next_key,cgroup_storage_get_next_key,1,unloaded,unloaded,0,-22,-22,-22,unresolved_symbol,unresolved_symbol,libbpf: extern (func ksym) 'cgroup_storage_lookup': not found in kernel or module BTFs
+function:cgroup_subtree_control_write,cgroup_subtree_control_write,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:cgroup_type_show,cgroup_type_show,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('cgroup_type_show')
+function:cgroup_type_write,cgroup_type_write,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:child_wait_callback,child_wait_callback,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:class_compat_remove_link,class_compat_remove_link,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:cmdline_find_option,cmdline_find_option,1,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R3 type=scalar expected=fp
+function:cmdline_find_option_bool,cmdline_find_option_bool,1,trusted_loaded,trusted_loaded,0,-22,,0,verified_load_timeout,verified_load_timeout,verified load exceeded 60 seconds; guest terminated
+function:cmdline_proc_show,cmdline_proc_show,5,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('cmdline_proc_show')
+function:cmp_btf_name_size,cmp_btf_name_size,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('cmp_btf_name_size')
+function:cmp_ips,cmp_ips,1,trusted_loaded,verified,1,-22,0,,,,
+function:cmp_ptr_to_u32,cmp_ptr_to_u32,1,trusted_loaded,verified,1,-22,0,,,,
+function:cmp_range,cmp_range,1,trusted_loaded,verified,1,-22,0,,,,
+function:cmp_subprogs,cmp_subprogs,1,trusted_loaded,verified,1,-22,0,,,,
+function:cmppid,cmppid,1,trusted_loaded,verified,1,-22,0,,,,
+function:compare_pnp_id,compare_pnp_id,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:component_compare_dev_name,component_compare_dev_name,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:con_unify_unimap,con_unify_unimap,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:con_write,con_write,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:copy_string_kernel,copy_string_kernel,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#1 fixed memory cannot erase typed write authority
+function:cpufreq_parse_policy,cpufreq_parse_policy,2,trusted_loaded,trusted_loaded,0,-22,-28,0,verifier_log_full,verifier_log_full,The sequence of 32769 jumps is too complex.
+function:dattrs_equal,dattrs_equal,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:dec_vli,dec_vli,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:device_match_devt,device_match_devt,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:device_move_class_links,device_move_class_links,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:device_store_bool,device_store_bool,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:device_store_int,device_store_int,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:device_store_ulong,device_store_ulong,6,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:devinfo_show,devinfo_show,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:devm_irq_desc_release,devm_irq_desc_release,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:devm_pages_match,devm_pages_match,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:devm_platform_get_irqs_affinity_release,devm_platform_get_irqs_affinity_release,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:dname_to_vma_addr,dname_to_vma_addr,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:do_proc_int_conv,do_proc_int_conv,4,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:do_proc_int_conv_jiffies,do_proc_int_conv_jiffies,4,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:do_proc_int_conv_minmax,do_proc_int_conv_minmax,4,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:do_proc_int_conv_ms_jiffies,do_proc_int_conv_ms_jiffies,5,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:do_proc_int_conv_ms_jiffies_minmax,do_proc_int_conv_ms_jiffies_minmax,5,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:do_proc_int_conv_userhz_jiffies,do_proc_int_conv_userhz_jiffies,6,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:do_proc_uint_conv,do_proc_uint_conv,4,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:do_proc_uint_conv_minmax,do_proc_uint_conv_minmax,4,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:do_proc_uint_conv_pipe_maxsz,do_proc_uint_conv_pipe_maxsz,6,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:do_setxattr,do_setxattr,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('do_setxattr')
+function:driver_sysfs_add,driver_sysfs_add,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:driver_sysfs_remove,driver_sysfs_remove,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:early_serial8250_write,early_serial8250_write,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:emit_native_frame_regs,emit_native_frame_regs,3,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:events_ht_sysfs_show,events_ht_sysfs_show,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:execdomains_proc_show,execdomains_proc_show,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('execdomains_proc_show')
+function:file_init_path,file_init_path,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:find_any_unique_sec,find_any_unique_sec,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:find_exported_symbol_in_section,find_exported_symbol_in_section,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:find_sec,find_sec,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:flip_smm_bit,flip_smm_bit,1,trusted_loaded,trusted_loaded,0,-22,-13,0,native_call_permission,native_call_permission,calling kernel function msr_set_bit is not allowed
+function:fold_diff,fold_diff,1,trusted_loaded,trusted_loaded,0,-22,-13,0,memory_write_authority,memory_write_authority,R4 cannot write into rdonly_mem
+function:fwnode_get_named_child_node_count,fwnode_get_named_child_node_count,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:fwnode_get_phy_mode,fwnode_get_phy_mode,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:fwnode_irq_get_byname,fwnode_irq_get_byname,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:fwnode_name_eq,fwnode_name_eq,5,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:fwnode_property_match_property_string,fwnode_property_match_property_string,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:fwnode_property_match_string,fwnode_property_match_string,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:generic_listxattr,generic_listxattr,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:get_links,get_links,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:gid_cmp,gid_cmp,1,trusted_loaded,verified,1,-22,0,,,,
+function:hash_cands,hash_cands,6,trusted_loaded,trusted_loaded,0,-13,-13,0,other,other,invalid bpf_context access off=8 size=8
+function:hid_compare_device_paths,hid_compare_device_paths,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:htab_lru_map_lookup_and_delete_elem,htab_lru_map_lookup_and_delete_elem,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('htab_lru_map_lookup_and_delete_elem')
+function:htab_lru_percpu_map_lookup_and_delete_elem,htab_lru_percpu_map_lookup_and_delete_elem,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('htab_lru_percpu_map_lookup_and_delete_elem')
+function:htab_lru_percpu_map_update_elem,htab_lru_percpu_map_update_elem,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:htab_map_get_next_key,htab_map_get_next_key,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('htab_map_get_next_key')
+function:htab_map_lookup_and_delete_elem,htab_map_lookup_and_delete_elem,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('htab_map_lookup_and_delete_elem')
+function:htab_percpu_map_lookup_and_delete_elem,htab_percpu_map_lookup_and_delete_elem,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('htab_percpu_map_lookup_and_delete_elem')
+function:htab_percpu_map_update_elem,htab_percpu_map_update_elem,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('htab_percpu_map_update_elem')
+function:i8042_set_reset,i8042_set_reset,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#1 fixed memory cannot erase typed write authority
+function:input_match_device_id,input_match_device_id,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:insn_array_update_elem,insn_array_update_elem,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:integral_cutoff_store,integral_cutoff_store,8,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:intel_find_matching_signature,intel_find_matching_signature,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#1 fixed memory cannot erase typed write authority
+function:irq_create_of_mapping,irq_create_of_mapping,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:irq_domain_xlate_onecell,irq_domain_xlate_onecell,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:irq_domain_xlate_onetwocell,irq_domain_xlate_onetwocell,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:irq_domain_xlate_twocell,irq_domain_xlate_twocell,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:irq_domain_xlate_twothreecell,irq_domain_xlate_twothreecell,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:is_acpi_graph_node,is_acpi_graph_node,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:is_kfunc_arg_scalar_with_name,is_kfunc_arg_scalar_with_name,5,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('is_kfunc_arg_scalar_with_name')
+function:is_swbp_insn,is_swbp_insn,1,trusted_loaded,verified,1,-22,0,,,,
+function:k_d_store,k_d_store,8,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:k_i_store,k_i_store,8,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:k_po_store,k_po_store,8,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:k_pu_store,k_pu_store,8,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:kbd_update_leds_helper,kbd_update_leds_helper,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:kd_sound_helper,kd_sound_helper,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:kernfs_name_hash,kernfs_name_hash,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#1 fixed memory cannot erase typed write authority
+function:kernfs_vfs_xattr_get,kernfs_vfs_xattr_get,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('kernfs_vfs_xattr_get')
+function:kernfs_vfs_xattr_set,kernfs_vfs_xattr_set,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('kernfs_vfs_xattr_set')
+function:kfunc_desc_cmp_by_imm_off,kfunc_desc_cmp_by_imm_off,1,trusted_loaded,verified,1,-22,0,,,,
+function:klp_find_callback,klp_find_callback,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('klp_find_callback')
+function:layout_symtab,layout_symtab,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:lookup_constant,lookup_constant,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:map_seq_show,map_seq_show,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('map_seq_show')
+function:max_bytes_store,max_bytes_store,6,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:max_ratio_fine_store,max_ratio_fine_store,8,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:max_ratio_store,max_ratio_store,8,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:maybe_widen_reg,maybe_widen_reg,5,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:memcmp_pages,memcmp_pages,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:min_bytes_store,min_bytes_store,6,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:min_ratio_fine_store,min_ratio_fine_store,8,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:min_ratio_store,min_ratio_store,8,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:module_exit_section,module_exit_section,2,trusted_loaded,trusted_loaded,0,-22,-28,0,verifier_log_full,verifier_log_full,The sequence of 32769 jumps is too complex.
+function:module_finalize,module_finalize,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:module_init_section,module_init_section,2,trusted_loaded,trusted_loaded,0,-22,-28,0,verifier_log_full,verifier_log_full,The sequence of 32769 jumps is too complex.
+function:n_tty_lookahead_flow_ctrl,n_tty_lookahead_flow_ctrl,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:n_tty_receive_buf,n_tty_receive_buf,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:n_tty_receive_buf2,n_tty_receive_buf2,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:n_tty_receive_buf_closing,n_tty_receive_buf_closing,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:n_tty_receive_buf_standard,n_tty_receive_buf_standard,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:offset_store,offset_store,8,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:operations_next,operations_next,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('operations_next')
+function:param_set_bint,param_set_bint,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#1 fixed memory cannot erase typed write authority
+function:param_set_bool_enable_only,param_set_bool_enable_only,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#1 fixed memory cannot erase typed write authority
+function:param_set_byte,param_set_byte,7,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:param_set_first_fqs_jiffies,param_set_first_fqs_jiffies,6,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:param_set_hexint,param_set_hexint,7,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:param_set_int,param_set_int,8,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:param_set_invbool,param_set_invbool,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#1 fixed memory cannot erase typed write authority
+function:param_set_long,param_set_long,7,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:param_set_next_fqs_jiffies,param_set_next_fqs_jiffies,6,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:param_set_short,param_set_short,8,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:param_set_uint,param_set_uint,7,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:param_set_uint_minmax,param_set_uint_minmax,7,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:param_set_ullong,param_set_ullong,6,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:param_set_ushort,param_set_ushort,7,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:parameq,parameq,3,trusted_loaded,trusted_loaded,0,-22,-28,0,verifier_log_full,verifier_log_full,The sequence of 32769 jumps is too complex.
+function:perf_callchain_deferred_output,perf_callchain_deferred_output,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('perf_callchain_deferred_output')
+function:perf_event_aux_event,perf_event_aux_event,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:perf_event_bpf_output,perf_event_bpf_output,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('perf_event_bpf_output')
+function:perf_event_comm_output,perf_event_comm_output,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('perf_event_comm_output')
+function:perf_event_ksymbol_output,perf_event_ksymbol_output,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('perf_event_ksymbol_output')
+function:perf_event_namespaces_output,perf_event_namespaces_output,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('perf_event_namespaces_output')
+function:perf_event_switch_output,perf_event_switch_output,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('perf_event_switch_output')
+function:perf_event_text_poke_output,perf_event_text_poke_output,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('perf_event_text_poke_output')
+function:perf_log_lost_samples,perf_log_lost_samples,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:perf_log_throttle,perf_log_throttle,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:perf_report_aux_output_id,perf_report_aux_output_id,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:platform_get_irq_byname_optional,platform_get_irq_byname_optional,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:platform_match,platform_match,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:power_supply_match_device_by_name,power_supply_match_device_by_name,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:power_supply_register_extension,power_supply_register_extension,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('power_supply_register_extension')
+function:proc_pid_wchan,proc_pid_wchan,5,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:ps2pp_attr_set_smartscroll,ps2pp_attr_set_smartscroll,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('ps2pp_attr_set_smartscroll')
+function:ps2pp_process_byte,ps2pp_process_byte,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:psmouse_attr_set_rate,psmouse_attr_set_rate,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('psmouse_attr_set_rate')
+function:psmouse_attr_set_resolution,psmouse_attr_set_resolution,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('psmouse_attr_set_resolution')
+function:psmouse_matches_pnp_id,psmouse_matches_pnp_id,6,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:psmouse_report_standard_motion,psmouse_report_standard_motion,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:psmouse_set_int_attr,psmouse_set_int_attr,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('psmouse_set_int_attr')
+function:psmouse_set_maxproto,psmouse_set_maxproto,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#1 fixed memory cannot erase typed write authority
+function:pty_write,pty_write,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:putconsxy,putconsxy,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:puts_queue,puts_queue,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:ramfs_symlink,ramfs_symlink,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('ramfs_symlink')
+function:rate_limit_us_store,rate_limit_us_store,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:rcu_expedited_store,rcu_expedited_store,8,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:rcu_normal_store,rcu_normal_store,8,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:read_ahead_kb_store,read_ahead_kb_store,6,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:regs_exact,regs_exact,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:regsafe,regsafe,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:removexattr,removexattr,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('removexattr')
+function:render_cap_t,render_cap_t,5,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:render_sigset_t,render_sigset_t,5,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:serio_set_bind_mode,serio_set_bind_mode,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:serport_ldisc_receive,serport_ldisc_receive,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:setup_data_data_read,setup_data_data_read,8,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:setup_modinfo_srcversion,setup_modinfo_srcversion,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:setup_modinfo_version,setup_modinfo_version,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:shmem_match,shmem_match,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:show_type,show_type,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:show_vfsmnt,show_vfsmnt,6,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:show_vfsstat,show_vfsstat,4,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:show_vma_header_prefix,show_vma_header_prefix,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:simple_remove_by_name,simple_remove_by_name,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('simple_remove_by_name')
+function:slope_store,slope_store,8,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:splice_from_pipe,splice_from_pipe,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('splice_from_pipe')
+function:splice_write_null,splice_write_null,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:stack_map_get_next_key,stack_map_get_next_key,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('stack_map_get_next_key')
+function:stack_map_lookup_and_delete_elem,stack_map_lookup_and_delete_elem,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('stack_map_lookup_and_delete_elem')
+function:store_amd_pstate_floor_freq,store_amd_pstate_floor_freq,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:store_bind,store_bind,6,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:store_energy_efficiency,store_energy_efficiency,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:store_scaling_max_freq,store_scaling_max_freq,6,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:store_scaling_min_freq,store_scaling_min_freq,6,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:store_scaling_setspeed,store_scaling_setspeed,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:strict_limit_store,strict_limit_store,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:sustainable_power_store,sustainable_power_store,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:sx_hashfn,sx_hashfn,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#1 fixed memory cannot erase typed write authority
+function:synaptics_set_disable_gesture,synaptics_set_disable_gesture,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('synaptics_set_disable_gesture')
+function:sync_fs_one_sb,sync_fs_one_sb,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:sysfs_add_link_to_group,sysfs_add_link_to_group,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:sysfs_delete_link,sysfs_delete_link,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:sysfs_file_change_owner,sysfs_file_change_owner,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:sysfs_link_change_owner,sysfs_link_change_owner,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:sysfs_remove_link_from_group,sysfs_remove_link_from_group,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:sysfs_remove_mount_point,sysfs_remove_mount_point,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:sysfs_rename_link_ns,sysfs_rename_link_ns,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:text_poke_branch,text_poke_branch,1,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R2 type=scalar expected=fp
+function:trackpoint_set_bit_attr,trackpoint_set_bit_attr,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:trackpoint_set_int_attr,trackpoint_set_int_attr,7,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:tty_insert_flip_string_and_push_buffer,tty_insert_flip_string_and_push_buffer,1,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:uart_parse_earlycon,uart_parse_earlycon,7,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:uart_parse_options,uart_parse_options,6,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp
+function:utf16s_to_utf8s,utf16s_to_utf8s,1,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R4 type=scalar expected=fp
+function:utf8s_to_utf16s,utf8s_to_utf16s,1,trusted_loaded,trusted_loaded,0,-22,-22,0,pointer_provenance,pointer_provenance,R4 type=scalar expected=fp
+function:verify_insn,verify_insn,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:vfs_getxattr,vfs_getxattr,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('vfs_getxattr')
+function:vfs_parse_monolithic_sep,vfs_parse_monolithic_sep,3,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('vfs_parse_monolithic_sep')
+function:vfs_setxattr,vfs_setxattr,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('vfs_setxattr')
+function:vmstat_show,vmstat_show,6,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:x86_fwspec_is_hpet,x86_fwspec_is_hpet,9,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:x86_fwspec_is_ioapic,x86_fwspec_is_ioapic,9,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:zlib_inflateIncomp,zlib_inflateIncomp,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+function:zstd_get_frame_header,zstd_get_frame_header,2,trusted_loaded,trusted_loaded,0,-22,-22,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('zstd_get_frame_header')

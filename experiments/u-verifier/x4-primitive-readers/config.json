@@ -1,0 +1,68 @@
+{
+  "item": "X4/VERIFY3",
+  "status": "Finished: 17 distinct class entry functions trusted to verified; 14 have every discovered component copy verified. Matched KVM, execution/unsafe controls and complete make test pass.",
+  "ranking": "Newest W6 refreshed 2026-10-29 21:48; rank 4 W2 trusted program_context; fresh component-census records select matching components.",
+  "rule": "Use the existing upstream arg:untrusted primitive/void-pointer rule. Its callee receives PTR_TO_MEM | MEM_RDONLY | PTR_UNTRUSTED, zero proven extent, and fault-safe scalar reads. It grants no write, object lifetime or typed pointer permission. Scope A.",
+  "compiler_fact": "Before outlining the original source-component call graph, infer an ordinary primitive/void scalar reader only from its complete read-only use graph. Retain source types and existing explicit roles. Exclude writes, writing atomics, pointer-valued loads, unknown escapes, by-value/aggregate ABI and special pointer roles. Keep executable IR unchanged. Other functions still reach the compiler, kernel verifier and JIT.",
+  "selection": "Intersect all original-source primitive reader candidates with every component in the latest W6 component-census trusted program_context family. No successful-function list controls admission. This is a focused complete matching class comparison; not a whole-image census or weakest-copy headline.",
+  "inputs": "/workspaces/verify3-inputs/primitive-readers",
+  "source_ir": "/workspaces/wk-inputs/w2-context/linked-ir.bc",
+  "source_catalog": "/workspaces/extract-inputs/prepared-entry/catalog.json",
+  "catalog": "/workspaces/verify3-inputs/primitive-readers/catalog.json",
+  "raw": "results/verify3-primitive-readers",
+  "compiler": {
+    "core": "LLVM 18.1.3",
+    "before": "/workspaces/verify3-inputs/context-current/tools/driver",
+    "after": "/workspaces/verify3-inputs/primitive-readers/driver",
+    "backend": "/workspaces/verify3-inputs/native-bpf-codegen; retained patched upstream BPF backend, predating COMPILE2 sixth-argument and vararg repairs; identical for both arms",
+    "recipe": "/workspaces/verify3-inputs/context-current/production-recipe.json; override catalog, output and candidate driver only"
+  },
+  "kernel": {
+    "image": "/workspaces/verify3-inputs/kernel-build/arch/x86/boot/bzImage",
+    "source": "765d0570f91dbc992406fa83b8534f383e6f3583 plus VERIFY3 scalar-global d6909cf and scalar-context 31a8213; same image both arms; not the moving shared kernel HEAD",
+    "rule_change": "none: use the existing upstream fault-safe read rule"
+  },
+  "commands": [
+    "PYTHONPATH=. python3 /var/tmp/verify3-readers-compile.py before",
+    "PYTHONPATH=. python3 /var/tmp/verify3-readers-compile.py after",
+    "PYTHONPATH=. python3 /var/tmp/verify3-readers-run.py before",
+    "PYTHONPATH=. python3 /var/tmp/verify3-readers-run.py after",
+    "python3 -m pytest -q --guest --kernel-image=/workspaces/verify3-inputs/kernel-build/arch/x86/boot/bzImage --guest-results=results/verify3-primitive-readers/controls-final-bounds runtime/tests/test_primitive_readers_kvm.py",
+    "make test"
+  ],
+  "setup_diagnostics": [
+    "The annotation-printer unit test dereferenced missing annotations, then used the DINodeArray iterator on tuple annotations; corrected its test-only printer before measurement.",
+    "The first fixture compile omitted Linux BPF typedefs. The second let Clang fold test calls into constants; callers now disable optimization so every contract control reaches its callee. Neither preliminary run supplies the final safety result.",
+    "An initialized one-byte stack local had adjacent initialized stack bytes and was not an actual short memory object; the final short-bound control uses a separate one-byte read-only global.",
+    "Clang specialized constant-input callees even with an unoptimized caller; NULL and invalid addresses now come from volatile fixture globals, retaining the actual reader body and call.",
+    "The final short-object argument crosses an empty compiler register barrier to prevent constant-pointer specialization; it adds no executable instruction. The control now requires the actual invalid-access error, rather than accepting an unrelated context-contract error."
+  ],
+  "fixture": "runtime/tests/test_primitive_readers_kvm.py; final controls-final-bounds KVM run exercises all original global calls and asserts option A use on each inferred reader. Both arms use the same source kernel, stock LLVM BPF fixture backend and executable IR; only inferred BTF argument contracts differ. Negative controls require the actual short-object bounds, read-only-write and untrusted-provenance errors.",
+  "validation": {
+    "command": "PATH=/workspaces/verify3-inputs/test-venv/bin:$PATH PYTEST_ADDOPTS=\"-n 6\" make -j2 test LIT_JOBS=6 \"LIT=env -u PYTEST_ADDOPTS python3 -c 'from lit.main import main; main()'\"",
+    "rc": 0,
+    "host_passed": 1798,
+    "host_skipped": 33,
+    "compiler_passed": 363,
+    "compiler_unsupported": 198,
+    "raw": "results/verify3-primitive-readers/make-test.log"
+  },
+  "load_timeout_seconds": 60,
+  "loading": "The shared component-census runner attempts verification, then trusted loading after a rejection. A timed-out load terminates that guest and continues the remaining components in fresh guests. Timeouts and relocation failures grant no admission; a verifier rejection remains in the trusted tier.",
+  "result": {
+    "class_components": 357,
+    "class_source_functions": 511,
+    "before_verified": 0,
+    "after_verified": 17,
+    "before_trusted_loaded": 355,
+    "after_trusted_loaded": 338,
+    "unloaded_each_arm": 2,
+    "new_functions_with_all_discovered_copies_verified": 14,
+    "losses": 0,
+    "verification_load_timeouts": 1,
+    "before_seconds": 130.941,
+    "after_seconds": 236.119
+  },
+  "copy_accounting": "The complete discovery catalog supplies every recorded component copy for each gained source function. Fourteen have all such copies in the verified set. Three gained entries still have an unverified discovered copy; do not count them as whole-catalog function gains. This is admission accounting, not a running-image or boot headline.",
+  "load_limit": "cmdline_find_option_bool times out after 60 seconds on its verified load; the shared runner recovers remaining attempts and its trusted load succeeds. Two unresolved native imports fail to load in both arms; compiled functions are not reclassified as native."
+}

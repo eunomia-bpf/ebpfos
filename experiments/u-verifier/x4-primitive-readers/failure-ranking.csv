@@ -1,0 +1,10 @@
+rank,failure_class,source_functions,entry_functions,components,owner
+1,btf_prototype,408,275,275,VERIFY2
+2,pointer_provenance,77,41,41,unclaimed
+3,verifier_log_full,9,5,5,unclaimed
+4,native_call_permission,8,8,8,unclaimed
+5,other,8,2,2,unclaimed
+6,memory_write_authority,6,3,3,unclaimed
+7,loop_bound,4,3,3,unclaimed
+8,unresolved_symbol,2,2,2,WK/EXTRACT/NOREFUSE
+9,verified_load_timeout,1,1,1,unclaimed

@@ -14,6 +14,7 @@
 #include "../component_link/native_entry_contracts.h"
 #include "../btf_debug_types.h"
 #include "../idioms/writable_byte_arguments.h"
+#include "../idioms/readonly_argument_contracts.h"
 #include "../idioms/buffer_size_arguments.h"
 #include "../idioms/container_argument_contracts.h"
 #include "../idioms/object_writes.h"
@@ -852,6 +853,11 @@ int main(int argc, char **argv) {
     for (GlobalVariable &g : m->globals()) if (g.isDeclaration()) outs() << "D\t" << g.getName() << '\n';
     return 0;
   }
+  // Source components retain their original addresses. Closed scalar readers
+  // need the upstream fault-safe read contract, without writable memory,
+  // bounds or lifetime assumptions manufactured by a diagnostic caller.
+  if(TrustedEntry)
+    ebpfos::readonly_arguments::retainPreparedPrimitiveReadContracts(*m,true);
   // Choose diagnostic inputs from the actual code-address register ABI, before
   // making a caller. A one-byte data map is not a function address or scalar.
   component_link::lowerCodeAddressArguments(*m);

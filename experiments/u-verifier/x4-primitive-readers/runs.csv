@@ -1,0 +1,3 @@
+run,arm,components_attempted,verified_loads,trusted_loads,other_load_failures,seconds,raw
+class-before,before,357,0,355,2,130.941,/workspaces/repository/results/verify3-primitive-readers/before
+class-after,after,357,17,338,2,236.119,/workspaces/repository/results/verify3-primitive-readers/after

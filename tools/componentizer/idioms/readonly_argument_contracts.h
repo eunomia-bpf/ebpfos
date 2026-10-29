@@ -218,7 +218,18 @@ inline bool scalarMemoryReads(Argument &argument) {
 // still visible. Scalar packing can turn that graph into local address-word
 // stores; it must not erase the reader's entry contract. Keep the source
 // prototype/registers and reject explicit roles, writes and unknown escapes.
-inline unsigned retainPreparedPrimitiveReadContracts(Module &module) {
+inline bool primitiveReadContract(Argument &argument,bool inferOriginalReads=false) {
+    auto profile=argument.getParent()->getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.address.value");
+    auto *source=scalarArgumentSource(argument);
+    return !argument.hasByValAttr() && !argument.hasStructRetAttr() &&
+        !argument.hasInAllocaAttr() && !argument.hasPreallocatedAttr() &&
+        (inferOriginalReads || (profile.isStringAttribute() &&
+        (profile.getValueAsString()=="read" || profile.getValueAsString()=="read-result"))) &&
+        source && primitiveMemoryPointer(*argument.getParent(),argument.getArgNo(),source) &&
+        scalarMemoryReads(argument);
+}
+inline unsigned retainPreparedPrimitiveReadContracts(Module &module,
+                                                     bool inferOriginalReads=false) {
     unsigned changed=0;
     for(Function &function:module) {
       auto *scope=function.getSubprogram();
@@ -226,14 +237,7 @@ inline unsigned retainPreparedPrimitiveReadContracts(Module &module) {
           scope->getType()->getTypeArray().size()!=function.arg_size()+1)continue;
       SmallPtrSet<Argument *,8> selected;
       for(Argument &argument:function.args()) {
-        auto profile=function.getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.address.value");
-        auto *source=scalarArgumentSource(argument);
-        if(!argument.hasByValAttr() && !argument.hasStructRetAttr() &&
-            !argument.hasInAllocaAttr() && !argument.hasPreallocatedAttr() &&
-            profile.isStringAttribute() &&
-            (profile.getValueAsString()=="read" || profile.getValueAsString()=="read-result") &&
-            source && primitiveMemoryPointer(function,argument.getArgNo(),source) &&
-            scalarMemoryReads(argument))selected.insert(&argument);
+        if(primitiveReadContract(argument,inferOriginalReads))selected.insert(&argument);
       }
       if(selected.empty())continue;
       ebpfos::scope::record(function,"A");
