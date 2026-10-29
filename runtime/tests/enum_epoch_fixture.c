@@ -17,9 +17,19 @@ static int fail_after;
 module_param(layout,uint,0400);module_param(conversions,uint,0400);module_param(fail_after,int,0600);
 static const enum v_old_status old_values[]={V_OLD_IDLE,V_OLD_READY,V_OLD_BUSY};
 static const enum v_new_status new_values[]={V_NEW_IDLE,V_NEW_READY,V_NEW_BUSY};
+#ifdef RT_ENUM_UNCHANGED_HOLDER
+/* An unchanged Native dependency with no record accesses. Keep the real
+ * call: the opaque assembly output prevents interprocedural constant folding. */
+ENTRY unsigned long v_enum_hold(unsigned long n){asm volatile("" : "+r"(n));return n;}
+BODY unsigned long v_enum_hold_v1(unsigned long n){asm volatile("" : "+r"(n));return n;}
+BODY unsigned long v_enum_hold_v2(unsigned long n){asm volatile("" : "+r"(n));return n;}
+#endif
 static unsigned long observe(bool wide)
 {
  unsigned long result=0;
+#ifdef RT_ENUM_UNCHANGED_HOLDER
+ result=v_enum_hold(result);
+#endif
  for(unsigned int i=0;i<COUNT;++i){
   if(wide){
    switch(objects[i].next.status){
@@ -39,6 +49,9 @@ static unsigned long observe(bool wide)
 }
 static unsigned long advance(unsigned long step,bool wide)
 {
+#ifdef RT_ENUM_UNCHANGED_HOLDER
+ step=v_enum_hold(step);
+#endif
  for(unsigned int i=0;i<COUNT;++i){
   if(wide){
    objects[i].next.count+=step;
@@ -64,16 +77,31 @@ BODY unsigned long v_enum_read_v1(unsigned long unused){return observe(false);}
 BODY unsigned long v_enum_step_v1(unsigned long n){return advance(n,false);}
 BODY unsigned long v_enum_read_v2(unsigned long unused){return observe(true);}
 BODY unsigned long v_enum_step_v2(unsigned long n){return advance(n,true);}
-static const void *const entries[]={v_enum_read,v_enum_step};
+static const void *const entries[]={v_enum_read,v_enum_step,
+#ifdef RT_ENUM_UNCHANGED_HOLDER
+ v_enum_hold,
+#endif
+};
 const void *const *const ebpfos_native_entry_functions=entries;
 const u32 ebpfos_native_entry_function_count=ARRAY_SIZE(entries);
 #ifdef CONFIG_X86_KERNEL_IBT
-static const u8 offsets[]={4,4};
+static const u8 offsets[]={4,4,
+#ifdef RT_ENUM_UNCHANGED_HOLDER
+ 4,
+#endif
+};
 #else
-static const u8 offsets[]={0,0};
+static const u8 offsets[]={0,0,
+#ifdef RT_ENUM_UNCHANGED_HOLDER
+ 0,
+#endif
+};
 #endif
 const u8 *const ebpfos_native_entry_offsets=offsets;
 NOKPROBE_SYMBOL(v_enum_read);NOKPROBE_SYMBOL(v_enum_step);
+#ifdef RT_ENUM_UNCHANGED_HOLDER
+NOKPROBE_SYMBOL(v_enum_hold);
+#endif
 struct frame {struct rt_epoch_population_header header;unsigned char data[COUNT*16];};
 static struct frame source_frame,target_frame;
 static unsigned char backup[COUNT*16];static void *targets[COUNT];

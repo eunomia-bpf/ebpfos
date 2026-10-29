@@ -88,7 +88,10 @@ requested original/target named source records, including unaccessed members.
 With `--btf OLD.btf NEW.btf`, the shared source/BTF matcher also checks their
 complete native descriptions and returns the same layout hashes used by the
 migration generator. The Python orchestration passes IR to existing compiler
-tools; it emits no program bodies. A same-offset representation change cannot
+tools; it emits no program bodies. A scope with no changed selected type keeps
+its candidate IR without invoking BPF-only field transforms. Unchanged Native
+components can therefore join a publication with changed-layout components;
+missing declared meaning changes still refuse after all scopes are considered. A same-offset representation change cannot
 be mistaken for a successful empty relocation. `epoch.meaning_changes` names
 explicit meaning conversions that require the supplied owned epoch even when
 the source layouts and BTF hashes are identical. Structural equality is kept

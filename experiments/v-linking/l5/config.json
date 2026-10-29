@@ -2208,6 +2208,83 @@
         "Failed     :   2 (0.36%)"
       ]
     },
-    "scope": "explicit meaning_changes with source/BTF-matched types in supplied modules; same enum, record, offsets and BTF hash, but declared reversible numeric interpretation; caller-supplied diagnostic ownership/publication plan and six private static objects; actual returned whole Native provider IR compiled through the normal backend, linked with BTF-generated Native conversions; separate Native oracle, Native epoch and verified epoch boots; snapshot/commit/restore and ordinary versions remain Native; verified arm has two verified callback programs and zero Native conversions; cold preparation only, no selection/binding/component construction changes and no ordinary checks; no inferred meaning, ownership, full-source intake, complete lifetime/population proof or whole-image gain"
+    "scope": "explicit meaning_changes with source/BTF-matched types in supplied modules; same enum, record, offsets and BTF hash, but declared reversible numeric interpretation; caller-supplied diagnostic ownership/publication plan and six private static objects; actual returned whole Native provider IR compiled through the normal backend, linked with BTF-generated Native conversions; separate Native oracle, Native epoch and verified epoch boots; snapshot/commit/restore and ordinary versions remain Native; verified arm has two verified callback programs and zero Native conversions; cold preparation only, no selection/binding/component construction changes and no ordinary checks; no inferred meaning, ownership, full-source intake, complete lifetime/population proof or whole-image gain",
+    "integration_make_test": {
+      "rc": 0,
+      "seconds": 1367.1031273687258,
+      "summaries": [
+        "========= 1697 passed, 13 skipped, 112 deselected in 804.09s (0:13:24) =========",
+        "Testing Time: 530.45s",
+        "Total Discovered Tests: 551",
+        "Unsupported: 198 (35.93%)",
+        "Passed     : 353 (64.07%)"
+      ]
+    }
+  },
+  "unchanged_native_scopes": {
+    "inputs": "/workspaces/v-inputs/l5-unchanged",
+    "raw": "/workspaces/repository/results/v-l5-unchanged",
+    "prepare": "/workspaces/v-inputs/l5-unchanged/prepare.py",
+    "run": "/workspaces/v-inputs/l5-unchanged/run.py",
+    "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "kernel": "frozen l5-module-args image: bee26eb6c2dfd34b722fc32686ef95e0fb37fd2f plus V module argument namespaces/references and cold heap scratch; matching frozen SDK; no kernel change",
+    "loader": "compatible l5-enum loader retained under inputs/loader; L6 selection neither changed nor exercised",
+    "before": {
+      "rc": 2,
+      "command": [
+        "/workspaces/v-inputs/l5-unchanged/tools/core-fields",
+        "/workspaces/v-inputs/l5-unchanged/provider.bc",
+        "/workspaces/v-inputs/l5-unchanged/provider.bc",
+        "/workspaces/v-inputs/l5-unchanged/before-prepared/2/core-fields.bc",
+        "/workspaces/v-inputs/l5-unchanged/before-prepared/2/core-fields.json"
+      ]
+    },
+    "after": {
+      "strategy": "epoch",
+      "publication_components": 3,
+      "holder": {
+        "component": "function:v_enum_hold",
+        "ir": "/workspaces/v-inputs/l5-unchanged/provider.bc",
+        "source_ir": "/workspaces/v-inputs/l5-unchanged/provider.bc",
+        "types": []
+      }
+    },
+    "host": "............                                                             [100%]\n12 passed in 14.24s",
+    "guest": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "--guest",
+        "--kernel-image=/workspaces/v-inputs/l5-unchanged/bzImage",
+        "--guest-results=/workspaces/repository/results/v-l5-unchanged/guest01",
+        "runtime/tests/test_enum_epoch_kvm.py"
+      ],
+      "environment": {
+        "RT_ENUM_EPOCH_INPUTS": "/workspaces/v-inputs/l5-unchanged",
+        "RT_ENUM_EPOCH_MEANING": "1",
+        "RT_ENUM_EPOCH_UNCHANGED": "1"
+      },
+      "rc": 0,
+      "seconds": 30.53385705407709
+    },
+    "checks": {
+      "guest01/native/run/checks.csv.gz": 272,
+      "guest01/oracle/run/checks.csv.gz": 83,
+      "guest01/verified/run/checks.csv.gz": 280
+    },
+    "make_test": {
+      "rc": 0,
+      "seconds": 1367.1031273687258,
+      "summaries": [
+        "========= 1697 passed, 13 skipped, 112 deselected in 804.09s (0:13:24) =========",
+        "Testing Time: 530.45s",
+        "Total Discovered Tests: 551",
+        "Unsupported: 198 (35.93%)",
+        "Passed     : 353 (64.07%)"
+      ]
+    },
+    "scope": "no selected changed layout or declared meaning means no field transform; classifier still runs, and a missing requested meaning refuses after considering all scopes; exact candidate IR retained, with no lowering/tier/ownership claim; paired previous/current orchestration over identical Native provider IR and tools: previous BPF-only core-fields target error, current complete epoch; real KVM transaction has two changed-meaning entries and one unchanged Native assembly dependency, called by the original and versioned source, all three entries publish/update/restore together; Native ordinary bodies and source population adapters, Native and verified conversion arms, separate Native oracle; host pointer-recursive Native source no-op diagnostic is not a new KVM pointer admission; no selection/binding/component construction change, no ordinary checks and no whole-image gain; L5 remains open"
   }
 }

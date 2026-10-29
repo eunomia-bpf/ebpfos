@@ -15,6 +15,11 @@
 #include "../link/entry_bpf.h"
 #include "../link/component_version.h"
 #include "enum_epoch_types.h"
+#ifdef RT_ENUM_UNCHANGED_HOLDER
+#define ENTRY_COUNT 3
+#else
+#define ENTRY_COUNT 2
+#endif
 static FILE *checks;
 static void check(const char *name,long value,long wanted)
 {fprintf(checks,"%s,%ld,%ld,%u\n",name,wanted,value,value==wanted);fflush(checks);
@@ -64,7 +69,7 @@ static int native(int btf,struct btf *types,const char *name)
  int file=rt_native_program_load(btf,id,name);check("native_load",file>=0,1);return file;}
 static int update(int link,int *next,int *old,int conversion,int inverse)
 {
- int value=-EBUSY;for(unsigned int i=0;i<100;++i){value=rc(rt_entry_epoch_update(link,next,old,2,conversion,inverse));
+ int value=-EBUSY;for(unsigned int i=0;i<100;++i){value=rc(rt_entry_epoch_update(link,next,old,ENTRY_COUNT,conversion,inverse));
   if(value!=-EBUSY&&value!=-EADDRINUSE)return value;usleep(10000);
  }return value;
 }
@@ -81,13 +86,18 @@ int main(int argc,char **argv)
  if(oracle){put("step",5);snapshot("mutated",0,1,5);put("step",2);snapshot("final",0,2,7);fclose(checks);return 0;}
  struct btf *base=btf__parse("/sys/kernel/btf/vmlinux",NULL);check("base_btf",libbpf_get_error(base),0);
  struct btf *types=btf__parse_split("/sys/kernel/btf/enum_epoch_fixture",base);check("module_btf",libbpf_get_error(types),0);
- int btf=module_fd();check("module_fd",btf>=0,1);uint32_t targets[2];int first[2],second[2],callbacks[2];
- const char *entries[]={"v_enum_read","v_enum_step"},*names[]={"v_enum_forward","v_enum_reverse"};
+ int btf=module_fd();check("module_fd",btf>=0,1);uint32_t targets[ENTRY_COUNT];int first[ENTRY_COUNT],second[ENTRY_COUNT],callbacks[2];
+ const char *entries[]={"v_enum_read","v_enum_step",
+#ifdef RT_ENUM_UNCHANGED_HOLDER
+ "v_enum_hold",
+#endif
+ },*names[]={"v_enum_forward","v_enum_reverse"};
  struct rt_component_version *versions[2]={};
- for(unsigned int i=0;i<2;++i){
+ for(unsigned int i=0;i<ENTRY_COUNT;++i){
   targets[i]=btf__find_by_name_kind(types,entries[i],BTF_KIND_FUNC);check("target",targets[i]>0,1);
   char name[128];snprintf(name,sizeof(name),"%s_v1",entries[i]);first[i]=native(btf,types,name);
   snprintf(name,sizeof(name),"%s_v2",entries[i]);second[i]=native(btf,types,name);
+  if(i>=2)continue;
   if(verified){
    char path[128];snprintf(path,sizeof(path),"/%s.o",i?"reverse":"forward");
    check("open_callback",rt_component_version_open(path,&names[i],1,&names[i],1,&versions[i]),0);
@@ -98,7 +108,7 @@ int main(int argc,char **argv)
    check("callback_type",info.type,BPF_PROG_TYPE_TRACING);check("callback_tier",info.tier,BPF_PROG_TIER_VERIFIED);
   }else callbacks[i]=native(btf,types,names[i]);
  }
- int link=rt_entry_epoch_link(btf,targets,first,2);check("create_epoch",link>=0,1);
+ int link=rt_entry_epoch_link(btf,targets,first,ENTRY_COUNT);check("create_epoch",link>=0,1);
  unsigned char before[96],after[96];
  put("invalid",1);raw("invalid-old",before);uint64_t rev=revision(link);
  check("unknown_old_refused",update(link,second,first,callbacks[0],callbacks[1]),-EINVAL);
@@ -116,6 +126,6 @@ int main(int argc,char **argv)
  put("repair",1);check("detach_current",detach(link),0);snapshot("final",0,2,7);
  if(verified)check("no_native_conversion",parameter("conversions"),0);
  else check("native_conversion_executed",parameter("conversions")>0,1);
- close(link);for(unsigned int i=0;i<2;++i){close(first[i]);close(second[i]);close(callbacks[i]);rt_component_version_close(versions[i]);}
+ close(link);for(unsigned int i=0;i<ENTRY_COUNT;++i){close(first[i]);close(second[i]);if(i<2){close(callbacks[i]);rt_component_version_close(versions[i]);}}
  close(btf);btf__free(types);btf__free(base);fclose(checks);return 0;
 }

@@ -514,6 +514,13 @@ side-field transforms are tried in that order. Unsupported representations do
 not become compatible merely because those passes have nothing to rewrite;
 compiler failures without a structured unsupported-layout result stop preparation.
 
+A source scope with no requested layout or meaning change keeps its original
+candidate IR and runs neither field transform. This includes unchanged Native
+components and opaque Native dependencies in a joint publication. An explicit
+empty `types` map selects no layouts in that component; it cannot discharge a
+meaning change missing from every supplied source scope. Source compatibility,
+complete users and the selected program tier are still separate obligations.
+
 The returned `versions[].ir` is compiler input, to be compiled in the selected
 tier. On the field path, bind its native storage with `typed-kernel-globals`
 and package it normally. If physical migration is required, `epoch` supplies

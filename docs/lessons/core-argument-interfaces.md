@@ -8,7 +8,12 @@ now requests the declared conversion explicitly; preparation retains the
 unchanged structural verdict and requires the existing ownership, complete
 publication and population contracts. The Native and verified conversion
 arms are separate from the Native ordinary versions. The enum correspondence
-is supplied meaning, not an inferred equivalence proof.
+is supplied meaning, not an inferred equivalence proof. A subsequent Native
+scope without a selected changed type exposed a separate preparation error:
+the unused BPF-only field pass returned its target-ABI error before source
+selection could finish. Such scopes now retain their candidate IR, including
+an opaque Native component in the same live transaction. This does not skip
+classification or satisfy a missing declared meaning change.
 
 A function compiled for a different record order needs the changed record on
 its preserve-access intrinsics. Its native entry still receives the running

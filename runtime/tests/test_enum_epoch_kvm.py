@@ -64,6 +64,11 @@ exit "$module_rc"
             forward=b''.join(struct.pack('<iIQ',[23,-1,7][i%3],10+i,0)for i in range(6))
             assert read('forward.bin')==forward
             assert read('forward.bin')!=read('repaired-old.bin')
+    if os.environ.get('RT_ENUM_EPOCH_UNCHANGED'):
+        receipt=json.loads((inputs/'layout-update.json').read_text())
+        holder,=[v for v in receipt['versions']if v['component']=='function:v_enum_hold']
+        assert holder['types']==[]
+        assert not any(a['component']=='function:v_enum_hold'for a in receipt['attempts'])
     if mode!='oracle':
         for before,after in [('invalid-old','after-invalid-old'),('before-partial','after-partial'),('invalid-new','after-invalid-new')]:
             assert read(before+'.bin')==read(after+'.bin')

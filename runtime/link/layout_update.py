@@ -78,6 +78,12 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
             if name in changes and changes[name]!=record:
                 refuse('conflicting requested source layouts: '+name)
             changes[name]=record
+        if not changed:
+            # Layout preparation has no work for this source scope. In
+            # particular, Native/opaque holders need no BPF-only field pass.
+            receipt['versions'].append(dict(component=ids[index],ir=str(source),
+                source_ir=str(source),types=types))
+            continue
         current=source;handled=set();complete=True
         for name,key in [('core-fields','relocations'),('side-fields','storage')]:
             if any(t['strategy']=='epoch'for t in changed.values()):
