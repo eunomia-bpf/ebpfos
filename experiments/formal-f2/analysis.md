@@ -1,5 +1,29 @@
 # F2: rollback, transfer and mixed trust
 
+The complete field-reader model is merged in
+`0355dc4f2386a1765c5b6369b6ac85ce5e3099fe`.
+`Instances/EBPFOS/FieldReader.lean` proves a whole LDXW-from-first-argument/EXIT
+class for nonnegative signed-16-bit offsets. Reads are observed at the actual
+load. Source refinement and complete execution retain the captured result
+through interleaved environment writes instead of rereading memory at return.
+The environment rule is the called function's local projection; whole-system
+bridges must still preserve foreign observations.
+
+The original readable-object contract supplies bounded nonwrapping addresses,
+alignment and stable ownership. Readability covers all four bytes; byte-level
+non-interference protects invisible memory. Read-only local own/peer and
+commuting-read certificates and a general-calculus read-result connection are
+proved. Native argument decoding/lifetime, actual LLVM/ELF extraction and JIT
+correspondence remain separate instance certificates, with no runtime guards.
+
+`make formal` passes. Full root tests passed at
+`results/formal-byte-words/make-test.log`: 1,584 host passes, eight skips, 78
+deselections, 346 lit passes and 201 unsupported. Later owned changes are Lean
+and documentation only. The final project builds in real KVM at
+`results/formal-field-reader/proof/`; field-config.json retains source/runtime
+and launch. F3 next exports certificates for the restricted real LLVM/ELF
+class and exercises actual verified/JIT field-reader subprograms.
+
 The retained-reader delivery extension is merged in
 `9d70cfbef45e9f36ce526864ac3abc443e9ae051`.
 `Core/ChannelRecovery.lean` proves reader retention through arbitrary admitted
