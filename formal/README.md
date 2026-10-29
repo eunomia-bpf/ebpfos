@@ -544,3 +544,15 @@ illustrates cross-version shared records and bytes queued before TCP reader
 deployment in both upgrade and return directions. Its fixed-layout native
 protocol and incompatible-reader diagnostic are execution examples, not a
 C extraction, generic serializer or network progress proof.
+
+## Finite-width byte fields
+
+`Core/Bytes.lean` proves little-endian 32-bit byte extraction and direct loads,
+load bounds, four-byte store/load round trips, store/read frames and retained-
+field decoding independent of a producer-private word. `record_compatible`
+lifts this byte representation into the queued-format contract for every
+32-bit value. `address_no_wrap` and `field_extent` prove the field address and
+all four accessed bytes stay within an original readable-object contract.
+No executable bounds or version test is added. These statements are proved;
+actual pointer lifetime, concurrent environment and compiler/ISA correspondence
+remain separate obligations for a field-reader instance.
