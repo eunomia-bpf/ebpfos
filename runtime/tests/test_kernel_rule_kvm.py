@@ -77,6 +77,16 @@ exit "$rc"
             'context_subtree_async', 'context_cgroup_descendant',
             'context_cgroup_async', 'context_cgroup_orphan_native',
             'context_fake_pointer_refused',
+            'callback_work_after_remove', 'callback_timer_after_remove',
+            'callback_work_rollback', 'callback_timer_rollback',
+            'callback_sample_work', 'callback_sample_timer',
+            'legacy_removed', 'legacy_replacement_syscall',
+            'legacy_replacement_rollback',
+            'shared_slot_canary', 'shared_slot_retains_old', 'shared_slot_rollback',
+            'cgroup_operations_current', 'cgroup_operations_reserve',
+            'peer_operations_current', 'peer_operations_reserve',
+            'client_rule_info', 'client_rule_stale', 'client_rule_update',
+            'client_rule_epoch', 'client_rule_removed',
             'task_existing_operations_api', 'task_reserved_operations_api',
             'task_existing_operations_updated', 'task_reserved_operations_updated',
             'context_write_refused', 'context_overread_refused'} <= names
@@ -90,3 +100,42 @@ exit "$rc"
     assert {row['order'] for row in cost} == {'0', '1'}
     for name in ('checks.csv', 'sampling.csv', 'cost.csv', 'links.json'):
         (output / name).write_text(read(name))
+
+
+@pytest.mark.guest
+def test_shared_pointer_operation_consistency(request, tmp_path):
+    """A shared object must honor both independently selected task decisions."""
+    supplied = os.environ.get('EBPFOS_KERNEL_RULE_INPUTS')
+    if not supplied:
+        pytest.skip('set EBPFOS_KERNEL_RULE_INPUTS to prepared L6 inputs')
+    inputs = Path(supplied)
+    output = request.config.getoption('--guest-results')
+    image = request.config.getoption('--kernel-image')
+    assert image and output
+    output.mkdir(parents=True, exist_ok=True)
+    memory = subprocess.check_output(['free', '-g'], text=True)
+    (output / 'memory.txt').write_text(memory)
+    assert int(memory.splitlines()[1].split()[-1]) >= 6
+    files = {name: inputs / name for name in ('controller', 'bpftool', 'fixture.ko', 'rule.o')}
+    launch = '''/bin/busybox ln -s busybox /bin/sh
+/bin/busybox mkdir -p /sys/fs/bpf /sys/fs/cgroup
+/bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
+rc=$?
+echo "$rc" > /output/insmod.rc
+if [ "$rc" != 0 ]; then exit "$rc"; fi
+L6_SHARED_POINTER_COUNTEREXAMPLE=1 /controller > /output/controller.stdout 2> /output/controller.stderr
+rc=$?
+echo "$rc" > /output/controller.rc
+exit "$rc"
+'''
+    guest(tmp_path, output, image, files, launch, 'shared-pointer', memory_mib=2048,
+          timeout_seconds=180, retire_staging=True)
+
+    def read(name):
+        return gzip.decompress((output / 'shared-pointer' / (name + '.gz')).read_bytes()).decode()
+
+    (output / 'checks.csv').write_text(read('checks.csv'))
+    assert read('insmod.rc').strip() == '0', read('insmod.stderr')
+    assert read('controller.rc').strip() == '0', read('controller.stderr')
+    checks = list(csv.DictReader(io.StringIO(read('checks.csv'))))
+    assert all(row['passed'] == '1' for row in checks)

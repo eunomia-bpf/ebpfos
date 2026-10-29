@@ -2,6 +2,7 @@
 #define _GNU_SOURCE
 #include "../link/kernel_rule.h"
 #include "../link/cgroup_rule.h"
+#include "../link/component_version.h"
 #include "../link/entry_bpf.h"
 #include "kernel_rule_fixture.h"
 #include <bpf/bpf.h>
@@ -92,6 +93,7 @@ static int object(void)
 static uint32_t sampling_hash(uint64_t identity)
 {return (identity * UINT64_C(0x61c8864680b583eb)) >> 32;}
 #include "kernel_rule_context_check.h"
+#include "kernel_rule_callbacks_check.h"
 int main(void)
 {
  checks=fopen("/output/checks.csv","w");if(!checks)return 2;fputs("check,expected,actual,passed\n",checks);
@@ -170,9 +172,13 @@ int main(void)
  check("context_from_first_use",ioctl(deferred,L6_STEP,0),17);close(deferred);
  write_text("/sys/fs/cgroup/canary/cgroup.procs",pid);
  int canary=object();check("cgroup_canary",ioctl(canary,L6_STEP,0),117);
+ check("cgroup_operations_current",ioctl(canary,L6_CURRENT,0),117);
+ check("cgroup_operations_reserve",ioctl(canary,L6_RESERVED,0),117);
  check("prepare_canary_async",ioctl(canary,L6_PREPARE,0),0);
  write_text("/sys/fs/cgroup/cgroup.procs",pid);
  int peer=object();check("peer_native",ioctl(peer,L6_STEP,0),17);
+ check("peer_operations_current",ioctl(peer,L6_CURRENT,0),17);
+ check("peer_operations_reserve",ioctl(peer,L6_RESERVED,0),17);
  check("existing_object_cached",ioctl(original,L6_STEP,0),17);
  check("pin_rule",bpf_obj_pin(link,"/sys/fs/bpf/l6-rule"),0);close(link);
  link=bpf_obj_get("/sys/fs/bpf/l6-rule");check("reopen_rule",link>=0,1);
@@ -252,6 +258,33 @@ int main(void)
  check("task_control_replacement_refused",rt_kernel_rule_link(cg_rule,&control_version,1),-1);
  check("task_control_replacement_errno",errno,EBUSY);
  check("task_peer_native",syscall(SYS_getpgid,0),native_group);
+ if (getenv("L6_SHARED_POINTER_COUNTEREXAMPLE")) {
+  /* Diagnostic for the unresolved consistency case: two task decisions
+   * reach one already cached object pointer during the same rule epoch. */
+  int shared=object(), channel[2];
+  check("shared_pointer_parent_native",ioctl(shared,L6_STEP,0),17);
+  char object_fd[32];snprintf(object_fd,sizeof(object_fd),"%d",shared);
+  write_text("/sys/module/kernel_rule_fixture/parameters/task_object_fd",object_fd);
+  check("shared_pointer_pipe",pipe(channel),0);
+  int child=fork();check("shared_pointer_child",child>=0,1);
+  if (!child) {
+   close(channel[0]);char self[32];snprintf(self,sizeof(self),"%d",getpid());
+   write_text("/sys/fs/cgroup/canary/cgroup.procs",self);
+   long response[3]={syscall(SYS_getpgid,0),ioctl(shared,L6_STEP,0),0};
+   ioctl(shared,L6_QUIESCENT,0);response[2]=ioctl(shared,L6_STEP,0);
+   _exit(write(channel[1],response,sizeof(response))==sizeof(response)?0:5);
+  }
+  close(channel[1]);long response[3];
+  check("shared_pointer_response",read(channel[0],response,sizeof(response)),sizeof(response));close(channel[0]);
+  int status;check("shared_pointer_wait",waitpid(child,&status,0),child);check("shared_pointer_child_exit",status,0);
+  write_text("/sys/module/kernel_rule_fixture/parameters/task_object_fd","-1");
+  check("shared_pointer_outer_version_entered",response[0]>=100000,1);
+  fprintf(checks,"shared_pointer_within_outer_inherits,100117,%ld,%d\n",response[0],response[0]==100117);
+  fprintf(checks,"shared_pointer_inner_inherits,117,%ld,%d\n",response[1],response[1]==117);
+  fprintf(checks,"shared_pointer_after_boundary_inherits,117,%ld,%d\n",response[2],response[2]==117);
+  fprintf(stderr,"shared pointer: outer=%ld inner=%ld after boundary=%ld (inner requires 117)\n",response[0],response[1],response[2]);
+  close(shared);bpf_link_detach(link);close(link);fclose(checks);return response[0]==100117&&response[1]==117&&response[2]==117?0:1;
+ }
  write_text("/sys/fs/cgroup/canary/cgroup.procs",pid);
  check("task_cgroup_canary",syscall(SYS_getpgid,0),100001);
  int other_source=btf__find_by_name_kind(base,"__x64_sys_getsid",BTF_KIND_FUNC);
@@ -277,7 +310,7 @@ int main(void)
  int legacy_group=open("/sys/fs/cgroup/canary",O_RDONLY|O_DIRECTORY);
  check("legacy_group_fd",legacy_group>=0,1);
  check("task_conflicting_legacy_refused",rt_entry_link_create_cgroup(legacy_group,&syscall_id,&task_program,1),-1);
- check("task_conflicting_legacy_errno",errno,EBUSY);
+ check("task_conflicting_legacy_errno",errno,EOPNOTSUPP);
  int none=constant_rule(0);
  write_text("/sys/module/kernel_rule_fixture/parameters/task_hold","1");
  child=fork();check("task_sleeping_fork",child>=0,1);
@@ -301,17 +334,38 @@ int main(void)
  check("task_move_canary",syscall(SYS_getpgid,0),100001);
  check("task_rule_remove",bpf_link_detach(link),0);
  check("task_rule_rollback",syscall(SYS_getpgid,0),native_group);close(link);
- int legacy=rt_entry_link_create_cgroup(legacy_group,&syscall_id,&task_program,1);
- check("legacy_still_available",legacy>=0,1);
- check("task_conflicting_rule_refused",rt_kernel_rule_link(cg_rule,&task_version,1),-1);
- check("task_conflicting_rule_errno",errno,EBUSY);
- check("legacy_detach",bpf_link_detach(legacy),0);close(legacy);close(legacy_group);
+ check("legacy_removed",rt_entry_link_create_cgroup(legacy_group,&syscall_id,&task_program,1),-1);
+ check("legacy_removed_errno",errno,EOPNOTSUPP);
+ char cgroup_log[65536]={};
+ int replacement=rt_cgroup_rule_create(legacy_group,&task_version,1,cgroup_log,sizeof(cgroup_log));
+ check("legacy_replacement_rule",replacement>=0,1);
+ check("legacy_replacement_syscall",syscall(SYS_getpgid,0),100001);
+ check("legacy_replacement_detach",bpf_link_detach(replacement),0);close(replacement);close(legacy_group);
+ check("legacy_replacement_rollback",syscall(SYS_getpgid,0),native_group);
  link=rt_kernel_rule_link(cg_rule,&task_version,1);check("task_after_legacy",link>=0,1);
  check("task_last_close_canary",syscall(SYS_getpgid,0),100001);close(link);
  check("task_last_close_rollback",syscall(SYS_getpgid,0),native_group);
  write_text("/sys/fs/cgroup/cgroup.procs",pid);
  close(none);close(task_object);close(task_program);
  context_checks(base,types,btf,&version,syscall_id);
+ /* Exercise the component client's policy interface against real links. */
+ int client_policy=constant_rule(1),client_empty=constant_rule(0);
+ struct bpf_kernel_rule_version client_version={};
+ int client_link=rt_kernel_rule_link(client_policy,&client_version,1);
+ check("client_rule_link",client_link>=0,1);
+ uint64_t client_epoch;uint32_t client_versions,client_detached,client_program;
+ check("client_rule_info",rt_component_rule_info(client_link,&client_epoch,&client_versions,&client_detached,&client_program),0);
+ check("client_rule_versions",client_versions,1);check("client_rule_live",client_detached,0);
+ check("client_rule_program",client_program>0,1);uint64_t client_before=client_epoch;
+ check("client_rule_stale",rt_component_rule_update(client_link,client_empty,client_empty),-EPERM);
+ check("client_rule_update",rt_component_rule_update(client_link,client_empty,client_policy),0);
+ check("client_rule_updated_info",rt_component_rule_info(client_link,&client_epoch,&client_versions,&client_detached,&client_program),0);
+ check("client_rule_epoch",client_epoch>client_before,1);
+ check("client_rule_detach",bpf_link_detach(client_link),0);
+ check("client_rule_removed_info",rt_component_rule_info(client_link,&client_epoch,&client_versions,&client_detached,&client_program),0);
+ check("client_rule_removed",client_detached,1);
+ close(client_link);close(client_policy);close(client_empty);
+ callback_checks(types,btf,map,cg_rule,sample_rule);
  /* Select a different operations-map object containing the exact native
   * bodies. The timing comparison therefore exercises an actual selected
   * version with identical called code, rather than an empty selection. */

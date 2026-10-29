@@ -1,4 +1,4 @@
-"""Component BPF objects and global/cgroup entry links through the libbpf C library."""
+"""Component BPF objects, global entry links and verified selection rules."""
 import ctypes as C
 import errno
 import fcntl
@@ -28,7 +28,9 @@ def build_library(work, *, kernel_source=None):
         subprocess.run(['clang-18', '-O2', '-g', '-std=gnu11', '-shared', '-fPIC',
                         '-Wall', '-Wextra', '-Werror',
                         '-I'+str(kernel/'tools/include/uapi'),
+                        '-I'+str(kernel/'include/uapi'),
                         '-I'+str(kernel/'tools/lib'), ROOT/'runtime/link/component_version.c',
+                        ROOT/'runtime/link/kernel_rule.c', ROOT/'runtime/link/cgroup_rule.c',
                         archive, '-lelf', '-lz', '-lzstd', '-lpthread', '-o', temporary], check=True)
         os.replace(temporary, library)
     return library
@@ -108,6 +110,8 @@ def _library(path=None):
         'rt_component_version_link_epoch': [pointer, C.c_char_p],
         'rt_component_version_update_epoch': [pointer, C.c_int, pointer, C.c_int, C.c_int],
         'rt_component_link_epoch_info': [C.c_int, u32, u32, u32],
+        'rt_component_rule_update': [C.c_int, C.c_int, C.c_int],
+        'rt_component_rule_info': [C.c_int, C.POINTER(C.c_uint64), u32, u32, u32],
     }.items():
         function = getattr(lib, name, None)
         if function is not None:
@@ -489,11 +493,12 @@ class ComponentVersion:
         if scope == 'object':
             if module is not None:
                 raise ValueError('object binding resolves modules when the version is loaded')
-            return ComponentLink(_check(self.lib.rt_component_version_bind_objects(self._open(), _text(cgroup))), self.lib)
+            link_type = ComponentRuleLink if cgroup is not None else ComponentLink
+            return link_type(_check(self.lib.rt_component_version_bind_objects(self._open(), _text(cgroup))), self.lib)
         if scope == 'cgroup':
             if cgroup is None or module is not None:
                 raise ValueError('cgroup binding requires a cgroup path and vmlinux targets')
-            return ComponentLink(_check(self.lib.rt_component_version_bind_cgroup(self._open(), _text(cgroup))), self.lib)
+            return ComponentRuleLink(_check(self.lib.rt_component_version_bind_cgroup(self._open(), _text(cgroup))), self.lib)
         if scope != 'global':
             raise OSError(errno.EOPNOTSUPP, 'unsupported component binding scope: '+scope)
         if cgroup is not None:
@@ -550,7 +555,13 @@ class ComponentLink:
     @classmethod
     def open(cls, pin, *, library=None):
         lib = _library(library)
-        return cls(_check(lib.rt_component_link_open(_text(pin))), lib)
+        fd = _check(lib.rt_component_link_open(_text(pin)))
+        query = getattr(lib, 'rt_component_rule_info', None)
+        if query is not None:
+            epoch, versions, detached, program = C.c_uint64(), C.c_uint32(), C.c_uint32(), C.c_uint32()
+            if query(fd, C.byref(epoch), C.byref(versions), C.byref(detached), C.byref(program)) == 0:
+                return ComponentRuleLink(fd, lib)
+        return cls(fd, lib)
 
     def __enter__(self):
         return self
@@ -602,3 +613,18 @@ class ComponentLink:
         return dict(**epoch, operations_ids=list(ids), count=count.value, revision=revision.value, detached=bool(detached.value),
                     source_btf_id=source.value, cgroup_id=cgroup.value,
                     members=[dict(target_btf_id=t, program_id=p) for t, p in zip(targets, programs)])
+
+
+class ComponentRuleLink(ComponentLink):
+    """A verified selection rule; update takes a policy program descriptor."""
+
+    def update(self, program, *, expected=None):
+        _check(self.lib.rt_component_rule_update(self.fd, program, expected if expected is not None else -1))
+        return self
+
+    def info(self):
+        epoch, versions, detached, program = C.c_uint64(), C.c_uint32(), C.c_uint32(), C.c_uint32()
+        _check(self.lib.rt_component_rule_info(self.fd, C.byref(epoch), C.byref(versions),
+                                             C.byref(detached), C.byref(program)))
+        return dict(type='kernel_rule', epoch=epoch.value, versions=versions.value,
+                    detached=bool(detached.value), program_id=program.value)

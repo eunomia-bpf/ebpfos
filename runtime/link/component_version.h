@@ -64,6 +64,11 @@ int rt_component_link_epoch_info(int link, uint32_t *flags, uint32_t *migration,
 int rt_component_link_open(const char *pin);
 int rt_component_link_pin(int link, const char *pin);
 int rt_component_link_detach(int link);
+/* Rule links update verified policy programs; their prepared versions remain
+ * unbound and immutable for the lifetime of this link. */
+int rt_component_rule_update(int link, int program, int expected);
+int rt_component_rule_info(int link, uint64_t *epoch, uint32_t *versions,
+                           uint32_t *detached, uint32_t *program);
 int rt_component_link_info(int link, uint32_t *targets, uint32_t *programs,
                            uint32_t *count, uint64_t *revision, uint32_t *detached,
                            uint32_t *btf_object_id, uint64_t *cgroup_id);

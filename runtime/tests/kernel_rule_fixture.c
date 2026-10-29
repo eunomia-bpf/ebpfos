@@ -10,18 +10,22 @@
 #include <linux/delay.h>
 #include <linux/etherdevice.h>
 #include <linux/fs.h>
+#include <linux/file.h>
 #include <linux/miscdevice.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
 #include <linux/perf_event.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
+#include <linux/workqueue.h>
+#include <linux/timer.h>
 #include <net/net_namespace.h>
 #include <asm/ptrace.h>
 #include "kernel_rule_fixture.h"
 #define BODY __attribute__((__noinline__,optnone)) __visible
 struct l6_object;
 struct l6_methods { long (*step)(struct l6_object *, long); int (*poll)(struct napi_struct *, int); };
+struct l6_callbacks { void (*work)(struct work_struct *); void (*timer)(struct timer_list *); };
 struct l6_object {
  struct mutex lock;
  const struct l6_methods *methods;
@@ -33,13 +37,24 @@ struct l6_object {
  u64 identity;
  long async_result;
  bool prepared;
+ struct work_struct work;
+ struct timer_list timer;
+ struct ebpfos_rule_cache work_cache, timer_cache;
+ bool work_prepared, timer_prepared;
 };
 static struct net_device *network;
 static atomic64_t object_ids = ATOMIC64_INIT(0);
 static u32 methods_type;
+static u32 callbacks_type;
+static DEFINE_MUTEX(shared_lock);
+static struct l6_methods shared_methods;
+static struct ebpfos_rule_cache shared_cache;
 static int task_hold;
+static int task_object_fd = -1;
+static const struct file_operations l6_files;
 static atomic_t task_ready = ATOMIC_INIT(0);
 module_param(task_hold, int, 0600);
+module_param(task_object_fd, int, 0600);
 static int task_ready_get(char *buffer, const struct kernel_param *unused)
 { return scnprintf(buffer, PAGE_SIZE, "%d\n", atomic_read(&task_ready)); }
 static const struct kernel_param_ops task_ready_ops = {.get=task_ready_get};
@@ -62,6 +77,18 @@ BODY long l6_step_canary(struct l6_object *object, long value) { return value + 
 BODY long l6_step_next(struct l6_object *object, long value) { return value + 210; }
 BODY long l6_task_canary(const struct pt_regs *regs)
 {
+ int object_fd = READ_ONCE(task_object_fd);
+ if (object_fd >= 0) {
+  struct fd file = fdget(object_fd);
+  struct l6_object *object;
+  long result;
+  if (!fd_file(file)) return -EBADF;
+  if (fd_file(file)->f_op != &l6_files) {fdput(file);return -EINVAL;}
+  object = fd_file(file)->private_data;
+  mutex_lock(&object->lock);
+  result = 100000 + object->methods->step(object, 7);
+  mutex_unlock(&object->lock);fdput(file);return result;
+ }
  if (READ_ONCE(task_hold)) {
   atomic_set(&task_ready, 1);
   while (READ_ONCE(task_hold)) msleep(10);
@@ -74,6 +101,34 @@ BODY int l6_poll_canary(struct napi_struct *napi, int budget) { return complete_
 BODY int l6_poll_next(struct napi_struct *napi, int budget) { return complete_poll(napi, 210); }
 static const struct l6_methods l6_original = {.step=l6_step_original,.poll=l6_poll_original};
 static const struct l6_methods l6_other_original = {.step=l6_step_original,.poll=l6_poll_original};
+void l6_work_original(struct work_struct *);
+void l6_work_canary(struct work_struct *);
+void l6_timer_original(struct timer_list *);
+void l6_timer_canary(struct timer_list *);
+BODY void l6_work_original(struct work_struct *work)
+{ struct l6_object *object = container_of(work, struct l6_object, work);object->async_result = 10; }
+BODY void l6_work_canary(struct work_struct *work)
+{ struct l6_object *object = container_of(work, struct l6_object, work);object->async_result = 110; }
+BODY void l6_timer_original(struct timer_list *timer)
+{ struct l6_object *object = timer_container_of(object, timer, timer);object->async_result = in_serving_softirq() ? 10 : -EUCLEAN;complete(&object->done); }
+BODY void l6_timer_canary(struct timer_list *timer)
+{ struct l6_object *object = timer_container_of(object, timer, timer);object->async_result = in_serving_softirq() ? 110 : -EUCLEAN;complete(&object->done); }
+static const struct l6_callbacks l6_callbacks_original = {.work=l6_work_original,.timer=l6_timer_original};
+BTF_ID_LIST_SINGLE(l6_callbacks_btf, struct, l6_callbacks)
+static void unresolved_work(struct work_struct *work)
+{
+ struct l6_object *object = container_of(work, struct l6_object, work);
+ int error = ebpfos_rule_cache_resolve(&object->work_cache, NULL, GFP_KERNEL);
+ if (error) object->async_result = error;
+ else work->func(work);
+}
+static void unresolved_timer(struct timer_list *timer)
+{
+ struct l6_object *object = timer_container_of(object, timer, timer);
+ int error = ebpfos_rule_cache_resolve(&object->timer_cache, NULL, GFP_ATOMIC);
+ if (error) {object->async_result = error;complete(&object->done);}
+ else timer->function(timer);
+}
 static int orphan_poll(struct napi_struct *napi, int budget)
 {
  struct l6_object *object = container_of(napi, struct l6_object, napi);
@@ -97,6 +152,13 @@ static long unresolved_step(struct l6_object *object, long value)
  return error ? error : object->methods->step(object, value);
 }
 static const struct l6_methods l6_resolver = {.step=unresolved_step,.poll=l6_poll_original};
+static long unresolved_shared(struct l6_object *object, long value)
+{
+ int error;
+ ebpfos_rule_context(&shared_cache.context, object->identity, L6_SHARED_STEP);
+ error = ebpfos_rule_cache_resolve(&shared_cache, ebpfos_task_rule_decision(), GFP_KERNEL);
+ return error ? error : shared_methods.step(object, value);
+}
 BTF_ID_LIST_SINGLE(l6_methods_btf, struct, l6_methods)
 static int open_object(struct inode *inode, struct file *file)
 {
@@ -104,6 +166,7 @@ static int open_object(struct inode *inode, struct file *file)
  struct l6_object *object = kzalloc(sizeof(*object), GFP_KERNEL);
  if (!object) return -ENOMEM;
  mutex_init(&object->lock);init_completion(&object->done);
+ INIT_WORK(&object->work, l6_work_original);timer_setup(&object->timer, l6_timer_original, 0);
  object->identity = atomic64_inc_return(&object_ids);
  ebpfos_rule_context(&context, object->identity, L6_STEP);
  ebpfos_rule_cache_init(&object->cache, (void **)&object->methods,
@@ -116,7 +179,10 @@ static int close_object(struct inode *inode, struct file *file)
 {
  struct l6_object *object = file->private_data;
  napi_disable(&object->napi);netif_napi_del(&object->napi);
+ flush_work(&object->work);timer_shutdown_sync(&object->timer);
+ ebpfos_rule_cache_destroy(&object->work_cache);ebpfos_rule_cache_destroy(&object->timer_cache);
  ebpfos_rule_decision_put(object->queued);ebpfos_rule_decision_put(object->poll_decision);
+ ebpfos_operations_put(object->async_operations);
  ebpfos_rule_cache_destroy(&object->cache);
  kfree(object);return 0;
 }
@@ -194,17 +260,53 @@ static long command(struct file *file, unsigned int number, unsigned long argume
  mutex_lock(&object->lock);
  if (number == L6_ID) {result = object->identity;goto out;}
  if (number == L6_QUIESCENT) {
-  if (object->prepared) {result = -EBUSY;goto out;}
+  if (object->prepared || object->work_prepared || object->timer_prepared) {result = -EBUSY;goto out;}
   /* The registered NAPI pointer needs a lease until it is rearmed too. */
   object->napi.poll = orphan_poll;
   ebpfos_rule_decision_put(object->poll_decision);object->poll_decision = NULL;
   ebpfos_rule_cache_quiescent(&object->cache);goto out;
  }
  switch (number) {
+ case L6_SHARED_STEP:
+  mutex_lock(&shared_lock);result = shared_methods.step(object, 7);mutex_unlock(&shared_lock);break;
+ case L6_SHARED_QUIESCENT:
+  mutex_lock(&shared_lock);ebpfos_rule_cache_quiescent(&shared_cache);mutex_unlock(&shared_lock);break;
+ case L6_WORK_PREPARE:
+ case L6_TIMER_PREPARE: {
+  bool timer = number == L6_TIMER_PREPARE;
+  struct ebpfos_rule_cache *cache = timer ? &object->timer_cache : &object->work_cache;
+  struct bpf_kernel_rule_ctx context;
+  if (timer ? object->timer_prepared : object->work_prepared) {result = -EBUSY;break;}
+  result = object->methods->step(object, 7);
+  if (result < 0) break;
+  /* Queue-time first use. Existing callback pointers are published while
+   * private; execution uses the unmodified workqueue/timer indirect call. */
+  ebpfos_rule_cache_destroy(cache);
+  ebpfos_rule_context(&context, object->identity, number);
+  ebpfos_rule_cache_init_member(cache,
+   timer ? (void **)&object->timer.function : (void **)&object->work.func,
+   &l6_callbacks_original, timer ? (void *)unresolved_timer : (void *)unresolved_work,
+   callbacks_type, sizeof(l6_callbacks_original),
+   timer ? offsetof(struct l6_callbacks, timer) : offsetof(struct l6_callbacks, work), &context);
+  result = ebpfos_rule_cache_resolve(cache, object->cache.decision, GFP_KERNEL);
+  if (!result) {if (timer) object->timer_prepared = true;else object->work_prepared = true;}
+  break;
+ }
+ case L6_WORK_RUN:
+  if (!object->work_prepared) {result = -EINVAL;break;}
+  queue_work(system_unbound_wq, &object->work);flush_work(&object->work);
+  result = object->async_result;object->work_prepared = false;break;
+ case L6_TIMER_RUN:
+  if (!object->timer_prepared) {result = -EINVAL;break;}
+  reinit_completion(&object->done);mod_timer(&object->timer, jiffies + 1);
+  if (!wait_for_completion_timeout(&object->done, 5 * HZ)) {result = -ETIMEDOUT;break;}
+  timer_delete_sync(&object->timer);
+  result = object->async_result;object->timer_prepared = false;break;
  case L6_STEP: result = object->methods->step(object, 7);break;
  case L6_CURRENT: {
   struct ebpfos_operations *operations = ebpfos_operations_current(&l6_original,
    methods_type, sizeof(l6_original), THIS_MODULE);
+  if (IS_ERR(operations)) {result = PTR_ERR(operations);break;}
   const struct l6_methods *methods = operations ? ebpfos_operations_table(operations) : &l6_original;
   result = methods->step(object, 7);ebpfos_operations_put(operations);break;
  }
@@ -270,13 +372,19 @@ static struct miscdevice device = {.minor=MISC_DYNAMIC_MINOR,.name="l6-rules",.f
 static int __init start(void)
 {
  methods_type = btf_module_type_id(THIS_MODULE, l6_methods_btf[0]);
- if (!methods_type) return -ENOENT;
+ callbacks_type = btf_module_type_id(THIS_MODULE, l6_callbacks_btf[0]);
+ if (!methods_type || !callbacks_type) return -ENOENT;
+ shared_methods = l6_original;
+ struct bpf_kernel_rule_ctx context = {};
+ ebpfos_rule_cache_init_member(&shared_cache, (void **)&shared_methods.step,
+  &l6_original, unresolved_shared, methods_type, sizeof(l6_original),
+  offsetof(struct l6_methods, step), &context);
  network = alloc_netdev(0, "l6net%d", NET_NAME_UNKNOWN, ether_setup);
  if (!network) return -ENOMEM;
  if (misc_register(&device)) {free_netdev(network);return -ENODEV;}
  return 0;
 }
-static void __exit finish(void) { misc_deregister(&device);free_netdev(network); }
+static void __exit finish(void) { misc_deregister(&device);ebpfos_rule_cache_destroy(&shared_cache);free_netdev(network); }
 module_init(start);module_exit(finish);
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("L6 rule decisions and NET_RX inheritance focused controls");

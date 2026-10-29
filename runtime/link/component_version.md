@@ -1,12 +1,13 @@
 # Component versions
 
-`runtime.link.api` exposes `Components`, `ComponentVersion` and `ComponentLink`.
+`runtime.link.api` exposes `Components`, `ComponentVersion`, `ComponentLink`
+and `ComponentRuleLink`.
 `tools/rt.py components` is their command interface. Discovery forms the catalog
 from one function per component, joining inline holders and callers of
 unpatchable or `noinstr` bodies. See [components](../../docs/design/components.md) and
 [linking](../../docs/design/linking.md) for the complete target interface.
 
-The BPF-object loader implements global entry links and cgroup attachments
+The BPF-object loader implements global entry links and verified cgroup rules
 for syscall entry points. Native descriptors and verified members can share
 one object. Operations maps supply per-object binding for the supported creation paths.
 The lifetime controls use real files, inodes and sockets. Scheduler-class
@@ -92,13 +93,16 @@ with ComponentVersion(component, 'version.o') as version:
 
 Omit `module` for vmlinux targets. Use
 `version.bind(scope='cgroup', cgroup='/sys/fs/cgroup/example')` for cgroup v2
-syscall selection. The nearest attached ancestor supplies the selection;
-child attachments override it. Move, fork, exec and update publish the selected
-table at return to user mode. Closing/detaching an override restores the nearest
-ancestor. Interrupts and kernel threads retain the global binding. Only syscall
-entry points can currently use cgroup scope; the existing kernel interface
-refuses other targets. Cgroup binding requires vmlinux targets and no `module`.
-`link.info()` reports the kernel cgroup ID (zero for global) and a 64-bit revision.
+syscall selection. This now creates a verified cgroup-ancestry predicate and
+an ordinary rule link. Its version has no cgroup attachment. Move, fork, exec
+and policy changes rearm the task's first-use resolver at a syscall boundary.
+For child overrides, use one rule selecting among prepared sets; independent
+rules with overlapping syscall roots refuse. Cgroup predicates require
+vmlinux targets and no `module`. The returned `ComponentRuleLink.info()`
+reports the policy program ID, epoch, prepared-set count and detach state.
+Its `update(program_fd, expected=old_program_fd)` changes the verified policy.
+The prepared version catalog stays immutable. Global `ComponentLink` objects
+keep their program-array updates and listing interface.
 
 A version owns its program fds; a link owns
 one multi-target `bpf_link` fd. Closing Python/C owners closes those fds. Pins
@@ -201,8 +205,9 @@ with bundle.load(component, module='original_provider',
 bundle.uninstall(wait=10)
 ```
 
-Existing objects can retain the code after unpinning and owner close. Add a cgroup path to
-`bind(scope='object', cgroup=...)` for creator-cgroup selection.
+Existing objects can retain the code after unpinning and owner close. Adding a
+cgroup path to `bind(scope='object', cgroup=...)` creates a verified rule for
+the cold creation interfaces, rather than a separate cgroup attachment.
 
 ```sh
 python3 tools/rt.py components load --catalog catalog.json.gz --component operations:example_ops --native-source source.json --work /var/tmp/component-build --out /workspaces/versions/example_v1 --module original_provider --pin /sys/fs/bpf/example_v1
@@ -238,10 +243,10 @@ table. A marker does not declare its own Linux layout. Nested table paths are
 not supported by this client yet. Historical entry-only objects remain usable.
 
 Use `version.bind(scope='object')` for the global object-creation selection,
-or add `cgroup='/sys/fs/cgroup/example'` for a creator-cgroup override. A file or inode
+or add `cgroup='/sys/fs/cgroup/example'` for a verified creator-cgroup rule. A file or inode
 keeps its selected operations table across update, detach, process movement,
 program unpin and version-owner close. Future objects use the updated selection.
-`tables()` and `link.info()['operations_ids']` expose the real map IDs; table
+`tables()` and global `link.info()['operations_ids']` expose the real map IDs; table
 pins share the version directory with program pins. Update supplies every new
 and expected table fd in one BPF_LINK_UPDATE transaction.
 
@@ -250,8 +255,10 @@ python3 tools/rt.py components load --catalog catalog.json.gz --component operat
 python3 tools/rt.py components bind --catalog catalog.json.gz --component operations:example_ops --version-pin /sys/fs/bpf/example_v1 --scope object --pin /sys/fs/bpf/example_link
 ```
 
-Add `--cgroup /sys/fs/cgroup/example` to select tables for objects created by
-that cgroup. Entry-only cgroup links remain restricted to syscall roots. The
+Add `--cgroup /sys/fs/cgroup/example` to create a verified rule selecting tables
+for that cgroup. Rule syscall graphs require actual syscall roots. General
+object invalidation requires the owner cache contract in [kernel_rule.md](kernel_rule.md);
+the older cold creation hooks do not add quiescence to arbitrary owners. The
 image used for the file/inode/socket controls refuses a global transaction
 mixing patched text entries and operations maps; object scope publishes tables
 without patching text. The newer [kernel mixed-publication step](../../experiments/v-linking/mixed-entry-20261028/analysis.md)
@@ -620,10 +627,10 @@ BTF table variables. Creating, updating, detaching or closing one link keeps
 the other bindings. The kernel prepares an immutable combined selection and
 publishes it with any direct entry changes; existing objects retain the
 methods selected at creation. Two global owners of the same original table
-still refuse with EBUSY. Independent links in the same cgroup also compose:
-each update or detach preserves the other syscall and operations bindings.
-Matching entries override the global selection; a child cgroup with its own
-binding selects that child's complete view.
+still refuse with EBUSY. The historical L3 cgroup composition is superseded
+by verified rule links. Disjoint rule targets compose; overlapping alternatives
+belong in one rule's prepared catalog, with the rule deciding which set to use.
+There is no separate child-cgroup publisher.
 Disjoint table bindings do not establish source or shared-data compatibility.
 [Composition, migration and execution CSVs](../../experiments/v-linking/composition-20261028/analysis.md)
 record the supported scope.

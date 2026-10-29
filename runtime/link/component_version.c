@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "component_version.h"
+#include "cgroup_rule.h"
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
@@ -560,8 +561,13 @@ static int create_link(struct rt_component_version *v, const char *module, int c
  LIBBPF_OPTS(bpf_link_create_opts, options, .flags = flags,
   .entry.count = count,.entry.target_btf_ids = targets,.entry.prog_fds = programs,
   .entry.operations_count = v->table_count,.entry.operations_fds = tables);
- error = bpf_link_create(0,cgroup >= 0 ? cgroup : btffd,
-                         cgroup >= 0 ? BPF_CGROUP_ENTRY : BPF_TRACE_ENTRY,&options);
+ if (cgroup >= 0) {
+  struct bpf_kernel_rule_version version = {.function_count=count,
+   .function_btf_ids=(uintptr_t)targets,.function_prog_fds=(uintptr_t)programs,
+   .operations_count=v->table_count,.operations_fds=(uintptr_t)tables};
+  error = rt_cgroup_rule_create(cgroup, &version, 1, NULL, 0);
+  if (error < 0) error = -errno;
+ } else error = bpf_link_create(0,btffd,BPF_TRACE_ENTRY,&options);
  free(tables);
 done:
  if (btffd > 0) close(btffd);btf__free(types);btf__free(base);free(targets);free(programs);return error;
@@ -629,6 +635,17 @@ int rt_component_link_epoch_info(int link, uint32_t *flags, uint32_t *migration,
 int rt_component_link_open(const char *pin) {return bpf_obj_get(pin);}
 int rt_component_link_pin(int link, const char *pin) {return bpf_obj_pin(link,pin);}
 int rt_component_link_detach(int link) {return bpf_link_detach(link);}
+int rt_component_rule_update(int link, int program, int expected)
+{ return rt_kernel_rule_update(link,program,expected) ? -errno : 0; }
+int rt_component_rule_info(int link, uint64_t *epoch, uint32_t *versions,
+                           uint32_t *detached, uint32_t *program)
+{
+ struct bpf_link_info info = {};uint32_t size = sizeof(info);
+ if (bpf_link_get_info_by_fd(link,&info,&size)) return -errno;
+ if (info.type != BPF_LINK_TYPE_KERNEL_RULE) return -EINVAL;
+ *epoch=info.kernel_rule.epoch;*versions=info.kernel_rule.versions;
+ *detached=info.kernel_rule.detached;*program=info.prog_id;return 0;
+}
 int rt_component_link_info(int link, uint32_t *targets, uint32_t *programs,
                            uint32_t *count, uint64_t *revision, uint32_t *detached,
                            uint32_t *btf_object_id, uint64_t *cgroup_id)

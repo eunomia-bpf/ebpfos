@@ -136,14 +136,15 @@ Build against the same kernel UAPI and libbpf used for W1:
 clang-18 -O2 -g -static -std=gnu11 -Wall -Wextra -Werror \
   -I KERNEL_UAPI -I kernel/tools/lib \
   runtime/link/image_link.c runtime/link/entry_bpf.c \
+  runtime/link/kernel_rule.c runtime/link/cgroup_rule.c \
   LIBBPF_ARCHIVE -lelf -lz -lzstd -lpthread -o image-link
 ```
 
 Targets default to vmlinux. `--module NAME` selects a module's split BTF for
-module entries. `--cgroup PATH` instead creates one cgroup entry link and
-moves only the workload child into that existing cgroup before exec. The
+module entries. `--cgroup PATH` instead creates a verified cgroup predicate
+and an ordinary rule link. Only the workload child joins that cgroup before exec. The
 supervisor and peer processes keep their own selection. This uses the
-kernel's existing cgroup syscall binding and supports its syscall targets;
+kernel's task syscall cache and supports its syscall targets;
 it is not global whole-image replacement. Detach restores the previous
 selection even after a failed canary command.
 

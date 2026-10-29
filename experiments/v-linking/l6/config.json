@@ -1,13 +1,13 @@
 {
   "item": "L6",
-  "status": "in_progress",
-  "inputs": "/workspaces/latebind-inputs/context-v2",
+  "status": "in_progress_awaiting_shared_pointer_semantics",
+  "inputs": "/workspaces/latebind-inputs/retirement-v4",
   "raw": "results/latebind-l6",
   "kernel_base": "b0fb7a37c",
-  "image": "/workspaces/latebind-inputs/context-v2/bzImage",
+  "image": "/workspaces/latebind-inputs/retirement-v4/bzImage",
   "test": "runtime/tests/test_kernel_rule_kvm.py",
   "compiler": "Clang/LLVM/LLD 18.1.3",
-  "scope": "verified rules with read-only context queries; production x64 task boundaries and existing operations lookup/reserve inheritance; staged Native versions; explicit fixture object quiescence; general object/deferred integration and L3 replacement remain open",
+  "scope": "verified rules and production x64 task caches; L3 cgroup publisher removed; image loader uses a verified cgroup predicate with verified eBPF syscall versions; owner-supplied object/shared-slot quiescence and Native NAPI/work/timer callback versions; shared-object consistency regression fails; automatic general owner and deferred registration remains open",
   "kernel_btf_encoder": "system pahole v1.25",
   "module_btf_encoder": "/workspaces/latebind-inputs/pahole: V prepared v1.31 encoder from /var/tmp/ebpfos-v-l2-bindings/pahole-build/pahole",
   "module_cflags": "-fno-lto (same debug-storage preparation as L4)",
@@ -19,11 +19,22 @@
     "bpf_kernel_rule_task_under",
     "bpf_kernel_rule_cgroup_under"
   ],
-  "controller_compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "controller_compiler": "Clang 18.1.3; -O2 -static -Wall -Wextra -Werror",
   "controller_sources": [
     "runtime/tests/kernel_rule_check.c",
     "runtime/link/kernel_rule.c",
     "runtime/link/cgroup_rule.c",
-    "runtime/link/entry_bpf.c"
-  ]
+    "runtime/link/entry_bpf.c",
+    "runtime/link/component_version.c"
+  ],
+  "kernel_image_build": 12,
+  "cli_inputs": "/workspaces/latebind-inputs/cli-v1",
+  "cli_image": "/workspaces/latebind-inputs/retirement-v1/bzImage",
+  "positive_test": "runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions",
+  "failing_test": "runtime/tests/test_kernel_rule_kvm.py::test_shared_pointer_operation_consistency",
+  "consistency_raw": "results/latebind-l6/kvm-17-shared",
+  "operator_question": "Refuse conflicting shared-pointer selections at link time, or support separate decisions for simultaneous operations on one shared object?",
+  "cli_compiler": "Clang 18.1.3; -O2 -static -Wall -Wextra -Werror",
+  "consistency_inputs": "/workspaces/latebind-inputs/retirement-v3",
+  "consistency_controller_compiler": "GCC 13.3.0; -O2 -static -Wall -Wextra"
 }

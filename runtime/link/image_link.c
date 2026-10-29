@@ -20,6 +20,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "entry_bpf.h"
+#include "cgroup_rule.h"
 
 struct frame { char *name; uint32_t size; };
 struct object {
@@ -402,8 +403,11 @@ int main(int argc, char **argv)
   bpf_object__close(object->bpf);object->bpf = NULL;
  }
  for (size_t i = 0; i < count; ++i) programs[i] = entries[i].fd;
- link = cgroup ? rt_entry_link_create_cgroup(cgroup_fd, targets, programs, count) :
-                 rt_entry_link_create(btf_fd, targets, programs, count);
+ if (cgroup) {
+  struct bpf_kernel_rule_version version = {.function_count=count,
+   .function_btf_ids=(uintptr_t)targets,.function_prog_fds=(uintptr_t)programs};
+  link = rt_cgroup_rule_create(cgroup_fd, &version, 1, NULL, 0);
+ } else link = rt_entry_link_create(btf_fd, targets, programs, count);
  if (link < 0) {rc = -errno;goto done;}
  printf("linked\t%zu\n", count);
  published = true;
