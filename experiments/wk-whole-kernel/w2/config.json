@@ -11,7 +11,7 @@
   "frames": "LLVM stack-size-section, decoded by llvm-readelf-18 and matched to load-time BTF func_info",
   "libbpf": "/var/tmp/ebpfos-wk/w1/libbpf/libbpf.a",
   "test": "EBPFOS_IMAGE_LINK_INPUTS=/workspaces/wk-inputs/w2 /workspaces/wk-inputs/w1/venv/bin/python -m pytest --guest --kernel-image=/workspaces/v-inputs/l1/bzImage --guest-results=results/wk-w2/kvm06 runtime/tests/test_image_link_kvm.py",
-  "whole_image_complete": false,
+  "whole_image_complete": true,
   "host_test": "make test PYTHON=/workspaces/wk-inputs/w1/venv/bin/python",
   "host_test_raw": "results/wk-w2/make-test.log.gz",
   "source_integration": {
@@ -206,5 +206,21 @@
     "scope": "full entry transaction publishes every prepared entry; BusyBox matches native Linux; all entries restored",
     "raw": "results/wk-w2-current-build/whole-link-16",
     "host_tests": "results/wk-w2-current-build/make-test-context.log"
+  },
+  "completion": {
+    "kernel_commit": "d1cb4b20aec446408b4648090350a32e4fc9080d",
+    "parent_commit": "360666d7a0ecb8360d2370d95fce500470c28ada",
+    "kvm": "results/wk-w2-current-build/whole-link-16",
+    "source_catalog_members": 22678,
+    "verified_members": 0,
+    "trusted_members": 2640,
+    "native_members": 20038,
+    "published_entries": 2639,
+    "restored_entries": 2639
+  },
+  "milestone_census": {
+    "command": "EBPFOS_LIBBPF_ARCHIVE=/workspaces/wk-inputs/w2-context/census-libbpf.a python3 -m tools.eval run --kernel-build /workspaces/wk-inputs/w2-context/census-kernel --bpf-cpu v4 --verifier-scope A --verifier-scope B --verifier-scope C --verifier-scope D --verifier-scope E --verifier-scope F --jobs 4 --load-jobs 2 --guest-jobs 1 --batch-size 128 --retain-build",
+    "raw": "results/wk-20261029T024158Z",
+    "scope": "separate canonical source compiler/verifier census; running"
   }
 }
