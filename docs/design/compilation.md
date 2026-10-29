@@ -1,7 +1,7 @@
 # Compilation: unlowerable functions
 
 A function the compiler cannot fully lower stays native as a whole and stays in place. Its callers still compile, and they call it across the native boundary like any other native callee. Each such function is counted in the declared native set. This avoids adding a call per site, which would violate P6 (performance close to native). The rule covers:
-- **Assembly with no existing KOperation:** CLI, STI, PUSH, POP and similar. New KOperation work is deferred.
+- **Inline assembly:** the compiler carries each inline `asm` statement into the eBPF program as its native x86 instruction bytes. Its operands are bound to the JIT's fixed register mapping, and its patch-site records (alternatives, jump labels, exception tables) are kept. The JIT emits the bytes unchanged. Such a program is in the trusted tier. A KOperation is needed only for the verified tier, and new KOperation work stays deferred. Functions written in assembly source files stay native.
 - **`%gs` per-CPU assembly:** use the ordered routes below.
 
 Indirect calls use the field-typed rule below; an open target set alone does not force native retention.
