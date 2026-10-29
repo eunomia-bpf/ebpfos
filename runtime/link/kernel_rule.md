@@ -43,6 +43,12 @@ the generated owner; the original table's BTF checks already admit its type.
 The workqueue and timer call instructions need no wrapper or epoch check.
 At a boundary with no operation in flight, `cache_quiescent` restores the
 resolver table if the epoch changed. It does no work on ordinary calls.
+When a shared owner admits another originating operation, it uses
+`cache_quiescent_inherit` at that same quiet boundary, under its existing
+exclusion. Different inherited choices install the prepared table or member
+without running a rule. Equivalent choices retain the pointer. A subsequent
+operation with no origin rearms the object's own resolver. This handoff also
+applies within one epoch; an epoch comparison alone misses changes of origin.
 The owner supplies the operation context at resolution; its object identity
 and sampling hash stay stable across re-resolution.
 
@@ -70,21 +76,23 @@ their cgroup selections. The existing operations creation interfaces resolve
 an object-only rule in their own context when there is no enclosing task
 decision. Their allocation failures propagate to the owner.
 
-General Linux object lifecycle coverage remains open.
-The focused fixture supplies an operation mutex and an explicit safe
-boundary, and passes its decision to actual NET_RX NAPI, workqueue and timer
-callbacks. A shared generated table exercises member-slot invalidation.
-Arbitrary file/inode/socket/scheduler objects, shared
-and automatic work/timer/bio registration still need
-their production integration. The scalar `process_subtree` field identifies the immediate
-parent; use the context query for arbitrary process ancestry.
-These limits keep L6 open in `docs/implementation.md`.
+Execution coverage uses an owner with an existing operation mutex and a
+declared quiet boundary. Its NET_RX NAPI callback queues work, which queues a
+timer, carrying the same decision through all three existing callback slots.
+Removing the rule before execution preserves that decision; a later operation
+uses the original bodies. Orphans resolve from their own context. A shared
+generated table exercises member-slot invalidation.
 
-`test_shared_pointer_operation_consistency` is a failing KVM regression.
-A peer resolves one shared object's method to Native. A task in the canary
-then enters its selected syscall body, which calls that same object inside
-the operation. The object still calls Native, even at a boundary in the same
-rule epoch. One object pointer cannot simultaneously hold both tasks' chosen
-entries. The operator has been asked whether such selections must refuse at
-link time or require a separate arrangement for per-operation dispatch.
-Neither restriction nor a different dispatch design is assumed here.
+`test_shared_pointer_operation_consistency` covers the former same-epoch
+failure. A peer caches Native; a selected syscall then reaches that same object
+inside its operation. The owner hands off under its existing mutex, and
+concurrent Native/canary callers retain their respective choices. There is no
+new lock or choice check in the cached method call.
+
+These are runtime binding protocols, not complete Linux lifetime admission.
+An owner must supply exclusion and a genuine no-operation-in-flight boundary;
+the API does not manufacture either. Other file/inode/socket/scheduler owners
+and automatic work/timer/bio registration require their own source lifetime
+and compiler admission before adopting the protocol; unchanged owners remain
+on their existing Native path. The scalar `process_subtree` field identifies
+the immediate parent; use the context query for arbitrary process ancestry.

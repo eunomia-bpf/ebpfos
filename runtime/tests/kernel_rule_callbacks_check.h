@@ -44,5 +44,28 @@ static void callback_checks(struct btf *types, int btf, int operations_map,
  check("callback_sampling_remove",bpf_link_detach(link),0);close(link);
  check("callback_sample_work",ioctl(selected,L6_WORK_RUN,0),110);
  check("callback_sample_timer",ioctl(selected,L6_TIMER_RUN,0),110);close(selected);
+ for(int sampled=0;sampled<2;++sampled) {
+  int source=sampled?sampling_program:cgroup_program;
+  if(!sampled)write_text("/sys/fs/cgroup/canary/cgroup.procs",pid);
+  link=rt_kernel_rule_link(source,&version,1);check("cascade_rule",link>=0,1);
+  fd=-1;
+  for(int attempt=0;attempt<1000;++attempt) {
+   int candidate=object();
+   if(!sampled || sampling_hash(ioctl(candidate,L6_ID,0))%100==0){fd=candidate;break;}
+   close(candidate);
+  }
+  check("cascade_object",fd>=0,1);
+  check(sampled?"cascade_sample_orphan":"cascade_cgroup_orphan",
+        ioctl(fd,L6_CASCADE_ORPHAN,0),sampled?330:30);
+  check("cascade_prepare",ioctl(fd,L6_CASCADE_PREPARE,0),0);
+  check("cascade_inflight_boundary",ioctl(fd,L6_QUIESCENT,0),-1);check("cascade_busy_errno",errno,EBUSY);
+  if(!sampled)write_text("/sys/fs/cgroup/cgroup.procs",pid);
+  check("cascade_rule_remove",bpf_link_detach(link),0);close(link);
+  check(sampled?"cascade_sample_inherits":"cascade_cgroup_inherits",ioctl(fd,L6_ASYNC,0),330);
+  check("cascade_rollback_boundary",ioctl(fd,L6_QUIESCENT,0),0);
+  check("cascade_rollback_prepare",ioctl(fd,L6_CASCADE_PREPARE,0),0);
+  check(sampled?"cascade_sample_rollback":"cascade_cgroup_rollback",ioctl(fd,L6_ASYNC,0),30);
+  close(fd);
+ }
  close(map);for(int i=0;i<2;++i)close(programs[i]);
 }

@@ -18,6 +18,8 @@
 #define L6_TIMER_RUN 0x60d
 #define L6_SHARED_STEP 0x60e
 #define L6_SHARED_QUIESCENT 0x60f
+#define L6_CASCADE_PREPARE 0x610
+#define L6_CASCADE_ORPHAN 0x611
 struct l6_cost {
  __u64 native_ns, cached_ns, iterations, result;
  __u64 native_cycles, cached_cycles, native_instructions, cached_instructions;

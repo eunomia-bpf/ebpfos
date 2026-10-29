@@ -41,6 +41,7 @@ struct l6_object {
  struct timer_list timer;
  struct ebpfos_rule_cache work_cache, timer_cache;
  bool work_prepared, timer_prepared;
+ bool cascade;
 };
 static struct net_device *network;
 static atomic64_t object_ids = ATOMIC64_INIT(0);
@@ -66,11 +67,18 @@ long l6_task_canary(const struct pt_regs *);
 int l6_poll_original(struct napi_struct *, int);
 int l6_poll_canary(struct napi_struct *, int);
 int l6_poll_next(struct napi_struct *, int);
+static int capture_callback(struct l6_object *, bool, struct ebpfos_rule_decision *, gfp_t);
 static int complete_poll(struct napi_struct *napi, int value)
 {
  struct l6_object *object = container_of(napi, struct l6_object, napi);
  object->async_result = in_serving_softirq() ? value : -EUCLEAN;
- napi_complete_done(napi, 0);complete(&object->done);return 0;
+ napi_complete_done(napi, 0);
+ if (object->cascade) {
+  int error = capture_callback(object, false, object->queued, GFP_ATOMIC);
+  if (!error) {queue_work(system_unbound_wq, &object->work);return 0;}
+  object->async_result = error;
+ }
+ complete(&object->done);return 0;
 }
 BODY long l6_step_original(struct l6_object *object, long value) { return value + 10; }
 BODY long l6_step_canary(struct l6_object *object, long value) { return value + 110; }
@@ -86,6 +94,7 @@ BODY long l6_task_canary(const struct pt_regs *regs)
   if (fd_file(file)->f_op != &l6_files) {fdput(file);return -EINVAL;}
   object = fd_file(file)->private_data;
   mutex_lock(&object->lock);
+  ebpfos_rule_cache_quiescent_inherit(&object->cache, ebpfos_task_rule_decision());
   result = 100000 + object->methods->step(object, 7);
   mutex_unlock(&object->lock);fdput(file);return result;
  }
@@ -105,14 +114,32 @@ void l6_work_original(struct work_struct *);
 void l6_work_canary(struct work_struct *);
 void l6_timer_original(struct timer_list *);
 void l6_timer_canary(struct timer_list *);
-BODY void l6_work_original(struct work_struct *work)
-{ struct l6_object *object = container_of(work, struct l6_object, work);object->async_result = 10; }
-BODY void l6_work_canary(struct work_struct *work)
-{ struct l6_object *object = container_of(work, struct l6_object, work);object->async_result = 110; }
+static void complete_work(struct work_struct *work, int value)
+{
+ struct l6_object *object = container_of(work, struct l6_object, work);
+ if (object->cascade) {
+  int error;
+  object->async_result += value;
+  error = capture_callback(object, true, object->work_cache.decision, GFP_KERNEL);
+  if (!error) {mod_timer(&object->timer, jiffies + 1);return;}
+  object->async_result = error;complete(&object->done);return;
+ }
+ object->async_result = value;
+}
+static void complete_timer(struct timer_list *timer, int value)
+{
+ struct l6_object *object = timer_container_of(object, timer, timer);
+ if (!in_serving_softirq()) object->async_result = -EUCLEAN;
+ else if (object->cascade) object->async_result += value;
+ else object->async_result = value;
+ complete(&object->done);
+}
+BODY void l6_work_original(struct work_struct *work) { complete_work(work, 10); }
+BODY void l6_work_canary(struct work_struct *work) { complete_work(work, 110); }
 BODY void l6_timer_original(struct timer_list *timer)
-{ struct l6_object *object = timer_container_of(object, timer, timer);object->async_result = in_serving_softirq() ? 10 : -EUCLEAN;complete(&object->done); }
+{ complete_timer(timer, 10); }
 BODY void l6_timer_canary(struct timer_list *timer)
-{ struct l6_object *object = timer_container_of(object, timer, timer);object->async_result = in_serving_softirq() ? 110 : -EUCLEAN;complete(&object->done); }
+{ complete_timer(timer, 110); }
 static const struct l6_callbacks l6_callbacks_original = {.work=l6_work_original,.timer=l6_timer_original};
 BTF_ID_LIST_SINGLE(l6_callbacks_btf, struct, l6_callbacks)
 static void unresolved_work(struct work_struct *work)
@@ -128,6 +155,20 @@ static void unresolved_timer(struct timer_list *timer)
  int error = ebpfos_rule_cache_resolve(&object->timer_cache, NULL, GFP_ATOMIC);
  if (error) {object->async_result = error;complete(&object->done);}
  else timer->function(timer);
+}
+static int capture_callback(struct l6_object *object, bool timer,
+ struct ebpfos_rule_decision *inherited, gfp_t gfp)
+{
+ struct ebpfos_rule_cache *cache = timer ? &object->timer_cache : &object->work_cache;
+ struct bpf_kernel_rule_ctx context;
+ ebpfos_rule_cache_destroy(cache);
+ ebpfos_rule_context(&context, object->identity, timer ? L6_TIMER_PREPARE : L6_WORK_PREPARE);
+ ebpfos_rule_cache_init_member(cache,
+  timer ? (void **)&object->timer.function : (void **)&object->work.func,
+  &l6_callbacks_original, timer ? (void *)unresolved_timer : (void *)unresolved_work,
+  callbacks_type, sizeof(l6_callbacks_original),
+  timer ? offsetof(struct l6_callbacks, timer) : offsetof(struct l6_callbacks, work), &context);
+ return ebpfos_rule_cache_resolve(cache, inherited, gfp);
 }
 static int orphan_poll(struct napi_struct *napi, int budget)
 {
@@ -264,31 +305,27 @@ static long command(struct file *file, unsigned int number, unsigned long argume
   /* The registered NAPI pointer needs a lease until it is rearmed too. */
   object->napi.poll = orphan_poll;
   ebpfos_rule_decision_put(object->poll_decision);object->poll_decision = NULL;
-  ebpfos_rule_cache_quiescent(&object->cache);goto out;
+  ebpfos_rule_cache_quiescent_inherit(&object->cache, ebpfos_task_rule_decision());goto out;
  }
  switch (number) {
  case L6_SHARED_STEP:
-  mutex_lock(&shared_lock);result = shared_methods.step(object, 7);mutex_unlock(&shared_lock);break;
+  mutex_lock(&shared_lock);
+  if (ebpfos_task_rule_decision() || shared_cache.inherited)
+   ebpfos_rule_cache_quiescent_inherit(&shared_cache, ebpfos_task_rule_decision());
+  result = shared_methods.step(object, 7);mutex_unlock(&shared_lock);break;
  case L6_SHARED_QUIESCENT:
   mutex_lock(&shared_lock);ebpfos_rule_cache_quiescent(&shared_cache);mutex_unlock(&shared_lock);break;
  case L6_WORK_PREPARE:
  case L6_TIMER_PREPARE: {
   bool timer = number == L6_TIMER_PREPARE;
-  struct ebpfos_rule_cache *cache = timer ? &object->timer_cache : &object->work_cache;
-  struct bpf_kernel_rule_ctx context;
+  if (object->prepared) {result = -EBUSY;break;}
   if (timer ? object->timer_prepared : object->work_prepared) {result = -EBUSY;break;}
   result = object->methods->step(object, 7);
   if (result < 0) break;
   /* Queue-time first use. Existing callback pointers are published while
    * private; execution uses the unmodified workqueue/timer indirect call. */
-  ebpfos_rule_cache_destroy(cache);
-  ebpfos_rule_context(&context, object->identity, number);
-  ebpfos_rule_cache_init_member(cache,
-   timer ? (void **)&object->timer.function : (void **)&object->work.func,
-   &l6_callbacks_original, timer ? (void *)unresolved_timer : (void *)unresolved_work,
-   callbacks_type, sizeof(l6_callbacks_original),
-   timer ? offsetof(struct l6_callbacks, timer) : offsetof(struct l6_callbacks, work), &context);
-  result = ebpfos_rule_cache_resolve(cache, object->cache.decision, GFP_KERNEL);
+  object->cascade = false;
+  result = capture_callback(object, timer, object->cache.decision, GFP_KERNEL);
   if (!result) {if (timer) object->timer_prepared = true;else object->work_prepared = true;}
   break;
  }
@@ -302,7 +339,10 @@ static long command(struct file *file, unsigned int number, unsigned long argume
   if (!wait_for_completion_timeout(&object->done, 5 * HZ)) {result = -ETIMEDOUT;break;}
   timer_delete_sync(&object->timer);
   result = object->async_result;object->timer_prepared = false;break;
- case L6_STEP: result = object->methods->step(object, 7);break;
+ case L6_STEP:
+  if (ebpfos_task_rule_decision() || object->cache.inherited)
+   ebpfos_rule_cache_quiescent_inherit(&object->cache, ebpfos_task_rule_decision());
+  result = object->methods->step(object, 7);break;
  case L6_CURRENT: {
   struct ebpfos_operations *operations = ebpfos_operations_current(&l6_original,
    methods_type, sizeof(l6_original), THIS_MODULE);
@@ -330,10 +370,13 @@ static long command(struct file *file, unsigned int number, unsigned long argume
   ebpfos_rule_cache_destroy(&inner_cache);break;
  }
  case L6_PREPARE:
+ case L6_CASCADE_PREPARE:
   result = object->methods->step(object, 7);
   if (result < 0) break;
   result = 0;
   if (object->prepared) {result = -EBUSY;break;}
+  if (object->work_prepared || object->timer_prepared) {result = -EBUSY;break;}
+  object->cascade = number == L6_CASCADE_PREPARE;
   /* Queue captures both a code pointer and the complete decision. No rule
    * runs on the softirq path, including after removal of its originating link. */
   object->queued = ebpfos_rule_decision_get(object->cache.decision);
@@ -344,7 +387,10 @@ static long command(struct file *file, unsigned int number, unsigned long argume
   if (!object->prepared) {result = -EINVAL;break;}
   goto run_async;
  case L6_ORPHAN:
+ case L6_CASCADE_ORPHAN:
   if (object->prepared) {result = -EBUSY;break;}
+  if (object->work_prepared || object->timer_prepared) {result = -EBUSY;break;}
+  object->cascade = number == L6_CASCADE_ORPHAN;
   object->napi.poll = orphan_poll;
   ebpfos_rule_decision_put(object->poll_decision);object->poll_decision = NULL;
   object->prepared = true;
@@ -354,6 +400,7 @@ run_async:
   /* Completion wakes the waiter before the callback returns. Wait for the
    * network grace period before releasing its decision or declaring quiet. */
   synchronize_net();
+  if (object->cascade) {flush_work(&object->work);timer_delete_sync(&object->timer);}
   result = object->async_result;object->prepared = false;
   ebpfos_rule_decision_put(object->queued);object->queued = NULL;
   ebpfos_operations_put(object->async_operations);object->async_operations = NULL;break;

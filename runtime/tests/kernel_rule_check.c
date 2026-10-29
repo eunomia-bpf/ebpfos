@@ -12,6 +12,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <stddef.h>
+#include <sched.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -259,10 +260,11 @@ int main(void)
  check("task_control_replacement_errno",errno,EBUSY);
  check("task_peer_native",syscall(SYS_getpgid,0),native_group);
  if (getenv("L6_SHARED_POINTER_COUNTEREXAMPLE")) {
-  /* Diagnostic for the unresolved consistency case: two task decisions
+  /* Regression: two task decisions
    * reach one already cached object pointer during the same rule epoch. */
   int shared=object(), channel[2];
   check("shared_pointer_parent_native",ioctl(shared,L6_STEP,0),17);
+  uint64_t shared_epoch=link_info(link).kernel_rule.epoch;
   char object_fd[32];snprintf(object_fd,sizeof(object_fd),"%d",shared);
   write_text("/sys/module/kernel_rule_fixture/parameters/task_object_fd",object_fd);
   check("shared_pointer_pipe",pipe(channel),0);
@@ -277,11 +279,31 @@ int main(void)
   close(channel[1]);long response[3];
   check("shared_pointer_response",read(channel[0],response,sizeof(response)),sizeof(response));close(channel[0]);
   int status;check("shared_pointer_wait",waitpid(child,&status,0),child);check("shared_pointer_child_exit",status,0);
-  write_text("/sys/module/kernel_rule_fixture/parameters/task_object_fd","-1");
   check("shared_pointer_outer_version_entered",response[0]>=100000,1);
   fprintf(checks,"shared_pointer_within_outer_inherits,100117,%ld,%d\n",response[0],response[0]==100117);
   fprintf(checks,"shared_pointer_inner_inherits,117,%ld,%d\n",response[1],response[1]==117);
   fprintf(checks,"shared_pointer_after_boundary_inherits,117,%ld,%d\n",response[2],response[2]==117);
+  check("shared_pointer_parent_restored",ioctl(shared,L6_STEP,0),17);
+  int start[2];check("shared_pointer_parallel_pipe",pipe(start),0);
+  pid_t contenders[4];
+  for(int i=0;i<4;++i) {
+   contenders[i]=fork();check("shared_pointer_parallel_fork",contenders[i]>=0,1);
+   if (!contenders[i]) {
+    close(start[1]);char self[32];snprintf(self,sizeof(self),"%d",getpid());
+    if (i&1) write_text("/sys/fs/cgroup/canary/cgroup.procs",self);
+    char token;if(read(start[0],&token,1)!=1)_exit(6);
+    for(int round=0;round<64;++round) {
+     long value=(i&1)?syscall(SYS_getpgid,0):ioctl(shared,L6_STEP,0);
+     if(value!=((i&1)?100117:17))_exit(7);
+     sched_yield();
+    }
+    _exit(0);
+   }
+  }
+  close(start[0]);check("shared_pointer_parallel_start",write(start[1],"RRRR",4),4);close(start[1]);
+  for(int i=0;i<4;++i){check("shared_pointer_parallel_wait",waitpid(contenders[i],&status,0),contenders[i]);check("shared_pointer_parallel_versions",status,0);}
+  check("shared_pointer_same_epoch",link_info(link).kernel_rule.epoch,shared_epoch);
+  write_text("/sys/module/kernel_rule_fixture/parameters/task_object_fd","-1");
   fprintf(stderr,"shared pointer: outer=%ld inner=%ld after boundary=%ld (inner requires 117)\n",response[0],response[1],response[2]);
   close(shared);bpf_link_detach(link);close(link);fclose(checks);return response[0]==100117&&response[1]==117&&response[2]==117?0:1;
  }

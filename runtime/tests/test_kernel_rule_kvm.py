@@ -87,6 +87,9 @@ exit "$rc"
             'peer_operations_current', 'peer_operations_reserve',
             'client_rule_info', 'client_rule_stale', 'client_rule_update',
             'client_rule_epoch', 'client_rule_removed',
+            'cascade_cgroup_inherits', 'cascade_sample_inherits',
+            'cascade_cgroup_orphan', 'cascade_sample_orphan',
+            'cascade_cgroup_rollback', 'cascade_sample_rollback',
             'task_existing_operations_api', 'task_reserved_operations_api',
             'task_existing_operations_updated', 'task_reserved_operations_updated',
             'context_write_refused', 'context_overread_refused'} <= names
@@ -134,8 +137,11 @@ exit "$rc"
     def read(name):
         return gzip.decompress((output / 'shared-pointer' / (name + '.gz')).read_bytes()).decode()
 
-    (output / 'checks.csv').write_text(read('checks.csv'))
+    (output / 'shared-pointer-checks.csv').write_text(read('checks.csv'))
     assert read('insmod.rc').strip() == '0', read('insmod.stderr')
     assert read('controller.rc').strip() == '0', read('controller.stderr')
     checks = list(csv.DictReader(io.StringIO(read('checks.csv'))))
     assert all(row['passed'] == '1' for row in checks)
+    assert {'shared_pointer_within_outer_inherits',
+            'shared_pointer_parent_restored', 'shared_pointer_parallel_versions',
+            'shared_pointer_same_epoch'} <= {row['check'] for row in checks}
