@@ -1143,3 +1143,11 @@ Recorded 2026-10-29.
 - Inline assembly is compiled as native bytes into trusted-tier programs, and KOperations are only for the verified tier. A temporary agent, INLINEASM, does this (C6).
 - Kernel global storage: references become ordinary relocations against the original symbols. The AOT link resolves them in the original object, and the AOT image exports the addresses that runtime linking needs. The storage refusal is removed.
 - AOT is not finished. The boot and init functions are not yet running as eBPF; A3 is in progress.
+
+> 同时有四套口径... 已验证数不升反降。为啥这样? 是不是要严格加一条规则禁止不必要的重新测量? 口径也需要有一个框架统一? 禁止随便改?
+
+Recorded 2026-10-29.
+- Each mechanism had brought its own counting tool and denominator, and coordinator tasks had asked several agents to rerun W2.
+- docs/measurement.md now fixes one definition, one command (`tools.eval measure`) and one owner (WK). It runs at item completion or at most daily, and other lanes use focused tests.
+- Changes need operator approval.
+- Item M1 implements this and explains the verified drop.

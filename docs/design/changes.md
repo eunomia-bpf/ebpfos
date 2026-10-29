@@ -117,3 +117,10 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
   - Schedule item C6.
 
 - **2026-10-29 (VERIFY3, X4 primitive readers):** operator: "Fix it with one generic, upstreamable verifier rule, with compiler emission where the rule needs facts." Production source components now describe closed scalar readers of ordinary primitive or void pointees before outlining, using the upstream verifier's existing `arg:untrusted` rule. The source prototype and instructions remain intact; explicit roles, writes, pointer-valued loads, unknown escapes and aggregate argument ABIs receive no new contract. The callee receives read-only untrusted memory with no proven extent or lifetime; actual reads record A. No kernel rule, separate verifier or runtime check is added. Matched KVM gains 17 class entry admissions, with all discovered copies verified for 14 source functions; remaining copies and failures stay explicit ([finished report](../../experiments/u-verifier/x4-primitive-readers/analysis.md)).
+
+- **2026-10-29** (operator: "是不是要严格加一条规则禁止不必要的重新测量? 口径也需要有一个框架统一? 禁止随便改?"): one whole-image measurement, defined in docs/measurement.md.
+  - The denominator is the C function definitions of the configured image.
+  - Each definition has one tier from the booted AOT image.
+  - There is one command and one owner, WK, which runs it when an item finishes or at most daily.
+  - Other numbers are diagnostics.
+  - Changes need operator approval.
