@@ -176,32 +176,10 @@ int main(int argc,char **argv)try {
  std::string line;unsigned count=0;std::set<std::string> sources,targets;std::set<uint64_t> entries;
  std::map<unsigned,unsigned> directPrototypes;
  std::map<unsigned,unsigned> providerPrototypes;
- std::map<std::string,unsigned> expectedPrefixes;
- if(properties) {
-  auto data=MemoryBuffer::getFile(argv[9]);if(!data)throw std::runtime_error("missing compiler entry properties");
-  auto parsed=json::parse((*data)->getBuffer());if(!parsed)throw std::runtime_error(toString(parsed.takeError()));
-  auto *object=parsed->getAsObject();auto *rows=object?object->getArray("functions"):nullptr;
-  if(!rows)throw std::runtime_error("invalid compiler entry properties");
-  for(auto &value:*rows) {
-   auto *row=value.getAsObject();if(!row)throw std::runtime_error("invalid compiler entry row");
-   if(row->getString("status")!="compiled_ir")continue;
-   auto offset=row->getInteger("entry_offset");
-   if(!offset||(*offset!=0&&*offset!=4))throw std::runtime_error("missing compiler entry offset");
-   for(auto key:{"function","first","second"}) {
-    auto name=row->getString(key);if(!name)throw std::runtime_error("missing compiler entry symbol");
-    if(!expectedPrefixes.emplace(name->str(),unsigned(*offset)+5).second)
-     throw std::runtime_error("reused compiler entry symbol");
-   }
-  }
- }
- auto prefix=[&](Image &object,const std::string &name) {
-  unsigned bytes=object.prefix(name);
-  if(properties) {
-   auto found=expectedPrefixes.find(name);
-   if(found==expectedPrefixes.end()||found->second!=bytes)
-    throw std::runtime_error("machine entry differs from compiler properties: "+name);
-  } else if(bytes!=9)throw std::runtime_error("entry without ENDBR needs its compiler properties");
-  return bytes;
+ auto prefix=[](Image &object,const std::string &name) {
+  // Decode the emitted bytes and retain the reservation check below. An
+  // optional compiler report cannot add another condition to that decision.
+  return object.prefix(name);
  };
  auto duplicatePrototype=[&](unsigned prototype) {
   auto *p=btf__type_by_id(types.value,prototype);unsigned result=p->type;

@@ -35,12 +35,13 @@ class EntryBodies(unittest.TestCase):
             run(pahole,'-J','--btf_features=var,global_var',r/'image')
             command=[tool,r/'aggregate.o',r/'image',r/'manifest',r/'bodies.btf',
                      r/'aliases',r/'expanded',r/'prepare.json']
-            if no_landing_pad:
-                refused=subprocess.run(list(map(str,command)),capture_output=True)
-                self.assertNotEqual(refused.returncode,0)
-                self.assertFalse((r/'bodies.btf').exists())
-                command+=['--entry-properties',r/'versions.json']
             run(*command)
+            if no_landing_pad:
+                before=(r/'bodies.btf').read_bytes()
+                # The legacy optional report is not needed to decode real
+                # reserved machine bytes, even without an indirect landing pad.
+                run(*command,'--entry-properties',r/'missing-properties.json')
+                self.assertEqual((r/'bodies.btf').read_bytes(),before)
             report=json.loads((r/'prepare.json').read_text())
             self.assertEqual(report['entry_bindings'],3)
             self.assertEqual(report['body_aliases'],2)

@@ -167,7 +167,7 @@ def complete(arguments=None):
     parser.add_argument('--include-resident-entries',action='store_true')
     parser.add_argument('--inlining-record',type=Path,action='append')
     parser.add_argument('--body-object',type=Path,help='Resume from an existing aggregate with body symbols; code/data and final aliases are rechecked')
-    parser.add_argument('--entry-properties',type=Path,help='Actual compiler entry offsets; required for providers without an indirect landing pad')
+    parser.add_argument('--entry-properties',type=Path,help='Legacy entry report; body offsets are decoded from emitted bytes')
     parser.add_argument('--type-native-source',type=Path,
                         help='Original source IR for matching data-only C type declarations from --table-ir')
     parser.add_argument('--pahole',type=Path)
