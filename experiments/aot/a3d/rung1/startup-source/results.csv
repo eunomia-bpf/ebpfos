@@ -103,3 +103,6 @@ output streams positive KVM,pass: BusyBox and virtio and nonempty diagnostics ag
 output streams cycle fixture before,failed: fabricated guest output omitted real stderr file,results/rung1-minimal/output-streams-cycle-before-unit.log
 output streams cycle focused unit,pass: repeated-cycle and both-stream comparison controls,results/rung1-minimal/output-streams-cycle-fixed-unit.log
 output streams alternating KVM,pass: alternating boot order retains BusyBox and virtio and diagnostic parity,results/rung1-minimal/output-streams-cycle-kvm
+retained minimal after full network unit,pass: requested config restored without unused native archive rebuild,results/rung1-minimal/after-network-retained-minimal-unit.log
+retained minimal after full network link,pass: normal Kbuild consumes saved minimal native object and startup manifest,results/rung1-minimal/after-network-retained-minimal-link.log
+retained minimal after full network KVM,pass: both BusyBox and virtio output streams match native,results/rung1-minimal/after-network-restored-minimal-kvm

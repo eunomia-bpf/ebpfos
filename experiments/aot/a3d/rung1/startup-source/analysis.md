@@ -367,6 +367,10 @@ The actual build directory was configured with the network fragment, then
 linked the saved minimal startup manifest with its minimal config restored.
 Separate native/AOT KVM boots still match BusyBox and virtio output. This
 validates configuration switching, not a completed full-source boot rung.
+The same retained minimal link also passes after completing the full corrected
+network native build, rather than only configuring that work directory. Its
+focused unused-archive controls pass, and separate native/startup AOT KVM boots
+match both output streams for BusyBox and virtio.
 
 The shared boot comparator previously saved stderr without including it in the
 comparison. A negative control prints the same stdout in both boots and sends

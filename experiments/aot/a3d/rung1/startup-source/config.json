@@ -133,7 +133,10 @@
     "unit": "results/rung1-minimal/link-config-fixed-unit.log",
     "kbuild": "results/rung1-minimal/link-config-restore-kbuild.log",
     "kvm": "results/rung1-minimal/link-config-restored-native-aot",
-    "setup": "Prepared work directory configured with rung2 network fragment, then link-only requested saved rung1 native24 config and startup manifest."
+    "setup": "Prepared work directory configured with rung2 network fragment, then link-only requested saved rung1 native24 config and startup manifest.",
+    "after_full_network_unit": "results/rung1-minimal/after-network-retained-minimal-unit.log",
+    "after_full_network_link": "results/rung1-minimal/after-network-retained-minimal-link.log",
+    "after_full_network_kvm": "results/rung1-minimal/after-network-restored-minimal-kvm"
   },
   "output_streams": {
     "before_unit": "results/rung1-minimal/output-streams-before-unit.log",
