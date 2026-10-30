@@ -2,6 +2,7 @@
 from tools.aot import build
 from tools.aot.build import compiler_flags
 import subprocess
+import pytest
 from tools.aot.elf import ELF
 
 
@@ -38,11 +39,17 @@ def test_native_build_accepts_its_resolved_config_in_place(tmp_path, monkeypatch
     assert (inputs/'native.bzImage').read_bytes() == b'boot image'
 
 
-def test_retained_native_link_does_not_rebuild_its_unused_archives(tmp_path, monkeypatch):
+@pytest.mark.parametrize('other_config', [False, True])
+def test_retained_native_link_does_not_rebuild_its_unused_archives(tmp_path, monkeypatch, other_config):
     source, work, inputs = (tmp_path/name for name in ('source', 'build', 'inputs'))
     for path in (source, work, inputs):
         path.mkdir()
     (work/'.config').write_text('CONFIG_LTO_CLANG_FULL=y\n')
+    config = work/'.config'
+    if other_config:
+        config = inputs/'kernel.config'
+        config.write_bytes((work/'.config').read_bytes())
+        (work/'.config').write_text('CONFIG_LTO_CLANG_FULL=y\nCONFIG_NET=y\n')
     (work/'linker.lds').write_text('cached native linker layout\n')
     code = tmp_path/'native.c'
     code.write_text('long original(long x) { return x+7; }\n')
@@ -63,7 +70,9 @@ $(MAKECMDGOALS): recursive ;
 recursive:
 	$(MAKE) --no-print-directory -f '''+str(source/'Makefile')+''' $(MAKECMDGOALS)
 else
-.PHONY: outputmakefile FORCE bzImage vmlinux .
+.PHONY: outputmakefile olddefconfig FORCE bzImage vmlinux .
+olddefconfig:
+	@test "$(shell cat $(O)/.config)" = CONFIG_LTO_CLANG_FULL=y
 outputmakefile:
 	@echo 'include '''+str(source/'Makefile')+''' ' > "$(O)/Makefile"
 .: FORCE
@@ -83,5 +92,6 @@ bzImage: vmlinux
 endif
 ''')
     monkeypatch.setattr(build, 'wait_for_guest_memory', lambda: None)
-    build.build(source, work, inputs, work/'.config', link_only=True)
+    build.build(source, work, inputs, config, link_only=True)
+    assert (inputs/'kernel.config').read_text() == 'CONFIG_LTO_CLANG_FULL=y\n'
     assert {name for _, name, _, _, _ in ELF(inputs/'aot.vmlinux').functions()} == {'original'}

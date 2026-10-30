@@ -120,8 +120,14 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
         make.append('PAHOLE='+str(Path(pahole).resolve()))
     if not link_only:
         compile_pass(ROOT/'tools/aot/function_sections.cpp', producer)
-        if Path(config).resolve() != work/'.config':
-            shutil.copyfile(config, work/'.config')
+    # One prepared build serves multiple images. A retained-object link must
+    # restore its requested configuration before Kbuild reads generated inputs.
+    config_changed = Path(config).resolve() != work/'.config' and (
+        not (work/'.config').exists() or
+        Path(config).read_bytes() != (work/'.config').read_bytes())
+    if config_changed:
+        shutil.copyfile(config, work/'.config')
+    if not link_only or config_changed:
         subprocess.run([*make, 'olddefconfig'], check=True)
     if 'CONFIG_X86_KERNEL_IBT=y\n' not in (work/'.config').read_text() and not any(
             line in (work/'.config').read_text() for line in

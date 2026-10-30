@@ -91,3 +91,7 @@ matching configured startup export,pass: actual matching native image runs upstr
 matching configured startup link,pass: normal retained-input Kbuild link,results/rung1-minimal/matched-startup-aot-link.log
 matching configured startup native AOT,pass: BusyBox and virtio outputs agree in separate KVM boots,results/rung1-minimal/matched-startup-native-aot
 old prepared input retirement,closed archive retained before superseded scratch removal; all results preserved,results/rung1-minimal/prepared-before-matching-retirement.json
+retained cross-config link before,failed: saved image config ignored after work directory served another configuration,results/rung1-minimal/link-config-before-unit.log
+retained cross-config link unit,pass: requested config restored and unused archive/frontend rules remain unvisited,results/rung1-minimal/link-config-fixed-unit.log
+retained cross-config real Kbuild,pass: network-configured work restored to saved minimal image and linked,results/rung1-minimal/link-config-restore-kbuild.log
+retained cross-config KVM,pass: restored minimal startup AOT BusyBox and virtio match native,results/rung1-minimal/link-config-restored-native-aot

@@ -127,5 +127,12 @@
   "matching_compiler_commit": "5c91ab4d1bb5a99eac8506be9272cc95f6fb0ba3",
   "matching_compiler_build": "results/rung1-minimal/matching-cohort-fixed-compiler-tools.log",
   "previous_prepared_archive": "/workspaces/IMAGE-inputs/01-minimal/prepared-before-matching.tar.gz",
-  "previous_prepared_retirement": "results/rung1-minimal/prepared-before-matching-retirement.json"
+  "previous_prepared_retirement": "results/rung1-minimal/prepared-before-matching-retirement.json",
+  "cross_config_link": {
+    "before": "results/rung1-minimal/link-config-before-unit.log",
+    "unit": "results/rung1-minimal/link-config-fixed-unit.log",
+    "kbuild": "results/rung1-minimal/link-config-restore-kbuild.log",
+    "kvm": "results/rung1-minimal/link-config-restored-native-aot",
+    "setup": "Prepared work directory configured with rung2 network fragment, then link-only requested saved rung1 native24 config and startup manifest."
+  }
 }

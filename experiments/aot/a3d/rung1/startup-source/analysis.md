@@ -354,3 +354,15 @@ compiler inputs. The earlier closed prepared inputs, including their logs,
 IR and BPF objects, were archived before their scratch trees were retired.
 No raw result was deleted. The remaining limit is unchanged: this startup
 control does not complete the full-source rung.
+
+Reusing the prepared build for another rung exposed a separate configuration
+error: a retained-object link ignored its requested saved config and later
+recorded the work directory's different config beside the output image. The
+existing build now restores a different requested config and runs normal
+Kconfig synchronization before linking. Its captured native object and flags
+remain the link inputs. A real Make fixture reproduces the prior error and
+keeps unused frontend/archive rules fatal. The fixed focused tests pass.
+The actual build directory was configured with the network fragment, then
+linked the saved minimal startup manifest with its minimal config restored.
+Separate native/AOT KVM boots still match BusyBox and virtio output. This
+validates configuration switching, not a completed full-source boot rung.
