@@ -474,7 +474,7 @@ def main(argv=None):
         for record in inlining.glob('*.yaml'):
             record.unlink()
         lto_output="resolved.bc" if args.resolution_only else "vmlinux.o"
-        run("lto-link", ["ld.lld-18", "--threads=1", "-m", "elf_x86_64", "-mllvm",
+        run("lto-link", ["ld.lld-18", "-m", "elf_x86_64", "-mllvm",
                          "-import-instr-limit=5", "-z", "noexecstack", "-r", "-o", lto_output,
                          "-T", ".tmp_initcalls.lds", "--whole-archive", "vmlinux.a", "--no-whole-archive",
                          "--start-group", "--end-group", "--opt-remarks-filename",
@@ -592,7 +592,7 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
         retained_resolver.chmod(0o755)
         environment["RESOLVE_BTFIDS"] = str(retained_resolver)
         environment["VMLINUX_PERCPU_LAYOUT"] = "0"
-    run("linux-final-link", [source / "scripts/link-vmlinux.sh", "ld.lld-18 --threads=1",
+    run("linux-final-link", [source / "scripts/link-vmlinux.sh", "ld.lld-18",
                             "-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack",
                             "-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn", "vmlinux.unstripped"], env=environment)
     context_source = args.native_context_contracts.resolve() if args.native_context_contracts else None

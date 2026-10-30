@@ -44,7 +44,7 @@ def measure(source,audit,out):
         identity=inputs[str(r['id'])];obj=cache.read_blob(identity);facts=exception_names(obj)
         if not facts['targets']:raise ValueError('claimed exception stop has no declared targets')
         return dict(function=r['function'],id=r['id'],object_SHA256=identity,**facts)
-    with ThreadPoolExecutor(max_workers=4)as pool:facts=list(pool.map(one,selected))
+    with ThreadPoolExecutor()as pool:facts=list(pool.map(one,selected))
     names=defaultdict(set)
     for row in facts:
         for name in row['targets']:names[name].add(row['function'])

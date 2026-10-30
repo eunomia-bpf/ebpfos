@@ -54,7 +54,7 @@ def main():
     packed(r / 'before.config.gz', a.config.read_bytes())
     command('configure-cgroups', [a.source / 'scripts/config', '--file', image / '.config',
         '--enable', 'SCHED_CLASS_EXT', '--enable', 'CGROUPS', '--enable', 'CGROUP_SCHED'])
-    make = ['make', '-C', a.source, 'O=' + str(image), 'LLVM=-18', 'LLVM_IAS=1', 'LD=ld.lld-18 --threads=1']
+    make = ['make', '-C', a.source, 'O=' + str(image), 'LLVM=-18', 'LLVM_IAS=1', 'LD=ld.lld-18']
     command('olddefconfig-cgroups', make + ['olddefconfig'])
     if(r/'after.config.gz').exists()and not(r/'after-sched-only.config.gz').exists():
         (r/'after.config.gz').rename(r/'after-sched-only.config.gz')

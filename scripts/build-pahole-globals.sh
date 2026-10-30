@@ -10,5 +10,5 @@ if [ ! -f "$work/src/CMakeLists.txt" ]; then
     git clone --depth 1 --branch v1.31 https://github.com/acmel/dwarves.git "$work/src" >&2
 fi
 cmake -S "$work/src" -B "$work/build" -DCMAKE_BUILD_TYPE=Release >&2
-cmake --build "$work/build" --target pahole -j2 >&2
+cmake --build "$work/build" --target pahole >&2
 printf '%s\n' "$work/build/pahole"
