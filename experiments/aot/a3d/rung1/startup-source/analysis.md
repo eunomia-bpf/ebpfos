@@ -62,6 +62,7 @@ the normal verifier rejection and live-attachment requirements.
 | Reused package with source callees | New callees enter the emitted object; upstream JIT export, linking and native/JIT KVM values agree |
 | Constant-pool sidecars | Shared object-to-export-label mapping retains source data through upstream JIT export and linked native/JIT KVM execution |
 | Export guest alignment contract | Matching native/JIT execution succeeds; missing-frame rejection remains; module unloading remains unavailable |
+| Resident native argument planning | Variadic and wide source entries reach the trusted JIT, export and link; native/JIT execution matches and live attachment stays rejected |
 
 The first startup AOT image reset before Linux printed output. An older saved
 exporter had erased source-symbol relocation identity; rebuilding the current
@@ -260,3 +261,15 @@ The configured non-LTO startup C bodies can run from the AOT image with their
 source PIC address semantics preserved. Focused unit tests and the separate
 native/AOT KVM comparison pass. Rung 1 remains open until the image containing
 every emitted configured body boots and matches native.
+
+The complete-source export reached the upstream verifier and JIT after its
+inputs moved to the shared read-only disk transport and ramfs extraction.
+It stopped during trusted resident variadic-entry preparation. The retained
+export guest now includes the already published upstream shared argument
+planner repairs `8c8e290d4a33d7103fa54475b7c9cd88d751be7e` and
+`fd57345474332e14549de3dd2b5accd8ccaa8132`. Existing variadic and wide-frame
+fixtures reproduce the old preparation failure and pass on the rebuilt guest:
+normal verification rejects, trusted JIT emission and ELF export succeed,
+linked execution agrees with native, and live tracing attachment remains
+rejected. No memory-contract rule was relaxed. The complete-source export
+and all-body boot remain pending; these controls do not complete rung 1.

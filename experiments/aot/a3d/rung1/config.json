@@ -55,11 +55,11 @@
   "kernel_source_note": "Retained source base plus pushed optional catalogue, trusted descriptor and source PIC AOT repairs. Native and startup-only AOT boots match; full configured source compilation is in progress.",
   "trusted_descriptor_kernel_commit": "144c4299d070f54707fdc2e19041ca7a67c30684",
   "pic_aot_jit_kernel_commit": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9",
-  "compiler_note": "Complete source compilation, canonical b1fd backend retry, whole-body packaging and ABI-restored source-callee closure are finished. All pools and target IDs are prepared. Complete input launch hit QEMU initrd size before Linux; full-body verifier/JIT export and AOT boot remain open.",
+  "compiler_note": "Complete source compilation, canonical b1fd backend retry, whole-body packaging and ABI-restored source-callee closure are finished. Read-only source disk plus ramfs delivers all inputs to the upstream verifier/JIT. The first complete export stopped on resident variadic entry preparation; the published shared native argument planner is integrated and its focused KVM controls pass. All-body export/link/boot remains open.",
   "export_kernel_image": "/workspaces/IMAGE-inputs/export-guest/native.bzImage",
   "export_kernel_config": "/workspaces/IMAGE-inputs/export-guest/kernel.config",
   "export_kernel_btf": "/workspaces/IMAGE-inputs/export-guest/native.vmlinux",
-  "export_kernel_note": "Separate native build-time verifier/JIT guest with e2492c6ad trusted source context and 75dc2045cd native stack-alignment contract. Same configuration; native BusyBox/virtio match the original oracle. Captured native object/source IR remain unchanged.",
+  "export_kernel_note": "Separate native build-time verifier/JIT guest with e2492c6ad trusted source context, 75dc2045cd native stack alignment, and published 8c8e290d4a33d7103fa54475b7c9cd88d751be7e plus fd57345474332e14549de3dd2b5accd8ccaa8132 shared native argument planning. Original captured native object/source IR/oracle remain unchanged. Existing variadic and wide native-frame KVM tests pass trusted load, export, linking, executable values and live-attachment rejection.",
   "terminal_ir_archives": [
     "/workspaces/IMAGE-inputs/01-minimal/lowered-inputs.tar.xz",
     "/workspaces/IMAGE-inputs/01-minimal/lowered-inputs-late.tar.gz"

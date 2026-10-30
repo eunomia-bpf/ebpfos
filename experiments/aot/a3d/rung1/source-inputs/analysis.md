@@ -33,7 +33,7 @@ filesystem type and confirms successful launch staging is removed.
 | Oracle identified by serial | Its contents match the supplied disk |
 | Complete source extraction on tmpfs | Linux reaches extraction, then hits the default root quota |
 | Temporary ramfs root | Focused KVM checks pass, including payload bytes and staging cleanup |
-| Complete-source ramfs retry | Running; no verifier/JIT or full-image result yet |
+| Complete-source ramfs retry | All files reach the driver; real verifier/JIT loading begins, then stops at a trusted native variadic-entry preparation failure |
 
 Raw output and the results CSV retain the failed attempts. None of those launch
 failures is assigned to a function or counted as a backend/JIT refusal.
@@ -43,8 +43,9 @@ failures is assigned to a function or counted as a backend/JIT refusal.
 The disk path needs virtio block, sysfs and BusyBox tar, which the rung guest
 already has. The extracted files must fit the guest's available RAM. Linux
 assigns block device names; the input disk is identified by its serial. The
-large source retry still needs its actual verifier/JIT result, followed by the
-all-body image link and native/AOT boot comparison.
+large source attempt stops at a later native-entry preparation failure. Its
+complete verifier/JIT export, all-body image link and native/AOT boot comparison
+remain open.
 
 ## Conclusion
 

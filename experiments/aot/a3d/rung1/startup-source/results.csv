@@ -53,3 +53,6 @@ constant_pool_labels_kvm,pass: upstream trusted JIT export and native/JIT linked
 aligned_export_native_oracle,pass: native export guest matches retained native BusyBox and virtio output,results/rung1-minimal/aligned-export-guest-oracle
 aligned_export_jit_contract,pass: native/JIT values agree and missing-frame JIT rejection remains; unloading unavailable,results/rung1-minimal/export-align-frame-kvm
 whole_source_launch,blocked before Linux: QEMU rejects complete input initrd size; no compiler or JIT verdict,results/rung1-minimal/full-source-aligned-kvm
+resident native prefix before,existing variadic source fails trusted entry preparation,results/rung1-minimal/native-prefix-before-kvm
+resident native prefix after,variadic and wide trusted JIT export link and native execution match; live attachment rejected,results/rung1-minimal/native-prefix-after-kvm
+resident native prefix units,pass binding and export focused controls,results/rung1-minimal/native-prefix-focused-unit.log
