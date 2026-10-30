@@ -34,6 +34,8 @@ native inventory available.
 Changing the supplied ELF or inventory path refreshes preparation. A resumed
 stage reuses its receipt only for the recorded command; replacing that command
 keeps the old output and verdict before running the requested reader.
+Supplied images are read afresh on intake, including replacements at the same
+path. Explicit fresh reads preserve earlier raw metadata and exit receipts.
 
 The compiler pass invokes the shared current `tools.aot.compile_class` command
 with the supplied RUNG1 compiler tools and the rung's own native ELF for type
@@ -79,15 +81,20 @@ ELF and kernel configuration remain in IMAGE's input directory; measurement
 stores only its inventory and denominator under
 `/workspaces/measure-inputs/supplied-rungs/01-minimal`. This preparation never
 touches the active Kbuild directory. The existing source splitter writes the
-complete inventory with C source paths; an empty unit-output selection disables
-unused bitcode files while retaining every inventory row. The batch compiler's
-inventory lacks those source paths and is not substituted for this input.
+inventory with C source paths for every module listed by IMAGE's
+`source-modules.json`, including captured non-LTO startup C. An empty
+unit-output selection disables unused bitcode files while retaining every
+inventory row. The definition reader accepts the resulting list of tables.
+The batch compiler's inventory lacks those source paths and is not substituted
+for this input.
 
 The [measurement recipe](../rungs/01-minimal/config.json) is ready for IMAGE's
 AOT output and current compiler records. It is not yet attached to the
 ready-rung command because no AOT image has been supplied. Missing compilation
-receipts, including the currently uncaptured non-LTO C startup source, remain
-unknown. A native-only KVM control matches IMAGE's BusyBox and virtio stdout
-and stderr; it establishes neither AOT execution nor coverage. Raw input
-preparation is in `results/measure-supplied-rungs-20261030/`; KVM output is in
+receipts remain unknown. The updated native-only KVM control matches BusyBox
+and virtio stdout and stderr after the new module handoff; it establishes
+neither AOT execution nor coverage. Its raw result is in
+`results/measure-startup-native-kvm-20261030/`. Current raw input preparation is
+in `results/measure-supplied-startup-inputs-20261030/`. Earlier input and
+control records remain under `results/measure-supplied-rungs-20261030/` and
 `results/measure-supplied-native-kvm-20261030/`.

@@ -31,7 +31,9 @@ def read(path):
 
 
 def table(path, delimiter=','):
-    return list(csv.DictReader(io.StringIO(read(path)), delimiter=delimiter))
+    paths = path if isinstance(path, list) else [path]
+    return [row for source in paths
+            for row in csv.DictReader(io.StringIO(read(source)), delimiter=delimiter)]
 
 
 def done_items(path):
@@ -65,7 +67,7 @@ def run_step(raw, stage, argv, *, resume=False, heavy=True):
         if status['returncode']:
             raise RuntimeError(f'{stage} exited {status["returncode"]}; see {raw / (stage+".log")}')
         return
-    if resume and any((raw/(stage+suffix)).exists() for suffix in ('.log', '-status.json', '-command.json')):
+    if any((raw/(stage+suffix)).exists() for suffix in ('.log', '-status.json', '-command.json')):
         # Keep an interrupted stage or a replaced input command's output,
         # including its actual exit receipt when one exists.
         label = 'previous' if status_path.exists() else 'interrupted'
@@ -377,16 +379,17 @@ def prepare_ladder(path, *, inventory_only=False):
         target = inputs/name
         receipt = target/'preparation.json'
         image = Path(rung.get('native_vmlinux', target/'vmlinux'))
-        inventory_path = Path(rung.get('definitions', target/'inventory/functions-0.tsv'))
-        if receipt.exists():
+        supplied = bool(rung.get('native_vmlinux'))
+        inventory_path = rung.get('definitions', str(target/'inventory/functions-0.tsv'))
+        if receipt.exists() and not supplied and not rung.get('source_modules'):
             previous = json.loads(receipt.read_text())
             if (previous['status'] in {'native_prepared', 'prepared'} and
                     previous.get('native_vmlinux', str(target/'vmlinux')) == str(image) and
-                    previous['inventory'] == str(inventory_path)):
+                    previous['inventory'] == inventory_path):
                 continue
         result = dict(status='building',native_image=str(rung.get('native_image', target/'bzImage')),
                       native_vmlinux=str(image),
-                      inventory=str(inventory_path),raw=str(raw))
+                      inventory=inventory_path,raw=str(raw))
         def record(stage):
             result['stage'] = stage
             receipt.write_text(json.dumps(result,indent=2)+'\n')
@@ -397,11 +400,24 @@ def prepare_ladder(path, *, inventory_only=False):
                 # Preserve the active rung and stage even if the process is
                 # interrupted before a command finishes or writes a status.
                 record(stage)
-                run_step(raw, name+'-'+stage, argv, resume=True)
+                run_step(raw, name+'-'+stage, argv, resume=not supplied)
+            modules = []
+            if rung.get('source_modules'):
+                record('source-modules')
+                modules = json.loads(read(rung['source_modules']))
+                inventory_path = [str(target/'source-inventory'/str(index)/'functions.tsv')
+                                  for index in range(len(modules))]
+                result['inventory'] = inventory_path
+            for index, module in enumerate(modules):
+                stage = 'source-inventory-'+str(index)
+                record(stage)
+                run_step(raw, name+'-'+stage, [rung['inventory_tool'], '--input', module,
+                    '--out', str(Path(inventory_path[index]).parent),
+                    '--selection-file', '/dev/null'], resume=False)
             dwarf = raw/(name+'-dwarf.log')
             record('dwarf')
             run_step(raw, name+'-dwarf', [spec.get('dwarfdump','llvm-dwarfdump-18'),
-                '--debug-info','--recurse-depth=1',str(image)],resume=True)
+                '--debug-info','--recurse-depth=1',str(image)],resume=not supplied)
             inventory = table(inventory_path,'\t')
             definitions = image_definitions(image,inventory,dwarf)
             write_tiers(target/'definitions.csv',definitions)

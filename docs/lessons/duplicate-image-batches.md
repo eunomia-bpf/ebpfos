@@ -104,6 +104,13 @@ lock. Completed native builds and KVM controls are retained. The
 [measurement report](../../experiments/measure/ladder/analysis.md) records the
 interruption separately from compiler, verifier and execution outcomes.
 
+A later Workspace start also removed the user-installed test dependencies.
+The source-module intake keeps the declared test requirements in the reusable
+`/workspaces/measure-inputs/test-python` environment, and focused controls pass
+there. Its updated native image passes KVM as well. The remaining lane full
+test was cancelled when the operator assigned full-suite runs to the
+coordinator; it supplies no completed full-suite verdict.
+
 
 2026-10-19 retention recurrence: a following hint reader had moved to the
 published successor in memory while its process arguments still named the

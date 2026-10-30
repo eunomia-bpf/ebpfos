@@ -25,6 +25,19 @@ changes. The actual guest identifies Linux 7.1.8, clang/LLD 18.1.3, built
 October 30 at 06:26:27 UTC. A real KVM guest uses four CPUs, 2 GiB RAM, BusyBox,
 virtio console and a read-only virtio block input. Its stdout and stderr are
 compared with IMAGE's retained native control.
+IMAGE later supplied `source-modules.json`, containing the full-LTO module and
+the captured, objcopy-namespaced non-LTO startup C inputs. The measurement
+preparation now reads every module named by that producer manifest with the
+same existing source splitter. The definition reader joins their tables to
+the supplied native ELF; module-local inventory IDs do not merge distinct
+native functions. No native build, source capture or compilation is added to
+this intake.
+
+The native ELF was replaced at its existing path. Supplied-image preparation
+therefore reads fresh inventory and DWARF metadata rather than reusing its
+previous successful preparation. An explicit fresh metadata read preserves
+earlier raw output and exit receipts. The matching measurement recipe names
+all tables returned by this preparation.
 The completed full-configuration native image also boots in KVM with the same
 BusyBox, devices and read-only block input. Its workload stdout and stderr
 match the supplied minimal native baseline. Actual kernel version, launch
@@ -40,12 +53,14 @@ command and output remain under `results/measure-full-native-kvm-20261030/`.
 | Full-configuration native ELF definition inventory and denominator | Ready |
 | Original-source IR from those native preparations | Incomplete: source inventory tables have headers only; handed to IMAGE |
 | Supplied IMAGE minimal inventory and native ELF denominator | Ready, using its own ELF |
+| Updated supplied modules, including non-LTO startup C | Ready, consuming every module in the producer manifest |
+| Updated native image after the module handoff | BusyBox and virtio stdout/stderr pass in KVM |
 | Supplied native BusyBox and virtio KVM comparison | Pass |
 | Completed full-configuration native BusyBox and virtio KVM comparison | Pass |
 | Focused input, resume and command/CLI unit controls | Pass |
 | Six summary metrics with native causes retained per definition | Pass in unit control |
 | Retained v9 native/AOT comparison through shared image-workloads CLI, followed by final-ELF tier reader | Pass |
-| Serialized full make test | Previous setup failure retained; retry interrupted by storage restart; fresh run pending |
+| Full make test | Coordinator owns central validation; lane job cancelled under the new operator policy |
 | Focused measurement/CLI controls after environment recovery | Pass |
 
 [runs.csv](runs.csv) retains verdicts, timings and raw output locations.
@@ -69,10 +84,25 @@ record in `results/measure-development/workspace-restart-20261030.json`.
 The first recovery test stopped immediately because the restarted Python
 environment lacked pytest. Installing the declared `requirements-test.txt`
 restores pytest and lit in the Python environment used by Make. The focused
-measurement/CLI controls then pass. The fresh full run uses the existing
-Makefile lock and writes `results/measure-development/make-test-post-restart-ready*`;
-its verdict remains pending. Completed native builds and KVM controls are not
-replayed, and no interrupted job is called a compiler or verifier rejection.
+measurement/CLI controls then pass. A fresh full run used the existing
+Makefile lock and wrote `results/measure-development/make-test-post-restart-ready*`;
+that supervisor subsequently disappeared without a final receipt. Workspace
+PID 1 reports a later start at 08:26:36 UTC. Its interruption record is
+`results/measure-development/make-test-post-restart-ready-interruption.json`.
+The user-installed pytest package was absent again, so test dependencies now
+live in the reusable environment `/workspaces/measure-inputs/test-python`,
+installed from the same declared requirements. Focused module-intake controls
+pass there. This changes test setup only.
+
+The operator then assigned full-suite runs to the coordinator. MEASURE's
+remaining queued full-test process group was cancelled, with the retirement
+record in `results/measure-development/make-test-module-intake-retirement.json`.
+The changed reader passes focused unit tests and a real KVM control using the
+updated supplied native image. Its current kernel identity, launch and output
+are retained in `results/measure-startup-native-kvm-20261030/`; inventory reader
+commands and metadata are in `results/measure-supplied-startup-inputs-20261030/`.
+Earlier intake tables are retained there under `previous-intake/`.
+No interrupted job is called a compiler or verifier rejection.
 
 The input reader now accepts supplied native configuration and ELF paths.
 Changing the requested inventory path refreshes that rung's metadata. A
@@ -105,18 +135,21 @@ condition are retained in `results/measure-native-source-scope-20261030/` and
 handed to IMAGE. This is a source-capture problem, not a compiler or verifier
 rejection. No source-restoration or compiler coverage claim follows from these
 inputs. IMAGE's separately supplied minimal IR does contain C source bodies
-and remains usable; its source scope still excludes non-LTO startup code.
+and remains usable. Its later producer manifest also includes the non-LTO
+startup C inputs, which are now included by the measurement reader. Compiler
+coverage still requires actual per-function compiler receipts.
 
 The shared boot base already enables BPF, so the isolation and BPF
 preparations currently resolve to identical configurations. These preparations
 are not reported as distinct completed measurements. IMAGE's supplied minimal
 configuration also differs from the preparation configuration; its own native
 ELF supplies its denominator. Non-LTO C startup code remains in that ELF
-denominator, and missing compiler receipts remain unknown. No completed AOT
+denominator; consuming its supplied source inventory does not establish a
+compiler result. Missing compiler receipts remain unknown. No completed AOT
 image or compiler receipt set has yet been supplied for the matching minimal
 rung. The native-only control establishes no AOT execution, verifier admission,
 live replacement or coverage. The retained v9 pair is a command control, not a
-current ladder result. Full-suite success is not claimed.
+current ladder result. Full-suite success is not claimed by this lane.
 
 Conclusion: native input intake and each recipe's native ELF inventory and
 denominator are prepared through the existing command. Complete original-source

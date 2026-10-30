@@ -13,6 +13,46 @@ from tools.eval import cli, measure
 
 
 class Measurement(unittest.TestCase):
+    def test_supplied_module_manifest_includes_non_lto_sources_and_refreshes_in_place(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);inputs=p/'inputs';native=p/'native';native.mkdir()
+            (native/'kernel.config').write_text('native config\n')
+            modules=native/'source-modules.json'
+            modules.write_text(json.dumps(['lto.bc','startup.pi.bc']))
+            recipe=p/'ladder.json'
+            recipe.write_text(json.dumps(dict(work=str(p/'unused-build'),inputs=str(inputs),
+                source='source',raw='raw',rungs=[dict(name='minimal',commands={},
+                native_config=str(native/'kernel.config'),native_vmlinux=str(native/'native.vmlinux'),
+                source_modules=str(modules),inventory_tool='existing-inventory-reader')])) )
+            def execute(raw,stage,argv,**options):
+                self.assertFalse(options['resume'])
+                if '--input' in argv:
+                    output=Path(argv[argv.index('--out')+1]);output.mkdir(parents=True,exist_ok=True)
+                    function='main' if argv[argv.index('--input')+1]=='lto.bc' else '__pi_startup'
+                    (output/'functions.tsv').write_text('id\tfunction\tsource\n0\t'+function+'\tkernel.c\n')
+            for expected in ('before-refresh','after-refresh'):
+                with patch.object(measure,'ROOT',p),patch.object(measure,'run_step',side_effect=execute) as run, \
+                        patch.object(measure,'image_definitions',return_value=[dict(id=expected,function=expected)]) as definitions:
+                    self.assertEqual(measure.prepare_ladder(recipe,inventory_only=True),0)
+                self.assertEqual([row['function'] for row in definitions.call_args.args[1]],['main','__pi_startup'])
+                self.assertEqual([call.args[1] for call in run.call_args_list],
+                    ['minimal-source-inventory-0','minimal-source-inventory-1','minimal-dwarf'])
+                receipt=json.loads((inputs/'minimal/preparation.json').read_text())
+                self.assertEqual(len(receipt['inventory']),2)
+                self.assertEqual(measure.table(receipt['inventory'],'\t')[1]['function'],'__pi_startup')
+                self.assertEqual(next(csv.DictReader((inputs/'minimal/definitions.csv').open()))['function'],expected)
+            self.assertFalse((p/'unused-build').exists())
+
+    def test_fresh_metadata_read_preserves_an_earlier_result_for_the_same_paths(self):
+        with tempfile.TemporaryDirectory() as directory:
+            raw=Path(directory)
+            argv=[sys.executable,'-c','print("native metadata")']
+            measure.run_step(raw,'dwarf',argv,heavy=False)
+            measure.run_step(raw,'dwarf',argv,heavy=False)
+            saved=raw/'dwarf-previous-000'
+            self.assertEqual((saved/'dwarf.log').read_text(),'native metadata\n')
+            self.assertEqual(json.loads((saved/'dwarf-status.json').read_text())['returncode'],0)
+
     def test_default_command_measures_supplied_ladder_inputs_instead_of_the_retired_image(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory);ladder=p/'experiments/measure/ladder/config.json'

@@ -21,3 +21,9 @@ workspace-restart,make test,interrupted: operator-reported storage restart; old 
 post-restart-before-dependencies,make test,failed: restored Python environment lacks pytest,0.03584123123437166,results/measure-development/make-test-post-restart.log
 post-restart-dependencies,environment,restored declared requirements-test.txt in the Python environment used by Make,,results/measure-development/test-dependencies-post-restart.log
 post-restart-focused,unit,passed after restoring declared dependencies,2.24,results/measure-development/measure-post-restart-ready-controls.log
+post-restart-supervisor-loss,full test,interrupted: supervisor absent and no final receipt after later Workspace start,,results/measure-development/make-test-post-restart-ready-interruption.json
+persistent-test-environment,environment,declared dependencies installed under reusable measurement inputs after user packages vanished again,,results/measure-development/persistent-test-dependencies.log
+module-intake,unit,passed: all supplied module tables joined; same-path inputs refreshed and previous raw results retained,0.82,results/measure-development/module-intake-ready-controls.log
+startup-inputs,native inventory intake,prepared every supplied source module including non-LTO C; native ELF metadata refreshed; no kernel rebuild,,results/measure-development/startup-intake-preparation.log
+startup-native-control,KVM native control,passed: updated supplied native BusyBox and virtio stdout/stderr match baseline; no AOT or coverage claim,2.5843124678358436,results/measure-startup-native-kvm-20261030
+lane-full-test-retired,full test,cancelled under operator policy: coordinator runs the full suite; lane focused unit and KVM tests passed,,results/measure-development/make-test-module-intake-retirement.json
