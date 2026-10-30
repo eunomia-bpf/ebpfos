@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 from tools.kvm_guest import wait_for_guest_memory
+from tools.componentizer.native_set.compile_original_unit import recipe_commands
 
 from tools.aot.btf import required_ids, resolve
 from tools.aot.x86 import build_decoder
@@ -15,16 +16,16 @@ from tools.aot.x86 import build_decoder
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def compile_pass(source, output):
-    """Keep Kbuild's plugin dependency unchanged when its bytes are unchanged."""
+def compile_pass(source, output, *, plugin=True, libraries=('core', 'passes')):
+    """Build an LLVM tool or pass, preserving unchanged Kbuild dependencies."""
     output = Path(output)
     flags = shlex.split(subprocess.check_output(
-        ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', 'core', 'passes'], text=True))
+        ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', *libraries], text=True))
     descriptor, name = tempfile.mkstemp(prefix=output.name+'.', suffix='.so', dir=output.parent)
     os.close(descriptor)
     temporary = Path(name)
     try:
-        subprocess.run(['clang++-18', '-shared', '-fPIC', '-O2', str(source),
+        subprocess.run(['clang++-18', *(['-shared', '-fPIC'] if plugin else []), '-O2', str(source),
                         *flags, '-o', str(temporary)], check=True)
         if output.exists() and output.read_bytes() == temporary.read_bytes():
             return False
@@ -45,6 +46,66 @@ def compiler_flags(inputs, plugin, producer, link_only):
     flags = '-ffunction-sections '+' '.join('-fpass-plugin='+str(path) for path in passes)
     recipe.write_text(flags+'\n')
     return flags
+
+
+def capture_native_sources(work, output, namespace_tool):
+    """Retain C inputs omitted by full LTO, following their actual Kbuild producers."""
+    work, output = Path(work).resolve(), Path(output).resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    seen, modules = set(), []
+
+    def visit(path, prefix='', unit=None):
+        path = (work/path).resolve()
+        key = (path, prefix)
+        if key in seen: return
+        seen.add(key)
+        unit = path if unit is None else unit
+        if path.suffix == '.a':
+            for member in subprocess.check_output(['llvm-ar-18', 't', path], text=True).splitlines():
+                visit(Path(member), prefix)
+            return
+        with path.open('rb') as stream:
+            magic = stream.read(4)
+        if magic in (b'BC\xc0\xde', b'\xde\xc0\x17\x0b'):
+            return  # the optimized full-LTO module already contains this input
+        args = recipe_commands(path.with_name('.'+path.name+'.cmd'))[0]
+        if 'objcopy' in Path(args[0]).name:
+            namespace = ''
+            for i, arg in enumerate(args):
+                if arg.startswith('--prefix-symbols='): namespace = arg.split('=', 1)[1]
+                elif arg == '--prefix-symbols': namespace = args[i+1]
+            visit(Path(args[-2]), prefix+namespace, unit)
+            return
+        if '-c' in args:
+            source = Path(args[-1])
+            if source.suffix in ('.S', '.s'):
+                return  # assembly source keeps its declared native exception
+            index = args.index('-o')
+            relative = unit.relative_to(work)
+            original = output/relative.with_suffix('.source.bc')
+            renamed = output/relative.with_suffix('.bc')
+            original.parent.mkdir(parents=True, exist_ok=True)
+            args[index+1] = str(original)
+            args.insert(args.index('-c'), '-emit-llvm')
+            args = [('-Wp,-MMD,'+str(original)+'.d') if arg.startswith('-Wp,-MMD,')
+                    else arg for arg in args]
+            with original.with_suffix('.log').open('w') as log:
+                subprocess.run(args, cwd=work, stdout=log, stderr=subprocess.STDOUT, check=True)
+            subprocess.run([namespace_tool, '--prefix', original, prefix, renamed], check=True)
+            modules.append(renamed)
+            return
+        # A native relocatable link can combine ordinary C and assembly units.
+        # Follow those recorded inputs, instead of predicting function eligibility.
+        if '-r' in args:
+            index = args.index('-o')
+            for i, arg in enumerate(args):
+                if i != index+1 and not arg.startswith('-') and Path(arg).suffix in ('.o', '.a'):
+                    visit(Path(arg), prefix)
+            return
+        raise RuntimeError('unhandled native Kbuild producer: '+shlex.join(args))
+
+    visit(work/'vmlinux.a')
+    return modules
 
 
 def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=False,
@@ -84,6 +145,15 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
                         'bzImage', 'vmlinux'], env=env, check=True)
         shutil.copyfile(work/'vmlinux', inputs/'native.vmlinux')
         shutil.copyfile(work/'arch/x86/boot/bzImage', inputs/'native.bzImage')
+        if native_ir:
+            namespace_tool = inputs/'namespace-private-bodies'
+            compile_pass(ROOT/'tools/componentizer/native_set/namespace_private_bodies.cpp', namespace_tool,
+                         plugin=False, libraries=('all',))
+            units = capture_native_sources(work, inputs/'native-units', namespace_tool)
+            # Keep separate native compilation models. In particular, early
+            # position-independent C must not inherit the main code model.
+            modules = [str(Path(native_ir).resolve()), *map(str, units)]
+            (inputs/'source-modules.json').write_text(json.dumps(modules, indent=2)+'\n')
         if native_only:
             shutil.copyfile(work/'.config', inputs/'kernel.config')
             return dict(native_image=str(inputs/'native.bzImage'))

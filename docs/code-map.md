@@ -1336,7 +1336,7 @@ Retain original native symbol, type, argument, source and storage facts across c
 | named_alias_driver.cpp | [tools/componentizer/native_set/named_alias_driver.cpp](../tools/componentizer/native_set/named_alias_driver.cpp) | Implement named alias driver in native set. |
 | named_alias_fixture.c | [tools/componentizer/native_set/named_alias_fixture.c](../tools/componentizer/native_set/named_alias_fixture.c) | Test input for native set: named alias fixture. |
 | named_alias_program.c | [tools/componentizer/native_set/named_alias_program.c](../tools/componentizer/native_set/named_alias_program.c) | Implement named alias program in native set. |
-| namespace_private_bodies.cpp | [tools/componentizer/native_set/namespace_private_bodies.cpp](../tools/componentizer/native_set/namespace_private_bodies.cpp) | Give retained original private C bodies unique linker/BTF names. No call, parameter, instruction or type is reconstructed; all owning-unit references follow the same LLVM Function value. |
+| namespace_private_bodies.cpp | [tools/componentizer/native_set/namespace_private_bodies.cpp](../tools/componentizer/native_set/namespace_private_bodies.cpp) | Rename retained private bodies and apply actual objcopy namespaces to all retained C symbols and assembly references. |
 | native-retention.md | [tools/componentizer/native_set/native-retention.md](../tools/componentizer/native_set/native-retention.md) | Documentation: Native C entries |
 | native_abi_inventory.cpp | [tools/componentizer/native_set/native_abi_inventory.cpp](../tools/componentizer/native_set/native_abi_inventory.cpp) | Read the physical native entries after LTO. This is an inventory, not a registration decision: debug information alone does not prove an ABI. |
 | native_alias.h | [tools/componentizer/native_set/native_alias.h](../tools/componentizer/native_set/native_alias.h) | Shared native alias definitions for native set. |
@@ -2539,7 +2539,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | boot_scope.py | [tools/aot/boot_scope.py](../tools/aot/boot_scope.py) | Select boot milestones from Linux's sections and initcall relocations. |
 | btf.py | [tools/aot/btf.py](../tools/aot/btf.py) | Bind materialized BTF IDs to the final image, never to the build guest. |
 | btf_ids.c | [tools/aot/btf_ids.c](../tools/aot/btf_ids.c) | Resolve A1's symbolic scalar IDs with the image's ordinary libbpf reader. |
-| build.py | [tools/aot/build.py](../tools/aot/build.py) | Build native and AOT kernels with the normal Kbuild link and objtool steps. |
+| build.py | [tools/aot/build.py](../tools/aot/build.py) | Build native and AOT images and retain the actual LTO and non-LTO C inputs, following their saved Kbuild producers. |
 | build_export.py | [tools/aot/build_export.py](../tools/aot/build_export.py) | Build the A1 guest drivers against the producer kernel's own userspace SDK. |
 | capture_sites.py | [tools/aot/capture_sites.py](../tools/aot/capture_sites.py) | Carry the census compiler's bound runtime captures into its AOT manifest. |
 | census.py | [tools/aot/census.py](../tools/aot/census.py) | Prepare original function bodies from shared compiler results for AOT export. |

@@ -13,6 +13,15 @@ not be frozen to addresses in the verification guest. JIT output must also
 carry its patch-site and unwind records. A section with another native body
 cannot be discarded on behalf of just one function.
 
+For a fresh configuration, `rung.py` resolves tinyconfig with the BusyBox and
+AOT fragments. The AOT fragment enables virtio PCI, native symbol tables and
+the tracing program type used by the build-time verifier. `build.py --native-only
+--native-ir PATH` retains the native image and optimized LTO source. It follows
+the native archive and saved Kbuild commands to retain C inputs excluded from
+LTO. The existing namespace tool applies objcopy prefixes to their symbols and
+assembly references. `source-modules.json` keeps the modules separate so early
+position-independent C retains its own code model.
+
 Prepare AOT source with `batch_units --native-pointer-results` before
 optimization. Its module flag keeps pointer results in the native ABI through
 the shared finite-result and cursor passes, preserving all pointer and scalar

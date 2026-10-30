@@ -3,6 +3,17 @@
 // parameter, instruction or type is reconstructed; all owning-unit references
 // follow the same LLVM Function value.
 #include "../debug_linkage.h"
+#include "../native_linkage_metadata.h"
+#include "llvm/ADT/StringExtras.h"
+#include "llvm/IR/InlineAsm.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/MC/MCAsmInfo.h"
+#include "llvm/MC/MCRegisterInfo.h"
+#include "llvm/MC/MCTargetOptions.h"
+#include "llvm/MC/MCParser/AsmLexer.h"
+#include "llvm/MC/TargetRegistry.h"
+#include "llvm/Support/TargetSelect.h"
+#include <map>
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/Verifier.h"
@@ -110,8 +121,100 @@ static int replay(int argc,char **argv,LLVMContext &context,Module *sharedSource
   else outs()<<formatv("{0:2}\n",json::Value(std::move(rows)));
   return 0;
 }
+namespace {
+// LLVM placeholders are not assembly symbols. Lex a same-length masked copy
+// so modifiers and operand numbers cannot be mistaken for source names.
+std::string renameAssembly(StringRef source, const std::map<std::string, std::string> &names,
+                           const MCAsmInfo &info) {
+  std::string masked = source.str();
+  for (size_t i = 0; i + 1 < masked.size(); ++i) {
+    if (masked[i] != '$') continue;
+    size_t end = i + 1;
+    if (masked[end] == '$') { masked[i] = masked[end] = ' '; ++i; continue; }
+    if (masked[end] == '{' && end + 1 < masked.size() && isDigit(masked[end + 1])) {
+      end = masked.find('}', end);
+      if (end == std::string::npos) continue;
+      ++end;
+    } else {
+      while (end < masked.size() && isDigit(masked[end])) ++end;
+      if (end == i + 1) continue;
+    }
+    std::fill(masked.begin() + i, masked.begin() + end, ' ');
+    i = end - 1;
+  }
+  struct Edit { size_t begin, size; std::string text; };
+  SmallVector<Edit, 8> edits;
+  AsmLexer lexer(info);
+  lexer.setBuffer(masked);
+  bool first = true;
+  AsmToken::TokenKind previous = AsmToken::EndOfStatement;
+  for (auto token = lexer.Lex(); !token.is(AsmToken::Eof); token = lexer.Lex()) {
+    if (token.is(AsmToken::EndOfStatement)) { first = true; previous = token.getKind(); continue; }
+    if (token.is(AsmToken::Identifier)) {
+      auto found = names.find(token.getString().str());
+      bool label = lexer.peekTok().is(AsmToken::Colon);
+      if (found != names.end() && (!first || label) &&
+          previous != AsmToken::Percent && previous != AsmToken::At)
+        edits.push_back({size_t(token.getLoc().getPointer() - masked.data()),
+                         token.getString().size(), found->second});
+    }
+    first = token.is(AsmToken::Colon);
+    previous = token.getKind();
+  }
+  std::string result = source.str();
+  for (auto &edit : llvm::reverse(edits)) result.replace(edit.begin, edit.size, edit.text);
+  return result;
+}
+}
+
+static int prefixModule(const char *input, const char *prefix, const char *output, LLVMContext &context) {
+  SMDiagnostic diagnostic;
+  auto module = parseIRFile(input, diagnostic, context);
+  if (!module) { diagnostic.print("namespace-private-bodies", errs()); return 1; }
+  std::map<std::string, std::string> names;
+  SmallVector<std::pair<GlobalValue *, std::string>, 32> globals;
+  for (GlobalValue &global : module->global_values())
+    if (global.hasName() && !global.getName().starts_with("llvm.")) {
+      std::string original = global.getName().str();
+      names.emplace(original, std::string(prefix) + original);
+      globals.emplace_back(&global, std::move(original));
+    }
+  // Clear the old namespace first: a prefixed name may itself be an original
+  // name. Sequential renaming would otherwise invent LLVM numeric suffixes.
+  for (auto &[global, original] : globals) global->setName("__aot_namespace_temporary");
+  for (auto &[global, original] : globals) global->setName(names.at(original));
+  InitializeAllTargetInfos();
+  InitializeAllTargetMCs();
+  std::string error;
+  auto *target = TargetRegistry::lookupTarget(module->getTargetTriple(), error);
+  if (!target) { errs() << error << '\n'; return 1; }
+  std::unique_ptr<MCRegisterInfo> registers(target->createMCRegInfo(module->getTargetTriple()));
+  MCTargetOptions options;
+  std::unique_ptr<MCAsmInfo> info(target->createMCAsmInfo(*registers, module->getTargetTriple(), options));
+  module->setModuleInlineAsm(renameAssembly(module->getModuleInlineAsm(), names, *info));
+  for (Function &function : *module)
+    for (Instruction &instruction : instructions(function))
+      if (auto *call = dyn_cast<CallBase>(&instruction))
+        if (auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand())) {
+          std::string text = renameAssembly(assembly->getAsmString(), names, *info);
+          if (text != assembly->getAsmString())
+            call->setCalledOperand(InlineAsm::get(assembly->getFunctionType(), text,
+                assembly->getConstraintString(), assembly->hasSideEffects(),
+                assembly->isAlignStack(), assembly->getDialect(), assembly->canThrow()));
+        }
+  ebpfos::retainNativeLinkageNames(*module);
+  if (verifyModule(*module, &errs())) return 1;
+  std::error_code code;
+  raw_fd_ostream stream(output, code);
+  if (code) { errs() << code.message() << '\n'; return 1; }
+  WriteBitcodeToFile(*module, stream);
+  return 0;
+}
+
 int main(int argc,char **argv) {
   LLVMContext context;
+  if(argc==5 && StringRef(argv[1])=="--prefix")
+    return prefixModule(argv[2],argv[3],argv[4],context);
   if(argc==4 && StringRef(argv[1])=="--batch") {
     SMDiagnostic error;auto source=getLazyIRFileModule(argv[3],error,context);
     if(!source){error.print(argv[0],errs());return 1;}
@@ -138,7 +241,8 @@ int main(int argc,char **argv) {
   }
   if(argc!=4 && argc!=6) {
     errs()<<"usage: namespace-private-bodies MEMBER NAME_MAP_TSV OUTPUT_BC [SOURCE_IR ORIGINS_JSON]\n"
-             "       namespace-private-bodies --batch JOBS_JSON SOURCE_IR\n";
+             "       namespace-private-bodies --batch JOBS_JSON SOURCE_IR\n"
+             "       namespace-private-bodies --prefix INPUT_BC PREFIX OUTPUT_BC\n";
     return 2;
   }
   return replay(argc,argv,context);
