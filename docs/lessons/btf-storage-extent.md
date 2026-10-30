@@ -8,6 +8,16 @@ and corrected BTF are under `results/latebind-l6/fixture-*-build.log` and
 `fixture-*-btf.txt`; the [configuration](../../experiments/v-linking/l6/config.json)
 names both encoders. No verifier rule or kernel storage check was relaxed.
 
+The STORAGE [original-symbol PoC](../../experiments/p-compiler/storage-symbols/analysis.md)
+repeated the identity problem before the final link: unrelated native data
+sections can both start at offset zero. Carry the ELF section through the
+DWARF address relocation when identifying a local allocation in an object.
+`DWARFDie::getLocations` owns a copy of a direct expression, so its byte
+pointer no longer locates that relocation in `.debug_info`; the original
+attribute block does. The failing controls and corrected runtime/AOT KVM
+comparison are retained under `results/storage-symbols/original-object*`
+and `results/storage-symbols/kvm-original-object{,-final}/`.
+
 Native debug information can describe objects optimized away or resized by LTO. Emitting all those descriptions as live BTF variables creates an invalid storage inventory.
 
 ## What happened

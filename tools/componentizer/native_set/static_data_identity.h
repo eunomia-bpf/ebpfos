@@ -11,14 +11,14 @@ struct StaticAllocation { std::string name,section; uint64_t offset,bytes; };
 // visibility changes no lifetime, but duplicate ELF names cannot be bound
 // through a name-based typed ksym. Keep the existing extent/section checks.
 class StaticDataIdentities {
-  struct Entry { unsigned count=0,binding=0; uint64_t bytes=0,address=0,offset=0; std::string section; bool valid=false,allocated=false; };
+  struct Entry { unsigned count=0,binding=0; uint64_t bytes=0,address=0,offset=0,sectionIndex=0; std::string section; bool valid=false,allocated=false; };
   std::map<std::string,Entry> symbols;
   struct Area { unsigned count=0; uint64_t bytes=0; bool allocated=false; };
   std::map<std::string,Area> areas;
-  struct Interval { std::string name; uint64_t address,bytes; };
+  struct Interval { std::string name; uint64_t address,bytes,sectionIndex; };
   std::vector<Interval> intervals;
   std::map<uint64_t,std::vector<std::string>> localAddresses;
-  bool valid=false,staticSymbols=false;
+  bool valid=false,staticSymbols=false,relocatable=false;
 public:
   explicit StaticDataIdentities(const char *path) {
     using namespace llvm;
@@ -26,7 +26,8 @@ public:
     auto image=object::ObjectFile::createObjectFile(path);
     if(!image){consumeError(image.takeError());return;}
     auto *elf=dyn_cast<object::ELFObjectFileBase>(image->getBinary());
-    if(!elf || (elf->getEType()!=ELF::ET_EXEC && elf->getEType()!=ELF::ET_DYN))return;
+    if(!elf || (elf->getEType()!=ELF::ET_EXEC && elf->getEType()!=ELF::ET_DYN &&
+        elf->getEType()!=ELF::ET_REL))return;
     for(auto section:elf->sections()) {
       auto name=section.getName();
       if(!name){consumeError(name.takeError());return;}
@@ -55,17 +56,20 @@ public:
       auto sectionName=(**section).getName();
       if(!sectionName){consumeError(sectionName.takeError());return;}
       entry.section=sectionName->str();
+      entry.sectionIndex=(**section).getIndex();
       uint64_t start=(**section).getAddress(),size=(**section).getSize();
       if(*address<start || *address-start>size || entry.bytes>size-(*address-start))continue;
       entry.offset=*address-start;
       entry.allocated=(flags&ELF::SHF_ALLOC) && !(flags&(ELF::SHF_TLS|ELF::SHF_EXECINSTR)) &&
           (kind==ELF::STT_OBJECT || !entry.bytes);
       entry.valid=entry.allocated && kind==ELF::STT_OBJECT && native.getBinding()==ELF::STB_LOCAL;
-      if(entry.allocated && kind==ELF::STT_OBJECT && entry.bytes)intervals.push_back({name->str(),entry.address,entry.bytes});
+      if(entry.allocated && kind==ELF::STT_OBJECT && entry.bytes)intervals.push_back({name->str(),entry.address,entry.bytes,entry.sectionIndex});
     }
     for(auto &[name,entry]:symbols)
       if(entry.valid && entry.count==1 && entry.bytes)localAddresses[entry.address].push_back(name);
-    valid=true;
+    // Object offsets are not absolute addresses. They can establish a named
+    // allocation in its section, while address-based queries need a link.
+    relocatable=elf->getEType()==ELF::ET_REL;valid=!relocatable;
   }
   bool contains(llvm::StringRef name,uint64_t bytes)const {
     auto found=symbols.find(name.str());
@@ -124,11 +128,12 @@ public:
   }
   std::optional<StaticAllocation> namedAllocation(llvm::StringRef name,uint64_t bytes)const {
     auto found=symbols.find(name.str());
-    if(!valid || !bytes || found==symbols.end() || found->second.count!=1 ||
+    if((!valid && !relocatable) || !bytes || found==symbols.end() || found->second.count!=1 ||
         !found->second.allocated || found->second.bytes!=bytes)return {};
     auto &entry=found->second;
     for(auto &other:intervals)
-      if(other.name!=name && entry.address<other.address+other.bytes &&
+      if(other.name!=name && (!relocatable || other.sectionIndex==entry.sectionIndex) &&
+          entry.address<other.address+other.bytes &&
           other.address<entry.address+bytes)return {};
     return StaticAllocation{name.str(),entry.section,entry.offset,bytes};
   }
@@ -154,27 +159,42 @@ public:
     if(found==symbols.end())return {};
     return externalAllocation(name,found->second.bytes);
   }
-  std::optional<StaticAllocation> allocationAt(uint64_t address,uint64_t bytes)const {
-    if(!valid || !bytes)return {};
+  std::optional<StaticAllocation> allocationAt(llvm::object::SectionedAddress where,uint64_t bytes)const {
+    if((!valid && !relocatable) || !bytes)return {};
+    uint64_t address=where.Address;
     std::optional<StaticAllocation> result;
     auto found=localAddresses.find(address);if(found==localAddresses.end())return {};
-    for(auto &name:found->second)if(auto &entry=symbols.at(name);entry.bytes==bytes) {
+    for(auto &name:found->second)if(auto &entry=symbols.at(name);entry.bytes==bytes &&
+        (!relocatable || entry.sectionIndex==where.SectionIndex)) {
       if(result)return {};
       result=StaticAllocation{name,entry.section,entry.offset,bytes};
     }
     if(result)for(auto &other:intervals)
-      if(other.name!=result->name && address<other.address+other.bytes &&
+      if(other.name!=result->name && (!relocatable || other.sectionIndex==where.SectionIndex) &&
+          address<other.address+other.bytes &&
           other.address<address+bytes)return {};
     return result;
   }
-  std::optional<StaticAllocation> allocationAt(uint64_t address)const {
-    if(!valid)return {};
-    auto found=localAddresses.find(address);
-    if(found==localAddresses.end() || found->second.size()!=1)return {};
-    uint64_t bytes=symbols.at(found->second[0]).bytes;
+  std::optional<StaticAllocation> allocationAt(llvm::object::SectionedAddress where)const {
+    if(!valid && !relocatable)return {};
+    auto found=localAddresses.find(where.Address);
+    if(found==localAddresses.end())return {};
+    const Entry *entry=nullptr;
+    for(auto &name:found->second)if(auto &candidate=symbols.at(name);
+        !relocatable || candidate.sectionIndex==where.SectionIndex) {
+      if(entry)return {};
+      entry=&candidate;
+    }
+    if(!entry)return {};
     // Resolve the actual ELF extent, retaining the existing identity and
     // overlap checks. The caller must separately prove its storage layout.
-    return allocationAt(address,bytes);
+    return allocationAt(where,entry->bytes);
+  }
+  std::optional<StaticAllocation> allocationAt(uint64_t address,uint64_t bytes)const {
+    return allocationAt(llvm::object::SectionedAddress{address},bytes);
+  }
+  std::optional<StaticAllocation> allocationAt(uint64_t address)const {
+    return allocationAt(llvm::object::SectionedAddress{address});
   }
   bool readonlyAfterInit(llvm::StringRef name,uint64_t bytes)const {
     auto first=symbols.find("__start_ro_after_init"),last=symbols.find("__end_ro_after_init");

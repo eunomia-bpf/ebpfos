@@ -50,5 +50,13 @@
     },
     "raw": "results/storage-symbols/kvm-rung-startup-aot-publication/",
     "scope": "Runtime and AOT storage module on startup-AOT kernel; full configured-source rung remains open"
+  },
+  "original_object_binding": {
+    "input": "Original native translation-unit ELF object; preserved test input is /workspaces/STORAGE-inputs/build/original.o",
+    "mechanism": "DWARF address relocations retain ELF section index and offset; the shared native allocation index resolves the original local symbol",
+    "unit": "results/storage-symbols/original-object-final-unit.log",
+    "lit": "results/storage-symbols/original-object-storage-lit.log",
+    "kvm": "results/storage-symbols/kvm-original-object-final/",
+    "limits": "Runtime and AOT storage module tested on startup-AOT kernel; full configured-source rung boot remains required"
   }
 }

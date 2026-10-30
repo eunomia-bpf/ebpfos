@@ -50,9 +50,12 @@ per-CPU data, explicitly placed data, a named read-only pool and an anonymous
 string. The native producer preserves the string's original ELF symbol. The BPF test
 input exchanges the file and function static labels while keeping their C
 declarations. Different arithmetic weights make a swapped binding observable.
-A strictly linked host ELF from the same original object supplies the debug
-address records for name recovery; dead driver sections are discarded. That
-identity ELF is never executed.
+The storage pass reads the native object directly. Its debug relocation
+retains the owning ELF section as well as the offset, so unrelated static
+allocations at section offset zero remain distinct. DWARF 4 direct address
+expressions and DWARF 5 address-table entries use the same allocation lookup.
+Earlier controls used a linked host identity ELF; the current object control
+uses the original native module object without that preparation link.
 The native driver changes original values between reads, and the runtime
 reader must match native execution. The actual exported JIT body is then
 merged into the original native object, its objtool records are rebuilt,
@@ -70,6 +73,7 @@ memory.
 | Function statics across native and BPF frontends | Original C scope survives native debug rebasing; matching succeeds with either available debug spelling | `static-cycle-final-unit.log` |
 | Central storage regressions | Individual lit cases pass with ordinary references carrying no typed field permission; function comparison projects recovered names for typed and untyped references | `central-fresh_storage-fixed.log`, `central-retained_storage-fixed.log`, `central-source_static_variables-fixed.log` |
 | Native DWARF 4 without file checksums | Ordinary references recover file and function static names through their recorded source paths; different paths remain unresolved | `dwarf4-publication-unit.log` |
+| Original relocatable native object | Renamed file/function statics and equal offsets in different sections recover original symbols directly from native debug relocations | `original-object-final-unit.log` |
 | Existing pool regression | Original emitted name and ELF symbol retained; function and data byte comparisons pass | `named-pool-regression-v2.log`, `focused-before-publication.log` |
 | Runtime reader of original allocations, including the anonymous string | Native and trusted eBPF outputs match in KVM | `kvm-static-cycle-final/native-runtime/` |
 | Address-only program | Ordinary verification succeeds; AOT export refers to `storage_global` | `kvm-static-cycle-final/native-runtime/address/` |
@@ -82,6 +86,7 @@ memory.
 | Rung-1 native inputs | Refreshed with the storage kernel changes; IMAGE native BusyBox and virtio KVM controls pass | `../rung1-minimal/native-module-allocator-build.log`, `../rung1-minimal/native-module-control/` |
 | Startup AOT kernel boot | IMAGE native/startup-AOT BusyBox and virtio outputs match in KVM after its upstream PIC address repair | `../rung1-minimal/startup-pic-native-aot-serial/` |
 | Storage reader on the startup AOT kernel | Runtime and moved-data AOT module reads agree with native in KVM using the rung configuration and DWARF 4 | `kvm-rung-startup-aot-publication/`, `kvm-rung-startup-aot-publication.log` |
+| Native-object binding on the startup AOT kernel | Runtime and moved-data AOT module outputs match native with the original `.o` as the storage input | `kvm-original-object-final/`, `kvm-original-object-final.log` |
 | Full rung-1 AOT kernel boot | Pending; full configured-source AOT boot not yet established | Inputs under `/workspaces/IMAGE-inputs/01-minimal/` |
 
 These finite controls establish the tested storage behavior, not a safety
@@ -151,3 +156,19 @@ existing storage lit regressions and final runtime/AOT KVM comparisons pass.
 This is still a startup-AOT kernel integration control, not the full
 configured-source rung boot. Superseded STORAGE kernel-link intermediates were
 removed; the current build, reusable inputs and raw results were retained.
+
+The direct native-object control initially failed because the allocation
+index accepted only linked ELF images. The shared index now retains each
+allocation's ELF section coordinate for relocatable input. The shared debug
+reader carries that section through the actual debug relocation, including
+plain function statics without a retained linkage-name attribute. An early
+attempt lost DWARF 4 relocations because `getLocations` owns a copy of its
+expression; direct expression blocks now use the original debug section.
+Earlier failing unit and guest attempts remain under
+`original-object-before-unit.log`, `original-object-unit.log`,
+`original-object-section-unit.log` and `kvm-original-object/`. The final
+focused unit, existing storage lit and real runtime/AOT KVM controls pass.
+The common fixture now binds directly against its original native object;
+there is no extra identity-image link. Absolute address queries continue to
+use linked-image coordinates. This change establishes the direct-object
+storage mechanism; the full configured-source rung boot remains open.

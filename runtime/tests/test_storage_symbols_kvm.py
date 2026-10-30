@@ -53,11 +53,8 @@ def test_storage_symbols(guest_arguments):
             'O='+str(args.kernel_build.resolve()), 'LLVM=-18', 'M='+str(native)]
     run('native-module', [*make, 'CONFIG_DEBUG_INFO_BTF_MODULES=', '-j2', 'modules'])
     original = (native/'storage_symbols_fixture.o').read_bytes()
-    # Resolve this same translation unit's debug addresses for the compiler's
-    # name recovery. This host ELF is never executed; runtime binds names in
-    # the real module, whose final addresses differ again after AOT linking.
-    run('native-symbol-image', ['ld.lld-18', '--gc-sections',
-        '-e', 'storage_read', native/'storage_symbols_fixture.o', '-o', work/'native-symbols'])
+    # Recover static linkage directly from this translation unit's native
+    # object. Its section offsets are not final runtime addresses.
     run('source', ['clang-18', '-O1', '-g', '-target', 'bpf', '-emit-llvm', '-c',
                    '-x', 'c', native/'storage_symbols_body.h', '-o', work/'source.bc'])
     source_ir = run('source-ir', ['llvm-dis-18', work/'source.bc', '-o', '-']).decode()
@@ -69,7 +66,7 @@ def test_storage_symbols(guest_arguments):
     plugin = build('native_set/kernel_global_storage_pass.cpp', plugin=True)
     run('storage', ['opt-18', '-load-pass-plugin='+str(plugin),
                    '-passes=ebpfos-native-kernel-globals,verify', work/'source.ll', '-o', work/'bound.bc'],
-        env={**os.environ, 'EBPFOS_NATIVE_IMAGE':str(work/'native-symbols')})
+        env={**os.environ, 'EBPFOS_NATIVE_IMAGE':str(native/'storage_symbols_fixture.o')})
     include = ['-I/usr/include/x86_64-linux-gnu', '-I'+str(ROOT/'kernel/tools/lib'),
                '-I'+str(ROOT/'kernel/include/uapi')]
     run('entry', ['clang-18', '-O2', '-g', '-target', 'bpf', *include, '-emit-llvm', '-c',

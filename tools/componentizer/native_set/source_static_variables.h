@@ -5,6 +5,7 @@
 #include "llvm/DebugInfo/DWARF/DWARFContext.h"
 #include "llvm/DebugInfo/DWARF/DWARFDebugLine.h"
 #include "llvm/DebugInfo/DWARF/DWARFDie.h"
+#include "llvm/DebugInfo/DWARF/DWARFDataExtractor.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
@@ -30,7 +31,7 @@ public:
 private:
   const char *path;
   const StaticDataIdentities &allocations;
-  std::map<Key,std::set<uint64_t>> addresses;
+  std::map<Key,std::set<llvm::object::SectionedAddress>> addresses;
   std::set<Key> unresolved;
   bool loaded=false;
   static std::optional<std::string> sourceFile(llvm::DIFile *file,bool pathIdentity) {
@@ -170,13 +171,32 @@ private:
             auto locations=die.getLocations(dwarf::DW_AT_location);
             if(!locations)consumeError(locations.takeError());
             else if(locations->size()==1 && !locations->front().Range) {
-              auto bytes=locations->front().Expr;DataExtractor::Cursor cursor(0);
+              ArrayRef<uint8_t> bytes=locations->front().Expr;
+              // getLocations owns a copy. A direct attribute still points
+              // into .debug_info, which is where its relocations are keyed.
+              if(auto location=die.find(dwarf::DW_AT_location))
+                if(auto block=location->getAsBlock())bytes=*block;
+              DataExtractor::Cursor cursor(0);
               DataExtractor data(bytes,object->getBinary()->isLittleEndian(),unit->getAddressByteSize());
-              auto op=data.getU8(cursor);std::optional<uint64_t> address;
-              if(op==dwarf::DW_OP_addr)address=data.getAddress(cursor);
+              auto op=data.getU8(cursor);std::optional<object::SectionedAddress> address;
+              if(op==dwarf::DW_OP_addr) {
+                address=object::SectionedAddress{data.getAddress(cursor)};
+                // Keep the address's owning section when this expression is
+                // relocated inside the native object. Different data sections
+                // can all start at offset zero before the final link.
+                auto info=unit->getInfoSection().Data;
+                auto begin=reinterpret_cast<uintptr_t>(info.data());
+                auto at=reinterpret_cast<uintptr_t>(bytes.data());
+                if(at>=begin && bytes.size()<=info.size() && at-begin<=info.size()-bytes.size()) {
+                  auto nativeData=unit->getDebugInfoExtractor();
+                  DataExtractor::Cursor position(at-begin+1);
+                  address->Address=nativeData.getRelocatedAddress(position,&address->SectionIndex);
+                  if(auto error=position.takeError()) {consumeError(std::move(error));address.reset();}
+                }
+              }
               else if(op==dwarf::DW_OP_addrx) {
                 uint64_t index=data.getULEB128(cursor);
-                if(index<=UINT32_MAX)if(auto value=unit->getAddrOffsetSectionItem(index))address=value->Address;
+                if(index<=UINT32_MAX)address=unit->getAddrOffsetSectionItem(index);
               }
               auto failure=cursor.takeError();
               if(failure)consumeError(std::move(failure));
@@ -261,8 +281,9 @@ public:
     if(!key)return {};
     for(auto &other:global.getParent()->globals())
       if(&other!=&global && (sourceKey(other)==key || sourceKey(other,false,true)==key))return {};
+    if(unresolved.count(*key))return {};
     auto found=addresses.find(*key);
-    if(found==addresses.end() || found->second.size()!=1 || unresolved.count(*key))return {};
+    if(found==addresses.end() || found->second.size()!=1)return {};
     std::optional<StaticAllocation> object;
     if(matchExtent) {
       auto &layout=global.getParent()->getDataLayout();
