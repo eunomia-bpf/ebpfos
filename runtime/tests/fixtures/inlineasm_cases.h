@@ -4,6 +4,7 @@
 #define INLINEASM_CASES_H
 struct inlineasm_input {
 	unsigned long value, words[2], counter;
+	unsigned long (*operation)(unsigned long);
 };
 struct static_key_false;
 extern struct static_key_false inlineasm_codegen_key;
@@ -14,7 +15,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(wide_accumulator_pair) X(wide_pair_goto) X(wide_register_group) X(named_registers) X(vector_clobber) \
 	X(vector_operands) X(vector_early) X(vector_goto) X(float_operands) X(double_operands) X(vector_bytes) \
 	X(x87_abs) X(x87_add) X(x87_generic) X(x87_push) X(x87_sincos) X(x87_status) \
-	X(x87_aliases) X(x87_extended) X(x87_extended_goto)
+	X(x87_aliases) X(x87_extended) X(x87_extended_goto) X(indirect_call)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(void *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -35,6 +36,17 @@ typedef union {
 	long double value;
 	struct { unsigned long fraction; unsigned short exponent; } raw;
 } inlineasm_extended;
+
+INLINEASM_FN inlineasm_case_indirect_call(void *context)
+{
+	struct inlineasm_input *input = context;
+	unsigned long result, argument = input->value;
+	asm volatile("call %A2" : "=a"(result), "+D"(argument)
+		: "r"(input->operation)
+		: "rcx", "rdx", "rsi", "r8", "r9", "r10", "r11", "cc", "memory");
+	input->words[0] = result;
+	return result ^ input->counter;
+}
 
 INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_abs(void *context)
 {

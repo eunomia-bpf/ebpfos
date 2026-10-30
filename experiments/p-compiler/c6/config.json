@@ -9,16 +9,16 @@
   "kernel_inputs": "/workspaces/asm-inputs/transport",
   "raw": "results/asm",
   "coverage": "MEASURE alone owns whole-image measurement; COMPILER reports focused mechanism controls.",
-  "status": "X87 stack values and padded extended carriers pass focused unit and real native KVM comparisons, alongside prior scalar/vector and JIT/AOT controls. Image integration remains MEASURE work.",
+  "status": "X87 and indirect-register assembly operands pass focused unit and native KVM comparisons, alongside prior integer/vector and JIT/AOT controls. Image integration remains MEASURE work.",
   "shared_source": "runtime/tests/fixtures/inlineasm_cases.h",
   "unit_environment": {
     "WK_NATIVE_SEQUENCE_CODEGEN": "/workspaces/asm-inputs/build/bpf-codegen"
   },
-  "unit_raw": "results/asm/x87-patch-unit.log",
+  "unit_raw": "results/asm/indirect-register-patch-unit.log",
   "kernel_identity": "Linux 7.1.8+ #3 SMP PREEMPT Fri Oct 30 01:25:40 UTC 2026 x86_64; modified ASMJIT guest, not claimed as a clean source snapshot",
   "kernel_config": "/workspaces/asmjit-inputs/kernel.config",
   "guest": "KVM, host CPU, 4 vCPUs, 2048 MiB, noapic",
-  "kvm_raw": "results/asm/x87-stack-kvm",
+  "kvm_raw": "results/asm/indirect-register-kvm-fixed",
   "kvm_command": [
     "python3",
     "-m",
@@ -34,7 +34,7 @@
     "--work",
     "/workspaces/asm-inputs/build/kvm-control",
     "--output",
-    "results/asm/x87-stack-kvm",
+    "results/asm/indirect-register-kvm-fixed",
     "--csv",
     "experiments/p-compiler/c6/operand-results.csv"
   ],
@@ -127,5 +127,12 @@
   "x87_native_probes": "results/asm/x87-native-probes.json",
   "x87_native_flags": "results/asm/x87-native-flags.json",
   "x87_test_context": "Native test module adds -m80387; existing kernel_fpu_begin_mask requests KFPU_387|KFPU_MXCSR for both oracles; caller register comparison includes x87 TOP.",
-  "x87_limits": "Finite values under initialized masked context. No arbitrary rounding, unmasked trap, mixed MMX/x87, global floating ABI or whole-image claim."
+  "x87_limits": "Finite values under initialized masked context. No arbitrary rounding, unmasked trap, mixed MMX/x87, global floating ABI or whole-image claim.",
+  "indirect_rule": "The existing register printer retains the native A modifier prefix for every register family. Source indirect calls remain in their native sequence; no wrapper, runtime check, importer or JIT change.",
+  "indirect_native": "results/asm/indirect-modifier-native.json",
+  "indirect_register_native": "results/asm/register-prefix-native.json",
+  "indirect_before": "results/asm/indirect-modifier-before.json",
+  "indirect_build": "results/asm/indirect-register-patch-build.log",
+  "indirect_test_limit": "Integer native leaf with declared caller clobbers; no arbitrary callee ABI, stack realignment or new AOT execution claim.",
+  "indirect_failed_build": "results/asm/indirect-register-kvm.log: test attribute macro expansion; corrected before guest execution."
 }

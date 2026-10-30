@@ -491,3 +491,23 @@ define void @x87_repeated_extended(ptr %input) {
  call void asm sideeffect "nop", "f,f,f,f,f,f,f,f,f,f"(x86_fp80 %v,x86_fp80 %v,x86_fp80 %v,x86_fp80 %v,x86_fp80 %v,x86_fp80 %v,x86_fp80 %v,x86_fp80 %v,x86_fp80 %v,x86_fp80 %v)
  ret void
 }
+
+define i64 @indirect_call(ptr %target,i64 %value) {
+ %pair=call {i64,i64} asm sideeffect "call ${2:A}", "={ax},={di},r,1,~{cx},~{dx},~{si},~{r8},~{r9},~{r10},~{r11},~{flags},~{memory}"(ptr %target,i64 %value)
+ %r=extractvalue {i64,i64} %pair,0
+ ret i64 %r
+}
+define void @register_prefix(i64 %value) {
+ call void asm sideeffect ".pushsection .rodata.prefix,\22a\22; .asciz \22${0:A}\22; .popsection", "{ax}"(i64 %value)
+ ret void
+}
+define void @vector_register_prefix(ptr %input) {
+ %v=load double,ptr %input
+ call void asm sideeffect ".pushsection .rodata.prefix,\22a\22; .asciz \22${0:A}\22; .popsection", "{xmm3}"(double %v)
+ ret void
+}
+define void @x87_register_prefix(ptr %input) {
+ %v=load double,ptr %input
+ call void asm sideeffect ".pushsection .rodata.prefix,\22a\22; .asciz \22${0:A}\22; .popsection", "{st}"(double %v)
+ ret void
+}

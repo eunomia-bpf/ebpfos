@@ -152,10 +152,24 @@ x87 stack position. Finite arithmetic, sine/cosine, status reads, aliased
 outputs and extended values on both goto paths match native, including bytes
 outside the extended payload. No product helper, wrapper or ABI is added.
 
+The x86 `A` operand modifier now prefixes the selected register with `*`, as
+the upstream native printer does, for general, vector and x87 registers.
+Native Clang accepts the indirect-call source that previously failed in this
+backend with `unsupported register modifier A`. The rule extends the existing
+register printer; it does not recognize call patterns or add a call.
+Object controls compare the emitted register strings with native output.
+The shared C control calls a native integer leaf through a pointer supplied
+in its input object, declares the original caller clobbers, then stores the
+result and reads the context again. The existing native test module supplies
+that leaf; the compiler and JIT add no wrapper or import mechanism.
+
 ## Results
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| Native indirect-call and register-prefix source; old backend outcome | Native accepts; old backend rejects the modifier | `results/asm/indirect-modifier-native.json`, `results/asm/register-prefix-native.json`, `results/asm/indirect-modifier-before.json` |
+| Indirect-call bytes, scratch-clobber records and general/vector/x87 prefix strings | Pass after saved-patch rebuild | `results/asm/indirect-register-patch-unit.log` |
+| Shared C indirect call followed by context access | Native matches trusted JIT; ordinary verifier rejects; full memory, caller registers, IRQ and unload pass | `results/asm/indirect-register-kvm-fixed/run/` |
 | x87 layouts, extended PHI/goto restoration and ordinary integer carriers | Pass | `results/asm/x87-patch-unit.log` |
 | Rejected x87 layouts retain whole-function compiler outcomes | Pass | `results/asm/x87-rejections-unit.log` |
 | Native x87 arithmetic, stack effects, typed aliases and extended goto values | Match; full memory, caller stack position, registers, IRQ and unload pass | `results/asm/x87-stack-kvm/run/` |
@@ -235,6 +249,15 @@ native control also hit Clang's high-byte/REX encoding error, retained in
 `fixed-high-fixture-native.log`; it supplies no execution evidence.
 
 ## Limits
+
+The indirect-call execution control uses an integer native leaf with declared
+caller clobbers. It does not establish arbitrary callee ABIs, stack realignment
+or new AOT execution evidence for this source form. Its first native-module
+build failed because the kernel's `noinline` macro expanded inside an attribute;
+using the existing double-underscore attribute spelling fixes the test source
+(`results/asm/indirect-register-kvm.log`). That build ran no guest. The corrected
+run above is the execution evidence. The saved compiler patch is rebuilt in
+`results/asm/indirect-register-patch-{configure,build}.log`.
 
 The x87 controls use finite inputs under the initialized, masked test context;
 arbitrary rounding modes, unmasked traps and mixed x87/MMX contexts are not
@@ -337,3 +360,5 @@ credential failures remain in the historical raw logs.
 The x87 milestone passes rebuilt-patch unit controls and the final native KVM
 comparison in `results/asm/x87-stack-kvm/`, using the same build and prepared
 guest. No whole-image gain or general floating-point ABI is claimed.
+The indirect-register modifier milestone also passes focused object controls
+and the shared native KVM comparison in `results/asm/indirect-register-kvm-fixed/`.

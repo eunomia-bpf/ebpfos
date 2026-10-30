@@ -27,6 +27,12 @@ struct inlineasm_case { const char *name; unsigned long (*function)(void *); };
 static const struct inlineasm_case cases[] = { INLINEASM_CASE_LIST(CASE) };
 static void *fault_area;
 #undef CASE
+static __attribute__((__noinline__, __no_instrument_function__))
+unsigned long inlineasm_native_operation(unsigned long value)
+{
+	return (value + 7) ^ 0x55;
+}
+
 static long check(struct file *file, unsigned int command, unsigned long argument)
 {
 	struct inlineasm_request request;
@@ -50,7 +56,8 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 	if (request.enabled) static_branch_enable(&inlineasm_codegen_key);
 	else static_branch_disable(&inlineasm_codegen_key);
 	native = (struct inlineasm_input){request.input,
-		{(unsigned long)fault_area + PAGE_SIZE, request.input ^ 0x55}, 7};
+		{(unsigned long)fault_area + PAGE_SIZE, request.input ^ 0x55}, 7,
+		inlineasm_native_operation};
 	compiled = native;
 	migrate_disable();
 	/* Test context for the original source's vector operations, shared by

@@ -2896,3 +2896,563 @@ utc,test,observation,raw
 2026-10-30T12:59:50.682296+00:00,native x87 rejected probes,excluded from gains and execution credit,results/asm/x87-native-probes.json
 2026-10-30T12:59:50.682300+00:00,initial x87 native module,kernel flags reject long double; no guest credit,results/asm/x87-kvm.log
 2026-10-30T12:59:50.682304+00:00,x87 native flag spelling,unsupported attempted flag; no guest credit,results/asm/x87-kvm-corrected.log
+2026-10-30T13:19:28.550307+00:00,native comparison,normal name=accumulator_choice rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550336+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550343+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550359+00:00,native comparison,load name=accumulator_choice fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550364+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550368+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550372+00:00,native comparison,compare name=accumulator_choice input=0 enabled=0 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550377+00:00,native comparison,compare name=accumulator_choice input=1 enabled=0 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550381+00:00,native comparison,compare name=accumulator_choice input=19 enabled=0 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550386+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=0 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550391+00:00,native comparison,compare name=accumulator_choice input=0 enabled=1 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550395+00:00,native comparison,compare name=accumulator_choice input=1 enabled=1 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550399+00:00,native comparison,compare name=accumulator_choice input=19 enabled=1 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550403+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=1 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550408+00:00,native comparison,normal name=alternative rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550412+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550416+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550420+00:00,native comparison,load name=alternative fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550424+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550428+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550431+00:00,native comparison,compare name=alternative input=0 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550435+00:00,native comparison,compare name=alternative input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550439+00:00,native comparison,compare name=alternative input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550443+00:00,native comparison,compare name=alternative input=1024 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550448+00:00,native comparison,compare name=alternative input=0 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550459+00:00,native comparison,compare name=alternative input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550463+00:00,native comparison,compare name=alternative input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550467+00:00,native comparison,compare name=alternative input=1024 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550471+00:00,native comparison,normal name=atomic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550476+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550480+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550483+00:00,native comparison,load name=atomic fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550488+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550492+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550495+00:00,native comparison,compare name=atomic input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550499+00:00,native comparison,compare name=atomic input=1 enabled=0 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550503+00:00,native comparison,compare name=atomic input=19 enabled=0 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550508+00:00,native comparison,compare name=atomic input=1024 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550512+00:00,native comparison,compare name=atomic input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550516+00:00,native comparison,compare name=atomic input=1 enabled=1 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550520+00:00,native comparison,compare name=atomic input=19 enabled=1 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550524+00:00,native comparison,compare name=atomic input=1024 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550528+00:00,native comparison,normal name=barrier rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550532+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550537+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550540+00:00,native comparison,load name=barrier fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550544+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550582+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550586+00:00,native comparison,compare name=barrier input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550590+00:00,native comparison,compare name=barrier input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550594+00:00,native comparison,compare name=barrier input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550599+00:00,native comparison,compare name=barrier input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550604+00:00,native comparison,compare name=barrier input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550608+00:00,native comparison,compare name=barrier input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550613+00:00,native comparison,compare name=barrier input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550617+00:00,native comparison,compare name=barrier input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550622+00:00,native comparison,normal name=binding rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550626+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550630+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550633+00:00,native comparison,load name=binding fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550637+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550642+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550645+00:00,native comparison,compare name=binding input=0 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550649+00:00,native comparison,compare name=binding input=1 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550653+00:00,native comparison,compare name=binding input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550657+00:00,native comparison,compare name=binding input=1024 enabled=0 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550661+00:00,native comparison,compare name=binding input=0 enabled=1 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550665+00:00,native comparison,compare name=binding input=1 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550669+00:00,native comparison,compare name=binding input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550673+00:00,native comparison,compare name=binding input=1024 enabled=1 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550677+00:00,native comparison,normal name=constraint_columns rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550682+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550686+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550689+00:00,native comparison,load name=constraint_columns fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550693+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550697+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550701+00:00,native comparison,compare name=constraint_columns input=0 enabled=0 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550705+00:00,native comparison,compare name=constraint_columns input=1 enabled=0 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550709+00:00,native comparison,compare name=constraint_columns input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550713+00:00,native comparison,compare name=constraint_columns input=1024 enabled=0 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550717+00:00,native comparison,compare name=constraint_columns input=0 enabled=1 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550722+00:00,native comparison,compare name=constraint_columns input=1 enabled=1 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550726+00:00,native comparison,compare name=constraint_columns input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550730+00:00,native comparison,compare name=constraint_columns input=1024 enabled=1 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550734+00:00,native comparison,normal name=cpuid rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550738+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550743+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550746+00:00,native comparison,load name=cpuid fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550750+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550754+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550757+00:00,native comparison,compare name=cpuid input=0 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550761+00:00,native comparison,compare name=cpuid input=1 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550765+00:00,native comparison,compare name=cpuid input=19 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550770+00:00,native comparison,compare name=cpuid input=1024 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550784+00:00,native comparison,compare name=cpuid input=0 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550790+00:00,native comparison,compare name=cpuid input=1 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550794+00:00,native comparison,compare name=cpuid input=19 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550799+00:00,native comparison,compare name=cpuid input=1024 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550805+00:00,native comparison,normal name=double_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550810+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550814+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550818+00:00,native comparison,load name=double_operands fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550822+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550826+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550829+00:00,native comparison,compare name=double_operands input=0 enabled=0 native=2701668720 actual=2701668720 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550834+00:00,native comparison,compare name=double_operands input=1 enabled=0 native=2701668721 actual=2701668721 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550838+00:00,native comparison,compare name=double_operands input=19 enabled=0 native=2701668707 actual=2701668707 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550843+00:00,native comparison,compare name=double_operands input=1024 enabled=0 native=2701669744 actual=2701669744 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550847+00:00,native comparison,compare name=double_operands input=0 enabled=1 native=2701668720 actual=2701668720 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550851+00:00,native comparison,compare name=double_operands input=1 enabled=1 native=2701668721 actual=2701668721 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550856+00:00,native comparison,compare name=double_operands input=19 enabled=1 native=2701668707 actual=2701668707 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550860+00:00,native comparison,compare name=double_operands input=1024 enabled=1 native=2701669744 actual=2701669744 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550864+00:00,native comparison,normal name=exception rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550900+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550904+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550907+00:00,native comparison,load name=exception fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550911+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550915+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550919+00:00,native comparison,compare name=exception input=0 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550923+00:00,native comparison,compare name=exception input=1 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550927+00:00,native comparison,compare name=exception input=19 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550932+00:00,native comparison,compare name=exception input=1024 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550936+00:00,native comparison,compare name=exception input=0 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550940+00:00,native comparison,compare name=exception input=1 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550944+00:00,native comparison,compare name=exception input=19 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550949+00:00,native comparison,compare name=exception input=1024 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550956+00:00,native comparison,normal name=fixed_high_aliases rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550961+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550965+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550968+00:00,native comparison,load name=fixed_high_aliases fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550972+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550976+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550980+00:00,native comparison,compare name=fixed_high_aliases input=0 enabled=0 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550984+00:00,native comparison,compare name=fixed_high_aliases input=1 enabled=0 native=1275594244 actual=1275594244 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550988+00:00,native comparison,compare name=fixed_high_aliases input=19 enabled=0 native=1578768406 actual=1578768406 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550993+00:00,native comparison,compare name=fixed_high_aliases input=1024 enabled=0 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.550997+00:00,native comparison,compare name=fixed_high_aliases input=0 enabled=1 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551001+00:00,native comparison,compare name=fixed_high_aliases input=1 enabled=1 native=1275594244 actual=1275594244 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551020+00:00,native comparison,compare name=fixed_high_aliases input=19 enabled=1 native=1578768406 actual=1578768406 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551025+00:00,native comparison,compare name=fixed_high_aliases input=1024 enabled=1 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551030+00:00,native comparison,normal name=flag_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551034+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551039+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551042+00:00,native comparison,load name=flag_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551046+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551051+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551054+00:00,native comparison,compare name=flag_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551058+00:00,native comparison,compare name=flag_goto input=1 enabled=0 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551062+00:00,native comparison,compare name=flag_goto input=19 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551066+00:00,native comparison,compare name=flag_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551071+00:00,native comparison,compare name=flag_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551075+00:00,native comparison,compare name=flag_goto input=1 enabled=1 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551079+00:00,native comparison,compare name=flag_goto input=19 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551083+00:00,native comparison,compare name=flag_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551087+00:00,native comparison,normal name=float_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551092+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551096+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551099+00:00,native comparison,load name=float_operands fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551103+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551107+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551110+00:00,native comparison,compare name=float_operands input=0 enabled=0 native=1877482242 actual=1877482242 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551115+00:00,native comparison,compare name=float_operands input=1 enabled=0 native=1877482243 actual=1877482243 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551119+00:00,native comparison,compare name=float_operands input=19 enabled=0 native=1877482257 actual=1877482257 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551123+00:00,native comparison,compare name=float_operands input=1024 enabled=0 native=1877483266 actual=1877483266 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551127+00:00,native comparison,compare name=float_operands input=0 enabled=1 native=1877482242 actual=1877482242 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551132+00:00,native comparison,compare name=float_operands input=1 enabled=1 native=1877482243 actual=1877482243 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551136+00:00,native comparison,compare name=float_operands input=19 enabled=1 native=1877482257 actual=1877482257 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551140+00:00,native comparison,compare name=float_operands input=1024 enabled=1 native=1877483266 actual=1877483266 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551145+00:00,native comparison,normal name=high_byte rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551149+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551153+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551156+00:00,native comparison,load name=high_byte fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551160+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551164+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551168+00:00,native comparison,compare name=high_byte input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551172+00:00,native comparison,compare name=high_byte input=1 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551176+00:00,native comparison,compare name=high_byte input=19 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551180+00:00,native comparison,compare name=high_byte input=1024 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551184+00:00,native comparison,compare name=high_byte input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551188+00:00,native comparison,compare name=high_byte input=1 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551192+00:00,native comparison,compare name=high_byte input=19 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551196+00:00,native comparison,compare name=high_byte input=1024 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551200+00:00,native comparison,normal name=indirect_call rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551205+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551218+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551221+00:00,native comparison,load name=indirect_call fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551225+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551229+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551233+00:00,native comparison,compare name=indirect_call input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551237+00:00,native comparison,compare name=indirect_call input=1 enabled=0 native=90 actual=90 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551242+00:00,native comparison,compare name=indirect_call input=19 enabled=0 native=72 actual=72 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551246+00:00,native comparison,compare name=indirect_call input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551250+00:00,native comparison,compare name=indirect_call input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551255+00:00,native comparison,compare name=indirect_call input=1 enabled=1 native=90 actual=90 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551259+00:00,native comparison,compare name=indirect_call input=19 enabled=1 native=72 actual=72 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551263+00:00,native comparison,compare name=indirect_call input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551267+00:00,native comparison,normal name=irq rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551272+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551276+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551279+00:00,native comparison,load name=irq fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551283+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551287+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551290+00:00,native comparison,compare name=irq input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551294+00:00,native comparison,compare name=irq input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551298+00:00,native comparison,compare name=irq input=19 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551302+00:00,native comparison,compare name=irq input=1024 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551306+00:00,native comparison,compare name=irq input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551310+00:00,native comparison,compare name=irq input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551314+00:00,native comparison,compare name=irq input=19 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551319+00:00,native comparison,compare name=irq input=1024 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551323+00:00,native comparison,normal name=legacy_registers rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551327+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551331+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551334+00:00,native comparison,load name=legacy_registers fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551338+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551342+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551357+00:00,native comparison,compare name=legacy_registers input=0 enabled=0 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551361+00:00,native comparison,compare name=legacy_registers input=1 enabled=0 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551366+00:00,native comparison,compare name=legacy_registers input=19 enabled=0 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551370+00:00,native comparison,compare name=legacy_registers input=1024 enabled=0 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551374+00:00,native comparison,compare name=legacy_registers input=0 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551378+00:00,native comparison,compare name=legacy_registers input=1 enabled=1 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551382+00:00,native comparison,compare name=legacy_registers input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551386+00:00,native comparison,compare name=legacy_registers input=1024 enabled=1 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551391+00:00,native comparison,normal name=memory_high rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551395+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551399+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551402+00:00,native comparison,load name=memory_high fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551409+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551413+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551416+00:00,native comparison,compare name=memory_high input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551420+00:00,native comparison,compare name=memory_high input=1 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551435+00:00,native comparison,compare name=memory_high input=19 enabled=0 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551439+00:00,native comparison,compare name=memory_high input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551443+00:00,native comparison,compare name=memory_high input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551448+00:00,native comparison,compare name=memory_high input=1 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551452+00:00,native comparison,compare name=memory_high input=19 enabled=1 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551456+00:00,native comparison,compare name=memory_high input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551461+00:00,native comparison,normal name=msr rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551465+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551469+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551473+00:00,native comparison,load name=msr fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551477+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551481+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551484+00:00,native comparison,compare name=msr input=0 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551488+00:00,native comparison,compare name=msr input=1 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551492+00:00,native comparison,compare name=msr input=19 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551496+00:00,native comparison,compare name=msr input=1024 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551500+00:00,native comparison,compare name=msr input=0 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551505+00:00,native comparison,compare name=msr input=1 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551509+00:00,native comparison,compare name=msr input=19 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551513+00:00,native comparison,compare name=msr input=1024 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551517+00:00,native comparison,normal name=named_registers rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551521+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551525+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551528+00:00,native comparison,load name=named_registers fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551532+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551537+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551540+00:00,native comparison,compare name=named_registers input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551544+00:00,native comparison,compare name=named_registers input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551548+00:00,native comparison,compare name=named_registers input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551552+00:00,native comparison,compare name=named_registers input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551556+00:00,native comparison,compare name=named_registers input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551560+00:00,native comparison,compare name=named_registers input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551565+00:00,native comparison,compare name=named_registers input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551569+00:00,native comparison,compare name=named_registers input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551573+00:00,native comparison,normal name=register_map rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551577+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551581+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551585+00:00,native comparison,load name=register_map fd=6 frame=8 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551589+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551593+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551596+00:00,native comparison,compare name=register_map input=0 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551600+00:00,native comparison,compare name=register_map input=1 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551604+00:00,native comparison,compare name=register_map input=19 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551608+00:00,native comparison,compare name=register_map input=1024 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551613+00:00,native comparison,compare name=register_map input=0 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551617+00:00,native comparison,compare name=register_map input=1 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551632+00:00,native comparison,compare name=register_map input=19 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551637+00:00,native comparison,compare name=register_map input=1024 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551641+00:00,native comparison,normal name=scratch_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551646+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551650+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551653+00:00,native comparison,load name=scratch_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551658+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551662+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551666+00:00,native comparison,compare name=scratch_goto input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551670+00:00,native comparison,compare name=scratch_goto input=1 enabled=0 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551674+00:00,native comparison,compare name=scratch_goto input=19 enabled=0 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551678+00:00,native comparison,compare name=scratch_goto input=1024 enabled=0 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551683+00:00,native comparison,compare name=scratch_goto input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551687+00:00,native comparison,compare name=scratch_goto input=1 enabled=1 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551691+00:00,native comparison,compare name=scratch_goto input=19 enabled=1 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551695+00:00,native comparison,compare name=scratch_goto input=1024 enabled=1 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551699+00:00,native comparison,normal name=sections rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551704+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551708+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551711+00:00,native comparison,load name=sections fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551715+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551719+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551722+00:00,native comparison,compare name=sections input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551726+00:00,native comparison,compare name=sections input=1 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551730+00:00,native comparison,compare name=sections input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551734+00:00,native comparison,compare name=sections input=1024 enabled=0 native=1028 actual=1028 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551738+00:00,native comparison,compare name=sections input=0 enabled=1 native=5 actual=5 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551742+00:00,native comparison,compare name=sections input=1 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551746+00:00,native comparison,compare name=sections input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551750+00:00,native comparison,compare name=sections input=1024 enabled=1 native=1032 actual=1032 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551755+00:00,native comparison,normal name=static_key rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551759+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551763+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551767+00:00,native comparison,load name=static_key fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551772+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551777+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551780+00:00,native comparison,compare name=static_key input=0 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551784+00:00,native comparison,compare name=static_key input=1 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551789+00:00,native comparison,compare name=static_key input=19 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551793+00:00,native comparison,compare name=static_key input=1024 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551797+00:00,native comparison,compare name=static_key input=0 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551801+00:00,native comparison,compare name=static_key input=1 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551805+00:00,native comparison,compare name=static_key input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551810+00:00,native comparison,compare name=static_key input=1024 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551815+00:00,native comparison,normal name=vector_bytes rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551820+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551834+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551838+00:00,native comparison,load name=vector_bytes fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551842+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551847+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551850+00:00,native comparison,compare name=vector_bytes input=0 enabled=0 native=135227487 actual=135227487 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551855+00:00,native comparison,compare name=vector_bytes input=1 enabled=0 native=135227484 actual=135227484 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551859+00:00,native comparison,compare name=vector_bytes input=19 enabled=0 native=135227470 actual=135227470 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551864+00:00,native comparison,compare name=vector_bytes input=1024 enabled=0 native=135228511 actual=135228511 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551880+00:00,native comparison,compare name=vector_bytes input=0 enabled=1 native=135227487 actual=135227487 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551885+00:00,native comparison,compare name=vector_bytes input=1 enabled=1 native=135227484 actual=135227484 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551889+00:00,native comparison,compare name=vector_bytes input=19 enabled=1 native=135227470 actual=135227470 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551893+00:00,native comparison,compare name=vector_bytes input=1024 enabled=1 native=135228511 actual=135228511 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551898+00:00,native comparison,normal name=vector_clobber rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551902+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551906+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551909+00:00,native comparison,load name=vector_clobber fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551913+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551918+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551921+00:00,native comparison,compare name=vector_clobber input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551925+00:00,native comparison,compare name=vector_clobber input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551929+00:00,native comparison,compare name=vector_clobber input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551933+00:00,native comparison,compare name=vector_clobber input=1024 enabled=0 native=7168 actual=7168 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551938+00:00,native comparison,compare name=vector_clobber input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551942+00:00,native comparison,compare name=vector_clobber input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551946+00:00,native comparison,compare name=vector_clobber input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551950+00:00,native comparison,compare name=vector_clobber input=1024 enabled=1 native=7168 actual=7168 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551954+00:00,native comparison,normal name=vector_early rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551959+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551963+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551966+00:00,native comparison,load name=vector_early fd=6 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551970+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551974+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551977+00:00,native comparison,compare name=vector_early input=0 enabled=0 native=19088726 actual=19088726 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551981+00:00,native comparison,compare name=vector_early input=1 enabled=0 native=4275878569 actual=4275878569 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551986+00:00,native comparison,compare name=vector_early input=19 enabled=0 native=4275878587 actual=4275878587 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551990+00:00,native comparison,compare name=vector_early input=1024 enabled=0 native=4275878230 actual=4275878230 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551994+00:00,native comparison,compare name=vector_early input=0 enabled=1 native=19088726 actual=19088726 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.551999+00:00,native comparison,compare name=vector_early input=1 enabled=1 native=4275878569 actual=4275878569 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552003+00:00,native comparison,compare name=vector_early input=19 enabled=1 native=4275878587 actual=4275878587 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552007+00:00,native comparison,compare name=vector_early input=1024 enabled=1 native=4275878230 actual=4275878230 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552012+00:00,native comparison,normal name=vector_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552016+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552020+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552023+00:00,native comparison,load name=vector_goto fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552027+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552031+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552045+00:00,native comparison,compare name=vector_goto input=0 enabled=0 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552050+00:00,native comparison,compare name=vector_goto input=1 enabled=0 native=911487607 actual=911487607 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552054+00:00,native comparison,compare name=vector_goto input=19 enabled=0 native=911487603 actual=911487603 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552059+00:00,native comparison,compare name=vector_goto input=1024 enabled=0 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552063+00:00,native comparison,compare name=vector_goto input=0 enabled=1 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552068+00:00,native comparison,compare name=vector_goto input=1 enabled=1 native=911487607 actual=911487607 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552072+00:00,native comparison,compare name=vector_goto input=19 enabled=1 native=911487603 actual=911487603 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552077+00:00,native comparison,compare name=vector_goto input=1024 enabled=1 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552081+00:00,native comparison,normal name=vector_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552086+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552090+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552093+00:00,native comparison,load name=vector_operands fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552097+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552101+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552105+00:00,native comparison,compare name=vector_operands input=0 enabled=0 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552109+00:00,native comparison,compare name=vector_operands input=1 enabled=0 native=640959174 actual=640959174 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552113+00:00,native comparison,compare name=vector_operands input=19 enabled=0 native=640959202 actual=640959202 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552118+00:00,native comparison,compare name=vector_operands input=1024 enabled=0 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552122+00:00,native comparison,compare name=vector_operands input=0 enabled=1 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552126+00:00,native comparison,compare name=vector_operands input=1 enabled=1 native=640959174 actual=640959174 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552131+00:00,native comparison,compare name=vector_operands input=19 enabled=1 native=640959202 actual=640959202 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552135+00:00,native comparison,compare name=vector_operands input=1024 enabled=1 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552139+00:00,native comparison,normal name=wide_accumulator_pair rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552144+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552148+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552151+00:00,native comparison,load name=wide_accumulator_pair fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552155+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552160+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552163+00:00,native comparison,compare name=wide_accumulator_pair input=0 enabled=0 native=1985229329 actual=1985229329 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552167+00:00,native comparison,compare name=wide_accumulator_pair input=1 enabled=0 native=1923030427 actual=1923030427 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552172+00:00,native comparison,compare name=wide_accumulator_pair input=19 enabled=0 native=2156782063 actual=2156782063 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552176+00:00,native comparison,compare name=wide_accumulator_pair input=1024 enabled=0 native=2719255309 actual=2719255309 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552180+00:00,native comparison,compare name=wide_accumulator_pair input=0 enabled=1 native=1985229329 actual=1985229329 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552185+00:00,native comparison,compare name=wide_accumulator_pair input=1 enabled=1 native=1923030427 actual=1923030427 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552189+00:00,native comparison,compare name=wide_accumulator_pair input=19 enabled=1 native=2156782063 actual=2156782063 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552194+00:00,native comparison,compare name=wide_accumulator_pair input=1024 enabled=1 native=2719255309 actual=2719255309 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552198+00:00,native comparison,normal name=wide_pair_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552203+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552207+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552210+00:00,native comparison,load name=wide_pair_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552214+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552218+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552222+00:00,native comparison,compare name=wide_pair_goto input=0 enabled=0 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552226+00:00,native comparison,compare name=wide_pair_goto input=1 enabled=0 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552239+00:00,native comparison,compare name=wide_pair_goto input=19 enabled=0 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552243+00:00,native comparison,compare name=wide_pair_goto input=1024 enabled=0 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552247+00:00,native comparison,compare name=wide_pair_goto input=0 enabled=1 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552252+00:00,native comparison,compare name=wide_pair_goto input=1 enabled=1 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552256+00:00,native comparison,compare name=wide_pair_goto input=19 enabled=1 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552260+00:00,native comparison,compare name=wide_pair_goto input=1024 enabled=1 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552265+00:00,native comparison,normal name=wide_register_group rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552269+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552273+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552277+00:00,native comparison,load name=wide_register_group fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552281+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552285+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552288+00:00,native comparison,compare name=wide_register_group input=0 enabled=0 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552292+00:00,native comparison,compare name=wide_register_group input=1 enabled=0 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552297+00:00,native comparison,compare name=wide_register_group input=19 enabled=0 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552301+00:00,native comparison,compare name=wide_register_group input=1024 enabled=0 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552305+00:00,native comparison,compare name=wide_register_group input=0 enabled=1 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552309+00:00,native comparison,compare name=wide_register_group input=1 enabled=1 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552314+00:00,native comparison,compare name=wide_register_group input=19 enabled=1 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552318+00:00,native comparison,compare name=wide_register_group input=1024 enabled=1 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552322+00:00,native comparison,normal name=x87_abs rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552327+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552331+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552334+00:00,native comparison,load name=x87_abs fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552338+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552342+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552354+00:00,native comparison,compare name=x87_abs input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552358+00:00,native comparison,compare name=x87_abs input=1 enabled=0 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552363+00:00,native comparison,compare name=x87_abs input=19 enabled=0 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552367+00:00,native comparison,compare name=x87_abs input=1024 enabled=0 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552371+00:00,native comparison,compare name=x87_abs input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552375+00:00,native comparison,compare name=x87_abs input=1 enabled=1 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552379+00:00,native comparison,compare name=x87_abs input=19 enabled=1 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552384+00:00,native comparison,compare name=x87_abs input=1024 enabled=1 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552388+00:00,native comparison,normal name=x87_add rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552392+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552396+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552400+00:00,native comparison,load name=x87_add fd=6 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552403+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552408+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552411+00:00,native comparison,compare name=x87_add input=0 enabled=0 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552415+00:00,native comparison,compare name=x87_add input=1 enabled=0 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552419+00:00,native comparison,compare name=x87_add input=19 enabled=0 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552424+00:00,native comparison,compare name=x87_add input=1024 enabled=0 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552428+00:00,native comparison,compare name=x87_add input=0 enabled=1 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552440+00:00,native comparison,compare name=x87_add input=1 enabled=1 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552445+00:00,native comparison,compare name=x87_add input=19 enabled=1 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552449+00:00,native comparison,compare name=x87_add input=1024 enabled=1 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552453+00:00,native comparison,normal name=x87_aliases rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552458+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552462+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552465+00:00,native comparison,load name=x87_aliases fd=6 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552469+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552473+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552476+00:00,native comparison,compare name=x87_aliases input=0 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552481+00:00,native comparison,compare name=x87_aliases input=1 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552485+00:00,native comparison,compare name=x87_aliases input=19 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552489+00:00,native comparison,compare name=x87_aliases input=1024 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552494+00:00,native comparison,compare name=x87_aliases input=0 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552498+00:00,native comparison,compare name=x87_aliases input=1 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552502+00:00,native comparison,compare name=x87_aliases input=19 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552506+00:00,native comparison,compare name=x87_aliases input=1024 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552511+00:00,native comparison,normal name=x87_extended rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552515+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552519+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552522+00:00,native comparison,load name=x87_extended fd=6 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552526+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552530+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552534+00:00,native comparison,compare name=x87_extended input=0 enabled=0 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552538+00:00,native comparison,compare name=x87_extended input=1 enabled=0 native=1144209406 actual=1144209406 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552542+00:00,native comparison,compare name=x87_extended input=19 enabled=0 native=1144209388 actual=1144209388 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552546+00:00,native comparison,compare name=x87_extended input=1024 enabled=0 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552551+00:00,native comparison,compare name=x87_extended input=0 enabled=1 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552555+00:00,native comparison,compare name=x87_extended input=1 enabled=1 native=1144209406 actual=1144209406 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552559+00:00,native comparison,compare name=x87_extended input=19 enabled=1 native=1144209388 actual=1144209388 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552564+00:00,native comparison,compare name=x87_extended input=1024 enabled=1 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552568+00:00,native comparison,normal name=x87_extended_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552573+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552577+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552580+00:00,native comparison,load name=x87_extended_goto fd=6 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552584+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552588+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552591+00:00,native comparison,compare name=x87_extended_goto input=0 enabled=0 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552596+00:00,native comparison,compare name=x87_extended_goto input=1 enabled=0 native=70467582 actual=70467582 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552600+00:00,native comparison,compare name=x87_extended_goto input=19 enabled=0 native=70467564 actual=70467564 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552604+00:00,native comparison,compare name=x87_extended_goto input=1024 enabled=0 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552609+00:00,native comparison,compare name=x87_extended_goto input=0 enabled=1 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552613+00:00,native comparison,compare name=x87_extended_goto input=1 enabled=1 native=70467582 actual=70467582 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552617+00:00,native comparison,compare name=x87_extended_goto input=19 enabled=1 native=70467564 actual=70467564 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552630+00:00,native comparison,compare name=x87_extended_goto input=1024 enabled=1 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552635+00:00,native comparison,normal name=x87_generic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552639+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552643+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552647+00:00,native comparison,load name=x87_generic fd=6 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552651+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552655+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552658+00:00,native comparison,compare name=x87_generic input=0 enabled=0 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552662+00:00,native comparison,compare name=x87_generic input=1 enabled=0 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552667+00:00,native comparison,compare name=x87_generic input=19 enabled=0 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552671+00:00,native comparison,compare name=x87_generic input=1024 enabled=0 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552675+00:00,native comparison,compare name=x87_generic input=0 enabled=1 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552679+00:00,native comparison,compare name=x87_generic input=1 enabled=1 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552684+00:00,native comparison,compare name=x87_generic input=19 enabled=1 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552688+00:00,native comparison,compare name=x87_generic input=1024 enabled=1 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552692+00:00,native comparison,normal name=x87_push rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552697+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552701+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552704+00:00,native comparison,load name=x87_push fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552708+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552712+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552715+00:00,native comparison,compare name=x87_push input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552719+00:00,native comparison,compare name=x87_push input=1 enabled=0 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552724+00:00,native comparison,compare name=x87_push input=19 enabled=0 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552728+00:00,native comparison,compare name=x87_push input=1024 enabled=0 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552732+00:00,native comparison,compare name=x87_push input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552736+00:00,native comparison,compare name=x87_push input=1 enabled=1 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552740+00:00,native comparison,compare name=x87_push input=19 enabled=1 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552745+00:00,native comparison,compare name=x87_push input=1024 enabled=1 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552749+00:00,native comparison,normal name=x87_sincos rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552753+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552758+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552761+00:00,native comparison,load name=x87_sincos fd=6 frame=64 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552765+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552770+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552774+00:00,native comparison,compare name=x87_sincos input=0 enabled=0 native=2159807074 actual=2159807074 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552779+00:00,native comparison,compare name=x87_sincos input=1 enabled=0 native=2155892257 actual=2155892257 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552783+00:00,native comparison,compare name=x87_sincos input=19 enabled=0 native=2649023650 actual=2649023650 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552788+00:00,native comparison,compare name=x87_sincos input=1024 enabled=0 native=2009997200 actual=2009997200 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552794+00:00,native comparison,compare name=x87_sincos input=0 enabled=1 native=2159807074 actual=2159807074 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552798+00:00,native comparison,compare name=x87_sincos input=1 enabled=1 native=2155892257 actual=2155892257 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552803+00:00,native comparison,compare name=x87_sincos input=19 enabled=1 native=2649023650 actual=2649023650 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552807+00:00,native comparison,compare name=x87_sincos input=1024 enabled=1 native=2009997200 actual=2009997200 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552811+00:00,native comparison,normal name=x87_status rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552816+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552828+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552832+00:00,native comparison,load name=x87_status fd=6 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552836+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552840+00:00,native comparison,,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552843+00:00,native comparison,compare name=x87_status input=0 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552847+00:00,native comparison,compare name=x87_status input=1 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552851+00:00,native comparison,compare name=x87_status input=19 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552856+00:00,native comparison,compare name=x87_status input=1024 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552860+00:00,native comparison,compare name=x87_status input=0 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552864+00:00,native comparison,compare name=x87_status input=1 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552879+00:00,native comparison,compare name=x87_status input=19 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:19:28.552883+00:00,native comparison,compare name=x87_status input=1024 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed

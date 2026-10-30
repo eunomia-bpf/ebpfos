@@ -89,3 +89,10 @@ restore extended results across asm-goto PHIs. Focused unit and real KVM
 controls pass, including complete memory, caller stack position, registers,
 IRQ and unload. Final raw: `results/asm/x87-stack-kvm/`. Only the native test
 module enables x87 and initializes the test context; no product ABI/helper.
+
+The native `A` register modifier now keeps its `*` prefix for every register
+family. Focused object checks cover general/vector/x87 spelling and an indirect
+call's bytes and scratch masks. The same C indirect call passes native/trusted
+KVM comparisons, including context access after the call and saved caller state,
+in `results/asm/indirect-register-kvm-fixed/`. The original assembly already
+contains the call; no compiler wrapper, runtime check or symbol importer is added.

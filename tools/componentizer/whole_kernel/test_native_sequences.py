@@ -181,7 +181,8 @@ def test_backend_native_sequences(tmp_path):
                          'evex_value', 'repeated_vector_inputs', 'equivalent_vector_inputs',
                          'x87_abs', 'x87_add', 'x87_generic', 'x87_push',
                          'x87_alias_outputs', 'x87_extended', 'x87_extended_goto',
-                         'x87_repeated_extended'}
+                         'x87_repeated_extended', 'indirect_call', 'register_prefix',
+                         'vector_register_prefix', 'x87_register_prefix'}
     text = lambda name: rows[name]['sections']['.text'].data
     assert text('native_non_gpr_clobbers') == bytes.fromhex('660fefc0')
     assert text('native_non_gpr_clobbers_intel') == text('native_non_gpr_clobbers')
@@ -211,6 +212,14 @@ def test_backend_native_sequences(tmp_path):
     assert bytes.fromhex('d9c0') in text('x87_push')
     assert bytes.fromhex('d9eb') in text('x87_alias_outputs')
     assert len(rows['x87_extended_goto']['targets']) == 1
+    indirect = subprocess.run(['llvm-objdump-18', '-d', tmp_path/'indirect_call.o'],
+                              check=True, capture_output=True, text=True).stdout
+    assert 'callq\t*%' in indirect
+    assert rows['indirect_call']['header'][14] == (1 << 10) | (1 << 11)
+    for name, register in [('register_prefix', b'rax'),
+                           ('vector_register_prefix', b'xmm3'),
+                           ('x87_register_prefix', b'st')]:
+        assert rows[name]['sections']['.rodata.prefix'].data == b'*%' + register + b'\0'
     for name in ('constraint_column_register', 'constraint_column_range'):
         # An invalid immediate in the first column selects the second column
         # for the output too: x86 DX is BPF R3, not the first column's AX/R0.
