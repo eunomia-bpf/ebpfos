@@ -1,0 +1,175 @@
+{
+  "measurement_rung": "01-minimal-live",
+  "census": "/workspaces/LIVEAOT-inputs/startup-compiled",
+  "native_vmlinux": "/workspaces/LIVEAOT-inputs/native.vmlinux",
+  "boot": {
+    "native_image": "/workspaces/LIVEAOT-inputs/native.bzImage",
+    "aot_image": "/workspaces/LIVEAOT-inputs/aot.bzImage",
+    "cycles": 1,
+    "mode": "aot",
+    "memory_mib": 2048,
+    "timeout_seconds": 180,
+    "extra_qemu_args": [
+      "-cpu",
+      "host,pcid=off,la57=off",
+      "-device",
+      "virtio-serial-pci",
+      "-chardev",
+      "null,id=rungconsole",
+      "-device",
+      "virtconsole,chardev=rungconsole",
+      "-drive",
+      "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on"
+    ],
+    "workloads": [
+      {
+        "name": "busybox",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-c",
+          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+        ]
+      },
+      {
+        "name": "virtio",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -c /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+        ]
+      }
+    ],
+    "aot_vmlinux": "/workspaces/LIVEAOT-inputs/aot.vmlinux",
+    "export_transport": "serial"
+  },
+  "native_source_root": "/workspaces/repository/kernel",
+  "inventory_source_root": "kernel",
+  "kernel_identity": "LIVEAOT extended configuration, source base10101d3fb plus ec9e70ba08 and producer-retained shared overlay; no clean source snapshot asserted. Actual native/AOT versions and image hashes retained in raw commands.",
+  "compiler_identity": "IMAGE compiler-matched committed5c91 tools; LIVEAOT supplied startup compilation and Linux hex_to_bin source execution control only; full-source compilation not supplied.",
+  "input_scope": "Separate LIVEAOT extended startup configuration and Linux-source scalar execution control. Full configured ELF denominator; no all-source rung completion or causal comparison to native24.",
+  "intake": "LIVEAOT completed resident source replacement and rollback milestone cac1aee117; original unsupported native24/startup reports unchanged.",
+  "export_records": [
+    "/workspaces/LIVEAOT-inputs/startup-export/functions.csv",
+    "/workspaces/LIVEAOT-inputs/hex-export/functions.csv"
+  ],
+  "raw_load_diagnostics": "results/rung1-minimal/module-source-export/",
+  "completed_milestones": [
+    "LIVEAOT-resident-source-publication-restore-cac1aee117"
+  ],
+  "milestone_evidence": "experiments/aot/liveaot/analysis.md; LIVEAOT commit cac1aee117; original verifier failures and trusted source context preserved.",
+  "staged": true,
+  "verification_records": [
+    "/workspaces/LIVEAOT-inputs/startup-export/functions.csv",
+    "/workspaces/LIVEAOT-inputs/hex-export/functions.csv"
+  ],
+  "definitions_manifest": "/workspaces/measure-inputs/live-rungs/01-minimal-live/preparation.json",
+  "live": {
+    "command": [
+      "/workspaces/measure-inputs/test-python/bin/python",
+      "-m",
+      "pytest",
+      "--guest",
+      "--guest-results",
+      "{raw}",
+      "-q",
+      "runtime/tests/test_aot_live_kvm.py"
+    ],
+    "env": {
+      "EBPFOS_LIVEAOT_INPUTS": "/workspaces/LIVEAOT-inputs",
+      "KVM_EXPORT_TRANSPORT": "serial"
+    },
+    "native_arm": "native",
+    "arms": {
+      "runtime": "runtime-view",
+      "aot": "aot-view"
+    },
+    "outputs": [
+      {
+        "file": "before.bin",
+        "offset": 16
+      },
+      {
+        "file": "before.txt",
+        "offset": 0
+      },
+      {
+        "file": "before-virtio.txt",
+        "offset": 0
+      },
+      {
+        "file": "during.bin",
+        "offset": 16
+      },
+      {
+        "file": "during.txt",
+        "offset": 0
+      },
+      {
+        "file": "during-virtio.txt",
+        "offset": 0
+      },
+      {
+        "file": "after.bin",
+        "offset": 16
+      },
+      {
+        "file": "after.txt",
+        "offset": 0
+      },
+      {
+        "file": "after-virtio.txt",
+        "offset": 0
+      }
+    ],
+    "runtime_outputs": [
+      {
+        "file": "before.bin",
+        "offset": 16
+      },
+      {
+        "file": "before.txt",
+        "offset": 0
+      },
+      {
+        "file": "before-virtio.txt",
+        "offset": 0
+      },
+      {
+        "file": "during.bin",
+        "offset": 16
+      },
+      {
+        "file": "during.txt",
+        "offset": 0
+      },
+      {
+        "file": "during-virtio.txt",
+        "offset": 0
+      },
+      {
+        "file": "after.bin",
+        "offset": 16
+      },
+      {
+        "file": "after.txt",
+        "offset": 0
+      },
+      {
+        "file": "after-virtio.txt",
+        "offset": 0
+      },
+      {
+        "file": "before.stderr"
+      },
+      {
+        "file": "during.stderr"
+      },
+      {
+        "file": "after.stderr"
+      }
+    ]
+  },
+  "measurement_path": "runtime"
+}

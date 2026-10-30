@@ -135,8 +135,11 @@ A `runtime` recipe invokes the existing verifier-first `image-workloads`
 transaction against the same configuration's native kernel. Its six-field
 report uses `running_ebpf_runtime` for the running metric and remains separate
 from the AOT path. Workload stdout/stderr and actual publication receipts are
-required for a positive runtime result. Live replacement remains unknown
-until LIVEAOT supplies its completed counting records.
+required for a positive runtime result. A `live` recipe reuses LIVEAOT's
+existing KVM replacement control and reads its per-copy transaction records.
+Positive live rows require actual publication and restoration, image hashes
+matching the paired boots, and native-equal outputs. An entry-site record or
+a loaded program alone supplies no live count.
 
 The current matching startup run has a passing AOT comparison and a failed
 runtime publication (`EOPNOTSUPP` after the actual verifier/trusted retry).
@@ -151,3 +154,11 @@ The main ladder recipe uses separate build directories under
 module and upstream verification are configured for every rung; boot recipes
 remain ordered by rung. Do not launch a duplicate preparation while the
 recorded current preparation is active.
+
+[live-inputs.json](live-inputs.json) intakes the separate LIVEAOT extended
+configuration without rebuilding it. Its [measurement recipe](../rungs/01-minimal-live/config.json)
+and [report](../rungs/01-minimal-live/2026-10-30/analysis.md) keep that cohort
+separate from the unsupported original startup image. AOT live evidence is
+available. Runtime phase stdout and publication/restore controls pass, but
+separate workload-stderr records are missing; the runtime report remains
+unknown rather than silently weakening the output comparison.

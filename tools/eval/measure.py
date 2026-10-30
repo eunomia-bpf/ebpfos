@@ -25,10 +25,11 @@ from tools.aot.elf import ELF
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def read(path):
+def read(path, *, binary=False):
     path = Path(path)
     data = path.read_bytes()
-    return (gzip.decompress(data) if path.suffix == '.gz' else data).decode()
+    data = gzip.decompress(data) if path.suffix == '.gz' else data
+    return data if binary else data.decode()
 
 
 def table(path, delimiter=','):
@@ -280,12 +281,15 @@ def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=
                           'missing_current_compile_receipt' if source is None else
                           source.get('measurement_compiler_cause', 'compiler:'+source.get('compiler_stage', 'unknown'))
                           if not source['compiled'] else '')
+        replaceable = ''
+        if live is not None and booted and tier != 'unknown':
+            replaceable = (0 if tier == 'native' else live.get(name, 0)
+                           if isinstance(live, dict) else int(name in live))
         yield dict(id=definition['id'], function=name, source=definition.get('source', ''),
                    tier=tier if booted or admitted else 'unknown', cause=cause, compiler_cause=compiler_cause, compiled=emitted,
                    running_ebpf=int(tier in ('verified', 'trusted')) if booted and tier != 'unknown' else '',
                    verified=int(tier == 'verified') if (booted or admitted) and tier != 'unknown' else '',
-                   live_replaceable=(int(name in live and tier in ('verified', 'trusted'))
-                                     if live is not None and booted and tier != 'unknown' else ''))
+                   live_replaceable=replaceable)
 
 
 def summary_rows(rows, status):
@@ -299,6 +303,49 @@ def summary_rows(rows, status):
     result.append(dict(metric='native', cause='', value=sum(r['tier'] == 'native' for r in rows)
                        if complete else '', status=status))
     return result
+
+
+def replacement_rows(spec, raw, arm, boot_command, definitions):
+    """Join LIVEAOT's per-copy publication/restore records and native outputs."""
+    root = raw/'live'
+    baseline = root/spec['native_arm']
+    selected = root/arm
+    expected = json.loads(read(boot_command))['image_sha256']
+    if json.loads(read(selected/'run-command.json.gz'))['image_sha256'] != expected:
+        raise ValueError('replacement guest differs from the measured image')
+    native = json.loads(read(raw/'boot/00-native-command.json.gz'))['image_sha256']
+    if json.loads(read(baseline/'run-command.json.gz'))['image_sha256'] != native:
+        raise ValueError('replacement oracle differs from the measured native image')
+    comparisons = []
+    for folder in (baseline, selected):
+        if read(folder/'run/launch.rc.gz').strip() != '0':
+            raise RuntimeError('replacement workload failed; see '+str(folder))
+    for sample in spec['outputs']:
+        name, offset = sample['file'], sample.get('offset', 0)
+        matched = (read(baseline/'run'/(name+'.gz'), binary=True)[offset:] ==
+                   read(selected/'run'/(name+'.gz'), binary=True)[offset:])
+        comparisons.append(dict(file=name, matched=int(matched)))
+    write_tiers(selected/'measurement-comparison.csv', comparisons)
+    if not comparisons or not all(row['matched'] for row in comparisons):
+        raise RuntimeError('replacement/native output mismatch; see '+str(selected))
+    receipt = json.loads(read(selected/'run/transaction.json.gz'))
+    if receipt['returncode']:
+        raise RuntimeError('replacement transaction failed; see '+str(selected))
+    tiers, live = {}, {}
+    for row in receipt['functions']:
+        copies = row['copies']
+        loads = [copy['load'] for copy in copies if copy.get('load')]
+        published = bool(copies) and len(loads) == len(copies) and all(
+            load.get('program_id') and load.get('target_btf_id') and
+            (load.get('publication') or {}).get('mechanism') in ('entry_link', 'kernel_rule') and
+            load['publication'].get('published') for load in loads)
+        tiers[row['function']] = dict(row, tier=row['tier'] if published else 'unknown')
+        live[row['function']] = (1 if published and all(load['publication'].get('restored') for load in loads) else '')
+    # The runtime baseline is native Linux: definitions outside the actual
+    # transaction keep their native body, without a compiler rejection claim.
+    runtime_tiers = [tiers.get(row['function'], dict(function=row['function'], tier='native'))
+                     for row in definitions]
+    return runtime_tiers, live
 
 
 def compare_stderr(config, raw, *, runtime=False):
@@ -556,6 +603,7 @@ def measure(config, output, raw, *, completed=None, resume=False):
         timestamp=datetime.now(timezone.utc).isoformat()), indent=2)+'\n')
     definition_image = config.get('native_vmlinux', '')
     status, error, stage, tiers, definitions, compiled = 'failed', '', 'inputs', [], [], {}
+    native_definitions = []
     admitted = False
     def checkpoint(name):
         rows = list(definition_rows(definitions, compiled, tiers, cause_rows(config), admitted=admitted))
@@ -575,6 +623,7 @@ def measure(config, output, raw, *, completed=None, resume=False):
         origins = dict(source_root=config.get('native_source_root'),
                        inventory_root=config.get('inventory_source_root', 'kernel-src'))
         definitions = image_definitions(config['native_vmlinux'], inventory, raw/(stage+'.log'), **origins)
+        native_definitions = definitions
         if config.get('staged'):
             checkpoint('compilation' if (Path(config['census'])/'compilation.json').exists() or compiled else 'definitions')
         stage = 'export'
@@ -646,6 +695,37 @@ def measure(config, output, raw, *, completed=None, resume=False):
         error = str(failure)
         print(error, file=sys.stderr, flush=True)
     live = None
+    if status == 'passed' and config.get('live'):
+        spec = config['live']
+        publish_measurement(config, report/'stages/aot-boot.csv', raw,
+                            list(definition_rows(definitions, compiled, tiers, cause_rows(config), booted=True)),
+                            status, '', stage, definition_image, completed)
+        try:
+            run_step(raw, 'live', [str(arg).replace('{raw}', str(raw/'live')) for arg in spec['command']],
+                     resume=resume, env=dict(os.environ, **spec.get('env', {})))
+            for path, arm in spec['arms'].items():
+                live_error, live_status, confirmed = '', 'passed', None
+                runtime_tiers = []
+                try:
+                    evidence = dict(spec, outputs=spec.get(path+'_outputs', spec['outputs']))
+                    runtime_tiers, confirmed = replacement_rows(evidence, raw, arm,
+                        raw/'boot'/('00-native-command.json.gz' if path == 'runtime' else '00-aot-command.json.gz'),
+                        native_definitions if path == 'runtime' else definitions)
+                except (OSError, ValueError, RuntimeError, KeyError) as failure:
+                    live_status, live_error = 'failed', str(failure)
+                if path == 'runtime':
+                    live_rows = list(definition_rows(native_definitions, compiled, runtime_tiers,
+                        cause_rows(config), booted=live_status == 'passed', live=confirmed))
+                else:
+                    live = confirmed
+                    live_rows = list(definition_rows(definitions, compiled, tiers,
+                        cause_rows(config), booted=True, live=confirmed))
+                publish_measurement(dict(config, measurement_path=path), report/'stages'/('runtime.csv' if path == 'runtime' else 'aot-live.csv'),
+                                    raw, live_rows, live_status, live_error, 'live', config['native_vmlinux'] if path == 'runtime' else definition_image, completed)
+        except (OSError, ValueError, RuntimeError) as failure:
+            publish_measurement(dict(config, measurement_path='runtime'), report/'stages/runtime.csv', raw,
+                list(definition_rows(definitions, compiled, [], cause_rows(config))),
+                'failed', str(failure), 'live', definition_image, completed)
     if status == 'passed' and config.get('live_replacements'):
         # This is a completed publication/restore list for this measured image,
         # not a component catalog's estimate of patchable entries.
@@ -683,8 +763,11 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
                    step_seconds=seconds,
                    completed_items=completed or [], timestamp=datetime.now(timezone.utc).isoformat())
     runtime_receipt = report/'stages/runtime/result.json'
-    if config.get('runtime') and runtime_receipt.exists():
+    if (config.get('runtime') or config.get('live')) and runtime_receipt.exists():
         receipt['runtime_status'] = json.loads(runtime_receipt.read_text())['status']
+    live_receipt = report/'stages/aot-live/result.json'
+    if config.get('live') and live_receipt.exists():
+        receipt['live_status'] = json.loads(live_receipt.read_text())['status']
     (report/'result.json').write_text(json.dumps(receipt, indent=2)+'\n')
     lane_csv = output.parent/'runs.csv'
     runs = read_tiers(lane_csv) if lane_csv.exists() else []
@@ -710,7 +793,7 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
                   'The completed stages are published; unavailable later stages remain unknown.')
     lines += ['', 'Conclusion: '+conclusion, '']
     (report/'analysis.md').write_text('\n'.join(line.rstrip() for line in lines))
-    return 0 if status == 'passed' and receipt.get('runtime_status') != 'failed' else 1
+    return 0 if status == 'passed' and receipt.get('runtime_status') != 'failed' and receipt.get('live_status') != 'failed' else 1
 
 
 def main(argv=None):
@@ -763,7 +846,7 @@ def main(argv=None):
                            completed=last['completed_items'], resume=True)
         if not config.get('staged') and not set(completed)-set(last['completed_items']):
             print('Already measured today; no newly completed milestone.')
-            return 0 if last['status'] == 'passed' and last.get('runtime_status') != 'failed' else 1
+            return 0 if last['status'] == 'passed' and last.get('runtime_status') != 'failed' and last.get('live_status') != 'failed' else 1
     suffix = '' if not previous else '-'+str(len(previous)+1).zfill(2)
     name = date+suffix
     raw = args.raw or ROOT/'results'/('measure-'+(rung+'-' if rung else '')+name)

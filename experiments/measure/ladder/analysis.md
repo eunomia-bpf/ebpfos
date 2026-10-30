@@ -340,13 +340,63 @@ unknown. The retained raw commands, images, archives and comparisons are under
 compilation/verification preparation active separately and live counting
 awaiting LIVEAOT. Older report configs and outcomes are unchanged.
 
-Conclusion: native input intake and each recipe's native ELF inventory and
-denominator are prepared through the existing command. Complete original-source
-capture for the preparation builds remains an IMAGE issue. The matching
-supplied minimal measurement recipe at
-[rungs/01-minimal/config.json](../rungs/01-minimal/config.json) is attached to
-the default command.
-The startup PIC milestone now passes its paired KVM comparison. M1 remains
-open for complete full-source compiler results and the corresponding supplied
-image measurement, followed by the remaining ladder rungs.
-No compiler, verifier, JIT, link or runtime mechanism is changed.
+## LIVEAOT transaction records
+
+Question: can the same measurement command consume LIVEAOT's completed
+per-copy publication/restore contract while retaining the unsupported
+original startup results?
+
+Setup: [live-inputs.json](live-inputs.json) uses the existing inventory reader
+for every supplied non-LTO startup module and the LIVEAOT native ELF. There
+is no native rebuild. The separate [measurement recipe](../rungs/01-minimal-live/config.json)
+consumes LIVEAOT's extended configuration, startup export and unchanged Linux
+`hex_to_bin` source control. The source base is10101d3fb plus LIVEAOT's
+ec9e70ba08 repair and its retained shared overlay; no clean source snapshot
+is asserted. Native Linux7.1.8+ #5 built19:54:17 and AOT #6 built19:56:18 use
+Clang/LLD18.1.3. The real KVM guests each have four CPUs and2GiB RAM.
+
+The command first compares BusyBox and virtio stdout and stderr in separate
+native/AOT guests, then invokes the existing LIVEAOT source replacement KVM
+control. It adds no launcher or replacement mechanism. The reader joins every
+required copy's resolved target/program and publication/restore record;
+IDs remain local to their boot. Recorded image hashes must match the paired
+boots, addressing the previously observed cross-image cohort drift. Source
+output comparisons exclude only the observer's explicitly recorded entry-byte
+prefix; the complete scalar output follows it. Entry bytes, launch commands,
+verifier rejection/retry and transactions remain in raw evidence.
+
+| Check | Result |
+|---|---|
+| Focused measurement/CLI controls |46 pass,0.90seconds |
+| Paired native/AOT BusyBox and virtio stdout/stderr | Pass |
+| Existing source replacement KVM control | All4 cases pass,34.42seconds |
+| AOT per-copy publication and restoration | Confirmed; six fields and per-definition rows in the [separate report](../rungs/01-minimal-live/2026-10-30/analysis.md) |
+| Runtime source/BusyBox/virtio phase stdout and publication/restore | Controls pass |
+| Runtime separate workload stderr | Missing; running and live totals remain unknown |
+| Earlier unsupported startup results | Preserved unchanged |
+
+The completed AOT boot snapshot is retained before the live stage. A failed
+runtime evidence join does not erase AOT running or its confirmed live rows;
+the root result retains AOT/live pass and runtime evidence failure, and the
+command exits1 overall. Total recorded stage time is51.86696427408606seconds.
+Raw: `results/measure-live-source-20261030/`; focused controls:
+`results/measure-development/live-record-controls-final.log`. The final reader
+was checked against the retained KVM records with `--resume`; it did not
+replay guests or change saved configs. LIVEAOT owns the
+missing per-phase workload-stderr capture; loader diagnostics in `owner.err`
+cannot be substituted for those streams.
+
+Limits: this is a separate extended startup configuration plus a Linux-source
+execution control. It is not the completed all-source rung and cannot support
+a causal numerical delta against native24 or source8. Retired init/exit text
+is not a post-boot replacement target. The scalar body executes during the
+replacement; the resident startup helper is published and restored but not
+called after boot to replace the hardware IDT. Trusted source still has no
+verifier safety proof. Incomplete whole-source compiler receipts stay unknown.
+
+Conclusion: completed native, compilation, admission, boot and live stages are
+published through the existing command as evidence becomes available. The
+fresh native/source captures are complete through the filesystem rung;
+remaining captures, all-rung compilation/verification and ordered full-source
+boots remain open. Runtime totals await the missing workload-stderr evidence.
+No compiler, verifier, JIT, link or runtime mechanism is changed here.

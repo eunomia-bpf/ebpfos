@@ -1,0 +1,17 @@
+{
+  "source": "/workspaces/repository/kernel",
+  "work": "/workspaces/measure-inputs/builds",
+  "inputs": "/workspaces/measure-inputs/live-rungs",
+  "raw": "measure-live-inputs-20261030",
+  "rungs": [
+    {
+      "name": "01-minimal-live",
+      "native_config": "/workspaces/LIVEAOT-inputs/kernel.config",
+      "native_image": "/workspaces/LIVEAOT-inputs/native.bzImage",
+      "native_vmlinux": "/workspaces/LIVEAOT-inputs/native.vmlinux",
+      "source_modules": "/workspaces/LIVEAOT-inputs/startup-modules.json",
+      "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
+      "commands": {}
+    }
+  ]
+}

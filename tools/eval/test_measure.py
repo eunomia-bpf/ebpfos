@@ -412,6 +412,71 @@ class Measurement(unittest.TestCase):
             self.assertEqual(receipt['status'],'passed')
             self.assertEqual(receipt['runtime_status'],'failed')
 
+    def test_live_records_require_every_copy_restore_and_matching_outputs_and_images(self):
+        with tempfile.TemporaryDirectory() as directory:
+            raw=Path(directory)
+            def put(path,data):
+                target=raw/path;target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_bytes(gzip.compress(data if isinstance(data,bytes) else json.dumps(data).encode()))
+            put('boot/00-native-command.json.gz',dict(image_sha256='native'))
+            put('boot/00-aot-command.json.gz',dict(image_sha256='aot'))
+            for arm,image in [('native','native'),('aot-view','aot')]:
+                put('live/'+arm+'/run-command.json.gz',dict(image_sha256=image))
+                put('live/'+arm+'/run/launch.rc.gz',b'0\n')
+                put('live/'+arm+'/run/during.bin.gz',b'different-prefix!'+b'source output')
+                put('live/'+arm+'/run/during.stderr.gz',b'')
+            publication=dict(mechanism='kernel_rule',published=True,restored=True)
+            load=dict(program_id=7,target_btf_id=42,publication=publication)
+            receipt=dict(returncode=0,functions=[dict(function='f',tier='trusted',
+                copies=[dict(load=load),dict(load=dict(load,publication=dict(publication,restored=False)))])])
+            put('live/aot-view/run/transaction.json.gz',receipt)
+            spec=dict(native_arm='native',outputs=[dict(file='during.bin',offset=17),dict(file='during.stderr')])
+            definitions=[dict(id='f',function='f'),dict(id='n',function='n')]
+            args=(spec,raw,'aot-view',raw/'boot/00-aot-command.json.gz',definitions)
+            tiers,live=measure.replacement_rows(*args)
+            self.assertEqual([r['tier'] for r in tiers],['trusted','native'])
+            self.assertEqual(live,{'f':''})
+            rows=list(measure.definition_rows(definitions,{},[dict(function='f',tier='trusted'),dict(function='n',tier='native')],{},booted=True,live=live))
+            self.assertEqual([r['live_replaceable'] for r in rows],['',0])
+            receipt['functions'][0]['copies'][1]['load']['publication']['restored']=True
+            put('live/aot-view/run/transaction.json.gz',receipt)
+            self.assertEqual(measure.replacement_rows(*args)[1],{'f':1})
+            receipt['functions'][0]['copies'].append({})
+            put('live/aot-view/run/transaction.json.gz',receipt)
+            self.assertEqual(measure.replacement_rows(*args)[0][0]['tier'],'unknown')
+            self.assertEqual(measure.replacement_rows(*args)[1],{'f':''})
+            receipt['functions'][0]['copies']=[dict(load=dict(load,publication=None))]
+            put('live/aot-view/run/transaction.json.gz',receipt)
+            self.assertEqual(measure.replacement_rows(*args)[1],{'f':''})
+            put('live/aot-view/run/during.stderr.gz',b'workload warning')
+            with self.assertRaisesRegex(RuntimeError,'output mismatch'):measure.replacement_rows(*args)
+            put('live/aot-view/run-command.json.gz',dict(image_sha256='another-image'))
+            with self.assertRaisesRegex(ValueError,'measured image'):measure.replacement_rows(*args)
+            put('live/aot-view/run-command.json.gz',dict(image_sha256='aot'))
+            put('live/native/run-command.json.gz',dict(image_sha256='another-native'))
+            with self.assertRaisesRegex(ValueError,'measured native'):measure.replacement_rows(*args)
+
+    def test_live_stage_preserves_boot_result_and_reports_paths_independently(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);(p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')
+            config=dict(staged=True,definitions=str(p/'definitions.tsv'),census=str(p),
+                native_vmlinux='native',boot=dict(aot_vmlinux='aot'),live=dict(command=['existing-control'],
+                    outputs=[],arms=dict(runtime='runtime-view',aot='aot-view')))
+            def evidence(spec,raw,arm,*args):
+                if arm=='runtime-view':raise FileNotFoundError('workload stderr missing')
+                return [dict(function='f',tier='trusted')],{'f'}
+            with patch.object(measure,'run_step'),patch.object(measure,'compare_stderr'), \
+                 patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]), \
+                 patch.object(measure,'image_tiers',return_value=[dict(function='f',tier='trusted')]), \
+                 patch.object(measure,'replacement_rows',side_effect=evidence):
+                self.assertEqual(measure.measure(config,p/'today.csv',p/'raw'),1)
+            result=json.loads((p/'today/result.json').read_text())
+            self.assertEqual((result['status'],result['live_status'],result['runtime_status']),('passed','passed','failed'))
+            rows=list(csv.DictReader((p/'today.csv').open()))
+            self.assertEqual(next(r['value'] for r in rows if r['metric']=='live_replaceable'),'1')
+            rows=list(csv.DictReader((p/'today/stages/aot-boot.csv').open()))
+            self.assertEqual(next(r['value'] for r in rows if r['metric']=='live_replaceable'),'')
+
     def test_missing_image_placement_keeps_running_and_native_totals_unknown(self):
         rows = list(measure.definition_rows([dict(id='0',function='f')],
                     dict(f=dict(compiled=True)), [], {}, booted=True))
@@ -550,6 +615,10 @@ class Measurement(unittest.TestCase):
             argv = ['--config', str(p/'config.json'), '--out', str(p/'out')]
             with patch.object(measure, 'ROOT', p), patch.object(measure, 'measure', return_value=0) as run:
                 self.assertEqual(measure.main(argv), 1)
+                run.assert_not_called()
+                (prior/'result.json').write_text(json.dumps(dict(status='passed',live_status='failed',
+                    completed_items=['A1'],timestamp='1')))
+                self.assertEqual(measure.main(argv),1)
                 run.assert_not_called()
                 (p/'docs/implementation.md').write_text('| A1 | **Done.** | X |\n| A2 | **Done.** | X |\n')
                 self.assertEqual(measure.main(argv), 0)
