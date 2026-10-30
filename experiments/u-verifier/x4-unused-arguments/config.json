@@ -1,7 +1,7 @@
 {
   "item": "X4",
   "failure_class": "btf_prototype",
-  "status": "Kernel rule and focused units, paired KVM and attachment safety controls pass. Full make test is running; no milestone completion or whole-image claim.",
+  "status": "Generic unread-pointer rule validated by focused unit, paired KVM and attachment controls. The later shared complete make test passes. The wider BTF argument class remains open; no coverage measurement.",
   "source": "Claimed BTF argument family in experiments/u-verifier/claims.csv. Retained source example: always_delete_dentry ignores its pointer formal; the saved program_context wrapper error is separate from the reproduced ordinary BTF pointer-contract failure.",
   "rule": "An ordinary global pointer formal whose incoming register is unread in the upstream verifier's conservative liveness analysis needs no memory contract. Its independent callee proof leaves that register NOT_INIT. Explicit argument roles, type tags, callbacks, entry contexts and stack arguments retain their rules. Replacements inherit absent input capabilities; tracing cannot read those argument slots. Callers still prove definite initialization because tracing helpers can copy raw argument bits.",
   "implementation": [
@@ -34,12 +34,14 @@
   "failed_attempts": [
     "The initial sixth-argument fixture used stock llc and failed before any guest: stack arguments not supported. Retain kvm-baseline.log and its actual backend failure. The paired test instead uses the existing production native-ABI backend.",
     "Interactive managed jobs stopped twice before completion when the turn continued; partial build and make-test logs have no exit verdict. Detached runners resume the one build directory and start a fresh full test run. No termination cause is inferred.",
-    "The paired KVM contracts pass, but the first attachment fixture sets the component flag on SOCKET_FILTER/EXT, which that load API disallows before verification. Remove the fixture-only flag and use standard BPF program types; do not change the API or verifier rule. Preserve kvm-final.log and raw attachment diagnostics."
+    "The paired KVM contracts pass, but the first attachment fixture sets the component flag on SOCKET_FILTER/EXT, which that load API disallows before verification. Remove the fixture-only flag and use standard BPF program types; do not change the API or verifier rule. Preserve kvm-final.log and raw attachment diagnostics.",
+    "First complete make test failed in test_private_layout_member_publishes_each_holder: the collected expected list had only layout_sum while the displayed updated source expects all holder users. Current focused private-layout-user and actual predicate tests pass. Retain first complete failure; no full-suite pass is inferred until the fresh retry finishes."
   ],
   "validation": {
     "unit": "results/u-x4-unused-arguments/unit-exit.json: rc0; actual predicate and register mapping",
     "paired_KVM": "results/u-x4-unused-arguments/kvm-final.log: both baseline and candidate contract tests pass with the same fixture objects. Aggregate rc1 is the separate initial attachment API-flag setup failure.",
     "attachment_KVM": "results/u-x4-unused-arguments/kvm-attachments-exit.json: rc0; standard socket, replacement and tracing program types",
-    "make_test": "Running: results/u-x4-unused-arguments/make-test.log; no completion receipt yet."
-  }
+    "make_test": "Predecessor retry results/u-x4-unused-arguments/make-test-exit.json rc2 retains a source-target build error and missing tools.execution_slots imports. Later shared full run results/pctx-program-context/make-test.log and make-test.exit rc0 includes the unread-argument controls. That passing run precedes only the final libbpf setter and entry-cookie refinements, which have separate focused checks."
+  },
+  "takeover": "VERIFIER standing lane; existing kernel ea90a38f04 and parent d590eeb8d8. No new verifier rule in this report completion."
 }

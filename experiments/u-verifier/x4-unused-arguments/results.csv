@@ -6,4 +6,9 @@ Ordinary pointer contracts,same objects on preceding and candidate KVM,pass,resu
 Read/write/trust/space roles and argument initialization,candidate KVM load-only negative controls,pass,results/u-x4-unused-arguments/kvm-final/unused-arguments/candidate,No unsafe program executes; no memory or write capability is erased
 Native sixth argument,production upstream native-ABI backend and candidate KVM,pass,results/u-x4-unused-arguments/kvm-final/unused-arguments/candidate,Actual physical R12 argument; normal verifier accepts and original program executes
 Replacement and tracing input capabilities,standard BPF program types in candidate KVM,pass,results/u-x4-unused-arguments/kvm-attachments-exit.json,Constant replacement executes and restores; explicit trusted-reader and tracing slot reads reject without execution
-Full make test,shared checkout,pending,results/u-x4-unused-arguments/make-test.log,No final verdict yet; milestone remains open
+Full make test,shared checkout,failed,results/u-x4-unused-arguments/make-test.log,Predecessor retry completed with native-target build and missing-module failures; retained raw output
+First complete make test,shared checkout,failed,results/u-x4-unused-arguments/make-test-first-complete-exit.json,Stale collected private-layout-user expected list; all compiler tests and own focused controls pass
+Current private-layout-user and actual predicate,focused retry,pass,results/u-x4-unused-arguments/focused-retry.log,No full-suite verdict inferred
+Complete make test retry,shared checkout,failed,results/u-x4-unused-arguments/make-test.log,Completed rc2; do not infer a passing verdict from earlier focused retries
+Later complete make test,shared checkout,pass,results/pctx-program-context/make-test.log; make-test.exit,Includes existing unread-argument controls; no whole-image measurement; final libbpf refinements validated separately
+Takeover ABI/liveness predicate,current shared kernel helper,pass,results/u-x4-unused-arguments/verifier-takeover-unit.log; verifier-takeover-unit.exit,Actual source helper with real BTF; host diagnostic only

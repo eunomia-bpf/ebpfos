@@ -14,3 +14,9 @@ The current AOT fixture `native_result_control.bpf.c` now declares `syscall`
 explicitly. `native_result_control.c` and the shared pending `run_control.c`
 no longer assign a loader-wide type. Other purpose-built test entries also
 need to declare their real section instead of depending on a type override.
+
+The loader changes landed as kernel `86dd851f57` (published) and parent
+`4a9e00eb85` (local main). The parent pull cannot rebase the shared dirty
+checkout; its direct push fails because HTTPS credentials are unavailable.
+Raw `parent-pull.log` and `parent-push.log` are retained in
+`results/pctx-program-context/`. No foreign work is stashed or reset.

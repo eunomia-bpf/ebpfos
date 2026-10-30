@@ -2366,7 +2366,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | image.md | [runtime/link/image.md](../runtime/link/image.md) | Documentation: Loading an eBPF image transaction |
 | image.py | [runtime/link/image.py](../runtime/link/image.py) | Prepare the objects, entry plans and compiler frames for one image transaction. |
 | image_contracts.py | [runtime/link/image_contracts.py](../runtime/link/image_contracts.py) | Run shared compiler contract passes before component entry packaging. |
-| image_link.c | [runtime/link/image_link.c](../runtime/link/image_link.c) | Load image objects with libbpf, attempt verification, retain trusted-tier results and publish one entry transaction. |
+| image_link.c | [runtime/link/image_link.c](../runtime/link/image_link.c) | Load image objects with their section-defined contexts, attempt verification, retain trusted-tier results and publish one entry transaction. |
 | image_native.py | [runtime/link/image_native.py](../runtime/link/image_native.py) | List every native source member and its reason in a prepared image. |
 | image_rebuild.py | [runtime/link/image_rebuild.py](../runtime/link/image_rebuild.py) | Recompile a source failure class and prepare the complete image transaction. |
 | image_source.py | [runtime/link/image_source.py](../runtime/link/image_source.py) | Compile source components through the shared compiler and prepare their image transaction. |
@@ -2505,7 +2505,7 @@ image_export.c includes runtime/link/image_link.c and exports the upstream JIT a
 | check_relocations.c | [runtime/aot/check_relocations.c](../runtime/aot/check_relocations.c) | Exercise symbolic-ID operands and reject a changed symbolic value in KVM. |
 | export.c | [runtime/aot/export.c](../runtime/aot/export.c) | Run the image's own verifier/fixups and x86 JIT in the build guest. |
 | export.h | [runtime/aot/export.h](../runtime/aot/export.h) | Shared export definitions for aot. |
-| image_export.c | [runtime/aot/image_export.c](../runtime/aot/image_export.c) | Reuse image_link.c loading and JIT work to export build artifacts without publishing live links. |
+| image_export.c | [runtime/aot/image_export.c](../runtime/aot/image_export.c) | Reuse image_link.c contexts and JIT work to export build artifacts without publishing live links. |
 | native_result_control.bpf.c | [runtime/aot/native_result_control.bpf.c](../runtime/aot/native_result_control.bpf.c) | Implement native result control BPF in aot. |
 | native_result_control.c | [runtime/aot/native_result_control.c](../runtime/aot/native_result_control.c) | Use production verifier-first loading and compiler frame records. |
 | native_result_control.h | [runtime/aot/native_result_control.h](../runtime/aot/native_result_control.h) | Shared native result control definitions for aot. |
@@ -3221,8 +3221,8 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | preserved_snapshot_check.c | [runtime/tests/preserved_snapshot_check.c](../runtime/tests/preserved_snapshot_check.c) | Host diagnostic: the excluded region is inaccessible throughout the epoch. |
 | primitive_readers.bpf.c | [runtime/tests/primitive_readers.bpf.c](../runtime/tests/primitive_readers.bpf.c) | Implement primitive readers BPF in tests. |
 | primitive_readers_check.c | [runtime/tests/primitive_readers_check.c](../runtime/tests/primitive_readers_check.c) | Implement primitive readers check in tests. |
-| program_context.bpf.c | [runtime/tests/program_context.bpf.c](../runtime/tests/program_context.bpf.c) | The three entries have different kernel-defined argument contracts. |
-| program_context_check.c | [runtime/tests/program_context_check.c](../runtime/tests/program_context_check.c) | Implement program context check in tests. |
+| program_context.bpf.c | [runtime/tests/program_context.bpf.c](../runtime/tests/program_context.bpf.c) | Declare mixed builtin and native replacement contexts for load controls. |
+| program_context_check.c | [runtime/tests/program_context_check.c](../runtime/tests/program_context_check.c) | Compare individual and bundled load contexts through the production loader and exercise clones. |
 | ptview_check.c | [runtime/tests/ptview_check.c](../runtime/tests/ptview_check.c) | Implement ptview check in tests. |
 | ptview_fixture.c | [runtime/tests/ptview_fixture.c](../runtime/tests/ptview_fixture.c) | Test input for tests: ptview fixture. |
 | ptview_fixture.h | [runtime/tests/ptview_fixture.h](../runtime/tests/ptview_fixture.h) | Test input for tests: ptview fixture. |
@@ -3398,8 +3398,8 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_private_layout_users.py | [runtime/tests/test_private_layout_users.py](../runtime/tests/test_private_layout_users.py) | Layout changes publish all private holders without patching the member. |
 | test_private_owned_types.py | [runtime/tests/test_private_owned_types.py](../runtime/tests/test_private_owned_types.py) | A private source allocator keeps its facts in every component object. |
 | test_private_parameter_abi.py | [runtime/tests/test_private_parameter_abi.py](../runtime/tests/test_private_parameter_abi.py) | Extraction preserves IPO's physical arguments and the logical source ABI. |
-| test_program_context.py | [runtime/tests/test_program_context.py](../runtime/tests/test_program_context.py) | Component preparation preserves libbpf's section-defined load contracts. |
-| test_program_context_kvm.py | [runtime/tests/test_program_context_kvm.py](../runtime/tests/test_program_context_kvm.py) | Matched individual and bundled loads use the same real kernel contexts. |
+| test_program_context.py | [runtime/tests/test_program_context.py](../runtime/tests/test_program_context.py) | Check that callback installation preserves section-defined program contracts. |
+| test_program_context_kvm.py | [runtime/tests/test_program_context_kvm.py](../runtime/tests/test_program_context_kvm.py) | Check matched individual, component and AOT context verdicts in KVM. |
 | test_ptview_kvm.py | [runtime/tests/test_ptview_kvm.py](../runtime/tests/test_ptview_kvm.py) | L8: actual mm mappings, ext4/overlay sharing, inherited work and rollback. |
 | test_readonly_argument_kvm.py | [runtime/tests/test_readonly_argument_kvm.py](../runtime/tests/test_readonly_argument_kvm.py) | Fixed read-only global contracts retain bounds and caller provenance. |
 | test_readonly_chain_kvm.py | [runtime/tests/test_readonly_chain_kvm.py](../runtime/tests/test_readonly_chain_kvm.py) | Preserve checked result lifetimes without promoting borrowed arguments. |
