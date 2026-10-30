@@ -207,7 +207,8 @@ int main(int argc,char **argv) {
 
 
 @pytest.mark.guest
-def test_native_function_addresses_keep_symbol_relocations(request, tmp_path):
+@pytest.mark.parametrize("export_cli", [False, True])
+def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, export_cli):
     supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
     if not supplied:
         pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER to the current image_export driver')
@@ -236,8 +237,21 @@ def test_native_function_addresses_keep_symbol_relocations(request, tmp_path):
     subprocess.run(['llc-18', '-mtriple=bpf', '-stack-size-section', '-filetype=obj',
                     load, '-o', obj], check=True)
     subprocess.run(['clang-18', '-O2', '-g', '-ffunction-sections', '-c', source, '-o', native], check=True)
-    exports = export_fixture(tmp_path, output, kernel, supplied, native,
-        [dict(object=str(obj), program='__wk_load_test', target='native_address', tier='auto')])
+    entries = [dict(object=str(obj), program='__wk_load_test', target='native_address', tier='auto')]
+    if export_cli:
+        import sys
+        config, objtool = os.environ.get('SECTION_KERNEL_CONFIG'), os.environ.get('SECTION_OBJTOOL')
+        if not config or not objtool:
+            pytest.skip('set SECTION_KERNEL_CONFIG and SECTION_OBJTOOL for the canonical export CLI')
+        files = prepare_inputs(tmp_path, entries)
+        (tmp_path/'files.json').write_text(json.dumps({k: str(v) for k, v in files.items()}))
+        subprocess.run([sys.executable, '-m', 'tools.aot.export', '--files', tmp_path/'files.json',
+            '--driver', supplied, '--kernel-image', kernel, '--run', output/'export',
+            '--output', tmp_path/'objects', '--native', native, '--objtool', objtool,
+            '--config', config, '--source-config', config, '--memory-mib', '2048'], check=True)
+        exports = json.loads((tmp_path/'objects/manifest.json').read_text())
+    else:
+        exports = export_fixture(tmp_path, output, kernel, supplied, native, entries)
     assert any(row['function'] == 'native_address' and
                row['section'] == '.init.text.native_address' for row in exports)
     linked = tmp_path/'linked.o'

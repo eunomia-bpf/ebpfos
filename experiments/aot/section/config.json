@@ -447,5 +447,15 @@
     "extraction": "results/section/native-abi-matching-source-extraction.log",
     "compile": "results/section/native-abi-matching-source-compile.log",
     "focused_kvm": "results/section/native-abi-matching-kvm"
+  },
+  "input_transport": {
+    "kernel_config": "/workspaces/SECTION-inputs/kernel.config",
+    "native_profile": "CONFIG_BLOCK is disabled; retain the native profile and use existing initramfs input transport.",
+    "selection": "Read-only virtio disk only when BLOCK, VIRTIO_PCI and VIRTIO_BLK are built in; otherwise existing initramfs inputs. All source functions remain in the same prepared plan.",
+    "unit": "results/section/export-input-transport-unit.log",
+    "kvm": "results/section/export-input-transport-kvm",
+    "failed_guest": "results/section/native-abi-matching-source-export/input-device-unavailable.serial.log",
+    "current_export": "results/section/native-abi-matching-ram-export",
+    "current_output": "/workspaces/SECTION-inputs/native-abi-matching-ram-exports"
   }
 }

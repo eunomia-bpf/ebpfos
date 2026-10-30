@@ -2537,7 +2537,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | constant_names.cpp | [tools/aot/constant_names.cpp](../tools/aot/constant_names.cpp) | Identify constants whose source explicitly permits private copies. |
 | constant_pools.py | [tools/aot/constant_pools.py](../tools/aot/constant_pools.py) | Bind address-insignificant source constants to final-image ELF data pools. |
 | elf.py | [tools/aot/elf.py](../tools/aot/elf.py) | Small ELF64 relocatable editor used by the AOT section linker. Uses tools/aot/elf.py for section decoding and preserves NOBITS filtering. |
-| export.py | [tools/aot/export.py](../tools/aot/export.py) | Collect production loader and JIT exports; reject failed processes and load errors before publishing a manifest. |
+| export.py | [tools/aot/export.py](../tools/aot/export.py) | Run source exports through the production loader and JIT; choose existing input transport from native built-in drivers and preserve actual failures before publishing a manifest. |
 | frames.py | [tools/aot/frames.py](../tools/aot/frames.py) | Read LLVM's ELF stack-size metadata without starting readelf per unit. |
 | function_sections.cpp | [tools/aot/function_sections.cpp](../tools/aot/function_sections.cpp) | Clang -ffunction-sections does not split explicitly placed kernel bodies. |
 | jit.py | [tools/aot/jit.py](../tools/aot/jit.py) | Finish objects emitted by the image's x86 BPF JIT with native patch tables. |
@@ -2582,7 +2582,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | test_constant_pools.py | [tools/aot/test_constant_pools.py](../tools/aot/test_constant_pools.py) | Constant pools retain layout, pointer relocations and real native link semantics. |
 | test_empty_relocations.py | [tools/aot/test_empty_relocations.py](../tools/aot/test_empty_relocations.py) | Whole-image IBT validation handles valid empty ELF relocation sections. |
 | test_entry_instruction_formats.py | [tools/aot/test_entry_instruction_formats.py](../tools/aot/test_entry_instruction_formats.py) | The native reader and patch journal agree on both original NOP formats. |
-| test_export.py | [tools/aot/test_export.py](../tools/aot/test_export.py) | Reject the configuration mismatch observed in the first A1 image boot. |
+| test_export.py | [tools/aot/test_export.py](../tools/aot/test_export.py) | Test source/image layout, export failures and complete CLI inputs across native block-driver configurations. |
 | test_extable.py | [tools/aot/test_extable.py](../tools/aot/test_extable.py) | BPF exception fixups remain scalars through native objtool and sorting. |
 | test_function_sections.py | [tools/aot/test_function_sections.py](../tools/aot/test_function_sections.py) | Upstream LTO gives each special kernel function its own original section. |
 | test_jit.py | [tools/aot/test_jit.py](../tools/aot/test_jit.py) | Native ELF/objtool controls for the JIT object's patch-record interface. |

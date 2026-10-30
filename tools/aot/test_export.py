@@ -140,3 +140,42 @@ def test_empty_export_requires_success_or_a_real_jit_verdict(tmp_path, tier, err
         records = list(csv.DictReader((output/'functions.csv').open()))
         assert records[0]['load_tier'] == 'native'
         assert records[0]['reason'] == 'jit_errno_-95'
+
+
+@pytest.mark.parametrize('drivers,block', [
+    ('# CONFIG_BLOCK is not set\n', False),
+    ('CONFIG_BLOCK=y\nCONFIG_VIRTIO_PCI=y\nCONFIG_VIRTIO_BLK=m\n', False),
+    ('CONFIG_BLOCK=y\nCONFIG_VIRTIO_PCI=m\nCONFIG_VIRTIO_BLK=y\n', False),
+    ('CONFIG_BLOCK=y\nCONFIG_VIRTIO_PCI=y\nCONFIG_VIRTIO_BLK=y\n', True),
+])
+def test_export_cli_preserves_inputs_without_guest_block_drivers(tmp_path, monkeypatch, drivers, block):
+    import json
+    import sys
+    from tools.aot import export
+    source = tmp_path/'source.c'
+    obj = tmp_path/'source.o'
+    source.write_text('int root(void){return 1;}')
+    subprocess.run(['clang-18', '-target', 'bpf', '-c', source, '-o', obj], check=True)
+    plan = tmp_path/'image.tsv'
+    plan.write_text('source.o\troot\troot\tauto\t-\n')
+    files = {'source.o': str(obj), 'image.tsv': str(plan)}
+    (tmp_path/'files.json').write_text(json.dumps(files))
+    config = tmp_path/'config'; config.write_text(drivers)
+    seen = []
+    def guest(work, out, image, inputs, launch, label, **kwargs):
+        assert inputs['source.o'] == obj and inputs['image.tsv'] == plan
+        assert inputs['image_export'] == tmp_path/'driver'
+        assert '/image_export /image.tsv' in launch
+        seen.append(kwargs['block_inputs'])
+    monkeypatch.setattr(export, 'guest', guest)
+    monkeypatch.setattr(export, 'wait_for_guest_memory', lambda: None)
+    monkeypatch.setattr(export, 'collect', lambda *args, **kwargs: [])
+    argv = ['export', '--files', str(tmp_path/'files.json')]
+    for flag, path in [('driver', tmp_path/'driver'), ('kernel-image', tmp_path/'bzImage'),
+                       ('run', tmp_path/'run'), ('output', tmp_path/'out'),
+                       ('native', tmp_path/'native.o'), ('objtool', tmp_path/'objtool'),
+                       ('config', config), ('source-config', config)]:
+        argv += ['--'+flag, str(path)]
+    monkeypatch.setattr(sys, 'argv', argv)
+    export.main()
+    assert seen == [block]

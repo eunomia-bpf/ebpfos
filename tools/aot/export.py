@@ -172,10 +172,12 @@ def main():
         launch = '/image_export /image.tsv /output/objects > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
         memory = subprocess.check_output(['free', '-g'], text=True)
         (args.run/'memory.txt').write_text(memory)
+        input_drivers = {'CONFIG_BLOCK=y', 'CONFIG_VIRTIO_PCI=y', 'CONFIG_VIRTIO_BLK=y'}
+        block_inputs = input_drivers.issubset(args.config.read_text().splitlines())
         with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir='/var/tmp') as temporary:
             guest(Path(temporary), args.run, args.kernel_image, files, launch, 'run',
                   memory_mib=args.memory_mib, timeout_seconds=args.timeout_seconds,
-                  retire_staging=True, block_inputs=True)
+                  retire_staging=True, block_inputs=block_inputs)
         timing['guest_seconds'] = time.monotonic() - before
     before = time.monotonic()
     manifest = collect(args.run, args.output, args.native, args.objtool, args.config,

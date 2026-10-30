@@ -1475,6 +1475,7 @@ One section per trap or learned fact; related records share a topic file. Read a
 - [A nested timeout left two completed QEMU guests alive](lessons/nested-timeout-process-group-cleanup.md) — Nested timeout groups require cleanup of the actual owned guest.
 - [A queued experiment worker vanished without an exit record](lessons/unrecorded-orchestrator-termination.md) — Durable phase outcomes enabled bounded resume without inventing a stopping cause.
 - [A control attempt failed before constructing its guest image](lessons/undiagnosed-initramfs-preparation-failure.md) — A pre-guest initramfs failure remains undiagnosed and cannot become a verifier verdict.
+- [Guest input disks need built-in drivers](lessons/guest-input-disk-needs-built-in-drivers.md) — Use the existing initramfs input path when the native guest lacks built-in virtio block drivers; a halted QEMU process is not export progress.
 - [The guest root did not provide a writable mountpoint parent](lessons/guest-mountpoint-parent.md) — Both VFS fixtures needed a writable guest parent; relocating scratch preserved ext4 but did not make later failed runs valid.
 - [A raw BTF fixture did not tell libbpf its pointer width](lessons/raw-btf-pointer-width-inference.md) — A custom integer name left architecture inference unknown despite a 64-bit host.
 - [An L1 image from another configuration had different source layouts](lessons/configured-btf-layout-cohort.md) — Reusing a NET-enabled build for NET-disabled canonical IR produced missing field descriptions.
