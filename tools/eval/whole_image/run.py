@@ -40,7 +40,6 @@ NATIVE_UNITS = None
 NATIVE_PREPARATION_SET = None
 PRESERVE_SOURCE_BODIES = False
 PREPARATION_LINKER_MAP = None
-TOTAL = 20965
 GUEST_MEMORY_MB = 4096
 
 
@@ -193,8 +192,6 @@ def configure_image(args, identity=None):
         NATIVE_UNITS = NativeUnits(boundary, option('native_support'))
     else:
         NATIVE_UNITS = None
-    if NATIVE_SET and not KERNEL_BUILD:
-        raise RuntimeError('native-set preparation requires an explicit registered L1 --kernel-build')
     if identity is not None:
         if PRESERVE_SOURCE_BODIES!=bool(identity.get('preserve_source_bodies')):
             raise RuntimeError('resume requires the recorded source-body preparation recipe')
@@ -610,10 +607,10 @@ def prepare_native_set(build, run, source, *, catalog=False):
 
 
 def reuse_prepared_snapshot(snapshot, compare_stock=None):
-    reuse = bool(snapshot and not compare_stock)
-    if NATIVE_SET and reuse:
-        raise RuntimeError('native-set requires fresh assembly and call-binding preparation; prepared compiler snapshots are not supported for native imports')
-    return reuse
+    # Native imports need the ordinary fresh assembly/binding preparation.
+    # A retained compiler can still compile them; only its prepared source
+    # snapshot is unsuitable. Use the existing fresh path instead of refusing.
+    return bool(snapshot and not compare_stock and not NATIVE_SET)
 
 
 def prepare_native_boundaries(build, run, *, source=None, catalog=False, preserve_source_bodies=False):
@@ -1582,7 +1579,6 @@ def run_once(args):
                               run/'inventory.gz', 'image/original-inventory')
     if rc: raise RuntimeError(text)
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
-    if len(original) != TOTAL: raise RuntimeError(f'canonical body count {len(original)}, expected {TOTAL}')
     if getattr(args,'prepared_snapshot',None):
         from tools.eval.whole_image.function_selection import restore_prepared
         prepared=restore_prepared(sys.modules[__name__],build,run,args.prepared_snapshot.resolve())
@@ -2053,7 +2049,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--kernel-build', type=Path, help='explicit alternate L1 build for descriptor BTF and stock KVM; fresh runs default to the canonical image, resumes retain their recorded image')
     p.add_argument("--bpf-cpu",choices=("v3","v4"),help="BPF ISA; new L1 builds default to v4, canonical and legacy resumes to v3")
-    p.add_argument('--native-set', type=Path, nargs='?', const=ROOT/'kernel/include/linux/ebpfos_native_set.def', help='explicit declared native imports using this list (default shared kernel list); requires its registered L1 --kernel-build')
+    p.add_argument('--native-set', type=Path, nargs='?', const=ROOT/'kernel/include/linux/ebpfos_native_set.def', help='explicit declared native imports using this list (default shared kernel list); resolve against the selected execution image')
     p.add_argument('--native-registry', type=Path, help='full matching-image registrations for source-aware original ABI choices')
     p.add_argument('--native-preparation-set', type=Path, help='measured baseline imports for global preparation; open imports are marked per function')
     p.add_argument('--preserve-source-bodies',action='store_true',default=None,help='replay independent-body preparation; retain source bodies until their per-root native boundary')

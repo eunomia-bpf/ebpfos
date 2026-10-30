@@ -73,8 +73,6 @@ def link(source, output, record, *, census=None, replacements=None, btf_ids=None
     # No generated stub or alternate execution path enters the image.
     existing = {name for _, name, _, _, _ in image.functions()}
     for entry in replacements or []:
-        if not entry.get('new'):
-            continue
         name = entry['function']
         if name in existing:
             # An earlier collection's absence flag is not a link-time limit.

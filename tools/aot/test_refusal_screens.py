@@ -38,6 +38,9 @@ ret
     records.write_text('program,index,tier,error,file,bytes\np,0,1,0,body.o,0\n')
     entries = manifest([records], native_image=native)
     assert entries == [dict(function='additional', object=str(body), tier='trusted', new=True)]
+    # A collection-time absence flag is optional metadata. A valid exported
+    # definition still reaches the final link when that old flag is absent.
+    entries[0].pop('new')
     linked = tmp_path/'combined.o'
     counts = link(native, linked, tmp_path/'tiers.csv', replacements=entries)
     assert counts['trusted'] == 1 and counts['native'] == 1
@@ -52,6 +55,7 @@ ret
     # A later native link can now contain a body absent at collection time.
     # Its old "new" label must not prevent the same original replacement.
     native_source.write_text('int resident(void){return 7;} int additional(int v){return v;}')
+    entries[0]['new'] = True
     current_native = tmp_path/'current-native.o'
     subprocess.run(['clang-18', '-c', '-ffunction-sections', '-fno-asynchronous-unwind-tables',
                     native_source, '-o', current_native], check=True)

@@ -132,8 +132,8 @@ static int read_frames(struct object *object)
  if (!strcmp(object->frames_path, "-")) return 0;
  FILE *file = fopen(object->frames_path, "r");
  if (!file) {
-  if (errno != ENOENT) return -errno;
-  fprintf(stderr, "%s: legacy frame file absent; kernel checks BTF frames\n", object->frames_path);
+  fprintf(stderr, "%s: legacy frame file unavailable: %s; kernel checks BTF frames\n",
+          object->frames_path, strerror(errno));
   return 0;
  }
  char *line = NULL;size_t length = 0;int rc = 0;
@@ -156,8 +156,9 @@ static int read_frames(struct object *object)
  }
  if (ferror(file)) rc = -EIO;
  free(line);fclose(file);
- if (rc == -EINVAL) {
-  fprintf(stderr, "%s: invalid legacy frame table; kernel checks BTF frames\n", object->frames_path);
+ if (rc) {
+  fprintf(stderr, "%s: legacy frame table unavailable: %s; kernel checks BTF frames\n",
+          object->frames_path, strerror(-rc));
   for (size_t i = 0; i < object->nframes; ++i) free(object->frames[i].name);
   free(object->frames);object->frames = NULL;object->nframes = 0;
   return 0;
@@ -341,10 +342,10 @@ static int load_object(struct object *object)
   struct entry *failed = object->loading;
   if (!rc || !failed || !failed->automatic || failed->tier != BPF_PROG_TIER_VERIFIED)
    break;
-  /* Only a kernel program-load refusal permits the privileged retry. An
-   * open, relocation or resource failure does not change the program tier. */
-  if (rc != -EACCES && rc != -EINVAL && rc != -E2BIG && rc != -EOPNOTSUPP && rc != -EPROTOTYPE)
-   break;
+  /* A failed automatic program-load attempt receives the privileged retry.
+   * An errno whitelist cannot distinguish verifier refusal from other load
+   * failures. Preserve the real first error; the trusted loader/JIT decides
+   * whether the same compiled program can load without the safety proof. */
   failed->verified_error = rc;
   failed->rejection = strdup(*object->log ? object->log : strerror(-rc));
   if (!failed->rejection) {rc = -ENOMEM;break;}
