@@ -2158,3 +2158,255 @@ utc,test,observation,raw
 2026-10-30T07:01:58.117353+00:00,native comparison,compare name=static_key input=1 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/native-rejection-kvm
 2026-10-30T07:01:58.117359+00:00,native comparison,compare name=static_key input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/native-rejection-kvm
 2026-10-30T07:01:58.117365+00:00,native comparison,compare name=static_key input=1024 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/native-rejection-kvm
+2026-10-30T08:05:25.146362+00:00,native comparison,normal name=accumulator_choice rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146405+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146412+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146416+00:00,native comparison,load name=accumulator_choice fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146421+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146430+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146435+00:00,native comparison,compare name=accumulator_choice input=0 enabled=0 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146441+00:00,native comparison,compare name=accumulator_choice input=1 enabled=0 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146446+00:00,native comparison,compare name=accumulator_choice input=19 enabled=0 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146451+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=0 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146456+00:00,native comparison,compare name=accumulator_choice input=0 enabled=1 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146461+00:00,native comparison,compare name=accumulator_choice input=1 enabled=1 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146466+00:00,native comparison,compare name=accumulator_choice input=19 enabled=1 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146471+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=1 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146475+00:00,native comparison,normal name=alternative rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146480+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146485+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146488+00:00,native comparison,load name=alternative fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146493+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146501+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146507+00:00,native comparison,compare name=alternative input=0 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146512+00:00,native comparison,compare name=alternative input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146516+00:00,native comparison,compare name=alternative input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146521+00:00,native comparison,compare name=alternative input=1024 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146526+00:00,native comparison,compare name=alternative input=0 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146531+00:00,native comparison,compare name=alternative input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146535+00:00,native comparison,compare name=alternative input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146540+00:00,native comparison,compare name=alternative input=1024 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146544+00:00,native comparison,normal name=atomic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146549+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146558+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146563+00:00,native comparison,load name=atomic fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146568+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146572+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146576+00:00,native comparison,compare name=atomic input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146586+00:00,native comparison,compare name=atomic input=1 enabled=0 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146591+00:00,native comparison,compare name=atomic input=19 enabled=0 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146595+00:00,native comparison,compare name=atomic input=1024 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146600+00:00,native comparison,compare name=atomic input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146605+00:00,native comparison,compare name=atomic input=1 enabled=1 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146610+00:00,native comparison,compare name=atomic input=19 enabled=1 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146615+00:00,native comparison,compare name=atomic input=1024 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146619+00:00,native comparison,normal name=barrier rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146624+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146629+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146632+00:00,native comparison,load name=barrier fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146637+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146641+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.146644+00:00,native comparison,compare name=barrier input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363438+00:00,native comparison,compare name=barrier input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363488+00:00,native comparison,compare name=barrier input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363495+00:00,native comparison,compare name=barrier input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363507+00:00,native comparison,compare name=barrier input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363512+00:00,native comparison,compare name=barrier input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363517+00:00,native comparison,compare name=barrier input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363522+00:00,native comparison,compare name=barrier input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363527+00:00,native comparison,normal name=binding rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363533+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363538+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363542+00:00,native comparison,load name=binding fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363551+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363558+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363562+00:00,native comparison,compare name=binding input=0 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363566+00:00,native comparison,compare name=binding input=1 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363571+00:00,native comparison,compare name=binding input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363576+00:00,native comparison,compare name=binding input=1024 enabled=0 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363588+00:00,native comparison,compare name=binding input=0 enabled=1 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363598+00:00,native comparison,compare name=binding input=1 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363608+00:00,native comparison,compare name=binding input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363618+00:00,native comparison,compare name=binding input=1024 enabled=1 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363628+00:00,native comparison,normal name=constraint_columns rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363634+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363639+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363643+00:00,native comparison,load name=constraint_columns fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363648+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363652+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363656+00:00,native comparison,compare name=constraint_columns input=0 enabled=0 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363661+00:00,native comparison,compare name=constraint_columns input=1 enabled=0 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363666+00:00,native comparison,compare name=constraint_columns input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363678+00:00,native comparison,compare name=constraint_columns input=1024 enabled=0 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363690+00:00,native comparison,compare name=constraint_columns input=0 enabled=1 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363701+00:00,native comparison,compare name=constraint_columns input=1 enabled=1 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363707+00:00,native comparison,compare name=constraint_columns input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363712+00:00,native comparison,compare name=constraint_columns input=1024 enabled=1 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363721+00:00,native comparison,normal name=cpuid rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363728+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363733+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363736+00:00,native comparison,load name=cpuid fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363741+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363746+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363750+00:00,native comparison,compare name=cpuid input=0 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363755+00:00,native comparison,compare name=cpuid input=1 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363760+00:00,native comparison,compare name=cpuid input=19 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363765+00:00,native comparison,compare name=cpuid input=1024 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363783+00:00,native comparison,compare name=cpuid input=0 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363790+00:00,native comparison,compare name=cpuid input=1 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363795+00:00,native comparison,compare name=cpuid input=19 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363838+00:00,native comparison,compare name=cpuid input=1024 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363846+00:00,native comparison,normal name=exception rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363851+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363856+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363864+00:00,native comparison,load name=exception fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363895+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363905+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363919+00:00,native comparison,compare name=exception input=0 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363924+00:00,native comparison,compare name=exception input=1 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363930+00:00,native comparison,compare name=exception input=19 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363935+00:00,native comparison,compare name=exception input=1024 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363940+00:00,native comparison,compare name=exception input=0 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363944+00:00,native comparison,compare name=exception input=1 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363955+00:00,native comparison,compare name=exception input=19 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363960+00:00,native comparison,compare name=exception input=1024 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363965+00:00,native comparison,normal name=flag_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363970+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363975+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363979+00:00,native comparison,load name=flag_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363983+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363988+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.363995+00:00,native comparison,compare name=flag_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364002+00:00,native comparison,compare name=flag_goto input=1 enabled=0 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364007+00:00,native comparison,compare name=flag_goto input=19 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364011+00:00,native comparison,compare name=flag_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364016+00:00,native comparison,compare name=flag_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364021+00:00,native comparison,compare name=flag_goto input=1 enabled=1 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364026+00:00,native comparison,compare name=flag_goto input=19 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364030+00:00,native comparison,compare name=flag_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364035+00:00,native comparison,normal name=high_byte rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364046+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364051+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364055+00:00,native comparison,load name=high_byte fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364059+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364064+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364068+00:00,native comparison,compare name=high_byte input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364072+00:00,native comparison,compare name=high_byte input=1 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364077+00:00,native comparison,compare name=high_byte input=19 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364082+00:00,native comparison,compare name=high_byte input=1024 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364086+00:00,native comparison,compare name=high_byte input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364091+00:00,native comparison,compare name=high_byte input=1 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364101+00:00,native comparison,compare name=high_byte input=19 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364114+00:00,native comparison,compare name=high_byte input=1024 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364121+00:00,native comparison,normal name=irq rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364126+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364131+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364134+00:00,native comparison,load name=irq fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364139+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364144+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364172+00:00,native comparison,compare name=irq input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364179+00:00,native comparison,compare name=irq input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364183+00:00,native comparison,compare name=irq input=19 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364188+00:00,native comparison,compare name=irq input=1024 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364192+00:00,native comparison,compare name=irq input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364196+00:00,native comparison,compare name=irq input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364201+00:00,native comparison,compare name=irq input=19 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364205+00:00,native comparison,compare name=irq input=1024 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364209+00:00,native comparison,normal name=legacy_registers rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364214+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364218+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364222+00:00,native comparison,load name=legacy_registers fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364231+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364240+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364252+00:00,native comparison,compare name=legacy_registers input=0 enabled=0 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364257+00:00,native comparison,compare name=legacy_registers input=1 enabled=0 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364261+00:00,native comparison,compare name=legacy_registers input=19 enabled=0 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364266+00:00,native comparison,compare name=legacy_registers input=1024 enabled=0 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364270+00:00,native comparison,compare name=legacy_registers input=0 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364275+00:00,native comparison,compare name=legacy_registers input=1 enabled=1 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364279+00:00,native comparison,compare name=legacy_registers input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364288+00:00,native comparison,compare name=legacy_registers input=1024 enabled=1 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364302+00:00,native comparison,normal name=memory_high rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364307+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364311+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364314+00:00,native comparison,load name=memory_high fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364319+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364323+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364326+00:00,native comparison,compare name=memory_high input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364331+00:00,native comparison,compare name=memory_high input=1 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364341+00:00,native comparison,compare name=memory_high input=19 enabled=0 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364346+00:00,native comparison,compare name=memory_high input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364350+00:00,native comparison,compare name=memory_high input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364355+00:00,native comparison,compare name=memory_high input=1 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364359+00:00,native comparison,compare name=memory_high input=19 enabled=1 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364363+00:00,native comparison,compare name=memory_high input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364368+00:00,native comparison,normal name=msr rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364373+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364377+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364386+00:00,native comparison,load name=msr fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364391+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364396+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364403+00:00,native comparison,compare name=msr input=0 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364412+00:00,native comparison,compare name=msr input=1 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364418+00:00,native comparison,compare name=msr input=19 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364422+00:00,native comparison,compare name=msr input=1024 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364427+00:00,native comparison,compare name=msr input=0 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364431+00:00,native comparison,compare name=msr input=1 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364440+00:00,native comparison,compare name=msr input=19 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364467+00:00,native comparison,compare name=msr input=1024 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364476+00:00,native comparison,normal name=register_map rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364485+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364489+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364493+00:00,native comparison,load name=register_map fd=6 frame=8 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364497+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364501+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364504+00:00,native comparison,compare name=register_map input=0 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364509+00:00,native comparison,compare name=register_map input=1 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364520+00:00,native comparison,compare name=register_map input=19 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364527+00:00,native comparison,compare name=register_map input=1024 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364531+00:00,native comparison,compare name=register_map input=0 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364536+00:00,native comparison,compare name=register_map input=1 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364540+00:00,native comparison,compare name=register_map input=19 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364545+00:00,native comparison,compare name=register_map input=1024 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364549+00:00,native comparison,normal name=scratch_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364554+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364563+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364568+00:00,native comparison,load name=scratch_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364572+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364576+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364579+00:00,native comparison,compare name=scratch_goto input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364584+00:00,native comparison,compare name=scratch_goto input=1 enabled=0 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364588+00:00,native comparison,compare name=scratch_goto input=19 enabled=0 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364593+00:00,native comparison,compare name=scratch_goto input=1024 enabled=0 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364597+00:00,native comparison,compare name=scratch_goto input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364602+00:00,native comparison,compare name=scratch_goto input=1 enabled=1 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364606+00:00,native comparison,compare name=scratch_goto input=19 enabled=1 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364610+00:00,native comparison,compare name=scratch_goto input=1024 enabled=1 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364621+00:00,native comparison,normal name=sections rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364626+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364630+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364633+00:00,native comparison,load name=sections fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364638+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364642+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364645+00:00,native comparison,compare name=sections input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364655+00:00,native comparison,compare name=sections input=1 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364660+00:00,native comparison,compare name=sections input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364664+00:00,native comparison,compare name=sections input=1024 enabled=0 native=1028 actual=1028 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364669+00:00,native comparison,compare name=sections input=0 enabled=1 native=5 actual=5 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364675+00:00,native comparison,compare name=sections input=1 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364685+00:00,native comparison,compare name=sections input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364694+00:00,native comparison,compare name=sections input=1024 enabled=1 native=1032 actual=1032 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364704+00:00,native comparison,normal name=static_key rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364711+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364715+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364718+00:00,native comparison,load name=static_key fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364723+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364727+00:00,native comparison,,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364745+00:00,native comparison,compare name=static_key input=0 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364758+00:00,native comparison,compare name=static_key input=1 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364763+00:00,native comparison,compare name=static_key input=19 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364768+00:00,native comparison,compare name=static_key input=1024 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364772+00:00,native comparison,compare name=static_key input=0 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364777+00:00,native comparison,compare name=static_key input=1 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364781+00:00,native comparison,compare name=static_key input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm
+2026-10-30T08:05:25.364785+00:00,native comparison,compare name=static_key input=1024 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/backend-outcomes-kvm

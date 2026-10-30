@@ -1,0 +1,11 @@
+--- a/llvm/lib/Target/BPF/BPFISelLowering.cpp
++++ b/llvm/lib/Target/BPF/BPFISelLowering.cpp
+@@ -314,7 +314,7 @@
+ SDValue BPFTargetLowering::LowerOperation(SDValue Op, SelectionDAG &DAG) const {
+   switch (Op.getOpcode()) {
+   default:
+-    report_fatal_error("unimplemented opcode: " + Twine(Op.getOpcode()));
++    report_fatal_error("unimplemented opcode: " + Twine(Op.getOpcode()), false);
+   case ISD::CTPOP:
+     return expandCTPOP(Op.getNode(), DAG);
+   case ISD::BR_CC:

@@ -146,12 +146,21 @@ cache or call-path check is introduced.
 
 The generic producer, JIT and AOT route execute the focused inline-assembly
 controls, including built-in boot execution and runtime patching. Compiler commits `9b02ccc74d`, `11802b0fb6` and `644205f471` are on local
-main. Kernel lifecycle/rejection companion `a99cb0d7e57b` is committed locally.
-The parent gitlink remains pinned until that kernel commit can be pushed.
+main. Kernel lifecycle/rejection companion `a99cb0d7e57b` is published and is
+an ancestor of the current parent gitlink.
 Additional compiler rule `1ece8a2b12` carries scalar accumulator constraints;
 `b8f9acb0a3` repairs the assembly-rejection outcome. Integration commits
 `4f533ca2b4` and `8664eea9a4` repair the approved preflight/padding retirement
 controls without adding a runtime path.
-Full repository verification remains pending. Pull cannot rebase across the
-shared dirty checkout, and both pushes fail because GitHub credentials are
-unavailable; raw failures are in `results/asm/*pull*.log` and `*push*.log`.
+The storage-fault recovery rebuilt the producer from its intact pinned cache;
+the new shared-C native/JIT run passes in `results/asm/backend-outcomes-kvm/`.
+The [backend-outcome PoC](../c5-backend-outcomes/analysis.md) also records the
+repaired ordinary rejection of unsupported custom operations.
+
+Full repository verification remains pending. The first completed shared run
+after recovery fails on stale integration fixtures and an independent storage
+expectation. Focused fixture repairs pass; the next full test is queued. GitHub
+pushes work again and the earlier root and kernel commits are published. Pull
+still cannot rebase across the shared dirty checkout; current publication logs
+are `results/asm/backend-outcomes-{pull,push,kernel-push}.log`. The earlier
+credential failures remain in the historical raw logs.

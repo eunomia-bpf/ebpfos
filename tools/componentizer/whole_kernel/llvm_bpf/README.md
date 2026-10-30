@@ -25,6 +25,14 @@ target is rebuilt; the remaining LLVM libraries are unchanged. The executable
 links the target and LLVM libraries statically, avoiding duplicate registration
 of the stock BPF target's options.
 
+Apply `backend-errors.patch` after `native-sequences.patch` for an explicit
+source directory; `auto` applies it in that order. It keeps unimplemented custom
+operations as ordinary LLVM emission errors, with their original diagnostic.
+The existing producer reports its body-error status, so a caller can retain the
+complete native function and continue compiling other functions. This changes
+no operation's availability;
+unexpected crashes and input or output failures keep their separate outcomes.
+
 Pass `auto` as the source directory to fetch only the pinned BPF target files,
 apply the compiler patches and build against the installed SDK. The source cache and
 build output remain in the chosen build directory; an explicit source directory

@@ -1,0 +1,8 @@
+utc,test,verdict,observation,raw
+2026-10-30T08:07:55.434483+00:00,baseline custom operation,backend abort,SIGABRT; LLVM ERROR: unimplemented opcode: 21,results/asm/unsupported-frame-before.json
+2026-10-30T08:07:55.434483+00:00,repaired custom operation,body rejection,status 8; same original LLVM diagnostic,results/asm/unsupported-frame-after.json
+2026-10-30T08:07:55.434483+00:00,compiler and shared-emitter controls,pass,rejection retains diagnostic; partial output removed; following supported function emits,results/asm/backend-outcomes-unit.log
+2026-10-30T08:07:55.434483+00:00,pipeline boundary controls,pass,input and process failures remain pipeline bugs,results/asm/backend-outcomes-boundary-unit-retry.log
+2026-10-30T08:07:55.434483+00:00,native versus trusted JIT,pass,shared C effects match; module loads and retires,results/asm/backend-outcomes-kvm/run/check.stdout.gz
+2026-10-30T08:21:56.585472+00:00,integration fixture repair,pass,"current load tables, source recipe and pipeline dependency supplied; production checks unchanged",results/asm/backend-outcomes-integration-retry.log
+2026-10-30T08:21:56.585472+00:00,first full shared make test,fail,stale integration fixtures and independent storage-symbol expectation; own full run queued,results/storage-symbols/make-test-post-crash-venv.log

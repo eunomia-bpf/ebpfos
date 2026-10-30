@@ -1,0 +1,31 @@
+{
+  "question": "Can an unsupported custom BPF operation reject only its function without aborting the caller, while retaining the raw LLVM diagnostic?",
+  "class_source": "experiments/p-compiler/c5/class-order.csv: codegen: unimplemented opcode; retained ranking, not a new coverage measurement",
+  "compiler": "/workspaces/asm-inputs/build/bpf-codegen",
+  "compiler_identity": "LLVM 18.1.3 with the repository upstream BPF patches and upstream x86 MC assembler",
+  "build": "/workspaces/asm-inputs/build",
+  "rule": "BPFTargetLowering::LowerOperation default rejection uses report_fatal_error with crash diagnostics disabled; the existing producer fatal handler returns body-emission status 8",
+  "backend_inputs": [
+    "valid llvm.frameaddress depth-one IR",
+    "valid llvm.returnaddress IR",
+    "intentional native assembler error",
+    "following supported scalar function"
+  ],
+  "shared_source": "runtime/tests/fixtures/inlineasm_cases.h",
+  "guest_image": "/workspaces/inlineasm-inputs/transport/bzImage",
+  "kernel_build": "/workspaces/asmjit-inputs/build",
+  "kernel_identity": "Prepared Linux 7.1.8+ #3 SMP PREEMPT Fri Oct 30 01:25:40 UTC 2026; modified predecessor guest, not a clean current kernel HEAD",
+  "guest": "real KVM, host CPU, 4 vCPUs, 2048 MiB, noapic, BusyBox initramfs",
+  "raw": "results/asm",
+  "build_command": "cmake -S tools/componentizer/whole_kernel/llvm_bpf -B /workspaces/asm-inputs/build -DLLVM_BPF_SOURCE=auto && cmake --build /workspaces/asm-inputs/build --target bpf-codegen -j2",
+  "focused_command": "WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/asm-inputs/build/bpf-codegen /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q tools/componentizer/whole_kernel/test_native_sequences.py tools/componentizer/whole_kernel/test_native_sequence_inputs.py",
+  "boundary_command": "PYTHONPATH=/workspaces/repository/tools/eval/whole_image:/workspaces/repository /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q runtime/tests/test_pipeline_decisions.py tools/eval/whole_image/test_pipeline_outcomes.py",
+  "kvm_command": "python3 -m tools.componentizer.whole_kernel.native_sequence_kvm --compiler /workspaces/asm-inputs/build/bpf-codegen --kernel-build /workspaces/asmjit-inputs/build --image /workspaces/inlineasm-inputs/transport/bzImage --inputs /workspaces/asm-inputs/codegen-kvm --work /workspaces/asm-inputs/build/kvm-control --output results/asm/backend-outcomes-kvm --csv experiments/p-compiler/c6/results.csv",
+  "full_test_raw": "results/asm/make-test-backend-outcomes-recovery2.log",
+  "coverage": "MEASURE owns whole-image acceptance; no gain or coverage is claimed",
+  "recovery": "Recreated the empty untracked backend-errors.patch and regenerated empty native-BPF build sources from the intact pinned upstream cache after the October 30 workspace restart. Interrupted jobs were rerun.",
+  "integration_command": "PYTHONPATH=/workspaces/repository/tools/eval/whole_image:/workspaces/repository /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q tools/eval/whole_image/test_cache.py tools/eval/whole_image/test_image.py tools/aot/test_refusal_screens.py tools/aot/test_section_metadata.py",
+  "first_full_shared_raw": "results/storage-symbols/make-test-post-crash-venv.log",
+  "interrupted_full_test_raw": "results/asm/make-test-backend-outcomes-recovery.log",
+  "interrupted_full_test_status": "No exit receipt and no live process at 08:38; log empty; no completion credit"
+}

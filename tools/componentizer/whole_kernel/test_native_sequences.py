@@ -10,26 +10,32 @@ from tools.aot.elf import ELF
 HEADER = struct.Struct('<IIHH7I4H4I')
 
 
-def test_native_assembly_rejection_is_a_backend_outcome(tmp_path):
+@pytest.mark.parametrize('declarations, result_type, body, expected', [
+    ('', 'i64', 'call void asm sideeffect ".error \\22intentional native assembler rejection\\22", ""()\n ret i64 0',
+     'intentional native assembler rejection'),
+    ('declare ptr @llvm.frameaddress.p0(i32 immarg)', 'ptr',
+     '%frame = call ptr @llvm.frameaddress.p0(i32 1)\n ret ptr %frame',
+     'unimplemented opcode:'),
+    ('declare ptr @llvm.returnaddress(i32 immarg)', 'ptr',
+     '%address = call ptr @llvm.returnaddress(i32 0)\n ret ptr %address',
+     'unimplemented opcode:'),
+])
+def test_backend_rejection_is_a_body_outcome(tmp_path, declarations, result_type, body, expected):
     from runtime.link.pipeline import BackendFailure, emit
 
     compiler = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
     if not compiler:
         pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN to the C6 LLVM BPF target')
     source, output = tmp_path/'bad.ll', tmp_path/'program.o'
-    source.write_text('''target triple = "bpf"
-target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
-define i64 @bad() {
- call void asm sideeffect ".error \\22intentional native assembler rejection\\22", ""()
- ret i64 0
-}
-''')
+    source.write_text('target triple = "bpf"\n'
+        'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\n' +
+        declarations + '\ndefine ' + result_type + ' @bad() {\n ' + body + '\n}\n')
     with pytest.raises(BackendFailure) as rejected:
         emit(tmp_path, source, output, codegen=compiler)
     assert rejected.value.returncode == 8
     diagnostic = (tmp_path/'codegen.log').read_text()
-    assert 'intentional native assembler rejection' in diagnostic
-    assert 'LLVM ERROR: x86 native sequence:' in diagnostic
+    assert expected in diagnostic
+    assert 'LLVM ERROR:' in diagnostic
     assert not output.exists()
 
     # The caller can continue emitting other complete functions after the

@@ -2181,6 +2181,7 @@ Prepare configured source units and compiler inputs; shared image and evaluation
 | pointer_tag.generated.h | [tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer_tag.generated.h](../tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer_tag.generated.h) | Generated pointer tag definitions consumed by compiler controls; not a second source implementation. |
 | CMakeLists.txt | [tools/componentizer/whole_kernel/llvm_bpf/CMakeLists.txt](../tools/componentizer/whole_kernel/llvm_bpf/CMakeLists.txt) | Input table for llvm bpf: CMakeLists. |
 | README.md | [tools/componentizer/whole_kernel/llvm_bpf/README.md](../tools/componentizer/whole_kernel/llvm_bpf/README.md) | Documentation: README |
+| backend-errors.patch | [tools/componentizer/whole_kernel/llvm_bpf/backend-errors.patch](../tools/componentizer/whole_kernel/llvm_bpf/backend-errors.patch) | Keep expected BPF operation rejections as ordinary compiler outcomes with their raw diagnostics. |
 | bit-counts.patch | [tools/componentizer/whole_kernel/llvm_bpf/bit-counts.patch](../tools/componentizer/whole_kernel/llvm_bpf/bit-counts.patch) | Retained upstream patch for bit counts. |
 | enum-forward.patch | [tools/componentizer/whole_kernel/llvm_bpf/enum-forward.patch](../tools/componentizer/whole_kernel/llvm_bpf/enum-forward.patch) | Retained upstream patch for enum forward. |
 | native-abi.patch | [tools/componentizer/whole_kernel/llvm_bpf/native-abi.patch](../tools/componentizer/whole_kernel/llvm_bpf/native-abi.patch) | Retained upstream patch for native abi. |

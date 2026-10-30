@@ -9,7 +9,7 @@
   "kernel_inputs": "/workspaces/asm-inputs/transport",
   "raw": "results/asm",
   "coverage": "MEASURE alone owns whole-image measurement; COMPILER reports focused mechanism controls.",
-  "status": "Focused compiler/JIT/AOT controls pass. Full suite failed on shared integration regressions; current focused retries pass and full retry is queued. Credentials block publication and gitlink update.",
+  "status": "Focused compiler/JIT/AOT controls pass. Fresh producer and shared-C KVM rerun pass after storage-fault recovery. First full shared run failed on integration fixtures; focused repairs pass and own full test remains queued. GitHub publication works again.",
   "shared_source": "runtime/tests/fixtures/inlineasm_cases.h",
   "unit_environment": {
     "WK_NATIVE_SEQUENCE_CODEGEN": "/workspaces/asm-inputs/build/bpf-codegen"
@@ -18,7 +18,7 @@
   "kernel_identity": "Linux 7.1.8+ #3 SMP PREEMPT Fri Oct 30 01:25:40 UTC 2026 x86_64; modified ASMJIT guest, not claimed as a clean source snapshot",
   "kernel_config": "/workspaces/asmjit-inputs/kernel.config",
   "guest": "KVM, host CPU, 4 vCPUs, 2048 MiB, noapic",
-  "kvm_raw": "results/asm/native-rejection-kvm",
+  "kvm_raw": "results/asm/backend-outcomes-kvm",
   "kvm_command": [
     "python3",
     "-m",
@@ -39,16 +39,17 @@
     "experiments/p-compiler/c6/results.csv"
   ],
   "make_test": {
-    "status": "Completed run failed on shared libbpf and integration regressions. Focused current compiler/CLI retries pass; full retry invoked, no full pass claimed.",
+    "status": "Fresh full shared run failed on stale integration fixtures and an independent storage-symbol expectation. Focused fixture repairs pass. Own full test queued; no full pass claimed.",
     "raw": "results/asm/make-test-continue.log",
     "command": "PYTEST_ADDOPTS=\"-n 4 --dist=loadscope\" make -j2 test PYTHON=/workspaces/u-inputs/test-venv/bin/python LIT_JOBS=4 LIT=\"env -u PYTEST_ADDOPTS /workspaces/u-inputs/test-venv/bin/python -c 'import multiprocessing; multiprocessing.set_start_method(\"spawn\"); from lit.main import main; main()'\"",
     "earlier_host_retry": "results/asm/shared-host-retry.log",
-    "retry_raw": "results/asm/make-test-repaired.log",
+    "retry_raw": "results/asm/make-test-backend-outcomes-recovery2.log",
     "current_compiler_retry": "results/asm/shared-compiler-retry.log",
     "current_cli_retry": "results/asm/frontier-import-retry.log",
     "current_host_retry": "results/asm/shared-host-current-retry.log",
     "current_epoch_retry": "results/asm/epoch-no-padding-retry.log",
-    "current_callback_retry": "results/asm/current-callback-retry.log"
+    "current_callback_retry": "results/asm/current-callback-retry.log",
+    "fixture_retry_raw": "results/asm/backend-outcomes-integration-retry.log"
   },
   "shared_inputs": "/workspaces/asm-inputs/codegen-kvm",
   "aot_unit_raw": "results/asm/combined-unit.log",
@@ -74,12 +75,12 @@
     "--output",
     "results/asm/aot-boot-annotations"
   ],
-  "pending_kernel_commit": "a99cb0d7e57bcb6d7042c112bf1591fb2bc66495",
   "annotation_regression_raw": "results/asm/nonalloc-before.log",
   "compiler_source": "/workspaces/asm-inputs/build/native-BPF",
   "accumulator_unit_raw": "results/asm/accumulator-unit.log",
   "accumulator_kvm_raw": "results/asm/accumulator-kvm-corrected",
   "native_rejection_unit_raw": "results/asm/native-rejection-unit.log",
   "native_rejection_before": "results/asm/native-rejection-before.json",
-  "current_libbpf_kvm_raw": "results/asm/current-libbpf-runtime"
+  "current_libbpf_kvm_raw": "results/asm/current-libbpf-runtime",
+  "publication": "Earlier root and kernel commits are published. Kernel lifecycle companion is an ancestor of the current parent gitlink. Pull --rebase still refuses the shared dirty tree."
 }
