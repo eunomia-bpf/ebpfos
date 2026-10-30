@@ -1,0 +1,419 @@
+"""Measure one AOT image; compiler and loading decisions belong to AOTALL.
+
+The denominator is C function definitions in the configured ELF image.
+Component copies and compiler-generated aliases never enlarge it.
+"""
+import argparse
+from collections import Counter, defaultdict
+import csv
+from datetime import datetime, timezone
+import gzip
+import io
+import json
+import posixpath
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+from tools.aot.link import read_tiers, write_tiers
+from tools.aot.elf import ELF
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def read(path):
+    path = Path(path)
+    data = path.read_bytes()
+    return (gzip.decompress(data) if path.suffix == '.gz' else data).decode()
+
+
+def table(path, delimiter=','):
+    return list(csv.DictReader(io.StringIO(read(path)), delimiter=delimiter))
+
+
+def done_items(path):
+    return sorted(re.findall(r'^\| (\w+) \| \*\*Done\b', read(path), re.M))
+
+
+def command(module, options):
+    argv = [sys.executable, '-m', module]
+    for key, value in options.items():
+        if value is False or value is None:
+            continue
+        argv.append('--'+key.replace('_', '-'))
+        if value is not True:
+            argv.append(str(value))
+    return argv
+
+
+def memory_record(raw, stage):
+    memory = subprocess.check_output(['free', '-g'], text=True)
+    (raw/(stage+'-memory.txt')).write_text(memory)
+    if int(memory.splitlines()[1].split()[-1]) < 6:
+        raise RuntimeError('Less than 6 GB available; memory-heavy step was not started')
+
+
+def run_step(raw, stage, argv, *, resume=False):
+    status_path = raw/(stage+'-status.json')
+    if resume and status_path.exists():
+        status = json.loads(status_path.read_text())
+        if status['returncode']:
+            raise RuntimeError(f'{stage} exited {status["returncode"]}; see {raw / (stage+".log")}')
+        return
+    memory_record(raw, stage)
+    (raw/(stage+'-command.json')).write_text(json.dumps(argv, indent=2)+'\n')
+    before = time.monotonic()
+    print(stage+': '+ ' '.join(map(str, argv)), flush=True)
+    with (raw/(stage+'.log')).open('w') as log:
+        result = subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+    status = dict(returncode=result.returncode, seconds=time.monotonic()-before)
+    (raw/(stage+'-status.json')).write_text(json.dumps(status)+'\n')
+    if result.returncode:
+        raise RuntimeError(f'{stage} exited {result.returncode}; see {raw / (stage+".log")}')
+
+
+def compiler_rows(census):
+    # The shared report still uses its library directory for sibling imports.
+    # Reuse its cause list instead of creating another compiler taxonomy.
+    prior_path = sys.path[:]
+    try:
+        sys.path.insert(0, str(Path(__file__).with_name('whole_image')))
+        from tools.eval.whole_image.report import compiler_cause
+    finally:
+        sys.path[:] = prior_path
+    rows = {row['function']: row for path in (Path(census)/'rows').glob('*.json.gz')
+            for row in [json.loads(read(path))]}
+    for row in rows.values():
+        if not row['compiled']:
+            row['measurement_compiler_cause'] = compiler_cause(row, row.get('compiler_message', ''))[0]
+    return rows
+
+
+def dwarf_definitions(lines):
+    """Read LLVM's decoded C subprogram records, including abstract origins."""
+    entries, current, language = {}, None, ''
+    for line in lines:
+        tag = re.match(r'^0x([0-9a-f]+):\s+(DW_TAG_\w+|NULL)', line)
+        if tag:
+            current = None
+            if tag[2] == 'DW_TAG_compile_unit':
+                language = ''
+                current = dict(kind='unit')
+            elif tag[2] == 'DW_TAG_subprogram':
+                current = dict(kind='function', language=language)
+                entries[int(tag[1], 16)] = current
+            continue
+        if current is None:
+            continue
+        if 'DW_AT_language' in line:
+            language = line.partition('(')[2].partition(')')[0]
+        for attr, key in [('name', 'name'), ('linkage_name', 'linkage'), ('decl_file', 'source')]:
+            match = re.search(r'DW_AT_'+attr+r'\s+\("(.*)"\)', line)
+            if match:
+                current[key] = match[1]
+        for attr, key in [('low_pc', 'address'), ('abstract_origin', 'origin'), ('specification', 'origin')]:
+            match = re.search(r'DW_AT_'+attr+r'\s+\(0x([0-9a-f]+)', line)
+            if match:
+                current[key] = int(match[1], 16)
+    result = []
+    for entry in entries.values():
+        if not entry.get('address') or entry['language'] not in {'DW_LANG_C', 'DW_LANG_C89', 'DW_LANG_C99', 'DW_LANG_C11', 'DW_LANG_C17'}:
+            continue
+        inherited, seen = {}, set()
+        parent = entry
+        while parent and id(parent) not in seen:
+            seen.add(id(parent))
+            inherited = dict(parent, **inherited)
+            parent = entries.get(parent.get('origin'))
+        if inherited.get('source') and not inherited['source'].endswith(('.S', '.s')):
+            result.append(inherited)
+    return result
+
+
+def image_definitions(image_path, inventory, dwarf_path, *, source_root=None, inventory_root='kernel-src'):
+    image = ELF(image_path, relocatable=False)
+    symbols, addresses = {}, defaultdict(list)
+    for _, name, section, address, _ in image.functions():
+        if image.sections[section].header[2] & 4 and not name.startswith('__pfx_'):
+            symbols[name] = address
+            addresses[address].append(name)
+    with Path(dwarf_path).open() as stream:
+        debug = dwarf_definitions(stream)
+    definitions = {}
+    for entry in debug:
+        candidates = addresses.get(entry['address'], [])
+        name = entry.get('linkage', entry.get('name'))
+        # A real C definition names its own symbol; other symbols at that
+        # address are aliases. LTO can rename a local symbol while its single
+        # concrete DWARF subprogram retains the original name.
+        if name not in candidates:
+            name = candidates[0] if len(candidates) == 1 else None
+        if name:
+            definitions[name] = dict(id=name, function=name, source=entry['source'])
+    # AOT can restore original C bodies absent from the optimised native text.
+    # The compiler's original definition inventory supplies those C origins.
+    for row in inventory:
+        name = row.get('native_entry') or row['function']
+        if name in symbols and row.get('source') and not row['source'].endswith(('.S', '.s')):
+            definitions.setdefault(name, dict(row, id=name, function=name))
+            if row.get('native_entry'):
+                definitions[name]['compiler_function'] = row['function']
+            native_prefix = str(source_root).rstrip('/')+'/' if source_root else ''
+            original_prefix = inventory_root.rstrip('/')+'/'
+            observed = definitions[name]['source']
+            if native_prefix and observed.startswith(native_prefix) and row['source'].startswith(original_prefix):
+                # The observed header-stub/winning-definition bug makes a
+                # same-name compiler receipt insufficient for this C body.
+                definitions[name]['source_mismatch'] = (
+                    posixpath.normpath(observed[len(native_prefix):]) !=
+                    posixpath.normpath(row['source'][len(original_prefix):]))
+    return [definitions[name] for name in sorted(definitions)]
+
+
+def cause_rows(config):
+    """Read actual preparation/export failures, without predicting admission."""
+    causes = {}
+    if config.get('preparation'):
+        for row in read_tiers(config['preparation']):
+            if row['status'] != 'prepared':
+                causes[row['function']] = 'preparation:'+row['status']
+    for source in config.get('export_records', []):
+        for row in read_tiers(source):
+            name = row['function']
+            if row.get('reason'):
+                causes[name] = row['reason']
+            elif row.get('object'):
+                causes.pop(name, None)
+    return causes
+
+
+def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=None):
+    installed = defaultdict(list)
+    for row in tiers:
+        installed[row['function']].append(row)
+    for definition in definitions:
+        name = definition['function']
+        source = compiled.get(definition.get('compiler_function', name))
+        mismatch = definition.get('source_mismatch', False)
+        emitted = int(source['compiled']) if source is not None and not mismatch else ''
+        # native_entry is an explicit producer mapping, never a guessed alias.
+        copies = installed.get(definition.get('native_entry') or name, [])
+        tier = (max((r['tier'] for r in copies),
+                    key={'verified': 0, 'trusted': 1, 'native': 2}.__getitem__)
+                if copies else 'absent')
+        cause = ''
+        if not booted:
+            cause = 'image_not_measured'
+        elif not copies:
+            cause = 'missing_image_tier_record'
+        elif tier == 'native':
+            if mismatch:
+                cause = 'source definition binding mismatch'
+            elif emitted == 0:
+                cause = source.get('measurement_compiler_cause', 'compiler:'+source['compiler_stage'])
+            else:
+                cause = causes.get(name, 'no_prepared_source_body')
+        elif tier == 'trusted':
+            cause = 'missing_recorded_diagnostic'
+        if booted and mismatch and tier in ('verified', 'trusted'):
+            tier, cause = 'unknown', 'source definition binding mismatch'
+        compiler_cause = ('source definition binding mismatch' if mismatch else
+                          'missing_current_compile_receipt' if source is None else
+                          source.get('measurement_compiler_cause', 'compiler:'+source.get('compiler_stage', 'unknown'))
+                          if not source['compiled'] else '')
+        yield dict(id=definition['id'], function=name, source=definition.get('source', ''),
+                   tier=tier if booted else 'unknown', cause=cause, compiler_cause=compiler_cause, compiled=emitted,
+                   running_ebpf=int(tier in ('verified', 'trusted')) if booted and tier != 'unknown' else '',
+                   verified=int(tier == 'verified') if booted and tier != 'unknown' else '',
+                   live_replaceable=(int(name in live and tier in ('verified', 'trusted'))
+                                     if live is not None and booted and tier != 'unknown' else ''))
+
+
+def summary_rows(rows, status):
+    def count(key):
+        return sum(r[key] for r in rows) if rows and all(r[key] != '' for r in rows) else ''
+    result = [dict(metric='definitions', cause='', value=len(rows) if rows else '', status=status)]
+    for metric, column in [('compiled', 'compiled'), ('running_ebpf_from_boot', 'running_ebpf'),
+                           ('verified', 'verified'), ('live_replaceable', 'live_replaceable')]:
+        result.append(dict(metric=metric, cause='', value=count(column), status=status))
+    native = Counter(r['cause'] for r in rows if r['tier'] == 'native')
+    result.append(dict(metric='native', cause='', value=sum(native.values()) if status == 'passed' else '', status=status))
+    result.extend(dict(metric='native_by_cause', cause=cause, value=value, status=status)
+                  for cause, value in native.most_common())
+    return result
+
+
+def compare_stderr(config, raw):
+    """The shared boot command compares stable stdout; also retain stderr parity."""
+    rows = []
+    for cycle in range(config.get('cycles', 3)):
+        for case in config['workloads']:
+            name = case['name']
+            native = read(raw/f'{cycle:02d}-native'/(name+'.stderr.gz'))
+            aot = read(raw/f'{cycle:02d}-aot'/(name+'.stderr.gz'))
+            rows.append(dict(cycle=cycle, workload=name, matched=int(native == aot)))
+    write_tiers(raw/'stderr-comparison.csv', rows)
+    if not all(row['matched'] for row in rows):
+        raise RuntimeError('AOT/native stderr mismatch; see '+str(raw/'stderr-comparison.csv'))
+
+
+def compare_diagnostics(spec, output):
+    """Join saved outcomes, including proof failures nested under trusted failures."""
+    old = {row['function'] for row in table(spec['old_bindings'])}
+    functions = {row['function']: row for line in read(spec['component_functions']).splitlines()
+                 for row in [json.loads(line)]}
+    w2 = ({r['function']: r for r in json.loads(read(spec['w2']))['functions']}
+          if spec.get('w2') else {})
+    contexts, diagnostics = set(), Counter()
+    for line in read(spec['components']).splitlines():
+        row = json.loads(line)
+        failure = row.get('failure')
+        while failure:
+            if failure['failure_class'] == 'program_context':
+                contexts.update(row['members'])
+                diagnostics[failure['diagnostic']] += 1
+            failure = failure.get('verified_failure')
+    rows = []
+    for name in sorted(old | contexts):
+        row = functions.get(name)
+        rows.append(dict(function=name, old_checked_binding=int(name in old),
+                         component_tier=row['tier'] if row else 'absent',
+                         w2_tier=w2[name]['tier'] if name in w2 else 'unrecorded',
+                         program_context=int(name in contexts)))
+    write_tiers(output/'diagnostic-functions.csv', rows)
+    counts = Counter(r['component_tier'] for r in rows if r['old_checked_binding'])
+    context_counts = Counter(functions[name]['tier'] for name in contexts)
+    joined = Counter(functions[name]['tier'] for name in contexts & old)
+    result = dict(old_bindings=len(old), old_component_tiers=dict(counts),
+                  program_context_functions=len(contexts), program_context_tiers=dict(context_counts),
+                  old_program_context_tiers=dict(joined),
+                  context_diagnostic_examples=diagnostics.most_common(5))
+    if w2:
+        result['old_w2_tiers'] = dict(Counter(w2[n]['tier'] if n in w2 else 'absent' for n in old))
+    (output/'diagnostics.json').write_text(json.dumps(result, indent=2)+'\n')
+    return result
+
+
+def measure(config, output, raw, *, completed=None, resume=False):
+    output, raw = Path(output), Path(raw)
+    raw.mkdir(parents=True, exist_ok=True)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    report = output.with_suffix('')
+    report.mkdir(parents=True, exist_ok=True)
+    snapshot = dict(config, completed_items=completed or [])
+    (report/'config.json').write_text(json.dumps(snapshot, indent=2)+'\n')
+    (raw/'config.json').write_text(json.dumps(snapshot, indent=2)+'\n')
+    inventory = table(config['definitions'], '\t')
+    compiled = compiler_rows(config['census'])
+    definition_image = config['native_vmlinux']
+    status, error, stage, tiers, definitions = 'failed', '', 'native-definitions', [], []
+    try:
+        run_step(raw, stage, [config.get('dwarfdump', 'llvm-dwarfdump-18'), '--debug-info',
+                             '--recurse-depth=1', config['native_vmlinux']], resume=resume)
+        origins = dict(source_root=config.get('native_source_root'),
+                       inventory_root=config.get('inventory_source_root', 'kernel-src'))
+        definitions = image_definitions(config['native_vmlinux'], inventory, raw/(stage+'.log'), **origins)
+        stage = 'export'
+        if config.get('export'):
+            run_step(raw, stage, command('tools.aot.census_export', config['export']), resume=resume)
+        stage = 'link'
+        run_step(raw, stage, command('tools.aot.build', config['link']), resume=resume)
+        stage = 'final-definitions'
+        run_step(raw, stage, [config.get('dwarfdump', 'llvm-dwarfdump-18'), '--debug-info',
+                             '--recurse-depth=1', config['boot']['aot_vmlinux']], resume=resume)
+        definition_image = config['boot']['aot_vmlinux']
+        definitions = image_definitions(definition_image, inventory, raw/'final-definitions.log', **origins)
+        stage = 'boot'
+        boot = config['boot']
+        # The shared boot tool reconciles final ELF definitions and the image's
+        # read-only tier table, then compares separate real KVM boots.
+        boot_path = raw/'boot.json'
+        boot_path.write_text(json.dumps(boot, indent=2)+'\n')
+        run_step(raw, stage, command('tools.aot.boot', dict(config=boot_path, out=raw/'boot')), resume=resume)
+        stage = 'comparison'
+        compare_stderr(boot, raw/'boot')
+        tiers = read_tiers(boot['tiers_csv'])
+        status = 'passed'
+    except (OSError, ValueError, RuntimeError) as failure:
+        error = str(failure)
+        print(error, file=sys.stderr, flush=True)
+    live = None
+    if status == 'passed' and config.get('live_replacements'):
+        # This is a completed publication/restore list for this measured image,
+        # not a component catalog's estimate of patchable entries.
+        live = {r['function'] for r in table(config['live_replacements'])}
+    rows = list(definition_rows(definitions, compiled, tiers, cause_rows(config),
+                                booted=status == 'passed', live=live))
+    timings = [json.loads(path.read_text())['seconds'] for path in raw.glob('*-status.json')
+               if 'seconds' in json.loads(path.read_text())]
+    seconds = sum(timings) if timings else ''
+    fields = ['record', 'metric', 'value', 'status', 'id', 'function', 'source', 'tier',
+              'cause', 'compiler_cause', 'compiled', 'running_ebpf', 'verified', 'live_replaceable', 'step_seconds']
+    summary = summary_rows(rows, status)
+    combined = [dict(record='summary', step_seconds=seconds, **r) for r in summary]
+    combined += [dict(record='function', status=status, **r) for r in rows]
+    write_tiers(output, [{key: r.get(key, '') for key in fields} for r in combined])
+    receipt = dict(status=status, stage=stage, error=error, raw=str(raw),
+                   definition_image=definition_image,
+                   step_seconds=seconds,
+                   completed_items=completed or [], timestamp=datetime.now(timezone.utc).isoformat())
+    (report/'result.json').write_text(json.dumps(receipt, indent=2)+'\n')
+    lane_csv = output.parent/'runs.csv'
+    runs = read_tiers(lane_csv) if lane_csv.exists() else []
+    counts = {r['metric']: r['value'] for r in summary if not r['cause']}
+    record = dict(run=output.stem, status=status, **counts, step_seconds=seconds, raw=str(raw))
+    runs = [r for r in runs if r['raw'] != str(raw)]+[record]
+    write_tiers(lane_csv, runs)
+    diagnostic = compare_diagnostics(config['diagnostics'], report) if config.get('diagnostics') else None
+    lines = ['# AOT measurement', '',
+             'Question: how many C definitions in the configured ELF image compile, run from boot, verify, and can be replaced live?', '',
+             'Setup: the compiler census, original definition inventory, native kernel, exporter, linker and workloads are named in [config.json](config.json). Raw commands, failures and KVM output: `'+str(raw)+'`.', '',
+             'Definition image: `'+str(definition_image)+'`. If linking fails, this is the native baseline; no completed AOT denominator is claimed.', '',
+             '| Measure | Definitions |', '|---|---:|']
+    for row in summary_rows(rows, status):
+        lines.append('| '+row['metric']+(' / '+row['cause'] if row['cause'] else '')+' | '+str(row['value'] if row['value'] != '' else 'unknown')+' |')
+    lines += ['', 'Result: '+status+'. '+error, '',
+              'Limits: installed eBPF from boot is image placement, not a call witness for every body. Missing compile or same-image live-publication evidence is unknown. Trusted code has no verifier safety claim. Other coverage reports are diagnostics with different inputs and counting units.']
+    if diagnostic:
+        lines += ['', 'The saved diagnostic join is in [diagnostics.json](diagnostics.json) and the bounded diagnostic CSV parts. It reruns no compiler or guest and establishes no causal delta.']
+    lines += ['', 'Conclusion: '+('The paired KVM workloads match; the table describes this image only.' if status == 'passed' else
+                                 'This attempt does not establish running-image coverage; the failed stage remains with its owning lane.'), '']
+    (report/'analysis.md').write_text('\n'.join(lines))
+    return 0 if status == 'passed' else 1
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', type=Path, default=ROOT/'experiments/measure/config.json')
+    parser.add_argument('--out', type=Path, default=ROOT/'experiments/measure')
+    parser.add_argument('--raw', type=Path)
+    parser.add_argument('--resume', action='store_true', help='finish reporting the latest attempt; reuse recorded stage outcomes')
+    args = parser.parse_args(argv)
+    config = json.loads(args.config.read_text())
+    completed = done_items(ROOT/'docs/implementation.md')
+    date = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+    args.out.mkdir(parents=True, exist_ok=True)
+    pattern = '????-??-??*/result.json' if args.resume else date+'*/result.json'
+    previous = sorted(args.out.glob(pattern))
+    if args.resume and not previous:
+        parser.error('no existing measurement attempt to resume')
+    if previous:
+        last = max((json.loads(path.read_text()) for path in previous), key=lambda r: r['timestamp'])
+        if args.resume:
+            receipt = next(p for p in previous if json.loads(p.read_text()) == last)
+            saved_config = json.loads((receipt.parent/'config.json').read_text())
+            return measure(saved_config, receipt.parent.with_suffix('.csv'), Path(last['raw']),
+                           completed=last['completed_items'], resume=True)
+        if not set(completed)-set(last['completed_items']):
+            print('Already measured today; no newly completed schedule item.')
+            return 0 if last['status'] == 'passed' else 1
+    suffix = '' if not previous else '-'+str(len(previous)+1).zfill(2)
+    name = date+suffix
+    raw = args.raw or ROOT/'results'/('measure-'+name)
+    return measure(config, args.out/(name+'.csv'), raw, completed=completed)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

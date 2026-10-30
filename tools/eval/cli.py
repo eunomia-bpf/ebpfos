@@ -25,8 +25,11 @@ def _select(argv, registry, prog, description):
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
-    name, args = _select(args, {**CENSUS, 'baseline': None},
+    name, args = _select(args, {**CENSUS, 'baseline': None, 'measure': None},
                          'python3 -m tools.eval', __doc__)
+    if name == 'measure':
+        from tools.eval.measure import main as measure
+        return measure(args)
     area, registry = 'whole_image', CENSUS
     display = name
     if name == 'baseline':

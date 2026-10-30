@@ -1,5 +1,39 @@
 # Evaluation tools
 
+`python3 -m tools.eval measure` measures the AOT image under
+[docs/measurement.md](../../docs/measurement.md). Component census, W2
+transactions and per-function census are diagnostics; their source, entry
+and copy counts do not establish execution from boot.
+
+The measurement config names the original C source inventory (`definitions`,
+a TSV with `id`, `function` and `source`), the current compiler census
+(`census`), the native ELF (`native_vmlinux`), AOT export options (`export`),
+normal Kbuild options (`link`) and the paired KVM workload config (`boot`).
+LLVM's decoded DWARF identifies C definitions in the ELF; source inventory
+rows also identify original C roots restored by AOT. Assembly sources,
+compiler-generated aliases and bodies absent from the ELF are excluded.
+An explicit inventory `native_entry` can record a producer's symbol mapping.
+Unmatched compiler receipts remain unknown. `native_source_root` and
+`inventory_source_root` let the report detect the observed header-stub versus
+winning-definition mismatch without changing which programs reach the tools.
+
+`export` may be omitted when AOTALL already exported that compile;
+`link.manifest` then selects its retained full manifest. `preparation` and
+`export_records` name actual failure CSVs. `live_replacements`, if supplied,
+is the completed same-image publication/restore list. Without that evidence
+the live-replaceable count stays unknown. The command calls the shared AOT
+export, link and KVM comparison tools and adds no admission decision.
+
+The dated CSV starts with the six summary records and native causes, followed
+by one `record=function` row per C definition. Numbered CSV parts stay below
+1 MB. A directory with the same date holds config, status and the PoC report.
+Raw commands and KVM output stay under `results/measure-<date>/`. The command
+runs again that day only after another schedule item is marked done.
+`--resume` completes reporting the latest attempt using saved stage outcomes;
+it uses that attempt's saved config across UTC dates and does not rerun a
+completed or failed guest. Optional saved-result diagnostic
+joins use the `diagnostics` config and do not rerun a compiler or guest.
+
 `python3 -m tools.eval --help` lists the census subcommands.
 `python3 -m tools.eval baseline --help` lists the six baseline subcommands.
 The files in `whole_image/` and `baselines/` are importable library modules.
