@@ -18,8 +18,7 @@ FIELDS = ('run', 'pti_requested', 'kind', 'mode', 'arm', 'container', 'verdict',
           'boundary_probe_ticks', 'instruction_probe_ticks', 'data_probe_ticks', 'raw')
 
 
-def read(directory, name):
-    return gzip.decompress((directory / (name + '.gz')).read_bytes()).decode()
+from tools.eval.ptview import read
 
 
 def table(directory, name):

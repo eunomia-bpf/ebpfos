@@ -21,10 +21,7 @@ CPP = re.compile(r'throw\s|report_fatal_error|emitError|\b(?:refuse|reject|fail)
 LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"|\'((?:[^\'\\]|\\.)*)\'')
 
 
-def read(path):
-    path = Path(path)
-    data = path.read_bytes()
-    return gzip.decompress(data).decode(errors='replace') if path.suffix == '.gz' else data.decode(errors='replace')
+from tools.eval.whole_image.running_coverage import read
 
 
 def literals(text):

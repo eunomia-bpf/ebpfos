@@ -2646,8 +2646,8 @@ python3 -m tools.eval enters cli.py and dispatches commands.py handlers. measure
 | conftest.py | [tools/eval/conftest.py](../tools/eval/conftest.py) | Use the eval libraries' command-line module names in pytest too. |
 | measure.py | [tools/eval/measure.py](../tools/eval/measure.py) | Prepare the configured measurement, boot the AOT image and compare it with native Linux. |
 | ptview.py | [tools/eval/ptview.py](../tools/eval/ptview.py) | Run and extract the focused L8 KVM comparison; raw output stays in results/. |
-| ptview_pcid.py | [tools/eval/ptview_pcid.py](../tools/eval/ptview_pcid.py) | L8b capability-labelled microbenchmarks and concurrent read(2) controls. |
-| refusals.py | [tools/eval/refusals.py](../tools/eval/refusals.py) | Inventory refusal diagnostics and match them to retained function failures. Duplicate candidate: tools/eval/whole_image/running_coverage.py:read (ONECODE-004; plain/gzip text reader). |
+| ptview_pcid.py | [tools/eval/ptview_pcid.py](../tools/eval/ptview_pcid.py) | L8b capability-labelled microbenchmarks and concurrent read(2) controls. Uses the existing evaluation text reader through an import alias. |
+| refusals.py | [tools/eval/refusals.py](../tools/eval/refusals.py) | Inventory refusal diagnostics and match them to retained function failures. Uses the existing evaluation text reader through an import alias. |
 | test_cli.py | [tools/eval/test_cli.py](../tools/eval/test_cli.py) | Command controls for controller identity, arguments and exits. |
 | test_measure.py | [tools/eval/test_measure.py](../tools/eval/test_measure.py) | Counts use original definitions and failed evidence stays unknown. |
 
