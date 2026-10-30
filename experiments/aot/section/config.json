@@ -284,8 +284,9 @@
   },
   "test_runner": "pytest 9.2.0 with pytest-xdist 3.8.0 in a temporary environment; repository test selection is unchanged.",
   "native_ir": [
-    "/workspaces/aotall-inputs/build/vmlinux.o.0.0.preopt.bc",
-    "/workspaces/aotall-inputs/image-v9/native-opt.bc"
+    "/workspaces/SECTION-inputs/native-opt.bc",
+    "/workspaces/SECTION-inputs/native-units/arch/x86/boot/startup/gdt_idt.pi.bc",
+    "/workspaces/SECTION-inputs/native-units/arch/x86/boot/startup/map_kernel.pi.bc"
   ],
   "legacy_ir_sections": "/workspaces/aotbisect-inputs/source-sections.json",
   "section_map": "Configured native LLVM definitions override the older census section map; that map is retained only for definitions eliminated from native IR.",
@@ -318,14 +319,14 @@
   "section_boundary_diagnosis": "Real KVM hardware breakpoints show static-call sites left as initial NOPs because kernel_text_address compares final init code with stale numeric export-guest bounds. Source LLVM retained the symbols. Current source-symbol support fixes the focused relocation control; complete full-image boot remains required.",
   "matching_export_guest": {
     "image": "/workspaces/SECTION-inputs/export-guest.bzImage",
-    "native_elf": "/workspaces/SECTION-inputs/export-guest.vmlinux",
+    "native_elf": "/workspaces/SECTION-inputs/native.vmlinux",
     "source": "/workspaces/aotall-inputs/source",
     "config": "/workspaces/SECTION-inputs/kernel.config",
     "repairs": [
       "Existing STORAGE source-scalar-symbol verifier/JIT support",
       "Existing IMAGE trusted cross-hook descriptor lookup"
     ],
-    "native_oracle": "Original native.{o,vmlinux,bzImage} retained unchanged."
+    "native_oracle": "The current native image is also the export guest. Previous images remain in historical_native_inputs."
   },
   "matching_scalar_refresh": {
     "inputs": "/workspaces/SECTION-inputs/scalar-matching-inputs/files.json",
@@ -334,7 +335,7 @@
     "status": "Incomplete class: static native target lookup fails in a batch. Successful exports merge over existing bodies; no original body is removed or kept native by a new rule."
   },
   "changed_source_class": {
-    "native_ir": "/workspaces/aotall-inputs/image-v9/native-opt.bc",
+    "native_ir": "/workspaces/SECTION-inputs/native-opt.bc",
     "retained_inputs": [
       "/workspaces/SECTION-inputs/reemitted/retained-image/files.json",
       "/workspaces/SECTION-inputs/refresh-supplement/files.json"
@@ -365,5 +366,24 @@
   "native_target_deletion_kernel_commit": "fc201969eebb4364c4e21846baa10d3bfbaec39a",
   "trusted_unbound_kernel_commit": "e2492c6ad9263bbab050aa865aba4a2597b275c6",
   "trusted_unbound_source": "Existing privileged trusted tier may emit a source tracing/replacement body before a resident entry exists. Normal verified loads retain native-context checking; live attachment still requires target BTF.",
-  "changed_source_declaration_metadata": "Existing shared extracted_declarations.h remaps native contract values with the same LLVM value map as executable operands. batch_units closes declaration/global metadata dependencies after DCE; split uses its existing full clone value map."
+  "changed_source_declaration_metadata": "Existing shared extracted_declarations.h remaps native contract values with the same LLVM value map as executable operands. batch_units closes declaration/global metadata dependencies after DCE; split uses its existing full clone value map.",
+  "historical_native_inputs": {
+    "native_object": "/workspaces/SECTION-inputs/native-before-source-cohort.o",
+    "native_elf": "/workspaces/SECTION-inputs/native-before-source-cohort.vmlinux",
+    "native_image": "/workspaces/SECTION-inputs/native-before-source-cohort.bzImage",
+    "export_guest_image": "/workspaces/SECTION-inputs/export-guest-pre-symbols.bzImage",
+    "reason": "Initial retained object predates native anonymous-pool symbol retention and was paired with later native IR. Earlier full-link/boot logs use this historical baseline."
+  },
+  "historical_native_ir": [
+    "/workspaces/aotall-inputs/build/vmlinux.o.0.0.preopt.bc",
+    "/workspaces/aotall-inputs/image-v9/native-opt.bc"
+  ],
+  "native_cohort_build": {
+    "entry": "tools.aot.build.build",
+    "native_only": true,
+    "native_ir": "/workspaces/SECTION-inputs/native-opt.bc",
+    "raw": "results/section/native-source-cohort-build.log",
+    "rule": "Native oracle, export guest and optimized source IR come from the same configured Kbuild producer, including existing original-symbol retention. No storage copying or refusal bypass."
+  },
+  "current_storage_plugin": "/workspaces/STORAGE-inputs/build/kernel-globals.so"
 }

@@ -114,3 +114,12 @@ after ordinary dead-code cleanup, so a source-only reference cannot leave
 a dangling value or lose its initializer. The focused unit control reproduces
 the old parser failure and checks nested declaration/global dependencies;
 the KVM control uses the canonical GPL source packaging before native calls.
+
+A later whole-class export found source string relocations that the old native
+producer had discarded. The current original-name producer retains these
+symbols, including anonymous pools. Reusing an earlier native object beside
+later native IR does not provide that property. Regenerate the native oracle,
+export guest and optimized source IR together through the existing native
+build, then refresh source inputs against that matching image. Keep real
+unresolved symbols raised; the source refresh does not justify storage copies
+or silently retaining the old body.
