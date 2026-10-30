@@ -467,5 +467,14 @@
     "package": "results/section/native-declaration-prototype-package.log",
     "class_export": "results/section/native-declaration-prototype-class-export",
     "class_output": "/workspaces/SECTION-inputs/native-declaration-prototype-class-exports"
+  },
+  "native_record_frames": {
+    "kernel_commit": "d5166a8bea50d2c2382255995e4f2f3fbcefafb8",
+    "guest_build": "results/section/native-record-frame-guest-build.log",
+    "before": "results/section/native-record-frame-before-kvm",
+    "unit": "results/section/native-record-frame-unit.log",
+    "kvm": "results/section/native-record-frame-kvm",
+    "mechanism": "Round memory arguments to complete native stack slots. Verify BTF/compiler frame agreement in the ordinary tier; trusted preparation carries compiler physical frames without claiming a proof from logical BTF layouts.",
+    "integration": "Rebuild a matching native/source/export cohort after this kernel fix before final full-class export/link/boot."
   }
 }

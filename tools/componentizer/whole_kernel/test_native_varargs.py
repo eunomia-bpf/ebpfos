@@ -48,3 +48,26 @@ def test_native_varargs_backend(tmp_path, native):
     else:
         assert result.returncode and b'variadic argument list requires a supported source ABI' in result.stderr
         assert not obj.exists()
+
+
+@pytest.mark.parametrize('packed,prefix,incoming', [(True, 5, 16), (False, 7, 24)])
+def test_native_record_stack_slots_from_compiler(tmp_path, packed, prefix, incoming):
+    from tools.aot.elf import ELF
+    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    if not codegen:
+        pytest.skip('set WK_NATIVE_CODEGEN for native record frame emission')
+    source, original, lowered, obj = (tmp_path/name for name in
+        ('source.c', 'source.bc', 'lowered.bc', 'program.o'))
+    record = ('struct __attribute__((packed)) record{unsigned long first;unsigned short second;};'
+              if packed else 'struct record{unsigned long first,second;};')
+    arguments = ','.join('unsigned long a'+str(i) for i in range(prefix))
+    expression = '+'.join('a'+str(i) for i in range(prefix))
+    source.write_text(record+'\nunsigned long record_frame('+arguments+',struct record value){'
+                      'return '+expression+'+value.first+value.second;}\n')
+    subprocess.run(['clang-18', '-O2', '-g', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387',
+                    '-emit-llvm', '-c', source, '-o', original], check=True)
+    subprocess.run(['opt-18', '-load-pass-plugin='+str(build('plan/x86_ir_pass.cpp', plugin=True)),
+                    '-passes=p-x86-lower,default<O2>,verify', original, '-o', lowered], check=True)
+    subprocess.run([codegen, '-stack-size-section', lowered, '-o', obj], check=True)
+    btf = next(section.data for section in ELF(obj, machine=247).sections if section.name == '.BTF')
+    assert ('bpf:stack-args:'+str(incoming)+':').encode() in btf

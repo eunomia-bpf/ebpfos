@@ -111,7 +111,7 @@ int main(void) {
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize("native_kind", ["absent", "variadic", "wide"])
+@pytest.mark.parametrize("native_kind", ["absent", "variadic", "wide", "packed", "tail_record"])
 def test_trusted_source_keeps_native_context(request, tmp_path, native_kind):
     if not os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER'):
         pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER for the current source-export guest')
@@ -125,16 +125,28 @@ def test_trusted_source_keeps_native_context(request, tmp_path, native_kind):
         codegen = os.environ.get('WK_NATIVE_CODEGEN')
         if not codegen:
             pytest.skip('set WK_NATIVE_CODEGEN for native variadic source')
-        target, program = ('_printk' if native_kind == 'variadic' else 'bpf_trace_run12'), '__wk_load_test'
+        target, program = ('_printk' if native_kind == 'variadic' else
+                           'bpf_trace_run12' if native_kind == 'wide' else
+                           'section_'+native_kind+'_frame'), '__wk_load_test'
         if native_kind == 'variadic':
             source.write_text('#include <stdarg.h>\n'
                 '__attribute__((section(".init.text"),noinline)) int _printk(const char *fmt,...){'
                 'va_list ap;va_start(ap,fmt);int value=va_arg(ap,int);va_end(ap);return value;}\n')
-        else:
+        elif native_kind == 'wide':
             arguments = ','.join('unsigned long a'+str(i) for i in range(1, 13))
             expression = '+'.join(str(i)+'*a'+str(i) for i in range(1, 13))
             source.write_text('__attribute__((section(".init.text"),noinline)) '
                 'void bpf_trace_run12(unsigned long *out,'+arguments+'){*out='+expression+';}\n')
+        else:
+            prefix = 5 if native_kind == 'packed' else 7
+            record = ('struct __attribute__((packed)) frame_record{unsigned long first;unsigned short second;};'
+                      if native_kind == 'packed' else
+                      'struct frame_record{unsigned long first,second;};')
+            arguments = ','.join('unsigned long a'+str(i) for i in range(1, prefix+1))
+            expression = '+'.join('a'+str(i) for i in range(1, prefix+1))
+            source.write_text(record+'\n__attribute__((section(".init.text"),noinline)) '
+                'unsigned long '+target+'('+arguments+',struct frame_record value){'
+                'return '+expression+'+value.first+value.second;}\n')
         flags = ['clang-18', '-O2', '-g', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387']
         native, bitcode, lowered, load = (tmp_path/name for name in
             ('native.o', 'source.bc', 'lowered.bc', 'load.bc'))
@@ -156,7 +168,7 @@ def test_trusted_source_keeps_native_context(request, tmp_path, native_kind):
     check.write_text('#define main image_link_main\n#include '+
         json.dumps(str(ROOT/'runtime/link/image_link.c'))+'\n#undef main\n'+
         '#define ENTRY_NAME '+json.dumps(program)+'\n'+
-        '#define NATIVE_FRAME_TARGET '+str(int(native_kind != 'absent'))+'\n'+r'''
+        '#define NATIVE_FRAME_TARGET '+str(int(native_kind in ('variadic', 'wide')))+'\n'+r'''
 #include <assert.h>
 int main(int argc,char **argv) {
  assert(argc==2 && !read_plan(argv[1]) && count==1);
@@ -196,13 +208,21 @@ int main(int argc,char **argv) {
             check_source = ('#include <stdio.h>\nextern int _printk(const char*,...);\n'
                 'int main(void){if(_printk("x",17)!=17||_printk("x",-31)!=-31)return 1;'
                 'puts("resident variadic export matches native");return 0;}\n')
-        else:
+        elif native_kind == 'wide':
             arguments = ','.join('unsigned long' for _ in range(12))
             values = ','.join(str(i) for i in range(1, 13))
             expected = sum(i*i for i in range(1, 13))
             check_source = ('#include <stdio.h>\nextern void bpf_trace_run12(unsigned long*,'+arguments+');\n'
                 'int main(void){unsigned long out=0;bpf_trace_run12(&out,'+values+');'
                 'if(out!='+str(expected)+')return 1;puts("wide native frame export matches native");return 0;}\n')
+        else:
+            arguments = ','.join('unsigned long' for _ in range(prefix))
+            values = ','.join(str(i) for i in range(1, prefix+1))
+            expected = sum(range(1, prefix+1))+40
+            check_source = ('#include <stdio.h>\n'+record+'\nextern unsigned long '+target+'('
+                +arguments+',struct frame_record);\nint main(void){struct frame_record value={17,23};'
+                'if('+target+'('+values+',value)!='+str(expected)+')return 1;'
+                'puts("native record frame matches compiler layout");return 0;}\n')
         execute_pair(tmp_path, output, kernel, native, linked, check_source)
 
 
