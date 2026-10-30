@@ -462,8 +462,13 @@ int rt_component_version_load(struct rt_component_version *v, const char *logs, 
    if (error) return error;
    continue;
   }
-  error = bpf_program__set_attach_target(v->members[i].program,0,
-   v->members[i].kind!=3&&v->members[i].binding_count?v->members[i].bindings[0]:v->members[i].target);
+  const char *target=v->members[i].kind!=3&&v->members[i].binding_count?
+   v->members[i].bindings[0]:v->members[i].target;
+  char *qualified=NULL;
+  if(module&&target&&v->members[i].kind!=3&&!strchr(target,':')&&
+     asprintf(&qualified,"%s:%s",module,target)<0)return -ENOMEM;
+  error = bpf_program__set_attach_target(v->members[i].program,0,qualified?qualified:target);
+  free(qualified);
   if (error) return error;
  }
  if (logs) {
@@ -552,21 +557,11 @@ static int entry_programs(const struct rt_component_version *v, int **out)
 static int create_link(struct rt_component_version *v, const char *module, int cgroup, int objects, unsigned int flags)
 {
  struct btf *base = btf__load_vmlinux_btf(), *types = NULL;
- uint32_t *targets = NULL, id = 0;int btffd = 0, *programs = NULL, error;
+ uint32_t *targets = NULL;int btffd = 0, *programs = NULL, error;
  error = libbpf_get_error(base);if (error) return error;
- if (module) {
-  btffd = -1;
-  while (!bpf_btf_get_next_id(id,&id)) {
-   struct bpf_btf_info info = {};char name[256] = {};uint32_t size = sizeof(info);
-   int fd = bpf_btf_get_fd_by_id(id);if (fd < 0) continue;
-   info.name = (uintptr_t)name;info.name_len = sizeof(name);
-   if (!bpf_btf_get_info_by_fd(fd,&info,&size) && info.kernel_btf && !strcmp(name,module)) {btffd = fd;break;}
-   close(fd);
-  }
-  if (btffd < 0) {error = -ENOENT;goto done;}
-  types = btf__load_from_kernel_by_id_split(id,base);
-  error = libbpf_get_error(types);if (error) {types = NULL;goto done;}
- }
+ btffd = rt_btf_source_open(module,base,&types);
+ if (btffd < 0) {error = btffd;goto done;}
+
  size_t count = objects ? 0 : target_count(v);
  targets = calloc(count ? count : 1,sizeof(*targets));if (!targets) {error = -ENOMEM;goto done;}
  error = entry_programs(v,&programs);if (error) goto done;
@@ -740,24 +735,7 @@ int rt_component_version_add_table(struct rt_component_version *v, const char *n
 int rt_component_version_add_table_fields(struct rt_component_version *v, const char *name,
  const char *const *fields, const char *const *members, size_t count)
 { return add_table(v,name,NULL,fields,members,count); }
-static int table_btf(const char *module, struct btf *base, struct btf **out)
-{
- *out = NULL;if (!module) return 0;
- uint32_t id = 0;
- while (!bpf_btf_get_next_id(id,&id)) {
-  struct bpf_btf_info info = {};char name[256] = {};uint32_t size = sizeof(info);
-  int fd = bpf_btf_get_fd_by_id(id);if (fd < 0) continue;
-  info.name = (uintptr_t)name;info.name_len = sizeof(name);
-  int match = !bpf_btf_get_info_by_fd(fd,&info,&size) && info.kernel_btf && !strcmp(name,module);
-  if (match) {
-   *out = btf__load_from_kernel_by_id_split(id,base);
-   int error = libbpf_get_error(*out);if (error) {*out = NULL;close(fd);return error;}
-   return fd;
-  }
-  close(fd);
- }
- return -ENOENT;
-}
+
 static int prepare_tables(struct rt_component_version *v, const char *module)
 {
  struct bpf_map *map;size_t maps = 0;
@@ -769,7 +747,7 @@ static int prepare_tables(struct rt_component_version *v, const char *module)
  if (!maps && !callable) return 0;
  struct btf *base = btf__load_vmlinux_btf(), *types = NULL;
  int error = libbpf_get_error(base), source = -1;if (error) return error;
- source = table_btf(module,base,&types);if (source < 0) {error = source;goto done;}
+ source = rt_btf_source_open(module,base,&types);if (source < 0) {error = source;goto done;}
  struct btf *btf = types ? types : base;
  for (size_t i = 0; i < v->count; ++i) {
   struct member *member = &v->members[i];

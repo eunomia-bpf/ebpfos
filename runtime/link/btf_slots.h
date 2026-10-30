@@ -11,6 +11,27 @@
 #include <string.h>
 #include "../../kernel/kernel/ebpfos/function_layout.h"
 
+/* Open the actual kernel BTF object for a Native image. The caller owns
+ * the returned FD and split types, and keeps base alive until types are freed. */
+static inline int rt_btf_source_open(const char *module, struct btf *base, struct btf **out)
+{
+ *out = NULL;if (!module) return 0;
+ uint32_t id = 0;
+ while (!bpf_btf_get_next_id(id,&id)) {
+  struct bpf_btf_info info = {};char name[256] = {};uint32_t size = sizeof(info);
+  int fd = bpf_btf_get_fd_by_id(id);if (fd < 0) continue;
+  info.name = (uintptr_t)name;info.name_len = sizeof(name);
+  int match = !bpf_btf_get_info_by_fd(fd,&info,&size) && info.kernel_btf && !strcmp(name,module);
+  if (match) {
+   *out = btf__load_from_kernel_by_id_split(id,base);
+   int error = libbpf_get_error(*out);if (error) {*out = NULL;close(fd);return error;}
+   return fd;
+  }
+  close(fd);
+ }
+ return -ENOENT;
+}
+
 /* A table method has a callable identity even without a native text target.
  * The shared packager retains its actual native names in existing BTF tags.
  * This only chooses the load prototype; kernel ABI/context checks still decide

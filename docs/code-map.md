@@ -2323,7 +2323,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 |---|---|---|
 | api.py | [runtime/link/api.py](../runtime/link/api.py) | Expose the component catalog, BPF component versions, links and staged native versions as one library. |
 | autobind.md | [runtime/link/autobind.md](../runtime/link/autobind.md) | Documentation: Automatic binding (L9, in progress) |
-| btf_slots.h | [runtime/link/btf_slots.h](../runtime/link/btf_slots.h) | Resolve provider-BTF callback paths and callable prototype names; share operations-map layout and value preparation between both loaders. |
+| btf_slots.h | [runtime/link/btf_slots.h](../runtime/link/btf_slots.h) | Resolve typed BTF storage paths and callable contexts; open exact Native image BTF objects for component and image publishers. |
 | cgroup_rule.c | [runtime/link/cgroup_rule.c](../runtime/link/cgroup_rule.c) | Implement cgroup rule in link. |
 | cgroup_rule.h | [runtime/link/cgroup_rule.h](../runtime/link/cgroup_rule.h) | A verified predicate over the operation's cgroup ancestry. The cgroup FD supplies a scalar context key; it is never a version attachment target. |
 | compatibility.py | [runtime/link/compatibility.py](../runtime/link/compatibility.py) | Compare source effects before publishing native or eBPF versions. |
