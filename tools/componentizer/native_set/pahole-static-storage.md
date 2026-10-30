@@ -7,7 +7,9 @@ argument. Also apply `pahole-linkage-name.patch` when DWARF source names differ
 from native symbol names. It reads standard DW_AT_linkage_name with the MIPS
 fallback and matches an actual ELF symbol. Suffixed functions keep separate
 entries rather than sharing a source-name prefix; each retains its own prototype
-and address checks. Repeated descriptions of the same exact symbol still have
+and address checks. If objcopy has renamed a definition, a unique function
+entry address in a linked image also supplies its actual ELF name. Section-relative
+objects and ambiguous aliases cannot supply this fallback. Repeated descriptions of the same exact symbol still have
 to agree. The change describes functions; it adds no pointer authority.
 Apply `pahole-native-abi.patch` before the linkage-name patch when compiling the native x86 value ABI.
 It maps expected entry registers from the source type layout, including hidden

@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"tests"))
 from test_elf_types import sections
 
 
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('before', 'after', 'reader', 'out'):
@@ -101,6 +102,44 @@ int main(void){return top_level+scalar(1)+record(2)+array(3)+pointer(4)+tiny(5)+
         run(args.after.resolve(), '-J', '-j1', '--btf_features=var,global_var', work/label)
         names = {line.split('\t')[0] for line in run(args.reader.resolve(), work/label).splitlines()}
         assert 'scalar.count' not in names, (label, names)
+    # objcopy namespaces change ELF identities while keeping source DWARF
+    # names. Reuse the product BTF reader; no test-specific type parser.
+    root = Path(__file__).resolve().parents[3]
+    function_reader = work/'native-functions'
+    run('clang-18', '-O2', '-I'+str(root/'kernel/tools/lib'),
+        '-I'+str(root/'kernel/tools/include/uapi'),
+        root/'tools/aot/native_functions.c', '-l:libbpf.so.1', '-lelf', '-lz',
+        '-o', function_reader)
+    for label, alias, linked in [('namespaced', False, True),
+                                 ('ambiguous', True, True),
+                                 ('section-relative', False, False)]:
+        source = work/(label+'.c')
+        source.write_text('long original(long x){return x+13;}\n'
+                          'long second(long x){return x*7;}\n'+
+                          ('extern long alternate(long) __attribute__((alias("original")));\n'
+                           if alias else ''))
+        original, renamed = work/(label+'-source.o'), work/(label+'-renamed.o')
+        run('clang-18', '-O1', '-g', '-gdwarf-4', '-ffreestanding', '-c',
+            source, '-o', original)
+        run('llvm-objcopy-18', '--prefix-symbols=renamed_', original, renamed)
+        native = work/(label+'-native')
+        if linked:
+            run('ld.lld-18', '-e', 'renamed_original', renamed, '-o', native)
+        else:
+            native.write_bytes(renamed.read_bytes())
+        for arm in ('before', 'after'):
+            image = work/(label+'-'+arm)
+            image.write_bytes(native.read_bytes())
+            run(getattr(args, arm).resolve(), '-J', '-j1', image)
+            names = set(run(function_reader, image).splitlines())
+            expected = ({'renamed_second'} | (set() if alias else {'renamed_original'})) \
+                if arm == 'after' and linked else set()
+            assert names == expected, (label, arm, names)
+            _, original_sections = sections(native.read_bytes())
+            _, described_sections = sections(image.read_bytes())
+            for name, (header, data) in original_sections.items():
+                if header[2] & 2 and header[1] != 8:
+                    assert data == described_sections[name][1], (label, arm, name)
     result = dict(representative_functions=10, newly_described=5,
                   negative_functions=5, allocation_controls=2,
                   top_level_unchanged=True, allocated_bytes_unchanged=True)

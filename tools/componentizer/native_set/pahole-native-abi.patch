@@ -1,6 +1,9 @@
 --- a/dwarf_loader.c
 +++ b/dwarf_loader.c
-@@ -1793,0 +1794,131 @@
+@@ -1791,13 +1791,144 @@
+ 	return &string->tag;
+ }
+ 
 +/* The x86 integer ABI assigns whole records to GPRs or to the stack.
 + * Source parameter numbers remain unchanged in BTF and declaration tags.
 + * Only the expected DWARF entry register follows this physical layout.
@@ -132,20 +135,44 @@
 + return logical;
 +}
 +
-@@ -1798,3 +1929,3 @@
+ static struct tag *die__create_new_parameter(Dwarf_Die *die,
+ 					     struct ftype *ftype,
+ 					     struct lexblock *lexblock,
+ 					     struct cu *cu, struct conf_load *conf,
 -					     int param_idx)
 -{
 -	struct parameter *parm = parameter__new(die, cu, conf, param_idx);
 +					     int param_idx, int native_idx)
 +{
 +	struct parameter *parm = parameter__new(die, cu, conf, native_idx);
-@@ -1887 +2018 @@
+ 
+ 	if (parm == NULL)
+ 		return NULL;
+@@ -1884,7 +2015,7 @@
+ 			tag__print_not_supported(die);
+ 			continue;
+ 		case DW_TAG_formal_parameter:
 -			tag = die__create_new_parameter(die, ftype, NULL, cu, conf, -1);
 +			tag = die__create_new_parameter(die, ftype, NULL, cu, conf, -1, -1);
-@@ -2246,0 +2378 @@
+ 			break;
+ 		case DW_TAG_unspecified_parameters:
+ 			ftype->unspec_parms = 1;
+@@ -2244,6 +2375,7 @@
+ 				 struct lexblock *lexblock, struct cu *cu, struct conf_load *conf)
+ {
+ 	int param_idx = 0;
 +	int native_reg = die__x86_native_first_register(die, cu);
-@@ -2318 +2450,3 @@
+ 	Dwarf_Die child;
+ 	struct tag *tag;
+ 
+@@ -2315,7 +2447,9 @@
+ 			continue;
+ 		}
+ 		case DW_TAG_formal_parameter:
 -			tag = die__create_new_parameter(die, ftype, lexblock, cu, conf, param_idx++);
 +			tag = die__create_new_parameter(die, ftype, lexblock, cu, conf, param_idx,
 +				die__x86_native_parameter_register(die, param_idx, &native_reg));
 +			param_idx++;
+ 			break;
+ 		case DW_TAG_variable:
+ 			tag = die__create_new_variable(die, cu, conf, 0);

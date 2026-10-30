@@ -1,16 +1,31 @@
 --- a/dwarf_loader.c
 +++ b/dwarf_loader.c
-@@ -1508 +1508,3 @@
+@@ -1505,7 +1505,9 @@
+ 		ftype__init(&func->proto, die, cu);
+ 		lexblock__init(&func->lexblock, cu, die);
+ 		func->name	      = attr_string(die, DW_AT_name, conf);
 -		func->linkage_name    = attr_string(die, DW_AT_MIPS_linkage_name, conf);
 +		func->linkage_name    = attr_string(die, DW_AT_linkage_name, conf);
 +		if (!func->linkage_name)
 +			func->linkage_name = attr_string(die, DW_AT_MIPS_linkage_name, conf);
+ 		func->inlined	      = attr_numeric(die, DW_AT_inline);
+ 		func->declaration     = dwarf_hasattr(die, DW_AT_declaration);
+ 		func->external	      = dwarf_hasattr(die, DW_AT_external);
 --- a/btf_encoder.c
 +++ b/btf_encoder.c
-@@ -1353 +1353 @@
+@@ -1350,7 +1350,7 @@
+ 	int err;
+ 
+ 	btf_fnproto_id = btf_encoder__add_func_proto(encoder, NULL, state);
 -	name = func->name;
 +	name = func->sym_cnt == 1 ? func->syms[0].name : func->name;
-@@ -1525 +1525,19 @@
+ 	if (btf_fnproto_id >= 0)
+ 		btf_fn_id = btf_encoder__add_ref_type(encoder, BTF_KIND_FUNC, btf_fnproto_id,
+ 						      name, false);
+@@ -1522,7 +1522,55 @@
+ 	struct elf_functions *funcs = elf_functions__find(encoder->cu->elf, &encoder->elf_functions_list);
+ 	struct elf_function key = { .name = (char*)name };
+ 
 -	return bsearch(&key, funcs->entries, funcs->cnt, sizeof(key), elf_function__name_cmp);
 +	struct elf_function *found;
 +	const char *dot;
@@ -31,32 +46,104 @@
 +		if (!strcmp(name, found->syms[i].name))
 +			return found;
 +	return NULL;
-@@ -2260 +2278 @@
++}
++
++/* objcopy can rename symbols without rewriting DW_AT_name/linkage_name.
++ * For a linked image, a unique ELF entry address identifies that definition.
++ * ET_REL values are section-relative, so an address alone is insufficient.
++ */
++static struct elf_function *btf_encoder__find_function_by_addr(const struct btf_encoder *encoder,
++                                                              const struct function *fn)
++{
++	struct elf_functions *funcs = elf_functions__find(encoder->cu->elf, &encoder->elf_functions_list);
++	struct elf_function *found = NULL;
++	uint64_t addr = function__addr(fn);
++	GElf_Ehdr ehdr;
++
++	if (!addr || !gelf_getehdr(encoder->cu->elf, &ehdr) || ehdr.e_type == ET_REL)
++		return NULL;
++	for (int i = 0; i < funcs->cnt; ++i) {
++		struct elf_function *func = &funcs->entries[i];
++
++		for (unsigned int j = 0; j < func->sym_cnt; ++j) {
++			if (func->syms[j].addr != addr)
++				continue;
++			/* Different names at this address are aliases, not a unique
++			 * source-to-symbol mapping. Keep the existing refusal. */
++			if ((found && found != func) || func->sym_cnt != 1)
++				return NULL;
++			found = func;
++		}
++	}
++	return found;
+ }
+ 
+ static bool btf_name_char_ok(char c, bool first)
+@@ -2184,7 +2232,7 @@
+ 	uint32_t nr_symbols = elf_symtab__nr_symbols(functions->symtab);
+ 	struct elf_function_sym func_sym;
+ 	struct elf_function *func, *tmp;
 -	const char *sym_name, *suffix;
 +	const char *sym_name;
-@@ -2277,3 +2295,2 @@
+ 	Elf32_Word sym_sec_idx;
+ 	int err = 0, i, j;
+ 	uint32_t core_id;
+@@ -2199,9 +2247,8 @@
+ 		goto out_free;
+ 	}
+ 
 -	/* First, collect an elf_function for each GElf_Sym
 -	 * Where func->name is without a suffix
 -	 */
 +	/* Keep each native linkage symbol distinct. A shared source-name prefix
 +	 * does not identify one entry or one register ABI. */
-@@ -2292 +2309,0 @@
+ 	functions->cnt = 0;
+ 	elf_symtab__for_each_symbol_index(functions->symtab, core_id, sym, sym_sec_idx) {
+ 
+@@ -2212,15 +2259,11 @@
+ 		if (!sym_name)
+ 			continue;
+ 
 -		suffix = strchr(sym_name, '.');
-@@ -2297,4 +2314 @@
+ 		if (str_contains_non_fn_suffix(sym_name))
+ 			continue;
+ 
+ 		func = &functions->entries[functions->cnt];
 -		if (suffix)
 -			func->name = strndup(sym_name, suffix - sym_name);
 -		else
 -			func->name = strdup(sym_name);
 +		func->name = strdup(sym_name);
-@@ -2318,3 +2332,3 @@
+ 
+ 		if (!func->name) {
+ 			err = -ENOMEM;
+@@ -2237,9 +2280,9 @@
+ 		functions->cnt++;
+ 	}
+ 
 -	/* At this point functions->entries is an unordered array of elf_function
 -	 * each having a name (without a suffix) and a single elf_function_sym (maybe with suffix)
 -	 * Now let's sort this table by name.
 +	/* At this point each entry describes one exact linkage symbol.
 +	 * Only duplicate occurrences of that same symbol are combined below;
 +	 * suffixed functions retain their own prototype and address checks.
-@@ -2799 +2817,3 @@
+ 	 */
+ 	if (functions->cnt) {
+ 		qsort(functions->entries, functions->cnt, sizeof(*functions->entries), elf_function__name_cmp);
+@@ -2796,11 +2839,15 @@
+ 		if (funcs->cnt) {
+ 			const char *name;
+ 
 -			name = function__name(fn);
 +			name = function__linkage_name(fn);
 +			if (!name)
 +				name = function__name(fn);
+ 			if (!name)
+ 				continue;
+ 
+ 			func = btf_encoder__find_function(encoder, name);
++			if (!func)
++				func = btf_encoder__find_function_by_addr(encoder, fn);
+ 			if (!func) {
+ 				if (encoder->verbose)
+ 					printf("could not find function '%s' in the ELF functions table\n", name);

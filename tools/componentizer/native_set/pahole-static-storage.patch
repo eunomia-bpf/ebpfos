@@ -1,6 +1,9 @@
 --- a/btf_encoder.c
 +++ b/btf_encoder.c
-@@ -2366,0 +2367,40 @@
+@@ -2364,6 +2364,46 @@
+ 	return false;
+ }
+ 
 +/* A C static has a lexical name, while its addressable ELF symbol can
 + * contain the enclosing function and an LTO suffix. Select the real symbol by
 + * its native address, section and full DWARF extent, never by suffix stripping.
@@ -41,9 +44,21 @@
 +	return name;
 +}
 +
-@@ -2388,0 +2429 @@
+ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
+ {
+ 	struct cu *cu = encoder->cu;
+@@ -2386,6 +2426,7 @@
+ 		size_t shndx, size;
+ 		uint64_t addr;
+ 		int id;
 +		bool local = !var->top_level || !(var->spec ? var->spec : var)->external;
-@@ -2410 +2451,8 @@
+ 
+ 		/* Skip incomplete (non-defining) declarations */
+ 		if (var->declaration && !var->spec)
+@@ -2407,7 +2448,14 @@
+ 		 * Some variables are GLOBAL but not top_level:
+ 		 *   e.g. function static variables
+ 		 */
 -		if (!var->top_level || var->artificial || var->scope != VSCOPE_GLOBAL)
 +		if (var->artificial || var->scope != VSCOPE_GLOBAL)
 +			continue;
@@ -53,13 +68,25 @@
 +		 */
 +		if ((!var->top_level && !(encoder->encode_vars & BTF_VAR_GLOBAL)) ||
 +		    (local && var->location.exprlen != 1))
-@@ -2441,2 +2489,3 @@
+ 			continue;
+ 
+ 		/* addr has to be recorded before we follow spec */
+@@ -2438,8 +2486,9 @@
+ 		 * Ensure the variable really is in this section by checking
+ 		 * the ELF symtab.
+ 		 */
 -		if (addr == 0 && !variable_in_sec(encoder, name, shndx))
 -			continue;
 +		if (!local && addr == 0 && !variable_in_sec(encoder, name, shndx))
 +			continue;
 +		/* Check the selected ELF name below for local statics. */
-@@ -2474,0 +2524,7 @@
+ 		/* Check for invalid BTF names */
+ 		if (!btf_name_valid(name)) {
+ 			dump_invalid_symbol("Found invalid variable name when encoding btf",
+@@ -2472,6 +2521,13 @@
+ 				fprintf(stderr, "Ignoring variable '%s' - its offset %zu doesn't fit in a u32\n",
+ 					name, addr);
+ 			continue;
 +		}
 +
 +		if (local) {
@@ -67,3 +94,6 @@
 +				addr + encoder->secinfo[shndx].addr, size);
 +			if (!name || !btf_name_valid(name))
 +				continue;
+ 		}
+ 
+ 		type = var->ip.tag.type + encoder->type_id_off;
