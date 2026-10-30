@@ -13,17 +13,21 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image', 'dynamic', 'deferred', 'initializers', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
+@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
     assert image and raw
     if mode!='objects':raw=raw/mode
     raw.mkdir(parents=True,exist_ok=True)
-    initializer=mode=='initializers'
-    deferred=mode in ('deferred','initializers')
+    writable=mode=='writable_mapping'
+    if writable:mode='mapping'
+    initializer_view=mode=='initializer_views'
+    data_mapping=mode=='mapping' or initializer_view
+    initializer=mode in ('initializers','initializer_views')
+    deferred=mode in ('deferred','initializers','initializer_views')
     if deferred:
         catalog=json.loads((inputs/'catalog.json').read_text())
         holder=next(c for c in catalog['components'] if c['id']==('operations:v_ops_initializers' if initializer else 'function:v_ops_initialize'))
@@ -49,6 +53,7 @@ def test_generated_operations(request,tmp_path,mode):
             for path in (inputs/directory).iterdir():
                 if path.is_file():files[directory+'/'+path.name]=path
 
+    if initializer_view:files['syscall.o']=inputs/'syscall.o'
     if mode=='nulls':
         for directory in ('unmarked-image','wrong-source-image'):
             for path in (inputs/directory).iterdir():
@@ -125,6 +130,8 @@ done
     if preparation:command='export RT_PREPARE_ACTIVE_VIEW=1\n'+command
     if deferred:command='export RT_DEFERRED_HOLDER=1\n'+command
     if initializer:command='export RT_INITIALIZER_TABLE=1\n'+command
+    if initializer_view:command='export RT_INITIALIZER_VIEW=1\n'+command
+    if writable:command='export RT_WRITABLE_BINDING=1\n'+command
     if mode=='module_rules':command='''/bin/busybox insmod /peer-fixture.ko > /output/insmod-peer.stdout 2> /output/insmod-peer.stderr
 echo "$?" > /output/insmod-peer.rc
 /bin/busybox mount -t cgroup2 none /sys/fs/cgroup
@@ -153,7 +160,9 @@ if [ "$rc" != 0 ]; then exit "$rc"; fi
 exit "$module_rc"
 '''.replace('@COMMAND@', command).replace('@MODULES@','operations_entry_fixture operations_peer_fixture' if mode=='module_rules' else 'operations_entry_fixture').replace('@MODE@', {'objects':'','table':'--table-entry','mapping':'--mapping-entry','image':'','dynamic':'','module_rules':'--module-rules','bindings':'','callbacks':'','contexts':'','prototypes':'','unions':'','nulls':''}[mode]).replace('@DYNAMIC@', '--dynamic-bindings' if mode=='bindings' else '--dynamic-lifetime')
     (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch),indent=2)+'\n')
-    guest(tmp_path,raw,image,files,launch,'run',memory_mib=2048,timeout_seconds=180,retire_staging=True)
+    guest(tmp_path,raw,image,files,launch,'run',memory_mib=2048,timeout_seconds=180,retire_staging=True,
+          extra_qemu_args=('-cpu','host,pcid=off,la57=off') if data_mapping else (),
+          kernel_args='pti=off mitigations=off' if data_mapping else '')
     def read(name):return gzip.decompress((raw/'run'/(name+'.gz')).read_bytes()).decode()
     for name in ['insmod','controller','rmmod']:assert read(name+'.rc').strip()=='0',read(name+'.stderr')
     if mode=='module_rules':
@@ -185,6 +194,11 @@ exit "$module_rc"
         checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
         assert checks and all(c['passed']=='1' for c in checks)
         assert {'selected_dynamic','retained_after_detach','restored_dynamic','holder_has_original_entry'} <= {c['check'] for c in checks}
+        if initializer_view:
+            assert {'independent_group_native','independent_group_exit','native_text_mapping_shared',
+                    'initializer_data_mapping_private','restored_text_mapping_shared','restored_data_mapping_shared',
+                    'syscall_and_data_selected','syscall_survives_data_rollback',
+                    'initializer_syscall_restored','independent_group_syscall_native','initializer_syscall_verified'} <= {c['check'] for c in checks}
         if deferred:
             assert {'queued_before_detach','work_after_detach','timer_after_detach',
                     'native_work_after_detach','native_timer_after_detach',
@@ -235,6 +249,9 @@ exit "$module_rc"
         assert 'observed,337,449\n' in log
         return
     checks=list(csv.DictReader(io.StringIO(read('checks.csv'))));assert checks and all(c['passed']=='1'for c in checks)
+    if writable:
+        assert {'load_version','writable_binding_refused','writable_binding_stays_native'} <= {c['check'] for c in checks}
+        return
     if mode!='objects':
         names={c['check'] for c in checks}
         assert {'original_has_no_entry','selected_table_only','restored_table_only'}<=names
@@ -244,3 +261,62 @@ exit "$module_rc"
     assert len(maps)==3 and all(m['operations_type_id']and m['original_variable_btf_id']for m in maps)
     links=[l for l in json.loads(read('link.json'))if l['type']=='entry']
     assert len(links)==1 and len(links[0]['operations_ids'])==1
+
+
+def test_automatic_pointer_changes_only_copy_immutable_data(tmp_path):
+    source=(Path(__file__).resolve().parents[2]/'kernel/kernel/ebpfos/ptview.c').read_text()
+    start=source.index('int ebpfos_ptview_pointer_change(')
+    implementation=source[start:source.index('\n}\n',start)+3]
+    harness=r'''
+#include <assert.h>
+#include <errno.h>
+#include <stdint.h>
+#include <stddef.h>
+#define PAGE_SIZE 4096UL
+#define _PAGE_NX (1ULL << 63)
+#define PRESENT 1ULL
+#define WRITE 2ULL
+#define offset_in_page(at) ((at) & (PAGE_SIZE-1))
+#define min_t(type,a,b) ((type)(a)<(type)(b)?(type)(a):(type)(b))
+typedef uint64_t pte_t;
+typedef int (*ebpfos_ptview_visit)(unsigned long,const void *,size_t,void *);
+static pte_t pages[3];
+static pte_t *lookup_address(unsigned long address,unsigned int *level)
+{ *level=1;return address/PAGE_SIZE<3?pages+address/PAGE_SIZE:NULL; }
+#define pte_present(pte) ((pte)&PRESENT)
+#define pte_write(pte) ((pte)&WRITE)
+#define pte_val(pte) (pte)
+static unsigned calls;
+static unsigned long expected;
+static uint64_t replacement;
+static int visit(unsigned long address,const void *bytes,size_t size,void *owner)
+{
+ assert(address==expected && bytes==&replacement && size==sizeof(void *));
+ assert(owner==&calls);++calls;return -EAGAIN;
+}
+'''+implementation+r'''
+int main(void)
+{
+ pages[1]=pages[2]=PRESENT|_PAGE_NX;expected=PAGE_SIZE+16;
+ assert(ebpfos_ptview_pointer_change(expected,&replacement,visit,&calls)==-EAGAIN);
+ assert(calls==1);
+ pages[1]|=WRITE;
+ assert(ebpfos_ptview_pointer_change(expected,&replacement,visit,&calls)==-EOPNOTSUPP);
+ pages[1]=PRESENT;
+ assert(ebpfos_ptview_pointer_change(expected,&replacement,visit,&calls)==-EOPNOTSUPP);
+ pages[1]=_PAGE_NX;
+ assert(ebpfos_ptview_pointer_change(expected,&replacement,visit,&calls)==-EOPNOTSUPP);
+ expected=3*PAGE_SIZE;
+ assert(ebpfos_ptview_pointer_change(expected,&replacement,visit,&calls)==-EOPNOTSUPP);
+ expected=2*PAGE_SIZE-4;pages[1]=PRESENT|_PAGE_NX;
+ assert(ebpfos_ptview_pointer_change(expected,&replacement,visit,&calls)==-EAGAIN);
+ assert(calls==2);pages[2]|=WRITE;
+ assert(ebpfos_ptview_pointer_change(expected,&replacement,visit,&calls)==-EOPNOTSUPP);
+ assert(calls==2);
+ assert(ebpfos_ptview_pointer_change(~0UL-2,&replacement,visit,&calls)==-EINVAL);
+ return 0;
+}
+'''
+    path=tmp_path/'pointer-data.c';path.write_text(harness);binary=tmp_path/'pointer-data'
+    subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror',path,'-o',binary],check=True)
+    subprocess.run([binary],check=True)

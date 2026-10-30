@@ -25,6 +25,7 @@ static FILE *checks;
 static int console = -1;
 static int native_only;
 static int mapping_only;
+static int data_only;
 static void require(const char *name, long actual, long wanted)
 {
  fprintf(checks, "%s,%d\n", name, actual == wanted);fflush(checks);
@@ -136,6 +137,8 @@ static struct l9_rules install(uint64_t group, const struct l9_status *state)
   maps[map_count++] = version_map(kernel, 0, table_variable(kernel, tables[i]), module, fd,
    i == L9_PAGES ? page_fields : &fields[i], i == L9_PAGES ? page_bodies : &bodies[i], i == L9_PAGES ? 2 : 1);
  }
+ struct l9_rules rules = {{-1,-1}};
+ if (!data_only) {
  const char *callbacks[] = {"[1].pending.work[1]", "[0].completion.timer"};
  const char *versions[] = {"l9_selected_work", "l9_selected_timer"};
  int variable = btf__find_by_name_kind(module, "l9_callbacks", BTF_KIND_VAR);
@@ -145,14 +148,17 @@ static struct l9_rules install(uint64_t group, const struct l9_status *state)
  variable = btf__find_by_name_kind(module, "l9_callback", BTF_KIND_VAR);
  require("callback_pointer_variable", variable > 0, 1);
  maps[map_count++] = version_map(module, fd, variable, module, fd, direct_slot, direct_body, 1);
- struct l9_rules rules = {{-1,-1}};
+ }
  if (getenv("L9_STORAGE_ONLY")) goto prepared;
+ int entry_program = -1;uint32_t entry_id = 0;
+ if (!data_only) {
  int native_id = btf__find_by_name_kind(kernel, "unix_close", BTF_KIND_FUNC);
  int body_id = btf__find_by_name_kind(module, "l9_proto_close", BTF_KIND_FUNC);
  require("real_function_entry", native_id > 0 && body_id > 0, 1);
- int entry_program = rt_native_program_load(fd, body_id, "l9_entry");
+ entry_program = rt_native_program_load(fd, body_id, "l9_entry");
  require("entry_version", entry_program >= 0, 1);
- uint32_t entry_id = native_id;
+ entry_id = native_id;
+ }
  struct bpf_insn code[] = {
   INS(BPF_LDX|BPF_MEM|BPF_DW,2,1,offsetof(struct bpf_kernel_rule_ctx,cgroup),0),
   INS(BPF_LD|BPF_DW|BPF_IMM,3,0,0,(uint32_t)group), INS(0,0,0,0,group >> 32),
@@ -164,12 +170,12 @@ static struct l9_rules install(uint64_t group, const struct l9_status *state)
  if (policy < 0) fprintf(stderr, "%s\n", log);
  require("verified_rule", policy >= 0, 1);
  struct bpf_kernel_rule_version version = {.operations_count = 1, .operations_fds = (uintptr_t)maps,
-  .function_count = 1, .function_btf_ids = (uintptr_t)&entry_id, .function_prog_fds = (uintptr_t)&entry_program};
+  .function_count = data_only ? 0 : 1, .function_btf_ids = (uintptr_t)&entry_id, .function_prog_fds = (uintptr_t)&entry_program};
  rules.links[0] = rt_kernel_rule_link(policy, &version, 1);require("publish_rule", rules.links[0] >= 0, 1);
  version.operations_count = map_count - 1;version.operations_fds = (uintptr_t)(maps + 1);
  version.function_count = 0;
  rules.links[1] = rt_kernel_rule_link(policy, &version, 1);require("publish_composed_rule", rules.links[1] >= 0, 1);
- close(entry_program);
+ if (entry_program >= 0) close(entry_program);
  close(policy);
 prepared:
  for (unsigned i = 0; i < map_count; ++i) close(maps[i]);
@@ -192,7 +198,7 @@ static void child(int selected, int device, int file, int socket, int up, int do
  char echo[2];require("socket_read", read(socket, echo, 2), 2);require("socket_bytes", !memcmp(echo, "l9", 2), 1);
  struct l9_status after = status(device, file, socket);
  const char *method_checks[] = {"selected_file", "selected_inode", "selected_pagecache", "selected_proto", "selected_scheduler", "selected_socket_send"};
- for (unsigned i = 0; i < L9_WORK; ++i) require(method_checks[i], after.seen[i] > before.seen[i], active);
+ for (unsigned i = 0; i < L9_WORK; ++i) require(method_checks[i], after.seen[i] > before.seen[i], active && (!data_only || i != L9_PROTO));
  struct l9_async work = {.container = selected};
  if (!mapping_only) require("queue_work", ioctl(device, L9_QUEUE, &work), 0);
  require("share_object_state", write(up, &after, sizeof(after)), sizeof(after));
@@ -213,7 +219,8 @@ int main(void)
 {
  console = open("/dev/console", O_WRONLY);
  native_only = getenv("L9_NATIVE_ONLY") != NULL;
- mapping_only = getenv("L9_MAPPING_ONLY") != NULL;
+ data_only = getenv("L9_DATA_ONLY") != NULL;
+ mapping_only = data_only || getenv("L9_MAPPING_ONLY") != NULL;
  checks = fopen("/output/checks.csv", "w");if (!checks) return 2;fputs("check,passed\n", checks);
  require("cgroup_mount", mount("cgroup2", "/sys/fs/cgroup", "cgroup2", 0, NULL), 0);
  require("canary_group", mkdir("/sys/fs/cgroup/canary", 0755), 0);

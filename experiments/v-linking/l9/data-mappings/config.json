@@ -1,0 +1,58 @@
+{
+  "question": "Can automatic readonly callback-data mappings keep Native text shared and publish unpatchable initializer holders without owner adoption?",
+  "inputs": "/workspaces/link-inputs/data-mapping",
+  "kernel": "Linux 7.1.8; compatible prepared LINK archive with the committed data-view changes",
+  "kernel_commit": "10101d3fb2881cd5f4dea0fd4252940d2f514925",
+  "kernel_image": "/workspaces/link-inputs/data-mapping/bzImage",
+  "kernel_config": "/workspaces/link-inputs/data-mapping/kernel.config",
+  "build": "/workspaces/link-inputs/build",
+  "source_archive": "/workspaces/link-inputs/source",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/link-inputs/build/native-encoder/pahole",
+  "config_options": [
+    "CONFIG_EBPFOS_AUTOBIND=y",
+    "CONFIG_EBPFOS_PTVIEW=y"
+  ],
+  "guest_cpu": "host,pcid=off,la57=off",
+  "guest_kernel_args": "pti=off mitigations=off",
+  "initializer_source": "runtime/tests/operations_entry_fixture.c",
+  "initializer_flags": [
+    "V_OPS_NO_ENTRY",
+    "V_OPS_NO_OWNER",
+    "V_OPS_DYNAMIC_HOLDER",
+    "V_OPS_DEFERRED_HOLDER",
+    "V_OPS_INITIALIZER_TABLE",
+    "V_OPS_INITIALIZER_DIRECT"
+  ],
+  "initializer_source_command": "/workspaces/link-inputs/data-mapping/initializers/source-command.json",
+  "syscall_source": "runtime/tests/scalar_leaf.bpf.c",
+  "syscall_source_command": "/workspaces/link-inputs/data-mapping/syscalls/native-command.json",
+  "syscall_definition": "NATIVE_CONTEXT uses the actual kernel register-frame type, compiled to native IR then lowered with the existing x86 pass and component driver",
+  "real_source": "runtime/tests/autobind_fixture.c",
+  "real_mode": "L9_DATA_ONLY; immutable real tables with staged Native diagnostic versions; mutable proto-close and preinitialized deferred-origin cases are outside this control",
+  "initializer_command": "RT_INITIALIZER_VIEW_INPUTS=/workspaces/link-inputs/data-mapping/initializers /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py -k initializer_views --guest --kernel-image /workspaces/link-inputs/data-mapping/bzImage --guest-results results/autobind-l9/data-mapping-final-composed-kvm",
+  "real_command": "EBPFOS_AUTOBIND_INPUTS=/workspaces/link-inputs/data-mapping/real /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_autobind_kvm.py -k \"[data]\" --guest --kernel-image /workspaces/link-inputs/data-mapping/bzImage --guest-results results/autobind-l9/data-mapping-real-kvm",
+  "scalar_command": "RT_TABLE_ONLY_OPERATIONS_INPUTS=/workspaces/link-inputs/data-mapping/scalar /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py -k \"[mapping]\" --guest --kernel-image /workspaces/link-inputs/data-mapping/bzImage --guest-results results/autobind-l9/data-mapping-final-scalar-kvm",
+  "writable_command": "RT_WRITABLE_OPERATIONS_INPUTS=/workspaces/link-inputs/data-mapping/writable /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py -k writable_mapping --guest --kernel-image /workspaces/link-inputs/data-mapping/bzImage --guest-results results/autobind-l9/data-mapping-writable-kvm",
+  "unit_logs": [
+    "results/autobind-l9/data-mapping-pointer-cold-unit.log",
+    "results/autobind-l9/data-mapping-source-unit.log"
+  ],
+  "build_logs": [
+    "results/autobind-l9/data-mapping-optional-api-kbuild.log",
+    "results/autobind-l9/data-mapping-final-initializer-module.log",
+    "results/autobind-l9/data-mapping-final-initializer-source.log",
+    "results/autobind-l9/data-mapping-complete-syscall-source.log",
+    "results/autobind-l9/data-mapping-real-module.log",
+    "results/autobind-l9/data-mapping-owner-call-check.log"
+  ],
+  "limits": [
+    "Four-level non-PCID prototype; existing single-mm-user binding constraint.",
+    "Readonly data mappings; mutable fields require remaining holder/publication work.",
+    "Private callbacks were stored by a selected initializer; preinitialized deferred work still lacks its submitting operation decision.",
+    "Address-taken Source graphs remain conservatively retained; eventual reclamation is unproved.",
+    "Real-path diagnostic variants are Native; the initializer is trusted eBPF and the scalar syscall diagnostic is verified eBPF.",
+    "No full L9 completion, full make test, census, coverage or performance claim."
+  ]
+}

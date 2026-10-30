@@ -1,0 +1,11 @@
+control,result,evidence
+Readonly callback data keeps original table identity,pass,results/autobind-l9/data-mapping-final-scalar-kvm
+Selected initializer and Native peer in distinct groups,pass; trusted initializer,results/autobind-l9/data-mapping-final-composed-kvm
+Data page private; Native text page shared; rollback shares original data again,pass,results/autobind-l9/data-mapping-final-composed-kvm
+Verified scalar syscall and callback-data rules coexist and roll back independently,pass,results/autobind-l9/data-mapping-final-composed-kvm
+Private work and timer callbacks survive rule and loader closure,pass,results/autobind-l9/data-mapping-final-composed-kvm
+Shared real ext4 socket and scheduler objects with independent container rules,pass; Native diagnostic versions,results/autobind-l9/data-mapping-real-kvm
+Writable field programs load but unsafe view publication fails,pass; Native behavior retained,results/autobind-l9/data-mapping-writable-kvm
+Immutable executable missing and crossing-page cold controls,pass,results/autobind-l9/data-mapping-pointer-cold-unit.log
+Source components and image/loader interfaces,pass,results/autobind-l9/data-mapping-source-unit.log
+Owner adoption calls absent from automatic-config Native objects,pass,results/autobind-l9/data-mapping-owner-call-check.log

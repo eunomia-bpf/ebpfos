@@ -146,3 +146,13 @@ check protects shared layout compatibility and makes no program-tier decision.
 The [lane CSV](../../experiments/v-linking/l5/results.csv) retains these failures,
 the final Native/verified KVM pair and the scoped compiler controls. This is
 field-offset relocation, not a general population, migration or alias proof.
+
+The [automatic data-view composition PoC](../../experiments/v-linking/l9/data-mappings/analysis.md)
+also required a complete Native argument interface for its scalar syscall
+probe. An integer placeholder failed ordinary global-call verification; a
+forward-only `pt_regs` pointer passed that stage but failed the Native ABI
+comparison. Compiling the actual register-frame definition from matching kernel
+headers through the existing native-IR lowering lets the normal component API
+load the probe as verified. The probe never dereferences that pointer. Linux
+headers also define `noinline` as an attribute macro: the fixture spells the
+attribute `__noinline__` to avoid expanding a nested attribute expression.

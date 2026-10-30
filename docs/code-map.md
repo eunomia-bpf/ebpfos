@@ -2931,7 +2931,6 @@ Kbuild selects these objects through Kconfig and Makefile. function_entries.c ow
 |---|---|---|
 | Kconfig | [kernel/kernel/ebpfos/Kconfig](../kernel/kernel/ebpfos/Kconfig) | Configure the eBPFOS kernel facilities and their Linux build dependencies. |
 | Makefile | [kernel/kernel/ebpfos/Makefile](../kernel/kernel/ebpfos/Makefile) | Build the kernel eBPFOS objects. |
-| autobind.c | [kernel/kernel/ebpfos/autobind.c](../kernel/kernel/ebpfos/autobind.c) | One mapping path for every BTF operations object and function entry. |
 | buffer_mov.c | [kernel/kernel/ebpfos/buffer_mov.c](../kernel/kernel/ebpfos/buffer_mov.c) | Single MOV operands inside a checked byte-buffer window. |
 | buffer_stos.c | [kernel/kernel/ebpfos/buffer_stos.c](../kernel/kernel/ebpfos/buffer_stos.c) | One REP STOSB with a checked byte-buffer operand window. |
 | code_quiescence.c | [kernel/kernel/ebpfos/code_quiescence.c](../kernel/kernel/ebpfos/code_quiescence.c) | Kernel code quiescence support in the eBPFOS subsystem. |
@@ -2964,7 +2963,7 @@ Kbuild selects these objects through Kconfig and Makefile. function_entries.c ow
 | function_untrusted_address.h | [kernel/kernel/ebpfos/function_untrusted_address.h](../kernel/kernel/ebpfos/function_untrusted_address.h) | Native pointer bits can satisfy an independently verified, zero-extent untrusted void address. This grants no object, writable bytes or lifetime. Qualified addresses must retain their distinct address-space contract. |
 | invalid_opcode.c | [kernel/kernel/ebpfos/invalid_opcode.c](../kernel/kernel/ebpfos/invalid_opcode.c) | Exact terminal UD2. Linux's exception entry and handler are separate code. Returning BUG/WARN/CFI traps require their source tables and continuation. |
 | irq_restore_if.c | [kernel/kernel/ebpfos/irq_restore_if.c](../kernel/kernel/ebpfos/irq_restore_if.c) | Source local_irq_restore: enable IF only when the saved word had IF set. |
-| kernel_rule.c | [kernel/kernel/ebpfos/kernel_rule.c](../kernel/kernel/ebpfos/kernel_rule.c) | Rules run on resolution, never on the cached indirect-call path. |
+| kernel_rule.c | [kernel/kernel/ebpfos/kernel_rule.c](../kernel/kernel/ebpfos/kernel_rule.c) | Resolve rules once and prepare immutable callback-data views in the same module; cached calls use original Linux pointers. |
 | koperation.c | [kernel/kernel/ebpfos/koperation.c](../kernel/kernel/ebpfos/koperation.c) | Register the existing machine-instruction operations and their verifier contracts. |
 | koperation_atomic32.generated.h | [kernel/kernel/ebpfos/koperation_atomic32.generated.h](../kernel/kernel/ebpfos/koperation_atomic32.generated.h) | Generated koperation atomic32 definitions consumed by the kernel. |
 | koperation_atomic64.generated.h | [kernel/kernel/ebpfos/koperation_atomic64.generated.h](../kernel/kernel/ebpfos/koperation_atomic64.generated.h) | Generated koperation atomic64 definitions consumed by the kernel. |
@@ -3017,14 +3016,14 @@ Kbuild selects these objects through Kconfig and Makefile. function_entries.c ow
 | native_result_abi.h | [kernel/kernel/ebpfos/native_result_abi.h](../kernel/kernel/ebpfos/native_result_abi.h) | Shared native result abi definitions for ebpfos. |
 | native_result_returns.h | [kernel/kernel/ebpfos/native_result_returns.h](../kernel/kernel/ebpfos/native_result_returns.h) | The second result lives in native RDX, which is caller-clobbered in BPF. Keep its writer in every straight-line return block, followed only by first-result moves/loads and EXIT. No jump may bypass that writer. This checks the native call... |
 | native_set.c | [kernel/kernel/ebpfos/native_set.c](../kernel/kernel/ebpfos/native_set.c) | Supply the staged source-native interfaces used by compiled kernel functions. |
-| operations.c | [kernel/kernel/ebpfos/operations.c](../kernel/kernel/ebpfos/operations.c) | BTF-generated immutable operations objects; retain escaped private callback graphs through the existing entry journal independently of table storage. |
+| operations.c | [kernel/kernel/ebpfos/operations.c](../kernel/kernel/ebpfos/operations.c) | BTF-generated operations objects; expose every callback change to data-view preparation and retain escaped private code through the shared entry journal. |
 | percpu_arithmetic.c | [kernel/kernel/ebpfos/percpu_arithmetic.c](../kernel/kernel/ebpfos/percpu_arithmetic.c) | One GS arithmetic instruction; stock object selection and the identical read/modify/write are the proof. Neither scalar storage nor a pointer field acquires write permission from this descriptor. |
 | percpu_cmpxchg.c | [kernel/kernel/ebpfos/percpu_cmpxchg.c](../kernel/kernel/ebpfos/percpu_cmpxchg.c) | One unlocked GS CMPXCHG. Stock CPU selection and exact-width ordinary loads/stores check the destination, including a failed comparison. |
 | percpu_stores.c | [kernel/kernel/ebpfos/percpu_stores.c](../kernel/kernel/ebpfos/percpu_stores.c) | An immediate GS store: stock selection and the same field store prove the access. The returned scalar is ABI bookkeeping, never a pointer producer. |
 | percpu_xadd.c | [kernel/kernel/ebpfos/percpu_xadd.c](../kernel/kernel/ebpfos/percpu_xadd.c) | Unlocked GS XADD, including its old-value result. Stock selection and load/add/store checks retain the source field's type and write authority. |
 | pointer_tag.c | [kernel/kernel/ebpfos/pointer_tag.c](../kernel/kernel/ebpfos/pointer_tag.c) | Preserve pointer provenance while masking the separate scalar tag half. |
 | pointer_tag.generated.h | [kernel/kernel/ebpfos/pointer_tag.generated.h](../kernel/kernel/ebpfos/pointer_tag.generated.h) | Generated pointer tag definitions consumed by the kernel. |
-| ptview.c | [kernel/kernel/ebpfos/ptview.c](../kernel/kernel/ebpfos/ptview.c) | Prepare and bind per-view kernel mappings; read original kernel data during cold preparation without exposing the caller's selected replacements. |
+| ptview.c | [kernel/kernel/ebpfos/ptview.c](../kernel/kernel/ebpfos/ptview.c) | Prepare and compose changed binding data at original addresses, retaining rule decisions for mapped pages; cold reads use the original kernel. |
 | rdmsr.c | [kernel/kernel/ebpfos/rdmsr.c](../kernel/kernel/ebpfos/rdmsr.c) | Single RDMSR opcodes with their original Linux exception-table types. |
 | rule_context.c | [kernel/kernel/ebpfos/rule_context.c](../kernel/kernel/ebpfos/rule_context.c) | Read-only relations of the operation's context. These run only while a rule resolves; queued work inherits its existing decision instead. |
 | rule_tasks.c | [kernel/kernel/ebpfos/rule_tasks.c](../kernel/kernel/ebpfos/rule_tasks.c) | Only notification, first use, fork and retirement touch rule state. The existing x64 syscall dispatch still performs its single table lookup. |

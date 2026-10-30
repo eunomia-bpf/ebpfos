@@ -6,5 +6,11 @@
 #ifndef SECOND
 #define SECOND 63002
 #endif
-__attribute__((noinline)) long __x64_sys_getpgid(unsigned long frame) { return FIRST; }
-__attribute__((noinline)) long __x64_sys_getsid(unsigned long frame) { return SECOND; }
+#ifdef NATIVE_CONTEXT
+#include <asm/ptrace.h>
+#define SCALAR_LEAF_FRAME const struct pt_regs *
+#else
+#define SCALAR_LEAF_FRAME unsigned long
+#endif
+__attribute__((__noinline__)) long __x64_sys_getpgid(SCALAR_LEAF_FRAME frame) { return FIRST; }
+__attribute__((__noinline__)) long __x64_sys_getsid(SCALAR_LEAF_FRAME frame) { return SECOND; }

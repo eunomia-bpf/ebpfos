@@ -100,12 +100,21 @@ struct initializer_operations {void (*initialize)(struct v_operations *);};
 static const struct initializer_operations v_ops_initializers = {.initialize=v_ops_initialize};
 BTF_ID_LIST_SINGLE(v_initializer_type, struct, initializer_operations)
 static u32 live_initializer_type;
+#ifdef V_OPS_INITIALIZER_DIRECT
+#include <asm/pgtable_types.h>
+static unsigned long native_initializer;
+#endif
 #endif
 #endif
 #ifdef V_OPS_STORAGE_NAMES
 #define TABLE_NAME __asm__("v_ops_native_callbacks")
 #else
 #define TABLE_NAME
+#endif
+#ifdef V_OPS_MUTABLE_TABLE
+#define TABLE_CONST
+#else
+#define TABLE_CONST const
 #endif
 #ifdef V_OPS_NESTED_TABLE
 #ifdef V_OPS_NULL_METHODS
@@ -126,13 +135,13 @@ struct callback_holder {
  struct v_operations methods[2];
 #endif
 };
-static const struct callback_holder v_ops_callbacks[2] TABLE_NAME = {
+static TABLE_CONST struct callback_holder v_ops_callbacks[2] TABLE_NAME = {
  {.tag=11,.methods={ORIGINAL_PAIR,ORIGINAL_PAIR}},
  {.tag=22,.methods={ORIGINAL_PAIR,ORIGINAL_PAIR}}
 };
 #define ORIGINAL_METHODS (&v_ops_callbacks[1].methods[1])
 #else
-static const struct v_operations v_ops_callbacks TABLE_NAME = {.step=v_ops_step,.other=v_ops_other};
+static TABLE_CONST struct v_operations v_ops_callbacks TABLE_NAME = {.step=v_ops_step,.other=v_ops_other};
 #define ORIGINAL_METHODS (&v_ops_callbacks)
 #endif
 BTF_ID_LIST_SINGLE(v_ops_type, struct, v_operations)
@@ -159,6 +168,9 @@ static int fixture_open(struct inode *inode, struct file *file)
  init_completion(&object->local_methods.timer_done);
 #endif
 #ifdef V_OPS_INITIALIZER_TABLE
+#ifdef V_OPS_INITIALIZER_DIRECT
+ READ_ONCE(v_ops_initializers.initialize)(&object->local_methods);
+#else
  {
   struct ebpfos_operations *initializer = ebpfos_operations_current(&v_ops_initializers,
    live_initializer_type, sizeof(v_ops_initializers), THIS_MODULE);
@@ -168,6 +180,7 @@ static int fixture_open(struct inode *inode, struct file *file)
   READ_ONCE(methods->initialize)(&object->local_methods);
   ebpfos_operations_put(initializer);
  }
+#endif
 #else
 #ifdef V_OPS_ENTRY_NAMES
  if (file->f_flags & O_APPEND) v_ops_native_initialize_peer(&object->local_methods);
@@ -238,6 +251,12 @@ static long command(struct file *file, unsigned int number, long tag)
 #ifdef V_OPS_NO_ENTRY
 #ifdef V_OPS_DYNAMIC_HOLDER
  if (number == 0x402) return object->methods == &object->local_methods;
+#ifdef V_OPS_INITIALIZER_DIRECT
+ if (number == 0x40d) return !((ebpfos_ptview_leaf(current->mm, native_initializer) ^
+  ebpfos_ptview_leaf(NULL, native_initializer)) & PTE_PFN_MASK);
+ if (number == 0x40e) return !!((ebpfos_ptview_leaf(current->mm, (unsigned long)&v_ops_initializers) ^
+  ebpfos_ptview_leaf(NULL, (unsigned long)&v_ops_initializers)) & PTE_PFN_MASK);
+#endif
 #ifdef V_OPS_INITIALIZER_TABLE
  if (number == 0x404) return !!ebpfos_ptview_entry((unsigned long)READ_ONCE(v_ops_initializers.initialize));
 #else
@@ -284,6 +303,9 @@ module_param_cb(ready, &ready_ops, NULL, 0400);
 static int __init start(void)
 {
 #ifdef V_OPS_INITIALIZER_TABLE
+#ifdef V_OPS_INITIALIZER_DIRECT
+ native_initializer = (unsigned long)READ_ONCE(v_ops_initializers.initialize);
+#endif
  live_initializer_type = btf_module_type_id(THIS_MODULE, v_initializer_type[0]);
  if (!live_initializer_type) return -ENOENT;
 #endif

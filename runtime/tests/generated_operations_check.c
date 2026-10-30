@@ -235,6 +235,9 @@ int main(int argc,char **argv) {
  if(argc==2&&(!strcmp(argv[1],"--dynamic-lifetime")||!strcmp(argv[1],"--dynamic-bindings"))) {
   int bindings=!strcmp(argv[1],"--dynamic-bindings");
   int deferred=!!getenv("RT_DEFERRED_HOLDER");
+  int view=!!getenv("RT_INITIALIZER_VIEW");
+  struct rt_component_version *syscall_version=NULL;int syscall_link=-1;
+  long native_pgid=syscall(SYS_getpgid,0);
   int original=object();observe("native",original,37,49);
   check("original_has_no_entry",ioctl(original,0x403,0)==0);
   check("holder_has_original_entry",ioctl(original,0x404,0)==!getenv("RT_INITIALIZER_TABLE"));
@@ -245,18 +248,50 @@ int main(int argc,char **argv) {
    check("native_deferred_addresses",native_work&&native_work!=-1&&native_timer&&native_timer!=-1);
   }
   else close(original);
+  if(view) {
+   check("initializer_cgroup_mount",!mount("cgroup2","/sys/fs/cgroup","cgroup2",0,NULL));
+   check("initializer_target_group",!mkdir("/sys/fs/cgroup/initializer-target",0755));
+   check("initializer_peer_group",!mkdir("/sys/fs/cgroup/initializer-peer",0755));
+   group("/sys/fs/cgroup/initializer-target/cgroup.procs");
+   const char *names[]={"__x64_sys_getpgid","__x64_sys_getsid"};
+   check("initializer_syscall_open",!rt_component_version_open("/syscall.o",names,2,names,2,&syscall_version));
+   check("initializer_syscall_load",!rt_component_version_load(syscall_version,NULL,NULL));
+   struct bpf_prog_info info={};unsigned info_size=sizeof(info);
+   check("initializer_syscall_info",!bpf_prog_get_info_by_fd(rt_component_version_program(syscall_version,0),&info,&info_size));
+   check("initializer_syscall_verified",info.tier==BPF_PROG_TIER_VERIFIED);
+   syscall_link=rt_component_version_bind_cgroup(syscall_version,"/sys/fs/cgroup/initializer-target");
+   check("initializer_syscall_bind",syscall_link>=0);
+   check("initializer_syscall_selected",syscall(SYS_getpgid,0)==63001);
+  }
   int ready[2],release[2];check("ready_pipe",!pipe(ready));check("release_pipe",!pipe(release));
   pid_t child=fork();check("owner_fork",child>=0);
   if(!child) {
    char send[32],receive[32];close(ready[0]);close(release[1]);
    snprintf(send,sizeof(send),"%d",ready[1]);snprintf(receive,sizeof(receive),"%d",release[0]);
-   execl("/image-link","image-link","--module","operations_entry_fixture","/image/image.tsv",
-         "--","/controller","--dynamic-notify",send,receive,NULL);
+   char *arguments[16]={"image-link","--module","operations_entry_fixture"};unsigned at=3;
+   if(view) {arguments[at++]="--cgroup";arguments[at++]="/sys/fs/cgroup/initializer-target";}
+   arguments[at++]="/image/image.tsv";arguments[at++]="--";arguments[at++]="/controller";
+   arguments[at++]="--dynamic-notify";arguments[at++]=send;arguments[at++]=receive;
+   arguments[at]=NULL;execv("/image-link",arguments);
    _exit(127);
   }
   close(ready[1]);close(release[0]);char byte;
   check("owner_published",read(ready[0],&byte,1)==1);close(ready[0]);
   int retained=object();observe("selected_dynamic",retained,337,449);
+  if(view) {
+   check("syscall_and_data_selected",syscall(SYS_getpgid,0)==63001);
+   check("native_text_mapping_shared",ioctl(retained,0x40d,0)==1);
+   check("initializer_data_mapping_private",ioctl(retained,0x40e,0)==1);
+   fflush(checks);pid_t peer=fork();check("independent_group_fork",peer>=0);
+   if(!peer) {
+    group("/sys/fs/cgroup/initializer-peer/cgroup.procs");
+    int native=object();observe("independent_group_native",native,37,49);close(native);
+    check("independent_group_syscall_native",syscall(SYS_getpgid,0)==native_pgid);
+    fclose(checks);_exit(0);
+   }
+   int peer_status;check("independent_group_exit",waitpid(peer,&peer_status,0)==peer&&
+    WIFEXITED(peer_status)&&!WEXITSTATUS(peer_status));
+  }
   check("object_table_address",ioctl(retained,0x402,0)==1);
   if(deferred) {
    check("selected_deferred_addresses",ioctl(retained,0x40b,0)!=native_work&&
@@ -275,6 +310,14 @@ int main(int argc,char **argv) {
   /* The object's original callback fields, not an active text entry, retain
    * these private addresses after the publication owner closes its link. */
   observe("retained_after_detach",retained,337,449);
+  if(view) {
+   check("restored_text_mapping_shared",ioctl(retained,0x40d,0)==1);
+   check("restored_data_mapping_shared",ioctl(retained,0x40e,0)==0);
+   check("syscall_survives_data_rollback",syscall(SYS_getpgid,0)==63001);
+   check("initializer_syscall_detach",!rt_component_link_detach(syscall_link));close(syscall_link);
+   rt_component_version_close(syscall_version);
+   check("initializer_syscall_restored",syscall(SYS_getpgid,0)==native_pgid);
+  }
   if(deferred) {
    check("work_after_detach",ioctl(retained,0x409,0)==337);
    check("timer_after_detach",ioctl(retained,0x40a,0)==449);
@@ -313,6 +356,12 @@ int main(int argc,char **argv) {
    check("cgroup_mount",!mount("cgroup2","/sys/fs/cgroup","cgroup2",0,NULL));
    check("cgroup_create",!mkdir("/sys/fs/cgroup/table-entry",0755));
    link=rt_component_version_bind_cgroup(first,"/sys/fs/cgroup/table-entry");
+   if(getenv("RT_WRITABLE_BINDING")) {
+    check("writable_binding_refused",link==-EOPNOTSUPP);
+    observe("writable_binding_stays_native",original,37,49);close(original);
+    rt_component_version_close(other);rt_component_version_close(next);rt_component_version_close(first);
+    fclose(checks);return 0;
+   }
    check("bind_table_only_rule",link>=0);
    group("/sys/fs/cgroup/table-entry/cgroup.procs");
    observe("selected_existing",original,337,49);

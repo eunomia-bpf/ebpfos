@@ -10,7 +10,7 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['native', 'storage', 'mapping', 'views'])
+@pytest.mark.parametrize('mode', ['native', 'storage', 'mapping', 'data', 'views'])
 def test_autobind(request, tmp_path, mode):
     supplied = os.environ.get('EBPFOS_AUTOBIND_INPUTS')
     if not supplied:
@@ -28,7 +28,7 @@ if [ "$rc" != 0 ]; then exit "$rc"; fi
 rc=$?; echo "$rc" > /output/insmod.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 ''' + ({'native': 'L9_NATIVE_ONLY=1 ', 'storage': 'L9_STORAGE_ONLY=1 ',
-        'mapping': 'L9_MAPPING_ONLY=1 '}.get(mode, '')) + '''/controller > /output/controller.stdout 2> /output/controller.stderr
+        'mapping': 'L9_MAPPING_ONLY=1 ', 'data': 'L9_DATA_ONLY=1 '}.get(mode, '')) + '''/controller > /output/controller.stdout 2> /output/controller.stderr
 rc=$?; echo "$rc" > /output/controller.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 attempt=0
