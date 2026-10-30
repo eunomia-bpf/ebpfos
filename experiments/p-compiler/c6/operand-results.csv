@@ -3456,3 +3456,577 @@ utc,test,observation,raw
 2026-10-30T13:19:28.552864+00:00,native comparison,compare name=x87_status input=1 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
 2026-10-30T13:19:28.552879+00:00,native comparison,compare name=x87_status input=19 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
 2026-10-30T13:19:28.552883+00:00,native comparison,compare name=x87_status input=1024 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/indirect-register-kvm-fixed
+2026-10-30T13:24:47.946769+00:00,native comparison,normal name=accumulator_choice rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946801+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946807+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946811+00:00,native comparison,load name=accumulator_choice fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946816+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946821+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946825+00:00,native comparison,compare name=accumulator_choice input=0 enabled=0 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946830+00:00,native comparison,compare name=accumulator_choice input=1 enabled=0 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946835+00:00,native comparison,compare name=accumulator_choice input=19 enabled=0 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946839+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=0 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946844+00:00,native comparison,compare name=accumulator_choice input=0 enabled=1 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946849+00:00,native comparison,compare name=accumulator_choice input=1 enabled=1 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946853+00:00,native comparison,compare name=accumulator_choice input=19 enabled=1 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946858+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=1 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946862+00:00,native comparison,normal name=alternative rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946885+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946890+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946894+00:00,native comparison,load name=alternative fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946899+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946903+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946907+00:00,native comparison,compare name=alternative input=0 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946912+00:00,native comparison,compare name=alternative input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946916+00:00,native comparison,compare name=alternative input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946920+00:00,native comparison,compare name=alternative input=1024 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946925+00:00,native comparison,compare name=alternative input=0 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946930+00:00,native comparison,compare name=alternative input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946938+00:00,native comparison,compare name=alternative input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946942+00:00,native comparison,compare name=alternative input=1024 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946947+00:00,native comparison,normal name=atomic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946962+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946968+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946972+00:00,native comparison,load name=atomic fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946976+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946981+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946984+00:00,native comparison,compare name=atomic input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946989+00:00,native comparison,compare name=atomic input=1 enabled=0 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946994+00:00,native comparison,compare name=atomic input=19 enabled=0 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.946998+00:00,native comparison,compare name=atomic input=1024 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947003+00:00,native comparison,compare name=atomic input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947007+00:00,native comparison,compare name=atomic input=1 enabled=1 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947011+00:00,native comparison,compare name=atomic input=19 enabled=1 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947016+00:00,native comparison,compare name=atomic input=1024 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947020+00:00,native comparison,normal name=barrier rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947026+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947030+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947033+00:00,native comparison,load name=barrier fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947037+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947042+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947045+00:00,native comparison,compare name=barrier input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947050+00:00,native comparison,compare name=barrier input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947102+00:00,native comparison,compare name=barrier input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947108+00:00,native comparison,compare name=barrier input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947112+00:00,native comparison,compare name=barrier input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947117+00:00,native comparison,compare name=barrier input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947121+00:00,native comparison,compare name=barrier input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947126+00:00,native comparison,compare name=barrier input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947130+00:00,native comparison,normal name=binding rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947135+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947140+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947144+00:00,native comparison,load name=binding fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947148+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947153+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947156+00:00,native comparison,compare name=binding input=0 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947161+00:00,native comparison,compare name=binding input=1 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947165+00:00,native comparison,compare name=binding input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947169+00:00,native comparison,compare name=binding input=1024 enabled=0 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947174+00:00,native comparison,compare name=binding input=0 enabled=1 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947178+00:00,native comparison,compare name=binding input=1 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947182+00:00,native comparison,compare name=binding input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947186+00:00,native comparison,compare name=binding input=1024 enabled=1 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947190+00:00,native comparison,normal name=constraint_columns rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947195+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947199+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947202+00:00,native comparison,load name=constraint_columns fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947206+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947211+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947214+00:00,native comparison,compare name=constraint_columns input=0 enabled=0 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947218+00:00,native comparison,compare name=constraint_columns input=1 enabled=0 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947222+00:00,native comparison,compare name=constraint_columns input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947226+00:00,native comparison,compare name=constraint_columns input=1024 enabled=0 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947231+00:00,native comparison,compare name=constraint_columns input=0 enabled=1 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947235+00:00,native comparison,compare name=constraint_columns input=1 enabled=1 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947239+00:00,native comparison,compare name=constraint_columns input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947244+00:00,native comparison,compare name=constraint_columns input=1024 enabled=1 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947248+00:00,native comparison,normal name=cpuid rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947252+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947256+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947260+00:00,native comparison,load name=cpuid fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947264+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947268+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947271+00:00,native comparison,compare name=cpuid input=0 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947276+00:00,native comparison,compare name=cpuid input=1 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947280+00:00,native comparison,compare name=cpuid input=19 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947285+00:00,native comparison,compare name=cpuid input=1024 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947289+00:00,native comparison,compare name=cpuid input=0 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947293+00:00,native comparison,compare name=cpuid input=1 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947300+00:00,native comparison,compare name=cpuid input=19 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947309+00:00,native comparison,compare name=cpuid input=1024 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947325+00:00,native comparison,normal name=double_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947330+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947334+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947338+00:00,native comparison,load name=double_operands fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947342+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947348+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947351+00:00,native comparison,compare name=double_operands input=0 enabled=0 native=2701668720 actual=2701668720 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947356+00:00,native comparison,compare name=double_operands input=1 enabled=0 native=2701668721 actual=2701668721 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947360+00:00,native comparison,compare name=double_operands input=19 enabled=0 native=2701668707 actual=2701668707 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947364+00:00,native comparison,compare name=double_operands input=1024 enabled=0 native=2701669744 actual=2701669744 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947369+00:00,native comparison,compare name=double_operands input=0 enabled=1 native=2701668720 actual=2701668720 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947373+00:00,native comparison,compare name=double_operands input=1 enabled=1 native=2701668721 actual=2701668721 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947378+00:00,native comparison,compare name=double_operands input=19 enabled=1 native=2701668707 actual=2701668707 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947382+00:00,native comparison,compare name=double_operands input=1024 enabled=1 native=2701669744 actual=2701669744 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947386+00:00,native comparison,normal name=exception rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947391+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947395+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947398+00:00,native comparison,load name=exception fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947402+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947407+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947410+00:00,native comparison,compare name=exception input=0 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947414+00:00,native comparison,compare name=exception input=1 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947418+00:00,native comparison,compare name=exception input=19 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947423+00:00,native comparison,compare name=exception input=1024 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947427+00:00,native comparison,compare name=exception input=0 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947432+00:00,native comparison,compare name=exception input=1 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947448+00:00,native comparison,compare name=exception input=19 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947454+00:00,native comparison,compare name=exception input=1024 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947459+00:00,native comparison,normal name=fixed_high_aliases rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947463+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947468+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947472+00:00,native comparison,load name=fixed_high_aliases fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947476+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947480+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947483+00:00,native comparison,compare name=fixed_high_aliases input=0 enabled=0 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947488+00:00,native comparison,compare name=fixed_high_aliases input=1 enabled=0 native=1275594244 actual=1275594244 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947492+00:00,native comparison,compare name=fixed_high_aliases input=19 enabled=0 native=1578768406 actual=1578768406 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947497+00:00,native comparison,compare name=fixed_high_aliases input=1024 enabled=0 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947501+00:00,native comparison,compare name=fixed_high_aliases input=0 enabled=1 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947505+00:00,native comparison,compare name=fixed_high_aliases input=1 enabled=1 native=1275594244 actual=1275594244 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947510+00:00,native comparison,compare name=fixed_high_aliases input=19 enabled=1 native=1578768406 actual=1578768406 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947514+00:00,native comparison,compare name=fixed_high_aliases input=1024 enabled=1 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947519+00:00,native comparison,normal name=flag_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947527+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947531+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947534+00:00,native comparison,load name=flag_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947538+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947553+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947556+00:00,native comparison,compare name=flag_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947561+00:00,native comparison,compare name=flag_goto input=1 enabled=0 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947565+00:00,native comparison,compare name=flag_goto input=19 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947569+00:00,native comparison,compare name=flag_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947578+00:00,native comparison,compare name=flag_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947587+00:00,native comparison,compare name=flag_goto input=1 enabled=1 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947591+00:00,native comparison,compare name=flag_goto input=19 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947595+00:00,native comparison,compare name=flag_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947599+00:00,native comparison,normal name=float_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947604+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947608+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947611+00:00,native comparison,load name=float_operands fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947616+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947620+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947623+00:00,native comparison,compare name=float_operands input=0 enabled=0 native=1877482242 actual=1877482242 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947627+00:00,native comparison,compare name=float_operands input=1 enabled=0 native=1877482243 actual=1877482243 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947632+00:00,native comparison,compare name=float_operands input=19 enabled=0 native=1877482257 actual=1877482257 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947636+00:00,native comparison,compare name=float_operands input=1024 enabled=0 native=1877483266 actual=1877483266 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947641+00:00,native comparison,compare name=float_operands input=0 enabled=1 native=1877482242 actual=1877482242 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947645+00:00,native comparison,compare name=float_operands input=1 enabled=1 native=1877482243 actual=1877482243 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947649+00:00,native comparison,compare name=float_operands input=19 enabled=1 native=1877482257 actual=1877482257 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947655+00:00,native comparison,compare name=float_operands input=1024 enabled=1 native=1877483266 actual=1877483266 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947661+00:00,native comparison,normal name=high_byte rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947666+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947672+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947675+00:00,native comparison,load name=high_byte fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947679+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947683+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947686+00:00,native comparison,compare name=high_byte input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947690+00:00,native comparison,compare name=high_byte input=1 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947694+00:00,native comparison,compare name=high_byte input=19 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947698+00:00,native comparison,compare name=high_byte input=1024 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947703+00:00,native comparison,compare name=high_byte input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947707+00:00,native comparison,compare name=high_byte input=1 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947711+00:00,native comparison,compare name=high_byte input=19 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947715+00:00,native comparison,compare name=high_byte input=1024 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947719+00:00,native comparison,normal name=indirect_call rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947724+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947728+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947731+00:00,native comparison,load name=indirect_call fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947735+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947739+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947742+00:00,native comparison,compare name=indirect_call input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947747+00:00,native comparison,compare name=indirect_call input=1 enabled=0 native=90 actual=90 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947751+00:00,native comparison,compare name=indirect_call input=19 enabled=0 native=72 actual=72 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947755+00:00,native comparison,compare name=indirect_call input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947759+00:00,native comparison,compare name=indirect_call input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947763+00:00,native comparison,compare name=indirect_call input=1 enabled=1 native=90 actual=90 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947783+00:00,native comparison,compare name=indirect_call input=19 enabled=1 native=72 actual=72 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947788+00:00,native comparison,compare name=indirect_call input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947792+00:00,native comparison,normal name=irq rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947796+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947801+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947804+00:00,native comparison,load name=irq fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947808+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947812+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947815+00:00,native comparison,compare name=irq input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947819+00:00,native comparison,compare name=irq input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947823+00:00,native comparison,compare name=irq input=19 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947827+00:00,native comparison,compare name=irq input=1024 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947831+00:00,native comparison,compare name=irq input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947835+00:00,native comparison,compare name=irq input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947839+00:00,native comparison,compare name=irq input=19 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947844+00:00,native comparison,compare name=irq input=1024 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947848+00:00,native comparison,normal name=legacy_registers rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947852+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947856+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947860+00:00,native comparison,load name=legacy_registers fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947864+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947884+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947887+00:00,native comparison,compare name=legacy_registers input=0 enabled=0 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947892+00:00,native comparison,compare name=legacy_registers input=1 enabled=0 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947896+00:00,native comparison,compare name=legacy_registers input=19 enabled=0 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947900+00:00,native comparison,compare name=legacy_registers input=1024 enabled=0 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947905+00:00,native comparison,compare name=legacy_registers input=0 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947909+00:00,native comparison,compare name=legacy_registers input=1 enabled=1 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947913+00:00,native comparison,compare name=legacy_registers input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947917+00:00,native comparison,compare name=legacy_registers input=1024 enabled=1 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947922+00:00,native comparison,normal name=memory_high rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947926+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947930+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947934+00:00,native comparison,load name=memory_high fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947938+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947942+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947945+00:00,native comparison,compare name=memory_high input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947949+00:00,native comparison,compare name=memory_high input=1 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947953+00:00,native comparison,compare name=memory_high input=19 enabled=0 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947958+00:00,native comparison,compare name=memory_high input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947962+00:00,native comparison,compare name=memory_high input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947966+00:00,native comparison,compare name=memory_high input=1 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947970+00:00,native comparison,compare name=memory_high input=19 enabled=1 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947974+00:00,native comparison,compare name=memory_high input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947979+00:00,native comparison,normal name=modifier_fallback rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947983+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947987+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947991+00:00,native comparison,load name=modifier_fallback fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.947995+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948016+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948020+00:00,native comparison,compare name=modifier_fallback input=0 enabled=0 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948024+00:00,native comparison,compare name=modifier_fallback input=1 enabled=0 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948028+00:00,native comparison,compare name=modifier_fallback input=19 enabled=0 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948033+00:00,native comparison,compare name=modifier_fallback input=1024 enabled=0 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948037+00:00,native comparison,compare name=modifier_fallback input=0 enabled=1 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948041+00:00,native comparison,compare name=modifier_fallback input=1 enabled=1 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948046+00:00,native comparison,compare name=modifier_fallback input=19 enabled=1 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948050+00:00,native comparison,compare name=modifier_fallback input=1024 enabled=1 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948054+00:00,native comparison,normal name=msr rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948058+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948063+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948066+00:00,native comparison,load name=msr fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948070+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948074+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948077+00:00,native comparison,compare name=msr input=0 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948083+00:00,native comparison,compare name=msr input=1 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948087+00:00,native comparison,compare name=msr input=19 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948093+00:00,native comparison,compare name=msr input=1024 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948097+00:00,native comparison,compare name=msr input=0 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948102+00:00,native comparison,compare name=msr input=1 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948106+00:00,native comparison,compare name=msr input=19 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948110+00:00,native comparison,compare name=msr input=1024 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948114+00:00,native comparison,normal name=named_registers rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948118+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948123+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948126+00:00,native comparison,load name=named_registers fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948130+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948134+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948137+00:00,native comparison,compare name=named_registers input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948141+00:00,native comparison,compare name=named_registers input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948145+00:00,native comparison,compare name=named_registers input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948150+00:00,native comparison,compare name=named_registers input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948154+00:00,native comparison,compare name=named_registers input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948158+00:00,native comparison,compare name=named_registers input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948162+00:00,native comparison,compare name=named_registers input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948167+00:00,native comparison,compare name=named_registers input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948171+00:00,native comparison,normal name=register_map rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948175+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948179+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948183+00:00,native comparison,load name=register_map fd=6 frame=8 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948187+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948191+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948194+00:00,native comparison,compare name=register_map input=0 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948198+00:00,native comparison,compare name=register_map input=1 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948202+00:00,native comparison,compare name=register_map input=19 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948207+00:00,native comparison,compare name=register_map input=1024 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948211+00:00,native comparison,compare name=register_map input=0 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948215+00:00,native comparison,compare name=register_map input=1 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948229+00:00,native comparison,compare name=register_map input=19 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948233+00:00,native comparison,compare name=register_map input=1024 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948237+00:00,native comparison,normal name=scratch_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948242+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948246+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948249+00:00,native comparison,load name=scratch_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948253+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948257+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948261+00:00,native comparison,compare name=scratch_goto input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948265+00:00,native comparison,compare name=scratch_goto input=1 enabled=0 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948269+00:00,native comparison,compare name=scratch_goto input=19 enabled=0 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948273+00:00,native comparison,compare name=scratch_goto input=1024 enabled=0 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948277+00:00,native comparison,compare name=scratch_goto input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948282+00:00,native comparison,compare name=scratch_goto input=1 enabled=1 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948286+00:00,native comparison,compare name=scratch_goto input=19 enabled=1 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948290+00:00,native comparison,compare name=scratch_goto input=1024 enabled=1 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948296+00:00,native comparison,normal name=sections rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948301+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948306+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948310+00:00,native comparison,load name=sections fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948314+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948318+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948321+00:00,native comparison,compare name=sections input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948325+00:00,native comparison,compare name=sections input=1 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948329+00:00,native comparison,compare name=sections input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948333+00:00,native comparison,compare name=sections input=1024 enabled=0 native=1028 actual=1028 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948337+00:00,native comparison,compare name=sections input=0 enabled=1 native=5 actual=5 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948342+00:00,native comparison,compare name=sections input=1 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948346+00:00,native comparison,compare name=sections input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948350+00:00,native comparison,compare name=sections input=1024 enabled=1 native=1032 actual=1032 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948354+00:00,native comparison,normal name=static_key rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948358+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948363+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948366+00:00,native comparison,load name=static_key fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948370+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948374+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948377+00:00,native comparison,compare name=static_key input=0 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948381+00:00,native comparison,compare name=static_key input=1 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948385+00:00,native comparison,compare name=static_key input=19 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948390+00:00,native comparison,compare name=static_key input=1024 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948394+00:00,native comparison,compare name=static_key input=0 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948398+00:00,native comparison,compare name=static_key input=1 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948402+00:00,native comparison,compare name=static_key input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948406+00:00,native comparison,compare name=static_key input=1024 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948410+00:00,native comparison,normal name=vector_bytes rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948415+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948419+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948422+00:00,native comparison,load name=vector_bytes fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948426+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948453+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948457+00:00,native comparison,compare name=vector_bytes input=0 enabled=0 native=134768735 actual=134768735 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948462+00:00,native comparison,compare name=vector_bytes input=1 enabled=0 native=134768732 actual=134768732 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948466+00:00,native comparison,compare name=vector_bytes input=19 enabled=0 native=134768718 actual=134768718 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948471+00:00,native comparison,compare name=vector_bytes input=1024 enabled=0 native=134769759 actual=134769759 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948475+00:00,native comparison,compare name=vector_bytes input=0 enabled=1 native=134768735 actual=134768735 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948480+00:00,native comparison,compare name=vector_bytes input=1 enabled=1 native=134768732 actual=134768732 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948484+00:00,native comparison,compare name=vector_bytes input=19 enabled=1 native=134768718 actual=134768718 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948489+00:00,native comparison,compare name=vector_bytes input=1024 enabled=1 native=134769759 actual=134769759 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948493+00:00,native comparison,normal name=vector_clobber rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948498+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948502+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948505+00:00,native comparison,load name=vector_clobber fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948509+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948513+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948517+00:00,native comparison,compare name=vector_clobber input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948521+00:00,native comparison,compare name=vector_clobber input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948525+00:00,native comparison,compare name=vector_clobber input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948529+00:00,native comparison,compare name=vector_clobber input=1024 enabled=0 native=7168 actual=7168 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948533+00:00,native comparison,compare name=vector_clobber input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948538+00:00,native comparison,compare name=vector_clobber input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948542+00:00,native comparison,compare name=vector_clobber input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948546+00:00,native comparison,compare name=vector_clobber input=1024 enabled=1 native=7168 actual=7168 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948550+00:00,native comparison,normal name=vector_early rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948559+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948564+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948567+00:00,native comparison,load name=vector_early fd=6 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948571+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948575+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948578+00:00,native comparison,compare name=vector_early input=0 enabled=0 native=19088726 actual=19088726 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948583+00:00,native comparison,compare name=vector_early input=1 enabled=0 native=4275878569 actual=4275878569 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948587+00:00,native comparison,compare name=vector_early input=19 enabled=0 native=4275878587 actual=4275878587 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948591+00:00,native comparison,compare name=vector_early input=1024 enabled=0 native=4275878230 actual=4275878230 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948596+00:00,native comparison,compare name=vector_early input=0 enabled=1 native=19088726 actual=19088726 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948600+00:00,native comparison,compare name=vector_early input=1 enabled=1 native=4275878569 actual=4275878569 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948604+00:00,native comparison,compare name=vector_early input=19 enabled=1 native=4275878587 actual=4275878587 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948609+00:00,native comparison,compare name=vector_early input=1024 enabled=1 native=4275878230 actual=4275878230 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948613+00:00,native comparison,normal name=vector_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948618+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948622+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948625+00:00,native comparison,load name=vector_goto fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948629+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948633+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948636+00:00,native comparison,compare name=vector_goto input=0 enabled=0 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948641+00:00,native comparison,compare name=vector_goto input=1 enabled=0 native=911487607 actual=911487607 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948645+00:00,native comparison,compare name=vector_goto input=19 enabled=0 native=911487603 actual=911487603 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948650+00:00,native comparison,compare name=vector_goto input=1024 enabled=0 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948655+00:00,native comparison,compare name=vector_goto input=0 enabled=1 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948672+00:00,native comparison,compare name=vector_goto input=1 enabled=1 native=911487607 actual=911487607 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948677+00:00,native comparison,compare name=vector_goto input=19 enabled=1 native=911487603 actual=911487603 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948681+00:00,native comparison,compare name=vector_goto input=1024 enabled=1 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948685+00:00,native comparison,normal name=vector_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948690+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948694+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948697+00:00,native comparison,load name=vector_operands fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948701+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948705+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948709+00:00,native comparison,compare name=vector_operands input=0 enabled=0 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948713+00:00,native comparison,compare name=vector_operands input=1 enabled=0 native=640959174 actual=640959174 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948717+00:00,native comparison,compare name=vector_operands input=19 enabled=0 native=640959202 actual=640959202 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948722+00:00,native comparison,compare name=vector_operands input=1024 enabled=0 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948726+00:00,native comparison,compare name=vector_operands input=0 enabled=1 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948730+00:00,native comparison,compare name=vector_operands input=1 enabled=1 native=640959174 actual=640959174 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948735+00:00,native comparison,compare name=vector_operands input=19 enabled=1 native=640959202 actual=640959202 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948739+00:00,native comparison,compare name=vector_operands input=1024 enabled=1 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948743+00:00,native comparison,normal name=wide_accumulator_pair rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948748+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948753+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948756+00:00,native comparison,load name=wide_accumulator_pair fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948760+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948764+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948767+00:00,native comparison,compare name=wide_accumulator_pair input=0 enabled=0 native=1985229329 actual=1985229329 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948772+00:00,native comparison,compare name=wide_accumulator_pair input=1 enabled=0 native=1923030427 actual=1923030427 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948776+00:00,native comparison,compare name=wide_accumulator_pair input=19 enabled=0 native=2156782063 actual=2156782063 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948781+00:00,native comparison,compare name=wide_accumulator_pair input=1024 enabled=0 native=2719255309 actual=2719255309 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948785+00:00,native comparison,compare name=wide_accumulator_pair input=0 enabled=1 native=1985229329 actual=1985229329 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948789+00:00,native comparison,compare name=wide_accumulator_pair input=1 enabled=1 native=1923030427 actual=1923030427 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948794+00:00,native comparison,compare name=wide_accumulator_pair input=19 enabled=1 native=2156782063 actual=2156782063 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948798+00:00,native comparison,compare name=wide_accumulator_pair input=1024 enabled=1 native=2719255309 actual=2719255309 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948803+00:00,native comparison,normal name=wide_pair_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948807+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948811+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948815+00:00,native comparison,load name=wide_pair_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948819+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948823+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948826+00:00,native comparison,compare name=wide_pair_goto input=0 enabled=0 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948830+00:00,native comparison,compare name=wide_pair_goto input=1 enabled=0 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948834+00:00,native comparison,compare name=wide_pair_goto input=19 enabled=0 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948839+00:00,native comparison,compare name=wide_pair_goto input=1024 enabled=0 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948843+00:00,native comparison,compare name=wide_pair_goto input=0 enabled=1 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948847+00:00,native comparison,compare name=wide_pair_goto input=1 enabled=1 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948852+00:00,native comparison,compare name=wide_pair_goto input=19 enabled=1 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948856+00:00,native comparison,compare name=wide_pair_goto input=1024 enabled=1 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948860+00:00,native comparison,normal name=wide_register_group rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948901+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948907+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948910+00:00,native comparison,load name=wide_register_group fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948915+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948919+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948922+00:00,native comparison,compare name=wide_register_group input=0 enabled=0 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948927+00:00,native comparison,compare name=wide_register_group input=1 enabled=0 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948931+00:00,native comparison,compare name=wide_register_group input=19 enabled=0 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948937+00:00,native comparison,compare name=wide_register_group input=1024 enabled=0 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948942+00:00,native comparison,compare name=wide_register_group input=0 enabled=1 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948947+00:00,native comparison,compare name=wide_register_group input=1 enabled=1 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948952+00:00,native comparison,compare name=wide_register_group input=19 enabled=1 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948957+00:00,native comparison,compare name=wide_register_group input=1024 enabled=1 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948963+00:00,native comparison,normal name=x87_abs rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948967+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948971+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948975+00:00,native comparison,load name=x87_abs fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948979+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948983+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948986+00:00,native comparison,compare name=x87_abs input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948990+00:00,native comparison,compare name=x87_abs input=1 enabled=0 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948995+00:00,native comparison,compare name=x87_abs input=19 enabled=0 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.948999+00:00,native comparison,compare name=x87_abs input=1024 enabled=0 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949004+00:00,native comparison,compare name=x87_abs input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949008+00:00,native comparison,compare name=x87_abs input=1 enabled=1 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949012+00:00,native comparison,compare name=x87_abs input=19 enabled=1 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949017+00:00,native comparison,compare name=x87_abs input=1024 enabled=1 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949026+00:00,native comparison,normal name=x87_add rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949030+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949035+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949038+00:00,native comparison,load name=x87_add fd=6 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949042+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949046+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949049+00:00,native comparison,compare name=x87_add input=0 enabled=0 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949054+00:00,native comparison,compare name=x87_add input=1 enabled=0 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949058+00:00,native comparison,compare name=x87_add input=19 enabled=0 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949063+00:00,native comparison,compare name=x87_add input=1024 enabled=0 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949067+00:00,native comparison,compare name=x87_add input=0 enabled=1 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949072+00:00,native comparison,compare name=x87_add input=1 enabled=1 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949077+00:00,native comparison,compare name=x87_add input=19 enabled=1 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949082+00:00,native comparison,compare name=x87_add input=1024 enabled=1 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949087+00:00,native comparison,normal name=x87_aliases rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949093+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949098+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949101+00:00,native comparison,load name=x87_aliases fd=6 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949105+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949109+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949112+00:00,native comparison,compare name=x87_aliases input=0 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949117+00:00,native comparison,compare name=x87_aliases input=1 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949133+00:00,native comparison,compare name=x87_aliases input=19 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949137+00:00,native comparison,compare name=x87_aliases input=1024 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949142+00:00,native comparison,compare name=x87_aliases input=0 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949146+00:00,native comparison,compare name=x87_aliases input=1 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949151+00:00,native comparison,compare name=x87_aliases input=19 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949155+00:00,native comparison,compare name=x87_aliases input=1024 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949160+00:00,native comparison,normal name=x87_extended rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949164+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949169+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949172+00:00,native comparison,load name=x87_extended fd=6 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949176+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949180+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949184+00:00,native comparison,compare name=x87_extended input=0 enabled=0 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949188+00:00,native comparison,compare name=x87_extended input=1 enabled=0 native=1144209406 actual=1144209406 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949193+00:00,native comparison,compare name=x87_extended input=19 enabled=0 native=1144209388 actual=1144209388 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949197+00:00,native comparison,compare name=x87_extended input=1024 enabled=0 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949202+00:00,native comparison,compare name=x87_extended input=0 enabled=1 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949206+00:00,native comparison,compare name=x87_extended input=1 enabled=1 native=1144209406 actual=1144209406 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949211+00:00,native comparison,compare name=x87_extended input=19 enabled=1 native=1144209388 actual=1144209388 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949215+00:00,native comparison,compare name=x87_extended input=1024 enabled=1 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949219+00:00,native comparison,normal name=x87_extended_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949224+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949228+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949232+00:00,native comparison,load name=x87_extended_goto fd=6 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949236+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949240+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949243+00:00,native comparison,compare name=x87_extended_goto input=0 enabled=0 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949248+00:00,native comparison,compare name=x87_extended_goto input=1 enabled=0 native=70467582 actual=70467582 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949252+00:00,native comparison,compare name=x87_extended_goto input=19 enabled=0 native=70467564 actual=70467564 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949257+00:00,native comparison,compare name=x87_extended_goto input=1024 enabled=0 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949261+00:00,native comparison,compare name=x87_extended_goto input=0 enabled=1 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949266+00:00,native comparison,compare name=x87_extended_goto input=1 enabled=1 native=70467582 actual=70467582 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949270+00:00,native comparison,compare name=x87_extended_goto input=19 enabled=1 native=70467564 actual=70467564 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949274+00:00,native comparison,compare name=x87_extended_goto input=1024 enabled=1 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949279+00:00,native comparison,normal name=x87_generic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949283+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949288+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949292+00:00,native comparison,load name=x87_generic fd=6 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949297+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949302+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949306+00:00,native comparison,compare name=x87_generic input=0 enabled=0 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949311+00:00,native comparison,compare name=x87_generic input=1 enabled=0 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949315+00:00,native comparison,compare name=x87_generic input=19 enabled=0 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949320+00:00,native comparison,compare name=x87_generic input=1024 enabled=0 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949324+00:00,native comparison,compare name=x87_generic input=0 enabled=1 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949328+00:00,native comparison,compare name=x87_generic input=1 enabled=1 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949346+00:00,native comparison,compare name=x87_generic input=19 enabled=1 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949350+00:00,native comparison,compare name=x87_generic input=1024 enabled=1 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949355+00:00,native comparison,normal name=x87_push rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949359+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949364+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949367+00:00,native comparison,load name=x87_push fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949371+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949375+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949378+00:00,native comparison,compare name=x87_push input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949383+00:00,native comparison,compare name=x87_push input=1 enabled=0 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949387+00:00,native comparison,compare name=x87_push input=19 enabled=0 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949391+00:00,native comparison,compare name=x87_push input=1024 enabled=0 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949396+00:00,native comparison,compare name=x87_push input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949400+00:00,native comparison,compare name=x87_push input=1 enabled=1 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949404+00:00,native comparison,compare name=x87_push input=19 enabled=1 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949408+00:00,native comparison,compare name=x87_push input=1024 enabled=1 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949413+00:00,native comparison,normal name=x87_sincos rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949417+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949422+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949425+00:00,native comparison,load name=x87_sincos fd=6 frame=64 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949429+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949433+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949447+00:00,native comparison,compare name=x87_sincos input=0 enabled=0 native=2159807074 actual=2159807074 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949452+00:00,native comparison,compare name=x87_sincos input=1 enabled=0 native=2155892257 actual=2155892257 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949458+00:00,native comparison,compare name=x87_sincos input=19 enabled=0 native=2649023650 actual=2649023650 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949463+00:00,native comparison,compare name=x87_sincos input=1024 enabled=0 native=2009997200 actual=2009997200 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949467+00:00,native comparison,compare name=x87_sincos input=0 enabled=1 native=2159807074 actual=2159807074 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949472+00:00,native comparison,compare name=x87_sincos input=1 enabled=1 native=2155892257 actual=2155892257 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949476+00:00,native comparison,compare name=x87_sincos input=19 enabled=1 native=2649023650 actual=2649023650 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949481+00:00,native comparison,compare name=x87_sincos input=1024 enabled=1 native=2009997200 actual=2009997200 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949485+00:00,native comparison,normal name=x87_status rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949490+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949494+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949497+00:00,native comparison,load name=x87_status fd=6 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949501+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949506+00:00,native comparison,,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949518+00:00,native comparison,compare name=x87_status input=0 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949523+00:00,native comparison,compare name=x87_status input=1 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949527+00:00,native comparison,compare name=x87_status input=19 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949531+00:00,native comparison,compare name=x87_status input=1024 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949536+00:00,native comparison,compare name=x87_status input=0 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949540+00:00,native comparison,compare name=x87_status input=1 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949544+00:00,native comparison,compare name=x87_status input=19 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm
+2026-10-30T13:24:47.949549+00:00,native comparison,compare name=x87_status input=1024 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/kind-modifiers-kvm

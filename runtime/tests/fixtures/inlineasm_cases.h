@@ -15,7 +15,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(wide_accumulator_pair) X(wide_pair_goto) X(wide_register_group) X(named_registers) X(vector_clobber) \
 	X(vector_operands) X(vector_early) X(vector_goto) X(float_operands) X(double_operands) X(vector_bytes) \
 	X(x87_abs) X(x87_add) X(x87_generic) X(x87_push) X(x87_sincos) X(x87_status) \
-	X(x87_aliases) X(x87_extended) X(x87_extended_goto) X(indirect_call)
+	X(x87_aliases) X(x87_extended) X(x87_extended_goto) X(indirect_call) X(modifier_fallback)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(void *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -46,6 +46,16 @@ INLINEASM_FN inlineasm_case_indirect_call(void *context)
 		: "rcx", "rdx", "rsi", "r8", "r9", "r10", "r11", "cc", "memory");
 	input->words[0] = result;
 	return result ^ input->counter;
+}
+
+INLINEASM_FN inlineasm_case_modifier_fallback(void *context)
+{
+	struct inlineasm_input *input = context;
+	unsigned long result = input->value, other = input->value ^ 0x55;
+	asm volatile("addq %c1,%0; xorq %P2,%0" : "+&r"(result)
+		: "r"(input->counter), "r"(other) : "cc");
+	input->words[0] = result;
+	return result;
 }
 
 INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_abs(void *context)

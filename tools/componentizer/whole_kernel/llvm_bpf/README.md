@@ -76,6 +76,9 @@ their selected displacement, including x86's `H` next-word modifier. Unsupported
 constraints or assembler forms produce the backend's actual diagnostic.
 The x86 `A` register modifier retains the native indirect-operand prefix for
 every register family; source indirect calls remain inside the same sequence.
+Modifiers keep the native behavior for each operand kind: `c` and `P` leave
+registers unchanged, and register-width/family modifiers leave constants in
+their ordinary immediate form.
 
 Native non-GPR clobber names use that same x86 MC register parser. BPF has no
 values allocated in those registers, so their bytes need no GPR binding or

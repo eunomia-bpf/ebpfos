@@ -9,16 +9,16 @@
   "kernel_inputs": "/workspaces/asm-inputs/transport",
   "raw": "results/asm",
   "coverage": "MEASURE alone owns whole-image measurement; COMPILER reports focused mechanism controls.",
-  "status": "X87 and indirect-register assembly operands pass focused unit and native KVM comparisons, alongside prior integer/vector and JIT/AOT controls. Image integration remains MEASURE work.",
+  "status": "Native register modifiers and operand-kind fallbacks pass focused unit and real native KVM comparisons, alongside prior integer/vector/x87 and JIT/AOT controls. Image integration remains MEASURE work.",
   "shared_source": "runtime/tests/fixtures/inlineasm_cases.h",
   "unit_environment": {
     "WK_NATIVE_SEQUENCE_CODEGEN": "/workspaces/asm-inputs/build/bpf-codegen"
   },
-  "unit_raw": "results/asm/indirect-register-patch-unit.log",
+  "unit_raw": "results/asm/kind-modifiers-patch-unit.log",
   "kernel_identity": "Linux 7.1.8+ #3 SMP PREEMPT Fri Oct 30 01:25:40 UTC 2026 x86_64; modified ASMJIT guest, not claimed as a clean source snapshot",
   "kernel_config": "/workspaces/asmjit-inputs/kernel.config",
   "guest": "KVM, host CPU, 4 vCPUs, 2048 MiB, noapic",
-  "kvm_raw": "results/asm/indirect-register-kvm-fixed",
+  "kvm_raw": "results/asm/kind-modifiers-kvm",
   "kvm_command": [
     "python3",
     "-m",
@@ -34,7 +34,7 @@
     "--work",
     "/workspaces/asm-inputs/build/kvm-control",
     "--output",
-    "results/asm/indirect-register-kvm-fixed",
+    "results/asm/kind-modifiers-kvm",
     "--csv",
     "experiments/p-compiler/c6/operand-results.csv"
   ],
@@ -119,7 +119,7 @@
   "operand_rejected_trial": "results/asm/vector-operands-unit.log: lane expansion is not word packing; fixed by target hooks.",
   "operand_equivalent_before": "results/asm/vector-operands-equivalent-before.json",
   "operand_equivalent_disasm": "results/asm/vector-operands-equivalent-disasm-before.log",
-  "operand_scope": "Real SSE execution checks scalar NaN bit patterns, packed word/byte values, fixed registers, early clobbers and both goto paths with complete context memory and caller state. Wider/extended and MMX forms receive object checks only. x87 stack constraints, scalable vectors and an SSE global-function ABI remain outside this rule.",
+  "operand_scope": "Real SSE execution checks scalar NaN bit patterns, packed word/byte values, fixed registers, early clobbers and both goto paths with complete context memory and caller state. Advanced vector and MMX forms receive object checks only. X87/extended controls are recorded separately. Scalable vectors and a floating-point global-function ABI remain outside this rule.",
   "cleanup": "Removed superseded /workspaces/asm-inputs/compiler-source, build/memory-loops and build/memory-move-kvm. Current build, reusable inputs and raw results kept.",
   "x87_rule": "Load declared stack inputs in order; account for tied/popped inputs; save distinct outputs at full precision and round aliases independently; drain dead inputs. Pad extended bit carriers and restore source types with standard CFG/SSA utilities on every edge. No product helper, JIT or ABI change.",
   "x87_rejection_unit": "results/asm/x87-rejections-unit.log",
@@ -134,5 +134,11 @@
   "indirect_before": "results/asm/indirect-modifier-before.json",
   "indirect_build": "results/asm/indirect-register-patch-build.log",
   "indirect_test_limit": "Integer native leaf with declared caller clobbers; no arbitrary callee ABI, stack realignment or new AOT execution claim.",
-  "indirect_failed_build": "results/asm/indirect-register-kvm.log: test attribute macro expansion; corrected before guest execution."
+  "indirect_failed_build": "results/asm/indirect-register-kvm.log: test attribute macro expansion; corrected before guest execution.",
+  "modifier_rule": "Native c/P modifiers leave registers unchanged across all families. Register width/family modifiers on immediate operands preserve their ordinary native spelling, in either dialect. Existing printer only; no instruction matching or new runtime behavior.",
+  "modifier_native": "results/asm/kind-modifiers-native.json",
+  "modifier_before": "results/asm/kind-modifiers-before.json",
+  "modifier_build": "results/asm/kind-modifiers-patch-build.log",
+  "modifier_limits": "Native register strings and constant spelling receive object checks; executed control is integer arithmetic. No new floating ABI or symbol binding.",
+  "non_gpr_test_context": "Native and trusted JIT run inside Linux kernel_fpu_begin/end in the test harness. Baseline SSE and subsequent x87 operand controls execute; advanced vector and MMX forms receive object checks only."
 }

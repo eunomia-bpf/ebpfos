@@ -182,7 +182,8 @@ def test_backend_native_sequences(tmp_path):
                          'x87_abs', 'x87_add', 'x87_generic', 'x87_push',
                          'x87_alias_outputs', 'x87_extended', 'x87_extended_goto',
                          'x87_repeated_extended', 'indirect_call', 'register_prefix',
-                         'vector_register_prefix', 'x87_register_prefix'}
+                         'vector_register_prefix', 'x87_register_prefix',
+                         'modifier_fallback', 'immediate_modifiers', 'immediate_modifiers_intel'}
     text = lambda name: rows[name]['sections']['.text'].data
     assert text('native_non_gpr_clobbers') == bytes.fromhex('660fefc0')
     assert text('native_non_gpr_clobbers_intel') == text('native_non_gpr_clobbers')
@@ -219,7 +220,10 @@ def test_backend_native_sequences(tmp_path):
     for name, register in [('register_prefix', b'rax'),
                            ('vector_register_prefix', b'xmm3'),
                            ('x87_register_prefix', b'st')]:
-        assert rows[name]['sections']['.rodata.prefix'].data == b'*%' + register + b'\0'
+        expected = b'*%' + register + b' %' + register + b' %' + register + b'\0'
+        assert rows[name]['sections']['.rodata.prefix'].data == expected
+    for name, value in [('immediate_modifiers', b'$37'), ('immediate_modifiers_intel', b'37')]:
+        assert rows[name]['sections']['.rodata.modifiers'].data == b' '.join([value] * 9) + b'\0'
     for name in ('constraint_column_register', 'constraint_column_range'):
         # An invalid immediate in the first column selects the second column
         # for the output too: x86 DX is BPF R3, not the first column's AX/R0.

@@ -93,7 +93,7 @@
 
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
-@@ -0,0 +1,1100 @@
+@@ -0,0 +1,1102 @@
 +//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
 +// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -920,7 +920,7 @@
 +    }
 +    if (MO.isReg()) {
 +      std::string Prefix=Modifier=="A"?"*":"";
-+      if (Modifier=="A") Modifier=StringRef();
++      if (Modifier=="A" || Modifier=="c" || Modifier=="P") Modifier=StringRef();
 +      auto Name=ValueRegisters?(*ValueRegisters)[N].getAsString().value_or(""):StringRef();
 +      if (!Name.empty()) {
 +        std::string Register=Name.str();
@@ -956,8 +956,10 @@
 +      if (!MO.isImm()) fail("negated symbolic operand");
 +      return std::to_string(-MO.getImm());
 +    }
-+    if ((Modifier.empty() || Modifier=="b" || Modifier=="w" || Modifier=="k" || Modifier=="q") && !Intel) return "$"+Value;
-+    if (Modifier.empty() || Modifier=="c" || Modifier=="P" || Modifier=="p" || Modifier=="a" || Modifier=="l") return Value;
++    bool Plain=Modifier.empty() ||
++      (Modifier.size()==1 && StringRef("bhwkqVxtg").contains(Modifier));
++    if (Plain && !Intel) return "$"+Value;
++    if (Plain || Modifier=="c" || Modifier=="P" || Modifier=="p" || Modifier=="a" || Modifier=="l") return Value;
 +    fail("unsupported immediate modifier "+Modifier);
 +  };
 +  for (unsigned N=0;N<Operands.size();++N) {

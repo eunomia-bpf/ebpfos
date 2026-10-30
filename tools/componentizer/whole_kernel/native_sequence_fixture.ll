@@ -498,16 +498,28 @@ define i64 @indirect_call(ptr %target,i64 %value) {
  ret i64 %r
 }
 define void @register_prefix(i64 %value) {
- call void asm sideeffect ".pushsection .rodata.prefix,\22a\22; .asciz \22${0:A}\22; .popsection", "{ax}"(i64 %value)
+ call void asm sideeffect ".pushsection .rodata.prefix,\22a\22; .asciz \22${0:A} ${0:c} ${0:P}\22; .popsection", "{ax}"(i64 %value)
  ret void
 }
 define void @vector_register_prefix(ptr %input) {
  %v=load double,ptr %input
- call void asm sideeffect ".pushsection .rodata.prefix,\22a\22; .asciz \22${0:A}\22; .popsection", "{xmm3}"(double %v)
+ call void asm sideeffect ".pushsection .rodata.prefix,\22a\22; .asciz \22${0:A} ${0:c} ${0:P}\22; .popsection", "{xmm3}"(double %v)
  ret void
 }
 define void @x87_register_prefix(ptr %input) {
  %v=load double,ptr %input
- call void asm sideeffect ".pushsection .rodata.prefix,\22a\22; .asciz \22${0:A}\22; .popsection", "{st}"(double %v)
+ call void asm sideeffect ".pushsection .rodata.prefix,\22a\22; .asciz \22${0:A} ${0:c} ${0:P}\22; .popsection", "{st}"(double %v)
+ ret void
+}
+define i64 @modifier_fallback(i64 %a,i64 %b,i64 %c) {
+ %r=call i64 asm sideeffect "addq ${1:c},$0; xorq ${2:P},$0", "=&r,r,r,0,~{flags}"(i64 %b,i64 %c,i64 %a)
+ ret i64 %r
+}
+define void @immediate_modifiers() {
+ call void asm sideeffect ".pushsection .rodata.modifiers,\22a\22; .asciz \22${0:b} ${0:h} ${0:w} ${0:k} ${0:q} ${0:V} ${0:x} ${0:t} ${0:g}\22; .popsection", "i"(i64 37)
+ ret void
+}
+define void @immediate_modifiers_intel() {
+ call void asm sideeffect inteldialect ".pushsection .rodata.modifiers,\22a\22; .asciz \22${0:b} ${0:h} ${0:w} ${0:k} ${0:q} ${0:V} ${0:x} ${0:t} ${0:g}\22; .popsection", "i"(i64 37)
  ret void
 }

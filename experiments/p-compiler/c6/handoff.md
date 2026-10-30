@@ -96,3 +96,9 @@ call's bytes and scratch masks. The same C indirect call passes native/trusted
 KVM comparisons, including context access after the call and saved caller state,
 in `results/asm/indirect-register-kvm-fixed/`. The original assembly already
 contains the call; no compiler wrapper, runtime check or symbol importer is added.
+
+Operand-kind fallback also matches native: c/P retain register spelling for
+all families; width/family modifiers on constants keep their ordinary spelling
+in either dialect. Native-accepted register arithmetic formerly failed on c;
+focused object controls and shared C native/trusted KVM comparisons now pass
+in `results/asm/kind-modifiers-kvm/`, with full memory and saved caller state.

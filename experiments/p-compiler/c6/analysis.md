@@ -163,10 +163,21 @@ in its input object, declares the original caller clobbers, then stores the
 result and reads the context again. The existing native test module supplies
 that leaf; the compiler and JIT add no wrapper or import mechanism.
 
+Operand modifiers also retain native fallback behavior across operand kinds.
+The `c` and `P` modifiers leave register operands unchanged, including native
+vector and x87 bindings. Register-width and vector-family modifiers on constants
+retain the ordinary immediate form in either assembly dialect. This uses the
+same printer, without changing constraint selection or recognizing instruction
+patterns. Native-accepted register arithmetic previously failed with
+`unsupported register modifier c`; the shared C version now reaches the JIT.
+
 ## Results
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| Native register arithmetic and operand-kind modifier spelling | Native accepts; old backend rejects `c` on a register | `results/asm/kind-modifiers-native.json`, `results/asm/kind-modifiers-before.json` |
+| General/vector/x87 register modifiers and AT&T/Intel constant spelling | Pass after saved-patch rebuild | `results/asm/kind-modifiers-patch-unit.log` |
+| Shared C arithmetic using `c` and `P` register operands | Native matches trusted JIT; ordinary verifier rejects; full memory, caller registers, IRQ and unload pass | `results/asm/kind-modifiers-kvm/run/` |
 | Native indirect-call and register-prefix source; old backend outcome | Native accepts; old backend rejects the modifier | `results/asm/indirect-modifier-native.json`, `results/asm/register-prefix-native.json`, `results/asm/indirect-modifier-before.json` |
 | Indirect-call bytes, scratch-clobber records and general/vector/x87 prefix strings | Pass after saved-patch rebuild | `results/asm/indirect-register-patch-unit.log` |
 | Shared C indirect call followed by context access | Native matches trusted JIT; ordinary verifier rejects; full memory, caller registers, IRQ and unload pass | `results/asm/indirect-register-kvm-fixed/run/` |
@@ -258,6 +269,10 @@ using the existing double-underscore attribute spelling fixes the test source
 (`results/asm/indirect-register-kvm.log`). That build ran no guest. The corrected
 run above is the execution evidence. The saved compiler patch is rebuilt in
 `results/asm/indirect-register-patch-{configure,build}.log`.
+The operand-kind follow-up rebuild is recorded in
+`results/asm/kind-modifiers-patch-{configure,build}.log`. Register strings and
+constant spelling are object checks; the executed control is integer arithmetic.
+These rules do not add a floating-point function ABI or new symbol binding.
 
 The x87 controls use finite inputs under the initialized, masked test context;
 arbitrary rounding modes, unmasked traps and mixed x87/MMX contexts are not
@@ -362,3 +377,5 @@ comparison in `results/asm/x87-stack-kvm/`, using the same build and prepared
 guest. No whole-image gain or general floating-point ABI is claimed.
 The indirect-register modifier milestone also passes focused object controls
 and the shared native KVM comparison in `results/asm/indirect-register-kvm-fixed/`.
+Operand-kind modifier fallbacks also pass rebuilt-patch unit checks and the
+shared native KVM comparison in `results/asm/kind-modifiers-kvm/`.
