@@ -242,6 +242,7 @@ int main(void)
   close(up[i][1]);close(down[i][0]);
   require("container_ready", get_byte(up[i][0]), 'b');
  }
+ close(pair[0]);
  struct l9_status observed[2];
  for (int i = 1; i >= 0; --i) {
   send_byte(down[i][1], 't');char text[2];
@@ -265,5 +266,5 @@ int main(void)
   require("rollback_echo", write(pair[1], text, 2), 2);
  }
  for (int i = 0; i < 2; ++i) {int result;require("wait_container", waitpid(children[i], &result, 0), children[i]);require("container_result", result, 0);}
- close(pair[0]);close(pair[1]);close(file);close(device);fclose(checks);return 0;
+ close(pair[1]);close(file);close(device);fclose(checks);return 0;
 }

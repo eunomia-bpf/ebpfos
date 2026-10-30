@@ -1,0 +1,7 @@
+run,phase,result,raw
+focused-before-land,btf_and_holder_units,pass,results/autobind-l9/focused-before-land.log
+mapping-without-hooks,synchronous_mapping_and_release,pass,results/autobind-l9/mapping-without-hooks-kvm
+mapping-deferred-scope-native,native_control,pass,results/autobind-l9/mapping-deferred-scope-kvm/native
+mapping-deferred-scope-storage,cold_storage_control,pass,results/autobind-l9/mapping-deferred-scope-kvm/storage
+mapping-deferred-scope-mapping,synchronous_mapping_and_release,pass,results/autobind-l9/mapping-deferred-scope-kvm/mapping
+mapping-deferred-scope-views,deferred_origin,failed_native_choice,results/autobind-l9/mapping-deferred-scope-kvm/views

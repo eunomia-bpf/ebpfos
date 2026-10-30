@@ -1,0 +1,17 @@
+{
+  "question": "Do per-view mappings preserve a logical operation's choice without inserted deferred callback calls?",
+  "scope": "Incomplete mapping experiment; not L9 completion",
+  "base_kernel_commit": "da9bb376db9105f0273092d635bf36dcc6f11a6f",
+  "mapping_source": "Uncommitted LINK mapping changes",
+  "source_input": "/workspaces/link-inputs/source",
+  "build": "/workspaces/link-inputs/build",
+  "image": "/workspaces/link-inputs/bzImage",
+  "config": "/workspaces/link-inputs/kernel.config",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/wk-inputs/w2-native-encoder/pahole",
+  "source_instrumentation": "none",
+  "guest_cpu": "host,pcid=off,la57=off",
+  "test": "runtime/tests/test_autobind_kvm.py",
+  "raw": "results/autobind-l9/mapping-deferred-scope-kvm"
+}

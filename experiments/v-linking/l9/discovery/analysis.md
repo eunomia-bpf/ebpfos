@@ -49,9 +49,9 @@ new entry-reservation mechanism.
 Limits: shapes do not establish allocation lifetime, execution context or
 shared-state compatibility. Private-holder records describe where an inline
 member survives; actual replacement still needs the existing component compiler
-and a transaction covering every holder. The inherited deferred source pass adds
-capture/enter/leave calls. Its functional guest cannot establish L9's required
-absence of added call-path instructions. Complete default mapping publication,
+and a transaction covering every holder. The earlier deferred source pass added
+capture/enter/leave calls and is now set aside. Its functional guest does not
+establish L9's required absence of added call-path instructions. Complete default mapping publication,
 deferred inheritance and the final container rollback acceptance remain open.
 
 Conclusion: the discovery gap is repaired in focused host and KVM controls.

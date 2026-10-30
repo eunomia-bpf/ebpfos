@@ -1,0 +1,20 @@
+# Automatic binding (L9, in progress)
+
+The shared reader in `tools/componentizer/btf/binding_points.cpp` records BTF
+function entries, callback fields and pointers to method-bearing records.
+Contained arrays, unions, source-only shapes and surviving inline holders use
+its existing traversal. Discovery supplies no verifier contract and does not
+refuse compilation. Its arguments are `--btf IMAGE --source MODULE --out FILE`;
+`--source` may be repeated for the configured inputs.
+
+`btf_slots.h` resolves storage paths against the actual provider BTF for the
+component loader and focused controls. The kernel operations-map path retains
+programs through the same derived callback leaves. See the [storage PoC](../../experiments/v-linking/l9/storage/analysis.md)
+and [discovery PoC](../../experiments/v-linking/l9/discovery/analysis.md).
+
+The current [mapping experiment](../../experiments/v-linking/l9/mapping/analysis.md)
+remains uncommitted in the kernel. Synchronous real-path selection, composition,
+rollback and release pass KVM. The full acceptance arm fails deferred origin
+inheritance. Its compiler-inserted callback protocol and tests have been set
+aside outside the repository. Complete holder publication and L9 acceptance
+remain open.

@@ -1686,7 +1686,6 @@ Lower architecture operations and assembly through LLVM and retain their machine
 | asm_user_window.h | [tools/componentizer/plan/asm_user_window.h](../tools/componentizer/plan/asm_user_window.h) | Shared asm user window definitions for plan. |
 | asm_user_window_opcode.h | [tools/componentizer/plan/asm_user_window_opcode.h](../tools/componentizer/plan/asm_user_window_opcode.h) | Shared asm user window opcode definitions for plan. |
 | asm_vector_state.h | [tools/componentizer/plan/asm_vector_state.h](../tools/componentizer/plan/asm_vector_state.h) | Shared asm vector state definitions for plan. |
-| autobind.cpp | [tools/componentizer/plan/autobind.cpp](../tools/componentizer/plan/autobind.cpp) | Find self-callback dispatch and its existing publication tracepoints in IR. No Linux record, member, event or function name is adopted here. |
 | btf_entry_compare.c | [tools/componentizer/plan/btf_entry_compare.c](../tools/componentizer/plan/btf_entry_compare.c) | Compare one ops-slot BTF prototype with its named function in one vmlinux. |
 | btf_function_arg.c | [tools/componentizer/plan/btf_function_arg.c](../tools/componentizer/plan/btf_function_arg.c) | Report a named BTF FUNC parameter's pointer target in one ELF image. |
 | btf_function_probe.c | [tools/componentizer/plan/btf_function_probe.c](../tools/componentizer/plan/btf_function_probe.c) | Report same-image BTF FUNC prototype IDs and their coarse LLVM ABI shape. |
@@ -2935,7 +2934,6 @@ Kbuild selects these objects through Kconfig and Makefile. function_entries.c ow
 | code_quiescence.c | [kernel/kernel/ebpfos/code_quiescence.c](../kernel/kernel/ebpfos/code_quiescence.c) | Kernel code quiescence support in the eBPFOS subsystem. |
 | code_quiescence.h | [kernel/kernel/ebpfos/code_quiescence.h](../kernel/kernel/ebpfos/code_quiescence.h) | Shared code quiescence definitions for ebpfos. |
 | component_context.h | [kernel/kernel/ebpfos/component_context.h](../kernel/kernel/ebpfos/component_context.h) | These instruction proofs preserve the original native caller's context. Ordinary observers do not acquire component instruction/write authority. |
-| deferred_bindings.c | [kernel/kernel/ebpfos/deferred_bindings.c](../kernel/kernel/ebpfos/deferred_bindings.c) | One binding record protocol for source-discovered deferred callbacks. |
 | entry_slot_instruction.h | [kernel/kernel/ebpfos/entry_slot_instruction.h](../kernel/kernel/ebpfos/entry_slot_instruction.h) | LLVM's five-byte NOP differs from Linux's breakpoint-emulation NOP. Preserve the actual bytes on restoration; use the canonical equivalent only as the emulation instruction passed to the stock text patcher. |
 | fault_call.c | [kernel/kernel/ebpfos/fault_call.c](../kernel/kernel/ebpfos/fault_call.c) | Single direct CALL with an ordinary, stock-verified exception continuation. |
 | fault_loads.c | [kernel/kernel/ebpfos/fault_loads.c](../kernel/kernel/ebpfos/fault_loads.c) | One faulting MOV per descriptor; the records use Linux's own handler. |
@@ -3254,7 +3252,6 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_core_fields.py | [runtime/tests/test_core_fields.py](../runtime/tests/test_core_fields.py) | The compiler emits standard relocations and refuses escaping layouts. |
 | test_core_fields_kvm.py | [runtime/tests/test_core_fields_kvm.py](../runtime/tests/test_core_fields_kvm.py) | Standard CO-RE relocates changed source offsets against live module BTF. |
 | test_default_scope_compiler_kvm.py | [runtime/tests/test_default_scope_compiler_kvm.py](../runtime/tests/test_default_scope_compiler_kvm.py) | The production compiler selects E; native and BPF wait for the same producer. |
-| test_deferred_binding_source.py | [runtime/tests/test_deferred_binding_source.py](../runtime/tests/test_deferred_binding_source.py) | Novel source types exercise automatic deferred-point derivation. |
 | test_derived_source_obligations.py | [runtime/tests/test_derived_source_obligations.py](../runtime/tests/test_derived_source_obligations.py) | Check source graph, resource and scalar-user derivation, including renamed private writer copies. |
 | test_dynamic_epoch_kvm.py | [runtime/tests/test_dynamic_epoch_kvm.py](../runtime/tests/test_dynamic_epoch_kvm.py) | Dynamic live populations migrate through verified and native callbacks. |
 | test_entry_link_kvm.py | [runtime/tests/test_entry_link_kvm.py](../runtime/tests/test_entry_link_kvm.py) | Real BPF entry-link transactions; consumes source-built inputs in place. |
