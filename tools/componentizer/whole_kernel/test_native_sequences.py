@@ -371,3 +371,46 @@ def test_backend_native_sequences(tmp_path):
     assert '.rela.altinstructions' in alt
     assert len(rows['msr']['sections']['__ex_table'].data) == 12
     assert '.rela__ex_table' in rows['msr']['sections']
+
+
+@pytest.mark.parametrize('binding', ['address', 'function', 'plain'])
+@pytest.mark.parametrize('offset', [0, 17, -9])
+def test_native_symbolic_operands_keep_their_native_binding(tmp_path, binding, offset):
+    source = tmp_path / 'native-binding.ll'
+    metadata = ''
+    if binding == 'function':
+        declaration = 'declare !ebpfos.native.entry !0 void @compiler_alias()'
+        metadata = '!0 = !{!"source", !"native___literal.123", i32 0, i32 0}'
+    elif binding == 'address':
+        declaration = '@compiler_alias = external global i8, section ".ksyms", !dbg !0'
+        metadata = '''
+!llvm.dbg.cu = !{!2}
+!llvm.module.flags = !{!7}
+!0 = !DIGlobalVariableExpression(var: !1, expr: !DIExpression())
+!1 = distinct !DIGlobalVariable(name: "compiler_alias", scope: !2, file: !3, type: !4, isLocal: false, isDefinition: false, annotations: !5)
+!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "native binding control", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug)
+!3 = !DIFile(filename: "binding.c", directory: "/")
+!4 = !DIBasicType(name: "char", size: 8, encoding: DW_ATE_signed_char)
+!5 = !{!6}
+!6 = !{!"btf_decl_tag", !"ksym:name:native___literal.123"}
+!7 = !{i32 2, !"Debug Info Version", i32 3}
+'''
+    else:
+        declaration = '@compiler_alias = external global i8'
+    source.write_text('''target triple = "bpf"
+target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
+''' + declaration + f'''
+define void @binding() {{
+ call void asm sideeffect ".pushsection .rodata.binding,\\22a\\22; .quad ${{0:c}}; .popsection", "i"(ptr getelementptr(i8, ptr @compiler_alias, i64 {offset}))
+ ret void
+}}
+''' + metadata + '\n')
+    rows, _ = compile_fixture(tmp_path, source)
+    native = rows['binding']['object']
+    expected = 'compiler_alias' if binding == 'plain' else 'native___literal.123'
+    undefined = {native.symbol_name(symbol) for symbol in native.symbols if symbol[3] == 0}
+    assert expected in undefined
+    if binding != 'plain':
+        assert 'compiler_alias' not in undefined
+    relocation = next(section for section in native.sections if section.name == '.rela.rodata.binding')
+    assert struct.unpack('<QQq', relocation.data)[2] == offset

@@ -1,0 +1,10 @@
+{
+  "kernel": "Linux 7.1.8 native build 24",
+  "native_image": "/workspaces/IMAGE-inputs/01-minimal-matched/native.bzImage",
+  "native_object": "/workspaces/IMAGE-inputs/01-minimal-matched/native.o",
+  "retained_source": "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared",
+  "backend": "/var/tmp/IMAGE/compiler-production/llvm-bpf/bpf-codegen",
+  "control": "/var/tmp/IMAGE/native-asm-binding-control",
+  "raw": "results/rung1-minimal/native-asm-binding-control-kvm",
+  "scope": "native symbol binding mechanism; full-rung boot remains open"
+}

@@ -56,7 +56,7 @@ tools/compiler.py enters componentizer/driver.py. Each area registers its comman
 | driver.py | [tools/componentizer/driver.py](../tools/componentizer/driver.py) | Dispatch compiler operations to their existing Python, shell or binary implementation. |
 | linker_data_aliases.h | [tools/componentizer/linker_data_aliases.h](../tools/componentizer/linker_data_aliases.h) | Shared linker data aliases definitions for componentizer. |
 | native_constant_formals.h | [tools/componentizer/native_constant_formals.h](../tools/componentizer/native_constant_formals.h) | Shared native constant formals definitions for componentizer. |
-| native_import_names.h | [tools/componentizer/native_import_names.h](../tools/componentizer/native_import_names.h) | Choose import names without collisions and preserve exact native targets and existing BTF flavors. |
+| native_import_names.h | [tools/componentizer/native_import_names.h](../tools/componentizer/native_import_names.h) | Choose import names without collisions and preserve exact native targets and existing BTF flavors across eBPF imports and carried assembly operands. |
 | native_linkage_metadata.h | [tools/componentizer/native_linkage_metadata.h](../tools/componentizer/native_linkage_metadata.h) | Shared native linkage metadata definitions for componentizer. |
 | native_sections.h | [tools/componentizer/native_sections.h](../tools/componentizer/native_sections.h) | Shared native sections definitions for componentizer. |
 | operations_owners.cpp | [tools/componentizer/operations_owners.cpp](../tools/componentizer/operations_owners.cpp) | Shared immutable table objects keep their address. Entry binding is local to that object only when no other owner or caller can reach the function. |

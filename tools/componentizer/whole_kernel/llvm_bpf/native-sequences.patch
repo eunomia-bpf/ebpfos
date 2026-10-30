@@ -124,7 +124,7 @@
    OutOps.push_back(Op1);
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
-@@ -0,0 +1,1130 @@
+@@ -0,0 +1,1131 @@
 +//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
 +// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -163,6 +163,7 @@
 +#include "llvm/Support/TargetSelect.h"
 +#include "llvm/Transforms/Utils/BasicBlockUtils.h"
 +#include "llvm/Transforms/Utils/SSAUpdater.h"
++#include "native_import_names.h"
 +#include <array>
 +#include <map>
 +#include <set>
@@ -945,7 +946,7 @@
 +  auto expression=[&](const MachineOperand &MO) {
 +    std::string Result;raw_string_ostream OS(Result);
 +    if (MO.isImm()) OS<<MO.getImm();
-+    else if (MO.isGlobal()) {AP.getSymbol(MO.getGlobal())->print(OS,AP.MAI); if (MO.getOffset()) OS<<(MO.getOffset()<0?"":"+")<<MO.getOffset();}
++    else if (MO.isGlobal()) {AP.OutContext.getOrCreateSymbol(ebpfos::nativeImportTarget(*MO.getGlobal()))->print(OS,AP.MAI); if (MO.getOffset()) OS<<(MO.getOffset()<0?"":"+")<<MO.getOffset();}
 +    else if (MO.isSymbol()) {OS<<MO.getSymbolName(); if (MO.getOffset()) OS<<(MO.getOffset()<0?"":"+")<<MO.getOffset();}
 +    else fail("unsupported symbolic assembly operand");
 +    return OS.str();

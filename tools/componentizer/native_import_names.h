@@ -2,6 +2,7 @@
 #pragma once
 #include "llvm/IR/Module.h"
 #include "debug_linkage.h"
+#include "idioms/source_initializer_witnesses.h"
 #include "llvm/TargetParser/Triple.h"
 #include "llvm/Support/ErrorHandling.h"
 #include <optional>
@@ -19,6 +20,18 @@ inline llvm::StringRef nativeEssentialName(llvm::StringRef name) {
   }
   return name;
 }
+// The BPF symbol and a carried native assembly relocation share one binding.
+inline std::optional<llvm::StringRef> nativeImportAnnotation(const llvm::Metadata *annotations) {
+  using namespace llvm;
+  if (auto *raw=dyn_cast_or_null<MDTuple>(annotations))
+  for (const MDOperand &operand:raw->operands()) {
+    auto *tuple=dyn_cast_or_null<MDTuple>(operand.get());
+    auto *kind=tuple && tuple->getNumOperands()==2 ? dyn_cast<MDString>(tuple->getOperand(0)):nullptr;
+    auto *name=kind && kind->getString()=="btf_decl_tag" ? dyn_cast<MDString>(tuple->getOperand(1)):nullptr;
+    if (name && name->getString().starts_with("ksym:name:"))return name->getString().drop_front(10);
+  }
+  return std::nullopt;
+}
 // NativeSet and a prior compiler alias identify literal native symbols.
 // An unmarked user declaration keeps the stock flavor convention.
 inline llvm::StringRef nativeImportTarget(const llvm::Function &function) {
@@ -27,14 +40,19 @@ inline llvm::StringRef nativeImportTarget(const llvm::Function &function) {
       binding && binding->getNumOperands()==4)
     if (auto *name=dyn_cast<MDString>(binding->getOperand(1)))return name->getString();
   if (auto *scope=function.getSubprogram())
-    if (auto *raw=dyn_cast_or_null<MDTuple>(scope->getRawAnnotations()))
-    for (const MDOperand &operand:raw->operands()) {
-      auto *tuple=dyn_cast_or_null<MDTuple>(operand.get());
-      auto *kind=tuple && tuple->getNumOperands()==2 ? dyn_cast<MDString>(tuple->getOperand(0)):nullptr;
-      auto *name=kind && kind->getString()=="btf_decl_tag" ? dyn_cast<MDString>(tuple->getOperand(1)):nullptr;
-      if (name && name->getString().starts_with("ksym:name:"))return name->getString().drop_front(10);
-    }
+    if (auto target=nativeImportAnnotation(scope->getRawAnnotations()))return *target;
   return nativeEssentialName(function.getName());
+}
+inline llvm::StringRef nativeImportTarget(const llvm::GlobalValue &value) {
+  using namespace llvm;
+  if (auto *function=dyn_cast<Function>(&value))return nativeImportTarget(*function);
+  if (auto *global=dyn_cast<GlobalVariable>(&value)) {
+    SmallVector<DIGlobalVariableExpression *,2> descriptions;
+    sourceGlobalDebug(*global,descriptions);
+    for (auto *description:descriptions)
+      if (auto target=nativeImportAnnotation(description->getVariable()->getRawAnnotations()))return *target;
+  }
+  return value.getName();
 }
 // libbpf resolves a kfunc declaration's ___ flavor to its native BTF name.
 // Use that ordinary relocation mechanism when the source image also retains

@@ -41,7 +41,8 @@ endif()
 find_program(LLVM_TABLEGEN NAMES llvm-tblgen-18 REQUIRED)
 include_directories(SYSTEM ${LLVM_INCLUDE_DIRS})
 include_directories("${LLVM_BPF_SOURCE}" "${CMAKE_CURRENT_BINARY_DIR}"
-                    "${PROJECT_ROOT}/kernel/tools/lib")
+                    "${PROJECT_ROOT}/kernel/tools/lib"
+                    "${PROJECT_ROOT}/tools/componentizer")
 add_definitions(${LLVM_DEFINITIONS})
 add_compile_options(-fno-exceptions)
 set(table_names AsmMatcher AsmWriter CallingConv DAGISel DisassemblerTables

@@ -12,14 +12,14 @@
 #include <optional>
 
 namespace ebpfos {
-inline llvm::MDNode *sourceGlobalMetadata(llvm::GlobalVariable &global,llvm::StringRef wanted) {
+inline llvm::MDNode *sourceGlobalMetadata(const llvm::GlobalVariable &global,llvm::StringRef wanted) {
   llvm::SmallVector<std::pair<unsigned,llvm::MDNode *>,4> records;
   llvm::SmallVector<llvm::StringRef,32> names;
   global.getAllMetadata(records);global.getContext().getMDKindNames(names);
   for(auto [kind,node]:records)if(names[kind]==wanted)return node;
   return nullptr;
 }
-inline void sourceGlobalDebug(llvm::GlobalVariable &global,
+inline void sourceGlobalDebug(const llvm::GlobalVariable &global,
     llvm::SmallVectorImpl<llvm::DIGlobalVariableExpression *> &out) {
   global.getDebugInfo(out);
   if(!out.empty())return;

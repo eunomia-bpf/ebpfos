@@ -55,3 +55,13 @@ a lost accepted binding nor permission to merge allocations. Actual source
 identity remains necessary when a later accepted binding depends on it.
 
 The [October 29 L2 repair](../../experiments/v-linking/l2-fix/analysis.md) exposes another native-import failure after separating private components: an emitted compiler helper has no implementation in the execution image's BTF. Link preparation now resolves every strong undefined object symbol using the existing essential-name rule, and permits absent weak imports. It also applies libbpf's native-data type comparison before preparing publication. Any refused import leaves its entire component native. Fixtures retain a separate valid component and cover missing strong imports, weak imports, flavored names and incompatible array descriptions. Raw load refusals remain under `results/compfix-l2/`.
+
+The rung 1 full-source AOT export exposed the same binding problem inside a
+carried assembly operand. The eBPF address import had the correct `ksym:name`
+tag, but the native assembly emitter printed the compiler alias, so the
+upstream JIT could not resolve it. Both forms now reuse the existing native
+import-name reader. Function and global-address annotation controls retain
+literal names and addends; the actual failing input exports through the
+original guest after repair. This is a JIT/export control, not full-rung boot
+evidence. The [PoC](../../experiments/aot/a3d/rung1/native-asm-bindings/analysis.md)
+records the raw kernel diagnostic and the discarded memory-contract diagnosis.

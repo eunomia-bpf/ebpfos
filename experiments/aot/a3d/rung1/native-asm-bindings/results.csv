@@ -1,0 +1,4 @@
+check,verdict,raw
+before-unit,expected binding failure,results/rung1-minimal/native-asm-binding-before-unit.log
+unit,pass,results/rung1-minimal/native-asm-binding-focused-unit.log
+KVM-export,pass,results/rung1-minimal/native-asm-binding-control-kvm
