@@ -27,7 +27,7 @@ class ELF:
         data = path if isinstance(path, bytes) else Path(path).read_bytes()
         self.header = list(EHDR.unpack_from(data))
         if (self.header[0][:6] != b'\x7fELF\x02\x01' or
-                self.header[2] != machine or
+                (machine is not None and self.header[2] != machine) or
                 (relocatable and (self.header[1] != 1 or self.header[5])) or
                 self.header[11] != SHDR.size):
             raise ValueError('AOT linking needs little-endian x86-64 ET_REL')

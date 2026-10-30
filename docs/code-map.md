@@ -2551,7 +2551,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | compile_class.py | [tools/aot/compile_class.py](../tools/aot/compile_class.py) | Build configured source through the shared upstream compiler pipeline. |
 | constant_names.cpp | [tools/aot/constant_names.cpp](../tools/aot/constant_names.cpp) | Identify constants whose source explicitly permits private copies. |
 | constant_pools.py | [tools/aot/constant_pools.py](../tools/aot/constant_pools.py) | Bind address-insignificant source constants to final-image ELF data pools. |
-| elf.py | [tools/aot/elf.py](../tools/aot/elf.py) | Small ELF64 relocatable editor used by the AOT section linker. |
+| elf.py | [tools/aot/elf.py](../tools/aot/elf.py) | Small ELF64 relocatable editor used by the AOT section linker. Uses tools/aot/elf.py for section decoding and preserves NOBITS filtering. |
 | entries.py | [tools/aot/entries.py](../tools/aot/entries.py) | Publish compiler/JIT entry reservations through the existing kernel table. |
 | entry_ld.py | [tools/aot/entry_ld.py](../tools/aot/entry_ld.py) | Reserve module entries at the relocatable link, before stock objtool. |
 | entry_probe.py | [tools/aot/entry_probe.py](../tools/aot/entry_probe.py) | Prepare a small entry-link module with the AOT reservation producers. |
@@ -2751,7 +2751,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | scope_callx_report.py | [tools/eval/whole_image/scope_callx_report.py](../tools/eval/whole_image/scope_callx_report.py) | Report the complete indirect-call class and retained compiler controls. |
 | scope_class_compile.py | [tools/eval/whole_image/scope_class_compile.py](../tools/eval/whole_image/scope_class_compile.py) | Compare an entire selected compiler class with retained source preparation. |
 | scope_class_load.py | [tools/eval/whole_image/scope_class_load.py](../tools/eval/whole_image/scope_class_load.py) | Load both compiler variants of a measured class using the saved WK recipe. |
-| scope_codegen.py | [tools/eval/whole_image/scope_codegen.py](../tools/eval/whole_image/scope_codegen.py) | Compare scope-only variants with every original compiled ELF. |
+| scope_codegen.py | [tools/eval/whole_image/scope_codegen.py](../tools/eval/whole_image/scope_codegen.py) | Compare scope-only variants with every original compiled ELF. Uses tools/aot/elf.py for section decoding and preserves NOBITS filtering. |
 | scope_compile_failures.py | [tools/eval/whole_image/scope_compile_failures.py](../tools/eval/whole_image/scope_compile_failures.py) | Rank a completed compiler checkpoint separately from pending admission. Uses scope_interval.py for compressed JSON and JSONL reading. |
 | scope_compiler_report.py | [tools/eval/whole_image/scope_compiler_report.py](../tools/eval/whole_image/scope_compiler_report.py) | Count scope compiler deltas over the complete baseline, not selected pairs. Uses scope_report.table and scope_class_load.save for shared report output. |
 | scope_composition.py | [tools/eval/whole_image/scope_composition.py](../tools/eval/whole_image/scope_composition.py) | Measure source-contract retention across optional C and E preparation. |

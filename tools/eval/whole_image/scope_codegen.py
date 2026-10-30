@@ -13,18 +13,12 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
-import struct
+from tools.aot.elf import ELF
 
 
 def sections(data):
-    if data[:6]!=b'\x7fELF\x02\x01':raise ValueError('expected ELF64 little-endian object')
-    offset=struct.unpack_from('<Q',data,40)[0]
-    stride,count,names=struct.unpack_from('<HHH',data,58)
-    if stride!=64:raise ValueError('unexpected ELF section header size')
-    headers=[struct.unpack_from('<IIQQQQIIQQ',data,offset+i*stride)for i in range(count)]
-    strings=headers[names];strings=data[strings[4]:strings[4]+strings[5]]
-    return {strings[h[0]:].split(b'\0')[0].decode():data[h[4]:h[4]+h[5]]
-            for h in headers if h[1]!=8}
+    image = ELF(data, relocatable=False, machine=None, load_symbols=False)
+    return {section.name: section.data for section in image.sections if section.header[1] != 8}
 
 
 def main():
