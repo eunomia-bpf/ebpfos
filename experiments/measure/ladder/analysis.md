@@ -87,6 +87,8 @@ command and output remain under `results/measure-full-native-kvm-20261030/`.
 | First startup-class paired AOT attempt | Native completes; AOT has no guest completion after BIOS output |
 | Completed PIC startup-class paired native/AOT attempt | Both boot; BusyBox and virtio stdout/stderr match in real KVM |
 | Completed-substep scheduling with parent rung open | Focused regression passes; unchanged declaration does not repeat the attempt |
+| New matching native24 source-module intake and own ELF denominator | Ready, in a separate retained input directory |
+| Matching native24 BusyBox and virtio KVM control | Pass: stdout/stderr match the retained native baseline |
 | Supplied native BusyBox and virtio KVM comparison | Pass |
 | Completed full-configuration native BusyBox and virtio KVM comparison | Pass |
 | Focused input, resume and command/CLI unit controls | Pass |
@@ -221,6 +223,30 @@ safety claim. The compiled total and live-replaceable total remain unknown.
 Native placement is not a compiler-rejection total: other source modules have
 not supplied their complete compiler results. The failed first attempt stays
 unchanged and is not a numerical baseline for a causal compiler gain.
+
+IMAGE subsequently replaced its preparation route after observing source/guest
+name drift. Its new matching input set is
+`/workspaces/rung1-inputs/01-minimal-matched`. The existing
+[supplied-inputs.json](supplied-inputs.json) intake now reads every module in
+that set's manifest and its own native ELF, without a native build. Metadata
+is retained separately under
+`/workspaces/measure-inputs/supplied-matched-rungs/01-minimal`; the earlier
+input tables and both published image attempts remain intact. This intake
+uses the same reader, rather than reusing the older source set's denominator.
+
+The real native control identifies Linux 7.1.8, clang/LLD 18.1.3, build #24
+at 18:34:45 UTC. Four KVM CPUs and 2 GiB RAM run the retained BusyBox/virtio
+workloads, with serial result export. Workload stdout and stderr match the
+retained native baseline. Raw command, kernel identity, serial output and
+comparison are in `results/measure-matched-native-kvm-20261030/`; metadata
+reader output is in `results/measure-supplied-minimal-matched-20261030/`.
+Focused measurement/CLI controls pass. This completes the new native intake
+milestone only. It supplies no AOT, verifier or live-replacement result. The
+older full-source compiler receipt belongs to the earlier source set and is
+not combined with these newly matched native inputs. IMAGE is preparing a
+new full-source compilation and matching image; the default measurement
+recipe continues to describe the separately published startup attempt until
+that handoff is ready. No clean kernel/source identity is asserted.
 
 Conclusion: native input intake and each recipe's native ELF inventory and
 denominator are prepared through the existing command. Complete original-source

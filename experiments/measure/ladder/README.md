@@ -117,3 +117,12 @@ neither AOT execution nor coverage. Its raw result is in
 in `results/measure-supplied-startup-inputs-20261030/`. Earlier input and
 control records remain under `results/measure-supplied-rungs-20261030/` and
 `results/measure-supplied-native-kvm-20261030/`.
+
+The latest native intake uses IMAGE's `01-minimal-matched` source set after
+its source/guest name-drift correction. The same supplied-input recipe stores
+all module tables and its own ELF denominator in
+`/workspaces/measure-inputs/supplied-matched-rungs/01-minimal`, separately from
+the older measured startup inputs. Its native BusyBox/virtio control passes;
+the matching full-source compiler/image handoff remains pending. The existing
+startup measurement recipe is retained until that handoff supplies its actual
+compiler and load records. See the current intake result in [analysis.md](analysis.md).

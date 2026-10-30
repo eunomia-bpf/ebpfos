@@ -37,3 +37,6 @@ minimal-1009-intake,native inventory intake,refreshed all supplied module invent
 completed-pic-milestone-initial-cadence,command scheduling,skipped: completed submilestone was not represented by the still-open parent TODO row,,results/measure-development/startup-pic-aot-measure.log
 completed-milestone-controls,unit,passed: completed substep allows one fresh attempt; unchanged declaration skips; first failed receipt preserved,0.76,results/measure-development/completed-milestone-controls.log
 startup-pic-aot-measurement,paired KVM and six-field report,passed: native/AOT BusyBox and virtio stdout/stderr match; startup class only; full compiler and live totals remain unknown,13.625055903568864,results/measure-startup-pic-aot-20261030/01-minimal
+matched-native24-intake,native inventory readers,prepared every supplied module and own ELF denominator in separate matched input directory; no native build,19.043013173155487,results/measure-supplied-minimal-matched-20261030
+matched-native24-controls,unit,passed focused measurement and CLI controls,0.8,results/measure-development/matched-native-controls.log
+matched-native24-control,KVM native control,passed BusyBox and virtio stdout/stderr comparison; native-only; no AOT or coverage claim,4.262222856283188,results/measure-matched-native-kvm-20261030
