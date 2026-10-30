@@ -1,0 +1,4 @@
+check,verdict,seconds,evidence
+requested-unit,pass,11.82,results/verifier-shared-header-dependency/unit-requested.log
+selected-unit,pass,11.18,results/verifier-shared-header-dependency/unit-selected.log
+kvm,pass,15.02,results/verifier-shared-header-dependency/kvm.log

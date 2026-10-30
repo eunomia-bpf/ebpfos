@@ -1,0 +1,9 @@
+{
+  "raw": "results/verifier-shared-header-dependency",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "selected_source": "/var/tmp/verifier-header-dependency-source",
+  "unit_requested": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tools/componentizer/tests/test_operations_tables.py",
+  "kvm": "runtime/tests/test_binding_points_kvm.py",
+  "scope": "two-file optional BTF API dependency fix only"
+}

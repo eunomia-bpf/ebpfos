@@ -5,7 +5,9 @@
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/Support/JSON.h"
+#ifdef EBPFOS_BTF_BINDINGS
 #include <bpf/btf.h>
+#endif
 #include <map>
 #include <set>
 #include <string>
@@ -148,6 +150,7 @@ public:
 
 // Image and source shapes have separate representations but one shared
 // reader for each. Consumers do not rediscover BTF callback fields.
+#ifdef EBPFOS_BTF_BINDINGS
 class BTFBindings {
  btf *types;
  std::map<unsigned, bool> tableCache;
@@ -252,5 +255,7 @@ public:
   return out;
  }
 };
+
+#endif // EBPFOS_BTF_BINDINGS
 
 } // namespace ebpfos

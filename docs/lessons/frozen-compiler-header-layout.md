@@ -1,5 +1,13 @@
 # A frozen compiler build omitted headers and flattened their paths
 
+The [shared binding-header repair](../../experiments/formal-f8-shared-header-dependency/analysis.md)
+caught a dependency introduced by moving the BTF reader into a source-shape header.
+The standalone operations-table build had never needed libbpf and could no longer
+find `bpf/btf.h`. The shared header now keeps its source-only API independent and
+requires an explicit opt-in for its BTF API. The existing standalone build and
+BTF/source discovery in KVM pass before commit. Capturing the same header is not
+enough if its newly required dependency is absent from a consumer's build.
+
 The [RT operations-table execution and CSVs](../../experiments/rt-linking/component-tables-execution-20261028/analysis.md) repeat stale SDK object reuse: copying libbpf source with preserved timestamps leaves a newer cached object unchanged, and the native descriptor load returns EINVAL. A fresh output directory passes the same 72 KVM checks; component-library builds now force the upstream libbpf rebuild. The private module SDK also must match the image release exactly: an unwanted LOCALVERSION plus suffix caused an initial vermagic refusal. Both failures remain raw.
 
 IMAGE's [rung-1 startup integration](../../experiments/aot/a3d/rung1/startup-source/analysis.md)

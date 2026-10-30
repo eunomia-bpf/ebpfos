@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Discover binding shapes, without an interface-name list or an admission gate.
+#define EBPFOS_BTF_BINDINGS
 #include "source_bindings.h"
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
