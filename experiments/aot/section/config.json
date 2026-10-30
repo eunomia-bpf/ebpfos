@@ -495,6 +495,15 @@
     "unit": "results/section/runtime-records-unit.log",
     "kvm": "results/section/runtime-records-kvm",
     "mechanism": "Bind actual emitted runtime patch records by function extents; retain original boot patch loops for native-tagged groups. No added ordinary-path operation.",
-    "source_compile": "results/section/runtime-records-source-compile.log"
+    "source_compile": "results/section/runtime-records-source-compile.log",
+    "export": "results/section/runtime-records-source-export",
+    "full_link": "results/section/full-link-runtime-records.log",
+    "full_boot": "results/section/full-boot-runtime-records",
+    "full_boot_result": "Incomplete after reaching /init; native BusyBox arm passed."
+  },
+  "consumed_native_metadata": {
+    "unit": "results/section/consumed-native-note-unit.log",
+    "kvm": "results/section/consumed-native-note-kvm",
+    "change": "Omit empty consumed native-sequence metadata from the final link; preserve all emitted payload sections and relocations."
   }
 }

@@ -179,6 +179,11 @@ ret
     execute('clang-18', '-c', str(source), '-o', str(native))
     source.write_text(assembly.replace('.quad 19', '.quad 23'))
     execute('clang-18', '-c', str(source), '-o', str(jit))
+    # Earlier finished exports left an empty PROGBITS metadata section.
+    # It is consumed transport metadata, not a final kernel section.
+    image = ELF(jit)
+    image.add_section('.bpf.aot.native', b'', align=8)
+    image.write(jit)
     assert runtime_sites(ELF(jit)) == {'changed': {group}}
     prepared = tmp_path/'prepared'
     prepared.mkdir()
@@ -194,6 +199,7 @@ ret
     entries[0].pop('runtime_captures')
     link(native, linked, tmp_path/'tiers.csv', replacements=entries)
     image = ELF(linked)
+    assert not any(s.name == '.bpf.aot.native' for s in image.sections)
     assert sum(len(s.data) for s in image.sections if s.name == group) == 4
     assert runtime_sites(image) == {'changed': {group}}
     source = tmp_path/'check.c'

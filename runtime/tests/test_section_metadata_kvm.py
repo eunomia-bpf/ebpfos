@@ -106,8 +106,16 @@ unsigned long section_runtime_word(void) {
     bind(native, prepared, manifest, tmp_path/'unused-compiler', bound)
     entries = json.loads(bound.read_text())
     assert any(row.get('runtime_captures') == ['runtime_ptr_test_word'] for row in entries)
+    for row in entries:
+        image = ELF(row['object'])
+        for section in image.sections:
+            if section.name == '.bpf.aot.native':
+                assert not section.data
+                section.header[1] = 1  # legacy consumed metadata representation
+        image.write(row['object'])
     linked = tmp_path/'linked.o'
     link(native, linked, tmp_path/'tiers.csv', replacements=entries)
+    assert not any(s.name == '.bpf.aot.native' for s in ELF(linked).sections)
     execute_pair(tmp_path, output, kernel, native, linked, r'''
 #include <stdint.h>
 #include <stdio.h>

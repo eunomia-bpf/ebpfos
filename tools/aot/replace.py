@@ -381,7 +381,8 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
         for number, section in enumerate(jit.sections):
             if (number in section_map or number in skipped or section.header[1] in (0, 2, 3, 4, 18)
                     or section.name.startswith('.orc_') or section.name in REGENERATED
-                    or section.name == '.bpf.aot.offsets'):
+                    or section.name == '.bpf.aot.offsets'
+                    or (section.name == '.bpf.aot.native' and not section.data)):
                 continue
             section_map[number] = image.add_section(section.name, section.data,
                 flags=section.header[2], align=section.header[8], kind=section.header[1],
