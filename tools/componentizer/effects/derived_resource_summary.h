@@ -75,6 +75,7 @@ inline std::string resourceIdentity(const J::Value &value,const std::string &uni
 }
 struct ResourceBindings {
  std::map<int64_t,J::Value> locals;
+ std::map<int64_t,J::Value> results;
  std::set<int64_t> stableArguments,readOnlySlots;
  // Proven private pointer slots retain storage separately from their value.
  std::map<int64_t,J::Value> slots;
@@ -101,6 +102,12 @@ inline J::Value bindResource(const J::Value &v,const J::Array *actuals=nullptr,
  auto *o=v.getAsObject();if(!o)return J::Value(v);
  auto root=o->getString("root");auto operation=o->getString("operation");
  if(auto *value=roundTripOperand(*o))return bindResource(*value,actuals,bindings,std::move(expanding),address);
+ if(bindings && root=="call_result")if(auto id=o->getInteger("expression_id")) {
+  auto found=bindings->results.find(*id);
+  // These values are already bound in the caller's namespace. Substituting
+  // its arguments again would confuse caller and callee parameter indices.
+  if(found!=bindings->results.end())return J::Value(found->second);
+ }
  if(root=="unary")if(auto *operand=o->getObject("operand")) {
   if(operation=="&" && bindings && operand->getString("root")=="local")if(auto id=operand->getInteger("declaration_id")) {
    auto slot=bindings->slots.find(*id);
@@ -297,6 +304,8 @@ class SourceResources {
  std::vector<unsigned> status;
  std::vector<ResourceSummary> summaries;
  std::vector<std::set<unsigned>> memoryPointers;
+ std::vector<std::map<int64_t,J::Value>> callResults;
+ std::map<size_t,J::Value> pointerReturns;
  // A source pointer footprint proves only typed direct accesses/forwarding.
  // Integer pointees permit typed access; pointer pointees permit reads only.
  // Unknown calls, writes to pointer slots, casts and publication revoke it.
@@ -379,6 +388,7 @@ class SourceResources {
  ResourceBindings bindingsFor(size_t owner) {
   auto *cfg=functions[owner].source->getObject("derived_cfg");if(!cfg)return {};
   auto bindings=resourceBindings(*cfg);auto bad=memoryEscapes(owner);
+  bindings.results=callResults[owner];
   if(auto *parameters=cfg->getArray("parameters"))for(auto index:memoryPointers[owner])
    if(index<parameters->size() && pointedPointer((*parameters)[index].getAsObject()))bindings.readOnlySlots.insert(index);
   if(auto *variables=cfg->getArray("pointer_variables"))for(auto &v:*variables)if(auto *o=v.getAsObject())
@@ -390,6 +400,66 @@ class SourceResources {
      }
     }
   return bindings;
+ }
+ // A return supplies only a stable typed address relation. Resource actions
+ // and unknown effects still come from the complete existing call graph.
+ void derivePointerReturns() {
+  bool changed=true;
+  while(changed) {
+   changed=false;
+   for(size_t owner=0;owner<functions.size();owner++) {
+    auto *cfg=functions[owner].source->getObject("derived_cfg");
+    auto *blocks=cfg?cfg->getArray("blocks"):nullptr;
+    if(!blocks || !cfg->getBoolean("complete").value_or(false))continue;
+    auto bindings=bindingsFor(owner);
+    std::map<int64_t,std::vector<const J::Object *>> calls;
+    std::map<int64_t,const J::Object *> graph;
+    for(auto &v:*blocks)if(auto *b=v.getAsObject())if(auto id=b->getInteger("id")) {
+     graph.emplace(*id,b);
+     if(auto *events=b->getArray("events"))for(auto &v:*events)if(auto *e=v.getAsObject();e && e->getString("operation")=="call")
+      if(auto *result=e->getObject("result"))if(auto id=result->getInteger("expression_id"))calls[*id].push_back(e);
+    }
+    for(auto &[id,events]:calls)if(!callResults[owner].count(id)) {
+     J::Value candidate=nullptr;bool valid=true;
+     for(auto *e:events) {
+      auto targets=resolve(owner,*e);auto *arguments=e->getArray("arguments");auto *result=e->getObject("result");
+      if(targets.size()!=1 || !arguments || !pointerReturns.count(targets[0])){valid=false;break;}
+      J::Array actuals;
+      for(auto &v:*arguments)actuals.push_back(scopedResource(bindResource(v,nullptr,&bindings),functions[owner].unit));
+      auto bound=bindResource(pointerReturns.at(targets[0]),actuals);auto *value=bound.getAsObject();
+      if(!samePointerStorage(result->getObject("type"),value?value->getObject("type"):nullptr) ||
+         resourceIdentity(bound,functions[owner].unit).empty() || (candidate.kind()!=J::Value::Null && candidate!=bound)) {valid=false;break;}
+      candidate=std::move(bound);
+     }
+     if(valid && candidate.kind()!=J::Value::Null) {
+      bindings.results.emplace(id,J::Value(candidate));callResults[owner].emplace(id,std::move(candidate));changed=true;
+     }
+    }
+    if(pointerReturns.count(owner))continue;
+    auto *type=cfg->getObject("return_type");if(!type || !type->getBoolean("pointer").value_or(false))continue;
+    auto entry=cfg->getInteger("entry");if(!entry)continue;
+    J::Value candidate=nullptr;bool valid=true;
+    std::set<int64_t> seen;std::vector<int64_t> pending{*entry};
+    // Every exit path must cross an explicit return. Fallthrough, missing
+    // blocks and unavailable values cannot manufacture an address result.
+    while(valid && !pending.empty()) {
+     auto id=pending.back();pending.pop_back();if(!seen.insert(id).second)continue;
+     auto found=graph.find(id);if(found==graph.end()){valid=false;break;}
+     auto *b=found->second;bool returned=false;
+     if(auto *events=b->getArray("events"))for(auto &v:*events)if(auto *e=v.getAsObject();e && e->getString("operation")=="return") {
+      auto *expression=e->get("value");if(!expression){valid=false;break;}
+      auto bound=scopedResource(bindResource(*expression,nullptr,&bindings),functions[owner].unit);auto *value=bound.getAsObject();
+      if(!samePointerStorage(type,value?value->getObject("type"):nullptr) ||
+         resourceIdentity(bound,functions[owner].unit).empty() || (candidate.kind()!=J::Value::Null && candidate!=bound)) {valid=false;break;}
+      returned=true;candidate=std::move(bound);
+     }
+     if(!valid || returned)continue;
+     auto *edges=b->getArray("successors");if(!edges || edges->empty()){valid=false;break;}
+     for(auto &v:*edges)if(auto next=v.getAsInteger())pending.push_back(*next);else valid=false;
+    }
+    if(valid && candidate.kind()!=J::Value::Null){pointerReturns.emplace(owner,std::move(candidate));changed=true;}
+   }
+  }
  }
  std::string memoryAddress(size_t owner,const J::Value &address,const ResourceBindings &bindings) {
   auto bound=bindResource(address,nullptr,&bindings);auto direct=scalarCell(scalarExpression(bound,functions[owner].id));
@@ -508,7 +578,7 @@ class SourceResources {
  }
 public:
  SourceResources(const std::vector<SourceResourceFunction> &f,
-  std::function<std::vector<size_t>(size_t,const J::Object &)> r):functions(f),resolve(std::move(r)),status(f.size()),summaries(f.size()){deriveMemoryPointers();}
+  std::function<std::vector<size_t>(size_t,const J::Object &)> r):functions(f),resolve(std::move(r)),status(f.size()),summaries(f.size()),callResults(f.size()){deriveMemoryPointers();derivePointerReturns();}
  void deriveInterruptSharing() {
   // Context use is independent of a complete effect summary: an unresolved
   // or recursive Native body can still have a known lock access. Close its

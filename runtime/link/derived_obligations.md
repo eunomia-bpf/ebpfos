@@ -163,8 +163,19 @@ cleanup elements. The binder distinguishes the variable address from its
 pointer value; a borrowed load has no resolved resource kind until a proved
 private caller binding supplies that value. Pointer parameters' copied slots
 and global pointer storage receive no private premise. This adds no storage
-or runtime operation. Conditional resource joins, general pointer returns and
-reference lifetime remain open.
+or runtime operation.
+The existing binder also closes available source pointer-return relations.
+Every exit path must cross an explicit return of the same canonical address,
+with compatible source pointer types and stable inputs. It reuses the shared
+call resolver, binder and pointer-use footprint. Nested call results retain
+caller argument indices once, and internal globals retain their defining unit.
+Private read-only pointer-cell values can bind through those returns; unbound
+loads keep unresolved resource kinds. Differing addresses, fallthrough,
+casts, automatic/copied storage and missing bodies supply no return relation.
+The complete call action graph still carries preconditions, releases and
+unknown effects. Address identity cannot renew continuous protection after a
+release, grant ownership, or preserve escaped scalar-memory facts. Conditional
+resource joins, general pointer returns and reference lifetime remain open.
 Unknown cleanup bodies and C++ implicit destructors remain unresolved.
 Unsupported assembly stays unresolved. Missing source-point
 evidence stays unresolved. The producer chooses no code tier.

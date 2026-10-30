@@ -174,6 +174,8 @@ def test_source_resource_aliases(request, tmp_path, source_alias_contracts):
                              'global_mixed', 'global_reverse', 'global_nested', 'global_wrong',
                              'mixed_member', 'reverse_member', 'local_member', 'private_member', 'nested_member',
                              'global_member', 'global_helper_member', 'distinct_member', 'mixed_recreate',
+                             'return_pair', 'return_member', 'return_nested', 'return_global', 'return_branch',
+                             'return_private_slot', 'return_second', 'return_cleanup', 'return_wrong', 'return_held_assumption', 'return_missing_assumption', 'return_recreated',
                              'readonly_slot_pair', 'readonly_slot_cleanup', 'readonly_slot_forward',
                              'readonly_slot_alias', 'readonly_slot_assumption', 'missing_slot_assumption',
                              'readonly_slot_loop', 'readonly_slot_early', 'readonly_slot_same_object',
@@ -182,6 +184,10 @@ def test_source_resource_aliases(request, tmp_path, source_alias_contracts):
                  'round_trip_escape', 'round_trip_changed', 'assumed_escaped', 'bad_absence',
                  'global_double', 'global_pointer_slot', 'global_partial_overlap',
                  'duplicate_member', 'partial_member', 'byvalue_member', 'cast_member',
+                 'return_duplicate', 'return_ambiguous', 'return_mutated', 'return_escaped', 'return_loaded',
+                 'return_casted', 'return_erased_caller', 'return_local_caller', 'return_copy_caller', 'return_cycle',
+                 'return_incomplete', 'return_unavailable', 'return_unknown_effect',
+                 'return_parameter_storage_caller', 'return_pointer_storage_caller',
                  'mutable_slot_cleanup', 'volatile_slot_cleanup', 'escaping_slot_cleanup', 'cast_slot',
                  'skipped_slot', 'changed_slot_cleanup', 'copied_pointer_slot', 'global_read_slot', 'conditional_slot_cleanup', 'atomic_slot_cleanup']:
         assert not rows[name]['complete'] and not rows[name]['certificates'], name
@@ -189,8 +195,9 @@ def test_source_resource_aliases(request, tmp_path, source_alias_contracts):
         assert not rows[name]['certificates'], name
     assert not rows['pointer_slot']['certificates']
     assert not rows['loaded_member']['certificates']
+    assert not rows['return_unbound_member']['certificates']
     _check_context_certificates_in_guest(request, tmp_path, variants,
-        {name: 'original caller context differs' for name in ['shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong', 'missing_slot_assumption', 'readonly_slot_different', 'distinct_member']} | {'mixed_recreate': 'return obligations differ: inherited token released'}, 'source-aliases')
+        {name: 'original caller context differs' for name in ['shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong', 'missing_slot_assumption', 'readonly_slot_different', 'distinct_member', 'return_wrong', 'return_missing_assumption']} | {'mixed_recreate': 'return obligations differ: inherited token released', 'return_recreated': 'invalid block context'}, 'source-aliases')
 
 
 @pytest.mark.guest

@@ -830,6 +830,60 @@ void global_wrong(struct owner *unused) { hold(&global_guard); drop_other(); }
 void global_double(struct owner *unused) { hold_global(); hold(&global_guard); drop(&global_guard); }
 void global_pointer_slot(struct owner *unused) { hold_slot(&global_slot); drop_slot(&global_slot); }
 void global_partial_overlap(struct owner *unused) { hold(&partial.whole); drop(&partial.shifted.tail); }
+struct raw_spinlock *return_lock(struct raw_spinlock *p) { return p; }
+struct owner *return_owner(struct owner *p) { return p; }
+struct raw_spinlock *return_guard(struct owner *p) { return &p->guard; }
+struct raw_spinlock *return_nested_guard(struct owner *p) { return return_lock(return_guard(p)); }
+struct raw_spinlock *return_branch_guard(struct owner *p) { if(condition) return &p->guard; return &(*p).guard; }
+struct raw_spinlock *return_global_guard(void) { return &global_guard; }
+struct raw_spinlock *return_slot(struct raw_spinlock **p) { return *p; }
+struct owner *return_owner_slot(struct owner **p) { return *p; }
+void drop_return_slot(struct raw_spinlock **p) { drop(return_slot(p)); }
+void return_cleanup(struct owner *p) { struct raw_spinlock *q __attribute__((cleanup(drop_return_slot)))=&p->guard; hold(q); }
+struct raw_spinlock *return_choice(struct owner *p) { if(condition) return &p->guard; return &p->other; }
+struct raw_spinlock *return_changed(struct raw_spinlock *p) { p=&global_other; return p; }
+struct raw_spinlock *return_escape(struct raw_spinlock *p) { redirect(&p,p); return p; }
+struct raw_spinlock *return_global_load(void) { return global_slot; }
+struct raw_spinlock *return_cast(struct owner *p) { return (struct raw_spinlock *)(void *)p; }
+void *return_erased(struct raw_spinlock *p) { return p; }
+struct raw_spinlock *return_local(void) { struct raw_spinlock local; return &local; }
+struct raw_spinlock *return_copy(struct raw_spinlock p) { return &p; }
+struct raw_spinlock **return_parameter_storage(struct raw_spinlock *p) { return &p; }
+struct raw_spinlock **return_pointer_storage(struct raw_spinlock *p) { struct raw_spinlock *q=p; return &q; }
+void return_parameter_storage_caller(struct owner *p) { hold(*return_parameter_storage(&p->guard)); drop(&p->guard); }
+void return_pointer_storage_caller(struct owner *p) { hold(*return_pointer_storage(&p->guard)); drop(&p->guard); }
+struct raw_spinlock *return_recursive(struct owner *p) { return return_recursive(p); }
+struct raw_spinlock *return_fallthrough(struct owner *p) { if(condition) return &p->guard; }
+extern struct raw_spinlock *return_native(struct owner *p);
+extern void return_opaque(void);
+struct raw_spinlock *return_with_opaque(struct owner *p) { return_opaque(); return &p->guard; }
+struct raw_spinlock *return_released(struct raw_spinlock *p) { drop(p); return p; }
+void return_recreated(struct owner *p) { struct raw_spinlock *q=return_released(&p->guard); hold(q); }
+struct raw_spinlock *return_assumed(struct owner *p) { __assume_ctx_lock(&p->guard); return &p->guard; }
+void return_pair(struct owner *p) { struct raw_spinlock *q=return_lock(&p->guard); hold(q); drop(&p->guard); }
+void return_member(struct owner *p) { struct owner *q=return_owner(p); hold(&q->guard); drop(&p->guard); }
+void return_nested(struct owner *p) { hold(return_nested_guard(p)); drop(&p->guard); }
+void return_global(struct owner *unused) { hold(return_global_guard()); drop_global(); }
+void return_branch(struct owner *p) { hold(return_branch_guard(p)); drop(&p->guard); }
+void return_private_slot(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(return_slot(&q)); drop(&p->guard); }
+void return_second(int unused, struct owner *p) { hold(return_nested_guard(p)); drop(&p->guard); }
+void return_wrong(struct owner *p) { hold(return_nested_guard(p)); drop(&p->other); }
+void return_duplicate(struct owner *p) { hold(&p->guard); hold(return_guard(p)); drop(&p->guard); }
+void return_ambiguous(struct owner *p) { hold(return_choice(p)); drop(&p->guard); }
+void return_mutated(struct owner *p) { hold(return_changed(&p->guard)); drop(&p->guard); }
+void return_escaped(struct owner *p) { hold(return_escape(&p->guard)); drop(&p->guard); }
+void return_loaded(struct owner *unused) { hold(return_global_load()); drop_global(); }
+void return_casted(struct owner *p) { hold(return_cast(p)); drop(&p->guard); }
+void return_erased_caller(struct owner *p) { hold(return_erased(&p->guard)); drop(&p->guard); }
+void return_local_caller(struct owner *unused) { hold(return_local()); drop_global(); }
+void return_copy_caller(struct owner *p) { hold(return_copy(p->guard)); drop(&p->guard); }
+void return_cycle(struct owner *p) { hold(return_recursive(p)); drop(&p->guard); }
+void return_incomplete(struct owner *p) { hold(return_fallthrough(p)); drop(&p->guard); }
+void return_unavailable(struct owner *p) { hold(return_native(p)); drop(&p->guard); }
+void return_unknown_effect(struct owner *p) { hold(return_with_opaque(p)); drop(&p->guard); }
+void return_held_assumption(struct owner *p) { hold(&p->guard); drop(return_assumed(p)); }
+void return_missing_assumption(struct owner *p) { drop(return_assumed(p)); }
+void return_unbound_member(struct owner **p) { hold(&return_owner_slot(p)->guard); drop(&return_owner_slot(p)->guard); }
 struct owner member_global;
 void mixed_member(struct owner *p) { hold(&p->guard); drop(&(*p).guard); }
 void reverse_member(struct owner *p) { hold(&(*p).guard); drop(&p->guard); }
@@ -885,6 +939,7 @@ void shadowed(struct owner *p) { { struct raw_spinlock *q=&p->guard; hold(q); } 
 struct file_operations { void (*a)(struct owner *); void (*b)(struct owner *); void (*c)(struct owner *); void (*d)(struct owner *); void (*s)(struct owner *); void (*slot)(struct raw_spinlock **); void (*round_a)(struct owner *); void (*round_b)(struct owner *); void (*round_c)(struct owner *); void (*parameter)(struct raw_spinlock *); void (*assume_good)(struct owner *); void (*assume_bad)(struct owner *); void (*diag_good)(struct owner *); void (*diag_missing)(struct owner *); void (*diag_absent)(struct owner *); void (*diag_bad_absent)(struct owner *); void (*diag_released)(struct owner *); void (*global_a)(struct owner *),(*global_b)(struct owner *),(*global_c)(struct owner *),(*global_d)(struct owner *),(*global_e)(struct owner *),(*global_f)(struct owner *),(*global_g)(struct owner *); void (*slot_a)(struct owner *),(*slot_b)(struct owner *),(*slot_c)(struct owner *),(*slot_d)(struct owner *),(*slot_e)(struct owner *),(*slot_f)(struct owner *),(*slot_g)(struct owner *); void (*slot_unbound)(struct raw_spinlock **); void (*slot_assume_unbound)(struct raw_spinlock **); void (*slot_h)(struct owner *),(*slot_i)(struct owner *),(*slot_j)(struct owner *),(*slot_k)(struct owner *),(*slot_l)(struct owner *),(*slot_m)(struct owner *),(*slot_n)(struct owner *),(*slot_o)(struct owner *); void (*slot_param_copy)(struct raw_spinlock *); void (*slot_same)(struct owner *),(*slot_different)(struct owner *); void (*slot_second)(int,struct owner *); void (*slot_conditional)(struct owner *); void (*slot_atomic)(struct owner *); void (*member_loaded)(struct owner **); void (*member_copy)(struct owner); };
 const struct file_operations operations = { aliased, chained, branched, loop_alias, shadowed, pointer_slot, address_of_deref, deref_address, round_trip_chain, parameter_round_trip, guarded_assumed_member, missing_assumed_member, good_diagnostics, missing_once, good_absence, bad_absence, good_released_absence, global_mixed, global_reverse, global_nested, global_wrong, global_double, global_pointer_slot, global_partial_overlap, readonly_slot_pair, readonly_slot_cleanup, readonly_slot_forward, mutable_slot_cleanup, volatile_slot_cleanup, escaping_slot_cleanup, cast_slot, loaded_pointer, assumed_loaded, readonly_slot_alias, readonly_slot_assumption, missing_slot_assumption, readonly_slot_loop, readonly_slot_early, skipped_slot, changed_slot_cleanup, global_read_slot, copied_pointer_slot, readonly_slot_same_object, readonly_slot_different, readonly_slot_second, conditional_slot_cleanup, atomic_slot_cleanup };
 const struct file_operations member_operations = { .a=mixed_member, .b=reverse_member, .c=local_member, .d=nested_member, .s=global_member, .global_a=global_helper_member, .global_b=distinct_member, .global_c=duplicate_member, .global_d=partial_member, .global_e=cast_member, .global_f=mixed_recreate, .global_g=private_member, .member_loaded=loaded_member, .member_copy=byvalue_member };
+const struct file_operations return_operations = { .a=return_pair, .b=return_member, .c=return_nested, .d=return_global, .s=return_branch, .global_a=return_private_slot, .global_b=return_wrong, .global_c=return_duplicate, .global_d=return_ambiguous, .global_e=return_mutated, .global_f=return_escaped, .global_g=return_loaded, .slot_a=return_casted, .slot_b=return_erased_caller, .slot_c=return_local_caller, .slot_d=return_copy_caller, .slot_e=return_cycle, .slot_f=return_incomplete, .slot_g=return_unavailable, .slot_h=return_unknown_effect, .slot_i=return_held_assumption, .slot_j=return_missing_assumption, .slot_second=return_second, .member_loaded=return_unbound_member, .slot_k=return_recreated, .slot_l=return_cleanup, .slot_m=return_parameter_storage_caller, .slot_n=return_pointer_storage_caller };
 ''')
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                '-Xclang', 'ebpfos-source-context-effects',
@@ -932,8 +987,11 @@ def test_source_resource_aliases_require_stable_values(source_alias_contracts, t
                     ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
     library = ctypes.CDLL(str(library), use_errno=True)
     for name, variant in variants.items():
-        if name in ['shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong', 'missing_slot_assumption', 'readonly_slot_different', 'distinct_member']:
+        if name in ['shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong', 'missing_slot_assumption', 'readonly_slot_different', 'distinct_member', 'return_wrong', 'return_missing_assumption']:
             with pytest.raises(OSError, match='original caller context differs'):
+                admit(library, variant)
+        elif name == 'return_recreated':
+            with pytest.raises(OSError, match='invalid block context'):
                 admit(library, variant)
         elif name == 'mixed_recreate':
             with pytest.raises(OSError, match='return obligations differ: inherited token released'):
@@ -970,6 +1028,37 @@ def test_typed_member_spelling_identity(source_alias_contracts, tmp_path):
         admit(library, variants['distinct_member'])
     with pytest.raises(OSError, match='return obligations differ: inherited token released'):
         admit(library, variants['mixed_recreate'])
+
+
+def test_source_pointer_returns_preserve_only_proved_identity(source_alias_contracts, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, rows, variants = source_alias_contracts
+    for name, token in [('return_pair', 'arg:0->guard'), ('return_member', 'arg:0->guard'),
+                        ('return_nested', 'arg:0->guard'), ('return_global', 'global:global_guard'),
+                        ('return_branch', 'arg:0->guard'), ('return_private_slot', 'arg:0->guard'),
+                        ('return_second', 'arg:1->guard'), ('return_cleanup', 'arg:0->guard'), ('return_held_assumption', 'arg:0->guard')]:
+        assert rows[name]['complete'] and name in variants, name
+        assert rows[name]['kinds'] == {token: 'spin'}, name
+        assert not rows[name]['required'] and not rows[name]['acquired'] and not rows[name]['released'], name
+    for name in ['return_duplicate', 'return_ambiguous', 'return_mutated', 'return_escaped', 'return_loaded',
+                 'return_casted', 'return_erased_caller', 'return_local_caller', 'return_copy_caller', 'return_cycle',
+                 'return_incomplete', 'return_unavailable', 'return_unknown_effect', 'return_unbound_member',
+                 'return_parameter_storage_caller', 'return_pointer_storage_caller']:
+        assert not rows[name]['certificates'], name
+    library = tmp_path/'return-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for name in ['return_pair', 'return_member', 'return_nested', 'return_global', 'return_branch',
+                 'return_private_slot', 'return_second', 'return_cleanup', 'return_held_assumption']:
+        admit(library, variants[name])
+    for name in ['return_wrong', 'return_missing_assumption']:
+        with pytest.raises(OSError, match='original caller context differs'):
+            admit(library, variants[name])
+    assert rows['return_recreated']['invalidated'] == ['arg:0->guard']
+    with pytest.raises(OSError, match='invalid block context'):
+        admit(library, variants['return_recreated'])
 
 
 def test_resource_aliases_need_captured_pointer_stability(source_alias_contracts):
@@ -1073,13 +1162,15 @@ struct raw_spinlock shared_guard, private_guard, bound_guard, opaque_guard, inco
 void exclude(struct raw_spinlock *p) {}
 struct lock_pair pair;
 union lock_union overlap;
-void task_shared(void) { hold(&shared_guard); drop(&shared_guard); }
+struct raw_spinlock *shared_return(void) { return &shared_guard; }
+struct raw_spinlock *local_return(void) { return &same_name; }
+void task_shared(void) { hold(shared_return()); drop(&shared_guard); }
 void task_private(void) { hold(&private_guard); drop(&private_guard); }
 void task_disjoint(void) { hold(&pair.second); drop(&pair.second); }
 void task_first(void) { hold(&pair.first); drop(&pair.first); }
 void task_overlap(void) { hold(&overlap.second); drop(&overlap.second); }
 void task_bound(void) { hold(&bound_guard); drop(&bound_guard); }
-void task_local(void) { hold(&same_name); drop(&same_name); }
+void task_local(void) { hold(local_return()); drop(&same_name); }
 void task_opaque(void) { hold(&opaque_guard); drop(&opaque_guard); }
 void task_incomplete(void) { hold(&incomplete_guard); drop(&incomplete_guard); }
 void task_readonly_shared(void) { hold(&slot_irq_guard); drop(&slot_irq_guard); }

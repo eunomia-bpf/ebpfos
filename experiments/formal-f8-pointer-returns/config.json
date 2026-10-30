@@ -1,0 +1,25 @@
+{
+  "raw": "results/verifier-f8-pointer-returns",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-pointer-return-inputs",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "kernel_sha256": "4614ffdc4138fe7da7af76978483884c64fff64c3cd4afa57267bd740d58bc0b",
+  "source_build": "python3 tools/compiler.py native-set build-native-contexts /workspaces/VERIFIER-inputs/build",
+  "effects_build": "python3 tools/compiler.py effects build-derived-obligations /workspaces/VERIFIER-inputs/build/derived-obligations",
+  "unit": [
+    "runtime/tests/test_derived_source_obligations.py",
+    "runtime/tests/test_context_contract.py"
+  ],
+  "kvm": [
+    "runtime/tests/test_context_contract_kvm.py::test_source_resource_aliases",
+    "runtime/tests/test_context_contract_kvm.py::test_source_interrupt_shared_resources"
+  ],
+  "final_evidence": [
+    "build-source-final.log",
+    "build-effects-final.log",
+    "unit-final-controls.log",
+    "kvm-final-controls.log",
+    "lean.log"
+  ],
+  "scope": "Stable typed source return-address relations; unchanged C metadata checker in KVM; no ownership or full lifetime inference"
+}

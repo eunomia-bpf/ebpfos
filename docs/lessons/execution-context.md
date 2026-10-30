@@ -488,6 +488,16 @@ as well as explicit uses; casts, mutation, volatile storage and escapes stay
 unresolved. Known pointer identity proves neither target lifetime nor a new
 reference. Conditional resource joins remain a separate obligation.
 
+The [source pointer-return controls](../../experiments/formal-f8-pointer-returns/analysis.md)
+require every exit path to return the same canonical typed address through
+stable inputs. Reuse the existing call resolver, binder and private pointer
+footprint; preserve caller indices once and file-local global units. A known
+address must not erase an opaque callee effect, an ownership precondition or
+a release's lifetime invalidation. Fallthrough, differing returns, casts,
+automatic/copied storage and unavailable bodies remain unbound. Returning a
+loaded private pointer value does not publish the cell's storage; an unbound
+borrowed load still supplies no resource kind or ownership.
+
 Immutable callback discovery still needs a dispatch relation. Reuse the existing
 operations-table reader's actual target and bit offset; require matching storage
 layout, qualifiers, configured unit and fixed source prototype before composing

@@ -1,0 +1,7 @@
+check,verdict,seconds,evidence
+baseline,expected-unresolved,1.85,results/verifier-f8-pointer-returns/before.log
+source-build,pass,,results/verifier-f8-pointer-returns/build-source-final.log
+effects-build,pass,,results/verifier-f8-pointer-returns/build-effects-final.log
+source-context-unit,pass,22.58,results/verifier-f8-pointer-returns/unit-final-controls.log
+kvm-metadata,pass,21.13,results/verifier-f8-pointer-returns/kvm-final-controls.log
+existing-lean,pass,,results/verifier-f8-pointer-returns/lean.log
