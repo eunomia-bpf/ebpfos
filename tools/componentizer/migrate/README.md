@@ -31,7 +31,11 @@ records. Storage declarations describe source populations, not a live heap
 snapshot. Complete primitive effects, indirect targets, arbitrary pointer indirections,
 live enumeration and quiescence are still required before general migration can be
 admitted. This analysis neither selects an execution tier nor refuses function
-compilation.
+compilation. `epoch.sources` in `prepare_layout_update` supplies the image catalog,
+source-unit inventory and configured source documents. After the compiler finds
+layout changes, `epoch_publication` derives their ownership and complete source
+user publication from those inputs; a cached `epoch.plan` cannot replace that
+closure. The existing live population adapters remain separate inputs.
 
 `ComponentVersion.build_migration(component, callback_ir, conversion_ir,
 symbol=..., work=..., out=...)` links a BTF-generated conversion into an

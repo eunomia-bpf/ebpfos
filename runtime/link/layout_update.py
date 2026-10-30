@@ -17,6 +17,9 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
     All affected source users
     must be supplied. An epoch additionally needs the existing original-source
     ownership/publication plan and complete, disjoint population adapters.
+    With epoch.sources, the catalog, inventory and configured source user
+    documents derive the publication for the compiler's changed types instead
+    of accepting a supplied plan or manually declared lifetime users.
     Compile the returned IR in its selected tier and publish it with the returned
     callbacks in one ComponentEpoch. This prepares no binding or selection rule.
     """
@@ -172,8 +175,15 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
     if epoch is None:refuse('layout needs an owned migration epoch')
     if any('old_version'not in t or 'new_version'not in t for t in changes.values()):
         refuse('epoch requires BTF matching every requested source layout')
-    plan=epoch['plan']
-    if isinstance(plan,(str,Path)):plan=json.loads(Path(plan).read_text())
+    if 'sources' in epoch:
+        from runtime.link.layout_users import epoch_publication
+        try:
+            plan=epoch_publication(epoch['sources'],sorted(changes))
+        except ValueError as error:
+            refuse(str(error))
+    else:
+        plan=epoch['plan']
+        if isinstance(plan,(str,Path)):plan=json.loads(Path(plan).read_text())
     if set(plan.get('components',[]))!=set(ids):
         refuse('epoch versions must include every publication component exactly once')
     if set(plan.get('types',[]))!=set(changes):

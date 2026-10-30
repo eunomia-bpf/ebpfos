@@ -6,6 +6,7 @@ import subprocess
 from tests.toolchain import build
 from runtime.link.layout_users import discover
 from runtime.link.layout_users import publication
+from runtime.link.layout_users import epoch_publication
 from runtime.link.layout_flow import derive
 
 
@@ -180,3 +181,16 @@ def test_opaque_source_user_joins_the_real_component_publication(tmp_path):
     plan = publication(catalog, [facts], inventory, [record['name']])
     assert plan['targets']==['erase', 'use']
     assert {u['name'] for u in plan['source_users']}=={'erase', 'use'}
+    # Isolate admission's source join from the ownership collector, as in the
+    # owned-epoch tests. This injected fact is not an ownership proof.
+    owner = next(c for c in catalog['components'] if 'use' in c['members'])
+    owner['owned_types']=[dict(name='item',version='old',bytes=8,owner='use',owners=['use'])]
+    inputs=dict(catalog=catalog,users=[facts],inventory=inventory)
+    derived=epoch_publication(inputs,[record['name']])
+    assert derived['targets']==['erase', 'use'] and derived['owned_types']
+    # Production readers also accept retained compressed source documents.
+    import gzip
+    for key, value in [('catalog',catalog),('inventory',inventory),('users',facts)]:
+        path=tmp_path/(key+'.json.gz');path.write_bytes(gzip.compress(json.dumps(value).encode()))
+        inputs[key]=[path] if key=='users' else path
+    assert epoch_publication(inputs,[record['name']])==derived

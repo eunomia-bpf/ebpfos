@@ -196,3 +196,17 @@ def owned_publication(catalog, documents, inventory, types=None, *, population_u
         targets.update(binding['target']for binding in bindings)
     return dict(plan,components=sorted(selected),targets=sorted(targets),owned_types=records,
                 scope='original-source owners and configured source users; live population, lifetime, storage extents and compatibility remain obligations')
+
+
+def epoch_publication(sources, types):
+    """Derive one layout publication from image-wide source/compiler inputs.
+
+    types comes from the compiler's layout comparison. No caller-supplied user
+    list or cached publication can override the configured source closure.
+    Live population adapters and their safety properties remain separate.
+    """
+    from runtime.link.link_units import read
+    def load(value):
+        return read(value) if isinstance(value, (str, Path)) else value
+    return owned_publication(load(sources['catalog']),
+        [load(document) for document in sources['users']], load(sources['inventory']), types)

@@ -3119,6 +3119,31 @@
     },
     "prepare": "/workspaces/v-inputs/l5-source-flow/prepare.py",
     "run": "/workspaces/v-inputs/l5-source-flow/run.py",
-    "frozen_source_archive": "/workspaces/v-inputs/l5-intake/build/vmlinux.a"
+    "frozen_source_archive": "/workspaces/v-inputs/l5-intake/build/vmlinux.a",
+    "admission": {
+      "api": "epoch.sources: catalog, inventory, users; changed types come from compiler layout comparison; source-derived ownership/publication replaces supplied cached plan",
+      "focused": {
+        "log": "results/v-l5-source-flow/admission-focused.log",
+        "status": "passed"
+      },
+      "inputs": "/workspaces/v-inputs/l5-source-flow/heap",
+      "prepare": "/workspaces/v-inputs/l5-source-flow/prepare-admission.py",
+      "run": "/workspaces/v-inputs/l5-source-flow/run-admission.py",
+      "kvm": {
+        "command": [
+          "python3",
+          "-m",
+          "pytest",
+          "-q",
+          "--guest",
+          "--kernel-image=/workspaces/v-inputs/l5-source-flow/heap/bzImage",
+          "--guest-results=/workspaces/repository/results/v-l5-source-flow/guest-admission",
+          "runtime/tests/test_dynamic_epoch_kvm.py"
+        ],
+        "rc": 0,
+        "seconds": 107.48696790263057
+      },
+      "scope": "real retained production ownership catalog and original configured fixture source; source-derived heap target manifest executes Native and verified callback paths with allocation/free/address reuse controls; Native live enumeration and population/lifetime adapters remain supplied; not a general live-population or whole-image proof"
+    }
   }
 }
