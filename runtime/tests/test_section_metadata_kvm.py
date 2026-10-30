@@ -219,7 +219,9 @@ def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, ex
     output.mkdir(parents=True, exist_ok=True)
     source, original, load, obj, native = (tmp_path/name for name in
         ('source.c', 'source.bc', 'load.bc', 'program.o', 'native.o'))
-    target_symbol = 'ftrace_stub' if native_operand == 'address' else '__SCT__bpf_arch_pred_flush'
+    # printk is present in the minimal boot rung; ftrace_stub needs the
+    # optional function tracer. Address relocation grants no callable ABI.
+    target_symbol = '_printk' if native_operand == 'address' else '__SCT__bpf_arch_pred_flush'
     if native_operand == 'address':
         source.write_text('extern void callback(unsigned long,unsigned long,void*,void*) __asm__("'+target_symbol+'");\n'
             '__attribute__((section(".init.text"),noinline)) unsigned long native_address(void){'
@@ -265,8 +267,8 @@ def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, ex
     link(native, linked, tmp_path/'tiers.csv', replacements=exports)
     if native_operand == 'address':
         check_source = ('#include <stdio.h>\nextern unsigned long native_address(void);\n'
-            'void ftrace_stub(unsigned long a,unsigned long b,void*c,void*d){}\n'
-            'int main(void){if(native_address()!=(unsigned long)&ftrace_stub)return 1;'
+            'void _printk(unsigned long a,unsigned long b,void*c,void*d){}\n'
+            'int main(void){if(native_address()!=(unsigned long)&_printk)return 1;'
             'puts("native function address remains symbolic");return 0;}\n')
     else:
         check_source = ('#include <stdio.h>\nextern unsigned long native_address(void);\n'

@@ -84,5 +84,14 @@
     "kbuild": "results/rung1-minimal/central-retained-link-kbuild.log",
     "kvm": "results/rung1-minimal/central-retained-link-native-aot",
     "change": "Fixture bzImage depends on vmlinux, matching Kbuild; no production linker change."
-  }
+  },
+  "native_metadata_kernel_commits": [
+    "e8aee8e8e3899033ae6b44ba22796cce543f1691",
+    "0cec69632dbe4ea84e154b45543324f6ce499e0e"
+  ],
+  "native_metadata_producer_commit": "9e23ad4b0272421649412e0b83c0c3a64355b0a3",
+  "raw_native_metadata_units": "results/rung1-minimal/native-metadata-focused-unit.log",
+  "raw_native_assembly_call": "results/rung1-minimal/native-metadata-call-address-kvm/native-function-call",
+  "raw_minimal_native_address": "results/rung1-minimal/native-metadata-address-minimal-kvm",
+  "raw_native_metadata_oracle": "results/rung1-minimal/native-metadata-export-guest-oracle"
 }

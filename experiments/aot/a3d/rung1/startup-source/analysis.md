@@ -58,6 +58,7 @@ the normal verifier rejection and live-attachment requirements.
 | Build-only source context | Normal verifier rejects the missing target; trusted JIT emits in the native context; live attachment still needs a target |
 | Retained-native relink | Cached frontend inputs stay unused; objtool, BTF, kallsyms and boot-image generation complete; KVM matches native |
 | Parallel retained-link fixture | Boot image depends on the completed kernel; focused unit, real retained link and native/AOT BusyBox and virtio KVM comparison pass |
+| Native assembly declarations and function addresses | Shared physical metadata and symbol aliases pass unit and real upstream JIT export/link/native-value controls on the minimal guest |
 | Committed x87 operand support | Unit controls and native/JIT value, memory, register and stack-state comparisons pass; module unloading remains unavailable |
 | Committed backend build inputs | Existing source capture retains the complete build recipe and aliases; matching backend unit and KVM value comparisons pass |
 | Reused package with source callees | New callees enter the emitted object; upstream JIT export, linking and native/JIT KVM values agree |
@@ -286,3 +287,17 @@ fixture graph, not the production linker. Focused build-flag controls pass.
 The real retained-input Kbuild relink also completed after the fixture fix.
 Separate native and startup-only AOT KVM boots match BusyBox and virtio
 output. This remains the startup control, not the all-body rung image.
+
+The next complete-source KVM export passes the previous variadic-entry
+preparation failure, then stops at a native assembly declaration without an
+input BTF description. Published shared producer `9e23ad4b02` supplies physical
+register descriptions without inventing pointee contracts. The retained
+export guest also incorporates the published exact-name and scalar-address
+alias repairs. Assembly-call export and final linked native/JIT values pass.
+The original address fixture used `ftrace_stub`, which is absent without the
+optional function tracer. Its raw setup failure remains. That fixture now
+uses the required printk symbol; scalar address relocation, ELF linking and
+final native/JIT comparison pass. The separate native guest still matches
+the original oracle workloads. The existing census refreshes every retained
+ABI-restored module with its compiled callees intact. Complete-source export
+and all-body boot remain pending; these focused controls do not finish rung 1.

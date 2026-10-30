@@ -63,3 +63,9 @@ central retained-link fixture graph,pass: focused build-flag controls retain poi
 central retained-link requested fixed,pass: exact requested focused test,results/rung1-minimal/central-retained-link-requested-fixed.log
 central retained-link real Kbuild,pass: normal retained-input image relink,results/rung1-minimal/central-retained-link-kbuild.log
 central retained-link native AOT KVM,pass: retained startup AOT BusyBox and virtio outputs match native,results/rung1-minimal/central-retained-link-native-aot
+whole source native-prefix export,passes prior variadic-entry preparation; stops at missing input BTF for a native assembly declaration,results/rung1-minimal/full-source-native-prefix-kvm
+native physical declaration and alias units,pass: committed producer metadata and symbol aliases,results/rung1-minimal/native-metadata-focused-unit.log
+native assembly call metadata KVM,pass: upstream trusted JIT export link and native values,results/rung1-minimal/native-metadata-call-address-kvm/native-function-call
+native function address original fixture,setup failure: ftrace_stub absent from minimal guest,results/rung1-minimal/native-metadata-call-address-kvm/native-function-address
+native function address minimal fixture,pass: printk scalar address export link and native values,results/rung1-minimal/native-metadata-address-minimal-kvm
+native metadata guest oracle,pass: native guest BusyBox and virtio match original oracle,results/rung1-minimal/native-metadata-export-guest-oracle
