@@ -47,3 +47,4 @@ matched-startup-aot-stages,AOT KVM comparison and stage report,passed native24/A
 staged-cadence-controls,unit,passed stage publication without a new schedule token; prior report preserved,0.91,results/measure-development/staged-cadence-controls.log
 staged-cadence-matched-startup,runtime and AOT KVM,native24/startup AOT26 stdout and stderr parity passed; runtime EOPNOTSUPP retained; startup class only,19.571141751483083,results/measure-staged-cadence-kvm-20261030
 fresh-network-definition-stage,native build and definition stage,completed all source module inventories and native ELF denominator; later fields unknown; no new guest claim,1022.1433822577819,results/measure-staged-ladder-20261030
+fresh-filesystem-definition-stage,native build and definition stage,completed all source module inventories and native ELF denominator; later fields unknown; no new guest claim,1098.1633853418753,results/measure-staged-ladder-20261030

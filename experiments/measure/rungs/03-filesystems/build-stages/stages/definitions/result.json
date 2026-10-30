@@ -1,0 +1,10 @@
+{
+  "status": "definitions",
+  "stage": "definitions",
+  "error": "",
+  "raw": "/workspaces/repository/results/measure-staged-ladder-20261030/03-filesystems-measurement",
+  "definition_image": "/workspaces/measure-inputs/staged-rungs/03-filesystems/native.vmlinux",
+  "step_seconds": 4.143717447295785,
+  "completed_items": [],
+  "timestamp": "2026-10-30T20:10:03.567767+00:00"
+}

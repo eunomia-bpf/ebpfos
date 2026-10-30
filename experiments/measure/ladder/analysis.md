@@ -318,6 +318,14 @@ claim. Raw build, inventory and reader results are retained under
 `results/measure-staged-ladder-20261030/`. The worker has moved to the filesystem
 rung's native capture before the all-rung compilation and verification pass.
 
+The [fresh filesystem definition stage](../rungs/03-filesystems/build-stages/analysis.md)
+is now complete as well. Its native build took1098.1633853418753seconds and
+the measurement ELF reader took4.143717447295785seconds. The command retained
+all source module tables and published the denominator and per-definition
+rows; the remaining fields stay unknown. This is a host definition stage,
+with no new guest execution claim. Its raw evidence remains in the same
+ladder run, and isolation native capture is active in its separate build.
+
 Staged publication now bypasses the historical once-daily gate: a completed
 stage does not need a new top-level schedule token. The regression preserves
 the preceding failed report while allowing the next stage report; all44

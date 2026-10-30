@@ -1,0 +1,11 @@
+{
+  "staged": true,
+  "definitions": [
+    "/workspaces/measure-inputs/staged-rungs/03-filesystems/source-inventory/0/functions.tsv",
+    "/workspaces/measure-inputs/staged-rungs/03-filesystems/source-inventory/1/functions.tsv",
+    "/workspaces/measure-inputs/staged-rungs/03-filesystems/source-inventory/2/functions.tsv"
+  ],
+  "census": "/workspaces/measure-inputs/staged-rungs/03-filesystems/compiled",
+  "native_vmlinux": "/workspaces/measure-inputs/staged-rungs/03-filesystems/native.vmlinux",
+  "measurement_rung": "03-filesystems"
+}
