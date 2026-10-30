@@ -1,0 +1,34 @@
+{
+  "item": "X4/VERIFY3 pointer provenance",
+  "status": "focused rule validated; parent integration and post-restart full retry pending",
+  "question": "Can complete native pointer-cell reads retain their BTF type without inventing trust, lifetime or write permission?",
+  "rule": "Keep the kernel BTF VAR identity of native pointer cells and homogeneous pointer arrays. Reuse the stock pointer-field decoder. A bounded aligned full-word read produces an untrusted value, nullable for typed objects and callbacks. Partial words remain scalars. The cell lifetime never becomes a target lifetime. Per-CPU cells require the ordinary per-CPU resolution first. No new compiler annotation or runtime check.",
+  "source": "Saved pointer_provenance failure records in results/verify3-primitive-readers/after; scalar entry-context stops overlap U\u2019s BTF argument work. The body-level pointer-cell loss is an actual raw-memory global load followed by scalar dereference.",
+  "ranking": "experiments/u-verifier/x4-primitive-readers/failure-ranking.csv; U holds BTF prototypes and VERIFY2 holds native-call contracts.",
+  "kernel_base": "Same retained source/config used for x4-stack-masks, plus this owned rule only; not a build of moving shared HEAD.",
+  "build_directory": "/workspaces/VERIFIER-inputs/build",
+  "source_directory": "/workspaces/verify3-inputs/source",
+  "inputs": "/workspaces/VERIFIER-inputs/build",
+  "raw": "results/verify3-pointer-globals",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "unit": "Actual kernel BTF pointer/type decoders compiled against a libbpf metadata harness. No BPF acceptance engine or separate verifier.",
+  "kvm": "Actual kernel verifier and JIT; a module supplies live pointer globals, nested pointer arrays, null/invalid addresses and per-CPU cells. Unsafe writes and invalid accesses are load-only controls.",
+  "measurement": "No whole-image measurement or coverage counts by this lane. MEASURE owns coverage.",
+  "setup_diagnostics": [
+    "The first host harness omitted typedefs from its modifier shim; the kernel uses its own complete modifier resolver. The corrected focused unit passes.",
+    "Code inspection found that the ordinary per-CPU resolver would erase a VAR identity. The initial candidate link was stopped before any guest ran; the corrected same rule carries that cell identity through the existing helper return, preserving its read-only and nullable flags. The template pointer remains an opaque per-CPU address until resolved.",
+    "The first full suite saw transient Clang frontend crashes in stock source-context tests (fresh retries pass), a real missing libbpf dependency in the source-declaration plugin link, and concurrent layout/native-provider test edits. The plugin link now declares its existing BTF dependency and the focused storage test passes. Failed logs are retained, and the complete suite is repeated. VERIFY3 changed no layout or provider rules.",
+    "The 07:38 UTC Longhorn fault killed running jobs and emptied commit objects/publication logs. Kernel 5cbd1dba4e was lost; the recovered source was recommitted as da49d268c74651cc2ee8c8bf0436da0a93c92043 after fresh unit/KVM checks. Empty logs do not establish publication.",
+    "The first recovery unit/full attempts had no pytest/lit modules. The retained test environment was repaired from requirements-test.txt; pytest-xdist supplies the existing parallel-test invocation. No test verdict was inferred from these setup failures."
+  ],
+  "lane": "VERIFIER",
+  "kernel_commit": "da49d268c74651cc2ee8c8bf0436da0a93c92043",
+  "retained_predecessor_build": "/workspaces/verify3-inputs/kernel-build",
+  "candidate_image_sha256": "16cced0fbf283298d7e4c983ad2393cbcbebab1aa83963daccc67e9fc7b383ab",
+  "guest_version": "Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-bjggn) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Fri Oct 30 01:49:41 UTC 2026",
+  "validation": {
+    "unit": "results/verify3-pointer-globals/verifier-recovery-unit-retry.log and .exit: pass",
+    "KVM": "results/verify3-pointer-globals/verifier-recovery-kvm.log and .exit: pass",
+    "full": "Pre-crash results/pctx-program-context/make-test.log and .exit: pass with unchanged pointer-cell changes present. Post-restart verifier-recovery-make-retry is pending."
+  }
+}

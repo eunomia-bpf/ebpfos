@@ -3206,10 +3206,10 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | pointer_core_check.c | [runtime/tests/pointer_core_check.c](../runtime/tests/pointer_core_check.c) | Implement pointer core check in tests. |
 | pointer_core_fixture.c | [runtime/tests/pointer_core_fixture.c](../runtime/tests/pointer_core_fixture.c) | Test input for tests: pointer core fixture. |
 | pointer_core_functions.h | [runtime/tests/pointer_core_functions.h](../runtime/tests/pointer_core_functions.h) | Shared pointer core functions definitions for tests. |
-| pointer_globals.bpf.c | [runtime/tests/pointer_globals.bpf.c](../runtime/tests/pointer_globals.bpf.c) | Implement pointer globals BPF in tests. |
-| pointer_globals_check.c | [runtime/tests/pointer_globals_check.c](../runtime/tests/pointer_globals_check.c) | Implement pointer globals check in tests. |
-| pointer_globals_fixture.c | [runtime/tests/pointer_globals_fixture.c](../runtime/tests/pointer_globals_fixture.c) | Test input for tests: pointer globals fixture. |
-| pointer_globals_types.c | [runtime/tests/pointer_globals_types.c](../runtime/tests/pointer_globals_types.c) | Unit test of actual kernel BTF type decoding, not a BPF acceptance engine. |
+| pointer_globals.bpf.c | [runtime/tests/pointer_globals.bpf.c](../runtime/tests/pointer_globals.bpf.c) | Exercise native pointer-cell reads and unsafe capability uses. |
+| pointer_globals_check.c | [runtime/tests/pointer_globals_check.c](../runtime/tests/pointer_globals_check.c) | Load pointer-cell controls through the actual verifier and execute only the safe cases. |
+| pointer_globals_fixture.c | [runtime/tests/pointer_globals_fixture.c](../runtime/tests/pointer_globals_fixture.c) | Provide live module globals, arrays, callbacks and per-CPU pointer cells for KVM. |
+| pointer_globals_types.c | [runtime/tests/pointer_globals_types.c](../runtime/tests/pointer_globals_types.c) | Exercise actual kernel BTF pointer decoding with real metadata. |
 | population_spans_check.c | [runtime/tests/population_spans_check.c](../runtime/tests/population_spans_check.c) | Host diagnostic of the same stopped-epoch adapter used by the KVM case. |
 | prepare_autobind.sh | [runtime/tests/prepare_autobind.sh](../runtime/tests/prepare_autobind.sh) | Build or invoke prepare autobind for tests. |
 | prepare_context_contract.sh | [runtime/tests/prepare_context_contract.sh](../runtime/tests/prepare_context_contract.sh) | Build or invoke prepare context contract for tests. |
@@ -3389,8 +3389,8 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_pipeline_decisions.py | [runtime/tests/test_pipeline_decisions.py](../runtime/tests/test_pipeline_decisions.py) | Exercise the outcome boundary with real LLVM and real subprocess failures. |
 | test_pointer_core.py | [runtime/tests/test_pointer_core.py](../runtime/tests/test_pointer_core.py) | CO-RE retains native argument layouts, qualifiers and existing NULL tests. |
 | test_pointer_core_kvm.py | [runtime/tests/test_pointer_core_kvm.py](../runtime/tests/test_pointer_core_kvm.py) | Relocated record arguments use the original native pointer interface. |
-| test_pointer_globals_kvm.py | [runtime/tests/test_pointer_globals_kvm.py](../runtime/tests/test_pointer_globals_kvm.py) | Typed native pointer cells retain only untrusted read permission. |
-| test_pointer_globals_types.py | [runtime/tests/test_pointer_globals_types.py](../runtime/tests/test_pointer_globals_types.py) | Native pointer-cell decoding retains every type and address-space tag. |
+| test_pointer_globals_kvm.py | [runtime/tests/test_pointer_globals_kvm.py](../runtime/tests/test_pointer_globals_kvm.py) | Check pointer-cell execution and rejected capability uses in KVM. |
+| test_pointer_globals_types.py | [runtime/tests/test_pointer_globals_types.py](../runtime/tests/test_pointer_globals_types.py) | Compile and exercise the actual native pointer-cell type decoder. |
 | test_population_spans.py | [runtime/tests/test_population_spans.py](../runtime/tests/test_population_spans.py) | Allocation spans must be disjoint before migration can write live objects. |
 | test_population_users.py | [runtime/tests/test_population_users.py](../runtime/tests/test_population_users.py) | Opaque lifetime functions join the same complete source publication. |
 | test_preserved_migration.py | [runtime/tests/test_preserved_migration.py](../runtime/tests/test_preserved_migration.py) | BTF unchanged-field policy and inaccessible native snapshot regions. |

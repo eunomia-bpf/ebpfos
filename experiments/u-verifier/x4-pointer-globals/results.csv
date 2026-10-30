@@ -1,0 +1,65 @@
+run,check,verdict,return_value,load_error,elapsed_ns,evidence
+kvm-capabilities,record read,verified and executed,17,0,888119771,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,NULL target,verified and executed,0,0,106199589,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,invalid address fault-safe read,verified and executed,0,0,354578497,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,bounded pointer array,verified and executed,17,0,108000290,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,scalar target,verified and executed,31,0,356394078,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,void target,verified and executed,31,0,17332795,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,resolved per-CPU cell,verified and executed,17,0,17987500,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,pointer-field chain,verified and executed,23,0,18255846,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,pointee write,verifier rejected; never executed,,-13,18161884,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,cell overwrite,verifier rejected; never executed,,-13,22657806,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,fragment dereference,verifier rejected; never executed,,-13,144418110,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,unchecked nullable target,verifier rejected; never executed,,-13,361439534,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,fragment observation,verified and executed,1,0,2394112857,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,unbounded array,verifier rejected; never executed,,-22,1216241946,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,callback presence,verified and executed,1,0,28577451,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,NULL callback,verified and executed,0,0,17754555,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,user target,verifier rejected; never executed,,-13,24083029,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,unresolved per-CPU target,verifier rejected; never executed,,-13,28156852,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,trusted argument escalation,verifier rejected; never executed,,-13,19677018,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+kvm-capabilities,ordinary module-target read,verified and executed,17,0,215487339,results/verify3-pointer-globals/kvm-capabilities/pointer-globals/candidate
+verifier-kvm,record read,verified and executed,17,0,17044233,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,NULL target,verified and executed,0,0,10593966,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,invalid address fault-safe read,verified and executed,0,0,8281961,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,bounded pointer array,verified and executed,17,0,8541186,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,scalar target,verified and executed,31,0,7605199,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,void target,verified and executed,31,0,7527597,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,resolved per-CPU cell,verified and executed,17,0,7520487,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,pointer-field chain,verified and executed,23,0,9008716,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,pointee write,verifier rejected; never executed,,-13,8739460,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,cell overwrite,verifier rejected; never executed,,-13,9784701,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,fragment dereference,verifier rejected; never executed,,-13,8354623,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,unchecked nullable target,verifier rejected; never executed,,-13,8324573,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,fragment observation,verified and executed,1,0,7965855,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,unbounded array,verifier rejected; never executed,,-22,8323973,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,callback presence,verified and executed,1,0,7677410,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,NULL callback,verified and executed,0,0,8271101,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,user target,verifier rejected; never executed,,-13,8012647,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,unresolved per-CPU target,verifier rejected; never executed,,-13,8035786,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,trusted argument escalation,verifier rejected; never executed,,-13,8724820,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-kvm,ordinary module-target read,verified and executed,17,0,8708550,results/verify3-pointer-globals/verifier-kvm/pointer-globals/candidate
+verifier-recovery-kvm,record read,verified and executed,17,0,69437893,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,NULL target,verified and executed,0,0,9009574,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,invalid address fault-safe read,verified and executed,0,0,9232508,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,bounded pointer array,verified and executed,17,0,9628285,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,scalar target,verified and executed,31,0,9361640,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,void target,verified and executed,31,0,9257039,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,resolved per-CPU cell,verified and executed,17,0,9035724,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,pointer-field chain,verified and executed,23,0,8920732,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,pointee write,verifier rejected; never executed,,-13,9677306,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,cell overwrite,verifier rejected; never executed,,-13,8760420,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,fragment dereference,verifier rejected; never executed,,-13,9070535,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,unchecked nullable target,verifier rejected; never executed,,-13,8660217,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,fragment observation,verified and executed,1,0,9042225,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,unbounded array,verifier rejected; never executed,,-22,10948599,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,callback presence,verified and executed,1,0,9552824,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,NULL callback,verified and executed,0,0,8975944,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,user target,verifier rejected; never executed,,-13,8491454,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,unresolved per-CPU target,verifier rejected; never executed,,-13,8382573,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,trusted argument escalation,verifier rejected; never executed,,-13,9254898,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-kvm,ordinary module-target read,verified and executed,17,0,10501721,results/verify3-pointer-globals/verifier-recovery-kvm/pointer-globals/candidate
+verifier-recovery-unit,process exit,setup failure,,1,,results/verify3-pointer-globals/verifier-recovery-unit.log
+verifier-recovery-unit-retry,process exit,pass,,0,,results/verify3-pointer-globals/verifier-recovery-unit-retry.log
+verifier-recovery-make-test,process exit,setup failure,,2,,results/verify3-pointer-globals/verifier-recovery-make-test.log
+shared-full-suite,make test,pass,,,,results/pctx-program-context/make-test.log
