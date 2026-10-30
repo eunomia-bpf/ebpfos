@@ -1,0 +1,7 @@
+check,verdict,seconds,evidence
+valid-baseline,expected-failure,1.79,results/verifier-f8-source-atomic-effects/before-valid.log
+baseline-metadata-checker,accepted-omitted-effect,,results/verifier-f8-source-atomic-effects/before-checker.log
+field-baseline,expected-failure,1.95,results/verifier-f8-source-atomic-effects/field-before.log
+source-context-unit,pass,18.04,results/verifier-f8-source-atomic-effects/unit-final.log
+kvm,pass,30.52,results/verifier-f8-source-atomic-effects/kvm-final.log
+lean,pass,,results/verifier-f8-source-atomic-effects/lean.log

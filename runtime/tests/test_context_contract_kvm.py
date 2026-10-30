@@ -321,6 +321,9 @@ def test_source_irq_transitions(request, tmp_path, source_irq_transitions):
 def test_source_irq_flag_reads(request, tmp_path, source_irq_flag_reads):
     _, rows, variants, rejected, _ = source_irq_flag_reads
     assert rows['snapshot']['complete'] and variants
+    for name in ['atomic_store_restore', 'atomic_fetch_restore', 'atomic_helper_restore',
+                 'atomic_exchange_restore', 'atomic_compare_restore', 'c11_atomic_effect']:
+        assert not rows[name]['complete'] and not rows[name]['certificates'], name
     _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'source-irq-flag-reads')
 
 

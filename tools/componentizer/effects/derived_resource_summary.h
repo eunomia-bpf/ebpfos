@@ -290,7 +290,7 @@ class SourceResources {
      if(!safe)bad.insert(origins.begin(),origins.end());
     }
    }
-   if(op=="implicit_cleanup" || (op=="assembly" && !e->getBoolean("context_preserved").value_or(false) && !e->getString("irq_effect")))all();
+   if(op=="atomic" || op=="implicit_cleanup" || (op=="assembly" && !e->getBoolean("context_preserved").value_or(false) && !e->getString("irq_effect")))all();
   }
   if(opaque)all();
   return bad;
@@ -596,10 +596,10 @@ public:
        irq=="enable_irq"?ResourceAction::EnableIrqs:ResourceAction::Unknown,{},{}});
     }
     else if((op=="assembly" && !e->getBoolean("context_preserved").value_or(false)) || op=="implicit_cleanup")block.actions.push_back({ResourceAction::Unknown,{},{}});
-    else if(op=="load" || op=="store") {
+    else if(op=="load" || op=="store" || op=="atomic") {
      s.accesses.push_back(J::Object{{"block",block.id},{"action",int64_t(block.actions.size())},{"event",J::Object(*e)}});
      auto *address=e->getObject("address");auto *type=address?address->getObject("type"):nullptr;
-     if(op=="store" && type && type->getBoolean("pointer").value_or(false))
+     if(op=="atomic" || (op=="store" && type && type->getBoolean("pointer").value_or(false)))
       block.actions.push_back({ResourceAction::Unknown,{},{}});
     }
    }

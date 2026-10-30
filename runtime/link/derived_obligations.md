@@ -165,3 +165,12 @@ loaded bases, explicit casts, conflicting layouts, unavailable/interposable
 definitions and ambiguous targets remain unresolved. This same-unit relation
 grants no physical entry kind or sleepability; all-kind roots remain conservative.
 See [immutable callback dispatch](../../experiments/formal-f8-immutable-callback-dispatch/analysis.md).
+
+Clang atomic expressions are retained as typed memory events at their actual
+CFG positions, with the complete builtin operand list and memory-order values.
+The current source model leaves their effects unresolved, revokes private
+memory-footprint assumptions and withholds context certificates instead of
+assuming preserved values. Atomic field users remain visible and cannot claim
+complete memory-user closure or a modeled source protocol. This adds no
+executable operation and proves neither atomic ordering nor reference lifetime.
+See [source atomic effects](../../experiments/formal-f8-source-atomic-effects/analysis.md).

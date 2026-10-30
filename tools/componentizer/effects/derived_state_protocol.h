@@ -22,7 +22,7 @@ inline bool scalarUsersComplete(const std::vector<SourceResourceFunction> &funct
   if(!blocks || !cfg->getBoolean("complete").value_or(false))return false;
   for(auto &v:*blocks)if(auto *b=v.getAsObject())if(auto *events=b->getArray("events"))for(auto &v:*events) {
    auto *e=v.getAsObject();if(!e)return false;auto op=e->getString("operation").value_or("");
-   if(op=="call" || op=="assembly" || op=="implicit_cleanup")return false;
+   if(op=="call" || op=="assembly" || op=="implicit_cleanup" || op=="atomic")return false;
    if(op=="initialize") {
     auto *t=e->getObject("type");if(!t || t->getBoolean("pointer").value_or(false))return false;
    }
@@ -52,7 +52,7 @@ inline J::Value protocolValue(const J::Value &v,llvm::StringRef record,bool &opa
  auto *o=v.getAsObject();if(!o)return J::Value(v);
  if(o->getString("root")=="unknown" && !o->getString("constant"))opaque=true;
  auto op=o->getString("operation").value_or("");
- if(op=="assembly" || op=="implicit_cleanup")opaque=true;
+ if(op=="assembly" || op=="implicit_cleanup" || op=="atomic")opaque=true;
  auto *address=o->getObject("address");auto *t=address?address->getObject("type"):nullptr;
  bool scalarStore=op=="store" && address && address->getString("record")==record && t && t->getBoolean("integer").value_or(false);
  J::Object out;

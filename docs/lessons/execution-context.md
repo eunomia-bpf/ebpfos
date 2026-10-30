@@ -454,3 +454,18 @@ inventing an entry kind from an API or record name. The
 [immutable dispatch controls](../../experiments/formal-f8-immutable-callback-dispatch/analysis.md)
 check these distinctions with the unchanged C checker in KVM; source/LLVM/image
 correspondence and precise physical context inference remain premises/open work.
+
+Clang `AtomicExpr` is neither an ordinary call nor a binary store. Ignoring it
+let an atomic zero write leave a saved-IRQ value falsely intact: the committed
+producer emitted restoration metadata that the unchanged checker accepted.
+Independent atomic field controls also claimed complete memory-user facts.
+Retain every atomic AST event and its typed address/operands at the actual CFG
+point. Until its effects are modeled, keep resource flow and memory-user closure
+unresolved and revoke private pointer-use assumptions. The
+[source atomic report](../../experiments/formal-f8-source-atomic-effects/analysis.md)
+separates baseline metadata acceptance from physical execution; no unsafe body
+ran. The earlier pointer-storage draft exposed the same AST omission, but that
+draft's broader pointer binding remains separate and uncommitted.
+That draft's `__atomic_store_n(slot,&other)` control produced false balanced
+metadata which the unchanged checker accepted; no such pointer binding was
+committed. Keep unknown atomic effects explicit instead of trusting a missing event.

@@ -1235,6 +1235,16 @@ unsigned long saved_off(void) { unsigned long flags=snapshot(); asm volatile("cl
 int disabled_flags(unsigned long flags) { return !(flags & 512); }
 void restore_value(unsigned long flags) { if(!disabled_flags(flags)) asm volatile("sti" ::: "memory"); }
 void helper_restore(void) { unsigned long flags=saved_off(); restore_value(flags); }
+void atomic_store_restore(void) { unsigned long flags=saved_off(); __atomic_store_n(&flags,0,__ATOMIC_RELAXED); restore_value(flags); }
+void atomic_fetch_restore(void) { unsigned long flags=saved_off(); __atomic_fetch_and(&flags,0,__ATOMIC_RELAXED); restore_value(flags); }
+static void atomic_clear(unsigned long *slot) { __atomic_store_n(slot,0,__ATOMIC_RELAXED); }
+void atomic_helper_restore(void) { unsigned long flags=saved_off(); atomic_clear(&flags); restore_value(flags); }
+void atomic_exchange_restore(void) { unsigned long flags=saved_off(); __atomic_exchange_n(&flags,0,__ATOMIC_RELAXED); restore_value(flags); }
+void atomic_compare_restore(void) { unsigned long flags=saved_off(), expected=flags; __atomic_compare_exchange_n(&flags,&expected,0,0,__ATOMIC_RELAXED,__ATOMIC_RELAXED); restore_value(flags); }
+void c11_atomic_effect(_Atomic(unsigned long) *slot) { __c11_atomic_exchange(slot,0,__ATOMIC_RELAXED); }
+unsigned long atomic_field_read(struct flags_record *p) { return __atomic_load_n(&p->flags,__ATOMIC_RELAXED); }
+void atomic_field_store(struct flags_record *p) { __atomic_store_n(&p->flags,0,__ATOMIC_RELAXED); }
+
 void copied_restore(void) { unsigned long flags=saved_off(); unsigned long copy=flags; restore_value(copy); }
 void nested_restore(void) { unsigned long first=saved_off(); unsigned long second=saved_off(); restore_value(second); restore_value(first); }
 void boolean_restore(void) { unsigned long flags=saved_off(); _Bool enabled=(_Bool)(flags & 512); if(enabled) asm volatile("sti" ::: "memory"); }
@@ -1336,6 +1346,8 @@ struct file_operations { void (*a)(void),(*b)(void),(*c)(void),(*d)(void),(*e)(s
 const struct file_operations cleanup_operations = { .a=cleanup_flags_restore, .b=cleanup_nested_restore, .c=cleanup_lock_restore, .d=cleanup_wrong_order, .f=cleanup_native_release, .g=cleanup_missing_release, .h=cleanup_atomic_sleep, .i=cleanup_unknown, .j=cleanup_return_restore, .k=cleanup_early_caller, .l=cleanup_loop_restore, .m=cleanup_clobber, .n=cleanup_shadow_restore, .o=cleanup_goto_caller, .p=cleanup_changed_return_caller };
 const struct file_operations assignment_operations = { .a=assignment_condition_restore, .b=assignment_chain_restore, .c=assignment_return_restore, .d=assignment_argument_restore, .f=assignment_boolean_restore, .g=assignment_precision_restore, .h=assignment_sequenced_restore, .i=assignment_narrowed, .j=assignment_wrong_mask, .k=assignment_bitfield_restore, .l=assignment_signed_bitfield_restore, .m=assignment_bitfield_narrowed, .n=assignment_memory_restore, .o=assignment_address_escape, .p=assignment_or_restore, .q=assignment_unknown_branch, .r=assignment_hidden_escape };
 const struct file_operations flag_operations = { task_read, still_enabled, no_irq_grant, protected_read, read_field, conditional_restore, helper_restore, copied_restore, nested_restore, boolean_restore, loop_restore, escaped_restore, wrong_mask, changed_restore, truncated_restore, lexical_loop_restore, integer_conversion_restore, sequenced_restore, masked_compound_restore, or_compound_restore, xor_compound_restore, result_compound_restore, helper_compound_restore, cleared_compound, toggled_compound, narrowed_compound, boolean_compound_restore, precision_compound_restore };
+const struct file_operations atomic_flag_operations = { .a=atomic_store_restore, .b=atomic_fetch_restore,
+ .c=atomic_helper_restore, .d=atomic_exchange_restore, .f=atomic_compare_restore };
 const struct file_operations memory_flag_operations = { .a=memory_restore, .b=memory_forwarded, .c=memory_nested, .d=memory_lock_restore,
  .f=memory_opaque, .g=memory_return_escape, .h=memory_partial, .i=memory_volatile, .j=memory_same_alias, .k=memory_wrong_type, .l=memory_generic_escape };
 ''')
@@ -1887,3 +1899,45 @@ def test_immutable_callback_effects_stay_at_the_dispatch(immutable_callback_disp
                 admit(library, certificate)
         else:
             admit(library, certificate)
+
+
+def test_atomic_source_effects_cannot_preserve_saved_flags(source_irq_flag_reads):
+    _, rows, _, _, document = source_irq_flag_reads
+    for name in ['atomic_store_restore', 'atomic_fetch_restore', 'atomic_helper_restore',
+                 'atomic_exchange_restore', 'atomic_compare_restore', 'c11_atomic_effect',
+                 'atomic_field_read', 'atomic_field_store']:
+        assert not rows[name]['certificates'] and not rows[name]['complete'], name
+    record = next(row for row in document['types'] if row['name'] == 'flags_record')
+    assert not record['derived_protocol']['memory_users_complete']
+    for name in ['atomic_store_restore', 'atomic_fetch_restore', 'atomic_exchange_restore',
+                 'atomic_compare_restore', 'c11_atomic_effect', 'atomic_field_read', 'atomic_field_store']:
+        row = next(row for row in document['functions'] if row['name'] == name)
+        atomics = [e for b in row['source']['derived_cfg']['blocks'] for e in b['events'] if e['operation'] == 'atomic']
+        assert atomics and all(e['atomic_operation'] and e['arguments'] and e['address']['type'] for e in atomics)
+        assert any(a['event']['operation'] == 'atomic' for a in rows[name]['accesses'])
+
+
+@pytest.mark.parametrize('body', [
+    'return __atomic_load_n(&p->value,__ATOMIC_RELAXED);',
+    '__atomic_store_n(&p->value,0,__ATOMIC_RELEASE); return 0;',
+    'return __atomic_exchange_n(&p->value,0,__ATOMIC_ACQ_REL);',
+])
+def test_atomic_field_users_keep_memory_closure_unproved(artifacts, body):
+    work, _ = artifacts
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    source, facts, output = [work / name for name in ['atomic-field.c', 'atomic-field.json', 'atomic-field.derived.json']]
+    source.write_text('struct atomic_protocol { unsigned value; }; unsigned access(struct atomic_protocol *p) {'+body+'}\n')
+    observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
+               '-Xclang', 'ebpfos-source-context-effects', '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
+    subprocess.run(['clang-18', '-fsyntax-only', *observe, source], check=True)
+    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
+    document = json.loads(output.read_text())
+    record = next(row for row in document['types'] if row['name'] == 'atomic_protocol')
+    assert not record['derived_protocol']['memory_users_complete']
+    assert not record['derived_protocol']['complete']
+    users = record['fields'][0]['source_users']
+    assert any(user['operation'] == 'atomic' for user in users)
+    for label, flags in [('plain', []), ('observed', observe)]:
+        subprocess.run(['clang-18', '-O1', '-S', '-emit-llvm', *flags, source, '-o', work/(label+'-atomic-field.ll')], check=True)
+    assert (work/'plain-atomic-field.ll').read_bytes() == (work/'observed-atomic-field.ll').read_bytes()

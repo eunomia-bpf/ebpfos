@@ -491,7 +491,15 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
      {"offset",int64_t(sm.getFileOffset(sm.getExpansionLoc(update->getBeginLoc())))}});
     return result;
    };
-   if(auto *call=dyn_cast<CallExpr>(s)) {
+   if(auto *atomic=dyn_cast<AtomicExpr>(s)) {
+    event["operation"]="atomic";event["atomic_operation"]=atomic->getOpAsString().str();
+    event["address"]=J::Object{{"root","unary"},{"operation","*"},
+     {"type",type(c,atomic->getValueType())},{"operand",value(c,atomic->getPtr(),f)}};
+    J::Array arguments;
+    for(unsigned i=0;i<atomic->getNumSubExprs();i++)
+     arguments.push_back(atomic->getSubExprs()[i]?J::Value(value(c,atomic->getSubExprs()[i],f)):J::Value(nullptr));
+    event["arguments"]=std::move(arguments);
+   } else if(auto *call=dyn_cast<CallExpr>(s)) {
     J::Array args;for(auto *a:call->arguments())args.push_back(value(c,a,f));
     event=callEvent(call->getDirectCallee(),value(c,call->getCallee(),f),std::move(args),value(c,call,f));
    } else if(auto *b=dyn_cast<BinaryOperator>(s);b && b->isAssignmentOp()) {
