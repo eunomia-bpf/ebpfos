@@ -1,0 +1,70 @@
+# Configured startup C through eBPF and the image link
+
+## Question
+
+Can the configured non-LTO startup C retain its source address semantics through
+eBPF compilation and upstream JIT export, replace its native bodies, and boot?
+
+## Setup
+
+The retained Linux source base and kernel repairs are recorded in config.json.
+Kbuild uses tinyconfig with the BusyBox and AOT fragments, resolved with
+allnoconfig. The tested resolved configuration is kernel.config. One Kbuild
+directory is reused for the native and AOT links.
+
+The existing source capture follows the configured vmlinux archive and its saved
+Kbuild commands. It retains non-LTO C inputs separately and applies objcopy's
+namespaces to their IR symbols and assembly references. These inputs use the
+shared compiler command, packaging, production loader and upstream verifier/JIT.
+Verifier rejection routes to the trusted tier. The upstream JIT exports ELF
+objects, which replace the native bodies through the ordinary Kbuild link.
+
+Separate native and AOT KVM boots use the same static BusyBox initramfs and
+virtio devices. The workloads compare shell output, the virtio console device,
+the block input's known contents and its sysfs size. Raw commands, guest output
+and comparisons are retained at the locations in results.csv.
+
+## Results
+
+| Case | Result |
+| --- | --- |
+| PIC and non-PIC compiler inputs | Source setting retained through packaging and emitted BTF |
+| Startup source admission | Verified rejection retained; trusted upstream JIT export succeeds |
+| Source global address relocations | PIC bodies use RIP-relative LEA with PC-relative ELF relocations |
+| Ordinary constants and assembly | Keep their existing instruction encoders and relocations |
+| Native and startup AOT image links | Complete through normal Kbuild |
+| Separate native and AOT KVM boots | BusyBox and virtio output matches |
+
+The first startup AOT image reset before Linux printed output. An older saved
+exporter had erased source-symbol relocation identity; rebuilding the current
+shared SDK restored that identity. Its exported addresses were still absolute,
+which is wrong for startup C executing before virtual mappings are installed.
+
+Packaging now carries LLVM's source PIC setting as an `aot:pic` function BTF tag.
+The upstream x86 AOT JIT uses that property only when emitting symbolic BPF
+addresses. It emits the address relative to the instruction pointer, so the
+linker and the early physical execution address agree. Literal integers, BTF
+type IDs and explicit native assembly retain their existing meaning. No call,
+wrapper or runtime check is added. The rule applies to every PIC definition.
+
+The initial comparison attempt used the harness's default RAM result transport,
+which the minimal kernel does not provide. That guest reached userspace but
+could not return its result archive. The existing serial transport completed
+the native and AOT comparison; the failed attempt remains in the raw evidence.
+
+## Limits
+
+This establishes the configured uncompressed startup C path, not the full rung.
+Other C bodies still use their native implementations while their configured
+source set is being compiled. Assembly source and the boot decompressor are
+outside this focused replacement. The startup bodies use the trusted tier, so
+this result makes no verifier safety claim. Matching these workloads is a
+focused differential test, not a proof of all Linux behavior or a coverage
+measurement.
+
+## Conclusion
+
+The configured non-LTO startup C bodies can run from the AOT image with their
+source PIC address semantics preserved. Focused unit tests and the separate
+native/AOT KVM comparison pass. Rung 1 remains open until the image containing
+every emitted configured body boots and matches native.

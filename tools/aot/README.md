@@ -33,6 +33,12 @@ retained lowered inputs through the existing packaging and export path. A
 failure before backend emission stays a pipeline failure; an actual backend
 refusal retains its raw command result.
 
+Packaging also carries the native source module's PIC setting as an `aot:pic`
+function BTF tag. The upstream AOT JIT emits RIP-relative address loads for
+those functions, so early C can access source globals before virtual mappings
+are installed. Literal integers and explicit assembly relocations keep their
+original meaning. This changes exported code only.
+
 Prepare AOT source with `batch_units --native-pointer-results` before
 optimization. Its module flag keeps pointer results in the native ABI through
 the shared finite-result and cursor passes, preserving all pointer and scalar

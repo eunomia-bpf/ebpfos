@@ -126,6 +126,24 @@ long boot(long a, long b, long c, long d, long e, long f) {
                     tmp_path/'after.root.bc'], check=True)
 
 
+@pytest.mark.parametrize('pic', [False, True])
+def test_source_pic_setting_survives_aot_packaging(tmp_path, pic):
+    source = tmp_path/'pic.c'
+    source.write_text('extern long value; long address(void) { return (long)&value; }\n')
+    before, after = tmp_path/'before.bc', tmp_path/'after.bc'
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g',
+                    '-fPIC' if pic else '-fno-pic', '-emit-llvm', '-c',
+                    source, '-o', before], check=True)
+    subprocess.run([build('../aot/census_unit.cpp'), before, 'address', after], check=True)
+    text = subprocess.check_output(['llvm-dis-18', after, '-o', '-'], text=True)
+    assert ('aot:pic' in text) == pic
+    obj = tmp_path/'program.o'
+    subprocess.run(['llc-18', '-filetype=obj', after, '-o', obj], check=True)
+    btf = tmp_path/'program.btf'
+    subprocess.run(['llvm-objcopy-18', '--dump-section=.BTF='+str(btf), obj], check=True)
+    assert (b'aot:pic\0' in btf.read_bytes()) == pic
+
+
 def test_compiler_frame_records_match_llvm_reader(tmp_path):
     source = tmp_path/'frames.c'
     source.write_text('''

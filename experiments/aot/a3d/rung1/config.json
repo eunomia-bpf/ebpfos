@@ -52,6 +52,7 @@
   "pahole": "/workspaces/IMAGE-inputs/pahole",
   "native_btf_note": "The existing pahole linkage rule follows a unique linked ELF entry address when objcopy changed the source name; source prototypes and argument-location checks remain in force.",
   "native_catalogue_kernel_commit": "3de8424eaba44ed3d87d0559bbe3b6fc0a51f2b0",
-  "kernel_source_note": "Retained source base plus the pushed optional catalogue and trusted descriptor repairs. The native control and startup JIT export pass; startup AOT boot remains open on PIC address emission.",
-  "trusted_descriptor_kernel_commit": "144c4299d070f54707fdc2e19041ca7a67c30684"
+  "kernel_source_note": "Retained source base plus pushed optional catalogue, trusted descriptor and source PIC AOT repairs. Native and startup-only AOT boots match; full configured source compilation is in progress.",
+  "trusted_descriptor_kernel_commit": "144c4299d070f54707fdc2e19041ca7a67c30684",
+  "pic_aot_jit_kernel_commit": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9"
 }

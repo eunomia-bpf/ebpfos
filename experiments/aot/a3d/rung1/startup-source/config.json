@@ -1,0 +1,21 @@
+{
+  "question": "Can the configured non-LTO startup C keep its native position-independent address semantics through eBPF and upstream JIT export, then boot in place?",
+  "kernel_source_base": "ea90a38f04a0c4ba64b53e93e6501d4cf06a4474",
+  "kernel_repairs": [
+    "3de8424eaba44ed3d87d0559bbe3b6fc0a51f2b0",
+    "144c4299d070f54707fdc2e19041ca7a67c30684",
+    "d3a60bf5c431110e70ac1366fad6ef91e486ccc9"
+  ],
+  "source": "/workspaces/aotinit-inputs/source",
+  "inputs": "/workspaces/IMAGE-inputs/01-minimal",
+  "source_modules": "/workspaces/IMAGE-inputs/01-minimal/source-modules.json",
+  "source_scope": "Every non-LTO C module discovered from the configured vmlinux archive; full-LTO source compilation continues separately.",
+  "kernel_config": "kernel.config",
+  "compiler": "Current shared LLVM passes and modified upstream LLVM18.1.3 BPF target; packaging retains LLVM PIC Level in function BTF.",
+  "guest": "Real KVM, static BusyBox initramfs, virtio console and block; serial result transport",
+  "workload_recipe": "../config.json",
+  "raw_unit": "results/rung1-minimal/pic-packaging-export-units.log",
+  "raw_export": "results/rung1-minimal/pic-startup-export",
+  "raw_boot": "results/rung1-minimal/startup-pic-native-aot-serial",
+  "tier": "trusted; no static safety proof claimed"
+}

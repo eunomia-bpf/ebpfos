@@ -37,3 +37,6 @@ image-module-allocator-native,KVM,pass: minimal native BusyBox and virtio contro
 image-module-allocator-export,KVM,pass: source startup bodies reach trusted upstream JIT,results/rung1-minimal/module-source-export
 image-startup-aot-control,KVM,fail: early reset; source PIC accesses became absolute addresses,results/rung1-minimal/startup-native-aot-control
 image-current-sdk-export,KVM,pass: current SDK retains symbolic source address relocations,results/rung1-minimal/current-sdk-source-export
+image-source-pic-controls,unit,pass: PIC and non-PIC packaging plus existing export controls,results/rung1-minimal/pic-packaging-export-units.log
+image-source-pic-export,KVM,pass: symbolic source addresses use PC-relative upstream JIT relocations,results/rung1-minimal/pic-startup-export
+image-source-pic-boot,KVM,pass: startup AOT BusyBox and virtio output matches native,results/rung1-minimal/startup-pic-native-aot-serial

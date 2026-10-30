@@ -23,6 +23,32 @@
 
 using namespace llvm;
 
+// The native source's PIC setting still applies when its BPF body is linked
+// into an image. In particular, startup C runs before virtual addresses work.
+// Carry this code-generation property through BTF, independently of its tier.
+static void retainPositionIndependence(Module &module) {
+  if (module.getPICLevel() == PICLevel::NotPIC) return;
+  for (Function &function : module) {
+    auto *scope = function.getSubprogram();
+    if (function.isDeclaration() || !scope) continue;
+    SmallVector<Metadata *, 8> annotations(scope->getAnnotations().begin(),
+                                          scope->getAnnotations().end());
+    auto *tag = MDTuple::get(module.getContext(), {
+        MDString::get(module.getContext(), "btf_decl_tag"),
+        MDString::get(module.getContext(), "aot:pic")});
+    if (llvm::is_contained(annotations, tag)) continue;
+    annotations.push_back(tag);
+    auto *revised = DISubprogram::getDistinct(module.getContext(),
+        scope->getScope(), scope->getName(), scope->getLinkageName(), scope->getFile(),
+        scope->getLine(), scope->getType(), scope->getScopeLine(), scope->getContainingType(),
+        scope->getVirtualIndex(), scope->getThisAdjustment(), scope->getFlags(),
+        scope->getSPFlags(), scope->getUnit(), scope->getTemplateParams(),
+        scope->getDeclaration(), nullptr, scope->getThrownTypes(),
+        MDTuple::get(module.getContext(), annotations), scope->getTargetFuncName());
+    ebpfos::rebaseDebugSubprogram(function, revised);
+  }
+}
+
 int main(int argc, char **argv) {
   std::optional<json::Value> providers;
   std::set<std::string> native;
@@ -138,6 +164,7 @@ int main(int argc, char **argv) {
     }
   root = module->getFunction(argv[2]);
   if (providers && !aot::linkSourceImports(*module, *providers->getAsObject(), native)) return 1;
+  retainPositionIndependence(*module);
   // New inputs carry their source attribute through extraction. Older retained
   // IR can still supply an explicit section before load packaging clears it.
   for (Function &function : *module)

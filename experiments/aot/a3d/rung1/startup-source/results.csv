@@ -1,0 +1,7 @@
+case,result,raw
+source_pic_and_static_controls,pass: source code model reaches emitted BTF,results/rung1-minimal/pic-packaging-export-units.log
+startup_export,pass: trusted upstream verifier fixups and JIT export,results/rung1-minimal/pic-startup-export
+aot_link,pass: normal Kbuild image link,results/rung1-minimal/startup-pic-aot-link.log
+native_and_aot_boot,pass: BusyBox and virtio output matches,results/rung1-minimal/startup-pic-native-aot-serial/comparison.csv
+before_pic_repair,fail: early reset before Linux output,results/rung1-minimal/startup-native-aot-control
+default_transport,harness failure: minimal kernel lacks RAM result exporter; serial transport succeeds,results/rung1-minimal/startup-pic-native-aot-control
