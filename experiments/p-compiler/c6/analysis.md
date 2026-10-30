@@ -50,6 +50,16 @@ original width. Empty asm
 with architectural-register alternatives also reaches native preparation.
 There is no function list or instruction-pattern table.
 
+Explicit high-byte bindings now keep AH, BH, CH and DH distinct from their low
+aliases. The old producer assembled the valid native `addb %al,%ah` as
+`addb %al,%al`. The existing native-sequence producer now transfers high-byte
+values through ordinary LLVM spill space and allocated BPF registers. Statements
+within a function reuse that private per-invocation storage. This also works when every legacy register group is occupied. Register allocation
+sees the affected whole-register writes; all high-byte results are saved before
+flag, scratch or result copies can overwrite another byte in the same register.
+The call's values, metadata, operand bundles and goto successors are retained.
+The JIT and record format are unchanged, with no added helper call or check.
+
 Expected native-assembly rejections now use LLVM normal fatal-error reporting.
 The existing codegen driver retains their full diagnostic and returns its
 body-emission status to the shared emitter. The caller removes partial
@@ -94,6 +104,9 @@ without requiring a symbol table. This rule covers native and compiled inputs.
 | Assembly rejection outcome and next-function emission | Raw rejection retained, body-error status returned, partial output removed and following function emitted | `results/asm/native-rejection-before.json`, `native-rejection-unit.log` |
 | Current producer and complete shared-C comparison | Matches native in KVM | `results/asm/native-rejection-kvm/run/` |
 | Current shared libbpf loader | Runtime control and automatic object loading pass | `results/asm/current-libbpf-runtime/run/` |
+| Explicit high/low alias regression | Old record uses the wrong low-byte ADD; repaired record preserves the native high-byte ADD | `results/asm/fixed-high-code-comparison.json` |
+| High-byte register groups together and high-byte/flag goto exits | Object controls pass; AT&T and Intel bytes agree and both goto exits capture their results | `results/asm/fixed-high-final-unit.log` |
+| Shared C: fixed high/low aliases, flag outputs and both goto paths | Matches native in KVM, including complete memory, saved registers and IRQ state | `results/asm/fixed-high-kvm-reuse/run/` |
 | Affected compiler, saved-metadata CLI and no-padding layout controls | Pass against current shared sources | `results/asm/shared-compiler-retry.log`, `frontier-import-retry.log`, `epoch-no-padding-retry.log` |
 | Full `make test` | Failed on shared libbpf builds and integration regressions; full retry invoked, no pass claimed | `results/asm/make-test-continue.log`, `make-test-repaired.log` |
 
@@ -119,19 +132,30 @@ removed-entry interface expectations; it is retained in
 `results/asm/shared-host-current-retry.log`. The subsequent no-padding and
 current native-callback retries pass (`epoch-no-padding-retry.log` and
 `current-callback-retry.log`); storage and measurement recovery failures
-remain outside this compiler step. A new full invocation is queued through
-the shared Makefile lock. An earlier queued invocation left no final result.
+remain outside this compiler step. The subsequent own full retry was
+interrupted without a final result. Full-suite testing now belongs to the
+coordinator under the updated operator policy below.
 
 The initial accumulator pressure control overlapped the operand register with
 a clobber and produced an unusable native result. The corrected shared C
 control uses non-overlapping constraints. Object tests still exercise each
 permitted register. Only the corrected KVM run receives comparison credit.
 
+The first combined high-byte/flag/goto C control was also unusable as a native
+oracle: native Clang left the flag result unset on the taken edge. The compiled
+fragment captured it, producing a memory difference in
+`results/asm/fixed-high-kvm/`. Native disassembly is retained in
+`fixed-high-native-disasm.log`. The corrected C control separates flag outputs
+and high-byte goto outputs; it passes the complete native comparison. The LLVM
+object control still exercises their combined capture on both exits. An earlier
+native control also hit Clang's high-byte/REX encoding error, retained in
+`fixed-high-fixture-native.log`; it supplies no execution evidence.
+
 ## Limits
 
 These are bounded fixture comparisons against native C, not a proof of arbitrary
 assembly, concurrent ordering, whole-function closures or whole-image coverage.
-The program bodies are trusted eBPF. FM alone measures the configured image;
+The program bodies are trusted eBPF. MEASURE alone measures the configured image;
 this report makes no coverage claim.
 
 The backend still diagnoses operand forms outside its integer register ABI,
@@ -153,7 +177,9 @@ Additional compiler rule `1ece8a2b12` carries scalar accumulator constraints;
 `4f533ca2b4` and `8664eea9a4` repair the approved preflight/padding retirement
 controls without adding a runtime path.
 The storage-fault recovery rebuilt the producer from its intact pinned cache;
-the new shared-C native/JIT run passes in `results/asm/backend-outcomes-kvm/`.
+that shared-C native/JIT run passes in `results/asm/backend-outcomes-kvm/`.
+The subsequent fixed high-byte alias rule passes focused object controls and
+the complete corrected comparison in `results/asm/fixed-high-kvm-reuse/`.
 The [backend-outcome PoC](../c5-backend-outcomes/analysis.md) also records the
 repaired ordinary rejection of unsupported custom operations.
 

@@ -7,6 +7,15 @@ includes the same native-sequence rule, coordinated operand alternatives and
 scalar accumulator, high-byte and legacy register classes. Empty architectural-register alternatives
 are marked before BPF instruction selection.
 
+Fixed AH/BH/CH/DH bindings retain their high-byte identity. The same producer
+uses reusable LLVM per-invocation spill space and ordinary allocated carriers, recording the
+whole-register effects for allocation and capturing high-byte outputs before
+other result copies on every exit. The fixed high/low alias C control, normal
+flag outputs and both goto paths pass the native KVM comparison in
+`results/asm/fixed-high-kvm-reuse/`. The first combined native control was
+unusable; its failed run and disassembly remain in the report. No JIT or wire
+format change is needed.
+
 The version-1 [format](../../../runtime/link/native-sequence.md) is unchanged.
 The x86 JIT and AOT exporter use the existing register mapping and shared Linux
 section handling. Final native/AOT links place unmatched allocated sections

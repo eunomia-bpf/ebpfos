@@ -168,6 +168,48 @@ define i64 @high_byte(i64 %value) {
  %v=call i64 asm "movzbl ${1:h},${0:k}", "=Q,Q"(i64 %value)
  ret i64 %v
 }
+define i64 @fixed_high_registers() {
+ %v=call {i8,i8,i8,i8} asm sideeffect "addb $4,$0;addb $5,$1;addb $6,$2;addb $7,$3", "={ah},={bh},={ch},={dh},{al},{bl},{cl},{dl},{ah},{bh},{ch},{dh},~{flags}"(i8 3,i8 5,i8 7,i8 11,i8 17,i8 33,i8 65,i8 129)
+ %a=extractvalue {i8,i8,i8,i8} %v,0
+ %b=extractvalue {i8,i8,i8,i8} %v,1
+ %c=extractvalue {i8,i8,i8,i8} %v,2
+ %d=extractvalue {i8,i8,i8,i8} %v,3
+ %ab=xor i8 %a,%b
+ %cd=xor i8 %c,%d
+ %all=xor i8 %ab,%cd
+ %result=zext i8 %all to i64
+ ret i64 %result
+}
+define i64 @fixed_high_flag_goto(i8 %input) {
+entry:
+ %values=callbr {i8,i8} asm sideeffect "addb $2,$0;testb $$1,$0;jnz ${4:l}", "={ah},={@ccnz},{al},{ah},!i,~{flags}"(i8 3,i8 %input) to label %no [label %yes]
+no:
+ %a=extractvalue {i8,i8} %values,0
+ %b=extractvalue {i8,i8} %values,1
+ %low=zext i8 %a to i64
+ %flag=zext i8 %b to i64
+ %result=add i64 %low,%flag
+ ret i64 %result
+yes:
+ %c=extractvalue {i8,i8} %values,0
+ %d=extractvalue {i8,i8} %values,1
+ %high=zext i8 %c to i64
+ %taken=zext i8 %d to i64
+ %answer=xor i64 %high,%taken
+ ret i64 %answer
+}
+define i64 @fixed_high_registers_intel() {
+ %v=call {i8,i8,i8,i8} asm sideeffect inteldialect "add $0,$4;add $1,$5;add $2,$6;add $3,$7", "={ah},={bh},={ch},={dh},{al},{bl},{cl},{dl},{ah},{bh},{ch},{dh},~{flags}"(i8 3,i8 5,i8 7,i8 11,i8 17,i8 33,i8 65,i8 129)
+ %a=extractvalue {i8,i8,i8,i8} %v,0
+ %b=extractvalue {i8,i8,i8,i8} %v,1
+ %c=extractvalue {i8,i8,i8,i8} %v,2
+ %d=extractvalue {i8,i8,i8,i8} %v,3
+ %ab=xor i8 %a,%b
+ %cd=xor i8 %c,%d
+ %all=xor i8 %ab,%cd
+ %result=zext i8 %all to i64
+ ret i64 %result
+}
 define i64 @legacy_registers(i64 %value) {
  %v=call i64 asm "movq $1,$0", "=R,R"(i64 %value)
  ret i64 %v

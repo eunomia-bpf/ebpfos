@@ -9,16 +9,16 @@
   "kernel_inputs": "/workspaces/asm-inputs/transport",
   "raw": "results/asm",
   "coverage": "MEASURE alone owns whole-image measurement; COMPILER reports focused mechanism controls.",
-  "status": "Focused compiler/JIT/AOT controls pass. Fresh rebuilt-producer unit and shared-C KVM controls pass after storage-fault recovery. Fixes and PoC published. Coordinator owns central full-suite checks under the updated operator policy; shared pipeline consolidation has landed; whole-image integration remains explicit.",
+  "status": "Generic high-byte alias binding, scalar register classes, coordinated operands and existing compiler/JIT/AOT controls pass focused unit and real KVM checks. Corrected complete shared-C comparison passes with the rebuilt producer. Central full-suite checks belong to the coordinator; MEASURE owns whole-image acceptance.",
   "shared_source": "runtime/tests/fixtures/inlineasm_cases.h",
   "unit_environment": {
     "WK_NATIVE_SEQUENCE_CODEGEN": "/workspaces/asm-inputs/build/bpf-codegen"
   },
-  "unit_raw": "results/asm/backend-empty-columns-unit.log",
+  "unit_raw": "results/asm/fixed-high-final-unit.log",
   "kernel_identity": "Linux 7.1.8+ #3 SMP PREEMPT Fri Oct 30 01:25:40 UTC 2026 x86_64; modified ASMJIT guest, not claimed as a clean source snapshot",
   "kernel_config": "/workspaces/asmjit-inputs/kernel.config",
   "guest": "KVM, host CPU, 4 vCPUs, 2048 MiB, noapic",
-  "kvm_raw": "results/asm/backend-outcomes-kvm",
+  "kvm_raw": "results/asm/fixed-high-kvm-reuse",
   "kvm_command": [
     "python3",
     "-m",
@@ -34,7 +34,7 @@
     "--work",
     "/workspaces/asm-inputs/build/kvm-control",
     "--output",
-    "results/asm/codegen-kvm-final",
+    "results/asm/fixed-high-kvm-reuse",
     "--csv",
     "experiments/p-compiler/c6/results.csv"
   ],
@@ -84,5 +84,13 @@
   "current_libbpf_kvm_raw": "results/asm/current-libbpf-runtime",
   "publication": "Earlier root and kernel commits are published. Kernel lifecycle companion is an ancestor of the current parent gitlink. Pull --rebase still refuses the shared dirty tree.",
   "validation_policy": "Focused unit and KVM controls before lane commit and push; coordinator runs full suite centrally each hour and routes caused failures.",
-  "shared_pipeline_commit": "08f70a567c"
+  "shared_pipeline_commit": "08f70a567c",
+  "fixed_high_rule": "Keep native high-byte aliases distinct from low aliases using LLVM per-invocation spill space and allocated carriers. Reuse transfer storage across statements within a function, model full-register effects and capture all high-byte results before other copies on every exit. No JIT or wire-format change.",
+  "fixed_high_before": "results/asm/fixed-high-code-comparison.json",
+  "fixed_high_build_raw": "results/asm/fixed-high-reuse-final-build.log",
+  "fixed_high_rejected_controls": [
+    "results/asm/fixed-high-fixture-native.log",
+    "results/asm/fixed-high-kvm",
+    "results/asm/fixed-high-native-disasm.log"
+  ]
 }

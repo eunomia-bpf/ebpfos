@@ -94,7 +94,9 @@ def test_backend_native_sequences(tmp_path):
                          'constraint_column_register', 'constraint_column_literal',
                          'constraint_column_range', 'constraint_column_tied',
                          'constraint_column_empty',
-                         'high_byte', 'legacy_registers',
+                         'high_byte', 'legacy_registers', 'fixed_high_registers',
+                         'fixed_high_flag_goto',
+                         'fixed_high_registers_intel',
                          'accumulator_choice64', 'accumulator_choice32'}
     text = lambda name: rows[name]['sections']['.text'].data
     for name in ('constraint_column_register', 'constraint_column_range'):
@@ -115,6 +117,15 @@ def test_backend_native_sequences(tmp_path):
                             ('legacy_registers', {0, 1, 2, 3, 4, 6})]:
         assert len(rows[name]['bindings']) == 2
         assert all(binding[1] in permitted for binding in rows[name]['bindings'])
+    # Explicit high and low aliases stay independent, even with all four
+    # legacy register groups occupied at once. These are the source ADDs.
+    assert bytes.fromhex('00c400df00cd00d6') in text('fixed_high_registers')
+    assert text('fixed_high_registers_intel') == text('fixed_high_registers')
+    # Capture both results on the fallthrough and the taken asm-goto exit.
+    assert text('fixed_high_flag_goto').count(bytes.fromhex('8865f8')) == 2
+    assert text('fixed_high_flag_goto').count(bytes.fromhex('0f95')) == 2
+    assert len(rows['fixed_high_flag_goto']['targets']) == 1
+    assert len(rows['fixed_high_flag_goto']['sections']['.rela.text'].data) == 24
     for name, capture in [('scratch_output_goto', '4c89d8'),
                           ('flag_output_goto', '0f92c00fb6c0')]:
         assert text(name).count(bytes.fromhex(capture)) == 2

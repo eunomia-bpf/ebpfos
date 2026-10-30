@@ -10,7 +10,7 @@ extern struct static_key_false inlineasm_codegen_key;
 #define INLINEASM_CASE_LIST(X) \
 	X(binding) X(register_map) X(scratch_goto) X(flag_goto) X(memory_high) X(atomic) \
 	X(barrier) X(irq) X(cpuid) X(msr) X(static_key) X(alternative) X(sections) X(exception) \
-	X(constraint_columns) X(high_byte) X(legacy_registers) X(accumulator_choice)
+	X(constraint_columns) X(high_byte) X(legacy_registers) X(accumulator_choice) X(fixed_high_aliases)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(void *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -87,6 +87,39 @@ INLINEASM_FN inlineasm_case_high_byte(void *context)
 	unsigned long result, value = ((struct inlineasm_input *)context)->value;
 	asm volatile("movzbl %h1,%k0" : "=Q"(result) : "Q"(value));
 	return result;
+}
+INLINEASM_FN inlineasm_case_fixed_high_aliases(void *context)
+{
+	struct inlineasm_input *input = context;
+	volatile unsigned char *bytes = (volatile unsigned char *)input->words;
+#define FIXED_HIGH(high_name, low_name, index, increment) do { \
+	register unsigned char high asm(high_name) = *(unsigned char *)context; \
+	register unsigned char low asm(low_name) = increment; \
+	asm volatile("addb %1,%0" : "+r"(high) : "r"(low) : "cc"); \
+	bytes[index] = high; \
+} while (0)
+	FIXED_HIGH("ah", "al", 0, 3);
+	FIXED_HIGH("bh", "bl", 1, 5);
+	FIXED_HIGH("ch", "cl", 2, 7);
+	FIXED_HIGH("dh", "dl", 3, 11);
+#undef FIXED_HIGH
+	register unsigned char high asm("ah") = *(unsigned char *)context;
+	register unsigned char low asm("al") = 13;
+	unsigned char odd;
+	unsigned long tag = 0;
+	asm volatile("addb %2,%0; testb $1,%0"
+		: "+r"(high), "=@ccnz"(odd) : "r"(low) : "cc");
+	bytes[4] = high;
+	bytes[5] = odd;
+	asm goto("addb %1,%0; testb $1,%0; jnz %l[is_odd]"
+		: "+r"(high) : "r"(low) : "cc" : is_odd);
+	goto capture;
+is_odd:
+	tag = 1UL << 30;
+capture:
+	bytes[6] = high;
+	bytes[7] = high & 1;
+	return input->words[0] ^ tag;
 }
 INLINEASM_FN inlineasm_case_legacy_registers(void *context)
 {
