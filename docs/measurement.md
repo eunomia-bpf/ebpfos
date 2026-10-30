@@ -24,7 +24,7 @@ Each number is reported as soon as its stage finishes for a configuration (opera
 - **The command** is `python3 -m tools.eval measure`. It builds the AOT image, boots it, compares the outputs and writes `experiments/measure/<YYYY-MM-DD>.csv` with the six numbers and the per-definition rows.
 - **The MEASURE agent runs it**, whenever a stage finishes for any rung. MEASURE builds none of the image, compiler, verifier or linking mechanisms it measures. The only code it owns is the measurement command, and it hands every cause it finds to the owning lane.
 - **Mechanism lanes and agents** do not run measurements and do not report coverage numbers. Their reports state what changed and which focused unit and KVM tests pass.
-- **No task asks an agent for counts.** Component census, W2 transaction and per-function verifier runs are diagnostics inside the framework, not reported numbers.
+- **No task asks an agent for counts.** Component census and per-function verifier runs are diagnostics inside the framework, not reported numbers. The W2 transaction is the runtime path's running stage and is reported only through the measurement command.
 
 ## Changes
 
