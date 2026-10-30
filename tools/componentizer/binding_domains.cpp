@@ -3,6 +3,7 @@
 #include "llvm/Support/JSON.h"
 #include <deque>
 #include <map>
+#include <optional>
 #include <set>
 #include <string>
 #include <vector>
@@ -39,6 +40,69 @@ struct SourceFunction {
 class SourceDomains {
  std::map<std::string,std::vector<size_t>> external;
  std::map<std::pair<std::string,std::string>,std::vector<size_t>> local;
+ json::Array callbackTables;
+ struct Cell {const json::Object *global;int64_t offset;};
+ // Project typed direct object storage only. A pointer-valued base, cast,
+ // volatile access or unknown subscript is not an immutable callback cell.
+ static std::optional<Cell> cell(const json::Object &value) {
+  auto *type=value.getObject("type");if(!type || type->getBoolean("volatile").value_or(true))return {};
+  auto bits=type->getInteger("bits");if(!bits || *bits<=0)return {};
+  auto root=value.getString("root");
+  if(root=="global") {
+   if(!type->getBoolean("const").value_or(false))return {};
+   return Cell{&value,0};
+  }
+  auto *base=value.getObject("base");auto *baseType=base?base->getObject("type"):nullptr;
+  auto baseBits=baseType?baseType->getInteger("bits"):std::nullopt;
+  if(!baseBits || *baseBits<*bits || baseType->getBoolean("pointer").value_or(true))return {};
+  int64_t offset=0;
+  if(root=="member" && !value.getBoolean("arrow").value_or(true)) {
+   auto member=value.getInteger("offset_bits");if(!member)return {};offset=*member;
+  } else if(root=="element" && baseType->getBoolean("array").value_or(false)) {
+   auto *index=value.getObject("index_value");auto constant=index?index->getString("constant"):std::nullopt;
+   uint64_t position;
+   if(!constant || constant->getAsInteger(10,position) || *baseBits%*bits || position>=uint64_t(*baseBits / *bits))return {};
+   offset=int64_t(position)* *bits;
+  } else return {};
+  if(offset<0 || offset>*baseBits-*bits)return {};
+  auto parent=cell(*base);if(!parent)return {};
+  parent->offset+=offset;return parent;
+ }
+ std::vector<size_t> callbackTargets(size_t caller,const json::Object &call) const {
+  auto *target=call.getObject("target");auto *type=target?target->getObject("type"):nullptr;
+  auto prototype=type?type->getString("function_prototype"):std::nullopt;
+  if(!prototype || !type->getBoolean("pointer").value_or(false))return {};
+  auto storage=cell(*target);if(!storage)return {};
+  auto &global=*storage->global;auto *globalType=global.getObject("type");
+  auto source=functions[caller].source.getString("translation_unit");if(!source)return {};
+  const json::Object *table=nullptr;
+  for(auto &v:callbackTables)if(auto *row=v.getAsObject())
+   if(row->getString("symbol")==global.getString("name") && row->getString("source")==source) {
+    if(table)return {};table=row;
+   }
+  if(!table || !table->getBoolean("constant").value_or(false) ||
+     !table->getBoolean("exact_definition").value_or(false) ||
+     table->getBoolean("internal")!=global.getBoolean("internal") ||
+     table->getInteger("bits")!=globalType->getInteger("bits") ||
+     table->getInteger("address_space")!=globalType->getInteger("address_space"))return {};
+  auto *bindings=table->getArray("bindings");if(!bindings)return {};
+  std::set<std::string> names;
+  for(auto &v:*bindings)if(auto *binding=v.getAsObject())if(binding->getInteger("bit_offset")==storage->offset) {
+   if(auto name=binding->getString("function"))names.insert(name->str());
+  }
+  if(names.size()!=1)return {};
+  auto *definitions=table->getArray("exact_definitions");bool exact=false;
+  if(definitions)for(auto &definition:*definitions)if(definition.getAsString()==*names.begin())exact=true;
+  if(!exact)return {};
+  // The first supported relation stays within the actual configured C unit.
+  // Cross-unit prototypes and same-named definitions need their own binding.
+  auto found=targets(functions[caller].unit,*names.begin(),true);
+  if(found.size()!=1)return {};
+  auto &function=functions[found.front()].source;auto *functionType=function.getObject("function_type");
+  if(function.getString("translation_unit")!=source || !functionType ||
+     functionType->getString("function_prototype")!=prototype)return {};
+  return found;
+ }
 public:
  std::vector<SourceFunction> functions;
  json::Array unresolved;
@@ -59,9 +123,13 @@ public:
   auto found=external.find(name.str());return found==external.end()?std::vector<size_t>{}:found->second;
  }
  std::vector<size_t> targets(size_t caller,const json::Object &call) const {
-  return targets(functions[caller].unit,call.getString("callee").value_or(""),call.getBoolean("callee_internal").value_or(false));
+  auto name=call.getString("callee").value_or("");
+  if(name.empty())return callbackTargets(caller,call);
+  return targets(functions[caller].unit,name,call.getBoolean("callee_internal").value_or(false));
  }
  void derive(const json::Array &entries,const json::Object *graph=nullptr) {
+  if(graph)if(auto *facts=graph->getObject("callback_tables"))if(auto *tables=facts->getArray("tables"))
+   callbackTables=json::Array(*tables);
   for(auto &entry:entries) {
    auto &point=*entry.getAsObject();auto name=point.getString("name").value_or("");bool found=false;
    for(auto &f:functions)if(f.name==name){f.contexts=f.roots=31;found=true;}
@@ -106,12 +174,10 @@ public:
    for(auto &b:*blocks)if(auto *block=b.getAsObject())if(auto *events=block->getArray("events"))for(auto &e:*events) {
     auto *event=e.getAsObject();if(!event || event->getString("operation")!="call")continue;
     auto callee=event->getString("callee");
-    if(!callee || callee->empty()) {
-     unresolved.push_back(json::Object{{"function",f.id},{"reason","indirect source call"}});continue;
-    }
     auto found=targets(i,*event);
     if(!found.empty())f.callees.insert(found.begin(),found.end());
-    else unresolved.push_back(json::Object{{"function",f.id},{"callee",callee->str()},{"reason","source body unavailable"}});
+    else unresolved.push_back(json::Object{{"function",f.id},{"callee",callee?callee->str():""},
+     {"reason",!callee || callee->empty()?"indirect source call":"source body unavailable"}});
    }
   }
   std::vector<unsigned> contexts;std::vector<std::set<size_t>> edges;
@@ -138,6 +204,7 @@ public:
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/Support/Path.h"
 #include <map>
+#include <optional>
 #include <set>
 #include <string>
 #include <vector>

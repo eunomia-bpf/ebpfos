@@ -11,7 +11,7 @@ import time
 import pytest
 from tools.kvm_guest import guest
 from tests.toolchain import build
-from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts, source_interrupt_sharing, source_irq_transitions, source_irq_flag_reads, unproved_binding_contexts
+from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts, source_interrupt_sharing, source_irq_transitions, source_irq_flag_reads, unproved_binding_contexts, immutable_callback_dispatch
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -336,3 +336,9 @@ def test_unproved_binding_contexts(request, tmp_path, unproved_binding_contexts)
             if name == 'callback' and (state['kind'] != 'task' or state['irq_disabled']):
                 rejected[label] = 'sleep in atomic context'
     _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'unproved-binding-contexts')
+
+
+@pytest.mark.guest
+def test_immutable_source_callback_dispatch(request, tmp_path, immutable_callback_dispatch):
+    _, _, variants, rejected = immutable_callback_dispatch
+    _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'immutable-callback-dispatch')

@@ -1,0 +1,15 @@
+{
+  "raw": "results/verifier-f8-immutable-callback-dispatch",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-immutable-dispatch-inputs",
+  "selected_source": "/var/tmp/verifier-dispatch-source",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "kernel_sha256": "4614ffdc4138fe7da7af76978483884c64fff64c3cd4afa57267bd740d58bc0b",
+  "scope": "same-unit immutable callback storage and exact fixed source prototype; no physical entry-kind or sleepability inference",
+  "unit": "unit-final.log",
+  "operations": "unit-operations-final.log",
+  "kvm": "kvm-final.log",
+  "lean": "lean.log",
+  "guest_outputs": "results/verifier-f8-immutable-callback-dispatch/kvm-exact-storage",
+  "effects_build": "build-effects-exact-storage.log"
+}

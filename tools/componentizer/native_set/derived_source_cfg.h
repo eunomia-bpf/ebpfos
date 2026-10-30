@@ -30,6 +30,11 @@ inline J::Object type(ASTContext &c,QualType t) {
  J::Object out{{"c_type",t.getCanonicalType().getAsString()},
   {"unqualified",t.getCanonicalType().getUnqualifiedType().getAsString()},{"address_space",int64_t(t.getAddressSpace())},
   {"pointer",t->isPointerType()},{"integer",t->isIntegerType()},{"signed",t->isSignedIntegerType()},{"boolean",t->isBooleanType()},{"volatile",t.isVolatileQualified()},{"const",t.isConstQualified()}};
+ // Only a fixed C prototype can bind a stored callback to a source body.
+ auto callable=t->isFunctionPointerType()?t->getPointeeType():t;
+ if(auto *prototype=callable->getAs<FunctionProtoType>();prototype && !prototype->isVariadic())
+  out["function_prototype"]=callable.getCanonicalType().getUnqualifiedType().getAsString();
+ if(t->isArrayType())out["array"]=true;
  if(t->isIntegerType())out["value_bits"]=int64_t(c.getIntWidth(t));
  QualType value=t;unsigned depth=0;while(value->isPointerType()){++depth;value=value->getPointeeType();}
  out["pointer_depth"]=depth;

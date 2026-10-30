@@ -373,15 +373,20 @@ public:
     auto slots = ebpfos::SourceBindings::slots(expression->getVariable()->getType());
     for (auto &slot : slots) shapes.push_back(std::move(slot));
    }
-   json::Array bindings;bool complete = true;
+   json::Array bindings,exactDefinitions;bool complete = true;
    for (auto &[offset,function] : table.callbacks) {
+    if(function->hasExactDefinition())exactDefinitions.push_back(function->getName().str());
     auto paths = ebpfos::SourceBindings::callbackPaths(shapes,offset);
     if (paths.empty()) complete = false;
     for (auto &path : paths)
      bindings.push_back(json::Object{{"slot",path},{"function",function->getName().str()},{"bit_offset",offset}});
    }
-   json::Object row{{"bindings",std::move(bindings)},{"bindings_complete",complete},
+   json::Object row{{"exact_definitions",std::move(exactDefinitions)},{"bindings",std::move(bindings)},{"bindings_complete",complete},
     {"symbol", entry.first}, {"type", typeName(table.type)},
+    {"source",module.getSourceFileName()},{"internal",table.global->hasLocalLinkage()},
+    {"constant",table.global->isConstant()},{"exact_definition",table.global->hasExactDefinition()},
+    {"address_space",table.global->getAddressSpace()},
+    {"bits",layout.getTypeAllocSize(table.global->getValueType()).getFixedValue()*8},
     {"eligible", table.barriers.empty()}, {"methods", std::move(methods)}, {"barriers", std::move(barriers)}};
    if(native)if(auto *bound=ebpfos::native_set::nativeTableDefinition(*table.global,*native))
     if(bound->getName()!=entry.first)row["native_symbol"]=bound->getName().str();

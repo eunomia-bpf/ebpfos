@@ -443,3 +443,14 @@ pointer-slot addresses separate from pointees and keep different/partially
 overlapping subobjects unresolved. Mixed forms must still expose duplicate
 acquisition, and neither by-value copies nor address spelling grant ownership.
 This metadata identity establishes no pointer lifetime or write authority.
+
+Immutable callback discovery still needs a dispatch relation. Reuse the existing
+operations-table reader's actual target and bit offset; require matching storage
+layout, qualifiers, configured unit and fixed source prototype before composing
+its source body at the call point. A mutable initializer or signature pool is
+not an exact target. Keep external/interposable definitions and unknown bases
+unresolved. Callback effects can then retain the caller's IRQ state without
+inventing an entry kind from an API or record name. The
+[immutable dispatch controls](../../experiments/formal-f8-immutable-callback-dispatch/analysis.md)
+check these distinctions with the unchanged C checker in KVM; source/LLVM/image
+correspondence and precise physical context inference remain premises/open work.

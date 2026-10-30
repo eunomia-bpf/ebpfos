@@ -156,3 +156,12 @@ These fixture assumptions do not establish automatic physical-kind inference.
 and continuous protection over arbitrary paths. Both assume faithful source
 roots, edges, resource identities and action transfer; they do not prove the
 Clang producer or establish a whole-image certificate.
+
+The shared binding resolver also accepts a unique fixed-prototype source callback
+from matching immutable global storage facts emitted by the existing operations
+table reader. Direct cells, dot members and constant array elements retain the
+callback's actions at the actual source dispatch point. Mutable/volatile storage,
+loaded bases, explicit casts, conflicting layouts, unavailable/interposable
+definitions and ambiguous targets remain unresolved. This same-unit relation
+grants no physical entry kind or sleepability; all-kind roots remain conservative.
+See [immutable callback dispatch](../../experiments/formal-f8-immutable-callback-dispatch/analysis.md).

@@ -333,7 +333,7 @@ public:
     else sourceUnit=sm.getBufferName(sm.getLocForStartOfFile(sm.getMainFileID())).str();
     functions.push_back(llvm::json::Object{{"function",symbol(f)},{"source_name",f->getNameAsString()},
         {"file",sm.getFilename(location).str()},{"line",sm.getSpellingLineNumber(location)},
-        {"translation_unit",sourceUnit},
+        {"translation_unit",sourceUnit},{"function_type",ebpfos::contexts::type(f->getASTContext(),f->getType())},
         {"source_md5",digest(location)},{"internal",f->getStorageClass()==SC_Static},
         {"forwarding_scope",forwardingScope(f)},
         {"calls",std::move(edges)},{"effects",std::move(effects)},{"annotations",std::move(annotations)},

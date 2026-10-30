@@ -1,0 +1,7 @@
+check,verdict,seconds,evidence
+baseline,expected-unresolved,7.94,results/verifier-f8-immutable-callback-dispatch/before.log
+selected-source-context-unit,pass,28.02,results/verifier-f8-immutable-callback-dispatch/unit-final.log
+operations-table-unit,pass,14.55,results/verifier-f8-immutable-callback-dispatch/unit-operations-final.log
+binding-graph-main,pass,,results/verifier-f8-immutable-callback-dispatch/unit-binding-graph-final.log
+kvm,pass,30.89,results/verifier-f8-immutable-callback-dispatch/kvm-final.log
+lean,pass,,results/verifier-f8-immutable-callback-dispatch/lean.log

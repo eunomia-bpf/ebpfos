@@ -1770,3 +1770,120 @@ def test_memory_buffer_source_unit_remains_discoverable(artifacts, tmp_path):
     subprocess.run([tool, '--btf', work / 'types.o', '--source-facts', facts, '--output', output], check=True)
     row = next(row for row in json.loads(output.read_text())['functions'] if row['name'] == 'source_buffer_entry')
     assert row['root_context_mask'] == 31
+
+
+@pytest.fixture(scope='module')
+def immutable_callback_dispatch(tmp_path_factory):
+    """Actual shared table facts resolve a call, without granting entry kinds."""
+    work = tmp_path_factory.mktemp('immutable-callback-dispatch')
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    reader = build('binding_domains.cpp')
+    source, facts, obj, ir, graph, output = [work / name for name in
+        ('dispatch.c', 'dispatch.json', 'dispatch.o', 'dispatch.bc', 'dispatch.domains.json', 'dispatch.derived.json')]
+    source.write_text(r'''
+#define lockdep_assert_irqs_disabled() do {} while(0)
+#define might_sleep() do {} while(0)
+#define KEEP __attribute__((used))
+static void assert_off(void) { lockdep_assert_irqs_disabled(); }
+static void sleep_callback(void) { might_sleep(); }
+static void neutral_callback(void) {}
+static void wrong_prototype(int value) { (void)value; }
+extern void unavailable_callback(void);
+__attribute__((weak)) void replaceable_callback(void) {}
+struct unlisted_dispatch { void (*action)(void); };
+struct __attribute__((packed)) nested_dispatch { char prefix; struct unlisted_dispatch inner; };
+static const struct unlisted_dispatch fixed KEEP = { assert_off };
+static const struct nested_dispatch nested KEEP = { 1, { assert_off } };
+static const struct unlisted_dispatch array[2] KEEP = { { neutral_callback }, { assert_off } };
+static void (*const direct)(void) KEEP = assert_off;
+static const struct unlisted_dispatch sleeping KEEP = { sleep_callback };
+static struct unlisted_dispatch mutable = { assert_off };
+static const volatile struct unlisted_dispatch volatile_table KEEP = { assert_off };
+static const struct unlisted_dispatch incompatible KEEP = { (void (*)(void))wrong_prototype };
+static const struct unlisted_dispatch unavailable KEEP = { unavailable_callback };
+static const struct unlisted_dispatch replaceable KEEP = { replaceable_callback };
+__attribute__((weak)) const struct unlisted_dispatch overridable_table KEEP = { assert_off };
+void direct_dispatch(void) { __asm__ volatile("cli" ::: "memory"); direct(); }
+void field_dispatch(void) { __asm__ volatile("cli" ::: "memory"); fixed.action(); }
+void nested_dispatch(void) { __asm__ volatile("cli" ::: "memory"); nested.inner.action(); }
+void indexed_dispatch(void) { __asm__ volatile("cli" ::: "memory"); array[1].action(); }
+void enabled_dispatch(void) { fixed.action(); }
+void sleep_atomic_dispatch(void) { __asm__ volatile("cli" ::: "memory"); sleeping.action(); }
+void mutable_dispatch(void) { mutable.action(); }
+void mutate(void (*callback)(void)) { mutable.action = callback; }
+void volatile_dispatch(void) { volatile_table.action(); }
+void incompatible_dispatch(void) { incompatible.action(); }
+void unavailable_dispatch(void) { unavailable.action(); }
+void replaceable_dispatch(void) { replaceable.action(); }
+void overridable_table_dispatch(void) { overridable_table.action(); }
+void unknown_index(unsigned index) { array[index].action(); }
+void pointer_base(const struct unlisted_dispatch *p) { p->action(); }
+void cast_dispatch(void) { ((void (*)(void))fixed.action)(); }
+''')
+    subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
+                    '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
+                    '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts, source], check=True)
+    subprocess.run(['clang-18', '-O0', '-g', '-c', source, '-o', obj], check=True)
+    subprocess.run(['pahole', '-J', obj], check=True)
+    subprocess.run(['clang-18', '-O0', '-g', '-emit-llvm', '-c', source, '-o', ir], check=True)
+    graph.write_bytes(subprocess.check_output([reader, ir]))
+    # No test context labels: the real graph remains context-incomplete.
+    model = json.loads(graph.read_text())
+    assert all(not node['context_complete'] for node in model['nodes'])
+    subprocess.run([tool, '--btf', obj, '--source-facts', facts, '--binding-domains', graph,
+                    '--output', output], check=True)
+    document = json.loads(output.read_text())
+    rows = {row['name']: row['resources'] for row in document['functions']}
+    assert all(row['root_context_mask'] == 31 for row in document['functions'])
+    variants, rejected = {}, {}
+    for name in ['direct_dispatch', 'field_dispatch', 'nested_dispatch', 'indexed_dispatch',
+                 'enabled_dispatch', 'sleep_atomic_dispatch']:
+        assert rows[name]['complete'] and rows[name]['certificates'], name
+        for certificate in rows[name]['certificates']:
+            state = certificate['functions'][0]['before']
+            label = name + '-' + state['kind'] + ('-off' if state['irq_disabled'] else '-on')
+            variants[label] = certificate
+            if name == 'enabled_dispatch' and not state['irq_disabled']:
+                rejected[label] = 'interrupts must be disabled'
+            if name == 'sleep_atomic_dispatch':
+                rejected[label] = 'sleep in atomic context'
+    for name in ['mutable_dispatch', 'volatile_dispatch', 'incompatible_dispatch',
+                 'unavailable_dispatch', 'replaceable_dispatch', 'overridable_table_dispatch', 'unknown_index', 'pointer_base', 'cast_dispatch']:
+        assert not rows[name]['certificates'], name
+    # Layout and conflicting-table facts cannot select a convenient target.
+    for mode in ['layout', 'ambiguous']:
+        altered = json.loads(graph.read_text())
+        table = next(t for t in altered['callback_tables']['tables'] if t['symbol'] == 'fixed')
+        if mode == 'layout':
+            table['bits'] += 8
+        else:
+            altered['callback_tables']['tables'].append(dict(table))
+        bad_graph, bad_output = work / (mode + '.json'), work / (mode + '.derived.json')
+        bad_graph.write_text(json.dumps(altered))
+        subprocess.run([tool, '--btf', obj, '--source-facts', facts, '--binding-domains', bad_graph,
+                        '--output', bad_output], check=True)
+        row = next(r for r in json.loads(bad_output.read_text())['functions'] if r['name'] == 'field_dispatch')
+        assert not row['resources']['certificates'], mode
+    plain, observed = work / 'plain.ll', work / 'observed.ll'
+    subprocess.run(['clang-18', '-O1', '-S', '-emit-llvm', source, '-o', plain], check=True)
+    subprocess.run(['clang-18', '-O1', '-S', '-emit-llvm', '-Xclang', '-load', '-Xclang', plugin,
+                    '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects', source, '-o', observed], check=True)
+    assert plain.read_bytes() == observed.read_bytes()
+    return work, rows, variants, rejected
+
+
+def test_immutable_callback_effects_stay_at_the_dispatch(immutable_callback_dispatch):
+    import ctypes
+    from runtime.link.context_contract import admit
+    work, _, variants, rejected = immutable_callback_dispatch
+    library = work / 'dispatch-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT / 'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for name, certificate in variants.items():
+        if name in rejected:
+            with pytest.raises(OSError, match=rejected[name]):
+                admit(library, certificate)
+        else:
+            admit(library, certificate)
