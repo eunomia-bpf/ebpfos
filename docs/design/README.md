@@ -11,7 +11,6 @@
 | [verifier-scope.md](verifier-scope.md) | Verifier guarantee options A–F |
 | [shared-data.md](shared-data.md) | Data in place, layout versions, the migration epoch |
 | [scale.md](scale.md) | Scale, evidence definitions and pointers to current WK numbers |
-| [code-map.md](code-map.md) | Code map and tools layout |
 | [../../formal/design.md](../../formal/design.md) | Running-system semantics, guarantees and proof plan; paper in `formal/paper/` |
 | [changes.md](changes.md) | Dated design changes with the operator's words |
 
