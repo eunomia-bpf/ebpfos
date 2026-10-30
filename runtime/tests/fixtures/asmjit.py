@@ -102,7 +102,11 @@ def make_records(output):
 # auxiliary code must follow normal ELF rules, just like named patch records.
 GENERIC_ASSEMBLY = [
     '''.text
+.Lnative_reachable:
 mfence
+.pushsection .discard.reachable
+.long .Lnative_reachable
+.popsection
 .pushsection .asmjit.state,"aw",@nobits
 .balign 64
 .globl asmjit_sequence_state

@@ -132,6 +132,13 @@ def test_native_sequence_generic_sections(tmp_path, monkeypatch, data_only):
     image.add_global('asmjit_test_key', key, size=16)
     image.write(tmp_path / 'raw.o')
     finish(tmp_path / 'raw.o', tmp_path / 'finished.o')
+    finished = ELF(tmp_path / 'finished.o')
+    annotation = next(i for i, s in enumerate(finished.sections) if s.name == '.discard.reachable')
+    assert finished.sections[annotation].header[2] == 0
+    assert len(finished.sections[annotation].data) == 4
+    assert any(s.header[1] == 4 and s.header[7] == annotation and s.data
+               for s in finished.sections)
+    assert len(next(s.data for s in finished.sections if s.name == '.text.fixture')) == len(code)
     # Exercise the production importer, which must retain a section's memory
     # extent even when its file payload is empty.
     from tools.aot.replace import replace_functions

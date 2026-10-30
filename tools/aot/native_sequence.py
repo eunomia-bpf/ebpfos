@@ -40,7 +40,12 @@ def merge_native(image):
                         for i in range(goto_count)}
         for index, section in enumerate(original.sections):
             h = section.header
-            if index == original_text or not h[2] & 2:
+            if index == original_text:
+                continue
+            # Non-allocated payloads include objtool's original assembly
+            # annotations. Retain their bytes and relocations for the normal
+            # AOT object checks, without assigning them runtime addresses.
+            if not h[2] & 2 and h[1] not in (1, 7, 8):
                 continue
             destination = next((i for i, old in enumerate(image.sections)
                                 if old.name == section.name and old.header[1:3] == h[1:3]), None)
@@ -58,8 +63,9 @@ def merge_native(image):
             # Side sections occupy space after the JIT epilogue at runtime.
             # ELF gives them their own sections; retain INT3 padding at their
             # former locations so every JIT branch address stays unchanged.
-            begin, end = offsets[index], offsets[index] + h[5]
-            main[begin:end] = b'\xcc' * (end - begin)
+            if h[2] & 2:
+                begin, end = offsets[index], offsets[index] + h[5]
+                main[begin:end] = b'\xcc' * (end - begin)
 
         for index, destination in remap.items():
             if index == original_text:
