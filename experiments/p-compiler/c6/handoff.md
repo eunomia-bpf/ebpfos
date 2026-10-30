@@ -1,17 +1,31 @@
-# LLVM native-sequence handoff
+# COMPILER native-sequence handoff
 
-The generic producer is `/workspaces/inlineasm-inputs/build/bpf-codegen`.
-`/workspaces/inlineasm-inputs/bpf-codegen` points there for consumers. The sole
-build tree is `/workspaces/inlineasm-inputs/build`; superseded builds were removed.
-The default upstream LLVM patch pipeline reproduces this build.
+COMPILER owns the combined INLINEASM and ASMJIT work. The current producer is
+`/workspaces/asm-inputs/build/bpf-codegen`; its source input is
+`/workspaces/asm-inputs/compiler-source`. The upstream LLVM patch pipeline
+includes the same native-sequence rule, coordinated operand alternatives and
+high-byte/legacy register classes. Empty architectural-register alternatives
+are marked before BPF instruction selection.
 
 The version-1 [format](../../../runtime/link/native-sequence.md) is unchanged.
-The register masks feed ordinary JIT register-use accounting, including hidden
-callee-saved clobbers. Compiler output copies precede every external goto and
-scratch restore. A statement may have no inline text bytes and still carry
-section records.
+The x86 JIT and AOT exporter use the existing register mapping and shared Linux
+section handling. Final native/AOT links place unmatched allocated sections
+inside the native script's existing memory and BSS clear ranges; this fixes the
+retained native and AOT boot failure without an executed check.
 
-The shared C source and KVM driver are in `runtime/tests/fixtures/inlineasm_cases.h`
-and `tools/componentizer/whole_kernel/native_sequence_kvm.py`. The focused checks
-pass against native execution. They do not supply coverage or image acceptance;
-MEASURE owns those results. [PoC report](analysis.md).
+The shared-C native/JIT comparison, actual JIT exports, imported AOT module and
+built-in AOT boot controls pass in KVM. Raw outputs are under `results/asm/`;
+[config.json](config.json) records commands and prepared predecessor inputs.
+The shared-C source is `runtime/tests/fixtures/inlineasm_cases.h` and its driver
+is `tools/componentizer/whole_kernel/native_sequence_kvm.py`. The JIT/AOT driver
+is `tools/aot/native_sequence_probe.py`.
+
+Full repository tests and publication are recorded in the [PoC](analysis.md).
+FM alone measures the configured image. Unsupported LLVM integer-ABI forms,
+JIT relocation/frame forms and the dynamic section allocator's CONFIG_MODULES
+requirement remain actual compiler/JIT limits; no tool screens functions ahead
+of those decisions. Such failures retain the original whole function.
+
+Storage references now belong to STORAGE. After inline-assembly integration,
+COMPILER works remaining actual backend failure classes using MEASURE records;
+no storage changes, coverage run or temporary-agent STOP are part of this lane.

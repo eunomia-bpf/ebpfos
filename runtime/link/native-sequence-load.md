@@ -57,7 +57,8 @@ keeps ordinary native symbols unresolved for the final kernel link. Side
 section locations in the original text become INT3 padding, preserving
 every JIT branch displacement. These gaps remain padding, with no added
 executed instruction. Linux's normal linker and boot/module patchers receive
-the original section records, including unknown allocated sections. The AOT
+the original section records, including unknown allocated sections and
+non-allocated annotation payloads with their relocations. The AOT
 producer fills every gap with INT3 so objtool cannot mistake zero padding for
 instructions. Symbolic fields stay unresolved until the final ELF link.
 

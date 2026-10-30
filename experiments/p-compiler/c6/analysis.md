@@ -1,89 +1,118 @@
-# Generic inline assembly transport
+# Inline assembly through the trusted compiler, JIT and AOT link
 
 ## Question
 
-Can LLVM carry a remaining x86 inline asm statement through the BPF backend as
-one native sequence, keeping its operands, clobbers, goto destinations and every
-section and relocation produced by the assembler?
+Can the BPF backend carry source x86 inline assembly without a per-instruction
+lowering, while the existing x86 JIT and AOT exporter preserve its bytes,
+register bindings, goto edges, sections and relocations?
 
 ## Setup
 
-The producer is the modified upstream LLVM 18.1.3 BPF target, linked with the
-installed upstream LLVM x86 MC assembler. It uses the existing native ABI and
-LLVM's register allocator. The default patch build now includes the native
-sequence rule. There is no instruction-pattern selector or function allowlist.
-The [wire format](../../../runtime/link/native-sequence.md) and ELF fixture were
-published first in `3c891add44`.
+COMPILER takes over the INLINEASM and ASMJIT implementations. The producer is the
+modified upstream LLVM 18.1.3 BPF target and upstream x86 MC assembler, built at
+`/workspaces/asm-inputs/build/bpf-codegen`. The default LLVM patch pipeline
+reproduces the producer. The [wire format](../../../runtime/link/native-sequence.md)
+was published before the implementation, in `3c891add44`.
 
-The shared [C fixture](../../../runtime/tests/fixtures/inlineasm_cases.h) is
-compiled both as a native kernel module and as LLVM IR for the BPF producer.
-The test adapter preserves every body, removes x86 tuning attributes and sets
-the fixture's BPF scalar layout and program sections. It does not lower or
-replace assembly statements. The existing ELF stack-size reader supplies the
-actual compiler frame sizes to the trusted loader.
+The [shared C fixture](../../../runtime/tests/fixtures/inlineasm_cases.h) is
+compiled natively and through that BPF backend. Its input adapter retains the
+bodies, changes the target's scalar layout and removes x86 tuning attributes.
+The actual compiler frame sizes go to the privileged trusted loader. The
+runtime guest is Linux `7.1.8+ #3 SMP PREEMPT`, built October 30 at 01:25:40 UTC.
 
-The KVM guest reports Linux `7.1.8+ #3 SMP PREEMPT`, built October 30 at 01:25:40
-UTC. It is ASMJIT's modified kernel image, with its copied configuration; this
-report does not claim a clean source snapshot. The guest uses the host CPU,
-separate native and compiled input objects, and the standard BPF JIT. The
-positive load explicitly requests `BPF_F_TRUSTED_KERNEL`; its log states that
-the safety proof is skipped. The negative load uses the ordinary verifier.
-[config.json](config.json) records the input locations and commands.
+The AOT control exports the JIT's objects, finishes their ELF records and links
+those bodies into a module and then into the retained native kernel object.
+The boot guest reports Linux `7.1.8+ #9 SMP PREEMPT`, built October 30 at
+06:23:41 UTC with Ubuntu Clang/LLD 18.1.3. This is the predecessor's prepared
+kernel plus the focused built-in control, not a clean snapshot of kernel HEAD.
+Its seed configuration and retained build are under `/workspaces/asmjit-inputs`.
+KVM uses the host CPU, a BusyBox initramfs and `noapic`.
+
+[config.json](config.json) records the inputs and commands. Shared-C observations
+append to [results.csv](results.csv); JIT/AOT observations append to
+[the consumer CSV](../../asmjit/c6/runs.csv). Raw outputs remain under
+`results/asm/` and the predecessor runs under `results/inlineasm/` and
+`results/asmjit/`. Positive loads request `BPF_F_TRUSTED_KERNEL` and explicitly
+skip the safety proof. Negative controls use ordinary verification.
 
 ## Change
 
-After BPF register allocation, LLVM substitutes the fixed x86 register mapping
-and assembles the statement using x86 MC. One BPF pseudo-instruction references
-its complete x86 ELF object in `.bpf.native`. Register masks and bindings include
-mapped clobbers, while scratch-register operands use ordinary carrier moves.
-Goto destinations retain their final BPF slot deltas. Flag and scratch outputs
-are captured before every exit, including taken goto edges and the JIT's scratch
-restore. ELF sections and relocations are carried without a section-kind list.
+After LLVM register allocation, x86 MC assembles each remaining statement into
+one native-sequence record. It retains bindings, mapped and scratch clobbers,
+final BPF goto deltas and every emitted ELF section and relocation. Scratch and
+flag outputs are captured on every exit. Existing KOperation and BPF-assembly
+producers keep their existing forms; empty compiler barriers need no bytes.
 
-The source driver distinguishes remaining x86 assembly from earlier BPF assembly.
-It retains existing KOperation and protected-call descriptions and tags narrow
-BPF result masks, including masks already inserted by ELF preparation. Empty
-compiler barriers remain ordinary barriers; architectural-register reads retain
-their bindings. The same native selection runs with optimization disabled.
+COMPILER adds coordinated constraint-column selection using actual immediate ranges,
+and LLVM register classes for x86 high-byte and legacy registers. Empty asm
+with architectural-register alternatives also reaches native preparation.
+There is no function list or instruction-pattern table.
 
-## Focused results
+The inherited x86 JIT emits the bytes and preserves its scratch registers in
+reserved frame slots. Runtime section handling uses Linux's shared module
+allocation, architecture finalization, patch subscribers and retirement. AOT
+exports the original records and the final JIT locations for ordinary ELF
+relocation. It preserves data-only statements and NOBITS memory extents. Original
+non-allocated payloads, including objtool assembly annotations, retain their
+bytes and relocations for the normal AOT checks without runtime addresses.
 
-| Check | Verdict | Evidence |
-| --- | --- | --- |
-| ELF encoding, bindings, masks, relocations and BPF goto deltas | Pass | `results/inlineasm/unit-current.log` |
-| Equivalent expressions for a fixed scratch input | Pass | Same unit log |
-| Shared native/BPF C comparisons in KVM | Pass | `results/inlineasm/codegen-kvm-record-only/run/` |
-| Complete fixed register map and hidden callee-saved clobbers | Pass | Same guest output |
-| Scratch and flag outputs on both goto paths | Pass | Same guest output |
-| Next-word memory operand and atomic memory updates | Pass | Same guest output |
-| IRQ state, CPUID and MSR operands | Pass | Same guest output |
-| Dynamic jump labels, alternatives and exception recovery | Pass | Same guest output |
-| Data-only record, shared NOBITS data and auxiliary executable section | Pass | Same guest output |
-| Ordinary load rejects native bytes; trusted load runs JIT code | Pass | Same guest output |
-| Clean program and module retirement | Pass | Guest unload result |
-| Repository-wide `make test` | Pending | Earlier run stopped without a final result; `results/inlineasm/make-test-publication.log` is running. No complete pass claimed |
+COMPILER also fixes final image placement. Allocated input sections absent from the
+native linker script join its existing text, read-only data, writable data or
+BSS ranges according to their ELF flags and type. Existing script selectors
+remain authoritative. Input bytes and relocations do not change. Bitcode stays
+with the native linker; section placement can read stripped BTF ELF inputs
+without requiring a symbol table. This rule covers native and compiled inputs.
 
-The [CSV](results.csv) contains individual guest observations. Raw output stays
-under `results/inlineasm/`. Earlier compiler diagnostics exposed escaped-OR,
-fixed-input, memory-offset and taken-edge output bugs; those failed inputs and
-logs remain there. They are diagnostics, not kernel coverage measurements.
+## Results
+
+| Focused control | Result | Raw evidence |
+|---|---|---|
+| Old backend and coordinated constraints | Actual backend rejection reproduced | `results/asm/before-constraints.log` |
+| Old empty-register-alternative input | Actual register-allocation failure reproduced | `results/asm/empty-columns-before.log` |
+| Backend records, bindings, masks and goto deltas | Pass | `results/asm/backend-empty-columns-unit.log` |
+| Shared C: constraint alternatives, high bytes, full mapped GPR outputs, scratch and flags on goto exits | Matches native; memory, saved registers and IRQ state preserved | `results/asm/codegen-kvm-final/run/` |
+| Shared C: alternatives, dynamic jump labels, exception recovery and generic section state | Matches native; unload succeeds | Same shared-C run |
+| Normal versus trusted load | Normal verifier rejects native bytes; trusted JIT execution succeeds | Same shared-C run |
+| Actual JIT export and automatic object loading | Pass | `results/asm/runtime-export-annotations/run/` |
+| Finished exports linked into a module | Matches native; unload succeeds | `results/asm/aot-module-annotations/run/` |
+| Native ELF links, unknown allocated sections, bitcode and stripped metadata | Pass | `results/asm/combined-unit.log` |
+| Built-in AOT bodies and post-boot JIT execution | Matches native; boot control succeeds | `results/asm/aot-boot-annotations/run/` |
+| Malformed relocation control | JIT rejects with its explicit RELA diagnostic | Same boot run, `reject.kernel.gz` |
+| Non-allocated annotation regression | Old merger drops `.discard.reachable`; repaired exports retain it through objtool and real KVM AOT loading | `results/asm/nonalloc-before.log`, annotation runs above |
+| Shared host failures from the earlier full test | Focused retry passes against current shared sources | `results/asm/shared-host-retry.log` |
+| Full `make test` | Invoked through the repository test lock; pending, no pass claimed | `results/asm/make-test-annotations.log` |
+
+The retained predecessor boot failure (`results/asmjit/aot-boot-09/`) exposed
+custom NOBITS storage outside the native kernel reservation. The native oracle
+faulted there too. Placing unmatched sections inside the native ranges fixes
+that failure for both bodies. Setup failures involving an incorrect export
+input, bitcode and stripped BTF objects remain in the raw logs and receive no
+execution credit. Earlier full runs retained imports of concurrently removed scheduling code
+or failed shared host tests. The latter failures pass a focused retry against
+current sources. The earlier compiler test log has no complete final result;
+the current full invocation remains pending.
 
 ## Limits
 
-These are bounded synthetic execution checks. Return values stay within the
-BPF raw-tracepoint runner's return width; memory and callee-saved register checks
-also compare their full values. They do not establish equivalence for arbitrary
-assembly, concurrent memory ordering or an entire Linux function closure.
+These are bounded fixture comparisons against native C, not a proof of arbitrary
+assembly, concurrent ordering, whole-function closures or whole-image coverage.
+The program bodies are trusted eBPF. FM alone measures the configured image;
+this report makes no coverage claim.
 
-The backend still diagnoses unsupported operand classes, multi-register operands
-and coordinated constraint alternatives. Big-endian BPF cannot use this x86
-format. The JIT can also reject a frame or relocation form it cannot emit. Those
-are compiler/JIT decisions; they must retain the affected function as a whole
-native function, rather than inserting a helper at each site. The mechanism
-adds no call-path check, interpreter or separate code cache.
+The backend still diagnoses operand forms outside its integer register ABI,
+including multi-register values. The JIT can reject unsupported relocations,
+frame contracts or architectures. Runtime section allocation currently needs
+`CONFIG_MODULES`; align-stack statements need a native frame contract. Such
+failures are actual compiler/JIT decisions and retain the whole function.
+No instruction-pattern screen, per-site helper, interpreter, separate code
+cache or call-path check is introduced.
 
 ## Conclusion
 
-The generic producer and the shared-C unit/KVM route are implemented. The tested
-programs run as trusted BPF, not verified BPF. ASMJIT owns the runtime and AOT
-consumer, and MEASURE alone reports coverage and whole-image acceptance.
+The generic producer, JIT and AOT route execute the focused inline-assembly
+controls, including built-in boot execution and runtime patching. Compiler commits `9b02ccc74d`, `11802b0fb6` and `644205f471` are on local
+main. Kernel lifecycle/rejection companion `a99cb0d7e57b` is committed locally.
+The parent gitlink remains pinned until that kernel commit can be pushed.
+Full repository verification remains pending. Pull cannot rebase across the
+shared dirty checkout, and both pushes fail because GitHub credentials are
+unavailable; raw failures are in `results/asm/*pull*.log` and `*push*.log`.
