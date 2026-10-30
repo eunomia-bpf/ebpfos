@@ -71,7 +71,8 @@ public:
     if(containing.insert(parent).second)pending.push_back(parent);
    llvm::json::Array users;
    for(auto &[decl,types]:uses)for(auto *used:types)if(containing.count(used)){
-    users.push_back(identity(decl,decl->getNameAsString()));break;
+    auto user=identity(decl,decl->getNameAsString());user["id"]=flow.sourceFunctionID(decl);
+    users.push_back(std::move(user));break;
    }
    bool external=false;for(auto *used:outside)external|=containing.count(used);
    auto row=identity(record,record->getNameAsString());row["users"]=std::move(users);

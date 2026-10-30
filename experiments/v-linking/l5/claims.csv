@@ -1,2 +1,3 @@
 item,lane,status,scope
 L5,V,in_progress,"All-type configured-source facts and compositional opaque-pointer lifetime users; automatic population/lifetime derivation, dynamic added fields and owned migration. No component construction, selection/binding changes or coverage measurements."
+source-callbacks,V,landed,"Derive indirect lifetime users through callback parameters and operations fields with symbolic call summaries; preserve argument correlation across shared helpers. Source analysis and epoch admission only; no binding/selection edits or whole-image measurements."

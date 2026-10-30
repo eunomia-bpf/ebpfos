@@ -3113,9 +3113,9 @@
       "scope": "retained static source-user migration fixture under final all-record source flow; Native and verified-conversion dispatch; no dynamic heap enumeration or lifecycle-hook execution claim"
     },
     "integration": {
-      "status": "running",
+      "status": "interrupted",
       "log": "results/v-l5-source-flow/make-test02.log",
-      "previous": "results/v-l5-source-flow/make-test01-interrupted.json"
+      "receipt": "results/v-l5-source-flow/make-test02-interrupted.json"
     },
     "prepare": "/workspaces/v-inputs/l5-source-flow/prepare.py",
     "run": "/workspaces/v-inputs/l5-source-flow/run.py",
@@ -3145,5 +3145,55 @@
       },
       "scope": "real retained production ownership catalog and original configured fixture source; source-derived heap target manifest executes Native and verified callback paths with allocation/free/address reuse controls; Native live enumeration and population/lifetime adapters remain supplied; not a general live-population or whole-image proof"
     }
+  },
+  "source_callback_flow": {
+    "inputs": "/workspaces/v-inputs/l5-callback-users",
+    "build": "/workspaces/v-inputs/build",
+    "kernel": "matched bee26eb6c2dfd34b722fc32686ef95e0fb37fd2f plus retained V module argument/lifetime fixes; not current HEAD",
+    "image": "/workspaces/v-inputs/l5-module-args/bzImage",
+    "compiler": "Clang/LLVM/LLD 18.1.3; pahole 1.31",
+    "loader": "/workspaces/v-inputs/l5-enum/loader",
+    "scope": "source-derived callback users; resident Native replacement code; no verified eBPF execution, general population or layout-migration claim",
+    "prepare": "/workspaces/v-inputs/l5-callback-users/prepare.py",
+    "run": "/workspaces/v-inputs/l5-callback-users/run05.py",
+    "focused": {
+      "log": "results/v-l5-callback-users/focused04.log",
+      "status": "passed"
+    },
+    "kvm": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "--guest",
+        "--kernel-image=/workspaces/v-inputs/l5-module-args/bzImage",
+        "--guest-results=/workspaces/repository/results/v-l5-callback-users/guest05",
+        "runtime/tests/test_layout_callbacks_kvm.py"
+      ],
+      "rc": 0,
+      "seconds": 94.98186293803155
+    },
+    "integration": {
+      "command": [
+        "make",
+        "-j2",
+        "test",
+        "PYTHON=/workspaces/verify3-inputs/test-venv/bin/python",
+        "LIT_JOBS=2",
+        "LIT=env -u PYTEST_ADDOPTS /workspaces/verify3-inputs/test-venv/bin/python -c 'from lit.main import main; main()'"
+      ],
+      "rc": 0,
+      "seconds": 1611.2419631555676
+    },
+    "limits": [
+      "unknown indirect targets retain obligations",
+      "Native live enumeration, dynamic lifetime hooks, general added fields and migration are unfinished",
+      "KVM uses the retained matched kernel and loader, not current kernel HEAD"
+    ],
+    "diagnostics": [
+      "guest01 through guest03: incomplete Native reservation metadata, no switching claim",
+      "guest04: oracle APIC timer boot panic; linking checks passed but immediate unload raced asynchronous retirement"
+    ]
   }
 }

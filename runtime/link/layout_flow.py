@@ -30,7 +30,8 @@ def derive(documents):
             if 'id' in record:
                 # The plugin emits the same nominal identity for source users.
                 for user in record['users']:
-                    direct[record['id']].add((user['debug_file'], user['line'], user['name']))
+                    direct[record['id']].add(user['id'] if 'id' in user else
+                        (user['debug_file'], user['line'], user['name']))
     external = defaultdict(set)
     for key, row in functions.items():
         if row['external']:
@@ -77,6 +78,8 @@ def derive(documents):
             changed |= previous != len(returns[key])
 
     bindings = {key: defaultdict(set) for key in functions}
+    function_bindings = {key: defaultdict(set) for key in functions}
+    function_slots = defaultdict(set)
     slots = defaultdict(set)
     parameter_views = {key: defaultdict(set) for key in functions}
     call_demands = {key: defaultdict(set) for key in functions}
@@ -87,7 +90,11 @@ def derive(documents):
         by_source[(row['debug_file'], row['line'], row['name'])].add(key)
     for record, identities in direct.items():
         for identity in identities:
-            users[record] |= by_source[identity]
+            if isinstance(identity, str):
+                if identity in functions:
+                    users[record].add(identity)
+            else:
+                users[record] |= by_source[identity]
 
     def bound(key, tokens):
         result = set()
@@ -103,6 +110,26 @@ def derive(documents):
     def grow(destination, values):
         previous = len(destination); destination |= values
         return previous != len(destination)
+
+    def function_values(key, tokens, *, parameters=False):
+        values = set()
+        for token in resolve(key, tokens):
+            if token.startswith(('f:', 'e:')):
+                values.add(token)
+            elif token.startswith(('s:', 'g:')):
+                values |= function_slots[token]
+            elif parameters and token.startswith('p:'):
+                values |= function_bindings[key][int(token[2:])]
+        return values
+
+    def function_targets(key, values):
+        targets = set()
+        for token in function_values(key, values):
+            if token.startswith('f:') and token[2:] in functions:
+                targets.add(token[2:])
+            elif token.startswith('e:'):
+                targets |= external[token[2:]]
+        return targets
 
     def apply_view(key, tokens, values, *, parameters=False):
         changed = False
@@ -133,7 +160,9 @@ def derive(documents):
                         found |= returned_calls(key, call['arguments'][int(value[2:])], seen | {call_id})
         return found
 
-    obligations, allocations, transfers = {}, {}, {}
+    from runtime.link.layout_callbacks import summaries
+    callbacks = summaries(functions, target, resolve, returned_calls)
+    obligations, allocations, transfers, callback_sites = {}, {}, {}, {}
     changed = True
     while changed:
         changed = False
@@ -143,12 +172,16 @@ def derive(documents):
             # Constant initializers cannot contain run-time calls or parameters.
             changed |= grow(slots[row['slot']], {t[2:] for t in row['values'] if t.startswith('t:')} |
                 set().union(*(slots[t] for t in row['values'] if t.startswith(('g:', 's:')))))
+            changed |= grow(function_slots[row['slot']],
+                {t for t in row['values'] if t.startswith(('f:', 'e:'))} |
+                set().union(*(function_slots[t] for t in row['values'] if t.startswith(('g:', 's:')))))
         for key, row in functions.items():
             for view in row.get('views', []):
                 changed |= apply_view(key, view['values'], {t[2:] for t in view['types']}, parameters=True)
             changed |= apply_view(key, row['returns'], result_users[key])
             for store in row.get('stores', []):
                 changed |= grow(slots[store['slot']], bound(key, store['values']))
+                changed |= grow(function_slots[store['slot']], function_values(key, store['values'], parameters=True))
                 changed |= apply_view(key, store['values'], slots[store['slot']])
             for slot in row.get('observed_slots', []):
                 for record in slots[slot]:
@@ -188,8 +221,38 @@ def derive(documents):
                     previous = len(bindings[callee][index]); bindings[callee][index] |= values
                     changed |= previous != len(bindings[callee][index])
                     changed |= apply_view(key, call['arguments'][index], parameter_views[callee][index], parameters=True)
+                    changed |= grow(function_bindings[callee][index],
+                        function_values(key, call['arguments'][index], parameters=True))
                 previous = len(result_users[callee]); result_users[callee] |= demand
                 changed |= previous != len(result_users[callee])
+            for effect in sorted(callbacks[key]):
+                origin, pointer, arguments, result = effect
+                source_arguments = arguments
+                demand = bound(key, result)
+                if 'r:' in result:
+                    demand |= result_users[key]
+                arguments = [bound(key, values) for values in arguments]
+                involved = demand | set().union(*arguments)
+                for callee in sorted(function_targets(key, pointer)):
+                    for index, values in enumerate(source_arguments):
+                        changed |= apply_view(key, values, parameter_views[callee][index], parameters=True)
+                    # A resolved callback's symbolic result aliases still
+                    # refer to this call's arguments, never another caller's.
+                    for value in returns[callee]:
+                        if value.startswith('p:'):
+                            index=int(value[2:])
+                            if index < len(source_arguments):
+                                changed |= apply_view(key, source_arguments[index], demand, parameters=True)
+                        elif value.startswith(('s:', 'g:')):
+                            changed |= apply_view(key, [value], demand)
+                    if involved:
+                        callback_sites[(key, effect, callee)] = dict(function=key,
+                            origin=dict(function=origin[0], call=origin[1]), target=callee, types=sorted(involved))
+                    for record in involved:
+                        users[record].add(key); users[record].add(callee)
+                    for index, values in enumerate(arguments):
+                        changed |= grow(bindings[callee][index], values)
+                    changed |= grow(result_users[callee], demand)
     output = []
     for key, record in sorted(records.items()):
         output.append(dict(record, users=[{field: functions[f][field] for field in ('id', 'name', 'file', 'debug_file', 'line', 'column')} for f in sorted(users[key])],
@@ -197,5 +260,6 @@ def derive(documents):
             pointer_slots=sorted(slot for slot, values in slots.items() if key in values),
             allocation_sites=[row for row in allocations.values() if key in row['types']],
             lifetime_sites=[row for row in transfers.values() if key in row['types']],
+            callback_sites=[row for row in callback_sites.values() if key in row['types']],
             obligations=[row for row in obligations.values() if key in row['types']]))
     return dict(records=output, scope='all supplied source records, storage sites and call-flow users; live enumeration, primitive effects, alias exclusion and quiescence remain obligations')

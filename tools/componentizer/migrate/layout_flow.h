@@ -32,7 +32,13 @@ class LayoutFlow : public clang::RecursiveASTVisitor<LayoutFlow> {
  }
  std::string functionID(const clang::FunctionDecl *decl) {
   if(auto *body=decl->getDefinition())decl=body;
-  return key(decl->getLocation(),decl->getNameAsString());
+  auto id=key(decl->getLocation(),decl->getNameAsString());
+  // Header-local bodies can have different configured definitions in each TU.
+  if(!decl->isExternallyVisible()) {
+   auto &sm=compiler.getSourceManager();
+   id+="@"+key(sm.getLocForStartOfFile(sm.getMainFileID()),"");
+  }
+  return id;
  }
  void types(clang::QualType type,Tokens &result,std::set<const clang::Type *> &seen,bool pointer=true) {
   if(type.isNull())return;type=type.getCanonicalType();
@@ -64,6 +70,10 @@ class LayoutFlow : public clang::RecursiveASTVisitor<LayoutFlow> {
    auto found=aliases.find(ref->getDecl());if(found!=aliases.end())result.insert(found->second.begin(),found->second.end());
    if(auto *var=llvm::dyn_cast<clang::VarDecl>(ref->getDecl()))if(var->hasGlobalStorage()&&pointerSlot(var->getType()))
     result.insert(globalID(var));
+   if(auto *target=llvm::dyn_cast<clang::FunctionDecl>(ref->getDecl())) {
+    if(target->getDefinition())result.insert("f:"+functionID(target));
+    else if(target->isExternallyVisible())result.insert("e:"+target->getNameAsString());
+   }
   }
   if(auto *member=llvm::dyn_cast<clang::MemberExpr>(expr))
    if(auto *field=llvm::dyn_cast<clang::FieldDecl>(member->getMemberDecl()))if(pointerSlot(field->getType()))
@@ -106,6 +116,7 @@ class LayoutFlow : public clang::RecursiveASTVisitor<LayoutFlow> {
  }
 public:
  LayoutFlow(clang::CompilerInstance &ci,clang::ASTContext &ctx):compiler(ci),context(ctx){}
+ std::string sourceFunctionID(const clang::FunctionDecl *decl) {return functionID(decl);}
  std::string recordID(const clang::RecordDecl *record) {
   if(auto *definition=record->getDefinition())record=definition;
   auto id=key(record->getLocation(),record->getKindName().str()+":"+record->getNameAsString());
@@ -209,7 +220,9 @@ public:
    }
    row["effects"]=llvm::json::Object{{"fresh_result",callee->hasAttr<clang::RestrictAttr>()},
     {"size_parameters",std::move(sizes)},{"ownership",std::move(ownership)}};
-  } else row["indirect"]=true;
+  } else {
+   row["indirect"]=true;row["callee_values"]=array(tokens(call->getCallee()));
+  }
   functions[function].getArray("calls")->push_back(std::move(row));return true;
  }
  llvm::json::Object finish() {

@@ -22,8 +22,13 @@ including arrays, global pointer slots and aggregate initializers carry type
 associations between source units. Typed reads constrain opaque allocation
 results; stores and return aliases connect their release users. Allocation size
 and ownership transfer attributes retain the compiler's parameter indexes and
-ownership domains, without a type-specific allocator list. Indirect calls and
-missing external bodies retain explicit obligations, including when a known
+ownership domains, without a type-specific allocator list. Symbolic indirect-call
+summaries substitute callback and payload arguments together at each direct call,
+including recursive wrappers, function-pointer fields, arrays and initializers.
+Resolved callback casts and return aliases feed population and lifetime users.
+Header-local function identities include the configured source unit, so distinct
+macro-selected bodies do not inherit each other’s users. Unknown indirect calls
+and missing external bodies retain explicit obligations, including when a known
 effect attribute alone cannot prove complete layout users. These facts automatically
 join `publication`'s source users; `owned_publication` without a type list selects
 all catalog-owned records. `components discover-users` also defaults to all
