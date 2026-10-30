@@ -316,10 +316,19 @@ execute the metadata checker, not source assertions or physical IRQ changes.
 The [capability-assumption controls](../../experiments/formal-f8-source-assumptions/analysis.md)
 find that function `assert_capability` annotations and statement assumptions
 could disappear while their summaries remained complete. Retain assertion
-BTF tags in both annotation modes; treat the semantic attribute and its BTF
+BTF metadata in both annotation modes; treat the semantic attribute and its BTF
 copy as one required caller capability, never an acquisition. For statement
 macros, bind the actual typed AST expression by its source argument endpoints
 and keep its original CFG point. This covers nested macro arguments and lock
 fields/aliases without parsing display names. Missing evidence, escaped slots
 and loaded pointers stay unresolved. Focused KVM controls check generated
 metadata; no source function or BPF body executes.
+
+The [cold-entry integration control](../../experiments/formal-f8-assertion-entry/analysis.md)
+finds that the distinct assertion tag added by that source change is unknown
+to cold entry matching, so even matching unchanged metadata fails. Emit the
+existing caller-precondition tag for the same duty instead. Keep Clang's
+semantic assertion attribute and the existing cold restrictions on added
+requirements and transfers. The compiler/kernel matcher tests now also read
+actual source-header BPF ELF inputs; the same test code runs in guest userspace.
+This is metadata integration evidence, not kernel publication or BPF execution.

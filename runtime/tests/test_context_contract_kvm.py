@@ -11,7 +11,7 @@ import time
 import pytest
 from tools.kvm_guest import guest
 from tests.toolchain import build
-from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts
+from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -277,3 +277,22 @@ def _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 
           memory_mib=2048,timeout_seconds=180,retire_staging=True)
     assert gzip.decompress((output/'run/check.rc.gz').read_bytes()).strip() == b'0'
     assert b'source context certificates checked' in gzip.decompress((output/'run/check.log.gz').read_bytes())
+
+
+@pytest.mark.guest
+def test_source_assumption_entry_metadata(request, tmp_path, source_entry_contracts):
+    work, checker, cases = source_entry_contracts
+    files = {'check': checker, 'assertion-entry.o': work/'assertion-entry.o',
+             'weaker-entry.o': work/'weaker-entry.o'}
+    launch = 'set -e\n/check > /output/matrix.log 2>&1\n'
+    for label, native, compiled, function, verdict in cases:
+        launch += f'/check /{native} /{compiled} {function} {verdict} > /output/{label}.log 2>&1\n'
+    memory = subprocess.check_output(['free', '-g'], text=True)
+    assert int(memory.splitlines()[1].split()[-1]) >= 6, memory
+    output = request.config.getoption('--guest-results')/'assertion-entry'
+    guest(tmp_path/'guest', output, request.config.getoption('--kernel-image'), files,
+          launch, 'run', memory_mib=2048, timeout_seconds=180, retire_staging=True)
+    assert gzip.decompress((output/'run/launch.rc.gz').read_bytes()).strip() == b'0'
+    for label, _, _, _, verdict in cases:
+        assert gzip.decompress((output/'run'/(label+'.log.gz')).read_bytes()).strip() == (
+            'source entry context: '+verdict).encode()

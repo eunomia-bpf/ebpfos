@@ -1,0 +1,5 @@
+check,verdict,seconds,evidence,scope
+initial control build,diagnostic only,1.13,results/verifier-f8-assertion-entry/before.log,Test helper omitted libbpf declaration header; fixed before credited baseline
+actual source assertion BTF with old tag,cold refusal reproduced,1.91,results/verifier-f8-assertion-entry/baseline.log,Matching unchanged entry returns context_contract
+source/context and cold matcher unit controls,pass,6.59,results/verifier-f8-assertion-entry/unit.log,Actual header BTF; matching/weaker/additional/transfer cases; compiler/kernel matcher parity; required scopes still checked
+guest cold matcher and source-scope controls,pass,16.27,results/verifier-f8-assertion-entry/kvm.log,Static guest userspace checker execution; source BTF and semantic modes; no kernel publication or BPF body execution

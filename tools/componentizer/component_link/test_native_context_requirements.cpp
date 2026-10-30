@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Compare the compiler and actual kernel cold matcher, without executing code.
 #include "native_entry_abi.h"
+#include <bpf/libbpf.h>
 #include <cassert>
 #include <cstdint>
 #include <cstdio>
@@ -17,7 +18,25 @@ using u32=uint32_t;
 #undef btf_type_is_func_proto
 #undef btf_type_vlen
 #undef btf_name_by_offset
-int main() {
+int main(int argc,char **argv) {
+ if(argc!=1) {
+  assert(argc==5);
+  auto *native=btf__parse_elf(argv[1],nullptr),*compiled=btf__parse_elf(argv[2],nullptr);
+  assert(!libbpf_get_error(native) && !libbpf_get_error(compiled));
+  int nf=btf__find_by_name_kind(native,argv[3],BTF_KIND_FUNC);
+  int cf=btf__find_by_name_kind(compiled,argv[3],BTF_KIND_FUNC);
+  assert(nf>0 && cf>0);
+  auto reason=ebpfos::component_link::entryTypeRefusal(native,nf,compiled,cf);
+  bool kernel=cell_context_requirements(native,btf__type_by_id(native,nf),compiled,btf__type_by_id(compiled,cf));
+  assert(kernel==ebpfos::component_link::entryContextRequirements(native,nf,compiled,cf));
+  if((reason.empty()?std::string("compatible"):reason)!=argv[4]) {
+   std::fprintf(stderr,"source entry context: expected %s, got %s\n",argv[4],reason.empty()?"compatible":reason.c_str());
+   return 1;
+  }
+  std::printf("source entry context: %s\n",reason.empty()?"compatible":reason.c_str());
+  btf__free(native);btf__free(compiled);return 0;
+ }
+
  unsigned checks=0;
  const char *contracts[]={"context_acquire:lock","context_release:lock",
   "context_try_acquire:1:lock","context_require:lock",

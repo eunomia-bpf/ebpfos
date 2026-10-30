@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from tests.toolchain import build
+from tests.toolchain import build, libbpf
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -869,3 +869,31 @@ def test_irq_assertions_bind_source_points_and_propagate_calls(source_sleep_cont
             assert not row['resources']['complete'] and not row['resources']['certificates'], row['name']
     opaque = next(row for row in rows if row['name'] == 'irq_opaque')
     assert not opaque['resources']['complete'] and not opaque['resources']['certificates']
+
+
+@pytest.fixture(scope='module')
+def source_entry_contracts(source_shared_contracts):
+    work, _, _ = source_shared_contracts
+    source = work/'shared.c'
+    for name, flags in [('assertion', []), ('weaker', ['-D__CHECKER__'])]:
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g',
+                        '-I'+str(ROOT/'kernel/include/linux'), *flags,
+                        '-c', source, '-o', work/(name+'-entry.o')], check=True)
+    checker = work/'entry-context-check'
+    library = libbpf()
+    subprocess.run(['clang++-18', '-std=c++17', '-O1', '-static',
+                    '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(library.parent.parent/'uapi'),
+                    ROOT/'tools/componentizer/component_link/test_native_context_requirements.cpp',
+                    library, '-lelf', '-lz', '-lzstd', '-o', checker], check=True)
+    cases = [('identical', 'assertion-entry.o', 'assertion-entry.o', 'assumption', 'compatible'),
+             ('weaker', 'assertion-entry.o', 'weaker-entry.o', 'assumption', 'compatible'),
+             ('stronger', 'weaker-entry.o', 'assertion-entry.o', 'assumption', 'context_contract'),
+             ('transfer', 'assertion-entry.o', 'assertion-entry.o', 'enter', 'context_contract')]
+    return work, checker, cases
+
+
+def test_source_assumptions_use_existing_cold_preconditions(source_entry_contracts):
+    work, checker, cases = source_entry_contracts
+    subprocess.run([checker], check=True)
+    for _, native, compiled, function, verdict in cases:
+        subprocess.run([checker, work/native, work/compiled, function, verdict], check=True)
