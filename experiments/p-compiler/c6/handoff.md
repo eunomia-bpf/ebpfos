@@ -206,3 +206,24 @@ in frame-chain-export-kvm/ and frame-chain-aot-kvm/. This is test evidence for
 the already-landed generic backend rule, not a new compiler/JIT mechanism or
 coverage gain. Deeper frame reads and nonzero-depth return addresses remain
 object-only. PoC and extracts: ../c5-frame-addresses/analysis.md and results.csv.
+
+The October 30 full-source metadata export now reaches an unresolved source
+data relocation, before verifier/JIT processing of `native_safe_halt`. Raw
+`results/rung1-minimal/full-source-metadata-fixed-kvm/run/export.stderr.gz`
+reports strong extern `x86_clear_cpu_buffers.ds.11130` unresolved. The current
+prepared `0_9973/load.bc` retains that external `i16` and the original `verw`
+memory operand. `llvm-nm-18` confirms the symbol exists in the original
+`/workspaces/IMAGE-inputs/01-minimal/native.o`, while the export guest
+`/workspaces/IMAGE-inputs/export-guest/native.vmlinux` has
+`x86_clear_cpu_buffers.ds.11131` instead. The source is the function-local
+`static const u16 ds` in `arch/x86/include/asm/nospec-branch.h`. Ordinals alone
+do not establish a binding between those allocations.
+
+This is storage-name drift between the original source/native object and the
+modified export guest, not an assembly-backend refusal. The compiler has
+emitted the source reference; the loader has not yet supplied a verifier/JIT
+verdict for that object. IMAGE owns this full-image integration after the
+STORAGE mechanism handoff. Keep the original relocation and do not substitute
+a private constant, infer an ordinal rename, or mark the function native.
+No compiler or JIT change follows from this diagnostic. Configured-image
+acceptance of C6 remains open.
