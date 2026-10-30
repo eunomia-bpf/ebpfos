@@ -1,0 +1,11 @@
+{
+  "raw": "results/verifier-review-entry-bindings",
+  "inputs": "/workspaces/VERIFIER-inputs/build",
+  "source": "runtime/tests/binding_source.c",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "unit": [
+    "runtime/tests/test_binding_points.py"
+  ],
+  "kvm": "runtime/tests/test_binding_points_kvm.py",
+  "status": "shared-reader refactor only; REVIEW-003 and REVIEW-004 still open"
+}

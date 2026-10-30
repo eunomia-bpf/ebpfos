@@ -1,0 +1,3 @@
+check,verdict,seconds,evidence
+unit,pass,6.02,results/verifier-review-entry-bindings/unit-discovery.log
+kvm,pass,15.72,results/verifier-review-entry-bindings/kvm-discovery-final.log

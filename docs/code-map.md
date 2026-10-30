@@ -95,7 +95,7 @@ Read BTF, derive binding/type descriptions and supply the shared type model to c
 | Module | Path | Job |
 |---|---|---|
 | binding_points.cpp | [tools/componentizer/btf/binding_points.cpp](../tools/componentizer/btf/binding_points.cpp) | Discover binding shapes, without an interface-name list or an admission gate. |
-| source_bindings.h | [tools/componentizer/btf/source_bindings.h](../tools/componentizer/btf/source_bindings.h) | Shared source-type binding shapes and concrete callback paths for BTF discovery and initialized-table analysis. |
+| source_bindings.h | [tools/componentizer/btf/source_bindings.h](../tools/componentizer/btf/source_bindings.h) | Shared BTF entry inventory and callback/operations-pointer geometry, plus source debug binding shapes and concrete initialized-table callback paths; discovery grants no execution context. |
 | btf_c_enums.h | [tools/componentizer/btf/btf_c_enums.h](../tools/componentizer/btf/btf_c_enums.h) | Shared btf c enums definitions for btf. |
 | btf_c_layouts.h | [tools/componentizer/btf/btf_c_layouts.h](../tools/componentizer/btf/btf_c_layouts.h) | Shared btf c layouts definitions for btf. |
 | btf_header.c | [tools/componentizer/btf/btf_header.c](../tools/componentizer/btf/btf_header.c) | Emit the actual prototype's type closure through libbpf, without C parsing. |

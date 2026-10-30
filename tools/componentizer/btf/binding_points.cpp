@@ -22,98 +22,6 @@ static cl::opt<std::string> Input("btf", cl::Required), Output("out", cl::Requir
 static cl::list<std::string> Sources("source", cl::ZeroOrMore,
  cl::desc("Configured source LLVM modules; repeat for the whole image"));
 
-class Bindings {
- btf *types;
- std::map<unsigned, bool> tableCache;
- unsigned resolve(unsigned id) const {
-  std::set<unsigned> seen;
-  while (id && seen.insert(id).second) {
-   auto *t = btf__type_by_id(types, id);
-   if (!t) return 0;
-   if (!(btf_is_mod(t) || btf_is_typedef(t) || btf_is_type_tag(t))) return id;
-   id = t->type;
-  }
-  return 0;
- }
- unsigned callback(unsigned id) const {
-  auto *t = btf__type_by_id(types, resolve(id));
-  if (!t || !btf_is_ptr(t)) return 0;
-  unsigned proto = resolve(t->type);
-  auto *p = btf__type_by_id(types, proto);
-  return p && btf_is_func_proto(p) ? proto : 0;
- }
- bool table(unsigned id, std::set<unsigned> seen = {}) {
-  id = resolve(id);
-  if (!id || !seen.insert(id).second) return false;
-  if (auto found = tableCache.find(id); found != tableCache.end()) return found->second;
-  auto *t = btf__type_by_id(types, id);
-  if (btf_is_array(t)) return callback(btf_array(t)->type) || table(btf_array(t)->type, seen);
-  if (!(btf_is_struct(t) || btf_is_union(t))) return false;
-  for (unsigned i = 0; i < btf_vlen(t); ++i) {
-   unsigned member = btf_members(t)[i].type;
-   // Follow embedded records/arrays, never arbitrary object-pointer graphs.
-   if (callback(member) || table(member, seen)) return tableCache[id] = true;
-  }
-  return tableCache[id] = false;
- }
- void fields(unsigned root, unsigned id, std::string path, uint64_t bits,
-             json::Array dimensions, std::set<unsigned> seen, json::Array &out) {
-  id = resolve(id);
-  if (!id || !seen.insert(id).second) return;
-  auto *t = btf__type_by_id(types, id);
-  if (btf_is_array(t)) {
-   auto *a = btf_array(t);
-   dimensions.push_back(json::Object{{"elements", a->nelems},
-    {"stride_bits", int64_t(btf__resolve_size(types, a->type)) * 8}});
-   fields(root, a->type, path + "[]", bits, std::move(dimensions), seen, out);
-   return;
-  }
-  unsigned proto = callback(id), target = btf_is_ptr(t) ? resolve(t->type) : 0;
-  if (proto || (target && table(target))) {
-   out.push_back(json::Object{{"kind", proto ? "callback" : "operations_pointer"},
-    {"record_btf_id", root}, {"path", path}, {"bit_offset", bits},
-    {"type_btf_id", id}, {"prototype_btf_id", proto}, {"target_btf_id", target},
-    {"arrays", std::move(dimensions)}});
-   return;
-  }
-  if (!(btf_is_struct(t) || btf_is_union(t))) return;
-  for (unsigned i = 0; i < btf_vlen(t); ++i) {
-   auto &m = btf_members(t)[i];
-   std::string name = btf__name_by_offset(types, m.name_off);
-   if (name.empty()) name = "@" + std::to_string(i);
-   fields(root, m.type, path.empty() ? name : path + "." + name,
-    bits + btf_member_bit_offset(t, i), json::Array(dimensions), seen, out);
-  }
- }
-public:
- explicit Bindings(btf *b) : types(b) {}
- json::Array records() {
-  json::Array out;
-  for (unsigned id = 1; id < btf__type_cnt(types); ++id) {
-   auto *t = btf__type_by_id(types, id);
-   if (!(btf_is_struct(t) || btf_is_union(t))) continue;
-   json::Array slots;
-   fields(id, id, "", 0, {}, {}, slots);
-   if (!slots.empty()) out.push_back(json::Object{{"btf_id", id},
-    {"name", btf__name_by_offset(types, t->name_off)}, {"slots", std::move(slots)}});
-  }
-  return out;
- }
- json::Array storage() {
-  json::Array out;
-  for (unsigned id = 1; id < btf__type_cnt(types); ++id) {
-   auto *t = btf__type_by_id(types, id);
-   if (!btf_is_var(t)) continue;
-   json::Array slots;
-   fields(resolve(t->type), t->type, "", 0, {}, {}, slots);
-   if (!slots.empty()) out.push_back(json::Object{{"btf_id", id},
-    {"name", btf__name_by_offset(types, t->name_off)}, {"type_btf_id", t->type},
-    {"slots", std::move(slots)}});
-  }
-  return out;
- }
-};
-
 
 int main(int argc, char **argv) {
  cl::ParseCommandLineOptions(argc, argv);
@@ -121,9 +29,10 @@ int main(int argc, char **argv) {
  if (libbpf_get_error(types)) { errs() << "binding-points: cannot read BTF\n"; return 1; }
  struct Guard { btf *b; ~Guard() { btf__free(b); } } guard{types};
  std::map<std::string, json::Array> ids;
- for (unsigned id = 1; id < btf__type_cnt(types); ++id) {
-  auto *t = btf__type_by_id(types, id);
-  if (btf_is_func(t)) ids[btf__name_by_offset(types, t->name_off)].push_back(id);
+ ebpfos::BTFBindings discover(types);
+ for (auto &entry : discover.entries()) {
+  auto &row = *entry.getAsObject();
+  ids[row.getString("name")->str()] = std::move(*row.getArray("btf_ids"));
  }
  std::map<std::string, json::Array> source;
  LLVMContext context;
@@ -164,7 +73,6 @@ int main(int argc, char **argv) {
  json::Array entries;
  for (auto &name : names) entries.push_back(json::Object{{"name", name},
   {"btf_ids", std::move(ids[name])}, {"source", std::move(source[name])}});
- Bindings discover(types);
  json::Object result{{"entries", std::move(entries)}, {"records", discover.records()},
   {"storage", discover.storage()}, {"source_records", std::move(sourceRecords)},
   {"source_storage", std::move(sourceStorage)}};
