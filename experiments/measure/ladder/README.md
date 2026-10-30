@@ -52,8 +52,9 @@ The cancelled preparation is in results/measure-ladder-20261030/. The earlier br
 measurement was explicitly stopped to reuse its one build for this ladder;
 its raw output and negative exit remain under results/measure-2026-10-30/.
 
-Run `python3 -m tools.eval measure --ladder experiments/measure/ladder/config.json`
-to measure every supplied rung. Each rung supplies `measurement.json` in its
+Run `python3 -m tools.eval measure` to measure every supplied rung. The default
+configuration is this ladder; `--ladder` can name a different ladder and
+`--config` can still name one supplied image recipe. Each rung supplies `measurement.json` in its
 input directory, or names a recipe through its `measurement` field. Missing
 recipes are printed as `awaiting_inputs`; they do not suppress another rung.
 Actual measurements keep their independent daily

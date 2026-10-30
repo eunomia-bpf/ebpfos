@@ -59,6 +59,14 @@ as well. Boot comparison uses the shared `tools.eval image-workloads` command,
 following the removal of the old boot-module entry point. Measurement still
 reads placement from the final ELF itself.
 
+The plain `python3 -m tools.eval measure` command now selects this ladder,
+instead of the superseded broad-image build recipe. Explicit `--config`
+still consumes a supplied image recipe. The default-command regression uses
+one pending rung and one supplied rung and confirms that the supplied rung
+uses its own ELF and report directory. The real default invocation currently
+prints `awaiting_inputs` for missing measurement recipes; it starts no compiler
+or guest and makes no coverage claim for those rungs.
+
 Limits: the shared boot base already enables BPF, so the isolation and BPF
 preparations currently resolve to identical configurations. These preparations
 are not reported as distinct completed measurements. IMAGE's supplied minimal

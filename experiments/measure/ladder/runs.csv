@@ -10,3 +10,5 @@ source-inventory-refresh,native preparation,passed for completed native rungs th
 supplied-native-focused,unit,passed,0.80,results/measure-development/supplied-native-controls.log
 serialized-full-test,make test,failed: shared native_epoch.cpp missing nativeEntryLandingPadBytes during setup,1701.4854141073301,results/measure-development/make-test-current.log
 shared-boot-cli,KVM comparison and final ELF tiers,passed: retained native/AOT outputs match through shared image-workloads CLI; no ladder coverage claim,10.344631698913872,results/measure-command-kvm-20261030-shared-cli
+default-ladder,unit,passed: default command uses supplied rung ELF and independent report directory,1.08,results/measure-development/default-ladder-controls.log
+default-ladder,command,awaiting supplied AOT measurement inputs; no build or coverage claim,,results/measure-development/default-ladder-command.log

@@ -13,6 +13,23 @@ from tools.eval import cli, measure
 
 
 class Measurement(unittest.TestCase):
+    def test_default_command_measures_supplied_ladder_inputs_instead_of_the_retired_image(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);ladder=p/'experiments/measure/ladder/config.json'
+            ladder.parent.mkdir(parents=True)
+            ready=p/'inputs/ready';ready.mkdir(parents=True)
+            (ready/'measurement.json').write_text('{"native_vmlinux":"supplied-native-elf"}')
+            ladder.write_text(json.dumps(dict(inputs=str(p/'inputs'),
+                rungs=[dict(name='pending'),dict(name='ready')])))
+            (p/'docs').mkdir();(p/'docs/implementation.md').write_text('')
+            with patch.object(measure,'ROOT',p),patch.object(measure,'measure',return_value=0) as run:
+                self.assertEqual(measure.main([]),1)
+            run.assert_called_once()
+            config,output,raw=run.call_args.args
+            self.assertEqual(config['native_vmlinux'],'supplied-native-elf')
+            self.assertEqual(config['measurement_rung'],'ready')
+            self.assertEqual(output.parent,p/'experiments/measure/rungs/ready')
+
     def test_resume_uses_the_requested_inventory_command_and_retains_the_old_result(self):
         with tempfile.TemporaryDirectory() as directory:
             raw=Path(directory)

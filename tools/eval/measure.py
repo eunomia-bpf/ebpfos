@@ -590,7 +590,7 @@ def measure(config, output, raw, *, completed=None, resume=False):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config', type=Path, default=ROOT/'experiments/measure/config.json')
+    parser.add_argument('--config', type=Path, default=ROOT/'experiments/measure/ladder/config.json')
     parser.add_argument('--out', type=Path, default=ROOT/'experiments/measure')
     parser.add_argument('--raw', type=Path)
     parser.add_argument('--resume', action='store_true', help='finish reporting the latest attempt; reuse recorded stage outcomes')
@@ -613,6 +613,8 @@ def main(argv=None):
     if args.ladder:
         return measure_ladder(args.ladder, args.out, raw=args.raw, resume=args.resume)
     config = json.loads(args.config.read_text())
+    if 'rungs' in config:
+        return measure_ladder(args.config, args.out, raw=args.raw, resume=args.resume)
     rung = args.rung or config.get('measurement_rung')
     if rung:
         if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', rung):
