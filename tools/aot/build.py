@@ -14,12 +14,26 @@ from tools.aot.x86 import build_decoder
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def compiler_flags(inputs, plugin, producer, link_only):
+    recipe = inputs/'native-kcflags.txt'
+    if link_only:
+        # Retained inputs may predate entry reservations. Keep their build
+        # flags; a relink cannot add machine-code space to their functions.
+        return recipe.read_text().rstrip('\n') if recipe.exists() else \
+            '-ffunction-sections -fpass-plugin='+str(plugin)
+    passes = [plugin] if producer == plugin else [plugin, producer]
+    flags = '-ffunction-sections '+' '.join('-fpass-plugin='+str(path) for path in passes)
+    recipe.write_text(flags+'\n')
+    return flags
+
+
 def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=False,
           function_pass=None, pahole=None):
     source, work, inputs = (Path(p).resolve() for p in (source, work, inputs))
     work.mkdir(parents=True, exist_ok=True)
     inputs.mkdir(parents=True, exist_ok=True)
     plugin = Path(function_pass).resolve() if function_pass else inputs/'init-sections.so'
+    producer = inputs/'lto-sections.so' if function_pass else plugin
     make = ['make', '-C', str(source), 'O='+str(work), 'LLVM=-18', f'-j{jobs}']
     if pahole:
         make.append('PAHOLE='+str(Path(pahole).resolve()))
@@ -28,14 +42,14 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
             ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', 'core', 'passes'], text=True))
         subprocess.run(['clang++-18', '-shared', '-fPIC', '-O2',
                         str(ROOT/'tools/aot/function_sections.cpp'), *flags,
-                        '-o', str(inputs/'lto-sections.so' if function_pass else plugin)], check=True)
+                        '-o', str(producer)], check=True)
         shutil.copyfile(config, work/'.config')
         subprocess.run([*make, 'olddefconfig'], check=True)
     if 'CONFIG_X86_KERNEL_IBT=y\n' not in (work/'.config').read_text() and not any(
             line in (work/'.config').read_text() for line in
             ('CONFIG_LTO_CLANG_FULL=y\n', 'CONFIG_LTO_CLANG_THIN=y\n')):
         raise ValueError('Use an IBT or LTO configuration: the final link must consume vmlinux.o')
-    make.append('KCFLAGS=-ffunction-sections -fpass-plugin='+str(plugin))
+    make.append('KCFLAGS='+compiler_flags(inputs, plugin, producer, link_only))
     native = inputs/'native.o'
     path = inputs/'link.json'
     env = dict(os.environ, AOTLINK_CONFIG=str(path))

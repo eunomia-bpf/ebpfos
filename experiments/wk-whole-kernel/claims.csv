@@ -1,0 +1,2 @@
+item,lane,status,scope
+W6,WK,in_progress,"Unbound entries: reserve every LLVM definition and register emitted AOT bodies. AOTALL: fresh native compilation required; link-only reuse cannot create padding. EXTRACT and NOREFUSE retain their existing pipeline work. MEASURE owns coverage and cause counts."

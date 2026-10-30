@@ -19,12 +19,38 @@ def test_lto_splits_explicit_kernel_function_section_families(tmp_path):
     image=ELF(obj)
     placements={name:image.sections[section].name for _,name,section,_,_ in image.functions()}
     assert placements=={f'f{i}':section+f'.f{i}' for i,section in enumerate(families)}
+    for _, _, section, start, _ in image.functions():
+        code = image.sections[section].data[start:]
+        assert code.startswith(b'\x0f\x1f\x44\x00\x08')
     main=tmp_path/'main.c'
     main.write_text('\n'.join(f'extern unsigned long f{i}(unsigned long);' for i in range(len(families)))+
         '\nint main(void){for(unsigned long x=0;x<4096;x++){'+
         ''.join(f'if(f{i}(x)!=x+{i})return 1;' for i in range(len(families)))+'}return 0;}\n')
     subprocess.run(['clang-18',main,obj,'-o',tmp_path/'check'],check=True)
     subprocess.run([tmp_path/'check'],check=True)
+
+
+def test_reservations_include_uninstrumented_weak_and_naked_definitions(tmp_path):
+    plugin = build('../aot/function_sections.cpp', plugin=True)
+    source = tmp_path/'entries.c'
+    source.write_text('''
+__attribute__((noinline,no_instrument_function)) long plain(long x){return x+3;}
+__attribute__((noinline,weak)) long weak_entry(long x){return x+7;}
+__attribute__((noinline,used)) static long local_entry(long x){return x+11;}
+__attribute__((naked)) void naked_entry(void){__asm__("ret");}
+''')
+    for landing in (False, True):
+        obj = tmp_path/f'entries-{landing}.o'
+        subprocess.run(['clang-18', '-O2', '-ffunction-sections',
+                        '-fcf-protection='+('branch' if landing else 'none'),
+                        '-fpass-plugin='+str(plugin), '-c', source, '-o', obj], check=True)
+        image = ELF(obj)
+        for _, _, section, start, _ in image.functions():
+            code = image.sections[section].data[start:]
+            if landing:
+                assert code.startswith(b'\xf3\x0f\x1e\xfa')
+                code = code[4:]
+            assert code.startswith(b'\x0f\x1f\x44\x00\x08')
 
 
 def test_lto_renamed_local_functions_get_distinct_init_sections(tmp_path):
@@ -52,3 +78,16 @@ def test_lto_renamed_local_functions_get_distinct_init_sections(tmp_path):
                     'int main(void){return caller0(7)!=8||caller1(7)!=9;}')
     subprocess.run(['clang-18', main, linked, '-o', tmp_path/'check'], check=True)
     subprocess.run([tmp_path/'check'], check=True)
+
+
+def test_entry_reservation_preserves_pre_symbol_call_padding(tmp_path):
+    plugin = build('../aot/function_sections.cpp', plugin=True)
+    source = tmp_path/'prefix.c'
+    source.write_text('long public_entry(long x){return x+1;}')
+    obj = tmp_path/'prefix.o'
+    subprocess.run(['clang-18', '-O2', '-fpatchable-function-entry=16,16',
+                    '-fpass-plugin='+str(plugin), '-c', source, '-o', obj], check=True)
+    image = ELF(obj)
+    _, _, section, start, _ = next(image.functions())
+    assert start == 16
+    assert image.sections[section].data[start:].startswith(b'\x0f\x1f\x44\x00\x08')
