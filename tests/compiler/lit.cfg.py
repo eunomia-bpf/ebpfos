@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import shlex
 import subprocess
+import tempfile
 
 import lit.formats
 
@@ -11,7 +12,8 @@ config.name = 'eBPFOS compiler'
 config.test_format = lit.formats.ShTest()
 config.suffixes = ['.ll', '.test']
 config.test_source_root = os.path.dirname(__file__)
-config.test_exec_root = '/var/tmp/orgt-lit'
+config.test_exec_root = tempfile.mkdtemp(prefix='ebpfos-lit-', dir='/var/tmp')
+lit_config.note('execution directory: ' + config.test_exec_root)
 Path(config.test_exec_root).mkdir(exist_ok=True)
 root = Path(__file__).resolve().parents[2]
 import sys

@@ -120,6 +120,23 @@ HEAD after a post-commit failure, and repair the index rather than creating
 a duplicate commit or resetting other lanes' staging.
 The October24 V task-boundary step repeats this failure with node-local `/var/tmp` scratch after update-ref succeeds. Its repair writes the prepared index bytes into the owned `.git/modules/kernel/index.lock`, then renames that lock on the same filesystem; the tested commit and concurrent scheduler edits are preserved (`results/v-task-transition-20261024/publication-repair.json`).
 
+V's owner-slot integration collected an older Native-storage assertion before
+its concurrent compiler/test update. The old assertion required an empty
+compiled list; the newer compiler correctly emitted the unresolved symbol
+relocation. Pytest displayed the updated source line while evaluating the older
+assertion bytecode. The current focused test passes, and the failed full run is
+retained beside its fresh integration retry in the
+[lane CSV](../../experiments/v-linking/l5/results.csv). No storage change was
+needed from V. A traceback's displayed current source does not identify the
+assertion collected by an earlier worker.
+
+The same integration found a profile object without `.BTF` while concurrent
+LIT runs shared `/var/tmp/orgt-lit/Output`. Each run could truncate or replace
+another run's `%t` objects between compilation and reading. The default LIT
+execution directory is now allocated separately for each invocation. Two
+concurrent qualified-reader profile runs pass with separate directories; the
+change isolates test artifacts and leaves kernel programs unchanged.
+
 ## What happened
 
 SCH's [late-check publication repair/CSV](../../experiments/sch-file-link/late-null-20261016/analysis.md)

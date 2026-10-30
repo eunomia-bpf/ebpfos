@@ -2982,14 +2982,72 @@
     },
     "make_test": {
       "status": "running",
-      "pid": 2512291,
-      "log": "/var/tmp/ebpfos-v-l5-owner-discovery/make-test02.log",
-      "summaries": []
+      "pid": 3720210,
+      "log": "/var/tmp/ebpfos-v-l5-owner-discovery/make-test04.log"
     },
     "diagnostics": {
       "unaccounted_view": "initial type-level coverage accepted an unnamed direct record access without relocation; negative regression now routes that scope to the owned epoch; no unsafe guest run",
       "cpp_api": "LLVM18 DITypeRefArray has size(), no empty(); initial helper build failed; corrected API spelling; final focused regression passes"
     },
-    "scope": "automatic offset-only owner-slot discovery from unchanged source owner arguments and complete local payload pointer descriptions; same original argument and named slot/payload; Native direct live offsets, BPF standard CO-RE; multiple slots and retained aliases; remaining typed record accesses, variables and result interfaces require a completed rewrite after owner/argument/global rebasing or use the owned epoch; complete raw opaque users remain source contracts; no side storage, constructor, new helper call or run-time check; Native L1 create/update/detach and separate Native oracle; no new verifier admission or whole-image gain; complete source users, validity/lifetime and exclusion remain existing contracts; automatic addition defaults, owner adoption and migration populations remain unfinished"
+    "scope": "automatic offset-only owner-slot discovery from unchanged source owner arguments and complete local payload pointer descriptions; same original argument and named slot/payload; Native direct live offsets, BPF standard CO-RE; multiple slots and retained aliases; remaining typed record accesses, variables and result interfaces require a completed rewrite after owner/argument/global rebasing or use the owned epoch; complete raw opaque users remain source contracts; no side storage, constructor, new helper call or run-time check; Native L1 create/update/detach and separate Native oracle; no new verifier admission or whole-image gain; complete source users, validity/lifetime and exclusion remain existing contracts; automatic addition defaults, owner adoption and migration populations remain unfinished",
+    "lit_isolation": {
+      "parallel": {
+        "command": [
+          "/workspaces/verify3-inputs/test-venv/bin/python",
+          "-c",
+          "from lit.main import main;main()",
+          "-j1",
+          "-v",
+          "tests/compiler/qualified-reader-profile.test"
+        ],
+        "runs": [
+          {
+            "index": 0,
+            "rc": 0,
+            "seconds": 7.391816038638353
+          },
+          {
+            "index": 1,
+            "rc": 0,
+            "seconds": 7.391900250688195
+          }
+        ]
+      },
+      "header_helpers": [
+        {
+          "path": "tools/componentizer/effects/test_image.py",
+          "rc": 0,
+          "seconds": 229.10474662855268
+        },
+        {
+          "path": "tools/componentizer/whole_kernel/test_writer_observations.py",
+          "rc": 0,
+          "seconds": 72.19866777211428
+        },
+        {
+          "path": "tools/componentizer/native_set/test_refresh_opaque_declarations.py",
+          "rc": 0,
+          "seconds": 132.5707188313827
+        },
+        {
+          "path": "tools/componentizer/idioms/test_container_vocabulary.py",
+          "rc": 0,
+          "seconds": 67.05579576455057
+        }
+      ],
+      "previous": {
+        "command": [
+          "make",
+          "-j2",
+          "test",
+          "PYTHON=/workspaces/verify3-inputs/test-venv/bin/python",
+          "LIT_JOBS=4",
+          "LIT=env -u PYTEST_ADDOPTS /workspaces/verify3-inputs/test-venv/bin/python -c 'from lit.main import main; main()'"
+        ],
+        "rc": 2,
+        "seconds": 3137.1685075871646
+      },
+      "reason": "six libbpf builds saw BPF_BTF_SOURCE undefined during shared UAPI changes; current headers agree and configured helpers pass; old multiply test expected frontend refusal; profile object lacked BTF while concurrent LIT runs shared output; test directories now separate"
+    }
   }
 }
