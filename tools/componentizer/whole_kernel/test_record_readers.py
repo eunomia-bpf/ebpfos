@@ -1,6 +1,7 @@
 """Read-only record arguments retain layout and never gain write authority."""
 import subprocess
 from tests.toolchain import build
+from runtime.link.image import compile_trusted
 
 SOURCE=r'''
 struct object {unsigned field;const unsigned *pointer;};
@@ -57,3 +58,14 @@ def test_record_readers(tmp_path):
     subprocess.run([driver,'--input',ll,'--entry','scalar.clone','--trusted-entry','--btf',obj,'--out',out],check=True)
     emitted=tmp_path/'emitted.ll';subprocess.run(['llvm-dis-18',out,'-o',emitted],check=True)
     assert 'arg:untrusted' in emitted.read_text()
+
+    # Actual source packaging carries BTF in the shared compiler environment,
+    # without an explicit --btf option on the trusted reachability driver.
+    prepared=compile_trusted([dict(ir=str(ll),function='scalar.clone',target='scalar.clone',tier='auto')],
+        tmp_path/'production',driver=driver,codegen='llc-18',
+        environment={'EBPFOS_TYPE_BTF':str(obj)})
+    command=__import__('json').loads((tmp_path/'production/component-0.driver.json').read_text())
+    assert '--btf' not in command
+    emitted=subprocess.check_output(['llvm-dis-18',tmp_path/'production/component-0.load.bc','-o','-'],text=True)
+    assert 'arg:untrusted' in emitted
+    assert prepared[0]['tier']=='auto'

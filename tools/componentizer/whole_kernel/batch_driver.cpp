@@ -859,8 +859,9 @@ int main(int argc, char **argv) {
   // bounds or lifetime assumptions manufactured by a diagnostic caller.
   if(TrustedEntry)
     ebpfos::readonly_arguments::retainPreparedPrimitiveReadContracts(*m,true);
-  if(TrustedEntry && !Btf.empty()) {
-    ebpfos::ImageTypes types(Btf.c_str(),m->getDataLayout());
+  const char *readTypes=!Btf.empty() ? Btf.c_str() : std::getenv("EBPFOS_TYPE_BTF");
+  if(TrustedEntry && readTypes && *readTypes) {
+    ebpfos::ImageTypes types(readTypes,m->getDataLayout());
     ebpfos::readonly_arguments::retainRecordReadContracts(*m,types);
   }
   // Choose diagnostic inputs from the actual code-address register ABI, before

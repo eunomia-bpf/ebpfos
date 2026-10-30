@@ -65,3 +65,46 @@ def test_record_readers(request,tmp_path):
                 log=read(f'case-{case}.verifier')
                 reason={5:'cannot erase typed write authority',6:'is not writable',7:'untrusted',8:'typed pointer requires a pointer'}[case]
                 assert reason in log,(case,log[-3500:])
+
+@pytest.mark.guest
+def test_record_reader_environment_path(request,tmp_path):
+    from runtime.link.image import compile_trusted
+    supplied=os.environ.get('EBPFOS_RECORD_READER_BTF')
+    if not supplied:pytest.skip('set EBPFOS_RECORD_READER_BTF to the prepared guest vmlinux')
+    output=request.config.getoption('--guest-results')/'record-reader-environment';output.mkdir(parents=True,exist_ok=True)
+    library=libbpf();commands=[]
+    includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
+              '-I/usr/include/x86_64-linux-gnu','-I'+str(tmp_path)]
+    def run(argv):
+        argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
+        commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr))
+        (output/'build.json').write_text(json.dumps(commands,indent=2)+'\n');r.check_returncode();return r.stdout
+    header=tmp_path/'header'
+    run(['cc','-O2',*includes,ROOT/'tools/componentizer/btf/btf_header.c',library,'-lelf','-lz','-lzstd','-o',header])
+    (tmp_path/'native_types.h').write_text(run([header,supplied,'anon_inode_getfile','try_module_get']))
+    loader=tmp_path/'check';run(['cc','-O2','-static',*includes,ROOT/'runtime/tests/record_readers_check.c',library,'-lelf','-lz','-lzstd','-o',loader])
+    emitter=build('whole_kernel/test_record_readers.cpp');driver=build('whole_kernel/batch_driver.cpp');files={'check':loader}
+    for case in(0,7):
+        before=tmp_path/f'source-{case}.bc'
+        run(['clang-18','-target','bpf','-O2','-g','-funsigned-char','-fno-inline',
+             '-fno-delete-null-pointer-checks',f'-DCASE={case}',*includes,'-emit-llvm','-c',ROOT/'runtime/tests/record_readers.bpf.c','-o',before])
+        packaged=tmp_path/f'package-{case}'
+        compile_trusted([dict(ir=str(before),function='entry',target='entry',tier='auto')],
+            packaged,driver=driver,codegen='llc-18',environment={'EBPFOS_TYPE_BTF':supplied})
+        command=json.loads((packaged/'component-0.driver.json').read_text());assert '--btf'not in command
+        after=tmp_path/f'after-{case}.bc';obj=tmp_path/f'case-{case}.o';prior=tmp_path/f'prior-{case}.o'
+        run([emitter,'--source-program',packaged/'component-0.load.bc','entry',after])
+        run(['llc-18','-mcpu=v3','-filetype=obj',before,'-o',prior]);run(['llc-18','-mcpu=v3','-filetype=obj',after,'-o',obj])
+        def instructions(path):return {s.name:s.data for s in ELF(path,machine=247).sections if s.header[2]&4}
+        assert instructions(prior)==instructions(obj),case
+        tags=[t['name']for t in btf_types(obj).values()if t['kind']==17];assert 'arg:untrusted'in tags,tags
+        files[f'case-{case}.o']=obj
+    guest(tmp_path/'guest',output,request.config.getoption('--kernel-image'),files,
+          '/check 1 /case-0.o /case-7.o > /output/results.csv 2> /output/loader.log\n',
+          'candidate',memory_mib=2048,timeout_seconds=240,retire_staging=True)
+    def read(name):return gzip.decompress((output/'candidate'/(name+'.gz')).read_bytes()).decode()
+    rows=list(csv.DictReader(io.StringIO(read('results.csv'))));assert len(rows)==2,rows
+    assert rows[0]['loaded']=='1'and rows[0]['run_error']=='0'and rows[0]['return_value']=='17',rows
+    assert rows[0]['tier']=='0'and int(rows[0]['verified_insns'])>0,rows
+    assert rows[1]['loaded']=='0'and rows[1]['run_error']=='-1',rows
+    assert 'untrusted'in read('case-7.verifier')and 'expected='in read('case-7.verifier')
