@@ -746,11 +746,24 @@ static int prepare_tables(struct rt_component_version *v, const char *module)
  struct bpf_map *map;size_t maps = 0;
  bpf_object__for_each_map(map,v->object) if (bpf_map__type(map) == BPF_MAP_TYPE_OPERATIONS) ++maps;
  if (maps != v->table_count) return -ENOENT;
- if (!maps) return 0;
+ bool callable = false;
+ for (size_t i = 0; i < v->count; ++i)
+  callable |= v->members[i].entry && v->members[i].table_only && v->members[i].kind != 3;
+ if (!maps && !callable) return 0;
  struct btf *base = btf__load_vmlinux_btf(), *types = NULL;
  int error = libbpf_get_error(base), source = -1;if (error) return error;
  source = table_btf(module,base,&types);if (source < 0) {error = source;goto done;}
  struct btf *btf = types ? types : base;
+ for (size_t i = 0; i < v->count; ++i) {
+  struct member *member = &v->members[i];
+  if (!member->entry || !member->table_only || member->kind == 3) continue;
+  int id = rt_btf_callable_target(btf, bpf_object__btf(v->object), member->target);
+  if (id < 0) continue; /* The ordinary loader still decides an unresolved target. */
+  const struct btf_type *function = btf__type_by_id(btf, id);
+  char *name = strdup(btf__name_by_offset(btf, function->name_off));
+  if (!name) {error = -ENOMEM;goto done;}
+  free(member->target);member->target = name;
+ }
  for (size_t i = 0; i < v->table_count; ++i) {
   struct operations_table *table = &v->tables[i];
   uint32_t type;

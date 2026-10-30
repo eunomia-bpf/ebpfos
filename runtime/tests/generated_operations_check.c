@@ -2,6 +2,7 @@
 #include "../link/component_version.h"
 #include "../link/cgroup_rule.h"
 #include <bpf/bpf.h>
+#include <bpf/btf.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
@@ -52,6 +53,37 @@ int main(int argc,char **argv) {
  FILE *dev=fopen("/sys/class/misc/v-operations/dev","r");unsigned major,minor;
  check("device_metadata",!!dev);check("device_numbers",fscanf(dev,"%u:%u",&major,&minor)==2);fclose(dev);
  check("device",!mknod("/dev/v-operations",S_IFCHR|0600,makedev(major,minor))||errno==EEXIST);
+ if(argc==10&&!strcmp(argv[1],"--component-image")) {
+  const char *members[]={argv[5],argv[7]},*fields[]={argv[4],argv[6]};
+  struct rt_component_version *v=NULL;
+  int original=object();observe("component_native",original,37,49);
+  check("component_open",!rt_component_version_open(argv[2],members,2,members,2,&v));
+  for(unsigned i=0;i<2;++i)check("component_table_only",!rt_component_version_add_target(v,members[i],NULL));
+  check("component_fields",!rt_component_version_add_table_fields(v,argv[3],fields,members,2));
+  check("component_load",!rt_component_version_load(v,NULL,"operations_entry_fixture"));
+  struct btf *base=btf__load_vmlinux_btf();check("component_base_btf",!libbpf_get_error(base));
+  struct btf *native=btf__load_module_btf("operations_entry_fixture",base);
+  check("component_native_btf",!libbpf_get_error(native));
+  for(unsigned i=0;i<2;++i) {
+   struct bpf_prog_info info={};unsigned size=sizeof(info);
+   check("component_info",!bpf_prog_get_info_by_fd(rt_component_version_program(v,i),&info,&size));
+   check("component_verified",info.tier==BPF_PROG_TIER_VERIFIED);
+   const char *member=rt_component_version_member(v,i);
+   const char *expected=!strcmp(member,members[0])?argv[8]:argv[9];
+   const struct btf_type *function=btf__type_by_id(native,info.attach_btf_id);
+   check("component_load_prototype",function&&btf_is_func(function)&&
+         !strcmp(expected,btf__name_by_offset(native,function->name_off)));
+  }
+  btf__free(native);btf__free(base);
+  int link=rt_component_version_bind_cgroup(v,"/sys/fs/cgroup/image-table");
+  check("component_bind",link>=0);group("/sys/fs/cgroup/image-table/cgroup.procs");
+  observe("component_selected",original,337,449);
+  check("component_original_address",ioctl(original,0x402,0)==1);
+  check("component_no_patch_entry",ioctl(original,0x403,0)==0);
+  check("component_detach",!rt_component_link_detach(link));close(link);
+  observe("component_restored",original,37,49);
+  close(original);rt_component_version_close(v);fclose(checks);return 0;
+ }
  if(argc==5&&!strcmp(argv[1],"--observe")) {
   int fd=object();long step=ioctl(fd,0x400,0),other=ioctl(fd,0x401,0);
   printf("observed,%ld,%ld\n",step,other);

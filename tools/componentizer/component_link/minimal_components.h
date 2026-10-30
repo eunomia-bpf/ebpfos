@@ -167,7 +167,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   std::string name=(ownedTable?"operations:":"function:")+rootName;
   std::set<std::string> privateNames=members;if(!ownedTable)privateNames.erase(rootName);
   for(auto &member:members)assignments.push_back(json::Object{{"function",member},{"component",name}});
-  json::Array tables,bindings,tableRefusals,entryBindings;
+  json::Array tables,bindings,tableRefusals,entryBindings,callableBindings;
   for(auto &value:tableRows) {
    const auto &table=*value.getAsObject();json::Array selected;
    if(ownedTable&&ownedTable!=&table)continue;
@@ -202,10 +202,14 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
     bindings.push_back(std::move(row));
    }
   }
-  if(!ownedTable)for(auto id:ids)if(nodes[id].body&&entryNames.count(nodes[id].name))
-   for(auto &target:nodes[id].definitions)
-    if(kinds[target]=="ftrace"||kinds[target]=="reserved_instruction")
+  for(auto id:ids)if(nodes[id].body&&entryNames.count(nodes[id].name))
+   for(auto &target:nodes[id].definitions) {
+    // Callable identity is independent of whether its native body has a
+    // text entry. Table-only methods still need their real BTF prototypes.
+    callableBindings.push_back(json::Object{{"function",nodes[id].name},{"target",target}});
+    if(!ownedTable&&(kinds[target]=="ftrace"||kinds[target]=="reserved_instruction"))
      entryBindings.push_back(json::Object{{"function",nodes[id].name},{"target",target}});
+   }
   if(ownedTable)for(auto &entry:entryNames) {
    bool bound=false;for(auto &binding:bindings)bound|=binding.getAsObject()->getString("function")==entry;
    if(!bound)unbound.insert(entry);
@@ -213,7 +217,8 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   json::Object component{{"id",name},{"kind",ownedTable?"operations":"function"},
    {"root_function",rootName},{"private_members",strings(privateNames)},
    {"members",strings(members)},{"source_functions",strings(sourceMembers)},
-   {"entry_points",strings(entryNames)},{"entry_bindings",std::move(entryBindings)},{"imports",strings(imports)},
+   {"entry_points",strings(entryNames)},{"entry_bindings",std::move(entryBindings)},
+   {"callable_bindings",std::move(callableBindings)},{"imports",strings(imports)},
    {"unbound_entries",strings(unbound)},{"native_only_holders",strings(nativeHolders)},{"boot_only",boot},
    {"inline_ranges_complete",!missing},{"open_indirect_calls",int64_t(indirect)},
    {"assembly_sites",int64_t(assembly)},{"owned_types",json::Array{}},

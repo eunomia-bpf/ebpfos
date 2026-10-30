@@ -1,0 +1,65 @@
+{
+  "question": "Can table-only methods retain their native callable identities and load prototypes independently of native text publication?",
+  "kernel_commit": "4b2caa5739d07f4437b6d7b9fc5bd540f0de8b12",
+  "tested_kernel_source": "Archived da9bb376 with pending synchronous per-view mappings and committed publication/code lease separation; not current whole-image kernel HEAD",
+  "kernel_image": "/workspaces/link-inputs/dynamic-holders/bzImage",
+  "build": "/workspaces/link-inputs/build",
+  "inputs": [
+    "/workspaces/link-inputs/callback-names",
+    "/workspaces/link-inputs/swapped-callbacks"
+  ],
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/link-inputs/build/native-encoder/pahole",
+  "encoder_versions": "Distinct prepared binaries, both v1.31; module encoder includes the committed ET_REL coordinate repair",
+  "source": "runtime/tests/generated_operations.bpf.c",
+  "source_flags": [
+    "-O2",
+    "-g",
+    "-DSOURCE_DISCOVERY",
+    "-DSOURCE_TABLE",
+    "-DSOURCE_NESTED_TABLE",
+    "-DSOURCE_LOCAL_TABLE"
+  ],
+  "native_flags": [
+    "-DSOURCE_NATIVE",
+    "-DSOURCE_NATIVE_TABLE_NAMES",
+    "-DSOURCE_NATIVE_METHOD_NAMES",
+    "-fno-pie",
+    "-no-pie"
+  ],
+  "swapped_native_flag": "-DSOURCE_NATIVE_METHOD_SWAP",
+  "fixture": "runtime/tests/operations_entry_fixture.c",
+  "fixture_flags": [
+    "-fno-lto",
+    "-DV_OPS_NO_ENTRY",
+    "-DV_OPS_NO_OWNER",
+    "-DV_OPS_NESTED_TABLE",
+    "-DV_OPS_STORAGE_NAMES",
+    "-DV_OPS_METHOD_NAMES"
+  ],
+  "swapped_fixture_flag": "-DV_OPS_METHOD_SWAP",
+  "discovery": "/workspaces/link-inputs/tools/link-units source.bc native --components",
+  "compiler_path": "compile_components -> trusted_component -> batch_driver -> native_component",
+  "callable_metadata": "Source-derived callable_bindings retain native definitions independently of entry_bindings; shared packager emits existing component.target BTF tags",
+  "load_resolution": "Shared rt_btf_callable_target in runtime/link/btf_slots.h, used by image_link.c and component_version.c; method-owned native tags take precedence over nominal name lookup",
+  "tiers": "Verified eBPF in image and component-library paths",
+  "unit_logs": [
+    "results/autobind-l9/callback-name-final-unit.log",
+    "results/autobind-l9/callback-name-code-bytes-unit.log"
+  ],
+  "execution_raw": [
+    "results/autobind-l9/callback-name-final-kvm",
+    "results/autobind-l9/swapped-callback-final-kvm",
+    "results/autobind-l9/callback-name-legacy-kvm"
+  ],
+  "baseline_raw": "results/autobind-l9/callback-name-baseline-kvm",
+  "baseline_failure": "Native load prototype lookup fails for source-named callback; no program admission or publication",
+  "baseline_objects": "/workspaces/link-inputs/callback-names/baseline-image",
+  "kvm_command": "RT_CALLBACK_OPERATIONS_INPUTS=INPUTS /workspaces/u-inputs/test-venv/bin/python -m pytest runtime/tests/test_generated_operations_kvm.py -k callbacks --guest --kernel-image=/workspaces/link-inputs/dynamic-holders/bzImage --guest-results=RESULTS",
+  "limits": [
+    "Actual native FUNC BTF remains required by the existing loading and operations checks",
+    "Focused source fixture, not whole-image completeness",
+    "Deferred origin, mutable per-object choices and complete graph reclamation remain open"
+  ]
+}

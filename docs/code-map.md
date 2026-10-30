@@ -184,7 +184,7 @@ Prepare component members, typed imports and native entry layouts; the runtime c
 | module_scope.cpp | [tools/componentizer/component_link/module_scope.cpp](../tools/componentizer/component_link/module_scope.cpp) | Retain an entire source module, including its owned callback/data tables. This is source selection only, before the normal compiler and verifier. |
 | native_argument_requirements.h | [tools/componentizer/component_link/native_argument_requirements.h](../tools/componentizer/component_link/native_argument_requirements.h) | Shared native argument requirements definitions for component link. |
 | native_array_shapes.h | [tools/componentizer/component_link/native_array_shapes.h](../tools/componentizer/component_link/native_array_shapes.h) | Shared native array shapes definitions for component link. |
-| native_component.cpp | [tools/componentizer/component_link/native_component.cpp](../tools/componentizer/component_link/native_component.cpp) | Package compiler-selected resident bodies as one ordinary libbpf object. |
+| native_component.cpp | [tools/componentizer/component_link/native_component.cpp](../tools/componentizer/component_link/native_component.cpp) | Package compiler-selected resident bodies as one libbpf object; retain callable native identities independently of text bindings. |
 | native_context_requirements.h | [tools/componentizer/component_link/native_context_requirements.h](../tools/componentizer/component_link/native_context_requirements.h) | Shared native context requirements definitions for component link. |
 | native_entry_abi.h | [tools/componentizer/component_link/native_entry_abi.h](../tools/componentizer/component_link/native_entry_abi.h) | Read-only planning for the existing L1 native-entry ABI. This examines the emitted BTF, not the source DI signature: memory-contract lowering can change a pointer's representation after the source register audit. The kernel still checks ... |
 | native_entry_addresses.h | [tools/componentizer/component_link/native_entry_addresses.h](../tools/componentizer/component_link/native_entry_addresses.h) | Shared native entry addresses definitions for component link. |
@@ -2323,7 +2323,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 |---|---|---|
 | api.py | [runtime/link/api.py](../runtime/link/api.py) | Expose the component catalog, BPF component versions, links and staged native versions as one library. |
 | autobind.md | [runtime/link/autobind.md](../runtime/link/autobind.md) | Documentation: Automatic binding (L9, in progress) |
-| btf_slots.h | [runtime/link/btf_slots.h](../runtime/link/btf_slots.h) | Resolve provider-BTF callback paths and share operations-map layout and value preparation between component and image loaders. |
+| btf_slots.h | [runtime/link/btf_slots.h](../runtime/link/btf_slots.h) | Resolve provider-BTF callback paths and callable prototype names; share operations-map layout and value preparation between both loaders. |
 | cgroup_rule.c | [runtime/link/cgroup_rule.c](../runtime/link/cgroup_rule.c) | Implement cgroup rule in link. |
 | cgroup_rule.h | [runtime/link/cgroup_rule.h](../runtime/link/cgroup_rule.h) | A verified predicate over the operation's cgroup ancestry. The cgroup FD supplies a scalar context key; it is never a version attachment target. |
 | compatibility.py | [runtime/link/compatibility.py](../runtime/link/compatibility.py) | Compare source effects before publishing native or eBPF versions. |

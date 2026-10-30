@@ -162,12 +162,15 @@ def test_dynamic_callback_stores_keep_the_private_holder_closure(tmp_path):
 
 
 @pytest.mark.parametrize('native_flags',[[],['-gdwarf-4']])
-def test_static_table_bindings_follow_native_source_storage(tmp_path,native_flags):
+@pytest.mark.parametrize('methods',[False,True,'swap'])
+def test_static_table_bindings_follow_native_source_storage(tmp_path,native_flags,methods):
     source=ROOT/'runtime/tests/generated_operations.bpf.c'
     flags=['clang-18','-O2','-g','-DSOURCE_DISCOVERY','-DSOURCE_TABLE','-DSOURCE_NESTED_TABLE',
            '-DSOURCE_LOCAL_TABLE','-I'+str(ROOT/'kernel/tools/include/uapi'),
            '-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
-    subprocess.run([*flags,*native_flags,'-DSOURCE_NATIVE','-DSOURCE_NATIVE_TABLE_NAMES',
+    names=['-DSOURCE_NATIVE_METHOD_NAMES'] if methods else []
+    if methods=='swap':names.append('-DSOURCE_NATIVE_METHOD_SWAP')
+    subprocess.run([*flags,*native_flags,*names,'-DSOURCE_NATIVE','-DSOURCE_NATIVE_TABLE_NAMES',
                     '-fno-pie','-no-pie',source,'-o',tmp_path/'native'],check=True)
     subprocess.run([tmp_path/'native'],check=True)
     subprocess.run([*flags,'-target','bpf','-emit-llvm','-c',source,
@@ -180,3 +183,7 @@ def test_static_table_bindings_follow_native_source_storage(tmp_path,native_flag
     assert {b['table'] for b in table['bindings']}=={'v_ops_native_callbacks'}
     assert {t['symbol'] for t in table['operations_tables']}=={'v_ops_native_callbacks'}
     assert table['replaceable'] and not table['unbound_entries']
+    assert table['callable_bindings']==[
+        dict(function='v_ops_'+name,target='v_ops_'+('step' if name=='other' else 'other')
+             if methods=='swap' else ('v_ops_native_' if methods else 'v_ops_')+name)
+        for name in ('other','step')]

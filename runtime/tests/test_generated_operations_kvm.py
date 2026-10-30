@@ -6,15 +6,16 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import shlex
 
 import pytest
 from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image', 'dynamic', 'bindings'])
+@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image', 'dynamic', 'bindings', 'callbacks'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
@@ -26,16 +27,16 @@ def test_generated_operations(request,tmp_path,mode):
     files={name:inputs/source for name,source in dict(controller='controller',
         **{'fixture.ko':'fixture.ko','first.o':'v_ops_step-330.o','next.o':'v_ops_step-3330.o','other.o':'v_ops_other-330.o'}).items()}
     if mode=='objects':files['bpftool']=inputs/'bpftool'
-    if mode in ('image','dynamic','bindings'):
+    if mode in ('image','dynamic','bindings','callbacks'):
         files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko','image-link':inputs/'image-link'}
-        for directory in (['image','bad-image','conflict-image'] if mode=='image' else ['image','missing-target-image','bad-target-image'] if mode=='bindings' else ['image']):
+        for directory in (['image','bad-image','conflict-image'] if mode in ('image','callbacks') else ['image','missing-target-image','bad-target-image'] if mode=='bindings' else ['image']):
             for path in (inputs/directory).iterdir():
                 if path.is_file():files[directory+'/'+path.name]=path
 
     command = '''/controller @MODE@ > /output/controller.stdout 2> /output/controller.stderr
 rc=$?
 echo "$rc" > /output/controller.rc'''
-    if mode=='image':
+    if mode in ('image','callbacks'):
         command = '''/bin/busybox mount -t cgroup2 none /sys/fs/cgroup
 /bin/busybox mkdir /sys/fs/cgroup/image-table
 /controller --observe 37 49 native-checks.csv > /output/native.stdout 2> /output/native.stderr
@@ -53,6 +54,17 @@ for attempt in bad-image conflict-image; do
 done
 echo "$native_rc" > /output/native.rc
 echo "$restored_rc" > /output/restored.rc'''
+    if mode=='callbacks':
+        catalog=json.loads((inputs/'catalog.json').read_text())
+        table=next(c for c in catalog['components'] if c['kind']=='operations')
+        bindings=[next(b for b in reversed(table['bindings']) if b['function']==name)
+                  for name in ('v_ops_step','v_ops_other')]
+        invocation=['/controller','--component-image','/image/object-0.o',bindings[0]['table']]
+        for b in bindings:invocation.extend([b['slot'],b['function']])
+        invocation.extend(next(c['target'] for c in table['callable_bindings'] if c['function']==b['function'])
+                          for b in bindings)
+        command += '\n'+shlex.join(invocation)+' > /output/component.stdout 2> /output/component.stderr\n'
+        command += 'echo "$?" > /output/component.rc\n'
     if mode in ('dynamic','bindings'):
         command = '''/controller @DYNAMIC@ > /output/controller.stdout 2> /output/controller.stderr
 rc=$?
@@ -84,7 +96,7 @@ done
 echo "$module_rc" > /output/rmmod.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 exit "$module_rc"
-'''.replace('@COMMAND@', command).replace('@MODE@', {'objects':'','table':'--table-entry','mapping':'--mapping-entry','image':'','dynamic':'','bindings':''}[mode]).replace('@DYNAMIC@', '--dynamic-bindings' if mode=='bindings' else '--dynamic-lifetime')
+'''.replace('@COMMAND@', command).replace('@MODE@', {'objects':'','table':'--table-entry','mapping':'--mapping-entry','image':'','dynamic':'','bindings':'','callbacks':''}[mode]).replace('@DYNAMIC@', '--dynamic-bindings' if mode=='bindings' else '--dynamic-lifetime')
     (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch),indent=2)+'\n')
     guest(tmp_path,raw,image,files,launch,'run',memory_mib=2048,timeout_seconds=180,retire_staging=True)
     def read(name):return gzip.decompress((raw/'run'/(name+'.gz')).read_bytes()).decode()
@@ -115,7 +127,12 @@ exit "$module_rc"
         assert 'restored_dynamic,37,49\n' in log
         assert 'verified rejection\t'+target+'\t' in read('controller.stderr')
         return
-    if mode=='image':
+    if mode in ('image','callbacks'):
+        if mode=='callbacks':
+            assert read('component.rc').strip()=='0',read('component.stderr')
+            checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
+            assert checks and all(c['passed']=='1' for c in checks)
+            assert {'component_verified','component_selected','component_restored','component_original_address','component_no_patch_entry','component_load_prototype'} <= {c['check'] for c in checks}
         for phase in ['native','selected','restored','bad-image','conflict-image']:
             checks=list(csv.DictReader(io.StringIO(read(phase+'-checks.csv'))))
             assert checks and all(c['passed']=='1' for c in checks)

@@ -76,3 +76,43 @@ int main(int argc, char **argv) {
                     '-I' + str(library.parent.parent / 'uapi'), library,
                     '-lelf', '-lz', '-lzstd', '-o', executable], check=True)
     subprocess.run([executable, image], check=True)
+
+
+def test_callable_names_use_their_own_btf_tags(tmp_path):
+    source=tmp_path/'callables.c'
+    source.write_text(r'''#include "btf_slots.h"
+#include <assert.h>
+int main(void) {
+ struct btf *native=btf__new_empty(),*program=btf__new_empty();
+ assert(!libbpf_get_error(native)&&!libbpf_get_error(program));
+ int integer=btf__add_int(native,"long",8,BTF_INT_SIGNED);
+ int prototype=btf__add_func_proto(native,integer);
+ int native_prototype=prototype;
+ int target=btf__add_func(native,"native_method",BTF_FUNC_GLOBAL,prototype);
+ assert(target>0);
+ integer=btf__add_int(program,"long",8,BTF_INT_SIGNED);
+ prototype=btf__add_func_proto(program,integer);
+ int function=btf__add_func(program,"source_method",BTF_FUNC_GLOBAL,prototype);
+ int peer=btf__add_func(program,"peer",BTF_FUNC_GLOBAL,prototype);
+ assert(function>0&&peer>0);
+ assert(rt_btf_callable_target(native,program,"source_method")==-ENOENT);
+ /* Another method's name or same prototype cannot redirect this method. */
+ assert(btf__add_decl_tag(program,"component.target/native_method",peer,-1)>0);
+ assert(rt_btf_callable_target(native,program,"source_method")==-ENOENT);
+ assert(btf__add_decl_tag(program,"component.target/absent",function,-1)>0);
+ assert(rt_btf_callable_target(native,program,"source_method")==-ENOENT);
+ assert(btf__add_decl_tag(program,"component.target/native_method",function,-1)>0);
+ assert(rt_btf_callable_target(native,program,"source_method")==target);
+ assert(rt_btf_callable_target(native,program,"missing")==-ENOENT);
+ assert(rt_btf_callable_target(native,NULL,"native_method")==target);
+ int exact=btf__add_func(native,"source_method",BTF_FUNC_GLOBAL,native_prototype);
+ assert(exact>0&&rt_btf_callable_target(native,program,"source_method")==target);
+ btf__free(program);btf__free(native);return 0;
+}
+''')
+    binary=tmp_path/'callables';library=libbpf()
+    subprocess.run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,
+                    '-I'+str(ROOT/'runtime/link'),'-I'+str(ROOT/'kernel/tools/lib'),
+                    '-I'+str(library.parent.parent/'uapi'),library,
+                    '-lelf','-lz','-lzstd','-o',binary],check=True)
+    subprocess.run([binary],check=True)

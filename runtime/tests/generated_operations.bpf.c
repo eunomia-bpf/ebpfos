@@ -9,6 +9,15 @@
 #else
 #define CALLBACK __attribute__((noinline))
 #endif
+#if defined(SOURCE_NATIVE) && defined(SOURCE_NATIVE_METHOD_NAMES)
+#ifdef SOURCE_NATIVE_METHOD_SWAP
+long v_ops_step(long value) __asm__("v_ops_other");
+long v_ops_other(long value) __asm__("v_ops_step");
+#else
+long v_ops_step(long value) __asm__("v_ops_native_step");
+long v_ops_other(long value) __asm__("v_ops_native_other");
+#endif
+#endif
 CALLBACK long v_ops_step(long value) { return value+STEP; }
 CALLBACK long v_ops_other(long value) { return value+440; }
 #if defined(SOURCE_TABLE) || defined(SOURCE_DYNAMIC_HOLDER)

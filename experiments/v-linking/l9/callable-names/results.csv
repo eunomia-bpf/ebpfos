@@ -1,0 +1,9 @@
+control,result,evidence
+Source-name-only load lookup,reproduced failure,results/autobind-l9/callback-name-baseline-kvm
+Callable identity discovered without text bindings,pass,results/autobind-l9/callback-name-final-unit.log
+Only the method own tags select its native prototype,pass,results/autobind-l9/callback-name-final-unit.log
+Callable metadata preserves executable bytes,pass,results/autobind-l9/callback-name-code-bytes-unit.log
+Image and component API with renamed callbacks,"pass, verified eBPF",results/autobind-l9/callback-name-final-kvm
+Permuted native names and actual attach prototypes,"pass, verified eBPF",results/autobind-l9/swapped-callback-final-kvm
+Legacy objects without callable aliases,"pass, verified eBPF",results/autobind-l9/callback-name-legacy-kvm
+"Original addresses, rollback, failed fields and module release",pass,results/autobind-l9/callback-name-final-kvm

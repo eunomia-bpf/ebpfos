@@ -30,6 +30,15 @@ struct v_operations {
 #endif
  long (*other)(long);
 };
+#ifdef V_OPS_METHOD_NAMES
+#ifdef V_OPS_METHOD_SWAP
+long v_ops_step(long value) __asm__("v_ops_other");
+long v_ops_other(long value) __asm__("v_ops_step");
+#else
+long v_ops_step(long value) __asm__("v_ops_native_step");
+long v_ops_other(long value) __asm__("v_ops_native_other");
+#endif
+#endif
 BODY long v_ops_step(long value) { return value + 30; }
 BODY long v_ops_other(long value) { return value + 40; }
 BODY long v_ops_step_v1(long value) { return value + 330; }

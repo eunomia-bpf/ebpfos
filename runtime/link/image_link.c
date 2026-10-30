@@ -380,7 +380,15 @@ static int load_object_attempt(struct object *object)
   }
   if (bpf_program__type(program) == BPF_PROG_TYPE_TRACING &&
       bpf_program__expected_attach_type(program) == BPF_TRACE_REPLACE) {
-   rc = bpf_program__set_attach_target(program, 0, entry->target);
+   const char *target = entry->target;
+   if (entry->table_only) {
+    int id = entry->target_id ?: rt_btf_callable_target(source_types, bpf_object__btf(object->bpf), target);
+    const struct btf_type *function = id > 0 ? btf__type_by_id(source_types, id) : NULL;
+    if (function && btf_is_func(function)) {
+     entry->target_id = id;target = btf__name_by_offset(source_types, function->name_off);
+    }
+   }
+   rc = bpf_program__set_attach_target(program, 0, target);
    if (rc) return rc;
   }
  }

@@ -10,6 +10,29 @@
 #include <stdint.h>
 #include <string.h>
 
+/* A table method has a callable identity even without a native text target.
+ * The shared packager retains its actual native names in existing BTF tags.
+ * This only chooses the load prototype; kernel ABI/context checks still decide
+ * every table publication. Never infer a method by a matching prototype alone. */
+static inline int rt_btf_callable_target(const struct btf *native,
+ const struct btf *program, const char *source)
+{
+ int direct = btf__find_by_name_kind(native, source, BTF_KIND_FUNC);
+ if (!program) return direct;
+ int function = btf__find_by_name_kind(program, source, BTF_KIND_FUNC);
+ if (function < 0) return direct;
+ for (uint32_t id = 1; id < btf__type_cnt(program); ++id) {
+  const struct btf_type *tag = btf__type_by_id(program, id);
+  if (!btf_is_decl_tag(tag) || tag->type != (uint32_t)function ||
+      btf_decl_tag(tag)->component_idx != -1) continue;
+  const char *name = btf__name_by_offset(program, tag->name_off);
+  if (strncmp(name, "component.target/", 17)) continue;
+  int target = btf__find_by_name_kind(native, name + 17, BTF_KIND_FUNC);
+  if (target >= 0) return target;
+ }
+ return direct;
+}
+
 static inline int rt_btf_path_index(const char *text, size_t length, uint32_t *out)
 {
  uint32_t value = 0;

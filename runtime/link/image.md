@@ -170,6 +170,15 @@ clang-18 -O2 -g -static -std=gnu11 -Wall -Wextra -Werror \
   LIBBPF_ARCHIVE -lelf -lz -lzstd -lpthread -o image-link
 ```
 
+`callable_bindings` records a method's native callable definitions independently
+of text publication. The packager retains those identities in existing
+`component.target` BTF tags, including table-only methods. Both loaders use the
+same provider-BTF resolver for load prototypes. An alias on that method takes
+precedence when its source spelling names another native function; neither a
+matching prototype nor another method's tag establishes identity. These tags
+grant no verifier permission, and `entry_bindings` still alone selects text
+targets.
+
 Discovered `entry_bindings` supply the actual native target names. A source
 entry may have several surviving native definitions. Repeated object/program
 rows in `image.tsv` share one program load and tier decision, while every native

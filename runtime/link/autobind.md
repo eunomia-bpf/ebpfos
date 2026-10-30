@@ -35,6 +35,11 @@ reuses source-storage recovery for initialized static table bindings. Their
 native names survive module BTF encoding for relocatable ELF inputs; the
 verified methods publish through the same per-view path without owner handoff.
 
+The [callable-name PoC](../../experiments/v-linking/l9/callable-names/analysis.md)
+keeps native callable identities independently of text entries. Renamed and
+permuted callback names load through one shared provider-BTF resolver in the
+image and component-version paths, with verified eBPF table methods.
+
 The current [mapping experiment](../../experiments/v-linking/l9/mapping/analysis.md)
 remains uncommitted in the kernel. Synchronous real-path selection, composition,
 rollback and release pass KVM. The full acceptance arm fails deferred origin

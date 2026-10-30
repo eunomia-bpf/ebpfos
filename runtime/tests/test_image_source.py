@@ -327,3 +327,38 @@ def test_source_entry_bindings_publish_every_native_definition(tmp_path):
     data=Path(entries[0]['object']).read_bytes()
     assert b'component.target/native_primary\0' in data
     assert b'component.target/native_peer\0' in data
+
+
+def test_table_callables_keep_native_identity_without_text_bindings(tmp_path):
+    source=tmp_path/'methods.c'
+    source.write_text('long method(long x){return x+1;}')
+    ir=tmp_path/'methods.bc'
+    subprocess.run(['clang-18','-target','bpf','-g','-O2','-emit-llvm','-c',source,'-o',ir],check=True)
+    component=dict(id='operations:table',members=['method'],entry_points=['method'],
+                   entry_bindings=[],callable_bindings=[dict(function='method',target='native_method')],
+                   operations_tables=[dict(symbol='table',path='')],
+                   bindings=[dict(table='table',slot='call',function='method')])
+    output=tmp_path/'image'
+    entries,native=compile_components(Components(dict(components=[component])),ir,output,
+        extractor=build('whole_kernel/trusted_component.cpp'),
+        lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
+        storage=['opt-18','-passes=verify','{input}','-o','{output}'],
+        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'))
+    assert not native and len(entries)==1
+    entry=entries[0]
+    assert entry['target']=='method' and entry['text_target'] is False
+    assert (output/'image.tsv').read_text().split('\t')[-1].strip()=='table'
+    assert b'component.target/native_method\0' in Path(entry['object']).read_bytes()
+    # Callable-name metadata must not add an instruction to the method or
+    # its existing load adapter. Compare the backend's executable sections.
+    from tools.componentizer.tests.test_elf_types import sections
+    legacy={k:v for k,v in component.items() if k!='callable_bindings'}
+    before,_=compile_components(Components(dict(components=[legacy])),ir,tmp_path/'without-alias',
+        extractor=build('whole_kernel/trusted_component.cpp'),
+        lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
+        storage=['opt-18','-passes=verify','{input}','-o','{output}'],
+        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'))
+    _,original=sections(Path(before[0]['object']).read_bytes())
+    _,aliased=sections(Path(entry['object']).read_bytes())
+    assert {n:d for n,(h,d) in original.items() if h[2]&4}=={
+        n:d for n,(h,d) in aliased.items() if h[2]&4}

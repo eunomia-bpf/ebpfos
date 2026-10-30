@@ -163,13 +163,15 @@ static int packageIR(const char *catalog, const char *input, const char *output)
     ebpfos::normalizeDebugLinkage(*function);
     component_link::describePrivateSubprogram(*function);
   }
-  if(auto *bindings=component->getArray("entry_bindings")) {
+  {
     std::map<std::string,SmallVector<Metadata *,4>> tags;
-    for(auto &value:*bindings) {
+    std::set<std::pair<std::string,std::string>> seen;
+    for(auto key:{"entry_bindings","callable_bindings"})
+    if(auto *bindings=component->getArray(key))for(auto &value:*bindings) {
       auto *binding=value.getAsObject();if(!binding)return 2;
       auto name=text(*binding,"function"),target=text(*binding,"target");
       if(!entries.count(name)){errs()<<"target binding is not an entry\n";return 2;}
-      if(name==target||nativeEntries.count(name))continue;
+      if(name==target||nativeEntries.count(name)||!seen.emplace(name,target).second)continue;
       tags[name].push_back(MDNode::get(context,{MDString::get(context,"btf_decl_tag"),
         MDString::get(context,"component.target/"+target)}));
     }
