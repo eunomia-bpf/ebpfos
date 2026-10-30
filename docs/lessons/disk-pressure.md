@@ -722,3 +722,10 @@ existing input-retention helper instead of copying each lowered unit. Remove a
 previous destination before retaining a new input, so replacing a producer
 cannot overwrite another retained inode. Unit controls and real startup AOT
 KVM comparison pass; active source compilation and uncited results remain.
+The same source compiler now places regenerable extracted copies on node
+scratch by default, retaining the configured modules in the workspace. Unique
+scratch directories preserve an earlier input when its producer is rerun;
+lowered inputs and objects remain durable. Repeated-producer unit controls and
+the source-cache startup KVM comparison pass. Completed extraction copies from
+the active earlier run were relocated without changing ongoing stage outputs
+or deleting raw evidence.

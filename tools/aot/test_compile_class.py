@@ -10,10 +10,14 @@ import sys
 from tests.toolchain import build
 
 
-def test_current_stages_compile_the_source_set_with_its_own_native_layout(tmp_path):
+def test_current_stages_compile_the_source_set_with_its_own_native_layout(tmp_path, monkeypatch):
     root = Path(__file__).resolve().parents[2]
     sys.path.insert(0, str(root/'tools/eval/whole_image'))
     import run as runner
+
+    scratch = tmp_path/'scratch'
+    scratch.mkdir()
+    monkeypatch.setenv('TMPDIR', str(scratch))
 
     compiler = tmp_path/'compiler'
     compiler.mkdir()
@@ -81,6 +85,10 @@ no:
     assert all((output/row['id']/'lowered.bc').is_file() for row in completed)
     assert all({p.name for p in (output/row['id']).glob('*.bc')} ==
                {'source.bc', 'lowered.bc'} for row in completed)
+    sources = [output/row['id']/'source.bc' for row in rows]
+    assert all(path.is_symlink() and path.resolve().is_relative_to(scratch)
+               for path in sources)
+    originals = {path.resolve(): path.read_bytes() for path in sources}
     failed = next(row for row in rows if row['function'] == 'invalid_source')
     assert failed['object'] == ''
     assert (output/failed['id']/'logs/source-control.pipeline-bug.json').is_file()
@@ -90,6 +98,7 @@ no:
     # A backend-only repair must not replay extraction or source passes. The
     # earlier source rejection remains visible while all emitted bodies are
     # rebuilt from their actual retained backend inputs.
+    extractor_text = extractor.read_text()
     extractor.unlink()
     for row in completed:
         Path(row['object']).unlink()
@@ -101,6 +110,14 @@ no:
     assert all(Path(row['object']).is_file() for row in completed)
     assert all(list((output/row['id']/'logs').glob('before-*-codegen.gz'))
                for row in completed)
+    extractor.write_text(extractor_text)
+    extractor.chmod(0o755)
+    subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel',
+                    'compile-source', '--source', ir, '--compiler', compiler,
+                    '--native', native, '--output', output],
+                   cwd=root, check=True, timeout=45)
+    assert all(path.read_bytes() == data for path, data in originals.items())
+    assert all(path.resolve() not in originals for path in sources)
 
 
 def test_extracted_local_types_and_shared_globals_keep_source_meaning(tmp_path):

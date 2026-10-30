@@ -15,3 +15,6 @@ shared_debug_startup_boot,pass: native/AOT BusyBox and virtio output matches,res
 native_capture_scratch_retirement,pass: optimized IR and matching native object remain usable after saved stages are removed,results/rung1-minimal/durable-input-retention-units.log
 retained_input_replacement,pass: packaged source keeps its earlier bytes when a producer is replaced,results/rung1-minimal/durable-input-retention-units.log
 retained_input_startup_boot,pass: native/AOT BusyBox and virtio output matches,results/rung1-minimal/pinned-startup-native-aot
+node_source_cache,pass: extracted inputs use selected scratch and earlier bytes survive producer replacement,results/rung1-minimal/node-source-cache-units.log
+node_source_cache_export,pass: configured non-LTO startup sources export through the native verifier/JIT,results/rung1-minimal/node-source-cache-export
+node_source_cache_boot,pass: native/AOT BusyBox and virtio output matches,results/rung1-minimal/node-source-cache-native-aot

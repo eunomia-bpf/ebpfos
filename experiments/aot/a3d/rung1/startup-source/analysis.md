@@ -39,6 +39,7 @@ and comparisons are retained at the locations in results.csv.
 | Native and startup AOT image links | Complete through normal Kbuild |
 | Unsupported named-register intrinsics | Original upstream backend diagnostic is a normal body failure; supported bodies still emit |
 | Native capture and packaging storage | Durable inputs survive intermediate retirement and later producer replacement |
+| Extracted source scratch | Node scratch holds immutable copies; rerunning the producer preserves the earlier input |
 | Debug type sharing | Local type layouts and shared-global behavior retain their source meaning |
 | Backend-only re-emission | Retained terminal IR is reused; source failures and earlier raw diagnostics survive |
 | Separate native and AOT KVM boots | BusyBox and virtio output matches |
@@ -95,6 +96,19 @@ the earlier input inode and bytes. Focused controls exercise both properties;
 the retained-input startup image still matches native in KVM. Superseded link
 products and old compiler binaries were also removed from this lane's inputs.
 The active full source run and every raw result were retained.
+
+The source compiler also puts its regenerable extracted copies under `TMPDIR`
+(default `/var/tmp`) instead of duplicating the configured source set on the
+shared workspace. Each invocation uses a fresh scratch directory, and each
+unit's `source.bc` is a link to its immutable extracted input. The configured
+modules, lowered inputs and emitted objects remain with the image inputs.
+The unit control reruns the same producer and confirms that its earlier source
+bytes remain unchanged. All configured non-LTO startup sources compile through
+this path, export through the native KVM verifier/JIT and replace their bodies
+in the ordinary image link. Separate native/AOT boots still match BusyBox and
+virtio output. The active full source run continues with its earlier producer;
+its closed source copies were relocated to node scratch while ongoing outputs
+and raw results were preserved.
 
 ## Limits
 

@@ -32,6 +32,10 @@ Completed extractor outputs enter those existing compiler workers immediately;
 compiler results do not wait for the remaining module to be extracted.
 The extractor remaps function scopes and values while sharing unchanged source
 debug types, then retains the output's live compile units.
+Extracted source copies use node scratch (`TMPDIR`, default `/var/tmp`);
+the configured modules stay with the image inputs. Each invocation gets its
+own scratch directory, and `source.bc` refers to its immutable extracted input.
+Retained lowered inputs and emitted objects remain in the compilation output.
 `census.py --census COMPILATION_DIRECTORY` consumes `compilation.json` and the
 retained lowered inputs through the existing packaging and export path. A
 failure before backend emission stays a pipeline failure; an actual backend

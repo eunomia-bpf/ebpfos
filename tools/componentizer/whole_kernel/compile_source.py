@@ -8,9 +8,11 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 import csv
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
@@ -39,12 +41,20 @@ def compile_source(source, compiler, native, output, jobs=2, reemit_codegen=Fals
     target.unlink(missing_ok=True)
     target.symlink_to(Path(native).resolve())
     def units():
+        # The canonical configured modules stay with the image inputs. Their
+        # per-function copies are regenerable scratch, not another workspace
+        # copy of the whole source set. A fresh directory preserves inputs
+        # referenced by a previous preparation when this producer is rerun.
+        extracted_root = Path(tempfile.mkdtemp(
+            prefix='compiler-source-', dir=os.environ.get('TMPDIR', '/var/tmp')))
         for index, source in enumerate(sources):
-            extracted = output/'source' if len(sources) == 1 else output/'source'/str(index)
+            extracted = extracted_root if len(sources) == 1 else extracted_root/str(index)
             command = [str(compiler/'units'), '--input', str(source), '--out', str(extracted),
                        '--native-pointer-results']
             log = output/('extract.log' if len(sources) == 1 else f'extract-{index}.log')
             with log.open('w') as stream, ExitStack() as resources:
+                stream.write(json.dumps(dict(argv=command))+'\n')
+                stream.flush()
                 process = resources.enter_context(subprocess.Popen(
                     command, stdout=subprocess.PIPE, stderr=stream, text=True))
                 resources.enter_context(process.stdout)
@@ -89,10 +99,11 @@ def compile_source(source, compiler, native, output, jobs=2, reemit_codegen=Fals
                     log.rename(log.with_name('before-'+stamp+'-'+name))
             planned = []
         else:
-            # The extractor and this directory are owned by the same run.
-            # Move its unit instead of retaining another complete copy.
+            # Keep the immutable scratch input through its existing name.
+            # Replacing a producer must not alter an earlier input snapshot.
             source = folder/'source.bc'
-            row['input'].replace(source)
+            source.unlink(missing_ok=True)
+            source.symlink_to(row['input'])
         try:
             stage, message, obj = runner.lower(compiler, source, folder, folder/'logs', planned)
         except PipelineBug as error:
