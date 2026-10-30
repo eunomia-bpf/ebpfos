@@ -82,10 +82,19 @@ def test_native_sequence_export_sections(tmp_path, pattern, table):
             assert address + 4 + second == target.header[3]
 
 
-def test_native_sequence_generic_sections(tmp_path):
-    from runtime.tests.fixtures.asmjit import make_generic_records
+@pytest.mark.parametrize('data_only', [False, True])
+def test_native_sequence_generic_sections(tmp_path, monkeypatch, data_only):
+    from runtime.tests.fixtures import asmjit
 
-    make_generic_records(tmp_path)
+    if data_only:
+        # A statement may define storage and records without emitting a single
+        # inline instruction. The following statement still references it.
+        monkeypatch.setattr(asmjit, 'GENERIC_ASSEMBLY', [
+            asmjit.GENERIC_ASSEMBLY[0].replace('mfence\n', ''),
+            asmjit.GENERIC_ASSEMBLY[1],
+        ])
+
+    asmjit.make_generic_records(tmp_path)
     blob = (tmp_path / '5.records').read_bytes()
     code, sequences, cursor = bytearray(b'\xcc' * 16), [], 0
     for insn in range(2):
