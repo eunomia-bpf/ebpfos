@@ -231,6 +231,12 @@ the existing C checker. The guest executes that metadata checker, not an
 unsafe source body, and this does not demonstrate whole-image admission.
 Raw failing controls are `results/verifier-f8-sleep/before.log` and
 `results/verifier-f8-sleep/nested-before.log`.
+The [call-summary control](../../experiments/formal-f8-call-blocking-states/analysis.md)
+finds the same loss across a call: a may-sleep bit before exit releases rejects
+unlock-then-sleep, while exit-only ownership hides a transient callee lock.
+Retain the union of held resources across all blocking sites and keep inherited
+release/reacquire losses. The unchanged C checker checks the resulting
+permissions; the Lean union/frame lemmas assume faithful source transfer.
 
 
 The [empty compiler-barrier control](../../experiments/formal-f8-empty-barriers/analysis.md)

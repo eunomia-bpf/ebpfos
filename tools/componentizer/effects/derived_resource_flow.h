@@ -15,6 +15,12 @@ struct ResourceAction {
  // A get-reference action requires its parent before acquiring the new token.
  std::string parent;
 };
+// One resource-state transfer shared by inference, observations and exports.
+inline void transferResource(std::set<std::string> &held,const ResourceAction &a) {
+ if(a.kind==ResourceAction::Acquire)held.insert(a.resource);
+ else if(a.kind==ResourceAction::Release)held.erase(a.resource);
+ else if(a.kind==ResourceAction::Unknown)held.clear();
+}
 struct ResourceBlock {
  unsigned id;
  std::vector<ResourceAction> actions;
@@ -56,11 +62,7 @@ inline ResourceFlow resourceFlow(const std::vector<ResourceBlock> &blocks,unsign
   }
  }
  auto transfer=[](std::set<std::string> held,const ResourceBlock &block) {
-  for(auto &a:block.actions) {
-   if(a.kind==ResourceAction::Acquire)held.insert(a.resource);
-   else if(a.kind==ResourceAction::Release)held.erase(a.resource);
-   else if(a.kind==ResourceAction::Unknown)held.clear();
-  }
+  for(auto &a:block.actions)transferResource(held,a);
   return held;
  };
  // Infer entry requirements by repeated must analysis. Each outer pass adds
@@ -90,9 +92,7 @@ inline ResourceFlow resourceFlow(const std::vector<ResourceBlock> &blocks,unsign
     if(a.kind==ResourceAction::Require || a.kind==ResourceAction::Release)
      if(!held.count(a.resource))required.insert(a.resource);
     if(a.kind==ResourceAction::Acquire && !a.parent.empty() && !held.count(a.parent))required.insert(a.parent);
-    if(a.kind==ResourceAction::Acquire)held.insert(a.resource);
-    else if(a.kind==ResourceAction::Release)held.erase(a.resource);
-    else if(a.kind==ResourceAction::Unknown)held.clear();
+    transferResource(held,a);
    }
   }
   if(required==result.required)break;
@@ -108,10 +108,10 @@ inline ResourceFlow resourceFlow(const std::vector<ResourceBlock> &blocks,unsign
    case ResourceAction::Acquire:
     if(held.count(a.resource))result.errors.push_back("resource acquired while held: "+a.resource);
     if(!a.parent.empty() && !held.count(a.parent))result.errors.push_back("reference parent not held: "+a.parent);
-    held.insert(a.resource);break;
+    break;
    case ResourceAction::Release:
     if(!held.count(a.resource))result.errors.push_back("release without ownership: "+a.resource);
-    held.erase(a.resource);break;
+    break;
    case ResourceAction::Require:
     if(!held.count(a.resource))result.errors.push_back("required resource unavailable: "+a.resource);
     break;
@@ -120,8 +120,9 @@ inline ResourceFlow resourceFlow(const std::vector<ResourceBlock> &blocks,unsign
     if(held.count(a.resource))result.errors.push_back("excluded resource held: "+a.resource);
     break;
    case ResourceAction::Sleep:result.maySleep=true;break;
-   case ResourceAction::Unknown:result.errors.push_back("source effect unresolved");held.clear();break;
+   case ResourceAction::Unknown:result.errors.push_back("source effect unresolved");break;
    }
+   transferResource(held,a);
   }
   if(graph.at(id)->successors.empty()) {
    if(hasExit && held!=exitState)result.errors.push_back("source returns have different resource effects");

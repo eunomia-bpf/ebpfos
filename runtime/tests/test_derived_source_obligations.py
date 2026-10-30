@@ -572,3 +572,105 @@ def test_shared_context_metadata_matches_both_annotation_modes(request, contract
         effects = declared(rows, name)
         assert len(effects) == (1 if name == 'attempt' else arity)
         assert all(effect['operation'] == operation and effect['shared'] for effect in effects)
+
+
+@pytest.fixture(scope='module')
+def source_blocking_contracts(artifacts):
+    work, _ = artifacts
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    source, facts = work/'blocking.c', work/'blocking.source-facts.json'
+    source.write_text(r'''
+#define might_sleep() do {} while (0)
+struct raw_spinlock { int value; };
+struct mutex { int value; };
+struct owner { struct raw_spinlock spin; struct mutex mutex; };
+extern int condition;
+extern void hold(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_acquire:p")));
+extern void drop(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_release:p")));
+extern void mhold(struct mutex *p) __attribute__((btf_decl_tag("context_acquire:p")));
+extern void mdrop(struct mutex *p) __attribute__((btf_decl_tag("context_release:p")));
+void drop_wait(struct raw_spinlock *p) { drop(p); might_sleep(); }
+void wait_drop(struct raw_spinlock *p) { might_sleep(); drop(p); }
+void local_wait(struct raw_spinlock *p) { hold(p); might_sleep(); drop(p); }
+void branch_drop_wait(struct raw_spinlock *p) { drop(p); if(condition) might_sleep(); }
+void branch_wait_drop(struct raw_spinlock *p) { if(condition) might_sleep(); drop(p); }
+void mixed_wait(struct raw_spinlock *p) {
+ if(condition) { might_sleep(); drop(p); } else { drop(p); might_sleep(); }
+}
+void loop_drop_wait(struct raw_spinlock *p) { drop(p); do { might_sleep(); } while(condition); }
+void loop_wait_drop(struct raw_spinlock *p) { do { might_sleep(); } while(condition); drop(p); }
+void drop_mutex(struct owner *p) { drop(&p->spin); mhold(&p->mutex); mdrop(&p->mutex); }
+void mutex_drop(struct owner *p) { mhold(&p->mutex); mdrop(&p->mutex); drop(&p->spin); }
+void wait_only(void) { might_sleep(); }
+void restore_wait(struct raw_spinlock *p) { drop(p); might_sleep(); hold(p); }
+void good(struct raw_spinlock *p) { hold(p); drop_wait(p); }
+void bad(struct raw_spinlock *p) { hold(p); wait_drop(p); }
+void bad_local(struct raw_spinlock *p) { local_wait(p); }
+void good_branch(struct raw_spinlock *p) { hold(p); branch_drop_wait(p); }
+void bad_branch(struct raw_spinlock *p) { hold(p); branch_wait_drop(p); }
+void bad_mixed(struct raw_spinlock *p) { hold(p); mixed_wait(p); }
+void good_loop(struct raw_spinlock *p) { hold(p); loop_drop_wait(p); }
+void bad_loop(struct raw_spinlock *p) { hold(p); loop_wait_drop(p); }
+void good_mutex(struct owner *p) { hold(&p->spin); drop_mutex(p); }
+void bad_mutex(struct owner *p) { hold(&p->spin); mutex_drop(p); }
+void bad_frame(struct raw_spinlock *p) { hold(p); wait_only(); drop(p); }
+void good_nested(struct raw_spinlock *p) { good(p); }
+void bad_nested(struct raw_spinlock *p) { bad_local(p); }
+void good_cycle(struct raw_spinlock *p) { hold(p); restore_wait(p); drop(p); }
+void lifetime(struct raw_spinlock *p) { restore_wait(p); }
+struct file_operations {
+ void (*good)(struct raw_spinlock *); void (*bad)(struct raw_spinlock *);
+ void (*bad_local)(struct raw_spinlock *); void (*good_branch)(struct raw_spinlock *);
+ void (*bad_branch)(struct raw_spinlock *); void (*bad_mixed)(struct raw_spinlock *);
+ void (*good_loop)(struct raw_spinlock *); void (*bad_loop)(struct raw_spinlock *);
+ void (*good_mutex)(struct owner *); void (*bad_mutex)(struct owner *);
+ void (*bad_frame)(struct raw_spinlock *); void (*good_nested)(struct raw_spinlock *);
+ void (*bad_nested)(struct raw_spinlock *); void (*good_cycle)(struct raw_spinlock *);
+ void (*lifetime)(struct raw_spinlock *);
+};
+const struct file_operations operations = { good, bad, bad_local, good_branch, bad_branch,
+ bad_mixed, good_loop, bad_loop, good_mutex, bad_mutex, bad_frame, good_nested, bad_nested, good_cycle, lifetime };
+''')
+    observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
+               '-Xclang', 'ebpfos-source-context-effects',
+               '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
+    subprocess.run(['clang-18', '-fsyntax-only', *observe, source], check=True)
+    out = work/'blocking.derived.json'
+    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', out], check=True)
+    document = json.loads(out.read_text())
+    rows = {row['name']: row['resources'] for row in document['functions']}
+    roots = {row['name'] for row in document['functions'] if row['root_context_mask']}
+    variants = {name: next(c for c in row['certificates'] if not c['functions'][0]['before']['irq_disabled'])
+                for name, row in rows.items() if name in roots and row['certificates']}
+    assert set(variants) == roots
+    for name, extra in [('plain', []), ('observed', observe)]:
+        subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source,
+                        *extra, '-o', work/(name+'-blocking.bc')], check=True)
+    subprocess.run(['llvm-diff-18', work/'plain-blocking.bc', work/'observed-blocking.bc'], check=True)
+    return work, rows, variants
+
+
+@pytest.mark.parametrize('accepted', [True, False])
+def test_calls_preserve_blocking_resource_states(source_blocking_contracts, tmp_path, accepted):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, rows, variants = source_blocking_contracts
+    assert all(rows[name]['complete'] for name in variants)
+    assert rows['drop_wait']['blocking_held'] == []
+    assert rows['wait_drop']['blocking_held'] == ['arg:0']
+    assert rows['local_wait']['blocking_held'] == ['arg:0']
+    assert rows['mixed_wait']['blocking_held'] == ['arg:0']
+    assert rows['lifetime']['invalidated'] == ['arg:0']
+    library = tmp_path/'blocking-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for name, variant in variants.items():
+        if name.startswith('good') and accepted:
+            admit(library, variant)
+        elif name.startswith('bad') and not accepted:
+            with pytest.raises(OSError, match='sleep in atomic context'):
+                admit(library, variant)
+    with pytest.raises(OSError, match='inherited token released'):
+        admit(library, variants['lifetime'])

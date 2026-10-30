@@ -36,7 +36,12 @@ The join emits metadata and never chooses a code tier.
 
 The `source-facts` stage derives must-held resource states through source CFG
 joins and loops, binds exact direct-call summaries across units, and retains
-release/reacquire as a break in continuous lifetime protection. Explicit
+release/reacquire as a break in continuous lifetime protection. Calls retain
+the union of resources held at each original sleep or blocking-lock site.
+A consumed resource absent at every such site can be released before the
+blocking observation; a resource held at any site stays in that check.
+Transient callee-held resources and the unchanged caller frame contribute
+without copying callee CFGs. Exit effects and inherited lifetime losses remain. Explicit
 primitive declaration effects remain Native trust premises. A visible function
 body retains declared entry requirements and exclusions. Shared acquire/release
 and conditional-acquire annotations survive warning-disabled builds as distinct

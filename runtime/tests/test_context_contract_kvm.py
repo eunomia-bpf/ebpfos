@@ -11,7 +11,7 @@ import time
 import pytest
 from tools.kvm_guest import guest
 from tests.toolchain import build
-from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts
+from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_blocking_contracts
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -151,6 +151,15 @@ def test_source_declared_context_contracts(request, tmp_path, contracts):
         assert not rows[name]['complete'] and not rows[name]['certificates'], name
     rejected = {name: 'original caller context differs' for name in ['missing', 'partial'] if name in variants}
     _check_context_certificates_in_guest(request, tmp_path, variants, rejected, contracts)
+
+
+@pytest.mark.guest
+def test_source_call_blocking_states(request, tmp_path, source_blocking_contracts):
+    _, rows, variants = source_blocking_contracts
+    assert rows['lifetime']['invalidated'] == ['arg:0']
+    rejected = {name: 'sleep in atomic context' for name in variants if name.startswith('bad')}
+    rejected['lifetime'] = 'return obligations differ: inherited token released'
+    _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'call-blocking')
 
 
 def _check_context_certificates_in_guest(request, tmp_path, variants, rejected, label):

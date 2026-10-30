@@ -71,4 +71,54 @@ theorem uninterrupted_lifetime {n r : Nat} {g : Graph n r} (h : check g = true)
       | true => have bad := facts.2.2.2.2.1 point token release; simp [kept] at bad
     exact facts.2.2.2.2.2 point token noRelease ((reached_state h path token).symm.trans ih)
 
+/-- A callee can reach many blocking points. Keep the union of their held
+resources; the original IRQ/context flags are unchanged by this resource-only
+summary. No source CFG or instruction stream is copied into a caller. -/
+def blockingUnion {r : Nat} (sites : List (Fin r → Bool)) (token : Fin r) : Bool :=
+  sites.any fun held => held token
+
+/-- The union loses no blocking-resource obligation and invents no resource
+that was absent at every original blocking point. -/
+theorem blocking_union_permissions {r : Nat} (sites : List (Fin r → Bool))
+    (blocked : Fin r → Bool) :
+    (∀ token, blockingUnion sites token = true → blocked token = false) ↔
+    (∀ held ∈ sites, ∀ token, held token = true → blocked token = false) := by
+  constructor
+  · intro safe held member token owns
+    exact safe token (List.any_eq_true.mpr ⟨held, member, owns⟩)
+  · intro safe token owns
+    obtain ⟨held, member, atSite⟩ := List.any_eq_true.mp owns
+    exact safe held member token atSite
+
+/-- Caller-held resources outside the callee footprint persist at every
+blocking point. For a nonempty set of points, checking the union with that
+frame is equivalent to checking each original point with the same frame. -/
+theorem framed_blocking_union {r : Nat} (sites : List (Fin r → Bool))
+    (frame blocked : Fin r → Bool) (nonempty : sites ≠ []) :
+    (∀ token, (frame token || blockingUnion sites token) = true → blocked token = false) ↔
+    (∀ held ∈ sites, ∀ token, (frame token || held token) = true → blocked token = false) := by
+  constructor
+  · intro safe held member token owns
+    apply safe token
+    cases fromFrame : frame token with
+    | true => simp [fromFrame]
+    | false =>
+        have atSite : held token = true := by simpa [fromFrame] using owns
+        have inUnion : blockingUnion sites token = true :=
+          List.any_eq_true.mpr ⟨held, member, atSite⟩
+        simp [fromFrame, inUnion]
+  · intro safe token owns
+    cases fromFrame : frame token with
+    | true =>
+        cases sites with
+        | nil => exact False.elim (nonempty rfl)
+        | cons first rest =>
+            apply safe first (by simp) token
+            simp [fromFrame]
+    | false =>
+        have inUnion : blockingUnion sites token = true := by simpa [fromFrame] using owns
+        obtain ⟨held, member, atSite⟩ := List.any_eq_true.mp inUnion
+        apply safe held member token
+        simp [fromFrame, atSite]
+
 end Replacement.DerivedResources

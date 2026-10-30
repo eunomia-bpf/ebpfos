@@ -83,6 +83,8 @@ struct ResourceSummary {
  ResourceFlow flow;
  std::vector<ResourceBlock> blocks;
  std::map<std::string,J::Value> expressions;
+ // Union of resources held at original sleep or blocking-lock sites.
+ std::set<std::string> blockingHeld;
  // Ordered memory sites share the solver's state immediately before access.
  J::Array accesses;
 };
@@ -114,14 +116,21 @@ class SourceResources {
    };
    for(auto &t:callee.flow.required)bind(t,"require");
    for(auto &t:callee.flow.excluded)bind(t,"exclude");
-   // A balanced release/reacquire invalidates an inherited lifetime. Preserve
-   // that intermediate loss instead of composing only the exit delta.
-   for(auto &t:callee.flow.invalidated)if(!callee.flow.released.count(t) && callee.flow.required.count(t)) {
-    bind(t,"release");bind(t,"acquire");
+   // Keep all blocking-point permissions without copying the callee CFG.
+   // A resource absent at every blocking site may be dropped before the
+   // observation. The union retains any site where it is still held.
+   for(auto &t:callee.flow.invalidated)if(callee.flow.required.count(t) && !callee.flow.released.count(t)) {
+    bind(t,"release");
+    if(callee.blockingHeld.count(t))bind(t,"acquire");
    }
+   for(auto &t:callee.flow.released)if(!callee.blockingHeld.count(t))bind(t,"release");
+   for(auto &t:callee.blockingHeld)if(!callee.flow.required.count(t))bind(t,"acquire");
    if(callee.flow.maySleep)actions.push_back({ResourceAction::Sleep,{},{}});
-   for(auto &t:callee.flow.released)bind(t,"release");
-   for(auto &t:callee.flow.acquired)bind(t,"acquire");
+   for(auto &t:callee.blockingHeld)if(!callee.flow.required.count(t) && !callee.flow.acquired.count(t))bind(t,"release");
+   for(auto &t:callee.flow.invalidated)if(callee.flow.required.count(t) &&
+     !callee.flow.released.count(t) && !callee.blockingHeld.count(t))bind(t,"acquire");
+   for(auto &t:callee.flow.released)if(callee.blockingHeld.count(t))bind(t,"release");
+   for(auto &t:callee.flow.acquired)if(!callee.blockingHeld.count(t))bind(t,"acquire");
    return;
   }
   // Only a source declaration's explicit primitive effect may describe an
@@ -208,10 +217,18 @@ public:
    }
    storage.push_back(std::move(here));
   }
-  for(auto &block:s.blocks)for(auto &a:block.actions) {
-   auto expression=s.expressions.find(a.resource);
-   if(a.kind==ResourceAction::Acquire && expression!=s.expressions.end() && resourceKind(expression->second)=="mutex")
-    s.flow.maySleep=true;
+  for(auto &block:s.blocks) {
+   auto before=s.flow.before.find(block.id);if(before==s.flow.before.end())continue;
+   auto held=before->second;
+   for(auto &a:block.actions) {
+    auto expression=s.expressions.find(a.resource);
+    bool blockingLock=a.kind==ResourceAction::Acquire && expression!=s.expressions.end() &&
+      resourceKind(expression->second)=="mutex";
+    if(a.kind==ResourceAction::Sleep || blockingLock) {
+     s.flow.maySleep=true;s.blockingHeld.insert(held.begin(),held.end());
+    }
+    transferResource(held,a);
+   }
   }
   // Compiled-out diagnostics still need an ordered source point. A bare
   // function-level marker cannot establish the held resources at that point.
@@ -248,15 +265,13 @@ inline J::Object resourceSummaryJSON(const ResourceSummary &s) {
   std::set<std::string> held=found==s.flow.before.end()?std::set<std::string>{}:found->second;
   if(id && count)for(auto &b:s.blocks)if(b.id==*id)for(size_t i=0;i<size_t(*count) && i<b.actions.size();i++) {
    auto &a=b.actions[i];
-   if(a.kind==ResourceAction::Acquire)held.insert(a.resource);
-   else if(a.kind==ResourceAction::Release)held.erase(a.resource);
-   else if(a.kind==ResourceAction::Unknown)held.clear();
+   transferResource(held,a);
   }
   site["held"]=tokens(held);site["complete"]=s.flow.complete && found!=s.flow.before.end();
   accesses.push_back(std::move(site));
  }
  return J::Object{{"complete",s.flow.complete},{"required",tokens(s.flow.required)},{"excluded",tokens(s.flow.excluded)},
   {"acquired",tokens(s.flow.acquired)},{"released",tokens(s.flow.released)},{"invalidated",tokens(s.flow.invalidated)},
-  {"may_sleep",s.flow.maySleep},{"kinds",std::move(kinds)},{"blocks",std::move(blocks)},{"accesses",std::move(accesses)},{"unresolved",std::move(errors)}};
+  {"may_sleep",s.flow.maySleep},{"blocking_held",tokens(s.blockingHeld)},{"kinds",std::move(kinds)},{"blocks",std::move(blocks)},{"accesses",std::move(accesses)},{"unresolved",std::move(errors)}};
 }
 } // namespace ebpfos::contexts

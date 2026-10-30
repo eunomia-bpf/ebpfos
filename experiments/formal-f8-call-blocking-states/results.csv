@@ -1,0 +1,11 @@
+check,verdict,seconds,evidence,scope
+old call summary controls,regressions reproduced,0.95,results/verifier-f8-blocking/before.log,Release-before-sleep rejected; transient callee lock omitted from caller certificate
+old certificates with unchanged checker,regressions confirmed,,results/verifier-f8-blocking/before-checker.log,good rejected; bad_local accepted; this is caller metadata only
+initial proof edit directory,setup failure,,results/verifier-f8-blocking/preparation.log,Edit failed; old-file Lean result not credited to new theorem
+initial union/frame proof attempt,proof syntax error,,results/verifier-f8-blocking/lean-first.log,Corrected Bool case proof
+old-certificate diagnostic path lookup,setup failure,,results/verifier-f8-blocking/before-checker-path-error.log,Corrected temporary test directory glob before diagnostic
+production summary build,pass,,results/verifier-f8-blocking/build-derived.log,Existing shared compiler command
+resource-flow join/loop controls,pass,,results/verifier-f8-blocking/flow.log,Shared transfer implementation
+source/context focused unit controls,pass,4.83,results/verifier-f8-blocking/unit-final.log,Branch/loop/nested calls; mutex blocking; caller frame; inherited lifetime; unchanged LLVM
+blocking union/frame Lean lemmas,pass,,results/verifier-f8-blocking/lean.log,Permission algebra with faithful-source and unchanged-frame assumptions
+generated caller certificates in KVM,pass,7.25,results/verifier-f8-blocking/kvm.log,Actual C checker accepts release-before-blocking and rejects atomic/lifetime violations
