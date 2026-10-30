@@ -1368,6 +1368,13 @@ source/image configuration settings before export (excluding only pahole's
 metadata version). The failed boot remains in
 `results/aot-a1/linked-pilot-first/`; it receives no successful image credit.
 
+The [P native-source producer](../../experiments/p-compiler/c5-native-source/config.json)
+also retains the configured native full-LTO input before machine emission.
+Field relocations and a newer backend cannot refold an old `sizeof` or
+pointer stride. Recompile from that native source input; do not rewrite
+equal-valued integer literals. The focused KVM control passes, while the
+original A3b failing boot remains open for fresh-source integration.
+
 The A2 full prepared-image export then finds a metadata part of the same
 recipe mismatch: pahole 1.25 omits ordinary global-variable BTF, blocking
 428 entries at native data import. Passing the source recipe's pahole 1.31

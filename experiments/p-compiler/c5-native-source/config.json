@@ -25,5 +25,8 @@
   },
   "limits": "This is a current-native-source producer and focused compiler control, not a fix for arbitrary old already-folded IR. AOTALL must feed fresh native source through its ordinary compiler/export path. The original fpu_flush_thread panic has not been rerun or declared repaired. BTF-only external C record layouts were considered experimentally and discarded because BTF does not retain all C alignment and source information.",
   "custom_preparation_plugin": "Caller-supplied preparation plugins retain their prior --save-temps input route; default native preparation captures only the requested final module.",
-  "production_build": "Production build-native-linkage command passes; lld loads that plugin, and its captured module matches the module used by the KVM control."
+  "production_build": "Production build-native-linkage command passes; lld loads that plugin, and its captured module matches the module used by the KVM control.",
+  "native_input_diagnostic": "Focused extraction from the current native fpu/core.o retains the current configured task extent, unlike the old reproducer. Direct p-x86 lowering succeeds, then native-word-memory-codegen rejects remaining native assembly. This diagnostic omits the full native-boundary/KOperation/C6 preparation and is not a production admission verdict or repaired-boot claim. Raw native-fpu-* files remain under native-source-controls.",
+  "integration": "AOTALL must supply its actual configured native full-LTO module to the ordinary source compiler and regenerate exports. Changing BTF binding or only re-emitting old load.bc cannot refold old C extents. The producer is merged; class completion still depends on that unfinished AOT integration.",
+  "build_phases": "Both make invocations use the same linker command, retaining caller-supplied plugin compatibility without a linker-flag change that could request another native link. Only the kernel phase requests native source capture."
 }
