@@ -12,13 +12,14 @@
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/Support/DataExtractor.h"
+#include "llvm/Support/Path.h"
 #include <functional>
 #include <set>
 #include <tuple>
 
 namespace ebpfos::native_set {
 // Compiler-local symbol suffixes are not C declaration identities. Match only
-// a static declaration with an exact source checksum, C name and line,
+// a static declaration with its source identity, C name and line,
 // including its enclosing function or retained native linkage. Ordinary
 // binding still checks one real allocation, complete BTF/source type and extent.
 // Calls, stores and escaping addresses do not change that identity. Their
@@ -32,14 +33,42 @@ private:
   std::map<Key,std::set<uint64_t>> addresses;
   std::set<Key> unresolved;
   bool loaded=false;
+  static std::optional<std::string> sourceFile(llvm::DIFile *file,bool pathIdentity) {
+    using namespace llvm;
+    if(!file || file->getFilename().empty())return {};
+    if(!pathIdentity) {
+      auto checksum=file->getChecksum();
+      if(!checksum || checksum->Kind!=DIFile::CSK_MD5)return {};
+      return checksum->Value.str();
+    }
+    SmallString<256> path(file->getFilename());
+    if(!sys::path::is_absolute(path)) {
+      path=file->getDirectory();sys::path::append(path,file->getFilename());
+    }
+    if(!sys::path::is_absolute(path))return {};
+    sys::path::remove_dots(path,true);return "path:"+path.str().str();
+  }
+  static std::optional<std::string> nativeFile(llvm::DWARFDie die,
+      const llvm::DWARFDebugLine::LineTable *line,uint64_t index,bool pathIdentity) {
+    using namespace llvm;
+    if(!line->Prologue.hasFileAtIndex(index))return {};
+    if(!pathIdentity)return line->Prologue.getFileNameEntry(index).Checksum.digest().str().str();
+    std::string name;
+    const char *directory=die.getDwarfUnit()->getCompilationDir();
+    if(!line->getFileNameByIndex(index,directory?directory:"",
+        DILineInfoSpecifier::FileLineInfoKind::AbsoluteFilePath,name))return {};
+    SmallString<256> path(name);if(!sys::path::is_absolute(path))return {};
+    sys::path::remove_dots(path,true);return "path:"+path.str().str();
+  }
 public:
-  static std::optional<Key> sourceKey(llvm::GlobalVariable &global,bool valueExpression=false) {
+  static std::optional<Key> sourceKey(llvm::GlobalVariable &global,bool valueExpression=false,
+      bool pathIdentity=false) {
     llvm::SmallVector<llvm::DIGlobalVariableExpression *,2> descriptions;
     ebpfos::sourceGlobalDebug(global,descriptions);
-    return sourceKey(descriptions,valueExpression);
+    return sourceKey(descriptions,valueExpression,{},pathIdentity);
   }
   static std::optional<Key> sourceKey(llvm::ArrayRef<llvm::DIGlobalVariableExpression *> descriptions,
-      bool valueExpression=false,llvm::StringRef externalSymbol={}) {
+      bool valueExpression=false,llvm::StringRef externalSymbol={},bool pathIdentity=false) {
     using namespace llvm;
     std::optional<Key> result;
     for(auto *description:descriptions) {
@@ -48,7 +77,7 @@ public:
       // beside the named C declaration. It contributes no object identity;
       // every named or linkage-bearing declaration must still agree.
       if(variable->getName().empty() && variable->getLinkageName().empty())continue;
-      auto checksum=file ? file->getChecksum():std::nullopt;
+      auto identity=sourceFile(file,pathIdentity);
       // Representation matching may also identify an original external C
       // declaration which whole-image optimization has compressed. Unlike
       // static-symbol recovery, that use must retain its exact linkage name;
@@ -56,29 +85,28 @@ public:
       auto linkage=variable->getLinkageName().empty() ? variable->getName() : variable->getLinkageName();
       if((!variable->isLocalToUnit() &&
           (externalSymbol.empty() || linkage!=externalSymbol)) || variable->getName().empty() ||
-          !variable->getLine() || !checksum || checksum->Kind!=DIFile::CSK_MD5 ||
+          !variable->getLine() || !identity ||
           (!valueExpression && description->getExpression()->getNumElements()))return {};
       std::string function;
       if(auto *local=dyn_cast_or_null<DILocalScope>(variable->getScope())) {
         auto *scope=local->getSubprogram();auto *file=scope?scope->getFile():nullptr;
-        auto checksum=file?file->getChecksum():std::nullopt;
-        if(!scope || scope->getName().empty() || !scope->getLine() || !checksum ||
-            checksum->Kind!=DIFile::CSK_MD5)return {};
+        auto scopeIdentity=sourceFile(file,pathIdentity);
+        if(!scope || scope->getName().empty() || !scope->getLine() || !scopeIdentity)return {};
         function=variable->getLinkageName().empty() ?
-            checksum->Value.str()+":"+std::to_string(scope->getLine())+":"+scope->getName().str():
+            *scopeIdentity+":"+std::to_string(scope->getLine())+":"+scope->getName().str():
             "linkage:"+variable->getLinkageName().str();
       } else if(!isa_and_nonnull<DICompileUnit>(variable->getScope()) &&
           !isa_and_nonnull<DIFile>(variable->getScope()))return {};
-      Key key{checksum->Value.str(),variable->getLine(),variable->getName().str(),function};
+      Key key{*identity,variable->getLine(),variable->getName().str(),function};
       if(result && *result!=key)return {};
       result=key;
     }
     return result;
   }
   static std::optional<Key> nativeKey(llvm::DWARFDie die,
-      const llvm::DWARFDebugLine::LineTable *line,bool linkageScope=true) {
+      const llvm::DWARFDebugLine::LineTable *line,bool linkageScope=true,bool pathIdentity=false) {
     using namespace llvm;
-    if(!line || !line->Prologue.ContentTypes.HasMD5 ||
+    if(!line || pathIdentity==line->Prologue.ContentTypes.HasMD5 ||
         die.getTag()!=dwarf::DW_TAG_variable || !die.getParent())return {};
     std::string function;
     auto scope=die.getParent();
@@ -92,7 +120,8 @@ public:
         auto *name=scope.getName(DINameKind::ShortName);
         if(!file || !number || !*number || *number>UINT32_MAX || !name || !*name ||
             !line->Prologue.hasFileAtIndex(*file))return {};
-        function=line->Prologue.getFileNameEntry(*file).Checksum.digest().str().str()+
+        auto identity=nativeFile(scope,line,*file,pathIdentity);if(!identity)return {};
+        function=*identity+
             ":"+std::to_string(*number)+":"+name;
       }
     } else if(!scope || scope.getTag()!=dwarf::DW_TAG_compile_unit)return {};
@@ -107,8 +136,8 @@ public:
     auto *name=die.getName(DINameKind::ShortName);
     if(!file || !number || !*number || *number>UINT32_MAX || !name ||
         !line->Prologue.hasFileAtIndex(*file))return {};
-    auto &entry=line->Prologue.getFileNameEntry(*file);
-    return Key{entry.Checksum.digest().str().str(),unsigned(*number),name,function};
+    auto identity=nativeFile(die,line,*file,pathIdentity);if(!identity)return {};
+    return Key{*identity,unsigned(*number),name,function};
   }
 private:
   void load(llvm::Module &module) {
@@ -120,18 +149,20 @@ private:
     // Only declarations in this input can bind. In particular, automatic
     // locals in the image must not populate a whole-kernel location cache.
     std::set<Key> requested;
-    for(auto &global:module.globals())if(auto key=sourceKey(global))requested.insert(*key);
+    for(auto &global:module.globals())for(bool pathIdentity:{false,true})
+      if(auto key=sourceKey(global,false,pathIdentity))requested.insert(*key);
     for(auto &unit:context->compile_units()) {
       auto *line=context->getLineTableForUnit(unit.get());
-      if(!line || !line->Prologue.ContentTypes.HasMD5)continue;
+      if(!line)continue;
+      bool pathIdentity=!line->Prologue.ContentTypes.HasMD5;
       std::function<void(DWARFDie,unsigned)> visit=[&](DWARFDie die,unsigned depth) {
         if(depth>128)return;
         // Native and BPF frontends need not both emit a static variable's
         // linkage name. Join the same C declaration through either retained
-        // linkage or its enclosing C function, with the checksum/name/line
+        // linkage or its enclosing C function, with the source/name/line
         // and existing unique-allocation requirements unchanged.
         for(bool linkageScope:{true,false})
-        if(auto key=nativeKey(die,line,linkageScope);key && requested.count(*key)) {
+        if(auto key=nativeKey(die,line,linkageScope,pathIdentity);key && requested.count(*key)) {
             // Header statics can have this same declaration key in distinct
             // translation units. An optimized-out or encoded instance must
             // not disappear and leave another unit's allocation as a match.
@@ -219,10 +250,17 @@ public:
   std::optional<std::string> find(llvm::GlobalVariable &global,bool matchExtent=true) {
     if(matchExtent && (global.getAddressSpace() || global.isThreadLocal() ||
         !global.getValueType()->isSized()))return {};
-    auto key=sourceKey(global);if(!key)return {};
-    for(auto &other:global.getParent()->globals())
-      if(&other!=&global && sourceKey(other)==key)return {};
+    auto key=sourceKey(global);
+    auto pathKey=matchExtent?std::optional<Key>{}:sourceKey(global,false,true);
+    if(!key && !pathKey)return {};
     if(!loaded)load(*global.getParent());
+    // DWARF 4 has no file digests. Its recorded absolute source path and C
+    // scope can still recover an ordinary symbol. This supplies no typed
+    // storage proof, and never bypasses a native checksum that is present.
+    if(!matchExtent && (!key || !addresses.count(*key)))key=pathKey;
+    if(!key)return {};
+    for(auto &other:global.getParent()->globals())
+      if(&other!=&global && (sourceKey(other)==key || sourceKey(other,false,true)==key))return {};
     auto found=addresses.find(*key);
     if(found==addresses.end() || found->second.size()!=1 || unresolved.count(*key))return {};
     std::optional<StaticAllocation> object;

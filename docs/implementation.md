@@ -78,7 +78,7 @@ The standing lanes are IMAGE, COMPILER, VERIFIER, LINK and MEASURE. Temporary ag
 
 | Agent | Problem |
 |---|---|
-| STORAGE | Original-symbol relocations and shared static-name/C-scope fixes are pushed; focused unit and KVM runtime/AOT controls pass. Refreshed native inputs and the IMAGE startup-AOT boot control pass. Full configured-source rung-1 AOT boot remains required. Evidence: experiments/p-compiler/storage-symbols/. |
+| STORAGE | Original-symbol relocations and static-name/C-scope recovery are pushed; DWARF 4 address recovery now uses recorded source paths when native checksums are absent. Focused unit/lit and runtime/AOT KVM controls pass on the startup-AOT rung kernel. Full configured-source rung-1 AOT boot remains required; refresh the shared storage compiler for that integration. Evidence: experiments/p-compiler/storage-symbols/. |
 | SECTION | Section refusals and IR/BPF/JIT/link lifetime fixes are pushed; full configuration links without a new modpost mismatch. Focused KVM passes, including moved linker bounds. Full boot exposes stale scalar addresses in the old export guest; refreshing matching exports remains open. |
 | COMPILER | Inline assembly integration (C6), then remaining compiler failure classes; storage references belong to STORAGE |
 | VERIFIER | Preserve each function's program type, arguments and sleepability in component loads; then remaining verifier classes and source-derived F8 execution contexts. Focused context, clone and AOT unit/KVM controls and full make test pass; MEASURE's matched parity comparison remains open. |

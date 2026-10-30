@@ -59,7 +59,7 @@ def test_storage_symbols(guest_arguments):
     run('native-symbol-image', ['ld.lld-18', '--gc-sections',
         '-e', 'storage_read', native/'storage_symbols_fixture.o', '-o', work/'native-symbols'])
     run('source', ['clang-18', '-O1', '-g', '-target', 'bpf', '-emit-llvm', '-c',
-                   '-x', 'c', here/'storage_symbols_body.h', '-o', work/'source.bc'])
+                   '-x', 'c', native/'storage_symbols_body.h', '-o', work/'source.bc'])
     source_ir = run('source-ir', ['llvm-dis-18', work/'source.bc', '-o', '-']).decode()
     first, second = '@storage_file.llvm.741', '@storage_read.cache.llvm.742'
     assert first in source_ir and second in source_ir
@@ -84,14 +84,15 @@ def test_storage_symbols(guest_arguments):
     run('driver', ['clang++-18', '-O2', '-static', '-I'+str(WORK/'uapi'), *include,
                    here/'storage_symbols_check.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work/'check'])
     base_files = {'check':work/'check', 'storage_symbols_fixture.ko':native/'storage_symbols_fixture.ko'}
+    # Each module lives in a separate guest. Guest shutdown also releases it
+    # on minimal configurations that do not support module unloading.
     guest(work/'guest-native', out, args.image.resolve(),
           {**base_files, 'program.o':work/'program.o', 'frames.tsv':work/'frames.tsv',
            'address.o':work/'address.o', 'address-frames.tsv':work/'address-frames.tsv'},
           'set -e\ninsmod /storage_symbols_fixture.ko\n'
           '/check native > /output/native.stdout 2> /output/native.stderr\n'
           '/check /program.o /frames.tsv /output export > /output/runtime.stdout 2> /output/runtime.stderr\n'
-          'mkdir /output/address\n/check /address.o /address-frames.tsv /output/address address > /output/address.stdout 2> /output/address.stderr\n'
-          'rmmod storage_symbols_fixture\n',
+          'mkdir /output/address\n/check /address.o /address-frames.tsv /output/address address > /output/address.stdout 2> /output/address.stderr\n',
           'native-runtime', memory_mib=1024, timeout_seconds=180, retire_staging=True)
     raw = out/'native-runtime'
     read = lambda path: gzip.decompress(path.read_bytes())
@@ -147,8 +148,7 @@ def test_storage_symbols(guest_arguments):
     assert storage_offset(new_module) >= storage_offset(old_module)+4096
     guest(work/'guest-aot', out, args.image.resolve(),
           {'check':work/'check', 'storage_symbols_fixture.ko':work/'storage_symbols_fixture.ko'},
-          'set -e\ninsmod /storage_symbols_fixture.ko\n/check aot > /output/aot.stdout 2> /output/aot.stderr\n'
-          'rmmod storage_symbols_fixture\n',
+          'set -e\ninsmod /storage_symbols_fixture.ko\n/check aot > /output/aot.stdout 2> /output/aot.stderr\n',
           'aot', memory_mib=1024, timeout_seconds=180, retire_staging=True)
     assert read(out/'aot/launch.rc.gz').strip() == b'0'
     assert read(out/'aot/aot.stdout.gz') == read(raw/'native.stdout.gz')

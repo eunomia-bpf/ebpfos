@@ -53,3 +53,11 @@ refreshed-rung-native,integration handoff,existing IMAGE build refreshed inputs 
 startup-pic-aot-boot,IMAGE KVM integration,native/startup AOT BusyBox and virtio outputs match; full configured-source rung remains open,results/rung1-minimal/startup-pic-native-aot-serial/
 central-storage-regressions,individual lit,pass; untyped original references grant no typed field permission; native-name projection preserves function comparisons,results/storage-symbols/central-fresh_storage-fixed.log; results/storage-symbols/central-retained_storage-fixed.log; results/storage-symbols/central-source_static_variables-fixed.log
 central-storage-kvm,KVM runtime and AOT,pass; original allocations and renamed statics agree with native,results/storage-symbols/kvm-central-regressions/
+rung-storage-export-table,host module setup,failed; vmlinux-only build has no Module.symvers,results/storage-symbols/kvm-rung-startup-aot/
+rung-storage-stale-module,KVM module setup,failed; stale module struct layout from earlier kernel,results/storage-symbols/kvm-rung-startup-aot-v2/
+rung-storage-module-script,host module setup,failed; missing module linker script after removing stale module outputs,results/storage-symbols/kvm-rung-startup-aot-v3/
+rung-storage-dwarf4-before,KVM runtime,failed; native DWARF 4 lacks checksums and exchanged statics retain wrong names,results/storage-symbols/kvm-rung-startup-aot-v4/
+rung-storage-dwarf4-after,KVM runtime and AOT,pass; recorded source path restores original static names,results/storage-symbols/kvm-rung-startup-aot-dwarf4/
+rung-storage-dwarf4-unit,focused units and storage lit,pass; native paths and checksum identities preserve original symbols and permission distinctions,results/storage-symbols/dwarf4-final-unit.log; results/storage-symbols/dwarf4-storage-lit.log
+rung-storage-dwarf4-final,KVM runtime and AOT,pass; original storage reads match native on startup-AOT kernel with moved module data,results/storage-symbols/kvm-rung-startup-aot-final/
+rung-storage-dwarf4-publication,focused unit and KVM runtime/AOT,pass; original storage and weighted static reads agree with native after final matcher update,results/storage-symbols/dwarf4-publication-unit.log; results/storage-symbols/kvm-rung-startup-aot-publication/

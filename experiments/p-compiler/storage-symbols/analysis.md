@@ -14,8 +14,11 @@ Source declaration identity recovers renamed statics. Names are assigned as a
 complete batch, so an exchanged compiler suffix cannot bind the other static.
 The native producer also rebases function statics onto the function’s retained
 C debug scope. Name recovery accepts the same declaration through retained
-linkage or its C function scope, preserving checksum, name, line and unique
-allocation requirements. Untyped binding does
+linkage or its C function scope. When native debug data has no file checksum,
+ordinary address binding uses the normalized absolute source path, name, line
+and scope instead. Existing native checksums remain authoritative; this path
+does not replace a mismatching checksum or supply a typed storage proof.
+Unique allocation requirements remain in place. Untyped binding does
 not require equal storage representations or grant a typed memory view.
 
 The existing libbpf loader binds complete ELF names through kallsyms,
@@ -66,6 +69,7 @@ memory.
 | Exchanged static suffixes with and without native type records | Old readers reference the other allocation; batch binding restores the native references | `static-cycle-before.log`, `static-cycle-final-unit.log` |
 | Function statics across native and BPF frontends | Original C scope survives native debug rebasing; matching succeeds with either available debug spelling | `static-cycle-final-unit.log` |
 | Central storage regressions | Individual lit cases pass with ordinary references carrying no typed field permission; function comparison projects recovered names for typed and untyped references | `central-fresh_storage-fixed.log`, `central-retained_storage-fixed.log`, `central-source_static_variables-fixed.log` |
+| Native DWARF 4 without file checksums | Ordinary references recover file and function static names through their recorded source paths; different paths remain unresolved | `dwarf4-publication-unit.log` |
 | Existing pool regression | Original emitted name and ELF symbol retained; function and data byte comparisons pass | `named-pool-regression-v2.log`, `focused-before-publication.log` |
 | Runtime reader of original allocations, including the anonymous string | Native and trusted eBPF outputs match in KVM | `kvm-static-cycle-final/native-runtime/` |
 | Address-only program | Ordinary verification succeeds; AOT export refers to `storage_global` | `kvm-static-cycle-final/native-runtime/address/` |
@@ -77,7 +81,8 @@ memory.
 | Retained rung source integration | Pushed storage export changes applied after its native build finished | `rung-export-patch-apply.log` |
 | Rung-1 native inputs | Refreshed with the storage kernel changes; IMAGE native BusyBox and virtio KVM controls pass | `../rung1-minimal/native-module-allocator-build.log`, `../rung1-minimal/native-module-control/` |
 | Startup AOT kernel boot | IMAGE native/startup-AOT BusyBox and virtio outputs match in KVM after its upstream PIC address repair | `../rung1-minimal/startup-pic-native-aot-serial/` |
-| Full rung-1 AOT kernel boot | Pending; configured-source compilation is in progress | Inputs under `/workspaces/IMAGE-inputs/01-minimal/` |
+| Storage reader on the startup AOT kernel | Runtime and moved-data AOT module reads agree with native in KVM using the rung configuration and DWARF 4 | `kvm-rung-startup-aot-publication/`, `kvm-rung-startup-aot-publication.log` |
+| Full rung-1 AOT kernel boot | Pending; full configured-source AOT boot not yet established | Inputs under `/workspaces/IMAGE-inputs/01-minimal/` |
 
 These finite controls establish the tested storage behavior, not a safety
 proof for trusted reads or whole-image coverage. An untyped address provides
@@ -88,7 +93,7 @@ guest image have been refreshed through the existing build, and IMAGE has
 passed its native BusyBox and virtio KVM controls. IMAGE also booted its
 startup AOT control after preserving source PIC addresses in the upstream
 JIT (`d3a60bf5c`); native and AOT workload outputs match. This control contains
-startup bodies. Compilation of all configured source is still in progress,
+startup bodies. Compilation and integration of all configured source remain open,
 and the full rung AOT image and boot remain open. No separate image pipeline
 was added.
 
@@ -123,3 +128,26 @@ extent case. The same field-analysis executable finds the expected record
 field on the original source input, isolating the changed storage input from
 concurrent uncommitted edits. Only test expectations changed in this repair;
 the individual lit reruns and the runtime/AOT KVM control pass.
+
+The additional integration control uses IMAGE's startup AOT kernel, copied to
+`/workspaces/STORAGE-inputs/rung-startup-aot.bzImage` with SHA-256
+`cf0a3634eb44eb51c9ea4cb054375032fad4cb9112a1c19e4e9eea7d12628135`.
+Module inputs use `/workspaces/aotinit-inputs/source` and the matching
+`/workspaces/IMAGE-inputs/build`. Ordinary `modules_prepare` supplies the
+module linker script; `KBUILD_EXTRA_SYMBOLS` supplies its actual
+`vmlinux.symvers`. The fixture uses the same header path for native and BPF
+compilation, as the same-translation-unit rule requires. Each module lives
+in a separate guest, so the control needs no module-unload configuration.
+The existing serial result transport is used for this minimal kernel.
+
+The first integration attempts lacked the export table and module linker
+script. A cached module carried a different `struct module` layout; those
+attempts establish no storage execution result. After preparing and rebuilding
+the module, `kvm-rung-startup-aot-v4/` exposed a real weighted-read mismatch:
+native DWARF 4 lacks the checksums required by the old static-name matcher.
+The shared matcher now recovers ordinary addresses through exact recorded
+source paths when native checksums are absent. The focused path controls,
+existing storage lit regressions and final runtime/AOT KVM comparisons pass.
+This is still a startup-AOT kernel integration control, not the full
+configured-source rung boot. Superseded STORAGE kernel-link intermediates were
+removed; the current build, reusable inputs and raw results were retained.

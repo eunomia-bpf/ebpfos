@@ -38,5 +38,17 @@
   "rung_native_control": "results/rung1-minimal/native-module-control/ (IMAGE-owned native control, not AOT boot)",
   "compiler_static_identity_change": "a473bac7158e4246e1d12b5d781a6dbdbedf85d2 (pushed)",
   "rung_startup_control": "results/rung1-minimal/startup-pic-native-aot-serial/ (IMAGE-owned startup AOT/native KVM comparison; partial rung scope)",
-  "rung_pic_kernel_change": "d3a60bf5c (IMAGE: preserve source PIC addresses in upstream AOT JIT output)"
+  "rung_pic_kernel_change": "d3a60bf5c (IMAGE: preserve source PIC addresses in upstream AOT JIT output)",
+  "dwarf4_integration": {
+    "kernel": "/workspaces/STORAGE-inputs/rung-startup-aot.bzImage",
+    "sha256": "cf0a3634eb44eb51c9ea4cb054375032fad4cb9112a1c19e4e9eea7d12628135",
+    "source": "/workspaces/aotinit-inputs/source",
+    "module_build": "/workspaces/IMAGE-inputs/build",
+    "environment": {
+      "KBUILD_EXTRA_SYMBOLS": "/workspaces/IMAGE-inputs/build/vmlinux.symvers",
+      "KVM_EXPORT_TRANSPORT": "serial"
+    },
+    "raw": "results/storage-symbols/kvm-rung-startup-aot-publication/",
+    "scope": "Runtime and AOT storage module on startup-AOT kernel; full configured-source rung remains open"
+  }
 }
