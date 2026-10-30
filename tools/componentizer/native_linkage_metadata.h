@@ -9,6 +9,7 @@ namespace ebpfos {
 inline bool retainNativeLinkageNames(llvm::Module &module) {
   using namespace llvm;
     bool changed=false;
+    DenseMap<DISubprogram *,DISubprogram *> nativeScopes;
     for (Function &function:module) {
       auto *scope=function.getSubprogram();
       if (function.isDeclaration() || !scope || scope->getLinkageName()==function.getName()) continue;
@@ -18,6 +19,7 @@ inline bool retainNativeLinkageNames(llvm::Module &module) {
           scope->getThisAdjustment(),scope->getFlags(),scope->getSPFlags(),scope->getUnit(),
           scope->getTemplateParams(),scope->getDeclaration(),nullptr,scope->getThrownTypes(),
           scope->getAnnotations(),scope->getTargetFuncName());
+      nativeScopes[scope]=replacement;
       ebpfos::rebaseDebugSubprogram(function,replacement);changed=true;
     }
     // Constant merging can place a C variable in a private constant pool.
@@ -42,8 +44,18 @@ inline bool retainNativeLinkageNames(llvm::Module &module) {
     }
     DenseMap<DIGlobalVariableExpression *,DIGlobalVariableExpression *> replacements;
     for(auto &[variable,global]:owners) {
-      if(!global || variable->getLinkageName()==global->getName())continue;
-      auto *next=DIGlobalVariable::getDistinct(module.getContext(),variable->getScope(),
+      if(!global)continue;
+      DIScope *scope=variable->getScope();
+      if(auto *local=dyn_cast_or_null<DILocalScope>(scope))
+        if(auto found=nativeScopes.find(local->getSubprogram());found!=nativeScopes.end()) {
+          // Function statics keep the same real C scope when the function's
+          // debug linkage changes. An orphaned old subprogram emits an empty
+          // DWARF scope, losing the declaration identity for another backend.
+          DebugLinkageScopes scopes(found->first,found->second);
+          scope=cast<DIScope>(scopes.map(scope));
+        }
+      if(variable->getLinkageName()==global->getName() && scope==variable->getScope())continue;
+      auto *next=DIGlobalVariable::getDistinct(module.getContext(),scope,
           variable->getName(),global->getName(),variable->getFile(),variable->getLine(),
           variable->getType(),variable->isLocalToUnit(),variable->isDefinition(),
           variable->getStaticDataMemberDeclaration(),variable->getTemplateParams(),

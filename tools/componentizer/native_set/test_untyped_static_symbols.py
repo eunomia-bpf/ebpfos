@@ -9,7 +9,8 @@ from tests.toolchain import build
 
 
 @pytest.mark.parametrize('scope', ['file', 'function'])
-def test_untyped_static_symbol_uses_native_address(tmp_path, scope):
+@pytest.mark.parametrize('producer', ['plain', 'native'])
+def test_untyped_static_symbol_uses_native_address(tmp_path, scope, producer):
     def run(*args, **kwargs):
         return subprocess.check_output(list(map(str, args)), **kwargs)
     declaration = 'static volatile unsigned long value __asm__("original.llvm.91") = 17;'
@@ -18,8 +19,9 @@ def test_untyped_static_symbol_uses_native_address(tmp_path, scope):
         'unsigned long read_value(void){'+(declaration if scope == 'function' else '')+
         'return value;} int main(void){return read_value()!=17;}')
     image = tmp_path/'image'
-    run('clang-18', '-O0', '-g', '-gdwarf-5', '-no-pie', source, '-o', image)
-    text = run('clang-18', '-O0', '-g', '-gdwarf-5', '-emit-llvm', '-S', source, '-o', '-', text=True)
+    flags = ['-fpass-plugin='+str(build('../aot/function_sections.cpp', plugin=True))] if producer == 'native' else []
+    run('clang-18', '-O1', '-g', '-gdwarf-5', '-no-pie', *flags, source, '-o', image)
+    text = run('clang-18', '-target', 'bpf', '-O0', '-g', '-gdwarf-5', '-emit-llvm', '-S', source, '-o', '-', text=True)
     text = text.replace('@original.llvm.91', '@source.llvm.37')
     # A representation mismatch cannot grant typed bounds, but neither can
     # it prevent an ordinary relocation from naming the original allocation.
@@ -43,3 +45,47 @@ def test_untyped_static_symbol_uses_native_address(tmp_path, scope):
     run('llc-18', '-march=bpf', '-filetype=obj', output, '-o', tmp_path/'program.o')
     relocs = run('llvm-readelf-18', '-r', tmp_path/'program.o', text=True)
     assert 'original.llvm.91' in relocs
+
+
+@pytest.mark.parametrize('type_graph', ['absent', 'present'])
+def test_static_names_follow_declarations_through_a_rename_cycle(tmp_path, type_graph):
+    def run(*args, **kwargs):
+        return subprocess.check_output(list(map(str, args)), **kwargs)
+    source = tmp_path/'source.c'
+    source.write_text('''
+static volatile unsigned long first __asm__("original.llvm.91") = 17;
+static volatile unsigned long second __asm__("original.llvm.92") = 29;
+unsigned long read_first(void){return first;}
+unsigned long read_second(void){return second;}
+int main(void){return read_first()!=17 || read_second()!=29;}
+''')
+    image = tmp_path/'image'
+    run('clang-18', '-O0', '-g', '-gdwarf-5', '-no-pie', source, '-o', image)
+    if type_graph == 'present':
+        run('clang-18', '-target', 'bpf', '-O0', '-g', '-c', source, '-o', tmp_path/'types.o')
+        run('llvm-objcopy-18', '--dump-section=.BTF='+str(tmp_path/'types.btf'), tmp_path/'types.o')
+        run('llvm-objcopy-18', '--add-section=.BTF='+str(tmp_path/'types.btf'), image, tmp_path/'typed-image')
+        image = tmp_path/'typed-image'
+    original = run('clang-18', '-O0', '-g', '-gdwarf-5', '-emit-llvm', '-S', source,
+                   '-o', '-', text=True)
+    native_ir = tmp_path/'native.ll'
+    native_ir.write_text(original)
+    # The compiler's local labels have exchanged suffixes. Source debug
+    # declarations still identify their distinct original allocations.
+    swapped = original.replace('@original.llvm.91', '@temporary.name')
+    swapped = swapped.replace('@original.llvm.92', '@original.llvm.91')
+    swapped = swapped.replace('@temporary.name', '@original.llvm.92')
+    initial = tmp_path/'source.ll'
+    initial.write_text(swapped)
+    plugin = build('native_set/kernel_global_storage_pass.cpp', plugin=True)
+    output = tmp_path/'bound.bc'
+    bindings = json.loads(run('opt-18', '-load-pass-plugin='+str(plugin),
+        '-passes=ebpfos-native-kernel-globals,verify', initial, '-o', output,
+        env={**os.environ,'EBPFOS_NATIVE_IMAGE':str(image)}))['bindings']
+    if type_graph == 'present':
+        assert {row['symbol'] for row in bindings if row['status'] == 'typed kernel symbol'} == {
+            'original.llvm.91', 'original.llvm.92'}
+    run('llvm-diff-18', native_ir, output, 'read_first', 'read_second')
+    run('llc-18', '-march=bpf', '-filetype=obj', output, '-o', tmp_path/'program.o')
+    relocs = run('llvm-readelf-18', '-r', tmp_path/'program.o', text=True)
+    assert 'original.llvm.91' in relocs and 'original.llvm.92' in relocs

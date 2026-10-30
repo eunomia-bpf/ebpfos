@@ -1,5 +1,16 @@
 # Cloned retained debug variables still belonged to the original function
 
+STORAGE's [original-allocation controls](../../experiments/p-compiler/storage-symbols/analysis.md)
+exposed the same ownership loss for function statics. Replacing a function's
+debug linkage left its static variable under the old subprogram; DWARF emitted
+an empty function scope. The BPF frontend lacked the native variable linkage,
+so source matching failed and exchanged compiler suffixes bound wrong data.
+The common native producer now rebases the static's C scope together with the
+function. The shared storage matcher resolves names as a batch and retains
+its declaration and unique-allocation checks. Weighted native/runtime/AOT
+KVM comparisons pass; the unweighted XOR fixture had masked the swap.
+Raw failures and repaired controls remain under `results/storage-symbols/`.
+
 EXTRACT's W2 preparation repeats the ownership problem in constant-formal
 metadata. Copying an imported function's metadata nodes directly can leave
 global or callback operands in the original module. IR verification accepted

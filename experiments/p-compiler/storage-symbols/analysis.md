@@ -10,7 +10,12 @@ The common storage pass emits external references when a typed native view is
 unavailable. A truly missing symbol reaches the ordinary linker. The common
 native producer retains local ELF symbols for original data, including
 anonymous constants, and preserves native linkage names in debug records.
-Source declaration identity recovers renamed statics. Untyped binding does
+Source declaration identity recovers renamed statics. Names are assigned as a
+complete batch, so an exchanged compiler suffix cannot bind the other static.
+The native producer also rebases function statics onto the function’s retained
+C debug scope. Name recovery accepts the same declaration through retained
+linkage or its C function scope, preserving checksum, name, line and unique
+allocation requirements. Untyped binding does
 not require equal storage representations or grant a typed memory view.
 
 The existing libbpf loader binds complete ELF names through kallsyms,
@@ -39,7 +44,12 @@ verifier diagnostics, exported ELF objects and guest output remain under
 The shared fixture header is compiled as native kernel C and eBPF. Its reader
 uses a public global, a renamed file static, a renamed function static,
 per-CPU data, explicitly placed data, a named read-only pool and an anonymous
-string. The native producer preserves the string's original ELF symbol.
+string. The native producer preserves the string's original ELF symbol. The BPF test
+input exchanges the file and function static labels while keeping their C
+declarations. Different arithmetic weights make a swapped binding observable.
+A strictly linked host ELF from the same original object supplies the debug
+address records for name recovery; dead driver sections are discarded. That
+identity ELF is never executed.
 The native driver changes original values between reads, and the runtime
 reader must match native execution. The actual exported JIT body is then
 merged into the original native object, its objtool records are rebuilt,
@@ -53,12 +63,14 @@ memory.
 | Storage declarations without native type information | BPF emission retains ordinary original-symbol references | `focused-unit.log`, `compiler-final.log` |
 | Renamed statics and unequal untyped representations | Original allocation names recovered without granting a typed view | `focused-unit.log` |
 | Full-LTO original sections and anonymous pools | Native symbols survive; BPF pool names occur in that same native object | `paired-pools-unit.log`, `focused-before-publication.log` |
+| Exchanged static suffixes with and without native type records | Old readers reference the other allocation; batch binding restores the native references | `static-cycle-before.log`, `static-cycle-final-unit.log` |
+| Function statics across native and BPF frontends | Original C scope survives native debug rebasing; matching succeeds with either available debug spelling | `static-cycle-final-unit.log` |
 | Existing pool regression | Original emitted name and ELF symbol retained; function and data byte comparisons pass | `named-pool-regression-v2.log`, `focused-before-publication.log` |
-| Runtime reader of original allocations, including the anonymous string | Native and trusted eBPF outputs match in KVM | `kvm-before-publication/native-runtime/` |
-| Address-only program | Ordinary verification succeeds; AOT export refers to `storage_global` | `kvm-before-publication/native-runtime/address/` |
-| Reads through untyped addresses | Ordinary verifier rejects the access; trusted execution matches native | `kvm-before-publication/native-runtime/verifier.log.gz` |
-| Missing original storage | The real linker reports an undefined `storage_global` | `kvm-before-publication/missing-native-storage.log.gz` |
-| AOT body linked into its original object with moved data | Module loads and compiled reader matches native in KVM | `kvm-before-publication/aot/`, `kvm-before-publication.log` |
+| Runtime reader of original allocations, including the anonymous string | Native and trusted eBPF outputs match in KVM | `kvm-static-cycle-final/native-runtime/` |
+| Address-only program | Ordinary verification succeeds; AOT export refers to `storage_global` | `kvm-static-cycle-final/native-runtime/address/` |
+| Reads through untyped addresses | Ordinary verifier rejects the access; trusted execution matches native | `kvm-static-cycle-final/native-runtime/verifier.log.gz` |
+| Missing original storage | The real linker reports an undefined `storage_global` | `kvm-static-cycle-final/missing-native-storage.log.gz` |
+| AOT body linked into its original object with moved data | Module loads and compiled reader matches native in KVM | `kvm-static-cycle-final/aot/`, `kvm-static-cycle-final.log` |
 | Public symbol beside an unrelated LTO-suffixed static | Old lookup falsely reports ambiguity; exact-name lookup passes | `kvm-collision-before/`, `kvm-collision-after-v2/` |
 | Retained rung source integration | Pushed storage export changes applied after its native build finished | `rung-export-patch-apply.log` |
 | Rung-1 AOT kernel boot | Pending; its saved native inputs predate the applied storage export patch | Inputs under `/workspaces/IMAGE-inputs/01-minimal/` |
@@ -81,6 +93,12 @@ assertion and shared fixture metadata drift. The storage regression is fixed.
 Under the operator's updated rule, the lane's queued full retry was stopped;
 the coordinator now owns full-suite validation centrally. No full-suite pass
 is claimed here.
+
+The later weighted KVM control exposed an orphaned native function-static
+debug scope after the initial cycle rule. Its failed output remains in
+`kvm-static-cycle/` and `kvm-static-cycle-v2/`; the shared producer repair and
+the final strict-link fixture pass in `kvm-static-cycle-final/`. These failures
+received no passing execution credit.
 
 The generic storage mechanism and focused execution controls are delivered.
 The remaining task acceptance condition is the rung-1 AOT kernel boot.

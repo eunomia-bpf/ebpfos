@@ -40,3 +40,12 @@ rung-export-kernel-integration,retained source,applied pushed storage metadata/J
 central-test-policy,validation workflow,stopped only STORAGE full-test process group under updated operator rule; central full tests own future regressions,results/storage-symbols/make-test-second-restart.log
 publication-unit,focused unit tests,pass; native/BPF pool names and original bytes retained,results/storage-symbols/focused-before-publication.log
 publication-kvm,focused runtime and AOT module,"pass; original allocations including anonymous pool, missing linker symbol, verified scalar and trusted reads",results/storage-symbols/kvm-before-publication/
+static-cycle-before,compiler identity,old binder leaves references to the other original allocation when compiler suffixes exchange,results/storage-symbols/static-cycle-before.log
+static-cycle-first-build,compiler build,DenseMap erase returns void; iterator use corrected,results/storage-symbols/static-cycle-after.log
+static-cycle-unit-v2,focused units,unit cases pass; guest fixture was incorrectly included without guest setup,results/storage-symbols/static-cycle-after-v2.log
+static-cycle-kvm,KVM runtime,weighted reads expose failed function-static source matching; native debug scope was orphaned,results/storage-symbols/kvm-static-cycle/
+static-cycle-kvm-v2,KVM runtime,extra key spelling alone does not repair an empty native C scope; producer fix needed,results/storage-symbols/kvm-static-cycle-v2/
+static-cycle-unit-final,focused units,"pass; typed and untyped name permutations, native/BPF scope matching, original pool symbols and bytes",results/storage-symbols/static-cycle-final-unit.log
+static-cycle-kvm-v3,KVM runtime and AOT,pass after native debug scope repair,results/storage-symbols/kvm-static-cycle-v3/
+strict-native-symbols-diagnostic,host identity input,kernel local exports do not resolve through just-symbols; final fixture strictly links retained reader sections,results/storage-symbols/native-symbol-image-strict.log
+static-cycle-kvm-final,KVM runtime and AOT,"pass; strict identity input, weighted reads with exchanged static labels, moved original data and native comparison",results/storage-symbols/kvm-static-cycle-final/

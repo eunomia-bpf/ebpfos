@@ -57,14 +57,16 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
     if(!global.getMetadata("ebpfos.side.storage"))pending.push_back(&global);
   for(GlobalVariable &global:module.globals())
     if(global.getMetadata("ebpfos.side.storage"))pending.push_back(&global);
+  auto sourceSpellings=statics.bindNames(module,[&](GlobalVariable &global) {
+    return global.getSection()!=".ksyms" && !privateStorage(global) &&
+        (uses.live.contains(&global) || uses.opaque);
+  });
   for(GlobalVariable *candidate:pending) {
     GlobalVariable &global=*candidate;
     if(global.getSection()==".ksyms" || privateStorage(global))continue;
     if(!uses.live.contains(&global) && !uses.opaque)continue;
-    std::string original=global.getName().str();
-    if(global.hasLocalLinkage())
-      if(auto native=statics.find(global,/*matchExtent=*/false);native && !module.getNamedValue(*native))
-        global.setName(*native);
+    auto spelling=sourceSpellings.find(&global);
+    std::string original=spelling==sourceSpellings.end()?global.getName().str():spelling->second;
     declaration(global);
     if(global.getName()!=original)rows.back().getAsObject()->insert({"source_symbol",original});
   }

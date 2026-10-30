@@ -269,6 +269,11 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   if(localInitializers)rows.push_back(json::Object{{"status","constant local initializers"},{"copies",localInitializers}});
   if(linkerArrays)rows.push_back(json::Object{{"status","bounded native linker arrays"},{"loops",linkerArrays}});
   auto storageUses=kernelStorageUses(module);
+  auto sourceSpellings=sourceStatics.bindNames(module,[&](GlobalVariable &global) {
+    return (!global.use_empty() || storageUses.opaque) && global.getSection()!=".ksyms" &&
+        !global.getSection().contains("percpu") && global.getSection()!=".maps" &&
+        !ebpfos::isSideStorage(global);
+  });
   for(auto &row:importKernelSymbolAddresses(module,types.image,imagePath,
       storageUses.opaque))rows.push_back(std::move(row));
   DIBuilder debug(module,true);
@@ -321,15 +326,13 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     }
     unsigned id=0,value=0,storage=0;
     std::optional<EncodedStorageValues::Proof> encoded;
-    std::string sourceSymbol=global.getName().str();bool renamed=false,linkerAlias=false;
+    auto spelling=sourceSpellings.find(&global);
+    std::string sourceSymbol=spelling==sourceSpellings.end()?global.getName().str():spelling->second;
+    bool renamed=spelling!=sourceSpellings.end(),linkerAlias=false;
     auto ids=types.image.storageVariables(symbol);
     if(ids.empty() && !capture && refusal.empty())
       if(auto native=scalarLinkerAlias(global,types,locals)) {
         symbol=*native;ids=types.image.storageVariables(symbol);renamed=true;linkerAlias=true;
-      }
-    if(ids.empty() && !capture && refusal.empty())
-      if(auto native=sourceStatics.find(global);native && !module.getNamedValue(*native)) {
-        symbol=*native;ids=types.image.storageVariables(symbol);renamed=!ids.empty();
       }
     if(!refusal.empty()) {}
     else if(global.getAddressSpace() || global.isThreadLocal())refusal="non-kernel address space";

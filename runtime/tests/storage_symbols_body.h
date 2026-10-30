@@ -18,7 +18,7 @@ unsigned long storage_read(unsigned long input, unsigned long offset);
 __attribute__((__noinline__)) unsigned long storage_read(unsigned long input, unsigned long offset)
 {
  static volatile unsigned long cache __asm__("storage_read.cache.llvm.742") = 41;
- return storage_global ^ storage_file ^ storage_section ^ cache ^
+ return storage_global ^ (storage_file * 3) ^ storage_section ^ (cache * 5) ^
   *(volatile unsigned long *)((unsigned long)&storage_cpu + offset) ^ storage_pool[input & 3] ^
   ((const volatile unsigned char *)"original storage")[input & 7] ^ input;
 }

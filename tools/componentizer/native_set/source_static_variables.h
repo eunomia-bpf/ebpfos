@@ -10,6 +10,7 @@
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Operator.h"
 #include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/Support/DataExtractor.h"
 #include <functional>
 #include <set>
@@ -75,7 +76,7 @@ public:
     return result;
   }
   static std::optional<Key> nativeKey(llvm::DWARFDie die,
-      const llvm::DWARFDebugLine::LineTable *line) {
+      const llvm::DWARFDebugLine::LineTable *line,bool linkageScope=true) {
     using namespace llvm;
     if(!line || !line->Prologue.ContentTypes.HasMD5 ||
         die.getTag()!=dwarf::DW_TAG_variable || !die.getParent())return {};
@@ -84,7 +85,7 @@ public:
     while(scope && scope.getTag()==dwarf::DW_TAG_lexical_block)scope=scope.getParent();
     if(scope && scope.getTag()==dwarf::DW_TAG_subprogram) {
       auto linkage=dwarf::toString(die.find(dwarf::DW_AT_linkage_name));
-      if(linkage && *linkage && **linkage)function="linkage:"+std::string(*linkage);
+      if(linkageScope && linkage && *linkage && **linkage)function="linkage:"+std::string(*linkage);
       else {
         auto file=dwarf::toUnsigned(scope.findRecursively({dwarf::DW_AT_decl_file}));
         auto number=dwarf::toUnsigned(scope.findRecursively({dwarf::DW_AT_decl_line}));
@@ -95,6 +96,12 @@ public:
             ":"+std::to_string(*number)+":"+name;
       }
     } else if(!scope || scope.getTag()!=dwarf::DW_TAG_compile_unit)return {};
+    else if(linkageScope) {
+      // A native producer can retain the variable's exact linkage after
+      // optimization removes its enclosing function's debug entry.
+      auto linkage=dwarf::toString(die.find(dwarf::DW_AT_linkage_name));
+      if(linkage && *linkage && **linkage)function="linkage:"+std::string(*linkage);
+    }
     auto file=dwarf::toUnsigned(die.find(dwarf::DW_AT_decl_file));
     auto number=dwarf::toUnsigned(die.find(dwarf::DW_AT_decl_line));
     auto *name=die.getName(DINameKind::ShortName);
@@ -119,7 +126,12 @@ private:
       if(!line || !line->Prologue.ContentTypes.HasMD5)continue;
       std::function<void(DWARFDie,unsigned)> visit=[&](DWARFDie die,unsigned depth) {
         if(depth>128)return;
-        if(auto key=nativeKey(die,line);key && requested.count(*key)) {
+        // Native and BPF frontends need not both emit a static variable's
+        // linkage name. Join the same C declaration through either retained
+        // linkage or its enclosing C function, with the checksum/name/line
+        // and existing unique-allocation requirements unchanged.
+        for(bool linkageScope:{true,false})
+        if(auto key=nativeKey(die,line,linkageScope);key && requested.count(*key)) {
             // Header statics can have this same declaration key in distinct
             // translation units. An optimized-out or encoded instance must
             // not disappear and leave another unit's allocation as a match.
@@ -172,6 +184,38 @@ public:
     });
   }
   SourceStaticVariables(const char *image,const StaticDataIdentities &objects):path(image),allocations(objects) {}
+  template<class Eligible>
+  llvm::DenseMap<llvm::GlobalVariable *,std::string> bindNames(llvm::Module &module,
+      Eligible eligible) {
+    using namespace llvm;
+    DenseMap<GlobalVariable *,std::string> targets,originals;
+    std::map<std::string,unsigned> claims;
+    for(GlobalVariable &global:module.globals())
+      if(global.hasLocalLinkage() && eligible(global))
+        if(auto native=find(global,/*matchExtent=*/false);native && *native!=global.getName()) {
+          targets[&global]=*native;++claims[*native];
+        }
+    // Resolve the entire naming permutation before changing LLVM's symbol
+    // table. Otherwise another declaration's temporary compiler suffix can
+    // suppress a valid binding or silently bind the wrong allocation.
+    // Unresolved occupants keep their existing ordinary-symbol behavior.
+    bool changed;
+    do {
+      changed=false;
+      for(auto it=targets.begin();it!=targets.end();) {
+        auto *occupied=module.getNamedValue(it->second);
+        if(claims[it->second]!=1 || (occupied &&
+            !targets.count(dyn_cast<GlobalVariable>(occupied)))) {
+          auto removed=it++;targets.erase(removed);changed=true;
+        } else ++it;
+      }
+    } while(changed);
+    for(auto &[global,name]:targets) {
+      originals[global]=global->getName().str();global->setName("");
+    }
+    for(auto &[global,name]:targets)global->setName(name);
+    return originals;
+  }
   std::optional<std::string> find(llvm::GlobalVariable &global,bool matchExtent=true) {
     if(matchExtent && (global.getAddressSpace() || global.isThreadLocal() ||
         !global.getValueType()->isSized()))return {};

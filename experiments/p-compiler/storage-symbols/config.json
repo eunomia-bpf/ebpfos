@@ -16,7 +16,10 @@
     "The linked eBPF body agrees with native C in a separate KVM boot",
     "The same full-LTO native object and BPF object retain identical anonymous-pool names",
     "An unrelated LTO-suffixed static cannot create a false public-symbol ambiguity",
-    "Runtime and AOT-linked readers use an anonymous string allocation retained by the common native producer"
+    "Runtime and AOT-linked readers use an anonymous string allocation retained by the common native producer",
+    "Exchanged compiler labels recover the original allocations before either typed or untyped import",
+    "Native function-static C scopes survive debug linkage replacement",
+    "Weighted runtime reads expose any exchanged file/function static binding"
   ],
   "limits": "Focused mechanism controls; no whole-image coverage measurement or safety proof for trusted storage accesses.",
   "raw": "results/storage-symbols/ (successful focused runs: kvm-current-v6, kvm-pools, kvm-collision-after-v2, kvm-anonymous-pool-post-crash)",
@@ -24,11 +27,12 @@
   "kernel_change": "fc10e2e47a675db55efd651e04606f7920844229 (pushed; guest uses the same storage kernel changes on the recorded base snapshot)",
   "compiler_change": "c5020180835f9139df773fc294893f68b54de365 (pushed)",
   "deletion_change": "8db86d52a8 (pushed before the mechanism)",
-  "status": "Focused unit and KVM runtime/AOT-object controls pass. Source patch integrated into the retained rung source. Refresh its native inputs and prove the rung-1 AOT kernel boot to finish STORAGE.",
+  "status": "Focused unit and KVM runtime/AOT controls pass with exchanged static labels and retained native C scopes. Rung-1 AOT kernel boot remains required.",
   "kernel_loader_change": "0980b8f43c72a24f41b37e7818006488c6e30b5d (pushed; exact ELF-name binding, no LTO-suffix aliases)",
   "full_test": "Central coordinator only under the updated operator rule; STORAGE queued retry stopped. No full-suite pass claimed.",
   "rung_handoff": "Applied the existing pushed storage kernel metadata/JIT patch to retained /workspaces/aotinit-inputs/source after its native build finished, at an idle build boundary. The saved native ELF, linked IR and guest image predate this patch and must be regenerated through the existing native build before source compilation/AOT export.",
   "rung_export_patch": "/workspaces/STORAGE-inputs/storage-export-kernel.patch (fc10e2e47 mechanism; applied and reverse dry-run confirmed, raw rung-export-patch-apply.log)",
-  "focused_unit": "results/storage-symbols/focused-before-publication.log",
-  "focused_kvm": "results/storage-symbols/kvm-before-publication/ and kvm-before-publication.log"
+  "focused_unit": "results/storage-symbols/static-cycle-final-unit.log",
+  "focused_kvm": "results/storage-symbols/kvm-static-cycle-final/ and kvm-static-cycle-final.log",
+  "static_identity": "Shared source-static name binding resolves the complete compiler-name permutation before imports; native producer preserves enclosing C debug scopes, and matching accepts native linkage or C scope with original identity/allocation checks."
 }
