@@ -2537,7 +2537,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | bind_koperations.py | [tools/aot/bind_koperations.py](../tools/aot/bind_koperations.py) | Relocate census KOperation IDs and their declared payload fields before admission. |
 | bisect_imports.py | [tools/aot/bisect_imports.py](../tools/aot/bisect_imports.py) | Describe unresolved imports in a JIT-exported bisection selection. |
 | bisect_inputs.py | [tools/aot/bisect_inputs.py](../tools/aot/bisect_inputs.py) | Pin a small bisection input set independently of its exporting lane. |
-| boot_bisect.py | [tools/aot/boot_bisect.py](../tools/aot/boot_bisect.py) | Bisect prepared AOT bodies using normal Kbuild and small KVM guests. |
+| boot_bisect.py | [tools/aot/boot_bisect.py](../tools/aot/boot_bisect.py) | Bisect prepared AOT bodies using normal Kbuild and small KVM guests. Uses tools/kvm_guest.wait_for_guest_memory for the existing memory condition. |
 | boot_scope.py | [tools/aot/boot_scope.py](../tools/aot/boot_scope.py) | Select boot milestones from Linux's sections and initcall relocations. |
 | btf.py | [tools/aot/btf.py](../tools/aot/btf.py) | Bind materialized BTF IDs to the final image, never to the build guest. |
 | btf_ids.c | [tools/aot/btf_ids.c](../tools/aot/btf_ids.c) | Resolve A1's symbolic scalar IDs with the image's ordinary libbpf reader. |
