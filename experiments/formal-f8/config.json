@@ -1,0 +1,55 @@
+{
+  "item": "F8",
+  "lane": "FORMAL",
+  "question": "Can link admission preserve execution-context and resource obligations across calls between eBPF and Native code?",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "kernel_btf": "/workspaces/ptview-inputs/vmlinux",
+  "kernel_commit": "765d0570f91dbc992406fa83b8534f383e6f3583",
+  "kernel_release": "7.1.8",
+  "module_sdk_source": "/var/tmp/ptview-l8/kernel-source",
+  "module_sdk_output": "/var/tmp/ptview-l8/build",
+  "inputs": "/workspaces/formal-inputs/f8",
+  "build_directory": "/workspaces/formal-inputs/f8/build",
+  "prepare": "runtime/tests/prepare_context_contract.sh",
+  "guest_test": "runtime/tests/test_context_contract_kvm.py",
+  "guest": {
+    "vcpus": 4,
+    "memory_mib": 2048,
+    "cpu": "host,pcid=off,la57=off"
+  },
+  "compiler": "Ubuntu clang/LLVM 18.1.3; ordinary BPF target",
+  "pahole": "1.31; retained kernel image encoded by 1.25",
+  "final_run": "results/formal-f8/kvm-8",
+  "source": [
+    "runtime/tests/context_contract_fixture.c",
+    "runtime/tests/context_contract_methods.c",
+    "runtime/tests/context_contract_entry.bpf.c"
+  ],
+  "checked_contexts": [
+    "task",
+    "softirq",
+    "hardirq",
+    "nmi",
+    "boot"
+  ],
+  "executed_contexts": [
+    "task",
+    "timer softirq",
+    "hard hrtimer"
+  ],
+  "code_tiers": "Proposed eBPF versions pass the normal verifier before context admission. Original caller and imported Linux helpers are Native source contracts.",
+  "unsafe_changes": "A loaded eBPF version consumes the Native caller's borrowed file reference or RCU scope. The complete caller graph refuses the composition before publication; unsafe bodies are never invoked. A further loaded version exits and re-enters RCU, restoring its final held state but breaking the same-scope promise; admission rejects it as well.",
+  "producer_obligations": "Complete source CFG/call coverage, original entry context, resource identity, truthful opaque Native effects and compiler/JIT correspondence. No automatic Linux intake or verified C extraction is claimed.",
+  "validation": {
+    "focused": "results/formal-f8/focused-continuity.log",
+    "formal": "results/formal-f8/formal-continuity.log",
+    "guest": "results/formal-f8/kvm-8.log",
+    "paper": "results/formal-f8/paper-continuity.log",
+    "make_test": "results/formal-f8/make-test-retry.log"
+  },
+  "irq_shared_lock": "The real task/softirq/hardirq owner uses one source lock. Its type requires local interrupts disabled throughout ownership; every intermediate state is checked.",
+  "scope_options": {
+    "D": "Actual entry context, original Native resource discipline and opaque Native effects remain source assumptions; context typing does not automatically remove D."
+  },
+  "token_continuity": "A token held at both boundaries must remain held at every source point and call continuation. It cannot be released and recreated under the same name."
+}

@@ -1073,3 +1073,14 @@ module still had the old size, producing ENOTTY. The retained module-build
 logs expose the error; those runs are not corrected-module evidence. The
 retry now stops at a failed build before copying or booting; the committed
 `runtime/tests/prepare_state_contract.sh` already uses `set -eu`.
+
+F8's context fixture repeated the ordinal error at a cold entry link: the
+component library sorts members, while the controller paired its original
+unsorted target list with program ordinals. The kernel correctly rejected
+the mismatched export with EPROTOTYPE after ordinary verification and the
+context certificate had succeeded. Resolve each program by its source member
+name in the canonical catalog. The corrected real task, timer softirq and
+hard hrtimer controls execute the verified bodies, preserve the Native caller's
+resources and restore the original entries. This is a fixture binding repair,
+not an ABI or verifier rule change. Failed and passing evidence is retained in
+`results/formal-f8/`; the finished item uses `experiments/formal-f8/analysis.md`.

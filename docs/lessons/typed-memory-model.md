@@ -956,3 +956,18 @@ explicit callback addresses with a linear worklist before acceptance. Pure
 globals and resource-free Native chains remain allowed. Existing registered
 hook/filter rules and typed-callback checks remain independent. Raw inputs
 and failures stay in `results/verify2-native-calls/`.
+
+F8's context contracts require continuity as well as matching end states.
+A lock or RCU scope released and reacquired under the same name is not the
+same inherited protection; a released reference cannot be recreated as the
+same owned token. The C checker now checks inherited tokens at every source
+step and call continuation, and Lean proves their presence at reached source
+points. Local tokens created inside a function can still be balanced in a
+loop. Focused regressions cover locks, references and RCU, including separate
+Native exit/enter calls. The real task/softirq/hardirq guest also loads an RCU
+exit/re-entry variant through the ordinary verifier, then refuses its
+composition before publication even though its final held state would match.
+It never executes that variant. Opaque Native contracts promise continuity;
+their internals and source coverage remain assumptions. Evidence:
+`results/formal-f8/`, with the completed item in
+`experiments/formal-f8/analysis.md`.

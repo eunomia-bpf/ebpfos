@@ -1,0 +1,7 @@
+run,verdict,contexts,seconds,scope
+results/formal-f8/kvm-1,failed,task;softirq;hardirq,29.078,loaded eBPF versions; original Native owner and declared Native effects
+results/formal-f8/kvm-2,failed,task;softirq;hardirq,52.070,loaded eBPF versions; original Native owner and declared Native effects
+results/formal-f8/kvm-5,passed,task;softirq;hardirq,24.918,loaded eBPF versions; original Native owner and declared Native effects
+results/formal-f8/kvm-6,passed,task;softirq;hardirq,15.850,loaded eBPF versions; original Native owner and declared Native effects
+results/formal-f8/kvm-7,passed,task;softirq;hardirq,20.272,loaded eBPF versions; original Native owner and declared Native effects
+results/formal-f8/kvm-8,passed,task;softirq;hardirq,38.738,loaded eBPF versions; original Native owner and declared Native effects
