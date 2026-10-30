@@ -35,7 +35,8 @@ def test_native_import_debug_name_matches_elf(tmp_path, symbol, target, recorded
     name = re.search(r'@([\w.]+)\(', declaration).group(1)
     assert f'!DISubprogram(name: "{name}", linkageName: "{name}"' in text
     assert f'!"ksym:name:{target}"' in text
-    assert '@__ebpfos_native_address = external' in text and f'call i64 @{name}(' in text
+    assert re.search(r'@__ebpfos_native_address(?:[._]\d+)? = external', text)
+    assert f'call i64 @{name}(' in text
     subprocess.run(['llc-18', '-mtriple=bpf', '-filetype=obj', packaged, '-o', obj], check=True)
     names = subprocess.check_output([build('../aot/native_functions.c'), obj], text=True).splitlines()
     assert name in names
@@ -160,7 +161,7 @@ ret void }
 ''')
     subprocess.run([build('../aot/census_unit.cpp'), source, 'root', packaged], check=True)
     text = subprocess.check_output(['llvm-dis-18', packaged, '-o', '-'], text=True)
-    assert '@__ebpfos_native_address = external' in text
+    assert re.search(r'@__ebpfos_native_address(?:[._]\d+)? = external', text)
     assert '!"ksym:name:assembly_target"' in text
     assert 'declare void @assembly_target(' not in text
     subprocess.run(['llc-18', '-mtriple=bpf', '-filetype=obj', packaged, '-o', obj], check=True)
@@ -202,8 +203,11 @@ int main(void)
  btf__free(btf);return 0;
 }
 ''')
+    objects=[p for p in sorted((library.parent/'staticobjs').glob('*.o'))
+             if p.name!='libbpf.o' and (root/'kernel/tools/lib/bpf'/(p.stem+'.c')).is_file()]
+    assert objects
     subprocess.run(['clang-18','-D_GNU_SOURCE','-O2',source,
         '-I'+str(library.parent.parent/'uapi'),'-I'+str(root/'kernel/tools/include'),
         '-I'+str(root/'kernel/tools/include/uapi'),'-I'+str(root/'kernel/tools/lib'),
-        library,'-lelf','-lz','-lzstd','-o',tmp_path/'aliases'],check=True)
+        *objects,'-lelf','-lz','-lzstd','-o',tmp_path/'aliases'],check=True)
     subprocess.run([tmp_path/'aliases'],check=True)
