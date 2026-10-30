@@ -4,10 +4,22 @@
 #ifndef STEP
 #define STEP 330
 #endif
-__attribute__((noinline)) long v_ops_step(long value) { return value+STEP; }
-__attribute__((noinline)) long v_ops_other(long value) { return value+440; }
-#ifdef SOURCE_TABLE
+#ifdef SOURCE_DYNAMIC_HOLDER
+#define CALLBACK __attribute__((noinline,no_instrument_function))
+#else
+#define CALLBACK __attribute__((noinline))
+#endif
+CALLBACK long v_ops_step(long value) { return value+STEP; }
+CALLBACK long v_ops_other(long value) { return value+440; }
+#if defined(SOURCE_TABLE) || defined(SOURCE_DYNAMIC_HOLDER)
 struct v_operations {long (*step)(long);long (*other)(long);};
+#endif
+#ifdef SOURCE_DYNAMIC_HOLDER
+__attribute__((noinline)) void v_ops_initialize(struct v_operations *out) {
+ out->step=v_ops_step;out->other=v_ops_other;
+}
+#endif
+#ifdef SOURCE_TABLE
 #ifdef SOURCE_NESTED_TABLE
 struct callback_holder {unsigned long tag;struct v_operations methods[2];};
 const struct callback_holder v_ops_callbacks[2] __attribute__((used)) = {
@@ -24,5 +36,12 @@ SEC("component/v_ops_other") int other(unsigned long *ctx) { return v_ops_other(
 char LICENSE[] SEC("license") = "GPL";
 #endif
 #ifdef SOURCE_NATIVE
-int main(void) {return v_ops_step(7)!=7+STEP || v_ops_other(9)!=449;}
+int main(void) {
+#ifdef SOURCE_DYNAMIC_HOLDER
+ struct v_operations out;v_ops_initialize(&out);
+ return out.step(7)!=7+STEP || out.other(9)!=449;
+#else
+ return v_ops_step(7)!=7+STEP || v_ops_other(9)!=449;
+#endif
+}
 #endif

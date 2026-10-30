@@ -1,0 +1,7 @@
+run,phase,result,raw
+dynamic-holder,source_compiler_and_library_units,pass,results/autobind-l9/dynamic-lease-focused-unit.log
+dynamic-holder,native_context_unit,pass,results/autobind-l9/dynamic-native-context-unit.log
+dynamic-holder,original_execution_and_module_release,fail_release,results/autobind-l9/dynamic-holder-retry-kvm
+dynamic-holder,source_lease_only_execution,fail_release,results/autobind-l9/dynamic-holder-source-lease-kvm
+dynamic-holder,separated_publication_leases_guest,pass,results/autobind-l9/dynamic-holder-unbound-kvm
+dynamic-holder,verified_table_guest_regression,pass,results/autobind-l9/unbound-table-regression-kvm

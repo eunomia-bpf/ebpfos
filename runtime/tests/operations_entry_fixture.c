@@ -36,6 +36,10 @@ BODY long v_ops_step_v1(long value) { return value + 330; }
 BODY long v_ops_other_v1(long value) { return value + 440; }
 BODY long v_ops_step_v2(long value) { return value + 3330; }
 BODY long v_ops_other_v2(long value) { return value + 4440; }
+#ifdef V_OPS_DYNAMIC_HOLDER
+__attribute__((__noinline__,optnone)) __visible void v_ops_initialize(struct v_operations *out)
+{out->step=v_ops_step;out->other=v_ops_other;}
+#endif
 #ifdef V_OPS_NESTED_TABLE
 struct callback_holder {unsigned long tag;struct v_operations methods[2];};
 static const struct callback_holder v_ops_callbacks[2] = {
@@ -57,12 +61,17 @@ struct object {
  struct ebpfos_operations *lease;
 #endif
  const struct v_operations *methods;
+#ifdef V_OPS_DYNAMIC_HOLDER
+ struct v_operations local_methods;
+#endif
 };
 static int fixture_open(struct inode *inode, struct file *file)
 {
  struct object *object = kzalloc(sizeof(*object), GFP_KERNEL);
  if (!object) return -ENOMEM;
-#if defined(V_OPS_NO_OWNER)
+#if defined(V_OPS_DYNAMIC_HOLDER)
+ v_ops_initialize(&object->local_methods);object->methods=&object->local_methods;
+#elif defined(V_OPS_NO_OWNER)
  object->methods = ORIGINAL_METHODS;
 #elif defined(V_OPS_RESERVE)
  object->owner = ebpfos_operations_reserve(live_type, GFP_KERNEL);
@@ -99,7 +108,12 @@ static long command(struct file *file, unsigned int number, long tag)
 {
  struct object *object = file->private_data;
 #ifdef V_OPS_NO_ENTRY
+#ifdef V_OPS_DYNAMIC_HOLDER
+ if (number == 0x402) return object->methods == &object->local_methods;
+ if (number == 0x404) return !!ebpfos_ptview_entry((unsigned long)v_ops_initialize);
+#else
  if (number == 0x402) return object->methods == ORIGINAL_METHODS;
+#endif
  if (number == 0x403) return ebpfos_ptview_entry((unsigned long)v_ops_step);
 #endif
  if (number == STEP) return object->methods->step(7);

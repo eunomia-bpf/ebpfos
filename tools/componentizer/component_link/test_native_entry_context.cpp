@@ -9,6 +9,7 @@
 #define BPF_PSEUDO_KOP_CALL 4
 #define BPF_TAIL_CALL 0xf0
 #define GFP_KERNEL 0
+#define pr_warn(...) ((void)0)
 #define ARRAY_SIZE(x) (sizeof(x) / sizeof((x)[0]))
 struct bpf_prog;
 struct bpf_prog_aux {
@@ -16,6 +17,7 @@ struct bpf_prog_aux {
  unsigned func_cnt = 0, real_func_cnt = 0;
  bool exception_boundary = false, tail_call_reachable = false;
  bool exception_cb = false, requires_rcu = false;
+ bool trusted_kernel = false;
  void *priv_stack_ptr = nullptr;
 };
 struct bpf_prog {

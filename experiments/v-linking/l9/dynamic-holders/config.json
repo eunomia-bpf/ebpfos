@@ -1,0 +1,60 @@
+{
+  "question": "Can republishing a holder preserve dynamic private callback addresses without separately patching their entries, while releasing the detached source module?",
+  "kernel_commit": "4b2caa5739d07f4437b6d7b9fc5bd540f0de8b12",
+  "tested_kernel_source": "/workspaces/link-inputs/source: archived da9bb376 plus the pending synchronous mapping input and the lease changes in the published kernel commit; not the current whole-image build",
+  "image": "/workspaces/link-inputs/dynamic-holders/bzImage",
+  "build": "/workspaces/link-inputs/build",
+  "inputs": "/workspaces/link-inputs/dynamic-holders",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/wk-inputs/w2-native-encoder/pahole",
+  "encoder_versions": "Distinct prepared binaries, both v1.31",
+  "fixture": "runtime/tests/operations_entry_fixture.c",
+  "fixture_flags": [
+    "-fno-lto",
+    "-DV_OPS_NO_ENTRY",
+    "-DV_OPS_NO_OWNER",
+    "-DV_OPS_DYNAMIC_HOLDER"
+  ],
+  "source": "runtime/tests/generated_operations.bpf.c",
+  "source_flags": [
+    "-O2",
+    "-g",
+    "-DSOURCE_DYNAMIC_HOLDER",
+    "-DSOURCE_DISCOVERY"
+  ],
+  "source_ir_flags": [
+    "-target",
+    "bpf",
+    "-emit-llvm"
+  ],
+  "native_property_input": "Native source executable uses -pg -mfentry and stock objtool --mcount, with standard mcount-section boundary aliases; callbacks disable instrumentation. No patch padding or reservation flags.",
+  "native_property_objtool": "/workspaces/link-inputs/build/tools/objtool/objtool",
+  "discovery": "/workspaces/link-inputs/tools/link-units-static source.bc native --components",
+  "compiler_path": "compile_components -> trusted_component -> batch_driver -> native_component -> upstream BPF verifier/JIT",
+  "publication": "Global entry link for the initializer holder, using its original ftrace entry; no callback entry replacement and no operations-owner API",
+  "program_tier": "Trusted eBPF after normal verifier rejection; raw rejection remains in controller.stderr",
+  "verifier_rejection": "Native argument type size/write-authority contract not established; no verified execution claim",
+  "unit_tests": [
+    "runtime/tests/test_minimal_components.py",
+    "runtime/tests/test_native_component.py",
+    "runtime/tests/test_image_native_retention.py",
+    "tools/componentizer/component_link/test_native_entry_context.cpp"
+  ],
+  "unit_logs": [
+    "results/autobind-l9/dynamic-lease-focused-unit.log",
+    "results/autobind-l9/dynamic-native-context-unit.log"
+  ],
+  "kvm_command": "RT_DYNAMIC_OPERATIONS_INPUTS=/workspaces/link-inputs/dynamic-holders python -m pytest runtime/tests/test_generated_operations_kvm.py -k dynamic --guest --kernel-image=/workspaces/link-inputs/dynamic-holders/bzImage --guest-results=results/autobind-l9/dynamic-holder-unbound-kvm",
+  "raw": "results/autobind-l9/dynamic-holder-unbound-kvm",
+  "regression_raw": "results/autobind-l9/unbound-table-regression-kvm",
+  "failed_execution_raw": [
+    "results/autobind-l9/dynamic-holder-retry-kvm",
+    "results/autobind-l9/dynamic-holder-source-lease-kvm"
+  ],
+  "failed_setup_raw": [
+    "results/autobind-l9/dynamic-holder-kvm.log",
+    "results/autobind-l9/dynamic-holder-module-build.log"
+  ],
+  "retention_limit": "Address-taken BPF graphs remain conservatively retained by the existing journal. The change releases publication targets, not escaped callback graphs."
+}

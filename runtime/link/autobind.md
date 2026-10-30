@@ -20,7 +20,10 @@ connects these bindings to the existing image transaction with verified eBPF
 callbacks and no owner handoff. The [automatic table-holder PoC](../../experiments/v-linking/l9/automatic-tables/analysis.md)
 now derives initialized nested-table methods and their private storage holders
 through the same compiler and image transaction. Dynamic bindings and complete
-republishing of all holders remain unfinished.
+republishing of all holders remain unfinished. The [dynamic-holder PoC](../../experiments/v-linking/l9/dynamic-holders/analysis.md)
+executes private callbacks installed by a holder's original stores in the
+trusted tier. Detached source-module leases are separate from the conservatively
+retained callback graph; complete object-based reclamation remains open.
 
 The current [mapping experiment](../../experiments/v-linking/l9/mapping/analysis.md)
 remains uncommitted in the kernel. Synchronous real-path selection, composition,

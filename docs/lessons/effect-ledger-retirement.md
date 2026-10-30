@@ -327,3 +327,16 @@ register timers/work, and general effect/producer discovery remains open.
 The [two descriptor-table version experiment](../../experiments/rt-live/unshare-analysis.md) adds an explicit copied-observer holder. Immediate fentry handles copied by CLONE_FILES/unshare keep all24 target graphs live after both tasks restore native;only both table exits retire them. Attaching the same checked observers in a separate supervisor table gives24→14→0 while tasks remain alive,matching an independent probe-free KVM arm. All264 target observations pass across the three compiled arms. The generic loader now supports deferred attachment while source views/tasks retain actual program ownership. Parent detachment cannot revoke handles copied into another table;record their owners rather than label their retention a kernel failure. This is target-code retirement,not automatic effect discovery or reclamation of every control-manager resource.
 
 The [RT source-contract retirement/CSV](../../experiments/rt-linking/source-contract-retirement-20261024/analysis.md) distinguishes source-contract lifetime from descriptor lifetime. Keep a version’s effects through deselection, revocation and final held-object use; release them only after its BPF program IDs or native module BTF disappear. Preserve global and untracked core-native contracts. A fresh publication owns a separate contract even when it reuses an old view name; retire a complete batch together. Two KVM sessions retain held-file/native module leases and then remove six contracts, while eleven host controls preserve other owners and refuse a live range conflict. Reader output lacking the shared comparator’s newer range-safety fact must refuse; regenerate it with the shared reader rather than supplying the fact by hand. This session registry does not discover unrelated publishers or establish general shared-state invariants.
+
+
+The [LINK dynamic-holder control](../../experiments/v-linking/l9/dynamic-holders/analysis.md)
+on 2026-10-30 separates publication targets from escaped replacement code.
+The holder's original stores write private BPF addresses into object fields;
+those addresses remain callable after the entry link and its owner close.
+The journal's conservative address-taken-code guard must remain. It need not
+also retain an unused ordinary tracing trampoline or the restored publication
+module after its source frames drain. Prototype BTF, actual Native imports,
+publication text and escaped code have distinct references. The KVM control
+keeps an old object across detach, observes Native behavior for a new object,
+then removes the module after both close. It does not establish eventual BPF
+graph reclamation or infer a complete callback population from stack checks.

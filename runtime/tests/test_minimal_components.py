@@ -134,3 +134,28 @@ def test_unpatchable_methods_get_automatic_nested_table_bindings(tmp_path):
         assert {b['slot'] for b in component['bindings'] if b['function']==name}=={
             f'[{i}].methods[{j}].{field}' for i in (0,1) for j in (0,1)}
     assert {t['symbol'] for t in component['operations_tables']}=={'v_ops_callbacks'}
+
+
+def test_dynamic_callback_stores_keep_the_private_holder_closure(tmp_path):
+    from runtime.link.components import Components
+    from runtime.link.image_source import compile_components
+    from tests.toolchain import build
+    source=ROOT/'runtime/tests/generated_operations.bpf.c'
+    flags=['clang-18','-O2','-g','-DSOURCE_DYNAMIC_HOLDER','-DSOURCE_DISCOVERY',
+           '-I'+str(ROOT/'kernel/tools/include/uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
+           '-I/usr/include/x86_64-linux-gnu']
+    subprocess.run([*flags,'-DSOURCE_NATIVE','-fno-pie','-no-pie',source,'-o',tmp_path/'native'],check=True)
+    subprocess.run([tmp_path/'native'],check=True)
+    subprocess.run([*flags,'-target','bpf','-emit-llvm','-c',source,'-o',tmp_path/'source.bc'],check=True)
+    catalog=Components(json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc',tmp_path/'native','--components'])))
+    holder=catalog.get('function:v_ops_initialize')
+    assert holder['entry_points']==['v_ops_initialize']
+    assert set(holder['private_members'])=={'v_ops_step','v_ops_other'}
+    assert holder['bindings']==[] and holder['operations_tables']==[]
+    entries,native=compile_components(catalog,tmp_path/'source.bc',tmp_path/'image',
+        changed_members=['v_ops_step'],extractor=build('whole_kernel/trusted_component.cpp'),
+        lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
+        storage=['opt-18','-passes=verify','{input}','-o','{output}'],
+        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'))
+    assert [e['target'] for e in entries]==['v_ops_initialize'] and not native

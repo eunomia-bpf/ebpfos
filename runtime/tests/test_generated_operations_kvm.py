@@ -12,9 +12,9 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image'])
+@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image', 'dynamic'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
@@ -26,9 +26,9 @@ def test_generated_operations(request,tmp_path,mode):
     files={name:inputs/source for name,source in dict(controller='controller',
         **{'fixture.ko':'fixture.ko','first.o':'v_ops_step-330.o','next.o':'v_ops_step-3330.o','other.o':'v_ops_other-330.o'}).items()}
     if mode=='objects':files['bpftool']=inputs/'bpftool'
-    if mode=='image':
+    if mode in ('image','dynamic'):
         files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko','image-link':inputs/'image-link'}
-        for directory in ['image','bad-image','conflict-image']:
+        for directory in (['image','bad-image','conflict-image'] if mode=='image' else ['image']):
             for path in (inputs/directory).iterdir():
                 if path.is_file():files[directory+'/'+path.name]=path
 
@@ -53,6 +53,10 @@ for attempt in bad-image conflict-image; do
 done
 echo "$native_rc" > /output/native.rc
 echo "$restored_rc" > /output/restored.rc'''
+    if mode=='dynamic':
+        command = '''/controller --dynamic-lifetime > /output/controller.stdout 2> /output/controller.stderr
+rc=$?
+echo "$rc" > /output/controller.rc'''
     launch='''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox mkdir -p /sys/fs/bpf /sys/fs/cgroup
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
@@ -71,11 +75,22 @@ done
 echo "$module_rc" > /output/rmmod.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 exit "$module_rc"
-'''.replace('@COMMAND@', command).replace('@MODE@', {'objects':'','table':'--table-entry','mapping':'--mapping-entry','image':''}[mode])
+'''.replace('@COMMAND@', command).replace('@MODE@', {'objects':'','table':'--table-entry','mapping':'--mapping-entry','image':'','dynamic':''}[mode])
     (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch),indent=2)+'\n')
     guest(tmp_path,raw,image,files,launch,'run',memory_mib=2048,timeout_seconds=180,retire_staging=True)
     def read(name):return gzip.decompress((raw/'run'/(name+'.gz')).read_bytes()).decode()
     for name in ['insmod','controller','rmmod']:assert read(name+'.rc').strip()=='0',read(name+'.stderr')
+    if mode=='dynamic':
+        checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
+        assert checks and all(c['passed']=='1' for c in checks)
+        assert {'selected_dynamic','retained_after_detach','restored_dynamic','holder_has_original_entry'} <= {c['check'] for c in checks}
+        log=read('controller.stdout')
+        assert 'loaded\tv_ops_initialize\ttrusted\t' in log
+        assert 'linked\t1\n' in log and 'restored\t1\n' in log
+        assert 'retained_after_detach,337,449\n' in log
+        assert 'restored_dynamic,37,49\n' in log
+        assert 'verified rejection\tv_ops_initialize\t' in read('controller.stderr')
+        return
     if mode=='image':
         for phase in ['native','selected','restored','bad-image','conflict-image']:
             checks=list(csv.DictReader(io.StringIO(read(phase+'-checks.csv'))))

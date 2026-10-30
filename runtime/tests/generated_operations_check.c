@@ -10,6 +10,7 @@
 #include <string.h>
 #include <sys/ioctl.h>
 #include <sys/mount.h>
+#include <sys/wait.h>
 #include <sys/stat.h>
 #include <sys/sysmacros.h>
 #include <unistd.h>
@@ -20,9 +21,9 @@ static void check(const char *name,int pass) {
  if(!pass){perror(name);exit(1);}
 }
 static int object(void) {int fd=open("/dev/v-operations",O_RDWR);check("open_object",fd>=0);return fd;}
-static void observe(const char *phase,int fd,long expected) {
+static void observe(const char *phase,int fd,long expected,long expected_other) {
  long step=ioctl(fd,0x400,0),other=ioctl(fd,0x401,0);
- printf("%s,%ld,%ld\n",phase,step,other);check(phase,step==expected&&other==49);
+ printf("%s,%ld,%ld\n",phase,step,other);check(phase,step==expected&&other==expected_other);
 }
 static struct rt_component_version *version(const char *path,const char *member,const char *field) {
  struct rt_component_version *v=NULL;const char *names[]={member},*fields[]={field};
@@ -37,6 +38,11 @@ static void group(const char *path) {
  check("group_move",write(fd,value,strlen(value))==(ssize_t)strlen(value));close(fd);
 }
 int main(int argc,char **argv) {
+ if(argc==4&&!strcmp(argv[1],"--dynamic-notify")) {
+  char byte='x';int ready=atoi(argv[2]),release=atoi(argv[3]);
+  if(write(ready,&byte,1)!=1 || read(release,&byte,1)!=1)return 1;
+  close(ready);close(release);return 0;
+ }
  table_only=argc>1;
  int mapping=table_only&&!strcmp(argv[1],"--mapping-entry");
  char checks_path[PATH_MAX];
@@ -54,6 +60,30 @@ int main(int argc,char **argv) {
   check("original_table_address",ioctl(fd,0x402,0)==1);
   close(fd);fclose(checks);return 0;
  }
+ if(argc==2&&!strcmp(argv[1],"--dynamic-lifetime")) {
+  int original=object();observe("native",original,37,49);
+  check("original_has_no_entry",ioctl(original,0x403,0)==0);
+  check("holder_has_original_entry",ioctl(original,0x404,0)==1);close(original);
+  int ready[2],release[2];check("ready_pipe",!pipe(ready));check("release_pipe",!pipe(release));
+  pid_t child=fork();check("owner_fork",child>=0);
+  if(!child) {
+   char send[32],receive[32];close(ready[0]);close(release[1]);
+   snprintf(send,sizeof(send),"%d",ready[1]);snprintf(receive,sizeof(receive),"%d",release[0]);
+   execl("/image-link","image-link","--module","operations_entry_fixture","/image/image.tsv",
+         "--","/controller","--dynamic-notify",send,receive,NULL);_exit(127);
+  }
+  close(ready[1]);close(release[0]);char byte;
+  check("owner_published",read(ready[0],&byte,1)==1);close(ready[0]);
+  int retained=object();observe("selected_dynamic",retained,337,449);
+  check("object_table_address",ioctl(retained,0x402,0)==1);
+  check("release_owner",write(release[1],&byte,1)==1);close(release[1]);
+  int status;check("owner_exit",waitpid(child,&status,0)==child&&WIFEXITED(status)&&!WEXITSTATUS(status));
+  /* The object's original callback fields, not an active text entry, retain
+   * these private addresses after the publication owner closes its link. */
+  observe("retained_after_detach",retained,337,449);
+  int restored=object();observe("restored_dynamic",restored,37,49);
+  close(restored);close(retained);fclose(checks);return 0;
+ }
  check("bpffs",!mount("bpf","/sys/fs/bpf","bpf",0,NULL));
  struct rt_component_version *first=version("/first.o","v_ops_step","step"),
   *next=version("/next.o","v_ops_step","step"),*other=version("/other.o","v_ops_other","other");
@@ -62,7 +92,7 @@ int main(int argc,char **argv) {
  check("name_recorded",!rt_component_version_add_table_fields(bad,"v_ops_callbacks",absent,names,1));
  check("missing_btf_field_refused",rt_component_version_load(bad,NULL,"operations_entry_fixture")==-ENOENT);
  rt_component_version_close(bad);
- int original=object();observe("native",original,37);
+ int original=object();observe("native",original,37,49);
  if(table_only) {
   check("original_has_no_entry",ioctl(original,0x403,0)==0);
   int link;
@@ -72,7 +102,7 @@ int main(int argc,char **argv) {
    link=rt_component_version_bind_cgroup(first,"/sys/fs/cgroup/table-entry");
    check("bind_table_only_rule",link>=0);
    group("/sys/fs/cgroup/table-entry/cgroup.procs");
-   observe("selected_existing",original,337);
+   observe("selected_existing",original,337,49);
    check("original_table_address",ioctl(original,0x402,0)==1);
   } else {
    link=rt_component_version_link(first,"operations_entry_fixture");
@@ -80,38 +110,38 @@ int main(int argc,char **argv) {
    uint32_t targets[1],programs[1],count=1,detached,btf;uint64_t revision,cgroup;
    check("no_text_targets",!rt_component_link_info(link,targets,programs,&count,&revision,&detached,&btf,&cgroup)&&!count);
   }
-  int a=object();observe("selected_table_only",a,337);
+  int a=object();observe("selected_table_only",a,337,49);
   if(mapping) {
    int fd=open("/sys/fs/cgroup/table-entry",O_RDONLY);check("group_fd",fd>=0);
    int policy=rt_cgroup_rule_program(fd,0,NULL,0);check("rollback_policy",policy>=0);
    check("rollback_rule",!rt_component_rule_update(link,policy,-1));close(policy);close(fd);
-   observe("rollback_existing",a,37);
+   observe("rollback_existing",a,37,49);
   } else {
    check("update_table_only",!rt_component_version_update(next,link,first));
-   int b=object();observe("updated_table_only",b,3337);close(b);
+   int b=object();observe("updated_table_only",b,3337,49);close(b);
   }
   check("detach_table_only",!rt_component_link_detach(link));close(link);
-  int restored=object();observe("restored_table_only",restored,37);close(restored);
+  int restored=object();observe("restored_table_only",restored,37,49);close(restored);
   close(a);close(original);rt_component_version_close(other);rt_component_version_close(next);rt_component_version_close(first);
   fclose(checks);return 0;
  }
  int link=rt_component_version_bind_objects(first,NULL);check("bind_generated_table",link>=0);
- int a=object();observe("selected",a,337);observe("retained_native",original,37);
+ int a=object();observe("selected",a,337,49);observe("retained_native",original,37,49);
  int competing=rt_component_version_bind_objects(other,NULL);
  check("same_table_owner_refused",competing==-EBUSY);
  check("update",!rt_component_version_update(next,link,first));
- int b=object();observe("updated",b,3337);observe("retained_first",a,337);
+ int b=object();observe("updated",b,3337,49);observe("retained_first",a,337,49);
  check("pin",!rt_component_link_pin(link,"/sys/fs/bpf/generated"));close(link);
  link=rt_component_link_open("/sys/fs/bpf/generated");check("reopen",link>=0);
  uint32_t maps[2],count=2;check("listed_map_ids",!rt_component_link_tables(link,maps,&count)&&count==1&&maps[0]);
  check("bpftool_listing",!system("/bpftool -j prog show > /output/prog.json && /bpftool -j link show > /output/link.json && /bpftool -j map show > /output/map.json"));
  check("detach",!rt_component_link_detach(link));check("unpin",!unlink("/sys/fs/bpf/generated"));close(link);
- int restored=object();observe("restored",restored,37);observe("retained_updated",b,3337);
+ int restored=object();observe("restored",restored,37,49);observe("retained_updated",b,3337,49);
  int second_link=rt_component_version_bind_objects(other,NULL);check("bind_other_component",second_link>=0);
  int c=object();check("other_component_selected",ioctl(c,0x400,0)==37&&ioctl(c,0x401,0)==449);
- observe("prior_component_object",b,3337);
+ observe("prior_component_object",b,3337,49);
  check("detach_other_component",!rt_component_link_detach(second_link));close(second_link);
- int d=object();observe("all_restored",d,37);
+ int d=object();observe("all_restored",d,37,49);
  check("retained_other_component",ioctl(c,0x401,0)==449);
  close(d);close(c);close(restored);close(b);close(a);close(original);
  rt_component_version_close(other);rt_component_version_close(next);rt_component_version_close(first);fclose(checks);return 0;
