@@ -8,13 +8,11 @@ int rt_entry_link_create(int btf_fd, const uint32_t *targets,
                         const int *programs, uint32_t count);
 int rt_entry_link_update(int link, const int *programs,
                         const int *expected, uint32_t count);
-int rt_entry_link_create_cgroup(int cgroup_fd, const uint32_t *targets,
-                               const int *programs, uint32_t count);
 /* Complete program and operations arrays for one BPF link transaction.
- * target_fd is source BTF for a global link, or cgroup v2 for a cgroup link.
+ * target_fd is the source BTF; scope selection uses kernel_rule.h.
  */
 struct rt_entry_objects {
- int target_fd, cgroup;
+ int target_fd;
  const uint32_t *targets;
  const int *programs;
  uint32_t count;

@@ -34,18 +34,6 @@ int rt_entry_link_update(int link, const int *programs,
  return rt_entry_objects_update(link, &objects, expected ? &old : NULL);
 }
 
-int rt_entry_link_create_cgroup(int cgroup_fd, const uint32_t *targets,
-                               const int *programs, uint32_t count)
-{
- union bpf_attr attr = {};
- attr.link_create.attach_type = BPF_CGROUP_ENTRY;
- attr.link_create.target_fd = cgroup_fd;
- attr.link_create.entry.count = count;
- attr.link_create.entry.target_btf_ids = (uintptr_t)targets;
- attr.link_create.entry.prog_fds = (uintptr_t)programs;
- return command(BPF_LINK_CREATE, &attr);
-}
-
 int rt_operations_map_create(int source_btf_fd, uint32_t type, uint32_t variable,
                              uint32_t size, const char *name)
 {
@@ -63,7 +51,7 @@ int rt_operations_map_create(int source_btf_fd, uint32_t type, uint32_t variable
 int rt_entry_objects_link(const struct rt_entry_objects *objects)
 {
  union bpf_attr attr = {};
- attr.link_create.attach_type = objects->cgroup ? BPF_CGROUP_ENTRY : BPF_TRACE_ENTRY;
+ attr.link_create.attach_type = BPF_TRACE_ENTRY;
  attr.link_create.target_fd = objects->target_fd;
  attr.link_create.flags = objects->flags;
  attr.link_create.entry.count = objects->count;

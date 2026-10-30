@@ -79,14 +79,9 @@ static void stress_reader(int stop,int ack)
  if(out){fprintf(out,"iterations,errors\n%lu,%lu\n",count,errors);fclose(out);}
  _exit(errors||!count?9:0);
 }
-static void move(const char *group)
-{
- char path[128],value[32];snprintf(path,sizeof(path),"%s/cgroup.procs",group);snprintf(value,sizeof(value),"%d",getpid());int fd=open(path,O_WRONLY);check("group_move_open",fd>=0,1);check("group_move",write(fd,value,strlen(value)),strlen(value));close(fd);
-}
-#include "cgroup_composition_check.h"
+
 int main(int argc,char **argv)
 {
- if(argc==3&&!strcmp(argv[1],"--cgroup-exec")){struct cg_sample sample=cg_sample(-1);return write(atoi(argv[2]),&sample,sizeof(sample))==sizeof(sample)?0:17;}
  mixed=argc>1&&!strcmp(argv[1],"--mixed");
  int baseline=argc>1&&!strcmp(argv[1],"--baseline"),epoch=argc>1&&!strcmp(argv[1],"--migration");
  checks=fopen("/output/composition.csv","w");observations=fopen("/output/composition-observations.csv","w");if(!checks||!observations)return 2;
@@ -102,7 +97,6 @@ int main(int argc,char **argv)
  int original=opened();observe("original",original,10,20,30,40);
  struct rt_entry_objects a1={.operations=&maps[0],.operations_count=1},b1={.operations=&maps[1],.operations_count=1},a2=a1,b2=b1;a2.operations=&maps[2];b2.operations=&maps[3];
  int entry_btf=-1,entry_programs[4]={-1,-1,-1,-1},entry_first[2],entry_second[2];uint32_t entry_targets[2];struct btf *entry_types=NULL;
- if(argc>1&&!strncmp(argv[1],"--cgroup",8)){close(original);cgroup_composition(base,btf,files,a1,b1,a2,b2,programs[1],!strcmp(argv[1],"--cgroup-baseline"),!strcmp(argv[1],"--cgroup-migration"));goto native_cleanup;}
  if(mixed){
   entry_types=btf__parse_split("/sys/kernel/btf/entry_link_fixture",base);check("entry_btf",libbpf_get_error(entry_types),0);entry_btf=module_fd("entry_link_fixture");check("entry_module_fd",entry_btf>=0,1);
   const char *targets[]={"entry_target_a","entry_target_b"},*versions[]={"entry_version_a1","entry_version_b1","entry_version_a2","entry_version_b2"};
@@ -131,11 +125,7 @@ int main(int argc,char **argv)
  check("rollback_second",result(rt_entry_objects_update(b,&b1,&b2)),0);fresh("rollback_b_only",1110,2220,330,440);
  check("bpffs_mount",result(mount("bpf","/sys/fs/bpf","bpf",0,NULL)),0);
  check("pin_first",result(bpf_obj_pin(a,"/sys/fs/bpf/composition-a")),0);check("pin_second",result(bpf_obj_pin(b,"/sys/fs/bpf/composition-b")),0);close(a);close(b);a=bpf_obj_get("/sys/fs/bpf/composition-a");b=bpf_obj_get("/sys/fs/bpf/composition-b");check("reopen_first",a>=0,1);check("reopen_second",b>=0,1);fresh("both_pinned",1110,2220,330,440);
- check("cgroup_mount",result(mount("none","/sys/fs/cgroup","cgroup2",0,NULL)),0);check("cgroup_mkdir",mkdir("/sys/fs/cgroup/composition",0755),0);int group=open("/sys/fs/cgroup/composition",O_DIRECTORY|O_RDONLY);check("group_fd",group>=0,1);
- struct rt_entry_objects selected=b2;selected.cgroup=1;selected.target_fd=group;int cg=rt_entry_objects_link(&selected);check("cgroup_component",cg>=0,1);
- move("/sys/fs/cgroup/composition");int local=opened();observe("cgroup_b_global_a",local,1110,2220,3330,4440);move("/sys/fs/cgroup");fresh("outside_cgroup",1110,2220,330,440);observe("created_in_cgroup",local,1110,2220,3330,4440);
  check("list_links",system("/bpftool -j link show > /output/composition-links.json"),0);check("list_maps",system("/bpftool -j map show > /output/composition-maps.json"),0);
- check("cgroup_detach",result(bpf_link_detach(cg)),0);close(cg);close(group);close(local);check("cgroup_remove",rmdir("/sys/fs/cgroup/composition"),0);
  static char logs[2][65536];struct bpf_object *object=bpf_object__open_file("/versions.o",NULL);check("bpf_open",libbpf_get_error(object),0);
  struct bpf_program *bp[]={bpf_object__find_program_by_name(object,"load_seek"),bpf_object__find_program_by_name(object,"load_ioctl")};const char *attach[]={"v_ops_seek","v_ops_ioctl"};
  for(int j=0;j<2;++j){check("bpf_program",bp[j]!=NULL,1);bpf_program__set_type(bp[j],BPF_PROG_TYPE_TRACING);bpf_program__set_expected_attach_type(bp[j],BPF_TRACE_REPLACE);bpf_program__set_flags(bp[j],BPF_F_EBPFOS_COMPONENT);bpf_program__set_log_buf(bp[j],logs[j],sizeof(logs[j]));bpf_program__set_log_level(bp[j],2);check("bpf_target",bpf_program__set_attach_target(bp[j],0,attach[j]),0);}

@@ -99,18 +99,18 @@ def check_results(output, mode):
     if mode == 'baseline':
         assert 'baseline_disjoint_refused' in names
     else:
-        assert {'second_component', 'conflict_first', 'conflict_second', 'jit_first', 'joint_update', 'cgroup_component'} <= names
+        assert {'second_component', 'conflict_first', 'conflict_second', 'jit_first', 'joint_update'} <= names
         links = [row for row in json.loads(read('composition-links.json')) if row['type'] == 'entry']
-        assert len(links) == 3 and sum(row['cgroup_id'] == 0 for row in links) == 2
+        assert len(links) == 2 and all(row['cgroup_id'] == 0 for row in links)
         assert all(len(row['operations_ids']) == 1 for row in links)
-        assert sorted(row['count'] for row in links) == ([0, 0, 2] if mode == 'mixed' else [0, 0, 0])
+        assert sorted(row['count'] for row in links) == ([0, 2] if mode == 'mixed' else [0, 0])
     if mode != 'baseline':
         stress = next(csv.DictReader(io.StringIO(read('composition-stress.csv'))))
         assert int(stress['iterations']) > 0 and stress['errors'] == '0'
         assert 'refcount_t:' not in read('kernel.log')
     phases = {row['phase'] for row in csv.DictReader(io.StringIO(read('composition-observations.csv')))}
     if mode != 'baseline':
-        assert {'last_close_keeps_b', 'only_b_remains', 'both_pinned', 'outside_cgroup', 'created_in_cgroup', 'retained_mixed_and_b'} <= phases
+        assert {'last_close_keeps_b', 'only_b_remains', 'both_pinned', 'retained_mixed_and_b'} <= phases
     snapshots = 0
     if mode == 'migration':
         assert 'migration_commands' in names

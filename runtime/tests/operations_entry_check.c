@@ -32,11 +32,7 @@ static void write_file(const char *path,const char *value)
  int fd=open(path,O_WRONLY);check("write_open",fd>=0,1);
  check("write_value",write(fd,value,strlen(value)),strlen(value));close(fd);
 }
-static void move(const char *group)
-{
- char path[256],value[32];snprintf(path,sizeof(path),"%s/cgroup.procs",group);
- snprintf(value,sizeof(value),"%d",getpid());write_file(path,value);
-}
+
 static int module_btf(void)
 {
  uint32_t id=0;
@@ -206,16 +202,9 @@ int main(void)
  check("mixed_update",result(rt_entry_objects_update(link,&vm,&v1)),0);int fm=opened();probe(fm,1110,3220,-1,-1);
  check("bpf_update",result(rt_entry_objects_update(link,&vb,&vm)),0);int fb=opened();probe(fb,3110,3220,-1,-1);
  check("restore_native",result(rt_entry_objects_update(link,&v2,&vb)),0);
- check("cgroup_mount",result(mount("none","/sys/fs/cgroup","cgroup2",0,NULL)),0);
- check("mkdir_group",mkdir("/sys/fs/cgroup/operations",0755),0);int group=open("/sys/fs/cgroup/operations",O_DIRECTORY|O_RDONLY);check("group_fd",group>=0,1);
- struct rt_entry_objects cv1=v1,cv2=v2;cv1.cgroup=cv2.cgroup=1;cv1.target_fd=cv2.target_fd=group;
- int cg=rt_entry_objects_link(&cv1);check("cgroup_create",cg>=0,1);move("/sys/fs/cgroup/operations");
- int selected=opened();probe(selected,110,220,330,440);probe(next,1110,2220,3330,4440);
- check("cgroup_update",result(rt_entry_objects_update(cg,&cv2,&cv1)),0);int selected2=opened();probe(selected2,1110,2220,3330,4440);probe(selected,110,220,330,440);
- move("/sys/fs/cgroup");check("cgroup_detach",result(bpf_link_detach(cg)),0);close(cg);close(group);check("rmdir_group",rmdir("/sys/fs/cgroup/operations"),0);
  check("held_setup",result(rt_entry_objects_update(link,&v1,&v2)),0);int held=opened();
  uint32_t old_id=program_id(programs[0]);
- close(original);close(old);close(next);close(rollback);close(fm);close(fb);close(selected);close(selected2);
+ close(original);close(old);close(next);close(rollback);close(fm);close(fb);
  write_file("/sys/module/operations_entry_fixture/parameters/hold","1");
  pid_t child=fork();
  if(!child){close_range(3,held-1,0);close_range(held+1,UINT_MAX,0);long value=lseek(held,7,SEEK_SET);close(held);FILE *f=fopen("/output/held-frame.csv","w");if(f){fprintf(f,"old_return,expected\n%ld,117\n",value);fclose(f);}_exit(value==117?0:7);}

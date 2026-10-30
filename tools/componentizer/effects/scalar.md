@@ -38,11 +38,11 @@ No extra wrapper call runs on the Linux path.
 
 `formal/Instances/EBPFOS/Generated/` holds the checked data for both versions'
 two entries. The general theorems are in `Scalar.lean`, `Leaf.lean` and
-`Entry.lean`. The native controller uses existing `rt_entry_link_*` APIs to
-co-run both generations in separate cgroups, upgrade, and return with old
-program objects retained. The running kernel and its JIT, syscall boundary
-selection, binding ABI and retirement mechanisms remain trusted platform and
-cold-lifecycle contracts. The instance is not a proof of arbitrary Linux code,
+`Entry.lean`. The former separate-cgroup entry publisher is retired. Scoped
+publication uses the shared kernel-rule path; its existing KVM controls live
+in `runtime/tests/test_kernel_rule_kvm.py`. The running kernel and its JIT,
+syscall boundary selection, binding ABI and retirement mechanisms remain
+trusted platform and cold-lifecycle contracts. The instance is not a proof of arbitrary Linux code,
 full LLVM transformations, the entire verifier, or the Linux memory model.
 
 The same command also accepts `--kind field` for one aligned original i32

@@ -48,7 +48,7 @@ def test_operations_entry_transactions(request, tmp_path):
     for name in ('bad_final_member', 'failed_map_unpublished', 'non_method_data_refused',
                  'immutable_map', 'partial_update', 'stale_update', 'retarget_refused',
                  'global_update', 'global_rollback', 'map_reopen', 'link_reopen',
-                 'mixed_update', 'bpf_update', 'cgroup_update', 'old_frame_ready',
+                 'mixed_update', 'bpf_update', 'old_frame_ready',
                  'update_while_held', 'old_program_retained', 'old_program_retired'):
         assert any(row['check'] == name for row in rows), name
     programs = json.loads(read('operations-programs.json'))
