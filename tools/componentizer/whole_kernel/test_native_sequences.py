@@ -10,6 +10,38 @@ from tools.aot.elf import ELF
 HEADER = struct.Struct('<IIHH7I4H4I')
 
 
+def test_native_assembly_rejection_is_a_backend_outcome(tmp_path):
+    from runtime.link.pipeline import BackendFailure, emit
+
+    compiler = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
+    if not compiler:
+        pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN to the C6 LLVM BPF target')
+    source, output = tmp_path/'bad.ll', tmp_path/'program.o'
+    source.write_text('''target triple = "bpf"
+target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
+define i64 @bad() {
+ call void asm sideeffect ".error \\22intentional native assembler rejection\\22", ""()
+ ret i64 0
+}
+''')
+    with pytest.raises(BackendFailure) as rejected:
+        emit(tmp_path, source, output, codegen=compiler)
+    assert rejected.value.returncode == 8
+    diagnostic = (tmp_path/'codegen.log').read_text()
+    assert 'intentional native assembler rejection' in diagnostic
+    assert 'LLVM ERROR: x86 native sequence:' in diagnostic
+    assert not output.exists()
+
+    # The caller can continue emitting other complete functions after the
+    # backend's ordinary rejection, using the same production boundary.
+    source.write_text('''target triple = "bpf"
+target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
+define i64 @good() { ret i64 42 }
+''')
+    emit(tmp_path, source, output, codegen=compiler, name='good-codegen')
+    assert [name for _, name, _, _, _ in ELF(output, machine=247).functions()] == ['good']
+
+
 def compile_fixture(tmp_path):
     codegen = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
     if not codegen:

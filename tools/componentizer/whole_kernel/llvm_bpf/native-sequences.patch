@@ -129,7 +129,7 @@
 +namespace {
 +constexpr StringLiteral Prefix = "# BPF_NATIVE_SEQ ";
 +[[noreturn]] void fail(const Twine &Message) {
-+  report_fatal_error("x86 native sequence: " + Message);
++  report_fatal_error("x86 native sequence: " + Message, false);
 +}
 +// Native architectural register numbers, in x86 encoding order.
 +int nativeRegister(StringRef Name) {

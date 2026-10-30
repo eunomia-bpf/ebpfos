@@ -25,6 +25,8 @@
 #include "llvm/InitializePasses.h"
 #include "llvm/IR/DiagnosticInfo.h"
 #include "llvm/IR/DiagnosticPrinter.h"
+#include "llvm/Support/ErrorHandling.h"
+#include <cstdlib>
 int main(int argc,char **argv) {
  StringRef input,outputPath,cpu="v4",stackLimit="32768";
  bool stackSizes=false;
@@ -90,5 +92,12 @@ int main(int argc,char **argv) {
  if(configuration->addISelPasses())return 6;
  configuration->addMachinePasses();configuration->setInitialized();
  if(machine->addAsmPrinter(passes,output,nullptr,CodeGenFileType::ObjectFile,info->getMMI().getContext()))return 7;
- passes.add(createFreeMachineFunctionPass());passes.run(*module);output.close();if(failed){sys::fs::remove(outputPath);return 8;}return 0;
+ passes.add(createFreeMachineFunctionPass());
+ // Expected backend rejections keep their diagnostic and normal body-error
+ // status. Internal crashes remain crashes; output errors keep their status.
+ ScopedFatalErrorHandler errors([](void *opaque,const char *reason,bool crash) {
+  errs()<<"LLVM ERROR: "<<reason<<'\n';
+  if(!crash)std::exit(static_cast<raw_fd_ostream *>(opaque)->has_error()?5:8);
+ },&output);
+ passes.run(*module);output.close();if(failed){sys::fs::remove(outputPath);return 8;}return 0;
 }
