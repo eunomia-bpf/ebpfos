@@ -88,6 +88,13 @@ inline J::Value bindResource(const J::Value &v,const J::Array *actuals=nullptr,
  J::Object copy(*o);
  for(auto key:{"base","operand","left","right","index_value"})if(auto *part=o->get(key))
   copy[key]=bindResource(*part,actuals,bindings,expanding);
+ // Builtin address/dereference round trips retain the same source object.
+ // A remaining dereference is still a load, not a new ownership token.
+ if(copy.getString("root")=="unary")if(auto *operand=copy.getObject("operand"))
+  if(operand->getString("root")=="unary" &&
+     ((copy.getString("operation")=="&" && operand->getString("operation")=="*") ||
+      (copy.getString("operation")=="*" && operand->getString("operation")=="&")))
+   if(auto *value=operand->get("operand"))return J::Value(*value);
  return std::move(copy);
 }
 inline J::Value bindResource(const J::Value &v,const J::Array &actuals) {return bindResource(v,&actuals);}

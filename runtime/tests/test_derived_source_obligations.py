@@ -697,8 +697,16 @@ void aliased(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(q); drop(
 void chained(struct owner *p) { struct raw_spinlock *q=&p->guard; struct raw_spinlock *r=q; hold_forward(r); drop_forward(r); }
 void branched(struct owner *p) { struct raw_spinlock *q=&p->guard; if(condition) { hold(q); drop(q); } else { hold(q); drop(q); } }
 void loop_alias(struct owner *p) { struct raw_spinlock *q=&p->guard; while(condition) { hold(q); drop(q); } }
+void address_of_deref(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(&*q); drop(q); }
+void deref_address(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(*&q); drop(q); }
+void round_trip_chain(struct owner *p) { struct raw_spinlock *q=&p->guard; hold_forward(&*(*(&q))); drop_forward(q); }
+void parameter_round_trip(struct raw_spinlock *p) { hold(*&p); drop(&*p); }
+void loaded_pointer(struct raw_spinlock **p) { hold(*p); drop(*p); }
+void round_trip_load(struct raw_spinlock **p) { hold(&*(*p)); drop(*p); }
 void changed(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(q); q=&p->other; drop(q); }
 void escaped(struct owner *p) { struct raw_spinlock *q=&p->guard; redirect(&q,q); hold(q); drop(q); }
+void round_trip_escape(struct owner *p) { struct raw_spinlock *q=&p->guard; redirect(&*(&q),q); hold(q); drop(q); }
+void round_trip_changed(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(q); *&q=&p->other; drop(q); }
 void redirected(struct raw_spinlock *p) { redirect(&p,p); hold(p); drop(p); }
 extern void hold_slot(struct raw_spinlock **p) __attribute__((btf_decl_tag("context_acquire:p")));
 extern void drop_slot(struct raw_spinlock **p) __attribute__((btf_decl_tag("context_release:p")));
@@ -708,8 +716,8 @@ extern void hold_copy(struct raw_spinlock p) __attribute__((btf_decl_tag("contex
 void copied(struct owner *p) { hold_copy(p->guard); }
 void skipped(struct owner *p) { if(condition)goto use; struct raw_spinlock *q=&p->guard; use: hold(q); drop(q); }
 void shadowed(struct owner *p) { { struct raw_spinlock *q=&p->guard; hold(q); } { struct raw_spinlock *q=&p->other; drop(q); } }
-struct file_operations { void (*a)(struct owner *); void (*b)(struct owner *); void (*c)(struct owner *); void (*d)(struct owner *); void (*s)(struct owner *); void (*slot)(struct raw_spinlock **); };
-const struct file_operations operations = { aliased, chained, branched, loop_alias, shadowed, pointer_slot };
+struct file_operations { void (*a)(struct owner *); void (*b)(struct owner *); void (*c)(struct owner *); void (*d)(struct owner *); void (*s)(struct owner *); void (*slot)(struct raw_spinlock **); void (*round_a)(struct owner *); void (*round_b)(struct owner *); void (*round_c)(struct owner *); void (*parameter)(struct raw_spinlock *); };
+const struct file_operations operations = { aliased, chained, branched, loop_alias, shadowed, pointer_slot, address_of_deref, deref_address, round_trip_chain, parameter_round_trip };
 ''')
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                '-Xclang', 'ebpfos-source-context-effects',
@@ -734,10 +742,12 @@ def test_source_resource_aliases_require_stable_values(source_alias_contracts, t
     from runtime.link.context_contract import admit
     _, rows, variants = source_alias_contracts
     if accepted:
-        for name in ['aliased', 'chained', 'branched', 'loop_alias']:
+        for name in ['aliased', 'chained', 'branched', 'loop_alias', 'address_of_deref', 'deref_address', 'round_trip_chain', 'parameter_round_trip']:
             assert rows[name]['complete'] and name in variants, name
+            token = 'arg:0' if name == 'parameter_round_trip' else '&(arg:0->guard)'
+            assert rows[name]['kinds'] == {token: 'spin'}, name
     else:
-        for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied']:
+        for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied', 'loaded_pointer', 'round_trip_load', 'round_trip_escape', 'round_trip_changed']:
             assert not rows[name]['complete'] and not rows[name]['certificates'], name
         return
     assert not rows['pointer_slot']['certificates']

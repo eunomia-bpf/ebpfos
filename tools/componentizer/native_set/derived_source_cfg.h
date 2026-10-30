@@ -315,6 +315,21 @@ class PointerValues : public SourceWalk {
    auto parents=context.getParents(*node);if(parents.size()!=1){unsafe.insert(v);break;}
    auto *parent=parents[0].get<Stmt>();
    if(isa_and_nonnull<ParenExpr>(parent)){node=parent;continue;}
+   // *&slot reads the slot without exposing its address. Only builtin
+   // operators and parentheses may intervene; an actual escape stays unsafe.
+   if(auto *address=dyn_cast_or_null<UnaryOperator>(parent);address && address->getOpcode()==UO_AddrOf) {
+    const Stmt *use=address;
+    while(use) {
+     auto users=context.getParents(*use);if(users.size()!=1)break;
+     auto *user=users[0].get<Stmt>();
+     if(isa_and_nonnull<ParenExpr>(user)){use=user;continue;}
+     if(auto *load=dyn_cast_or_null<UnaryOperator>(user);load && load->getOpcode()==UO_Deref) {
+      node=load;use=nullptr;
+     }
+     break;
+    }
+    if(!use)continue;
+   }
    auto *cast=dyn_cast_or_null<ImplicitCastExpr>(parent);
    if(!cast || cast->getCastKind()!=CK_LValueToRValue)unsafe.insert(v);
    break;

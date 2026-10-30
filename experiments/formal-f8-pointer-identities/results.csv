@@ -1,0 +1,7 @@
+check,verdict,seconds,evidence,scope
+old production source identity controls,regression reproduced,0.60,results/verifier-f8-pointer-identities/before.log,Builtin round trips leave summaries incomplete
+intermediate unit diagnostic,not credited,5.04,results/verifier-f8-pointer-identities/unit.log,Array callback fixture lacked source roots; plugin rebuild still running; fixture corrected before final controls
+production source and summary builds,pass,,results/verifier-f8-pointer-identities/build-source.log;results/verifier-f8-pointer-identities/build-effects.log,Existing shared compiler commands
+final focused source/context units,pass,5.31,results/verifier-f8-pointer-identities/unit-final.log,Original resource identities; nested/helper pairs; pointer loads; writes; escapes; unchanged LLVM
+generated aliases and blocking certificates in KVM,pass,14.67,results/verifier-f8-pointer-identities/kvm.log,Actual C metadata checker accepts valid scopes and rejects mismatched ownership and atomic sleeping
+own-input cleanup,completed,,results/verifier-input-cleanup/cleanup.json,Single build retained; native ELF exact round-trip compressed; no results removed

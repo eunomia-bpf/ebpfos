@@ -292,3 +292,12 @@ must retain their type: argument copies and pointer slots are not caller lock
 objects. The shared source binder supplies no lifetime or write permission.
 Focused host/KVM controls check generated metadata; source functions and BPF
 bodies never execute in that guest control.
+
+The [builtin pointer round-trip controls](../../experiments/formal-f8-pointer-identities/analysis.md)
+reproduce a lost lock identity through `&*p` and a false address escape for
+`*&p`. Normalize only builtin opposite unary pairs in the shared binder;
+Clang's pointer-use reader must still inspect the final use, so writes and
+actual address escapes remain unsafe. A remaining dereference is a load,
+not a resource identity. This changes source metadata only and supplies no
+pointer lifetime or write grant. Focused host/KVM checks execute generated
+certificates through the existing C checker, not source or BPF bodies.

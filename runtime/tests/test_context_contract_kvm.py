@@ -165,8 +165,10 @@ def test_source_call_blocking_states(request, tmp_path, source_blocking_contract
 @pytest.mark.guest
 def test_source_resource_aliases(request, tmp_path, source_alias_contracts):
     _, rows, variants = source_alias_contracts
-    assert set(variants) == {'aliased', 'chained', 'branched', 'loop_alias', 'shadowed'}
-    for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied']:
+    assert set(variants) == {'aliased', 'chained', 'branched', 'loop_alias', 'shadowed',
+                             'address_of_deref', 'deref_address', 'round_trip_chain', 'parameter_round_trip'}
+    for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied',
+                 'loaded_pointer', 'round_trip_load', 'round_trip_escape', 'round_trip_changed']:
         assert not rows[name]['complete'] and not rows[name]['certificates'], name
     assert not rows['pointer_slot']['certificates']
     _check_context_certificates_in_guest(request, tmp_path, variants,

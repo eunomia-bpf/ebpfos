@@ -57,7 +57,10 @@ Clang proves their initializer dominates every use. Mutation, address escape,
 volatile/fixed-register slots and unproved pointer inputs stay unresolved.
 Compiler-local declaration IDs distinguish shadowed names; F7 protocol
 comparison discards those incidental IDs. Parameter and local substitution
-share one binder. Argument copies and pointer slots do not become lock
+share one binder. Builtin `&*value` and `*&slot` round trips preserve that
+identity; immediately dereferencing an address does not expose the slot.
+Actual pointer loads, mutations and escaping addresses still need their own
+value-flow evidence. Argument copies and pointer slots do not become lock
 objects. This is address identity, not a pointer lifetime or write grant.
 The producer chooses no code tier.
 
