@@ -121,6 +121,40 @@ static int inherited_syscall_table(struct rt_component_version *version,
  check("inherited_table_populated",!rt_btf_operations_populate(map,btf__resolve_size(types,type),methods,count));
  free(methods);close(source);btf__free(types);btf__free(base);return map;
 }
+static int inherited_syscall_functions(struct rt_component_version *version,
+ const char *const *names,size_t count,const char *group_path)
+{
+ struct btf *base=btf__load_vmlinux_btf(),*types=NULL;
+ check("inherited_function_base",!libbpf_get_error(base));
+ int source=rt_btf_source_open("operations_entry_fixture",base,&types);
+ check("inherited_function_source",source>0);
+ struct bpf_kernel_rule_function *targets=calloc(count,sizeof(*targets));
+ check("inherited_function_targets",!!targets);
+ for(size_t i=0;i<count;++i) {
+  int id=btf__find_by_name_kind(types,names[i],BTF_KIND_FUNC);
+  check("inherited_function_id",id>0&&(unsigned)id<btf__type_cnt(base));
+  targets[i]=(struct bpf_kernel_rule_function){.btf_obj_fd=source,.btf_id=id,
+   .prog_fd=rt_component_version_program(version,i)};
+ }
+ int group=open(group_path,O_RDONLY|O_DIRECTORY);check("inherited_function_group",group>=0);
+ struct bpf_kernel_rule_version selected={.function_count=count,
+  .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,.function_btf_ids=(uintptr_t)targets};
+ struct bpf_prog_info info={};uint32_t bytes=sizeof(info);
+ check("function_provider_info",!bpf_prog_get_info_by_fd(targets[0].prog_fd,&info,&bytes));
+ int core=bpf_btf_get_fd_by_id(info.attach_btf_obj_id);check("function_core_fd",core>=0);
+ for(size_t i=0;i<count;++i)targets[i].btf_obj_fd=core;
+ long native_pgid=syscall(SYS_getpgid,0);
+ int direct=rt_cgroup_rule_create(group,&selected,1,NULL,0);
+ check("explicit_core_function_publication",direct>=0);
+ check("explicit_core_function_selected",syscall(SYS_getpgid,0)==63001);
+ check("explicit_core_function_detach",!bpf_link_detach(direct));close(direct);close(core);
+ check("explicit_core_function_restored",syscall(SYS_getpgid,0)==native_pgid);
+ for(size_t i=0;i<count;++i)targets[i].btf_obj_fd=source;
+ int link=rt_cgroup_rule_create(group,&selected,1,NULL,0);
+ check("inherited_function_publication",link>=0);
+ check("inherited_function_alias_refused",rt_component_version_bind_cgroup(version,group_path)==-EBUSY);
+ close(group);free(targets);close(source);btf__free(types);btf__free(base);return link;
+}
 int main(int argc,char **argv) {
  if(argc==4&&!strcmp(argv[1],"--dynamic-notify")) {
   char byte='x';int ready=atoi(argv[2]),release=atoi(argv[3]);
@@ -334,7 +368,9 @@ int main(int argc,char **argv) {
      int group=open("/sys/fs/cgroup/initializer-target",O_RDONLY|O_DIRECTORY);
      check("inherited_group",group>=0);
      syscall_link=rt_cgroup_rule_create(group,&selected,1,NULL,0);close(group);close(map);
-    } else syscall_link=rt_component_version_bind_cgroup(syscall_version,"/sys/fs/cgroup/initializer-target");
+    } else if(getenv("RT_INHERITED_FUNCTION_PROVIDER"))
+     syscall_link=inherited_syscall_functions(syscall_version,names,2,"/sys/fs/cgroup/initializer-target");
+    else syscall_link=rt_component_version_bind_cgroup(syscall_version,"/sys/fs/cgroup/initializer-target");
     check("initializer_syscall_bind",syscall_link>=0);
     check("initializer_syscall_selected",syscall(SYS_getpgid,0)==63001);
     if(table_root) {

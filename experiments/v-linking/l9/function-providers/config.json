@@ -1,0 +1,34 @@
+{
+  "question": "Can inherited function targets and operations storage use one defining-provider rule without confusing load context with publication scope?",
+  "kernel_base": "61851c7696d358ce6f6300eb93ba30f83ebd3a43",
+  "kernel": "Linux 7.1.8; compatible prepared LINK archive plus shared binding-provider selection",
+  "kernel_image": "/workspaces/link-inputs/inherited-functions/bzImage",
+  "kernel_config": "/workspaces/link-inputs/inherited-functions/kernel.config",
+  "build": "/workspaces/link-inputs/build",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3; existing Source component loader, ordinary verifier and upstream JIT",
+  "inputs": "/workspaces/link-inputs/inherited-functions",
+  "module_scope_inputs": "/workspaces/link-inputs/module-rules",
+  "source_inputs": "/workspaces/link-inputs/syscall-tables",
+  "fixture": "runtime/tests/operations_entry_fixture.c",
+  "fixture_flags": [
+    "V_OPS_NO_ENTRY",
+    "V_OPS_NO_OWNER",
+    "V_OPS_DYNAMIC_HOLDER",
+    "V_OPS_DEFERRED_HOLDER",
+    "V_OPS_INITIALIZER_TABLE",
+    "V_OPS_INITIALIZER_DIRECT"
+  ],
+  "guest_cpu": "host,pcid=off,la57=off for the view controls; existing module-scope preparation control retains its original launch",
+  "guest_kernel_args": "pti=off mitigations=off for the view controls",
+  "baseline": "results/autobind-l9/inherited-function-before-kvm",
+  "final": "results/autobind-l9/inherited-function-final-alias-kvm",
+  "regressions": "results/autobind-l9/inherited-function-final-kvm",
+  "unit_log": "results/autobind-l9/inherited-function-unit.log",
+  "build_logs": [
+    "results/autobind-l9/inherited-function-kbuild.log",
+    "results/autobind-l9/inherited-function-final-module.log"
+  ],
+  "guest_command": "RT_INITIALIZER_VIEW_INPUTS=/workspaces/link-inputs/inherited-functions RT_MODULE_RULE_INPUTS=/workspaces/link-inputs/module-rules /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py -k \"inherited_function_views or inherited_table_views or module_rules\" --guest --kernel-image /workspaces/link-inputs/inherited-functions/bzImage --guest-results results/autobind-l9/inherited-function-final-kvm",
+  "alias_command": "RT_INITIALIZER_VIEW_INPUTS=/workspaces/link-inputs/inherited-functions /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py -k inherited_function_views --guest --kernel-image /workspaces/link-inputs/inherited-functions/bzImage --guest-results results/autobind-l9/inherited-function-final-alias-kvm",
+  "kernel_commit": "2efda5758b55d452b5f82e7660527892753c1203"
+}

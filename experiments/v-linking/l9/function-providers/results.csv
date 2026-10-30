@@ -1,0 +1,9 @@
+control,result,evidence
+Previous kernel after verified program loading,inherited function publication fails; reproduced,results/autobind-l9/inherited-function-before-kvm
+Explicit Core descriptor and inherited Core function descriptors,pass; verified Source diagnostics,results/autobind-l9/inherited-function-final-alias-kvm
+Same target through explicit Core and inherited scope,ownership conflict rejected,results/autobind-l9/inherited-function-final-alias-kvm
+Composed module data and Core function views with Native peer,pass,results/autobind-l9/inherited-function-final-alias-kvm
+Private work/timer callbacks and publication rollback,pass,results/autobind-l9/inherited-function-final-alias-kvm
+Existing module-scope identities contracts and target leases,pass,results/autobind-l9/inherited-function-final-kvm/module_rules
+Inherited operations storage providers,pass,results/autobind-l9/inherited-function-final-kvm/inherited_table_views
+Shared provider references and real function preparation failure cleanup,pass,results/autobind-l9/inherited-function-unit.log
