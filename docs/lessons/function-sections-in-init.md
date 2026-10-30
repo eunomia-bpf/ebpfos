@@ -51,3 +51,12 @@ permanent callers and escaped addresses keep permanent storage. Source IR
 outranks a native ELF placement, and a previous output placement is not source
 metadata. The [SECTION experiment](../../experiments/aot/section/config.json)
 retains the full-link recipe and focused KVM control.
+
+Native file-assembly bodies also share ordinary executable sections. Section
+identity alone does not describe one body's extent. AOT replacement separates
+the selected instruction ranges and preserves the neighbouring native bodies.
+Resolved assembler branches need relocation as well: changing only ELF
+symbols leaves short branches pointing at displaced instructions. The focused
+SECTION KVM controls exercise those branches and check the retained neighbour's
+native tier. The full refreshed configuration links without a new modpost
+mismatch; its remaining boot failure is recorded separately in the experiment.

@@ -2560,7 +2560,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | prepare_imports.py | [tools/aot/prepare_imports.py](../tools/aot/prepare_imports.py) | Resolve compiled callees absent from the producer's native BTF namespace. |
 | recover_constants.cpp | [tools/aot/recover_constants.cpp](../tools/aot/recover_constants.cpp) | Recover data still named by a census result codec after ordinary LLVM DCE. |
 | reemit.py | [tools/aot/reemit.py](../tools/aot/reemit.py) | Re-emit prepared boot inputs with a repaired upstream BPF backend. |
-| replace.py | [tools/aot/replace.py](../tools/aot/replace.py) | Combine a relocatable JIT function with its native link context. |
+| replace.py | [tools/aot/replace.py](../tools/aot/replace.py) | Replace native function extents, preserving shared-section neighbours, branches and kernel patch metadata. |
 | rung.py | [tools/aot/rung.py](../tools/aot/rung.py) | Resolve the tiny base and requested AOT fragments through Kbuild without adding unrelated menu defaults. |
 | sections.py | [tools/aot/sections.py](../tools/aot/sections.py) | Read the source section records carried through the LLVM BPF backend. |
 | source_imports.cpp | [tools/aot/source_imports.cpp](../tools/aot/source_imports.cpp) | Resolve absent native imports from the census's already compiled bodies. |
@@ -2607,7 +2607,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | test_symbol_driver.cpp | [tools/aot/test_symbol_driver.cpp](../tools/aot/test_symbol_driver.cpp) | Check symbol driver in aot. |
 | test_symbols.py | [tools/aot/test_symbols.py](../tools/aot/test_symbols.py) | Native callers receive pointers after real census finite-result lowering. |
 | test_varargs.py | [tools/aot/test_varargs.py](../tools/aot/test_varargs.py) | Trusted native varargs preserve the source call; ordinary proof still refuses. |
-| x86.py | [tools/aot/x86.py](../tools/aot/x86.py) | Locate PC-relative fields with the upstream kernel x86 decoder. |
+| x86.py | [tools/aot/x86.py](../tools/aot/x86.py) | Decode PC-relative fields and relax native branches with the upstream kernel x86 decoder. |
 | x86_length.c | [tools/aot/x86_length.c](../tools/aot/x86_length.c) | Use the kernel's instruction decoder for native PC-relative field lengths. |
 
 </details>

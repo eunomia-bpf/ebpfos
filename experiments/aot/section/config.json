@@ -133,6 +133,43 @@
       "--kernel-image=/workspaces/SECTION-inputs/native.bzImage",
       "--guest-results=results/section/mixed-helper-kvm-retry",
       "runtime/tests/test_section_metadata_kvm.py"
+    ],
+    "refreshed_placement": [
+      "python3",
+      "-m",
+      "tools.aot.place_sections",
+      "--manifest",
+      "/workspaces/SECTION-inputs/refreshed-manifest-captures.json",
+      "--native",
+      "/workspaces/SECTION-inputs/native.o",
+      "--source-sections",
+      "/workspaces/SECTION-inputs/source-sections-final.json",
+      "--decoder",
+      "/workspaces/measure-inputs/native-insn.so",
+      "--output",
+      "/workspaces/SECTION-inputs/placed-refreshed"
+    ],
+    "shared_native_unit": [
+      "/var/tmp/section-test-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--confcutdir=tools/aot",
+      "tools/aot/test_refusal_screens.py",
+      "tools/aot/test_link.py",
+      "tools/aot/test_sections.py",
+      "tools/aot/test_alternatives.py",
+      "tools/aot/test_native_sections.py"
+    ],
+    "shared_native_kvm": [
+      "/var/tmp/section-test-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--guest",
+      "--kernel-image=/workspaces/SECTION-inputs/native.bzImage",
+      "--guest-results=results/section/shared-native-branches-final-kvm",
+      "runtime/tests/test_section_metadata_kvm.py"
     ]
   },
   "test_environment": {
@@ -154,8 +191,12 @@
   "refreshed_retained_exports": "/workspaces/SECTION-inputs/refreshed-retained-baseline",
   "current_driver": "/workspaces/SECTION-inputs/build/section-export/image_export",
   "current_driver_sdk": "/workspaces/repository/kernel",
-  "retained_refresh_scope": "The entire original AOT link manifest, with every prepared root supplying it refreshed. Previously failed source attempts are outside that retained link input.",
+  "retained_refresh_scope": "All supplying source programs are recovered from the actual original retained outputs, including the repaired result-ABI cohort and helper-supplying roots absent from the main prepared list. Every original retained body is present in the fresh merged link input.",
   "refreshed_boot_config": "/workspaces/SECTION-inputs/boot-refreshed.json",
   "export_guest_memory_mib": 4096,
-  "full_tests": "The coordinator runs make test centrally under the operator change of 2026-10-30. SECTION uses focused unit and KVM tests before each commit."
+  "full_tests": "The coordinator runs make test centrally under the operator change of 2026-10-30. SECTION uses focused unit and KVM tests before each commit.",
+  "refreshed_supplement_inputs": "/workspaces/SECTION-inputs/refresh-supplement/files.json",
+  "refreshed_supplement_exports": "/workspaces/SECTION-inputs/refreshed-supplement-exports",
+  "refreshed_manifest": "/workspaces/SECTION-inputs/refreshed-manifest-captures.json",
+  "refreshed_placed_manifest": "/workspaces/SECTION-inputs/placed-refreshed/manifest.json"
 }

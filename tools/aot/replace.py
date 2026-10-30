@@ -3,9 +3,10 @@
 The normal kernel linker resolves the result. Original boot patch records
 belong to the removed instructions; JIT objects supply their own records.
 """
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
+import struct
 from tools.aot.elf import ELF, RELA
-from tools.aot.x86 import instruction_biases
+from tools.aot.x86 import instruction_biases, relative_branches, relax_branches
 from tools.aot.alternatives import contains, erase_replacements, retired_replacements
 
 
@@ -148,12 +149,151 @@ def remove_native_sites(image, replaced, record_sizes, decoder, consumed_sites=N
         rel.data = b''.join(RELA.pack(*r) for r in records)
 
 
+def separate_function_sections(image, selected, decoder=None):
+    """Give selected bodies in shared native text independent link sections.
+
+    Retained neighbours keep their bytes. Resolved assembler branches become
+    ordinary relocations when their target moves; short branches are relaxed
+    before symbol values, patch records and other relocations are translated.
+    """
+    selected = set(selected)
+    functions, by_name, by_section = list(image.functions()), {}, {}
+    for index, name, section, offset, size in functions:
+        by_name.setdefault(name, []).append((index, section, offset, size))
+        by_section.setdefault(section, []).append((index, name, offset, size))
+    groups = {}
+    for name in selected:
+        choices = by_name.get(name, ())
+        if len(choices) != 1:
+            continue  # The replacement's ordinary symbol resolution reports it.
+        index, section, offset, size = choices[0]
+        if any(start != offset for _, _, start, _ in by_section[section]):
+            groups.setdefault(section, {})[offset] = (name, size)
+    if not groups:
+        return
+    original = list(zip(image.symbol_sections, (s[4] for s in image.symbols)))
+    original_sections = list(image.sections)
+    original_data = [section.data for section in original_sections]
+    records = [(rel, relocations(rel)) for rel in original_sections if rel.header[1] == 4]
+    ranges, translations, branches, fields = {}, {}, {}, {}
+    for section, bodies in groups.items():
+        code = image.sections[section]
+        ranges[section] = []
+        for start, (name, size) in sorted(bodies.items()):
+            destination = image.add_section(code.name+'.'+name, code.data[start:start+size],
+                flags=code.header[2], align=min(code.header[8], start & -start) if start else code.header[8])
+            ranges[section].append((start, start+size, destination))
+        places = {at for rel, rows in records if rel.header[7] == section for at, _, _ in rows}
+        retained = [(start, start+size) for _, _, start, size in by_section[section] if start not in bodies]
+        if retained and not decoder:
+            raise ValueError('Native branch relocation needs the kernel x86 decoder')
+        decoded = relative_branches(decoder, code.data, retained, places) if retained else []
+        external = {b['start'] for b in decoded if any(a <= b['target'] < z for a, z, _ in ranges[section])}
+        data, translations[section], fields[section] = relax_branches(code.data, decoded, external)
+        branches[section] = [b for b in decoded if b['start'] in external]
+        code.data = data
+        # Keep the old section's geometry for every retained neighbour. No
+        # native entry adapter or displaced function body remains here.
+        erase_replacements(image, {section: [(translations[section](a), translations[section](z))
+                                             for a, z, _ in ranges[section]]})
+
+    def destination(section, offset):
+        intervals = ranges.get(section, ())
+        index = bisect_right(intervals, (offset, float('inf'), float('inf')))-1
+        if index >= 0 and offset < intervals[index][1]:
+            start, _, target = intervals[index]
+            return target, offset-start
+        return section, translations[section](offset) if section in translations else offset
+
+    # Determine PC-relative instruction bias before editing symbol values or
+    # relocation coordinates. Data table PC-relative fields have no such bias.
+    queries = {}
+    for rel, rows in records:
+        source = rel.header[7]
+        if not original_sections[source].header[2] & 4:
+            continue
+        for at, info, _ in rows:
+            if (original[info >> 32][0] in groups and info & 0xffffffff in (2, 4)
+                    and destination(source, at)[0] == source):
+                queries.setdefault(source, set()).add(at)
+    biases = {section: instruction_biases(decoder, original_data[section], places)
+              for section, places in queries.items()}
+    for index, (section, value) in enumerate(original):
+        if section not in groups or image.symbols[index][1] & 15 == 3:
+            continue
+        mapped, value = destination(section, value)
+        old_size = image.symbols[index][5]
+        if mapped == section and old_size:
+            image.symbols[index][5] = translations[section](original[index][1]+old_size)-value
+        image.symbol_sections[index] = mapped
+        image.symbols[index][4] = value
+
+    section_symbols = {image.symbol_sections[i]: i for i, symbol in enumerate(image.symbols)
+                       if symbol[1] & 15 == 3}
+    def section_symbol(section):
+        if section not in section_symbols:
+            image.add_global('', section)
+            image.symbols[-1][1] = 3  # local STT_SECTION; ordered before write
+            image.symbols[-1][0] = 0
+            section_symbols[section] = len(image.symbols)-1
+        return section_symbols[section]
+
+    by_destination, pending = {}, {}
+    for rel, _ in records:
+        by_destination.setdefault(rel.header[7], rel)
+        rel.data = b''
+    def append(source, at, symbol, kind, addend):
+        if source not in by_destination:
+            number = image.add_section('.rela'+image.sections[source].name, b'', kind=4,
+                flags=0x40 | (image.sections[source].header[2] & 0x200), link=image.symtab,
+                info=source, align=8, entsize=RELA.size)
+            by_destination[source] = image.sections[number]
+        pending.setdefault(source, []).append(RELA.pack(at, (symbol << 32) | kind, addend))
+    for rel, rows in records:
+        source = rel.header[7]
+        for at, info, addend in rows:
+            mapped_source, mapped_at = destination(source, at)
+            if mapped_source != source:
+                continue  # Displaced instructions supply no native relocations.
+            symbol, kind = info >> 32, info & 0xffffffff
+            section, value = original[symbol]
+            if section in groups:
+                bias = biases.get(source, {}).get(at, 0)
+                target, offset = destination(section, value+addend+bias)
+                if target != image.symbol_sections[symbol]:
+                    symbol = section_symbol(target)
+                addend = offset-image.symbols[symbol][4]-bias
+            append(mapped_source, mapped_at, symbol, kind, addend)
+    for section, rows in branches.items():
+        for branch in rows:
+            field, width, end = fields[section][branch['start']]
+            target, offset = destination(section, branch['target'])
+            append(section, field, section_symbol(target), {1: 15, 2: 13, 4: 2}[width], offset-(end-field))
+    for section, rows in pending.items():
+        by_destination[section].data = b''.join(rows)
+    # A split COMDAT member remains in its original group, including its new
+    # relocation section. Its signature is the same native symbol as before.
+    for group in original_sections:
+        if group.header[1] != 17:
+            continue
+        words = list(struct.unpack('<'+'I'*(len(group.data)//4), group.data))
+        members = set(words[1:])
+        for section in groups:
+            if section in members:
+                for _, _, target in ranges[section]:
+                    words.append(target)
+                    if target in by_destination:
+                        words.append(image.sections.index(by_destination[target]))
+        group.data = struct.pack('<'+'I'*len(words), *words)
+
+
 def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtime_captures=None):
     """entries: native symbol name -> JIT object path; returns replaced names.
 
     Aliases share the same new body. Native entry padding stays before its
     original symbol; no native body or executable adapter remains at the entry.
     """
+    separate_function_sections(image, entries, decoder)
     native, by_section, names = {}, {}, {}
     for index, name, section, offset, size in image.functions():
         native.setdefault(name, []).append((index, section, offset, size))
@@ -166,17 +306,15 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
         if len(choices) != 1:
             raise ValueError('Native function is absent or ambiguous: '+name)
         index, section, prefix, _ = choices[0]
-        aliases = by_section[section]
-        if any(offset != prefix for _, _, offset, _ in aliases):
-            raise ValueError('Native section contains multiple bodies: '+name)
-        if section in planned:
+        aliases = [body for body in by_section[section] if body[2] == prefix]
+        if (section, prefix) in planned:
             raise ValueError('Multiple replacements select one aliased native body: '+name)
         jit = ELF(path)
         roots = [(i, s, o, size) for i, n, s, o, size in jit.functions() if n == name]
         if len(roots) != 1 or roots[0][2] != 0:
             raise ValueError('JIT object must define its original function at offset zero: '+name)
         plan.append((name, index, section, prefix, aliases, jit, roots[0]))
-        planned.add(section)
+        planned.add((section, prefix))
     replaced = {p[2] for p in plan}
     consumed_sites = {section: (runtime_captures or {}).get(name, ())
                       for name, _, section, _, _, _, _ in plan}

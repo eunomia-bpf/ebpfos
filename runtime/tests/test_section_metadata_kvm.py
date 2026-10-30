@@ -97,9 +97,18 @@ def test_retained_mixed_lifetime_helper_jit_link_and_execution(request, tmp_path
         'char LICENSE[] __attribute__((section("license"),used))="GPL";\n')
     subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fstack-size-section',
                     '-c', source, '-o', obj], check=True)
-    source.write_text('__attribute__((section(".init.text"))) long boot(void){return 18;}\n'
-                      '__attribute__((section(".ref.text"))) long resident(void){return 24;}\n')
-    subprocess.run(['clang-18', '-O2', '-ffunction-sections', '-c', source, '-o', native], check=True)
+    controls = [('untouched', 'test %rdi,%rdi', 'jz', 'boot'),
+                ('native_jump', '', 'jmp', 'boot'),
+                ('native_loop', 'mov %rdi,%rcx', 'loop', 'boot'),
+                ('native_jecxz', 'mov %rdi,%rcx', 'jecxz', 'resident')]
+    assembly = '.text\n'
+    for name, setup, branch, target in controls:
+        assembly += (f'.globl {name}\n.type {name},@function\n{name}:\n{setup}\n'
+                     f'{branch} .L{target}\nmov $31,%eax\nret\n.size {name},.-{name}\n')
+    assembly += '.set .Lboot,boot\n.set .Lresident,resident\n'
+    source.write_text('long boot(void){return 18;}\nlong resident(void){return 24;}\n'
+                      '__asm__('+json.dumps(assembly)+');\n')
+    subprocess.run(['clang-18', '-O2', '-c', source, '-o', native], check=True)
     entries = [dict(object=str(obj), program=name, target=name, tier='auto')
                for name in ('boot', 'resident')]
     exports = export_fixture(tmp_path, output, kernel, supplied, native, entries)
@@ -108,10 +117,16 @@ def test_retained_mixed_lifetime_helper_jit_link_and_execution(request, tmp_path
     from tests.toolchain import ROOT
     decoder = tmp_path/'decoder.so'
     build_decoder(ROOT/'kernel', ROOT/'.build/kernel-x86_64', decoder)
-    placed, _ = place(exports, native, {}, decoder, tmp_path/'placed')
+    placed, _ = place(exports, native, {'boot': '.init.text', 'resident': '.ref.text'}, decoder, tmp_path/'placed')
     assert next(e for e in placed if e['function'] == 'helper')['section'] == '.text.helper'
     linked = tmp_path/'linked.o'
-    link(native, linked, tmp_path/'tiers.csv', replacements=placed)
+    link(native, linked, tmp_path/'tiers.csv', replacements=placed, decoder=decoder)
+    from tools.aot.link import read_tiers
+    assert next(r for r in read_tiers(tmp_path/'tiers.csv') if r['function'] == 'untouched')['tier'] == 'native'
     execute_pair(tmp_path, output, kernel, native, linked,
         '#include <stdio.h>\nextern long boot(void),resident(void);\n'
-        'int main(void){if(boot()!=18||resident()!=24)return 1;puts("shared helper matches native");return 0;}\n')
+        'extern long untouched(long),native_jump(long),native_loop(long),native_jecxz(long);\n'
+        'int main(void){if(boot()!=18||resident()!=24||untouched(0)!=18||untouched(1)!=31||'
+        'native_jump(0)!=18||native_loop(2)!=18||native_loop(1)!=31||'
+        'native_jecxz(0x100000000L)!=24||native_jecxz(1)!=31)return 1;'
+        'puts("shared helper matches native");return 0;}\n')

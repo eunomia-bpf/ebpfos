@@ -1,5 +1,6 @@
 """Locate PC-relative fields with the upstream kernel x86 decoder."""
 import ctypes
+from bisect import bisect_right
 from pathlib import Path
 import subprocess
 
@@ -81,3 +82,93 @@ def branch_relocations(tool, data, places):
         if place+4 <= end and flags.value & 1:
             result.add(place)
     return result
+
+
+def relative_branches(tool, data, ranges, relocations):
+    """Read resolved branches in native code extents, excluding data/padding."""
+    library = ctypes.CDLL(str(tool))
+    decode = library.aot_x86_relative
+    decode.argtypes = (ctypes.c_void_p, ctypes.c_uint, ctypes.POINTER(ctypes.c_int),
+                       ctypes.POINTER(ctypes.c_uint), ctypes.POINTER(ctypes.c_uint))
+    decode.restype = ctypes.c_int
+    buffer = ctypes.create_string_buffer(data)
+    address, result, seen = ctypes.addressof(buffer), [], set()
+    for start, end in sorted(ranges):
+        while start < end:
+            displacement, field, width = ctypes.c_int(), ctypes.c_uint(), ctypes.c_uint()
+            count = decode(address+start, end-start, ctypes.byref(displacement),
+                           ctypes.byref(field), ctypes.byref(width))
+            if count <= 0:
+                raise ValueError(f'Kernel x86 decoder cannot decode native offset {start}')
+            if width.value and start not in seen and not any(
+                    start <= at < start+count for at in relocations):
+                result.append(dict(start=start, end=start+count, field=start+field.value,
+                                   width=width.value, target=start+count+displacement.value))
+                seen.add(start)
+            start += count
+    return result
+
+
+def relax_branches(data, branches, external):
+    """Widen native short branches before moving their targets to another section.
+
+    Other resolved branches are adjusted too: widening one instruction can
+    make another short branch need its ordinary long encoding. LOOP/J*CXZ
+    keep their original counter/flags operation and use assembler jump glue.
+    """
+    widened = {}
+
+    def encoding(branch):
+        prefix = data[branch['start']:branch['field']]
+        opcode = prefix[-1]
+        if branch['width'] == 2:  # XBEGIN rel16 -> rel32
+            prefix = bytes(b for b in prefix[:-2] if b != 0x66)+prefix[-2:]
+            return prefix+b'\0'*4, len(prefix)
+        if opcode == 0xeb:
+            prefix = prefix[:-1]+b'\xe9'
+        elif 0x70 <= opcode <= 0x7f:
+            prefix = prefix[:-1]+bytes((0x0f, opcode+0x10))
+        else:  # LOOP/LOOPE/LOOPNE/J*CXZ have only a short form.
+            prefix += b'\x02\xeb\x05\xe9'
+        return prefix+b'\0'*4, len(prefix)
+
+    for branch in branches:
+        if branch['start'] in external and branch['width'] < 4:
+            widened[branch['start']] = encoding(branch)
+
+    def layout():
+        starts = sorted(widened)
+        ends, deltas = [], [0]
+        by_start = {b['start']: b for b in branches}
+        for start in starts:
+            branch = by_start[start]
+            ends.append(branch['end'])
+            deltas.append(deltas[-1]+len(widened[start][0])-(branch['end']-start))
+        def position(offset):
+            return offset+deltas[bisect_right(ends, offset)]
+        return starts, by_start, position
+
+    while True:
+        starts, by_start, position = layout()
+        more = [b for b in branches if b['width'] < 4 and b['start'] not in widened and
+                not -(1 << (b['width']*8-1)) <= position(b['target'])-position(b['end']) < (1 << (b['width']*8-1))]
+        if not more:
+            break
+        for branch in more:
+            widened[branch['start']] = encoding(branch)
+    output, at = bytearray(), 0
+    for start in starts:
+        output.extend(data[at:start]);output.extend(widened[start][0]);at = by_start[start]['end']
+    output.extend(data[at:])
+    fields = {}
+    for branch in branches:
+        start = branch['start']
+        if start in widened:
+            code, relative_field = widened[start]
+            field, width, end = position(start)+relative_field, 4, position(start)+len(code)
+        else:
+            field, width, end = position(branch['field']), branch['width'], position(branch['end'])
+        fields[start] = field, width, end
+        if start not in external:
+            output[field:field+width] = (position(branch['target'])-end).to_bytes(width, 'little', signed=True)
+    return bytes(output), position, fields

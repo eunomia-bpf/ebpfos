@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 from tools.aot.elf import ELF
-from tools.aot.replace import replace_functions
+from tools.aot.replace import replace_functions, separate_function_sections
 
 
 def identity(source, output, record, *, census=None):
@@ -89,6 +89,7 @@ def link(source, output, record, *, census=None, replacements=None, btf_ids=None
         image.add_global(name, section, size=size)
         image.symbols[-1][1] = 0x12  # STB_GLOBAL | STT_FUNC
         existing.add(name)
+    separate_function_sections(image, [entry['function'] for entry in replacements or []], decoder)
     functions = list(image.functions())
     selected = {section for _, _, section, _, _ in functions
                 if image.sections[section].header[2] & 4}
