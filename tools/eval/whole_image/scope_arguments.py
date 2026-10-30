@@ -22,11 +22,7 @@ def read_rows(path, fields=None):
         return result
 
 
-def write_csv(path, rows, fields):
-    with path.open('w') as stream:
-        writer = csv.DictWriter(stream, fields, lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(rows)
+from scope_failures import write as write_csv
 
 
 def summarize(originals, scans):
