@@ -1,0 +1,41 @@
+{
+  "question": "Can different Native BTF variables with the same symbol name bind their actual storage independently?",
+  "kernel_base": "2efda5758b55d452b5f82e7660527892753c1203",
+  "kernel": "Linux 7.1.8; compatible prepared LINK archive with Native section-offset storage resolution",
+  "kernel_image": "/workspaces/link-inputs/storage-identities/bzImage",
+  "kernel_config": "/workspaces/link-inputs/storage-identities/kernel.config",
+  "build": "/workspaces/link-inputs/build",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3; shared Source extractor, component backend, field-prototype loader and upstream JIT",
+  "inputs": "/workspaces/link-inputs/storage-identities",
+  "source": "runtime/tests/scalar_leaf.bpf.c",
+  "source_flags": [
+    "-target bpf",
+    "-O2",
+    "-g",
+    "-DPROFILE_RESULT=-13",
+    "-emit-llvm"
+  ],
+  "source_body": "A diagnostic integer-returning callback with no inputs; existing Native register-prefix checks allow unused Native arguments without granting pointer access.",
+  "component": "operations:profile_seq_op; show field; existing field-prototype load context",
+  "fixture": "runtime/tests/operations_entry_fixture.c",
+  "fixture_flags": [
+    "V_OPS_NO_ENTRY",
+    "V_OPS_NO_OWNER",
+    "V_OPS_DYNAMIC_HOLDER",
+    "V_OPS_DEFERRED_HOLDER",
+    "V_OPS_INITIALIZER_TABLE",
+    "V_OPS_INITIALIZER_DIRECT"
+  ],
+  "guest_cpu": "host,pcid=off,la57=off for view controls",
+  "guest_kernel_args": "pti=off mitigations=off for view controls",
+  "baseline": "results/autobind-l9/storage-identity-baseline-kvm",
+  "final": "results/autobind-l9/storage-identity-final-kvm",
+  "unit_log": "results/autobind-l9/storage-identity-unit.log",
+  "build_logs": [
+    "results/autobind-l9/storage-identity-final-kbuild.log",
+    "results/autobind-l9/storage-identity-final-module.log",
+    "results/autobind-l9/storage-identity-field-source.log"
+  ],
+  "guest_command": "RT_STORAGE_IDENTITY_INPUTS=/workspaces/link-inputs/storage-identities RT_INITIALIZER_VIEW_INPUTS=/workspaces/link-inputs/inherited-functions RT_MODULE_RULE_INPUTS=/workspaces/link-inputs/module-rules /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py -k \"storage_identity or inherited_table_views or module_rules\" --guest --kernel-image /workspaces/link-inputs/storage-identities/bzImage --guest-results results/autobind-l9/storage-identity-final-kvm",
+  "kernel_commit": "d8d7968bbe9e8c99017e3d32d3b8c3278e3d3739"
+}

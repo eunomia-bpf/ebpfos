@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /* Whole native-callable leaves, compiled by the ordinary LLVM backend. */
+#ifdef PROFILE_RESULT
+__attribute__((__noinline__)) int probes_profile_seq_show(void) { return PROFILE_RESULT; }
+#else
 #ifndef FIRST
 #define FIRST 63001
 #endif
@@ -18,3 +21,5 @@ __attribute__((__noinline__)) long __x64_sys_getsid(SCALAR_LEAF_FRAME frame) { r
 #ifdef CONTROL_ENTRY
 __attribute__((__noinline__)) long __x64_sys_bpf(SCALAR_LEAF_FRAME frame) { return FIRST; }
 #endif
+
+#endif /* PROFILE_RESULT */

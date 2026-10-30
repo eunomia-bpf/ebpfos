@@ -6,6 +6,7 @@
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <errno.h>
+#include <elf.h>
 #include <fcntl.h>
 #include <limits.h>
 #include <stdio.h>
@@ -155,6 +156,84 @@ static int inherited_syscall_functions(struct rt_component_version *version,
  check("inherited_function_alias_refused",rt_component_version_bind_cgroup(version,group_path)==-EBUSY);
  close(group);free(targets);close(source);btf__free(types);btf__free(base);return link;
 }
+static void profile_event(const char *path,const char *event)
+{
+ int fd=open(path,O_WRONLY);check("profile_event_file",fd>=0);
+ check("profile_event_write",write(fd,event,strlen(event))==(ssize_t)strlen(event));close(fd);
+}
+static ssize_t profile_read(const char *name)
+{
+ char path[PATH_MAX],buffer[4096];snprintf(path,sizeof(path),"/sys/kernel/tracing/%s",name);
+ int fd=open(path,O_RDONLY);check("profile_open",fd>=0);
+ errno=0;ssize_t bytes=read(fd,buffer,sizeof(buffer));int error=errno;close(fd);
+ return bytes<0?-error:bytes;
+}
+static void storage_identity(void)
+{
+ check("profile_tracefs",!mount("tracefs","/sys/kernel/tracing","tracefs",0,NULL));
+ int input=open("/controller",O_RDONLY),output=open("/lower/uprobe",O_WRONLY|O_CREAT|O_TRUNC,0755);
+ check("uprobe_file",input>=0&&output>=0);
+ char buffer[8192];ssize_t bytes;
+ while((bytes=read(input,buffer,sizeof(buffer)))>0)check("uprobe_copy",write(output,buffer,bytes)==bytes);
+ check("uprobe_copy_complete",!bytes);close(output);
+ Elf64_Ehdr header;check("uprobe_elf",pread(input,&header,sizeof(header),0)==sizeof(header));
+ unsigned long offset=0;
+ for(unsigned i=0;i<header.e_phnum;++i) {
+  Elf64_Phdr segment;check("uprobe_segment",pread(input,&segment,sizeof(segment),header.e_phoff+i*header.e_phentsize)==sizeof(segment));
+  if(segment.p_type==PT_LOAD&&(segment.p_flags&PF_X)&&header.e_entry>=segment.p_vaddr&&
+     header.e_entry-segment.p_vaddr<segment.p_filesz)offset=segment.p_offset+header.e_entry-segment.p_vaddr;
+ }
+ close(input);check("uprobe_entry",offset>0);
+ profile_event("/sys/kernel/tracing/kprobe_events","p:l9_kernel __x64_sys_getpid\n");
+ char event[128];snprintf(event,sizeof(event),"p:l9_user /lower/uprobe:0x%lx\n",offset);
+ profile_event("/sys/kernel/tracing/uprobe_events",event);
+ check("native_kprobe_profile",profile_read("kprobe_profile")>0);
+ check("native_uprobe_profile",profile_read("uprobe_profile")>0);
+ struct rt_component_version *version=NULL;const char *name="probes_profile_seq_show";
+ check("profile_version",!rt_component_version_open("/profile.o",&name,1,&name,1,&version));
+ check("profile_callable",!rt_component_version_add_target(version,name,NULL));
+ const char *field="show";
+ check("profile_field_context",!rt_component_version_add_table_fields(version,"profile_seq_op",&field,&name,1));
+ check("profile_load",!rt_component_version_load(version,NULL,NULL));
+ struct bpf_prog_info info={};unsigned size=sizeof(info);
+ check("profile_program_info",!bpf_prog_get_info_by_fd(rt_component_version_program(version,0),&info,&size));
+ check("profile_verified",info.tier==BPF_PROG_TIER_VERIFIED);
+ struct btf *btf=btf__load_vmlinux_btf();check("profile_btf",!libbpf_get_error(btf));
+ check("profile_cgroup",!mount("cgroup2","/sys/fs/cgroup","cgroup2",0,NULL));
+ check("profile_group",!mkdir("/sys/fs/cgroup/profiles",0755));
+ check("profile_peer_group",!mkdir("/sys/fs/cgroup/profile-peer",0755));
+ group("/sys/fs/cgroup/profiles/cgroup.procs");
+ int scope=open("/sys/fs/cgroup/profiles",O_RDONLY|O_DIRECTORY);check("profile_scope",scope>=0);
+ int saw_kernel=0,saw_user=0;
+ for(unsigned id=1;id<btf__type_cnt(btf);++id) {
+  const struct btf_type *variable=btf__type_by_id(btf,id);
+  if(!btf_is_var(variable)||strcmp(btf__name_by_offset(btf,variable->name_off),"profile_seq_op"))continue;
+  unsigned type=btf__resolve_type(btf,variable->type);long long storage=btf__resolve_size(btf,type);
+  int map=rt_operations_map_create(0,type,id,storage,"profile_table");check("profile_map",map>=0);
+  struct rt_btf_method method={.fd=rt_component_version_program(version,0)};
+  check("profile_field",!rt_btf_method_slot(btf,type,"show",&method.offset,NULL));
+  check("profile_bind_method",!rt_btf_operations_populate(map,storage,&method,1));
+  struct bpf_kernel_rule_version selected={.operations_count=1,.operations_fds=(uintptr_t)&map};
+  int link=rt_cgroup_rule_create(scope,&selected,1,NULL,0);check("profile_publish",link>=0);close(map);
+  ssize_t kernel=profile_read("kprobe_profile"),user=profile_read("uprobe_profile");
+  printf("profile_variable,%u,%zd,%zd\n",id,kernel,user);
+  check("one_profile_selected",(kernel==-EACCES&&user>0)||(user==-EACCES&&kernel>0));
+  saw_kernel|=kernel==-EACCES;saw_user|=user==-EACCES;
+  pid_t peer=fork();check("profile_peer_fork",peer>=0);
+  if(!peer) {
+   group("/sys/fs/cgroup/profile-peer/cgroup.procs");
+   check("peer_profiles_native",profile_read("kprobe_profile")>0&&profile_read("uprobe_profile")>0);
+   fclose(checks);_exit(0);
+  }
+  int status;check("profile_peer_exit",waitpid(peer,&status,0)==peer&&WIFEXITED(status)&&!WEXITSTATUS(status));
+  check("profile_detach",!bpf_link_detach(link));close(link);
+  check("profile_rollback",profile_read("kprobe_profile")>0&&profile_read("uprobe_profile")>0);
+ }
+ check("distinct_btf_variables_select_distinct_storage",saw_kernel&&saw_user);
+ close(scope);btf__free(btf);rt_component_version_close(version);
+ profile_event("/sys/kernel/tracing/kprobe_events","-:l9_kernel\n");
+ profile_event("/sys/kernel/tracing/uprobe_events","-:l9_user\n");
+}
 int main(int argc,char **argv) {
  if(argc==4&&!strcmp(argv[1],"--dynamic-notify")) {
   char byte='x';int ready=atoi(argv[2]),release=atoi(argv[3]);
@@ -169,6 +248,7 @@ int main(int argc,char **argv) {
  FILE *dev=fopen("/sys/class/misc/v-operations/dev","r");unsigned major,minor;
  check("device_metadata",!!dev);check("device_numbers",fscanf(dev,"%u:%u",&major,&minor)==2);fclose(dev);
  check("device",!mknod("/dev/v-operations",S_IFCHR|0600,makedev(major,minor))||errno==EEXIST);
+ if(argc==2&&!strcmp(argv[1],"--storage-identity")) {storage_identity();fclose(checks);return 0;}
  if(argc==2&&!strcmp(argv[1],"--module-rules")) {
   const char *modules[]={"operations_entry_fixture","operations_peer_fixture"};
   const char *members[]={"v_ops_step","v_ops_other"},*paths[]={"/first.o","/other.o"};

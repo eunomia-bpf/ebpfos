@@ -1,0 +1,7 @@
+control,result,evidence
+Previous kernel with verified callback,both Native variable IDs select the same profiler; reproduced,results/autobind-l9/storage-identity-baseline-kvm
+Distinct same-named variables select their own storage,pass; verified eBPF callback,results/autobind-l9/storage-identity-final-kvm/storage_identity
+Real profiler reads with Native peer and per-selection rollback,pass,results/autobind-l9/storage-identity-final-kvm/storage_identity
+Inherited Core and module storage composition,pass,results/autobind-l9/storage-identity-final-kvm/inherited_table_views
+Module scopes contracts aliases and target leases,pass,results/autobind-l9/storage-identity-final-kvm/module_rules
+Section identity legacy uniqueness bounds and alias controls,pass,results/autobind-l9/storage-identity-unit.log

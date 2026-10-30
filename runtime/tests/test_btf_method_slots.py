@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def test_native_function_lookup_uses_its_owning_image(tmp_path):
     header=(ROOT/'kernel/kernel/ebpfos/function_native.h').read_text()
     start=header.index('struct ebpfos_core_symbol')
-    end=header.index('static unsigned long ebpfos_native_function(',start)
+    end=header.index('static inline unsigned long ebpfos_native_function(',start)
     lookup=header[start:header.index('\n}\n',end)+3]
     source=tmp_path/'native.c'
     source.write_text(r'''#include <bpf/btf.h>
@@ -217,4 +217,82 @@ int main(void) {
     subprocess.run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,
                     '-I'+str(ROOT/'kernel/tools/lib'),'-I'+str(library.parent.parent/'uapi'),
                     library,'-lelf','-lz','-lzstd','-o',binary],check=True)
+    subprocess.run([binary],check=True)
+
+
+def test_native_variable_offsets_preserve_duplicate_storage_names(tmp_path):
+    native=(ROOT/'kernel/kernel/ebpfos/function_native.h').read_text()
+    start=native.index('struct ebpfos_core_symbol')
+    lookup=native[start:native.index('/* Resolve one resident definition',start)]
+    operations=(ROOT/'kernel/kernel/ebpfos/operations.c').read_text()
+    start=operations.index('static bool operations_storage_range(')
+    storage=operations[start:operations.index('static int operations_alloc_check(',start)]
+    source=tmp_path/'storage.c'
+    source.write_text(r'''
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+#include <assert.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <string.h>
+typedef unsigned u32;
+struct module {};
+#define btf_nr_types btf__type_cnt
+#define btf_type_by_id btf__type_by_id
+#define btf_type_is_var btf_is_var
+#define btf_type_vlen btf_vlen
+#define btf_type_var_secinfo btf_var_secinfos
+#define btf_name_by_offset btf__name_by_offset
+#define __start_rodata ((void *)0x1000UL)
+#define __end_rodata ((void *)0x2000UL)
+#define _sdata ((void *)0x3000UL)
+#define _edata ((void *)0x4000UL)
+#define __bss_start ((void *)0x5000UL)
+#define __bss_stop ((void *)0x6000UL)
+static int anchor_available=1;
+static int core_kernel_text(unsigned long address) {return address>=0x9000&&address<0xa000;}
+static int kallsyms_on_each_match_symbol(int (*visit)(void *,unsigned long),const char *name,void *data)
+{
+ if(!strcmp(name,"same")) {if(visit(data,0x1020))return 0;visit(data,0x1080);}
+ else if(!strcmp(name,"anchor")&&anchor_available)visit(data,0x1010);
+ else if(!strcmp(name,"legacy")) {if(visit(data,0x1200))return 0;visit(data,0x1200);}
+ else if(!strcmp(name,"zero")) {if(visit(data,0))return 0;visit(data,0x1300);}
+ return 0;
+}
+static int kallsyms_lookup_size_offset(unsigned long address,unsigned long *bytes,unsigned long *offset)
+{
+ *offset=0;*bytes=address==0x1010?4:16;
+ return address==0x1010||address==0x1020||address==0x1080||address==0x1200;
+}
+'''+lookup+storage+r'''
+int main(void)
+{
+ struct btf *btf=btf__new_empty();assert(!libbpf_get_error(btf));
+ int word=btf__add_int(btf,"word",4,BTF_INT_SIGNED);
+ int record=btf__add_struct(btf,"callbacks",16);assert(record>0);
+ assert(btf__add_field(btf,"first",word,0,0)==0);
+ int anchor=btf__add_var(btf,"anchor",BTF_VAR_STATIC,word);
+ int first=btf__add_var(btf,"same",BTF_VAR_STATIC,record);
+ int second=btf__add_var(btf,"same",BTF_VAR_STATIC,record);
+ int legacy=btf__add_var(btf,"legacy",BTF_VAR_STATIC,record);
+ int missing=btf__add_var(btf,"same",BTF_VAR_STATIC,record);
+ assert(btf__add_datasec(btf,".arbitrary.native.section",256)>0);
+ assert(!btf__add_datasec_var_info(btf,anchor,16,4));
+ assert(!btf__add_datasec_var_info(btf,first,32,16));
+ assert(!btf__add_datasec_var_info(btf,second,128,16));
+ assert(!ebpfos_core_symbol_address("same",false));
+ assert(!ebpfos_core_symbol_address("zero",false));
+ assert(operations_storage(btf,first,NULL,16)==0x1020);
+ assert(operations_storage(btf,second,NULL,16)==0x1080);
+ assert(!operations_storage(btf,first,NULL,17));
+ assert(operations_storage(btf,legacy,NULL,16)==0x1200);
+ assert(!operations_storage(btf,missing,NULL,16));
+ anchor_available=0;assert(!operations_storage(btf,first,NULL,16));
+ btf__free(btf);return 0;
+}
+''')
+    library=libbpf();binary=tmp_path/'storage'
+    subprocess.run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,
+        '-I'+str(ROOT/'kernel/tools/lib'),'-I'+str(library.parent.parent/'uapi'),
+        library,'-lelf','-lz','-lzstd','-o',binary],check=True)
     subprocess.run([binary],check=True)
