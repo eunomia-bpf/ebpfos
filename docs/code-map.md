@@ -3030,7 +3030,7 @@ Kbuild selects these objects through Kconfig and Makefile. function_entries.c ow
 | sfence.c | [kernel/kernel/ebpfos/sfence.c](../kernel/kernel/ebpfos/sfence.c) | Single source SFENCE, including ordering of non-temporal stores. |
 | syscall_kfuncs.h | [kernel/kernel/ebpfos/syscall_kfuncs.h](../kernel/kernel/ebpfos/syscall_kfuncs.h) | Existing machine operations and their actual native proof services are frame-independent. Permit their verification in the checked, non-sleepable native-replacement domain too. Unrelated syscall services keep their original policy. The o... |
 | user_access_window.c | [kernel/kernel/ebpfos/user_access_window.c](../kernel/kernel/ebpfos/user_access_window.c) | AC transitions. The reference tracks an owed CLAC, not memory authority. No fields, destructor or transfer API: this object cannot be dereferenced. |
-| views.c | [kernel/kernel/ebpfos/views.c](../kernel/kernel/ebpfos/views.c) | Prepare syscall graphs against original Native data, normalize function/table slot ownership, and retain explicit target-module and replacement-code leases. |
+| views.c | [kernel/kernel/ebpfos/views.c](../kernel/kernel/ebpfos/views.c) | Prepare syscall graphs against original Native data, normalize function/table slot ownership, and transfer stored callback code to the existing entry journal independently of target-module and rule storage leases. |
 | wrmsr.c | [kernel/kernel/ebpfos/wrmsr.c](../kernel/kernel/ebpfos/wrmsr.c) | One WRMSR, retaining the selected original Linux exception handler. |
 
 </details>

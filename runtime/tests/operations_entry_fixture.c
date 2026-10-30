@@ -8,6 +8,10 @@
 #include <linux/atomic.h>
 #include <linux/btf_ids.h>
 #include <linux/bpf_operations.h>
+#ifdef V_OPS_SYSCALL_HOLDER
+#include <linux/file.h>
+#include <asm/ptrace.h>
+#endif
 #include <linux/ebpfos_operations.h>
 #ifdef V_OPS_DEFERRED_HOLDER
 #include <linux/workqueue.h>
@@ -82,7 +86,7 @@ void v_ops_initialize(struct v_operations *out) __asm__("v_ops_native_initialize
 __attribute__((__noinline__,optnone)) __visible void v_ops_native_initialize_peer(struct v_operations *out)
 {out->step=v_ops_step;out->other=v_ops_other;}
 #endif
-#ifdef V_OPS_INITIALIZER_TABLE
+#if defined(V_OPS_INITIALIZER_TABLE) || defined(V_OPS_SYSCALL_HOLDER)
 #define INITIALIZER __attribute__((__noinline__,optnone,no_instrument_function)) __visible
 #else
 #define INITIALIZER __attribute__((__noinline__,optnone)) __visible
@@ -166,6 +170,21 @@ struct object {
  struct v_operations local_methods;
 #endif
 };
+#ifdef V_OPS_SYSCALL_HOLDER
+/* A diagnostic Source syscall root initializes a fresh Native object through
+ * its original constructor. The original callback stores carry the version. */
+__attribute__((__noinline__,optnone)) __visible
+long __x64_sys_getpgid(const struct pt_regs *regs)
+{
+ struct fd handle = fdget(regs->di);
+ struct object *object;
+ if (!fd_file(handle)) return -EBADF;
+ object = fd_file(handle)->private_data;
+ v_ops_initialize(&object->local_methods);
+ fdput(handle);
+ return 0;
+}
+#endif
 static int fixture_open(struct inode *inode, struct file *file)
 {
  struct object *object = kzalloc(sizeof(*object), GFP_KERNEL);

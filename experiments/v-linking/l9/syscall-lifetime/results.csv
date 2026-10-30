@@ -1,0 +1,8 @@
+control,result,evidence
+Same Source graph on previous kernel,trusted load succeeds; publication rejects,results/autobind-l9/syscall-holder-before-kvm
+Private syscall-holder callback initialization,pass; trusted eBPF,results/autobind-l9/syscall-holder-final-kvm/syscall_holders
+Independent Native group and original object,pass,results/autobind-l9/syscall-holder-final-kvm/syscall_holders
+Real work and timer after rule removal and loader exit,pass,results/autobind-l9/syscall-holder-final-kvm/syscall_holders
+Syscall and fresh-object rollback,pass,results/autobind-l9/syscall-holder-final-kvm/syscall_holders
+Existing initializer caller-path behavior,pass,results/autobind-l9/syscall-holder-final-kvm/caller_views
+Cold ownership allocation failure and disabled-entry controls,pass,results/autobind-l9/syscall-holder-final-unit.log

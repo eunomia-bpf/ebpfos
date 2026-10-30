@@ -13,9 +13,9 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'caller_views', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
+@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
@@ -24,17 +24,18 @@ def test_generated_operations(request,tmp_path,mode):
     raw.mkdir(parents=True,exist_ok=True)
     writable=mode=='writable_mapping'
     if writable:mode='mapping'
+    syscall_holder=mode=='syscall_holders'
     caller_view=mode=='caller_views'
     syscall_table=mode=='syscall_table_views'
     initializer_view=mode in ('initializer_views','syscall_table_views','caller_views')
-    data_mapping=mode=='mapping' or initializer_view
+    data_mapping=mode=='mapping' or initializer_view or syscall_holder
     initializer=mode in ('initializers','initializer_views','syscall_table_views','caller_views')
-    deferred=mode in ('deferred','initializers','initializer_views','syscall_table_views','caller_views')
+    deferred=mode in ('deferred','initializers','initializer_views','syscall_table_views','caller_views','syscall_holders')
     if deferred:
         catalog=json.loads((inputs/'catalog.json').read_text())
-        holder=next(c for c in catalog['components'] if c['id']==('operations:v_ops_initializers' if initializer else 'function:v_ops_initialize'))
+        holder=next(c for c in catalog['components'] if c['id']==('function:__x64_sys_getpgid' if syscall_holder else 'operations:v_ops_initializers' if initializer else 'function:v_ops_initialize'))
         assert {'v_ops_work','v_ops_timer'} <= set(holder['private_members'])
-        assert holder['entry_points']==['v_ops_initialize']
+        assert holder['entry_points']==(['__x64_sys_getpgid'] if syscall_holder else ['v_ops_initialize'])
         if caller_view:
             assert catalog['binding_scope']=='per-view'
             assert 'v_ops_assign' in holder['private_members']
@@ -140,6 +141,7 @@ done
     if initializer:command='export RT_INITIALIZER_TABLE=1\n'+command
     if initializer_view:command='export RT_INITIALIZER_VIEW=1\n'+command
     if syscall_table:command='export RT_SYSCALL_TABLE_ROOT=1\n'+command
+    if syscall_holder:command='export RT_SYSCALL_HOLDER=1\n'+command
     if caller_view:command='export RT_CALLER_CHAIN=1\n'+command
     if writable:command='export RT_WRITABLE_BINDING=1\n'+command
     if mode=='module_rules':command='''/bin/busybox insmod /peer-fixture.ko > /output/insmod-peer.stdout 2> /output/insmod-peer.stderr
@@ -204,6 +206,7 @@ exit "$module_rc"
         checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
         assert checks and all(c['passed']=='1' for c in checks)
         assert {'selected_dynamic','retained_after_detach','restored_dynamic','holder_has_original_entry'} <= {c['check'] for c in checks}
+        if syscall_holder:assert {'syscall_holder_initialized','syscall_holder_restored','independent_group_syscall_native'} <= {c['check'] for c in checks}
         if caller_view:assert 'patchable_helper_stays_shared' in {c['check'] for c in checks}
         if syscall_table:
             assert {'syscall_table_fields','syscall_data_only','data_function_alias_refused',
@@ -221,7 +224,7 @@ exit "$module_rc"
                     'selected_deferred_addresses','native_deferred_addresses',
                     'restored_deferred_addresses','retained_native_while_selected'} <= {c['check'] for c in checks}
         log=read('controller.stdout')
-        target='v_ops_native_initialize' if mode=='bindings' else 'v_ops_initialize'
+        target='__x64_sys_getpgid' if syscall_holder else 'v_ops_native_initialize' if mode=='bindings' else 'v_ops_initialize'
         assert 'loaded\t'+target+'\ttrusted\t' in log
         bound='0' if initializer else '2' if mode=='bindings' else '1'
         assert 'linked\t'+bound+'\n' in log and 'restored\t'+bound+'\n' in log
@@ -385,4 +388,128 @@ int main(void)
 '''
     path=tmp_path/'syscall-slots.c';path.write_text(harness);binary=tmp_path/'syscall-slots'
     subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror',path,'-o',binary],check=True)
+    subprocess.run([binary],check=True)
+
+
+def test_syscall_views_keep_callback_code_independent_of_rule_storage(tmp_path):
+    source=(Path(__file__).resolve().parents[2]/'kernel/kernel/ebpfos/views.c').read_text()
+    bodies=[]
+    for signature in ('static void task_view_free(', 'static inline int task_view_slot(',
+                      'static struct ebpfos_task_view_request *task_view_prepare('):
+        start=source.index(signature);bodies.append(source[start:source.index('\n}\n',start)+3])
+    harness=r'''
+#include <assert.h>
+#include <errno.h>
+#include <stdint.h>
+#include <stdbool.h>
+#include <stdlib.h>
+#include <string.h>
+typedef unsigned u32;
+typedef unsigned long long u64;
+typedef long (*sys_call_ptr_t)(const void *);
+#define NR_syscalls 8
+#define __NR_bpf 3
+#define GFP_KERNEL 0
+#define O_RDONLY 0
+#define BPF_PROG_TYPE_NATIVE 1
+#define IS_ENABLED(option) 1
+#define ERR_PTR(error) ((void *)(intptr_t)(error))
+#define PTR_ERR(pointer) ((int)(intptr_t)(pointer))
+#define IS_ERR(pointer) ((uintptr_t)(pointer)>(uintptr_t)-4096)
+#define struct_size(pointer,member,count) (sizeof(*(pointer))+(count)*sizeof((pointer)->member[0]))
+#define INIT_DELAYED_WORK(work,callback) ((void)(work))
+#define ebpfos_program_addresses(program) true
+struct bpf_prog {int references,type;struct {void *mod;} *aux;};
+struct bpf_operations_set {};
+struct ebpfos_function_binding {struct bpf_prog *program;unsigned long address,native_address;void *module,*source_module;};
+struct entry_set {struct bpf_prog *program;};
+struct task_view {
+ u64 generation;u32 count;bool revocable;unsigned long selected[1];
+ struct bpf_operations_set *operations;struct entry_set *code;int release_work;
+ sys_call_ptr_t table[NR_syscalls];struct ebpfos_function_binding bindings[];
+};
+struct file {struct task_view *view;};
+struct ebpfos_task_view_request {int references;struct file *next;};
+struct bpf_entry_target {void *native,*source_module;struct bpf_prog *program;unsigned long native_address,address;};
+static sys_call_ptr_t sys_call_table[NR_syscalls];
+static const int task_view_ops=0;
+static int failure,leases,retired;
+static struct entry_set *journal;
+static void *kvzalloc(size_t size,int flags) {(void)flags;return calloc(1,size);}
+static void *kzalloc(size_t size,int flags) {return kvzalloc(size,flags);}
+static void *kvmalloc_array(size_t count,size_t size,int flags)
+{(void)flags;return failure==1?NULL:calloc(count,size);}
+#define kvfree free
+#define kfree free
+static int ebpfos_ptview_read_native(void *out,const void *in,size_t size) {memcpy(out,in,size);return 0;}
+static void bitmap_zero(unsigned long *bits,unsigned count) {(void)count;*bits=0;}
+static bool test_bit(unsigned bit,const unsigned long *bits) {return (*bits>>bit)&1;}
+static bool test_and_set_bit(unsigned bit,unsigned long *bits)
+{bool old=test_bit(bit,bits);*bits|=1UL<<bit;return old;}
+static void bpf_prog_inc(struct bpf_prog *program) {++program->references;}
+static void ebpfos_function_binding_put(struct ebpfos_function_binding *binding)
+{if(binding->program)--binding->program->references;}
+static struct bpf_operations_set *bpf_operations_set_get(struct bpf_operations_set *ops) {return ops;}
+static void bpf_operations_set_put(struct bpf_operations_set *ops) {(void)ops;}
+static void __module_get(void *module) {(void)module;}
+static struct entry_set *bpf_entry_code_get(struct bpf_prog *const *programs,u32 count)
+{
+ if(failure==2)return ERR_PTR(-ENOMEM);
+ assert(count==1);struct entry_set *set=malloc(sizeof(*set));
+ set->program=programs[0];bpf_prog_inc(set->program);++leases;return set;
+}
+static void bpf_entry_code_put(struct entry_set *set)
+{if(set){assert(!journal);journal=set;++retired;}}
+static void reclaim(void)
+{assert(journal);--journal->program->references;free(journal);journal=NULL;}
+static struct file *anon_inode_getfile(const char *name,const void *ops,struct task_view *view,int flags)
+{
+ (void)name;(void)ops;(void)flags;if(failure==3)return ERR_PTR(-ENOMEM);
+ struct file *file=malloc(sizeof(*file));file->view=view;return file;
+}
+static void refcount_set(int *count,int value) {*count=value;}
+'''+''.join(bodies)+r'''
+int main(void)
+{
+ for(unsigned i=0;i<NR_syscalls;++i)sys_call_table[i]=(sys_call_ptr_t)(uintptr_t)(i+1);
+ struct bpf_prog program={.references=1};
+ struct bpf_entry_target target={.program=&program,.native_address=2,.address=100};
+ struct ebpfos_task_view_request *request=task_view_prepare(&target,1,7,NULL);
+ assert(!IS_ERR(request)&&request->next->view->generation==7);
+ assert((uintptr_t)request->next->view->table[1]==100);
+ assert(program.references==3&&leases==1&&!retired);
+ task_view_free(request->next->view);free(request->next);free(request);
+ assert(program.references==2&&retired==1);reclaim();assert(program.references==1);
+ for(failure=1;failure<=3;++failure) {
+  request=task_view_prepare(&target,1,8,NULL);
+  assert(IS_ERR(request)&&PTR_ERR(request)==-ENOMEM);
+  if(failure==3){assert(program.references==2);reclaim();}
+  assert(program.references==1);
+ }
+ failure=0;target.native_address=999;
+ request=task_view_prepare(&target,1,9,NULL);
+ assert(IS_ERR(request)&&PTR_ERR(request)==-EOPNOTSUPP&&program.references==1);
+ assert(leases==2&&retired==2&&!journal);
+ return 0;
+}
+'''
+    path=tmp_path/'syscall-code.c';path.write_text(harness);binary=tmp_path/'syscall-code'
+    subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror',path,'-o',binary],check=True)
+    subprocess.run([binary],check=True)
+
+
+def test_entry_code_release_is_available_without_entry_linking(tmp_path):
+    include=tmp_path/'linux';include.mkdir()
+    (include/'bpf.h').write_text('''#include <errno.h>
+#include <stdbool.h>
+struct bpf_prog;
+union bpf_attr;
+struct bpf_link;
+''')
+    header=Path(__file__).resolve().parents[2]/'kernel/include/linux/bpf_entry.h'
+    source=tmp_path/'disabled.c'
+    source.write_text('#include "'+str(header)+'"\nint main(void) {bpf_entry_code_put(0);return 0;}\n')
+    binary=tmp_path/'disabled'
+    subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror','-Wno-unused-parameter',
+                    '-I'+str(tmp_path),source,'-o',binary],check=True)
     subprocess.run([binary],check=True)

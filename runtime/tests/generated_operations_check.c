@@ -245,12 +245,13 @@ int main(int argc,char **argv) {
  if(argc==2&&(!strcmp(argv[1],"--dynamic-lifetime")||!strcmp(argv[1],"--dynamic-bindings"))) {
   int bindings=!strcmp(argv[1],"--dynamic-bindings");
   int deferred=!!getenv("RT_DEFERRED_HOLDER");
-  int view=!!getenv("RT_INITIALIZER_VIEW");
+  int syscall_holder=!!getenv("RT_SYSCALL_HOLDER");
+  int view=!!getenv("RT_INITIALIZER_VIEW")||syscall_holder;
   struct rt_component_version *syscall_version=NULL;int syscall_link=-1;
   long native_pgid=syscall(SYS_getpgid,0);
   int original=object();observe("native",original,37,49);
   check("original_has_no_entry",ioctl(original,0x403,0)==0);
-  check("holder_has_original_entry",ioctl(original,0x404,0)==!getenv("RT_INITIALIZER_TABLE"));
+  check("holder_has_original_entry",ioctl(original,0x404,0)==!(getenv("RT_INITIALIZER_TABLE")||syscall_holder));
   if(bindings)check("peer_has_original_entry",ioctl(original,0x405,0)==1);
   long native_work=0,native_timer=0;
   if(deferred) {
@@ -263,36 +264,38 @@ int main(int argc,char **argv) {
    check("initializer_target_group",!mkdir("/sys/fs/cgroup/initializer-target",0755));
    check("initializer_peer_group",!mkdir("/sys/fs/cgroup/initializer-peer",0755));
    group("/sys/fs/cgroup/initializer-target/cgroup.procs");
-   const char *names[]={"__x64_sys_getpgid","__x64_sys_getsid"};
-   char pgid[32],sid[32];snprintf(pgid,sizeof(pgid),"[%d]",SYS_getpgid);snprintf(sid,sizeof(sid),"[%d]",SYS_getsid);
-   const char *fields[]={pgid,sid};int table_root=!!getenv("RT_SYSCALL_TABLE_ROOT");
-   syscall_version=prepare_syscalls("/syscall.o",names,2,table_root?fields:NULL,table_root);
-   if(table_root) {
-    struct rt_component_version *functions=prepare_syscalls("/function-syscall.o",names,2,NULL,0);
-    int owner=rt_component_version_bind_cgroup(functions,"/sys/fs/cgroup/initializer-target");
-    check("function_root_before_data",owner>=0);
-    check("data_function_alias_refused",rt_component_version_bind_cgroup(syscall_version,"/sys/fs/cgroup/initializer-target")==-EBUSY);
-    check("remove_function_root",!rt_component_link_detach(owner));close(owner);rt_component_version_close(functions);
-    struct rt_component_version *mixed=prepare_syscalls("/syscall.o",names,2,fields,0);
-    check("mixed_syscall_alias_refused",rt_component_version_bind_cgroup(mixed,"/sys/fs/cgroup/initializer-target")==-EBUSY);
-    rt_component_version_close(mixed);
-    char control_field[32];snprintf(control_field,sizeof(control_field),"[%d]",SYS_bpf);
-    const char *control_names[]={"__x64_sys_bpf"},*control_fields[]={control_field};
-    struct rt_component_version *control=prepare_syscalls("/control-syscall.o",control_names,1,control_fields,1);
-    check("native_control_slot_retained",rt_component_version_bind_cgroup(control,"/sys/fs/cgroup/initializer-target")==-EBUSY);
-    rt_component_version_close(control);
-   }
-   struct bpf_prog_info info={};unsigned info_size=sizeof(info);
-   check("initializer_syscall_info",!bpf_prog_get_info_by_fd(rt_component_version_program(syscall_version,0),&info,&info_size));
-   check("initializer_syscall_verified",info.tier==BPF_PROG_TIER_VERIFIED);
-   syscall_link=rt_component_version_bind_cgroup(syscall_version,"/sys/fs/cgroup/initializer-target");
-   check("initializer_syscall_bind",syscall_link>=0);
-   check("initializer_syscall_selected",syscall(SYS_getpgid,0)==63001);
-   if(table_root) {
-    struct rt_component_version *functions=prepare_syscalls("/function-syscall.o",names,2,NULL,0);
-    check("active_syscall_data_preparation",1);
-    check("function_data_alias_refused",rt_component_version_bind_cgroup(functions,"/sys/fs/cgroup/initializer-target")==-EBUSY);
-    rt_component_version_close(functions);
+   if(!syscall_holder) {
+    const char *names[]={"__x64_sys_getpgid","__x64_sys_getsid"};
+    char pgid[32],sid[32];snprintf(pgid,sizeof(pgid),"[%d]",SYS_getpgid);snprintf(sid,sizeof(sid),"[%d]",SYS_getsid);
+    const char *fields[]={pgid,sid};int table_root=!!getenv("RT_SYSCALL_TABLE_ROOT");
+    syscall_version=prepare_syscalls("/syscall.o",names,2,table_root?fields:NULL,table_root);
+    if(table_root) {
+     struct rt_component_version *functions=prepare_syscalls("/function-syscall.o",names,2,NULL,0);
+     int owner=rt_component_version_bind_cgroup(functions,"/sys/fs/cgroup/initializer-target");
+     check("function_root_before_data",owner>=0);
+     check("data_function_alias_refused",rt_component_version_bind_cgroup(syscall_version,"/sys/fs/cgroup/initializer-target")==-EBUSY);
+     check("remove_function_root",!rt_component_link_detach(owner));close(owner);rt_component_version_close(functions);
+     struct rt_component_version *mixed=prepare_syscalls("/syscall.o",names,2,fields,0);
+     check("mixed_syscall_alias_refused",rt_component_version_bind_cgroup(mixed,"/sys/fs/cgroup/initializer-target")==-EBUSY);
+     rt_component_version_close(mixed);
+     char control_field[32];snprintf(control_field,sizeof(control_field),"[%d]",SYS_bpf);
+     const char *control_names[]={"__x64_sys_bpf"},*control_fields[]={control_field};
+     struct rt_component_version *control=prepare_syscalls("/control-syscall.o",control_names,1,control_fields,1);
+     check("native_control_slot_retained",rt_component_version_bind_cgroup(control,"/sys/fs/cgroup/initializer-target")==-EBUSY);
+     rt_component_version_close(control);
+    }
+    struct bpf_prog_info info={};unsigned info_size=sizeof(info);
+    check("initializer_syscall_info",!bpf_prog_get_info_by_fd(rt_component_version_program(syscall_version,0),&info,&info_size));
+    check("initializer_syscall_verified",info.tier==BPF_PROG_TIER_VERIFIED);
+    syscall_link=rt_component_version_bind_cgroup(syscall_version,"/sys/fs/cgroup/initializer-target");
+    check("initializer_syscall_bind",syscall_link>=0);
+    check("initializer_syscall_selected",syscall(SYS_getpgid,0)==63001);
+    if(table_root) {
+     struct rt_component_version *functions=prepare_syscalls("/function-syscall.o",names,2,NULL,0);
+     check("active_syscall_data_preparation",1);
+     check("function_data_alias_refused",rt_component_version_bind_cgroup(functions,"/sys/fs/cgroup/initializer-target")==-EBUSY);
+     rt_component_version_close(functions);
+    }
    }
   }
   int ready[2],release[2];check("ready_pipe",!pipe(ready));check("release_pipe",!pipe(release));
@@ -300,7 +303,8 @@ int main(int argc,char **argv) {
   if(!child) {
    char send[32],receive[32];close(ready[0]);close(release[1]);
    snprintf(send,sizeof(send),"%d",ready[1]);snprintf(receive,sizeof(receive),"%d",release[0]);
-   char *arguments[16]={"image-link","--module","operations_entry_fixture"};unsigned at=3;
+   char *arguments[16]={"image-link"};unsigned at=1;
+   if(!syscall_holder) {arguments[at++]="--module";arguments[at++]="operations_entry_fixture";}
    if(view) {arguments[at++]="--cgroup";arguments[at++]="/sys/fs/cgroup/initializer-target";}
    arguments[at++]="/image/image.tsv";arguments[at++]="--";arguments[at++]="/controller";
    arguments[at++]="--dynamic-notify";arguments[at++]=send;arguments[at++]=receive;
@@ -309,12 +313,16 @@ int main(int argc,char **argv) {
   }
   close(ready[1]);close(release[0]);char byte;
   check("owner_published",read(ready[0],&byte,1)==1);close(ready[0]);
-  int retained=object();observe("selected_dynamic",retained,337,449);
+  int retained=object();
+  if(syscall_holder)check("syscall_holder_initialized",syscall(SYS_getpgid,retained)==0);
+  observe("selected_dynamic",retained,337,449);
   if(view) {
-   check("syscall_and_data_selected",syscall(SYS_getpgid,0)==63001);
-   check("native_text_mapping_shared",ioctl(retained,0x40d,0)==1);
-   if(getenv("RT_CALLER_CHAIN"))check("patchable_helper_stays_shared",ioctl(retained,0x40f,0)==1);
-   check("initializer_data_mapping_private",ioctl(retained,0x40e,0)==1);
+   if(!syscall_holder) {
+    check("syscall_and_data_selected",syscall(SYS_getpgid,0)==63001);
+    check("native_text_mapping_shared",ioctl(retained,0x40d,0)==1);
+    if(getenv("RT_CALLER_CHAIN"))check("patchable_helper_stays_shared",ioctl(retained,0x40f,0)==1);
+    check("initializer_data_mapping_private",ioctl(retained,0x40e,0)==1);
+   }
    fflush(checks);pid_t peer=fork();check("independent_group_fork",peer>=0);
    if(!peer) {
     group("/sys/fs/cgroup/initializer-peer/cgroup.procs");
@@ -343,7 +351,12 @@ int main(int argc,char **argv) {
   /* The object's original callback fields, not an active text entry, retain
    * these private addresses after the publication owner closes its link. */
   observe("retained_after_detach",retained,337,449);
-  if(view) {
+  if(syscall_holder) {
+   check("syscall_holder_restored",syscall(SYS_getpgid,0)==native_pgid);
+   /* Let the old task-view frame retirement run before calling stored code. */
+   usleep(300000);
+  }
+  if(view&&!syscall_holder) {
    check("restored_text_mapping_shared",ioctl(retained,0x40d,0)==1);
    check("restored_data_mapping_shared",ioctl(retained,0x40e,0)==0);
    check("syscall_survives_data_rollback",syscall(SYS_getpgid,0)==63001);
