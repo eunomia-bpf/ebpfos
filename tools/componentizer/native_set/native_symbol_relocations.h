@@ -40,7 +40,9 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
     global.addDebugInfo(debug.createGlobalVariableExpression(unit,global.getName(),
         global.getName(),file,0,debug.createQualifiedType(dwarf::DW_TAG_const_type,nullptr),
         false,false,debug.createExpression()));
-    global.setInitializer(nullptr);global.setLinkage(GlobalValue::ExternalLinkage);
+    auto linkage=global.hasExternalWeakLinkage()?GlobalValue::ExternalWeakLinkage:
+        GlobalValue::ExternalLinkage;
+    global.setInitializer(nullptr);global.setLinkage(linkage);
     global.setSection(".ksyms");global.setDSOLocal(false);
     global.setVisibility(GlobalValue::DefaultVisibility);
     global.setComdat(nullptr);global.setUnnamedAddr(GlobalValue::UnnamedAddr::None);

@@ -14,21 +14,22 @@
   "tests": {
     "host": "Missing descriptions, physical/source mismatch, missing symbols, live/unused data aliases and absent debug info emit BPF relocations; reader instructions are unchanged. Unit alias operand comparison ignores debug-only records.",
     "compiler_controls": "Direct native storage, per-CPU typing, encoded values, source static identity and retained storage controls pass. Typed capability and source layout rejection controls remain effective; strict emission now succeeds via untyped native relocations.",
-    "make_test": "Full make test is running with the native-word-memory backend and a separate node test cache. Earlier integration expectations changed while v3 was loaded; the fresh run uses the current expectations.",
+    "make_test": "Full make test passes with the native-word-memory backend, same Python/pytest plus four xdist workers. The current integration test expects relocations rather than an early abort.",
     "kvm": "Production fallback emits a const-void relocation for init_top_pgt against the preceding native image lacking its BTF VAR. Normal verification rejects direct access to the scalar address; privileged trusted load uses actual compiler stack sizes. Execution matches native C. Raw normal and trusted logs retained.",
     "kvm_current_backend": "Passes with the current native-word-memory backend. Same real native allocation, scalar-address rejection retained, trusted execution matches native C. Raw results/p-c5/native-relocations-guest-current-backend.",
     "private_storage": "Production helper preserves generated BPF caller storage and its aliases, while source-backed Linux objects become external native references. Anonymous-constant role controls pass.",
     "backend": "Current word-memory, native call-clobber, variadic, bit-count and frame controls pass.",
-    "side_fields": "Focused C++ control passes: a private field precedes its still-defined native owner; its key follows the final native symbol. Generated input aliases and side-field aliases remain private, and LLVM verifies the resulting module. Host control only; no side-field KVM execution claim."
+    "side_fields": "Focused C++ control passes: a private field precedes its still-defined native owner; its key follows the final native symbol. Generated input aliases and side-field aliases remain private, and LLVM verifies the resulting module. Host control only; no side-field KVM execution claim.",
+    "weak_relocations": "Focused controls pass with the current compiler; an absent optional C variable emits a real weak ELF symbol and its native relocation. Strong missing symbols also reach emission. This self-contained file runs with pytest --noconftest to avoid the global unrelated-tool preparation hook; it builds its production compiler and native ELF inputs itself. The complete make test run separately passes with normal fixtures. No runtime check added."
   },
   "scope": "No whole-image coverage measurement. MEASURE owns the one running-image measurement. C5 remains open.",
   "inputs": "/workspaces/ebpfos-p-inputs/c5/native-relocations",
   "kernel": "/workspaces/ebpfos-p-inputs/c5/native-flexible/bzImage",
   "vmlinux": "/workspaces/ebpfos-p-inputs/c5/native-flexible/vmlinux",
   "codegen": "/workspaces/compile2-inputs/native-word-memory-codegen",
-  "failures": "Earlier alias comparisons and an unused data alias revealed fixture equivalence and LLVM declaration-validity issues. Both corrected. The first full run was stopped after an outdated strict-refusal expectation; current full suite is pending. Raw logs remain under native-relocations-controls.",
+  "failures": "Earlier strict-abort and stale-backend expectations, a concurrent integration-test edit and the shared build queue remain recorded in the CSV and raw logs. The current full suite passes.",
   "function_tiers": "experiments/p-compiler/c5/native-relocations-functions.csv",
   "raw_current_backend": "results/p-c5/native-relocations-guest-current-backend",
-  "status": "Compiler rule and side-field ordering implemented; focused compiler controls and native-symbol KVM pass. Full-suite completion remains pending. C5 remains open for shared symbol/export and remaining compiler classes. No coverage measurement.",
+  "status": "Compiler rule and side-field ordering merged; full make test and native-symbol KVM pass. C5 remains open for shared symbol/export and remaining compiler classes. No coverage measurement.",
   "test_cache": "/var/tmp/ebpfos-p/test-tools, selected with EBPFOS_TEST_TOOLS; active shared build locks were preserved"
 }

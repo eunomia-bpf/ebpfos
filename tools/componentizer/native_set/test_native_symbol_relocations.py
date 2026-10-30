@@ -25,6 +25,8 @@ def test_native_symbol_relocations(tmp_path, case):
     source = 'unsigned long word=999;\n'
     if case in ['alias', 'unused-alias']:
         source += 'extern unsigned long alternate __attribute__((alias("word")));\n'
+    if case == 'missing-symbol':
+        source += 'extern unsigned long optional __attribute__((weak));\nunsigned long maybe(void){return &optional ? optional : 0;}\n'
     source += 'unsigned long reader(unsigned long x){return '+('alternate' if case == 'alias' else 'word')+'^x;}\n'
     (tmp_path/'source.c').write_text(source)
     run('source', ['clang-18','-g0' if case == 'no-debug' else '-g','-O0','-target','bpf',
@@ -54,6 +56,9 @@ def test_native_symbol_relocations(tmp_path, case):
     run('codegen',['llc-18','-march=bpf','-filetype=obj',tmp_path/'bound.bc','-o',tmp_path/'program.o'])
     relocations = run('relocations',['llvm-readelf-18','-r',tmp_path/'program.o'])
     assert symbol in relocations and 'R_BPF_64_64' in relocations
+    if case == 'missing-symbol':
+        symbols = run('symbols',['llvm-readelf-18','-s',tmp_path/'program.o'])
+        assert any('WEAK' in line and line.split()[-1:] == ['optional'] for line in symbols.splitlines())
     run('repeat',['opt-18','-load-pass-plugin='+str(plugin),
         '-passes=ebpfos-native-kernel-globals,verify',tmp_path/'bound.bc','-o',tmp_path/'repeat.bc'],
         env={**os.environ,'EBPFOS_NATIVE_IMAGE':str(tmp_path/'native')})
