@@ -18,7 +18,7 @@ The trusted count is number 3 minus number 4. The per-definition rows, with tier
 ## Who runs it and when
 
 - **The command** is `python3 -m tools.eval measure`. It builds the AOT image, boots it, compares the outputs and writes `experiments/measure/<YYYY-MM-DD>.csv` with the six numbers and the per-definition rows.
-- **The FM agent runs it**, when a schedule item finishes and otherwise at most once a day. FM builds none of the image, compiler, verifier or linking mechanisms it measures. The only code it owns is the measurement command, and it hands every cause it finds to the owning lane.
+- **The MEASURE agent runs it**, when a schedule item finishes and otherwise at most once a day. MEASURE builds none of the image, compiler, verifier or linking mechanisms it measures. The only code it owns is the measurement command, and it hands every cause it finds to the owning lane.
 - **Mechanism lanes and agents** do not run measurements and do not report coverage numbers. Their reports state what changed and which focused unit and KVM tests pass.
 - **No task asks an agent for counts.** Component census, W2 transaction and per-function verifier runs are diagnostics inside the framework, not reported numbers.
 

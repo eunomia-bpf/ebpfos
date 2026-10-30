@@ -84,5 +84,7 @@ One temporary agent per problem, each stopping when its problem is solved (opera
 | PCTX | The component path verifies what per-function verification does (program_context first), then the remaining verifier classes |
 | RUNG1 | Configuration ladder A3d, rung 1 then up: every compiled function runs as eBPF from boot and matches native |
 | CLEANUP | One pipeline replacing the duplicated tools, dead code removed, code map updated, bulky history archived |
-| LNK | Reserved patch entries for every function, automatic late binding L9 with per-view mappings, L5 layout changes, the L8 PCID retest |
-| FM | The single measurement of [measurement.md](measurement.md) for each ladder rung, and F8 execution contexts with derived facts and contract checking |
+| AUTOBIND | Late binding that covers everything: binding points from BTF, per-view mappings by default; unpatchable functions replaced through their holders, with no added entries |
+| LAYOUT | L5 owned-type layout changes from derived users, populations and lifetimes |
+| MEASURE | The single measurement of [measurement.md](measurement.md), six numbers per ladder rung; builds no measured mechanism |
+| CONTEXT | F8 execution contexts, derived facts and contract checking at link admission |
