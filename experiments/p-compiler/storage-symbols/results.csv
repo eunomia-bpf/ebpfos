@@ -79,3 +79,11 @@ retained-refusal-deletion-kvm,KVM runtime and AOT,pass; production retained meta
 fresh-prepare-refusal-before,focused unit,failed; extent and dangling variable annotation abort metadata preparation,results/storage-symbols/prepare-refusal-before.log
 fresh-prepare-refusal-after,focused unit,pass; unsafe optional descriptions omitted; original references compile,results/storage-symbols/prepare-refusal-after.log
 fresh-prepare-refusal-kvm,KVM runtime and AOT,pass; valid source type input passes fresh and retained preparation and native comparisons,results/storage-symbols/kvm-prepare-refusal-deletion/
+exceptional-storage-before,focused unit,failed; allocation-based name recovery leaves compiler symbol on unsupported typed descriptions,results/storage-symbols/exceptional-storage-before.log
+exceptional-storage-after,focused unit,pass; original native linkage recovered independently of optional allocation description,results/storage-symbols/exceptional-storage-publication-unit.log
+exceptional-storage-lit,focused lit,pass; fresh retained and source static regressions,results/storage-symbols/exceptional-storage-lit.log
+exceptional-storage-kvm-before,KVM runtime,failed; alias-bearing original storage exposes weighted read mismatch,results/storage-symbols/kvm-exceptional-before/
+exceptional-storage-kvm-after,KVM runtime and AOT,pass; original named storage matches native and verified addresses; fresh and retained preparation used,results/storage-symbols/kvm-prepare-refusal-deletion/
+tls-current-backend,actual production backend emission,storage succeeds; backend aborts on GlobalTLSAddress; wrapper reports pipeline error; no TLS execution credit,results/storage-symbols/tls-current-backend/
+exceptional-storage-publication-lit,focused lit,pass; central fresh retained and source-static regressions,results/storage-symbols/exceptional-storage-publication-lit.log
+exceptional-storage-publication-kvm,KVM runtime and AOT,pass; alias-bearing original storage and built-in verified address agree with native,results/storage-symbols/kvm-exceptional-publication/

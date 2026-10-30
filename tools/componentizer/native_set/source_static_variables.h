@@ -21,8 +21,8 @@
 namespace ebpfos::native_set {
 // Compiler-local symbol suffixes are not C declaration identities. Match only
 // a static declaration with its source identity, C name and line,
-// including its enclosing function or retained native linkage. Ordinary
-// binding still checks one real allocation, complete BTF/source type and extent.
+// including its enclosing function or retained native linkage. Typed binding
+// separately checks the allocation, complete BTF/source type and extent.
 // Calls, stores and escaping addresses do not change that identity. Their
 // ordinary value, access, lifetime and writer checks remain separate.
 class SourceStaticVariables {
@@ -33,6 +33,7 @@ private:
   const StaticDataIdentities &allocations;
   struct Declaration {
     std::map<std::string,std::set<llvm::object::SectionedAddress>> instances;
+    std::map<std::string,std::set<std::string>> linkageNames;
     std::set<std::string> unresolved;
   };
   std::map<Key,Declaration> addresses;
@@ -176,7 +177,7 @@ private:
     // locals in the image must not populate a whole-kernel location cache.
     std::set<Key> requested;
     for(auto &global:module.globals())for(bool pathIdentity:{false,true})
-      if(auto key=sourceKey(global,false,pathIdentity))requested.insert(*key);
+      if(auto key=sourceKey(global,true,pathIdentity))requested.insert(*key);
     for(auto &unit:context->compile_units()) {
       const char *name=unit->getUnitDIE(false).getName(DINameKind::ShortName);
       const char *directory=unit->getCompilationDir();
@@ -198,6 +199,10 @@ private:
             // not disappear and leave another unit's allocation as a match.
             auto &declaration=addresses[*key];
             auto &instance=declaration.instances[unitIdentity];
+            auto linkage=dwarf::toString(die.findRecursively(
+                {dwarf::DW_AT_linkage_name,dwarf::DW_AT_MIPS_linkage_name}));
+            if(linkage && *linkage && **linkage)
+              declaration.linkageNames[unitIdentity].insert(*linkage);
             bool exact=false;
             auto locations=die.getLocations(dwarf::DW_AT_location);
             if(!locations)consumeError(locations.takeError());
@@ -301,8 +306,8 @@ public:
   std::optional<std::string> find(llvm::GlobalVariable &global,bool matchExtent=true) {
     if(matchExtent && (global.getAddressSpace() || global.isThreadLocal() ||
         !global.getValueType()->isSized()))return {};
-    auto key=sourceKey(global);
-    auto pathKey=matchExtent?std::optional<Key>{}:sourceKey(global,false,true);
+    auto key=sourceKey(global,!matchExtent);
+    auto pathKey=matchExtent?std::optional<Key>{}:sourceKey(global,true,true);
     if(!key && !pathKey)return {};
     if(!loaded)load(*global.getParent());
     // DWARF 4 has no file digests. Its recorded absolute source path and C
@@ -312,7 +317,8 @@ public:
     if(!key)return {};
     auto unit=sourceUnit(global);
     for(auto &other:global.getParent()->globals())
-      if(&other!=&global && (sourceKey(other)==key || sourceKey(other,false,true)==key)) {
+      if(&other!=&global && (sourceKey(other,!matchExtent)==key ||
+          (!matchExtent && sourceKey(other,true,true)==key))) {
         auto otherUnit=sourceUnit(other);
         if(unit.empty() || otherUnit.empty() || unit==otherUnit)return {};
       }
@@ -326,6 +332,15 @@ public:
     if(instance==declaration.instances.end()) {
       if((!unit.empty() && nativeUnits.count(unit)) || declaration.instances.size()!=1)return {};
       instance=declaration.instances.begin();
+    }
+    // Native linkage identifies a symbol, not a typed allocation. Computed
+    // or split debug locations, aliases, section flags and storage extents
+    // cannot suppress this ordinary reference. If the symbol was optimized
+    // away, the real linker reports it as missing under its original name.
+    if(!matchExtent) {
+      auto names=declaration.linkageNames.find(instance->first);
+      if(names!=declaration.linkageNames.end() && names->second.size()==1)
+        return *names->second.begin();
     }
     if(instance->second.size()!=1 || declaration.unresolved.count(instance->first))return {};
     std::optional<StaticAllocation> object;

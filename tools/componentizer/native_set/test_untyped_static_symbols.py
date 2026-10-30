@@ -130,3 +130,88 @@ def test_header_statics_follow_their_translation_unit(tmp_path, dwarf):
         run('opt-18', '-load-pass-plugin='+str(plugin), '-passes=ebpfos-native-kernel-globals,verify',
             source, '-o', output, env={**os.environ, 'EBPFOS_NATIVE_IMAGE':str(image)})
         run('llvm-diff-18', original, output, 'read_'+name)
+
+
+@pytest.mark.parametrize('case', ['computed', 'split', 'tls', 'executable',
+                                  'nonallocated', 'interior-alias', 'exact-alias', 'extent', 'missing-symbol'])
+def test_native_name_does_not_require_a_typed_allocation(tmp_path, case):
+    def run(label, argv, allow_failure=False, **kwargs):
+        result = subprocess.run(list(map(str, argv)), capture_output=True, **kwargs)
+        (tmp_path/(label+'.log')).write_bytes(result.stdout+result.stderr)
+        if not allow_failure:
+            result.check_returncode()
+        return result
+    source = tmp_path/'source.c'
+    source.write_text('''
+#if defined(__x86_64__) && defined(TEST_TLS)
+#define STORAGE_TLS _Thread_local
+#else
+#define STORAGE_TLS
+#endif
+static STORAGE_TLS volatile unsigned long value __asm__("original.storage")
+ __attribute__((section(".storage_case"))) = 17;
+unsigned long reader(void){return value;}
+''' + ('''
+#ifdef __x86_64__
+asm(".local original.alias\\n.type original.alias,@object\\n.set original.alias,original.storage+'''+
+        ('4' if case == 'interior-alias' else '0')+'''\\n.size original.alias,'''+
+        ('4' if case == 'interior-alias' else '8')+'''");
+#endif
+''' if case in ['interior-alias', 'exact-alias'] else ''))
+    flags = ['-DTEST_TLS'] if case == 'tls' else []
+    result = run('native-ir', ['clang-18', '-O1', '-g', '-gdwarf-5', *flags,
+        '-S', '-emit-llvm', source, '-o', '-'])
+    text = result.stdout.decode()
+    if case in ['computed', 'split']:
+        line = next(line for line in text.splitlines() if line.startswith('@original.storage ='))
+        index = re.search(r'!dbg !(\d+)', line)[1]
+        expression = 'DW_OP_deref' if case == 'computed' else 'DW_OP_LLVM_fragment, 0, 32'
+        text, changed = re.subn(r'(!'+index+r' = !DIGlobalVariableExpression\(var: !\d+, expr: )!DIExpression\(\)',
+                               r'\1!DIExpression('+expression+')', text)
+        assert changed == 1
+    native = tmp_path/'native.ll'
+    native.write_text(text)
+    producer = build('../aot/function_sections.cpp', plugin=True)
+    image = tmp_path/'native.o'
+    run('native', ['clang-18', '-O1', '-c', '-fpass-plugin='+str(producer), native, '-o', image])
+    if case in ['executable', 'nonallocated']:
+        flags = 'alloc,code,contents' if case == 'executable' else 'contents'
+        run('section', ['llvm-objcopy-18', '--set-section-flags=.storage_case='+flags, image])
+    if case == 'missing-symbol':
+        run('remove-symbol', ['llvm-objcopy-18', '--strip-symbol=original.storage', image])
+    assert ('original.storage' in run('native-symbols', ['llvm-nm-18', image]).stdout.decode()) == (case != 'missing-symbol')
+    text = run('source', ['clang-18', '-target', 'bpf', '-O0', '-g', '-S', '-emit-llvm', source, '-o', '-']).stdout.decode()
+    text = text.replace('@original.storage', '@compiler.storage.37')
+    if case in ['computed', 'split']:
+        line = next(line for line in text.splitlines() if line.startswith('@compiler.storage.37 ='))
+        index = re.search(r'!dbg !(\d+)', line)[1]
+        text, changed = re.subn(r'(!'+index+r' = !DIGlobalVariableExpression\(var: !\d+, expr: )!DIExpression\(\)',
+                               r'\1!DIExpression('+expression+')', text)
+        assert changed == 1
+    if case == 'tls':
+        text, changed = re.subn(r'(@compiler.storage.37 = internal )global', r'\1thread_local global', text)
+        assert changed == 1
+    if case == 'extent':
+        text, changed = re.subn(r'(@compiler.storage.37 = internal global )i64 17', r'\1i32 17', text)
+        assert changed == 1
+    initial = tmp_path/'source.ll'
+    initial.write_text(text)
+    output = tmp_path/'bound.bc'
+    plugin = build('native_set/kernel_global_storage_pass.cpp', plugin=True)
+    result = run('storage', ['opt-18', '-load-pass-plugin='+str(plugin),
+        '-passes=ebpfos-native-kernel-globals,verify', initial, '-o', output],
+        env={**os.environ, 'EBPFOS_NATIVE_IMAGE':str(image)})
+    bindings = json.loads(result.stdout)['bindings']
+    assert any(row['status'] == 'native symbol relocation' and row.get('symbol') == 'original.storage'
+               for row in bindings), bindings
+    bound = run('bound-ir', ['llvm-dis-18', output, '-o', '-']).stdout.decode()
+    projected = tmp_path/'projected.ll'
+    projected.write_text(bound.replace('@original.storage', '@compiler.storage.37'))
+    run('unchanged-body', ['llvm-diff-18', initial, projected, 'reader'])
+    result = run('backend', ['llc-18', '-march=bpf', '-filetype=obj', output, '-o', tmp_path/'program.o'],
+                 allow_failure=case == 'tls')
+    if result.returncode:
+        assert case == 'tls' and b'TLS' in result.stderr, result.stderr
+    else:
+        relocs = run('relocations', ['llvm-readelf-18', '-r', tmp_path/'program.o']).stdout.decode()
+        assert 'original.storage' in relocs

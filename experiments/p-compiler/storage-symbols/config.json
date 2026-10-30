@@ -91,7 +91,8 @@
     "behavior": "Omit unresolved optional allocation cells and preserve nominal IDs instead of aborting preparation",
     "unit": "results/storage-symbols/refusal-deletion-retained-unit.log",
     "kvm": "results/storage-symbols/kvm-retained-refusal-deletion/",
-    "fixture": "Production completer refreshes actual source BTF against the native object before storage import"
+    "fixture": "Production completer refreshes actual source BTF against the native object before storage import",
+    "commit": "f0ba302396"
   },
   "fresh_refusal_deletion": {
     "code": "tools/componentizer/native_set/prepare_global_vars.cpp",
@@ -99,6 +100,32 @@
     "before": "results/storage-symbols/prepare-refusal-before.log",
     "unit": "results/storage-symbols/prepare-refusal-after.log",
     "kvm": "results/storage-symbols/kvm-prepare-refusal-deletion/",
-    "scope": "Invalid extent controls are host-only; KVM runs valid input through fresh and retained production metadata preparation"
+    "scope": "Invalid extent controls are host-only; KVM runs valid input through fresh and retained production metadata preparation",
+    "commit": "586c26452b"
+  },
+  "exceptional_storage_binding": {
+    "module": "tools/componentizer/native_set/source_static_variables.h",
+    "rule": "Recover the retained original native linkage for a matching C declaration and C translation unit independently of optional typed-allocation evidence",
+    "cases": [
+      "computed debug value",
+      "split fragment",
+      "TLS",
+      "executable section",
+      "nonallocated section",
+      "interior alias",
+      "exact alias",
+      "unequal extent",
+      "missing original symbol"
+    ],
+    "unit": "results/storage-symbols/exceptional-storage-publication-unit.log",
+    "lit": "results/storage-symbols/exceptional-storage-publication-lit.log",
+    "kvm_before": "results/storage-symbols/kvm-exceptional-before/",
+    "kvm_after": "results/storage-symbols/kvm-exceptional-publication/",
+    "host_only": "Modified debug expressions, section flags, extent and stripped-symbol fixtures are not executed",
+    "tls_limit": "BPF backend aborts on GlobalTLSAddress after storage succeeds; current production wrapper records a pipeline error, not a native verdict; no TLS KVM execution claim",
+    "tls_production_backend": "/workspaces/IMAGE-inputs/compiler/bpf-codegen.complete",
+    "tls_production_raw": "results/storage-symbols/tls-current-backend/",
+    "prepared_module_build": "results/storage-symbols/exceptional-storage-plugin-build.log.gz",
+    "full_rung": "Pending full configured-source AOT link and native/KVM parity; startup-only AOT controls do not satisfy it"
   }
 }

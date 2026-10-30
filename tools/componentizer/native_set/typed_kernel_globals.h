@@ -120,7 +120,7 @@ inline std::optional<std::pair<int64_t,int64_t>> flexibleKernelStorageRange(
 // BTF's flexible-array walk does not carry a static allocation's tail bound.
 // Retain that bound in the compiler. Only constant, in-allocation direct
 // accesses and whole-object checked calls/publications are supported here;
-// unknown offsets keep the binding refused rather than relying on that walk.
+// unknown offsets withhold the typed view; ordinary symbol binding still runs.
 inline bool flexibleKernelStorageUses(llvm::GlobalVariable &global,uint64_t bytes) {
   using namespace llvm;
   const DataLayout &layout=global.getParent()->getDataLayout();
@@ -451,7 +451,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   // introduce further declarations, which need these same storage checks.
   // Each successful lowering consumes a source pointer induction and creates
   // only a scalar index, so this work finishes without an iteration cap.
-  // Already-inspected refusals are not promoted or counted again. ValueMap
+  // Unavailable typed views are not promoted or inspected again. ValueMap
   // follows replacement/deletion when a storage view replaces a global.
   while(unsigned linked=lowerKernelLinkerArrays(module,types,imagePath,storageMatches)) {
     rows.push_back(json::Object{{"status","bounded native linker arrays"},{"loops",linked}});

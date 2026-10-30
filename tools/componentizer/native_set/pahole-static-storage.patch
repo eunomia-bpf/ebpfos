@@ -38,7 +38,7 @@
 +		if (sym_sec_idx != shndx || elf_sym__type(&sym) != STT_OBJECT ||
 +		    !sym.st_size)
 +			continue;
-+		/* Refuse every overlapping allocation, including interior aliases. */
++		/* Omit typed descriptions for overlaps, including interior aliases. */
 +		if (sym.st_value <= addr ? addr - sym.st_value >= sym.st_size :
 +		    sym.st_value - addr >= size)
 +			continue;

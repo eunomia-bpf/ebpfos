@@ -20,8 +20,41 @@ linkage or its C function scope. When native debug data has no file checksum,
 ordinary address binding uses the normalized absolute source path, name, line
 and scope instead. Existing native checksums remain authoritative; this path
 does not replace a mismatching checksum or supply a typed storage proof.
-Unique allocation requirements remain in place. Untyped binding does
-not require equal storage representations or grant a typed memory view.
+Unique allocation requirements apply only to typed views. Ordinary name
+binding uses a retained native linkage name independently of debug locations,
+aliases, section flags and extent. It does not require equal storage
+representations or grant a typed memory view.
+
+The operator's design check also found preparation stops outside the source
+importer. The retained-refresh stops were deleted in `f0ba302396`; fresh
+extent and dangling-variable-annotation stops were deleted separately in
+`586c26452b`, before the further native-name mechanism. Both paths now omit
+unusable allocation descriptions and preserve ordinary source references.
+The pass and its command-line consumer both call `importKernelStorage`, which
+always runs `importNativeSymbolRelocations` after optional typed matching;
+the typed status rows are diagnostics, not native-tier or component verdicts.
+The historical `--require-bound` flag does not restore a storage refusal.
+
+| Case from the design check | Ordinary binding and remaining limit | Focused evidence under `results/storage-symbols/` |
+|---|---|---|
+| Computed debug value | Recover the recorded original linkage name; omit an unproved whole-allocation type description. No source-body refusal. | `exceptional-storage-publication-unit.log`; modified debug input is host-only |
+| Split or fragment location | Recover the recorded original symbol independently of the fragment description. No guessed allocation or reconstruction of unrelated objects. If no corresponding original symbol exists, linking reports that missing symbol. | `exceptional-storage-publication-unit.log`; fragment input is host-only |
+| TLS | Preserve TLS semantics and the original symbol. Storage succeeds; the actual BPF backend then fails to emit `GlobalTLSAddress`. The current production wrapper reports this abort as a pipeline error, not a native-tier verdict. No TLS execution or successful BPF relocation is claimed. | `exceptional-storage-tls-backend.log`, `exceptional-storage-native-tls-backend.log`, `tls-current-backend/codegen.log`, `tls-current-backend/codegen.pipeline-bug.json` |
+| Executable section | Emit the original-symbol relocation; no allocated-data typed view is asserted. The section flag does not reject the source function. | `exceptional-storage-publication-unit.log`; altered section flags are host-only |
+| Nonallocated section | Emit the original-symbol relocation without inventing a runtime allocation. The real final link determines whether the reference can be resolved. | `exceptional-storage-publication-unit.log`; altered section flags are host-only |
+| Interior alias | Use the declaration's original linkage name rather than selecting the overlapping alias as backing storage. No typed bounds are inferred from the alias. | `exceptional-storage-publication-unit.log`, `kvm-exceptional-before/`, `kvm-exceptional-publication/` |
+| Exact alias | Use the original named symbol even when allocation-based type matching is ambiguous. Alias ambiguity withholds only the typed view. | Same unit and KVM controls as the interior alias |
+| Incompatible extents | Emit the original symbol without claiming matching representations. Fresh and retained preparation omit unusable allocation cells; annotations attached to removed VARs are also removed. | `prepare-refusal-after.log`, `refusal-deletion-retained-unit.log`, `exceptional-storage-publication-unit.log`, `kvm-exceptional-publication/` |
+| Truly missing symbol | No symbol-existence precheck. Retained native linkage still names the undefined original symbol; the actual link reports it missing. | Stripped-symbol host control in `exceptional-storage-publication-unit.log`; actual exported-body link in `kvm-exceptional-publication/missing-native-storage.log.gz` |
+
+Native linkage recovery still requires the matching C declaration and original
+translation unit; it does not guess a different declaration's symbol. Without
+that evidence, the source symbol remains an ordinary external reference and
+can fail at link time. Malformed inputs, I/O failures and tool crashes remain
+real tool errors; none supplies a storage-based native decision. The typed
+encoder's optional-description restrictions remain because they prevent an
+unproved allocation, offset or access permission from becoming a type fact.
+They do not suppress the ordinary relocation fallback.
 
 The existing libbpf loader binds complete ELF names through kallsyms,
 including static data. A separate `storage_global.llvm.743` definition cannot
@@ -93,7 +126,10 @@ memory.
 | Local data built into the startup AOT kernel | Ordinary verified address load matches that boot's kallsyms value; AOT export retains the original kernel static name | `kvm-core-static-address/native-runtime/kernel-address/`, `kvm-core-static-address.log` |
 | Prepared optimized shared storage pass | Its IR matches the prior tested input; real runtime/AOT KVM comparisons pass when the fixture loads this prepared module | `prepared-storage-plugin-host.log`, `prepared-storage-plugin-unit.log`, `kvm-prepared-storage-plugin/` |
 | Retained allocation metadata that cannot be refreshed | No preparation abort; stale allocation cells are omitted, nominal IDs survive and source bodies retain ordinary symbol references | `refusal-deletion-retained-unit.log`, `kvm-retained-refusal-deletion/` |
-| Fresh allocation metadata with incompatible ELF extents or variable annotations | Omit the optional VAR and its attached annotations; preparation succeeds and ordinary references compile | `prepare-refusal-before.log`, `prepare-refusal-after.log`, `kvm-prepare-refusal-deletion/` |
+| Fresh allocation metadata with incompatible ELF extents or variable annotations | Omit the optional VAR and its attached annotations; preparation succeeds and ordinary references compile | `prepare-refusal-before.log`, `prepare-refusal-after.log`, `kvm-exceptional-publication/` |
+| Exceptional storage names | The original linkage survives computed/fragment descriptions, TLS, section flags, aliases and unequal extents; source bodies compare unchanged | `exceptional-storage-publication-unit.log`, `exceptional-storage-publication-lit.log` |
+| Alias-bearing original storage in KVM | Earlier allocation-only lookup reads wrong values; direct original linkage restores runtime and moved-data AOT native agreement, including verified address controls | `kvm-exceptional-before/`, `kvm-exceptional-after/`, `kvm-exceptional-publication/` |
+| TLS backend decision | Storage succeeds; actual upstream backend attempts emission and aborts on `GlobalTLSAddress`; current production pipeline records its abort as an error | `tls-current-backend/` |
 | Full rung-1 AOT kernel boot | Pending; full configured-source AOT boot not yet established | Inputs under `/workspaces/IMAGE-inputs/01-minimal/` |
 
 These finite controls establish the tested storage behavior, not a safety
@@ -256,3 +292,14 @@ KVM fixture now also runs this fresh preparer before retained refresh on its
 valid input, and its native/runtime, address and moved-data AOT checks pass.
 This additional refusal deletion is separate from the native-name recovery
 mechanism. The full configured-source rung boot remains open.
+
+The final design-check publication reruns the original-symbol unit controls
+and central fresh/retained/source-static lit cases. The valid alias-bearing
+fixture again passes native/runtime and moved-data AOT comparisons in real
+KVM, using the prepared shared pass and both production metadata preparers.
+Raw output is in `exceptional-storage-publication-unit.log`,
+`exceptional-storage-publication-lit.log` and `kvm-exceptional-publication/`.
+Modified debug/section/extent host controls remain diagnostics only. TLS still
+fails in the actual backend, and the full configured-source rung boot remains
+outstanding; no storage function is deliberately kept native by these optional
+allocation-description limits.

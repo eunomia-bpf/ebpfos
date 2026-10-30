@@ -22,3 +22,10 @@ __attribute__((__noinline__)) unsigned long storage_read(unsigned long input, un
   *(volatile unsigned long *)((unsigned long)&storage_cpu + offset) ^ storage_pool[input & 3] ^
   ((const volatile unsigned char *)"original storage")[input & 7] ^ input;
 }
+#ifdef __KERNEL__
+/* These names must not withhold ordinary references to the original data. */
+asm(".local storage_file_alias\n.type storage_file_alias,@object\n"
+    ".set storage_file_alias,storage_file.llvm.741\n.size storage_file_alias,8\n"
+    ".local storage_cache_inside\n.type storage_cache_inside,@object\n"
+    ".set storage_cache_inside,storage_read.cache.llvm.742+4\n.size storage_cache_inside,4\n");
+#endif

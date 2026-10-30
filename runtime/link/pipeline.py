@@ -117,8 +117,8 @@ def optimizer_stages():
         ('constant-data', ['tables'], 'ebpfos-constant-table-loads,verify'),
         # Assembly still needs source initializers for GS/current-task facts.
         # Afterwards, bind every live Linux allocation before O2 can turn
-        # source storage into a private program copy. Typed images refuse an
-        # unbound allocation; legacy image recipes remain unchanged.
+        # source storage into a private program copy. Missing typed views leave
+        # ordinary references to the original symbols for the compiler/linker.
         ('kernel-globals', ['kernel-globals'], 'ebpfos-native-kernel-globals,verify'),
         ('optimize', ['memory', 'bounds', 'cttz', 'returns', 'offsets', 'loop-counts'],
          'function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>'),

@@ -77,8 +77,9 @@ Fresh `prepare_global_vars.cpp` and retained projection share the scalar
 flexible-tail extent check in `flexible_storage_extent.h`. A complete zero-length
 scalar array at the nominal record end can have a larger real allocation,
 containing a whole number of elements. Its VAR keeps the C record type and
-linkage while DATASEC keeps the exact ELF extent. Aliases and extern-only
-descriptions refuse; smaller or otherwise incompatible allocations still refuse.
+linkage while DATASEC keeps the exact ELF extent. Aliases, extern-only
+descriptions and smaller or incompatible allocations receive no typed
+allocation description; ordinary source-symbol binding still runs.
 The upstream kernel `resolve_btfids` normalizer also preserves initialized
 flexible tails before publishing native image BTF. It requires a final zero-bound
 array of complete fixed-stride elements, including records containing pointers,
@@ -105,9 +106,10 @@ accepts `--storage-source FILE.bc`. Supply original configured-header LLVM
 declarations or the existing `__ebpfos_data_type_NAME` pointer captures made
 with `__typeof__(NAME)`. The C++ completion step checks the complete scalar
 type against existing native BTF and the strong ELF object's exact extent.
-It permits an exact local linker alias to the same bytes, but rejects partial
-overlap, other exported identities, weak symbols, pointer/aggregate roots,
-unknown contracts and nonpersistent/per-CPU storage. Physical LLVM scalar
+It permits an exact local linker alias to the same bytes, but withholds scalar
+type completion for partial overlap, other exported identities, weak symbols,
+pointer/aggregate roots, unknown contracts and nonpersistent/per-CPU storage.
+These limits withhold a typed view; they do not stop ordinary symbol binding. Physical LLVM scalar
 placeholders supply no C type. The compiler recovers their description from
 the allocated native VAR before the ordinary layout checks, including the
 existing scalar storage view. No capture object is linked into the kernel.
