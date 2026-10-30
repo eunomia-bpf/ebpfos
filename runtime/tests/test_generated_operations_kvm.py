@@ -13,15 +13,22 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image', 'dynamic', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
+@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image', 'dynamic', 'deferred', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
     assert image and raw
     if mode!='objects':raw=raw/mode
     raw.mkdir(parents=True,exist_ok=True)
+    deferred=mode=='deferred'
+    if deferred:
+        catalog=json.loads((inputs/'catalog.json').read_text())
+        holder=next(c for c in catalog['components'] if c['root_function']=='v_ops_initialize')
+        assert {'v_ops_work','v_ops_timer'} <= set(holder['private_members'])
+        assert holder['entry_points']==['v_ops_initialize'] and not holder['bindings']
+        mode='dynamic'
     preparation=mode=='preparation'
     if preparation:mode='nulls'
     memory=subprocess.check_output(['free','-g'],text=True);(raw/'memory.txt').write_text(memory)
@@ -109,6 +116,7 @@ done
         command=command.replace('for attempt in bad-image conflict-image;', 'for attempt in bad-image conflict-image unmarked-image wrong-source-image;')
         command='export RT_NULL_METHODS=1\n'+command
     if preparation:command='export RT_PREPARE_ACTIVE_VIEW=1\n'+command
+    if deferred:command='export RT_DEFERRED_HOLDER=1\n'+command
     launch='''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox mkdir -p /sys/fs/bpf /sys/fs/cgroup
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
@@ -151,6 +159,12 @@ exit "$module_rc"
         checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
         assert checks and all(c['passed']=='1' for c in checks)
         assert {'selected_dynamic','retained_after_detach','restored_dynamic','holder_has_original_entry'} <= {c['check'] for c in checks}
+        if deferred:
+            assert {'queued_before_detach','work_after_detach','timer_after_detach',
+                    'native_work_after_detach','native_timer_after_detach',
+                    'queued_native_work_after_detach','queued_native_timer_after_detach',
+                    'selected_deferred_addresses','native_deferred_addresses',
+                    'restored_deferred_addresses','retained_native_while_selected'} <= {c['check'] for c in checks}
         log=read('controller.stdout')
         target='v_ops_native_initialize' if mode=='bindings' else 'v_ops_initialize'
         assert 'loaded\t'+target+'\ttrusted\t' in log

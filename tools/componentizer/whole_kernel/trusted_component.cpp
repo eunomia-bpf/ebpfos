@@ -5,6 +5,7 @@
 #include "../debug_linkage.h"
 #include "../native_sections.h"
 #include "../native_import_names.h"
+#include "../native_set/kernel_symbol_addresses.h"
 #include "../component_link/parameter_debug.h"
 #include "../component_link/value_debug.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -193,6 +194,9 @@ static int extractComponent(Module *source, const json::Object *component, Strin
     if (!name) {errs()<<"unavailable native import spelling: "<<function.getName()<<'\n';return 1;}
     if (*name!=function.getName()) ebpfos::renameNativeImport(function,*name);
   }
+  // Native callback addresses keep their existing symbol relocations even
+  // when Clang omitted declaration DI. Direct calls retain their typed imports.
+  ebpfos::native_set::importNativeFunctionAddresses(*module);
   if (verifyModule(*module,&errs())) return 1;
   std::error_code error;raw_fd_ostream output(outputPath,error);if (error) return 2;
   WriteBitcodeToFile(*module,output);return 0;

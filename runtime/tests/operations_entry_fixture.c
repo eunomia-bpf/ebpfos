@@ -9,6 +9,10 @@
 #include <linux/btf_ids.h>
 #include <linux/bpf_operations.h>
 #include <linux/ebpfos_operations.h>
+#ifdef V_OPS_DEFERRED_HOLDER
+#include <linux/workqueue.h>
+#include <linux/completion.h>
+#endif
 #ifdef V_OPS_NO_ENTRY
 #include <linux/ebpfos_ptview.h>
 #define BODY __attribute__((__noinline__,optnone,no_instrument_function)) __visible
@@ -29,6 +33,12 @@ struct v_operations {
  unsigned char padding[7];
 #endif
  long (*other)(long);
+#ifdef V_OPS_DEFERRED_HOLDER
+ struct delayed_work work;
+ struct timer_list timer;
+ struct completion work_done, timer_done;
+ long work_result, timer_result;
+#endif
 };
 #ifdef V_OPS_METHOD_NAMES
 #ifdef V_OPS_METHOD_SWAP
@@ -39,20 +49,47 @@ long v_ops_step(long value) __asm__("v_ops_native_step");
 long v_ops_other(long value) __asm__("v_ops_native_other");
 #endif
 #endif
-BODY long v_ops_step(long value) { return value + 30; }
-BODY long v_ops_other(long value) { return value + 40; }
+#ifdef V_OPS_SELECTED_SOURCE
+#define ORIGINAL_STEP 330
+#define ORIGINAL_OTHER 440
+#else
+#define ORIGINAL_STEP 30
+#define ORIGINAL_OTHER 40
+#endif
+BODY long v_ops_step(long value) { return value + ORIGINAL_STEP; }
+BODY long v_ops_other(long value) { return value + ORIGINAL_OTHER; }
 BODY long v_ops_step_v1(long value) { return value + 330; }
 BODY long v_ops_other_v1(long value) { return value + 440; }
 BODY long v_ops_step_v2(long value) { return value + 3330; }
 BODY long v_ops_other_v2(long value) { return value + 4440; }
 #ifdef V_OPS_DYNAMIC_HOLDER
+#ifdef V_OPS_DEFERRED_HOLDER
+static BODY void v_ops_work(struct work_struct *work)
+{
+ struct v_operations *out = container_of(to_delayed_work(work), struct v_operations, work);
+ out->work_result = 7 + ORIGINAL_STEP;
+ complete(&out->work_done);
+}
+static BODY void v_ops_timer(struct timer_list *timer)
+{
+ struct v_operations *out = container_of(timer, struct v_operations, timer);
+ out->timer_result = 9 + ORIGINAL_OTHER;
+ complete(&out->timer_done);
+}
+#endif
 #ifdef V_OPS_ENTRY_NAMES
 void v_ops_initialize(struct v_operations *out) __asm__("v_ops_native_initialize");
 __attribute__((__noinline__,optnone)) __visible void v_ops_native_initialize_peer(struct v_operations *out)
 {out->step=v_ops_step;out->other=v_ops_other;}
 #endif
 __attribute__((__noinline__,optnone)) __visible void v_ops_initialize(struct v_operations *out)
-{out->step=v_ops_step;out->other=v_ops_other;}
+{
+ out->step=v_ops_step;out->other=v_ops_other;
+#ifdef V_OPS_DEFERRED_HOLDER
+ INIT_DELAYED_WORK(&out->work, v_ops_work);
+ timer_setup(&out->timer, v_ops_timer, 0);
+#endif
+}
 #endif
 #ifdef V_OPS_STORAGE_NAMES
 #define TABLE_NAME __asm__("v_ops_native_callbacks")
@@ -106,6 +143,10 @@ static int fixture_open(struct inode *inode, struct file *file)
  struct object *object = kzalloc(sizeof(*object), GFP_KERNEL);
  if (!object) return -ENOMEM;
 #if defined(V_OPS_DYNAMIC_HOLDER)
+#ifdef V_OPS_DEFERRED_HOLDER
+ init_completion(&object->local_methods.work_done);
+ init_completion(&object->local_methods.timer_done);
+#endif
 #ifdef V_OPS_ENTRY_NAMES
  if (file->f_flags & O_APPEND) v_ops_native_initialize_peer(&object->local_methods);
  else
@@ -128,6 +169,10 @@ static int fixture_open(struct inode *inode, struct file *file)
 static int fixture_release(struct inode *inode, struct file *file)
 {
  struct object *object = file->private_data;
+#ifdef V_OPS_DEFERRED_HOLDER
+ cancel_delayed_work_sync(&object->local_methods.work);
+ timer_shutdown_sync(&object->local_methods.timer);
+#endif
 #if defined(V_OPS_NO_OWNER)
 #elif defined(V_OPS_RESERVE)
  ebpfos_operations_owner_put(object->owner);
@@ -148,6 +193,25 @@ BODY loff_t v_ops_seek_v2(struct file *file, loff_t offset, int whence) { return
 static long command(struct file *file, unsigned int number, long tag)
 {
  struct object *object = file->private_data;
+#ifdef V_OPS_DEFERRED_HOLDER
+ if (number == 0x40b) return (long)object->local_methods.work.work.func;
+ if (number == 0x40c) return (long)object->local_methods.timer.function;
+ if (number == 0x408) {
+  schedule_delayed_work(&object->local_methods.work, 60 * HZ);
+  mod_timer(&object->local_methods.timer, jiffies + 60 * HZ);
+  return 0;
+ }
+ if (number == 0x409) {
+  flush_delayed_work(&object->local_methods.work);
+  if (!wait_for_completion_timeout(&object->local_methods.work_done, 5 * HZ)) return -ETIMEDOUT;
+  return object->local_methods.work_result;
+ }
+ if (number == 0x40a) {
+  mod_timer(&object->local_methods.timer, jiffies + 1);
+  if (!wait_for_completion_timeout(&object->local_methods.timer_done, 5 * HZ)) return -ETIMEDOUT;
+  return object->local_methods.timer_result;
+ }
+#endif
 #ifdef V_OPS_NO_ENTRY
 #ifdef V_OPS_DYNAMIC_HOLDER
  if (number == 0x402) return object->methods == &object->local_methods;

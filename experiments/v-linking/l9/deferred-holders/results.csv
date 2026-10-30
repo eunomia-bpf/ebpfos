@@ -1,0 +1,12 @@
+control,result,evidence
+Address-only Native import before source integration,reproduced loader failure,results/autobind-l9/deferred-holder-kvm
+Shared address alias with old loader,reproduced unresolved alias,results/autobind-l9/deferred-holder-import-kvm
+Invalid generated BTF variable spelling,reproduced BTF rejection,results/autobind-l9/deferred-holder-loader-kvm
+Valid alias with old guest resolver,reproduced kernel lookup failure,results/autobind-l9/deferred-holder-valid-symbol-kvm
+Module holder through cgroup function rule,rejected; vmlinux-only target scope,results/autobind-l9/deferred-holder-native-alias-kvm
+Initializer and private work/timer closure,pass; trusted eBPF,results/autobind-l9/deferred-holder-final-kvm
+Callbacks queued before detach and executed afterward,pass,results/autobind-l9/deferred-holder-final-kvm
+Retained Native object and restored new object,pass,results/autobind-l9/deferred-holder-final-kvm
+Callback address separation and rollback,pass,results/autobind-l9/deferred-holder-final-kvm
+Module release after callbacks drain,pass,results/autobind-l9/deferred-holder-final-kvm
+Source compiler and actual libbpf alias controls,pass,results/autobind-l9/deferred-holder-final-focused-unit.log

@@ -11,6 +11,32 @@ from runtime.link.image_source import compile_components
 from tests.toolchain import build
 
 
+@pytest.mark.parametrize('direct_call', [False, True])
+def test_source_holder_keeps_native_callback_address_import(tmp_path, direct_call):
+    from tools.componentizer.tests.test_abi_frame_types import btf_types
+    source=tmp_path/'holder.c'
+    source.write_text('extern long native_callback(long); '
+        'struct holder {long (*callback)(long);}; '
+        'long initialize(struct holder *out) {out->callback=native_callback; return '+
+        ('native_callback(7)' if direct_call else '0')+';}')
+    ir=tmp_path/'source.bc'
+    subprocess.run(['clang-18','-target','bpf','-O2','-g','-emit-llvm','-c',source,'-o',ir],check=True)
+    # Clang emits no declaration DI for an address-only function use. The
+    # source cut must still produce an ordinary relocatable native address.
+    component=dict(id='function:initialize',members=['initialize'],entry_points=['initialize'])
+    entries,native=compile_components(Components(dict(components=[component])),ir,tmp_path/'image',
+        extractor=build('whole_kernel/trusted_component.cpp'),
+        lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
+        storage=['opt-18','-passes=verify','{input}','-o','{output}'],
+        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'))
+    assert not native
+    types=btf_types(Path(entries[0]['object']))
+    address=next(t for t in types.values() if t['kind']==14 and t['name'].startswith('__ebpfos_native_address'))
+    assert types[address['target']]['kind']==10 and types[address['target']]['target']==0
+    assert any(t['kind']==17 and t['name']=='ksym:name:native_callback' for t in types.values())
+    assert any(t['kind']==12 and t['name']=='native_callback' for t in types.values())==direct_call
+
+
 def test_source_components_transaction(tmp_path):
     source = tmp_path/'source.c'
     source.write_text('long native(long x){return x*3;} '

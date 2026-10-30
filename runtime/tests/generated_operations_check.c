@@ -149,23 +149,37 @@ int main(int argc,char **argv) {
  }
  if(argc==2&&(!strcmp(argv[1],"--dynamic-lifetime")||!strcmp(argv[1],"--dynamic-bindings"))) {
   int bindings=!strcmp(argv[1],"--dynamic-bindings");
+  int deferred=!!getenv("RT_DEFERRED_HOLDER");
   int original=object();observe("native",original,37,49);
   check("original_has_no_entry",ioctl(original,0x403,0)==0);
   check("holder_has_original_entry",ioctl(original,0x404,0)==1);
   if(bindings)check("peer_has_original_entry",ioctl(original,0x405,0)==1);
-  close(original);
+  long native_work=0,native_timer=0;
+  if(deferred) {
+   native_work=ioctl(original,0x40b,0);native_timer=ioctl(original,0x40c,0);
+   check("native_deferred_addresses",native_work&&native_work!=-1&&native_timer&&native_timer!=-1);
+  }
+  else close(original);
   int ready[2],release[2];check("ready_pipe",!pipe(ready));check("release_pipe",!pipe(release));
   pid_t child=fork();check("owner_fork",child>=0);
   if(!child) {
    char send[32],receive[32];close(ready[0]);close(release[1]);
    snprintf(send,sizeof(send),"%d",ready[1]);snprintf(receive,sizeof(receive),"%d",release[0]);
    execl("/image-link","image-link","--module","operations_entry_fixture","/image/image.tsv",
-         "--","/controller","--dynamic-notify",send,receive,NULL);_exit(127);
+         "--","/controller","--dynamic-notify",send,receive,NULL);
+   _exit(127);
   }
   close(ready[1]);close(release[0]);char byte;
   check("owner_published",read(ready[0],&byte,1)==1);close(ready[0]);
   int retained=object();observe("selected_dynamic",retained,337,449);
   check("object_table_address",ioctl(retained,0x402,0)==1);
+  if(deferred) {
+   check("selected_deferred_addresses",ioctl(retained,0x40b,0)!=native_work&&
+         ioctl(retained,0x40c,0)!=native_timer);
+   check("queued_before_detach",ioctl(retained,0x408,0)==0);
+   observe("retained_native_while_selected",original,37,49);
+   check("native_queued_before_detach",ioctl(original,0x408,0)==0);
+  }
   int peer=-1;
   if(bindings) {
    peer=object_with_flags(O_APPEND);observe("selected_peer",peer,337,449);
@@ -176,7 +190,21 @@ int main(int argc,char **argv) {
   /* The object's original callback fields, not an active text entry, retain
    * these private addresses after the publication owner closes its link. */
   observe("retained_after_detach",retained,337,449);
+  if(deferred) {
+   check("work_after_detach",ioctl(retained,0x409,0)==337);
+   check("timer_after_detach",ioctl(retained,0x40a,0)==449);
+   check("queued_native_work_after_detach",ioctl(original,0x409,0)==37);
+   check("queued_native_timer_after_detach",ioctl(original,0x40a,0)==49);
+   close(original);
+  }
   int restored=object();observe("restored_dynamic",restored,37,49);
+  if(deferred) {
+   check("restored_deferred_addresses",ioctl(restored,0x40b,0)==native_work&&
+         ioctl(restored,0x40c,0)==native_timer);
+   check("native_queued_after_detach",ioctl(restored,0x408,0)==0);
+   check("native_work_after_detach",ioctl(restored,0x409,0)==37);
+   check("native_timer_after_detach",ioctl(restored,0x40a,0)==49);
+  }
   close(restored);
   if(bindings) {
    observe("retained_peer_after_detach",peer,337,449);close(peer);
