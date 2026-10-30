@@ -106,6 +106,11 @@ int main(void) {
  assert(rt_btf_callable_target(native,program,"source_method")==target);
  assert(rt_btf_callable_target(native,program,"missing")==-ENOENT);
  assert(rt_btf_callable_target(native,NULL,"native_method")==target);
+ int wrong=btf__add_func_proto(native,0);
+ assert(rt_btf_method_matches_source(native,native_prototype,program,"source_method"));
+ assert(!rt_btf_method_matches_source(native,wrong,program,"source_method"));
+ assert(!rt_btf_method_matches_source(native,native_prototype,program,"missing"));
+ assert(!rt_btf_method_matches_source(native,native_prototype,NULL,"source_method"));
  int exact=btf__add_func(native,"source_method",BTF_FUNC_GLOBAL,native_prototype);
  assert(exact>0&&rt_btf_callable_target(native,program,"source_method")==target);
  btf__free(program);btf__free(native);return 0;

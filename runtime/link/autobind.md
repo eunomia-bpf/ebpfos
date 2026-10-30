@@ -53,6 +53,12 @@ from the original callback address. A missing function record cannot discharge e
 requirements. Field prototypes cannot create
 text trampolines. No instructions are added to ordinary calls.
 
+The [union-context PoC](../../experiments/v-linking/l9/union-contexts/analysis.md)
+preserves verified loading when incompatible union views precede a matching
+field. Both loaders and source ABI planning reuse the kernel's existing
+layout comparison. The preference selects a load context for an already
+named function; it selects no export and refuses no function.
+
 The current [mapping experiment](../../experiments/v-linking/l9/mapping/analysis.md)
 remains uncommitted in the kernel. Synchronous real-path selection, composition,
 rollback and release pass KVM. The full acceptance arm fails deferred origin

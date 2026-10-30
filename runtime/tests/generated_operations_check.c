@@ -54,13 +54,30 @@ int main(int argc,char **argv) {
  FILE *dev=fopen("/sys/class/misc/v-operations/dev","r");unsigned major,minor;
  check("device_metadata",!!dev);check("device_numbers",fscanf(dev,"%u:%u",&major,&minor)==2);fclose(dev);
  check("device",!mknod("/dev/v-operations",S_IFCHR|0600,makedev(major,minor))||errno==EEXIST);
- if(argc==10&&!strcmp(argv[1],"--component-image")) {
+ if((argc==10||argc==11)&&!strcmp(argv[1],"--component-image")) {
   const char *members[]={argv[5],argv[7]},*fields[]={argv[4],argv[6]};
   struct rt_component_version *v=NULL;
   int original=object();observe("component_native",original,37,49);
   check("component_open",!rt_component_version_open(argv[2],members,2,members,2,&v));
   for(unsigned i=0;i<2;++i)check("component_table_only",!rt_component_version_add_target(v,members[i],NULL));
-  check("component_fields",!rt_component_version_add_table_fields(v,argv[3],fields,members,2));
+  if(argc==11) {
+   FILE *manifest=fopen(argv[10],"r");check("component_binding_manifest",!!manifest);
+   char **all_fields=NULL,**all_members=NULL,*line=NULL;size_t size=0,count=0;
+   while(getline(&line,&size,manifest)>=0) {
+    line[strcspn(line,"\r\n")]=0;char *tab=strchr(line,'\t');check("component_binding_row",!!tab);*tab++=0;
+    all_fields=realloc(all_fields,(count+1)*sizeof(*all_fields));
+    all_members=realloc(all_members,(count+1)*sizeof(*all_members));
+    check("component_binding_storage",all_fields&&all_members);
+    all_members[count]=strdup(line);all_fields[count]=strdup(tab);
+    check("component_binding_names",all_members[count]&&all_fields[count]);++count;
+   }
+   check("component_binding_read",!ferror(manifest));free(line);fclose(manifest);
+   check("component_fields",!rt_component_version_add_table_fields(v,argv[3],
+    (const char *const *)all_fields,(const char *const *)all_members,count));
+   for(size_t i=0;i<count;++i){free(all_fields[i]);free(all_members[i]);}
+   free(all_fields);free(all_members);
+  } else
+   check("component_fields",!rt_component_version_add_table_fields(v,argv[3],fields,members,2));
   check("component_load",!rt_component_version_load(v,NULL,"operations_entry_fixture"));
   struct btf *base=btf__load_vmlinux_btf();check("component_base_btf",!libbpf_get_error(base));
   struct btf *native=btf__load_module_btf("operations_entry_fixture",base);

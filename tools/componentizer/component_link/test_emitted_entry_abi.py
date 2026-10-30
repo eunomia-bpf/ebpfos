@@ -12,7 +12,7 @@ def main():
     def definition(name):
         start = source.index('static bool ' + name + '(')
         return source[start:source.index('\n}\n', start) + 3]
-    comparator = definition('cell_layout') + definition('cell_register_type')
+    comparator = '#include \"function_layout.h\"\n' + definition('cell_register_type')
     # The comparator now calls the common aggregate-return classifier. Compile
     # its real implementation and size resolver rather than stub the result.
     btf_source = (ROOT / 'kernel/kernel/bpf/btf.c').read_text()

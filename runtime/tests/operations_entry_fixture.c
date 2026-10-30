@@ -60,10 +60,22 @@ __attribute__((__noinline__,optnone)) __visible void v_ops_initialize(struct v_o
 #define TABLE_NAME
 #endif
 #ifdef V_OPS_NESTED_TABLE
-struct callback_holder {unsigned long tag;struct v_operations methods[2];};
+struct callback_holder {
+ unsigned long tag;
+#ifdef V_OPS_UNION_TABLE
+ union {
+  struct {void (*step)(void);void (*other)(void);} a_incompatible[2];
+  struct v_operations aliases[2], methods[2];
+  struct {void (*step)(void);void (*other)(void);} z_incompatible[2];
+  unsigned long words[4];
+ };
+#else
+ struct v_operations methods[2];
+#endif
+};
 static const struct callback_holder v_ops_callbacks[2] TABLE_NAME = {
- {11,{{v_ops_step,v_ops_other},{v_ops_step,v_ops_other}}},
- {22,{{v_ops_step,v_ops_other},{v_ops_step,v_ops_other}}}
+ {.tag=11,.methods={{v_ops_step,v_ops_other},{v_ops_step,v_ops_other}}},
+ {.tag=22,.methods={{v_ops_step,v_ops_other},{v_ops_step,v_ops_other}}}
 };
 #define ORIGINAL_METHODS (&v_ops_callbacks[1].methods[1])
 #else

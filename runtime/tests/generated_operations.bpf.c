@@ -43,10 +43,22 @@ __attribute__((noinline)) void v_ops_initialize(struct v_operations *out) {
 #define TABLE_NAME
 #endif
 #ifdef SOURCE_NESTED_TABLE
-struct callback_holder {unsigned long tag;struct v_operations methods[2];};
+struct callback_holder {
+ unsigned long tag;
+#ifdef SOURCE_UNION_TABLE
+ union {
+  struct {void (*step)(void);void (*other)(void);} a_incompatible[2];
+  struct v_operations aliases[2], methods[2];
+  struct {void (*step)(void);void (*other)(void);} z_incompatible[2];
+  unsigned long words[4];
+ };
+#else
+ struct v_operations methods[2];
+#endif
+};
 TABLE_STORAGE const struct callback_holder v_ops_callbacks[2] TABLE_NAME __attribute__((used)) = {
- {11,{{v_ops_step,v_ops_other},{v_ops_step,v_ops_other}}},
- {22,{{v_ops_step,v_ops_other},{v_ops_step,v_ops_other}}}
+ {.tag=11,.methods={{v_ops_step,v_ops_other},{v_ops_step,v_ops_other}}},
+ {.tag=22,.methods={{v_ops_step,v_ops_other},{v_ops_step,v_ops_other}}}
 };
 #else
 TABLE_STORAGE const struct v_operations v_ops_callbacks TABLE_NAME __attribute__((used)) = {v_ops_step,v_ops_other};

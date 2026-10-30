@@ -115,11 +115,13 @@ def test_minimal_partition_and_single_component_object(tmp_path):
                                work=tmp_path/'incomplete',out=tmp_path/'incomplete.o')
 
 
-def test_unpatchable_methods_get_automatic_nested_table_bindings(tmp_path):
+@pytest.mark.parametrize('union',[False,True])
+def test_unpatchable_methods_get_automatic_nested_table_bindings(tmp_path,union):
     source = ROOT/'runtime/tests/generated_operations.bpf.c'
     flags = ['clang-18','-g','-O2','-DSOURCE_DISCOVERY','-DSOURCE_TABLE','-DSOURCE_NESTED_TABLE',
              '-I'+str(ROOT/'kernel/tools/include/uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
              '-I/usr/include/x86_64-linux-gnu']
+    if union:flags.append('-DSOURCE_UNION_TABLE')
     subprocess.run([*flags,'-DSOURCE_NATIVE','-fno-pie','-no-pie',source,'-o',tmp_path/'native'],check=True)
     subprocess.run([tmp_path/'native'],check=True)
     subprocess.run([*flags,'-target','bpf','-emit-llvm','-c',source,'-o',tmp_path/'source.bc'],check=True)
@@ -131,8 +133,9 @@ def test_unpatchable_methods_get_automatic_nested_table_bindings(tmp_path):
     assert set(component['private_members'])=={'v_ops_step','v_ops_other'}
     assert component['replaceable'] and not component['unbound_entries']
     for name,field in [('v_ops_step','step'),('v_ops_other','other')]:
+        views=['@1.'+view for view in ('a_incompatible','aliases','methods','z_incompatible')] if union else ['methods']
         assert {b['slot'] for b in component['bindings'] if b['function']==name}=={
-            f'[{i}].methods[{j}].{field}' for i in (0,1) for j in (0,1)}
+            f'[{i}].{view}[{j}].{field}' for view in views for i in (0,1) for j in (0,1)}
     assert {t['symbol'] for t in component['operations_tables']}=={'v_ops_callbacks'}
 
 

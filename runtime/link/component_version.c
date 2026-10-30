@@ -795,11 +795,16 @@ static int prepare_tables(struct rt_component_version *v, const char *module)
     table->bindings[b].field ? table->bindings[b].field : ordinal, &table->bindings[b].slot, &prototype);
    if (error) goto done;
    struct member *member = table->bindings[b].member;
-   if (member->entry && member->table_only && member->kind != 3 && !member->field_proto &&
+   if (member->entry && member->table_only && member->kind != 3 &&
        rt_btf_callable_target(btf, bpf_object__btf(v->object), member->name) < 0) {
-    int fd = source > 0 ? fcntl(source, F_DUPFD_CLOEXEC, 0) : 0;
-    if (fd < 0) {error = -errno;goto done;}
-    member->field_proto = prototype;member->field_source = fd;
+    if (!member->field_proto) {
+     int fd = source > 0 ? fcntl(source, F_DUPFD_CLOEXEC, 0) : 0;
+     if (fd < 0) {error = -errno;goto done;}
+     member->field_proto = prototype;member->field_source = fd;
+    } else if (rt_btf_method_matches_source(btf, prototype, bpf_object__btf(v->object), member->name) &&
+               !rt_btf_method_matches_source(btf, member->field_proto, bpf_object__btf(v->object), member->name)) {
+     member->field_proto = prototype;
+    }
    }
   }
  }

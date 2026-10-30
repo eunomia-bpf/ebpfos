@@ -1,0 +1,64 @@
+{
+  "question": "Does an automatically discovered union holder keep each named callback verified when incompatible field views precede the matching load prototype?",
+  "inputs": "/workspaces/link-inputs/union-prototypes",
+  "source": "runtime/tests/generated_operations.bpf.c",
+  "source_flags": [
+    "-O2",
+    "-g",
+    "-DSOURCE_DISCOVERY",
+    "-DSOURCE_TABLE",
+    "-DSOURCE_NESTED_TABLE",
+    "-DSOURCE_LOCAL_TABLE",
+    "-DSOURCE_UNION_TABLE"
+  ],
+  "native_source_flags": [
+    "-DSOURCE_NATIVE",
+    "-DSOURCE_NATIVE_TABLE_NAMES",
+    "-DSOURCE_NATIVE_METHOD_NAMES",
+    "-DSOURCE_NATIVE_METHOD_SWAP",
+    "-fno-pie",
+    "-no-pie"
+  ],
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "discovery": "/workspaces/link-inputs/tools/link-units; entire catalog derives from source.bc/native --components",
+  "source_compilation": "Existing compile_components with trusted_component.cpp, batch_driver.cpp, native_component.cpp; opt-18 verify lowering/storage; llc-18 code generation",
+  "module_source": "runtime/tests/operations_entry_fixture.c",
+  "module_makefile": "obj-m += operations_entry_fixture.o\nccflags-y += -fno-lto -DV_OPS_NO_ENTRY -DV_OPS_NO_OWNER -DV_OPS_NESTED_TABLE -DV_OPS_STORAGE_NAMES -DV_OPS_METHOD_NAMES -DV_OPS_METHOD_SWAP -DV_OPS_UNION_TABLE\n",
+  "kernel": "Linux 7.1.8; archived da9bb376 with pending synchronous per-view mappings, committed lease/field-prototype changes and SECTION targetless trusted loading; this change only extracts the existing layout matcher without changing its kernel behavior",
+  "kernel_image": "/workspaces/link-inputs/union-prototypes/bzImage",
+  "build": "/workspaces/link-inputs/build",
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/link-inputs/build/native-encoder/pahole",
+  "baseline_kernel_image": "/workspaces/link-inputs/field-prototypes/bzImage",
+  "baseline_loader": "/workspaces/link-inputs/union-prototypes/baseline-image-link",
+  "baseline_fixture": "/workspaces/link-inputs/union-prototypes/baseline-fixture.ko",
+  "baseline_expected_contexts": "/workspaces/link-inputs/union-prototypes/baseline-contexts.json",
+  "callback_metadata_control": "Rename only callback strings v_ops_step/v_ops_other to x_ops_step/x_ops_other inside .BTF; Native ELF symbols/text and original table/field prototypes remain intact.",
+  "baseline_raw": "results/autobind-l9/union-proto-baseline-kvm; image-only control reproduces trusted tier after invalid void-field context",
+  "final_raw": "results/autobind-l9/union-proto-final-kvm",
+  "final_command": "RT_UNION_OPERATIONS_INPUTS=/workspaces/link-inputs/union-prototypes RT_CALLBACK_OPERATIONS_INPUTS=/workspaces/link-inputs/union-prototypes/regression /workspaces/u-inputs/test-venv/bin/python -m pytest runtime/tests/test_generated_operations_kvm.py -k \"unions or callbacks\" --guest --kernel-image=/workspaces/link-inputs/union-prototypes/bzImage --guest-results=results/autobind-l9/union-proto-final-kvm",
+  "unit_logs": [
+    "results/autobind-l9/union-proto-unit.log",
+    "results/autobind-l9/union-proto-final-unit.log",
+    "results/autobind-l9/union-proto-contract-unit.log",
+    "results/autobind-l9/union-proto-emitted-abi-executed-unit.log",
+    "results/autobind-l9/union-proto-native-bytes-unit.log",
+    "results/autobind-l9/union-proto-package-bytes-unit.log"
+  ],
+  "build_logs": [
+    "results/autobind-l9/union-proto-kbuild.log",
+    "results/autobind-l9/union-proto-final-module-build.log",
+    "results/autobind-l9/union-proto-loader-build.log",
+    "results/autobind-l9/union-proto-controller-build.log"
+  ],
+  "limits": [
+    "Layout preference is advisory; unmatched declarations still reach the ordinary verifier/JIT.",
+    "Exact source identity selects the function; prototype equality selects no export.",
+    "Focused source fixture, no whole-image result.",
+    "Deferred origin, mutable per-object choices and complete graph reclamation remain open.",
+    "No full make test, census or coverage measurement."
+  ],
+  "kernel_commit": "84227800e9433e7315644c83b56e79127c60b418",
+  "shared_layout_header": "/workspaces/link-inputs/union-prototypes/function_layout.h",
+  "layout_extraction_patch": "/workspaces/link-inputs/union-prototypes/layout-test.patch"
+}

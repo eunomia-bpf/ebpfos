@@ -180,7 +180,9 @@ that source identity cannot resolve. If its native FUNC record is absent,
 the actual table field supplies the load FUNC_PROTO before those hints.
 Publication still resolves the original callback address and checks its exact
 export identity and callable contract. A field prototype alone cannot create
-a text trampoline. An alias on that method takes
+a text trampoline. Across overlapping union views, both loaders prefer the
+declared field layout of the already named source method. Without a matching
+layout, ordinary verifier/JIT processing still decides the load. An alias on that method takes
 precedence when its source spelling names another native function; neither a
 matching prototype nor another method's tag establishes identity. These tags
 grant no verifier permission, and `entry_bindings` still alone selects text

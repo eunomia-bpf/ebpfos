@@ -9,6 +9,7 @@
 #include <errno.h>
 #include <stdint.h>
 #include <string.h>
+#include "../../kernel/kernel/ebpfos/function_layout.h"
 
 /* A table method has a callable identity even without a native text target.
  * The shared packager retains its actual native names in existing BTF tags.
@@ -31,6 +32,20 @@ static inline int rt_btf_callable_target(const struct btf *native,
   if (target >= 0) return target;
  }
  return direct;
+}
+
+/* Union views may describe different prototypes at the same byte offset.
+ * Prefer the declared field layout of this exact source function for its
+ * load-only context. This selects no export and grants no verifier contract;
+ * a non-matching layout remains available to the ordinary verifier/JIT.
+ */
+static inline bool rt_btf_method_matches_source(const struct btf *native,
+ uint32_t prototype, const struct btf *program, const char *source)
+{
+ if (!program) return false;
+ int id = btf__find_by_name_kind(program, source, BTF_KIND_FUNC);
+ const struct btf_type *function = id > 0 ? btf__type_by_id(program, id) : NULL;
+ return function && cell_layout(native, prototype, program, function->type, 0, false);
 }
 
 static inline int rt_btf_path_index(const char *text, size_t length, uint32_t *out)

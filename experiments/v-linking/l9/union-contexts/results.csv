@@ -1,0 +1,12 @@
+control,result,evidence
+Earlier loader chooses incompatible union load context,reproduced trusted-tier fallback,results/autobind-l9/union-proto-baseline-kvm
+Automatic union holder discovery,pass,results/autobind-l9/union-proto-unit.log
+Named source function selects its compatible field context,"pass; verified eBPF",results/autobind-l9/union-proto-final-kvm/unions
+Image and component loading through all declared union fields,pass,results/autobind-l9/union-proto-final-kvm/unions
+Native name and cached-ID hints retain actual field contexts,pass,results/autobind-l9/union-proto-final-kvm/unions
+Resident Native FUNC route,pass,results/autobind-l9/union-proto-final-kvm/callbacks
+Original table addresses and detach rollback,pass,results/autobind-l9/union-proto-final-kvm
+Invalid fields and conflicting bindings publish nothing,pass,results/autobind-l9/union-proto-final-kvm
+Module release,pass,results/autobind-l9/union-proto-final-kvm
+Shared native layout comparator and ABI contracts,pass,results/autobind-l9/union-proto-emitted-abi-executed-unit.log
+Native and compiled executable sections unchanged,pass,results/autobind-l9/union-proto-native-bytes-unit.log; results/autobind-l9/union-proto-package-bytes-unit.log
