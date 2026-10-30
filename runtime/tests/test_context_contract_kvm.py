@@ -172,6 +172,8 @@ def test_source_resource_aliases(request, tmp_path, source_alias_contracts):
                              'guarded_assumed_member', 'missing_assumed_member',
                              'good_diagnostics', 'missing_once', 'good_absence', 'good_released_absence',
                              'global_mixed', 'global_reverse', 'global_nested', 'global_wrong',
+                             'mixed_member', 'reverse_member', 'local_member', 'private_member', 'nested_member',
+                             'global_member', 'global_helper_member', 'distinct_member', 'mixed_recreate',
                              'readonly_slot_pair', 'readonly_slot_cleanup', 'readonly_slot_forward',
                              'readonly_slot_alias', 'readonly_slot_assumption', 'missing_slot_assumption',
                              'readonly_slot_loop', 'readonly_slot_early', 'readonly_slot_same_object',
@@ -179,14 +181,16 @@ def test_source_resource_aliases(request, tmp_path, source_alias_contracts):
     for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied',
                  'round_trip_escape', 'round_trip_changed', 'assumed_escaped', 'bad_absence',
                  'global_double', 'global_pointer_slot', 'global_partial_overlap',
+                 'duplicate_member', 'partial_member', 'byvalue_member', 'cast_member',
                  'mutable_slot_cleanup', 'volatile_slot_cleanup', 'escaping_slot_cleanup', 'cast_slot',
                  'skipped_slot', 'changed_slot_cleanup', 'copied_pointer_slot', 'global_read_slot', 'conditional_slot_cleanup', 'atomic_slot_cleanup']:
         assert not rows[name]['complete'] and not rows[name]['certificates'], name
     for name in ['loaded_pointer', 'round_trip_load', 'read_hold_slot', 'read_drop_slot', 'forward_drop_slot', 'assumed_loaded']:
         assert not rows[name]['certificates'], name
     assert not rows['pointer_slot']['certificates']
+    assert not rows['loaded_member']['certificates']
     _check_context_certificates_in_guest(request, tmp_path, variants,
-        {name: 'original caller context differs' for name in ['shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong', 'missing_slot_assumption', 'readonly_slot_different']}, 'source-aliases')
+        {name: 'original caller context differs' for name in ['shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong', 'missing_slot_assumption', 'readonly_slot_different', 'distinct_member']} | {'mixed_recreate': 'return obligations differ: inherited token released'}, 'source-aliases')
 
 
 @pytest.mark.guest

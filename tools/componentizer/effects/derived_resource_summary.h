@@ -16,7 +16,15 @@ inline J::Value scopedResource(const J::Value &v,const std::string &unit) {
 inline llvm::StringRef resourceKind(const J::Value &v) {
  auto *o=v.getAsObject();auto *t=o?o->getObject("type"):nullptr;
  // A symbolic borrowed load needs a proved private caller binding.
- if(o && o->getString("root")=="slot_load")return "unresolved";
+ // A selected field cannot turn an unbound borrowed pointer load into a
+ // proved allocation. A private caller binding resolves the load first.
+ for(auto *base=o;base;) {
+  auto root=base->getString("root");
+  if(root=="slot_load")return "unresolved";
+  if(root=="member")base=base->getObject("base");
+  else if(root=="unary" && base->getString("operation")=="&")base=base->getObject("operand");
+  else break;
+ }
  if(t && t->getInteger("pointer_depth").value_or(0)>1)return "unresolved";
  auto record=t?t->getString("record").value_or(""):llvm::StringRef{};
  if(record=="raw_spinlock" || record=="spinlock")return "spin";
@@ -130,6 +138,18 @@ inline J::Value bindResource(const J::Value &v,const J::Array *actuals=nullptr,
  J::Object copy(*o);
  for(auto key:{"base","operand","left","right","index_value"})if(auto *part=o->get(key))
   copy[key]=bindResource(*part,actuals,bindings,expanding,root=="unary" && operation=="&" && llvm::StringRef(key)=="operand");
+ // Member access preserves the selected typed subobject: (*p).field is
+ // p->field, and (&object)->field is object.field. Normalize after binding
+ // so an actual caller address can expose the same object form. Pointer
+ // loads, casts and pointer-slot addresses still need their existing proof.
+ if(root=="member")if(auto *base=copy.getObject("base");base && base->getString("root")=="unary")
+  if(auto *operand=base->getObject("operand"))if(auto *type=operand->getObject("type")) {
+   bool arrow=copy.getBoolean("arrow").value_or(false);
+   if((arrow && base->getString("operation")=="&" && !type->getBoolean("pointer").value_or(true)) ||
+      (!arrow && base->getString("operation")=="*" && type->getBoolean("pointer").value_or(false))) {
+    J::Object selected(*operand);copy["base"]=std::move(selected);copy["arrow"]=!arrow;
+   }
+  }
  if(root=="slot_load")if(auto *base=copy.getObject("base"))if(base->getString("root")=="pointer_slot")
   if(auto *value=base->get("value"))return J::Value(*value);
  if(!address && root=="unary" && operation=="*")if(auto *operand=copy.getObject("operand")) {

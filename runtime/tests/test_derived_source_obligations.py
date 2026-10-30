@@ -774,7 +774,7 @@ def source_alias_contracts(artifacts):
 #define lockdep_assert_not_held(lock) do { (void)(lock); } while (0)
 #define CHECK_LOCK(lock) do { lockdep_assert_held(lock); lockdep_assert_held_read(lock); lockdep_assert_held_write(lock); lockdep_assert_held_once(lock); } while (0)
 struct raw_spinlock { int value; };
-struct owner { struct raw_spinlock guard, other; };
+struct owner { struct raw_spinlock guard, other; struct { struct raw_spinlock guard; } nested; };
 extern int condition;
 extern void hold(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_acquire:p")));
 extern void drop(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_release:p")));
@@ -830,6 +830,24 @@ void global_wrong(struct owner *unused) { hold(&global_guard); drop_other(); }
 void global_double(struct owner *unused) { hold_global(); hold(&global_guard); drop(&global_guard); }
 void global_pointer_slot(struct owner *unused) { hold_slot(&global_slot); drop_slot(&global_slot); }
 void global_partial_overlap(struct owner *unused) { hold(&partial.whole); drop(&partial.shifted.tail); }
+struct owner member_global;
+void mixed_member(struct owner *p) { hold(&p->guard); drop(&(*p).guard); }
+void reverse_member(struct owner *p) { hold(&(*p).guard); drop(&p->guard); }
+void local_member(struct owner *p) { struct owner *q=p; hold(&(*q).guard); drop(&p->guard); }
+void nested_member(struct owner *p) { hold(&p->nested.guard); drop(&(&(*p).nested)->guard); }
+void global_member(struct owner *unused) { hold(&member_global.guard); drop(&(&member_global)->guard); }
+void member_release(struct owner *p) { drop(&(*p).guard); }
+void global_helper_member(struct owner *unused) { hold(&member_global.guard); member_release(&member_global); }
+void distinct_member(struct owner *p) { hold(&p->guard); drop(&(*p).other); }
+void duplicate_member(struct owner *p) { hold(&p->guard); hold(&(*p).guard); drop(&p->guard); }
+void mixed_recreate(struct owner *p) { drop(&(*p).guard); hold(&p->guard); }
+void partial_member(struct owner *unused) { hold(&partial.whole); drop(&(&partial.shifted)->tail); }
+void byvalue_member(struct owner p) { hold(&p.guard); drop(&(&p)->guard); }
+void loaded_member(struct owner **p) { hold(&(*p)->guard); drop(&(**p).guard); }
+void read_member_hold(struct owner **p) { hold(&(*p)->guard); }
+void read_member_drop(struct owner **p) { drop(&(**p).guard); }
+void private_member(struct owner *p) { struct owner *q=p; read_member_hold(&q); read_member_drop(&q); }
+void cast_member(struct owner *p) { hold(&p->guard); drop(&(*(struct owner *)(void *)p).guard); }
 void read_hold_slot(struct raw_spinlock **slot) { hold(*slot); }
 void read_drop_slot(struct raw_spinlock **slot) { drop(*slot); }
 void forward_drop_slot(struct raw_spinlock **slot) { read_drop_slot(slot); }
@@ -864,8 +882,9 @@ extern void hold_copy(struct raw_spinlock p) __attribute__((btf_decl_tag("contex
 void copied(struct owner *p) { hold_copy(p->guard); }
 void skipped(struct owner *p) { if(condition)goto use; struct raw_spinlock *q=&p->guard; use: hold(q); drop(q); }
 void shadowed(struct owner *p) { { struct raw_spinlock *q=&p->guard; hold(q); } { struct raw_spinlock *q=&p->other; drop(q); } }
-struct file_operations { void (*a)(struct owner *); void (*b)(struct owner *); void (*c)(struct owner *); void (*d)(struct owner *); void (*s)(struct owner *); void (*slot)(struct raw_spinlock **); void (*round_a)(struct owner *); void (*round_b)(struct owner *); void (*round_c)(struct owner *); void (*parameter)(struct raw_spinlock *); void (*assume_good)(struct owner *); void (*assume_bad)(struct owner *); void (*diag_good)(struct owner *); void (*diag_missing)(struct owner *); void (*diag_absent)(struct owner *); void (*diag_bad_absent)(struct owner *); void (*diag_released)(struct owner *); void (*global_a)(struct owner *),(*global_b)(struct owner *),(*global_c)(struct owner *),(*global_d)(struct owner *),(*global_e)(struct owner *),(*global_f)(struct owner *),(*global_g)(struct owner *); void (*slot_a)(struct owner *),(*slot_b)(struct owner *),(*slot_c)(struct owner *),(*slot_d)(struct owner *),(*slot_e)(struct owner *),(*slot_f)(struct owner *),(*slot_g)(struct owner *); void (*slot_unbound)(struct raw_spinlock **); void (*slot_assume_unbound)(struct raw_spinlock **); void (*slot_h)(struct owner *),(*slot_i)(struct owner *),(*slot_j)(struct owner *),(*slot_k)(struct owner *),(*slot_l)(struct owner *),(*slot_m)(struct owner *),(*slot_n)(struct owner *),(*slot_o)(struct owner *); void (*slot_param_copy)(struct raw_spinlock *); void (*slot_same)(struct owner *),(*slot_different)(struct owner *); void (*slot_second)(int,struct owner *); void (*slot_conditional)(struct owner *); void (*slot_atomic)(struct owner *); };
+struct file_operations { void (*a)(struct owner *); void (*b)(struct owner *); void (*c)(struct owner *); void (*d)(struct owner *); void (*s)(struct owner *); void (*slot)(struct raw_spinlock **); void (*round_a)(struct owner *); void (*round_b)(struct owner *); void (*round_c)(struct owner *); void (*parameter)(struct raw_spinlock *); void (*assume_good)(struct owner *); void (*assume_bad)(struct owner *); void (*diag_good)(struct owner *); void (*diag_missing)(struct owner *); void (*diag_absent)(struct owner *); void (*diag_bad_absent)(struct owner *); void (*diag_released)(struct owner *); void (*global_a)(struct owner *),(*global_b)(struct owner *),(*global_c)(struct owner *),(*global_d)(struct owner *),(*global_e)(struct owner *),(*global_f)(struct owner *),(*global_g)(struct owner *); void (*slot_a)(struct owner *),(*slot_b)(struct owner *),(*slot_c)(struct owner *),(*slot_d)(struct owner *),(*slot_e)(struct owner *),(*slot_f)(struct owner *),(*slot_g)(struct owner *); void (*slot_unbound)(struct raw_spinlock **); void (*slot_assume_unbound)(struct raw_spinlock **); void (*slot_h)(struct owner *),(*slot_i)(struct owner *),(*slot_j)(struct owner *),(*slot_k)(struct owner *),(*slot_l)(struct owner *),(*slot_m)(struct owner *),(*slot_n)(struct owner *),(*slot_o)(struct owner *); void (*slot_param_copy)(struct raw_spinlock *); void (*slot_same)(struct owner *),(*slot_different)(struct owner *); void (*slot_second)(int,struct owner *); void (*slot_conditional)(struct owner *); void (*slot_atomic)(struct owner *); void (*member_loaded)(struct owner **); void (*member_copy)(struct owner); };
 const struct file_operations operations = { aliased, chained, branched, loop_alias, shadowed, pointer_slot, address_of_deref, deref_address, round_trip_chain, parameter_round_trip, guarded_assumed_member, missing_assumed_member, good_diagnostics, missing_once, good_absence, bad_absence, good_released_absence, global_mixed, global_reverse, global_nested, global_wrong, global_double, global_pointer_slot, global_partial_overlap, readonly_slot_pair, readonly_slot_cleanup, readonly_slot_forward, mutable_slot_cleanup, volatile_slot_cleanup, escaping_slot_cleanup, cast_slot, loaded_pointer, assumed_loaded, readonly_slot_alias, readonly_slot_assumption, missing_slot_assumption, readonly_slot_loop, readonly_slot_early, skipped_slot, changed_slot_cleanup, global_read_slot, copied_pointer_slot, readonly_slot_same_object, readonly_slot_different, readonly_slot_second, conditional_slot_cleanup, atomic_slot_cleanup };
+const struct file_operations member_operations = { .a=mixed_member, .b=reverse_member, .c=local_member, .d=nested_member, .s=global_member, .global_a=global_helper_member, .global_b=distinct_member, .global_c=duplicate_member, .global_d=partial_member, .global_e=cast_member, .global_f=mixed_recreate, .global_g=private_member, .member_loaded=loaded_member, .member_copy=byvalue_member };
 ''')
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                '-Xclang', 'ebpfos-source-context-effects',
@@ -913,11 +932,44 @@ def test_source_resource_aliases_require_stable_values(source_alias_contracts, t
                     ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
     library = ctypes.CDLL(str(library), use_errno=True)
     for name, variant in variants.items():
-        if name in ['shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong', 'missing_slot_assumption', 'readonly_slot_different']:
+        if name in ['shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong', 'missing_slot_assumption', 'readonly_slot_different', 'distinct_member']:
             with pytest.raises(OSError, match='original caller context differs'):
+                admit(library, variant)
+        elif name == 'mixed_recreate':
+            with pytest.raises(OSError, match='return obligations differ: inherited token released'):
                 admit(library, variant)
         else:
             admit(library, variant)
+
+
+def test_typed_member_spelling_identity(source_alias_contracts, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, rows, variants = source_alias_contracts
+    for name, token in [('mixed_member', 'arg:0->guard'), ('reverse_member', 'arg:0->guard'),
+                        ('local_member', 'arg:0->guard'), ('private_member', 'arg:0->guard'), ('nested_member', 'arg:0->nested.guard'),
+                        ('global_member', 'global:member_global.guard'),
+                        ('global_helper_member', 'global:member_global.guard')]:
+        assert rows[name]['complete'] and name in variants, name
+        assert rows[name]['kinds'] == {token: 'spin'}, name
+        assert not rows[name]['required'] and not rows[name]['acquired'] and not rows[name]['released'], name
+    for name in ['duplicate_member', 'partial_member', 'byvalue_member', 'loaded_member', 'cast_member']:
+        assert not rows[name]['certificates'], name
+    assert 'source resource storage overlaps' in rows['partial_member']['unresolved']
+    assert 'resource acquired while held: arg:0->guard' in rows['duplicate_member']['unresolved']
+    assert rows['distinct_member']['acquired'] == ['arg:0->guard']
+    assert rows['distinct_member']['released'] == ['arg:0->other']
+    assert rows['mixed_recreate']['required'] == rows['mixed_recreate']['invalidated'] == ['arg:0->guard']
+    library = tmp_path/'member-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for name in ['mixed_member', 'reverse_member', 'local_member', 'private_member', 'nested_member', 'global_member', 'global_helper_member']:
+        admit(library, variants[name])
+    with pytest.raises(OSError, match='original caller context differs'):
+        admit(library, variants['distinct_member'])
+    with pytest.raises(OSError, match='return obligations differ: inherited token released'):
+        admit(library, variants['mixed_recreate'])
 
 
 def test_resource_aliases_need_captured_pointer_stability(source_alias_contracts):
@@ -1036,7 +1088,7 @@ int slot_irq(int irq, void *data) { struct raw_spinlock *q=&slot_irq_guard; irq_
 void recursive_leaf(struct raw_spinlock *p);
 void relay(struct raw_spinlock *p) { recursive_leaf(p); }
 void recursive_leaf(struct raw_spinlock *p) { if(condition) relay(p); hold(p); drop(p); }
-void field_helper(struct lock_pair *p) { struct raw_spinlock *q=&p->first; hold(q); drop(q); }
+void field_helper(struct lock_pair *p) { struct raw_spinlock *q=&(*p).first; hold(q); drop(q); }
 int field_irq(int irq, void *data) { field_helper(&pair); return 0; }
 int union_irq(int irq, void *data) { hold(&overlap.first); drop(&overlap.first); return 0; }
 int bound_irq(int irq, void *data) { relay(&bound_guard); return 0; }

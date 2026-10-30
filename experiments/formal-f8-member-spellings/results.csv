@@ -1,0 +1,7 @@
+check,verdict,seconds,evidence
+baseline,expected-unresolved,1.41,results/verifier-f8-member-spellings/before-valid.log
+source-build,pass,,results/verifier-f8-member-spellings/build-source-final.log
+effects-build,pass,,results/verifier-f8-member-spellings/build-effects-final.log
+source-context-unit,pass,32.79,results/verifier-f8-member-spellings/unit-safe.log
+kvm-metadata,pass,22.37,results/verifier-f8-member-spellings/kvm-safe.log
+existing-lean,pass,,results/verifier-f8-member-spellings/lean.log

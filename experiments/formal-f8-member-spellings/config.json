@@ -1,0 +1,25 @@
+{
+  "raw": "results/verifier-f8-member-spellings",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-member-spelling-inputs",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "kernel_sha256": "4614ffdc4138fe7da7af76978483884c64fff64c3cd4afa57267bd740d58bc0b",
+  "source_build": "python3 tools/compiler.py native-set build-native-contexts /workspaces/VERIFIER-inputs/build",
+  "effects_build": "python3 tools/compiler.py effects build-derived-obligations /workspaces/VERIFIER-inputs/build/derived-obligations",
+  "unit": [
+    "runtime/tests/test_derived_source_obligations.py",
+    "runtime/tests/test_context_contract.py"
+  ],
+  "kvm": [
+    "runtime/tests/test_context_contract_kvm.py::test_source_resource_aliases",
+    "runtime/tests/test_context_contract_kvm.py::test_source_interrupt_shared_resources"
+  ],
+  "final_evidence": [
+    "build-source-final.log",
+    "build-effects-final.log",
+    "unit-safe.log",
+    "kvm-safe.log",
+    "lean.log"
+  ],
+  "scope": "Typed built-in subobject identity and unresolved borrowed-load preservation; unchanged C metadata checker in KVM, no source/native/BPF lock bodies"
+}

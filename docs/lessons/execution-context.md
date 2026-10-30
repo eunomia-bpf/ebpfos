@@ -446,6 +446,14 @@ pointer-slot addresses separate from pointees and keep different/partially
 overlapping subobjects unresolved. Mixed forms must still expose duplicate
 acquisition, and neither by-value copies nor address spelling grant ownership.
 This metadata identity establishes no pointer lifetime or write authority.
+The [typed member-spelling controls](../../experiments/formal-f8-member-spellings/analysis.md)
+extend the shared binder to built-in arrow/dot/dereference forms after caller
+substitution. Keep raw source control expressions and physical offsets intact.
+An intermediate candidate exposed a false certificate when a field type hid
+an unbound borrowed pointer load; unresolved load status must survive member
+selection until a proved private binding supplies its value. Root the negative
+fixture so an absent entry cannot hide that certificate. Mixed-spelling
+release/reacquire remains a break in continuous protection.
 
 The [read-only pointer-storage controls](../../experiments/formal-f8-readonly-pointer-slots/analysis.md)
 require both stable initialization and a closed read-only source footprint.

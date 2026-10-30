@@ -92,8 +92,14 @@ source resource identity, so an object-valued contract and a pointer call
 cannot fabricate separate lock scopes. Different globals and subobjects
 remain distinct; pointer slots, casts and partial overlaps keep their existing
 obligations. Duplicate acquisition through mixed object/address forms is
-still a duplicate acquisition. This is address identity, not a pointer
-lifetime or write grant.
+still a duplicate acquisition. Typed `(*p).field` and `p->field`, and
+`(&object)->field` and `object.field`, select the same subobject in the shared
+binder, including after caller substitution. Field offsets and distinct
+subobjects remain intact. An unbound borrowed pointer load stays unresolved
+through member selection; its field type cannot establish an allocation.
+A proved private caller binding can resolve the load before classification.
+Release/reacquire through mixed spellings still invalidates continuous
+protection. This is address identity, not a pointer lifetime or write grant.
 IRQ-enabled and IRQ-disabled source assertions retain ordered CFG points and
 propagate through direct calls. The source reader shares the lowering pass's
 MC decoder for single operand-free volatile x86 CLI/STI effects. Certificates
