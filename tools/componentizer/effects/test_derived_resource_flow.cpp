@@ -24,6 +24,12 @@ int main() {
  assert(!releases.complete); // A must-held intersection cannot hide this loss.
  auto missing=resourceFlow({{0,{{A::Acquire,{},{}}},{}}},0);
  assert(!missing.complete);
+ auto pointwise=resourceFlow({{0,{{A::Release,"lock",{}},{A::Exclude,"lock",{}}},{}}},0);
+ assert(pointwise.complete && pointwise.required.count("lock") && pointwise.released.count("lock") && pointwise.excluded.empty());
+ auto conflicting=resourceFlow({{0,{{A::Exclude,"lock",{}},{A::Release,"lock",{}}},{}}},0);
+ assert(!conflicting.complete);
+ auto heldExclusion=resourceFlow({{0,{{A::Acquire,"lock",{}},{A::Exclude,"lock",{}},{A::Release,"lock",{}}},{}}},0);
+ assert(!heldExclusion.complete);
  auto consumes=resourceFlow({{0,{{A::Release,"borrow",{}}},{}}},0);
  assert(consumes.complete && consumes.required.count("borrow") && consumes.released.count("borrow"));
  assert(consumes.excluded.empty());

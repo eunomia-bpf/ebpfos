@@ -728,6 +728,12 @@ def source_alias_contracts(artifacts):
     source, facts = work/'aliases.c', work/'aliases.source-facts.json'
     source.write_text(r'''
 #include "compiler-context-analysis.h"
+#define lockdep_assert_held(lock) __assume_ctx_lock(lock)
+#define lockdep_assert_held_read(lock) __assume_shared_ctx_lock(lock)
+#define lockdep_assert_held_write(lock) __assume_ctx_lock(lock)
+#define lockdep_assert_held_once(lock) do { (void)(lock); } while (0)
+#define lockdep_assert_not_held(lock) do { (void)(lock); } while (0)
+#define CHECK_LOCK(lock) do { lockdep_assert_held(lock); lockdep_assert_held_read(lock); lockdep_assert_held_write(lock); lockdep_assert_held_once(lock); } while (0)
 struct raw_spinlock { int value; };
 struct owner { struct raw_spinlock guard, other; };
 extern int condition;
@@ -754,6 +760,16 @@ void guarded_assumed_member(struct owner *p) { hold(&p->guard); assumed_member(p
 void missing_assumed_member(struct owner *p) { assumed_member(p); }
 void assumed_escaped(struct owner *p) { struct raw_spinlock *q=&p->guard; redirect(&q,q); __assume_ctx_lock(q); }
 void assumed_loaded(struct raw_spinlock **p) { __assume_ctx_lock(*p); }
+void check_direct(struct owner *p) { lockdep_assert_held(&p->guard); }
+void check_nested(struct owner *p) { CHECK_LOCK(&p->guard); }
+void check_once(struct owner *p) { lockdep_assert_held_once(&p->guard); }
+void check_absent(struct owner *p) { lockdep_assert_not_held(&p->guard); }
+void check_released(struct owner *p) { drop(&p->guard); lockdep_assert_not_held(&p->guard); }
+void good_released_absence(struct owner *p) { hold(&p->guard); check_released(p); }
+void good_diagnostics(struct owner *p) { hold(&p->guard); check_direct(p); check_nested(p); check_once(p); drop(&p->guard); }
+void missing_once(struct owner *p) { check_once(p); }
+void good_absence(struct owner *p) { check_absent(p); }
+void bad_absence(struct owner *p) { hold(&p->guard); check_absent(p); drop(&p->guard); }
 void changed(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(q); q=&p->other; drop(q); }
 void escaped(struct owner *p) { struct raw_spinlock *q=&p->guard; redirect(&q,q); hold(q); drop(q); }
 void round_trip_escape(struct owner *p) { struct raw_spinlock *q=&p->guard; redirect(&*(&q),q); hold(q); drop(q); }
@@ -767,8 +783,8 @@ extern void hold_copy(struct raw_spinlock p) __attribute__((btf_decl_tag("contex
 void copied(struct owner *p) { hold_copy(p->guard); }
 void skipped(struct owner *p) { if(condition)goto use; struct raw_spinlock *q=&p->guard; use: hold(q); drop(q); }
 void shadowed(struct owner *p) { { struct raw_spinlock *q=&p->guard; hold(q); } { struct raw_spinlock *q=&p->other; drop(q); } }
-struct file_operations { void (*a)(struct owner *); void (*b)(struct owner *); void (*c)(struct owner *); void (*d)(struct owner *); void (*s)(struct owner *); void (*slot)(struct raw_spinlock **); void (*round_a)(struct owner *); void (*round_b)(struct owner *); void (*round_c)(struct owner *); void (*parameter)(struct raw_spinlock *); void (*assume_good)(struct owner *); void (*assume_bad)(struct owner *); };
-const struct file_operations operations = { aliased, chained, branched, loop_alias, shadowed, pointer_slot, address_of_deref, deref_address, round_trip_chain, parameter_round_trip, guarded_assumed_member, missing_assumed_member };
+struct file_operations { void (*a)(struct owner *); void (*b)(struct owner *); void (*c)(struct owner *); void (*d)(struct owner *); void (*s)(struct owner *); void (*slot)(struct raw_spinlock **); void (*round_a)(struct owner *); void (*round_b)(struct owner *); void (*round_c)(struct owner *); void (*parameter)(struct raw_spinlock *); void (*assume_good)(struct owner *); void (*assume_bad)(struct owner *); void (*diag_good)(struct owner *); void (*diag_missing)(struct owner *); void (*diag_absent)(struct owner *); void (*diag_bad_absent)(struct owner *); void (*diag_released)(struct owner *); };
+const struct file_operations operations = { aliased, chained, branched, loop_alias, shadowed, pointer_slot, address_of_deref, deref_address, round_trip_chain, parameter_round_trip, guarded_assumed_member, missing_assumed_member, good_diagnostics, missing_once, good_absence, bad_absence, good_released_absence };
 ''')
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                '-Xclang', 'ebpfos-source-context-effects',
@@ -794,12 +810,12 @@ def test_source_resource_aliases_require_stable_values(source_alias_contracts, t
     from runtime.link.context_contract import admit
     _, rows, variants = source_alias_contracts
     if accepted:
-        for name in ['aliased', 'chained', 'branched', 'loop_alias', 'address_of_deref', 'deref_address', 'round_trip_chain', 'parameter_round_trip', 'guarded_assumed_member']:
+        for name in ['aliased', 'chained', 'branched', 'loop_alias', 'address_of_deref', 'deref_address', 'round_trip_chain', 'parameter_round_trip', 'guarded_assumed_member', 'good_diagnostics', 'good_absence', 'good_released_absence']:
             assert rows[name]['complete'] and name in variants, name
             token = 'arg:0' if name == 'parameter_round_trip' else '&(arg:0->guard)'
             assert rows[name]['kinds'] == {token: 'spin'}, name
     else:
-        for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied', 'loaded_pointer', 'round_trip_load', 'round_trip_escape', 'round_trip_changed', 'assumed_escaped', 'assumed_loaded']:
+        for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied', 'loaded_pointer', 'round_trip_load', 'round_trip_escape', 'round_trip_changed', 'assumed_escaped', 'assumed_loaded', 'bad_absence']:
             assert not rows[name]['complete'] and not rows[name]['certificates'], name
         return
     for name in ['assumed_member', 'assumed_alias']:
@@ -814,7 +830,7 @@ def test_source_resource_aliases_require_stable_values(source_alias_contracts, t
                     ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
     library = ctypes.CDLL(str(library), use_errno=True)
     for name, variant in variants.items():
-        if name in ['shadowed', 'missing_assumed_member']:
+        if name in ['shadowed', 'missing_assumed_member', 'missing_once']:
             with pytest.raises(OSError, match='original caller context differs'):
                 admit(library, variant)
         else:
@@ -1016,3 +1032,22 @@ def test_interrupt_resource_sharing_follows_global_storage(source_interrupt_shar
                 admit(library, cert)
         else:
             admit(library, cert)
+
+
+def test_lock_diagnostics_bind_typed_resources_at_the_source_point(source_alias_contracts):
+    work, rows, _ = source_alias_contracts
+    token = '&(arg:0->guard)'
+    for name in ['check_direct', 'check_nested', 'check_once']:
+        assert rows[name]['complete'] and rows[name]['required'] == [token], name
+        assert rows[name]['acquired'] == [] and rows[name]['released'] == [], name
+    assert rows['check_absent']['complete'] and rows['check_absent']['excluded'] == [token]
+    assert rows['check_released']['complete'] and rows['check_released']['required'] == [token]
+    assert rows['check_released']['released'] == [token] and rows['check_released']['excluded'] == []
+    assert not rows['bad_absence']['complete'] and not rows['bad_absence']['certificates']
+    assert any('excluded resource held' in reason for reason in rows['bad_absence']['unresolved'])
+    facts = json.loads((work/'aliases.source-facts.json').read_text())
+    nested = next(row for row in facts if row['function'] == 'check_nested')
+    for marker in ['lockdep_assert_held', 'lockdep_assert_held_read', 'lockdep_assert_held_write', 'lockdep_assert_held_once']:
+        event, = [e for e in nested['effects'] if e['macro'] == marker]
+        assert event['effect'] == 'requires_resource'
+        assert event['shared'] == (marker == 'lockdep_assert_held_read')

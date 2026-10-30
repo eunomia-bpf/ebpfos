@@ -37,8 +37,13 @@ public:
     if(token.getLocation().isFileID() && macro && macro->isFunctionLike() &&
         !macro->isVariadic() && !macro->getNumParams())
       state->macros.push_back({name.str(),token.getLocation(),macro->getDefinitionLoc(),macro});
-    if(name=="__assume_ctx_lock" || name=="__assume_shared_ctx_lock") {
-      Event event{token.getLocation(),name.str(),"requires_resource",{},name=="__assume_shared_ctx_lock"};
+    if(name=="__assume_ctx_lock" || name=="__assume_shared_ctx_lock" ||
+        name=="lockdep_assert_held" || name=="lockdep_assert_held_read" ||
+        name=="lockdep_assert_held_write" || name=="lockdep_assert_held_once" ||
+        name=="lockdep_assert_not_held") {
+      bool excluded=name=="lockdep_assert_not_held";
+      bool shared=name=="__assume_shared_ctx_lock" || name=="lockdep_assert_held_read";
+      Event event{token.getLocation(),name.str(),excluded?"excludes_resource":"requires_resource",{},shared};
       if(arguments && macro && macro->getNumParams()==1) {
         auto *tokens=arguments->getUnexpArgument(0);auto length=MacroArgs::getArgLength(tokens);
         if(length)event.argument=SourceRange(tokens[0].getLocation(),tokens[length-1].getLocation());
@@ -72,8 +77,6 @@ public:
           tokens[begin+2].is(tok::l_paren) && tokens[begin+3].is(tok::r_paren);
       effect=exact?"requires_rcu":"conditional_rcu_obligation";
     }
-    else if(name=="lockdep_assert_held" || name=="lockdep_assert_held_read" ||
-            name=="lockdep_assert_held_write")effect="requires_lock";
     else if(name=="lockdep_assert_irqs_disabled")effect="requires_irqs_disabled";
     else if(name=="lockdep_assert_irqs_enabled")effect="requires_irqs_enabled";
     else if(name=="lockdep_assert_preemption_disabled")effect="requires_preemption_disabled";
@@ -310,7 +313,8 @@ public:
       auto location=sm.getExpansionLoc(event.location);
       if(location.isInvalid() || sm.getFileID(location)!=sm.getFileID(begin) ||
           sm.getFileOffset(location)<sm.getFileOffset(begin) || sm.getFileOffset(location)>sm.getFileOffset(end))continue;
-      auto resource=event.effect=="requires_resource"?ebpfos::contexts::sourceArgument(f,event.argument):llvm::json::Value(nullptr);
+      auto resource=(event.effect=="requires_resource" || event.effect=="excludes_resource")?
+          ebpfos::contexts::sourceArgument(f,event.argument):llvm::json::Value(nullptr);
       functionMarkers.push_back({event.location,event.effect,llvm::json::Value(resource),event.shared});
       effects.push_back(llvm::json::Object{{"effect",event.effect},{"macro",event.macro},
           {"file",sm.getFilename(location).str()},{"line",sm.getSpellingLineNumber(location)},

@@ -455,7 +455,7 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
        !markerBlocks.count(i) || markerBlocks.at(i)!=block)continue;
     J::Object obligation{{"operation","context"},{"effect",markers[i].effect},
      {"source",location(c,marker)},{"offset",int64_t(sm.getFileOffset(sm.getExpansionLoc(marker)))}};
-    if(markers[i].effect=="requires_resource") {
+    if(markers[i].effect=="requires_resource" || markers[i].effect=="excludes_resource") {
      obligation["resource"]=J::Value(markers[i].resource);obligation["shared"]=markers[i].shared;
     }
     events.push_back(std::move(obligation));

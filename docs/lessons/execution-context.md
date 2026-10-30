@@ -342,3 +342,12 @@ separate across units; unknown extents are not proof of disjointness. A
 visible empty exclusion body proves no use, while an opaque exclusion
 contract alone does not. The existing checker enforces the stronger IRQ-state
 duty; metadata execution does not prove physical IRQ or NMI behavior.
+
+The [typed lock-diagnostic controls](../../experiments/formal-f8-lock-diagnostics/analysis.md)
+find unbound held markers and missing held-once/not-held duties. Use the shared
+typed argument binder and original CFG point for the diagnostic family; read
+mode remains metadata, not write permission. A local not-held check must not
+be exported blindly as entry absence: a preceding release can establish it.
+Keep the pointwise exclusion check and infer entry absence from initial
+resource assumptions. Conflicting entry duties and still-held exclusions
+continue to fail. Focused KVM controls execute metadata checks only.

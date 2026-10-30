@@ -61,6 +61,9 @@ retain existing caller-precondition tags in both annotation modes and become
 requirements, never acquisitions. The same tags are understood by cold entry
 binding; semantic Clang assertion attributes remain intact. Statement assumptions bind their actual typed AST argument at
 the source point, including arguments forwarded through nested macros.
+Held, held-read, held-write, held-once and not-held diagnostics use the same
+typed argument and source-point path. Exclusions check the local state;
+after release they do not impose a contradictory absence on function entry.
 Missing or ambiguous argument evidence stays unresolved. Unknown effects,
 recursive resource summaries, ambiguous resource aliases and missing bodies
 retain unresolved obligations. Read-only local pointer aliases retain the original resource address when

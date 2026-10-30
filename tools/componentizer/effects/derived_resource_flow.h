@@ -118,7 +118,6 @@ inline ResourceFlow resourceFlow(const std::vector<ResourceBlock> &blocks,unsign
     if(!held.count(a.resource))result.errors.push_back("required resource unavailable: "+a.resource);
     break;
    case ResourceAction::Exclude:
-    result.excluded.insert(a.resource);
     if(held.count(a.resource))result.errors.push_back("excluded resource held: "+a.resource);
     break;
    case ResourceAction::Sleep:result.maySleep=true;break;
@@ -143,8 +142,6 @@ inline ResourceFlow resourceFlow(const std::vector<ResourceBlock> &blocks,unsign
  // be summarized as safe for a caller already holding the same resource.
  std::set_difference(result.touched.begin(),result.touched.end(),result.required.begin(),result.required.end(),
   std::inserter(result.excluded,result.excluded.end()));
- for(auto &token:result.required)if(result.excluded.count(token))
-  result.errors.push_back("contradictory source entry requirements: "+token);
  // Keep every release, even when reacquisition restores the exit set. The
  // P7/F7 consumer must not mistake balance for continuous borrowed lifetime.
  for(auto id:reachable)for(auto &a:graph.at(id)->actions)

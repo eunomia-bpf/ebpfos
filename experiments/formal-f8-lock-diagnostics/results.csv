@@ -1,0 +1,8 @@
+check,verdict,seconds,evidence,scope
+old diagnostic source control,regressions reproduced,0.75,results/verifier-f8-lock-diagnostics/before.log;results/verifier-f8-lock-diagnostics/before-checker.log,Held assertion unresolved; held-once and not-held duties omitted; old missing-duty certificates accepted
+old pointwise absence solver control,false contradiction reproduced,,results/verifier-f8-lock-diagnostics/pointwise-before.log,Release followed by absence incorrectly conflicts with required entry ownership
+production source and final summary builds,pass,,results/verifier-f8-lock-diagnostics/build-source.log;results/verifier-f8-lock-diagnostics/build-pointwise.log,Existing shared compiler commands; earlier build-effects retained
+focused source/context units,pass,7.46,results/verifier-f8-lock-diagnostics/unit.log,Typed direct/nested diagnostics; read mode; missing scopes; held exclusions; post-release absence; unchanged LLVM
+resource-flow controls,pass,,results/verifier-f8-lock-diagnostics/resource-flow.log;results/verifier-f8-lock-diagnostics/resource-flow.exit,Pointwise absence after release; entry conflict and still-held exclusions refuse
+existing Lean resource model,pass,,results/verifier-f8-lock-diagnostics/lean.log,Focused Core.DerivedResources target; exclusions were already specified at each source point
+generated diagnostic and prior contract/sharing certificates in KVM,pass,15.07,results/verifier-f8-lock-diagnostics/kvm.log,Unchanged C checker; valid ownership/absence accepted and missing ownership refused; no source/BPF body executes
