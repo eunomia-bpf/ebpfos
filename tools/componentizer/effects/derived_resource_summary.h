@@ -1,0 +1,239 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "derived_resource_flow.h"
+#include <llvm/Support/JSON.h>
+#include <functional>
+namespace ebpfos::contexts {
+namespace J=llvm::json;
+inline J::Value scopedResource(const J::Value &v,const std::string &unit) {
+ auto *o=v.getAsObject();if(!o)return J::Value(v);J::Object copy(*o);
+ if(o->getString("root")=="global" && o->getBoolean("internal").value_or(false) && !o->getString("unit"))copy["unit"]=unit;
+ for(auto key:{"base","operand"})if(auto *p=o->get(key))copy[key]=scopedResource(*p,unit);
+ return std::move(copy);
+}
+// These are Linux context classes, not lists of functions or objects. An
+// unrecognized class grants no blocking or lifetime capability.
+inline llvm::StringRef resourceKind(const J::Value &v) {
+ auto *o=v.getAsObject();auto *t=o?o->getObject("type"):nullptr;
+ auto record=t?t->getString("record").value_or(""):llvm::StringRef{};
+ if(record=="raw_spinlock" || record=="spinlock")return "spin";
+ if(record=="mutex")return "mutex";
+ if(record=="__ctx_lock_RCU" || record=="__ctx_lock_RCU_BH" || record=="__ctx_lock_RCU_SCHED")return "rcu";
+ return "unresolved";
+}
+struct SourceResourceFunction {
+ std::string unit,id;
+ const J::Object *source;
+};
+// Resource equality is structural. Display types and locations do not make
+// aliases distinct; file-local storage retains its declaration and unit.
+inline std::string resourceIdentity(const J::Value &value,const std::string &unit) {
+ auto *o=value.getAsObject();if(!o)return {};
+ auto root=o->getString("root").value_or("");
+ if(root=="argument") {
+  auto n=o->getInteger("index");return n && *n>=0?"arg:"+std::to_string(*n):"";
+ }
+ if(root=="global") {
+  auto name=o->getString("name");if(!name || name->empty())return {};
+  auto *type=o->getObject("type");
+  if(type && type->getBoolean("pointer").value_or(false) && resourceKind(value)!="rcu")return {};
+  return "global:"+(o->getBoolean("internal").value_or(false)?o->getString("unit").value_or(unit).str()+":"+o->getString("source").value_or("").str()+":":"")+name->str();
+ }
+ auto part=[&](llvm::StringRef key){auto *v=o->get(key);return v?resourceIdentity(*v,unit):std::string{};};
+ if(root=="member") {
+  auto *type=o->getObject("type");
+  if(type && type->getBoolean("pointer").value_or(false))return {};
+  auto base=part("base");auto field=o->getString("field");
+  return base.empty() || !field?"":base+(o->getBoolean("arrow").value_or(false)?"->":".")+field->str();
+ }
+ if(root=="unary" && o->getString("operation")=="&") {
+  auto operand=part("operand");return operand.empty()?"":"&("+operand+")";
+ }
+ // Casts, loaded pointer aliases, variable indices and arithmetic need a
+ // value-flow proof. Never turn their spelling into a new ownership token.
+ return {};
+}
+inline J::Value bindResource(const J::Value &v,const J::Array &actuals) {
+ auto *o=v.getAsObject();if(!o)return J::Value(v);
+ if(o->getString("root")=="argument") {
+  auto n=o->getInteger("index");
+  if(!n || *n<0 || size_t(*n)>=actuals.size())return J::Object{{"root","unknown"}};
+  return J::Value(actuals[*n]);
+ }
+ J::Object copy(*o);
+ for(auto key:{"base","operand"})if(auto *p=o->get(key))copy[key]=bindResource(*p,actuals);
+ return std::move(copy);
+}
+struct ResourceStorage {std::string root;int64_t offset=0,bits=0;};
+inline ResourceStorage resourceStorage(const J::Value &v,const std::string &unit) {
+ auto *o=v.getAsObject();if(!o)return {};
+ auto root=o->getString("root").value_or("");ResourceStorage result;
+ if(root=="argument" || root=="global")result.root=resourceIdentity(v,unit);
+ else if(root=="unary" && o->getString("operation")=="&") {
+  auto *part=o->get("operand");return part?resourceStorage(*part,unit):ResourceStorage{};
+ } else if(root=="member") {
+  auto *part=o->get("base");auto offset=o->getInteger("offset_bits");
+  if(!part || !offset || *offset<0)return {};
+  result=resourceStorage(*part,unit);result.offset+=*offset;
+ } else return {};
+ if(auto *t=o->getObject("type"))result.bits=t->getInteger(t->getBoolean("pointer").value_or(false)?"pointee_bits":"bits").value_or(0);
+ return result;
+}
+struct ResourceSummary {
+ ResourceFlow flow;
+ std::vector<ResourceBlock> blocks;
+ std::map<std::string,J::Value> expressions;
+ // Ordered memory sites share the solver's state immediately before access.
+ J::Array accesses;
+};
+class SourceResources {
+ const std::vector<SourceResourceFunction> &functions;
+ std::function<std::vector<size_t>(size_t,const J::Object &)> resolve;
+ std::vector<unsigned> status;
+ std::vector<ResourceSummary> summaries;
+ ResourceAction action(ResourceSummary &s,llvm::StringRef operation,const J::Value &resource,
+                       const std::string &unit) {
+  auto scoped=scopedResource(resource,unit);auto name=resourceIdentity(scoped,unit);
+  if(!name.empty())s.expressions.emplace(name,std::move(scoped));
+  auto k=operation=="acquire"?ResourceAction::Acquire:operation=="release"?ResourceAction::Release:
+   operation=="require"?ResourceAction::Require:operation=="exclude"?ResourceAction::Exclude:ResourceAction::Unknown;
+  return {k,name,{}};
+ }
+ void call(size_t owner,const J::Object &e,ResourceSummary &s,std::vector<ResourceAction> &actions) {
+  auto targets=resolve(owner,e);auto *actuals=e.getArray("arguments");
+  if(targets.size()==1 && status[targets[0]]!=1 && actuals) {
+   const auto &callee=derive(targets[0]);
+   if(!callee.flow.complete){actions.push_back({ResourceAction::Unknown,{},{}});return;}
+   auto bind=[&](const std::string &token,llvm::StringRef op) {
+    auto found=callee.expressions.find(token);
+    if(found==callee.expressions.end()){actions.push_back({ResourceAction::Unknown,{},{}});return;}
+    auto bound=bindResource(found->second,*actuals);
+    // Globals keep their defining unit when translated into a caller.
+    auto a=action(s,op,bound,functions[owner].unit);
+    actions.push_back(std::move(a));
+   };
+   for(auto &t:callee.flow.required)bind(t,"require");
+   for(auto &t:callee.flow.excluded)bind(t,"exclude");
+   // A balanced release/reacquire invalidates an inherited lifetime. Preserve
+   // that intermediate loss instead of composing only the exit delta.
+   for(auto &t:callee.flow.invalidated)if(!callee.flow.released.count(t) && callee.flow.required.count(t)) {
+    bind(t,"release");bind(t,"acquire");
+   }
+   if(callee.flow.maySleep)actions.push_back({ResourceAction::Sleep,{},{}});
+   for(auto &t:callee.flow.released)bind(t,"release");
+   for(auto &t:callee.flow.acquired)bind(t,"acquire");
+   return;
+  }
+  // Only a source declaration's explicit primitive effect may describe an
+  // unavailable body. It is retained as a Native trust premise, not proved.
+  auto *effects=e.getArray("resource_effects");
+  if(!targets.empty() || !effects || effects->empty()) {
+   actions.push_back({ResourceAction::Unknown,{},{}});return;
+  }
+  for(auto &v:*effects) {
+   auto *effect=v.getAsObject();auto *resource=effect?effect->get("resource"):nullptr;
+   if(!resource){actions.push_back({ResourceAction::Unknown,{},{}});continue;}
+   actions.push_back(action(s,effect->getString("operation").value_or(""),*resource,functions[owner].unit));
+  }
+ }
+public:
+ SourceResources(const std::vector<SourceResourceFunction> &f,
+  std::function<std::vector<size_t>(size_t,const J::Object &)> r):functions(f),resolve(std::move(r)),status(f.size()),summaries(f.size()){}
+ const ResourceSummary &derive(size_t index) {
+  if(status[index]==2)return summaries[index];
+  status[index]=1;auto &s=summaries[index];const auto &f=functions[index];
+  auto *cfg=f.source->getObject("derived_cfg");auto *blocks=cfg?cfg->getArray("blocks"):nullptr;
+  if(!blocks || !cfg->getBoolean("complete").value_or(false)) {
+   s.flow.complete=false;s.flow.errors.push_back("source CFG unavailable");status[index]=2;return s;
+  }
+  for(auto &v:*blocks) {
+   auto *b=v.getAsObject();if(!b)continue;
+   auto id=b->getInteger("id");if(!id || *id<0)continue;
+   ResourceBlock block{unsigned(*id),{}, {}};
+   if(auto *edges=b->getArray("successors"))for(auto &next:*edges)
+    if(auto n=next.getAsInteger();n && *n>=0)block.successors.push_back(*n);
+   if(auto *events=b->getArray("events"))for(auto &v:*events) {
+    auto *e=v.getAsObject();if(!e){block.actions.push_back({ResourceAction::Unknown,{},{}});continue;}
+    auto op=e->getString("operation").value_or("");
+    if(op=="call")call(index,*e,s,block.actions);
+    else if(op=="assembly" || op=="implicit_cleanup")block.actions.push_back({ResourceAction::Unknown,{},{}});
+    else if(op=="load" || op=="store") {
+     s.accesses.push_back(J::Object{{"block",*id},{"action",int64_t(block.actions.size())},{"event",J::Object(*e)}});
+     auto *address=e->getObject("address");auto *type=address?address->getObject("type"):nullptr;
+     if(op=="store" && type && type->getBoolean("pointer").value_or(false))
+      block.actions.push_back({ResourceAction::Unknown,{},{}});
+    }
+   }
+   s.blocks.push_back(std::move(block));
+  }
+  s.flow=resourceFlow(s.blocks,cfg->getInteger("entry").value_or(-1));
+  std::set<int64_t> argumentRoots;bool globalRoot=false;
+  std::function<void(const J::Value &)> roots=[&](const J::Value &v) {
+   auto *o=v.getAsObject();if(!o)return;
+   if(o->getString("root")=="argument")if(auto index=o->getInteger("index"))argumentRoots.insert(*index);
+   globalRoot |= o->getString("root")=="global";
+   for(auto key:{"base","operand"})if(auto *part=o->get(key))roots(*part);
+  };
+  for(auto &[token,expression]:s.expressions)roots(expression);
+  if(argumentRoots.size()>1 || (!argumentRoots.empty() && globalRoot)) {
+   s.flow.complete=false;s.flow.errors.push_back("source resource roots may alias");
+  }
+  std::vector<ResourceStorage> storage;
+  for(auto &[token,expression]:s.expressions) {
+   auto here=resourceStorage(expression,f.unit);
+   for(auto &other:storage)if(!here.root.empty() && here.root==other.root && here.bits>0 && other.bits>0 &&
+     here.offset<other.offset+other.bits && other.offset<here.offset+here.bits) {
+    s.flow.complete=false;s.flow.errors.push_back("source resource storage overlaps");
+   }
+   storage.push_back(std::move(here));
+  }
+  for(auto &block:s.blocks)for(auto &a:block.actions) {
+   auto expression=s.expressions.find(a.resource);
+   if(a.kind==ResourceAction::Acquire && expression!=s.expressions.end() && resourceKind(expression->second)=="mutex")
+    s.flow.maySleep=true;
+  }
+  // Source diagnostic markers are preconditions even in configurations that
+  // omit their executable expansion. Conditional markers remain unresolved.
+  if(auto *effects=f.source->getArray("effects"))for(auto &v:*effects)if(auto *e=v.getAsObject()) {
+   auto effect=e->getString("effect").value_or("");
+   if(effect=="may_sleep")s.flow.maySleep=true;
+   else if(effect.starts_with("conditional_") || effect.starts_with("requires_")) {
+    s.flow.complete=false;s.flow.errors.push_back("source diagnostic requires ordered resource binding: "+effect.str());
+   }
+  }
+  status[index]=2;return s;
+ }
+};
+inline J::Array tokens(const std::set<std::string> &s) {J::Array a;for(auto &t:s)a.push_back(t);return a;}
+inline J::Object resourceSummaryJSON(const ResourceSummary &s) {
+ J::Array blocks,errors,accesses;J::Object kinds;
+ for(auto &[name,expression]:s.expressions)kinds[name]=resourceKind(expression).str();
+ for(auto &e:s.flow.errors)errors.push_back(e);
+ for(auto &b:s.blocks) {
+  J::Array actions,successors;
+  for(auto &a:b.actions)actions.push_back(J::Object{{"operation",a.kind==ResourceAction::Acquire?"acquire":a.kind==ResourceAction::Release?"release":
+   a.kind==ResourceAction::Require?"require":a.kind==ResourceAction::Exclude?"exclude":a.kind==ResourceAction::Sleep?"sleep":"unresolved"},{"resource",a.resource}});
+  for(auto n:b.successors)successors.push_back(n);
+  auto before=s.flow.before.find(b.id),after=s.flow.after.find(b.id);
+  blocks.push_back(J::Object{{"id",b.id},{"actions",std::move(actions)},{"successors",std::move(successors)},
+   {"before",before==s.flow.before.end()?J::Array{}:tokens(before->second)},
+   {"after",after==s.flow.after.end()?J::Array{}:tokens(after->second)}});
+ }
+ for(auto &v:s.accesses) {
+  auto site=*v.getAsObject();auto id=site.getInteger("block"),count=site.getInteger("action");
+  auto found=id?s.flow.before.find(*id):s.flow.before.end();
+  std::set<std::string> held=found==s.flow.before.end()?std::set<std::string>{}:found->second;
+  if(id && count)for(auto &b:s.blocks)if(b.id==*id)for(size_t i=0;i<size_t(*count) && i<b.actions.size();i++) {
+   auto &a=b.actions[i];
+   if(a.kind==ResourceAction::Acquire)held.insert(a.resource);
+   else if(a.kind==ResourceAction::Release)held.erase(a.resource);
+   else if(a.kind==ResourceAction::Unknown)held.clear();
+  }
+  site["held"]=tokens(held);site["complete"]=s.flow.complete && found!=s.flow.before.end();
+  accesses.push_back(std::move(site));
+ }
+ return J::Object{{"complete",s.flow.complete},{"required",tokens(s.flow.required)},{"excluded",tokens(s.flow.excluded)},
+  {"acquired",tokens(s.flow.acquired)},{"released",tokens(s.flow.released)},{"invalidated",tokens(s.flow.invalidated)},
+  {"may_sleep",s.flow.maySleep},{"kinds",std::move(kinds)},{"blocks",std::move(blocks)},{"accesses",std::move(accesses)},{"unresolved",std::move(errors)}};
+}
+} // namespace ebpfos::contexts

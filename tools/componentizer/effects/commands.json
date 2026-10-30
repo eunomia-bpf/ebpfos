@@ -41,5 +41,10 @@
   "report": {
     "kind": "python",
     "source": "report.py"
+  },
+  "build-derived-obligations": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-derived-obligations.sh"
   }
 }

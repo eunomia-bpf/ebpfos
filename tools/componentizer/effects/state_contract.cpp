@@ -26,6 +26,8 @@ using namespace llvm;
 static cl::opt<std::string> Input("input",cl::Required), BTF("btf",cl::Required),
  Spec("spec",cl::Required), Output("output",cl::Required);
 static cl::opt<bool> JSONOutput("json-output",cl::desc("Emit a runtime admission description"));
+static cl::opt<std::string> SourceObligations("source-obligations",cl::init(""),
+ cl::desc("Use the image source join's writer set and resource protocol"));
 static std::string str(const json::Object &o,StringRef key) {
  auto s=o.getString(key);if(!s)report_fatal_error("missing string "+key);return s->str();
 }
@@ -130,7 +132,33 @@ int main(int argc,char **argv) {
  auto buffer=MemoryBuffer::getFile(Spec);if(!buffer){errs()<<"missing spec\n";return 2;}
  auto value=json::parse((*buffer)->getBuffer());if(!value){errs()<<toString(value.takeError());return 2;}
  auto *spec=value->getAsObject();if(!spec)return 2;
- std::string symbol=str(*spec,"symbol"),object=str(*spec,"object"),record=str(*spec,"record"),protocol=str(*spec,"protocol");
+ std::string symbol=str(*spec,"symbol"),object=str(*spec,"object"),record=str(*spec,"record"),protocol;
+ if(SourceObligations.empty())protocol=str(*spec,"protocol");
+ else {
+  auto source=MemoryBuffer::getFile(SourceObligations);if(!source){errs()<<"missing source obligations\n";return 2;}
+  auto parsed=json::parse((*source)->getBuffer());
+  if(!parsed){errs()<<toString(parsed.takeError());return 2;}
+  auto *document=parsed->getAsObject();auto *types=document?document->getArray("types"):nullptr;
+  if(!types){errs()<<"missing source type users\n";return 2;}
+  const json::Object *derived=nullptr;
+  for(auto &value:*types)if(auto *type=value.getAsObject();type && type->getString("name")==record) {
+   auto *candidate=type->getObject("derived_protocol");
+   if(!candidate || !candidate->getBoolean("complete").value_or(false) ||
+      !candidate->getBoolean("memory_users_complete").value_or(false)) {
+    errs()<<"unresolved source resource or lifetime protocol\n";return 1;
+   }
+   if(derived && json::Value(json::Object(*derived))!=json::Value(json::Object(*candidate))) {
+    errs()<<"ambiguous source type protocol\n";return 1;
+   }
+   derived=candidate;
+  }
+  if(!derived){errs()<<"missing derived source protocol\n";return 1;}
+  protocol=str(*derived,"protocol");
+  auto *functions=derived->getArray("functions");if(!functions || functions->empty())return 1;
+  // The source image, rather than a per-type owner list, supplies every
+  // discovered user. Caller resource/control footprints are in protocol.
+  (*spec)["functions"]=json::Array(*functions);
+ }
  if(!identifier(symbol))return 2;
  auto *b=btf__parse(BTF.c_str(),nullptr);if(!b){errs()<<"cannot parse BTF\n";return 2;}
  int id=btf__find_by_name_kind(b,record.c_str(),BTF_KIND_STRUCT);
@@ -160,9 +188,26 @@ int main(int argc,char **argv) {
  }
  std::sort(fields.begin(),fields.end(),[](const Field &a,const Field &b){return a.offset<b.offset;});
  std::set<std::string> seen;
+ std::set<Function *> selected;
+ std::vector<Function *> bodies;
  for(auto &item:*functions) {
   auto name=item.getAsString();if(!name || !seen.insert(name->str()).second)return 2;
-  auto *function=module->getFunction(*name);
+  bool found=false;
+  for(auto &function:*module) {
+   auto *source=function.getSubprogram();
+   // Source names can describe several private bodies after LLVM linking
+   // or specialization. Check all emitted copies; a renamed writer cannot
+   // disappear from the source-derived shared-state contract.
+   bool matches=function.getName()==*name || (!SourceObligations.empty() && source &&
+       (source->getName()==*name || source->getLinkageName()==*name));
+   if(!matches)continue;
+   found=true;
+   if(selected.insert(&function).second)bodies.push_back(&function);
+  }
+  if(!found)return 1;
+ }
+ for(auto *function:bodies) {
+  auto name=function->getName();
   if(!function || function->isDeclaration() || function->arg_empty() || function->isVarArg() ||
      !function->getArg(0)->getType()->isPointerTy() || function->getArg(0)->hasStructRetAttr())return 1;
   // Match source argument identity and complete allocation size to native BTF.
@@ -171,7 +216,7 @@ int main(int argc,char **argv) {
   auto *debug=pointer?dyn_cast_or_null<DICompositeType>(pointer->getBaseType()):nullptr;
   if(types.size()!=function->arg_size()+1 || !debug || debug->getName()!=record ||
      debug->getSizeInBits()!=type->size*8ULL) {
-   errs()<<"source/BTF argument layout differs: "<<*name<<'\n';return 1;
+   errs()<<"source/BTF argument layout differs: "<<name<<'\n';return 1;
   }
   // These are analysis-only assumptions from the entry contract. Every
   // store is subsequently checked, making the range inductive between reads.
@@ -194,13 +239,13 @@ int main(int argc,char **argv) {
     address=store->getPointerOperand();stored=store->getValueOperand();scalar=stored->getType();
    } else if(instruction.mayReadOrWriteMemory() || instruction.mayHaveSideEffects()) {
     if(isa<ReturnInst>(instruction) || isa<BranchInst>(instruction) || isa<SwitchInst>(instruction))continue;
-    errs()<<"uncovered effect in "<<*name<<": "<<instruction<<'\n';return 1;
+    errs()<<"uncovered effect in "<<name<<": "<<instruction<<'\n';return 1;
    } else continue;
    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,module->getDataLayout());
    if(base!=function->getArg(0) || !scalar->isIntegerTy() || offset<0)return 1;
    Field *match=nullptr;
    for(auto &f:fields)if(f.offset==uint64_t(offset) && f.bits==scalar->getIntegerBitWidth())match=&f;
-   if(!match){errs()<<"undeclared field access in "<<*name<<'\n';return 1;}
+   if(!match){errs()<<"undeclared field access in "<<name<<'\n';return 1;}
    // Compare the accessed source member's name/offset/type, rather than trusting
    // equal whole-record sizes to imply the same layout.
    bool agrees=false;

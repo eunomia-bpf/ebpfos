@@ -1,0 +1,317 @@
+"""Configured source facts are image inputs, never pre-compiler refusal gates."""
+import json
+import os
+import subprocess
+from pathlib import Path
+
+import pytest
+from tests.toolchain import build
+
+ROOT = Path(__file__).resolve().parents[2]
+
+SOURCE = r'''
+struct state { unsigned value; unsigned references; };
+struct file_operations { long (*unlocked_ioctl)(struct state *); };
+enum hrtimer_mode { HRTIMER_MODE_SOFT = 4, HRTIMER_MODE_HARD = 8 };
+extern void timer_init_key(void *, void (*)(void *), unsigned);
+extern void hrtimer_setup(void *, void (*)(void *), int, enum hrtimer_mode);
+extern void request_nmi(int, void (*)(void *), int, const char *, void *);
+extern void spin_lock(void *);
+extern void spin_unlock(void *);
+extern long second_unit(struct state *);
+static long task(struct state *s) { spin_lock(s); s->value=3; spin_unlock(s); return second_unit(s); }
+static const struct file_operations table = { .unlocked_ioctl=task };
+static unsigned guard;
+static void soft(void *s) { spin_lock(s); guard++; spin_unlock(s); }
+static void hard(void *s) { soft(s); }
+static void nmi(void *s) { soft(s); }
+static void late_boot(void *s) { soft(s); }
+static void (*init)(void *) __attribute__((section(".initcall6.init"),used))=late_boot;
+void registrations(void *p) {
+ timer_init_key(p,soft,0);
+ hrtimer_setup(p,hard,0,HRTIMER_MODE_HARD);
+ request_nmi(0,nmi,0,"test",p);
+}
+const struct file_operations *expose(void) { return &table; }
+'''
+
+
+@pytest.fixture(scope='module')
+def artifacts(tmp_path_factory):
+    work = tmp_path_factory.mktemp('derived-obligations')
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    paths = []
+    for name, source in [('first', SOURCE), ('second', 'struct state { unsigned value; unsigned references; }; long second_unit(struct state *s) { if (s->value) return second_unit(s); return s->value; }')]:
+        src = work / (name + '.c')
+        src.write_text(source)
+        facts = work / (name + '.json')
+        subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
+                        '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
+                        '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts,
+                        src], check=True)
+        paths.append(facts)
+    obj = work / 'types.o'
+    subprocess.run(['clang-18', '-O1', '-g', '-c', work/'first.c', '-o', obj], check=True)
+    subprocess.run(['pahole', '-J', obj], check=True)
+    out, header = work/'derived.json', work/'entries.h'
+    subprocess.run([tool, '--btf', obj, '--output', out, '--entry-header', header,
+                    *[arg for path in paths for arg in ['--source-facts', path]]], check=True)
+    for name, extra in [('plain', []), ('observed', ['-Xclang', '-load', '-Xclang', plugin,
+            '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects'])]:
+        subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', work/'first.c',
+                        *extra, '-o', work/(name+'.bc')], check=True)
+    subprocess.run(['llvm-diff-18', work/'plain.bc', work/'observed.bc'], check=True)
+    assert (work/'observed.bc.source-facts.json.types.json').exists()
+    return work, json.loads(out.read_text())
+
+
+def test_all_contexts_and_cross_unit_calls_come_from_source_bindings(artifacts):
+    _, result = artifacts
+    functions = {row['name']: row for row in result['functions']}
+    assert functions['task']['contexts'] == ['task']
+    assert functions['second_unit']['contexts'] == ['task']
+    assert functions['second_unit']['id'] in functions['second_unit']['callees']
+    assert functions['hard']['contexts'] == ['hardirq']
+    assert functions['nmi']['contexts'] == ['nmi']
+    assert functions['late_boot']['contexts'] == ['boot']
+    assert set(functions['soft']['contexts']) == {'softirq', 'hardirq', 'nmi', 'boot'}
+    assert any(row['reason'] == 'source body unavailable' and row['callee'] == 'spin_lock'
+               for row in result['unresolved'])
+
+
+def test_ordered_cfg_and_type_users_are_retained(artifacts):
+    _, result = artifacts
+    task = next(row for row in result['functions'] if row['name'] == 'task')
+    cfg = task['source']['derived_cfg']
+    assert cfg['complete']
+    events = [event for block in cfg['blocks'] for event in block['events']]
+    operations = [event['operation'] for event in events]
+    assert 'store' in operations
+    assert [event['callee'] for event in events if event['operation'] == 'call'] == [
+        'spin_lock', 'spin_unlock', 'second_unit']
+    record = next(row for row in result['types'] if row['name'] == 'state' and 'fields' in row)
+    assert record['shape_btf_ids']
+    field = next(row for row in record['fields'] if row['name'] == 'value')
+    assert any(user['operation'] == 'store' and user['function'] == task['id'] for user in field['source_users'])
+    assert any(row['name'] == 'guard' and row['zero_initialized'] for row in result['globals'])
+
+
+def test_build_directory_intake_covers_all_units_once(artifacts):
+    work, _ = artifacts
+    # Reuse real Clang facts in a nested configured build, including an
+    # overlapping root and explicit input. Companion files are not units.
+    root = work/'configured-build'
+    for name in ['first', 'second']:
+        target = root/name/'unit.o.source-facts.json'
+        target.parent.mkdir(parents=True)
+        target.write_bytes((work/(name+'.json')).read_bytes())
+        Path(str(target)+'.types.json').write_bytes((work/(name+'.json.types.json')).read_bytes())
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    out = work/'directory-derived.json'
+    subprocess.run([tool, '--btf', work/'types.o', '--output', out,
+                    '--source-facts-root', root, '--source-facts-root', root/'first',
+                    '--source-facts', root/'first/unit.o.source-facts.json'], check=True)
+    result = json.loads(out.read_text())
+    functions = result['functions']
+    assert len({row['id'] for row in functions}) == len(functions)
+    assert sorted(row['name'] for row in functions) == sorted(row['name'] for row in artifacts[1]['functions'])
+    second = next(row for row in functions if row['name'] == 'second_unit')
+    assert second['contexts'] == ['task']
+
+
+def test_resource_solver_covers_loops_joins_and_lifetime_loss(tmp_path):
+    binary = tmp_path/'resource-flow'
+    subprocess.run(['clang++-18', '-std=c++17', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'tools/componentizer/effects/test_derived_resource_flow.cpp',
+                    '-o', binary], check=True)
+    subprocess.run([binary], check=True)
+
+
+def test_resource_summaries_bind_source_arguments_across_units(artifacts):
+    work, _ = artifacts
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    declarations = '''
+struct raw_spinlock { int state; };
+struct object { struct raw_spinlock guard; unsigned value; };
+extern void acquire(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_acquire:p")));
+extern void release(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_release:p")));
+extern void hold(struct raw_spinlock *p);
+extern void unhold(struct raw_spinlock *p);
+'''
+    sources = [declarations+'''
+void hold(struct raw_spinlock *p) { acquire(p); }
+void unhold(struct raw_spinlock *p) { release(p); }
+void recreate(struct raw_spinlock *p) { release(p); acquire(p); }
+''', declarations+'''
+extern void recreate(struct raw_spinlock *p);
+void balanced(struct object *p) { hold(&p->guard); p->value=1; unhold(&p->guard); }
+void loop(struct object *p, int n) { while(n--) { hold(&p->guard); p->value=1; unhold(&p->guard); } }
+void conditional(struct object *p, int n) { if(n) hold(&p->guard); p->value=1; unhold(&p->guard); }
+void caller_recreate(struct raw_spinlock *p) { recreate(p); }
+void rebind(struct raw_spinlock *p, struct raw_spinlock *q) { acquire(p); p=q; release(p); }
+void two_roots(struct raw_spinlock *p, struct raw_spinlock *q) { acquire(p); acquire(q); release(q); release(p); }
+void aliases(struct object *p) { struct raw_spinlock *q=&p->guard; hold(q); unhold(q); }
+struct file_operations { void (*run)(struct object *); };
+const struct file_operations resource_operations = { .run = balanced };
+''']
+    paths = []
+    for i, source in enumerate(sources):
+        src, facts = work/f'resources-{i}.c', work/f'resources-{i}.json'
+        src.write_text(source)
+        subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
+                        '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
+                        '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts,
+                        src], check=True)
+        paths.append(facts)
+    out = work/'resource-derived.json'
+    subprocess.run([tool, '--btf', work/'types.o', '--output', out,
+                    *[arg for path in paths for arg in ['--source-facts', path]]], check=True)
+    result = json.loads(out.read_text())
+    rows = {r['name']: r['resources'] for r in result['functions']}
+    for name in ['balanced', 'loop']:
+        assert rows[name]['complete'], rows[name]
+        assert not rows[name]['required'] and not rows[name]['acquired']
+        assert rows[name]['excluded'] == ['&(arg:0->guard)']
+    assert rows['hold']['acquired'] == ['arg:0']
+    assert rows['unhold']['required'] == rows['unhold']['released'] == ['arg:0']
+    assert rows['caller_recreate']['required'] == rows['caller_recreate']['invalidated'] == ['arg:0']
+    assert not rows['conditional']['complete']
+    # Two unsupported local pointer spellings must never fabricate distinct
+    # ownership tokens or erase an alias obligation.
+    assert not rows['aliases']['complete']
+    assert not rows['rebind']['complete']
+    assert not rows['two_roots']['complete']
+    site = next(r for r in rows['balanced']['accesses'] if r['event']['operation'] == 'store')
+    block = next(b for b in rows['balanced']['blocks'] if b['id'] == site['block'])
+    assert [a['operation'] for a in block['actions']][:2] == ['exclude', 'acquire']
+    assert site['held'] == ['&(arg:0->guard)']
+    assert rows['balanced']['kinds'] == {'&(arg:0->guard)': 'spin'}
+    assert rows['balanced']['certificates']
+    import ctypes
+    from runtime.link.context_contract import admit
+    library = work/'source-context-check.so'
+    subprocess.run(['clang-18', '-std=gnu11', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    # Admission starts at automatically discovered bindings and checks their
+    # complete source closure. Unreached diagnostics do not gate this link.
+    admit(library, result)
+    import copy
+    invalid = copy.deepcopy(result)
+    row = next(r for r in invalid['functions'] if r['name'] == 'hold')
+    row['resources']['complete'] = False
+    with pytest.raises(OSError, match='unresolved source context obligations'):
+        admit(library, invalid)
+    unsafe = copy.deepcopy(result)
+    row = next(r for r in unsafe['functions'] if r['name'] == 'balanced')
+    for variant in row['resources']['certificates']:
+        variant['functions'][0]['blocks'][0]['steps'].append({'operation': 'sleep'})
+    with pytest.raises(OSError, match='atomic context'):
+        admit(library, unsafe)
+
+
+def test_f7_takes_all_scalar_source_users_and_derives_its_protocol(artifacts):
+    import ctypes
+    from runtime.link.state_contract import admit as admit_state
+    work, _ = artifacts
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    state_tool = build('effects/state_contract.cpp')
+    summaries = []
+    for label, mask in [('original', 7), ('peer', 3)]:
+        source, facts = work/(label+'-state.c'), work/(label+'-state.source-facts.json')
+        source.write_text('struct shared { unsigned value, other; };\n'
+                          'void first(struct shared *p, unsigned v) { p->value = v & '+str(mask)+'; }\n'
+                          'void second(struct shared *p) { p->other = 3; }\n')
+        obj, ir = source.with_suffix('.o'), source.with_suffix('.bc')
+        subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source, '-o', ir,
+                        '-Xclang', '-load', '-Xclang', plugin,
+                        '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
+                        '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts], check=True)
+        subprocess.run(['clang-18', '-O1', '-g', '-c', source, '-o', obj], check=True)
+        subprocess.run(['pahole', '-J', obj], check=True)
+        derived = work/(label+'-state.derived.json')
+        subprocess.run([tool, '--btf', obj, '--source-facts', facts, '--output', derived], check=True)
+        document = json.loads(derived.read_text())
+        record = next(r for r in document['types'] if r['name'] == 'shared')
+        assert record['derived_protocol']['memory_users_complete']
+        assert record['derived_protocol']['functions'] == ['first', 'second']
+        # No per-type function list or owner-provided protocol is supplied.
+        spec = dict(symbol=label, object='shared-state', record='shared', fields=[
+            dict(name=name, meaning=name, minimum='0', maximum='7') for name in ['value', 'other']])
+        declaration, out = work/(label+'-state.spec.json'), work/(label+'-state.contract.json')
+        declaration.write_text(json.dumps(spec))
+        command = [state_tool, '--input', ir, '--btf', obj, '--spec', declaration,
+                   '--source-obligations', derived, '--json-output', '--output', out]
+        subprocess.run(command, check=True)
+        summaries.append(json.loads(out.read_text()))
+        # A writer cannot be hidden by omitting its field or selecting only
+        # another source function. The source join supplies both users.
+        spec['functions'] = ['first']
+        spec['fields'] = spec['fields'][:1]
+        declaration.write_text(json.dumps(spec))
+        refused = subprocess.run(command, capture_output=True)
+        assert refused.returncode and b'undeclared field access' in refused.stderr
+        # Raw pointer aliases are beyond this direct scalar-user proof.
+        # Preserve the missing fact rather than trusting the producer label.
+        record['derived_protocol']['memory_users_complete'] = False
+        derived.write_text(json.dumps(document))
+        refused = subprocess.run(command, capture_output=True)
+        assert refused.returncode and b'unresolved source resource or lifetime protocol' in refused.stderr
+    assert summaries[0]['protocol'] == summaries[1]['protocol']
+    library = work/'derived-state-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/state_contract.c', '-o', library], check=True)
+    admit_state(ctypes.CDLL(str(library), use_errno=True), [summaries])
+
+
+@pytest.fixture(scope="module")
+def private_writer_contract(artifacts):
+    work, _ = artifacts
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    state_tool = build('effects/state_contract.cpp')
+    facts, modules = [], []
+    for label, mask in [('low', 7), ('high', 255)]:
+        source = work/(label+'-private.c')
+        source.write_text('struct shared { unsigned value; };\n'
+                          '__attribute__((used,noinline)) static void writer(struct shared *p, unsigned v)'
+                          ' { p->value = v & '+str(mask)+'; }\n')
+        sidecar, ir = source.with_suffix('.json'), source.with_suffix('.bc')
+        subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source, '-o', ir,
+                        '-Xclang', '-load', '-Xclang', plugin,
+                        '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
+                        '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', sidecar], check=True)
+        facts.append(sidecar)
+        modules.append(ir)
+    linked = work/'private-writers.bc'
+    subprocess.run(['llvm-link-18', *modules, '-o', linked], check=True)
+    obj = work/'private-writers.o'
+    subprocess.run(['clang-18', '-O1', '-g', '-c', work/'low-private.c', '-o', obj], check=True)
+    subprocess.run(['pahole', '-J', obj], check=True)
+    derived = work/'private-writers.derived.json'
+    subprocess.run([tool, '--btf', obj, '--output', derived,
+                    *[arg for path in facts for arg in ['--source-facts', path]]], check=True)
+    spec, out = work/'private-writers.spec.json', work/'private-writers.contract.json'
+    spec.write_text(json.dumps(dict(symbol='copies', object='shared-state', record='shared', fields=[
+        dict(name='value', meaning='value', minimum='0', maximum='7')])))
+    subprocess.run([state_tool, '--input', linked, '--btf', obj, '--spec', spec,
+                    '--source-obligations', derived, '--json-output', '--output', out], check=True)
+    summary = json.loads(out.read_text())
+    return work, summary
+
+
+def test_f7_checks_every_linked_copy_of_a_private_source_writer(private_writer_contract):
+    work, summary = private_writer_contract
+    # LLVM keeps the source name in debug information while renaming the
+    # second internal body. Every emitted copy must contribute its writes.
+    assert summary['fields'][0]['write_max'] == '255', summary
+    import ctypes
+    from runtime.link.state_contract import admit as admit_state
+    library = work/'private-state-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/state_contract.c', '-o', library], check=True)
+    with pytest.raises(OSError):
+        admit_state(ctypes.CDLL(str(library), use_errno=True), [[summary, summary]])

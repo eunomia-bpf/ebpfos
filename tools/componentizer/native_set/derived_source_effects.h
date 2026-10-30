@@ -1,0 +1,108 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "derived_source_cfg.h"
+#include <clang/Lex/Lexer.h>
+#include <llvm/ADT/StringExtras.h>
+namespace ebpfos::contexts {
+// Bind source contract expressions to declarations. BTF context tags contain
+// C spelling rather than ASTs when WARN_CONTEXT_ANALYSIS is disabled. Accept
+// the direct identifier form here; complex forms stay explicit, never grants.
+inline J::Object taggedResource(ASTContext &c,const FunctionDecl *function,llvm::StringRef expression) {
+ auto text=expression.trim();
+ const ValueDecl *declaration=nullptr;
+ for(auto *p:function->parameters())if(p->getName()==text)declaration=p;
+ if(!declaration) {
+  auto name=DeclarationName(&c.Idents.get(text));
+  auto lookup=function->getDeclContext()->lookup(name);
+  for(auto *d:lookup)if(auto *v=dyn_cast<ValueDecl>(d)) {
+   if(declaration && declaration!=v)return J::Object{{"root","unknown"},{"expression",text.str()}};
+   declaration=v;
+  }
+ }
+ if(!declaration)return J::Object{{"root","unknown"},{"expression",text.str()}};
+ // The spelling must be exactly one C identifier, not a fallback to a
+ // declaration whose display text only happens to resemble an expression.
+ for(char ch:text)if(!(llvm::isAlnum(ch) || ch=='_'))return J::Object{{"root","unknown"},{"expression",text.str()}};
+ auto *reference=DeclRefExpr::Create(c,NestedNameSpecifierLoc(),SourceLocation(),const_cast<ValueDecl *>(declaration),false,
+     declaration->getLocation(),declaration->getType(),VK_LValue);
+ return value(c,reference,function);
+}
+inline J::Value substituteResource(const J::Value &expression,const J::Array &actuals) {
+ auto *object=expression.getAsObject();if(!object)return J::Value(expression);
+ if(object->getString("root")=="argument") {
+  auto index=object->getInteger("index");
+  if(!index || *index<0 || size_t(*index)>=actuals.size())return J::Object{{"root","unknown"},{"reason","source parameter binding unavailable"}};
+  return J::Value(actuals[*index]);
+ }
+ J::Object bound(*object);
+ for(auto key:{"base","operand","left","right","index_value"})if(auto *part=object->get(key))bound[key]=substituteResource(*part,actuals);
+ return std::move(bound);
+}
+inline J::Array declaredResources(const FunctionDecl *function) {
+ auto &c=function->getASTContext();J::Array effects;
+ auto add=[&](llvm::StringRef operation,bool shared,J::Object resource,llvm::StringRef origin) {
+  effects.push_back(J::Object{{"operation",operation.str()},{"shared",shared},{"resource",std::move(resource)},
+    {"origin",origin.str()},{"source",location(c,function->getLocation())}});
+ };
+ // Prefer semantic Clang attributes if present. BTF copies of those same
+ // attributes must not turn one acquisition into two acquisitions.
+ bool semantic=false;
+ for(auto *attr:function->attrs()) {
+  if(auto *a=dyn_cast<AcquireCapabilityAttr>(attr)) {semantic=true;for(auto *e:a->args())add("acquire",a->isShared(),value(c,e,function),"clang capability");}
+  if(auto *a=dyn_cast<ReleaseCapabilityAttr>(attr)) {semantic=true;for(auto *e:a->args())add("release",a->isShared(),value(c,e,function),"clang capability");}
+  if(auto *a=dyn_cast<RequiresCapabilityAttr>(attr)) {semantic=true;for(auto *e:a->args())add("require",a->isShared(),value(c,e,function),"clang capability");}
+  if(auto *a=dyn_cast<LocksExcludedAttr>(attr)) {semantic=true;for(auto *e:a->args())add("exclude",false,value(c,e,function),"clang capability");}
+  if(auto *a=dyn_cast<TryAcquireCapabilityAttr>(attr)) {
+   semantic=true;
+   for(auto *e:a->args())effects.push_back(J::Object{{"operation","try_acquire"},{"resource",value(c,e,function)},
+    {"success",value(c,a->getSuccessValue(),function)},{"source",location(c,function->getLocation())}});
+  }
+ }
+ if(!semantic)for(auto *attr:function->specific_attrs<BTFDeclTagAttr>()) {
+  auto tag=attr->getBTFDeclTag();
+  for(auto operation:{"acquire","release","require","require_shared","exclude","try_acquire"}) {
+   std::string prefix="context_"+std::string(operation)+":";
+   if(!tag.starts_with(prefix))continue;
+   auto expression=tag.drop_front(prefix.size());
+   if(llvm::StringRef(operation)=="try_acquire") {
+    effects.push_back(J::Object{{"operation","unresolved"},{"reason","conditional context tag requires return-path binding"},{"annotation",tag.str()}});
+   } else add(llvm::StringRef(operation)=="require_shared"?"require":operation,llvm::StringRef(operation)=="require_shared",
+       taggedResource(c,function,expression),"source BTF context tag");
+  }
+ }
+ return effects;
+}
+inline J::Object resourceCFG(FunctionDecl *function) {
+ auto graph=cfg(function);auto &c=function->getASTContext();
+ struct Calls : SourceWalk {
+  ASTContext &context;const FunctionDecl *owner;
+  std::map<std::string,J::Array> contracts;
+  std::set<std::string> ambiguous;
+  Calls(ASTContext &c,const FunctionDecl *f):context(c),owner(f){}
+  static std::string key(const J::Object &event) {
+   std::string encoded;llvm::raw_string_ostream out(encoded);
+   out<<event.getString("callee").value_or("")<<':'<<J::Value(*event.get("result"))<<':'<<J::Value(*event.get("arguments"));return encoded;
+  }
+  bool visitStmt(Stmt *s)override {
+   auto *call=dyn_cast<CallExpr>(s);if(!call || !call->getDirectCallee())return true;
+   J::Array args;for(auto *a:call->arguments())args.push_back(value(context,a,owner));
+   J::Object descriptor{{"callee",symbol(call->getDirectCallee())},{"result",value(context,call,owner)},{"arguments",J::Array(args)}};
+   auto effects=declaredResources(call->getDirectCallee());
+   for(auto &v:effects)if(auto *e=v.getAsObject())if(auto *resource=e->get("resource"))(*e)["resource"]=substituteResource(*resource,args);
+   auto id=key(descriptor);auto found=contracts.find(id);
+   if(found!=contracts.end() && J::Value(J::Array(found->second))!=J::Value(J::Array(effects)))ambiguous.insert(id);
+   else contracts[id]=std::move(effects);
+   return true;
+  }
+ } calls(c,function);
+ calls.TraverseStmt(function->getBody());
+ if(auto *blocks=graph.getArray("blocks"))for(auto &block:*blocks)if(auto *events=block.getAsObject()->getArray("events"))for(auto &v:*events) {
+  auto &event=*v.getAsObject();if(event.getString("operation")!="call")continue;
+  auto key=Calls::key(event);auto found=calls.contracts.find(key);
+  if(calls.ambiguous.count(key))event["resource_effects"]=J::Array{J::Object{{"operation","unresolved"},{"reason","ambiguous source call binding"}}};
+  else if(found!=calls.contracts.end())event["resource_effects"]=J::Array(found->second);
+ }
+ graph["declared_resources"]=declaredResources(function);
+ return graph;
+}
+} // namespace ebpfos::contexts

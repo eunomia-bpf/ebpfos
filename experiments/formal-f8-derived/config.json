@@ -1,0 +1,33 @@
+{
+  "item": "F8 derived obligations",
+  "lane": "VERIFIER",
+  "question": "Can whole-image source facts replace per-type owner obligations in P7 and F7 admission?",
+  "source_producer": "tools/componentizer/native_set/source_context_effects.cpp",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-inputs",
+  "build_directory": "/workspaces/VERIFIER-inputs/build",
+  "measurement": "No whole-image measurement; focused source and KVM checks only.",
+  "stage": "source graph and supported direct resource summaries; complete F8 remains open",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "kernel_btf": "/workspaces/ptview-inputs/vmlinux",
+  "kernel_commit": "765d0570f91dbc992406fa83b8534f383e6f3583",
+  "focused": "results/verifier-f8-takeover/source-complete-stable.log",
+  "kvm": "results/verifier-f8-takeover/kvm-contexts",
+  "formal": "results/verifier-f8-takeover/lean.log",
+  "make_test": "Coordinator owns the hourly full suite under operator rule change. Own queued make-resumed run stopped; interrupted full jobs have no pass claim. Focused unit/KVM and Lean checks pass.",
+  "takeover_validation": "results/fm-takeover",
+  "retained_predecessor_build": "/workspaces/formal-inputs/f8/build",
+  "guest_version": "Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-bjggn) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Thu Oct 29 17:57:56 UTC 2026",
+  "guest_image_sha256": "4614ffdc4138fe7da7af76978483884c64fff64c3cd4afa57267bd740d58bc0b",
+  "limitations": "KVM uses retained source-derived entry kinds and explicitly supplied resource contracts. Current source-derived resource certificates and scalar-user protocol integration have focused host checks. IRQ-save/reference acquisition, unknown effects, recursive resource summaries and arbitrary pointer aliases remain open; no complete automatic owner proof or coverage result.",
+  "private_writer_regression": {
+    "before": "results/verifier-f8-takeover/private-writer-before.log: reproduced omitted renamed private writer",
+    "fixed": "results/verifier-f8-takeover/source-tests-final.log: source controls pass",
+    "KVM": "results/verifier-f8-takeover/private-writer-kvm.log: static C metadata checker accepts the compatible contract and rejects the narrower invariant; no source writer executes"
+  },
+  "restart_setup": "The current container started at 08:26 UTC. User-site Python packages and Clang development headers were initially unavailable. Dependencies now live directly in the retained virtual environment; focused source retry passes once headers are available. Earlier setup errors are retained.",
+  "production_tools": {
+    "native_context_build": "results/verifier-f8-takeover/build-shared-contexts.log",
+    "derived_build": "results/verifier-f8-takeover/build-derived.log",
+    "focused": "results/verifier-f8-takeover/shared-tools-final.log"
+  }
+}

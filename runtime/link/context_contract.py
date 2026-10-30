@@ -108,6 +108,28 @@ def certificate(data):
 
 def admit(library, data):
     """Called after code loading; refusal changes no publication or code tier."""
+    if data.get('stage') == 'source-facts':
+        # The C++ source join derives certificates; this layer only marshals
+        # them into the existing C checker after the actual program loads.
+        # A partial source result cannot stand in for a complete certificate.
+        functions = {row['id']: row for row in data['functions']}
+        pending = [row['id'] for row in functions.values() if row['root_context_mask']]
+        if not pending:
+            raise OSError(errno.EPROTO, 'derived context graph has no source entry')
+        reached = set()
+        while pending:
+            identity = pending.pop()
+            if identity in reached:
+                continue
+            reached.add(identity)
+            row = functions[identity]
+            pending.extend(row['callees'])
+            facts = row['resources']
+            if not facts['complete'] or not row['contexts'] or not facts['certificates']:
+                raise OSError(errno.EPROTO, row['id'] + ': unresolved source context obligations')
+            for variant in facts['certificates']:
+                admit(library, variant)
+        return
     program, error = certificate(data), Error()
     check = library.rt_context_check
     check.argtypes = [C.POINTER(Program), C.POINTER(Error)]

@@ -993,3 +993,17 @@ The original owner supplies actual entry contexts, source/call coverage and
 resource identities. Opaque Native effects and code-generation correspondence
 remain premises. The [runtime certificate](../runtime/link/context_contract.md)
 uses the same rules; its C implementation is trusted rather than extracted.
+
+`Core/DerivedContext.lean` connects source bindings and their call graph to
+the context assignment: a closed finite assignment covers every reachable
+call, including recursion. The Clang producer and image join in
+[derived obligations](../runtime/link/derived_obligations.md) now supply source
+CFGs, field users and entry contexts; resource and lifetime inference for P7
+and F7 is still in progress. No per-type owner premise is claimed discharged
+by the source-facts stage alone.
+
+`Core/DerivedResources.lean` checks must-held resource requirements across source
+CFG edges and proves continuous protection when no reached action releases a
+token. The producer binds direct-call resource summaries and emits supported
+context certificates; unknown effects and aliases retain obligations. Source
+identity, CFG completeness and action transfer remain explicit proof premises.

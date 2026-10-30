@@ -1,0 +1,19 @@
+run,verdict,contexts,seconds,scope
+results/formal-f8-derived/kvm-source-1,passed,task;softirq;hardirq,16.628,loaded eBPF versions; original Native owner and declared Native effects
+results/fm-takeover/kvm-contexts-2,passed,task;softirq;hardirq,23.643,loaded eBPF versions; original Native owner and declared Native effects
+results/context-derived/kvm,passed,task;softirq;hardirq,7.544,loaded eBPF versions; original Native owner and declared Native effects
+results/verifier-f8-takeover/resource-unit.log,pass,host source/contract analysis,1.47,VERIFIER post-restart resource flow unit; Host-only solver check; F8 source derivation and KVM integration remain open
+results/verifier-f8-takeover/kvm-contexts,passed,task;softirq;hardirq,11.234,loaded eBPF versions; original Native owner and declared Native effects
+results/verifier-f8-takeover/source-tests.log,failed,host source/contract analysis,0.36,VERIFIER source setup; Missing scratch parent; no source check ran
+results/verifier-f8-takeover/source-tests-retry.log,pass,host source/contract analysis,42.25,"VERIFIER source graph and resource integration; 42.25 seconds; supported certificates and scalar source protocols, host-only"
+results/verifier-f8-takeover/lean.log,pass,Lean,,VERIFIER Lean source context and resource paths; Formal statements assume faithful source identities and transfer rules
+results/verifier-f8-takeover/private-writer-before.log,failed,host source regression,3.22,Confirmed private LLVM writer copy omitted from derived write range
+results/verifier-f8-takeover/source-tests-final.log,pass,host source regression,9.00,All matching emitted private source copies contribute their writes
+results/verifier-f8-takeover/private-writer-kvm.log,pass,KVM metadata checker,13.01,Generated compatible contract accepted; narrower invariant rejected; no source writer executes
+results/verifier-f8-takeover/source-complete.log,setup failed,host Python environment,,pytest unavailable; no source checks ran
+results/verifier-f8-takeover/source-complete-retry.log,setup errors,host Clang headers,9.06,Missing RecursiveASTVisitor.h during container environment restoration
+results/verifier-f8-takeover/source-complete-stable.log,pass,host source and state contracts,40.90,"Direct resource facts, all emitted private writer copies and original F7 controls"
+results/verifier-f8-takeover/build-shared-contexts.log,pass,shared compiler command,,Existing native-context build reused by F8 preparation
+results/verifier-f8-takeover/build-derived.log,pass,effects compiler command,,Production derived-obligations build with warnings treated as errors
+results/verifier-f8-takeover/shared-tools-final.log,pass,production source tools,7.87,Source graph/resource/private-copy controls using shared release-built tools
+results/verifier-f8-takeover/make-resumed.cancelled,stopped,coordinator-owned full suite,,Stopped own queued run under updated operator test workflow

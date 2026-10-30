@@ -3,6 +3,7 @@
 #include "../link/context_admission.h"
 #include "../link/component_version.h"
 #include "context_contract_fixture.h"
+#include "derived_contexts.h"
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
@@ -33,11 +34,24 @@ struct fixture_contract {
 static struct fixture_contract contracts[4];
 static const char *roots[]={"owner/task","owner/softirq","owner/hardirq"};
 static const char *methods[]={"f8_task","f8_softirq","f8_hardirq"};
+static void check(const char *,long,long);
+static enum rt_context_kind source_context(const char *name)
+{
+ unsigned mask=0;
+ for(size_t i=0;i<sizeof(rt_derived_entry_contexts)/sizeof(rt_derived_entry_contexts[0]);i++)
+  if(!strcmp(rt_derived_entry_contexts[i].name,name))mask|=rt_derived_entry_contexts[i].contexts;
+ check("derived_entry_context_found",mask!=0,1);
+ check("derived_entry_context_unique",mask && !(mask&(mask-1)),1);
+ for(unsigned kind=0;kind<=RT_CTX_BOOT;kind++)if(mask==(1U<<kind))return kind;
+ abort();
+}
 static void prepare_contract(struct fixture_contract *c,unsigned int mode)
 {
  memset(c,0,sizeof(*c));
  for(unsigned int ctx=0;ctx<3;ctx++) {
   size_t owner=ctx*5,version=owner+1,probe=owner+2,drop=owner+3,enter=owner+4;
+  static const char *callbacks[]={"control","soft_fn","hard_fn"};
+  enum rt_context_kind entry_context=source_context(callbacks[ctx]);
   c->saved[ctx]=FLAGS;
   c->held[ctx][0][OWNER]=1;c->held[ctx][0][MUTEX]=ctx==0;
   for(unsigned int s=1;s<6;s++) {
@@ -49,7 +63,7 @@ static void prepare_contract(struct fixture_contract *c,unsigned int mode)
    if(s==5)c->held[ctx][s][(mode==2 || mode==3)?RCU:BORROW]=0;
   }
   for(unsigned int s=0;s<6;s++)c->states[ctx][s]=(struct rt_context_state){
-   .kind=ctx==0?RT_CTX_TASK:ctx==1?RT_CTX_SOFTIRQ:RT_CTX_HARDIRQ,
+   .kind=entry_context,
    .sleepable=ctx==0,.irq_disabled=s>=2 || ctx==2,.held=c->held[ctx][s],
    .irq_stack=&c->saved[ctx],.irq_depth=s>=2};
   size_t count=0;

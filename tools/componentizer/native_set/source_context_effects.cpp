@@ -4,6 +4,7 @@
 // importer can bind an existing stock operation; unselected builds stay intact.
 #include "configured_source.h"
 #include "source_rcu_calls.h"
+#include "derived_source_effects.h"
 #include "clang/AST/Attr.h"
 #include "clang/AST/RecursiveASTVisitor.h"
 #include "clang/Frontend/CompilerInstance.h"
@@ -85,6 +86,7 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
   std::vector<MacroAlias> rcuAliases;
   std::map<const FunctionDecl *,int> rcuEffects;
   ebpfos::native_set::SourceRcuPreservation rcuPreservation;
+  std::unique_ptr<ebpfos::contexts::Entries> contextEntries;
   unsigned macroIndex=0;
   int rcuEffect(const FunctionDecl *callee) {
     auto *definition=callee->getDefinition();if(!definition)return 0;
@@ -311,22 +313,35 @@ public:
     auto location=sm.getExpansionLoc(f->getLocation());
     functions.push_back(llvm::json::Object{{"function",symbol(f)},{"source_name",f->getNameAsString()},
         {"file",sm.getFilename(location).str()},{"line",sm.getSpellingLineNumber(location)},
-        {"source_md5",digest(location)},{"forwarding_scope",forwardingScope(f)},
+        {"source_md5",digest(location)},{"internal",f->getStorageClass()==SC_Static},
+        {"forwarding_scope",forwardingScope(f)},
         {"calls",std::move(edges)},{"effects",std::move(effects)},{"annotations",std::move(annotations)},
-        {"rcu_call_sites",std::move(rcu.calls)}});
+        {"rcu_call_sites",std::move(rcu.calls)},{"derived_cfg",ebpfos::contexts::resourceCFG(f)},
+        {"entry_contexts",contextEntries->forFunction(f)}});
     return true;
   }
   void HandleTranslationUnit(ASTContext &context)override {
     if(state->output.empty())return;
+    contextEntries=std::make_unique<ebpfos::contexts::Entries>(context);
+    contextEntries->collect(context.getTranslationUnitDecl());
     TraverseDecl(context.getTranslationUnitDecl());std::error_code error;
     llvm::raw_fd_ostream out(state->output,error);if(error)llvm::report_fatal_error("cannot write source context effects");
     out<<llvm::json::Value(std::move(functions))<<'\n';
+    ebpfos::contexts::Types types(context);types.TraverseDecl(context.getTranslationUnitDecl());
+    llvm::raw_fd_ostream typeOutput(state->output+".types.json",error);
+    if(error)llvm::report_fatal_error("cannot write source type facts");
+    typeOutput<<llvm::json::Value(llvm::json::Object{{"records",std::move(types.records)},
+        {"globals",std::move(types.globals)}, {"entry_bindings",contextEntries->bindings()}})<<'\n';
   }
 };
 class Action:public PluginASTAction {
   std::shared_ptr<State> state=std::make_shared<State>();
-  bool ParseArgs(const CompilerInstance &,const std::vector<std::string>&args)override {
-    if(args.size()>1)return false;if(!args.empty())state->output=args[0];return true;
+  bool ParseArgs(const CompilerInstance &compiler,const std::vector<std::string>&args)override {
+    if(args.size()>1)return false;
+    if(!args.empty())state->output=args[0];
+    else if(!compiler.getFrontendOpts().OutputFile.empty() && compiler.getFrontendOpts().OutputFile!="-")
+      state->output=compiler.getFrontendOpts().OutputFile+".source-facts.json";
+    return true;
   }
   std::unique_ptr<ASTConsumer>CreateASTConsumer(CompilerInstance &compiler,llvm::StringRef)override {
     compiler.getPreprocessor().addPPCallbacks(std::make_unique<Macros>(state,compiler));

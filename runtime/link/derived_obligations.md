@@ -1,0 +1,52 @@
+# Derived obligations from configured source
+
+F8's source producer runs in the existing Clang source-context plugin. When
+Clang writes an object or LLVM module, the plugin writes
+`<output>.source-facts.json` and its `.types.json` companion. Explicit output
+arguments remain available for source-only tooling. No source function is
+selected or excluded by the producer, and no instruction is added to it.
+
+Each function retains its ordered source CFG, calls and arguments, loads,
+stores, local initializers, assembly sites, branch conditions and returns.
+The type companion retains source record layouts and global initializers.
+File-operation slots, timer/softirq registrations, IRQ/NMI registrations,
+threaded IRQ callbacks, syscall tables and initcall sections provide source
+entry contexts. A callback's name does not determine its context. Unknown
+hrtimer modes retain both interrupt possibilities.
+
+`effects build-derived-obligations` builds the image join. Pass every
+configured unit with `--source-facts`, or use `--source-facts-root` to read
+every compiler sidecar below a configured build directory automatically,
+along with the image `--btf` and `--output`. Overlapping roots and explicit
+inputs are joined once in deterministic path order.
+The join resolves calls across units and propagates source contexts through
+recursive call graphs without an iteration limit. It associates field users
+with their source types and records matching BTF shapes. These shape matches
+are not a complete representation or lifetime proof. Missing source bodies,
+indirect calls and unreached entry contexts stay explicit in `unresolved`.
+The join emits metadata and never chooses a code tier.
+
+The `source-facts` stage derives must-held resource states through source CFG
+joins and loops, binds exact direct-call summaries across units, and retains
+release/reacquire as a break in continuous lifetime protection. Explicit
+primitive declaration effects remain Native trust premises. Unknown effects,
+recursive resource summaries, ambiguous resource aliases and missing bodies
+retain unresolved obligations. The producer chooses no code tier.
+
+Complete supported summaries supply the existing P7 context certificate
+format. The runtime marshals them into the C checker after code loading.
+Source roots start without inferred lock ownership; callees carry their
+required and excluded resources. The F7 source-obligations option uses all
+discovered direct scalar users and their source resource/control protocol.
+The state-contract reader checks every matching emitted private copy after
+LLVM linking or specialization. It does not discharge arbitrary pointer
+aliases or whole-image lifetime.
+IRQ save/restore, reference acquisition and more complex source expressions
+still need automatic derivation; the existing KVM fixture declares those
+resource facts explicitly while using source-derived entry kinds.
+
+`Core/DerivedContext.lean` proves context closure over reachable source calls.
+`Core/DerivedResources.lean` proves the checked graph's resource requirements
+and continuous protection over arbitrary paths. Both assume faithful source
+roots, edges, resource identities and action transfer; they do not prove the
+Clang producer or establish a whole-image certificate.

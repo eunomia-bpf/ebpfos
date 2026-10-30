@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "derived_resource_flow.h"
+#include <cassert>
+using namespace ebpfos::contexts;
+int main() {
+ using A=ResourceAction;
+ auto balanced=resourceFlow({{0,{{A::Acquire,"lock",{}},{A::Require,"lock",{}},{A::Release,"lock",{}}},{1}},{1,{},{}}},0);
+ assert(balanced.complete && balanced.required.empty() && balanced.acquired.empty());
+ assert(balanced.excluded==std::set<std::string>({"lock"}));
+ auto borrowed=resourceFlow({{0,{{A::Require,"ref",{}},{A::Require,"rcu",{}}},{}}},0);
+ assert(borrowed.complete && borrowed.required==std::set<std::string>({"ref","rcu"}));
+ assert(borrowed.excluded.empty());
+ auto cycle=resourceFlow({{0,{{A::Require,"ref",{}},{A::Release,"ref",{}},{A::Acquire,"ref",{}}},{}}},0);
+ assert(cycle.complete && cycle.invalidated.count("ref") && cycle.released.empty());
+ auto join=resourceFlow({{0,{},{1,2}},{1,{{A::Acquire,"lock",{}}},{3}},{2,{},{3}},{3,{{A::Require,"lock",{}}},{}}},0);
+ assert(!join.complete); // Cannot invent ownership at the unprotected branch.
+ auto loop=resourceFlow({{0,{},{1}},{1,{{A::Acquire,"lock",{}},{A::Release,"lock",{}}},{1,2}},{2,{},{}}},0);
+ assert(loop.complete && loop.required.empty());
+ auto ref=resourceFlow({{0,{{A::Acquire,"child","parent"},{A::Release,"child",{}}},{}}},0);
+ assert(ref.complete && ref.required.count("parent"));
+ auto opaque=resourceFlow({{0,{{A::Unknown,{},{}}},{}}},0);
+ assert(!opaque.complete);
+ auto releases=resourceFlow({{0,{{A::Require,"ref",{}}},{1,2}},{1,{{A::Release,"ref",{}}},{3}},{2,{},{3}},{3,{},{}}},0);
+ assert(!releases.complete); // A must-held intersection cannot hide this loss.
+ auto missing=resourceFlow({{0,{{A::Acquire,{},{}}},{}}},0);
+ assert(!missing.complete);
+ auto consumes=resourceFlow({{0,{{A::Release,"borrow",{}}},{}}},0);
+ assert(consumes.complete && consumes.required.count("borrow") && consumes.released.count("borrow"));
+ assert(consumes.excluded.empty());
+}
