@@ -412,6 +412,19 @@ missing signedness retain possible paths; arithmetic does not itself disable
 interrupts or acquire a saved-state token. Guest checks execute metadata, not
 the source arithmetic or IRQ instructions.
 
+The [increment-result controls](../../experiments/formal-f8-increment-values/analysis.md)
+reuse the captured update path for built-in integer values: postfix returns
+the saved read, prefix the converted store. Do not reread a mutated local or
+borrowed caller cell for a postfix result. Include the implicit int operand in
+usual arithmetic conversions; narrow unsigned storage does not prove unsigned
+computation. Keep C++ prefix lvalues unbound. Unused field results remain
+F7 range duties, while returned prefix/postfix results retain their distinct
+source protocol. Changing literal counters also require an abstract fixed
+point: join bits common to incoming paths at each source/IRQ point and
+requeue weakened facts, rather than enumerating every counter value. Keep
+uncertain edges; neither an iteration cap nor an assumed loop bound supplies
+a source proof. Guest checks execute metadata, not increment or IRQ bodies.
+
 The [private flag-memory controls](../../experiments/formal-f8-private-flag-memory/analysis.md)
 find a missing relation across source helpers taking an automatic integer's
 address. Stable pointer bits alone do not prove no capture. Close typed

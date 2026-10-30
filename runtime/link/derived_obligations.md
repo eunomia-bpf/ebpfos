@@ -113,6 +113,13 @@ relation to LLVM KnownBits over copied automatic integers, source helper
 arguments/returns and typed predicates. Clang integer conversions/precision,
 read points and lifetime ends retain the original values through mutation and
 loops. Compound assignments and increments retain the lvalue input read.
+Built-in integer increment/decrement value results use the same captured
+update cells. Postfix selects the read before the store; prefix selects the
+converted stored value. The implicit integer one participates in the usual
+arithmetic conversions, including narrow bit-precise types. Shared destination
+conversion retains bit-field precision. Later mutation cannot rewrite the
+postfix result. C++ prefix lvalue results remain unbound; pointer and overloaded
+increments do not enter this integer value class.
 Integer assignment results, including plain `=`, are captured at their
 stores after destination conversion, including bit-field precision. Compound
 computations retain Clang's promoted types. Supported values share the existing
@@ -120,7 +127,12 @@ KnownBits transfer. Explicitly unsigned addition/subtraction uses LLVM's
 KnownBits add/subtract transfer at the promoted expression's actual precision,
 with modular wraparound and no signed no-overflow premise. Clang's later
 destination conversion still applies. Unknown carry/borrow paths remain;
-signed or missing-signedness arithmetic and unsupported operators stay unknown. Short-circuit `&&` and
+signed or missing-signedness arithmetic and unsupported operators stay unknown.
+Incoming KnownBits facts join at each source-block/IRQ-state point; only bits
+known on every incoming path remain, and weakened facts requeue the transfer.
+This closes changing counters without enumerating every concrete value or
+truncating loops. Lost correlations retain uncertain edges and can withhold
+otherwise valid certificates. Short-circuit `&&` and
 `||` blocks retain Clang's true/false successor order alongside statement
 conditions. Only proved branch truth removes an edge; unknown values retain
 paths. Field-store value/result metadata

@@ -653,7 +653,10 @@ public:
       auto *o=result.getAsObject();auto type=scalarType(o?o->getObject("type"):nullptr);
       if(!target.empty() && type.bits) {
        s.scalarTypes.emplace(target,type);
-       assign(target,stored?scalarExpression(*stored,f.id):J::Value(nullptr));
+       // Postfix returns the read captured before the store. Prefix and
+       // assignment return the converted stored value, never a later load.
+       auto *produced=o->getBoolean("postfix").value_or(false)?e->get("value"):stored;
+       assign(target,produced?scalarExpression(*produced,f.id):J::Value(nullptr));
       }
      }
     }

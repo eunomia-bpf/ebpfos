@@ -1,0 +1,7 @@
+check,verdict,seconds,evidence
+baseline,expected-return-mismatch,2.60,results/verifier-f8-increment-values/before.log
+source-build,pass,,results/verifier-f8-increment-values/build-source-final.log
+effects-build,pass,,results/verifier-f8-increment-values/build-effects-joins.log
+source-context-unit,pass,19.33,results/verifier-f8-increment-values/unit-joins.log
+kvm-metadata,pass,9.45,results/verifier-f8-increment-values/kvm-joins.log
+existing-lean,pass,,results/verifier-f8-increment-values/lean.log

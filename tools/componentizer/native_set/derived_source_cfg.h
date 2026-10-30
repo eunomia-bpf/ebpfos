@@ -89,7 +89,9 @@ inline J::Object value(ASTContext &c,const Expr *expression,const FunctionDecl *
    out["offset_bits"]=int64_t(c.getFieldOffset(f));
   }
  } else if(auto *u=dyn_cast<UnaryOperator>(e)) {
-  out["root"]="unary";out["operation"]=UnaryOperator::getOpcodeStr(u->getOpcode()).str();
+  bool captured=u->isIncrementDecrementOp() && u->getType()->isIntegerType() && u->isPRValue();
+  out["root"]=captured?"scalar_update":"unary";out["operation"]=UnaryOperator::getOpcodeStr(u->getOpcode()).str();
+  if(captured){out["expression_id"]=int64_t(u->getExprLoc().getRawEncoding());out["postfix"]=u->isPostfix();}
   out["operand"]=value(c,u->getSubExpr(),owner);
  } else if(auto *a=dyn_cast<ArraySubscriptExpr>(e)) {
   out["root"]="element";out["base"]=value(c,a->getBase(),owner);out["index_value"]=value(c,a->getIdx(),owner);
@@ -516,6 +518,13 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
      {"offset",int64_t(sm.getFileOffset(sm.getExpansionLoc(update->getBeginLoc())))}});
     return result;
    };
+   // Every integer update shares the destination's actual conversion,
+   // including a bit-field's precision rather than its full storage width.
+   auto convertedUpdate=[&](const Expr *address,J::Value input) {
+    auto destination=type(c,address->getType());
+    if(auto *field=address->getSourceBitField())destination["value_bits"]=int64_t(field->getBitWidthValue(c));
+    return J::Object{{"root","cast"},{"type",std::move(destination)},{"operand",std::move(input)}};
+   };
    if(auto *atomic=dyn_cast<AtomicExpr>(s)) {
     event["operation"]="atomic";event["atomic_operation"]=atomic->getOpAsString().str();
     event["address"]=J::Object{{"root","unary"},{"operation","*"},
@@ -530,22 +539,16 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
    } else if(auto *b=dyn_cast<BinaryOperator>(s);b && b->isAssignmentOp()) {
     event["operation"]="store";event["address"]=value(c,b->getLHS(),f);
     event["value"]=value(c,b->getRHS(),f);event["assignment"]=b->getOpcodeStr().str();
-    // Assignment expressions produce the stored value, including a
-    // bit-field's narrower precision, rather than rereading the lvalue.
-    auto converted=[&](J::Value input) {
-     auto destination=type(c,b->getLHS()->getType());
-     if(auto *field=b->getLHS()->getSourceBitField())
-      destination["value_bits"]=int64_t(field->getBitWidthValue(c));
-     return J::Object{{"root","cast"},{"type",std::move(destination)},{"operand",std::move(input)}};
-    };
+    // Assignment expressions produce the converted stored value rather
+    // than rereading the lvalue after a later mutation.
     if(auto *compound=dyn_cast<CompoundAssignOperator>(b)) {
      auto before=readUpdate(compound->getLHS(),compound);
      J::Object promoted{{"root","cast"},{"type",type(c,compound->getComputationLHSType())},{"operand",std::move(before)}};
      J::Object operation{{"root","binary"},{"type",type(c,compound->getComputationResultType())},
       {"operation",compound->getOpcodeStr().drop_back().str()},
       {"left",std::move(promoted)},{"right",value(c,compound->getRHS(),f)}};
-     event["updated_value"]=converted(std::move(operation));
-    } else if(b->getType()->isIntegerType())event["value"]=converted(value(c,b->getRHS(),f));
+     event["updated_value"]=convertedUpdate(b->getLHS(),std::move(operation));
+    } else if(b->getType()->isIntegerType())event["value"]=convertedUpdate(b->getLHS(),value(c,b->getRHS(),f));
     if(b->getType()->isIntegerType())event["result"]=value(c,b,f);
    } else if(auto *decl=dyn_cast<DeclStmt>(s)) {
     for(auto *d:decl->decls())if(auto *v=dyn_cast<VarDecl>(d))
@@ -558,8 +561,27 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
     event["operation"]="load";event["address"]=value(c,cast->getSubExpr(),f);
     if(cast->getType()->isIntegerType())event["result"]=value(c,cast,f);
    } else if(auto *u=dyn_cast<UnaryOperator>(s);u && u->isIncrementDecrementOp()) {
-    readUpdate(u->getSubExpr(),u);
+    auto before=readUpdate(u->getSubExpr(),u);
     event["operation"]="store";event["address"]=value(c,u->getSubExpr(),f);event["assignment"]=UnaryOperator::getOpcodeStr(u->getOpcode()).str();
+    if(u->getType()->isIntegerType()) {
+     auto *address=u->getSubExpr();auto computation=c.isPromotableBitField(const_cast<Expr *>(address));
+     if(computation.isNull())computation=c.isPromotableIntegerType(address->getType())?
+       c.getPromotedIntegerType(address->getType()):address->getType();
+     // The implicit one has type int. Usual arithmetic conversion can
+     // therefore promote even a bit-precise operand exempt from promotion.
+     if(c.getIntegerTypeOrder(computation,c.IntTy)<0)
+      computation=computation->isSignedIntegerType() || c.getIntWidth(computation)<c.getIntWidth(c.IntTy)?
+        c.IntTy:c.UnsignedIntTy;
+     J::Object promoted{{"root","cast"},{"type",type(c,computation)},{"operand",J::Object(before)}};
+     J::Object operation{{"root","binary"},{"type",type(c,computation)},
+      {"operation",u->isIncrementOp()?"+":"-"},{"left",std::move(promoted)},
+      {"right",J::Object{{"root","constant"},{"type",type(c,computation)},{"constant","1"}}}};
+     event["value"]=std::move(before);
+     event["updated_value"]=convertedUpdate(address,std::move(operation));
+     // Built-in postfix is a value; C++ prefix can remain an lvalue and
+     // needs a separate address proof before capturing any later read.
+     if(u->isPRValue())event["result"]=value(c,u,f);
+    }
    } else if(auto *assembly=dyn_cast<AsmStmt>(s)) {
     for(auto &assemblyEvent:assemblyEvents(c,assembly,f))events.push_back(std::move(assemblyEvent));
     continue;

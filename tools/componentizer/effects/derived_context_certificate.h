@@ -88,14 +88,6 @@ inline std::optional<ScalarBits> scalarBits(const J::Value &v,const ScalarEnviro
  }
  return unknown;
 }
-inline std::string scalarEnvironmentKey(const ScalarEnvironment &values) {
- std::string text;llvm::raw_string_ostream out(text);
- for(auto &[cell,bits]:values) {
-  out<<cell.size()<<':'<<cell<<':'<<bits.getBitWidth()<<':';bits.Zero.print(out,false);
-  out<<':';bits.One.print(out,false);out<<';';
- }
- return out.str();
-}
 // Emit the existing P7 checker's data format. This only derives metadata;
 // actual code loading and the C context checker decide link admission.
 inline J::Array contextCertificates(const ResourceSummary &s,unsigned entry,const std::string &name,unsigned stateMask,unsigned rootStates) {
@@ -122,16 +114,18 @@ inline J::Array contextCertificates(const ResourceSummary &s,unsigned entry,cons
    // A source join can be reached with either IRQ state. Keep both finite
    // analysis states instead of inventing one common state or losing a path.
    struct Point {unsigned block;bool disabled;ScalarEnvironment values;};
-   auto key=[](const Point &p){return std::make_tuple(p.block,p.disabled,scalarEnvironmentKey(p.values));};
+   auto key=[](const Point &p){return std::make_pair(p.block,p.disabled);};
    std::map<unsigned,const ResourceBlock *> graph;
    for(auto &b:s.blocks)graph[b.id]=&b;
    std::map<std::pair<unsigned,size_t>,std::vector<const ScalarAssignment *>> assignments;
    for(auto &a:s.scalarAssignments)assignments[{a.block,a.action}].push_back(&a);
    std::vector<Point> ordered{{entry,bool(irq),{}}};
-   std::map<std::tuple<unsigned,bool,std::string>,unsigned> ids{{key(ordered.front()),0}};
-   std::vector<std::vector<unsigned>> successors;
+   std::map<std::pair<unsigned,bool>,unsigned> ids{{key(ordered.front()),0}};
+   std::vector<std::vector<unsigned>> successors(1);
+   std::deque<unsigned> pending{0};std::vector<bool> queued{true};
    std::optional<bool> exitIRQ;
-   for(size_t i=0;i<ordered.size();i++) {
+   while(!pending.empty()) {
+    unsigned i=pending.front();pending.pop_front();queued[i]=false;
     auto point=ordered[i];auto *b=graph.at(point.block);
     for(size_t j=0;j<=b->actions.size();j++) {
      if(auto found=assignments.find({b->id,j});found!=assignments.end())for(auto *a:found->second) {
@@ -148,7 +142,7 @@ inline J::Array contextCertificates(const ResourceSummary &s,unsigned entry,cons
       if(b->actions[j].kind==ResourceAction::EnableIrqs)point.disabled=false;
      }
     }
-    successors.emplace_back();
+    successors[i].clear();
     if(b->successors.empty() && !exitIRQ)exitIRQ=point.disabled;
     std::optional<bool> truth;
     if(auto p=s.predicates.find(b->id);p!=s.predicates.end())
@@ -167,7 +161,25 @@ inline J::Array contextCertificates(const ResourceSummary &s,unsigned entry,cons
      Point reached{next,point.disabled,point.values};auto identity=key(reached);
      auto [found,fresh]=ids.emplace(std::move(identity),ordered.size());
      unsigned successor=found->second;
-     if(fresh)ordered.push_back(std::move(reached));
+     bool changed=fresh;
+     if(fresh) {
+      ordered.push_back(std::move(reached));successors.emplace_back();queued.push_back(false);
+     } else {
+      // Join only facts known on every incoming path at this source/IRQ
+      // point. Losing bits requeues its transfer; counters never enumerate
+      // every concrete value, and no iteration/depth bound truncates a loop.
+      auto &known=ordered[successor].values;
+      for(auto fact=known.begin();fact!=known.end();) {
+       auto incoming=reached.values.find(fact->first);
+       if(incoming==reached.values.end()){fact=known.erase(fact);changed=true;continue;}
+       auto zero=fact->second.Zero & incoming->second.Zero;
+       auto one=fact->second.One & incoming->second.One;
+       changed |= zero!=fact->second.Zero || one!=fact->second.One;
+       if(zero.isZero() && one.isZero())fact=known.erase(fact);
+       else {fact->second.Zero=std::move(zero);fact->second.One=std::move(one);++fact;}
+      }
+     }
+     if(changed && !queued[successor]){pending.push_back(successor);queued[successor]=true;}
      successors[i].push_back(successor);
     }
    }
