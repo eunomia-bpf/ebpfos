@@ -178,9 +178,10 @@ const struct file_operations resource_operations = { .run = balanced };
     assert rows['unhold']['required'] == rows['unhold']['released'] == ['arg:0']
     assert rows['caller_recreate']['required'] == rows['caller_recreate']['invalidated'] == ['arg:0']
     assert not rows['conditional']['complete']
-    # Two unsupported local pointer spellings must never fabricate distinct
-    # ownership tokens or erase an alias obligation.
-    assert not rows['aliases']['complete']
+    # A proven read-only local alias binds the same source object. Mutated
+    # parameters and potentially aliasing roots retain their obligations.
+    assert rows['aliases']['complete']
+    assert rows['aliases']['excluded'] == ['&(arg:0->guard)']
     assert not rows['rebind']['complete']
     assert not rows['two_roots']['complete']
     site = next(r for r in rows['balanced']['accesses'] if r['event']['operation'] == 'store')
@@ -674,3 +675,98 @@ def test_calls_preserve_blocking_resource_states(source_blocking_contracts, tmp_
                 admit(library, variant)
     with pytest.raises(OSError, match='inherited token released'):
         admit(library, variants['lifetime'])
+
+
+@pytest.fixture(scope='module')
+def source_alias_contracts(artifacts):
+    work, _ = artifacts
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    source, facts = work/'aliases.c', work/'aliases.source-facts.json'
+    source.write_text(r'''
+struct raw_spinlock { int value; };
+struct owner { struct raw_spinlock guard, other; };
+extern int condition;
+extern void hold(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_acquire:p")));
+extern void drop(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_release:p")));
+extern void redirect(struct raw_spinlock **p, struct raw_spinlock *unrelated)
+ __attribute__((btf_decl_tag("context_exclude:unrelated")));
+void hold_forward(struct raw_spinlock *p) { hold(p); }
+void drop_forward(struct raw_spinlock *p) { drop(p); }
+void aliased(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(q); drop(q); }
+void chained(struct owner *p) { struct raw_spinlock *q=&p->guard; struct raw_spinlock *r=q; hold_forward(r); drop_forward(r); }
+void branched(struct owner *p) { struct raw_spinlock *q=&p->guard; if(condition) { hold(q); drop(q); } else { hold(q); drop(q); } }
+void loop_alias(struct owner *p) { struct raw_spinlock *q=&p->guard; while(condition) { hold(q); drop(q); } }
+void changed(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(q); q=&p->other; drop(q); }
+void escaped(struct owner *p) { struct raw_spinlock *q=&p->guard; redirect(&q,q); hold(q); drop(q); }
+void redirected(struct raw_spinlock *p) { redirect(&p,p); hold(p); drop(p); }
+extern void hold_slot(struct raw_spinlock **p) __attribute__((btf_decl_tag("context_acquire:p")));
+extern void drop_slot(struct raw_spinlock **p) __attribute__((btf_decl_tag("context_release:p")));
+void pointer_slot(struct raw_spinlock **p) { struct raw_spinlock **q=p; hold_slot(q); drop_slot(q); }
+void by_value(struct raw_spinlock p) { struct raw_spinlock *q=&p; hold(q); drop(q); }
+extern void hold_copy(struct raw_spinlock p) __attribute__((btf_decl_tag("context_acquire:p")));
+void copied(struct owner *p) { hold_copy(p->guard); }
+void skipped(struct owner *p) { if(condition)goto use; struct raw_spinlock *q=&p->guard; use: hold(q); drop(q); }
+void shadowed(struct owner *p) { { struct raw_spinlock *q=&p->guard; hold(q); } { struct raw_spinlock *q=&p->other; drop(q); } }
+struct file_operations { void (*a)(struct owner *); void (*b)(struct owner *); void (*c)(struct owner *); void (*d)(struct owner *); void (*s)(struct owner *); void (*slot)(struct raw_spinlock **); };
+const struct file_operations operations = { aliased, chained, branched, loop_alias, shadowed, pointer_slot };
+''')
+    observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
+               '-Xclang', 'ebpfos-source-context-effects',
+               '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
+    subprocess.run(['clang-18', '-fsyntax-only', *observe, source], check=True)
+    out = work/'aliases.derived.json'
+    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', out], check=True)
+    document = json.loads(out.read_text())
+    rows = {row['name']: row['resources'] for row in document['functions']}
+    variants = {row['name']: next(c for c in row['resources']['certificates'] if not c['functions'][0]['before']['irq_disabled'])
+                for row in document['functions'] if row['root_context_mask'] and row['resources']['certificates']}
+    for name, extra in [('plain', []), ('observed', observe)]:
+        subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source,
+                        *extra, '-o', work/(name+'-aliases.bc')], check=True)
+    subprocess.run(['llvm-diff-18', work/'plain-aliases.bc', work/'observed-aliases.bc'], check=True)
+    return work, rows, variants
+
+
+@pytest.mark.parametrize('accepted', [True, False])
+def test_source_resource_aliases_require_stable_values(source_alias_contracts, tmp_path, accepted):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, rows, variants = source_alias_contracts
+    if accepted:
+        for name in ['aliased', 'chained', 'branched', 'loop_alias']:
+            assert rows[name]['complete'] and name in variants, name
+    else:
+        for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied']:
+            assert not rows[name]['complete'] and not rows[name]['certificates'], name
+        return
+    assert not rows['pointer_slot']['certificates']
+    assert rows['pointer_slot']['kinds'] == {'arg:0': 'unresolved'}
+    assert rows['shadowed']['acquired'] == ['&(arg:0->guard)']
+    assert rows['shadowed']['released'] == ['&(arg:0->other)']
+    library = tmp_path/'alias-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for name, variant in variants.items():
+        if name == 'shadowed':
+            with pytest.raises(OSError, match='original caller context differs'):
+                admit(library, variant)
+        else:
+            admit(library, variant)
+
+
+def test_resource_aliases_need_captured_pointer_stability(source_alias_contracts):
+    work, _, _ = source_alias_contracts
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    source = work/'aliases.source-facts.json'
+    facts = json.loads(source.read_text())
+    for row in facts:
+        for parameter in row['derived_cfg']['parameters']:
+            parameter.pop('stable_pointer', None)
+    legacy, output = work/'aliases-legacy.json', work/'aliases-legacy.derived.json'
+    legacy.write_text(json.dumps(facts))
+    Path(str(legacy)+'.types.json').write_bytes(Path(str(source)+'.types.json').read_bytes())
+    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', legacy, '--output', output], check=True)
+    row = next(row for row in json.loads(output.read_text())['functions'] if row['name'] == 'aliased')
+    assert not row['resources']['complete'] and not row['resources']['certificates']

@@ -1,0 +1,5 @@
+check,verdict,seconds,evidence,scope
+old alias/value controls,regressions reproduced,0.66,results/verifier-f8-aliases/before.log,Read-only alias unresolved; exposed parameter value incorrectly retained
+production source and summary builds,pass,,results/verifier-f8-aliases/build-contexts-types.log;results/verifier-f8-aliases/build-derived-types.log,Existing shared compiler commands
+final source/context unit controls,pass,5.01,results/verifier-f8-aliases/unit-types.log,Alias chains; dominance; escape; storage types; legacy evidence; unchanged LLVM bodies
+generated alias and blocking certificates in KVM,pass,10.56,results/verifier-f8-aliases/kvm-types.log,Actual C checker; no source or BPF body executes

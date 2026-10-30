@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "derived_source_cfg.h"
+#include "../effects/derived_resource_summary.h"
 #include <clang/Lex/Lexer.h>
 #include <llvm/ADT/StringExtras.h>
 #include <llvm/ADT/SmallVector.h>
@@ -29,17 +30,6 @@ inline J::Object taggedResource(ASTContext &c,const FunctionDecl *function,llvm:
  auto *reference=DeclRefExpr::Create(c,NestedNameSpecifierLoc(),SourceLocation(),const_cast<ValueDecl *>(declaration),false,
      declaration->getLocation(),declaration->getType(),VK_LValue);
  return value(c,reference,function);
-}
-inline J::Value substituteResource(const J::Value &expression,const J::Array &actuals) {
- auto *object=expression.getAsObject();if(!object)return J::Value(expression);
- if(object->getString("root")=="argument") {
-  auto index=object->getInteger("index");
-  if(!index || *index<0 || size_t(*index)>=actuals.size())return J::Object{{"root","unknown"},{"reason","source parameter binding unavailable"}};
-  return J::Value(actuals[*index]);
- }
- J::Object bound(*object);
- for(auto key:{"base","operand","left","right","index_value"})if(auto *part=object->get(key))bound[key]=substituteResource(*part,actuals);
- return std::move(bound);
 }
 inline J::Array declaredResources(const FunctionDecl *function) {
  auto &c=function->getASTContext();J::Array effects;
@@ -98,7 +88,7 @@ inline J::Object resourceCFG(FunctionDecl *function,llvm::ArrayRef<SourceContext
    J::Array args;for(auto *a:call->arguments())args.push_back(value(context,a,owner));
    J::Object descriptor{{"callee",symbol(call->getDirectCallee())},{"result",value(context,call,owner)},{"arguments",J::Array(args)}};
    auto effects=declaredResources(call->getDirectCallee());
-   for(auto &v:effects)if(auto *e=v.getAsObject())if(auto *resource=e->get("resource"))(*e)["resource"]=substituteResource(*resource,args);
+   for(auto &v:effects)if(auto *e=v.getAsObject())if(auto *resource=e->get("resource"))(*e)["resource"]=bindResource(*resource,args);
    auto id=key(descriptor);auto found=contracts.find(id);
    if(found!=contracts.end() && J::Value(J::Array(found->second))!=J::Value(J::Array(effects)))ambiguous.insert(id);
    else contracts[id]=std::move(effects);

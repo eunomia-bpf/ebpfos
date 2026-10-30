@@ -6,6 +6,8 @@
 #include <clang/Analysis/CFG.h>
 #include <clang/Analysis/Analyses/Dominators.h>
 #include <clang/AST/RecordLayout.h>
+#include <clang/AST/ParentMapContext.h>
+#include <optional>
 #include <clang/Basic/SourceManager.h>
 #include <llvm/Support/JSON.h>
 #include <llvm/ADT/ArrayRef.h>
@@ -25,7 +27,8 @@ inline std::string location(ASTContext &c,SourceLocation loc) {
 inline J::Object type(ASTContext &c,QualType t) {
  J::Object out{{"c_type",t.getCanonicalType().getAsString()},
   {"pointer",t->isPointerType()},{"integer",t->isIntegerType()},{"signed",t->isSignedIntegerType()}};
- QualType value=t;while(value->isPointerType())value=value->getPointeeType();
+ QualType value=t;unsigned depth=0;while(value->isPointerType()){++depth;value=value->getPointeeType();}
+ out["pointer_depth"]=depth;
  if(t->isPointerType()) {
   auto pointee=t->getPointeeType();
   if(!pointee->isIncompleteType() && !pointee->isFunctionType() && !pointee->isVoidType() && !pointee->isVariablyModifiedType())
@@ -56,6 +59,7 @@ inline J::Object value(ASTContext &c,const Expr *expression,const FunctionDecl *
   } else if(auto *v=dyn_cast<VarDecl>(ref->getDecl())) {
    out["root"]=v->hasGlobalStorage()?"global":"local";out["name"]=v->getNameAsString();
    out["source"]=location(c,v->getLocation());out["internal"]=v->getStorageClass()==SC_Static;
+   if(v->hasLocalStorage())out["declaration_id"]=int64_t(v->getLocation().getRawEncoding());
   } else out["root"]="constant";
  } else if(auto *member=dyn_cast<MemberExpr>(e)) {
   out["root"]="member";out["base"]=value(c,member->getBase(),owner);
@@ -276,12 +280,85 @@ inline J::Object assemblyEvent(ASTContext &c,const AsmStmt *assembly) {
  return event;
 }
 
+// Local pointer substitution requires stable bits and a dominating initializer.
+// Reads of the pointee are separate from writes/escapes of the pointer slot.
+class PointerValues : public SourceWalk {
+ struct Point {const CFGBlock *block;unsigned index;};
+ ASTContext &context;const FunctionDecl *owner;CFGDomTree &dominance;
+ std::map<const Stmt *,Point> points;
+ std::set<const Stmt *> ambiguous;
+ std::map<const VarDecl *,Point> initializers;
+ std::set<const VarDecl *> repeated,unsafe;
+ std::map<const VarDecl *,std::vector<const DeclRefExpr *>> reads;
+ std::optional<Point> point(const Stmt *node) {
+  while(node) {
+   if(ambiguous.count(node))return {};
+   if(auto found=points.find(node);found!=points.end())return found->second;
+   auto parents=context.getParents(*node);if(parents.size()!=1)return {};
+   node=parents[0].get<Stmt>();
+  }
+  return {};
+ }
+ bool visitStmt(Stmt *s)override {
+  auto *ref=dyn_cast<DeclRefExpr>(s);auto *v=ref?dyn_cast<VarDecl>(ref->getDecl()):nullptr;
+  if(!v || v->getDeclContext()!=owner || !v->getType()->isPointerType())return true;
+  // Non-VLA sizeof/alignof does not read, write or expose the pointer slot.
+  const Stmt *node=ref;
+  while(node) {
+   if(auto *trait=dyn_cast<UnaryExprOrTypeTraitExpr>(node))
+    if(!trait->getTypeOfArgument()->isVariablyModifiedType())return true;
+   auto parents=context.getParents(*node);if(parents.size()!=1)break;
+   node=parents[0].get<Stmt>();
+  }
+  node=ref;
+  while(node) {
+   auto parents=context.getParents(*node);if(parents.size()!=1){unsafe.insert(v);break;}
+   auto *parent=parents[0].get<Stmt>();
+   if(isa_and_nonnull<ParenExpr>(parent)){node=parent;continue;}
+   auto *cast=dyn_cast_or_null<ImplicitCastExpr>(parent);
+   if(!cast || cast->getCastKind()!=CK_LValueToRValue)unsafe.insert(v);
+   break;
+  }
+  reads[v].push_back(ref);return true;
+ }
+public:
+ PointerValues(FunctionDecl *f,CFG &graph,CFGDomTree &d):context(f->getASTContext()),owner(f),dominance(d) {
+  for(auto *block:graph) {
+   unsigned index=0;
+   for(auto &element:*block)if(auto statement=element.getAs<CFGStmt>()) {
+    auto *s=statement->getStmt();Point here{block,index++};
+    if(!points.emplace(s,here).second)ambiguous.insert(s);
+    if(auto *decl=dyn_cast<DeclStmt>(s))for(auto *item:decl->decls())if(auto *v=dyn_cast<VarDecl>(item))
+     if(v->hasInit() && !initializers.emplace(v,here).second)repeated.insert(v);
+   }
+  }
+  TraverseStmt(f->getBody());
+ }
+ bool stableParameter(const VarDecl *v)const {
+  return v->getDeclContext()==owner && v->getType()->isPointerType() &&
+   !v->getType().isVolatileQualified() && !v->hasAttr<AsmLabelAttr>() &&
+   !v->hasAttr<CleanupAttr>() && !unsafe.count(v);
+ }
+ bool stableLocal(const VarDecl *v) {
+  if(!v->hasLocalStorage() || !stableParameter(v) || repeated.count(v) || !v->getLocation().isValid())return false;
+  auto found=initializers.find(v);if(found==initializers.end())return false;
+  auto init=found->second;if(!dominance.getBase().isReachableFromEntry(init.block))return false;
+  for(auto *read:reads[v]) {
+   auto use=point(read);
+   if(!use || !dominance.getBase().isReachableFromEntry(use->block) ||
+      !dominance.dominates(init.block,use->block) || (init.block==use->block && init.index>=use->index))return false;
+  }
+  return true;
+ }
+};
+
 struct SourceContextMarker { SourceLocation location; std::string effect; };
 
 inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers={}) {
  auto &c=f->getASTContext();CFG::BuildOptions options;options.setAllAlwaysAdd();options.AddImplicitDtors=true;
  auto graph=CFG::buildCFG(f,f->getBody(),&c,options);
  if(!graph)return J::Object{{"complete",false},{"reason","source CFG unavailable"}};
+ CFGDomTree dominance(graph.get());PointerValues pointers(f,*graph,dominance);
  J::Array blocks,parameters;std::set<size_t> boundMarkers;
  std::map<size_t,const CFGBlock *> markerBlocks;
  auto matches=[&](SourceLocation point,SourceLocation marker) {
@@ -291,7 +368,6 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
   return marker.isMacroID()?point==marker:c.getSourceManager().getExpansionLoc(point)==marker;
  };
  if(!markers.empty()) {
-  CFGDomTree dominance(graph.get());
   for(size_t i=0;i<markers.size();i++) {
    std::set<const CFGBlock *> candidates;
    auto marker=markers[i].location;
@@ -308,7 +384,10 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
    }
   }
  }
- for(auto *p:f->parameters())parameters.push_back(type(c,p->getType()));
+ for(auto *p:f->parameters()) {
+  auto parameter=type(c,p->getType());parameter["stable_pointer"]=pointers.stableParameter(p);
+  parameters.push_back(std::move(parameter));
+ }
  for(auto *block:*graph) {
   J::Array events,successors;bool containsTerminator=false;
   for(auto edge:block->succs())if(auto *next=edge.getReachableBlock())successors.push_back(next->getBlockID());
@@ -344,7 +423,8 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
    } else if(auto *decl=dyn_cast<DeclStmt>(s)) {
     for(auto *d:decl->decls())if(auto *v=dyn_cast<VarDecl>(d);v && v->hasInit())
      events.push_back(J::Object{{"operation","initialize"},{"name",v->getNameAsString()},
-      {"source",location(c,v->getLocation())},{"type",type(c,v->getType())},{"value",value(c,v->getInit(),f)}});
+      {"source",location(c,v->getLocation())},{"declaration_id",int64_t(v->getLocation().getRawEncoding())},
+      {"stable_pointer",pointers.stableLocal(v)},{"type",type(c,v->getType())},{"value",value(c,v->getInit(),f)}});
     continue;
    } else if(auto *cast=dyn_cast<ImplicitCastExpr>(s);cast && cast->getCastKind()==CK_LValueToRValue) {
     event["operation"]="load";event["address"]=value(c,cast->getSubExpr(),f);

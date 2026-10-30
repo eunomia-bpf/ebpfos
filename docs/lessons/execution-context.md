@@ -280,3 +280,15 @@ return-path proof; a shared annotation grants no exclusive write authority.
 Focused source and KVM certificate controls preserve the missing-scope
 rejection. Executable LLVM graphs match with context tags suppressed; no
 source body or BPF body executes in that guest control.
+
+
+The [source alias controls](../../experiments/formal-f8-source-resource-aliases/analysis.md)
+find both a lost read-only lock alias and an incorrectly complete summary
+after a pointer parameter's address escapes. Substituting every initializer
+would also misbind changed, skipped-initializer and shadowed locals. Use
+Clang's read/escape facts and initializer dominance, keep declaration identity
+within a capture, and leave missing evidence unresolved. Resource addresses
+must retain their type: argument copies and pointer slots are not caller lock
+objects. The shared source binder supplies no lifetime or write permission.
+Focused host/KVM controls check generated metadata; source functions and BPF
+bodies never execute in that guest control.

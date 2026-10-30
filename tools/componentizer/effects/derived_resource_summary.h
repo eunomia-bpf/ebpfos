@@ -15,6 +15,7 @@ inline J::Value scopedResource(const J::Value &v,const std::string &unit) {
 // unrecognized class grants no blocking or lifetime capability.
 inline llvm::StringRef resourceKind(const J::Value &v) {
  auto *o=v.getAsObject();auto *t=o?o->getObject("type"):nullptr;
+ if(t && t->getInteger("pointer_depth").value_or(0)>1)return "unresolved";
  auto record=t?t->getString("record").value_or(""):llvm::StringRef{};
  if(record=="raw_spinlock" || record=="spinlock")return "spin";
  if(record=="mutex")return "mutex";
@@ -31,6 +32,8 @@ inline std::string resourceIdentity(const J::Value &value,const std::string &uni
  auto *o=value.getAsObject();if(!o)return {};
  auto root=o->getString("root").value_or("");
  if(root=="argument") {
+  // A value argument's local copy is not storage owned by its caller.
+  auto *type=o->getObject("type");if(!type || !type->getBoolean("pointer").value_or(false))return {};
   auto n=o->getInteger("index");return n && *n>=0?"arg:"+std::to_string(*n):"";
  }
  if(root=="global") {
@@ -53,17 +56,41 @@ inline std::string resourceIdentity(const J::Value &value,const std::string &uni
  // value-flow proof. Never turn their spelling into a new ownership token.
  return {};
 }
-inline J::Value bindResource(const J::Value &v,const J::Array &actuals) {
+struct ResourceBindings {
+ std::map<int64_t,J::Value> locals;
+ std::set<int64_t> stableArguments;
+};
+// Shared source parameter/local binding. A local ID denotes its Clang
+// declaration, so same-line shadowed names cannot merge resource identities.
+inline J::Value bindResource(const J::Value &v,const J::Array *actuals=nullptr,
+ const ResourceBindings *bindings=nullptr,std::set<int64_t> expanding={}) {
  auto *o=v.getAsObject();if(!o)return J::Value(v);
  if(o->getString("root")=="argument") {
   auto n=o->getInteger("index");
-  if(!n || *n<0 || size_t(*n)>=actuals.size())return J::Object{{"root","unknown"}};
-  return J::Value(actuals[*n]);
+  if(!n || *n<0)return J::Object{{"root","unknown"}};
+  if(actuals) {
+   auto *type=o->getObject("type");
+   if(!type || !type->getBoolean("pointer").value_or(false))
+    return J::Object{{"root","unknown"},{"reason","argument copy is not caller resource storage"}};
+   if(size_t(*n)>=actuals->size())return J::Object{{"root","unknown"}};
+   return J::Value((*actuals)[*n]);
+  }
+  if(bindings && !bindings->stableArguments.count(*n))
+   return J::Object{{"root","unknown"},{"reason","source pointer value is not proved stable"}};
+ }
+ if(bindings && o->getString("root")=="local")if(auto id=o->getInteger("declaration_id")) {
+  auto found=bindings->locals.find(*id);
+  if(found!=bindings->locals.end()) {
+   if(!expanding.insert(*id).second)return J::Object{{"root","unknown"},{"reason","cyclic source alias"}};
+   return bindResource(found->second,nullptr,bindings,std::move(expanding));
+  }
  }
  J::Object copy(*o);
- for(auto key:{"base","operand"})if(auto *p=o->get(key))copy[key]=bindResource(*p,actuals);
+ for(auto key:{"base","operand","left","right","index_value"})if(auto *part=o->get(key))
+  copy[key]=bindResource(*part,actuals,bindings,expanding);
  return std::move(copy);
 }
+inline J::Value bindResource(const J::Value &v,const J::Array &actuals) {return bindResource(v,&actuals);}
 struct ResourceStorage {std::string root;int64_t offset=0,bits=0;};
 inline ResourceStorage resourceStorage(const J::Value &v,const std::string &unit) {
  auto *o=v.getAsObject();if(!o)return {};
@@ -101,8 +128,13 @@ class SourceResources {
    operation=="require"?ResourceAction::Require:operation=="exclude"?ResourceAction::Exclude:ResourceAction::Unknown;
   return {k,name,{}};
  }
- void call(size_t owner,const J::Object &e,ResourceSummary &s,std::vector<ResourceAction> &actions) {
-  auto targets=resolve(owner,e);auto *actuals=e.getArray("arguments");
+ void call(size_t owner,const J::Object &e,ResourceSummary &s,std::vector<ResourceAction> &actions,
+           const ResourceBindings &bindings) {
+  auto targets=resolve(owner,e);auto *actuals=e.getArray("arguments");J::Array boundActuals;
+  if(actuals) {
+   for(auto &actual:*actuals)boundActuals.push_back(bindResource(actual,nullptr,&bindings));
+   actuals=&boundActuals;
+  }
   if(targets.size()==1 && status[targets[0]]!=1 && actuals) {
    const auto &callee=derive(targets[0]);
    if(!callee.flow.complete){actions.push_back({ResourceAction::Unknown,{},{}});return;}
@@ -142,7 +174,8 @@ class SourceResources {
   for(auto &v:*effects) {
    auto *effect=v.getAsObject();auto *resource=effect?effect->get("resource"):nullptr;
    if(!resource){actions.push_back({ResourceAction::Unknown,{},{}});continue;}
-   actions.push_back(action(s,effect->getString("operation").value_or(""),*resource,functions[owner].unit));
+   auto bound=bindResource(*resource,nullptr,&bindings);
+   actions.push_back(action(s,effect->getString("operation").value_or(""),bound,functions[owner].unit));
   }
  }
 public:
@@ -155,6 +188,12 @@ public:
   if(!blocks || !cfg->getBoolean("complete").value_or(false)) {
    s.flow.complete=false;s.flow.errors.push_back("source CFG unavailable");status[index]=2;return s;
   }
+  ResourceBindings bindings;
+  if(auto *parameters=cfg->getArray("parameters"))for(size_t i=0;i<parameters->size();i++)if(auto *p=(*parameters)[i].getAsObject())
+   if(p->getBoolean("pointer").value_or(false) && p->getBoolean("stable_pointer").value_or(false))bindings.stableArguments.insert(i);
+  for(auto &v:*blocks)if(auto *b=v.getAsObject())if(auto *events=b->getArray("events"))for(auto &v:*events)
+   if(auto *e=v.getAsObject();e && e->getString("operation")=="initialize" && e->getBoolean("stable_pointer").value_or(false))
+    if(auto id=e->getInteger("declaration_id"))if(auto *value=e->get("value"))bindings.locals.emplace(*id,J::Value(*value));
   // A visible body does not erase the source declaration's contract.
   // Preconditions constrain its entry. Acquires/releases must follow from
   // the actual body; copying a promised effect would fabricate ownership.
@@ -176,7 +215,7 @@ public:
    if(auto *events=b->getArray("events"))for(auto &v:*events) {
     auto *e=v.getAsObject();if(!e){block.actions.push_back({ResourceAction::Unknown,{},{}});continue;}
     auto op=e->getString("operation").value_or("");
-    if(op=="call")call(index,*e,s,block.actions);
+    if(op=="call")call(index,*e,s,block.actions,bindings);
     else if(op=="context")block.actions.push_back({e->getString("effect")=="may_sleep"?
       ResourceAction::Sleep:ResourceAction::Unknown,{},{}});
     else if((op=="assembly" && !e->getBoolean("context_preserved").value_or(false)) || op=="implicit_cleanup")block.actions.push_back({ResourceAction::Unknown,{},{}});

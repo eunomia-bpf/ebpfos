@@ -11,7 +11,7 @@ import time
 import pytest
 from tools.kvm_guest import guest
 from tests.toolchain import build
-from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_blocking_contracts
+from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_blocking_contracts, source_alias_contracts
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -160,6 +160,17 @@ def test_source_call_blocking_states(request, tmp_path, source_blocking_contract
     rejected = {name: 'sleep in atomic context' for name in variants if name.startswith('bad')}
     rejected['lifetime'] = 'return obligations differ: inherited token released'
     _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'call-blocking')
+
+
+@pytest.mark.guest
+def test_source_resource_aliases(request, tmp_path, source_alias_contracts):
+    _, rows, variants = source_alias_contracts
+    assert set(variants) == {'aliased', 'chained', 'branched', 'loop_alias', 'shadowed'}
+    for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied']:
+        assert not rows[name]['complete'] and not rows[name]['certificates'], name
+    assert not rows['pointer_slot']['certificates']
+    _check_context_certificates_in_guest(request, tmp_path, variants,
+        {'shadowed': 'original caller context differs'}, 'source-aliases')
 
 
 def _check_context_certificates_in_guest(request, tmp_path, variants, rejected, label):
