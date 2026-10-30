@@ -91,6 +91,7 @@ memory.
 | Storage reader on the startup AOT kernel | Runtime and moved-data AOT module reads agree with native in KVM using the rung configuration and DWARF 4 | `kvm-rung-startup-aot-publication/`, `kvm-rung-startup-aot-publication.log` |
 | Native-object binding on the startup AOT kernel | Runtime and moved-data AOT module outputs match native with the original `.o` as the storage input | `kvm-original-object-final/`, `kvm-original-object-final.log` |
 | Local data built into the startup AOT kernel | Ordinary verified address load matches that boot's kallsyms value; AOT export retains the original kernel static name | `kvm-core-static-address/native-runtime/kernel-address/`, `kvm-core-static-address.log` |
+| Prepared optimized shared storage pass | Its IR matches the prior tested input; real runtime/AOT KVM comparisons pass when the fixture loads this prepared module | `prepared-storage-plugin-host.log`, `prepared-storage-plugin-unit.log`, `kvm-prepared-storage-plugin/` |
 | Full rung-1 AOT kernel boot | Pending; full configured-source AOT boot not yet established | Inputs under `/workspaces/IMAGE-inputs/01-minimal/` |
 
 These finite controls establish the tested storage behavior, not a safety
@@ -210,3 +211,17 @@ uses its stated module input, rather than claiming execution of the separate
 full-LTO unit fixture. Raw results are in `header-unit-{before,after}.log`,
 `header-storage-lit.log` and `kvm-header-units/`. The full configured-source
 rung boot remains open.
+
+The current shared storage pass is also prepared with optimization at
+`/workspaces/STORAGE-inputs/build/kernel-globals.so`. Its build reuses the
+existing test-tool recipe for the same C++ module with `-O2`, retaining the
+raw command and compiler output in `prepared-storage-plugin-build.log.gz`.
+The fixture can now consume a prepared storage pass, alongside its existing
+prepared backend and kernel inputs. The optimized pass emits the same IR as
+the previously tested fixture input, and a real KVM run using this exact
+module passes native/runtime, verified address and moved-data AOT comparisons.
+This is an input for the next shared image integration step; the active IMAGE
+run's frozen producers were left unchanged. It supplies no full-rung boot
+result. Remaining superseded STORAGE kernel objects were removed; the sole
+build directory retains current fixture inputs, prepared images and tools,
+while all raw results remain intact.

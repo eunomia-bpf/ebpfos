@@ -78,7 +78,7 @@ The standing lanes are IMAGE, COMPILER, VERIFIER, LINK and MEASURE. Temporary ag
 
 | Agent | Problem |
 |---|---|
-| STORAGE | Original-symbol relocations support native objects and DWARF 4; header statics now select their original C-file instance. Focused unit/lit and KVM runtime/AOT controls pass, including a built-in file-static address on the startup-AOT kernel. Full configured-source rung-1 AOT boot remains required; refresh shared storage compiler inputs for integration. Evidence: experiments/p-compiler/storage-symbols/. |
+| STORAGE | Original storage and C-file instance rules are pushed. Optimized shared storage pass is prepared and KVM-tested at /workspaces/STORAGE-inputs/build/kernel-globals.so; existing module and built-in static controls pass. Integrate at the next frozen-input boundary; full configured-source rung-1 AOT boot remains required. Evidence: experiments/p-compiler/storage-symbols/. |
 | SECTION | Section refusals and lifetime fixes are pushed; the full configuration links without new modpost mismatch. KVM gets past APIC/timers after linker-bound relocation repair, then exposes stale initializer source. Refreshing changed source files from configured native IR; full boot remains open. |
 | COMPILER | Inline assembly integration (C6), then remaining compiler failure classes; storage references belong to STORAGE |
 | VERIFIER | Preserve each function's program type, arguments and sleepability in component loads; then remaining verifier classes and source-derived F8 execution contexts. Focused context, clone and AOT unit/KVM controls and full make test pass; MEASURE's matched parity comparison remains open. |

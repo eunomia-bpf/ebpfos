@@ -22,6 +22,8 @@ def test_storage_symbols(guest_arguments):
     parser = argparse.ArgumentParser()
     for name in ['work', 'out', 'image', 'kernel-source', 'kernel-build', 'codegen']:
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--storage-plugin', type=Path,
+                        help='prepared shared storage pass; otherwise build the current source')
     args = parser.parse_args(guest_arguments)
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -63,7 +65,8 @@ def test_storage_symbols(guest_arguments):
     source_ir = source_ir.replace(first, '@temporary.static.name')
     source_ir = source_ir.replace(second, first).replace('@temporary.static.name', second)
     (work/'source.ll').write_text(source_ir)
-    plugin = build('native_set/kernel_global_storage_pass.cpp', plugin=True)
+    plugin = args.storage_plugin.resolve() if args.storage_plugin else build(
+        'native_set/kernel_global_storage_pass.cpp', plugin=True)
     run('storage', ['opt-18', '-load-pass-plugin='+str(plugin),
                    '-passes=ebpfos-native-kernel-globals,verify', work/'source.ll', '-o', work/'bound.bc'],
         env={**os.environ, 'EBPFOS_NATIVE_IMAGE':str(native/'storage_symbols_fixture.o')})

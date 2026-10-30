@@ -75,5 +75,15 @@
     "lit": "results/storage-symbols/header-storage-lit.log",
     "kvm": "results/storage-symbols/kvm-header-units/",
     "limit": "Separate header-instance full-LTO fixture is checked by host operand comparison; KVM runs the stated original-storage module fixture"
+  },
+  "prepared_storage_plugin": {
+    "path": "/workspaces/STORAGE-inputs/build/kernel-globals.so",
+    "source": "tools/componentizer/native_set/kernel_global_storage_pass.cpp and its shared headers",
+    "optimization": "-O2 using the existing test-tool build recipe",
+    "build_log": "results/storage-symbols/prepared-storage-plugin-build.log.gz",
+    "ir_comparison": "results/storage-symbols/prepared-storage-plugin-host.log",
+    "unit": "results/storage-symbols/prepared-storage-plugin-unit.log",
+    "kvm": "results/storage-symbols/kvm-prepared-storage-plugin/",
+    "integration": "Prepared for the next image integration boundary; active IMAGE compiler inputs were not changed"
   }
 }

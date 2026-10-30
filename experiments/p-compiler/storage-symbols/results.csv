@@ -71,3 +71,6 @@ core-static-address-kvm,KVM runtime and AOT,pass; built-in kernel static address
 header-instances-before,focused unit,failed; header declaration joins separate C-file allocations as ambiguous,results/storage-symbols/header-unit-before.log
 header-instances-after,focused unit and storage lit,pass; original C file selects its native header allocation; missing-instance controls retained,results/storage-symbols/header-unit-after.log; results/storage-symbols/header-storage-lit.log
 header-source-kvm,KVM runtime and AOT,pass; matching primary native/BPF C file selects original statics; module and built-in address controls pass,results/storage-symbols/kvm-header-units/
+prepared-storage-plugin-host,focused compiler comparison,pass; optimized shared module emits the prior KVM-tested storage IR,results/storage-symbols/prepared-storage-plugin-host.log
+prepared-storage-plugin-unit,focused unit,pass; original source storage allocations and names preserved,results/storage-symbols/prepared-storage-plugin-unit.log
+prepared-storage-plugin-kvm,KVM runtime and AOT,pass; prepared optimized pass binds originals; core address verified; moved-data AOT agrees with native,results/storage-symbols/kvm-prepared-storage-plugin/
