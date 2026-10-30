@@ -64,6 +64,9 @@ def test_storage_symbols(guest_arguments):
     # unavailable coordinates must still reach ordinary symbol compilation.
     run('storage-type-object', ['llc-18', '-march=bpf', '-filetype=obj', work/'source.bc', '-o', work/'storage-types.o'])
     run('storage-type-data', ['llvm-objcopy-18', '--dump-section=.BTF='+str(work/'storage-types.btf'), work/'storage-types.o'])
+    storage_prepare = build('native_set/prepare_global_vars.cpp')
+    run('prepare-storage-types', [storage_prepare, native/'storage_symbols_fixture.o',
+        work/'storage-types.btf', '--typed-storage'])
     completer = build('native_set/append_static_vars.cpp')
     run('retained-storage', [completer, native/'storage_symbols_fixture.o', work/'storage-types.btf',
         work/'retained-types.btf', '--retained-storage'])

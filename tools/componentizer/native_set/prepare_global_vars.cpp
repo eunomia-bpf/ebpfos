@@ -34,7 +34,11 @@ int main(int argc,char **argv) {
          symbol.st_shndx==SHN_UNDEF || symbol.st_shndx>=SHN_LORESERVE)continue;
       GElf_Shdr area;if(!gelf_getshdr(elf_getscn(elf,symbol.st_shndx),&area))return 4;
       if(symbol.st_value<area.sh_addr || symbol.st_value-area.sh_addr>area.sh_size ||
-         symbol.st_size>area.sh_size-(symbol.st_value-area.sh_addr))return 4;
+         symbol.st_size>area.sh_size-(symbol.st_value-area.sh_addr)) {
+        std::fprintf(stderr,"omitted allocation with incompatible ELF extent: %s\n",
+            elf_strptr(elf,header.sh_link,symbol.st_name));
+        continue;
+      }
       objects.push_back({elf_strptr(elf,header.sh_link,symbol.st_name),
           elf_strptr(elf,strings,area.sh_name),symbol.st_value-area.sh_addr,symbol.st_size});
     }
@@ -77,6 +81,12 @@ int main(int argc,char **argv) {
       }
       cells.push_back(cell);end=uint64_t(cell.offset)+cell.size;
     }
+  }
+  // Variable-specific annotations cannot retain an omitted allocation as a
+  // dangling type reference. Other type and function contracts stay intact.
+  for(unsigned id=1;id<total;++id) {
+    auto *type=btf__type_by_id(input,id);
+    if(btf_is_decl_tag(type) && remove.count(type->type))remove.insert(id);
   }
   btf *output=btf__new_empty();if(!output || libbpf_get_error(output))return 6;
   std::vector<unsigned> ids(total);unsigned next=1;

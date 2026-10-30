@@ -76,3 +76,6 @@ prepared-storage-plugin-unit,focused unit,pass; original source storage allocati
 prepared-storage-plugin-kvm,KVM runtime and AOT,pass; prepared optimized pass binds originals; core address verified; moved-data AOT agrees with native,results/storage-symbols/kvm-prepared-storage-plugin/
 retained-refusal-deletion-unit,focused retained storage unit,pass; unresolved allocations omit typed cells without preparation abort; ordinary references and nominal IDs preserved,results/storage-symbols/refusal-deletion-retained-unit.log
 retained-refusal-deletion-kvm,KVM runtime and AOT,pass; production retained metadata refresh feeds ordinary storage binding and native comparisons,results/storage-symbols/kvm-retained-refusal-deletion/
+fresh-prepare-refusal-before,focused unit,failed; extent and dangling variable annotation abort metadata preparation,results/storage-symbols/prepare-refusal-before.log
+fresh-prepare-refusal-after,focused unit,pass; unsafe optional descriptions omitted; original references compile,results/storage-symbols/prepare-refusal-after.log
+fresh-prepare-refusal-kvm,KVM runtime and AOT,pass; valid source type input passes fresh and retained preparation and native comparisons,results/storage-symbols/kvm-prepare-refusal-deletion/

@@ -3,6 +3,7 @@ import json
 import os
 import re
 import subprocess
+import struct
 
 import pytest
 from tests.toolchain import build
@@ -67,3 +68,47 @@ def test_native_symbol_relocations(tmp_path, case):
         '-passes=ebpfos-native-kernel-globals,verify',tmp_path/'bound.bc','-o',tmp_path/'repeat.bc'],
         env={**os.environ,'EBPFOS_NATIVE_IMAGE':str(tmp_path/'native')})
     run('repeat-identical',['llvm-diff-18',tmp_path/'bound.bc',tmp_path/'repeat.bc'])
+
+
+@pytest.mark.parametrize('case', ['extent', 'variable-contract'])
+def test_unavailable_allocation_metadata_does_not_abort_preparation(tmp_path, case):
+    from tools.componentizer.tests.test_elf_types import sections
+    def run(label, argv, **kwargs):
+        result = subprocess.run(list(map(str, argv)), capture_output=True, **kwargs)
+        (tmp_path/(label+'.log')).write_bytes(result.stdout+result.stderr)
+        result.check_returncode()
+        return result.stdout
+    source = tmp_path/'source.c'
+    source.write_text('volatile unsigned long word __attribute__((btf_decl_tag("storage:optional")))=17;\n'
+        'unsigned long reader(void){return word;} int main(void){return reader()!=17;}\n')
+    image = tmp_path/'native'
+    run('native', ['clang-18', '-O0', '-g', '-no-pie', source, '-o', image])
+    run('types', ['clang-18', '-O0', '-g', '-target', 'bpf', '-c', source, '-o', tmp_path/'types.o'])
+    run('type-data', ['llvm-objcopy-18', '--dump-section=.BTF='+str(tmp_path/'types.btf'), tmp_path/'types.o'])
+    if case == 'extent':
+        data = bytearray(image.read_bytes())
+        _, areas = sections(data)
+        symbols, entries = areas['.symtab']
+        strings = areas['.strtab'][1]
+        for offset in range(0, len(entries), symbols[9]):
+            index = struct.unpack_from('<I', entries, offset)[0]
+            name = strings[index:strings.index(0, index)].decode()
+            if name == 'word':
+                struct.pack_into('<Q', data, symbols[4]+offset+16, areas['.data'][0][5]+1)
+                break
+        else:
+            raise AssertionError('native storage symbol missing')
+        image.write_bytes(data)
+    prepare = build('native_set/prepare_global_vars.cpp')
+    run('prepare', [prepare, image, tmp_path/'types.btf', '--typed-storage'])
+    run('attach', ['llvm-objcopy-18', '--add-section=.BTF='+str(tmp_path/'types.btf'), image, tmp_path/'image'])
+    run('source', ['clang-18', '-O0', '-g', '-target', 'bpf', '-emit-llvm', '-c', source, '-o', tmp_path/'source.bc'])
+    plugin = build('native_set/kernel_global_storage_pass.cpp', plugin=True)
+    result = run('storage', ['opt-18', '-load-pass-plugin='+str(plugin),
+        '-passes=ebpfos-native-kernel-globals,verify', tmp_path/'source.bc', '-o', tmp_path/'bound.bc'],
+        env={**os.environ, 'EBPFOS_NATIVE_IMAGE':str(tmp_path/'image')})
+    assert any(row.get('symbol') == 'word' and row['status'] == 'native symbol relocation'
+               for row in json.loads(result)['bindings'])
+    run('unchanged', ['llvm-diff-18', tmp_path/'source.bc', tmp_path/'bound.bc', 'reader', 'main'])
+    run('backend', ['llc-18', '-march=bpf', '-filetype=obj', tmp_path/'bound.bc', '-o', tmp_path/'program.o'])
+    assert b'word' in run('relocations', ['llvm-readelf-18', '-r', tmp_path/'program.o'])

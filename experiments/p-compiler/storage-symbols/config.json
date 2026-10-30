@@ -92,5 +92,13 @@
     "unit": "results/storage-symbols/refusal-deletion-retained-unit.log",
     "kvm": "results/storage-symbols/kvm-retained-refusal-deletion/",
     "fixture": "Production completer refreshes actual source BTF against the native object before storage import"
+  },
+  "fresh_refusal_deletion": {
+    "code": "tools/componentizer/native_set/prepare_global_vars.cpp",
+    "behavior": "Omit unusable ELF allocation extents and retire annotations attached to removed VARs without aborting preparation",
+    "before": "results/storage-symbols/prepare-refusal-before.log",
+    "unit": "results/storage-symbols/prepare-refusal-after.log",
+    "kvm": "results/storage-symbols/kvm-prepare-refusal-deletion/",
+    "scope": "Invalid extent controls are host-only; KVM runs valid input through fresh and retained production metadata preparation"
   }
 }

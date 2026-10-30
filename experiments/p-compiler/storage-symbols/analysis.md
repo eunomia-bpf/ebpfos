@@ -93,6 +93,7 @@ memory.
 | Local data built into the startup AOT kernel | Ordinary verified address load matches that boot's kallsyms value; AOT export retains the original kernel static name | `kvm-core-static-address/native-runtime/kernel-address/`, `kvm-core-static-address.log` |
 | Prepared optimized shared storage pass | Its IR matches the prior tested input; real runtime/AOT KVM comparisons pass when the fixture loads this prepared module | `prepared-storage-plugin-host.log`, `prepared-storage-plugin-unit.log`, `kvm-prepared-storage-plugin/` |
 | Retained allocation metadata that cannot be refreshed | No preparation abort; stale allocation cells are omitted, nominal IDs survive and source bodies retain ordinary symbol references | `refusal-deletion-retained-unit.log`, `kvm-retained-refusal-deletion/` |
+| Fresh allocation metadata with incompatible ELF extents or variable annotations | Omit the optional VAR and its attached annotations; preparation succeeds and ordinary references compile | `prepare-refusal-before.log`, `prepare-refusal-after.log`, `kvm-prepare-refusal-deletion/` |
 | Full rung-1 AOT kernel boot | Pending; full configured-source AOT boot not yet established | Inputs under `/workspaces/IMAGE-inputs/01-minimal/` |
 
 These finite controls establish the tested storage behavior, not a safety
@@ -242,3 +243,16 @@ source type graph before importing storage, then passes runtime/AOT native
 comparisons and verified address controls. Its raw refresh log records the
 omitted descriptions. This deletion is committed separately from further
 name-recovery changes. The full configured-source rung boot is still open.
+
+The same trace found fresh-preparation stops in `prepare_global_vars.cpp`.
+An ELF object symbol extending beyond its section aborted metadata preparation;
+removing an unsupported VAR could also leave its variable annotation dangling
+and abort type remapping. Focused controls reproduce the original failures.
+The preparer now skips that unusable allocation description and removes only
+annotations attached to an omitted VAR. Other type and function contracts stay
+intact. Source bodies compile unchanged with ordinary `word` relocations.
+Invalid extent controls are host diagnostics and are not executed. The real
+KVM fixture now also runs this fresh preparer before retained refresh on its
+valid input, and its native/runtime, address and moved-data AOT checks pass.
+This additional refusal deletion is separate from the native-name recovery
+mechanism. The full configured-source rung boot remains open.
