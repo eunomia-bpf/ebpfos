@@ -1,0 +1,18 @@
+run,phase,outcome,raw
+kvm,setup,fixture compile failed on the kernel noinline macro,results/storage-symbols/kvm/
+kvm-v2,setup,driver missing the AOT UAPI include,results/storage-symbols/kvm-v2/
+kvm-v3,setup,C-only allocation cast in the shared export header,results/storage-symbols/kvm-v3/
+kvm-v4-before,runtime,comparison reached export; old kernel export interface returned E2BIG,results/storage-symbols/kvm-v4-before/native-runtime/
+focused-unit,compiler,pass,results/storage-symbols/focused-unit.log
+aot-unit,LTO producer,pass,results/storage-symbols/aot-unit.log
+kernel-build,setup,old source snapshot lacked current AOT interfaces; replaced before execution,results/storage-symbols/kernel-build.log
+kernel-build-resumed,build,source snapshot requires CGROUPS for its existing rule context,results/storage-symbols/kernel-build-resumed.log
+refusal-deletion,compiler,pass; deletion committed separately as 8db86d52a8,results/storage-symbols/refusal-deletion-unit.log
+full-before-lock,make test,failed in shared pipeline and guest tests; no full-suite pass claimed,results/storage-symbols/make-test-parallel-v3.log
+kernel-current-v2,AOT export,runtime comparisons pass; exported operands still numeric,results/storage-symbols/untyped-export-diagnostic/
+kernel-current-v5,feature probe,network-disabled image requires the tracepoint probe; symbolic exports pass; module fixture missing common metadata,results/storage-symbols/kvm-current/
+kernel-current-v6,KVM runtime and AOT,pass; original data moved before final linking,results/storage-symbols/kvm-current-v6/
+pools-unit,compiler and LTO,pass; anonymous source pool symbols retained,results/storage-symbols/pools-unit.log
+compiler-final,compiler controls,pass,results/storage-symbols/compiler-final.log
+kvm-pools,KVM runtime and AOT,pass; read-only pool and missing-symbol linker control included,results/storage-symbols/kvm-pools/
+locked-full-rerun,make test,queued under the shared Makefile lock,results/storage-symbols/make-test-refusal-deletion.log

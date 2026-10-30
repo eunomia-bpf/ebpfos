@@ -79,7 +79,7 @@ static inline int aot_export_fd(int fd, const char *program, const char *directo
 	nfunctions = record.nr_func_info;
 	btf_id = record.btf_id;
 	if (nfunctions && btf_id) {
-		functions = calloc(nfunctions, sizeof(*functions));
+		functions = (struct bpf_func_info *)calloc(nfunctions, sizeof(*functions));
 		if (!functions) return -ENOMEM;
 		memset(&record, 0, sizeof(record));
 		record.nr_func_info = nfunctions;

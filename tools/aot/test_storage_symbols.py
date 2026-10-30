@@ -1,5 +1,6 @@
 """The AOT producer keeps original local allocation names after full LTO."""
 import subprocess
+import os
 from tests.toolchain import build
 from tools.aot.elf import ELF
 
@@ -22,7 +23,7 @@ unsigned char literal_'''+unit+'''(unsigned x){return ((volatile unsigned char *
         subprocess.run(['clang-18', '-O2', '-g', '-gdwarf-5', '-flto', '-c', source, '-o', obj], check=True)
         inputs.append(obj)
     output = tmp_path/'native.o'
-    subprocess.run(['ld.lld-18', '-r', '--load-pass-plugin='+str(plugin), *inputs, '-o', output], check=True)
+    subprocess.run(['ld.lld-18', '-r', '--save-temps', '--load-pass-plugin='+str(plugin), *inputs, '-o', output], check=True)
     image = ELF(output)
     debug = subprocess.check_output(['llvm-dwarfdump-18', '--debug-info', output], text=True)
     for symbol, section in zip(image.symbols, image.symbol_sections):
@@ -39,3 +40,18 @@ unsigned char literal_'''+unit+'''(unsigned x){return ((volatile unsigned char *
     assert len(locals) == 2 and len(set(locals)) == 2
     assert any(image.symbol_name(s).startswith('.str') and s[1] >> 4 == 0
                and section != 0 for s,section in zip(image.symbols,image.symbol_sections))
+    # Bind the very module that emitted the native object. Anonymous pools
+    # must retain that object's spelling, rather than a private BPF copy.
+    optimized, = tmp_path.glob('native.o.*.opt.bc')
+    bound = tmp_path/'bound.bc'
+    storage = build('native_set/kernel_global_storage_pass.cpp', plugin=True)
+    subprocess.run(['opt-18', '-load-pass-plugin='+str(storage),
+        '-passes=ebpfos-native-kernel-globals,verify', optimized, '-o', bound], check=True,
+        env={**os.environ,'EBPFOS_NATIVE_IMAGE':str(output)})
+    obj = tmp_path/'program.o'
+    subprocess.run(['llc-18', '-march=bpf', '-filetype=obj', bound, '-o', obj], check=True)
+    program = ELF(obj, machine=247)
+    native_names = {image.symbol_name(s) for s in image.symbols}
+    pools = {program.symbol_name(s) for s in program.symbols if program.symbol_name(s).startswith('.str')}
+    assert pools and pools <= native_names
+    assert all(s[3] == 0 for s in program.symbols if program.symbol_name(s) in pools)

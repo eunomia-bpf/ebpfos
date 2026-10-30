@@ -1,0 +1,25 @@
+{
+  "question": "Can compiled source use original kernel globals, file and function statics, per-CPU data and section-placed data through runtime and AOT relocations?",
+  "kernel_base": "ea90a38f04a0c4ba64b53e93e6501d4cf06a4474",
+  "source": "/workspaces/STORAGE-inputs/source",
+  "build": "/workspaces/STORAGE-inputs/build",
+  "backend": "/workspaces/compile2-inputs/native-word-memory-codegen",
+  "guest_configuration": "/workspaces/STORAGE-inputs/guest-config.json",
+  "guest": "KVM, one GiB, real native module and compiled source with original allocations",
+  "controls": [
+    "Original declarations and storage classes reach BPF ELF relocation emission without a native type graph",
+    "Untyped static address binding survives a representation-size difference without granting a typed view",
+    "Full LTO retains distinct file and function static names and original data sections",
+    "The native reader and runtime eBPF reader observe changing original values",
+    "A source-symbol address remains an ordinary verified scalar",
+    "AOT export retains native data-symbol relocations, resolved in the original object by the normal linker",
+    "The linked eBPF body agrees with native C in a separate KVM boot"
+  ],
+  "limits": "Focused mechanism controls; no whole-image coverage measurement or safety proof for trusted storage accesses.",
+  "raw": "results/storage-symbols/ (distinct current successful runs: kvm-current-v6 and kvm-pools)",
+  "configuration": "Retained native fixture configuration with CONFIG_CGROUPS=y; the snapshot rule context does not build without it.",
+  "kernel_change": "fc10e2e47a675db55efd651e04606f7920844229 (pushed; guest uses the same storage kernel changes on the recorded base snapshot)",
+  "compiler_change": "c5020180835f9139df773fc294893f68b54de365 (pushed)",
+  "deletion_change": "8db86d52a8 (pushed before the mechanism)",
+  "status": "Focused compiler and real KVM runtime/AOT-object controls pass. Rung-1 AOT boot and the locked full-suite rerun remain open."
+}
