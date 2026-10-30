@@ -87,3 +87,4 @@ exceptional-storage-kvm-after,KVM runtime and AOT,pass; original named storage m
 tls-current-backend,actual production backend emission,storage succeeds; backend aborts on GlobalTLSAddress; wrapper reports pipeline error; no TLS execution credit,results/storage-symbols/tls-current-backend/
 exceptional-storage-publication-lit,focused lit,pass; central fresh retained and source-static regressions,results/storage-symbols/exceptional-storage-publication-lit.log
 exceptional-storage-publication-kvm,KVM runtime and AOT,pass; alias-bearing original storage and built-in verified address agree with native,results/storage-symbols/kvm-exceptional-publication/
+image-current-backend-storage,KVM runtime and AOT,pass; current IMAGE backend and shared storage plugin preserve original addresses and native read results,results/storage-symbols/kvm-image-current-backend/

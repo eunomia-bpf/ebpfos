@@ -78,7 +78,7 @@ The standing lanes are IMAGE, COMPILER, VERIFIER, LINK and MEASURE. Temporary ag
 
 | Agent | Problem |
 |---|---|
-| STORAGE | Storage preparation stops deleted separately in f0ba302396 and 586c26452b. Original native linkage binds computed/fragment locations, section flags, aliases and unequal extents without a typed-allocation gate. Focused units and alias-bearing runtime/AOT KVM pass; TLS reaches a real backend GlobalTLSAddress failure. Full configured-source rung-1 AOT boot remains required. Evidence: experiments/p-compiler/storage-symbols/. |
+| STORAGE | Storage refusals removed in separate commits; original native-linkage binding pushed in 755b21ac71. Focused units, central storage lit and alias-bearing runtime/AOT KVM pass, now also with IMAGE bpf-codegen.complete. TLS reaches a real backend GlobalTLSAddress failure. Full configured-source rung-1 AOT boot remains required; active frozen producer inputs are unchanged. Evidence: experiments/p-compiler/storage-symbols/. |
 | SECTION | Section lifetime fixes and full links pass. Trusted build-only emission and live-attachment rejection pass KVM with the current exporter. Source extraction now preserves external prototypes and remaps native metadata dependencies; focused unit and KVM controls pass. Recompiling the changed-source class before full-image integration and boot. |
 | COMPILER | Inline assembly integration (C6), then remaining compiler failure classes; storage references belong to STORAGE |
 | VERIFIER | Preserve each function's program type, arguments and sleepability in component loads; then remaining verifier classes and source-derived F8 execution contexts. Focused context, clone and AOT unit/KVM controls and full make test pass; MEASURE's matched parity comparison remains open. |

@@ -34,7 +34,7 @@
   "rung_export_patch": "/workspaces/STORAGE-inputs/storage-export-kernel.patch (fc10e2e47 mechanism; applied and reverse dry-run confirmed, raw rung-export-patch-apply.log)",
   "focused_unit": "results/storage-symbols/static-cycle-final-unit.log",
   "focused_kvm": "results/storage-symbols/kvm-static-cycle-final/ and kvm-static-cycle-final.log",
-  "static_identity": "Shared source-static name binding resolves the complete compiler-name permutation before imports; native producer preserves enclosing C debug scopes, and matching accepts native linkage or C scope with original identity/allocation checks.",
+  "static_identity": "Shared binding resolves the full compiler-name permutation using C declaration identity and original C-file instance. Recorded native linkage recovers ordinary symbols independently of optional allocation proof; typed views separately check allocation and layout.",
   "rung_native_control": "results/rung1-minimal/native-module-control/ (IMAGE-owned native control, not AOT boot)",
   "compiler_static_identity_change": "a473bac7158e4246e1d12b5d781a6dbdbedf85d2 (pushed)",
   "rung_startup_control": "results/rung1-minimal/startup-pic-native-aot-serial/ (IMAGE-owned startup AOT/native KVM comparison; partial rung scope)",
@@ -127,5 +127,15 @@
     "tls_production_raw": "results/storage-symbols/tls-current-backend/",
     "prepared_module_build": "results/storage-symbols/exceptional-storage-plugin-build.log.gz",
     "full_rung": "Pending full configured-source AOT link and native/KVM parity; startup-only AOT controls do not satisfy it"
+  },
+  "current_image_backend_integration": {
+    "backend": "/workspaces/IMAGE-inputs/compiler/bpf-codegen.complete",
+    "storage_plugin": "/workspaces/STORAGE-inputs/build/kernel-globals.so",
+    "guest_configuration": "/workspaces/STORAGE-inputs/guest-rung-startup-aot.json",
+    "unit": "results/storage-symbols/exceptional-storage-publication-unit.log",
+    "lit": "results/storage-symbols/exceptional-storage-publication-lit.log",
+    "kvm": "results/storage-symbols/kvm-image-current-backend/",
+    "result": "Native/runtime reads, verified original addresses, moved-data AOT native comparison and real missing-symbol link control pass",
+    "limits": "Startup-AOT guest and focused storage module; full configured-source rung-1 boot remains open; TLS is not executed"
   }
 }

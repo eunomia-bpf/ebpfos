@@ -130,6 +130,7 @@ memory.
 | Exceptional storage names | The original linkage survives computed/fragment descriptions, TLS, section flags, aliases and unequal extents; source bodies compare unchanged | `exceptional-storage-publication-unit.log`, `exceptional-storage-publication-lit.log` |
 | Alias-bearing original storage in KVM | Earlier allocation-only lookup reads wrong values; direct original linkage restores runtime and moved-data AOT native agreement, including verified address controls | `kvm-exceptional-before/`, `kvm-exceptional-after/`, `kvm-exceptional-publication/` |
 | TLS backend decision | Storage succeeds; actual upstream backend attempts emission and aborts on `GlobalTLSAddress`; current production pipeline records its abort as an error | `tls-current-backend/` |
+| Current IMAGE backend with the shared storage pass | Native/runtime, verified addresses and moved-data AOT comparisons pass in KVM using `bpf-codegen.complete` | `kvm-image-current-backend/`, `kvm-image-current-backend.log` |
 | Full rung-1 AOT kernel boot | Pending; full configured-source AOT boot not yet established | Inputs under `/workspaces/IMAGE-inputs/01-minimal/` |
 
 These finite controls establish the tested storage behavior, not a safety
@@ -303,3 +304,16 @@ Modified debug/section/extent host controls remain diagnostics only. TLS still
 fails in the actual backend, and the full configured-source rung boot remains
 outstanding; no storage function is deliberately kept native by these optional
 allocation-description limits.
+
+The integration control also passes with IMAGE's current prepared backend,
+`/workspaces/IMAGE-inputs/compiler/bpf-codegen.complete`, replacing the older
+retained backend in the same fixture. It uses the same startup-AOT guest,
+original alias-bearing native object, fresh and retained type preparation,
+and shared optimized storage pass. Runtime reads agree with native; ordinary
+verified addresses retain their original names, and the exported reader links
+back into its original object and agrees with native after data placement
+changes. Commands and raw output are in `kvm-image-current-backend/` and
+`kvm-image-current-backend.log`. This closes the focused backend integration
+check; it does not change the separate TLS failure or establish the full
+configured-source rung boot. The active all-source compilation and its frozen
+producer files were left unchanged.
