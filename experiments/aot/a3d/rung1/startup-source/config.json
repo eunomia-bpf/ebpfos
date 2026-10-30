@@ -149,5 +149,14 @@
     "cycle_before_unit": "results/rung1-minimal/output-streams-cycle-before-unit.log",
     "cycle_unit": "results/rung1-minimal/output-streams-cycle-fixed-unit.log",
     "cycle_kvm": "results/rung1-minimal/output-streams-cycle-kvm"
+  },
+  "ladder_exporter_argument": {
+    "before": "results/rung1-minimal/driver-path-before-kvm.log",
+    "before_scope": "Host staging raises IsADirectoryError before guest launch.",
+    "unit": "results/rung1-minimal/driver-path-focused-unit.log",
+    "kvm": "results/rung1-minimal/driver-path-fixed-kvm",
+    "driver": "/workspaces/IMAGE-inputs/exporter/image_export",
+    "recipe": "experiments/measure/ladder/config.json",
+    "scope": "Every ladder verification command uses existing executable; matched startup source KVM export control only."
   }
 }

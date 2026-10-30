@@ -53,6 +53,7 @@ the normal verifier rejection and live-attachment requirements.
 | Backend-only re-emission | Retained terminal IR is reused; source failures and earlier raw diagnostics survive |
 | Current inline-assembly compiler on the minimal guest | Native/JIT value, memory, register and interrupt-state comparisons pass; module unloading is disabled |
 | Separate native and AOT KVM boots | BusyBox and virtio output matches |
+| Ladder exporter argument | Directory argument reproduces a host staging error; executable path passes focused export units and actual matched-source KVM verifier/JIT export |
 | Both workload output streams | Real KVM stderr-only difference is rejected; BusyBox, virtio and nonempty diagnostic parity pass |
 | Default transport without pagemap | Existing serial framing returns the original archive after RAM setup or helper failure |
 | Existing RAM transport | Pagemap-enabled KVM control returns the exact binary payload through QEMU memory |
@@ -384,3 +385,14 @@ stderr diagnostic. This repairs the output comparison; it does not establish
 full-source execution. Earlier comparisons checked stdout only. The repeated-cycle host fixture now
 provides the same stderr file that a real guest exports; that focused control
 and alternating-order native/AOT KVM boots also pass.
+
+The shared ladder recipe also passed the exporter directory as `--driver`.
+The actual staging attempt raises `IsADirectoryError` before starting QEMU;
+this is an input-path failure, not a compiler or verifier decision. Every
+ladder verification command now names that directory's `image_export`
+executable. The existing matched startup batch passes focused export controls
+and a real KVM upstream verifier/JIT export with the corrected argument.
+No new wrapper, driver or pipeline is introduced. The preparation controller
+reads its recipe on entry, so an already running controller uses the correction
+on its next normal invocation. This argument repair supplies no new full-source
+boot or coverage claim.

@@ -106,3 +106,6 @@ output streams alternating KVM,pass: alternating boot order retains BusyBox and 
 retained minimal after full network unit,pass: requested config restored without unused native archive rebuild,results/rung1-minimal/after-network-retained-minimal-unit.log
 retained minimal after full network link,pass: normal Kbuild consumes saved minimal native object and startup manifest,results/rung1-minimal/after-network-retained-minimal-link.log
 retained minimal after full network KVM,pass: both BusyBox and virtio output streams match native,results/rung1-minimal/after-network-restored-minimal-kvm
+ladder exporter argument before,host staging failed: directory supplied where executable file required; no guest launched,results/rung1-minimal/driver-path-before-kvm.log
+ladder exporter argument focused unit,pass: existing export controls,results/rung1-minimal/driver-path-focused-unit.log
+ladder exporter argument corrected KVM,pass: matching startup source upstream verifier and JIT export,results/rung1-minimal/driver-path-fixed-kvm
