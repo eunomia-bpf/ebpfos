@@ -118,12 +118,12 @@ def main(arguments=None):
     for name in ['build', 'archive', 'plugin', 'work', 'out']:
         sources.add_argument('--'+name, type=Path, required=True)
     sources.add_argument('--source-tree', type=Path)
-    sources.add_argument('--type', dest='types', action='append', required=True)
+    sources.add_argument('--type', dest='types', action='append', default=[], help='Optional record filter; default reads all source records')
     epoch = commands.add_parser('plan-epoch', help='Include source layout users and their containing entries')
     epoch.add_argument('--catalog', type=Path, required=True)
     epoch.add_argument('--inventory', type=Path, required=True)
     epoch.add_argument('--source-users', type=Path, action='append', required=True)
-    epoch.add_argument('--type', dest='types', action='append', required=True)
+    epoch.add_argument('--type', dest='types', action='append', help='Changed records; --owned defaults to every catalog-owned record')
     epoch.add_argument('--out', type=Path, required=True)
     epoch.add_argument('--owned', action='store_true', help='Require a source owner for every changed type')
     epoch.add_argument('--population-users', type=Path,

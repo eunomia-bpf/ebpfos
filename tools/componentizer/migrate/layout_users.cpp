@@ -9,6 +9,7 @@
 #include "llvm/Support/Path.h"
 #include <map>
 #include <set>
+#include "layout_flow.h"
 using namespace clang;
 namespace {
 class Users : public ASTConsumer,public RecursiveASTVisitor<Users> {
@@ -24,7 +25,7 @@ class Users : public ASTConsumer,public RecursiveASTVisitor<Users> {
   auto edge=[&](QualType child){if(auto *next=index(child))parents[next].insert(node);};
   if(auto *r=type->getAs<RecordType>()) {
    if(auto *record=r->getDecl()->getDefinition()) {
-    if(selected.count(record->getNameAsString()))records[record]=node;
+    if(selected.empty()||selected.count(record->getNameAsString()))records[record]=node;
     for(auto *field:record->fields())edge(field->getType());
    }
   } else if(type->isPointerType()||type->isReferenceType())edge(type->getPointeeType());
@@ -63,6 +64,7 @@ public:
  bool VisitFileScopeAsmDecl(FileScopeAsmDecl *){assembly=true;return true;}
  void HandleTranslationUnit(ASTContext &ctx) override {
   context=&ctx;TraverseDecl(ctx.getTranslationUnitDecl());llvm::json::Array result;
+  LayoutFlow flow(compiler,ctx);flow.TraverseDecl(ctx.getTranslationUnitDecl());
   for(auto &[record,type]:records) {
    std::set<const Type *> containing{type};std::vector<const Type *> pending{type};
    for(unsigned i=0;i<pending.size();++i)for(auto *parent:parents[pending[i]])
@@ -73,18 +75,18 @@ public:
    }
    bool external=false;for(auto *used:outside)external|=containing.count(used);
    auto row=identity(record,record->getNameAsString());row["users"]=std::move(users);
-   row["non_function_layout_use"]=external;result.push_back(std::move(row));
+   row["id"]=flow.recordID(record);row["non_function_layout_use"]=external;result.push_back(std::move(row));
   }
   std::error_code error;llvm::raw_fd_ostream out(output,error);
   if(error){auto id=compiler.getDiagnostics().getCustomDiagID(DiagnosticsEngine::Error,"%0");compiler.getDiagnostics().Report(id)<<error.message();return;}
-  out<<llvm::json::Value(llvm::json::Object{{"records",std::move(result)},{"assembly_complete",!assembly},
+  out<<llvm::json::Value(llvm::json::Object{{"records",std::move(result)},{"source_flow",flow.finish()},{"assembly_complete",!assembly},
    {"scope","users in this configured C translation unit; population, ownership and other translation units remain obligations"}})<<'\n';
  }
 };
 class Action : public PluginASTAction {
  std::string output;std::set<std::string> selected;
  bool ParseArgs(const CompilerInstance &,const std::vector<std::string> &args) override {
-  if(args.size()<2)return false;output=args[0];selected.insert(args.begin()+1,args.end());return true;
+  if(args.empty())return false;output=args[0];selected.insert(args.begin()+1,args.end());return true;
  }
  std::unique_ptr<ASTConsumer> CreateASTConsumer(CompilerInstance &ci,llvm::StringRef) override {
   return std::make_unique<Users>(ci,output,selected);

@@ -77,7 +77,7 @@ def _component_users(catalog, prepared, names, inventory):
     return selected
 
 
-def discover(source, arguments, types, *, plugin, out, compiler='clang-18', cwd=None, log=None):
+def discover(source, arguments, types=(), *, plugin, out, compiler='clang-18', cwd=None, log=None):
     """Use the configured C command's flags; run for every relevant source unit."""
     command=[str(compiler),*map(str,arguments),'-fsyntax-only','-Xclang','-load','-Xclang',str(plugin),
              '-Xclang','-add-plugin','-Xclang','ebpfos-layout-users']
@@ -112,6 +112,13 @@ def publication(catalog, documents, inventory, types, *, population_users=None):
     expanded=[]
     for document in documents:
         expanded.extend(source_documents(document, selected) if 'units' in document else [document])
+    from runtime.link.layout_flow import derive
+    source_flow=derive(expanded)
+    for record in source_flow["records"]:
+        if record["name"] in selected:
+            for user in record["users"]:
+                key=(str(Path(user["debug_file"]).resolve()),user["line"],user["name"])
+                users[key]=user
     for document in expanded:
         if not document['assembly_complete']:raise ValueError('unaccounted source assembly')
         for record in document['records']:
@@ -138,17 +145,21 @@ def publication(catalog, documents, inventory, types, *, population_users=None):
     result=dict(types=sorted(selected),components=sorted(components),targets=sorted(targets),
                 users=sorted(functions),source_users=list(users.values()),status='prepared',
                 scope='configured source users and declared population users with complete native entry units; ownership, population and compatibility remain obligations')
+    if any('source_flow' in document for document in expanded):
+        result['source_populations']=[row for row in source_flow['records'] if row['name'] in selected]
     if lifetime:result['population_users']=lifetime
     return result
 
 
-def owned_publication(catalog, documents, inventory, types, *, population_users=None):
+def owned_publication(catalog, documents, inventory, types=None, *, population_users=None):
     """Prepare all source users and include their original-source type owners.
 
     The caller supplies the complete original image to production ownership
     analysis. Positive allocation/closed-writer facts authorize ownership only;
     the live population, its extents, lifetime and compatibility are separate.
     """
+    if types is None:
+        types=sorted({record['name'] for component in catalog['components'] for record in component.get('owned_types',[])})
     plan=publication(catalog,documents,inventory,types,population_users=population_users)
     selected=set(plan['components']);records=[]
     for name in plan['types']:

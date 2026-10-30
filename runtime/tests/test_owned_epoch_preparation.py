@@ -71,6 +71,7 @@ def test_owned_publication_requires_source_owner(tmp_path):
     owner=next(c for c in catalog['components']if'rt_users_add'in c['members'])
     owner['owned_types']=[dict(name='rt_layout',version='layout',bytes=16,owner='rt_users_add',owners=['rt_users_add'])]
     plan=owned_publication(catalog,facts,inventory,['rt_layout'])
+    assert owned_publication(catalog,facts,inventory)==plan
     assert plan['targets']==plain['targets']and plan['owned_types'][0]['component']==owner['id']
     duplicate=copy.deepcopy(catalog)
     next(c for c in duplicate['components']if c['id']!=owner['id'])['owned_types']=owner['owned_types']

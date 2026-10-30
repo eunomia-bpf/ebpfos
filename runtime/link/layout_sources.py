@@ -62,7 +62,7 @@ def recipe(build, command, source_tree=None):
     return source if generated else source_tree/relative, argv
 
 
-def scan_archive(build, archive, types, *, plugin, out, source_tree=None):
+def scan_archive(build, archive, types=(), *, plugin, out, source_tree=None):
     """Parse all configured C members, serially, without selecting function lists.
 
     Kbuild's thin archive retains object paths, unlike a regular archive's
@@ -79,9 +79,9 @@ def scan_archive(build, archive, types, *, plugin, out, source_tree=None):
     (out/'memory.txt').write_text(memory)
     members = subprocess.check_output(['llvm-ar-18', 't', archive], text=True).splitlines()
     selected = sorted(set(types))
-    if not selected or not members:
-        raise ValueError('changed types and a nonempty image archive are required')
-    result = dict(archive=str(archive), build=str(build), types=selected, units=[],
+    if not members:
+        raise ValueError('a nonempty image archive is required')
+    result = dict(archive=str(archive), build=str(build), types=selected, all_types=not selected, units=[],
         scope='all configured members of this supplied archive; ownership, populations, source effects and other images remain obligations')
     for number, member in enumerate(dict.fromkeys(members)):
         path = Path(member)
@@ -121,6 +121,6 @@ def documents(intake, types):
     if intake['status'] != 'prepared' or not intake['units'] or any(
             unit['status'] != 'prepared' for unit in intake['units']):
         raise ValueError('configured source intake is incomplete')
-    if not set(types) <= set(intake['types']):
+    if not intake.get('all_types') and not set(types) <= set(intake['types']):
         raise ValueError('configured source intake lacks changed types')
     return [unit['document'] for unit in intake['units']]

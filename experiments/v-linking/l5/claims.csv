@@ -1,0 +1,2 @@
+item,lane,status,scope
+L5,V,in_progress,"All-type configured-source facts and compositional opaque-pointer lifetime users; automatic population/lifetime derivation, dynamic added fields and owned migration. No component construction, selection/binding changes or coverage measurements."

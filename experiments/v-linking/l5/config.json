@@ -3080,5 +3080,44 @@
       "focused": ".                                                                        [100%]\n1 passed in 33.86s",
       "reason": "collected old Native-storage test expected refusal; current production compiler emits an unresolved native symbol relocation and updated focused test passes; V made no storage compiler change"
     }
+  },
+  "source_lifetime_flow": {
+    "inputs": "/workspaces/v-inputs/l5-source-flow",
+    "build": "/workspaces/v-inputs/build",
+    "raw": "results/v-l5-source-flow",
+    "compiler": "Clang/LLVM 18.1.3",
+    "kernel": "retained a2e8ab443 plus prior V changes and BPF epoch exports; not current kernel HEAD",
+    "implementation": "configured-source plugin defaults to all nominal records; static and automatic storage declarations; per-call pointer/parameter and return substitution; cross-unit opaque lifetime users feed publication automatically; owned publication defaults to every catalog-owned type",
+    "scope": "source storage sites and opaque call users only; no new live heap enumeration, automatic dynamic hook, ownership proof or whole-image measurement",
+    "limits": [
+      "unknown primitive bodies and indirect calls remain explicit obligations",
+      "pointer-slot flow, complete owned population/lifetime admission and automatic dynamic side/migration remain unfinished"
+    ],
+    "focused": {
+      "log": "results/v-l5-source-flow/focused02.log",
+      "status": "passed"
+    },
+    "kvm": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "--guest",
+        "--kernel-image=/workspaces/v-inputs/l5-source-flow/bzImage",
+        "--guest-results=/workspaces/repository/results/v-l5-source-flow/guest01",
+        "runtime/tests/test_layout_users_kvm.py"
+      ],
+      "rc": 0,
+      "seconds": 54.184487679973245,
+      "scope": "all-record source intake plan used by retained static source-user epoch fixture; Native and verified conversion dispatch; existing fixed population and lifetime adapters"
+    },
+    "integration": {
+      "status": "running",
+      "log": "results/v-l5-source-flow/make-test01.log"
+    },
+    "prepare": "/workspaces/v-inputs/l5-source-flow/prepare.py",
+    "run": "/workspaces/v-inputs/l5-source-flow/run.py",
+    "frozen_source_archive": "/workspaces/v-inputs/l5-intake/build/vmlinux.a"
   }
 }

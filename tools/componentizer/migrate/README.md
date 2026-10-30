@@ -1,7 +1,8 @@
 # BTF migration compiler
 
 `layout_users.cpp` is the Clang frontend reader `ebpfos-layout-users`. Its plugin
-arguments are an output path and selected record names. It computes type containment
+arguments are an output path and optional record names. With no record filter it
+reads every nominal record, including anonymous and local records. It computes type containment
 over the source AST and records users before optimization, including interfaces,
 casts, sizeof/offsetof and inline bodies. Unaccounted assembly and non-function
 layout values remain explicit. `runtime.link.layout_users.publication` joins
@@ -10,6 +11,21 @@ configured-source facts to final native units and component entries; the public
 then publishes distinct component BPF objects through one entry journal. This
 closes supplied configured-source users; live populations and complete
 image-source intake remain separate obligations.
+
+`layout_flow.h` adds nominal record identities, static/automatic object storage
+sites, parameter aliases, return summaries and individual call arguments to the
+same configured-source document. `runtime.link.layout_flow` composes return and
+parameter flow across source units, including erased `void *` interfaces. It
+substitutes each call separately: a shared allocator or release function becomes
+a user of each associated type without joining its callers. Indirect calls and
+missing external bodies retain explicit obligations. These facts automatically
+join `publication`'s source users; `owned_publication` without a type list selects
+all catalog-owned records. `components discover-users` also defaults to all
+records. Storage declarations describe source populations, not a live heap
+snapshot. Primitive allocation/release effects, pointer-slot flow, complete live
+enumeration and quiescence are still required before general migration can be
+admitted. This analysis neither selects an execution tier nor refuses function
+compilation.
 
 `ComponentVersion.build_migration(component, callback_ir, conversion_ir,
 symbol=..., work=..., out=...)` links a BTF-generated conversion into an
