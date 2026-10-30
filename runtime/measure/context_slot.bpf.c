@@ -20,7 +20,10 @@ int main(void)
 struct observation { __u64 calls,mismatches,snapshot; };
 struct { __uint(type,BPF_MAP_TYPE_ARRAY); __uint(max_entries,1);
  __type(key,__u32); __type(value,struct observation); } observations SEC(".maps");
-SEC("fentry/vfs_getattr") int observe(__u64 *context)
+#ifndef CONTEXT_SECTION
+#define CONTEXT_SECTION "fentry/vfs_getattr"
+#endif
+SEC(CONTEXT_SECTION) int observe(__u64 *context)
 {
 #if CASE == 1
  __u64 actual=((volatile struct packed_context *)context)[SLOT].word;

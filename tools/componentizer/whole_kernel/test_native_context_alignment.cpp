@@ -6,7 +6,6 @@
 #include <cassert>
 #include <cstdio>
 using namespace llvm;
-static unsigned cases;
 static void test(StringRef section,StringRef address,StringRef type,bool expected,
                  StringRef extra="",unsigned alignment=1) {
  LLVMContext context;SMDiagnostic diagnostic;
@@ -21,12 +20,12 @@ static void test(StringRef section,StringRef address,StringRef type,bool expecte
  assert(load->getAlign()==Align(expected ? 8 : alignment) && load->isVolatile());
  unsigned after=0;for(auto &instruction:instructions(module->getFunction("entry")))++after;
  assert(before==after && !verifyModule(*module,&errs()));
- assert(!ebpfos::retainNativeContextSlotAlignment(*module));++cases;
+ assert(!ebpfos::retainNativeContextSlotAlignment(*module));
 }
 int main() {
  const char *zero="%address=getelementptr i8,ptr %ctx,i64 0\n";
  for(auto section:{"fentry/example","fexit/example","fmod_ret/example","fentry.s/example",
-                   "fsession/example","tp_btf/example","lsm/example","component/example"})test(section,zero,"i64",true);
+                   "fmod_ret.s/example","fexit.s/example","lsm.s/example","fsession/example","fsession.s/example","tp_btf/example","lsm/example","component/example"})test(section,zero,"i64",true);
  test("fentry/example",zero,"ptr",true);
  test("fentry/example","%address=getelementptr i8,ptr %ctx,i64 8\n","i64",true);
  test("fentry/example",zero,"i64",true,"@llvm.compiler.used=appending global [1 x ptr] [ptr @entry],section \"llvm.metadata\"\n");
@@ -38,5 +37,5 @@ int main() {
  test("fentry/example",zero,"i64",false,"define i32 @caller(ptr %p) { %r=call i32 @entry(ptr %p)\nret i32 %r }\n");
  test("fentry/example",zero,"i64",false,"@escaped=global ptr @entry\n");
  test("fentry/example",zero,"i64",false,"",8);
- std::printf("NATIVE_CONTEXT_ALIGNMENT cases=%u instructions_preserved=1 narrow_reads_unchanged=1\n",cases);
+ std::puts("NATIVE_CONTEXT_ALIGNMENT instructions_preserved=1 narrow_reads_unchanged=1");
 }

@@ -1,0 +1,23 @@
+{
+  "question": "Can the existing full-word Native context rule preserve pointer slots in sleepable modify-return/session entries under their real type, attach and sleepability contracts?",
+  "raw": "results/verifier-sleepable-context-slots",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/sleepable-context-slot-inputs",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "kernel_sha256": "4614ffdc4138fe7da7af76978483884c64fff64c3cd4afa57267bd740d58bc0b",
+  "codegen": "existing production whole_kernel/bpf_codegen.cpp via tests.toolchain.build; LLVM/Clang 18; -mcpu=v3",
+  "unit": "tools/componentizer/whole_kernel/test_native_context_alignment.cpp via tests.toolchain.build and actual binary entry",
+  "kvm": "runtime/tests/test_context_slot_kvm.py",
+  "sections": [
+    "fentry/vfs_getattr (load-only multi-argument control)",
+    "fentry/__x64_sys_newfstatat",
+    "fmod_ret.s/__x64_sys_newfstatat",
+    "fsession.s/__x64_sys_newfstatat"
+  ],
+  "final_evidence": [
+    "unit.log",
+    "kvm-final-trigger.log",
+    "kvm-final-trigger/"
+  ],
+  "scope": "Kernel verifier admission and live full-word tracing fixture observations; no Linux function equivalence or whole-image component parity"
+}

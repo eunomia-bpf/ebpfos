@@ -1,0 +1,6 @@
+check,verdict,seconds,evidence
+baseline-alignment-unit,expected-missing-section-assertion,,results/verifier-sleepable-context-slots/unit-before.log
+baseline-correct-target-kvm,expected-packed-context-rejection,15.44,results/verifier-sleepable-context-slots/kvm-before-target.log
+alignment-unit-including-build,pass,4.79,results/verifier-sleepable-context-slots/unit.log
+prior-loader-trigger-diagnostic,admitted-but-no-vfs-getattr-observations,,results/verifier-sleepable-context-slots/entry-trigger-diagnostic/
+final-focused-kvm,pass,32.25,results/verifier-sleepable-context-slots/kvm-final-trigger.log
