@@ -29,3 +29,16 @@ initial controls remain under `results/tier-liveness-01/` and
 Verifier work happens at link time. Raising a BPF resource budget must also
 leave the verifier's own native memory use bounded; bypassing normal
 verification would defeat the tier rule instead of repairing it.
+
+The heap walk alone did not remove bitmap-sized value arguments, range
+locals or formatter copies. VERIFY3 completes the same storage rule by
+passing masks by reference, accumulating ranges directly in heap records
+and sharing an immutable full-read mask. The extracted Clang diagnostic
+retains the same arithmetic while removing the access recorder's large
+native frame. Focused unit tests compare byte intervals, complete writes
+and allocation errors; real KVM tests cover deep calls, high slots, joins,
+logging, variable ancestor offsets and rejected bounds. The finished PoC is
+[stack masks](../../experiments/u-verifier/x4-stack-masks/analysis.md).
+This is a storage repair, not a new permission or admission claim. A host
+compiler diagnostic is not a production stack bound, and a synthetic larger
+bitmap does not establish a supported guest budget.

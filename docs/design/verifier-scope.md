@@ -11,7 +11,7 @@ The operator approved all six options below on 2026-10-25, with no inserted chec
 
 ## Budgets and rules
 
-- **Budgets** are raised where whole-image results need it: stack size, the instruction and state limits ("the sequence of jumps is too complex"), and call depth. Every raise is recorded with the whole-image gain it produced.
+- **Budgets** are raised where whole-image results need it: stack size, the instruction and state limits ("the sequence of jumps is too complex"), and call depth. Every raise is recorded with the whole-image gain it produced. Liveness bookkeeping keeps suspended traversal frames and large bitmap operations off the native task stack; this changes storage, not permissions or budgets.
 - **Field-range facts.** A struct field's value range, inferred from every writer and proven at every write site, is carried as a BTF tag. The verifier reads it when the field is loaded, so loops bounded by a field verify by ordinary bounded-loop analysis, with nothing added at run time.
 - **Open-coded iterators** call a kfunc on every iteration. They are used only where measured necessary.
 

@@ -1,0 +1,38 @@
+{
+  "item": "X4/VERIFY3 verifier stack exhaustion",
+  "status": "finished focused mechanism; coverage belongs to MEASURE",
+  "question": "Can liveness bookkeeping avoid mask-sized native C stack temporaries while preserving its decisions and execution results?",
+  "rule": "Keep large liveness masks in heap-backed frame records. All bitmap helpers use references and mutable destinations; read/write ranges accumulate directly into those records. Conservative full reads use one immutable mask. Transfer equations, allocation failures, limits, bounds checks and proof permissions remain unchanged. No compiler emission, runtime check or new verifier bypass.",
+  "prior_fix": "The recursive liveness walk was already moved to the heap in e018c0a2e. Current HEAD also computes unions/intersections word by word. This item completes that rule for remaining bitmap arguments, range temporaries and logging. It does not claim a new policy relaxation or repeat the historical recursion crash.",
+  "inputs": "/workspaces/verify3-inputs/stack-exhaustion",
+  "build_directory": "/workspaces/verify3-inputs/kernel-build",
+  "source_directory": "/workspaces/verify3-inputs/source",
+  "source_base": "765d0570f91dbc992406fa83b8534f383e6f3583 plus prior VERIFY3 scalar-global and scalar-context rules; baseline liveness.c is the unmodified committed file from e0e4500a6. The candidate liveness.c is the current committed pre-change file plus the by-reference mask change. Not a build of moving kernel HEAD.",
+  "kernel_config": "/workspaces/verify3-inputs/kernel-build/.config; Linux 7.1.8, x86-64, full Clang LTO, BPF JIT always enabled, BPF_STACK_SHIFT=13. One reused build directory; candidate uses the retained config.",
+  "kernel_compiler": "Clang/LLD 18; PAHOLE=/workspaces/wk-inputs/w2-native-encoder/pahole",
+  "unit": "runtime/tests/test_verifier_stack_masks.py compiles actual kernel bitmap/range functions with a minimal allocator/type harness and Clang 18. An independent byte-interval oracle checks reads, complete writes, bitmap joins, aliasing and allocation failure. A native-frame compiler warning is fatal. The synthetic larger bitmap is only a host arithmetic/frame check; it claims no larger guest stack support.",
+  "kvm": "runtime/tests/test_liveness_masks_kvm.py uses hand-built BPF local calls for maximum call depth, high stack slots, cross-word halves, repeated callee analysis, variable ancestor offsets and invalid ancestor pointers. Positive cases run and check exact results; negative cases are never executed and must retain stack-bounds errors. No whole-image measurement.",
+  "raw": "results/verify3-stack-exhaustion",
+  "coverage": "None measured or reported by this lane. MEASURE alone owns the six coverage values.",
+  "setup_diagnostics": [
+    "An initial retained-source build found older by-value helper call sites. It stopped at compilation and no candidate guest ran. The baseline is rebuilt from the same pre-change liveness file before applying the complete change.",
+    "The first arithmetic run used the default host C compiler; the focused and full checks use Clang 18, matching the kernel compiler.",
+    "The previous turn\u2019s baseline rebuild and full make test stopped without exit records. Their partial logs are retained as interrupted; neither is a passing check. The final execution evidence is the candidate build and KVM run, not a matched admission comparison.",
+    "An initial cross-word fixture attempted a misaligned 64-bit stack read and was rejected by the stock alignment check. The final fixture uses aligned 32-bit reads. The first variable fixture used prohibited stack-pointer subtraction; the final fixture adds a bounded negative offset. Retained setup images are diagnostics, not evidence for the candidate rule.",
+    "The first complete suite passed runtime tests but later compiler cases failed because a refreshed libbpf used BPF_BTF_SOURCE absent from the cached exported UAPI. The generated header was refreshed from current shared source under the libbpf cache lock. The failed run was stopped and retained; the full suite was restarted, without changing another lane\u2019s source.",
+    "The next full suite hit an assembly test\u2019s stale expectation that undefined multiply flags must make an earlier pass reject. Its owning lane updated it to require retained assembly for the real backend. The focused retry passes; no assembly source was changed by VERIFY3. The full suite was restarted, with the failed output retained."
+  ],
+  "commands": {
+    "build": "make -C /workspaces/verify3-inputs/source O=/workspaces/verify3-inputs/kernel-build LLVM=-18 PAHOLE=/workspaces/wk-inputs/w2-native-encoder/pahole -j2 bzImage",
+    "unit": "/workspaces/verify3-inputs/test-venv/bin/python -m pytest --noconftest -q runtime/tests/test_verifier_stack_masks.py",
+    "kvm": "/workspaces/verify3-inputs/test-venv/bin/python -m pytest -q --guest --kernel-image=/workspaces/verify3-inputs/kernel-build/arch/x86/boot/bzImage --guest-results=results/verify3-stack-exhaustion/final-kvm --basetemp=/var/tmp/verify3-mask-final runtime/tests/test_liveness_masks_kvm.py",
+    "suite": "PATH=/workspaces/verify3-inputs/test-venv/bin:$PATH PYTEST_ADDOPTS=\"-n 4\" make -j2 test LIT_JOBS=8 \"LIT=env -u PYTEST_ADDOPTS python3 -c 'from lit.main import main; main()'\""
+  },
+  "compiler_version": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "loader_compiler_version": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "kernel_commit": "4e3702b3d2a2596ccf04a8d07773bba2c5d8889f",
+  "finished_at": "2026-10-30T00:57:04.884045+00:00",
+  "candidate_image_sha256": "821f6d17fc969e218ce2651b171c47ae8d42197df8973ac8621bd6824e57145d",
+  "candidate_guest_version": "Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-bjggn) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #4 SMP PREEMPT Thu Oct 29 23:55:10 UTC 2026",
+  "unit_frame_diagnostic": "Actual pre-change and changed range-recording functions compiled with Clang 18 at the supported bitmap size and no inlining. Only the candidate meets the warning-as-error frame guard. This host diagnostic is not a production-kernel frame bound."
+}

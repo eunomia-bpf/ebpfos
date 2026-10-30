@@ -1,0 +1,41 @@
+run,check,verdict,tier,result,elapsed_ns,raw
+final,unit bitmap and range oracle,pass,,,,results/verify3-stack-exhaustion/unit-final.log
+final,Clang native frame guard,pass,,,,results/verify3-stack-exhaustion/frame-comparison.json
+final,make test,pass,,,,results/verify3-stack-exhaustion/make-test.log
+setup,make test stale exported UAPI,failed,,,,results/verify3-stack-exhaustion/make-test.log.stale-uapi
+setup,make test stale assembly expectation,failed,,,,results/verify3-stack-exhaustion/make-test.log.assembly-expectation
+setup,owning-lane assembly test fix retry,pass,,,,results/verify3-stack-exhaustion/assembly-retry.log
+setup-kvm,deep_quiet,verified,0,48,347340562,results/verify3-stack-exhaustion/setup-kvm/liveness-masks/candidate/deep_quiet.verifier.gz
+setup-kvm,deep_logged,verified,0,48,1515122,results/verify3-stack-exhaustion/setup-kvm/liveness-masks/candidate/deep_logged.verifier.gz
+setup-kvm,high_slot,verified,0,48,30259426,results/verify3-stack-exhaustion/setup-kvm/liveness-masks/candidate/high_slot.verifier.gz
+setup-kvm,controller stopped,failed,,,,results/verify3-stack-exhaustion/setup-kvm/liveness-masks/candidate/check.stderr.gz
+setup-aligned-kvm,deep_quiet,verified,0,48,1193911328,results/verify3-stack-exhaustion/setup-aligned-kvm/liveness-masks/candidate/deep_quiet.verifier.gz
+setup-aligned-kvm,deep_logged,verified,0,48,8137815,results/verify3-stack-exhaustion/setup-aligned-kvm/liveness-masks/candidate/deep_logged.verifier.gz
+setup-aligned-kvm,high_slot,verified,0,48,17826536,results/verify3-stack-exhaustion/setup-aligned-kvm/liveness-masks/candidate/high_slot.verifier.gz
+setup-aligned-kvm,cross_word_halves,verified,0,48,5981106,results/verify3-stack-exhaustion/setup-aligned-kvm/liveness-masks/candidate/cross_word_halves.verifier.gz
+setup-aligned-kvm,reused_callee,verified,0,97,799738,results/verify3-stack-exhaustion/setup-aligned-kvm/liveness-masks/candidate/reused_callee.verifier.gz
+setup-aligned-kvm,controller stopped,failed,,,,results/verify3-stack-exhaustion/setup-aligned-kvm/liveness-masks/candidate/check.stderr.gz
+setup-add-kvm,deep_quiet,verified,0,48,633032738,results/verify3-stack-exhaustion/setup-add-kvm/liveness-masks/candidate/deep_quiet.verifier.gz
+setup-add-kvm,deep_logged,verified,0,48,10744909,results/verify3-stack-exhaustion/setup-add-kvm/liveness-masks/candidate/deep_logged.verifier.gz
+setup-add-kvm,high_slot,verified,0,48,71113188,results/verify3-stack-exhaustion/setup-add-kvm/liveness-masks/candidate/high_slot.verifier.gz
+setup-add-kvm,cross_word_halves,verified,0,48,13973728,results/verify3-stack-exhaustion/setup-add-kvm/liveness-masks/candidate/cross_word_halves.verifier.gz
+setup-add-kvm,reused_callee,verified,0,97,9247487,results/verify3-stack-exhaustion/setup-add-kvm/liveness-masks/candidate/reused_callee.verifier.gz
+setup-add-kvm,variable_ancestor,verified,0,49,11805071,results/verify3-stack-exhaustion/setup-add-kvm/liveness-masks/candidate/variable_ancestor.verifier.gz
+setup-add-kvm,out_of_bounds,rejected,,,449089,results/verify3-stack-exhaustion/setup-add-kvm/liveness-masks/candidate/out_of_bounds.verifier.gz
+setup-add-kvm,variable_out_of_bounds,rejected,,,423319,results/verify3-stack-exhaustion/setup-add-kvm/liveness-masks/candidate/variable_out_of_bounds.verifier.gz
+final-kvm.initial,deep_quiet,verified,0,48,198246674,results/verify3-stack-exhaustion/final-kvm.initial/liveness-masks/candidate/deep_quiet.verifier.gz
+final-kvm.initial,deep_logged,verified,0,48,1430895,results/verify3-stack-exhaustion/final-kvm.initial/liveness-masks/candidate/deep_logged.verifier.gz
+final-kvm.initial,high_slot,verified,0,48,14346932,results/verify3-stack-exhaustion/final-kvm.initial/liveness-masks/candidate/high_slot.verifier.gz
+final-kvm.initial,cross_word_halves,verified,0,48,3282290,results/verify3-stack-exhaustion/final-kvm.initial/liveness-masks/candidate/cross_word_halves.verifier.gz
+final-kvm.initial,reused_callee,verified,0,97,1270261,results/verify3-stack-exhaustion/final-kvm.initial/liveness-masks/candidate/reused_callee.verifier.gz
+final-kvm.initial,variable_ancestor,verified,0,49,835970,results/verify3-stack-exhaustion/final-kvm.initial/liveness-masks/candidate/variable_ancestor.verifier.gz
+final-kvm.initial,out_of_bounds,rejected,,,354169,results/verify3-stack-exhaustion/final-kvm.initial/liveness-masks/candidate/out_of_bounds.verifier.gz
+final-kvm.initial,variable_out_of_bounds,rejected,,,1114607,results/verify3-stack-exhaustion/final-kvm.initial/liveness-masks/candidate/variable_out_of_bounds.verifier.gz
+final-kvm,deep_quiet,verified,0,48,1067212431,results/verify3-stack-exhaustion/final-kvm/liveness-masks/candidate/deep_quiet.verifier.gz
+final-kvm,deep_logged,verified,0,48,1144717,results/verify3-stack-exhaustion/final-kvm/liveness-masks/candidate/deep_logged.verifier.gz
+final-kvm,high_slot,verified,0,48,294140861,results/verify3-stack-exhaustion/final-kvm/liveness-masks/candidate/high_slot.verifier.gz
+final-kvm,cross_word_halves,verified,0,48,1423364,results/verify3-stack-exhaustion/final-kvm/liveness-masks/candidate/cross_word_halves.verifier.gz
+final-kvm,reused_callee,verified,0,97,114477162,results/verify3-stack-exhaustion/final-kvm/liveness-masks/candidate/reused_callee.verifier.gz
+final-kvm,variable_ancestor,verified,0,49,45308313,results/verify3-stack-exhaustion/final-kvm/liveness-masks/candidate/variable_ancestor.verifier.gz
+final-kvm,out_of_bounds,rejected,,,474432,results/verify3-stack-exhaustion/final-kvm/liveness-masks/candidate/out_of_bounds.verifier.gz
+final-kvm,variable_out_of_bounds,rejected,,,495771,results/verify3-stack-exhaustion/final-kvm/liveness-masks/candidate/variable_out_of_bounds.verifier.gz
