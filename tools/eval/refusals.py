@@ -14,8 +14,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
-ROOTS = ('tools/componentizer', 'runtime/link', 'tools/aot', 'tools/eval')
-CPP = re.compile(r'throw\s|report_fatal_error|\b(?:refuse|reject|fail)\s*\(|'
+ROOTS = ('tools/componentizer', 'runtime/link', 'runtime/aot', 'tools/aot', 'tools/eval')
+CPP = re.compile(r'throw\s|report_fatal_error|emitError|\b(?:refuse|reject|fail)\s*\(|'
                  r'errs\(\).*|\b(?:reason|status|error|failure|refusal)\s*=\s*"|\{"reason",|'
                  r'\breturn\s+-E[A-Z0-9_]+')
 LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"|\'((?:[^\'\\]|\\.)*)\'')
@@ -68,7 +68,7 @@ def sites():
                             line = assignment[1]
                         if literals(line):
                             selected[number] = line.strip()
-                        elif ('throw ' in line or 'report_fatal_error' in line or
+                        elif ('throw ' in line or 'report_fatal_error' in line or 'emitError' in line or
                               re.search(r'\breturn\s+-E[A-Z0-9_]+', line)):
                             selected[number] = line.strip()
             for number, source in sorted(selected.items()):
@@ -114,6 +114,12 @@ def events(config):
                 row = json.loads(read(path))
                 if row.get('failure'):
                     yield cohort, set(row['members']), json.dumps(row['failure']), str(path), set()
+    for cohort, paths in config.get('compilation', {}).items():
+        for source in paths:
+            for row in json.loads(read(source)):
+                failure = row.get('failure')
+                if failure:
+                    yield cohort, set(row['members']), json.dumps(failure), str(source), set()
     for cohort, spec in config.get('w2_runtime', {}).items():
         from tools.eval.whole_image.running_coverage import native_loader_diagnostics
         diagnostics = native_loader_diagnostics(spec)
@@ -138,6 +144,11 @@ def events(config):
                 for row in csv.DictReader(path.open()):
                     if row.get('reason'):
                         yield cohort, {row['function']}, row['reason'], str(path), {row['reason']}
+    for cohort, paths in config.get('decisions', {}).items():
+        for source in paths:
+            for row in csv.DictReader(Path(source).open()):
+                if row.get('reason'):
+                    yield cohort, {row['function']}, row['reason'], str(source), {row['reason']}
     for cohort, folders in config.get('aot_raw', {}).items():
         for folder in folders:
             for path in sorted(Path(folder).glob('batch-*/run/objects/loads.csv.gz')):

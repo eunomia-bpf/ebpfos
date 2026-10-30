@@ -1,0 +1,7 @@
+function,tier,load_error,verified_error,mode,case,export_process_rc,raw
+FSE_versionNumber,native,-5,0,before,read-directory,1,results/norefuse/optional-frame-io/run/before-read-directory/loads.csv.gz
+FSE_versionNumber,native,-20,0,before,open-error,1,results/norefuse/optional-frame-io/run/before-open-error/loads.csv.gz
+FSE_versionNumber,native,-5,0,before,no-btf-frames,1,results/norefuse/optional-frame-io/run/before-no-btf-frames/loads.csv.gz
+FSE_versionNumber,trusted,0,0,after,read-directory,1,results/norefuse/optional-frame-io/run/after-read-directory/loads.csv.gz
+FSE_versionNumber,trusted,0,0,after,open-error,1,results/norefuse/optional-frame-io/run/after-open-error/loads.csv.gz
+FSE_versionNumber,native,-22,0,after,no-btf-frames,1,results/norefuse/optional-frame-io/run/after-no-btf-frames/loads.csv.gz

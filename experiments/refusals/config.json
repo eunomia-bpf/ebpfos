@@ -3,98 +3,13 @@
   "source_roots": [
     "tools/componentizer",
     "runtime/link",
+    "runtime/aot",
     "tools/aot",
     "tools/eval"
   ],
   "native": {
     "W2": [
       "/workspaces/wk-inputs/w6-prepared/native.json"
-    ],
-    "component-census": [
-      "results/extract/component-census/compile/part-0/native.json",
-      "results/extract/component-census/compile/part-1/native.json",
-      "results/extract/component-census/compile/part-10/native.json",
-      "results/extract/component-census/compile/part-11/native.json",
-      "results/extract/component-census/compile/part-12/native.json",
-      "results/extract/component-census/compile/part-13/native.json",
-      "results/extract/component-census/compile/part-14/native.json",
-      "results/extract/component-census/compile/part-15/native.json",
-      "results/extract/component-census/compile/part-16/native.json",
-      "results/extract/component-census/compile/part-17/native.json",
-      "results/extract/component-census/compile/part-18/native.json",
-      "results/extract/component-census/compile/part-19/native.json",
-      "results/extract/component-census/compile/part-2/native.json",
-      "results/extract/component-census/compile/part-20/native.json",
-      "results/extract/component-census/compile/part-21/native.json",
-      "results/extract/component-census/compile/part-22/native.json",
-      "results/extract/component-census/compile/part-23/native.json",
-      "results/extract/component-census/compile/part-24/native.json",
-      "results/extract/component-census/compile/part-25/native.json",
-      "results/extract/component-census/compile/part-26/native.json",
-      "results/extract/component-census/compile/part-27/native.json",
-      "results/extract/component-census/compile/part-28/native.json",
-      "results/extract/component-census/compile/part-29/native.json",
-      "results/extract/component-census/compile/part-3/native.json",
-      "results/extract/component-census/compile/part-30/native.json",
-      "results/extract/component-census/compile/part-31/native.json",
-      "results/extract/component-census/compile/part-32/native.json",
-      "results/extract/component-census/compile/part-33/native.json",
-      "results/extract/component-census/compile/part-34/native.json",
-      "results/extract/component-census/compile/part-35/native.json",
-      "results/extract/component-census/compile/part-36/native.json",
-      "results/extract/component-census/compile/part-37/native.json",
-      "results/extract/component-census/compile/part-38/native.json",
-      "results/extract/component-census/compile/part-39/native.json",
-      "results/extract/component-census/compile/part-4/native.json",
-      "results/extract/component-census/compile/part-40/native.json",
-      "results/extract/component-census/compile/part-41/native.json",
-      "results/extract/component-census/compile/part-42/native.json",
-      "results/extract/component-census/compile/part-43/native.json",
-      "results/extract/component-census/compile/part-44/native.json",
-      "results/extract/component-census/compile/part-45/native.json",
-      "results/extract/component-census/compile/part-46/native.json",
-      "results/extract/component-census/compile/part-47/native.json",
-      "results/extract/component-census/compile/part-48/native.json",
-      "results/extract/component-census/compile/part-49/native.json",
-      "results/extract/component-census/compile/part-5/native.json",
-      "results/extract/component-census/compile/part-50/native.json",
-      "results/extract/component-census/compile/part-51/native.json",
-      "results/extract/component-census/compile/part-52/native.json",
-      "results/extract/component-census/compile/part-53/native.json",
-      "results/extract/component-census/compile/part-54/native.json",
-      "results/extract/component-census/compile/part-55/native.json",
-      "results/extract/component-census/compile/part-56/native.json",
-      "results/extract/component-census/compile/part-57/native.json",
-      "results/extract/component-census/compile/part-58/native.json",
-      "results/extract/component-census/compile/part-59/native.json",
-      "results/extract/component-census/compile/part-6/native.json",
-      "results/extract/component-census/compile/part-60/native.json",
-      "results/extract/component-census/compile/part-61/native.json",
-      "results/extract/component-census/compile/part-62/native.json",
-      "results/extract/component-census/compile/part-63/native.json",
-      "results/extract/component-census/compile/part-64/native.json",
-      "results/extract/component-census/compile/part-65/native.json",
-      "results/extract/component-census/compile/part-66/native.json",
-      "results/extract/component-census/compile/part-67/native.json",
-      "results/extract/component-census/compile/part-68/native.json",
-      "results/extract/component-census/compile/part-69/native.json",
-      "results/extract/component-census/compile/part-7/native.json",
-      "results/extract/component-census/compile/part-70/native.json",
-      "results/extract/component-census/compile/part-71/native.json",
-      "results/extract/component-census/compile/part-72/native.json",
-      "results/extract/component-census/compile/part-73/native.json",
-      "results/extract/component-census/compile/part-74/native.json",
-      "results/extract/component-census/compile/part-75/native.json",
-      "results/extract/component-census/compile/part-76/native.json",
-      "results/extract/component-census/compile/part-77/native.json",
-      "results/extract/component-census/compile/part-78/native.json",
-      "results/extract/component-census/compile/part-79/native.json",
-      "results/extract/component-census/compile/part-8/native.json",
-      "results/extract/component-census/compile/part-80/native.json",
-      "results/extract/component-census/compile/part-81/native.json",
-      "results/extract/component-census/compile/part-82/native.json",
-      "results/extract/component-census/compile/part-83/native.json",
-      "results/extract/component-census/compile/part-9/native.json"
     ]
   },
   "components": {
@@ -735,6 +650,105 @@
         ]
       },
       "attribution_evidence": "results/norefuse/w2-actual-open/linked/owner.stderr.gz; current running_coverage.native_loader_diagnostics reader; source member copies in tiers.json.gz"
+    },
+    {
+      "site": "tools/eval/whole_image/run.py:615@79f9a8dd7e",
+      "path": "tools/eval/whole_image/run.py",
+      "reason": "native-set requires fresh assembly and call-binding preparation; prepared compiler snapshots are not supported for native imports",
+      "classification": "stale",
+      "action": "use existing fresh source preparation with the retained compiler",
+      "role": "request refusal before preparation",
+      "design_reason": "A compiler snapshot can emit native imports after fresh source preparation; skip only its prepared IR reuse. No function-specific admission decision is added."
+    },
+    {
+      "site": "tools/eval/whole_image/run.py:1581@79f9a8dd7e",
+      "path": "tools/eval/whole_image/run.py",
+      "reason": "canonical body count {len(original)}, expected {TOTAL}",
+      "classification": "policy",
+      "action": "removed historical fixed body-count equality",
+      "role": "whole request refusal before compilation",
+      "design_reason": "The actual source inventory defines the function set. A historical fixed total protects no machine effect, allocation or verifier property."
+    },
+    {
+      "site": "tools/aot/link.py:79@79f9a8dd7e",
+      "path": "tools/aot/link.py",
+      "reason": "if not entry.get('new'): continue",
+      "classification": "stale",
+      "action": "seed every supplied emitted definition absent from the native object",
+      "role": "AOT metadata prerequisite before real symbol link",
+      "design_reason": "A collection-time new flag does not establish whether the final native composition contains the function. Its emitted ELF definition supplies the real additional body."
+    },
+    {
+      "site": "tools/aot/native_scope.py:20@AOTALL-working",
+      "path": "tools/aot/native_scope.py",
+      "reason": "A3 assembly exception",
+      "classification": "policy",
+      "action": "Removed and integrated through AOTALL initial module commit 43992aabc3; actual emitted bodies retain their tier.",
+      "role": "demote an already emitted function based on an assembly inventory",
+      "design_reason": "Assembly origin cannot undo successful compiler and JIT emission. Inline assembly is supported in the trusted tier; the actual final image link consumes the exported body."
+    },
+    {
+      "site": "tools/componentizer/native_set/kernel_global_storage_pass.cpp:29@79f9a8dd7e",
+      "path": "tools/componentizer/native_set/kernel_global_storage_pass.cpp",
+      "reason": "live Linux allocation lacks real kernel storage",
+      "classification": "stale",
+      "action": "P replaces typed-inventory refusal with ordinary native-symbol relocations in 53a77345a6; the actual linker resolves the original storage.",
+      "role": "storage metadata prerequisite before BPF emission",
+      "design_reason": "Preserve the original Linux allocation by an actual symbol relocation when the stronger typed binding is absent. The linker resolves it; no private map or guessed allocation may replace Linux storage."
+    },
+    {
+      "site": "tools/eval/whole_image/run.py:197@79f9a8dd7e",
+      "path": "tools/eval/whole_image/run.py",
+      "reason": "native-set preparation requires an explicit registered L1 --kernel-build",
+      "classification": "policy",
+      "action": "removed; prepare and resolve against the selected execution image including the default image",
+      "role": "request refusal based on image-selection syntax",
+      "design_reason": "An explicit image-directory argument is not a compiler or kernel capability. Default and explicit execution images use the same real preparation, relocation and kernel loading decisions."
+    },
+    {
+      "site": "tools/componentizer/plan/asm_inline_requirements.h:145@0a45936efc",
+      "path": "tools/componentizer/plan/asm_inline_requirements.h",
+      "reason": "unlowered x86 assembly:",
+      "classification": "stale",
+      "action": "Diagnostic only; preserve source assembly for the actual LLVM BPF backend, verifier and JIT.",
+      "role": "LLVM context error before backend emission",
+      "design_reason": "The IR lifter is optional when the backend can carry a native instruction sequence in the trusted tier. Existing KOperation and exact lowering rules remain available for verified code. An observed emission control retains MFENCE and the actual modified LLVM backend emits it."
+    },
+    {
+      "site": "runtime/link/image_link.c:347@0a45936efc",
+      "path": "runtime/link/image_link.c",
+      "reason": "if (rc != -EACCES && rc != -EINVAL && rc != -E2BIG && rc != -EOPNOTSUPP && rc != -EPROTOTYPE) break;",
+      "classification": "policy",
+      "action": "Remove errno whitelist; preserve first automatic load error and perform the privileged trusted retry.",
+      "role": "restrict trusted retry after an actual program-load attempt",
+      "design_reason": "A small errno list is not a verifier/JIT decision. The same emitted body reaches the trusted kernel loader and actual JIT after a failed automatic load; no verifier proof is claimed for that tier."
+    },
+    {
+      "site": "runtime/aot/image_export.c:11@0a45936efc",
+      "path": "runtime/aot/image_export.c",
+      "reason": "detached AOT preflight retry | trusted AOT preflight retry",
+      "classification": "duplicated",
+      "action": "Use the production loader once in detached mode; preserve its verifier-first decision and trusted retry.",
+      "role": "duplicate detached load sequences gated by errno lists",
+      "design_reason": "AOT already begins detached. Repeating the same detached attempt and resetting its original rejection does not supply a missing native binding or extend backend/JIT capability."
+    },
+    {
+      "site": "runtime/link/image_link.c:135@69e8f6409b",
+      "path": "runtime/link/image_link.c",
+      "reason": "if (errno != ENOENT) return -errno;",
+      "classification": "stale",
+      "action": "Discard the entire unavailable legacy table, preserve its real I/O diagnostic and let the kernel consume complete BTF frames or reject.",
+      "role": "optional legacy-frame I/O prerequisite before trusted load",
+      "design_reason": "C4 accepts complete native frame contracts in BTF. A legacy file-open or file-read failure cannot establish that those contracts are absent. The real KVM control covers both successful BTF alternatives and missing-both rejection; no stack size is guessed."
+    },
+    {
+      "site": "runtime/link/image_link.c:159@69e8f6409b",
+      "path": "runtime/link/image_link.c",
+      "reason": "if (rc == -EINVAL) {",
+      "classification": "stale",
+      "action": "Discard the entire unavailable legacy table, preserve its real I/O diagnostic and let the kernel consume complete BTF frames or reject.",
+      "role": "optional legacy-frame I/O prerequisite before trusted load",
+      "design_reason": "C4 accepts complete native frame contracts in BTF. A legacy file-open or file-read failure cannot establish that those contracts are absent. The real KVM control covers both successful BTF alternatives and missing-both rejection; no stack size is guessed."
     }
   ],
   "attribution": "AOT fields retain observed refusals from the completed current control and frame-fallback export; function names are a union, not additive gains. Per-run results remain separate. Unattributed is not zero; textual matches do not prove a current source file built a frozen compiler.",
@@ -759,7 +773,8 @@
       "native": 14307,
       "trusted": 6971,
       "verified": 111
-    }
+    },
+    "compiler_failures": "Complete compilation.json.gz; supersedes per-window native.json and avoids treating absent old raw compiler logs as evidence."
   },
   "scope_notes": [
     "Static rows remain unreviewed until their call path and design reason are established. No keyword count is asserted to be a count of unnecessary screens.",
@@ -790,15 +805,18 @@
     "scope": "Same retained real KVM JIT exports; no additional image execution claim."
   },
   "validation_result": {
-    "make_test": "results/norefuse/make-test-published-screens.status.json",
+    "make_test": "results/norefuse/make-test-publish-retry.status.json",
     "returncode": 0,
-    "host_passed": 1794,
-    "host_skipped": 33,
-    "compiler_passed": 363,
-    "compiler_unsupported": 198,
     "source_census_controls": "results/norefuse/census-root-controls.log",
     "native_prefix_controls": "results/norefuse/native-prefix-controls.log",
-    "frame_KVM": "results/norefuse/frame-native/config.json"
+    "frame_KVM": "results/norefuse/frame-native/config.json",
+    "assembly_current_unittest": "results/norefuse/assembly-current-unittest.log; 97 tests pass",
+    "assembly_user_windows": "results/norefuse/assembly-user-window-controls.log; 22 host controls pass",
+    "host_summary": "================= 1889 passed, 47 skipped in 921.87s (0:15:21) =================",
+    "compiler_summary": [
+      "  Unsupported: 198 (35.23%)",
+      "  Passed     : 364 (64.77%)"
+    ]
   },
   "site_reviews": [
     {
@@ -2768,6 +2786,662 @@
       "action": "retain actual artifact error",
       "role": "Native entry alias emission",
       "design_reason": "Retain actual native-byte, reservation, callable-type and alias construction errors. This tool builds native provider aliases or checks their emitted artifact; it does not select a compiled BPF body for native fallback. The duplicate compiler-report prerequisite has been removed separately."
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/refusal_replay.cpp",
+      "reason": "cannot open retained unit",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Runs the two supplied compiler passes and compares their output; these errors report malformed diagnostic inputs or real pass execution, with no eligibility output consumed by compilation or publication."
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/refusal_replay.cpp",
+      "reason": "cannot read retained unit",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Runs the two supplied compiler passes and compares their output; these errors report malformed diagnostic inputs or real pass execution, with no eligibility output consumed by compilation or publication."
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/refusal_replay.cpp",
+      "reason": "if (!parsed) report_fatal_error(Twine(toString(parsed.takeError())));",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Runs the two supplied compiler passes and compares their output; these errors report malformed diagnostic inputs or real pass execution, with no eligibility output consumed by compilation or publication."
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/refusal_replay.cpp",
+      "reason": "report_fatal_error(Twine(toString(std::move(error))));",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Runs the two supplied compiler passes and compares their output; these errors report malformed diagnostic inputs or real pass execution, with no eligibility output consumed by compilation or publication."
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/refusal_replay.cpp",
+      "reason": "refusal-replay BEFORE.so AFTER.so INPUT.tsv OUTPUT.csv",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Runs the two supplied compiler passes and compares their output; these errors report malformed diagnostic inputs or real pass execution, with no eligibility output consumed by compilation or publication."
+    },
+    {
+      "path": "tools/eval/baselines/calls.py",
+      "reason": "call benchmark failed; raw retained",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/calls.py",
+      "reason": "missing call samples",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/calls.py",
+      "reason": "native and replaced int_sqrt checksums differ",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/replay.py",
+      "reason": "WK scratch reserve reached",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/replay.py",
+      "reason": "baseline image differs from the saved copy",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/replay.py",
+      "reason": "baseline workload failed; exact raw retained",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/sched_ext.py",
+      "reason": "WK scratch reserve reached before",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/sched_ext.py",
+      "reason": "raise RuntimeError(label + ' failed: ' + str(code))",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/sched_ext.py",
+      "reason": "sched_ext workload failed; retained raw",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/sched_ext.py",
+      "reason": "scheduler workload failed:",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/sched_ext.py",
+      "reason": "unexpected scheduler state:",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/sched_ext.py",
+      "reason": "incomplete/mismatched digest workload",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/sched_ext.py",
+      "reason": "digest differs between workload arms",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/sched_ext_switch.py",
+      "reason": "WK scratch reserve reached",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/sched_ext_switch.py",
+      "reason": "copy {copy + 1} failed: {rc}; raw retained",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/sched_ext_switch.py",
+      "reason": "incomplete observations",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/tty.py",
+      "reason": "TTY baseline guest workload failed; retained raw",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/tty.py",
+      "reason": "TTY behaviour mismatch:",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/tty.py",
+      "reason": "TTY child failed:",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/baselines/tty.py",
+      "reason": "TTY module operation failed:",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Native/replaced workload and timing control. This site reports experiment infrastructure, missing samples or actual differing workload output; it does not decide whether an individual compiled function is native, trusted or verified."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_codegen.py",
+      "reason": "expected ELF64 little-endian object",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Compares actual emitted compiler variants and records real codegen failures. Its ELF-format and comparison-cohort checks validate this diagnostic, with no eligibility set sent to a loader or image linker."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_codegen.py",
+      "reason": "unexpected ELF section header size",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Compares actual emitted compiler variants and records real codegen failures. Its ELF-format and comparison-cohort checks validate this diagnostic, with no eligibility set sent to a loader or image linker."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_codegen.py",
+      "reason": "snapshot code generator is corrupt",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Compares actual emitted compiler variants and records real codegen failures. Its ELF-format and comparison-cohort checks validate this diagnostic, with no eligibility set sent to a loader or image linker."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_codegen.py",
+      "reason": "comparison requires every compiled original exactly once",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Compares actual emitted compiler variants and records real codegen failures. Its ELF-format and comparison-cohort checks validate this diagnostic, with no eligibility set sent to a loader or image linker."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_log_storage.py",
+      "reason": "retry log bytes changed",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Tests retained guest transport bytes with a synthetic writer. Its failures report changed or incomplete diagnostic evidence, not a refusal of a Linux function."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_log_storage.py",
+      "reason": "frozen transport rows changed",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Tests retained guest transport bytes with a synthetic writer. Its failures report changed or incomplete diagnostic evidence, not a refusal of a Linux function."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_log_storage.py",
+      "reason": "synthetic writer failed",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Tests retained guest transport bytes with a synthetic writer. Its failures report changed or incomplete diagnostic evidence, not a refusal of a Linux function."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_log_storage.py",
+      "reason": "unexpected fixture payload",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Tests retained guest transport bytes with a synthetic writer. Its failures report changed or incomplete diagnostic evidence, not a refusal of a Linux function."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_log_storage.py",
+      "reason": "synthetic bytes changed",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Tests retained guest transport bytes with a synthetic writer. Its failures report changed or incomplete diagnostic evidence, not a refusal of a Linux function."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_log_storage.py",
+      "reason": "stderr bytes changed",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Tests retained guest transport bytes with a synthetic writer. Its failures report changed or incomplete diagnostic evidence, not a refusal of a Linux function."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_log_storage.py",
+      "reason": "synthetic output records missing",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Tests retained guest transport bytes with a synthetic writer. Its failures report changed or incomplete diagnostic evidence, not a refusal of a Linux function."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_log_storage.py",
+      "reason": "retry logs missing",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Tests retained guest transport bytes with a synthetic writer. Its failures report changed or incomplete diagnostic evidence, not a refusal of a Linux function."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_records.py",
+      "reason": "CSV exceeds repository limit:",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Reads and compares recorded compiler metadata. It has no path that submits a BPF function or selects its native tier."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_records.py",
+      "reason": "unit label missing or repeated",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Reads and compares recorded compiler metadata. It has no path that submits a BPF function or selects its native tier."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_records.py",
+      "reason": "no saved units:",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Reads and compares recorded compiler metadata. It has no path that submits a BPF function or selects its native tier."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_records.py",
+      "reason": "metadata report changed the selected function inventory",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Reads and compares recorded compiler metadata. It has no path that submits a BPF function or selects its native tier."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_records.py",
+      "reason": "input changed during metadata read",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Reads and compares recorded compiler metadata. It has no path that submits a BPF function or selects its native tier."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_snapshot.py",
+      "reason": "compiler-before contains successful rows",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Joins saved compiler and completed loader results. Its overlap/completeness failures stop publication of a mixed experiment table, without changing a function verdict or scheduling compilation."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_snapshot.py",
+      "reason": "preparation refusal overlaps compiler failure:",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Joins saved compiler and completed loader results. Its overlap/completeness failures stop publication of a mixed experiment table, without changing a function verdict or scheduling compilation."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_snapshot.py",
+      "reason": "compiler failures overlap completed baseline loads",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Joins saved compiler and completed loader results. Its overlap/completeness failures stop publication of a mixed experiment table, without changing a function verdict or scheduling compilation."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_snapshot.py",
+      "reason": "duplicate prior function",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Joins saved compiler and completed loader results. Its overlap/completeness failures stop publication of a mixed experiment table, without changing a function verdict or scheduling compilation."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_snapshot.py",
+      "reason": "overlapping completed addition:",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Joins saved compiler and completed loader results. Its overlap/completeness failures stop publication of a mixed experiment table, without changing a function verdict or scheduling compilation."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_snapshot.py",
+      "reason": "unfinished finite batch:",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Joins saved compiler and completed loader results. Its overlap/completeness failures stop publication of a mixed experiment table, without changing a function verdict or scheduling compilation."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_terminal_authority.py",
+      "reason": "terminal input differs from original receipt:",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Compares saved source-authority metadata and runs metadata collectors. These consistency failures prevent comparing different artifacts; the tool performs no BPF emission, admission or publication."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_terminal_authority.py",
+      "reason": "nominal comparison changed ordinary facts:",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Compares saved source-authority metadata and runs metadata collectors. These consistency failures prevent comparing different artifacts; the tool performs no BPF emission, admission or publication."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_terminal_authority.py",
+      "reason": "before prepared/terminal union differs from actual permissions:",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Compares saved source-authority metadata and runs metadata collectors. These consistency failures prevent comparing different artifacts; the tool performs no BPF emission, admission or publication."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_terminal_authority.py",
+      "reason": "positive nominal recovery withdraws authority:",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Compares saved source-authority metadata and runs metadata collectors. These consistency failures prevent comparing different artifacts; the tool performs no BPF emission, admission or publication."
+    },
+    {
+      "path": "tools/eval/whole_image/scope_terminal_authority.py",
+      "reason": "cannot preserve original projected permissions:",
+      "classification": "diagnostic",
+      "action": "retain",
+      "role": "experiment control or report consistency",
+      "design_reason": "Compares saved source-authority metadata and runs metadata collectors. These consistency failures prevent comparing different artifacts; the tool performs no BPF emission, admission or publication."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "multiple constraint alternatives",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "invalid control-flow label constraint",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "unsupported clobber",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "output count mismatch",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "output count mismatch",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "input count mismatch",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "label constraint needs callbr control flow",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "non-scalar constraint type",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "invalid tied constraint",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "invalid condition output",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "memory operand is not a pointer",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "register allocation exhausted",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "high-byte fixed constraint",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "register allocation exhausted",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "unsupported operand constraint",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "indirect register constraint",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "overlapping inputs require equal register values",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_constraints.h",
+      "reason": "constraint arity mismatch",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "The optional IR lifter returns false on this binding failure and leaves the original InlineAsm call. Its inventory/requirement readers report the same reason. After removal of the terminal require-lowered screen, these predicates do not refuse the function; the LLVM BPF backend binds or rejects the surviving source statement."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_inventory.h",
+      "reason": "template expansion required",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "This pass emits an MC opcode/report inventory and does not select function tiers, mutate source instructions, or feed an eligibility selection into the compiler, loader or AOT linker."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_inventory.h",
+      "reason": "MC parse failed",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "This pass emits an MC opcode/report inventory and does not select function tiers, mutate source instructions, or feed an eligibility selection into the compiler, loader or AOT linker."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_inventory.h",
+      "reason": "P_X86_INLINE_MC_REPORT is required",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "This pass emits an MC opcode/report inventory and does not select function tiers, mutate source instructions, or feed an eligibility selection into the compiler, loader or AOT linker."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_inventory.h",
+      "reason": "cannot open inline MC report",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "This pass emits an MC opcode/report inventory and does not select function tiers, mutate source instructions, or feed an eligibility selection into the compiler, loader or AOT linker."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_lifter.h",
+      "reason": "control-flow/dialect binding required",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "This optional IR lifting attempt returns false and retains the original source statement when it cannot preserve an instruction, operand, exception or execution context. The backend now receives that retained statement. This is an unavailable IR transformation, not itself a terminal function refusal."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_lifter.h",
+      "reason": "stack input requires the caller's execution stack",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "This optional IR lifting attempt returns false and retains the original source statement when it cannot preserve an instruction, operand, exception or execution context. The backend now receives that retained statement. This is an unavailable IR transformation, not itself a terminal function refusal."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_lifter.h",
+      "reason": "template expansion required",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "This optional IR lifting attempt returns false and retains the original source statement when it cannot preserve an instruction, operand, exception or execution context. The backend now receives that retained statement. This is an unavailable IR transformation, not itself a terminal function refusal."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_lifter.h",
+      "reason": "successor requires an unused result register",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "This optional IR lifting attempt returns false and retains the original source statement when it cannot preserve an instruction, operand, exception or execution context. The backend now receives that retained statement. This is an unavailable IR transformation, not itself a terminal function refusal."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_lifter.h",
+      "reason": "MC function extent missing",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "This optional IR lifting attempt returns false and retains the original source statement when it cannot preserve an instruction, operand, exception or execution context. The backend now receives that retained statement. This is an unavailable IR transformation, not itself a terminal function refusal."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_lifter.h",
+      "reason": "MC successor extent missing",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "This optional IR lifting attempt returns false and retains the original source statement when it cannot preserve an instruction, operand, exception or execution context. The backend now receives that retained statement. This is an unavailable IR transformation, not itself a terminal function refusal."
+    },
+    {
+      "path": "tools/componentizer/plan/asm_inline_lifter.h",
+      "reason": "stack write requires a bound, unchanged execution stack",
+      "classification": "diagnostic",
+      "action": "retain optional lifting/report diagnostic",
+      "role": "optional IR lifting or report, source instruction retained",
+      "design_reason": "This optional IR lifting attempt returns false and retains the original source statement when it cannot preserve an instruction, operand, exception or execution context. The backend now receives that retained statement. This is an unavailable IR transformation, not itself a terminal function refusal."
     }
   ],
   "native_frame_control": "results/norefuse/frame-native/config.json",
@@ -2809,5 +3483,54 @@
     "native": "/workspaces/extract-inputs/prepared-entry/native.json",
     "stderr": "results/norefuse/w2-actual-open/linked/owner.stderr.gz",
     "plan": "/workspaces/norefuse-inputs/w2-bundle/image.tsv"
+  },
+  "compilation": {
+    "component-census": [
+      "results/extract/component-census/compilation.json.gz"
+    ]
+  },
+  "storage_class_handoff": {
+    "claim": "a2dfc0f550",
+    "setup": "results/norefuse/storage-elf/config.json",
+    "status": "Stopped the duplicate rebuild during initial extraction after P claimed ordinary native-symbol relocations; no completed class or KVM result. Matching native ELF exposes allocation symbols absent from detached BTF. P owns the generic relocation implementation; shared current source already removes the terminal allocation-inventory refusal."
+  },
+  "assembly_diagnostic_control": {
+    "raw": "results/norefuse/assembly-emission-controls.log",
+    "lowering": "Current p-x86-lower,p-x86-require-lowered,verify; unhandled MFENCE retained with a non-terminal diagnostic",
+    "codegen": "/workspaces/inlineasm-inputs/bpf-codegen",
+    "outcome": "Actual LLVM BPF backend emits .bpf.native* records. Host emission only; no verifier/JIT or Linux-source tier gain."
+  },
+  "single_decision_KVM": {
+    "raw": "results/norefuse/single-decision",
+    "config": "results/norefuse/single-decision/config.json",
+    "scope": "Admission controls only: normal verified load succeeds; a normal -EINVAL rejection loads trusted with BTF frames; missing both trusted frame forms returns actual kernel -EINVAL. Each successful load has a nonzero JIT length. Export itself returns error 7 in this older guest with the current producer; no successful export or source-body execution is claimed."
+  },
+  "decisions": {
+    "AOT": [
+      "experiments/aot/a3/native-assembly.csv"
+    ]
+  },
+  "optional_frame_io_control": {
+    "raw": "results/norefuse/optional-frame-io",
+    "config": "results/norefuse/optional-frame-io/config.json",
+    "results": "experiments/refusals/optional-frame-io-results.csv",
+    "scope": "One source body in metadata variants. Before: host read-directory -EIO and open-path -ENOTDIR stop trusted loading. After: complete BTF frames load trusted despite either legacy I/O failure; absent BTF frames fail with actual kernel -EINVAL. No invocation, successful artifact export or whole-image gain."
+  },
+  "current_full_test": {
+    "raw": "results/norefuse/make-test-publish-retry.log",
+    "status": "passed",
+    "command": "PYTEST_ADDOPTS='-n 4 --maxfail=1' make -j2 test PYTHON=/workspaces/verify3-inputs/test-venv/bin/python LIT_JOBS=4; LIT clears PYTEST_ADDOPTS",
+    "retained_failures": [
+      "results/norefuse/make-test-final-screens.log",
+      "results/norefuse/make-test-current-refusals.log",
+      "results/norefuse/make-test-single-collection.log"
+    ],
+    "entry_test_recheck": "results/norefuse/entry-padding-recheck.log; six pass after AOTALL changed the test during the preceding collection/execution window",
+    "returncode": 0,
+    "host_summary": "================= 1889 passed, 47 skipped in 921.87s (0:15:21) =================",
+    "compiler_summary": [
+      "  Unsupported: 198 (35.23%)",
+      "  Passed     : 364 (64.77%)"
+    ]
   }
 }
