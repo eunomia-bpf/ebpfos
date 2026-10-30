@@ -40,3 +40,7 @@ image-current-sdk-export,KVM,pass: current SDK retains symbolic source address r
 image-source-pic-controls,unit,pass: PIC and non-PIC packaging plus existing export controls,results/rung1-minimal/pic-packaging-export-units.log
 image-source-pic-export,KVM,pass: symbolic source addresses use PC-relative upstream JIT relocations,results/rung1-minimal/pic-startup-export
 image-source-pic-boot,KVM,pass: startup AOT BusyBox and virtio output matches native,results/rung1-minimal/startup-pic-native-aot-serial
+image-full-source-session-end,compiler,interrupted without compiler verdict; detached invocation replaces process,results/rung1-minimal/full-source-interruption.json
+image-streamed-source-controls,unit,pass: real compilation begins before extraction finishes,results/rung1-minimal/streamed-source-unit-final.log
+image-streamed-startup-export,KVM,pass: source class reaches trusted upstream JIT,results/rung1-minimal/streamed-startup-export
+image-streamed-startup-boot,KVM,pass: AOT BusyBox and virtio outputs match native,results/rung1-minimal/streamed-startup-native-aot

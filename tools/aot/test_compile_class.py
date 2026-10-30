@@ -19,7 +19,22 @@ def test_current_stages_compile_the_source_set_with_its_own_native_layout(tmp_pa
     for name, source, _ in runner.PLUGINS:
         if name != 'asm-files':
             (compiler/(name+'.so')).symlink_to(build(source, plugin=True))
-    (compiler/'units').symlink_to(build('whole_kernel/batch_units.cpp'))
+    reader = build('whole_kernel/batch_units.cpp')
+    # Keep the real extractor's stdout open until its first completed unit
+    # has actually compiled. An extract-everything-then-compile caller would
+    # deadlock here; the deadline belongs only to this test fixture.
+    extractor = compiler/'units'
+    extractor.write_text(f'''#!{sys.executable} -I
+import pathlib, subprocess, sys, time
+subprocess.run([{str(reader)!r}, *sys.argv[1:]], check=True)
+compiled = pathlib.Path({str(tmp_path/'compiled/0/program.o')!r})
+deadline = time.monotonic()+30
+while not compiled.exists():
+    if time.monotonic() > deadline:
+        raise SystemExit('compiler did not consume a completed extraction')
+    time.sleep(0.01)
+''')
+    extractor.chmod(0o755)
     (compiler/'bpf-codegen').symlink_to('/usr/bin/llc-18')
     # Reusing compiler tools must not adopt an earlier image's type data.
     (compiler/'vmlinux').write_bytes(b'old image is not this source layout')
@@ -56,7 +71,7 @@ no:
     output = tmp_path/'compiled'
     subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel', 'compile-source', '--source', ir,
                     '--compiler', compiler, '--native', native, '--output', output],
-                   cwd=root, check=True)
+                   cwd=root, check=True, timeout=45)
     rows = json.loads((output/'compilation.json').read_text())
     assert {row['function']: row['stage'] for row in rows} == {
         'read_value': 'compiled', 'setup_value': 'compiled',

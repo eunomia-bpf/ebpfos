@@ -16,6 +16,9 @@ The existing source capture follows the configured vmlinux archive and its saved
 Kbuild commands. It retains non-LTO C inputs separately and applies objcopy's
 namespaces to their IR symbols and assembly references. These inputs use the
 shared compiler command, packaging, production loader and upstream verifier/JIT.
+The command sends each completed extractor output to its existing workers, so
+compiler diagnostics no longer wait for the whole module to be extracted.
+A unit fixture holds the real extractor open until its first output has compiled.
 Verifier rejection routes to the trusted tier. The upstream JIT exports ELF
 objects, which replace the native bodies through the ordinary Kbuild link.
 
@@ -28,6 +31,7 @@ and comparisons are retained at the locations in results.csv.
 
 | Case | Result |
 | --- | --- |
+| Compilation during extraction | Completed units reach the real backend before the extractor finishes |
 | PIC and non-PIC compiler inputs | Source setting retained through packaging and emitted BTF |
 | Startup source admission | Verified rejection retained; trusted upstream JIT export succeeds |
 | Source global address relocations | PIC bodies use RIP-relative LEA with PC-relative ELF relocations |

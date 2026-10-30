@@ -5,6 +5,7 @@ or assigning a tier. The production verifier/JIT loader decides those later.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 import csv
 import json
 from pathlib import Path
@@ -35,20 +36,35 @@ def compile_source(source, compiler, native, output, jobs=2):
     target = runner.KERNEL_BUILD/'vmlinux'
     target.unlink(missing_ok=True)
     target.symlink_to(Path(native).resolve())
-    inventory = []
-    for index, source in enumerate(sources):
-        extracted = output/'source' if len(sources) == 1 else output/'source'/str(index)
-        command = [str(compiler/'units'), '--input', str(source), '--out', str(extracted),
-                   '--native-pointer-results']
-        log = output/('extract.log' if len(sources) == 1 else f'extract-{index}.log')
-        with log.open('w') as stream:
-            subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
-        with (extracted/'functions-0.tsv').open() as stream:
-            for row in csv.DictReader(stream, delimiter='\t'):
-                row['input'] = extracted/(row['id']+'.bc')
-                if len(sources) != 1:
-                    row['id'] = f'{index}_{row["id"]}'
-                inventory.append(row)
+    def units():
+        for index, source in enumerate(sources):
+            extracted = output/'source' if len(sources) == 1 else output/'source'/str(index)
+            command = [str(compiler/'units'), '--input', str(source), '--out', str(extracted),
+                       '--native-pointer-results']
+            log = output/('extract.log' if len(sources) == 1 else f'extract-{index}.log')
+            with log.open('w') as stream, ExitStack() as resources:
+                process = resources.enter_context(subprocess.Popen(
+                    command, stdout=subprocess.PIPE, stderr=stream, text=True))
+                resources.enter_context(process.stdout)
+                manifest = None
+                # The shared extractor flushes a manifest row, closes its
+                # bitcode output, then announces that unit on stdout. Compile
+                # it immediately with the existing worker pool, rather than
+                # postponing every compiler result until extraction finishes.
+                for ready in process.stdout:
+                    stream.write(ready)
+                    stream.flush()
+                    if manifest is None:
+                        manifest = csv.DictReader(resources.enter_context(
+                            (extracted/'functions-0.tsv').open()), delimiter='\t')
+                    row = next(manifest)
+                    row['input'] = extracted/(row['id']+'.bc')
+                    if len(sources) != 1:
+                        row['id'] = f'{index}_{row["id"]}'
+                    yield row
+                code = process.wait()
+                if code:
+                    raise subprocess.CalledProcessError(code, command)
 
     wait_for_guest_memory('AOT source class')
     def one(row):
@@ -79,7 +95,7 @@ def compile_source(source, compiler, native, output, jobs=2):
                     object=str(obj) if obj else '', error=message)
 
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        records = list(pool.map(one, inventory))
+        records = list(pool.map(one, units()))
     (output/'compilation.json').write_text(json.dumps(records, indent=2)+'\n')
     return records
 

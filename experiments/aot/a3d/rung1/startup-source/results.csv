@@ -5,3 +5,5 @@ aot_link,pass: normal Kbuild image link,results/rung1-minimal/startup-pic-aot-li
 native_and_aot_boot,pass: BusyBox and virtio output matches,results/rung1-minimal/startup-pic-native-aot-serial/comparison.csv
 before_pic_repair,fail: early reset before Linux output,results/rung1-minimal/startup-native-aot-control
 default_transport,harness failure: minimal kernel lacks RAM result exporter; serial transport succeeds,results/rung1-minimal/startup-pic-native-aot-control
+compile_while_extracting,pass: completed source reaches actual backend before extractor exits,results/rung1-minimal/streamed-source-unit-final.log
+streamed_startup_boot,pass: native/AOT BusyBox and virtio outputs match,results/rung1-minimal/streamed-startup-native-aot

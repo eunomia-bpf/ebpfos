@@ -28,6 +28,8 @@ Use `python3 tools/compiler.py whole-kernel compile-source` with every
 `--compiler` directory. It compiles every definition through the shared stages
 without a census or historical recipe. Its per-invocation native type data is
 independent of older image aliases in the compiler directory.
+Completed extractor outputs enter those existing compiler workers immediately;
+compiler results do not wait for the remaining module to be extracted.
 `census.py --census COMPILATION_DIRECTORY` consumes `compilation.json` and the
 retained lowered inputs through the existing packaging and export path. A
 failure before backend emission stays a pipeline failure; an actual backend

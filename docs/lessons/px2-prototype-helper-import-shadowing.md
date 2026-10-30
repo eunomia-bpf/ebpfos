@@ -31,6 +31,9 @@ The same replay with `python3 -P` completed; only the unsafe script-directory
 search entry was removed. No compiler/verifier behavior changed and no guest
 was launched by the failed import. [Analysis/CSV](../../experiments/u-imports/subtraction-loops-20261010.md),
 raw `results/u-subtraction-loops-20261010.tar.gz:stdlib-shadowing.log`.
+The IMAGE source-command fixture repeats this when its executable sits beside
+the plugins. Its standard-library-only process uses isolated Python; the failed
+import remains in `results/rung1-minimal/streamed-source-unit.log`.
 
 The [October13 callback repair](../../experiments/u-imports/callback-buffer-regression-20261013.md)
 hits the same `PyInit_types` error when its private commit script runs beside
