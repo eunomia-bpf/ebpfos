@@ -1,0 +1,14 @@
+{
+  "question": "Can exact release forwarding retain an additional stock context restriction already recorded on the Native target?",
+  "raw": "results/verifier-native-release-contexts",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-release-context-inputs",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "kernel_sha256": "4614ffdc4138fe7da7af76978483884c64fff64c3cd4afa57267bd740d58bc0b",
+  "source": "tools/componentizer/native_set/native_reference_contracts.cpp",
+  "compiler": "clang++-18 / LLVM 18; same production C++ implementation statically linked for guest packaging",
+  "btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "unit_entry": "tests.compiler.run_case.run:tools/componentizer/native_set/test_native_reference_contracts.py",
+  "guest_test": "runtime/tests/test_native_memory_contracts_kvm.py::test_native_reference_contract_inference",
+  "scope": "Contract inference and repeat in KVM, not release-body execution or new verifier admission"
+}

@@ -1,0 +1,5 @@
+check,verdict,seconds,evidence
+baseline,expected-witness-mismatch,,results/verifier-native-release-contexts/before.log
+production-static-build,pass,,results/verifier-native-release-contexts/build-static.log
+compiler-unit,pass,0.24,results/verifier-native-release-contexts/unit.log
+kvm-compiler-inference,pass,7.53,results/verifier-native-release-contexts/kvm.log

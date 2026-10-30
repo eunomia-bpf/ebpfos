@@ -126,6 +126,7 @@ def test_native_reference_contract_inference(request, tmp_path):
     assert image and output
     output.mkdir(parents=True, exist_ok=True)
     expected = set(json.loads((inputs / 'expected-releases.json').read_text()))
+    expected_contexts = json.loads((inputs / 'expected-contexts.json').read_text())
     files = {name: inputs / name for name in ('native.bc', 'image.o', 'base.def', 'contexts.json')}
     files['infer'] = Path(tool)
     launch = '/infer /native.bc /image.o /base.def /contexts.json /output/inferred.def /output/inferred.json > /output/infer.log 2>&1\necho $? > /output/infer.rc\n'
@@ -145,6 +146,12 @@ def test_native_reference_contract_inference(request, tmp_path):
     repeat = json.loads(read('repeat.json'))
     assert {row['native_function'] for row in report['witnesses']} == expected
     assert {row['function'] for row in report['required_contexts'] if row.get('require_release')} == expected
+    contexts = {row['function']: {key: row.get(key) for key in ['require_sleepable', 'require_rcu_protected']
+                                  if row.get(key)} for row in report['required_contexts']}
+    assert all(contexts.get(name) == contract for name, contract in expected_contexts.items())
+    assert {(row['stock_function'], row['native_function'], row['stock_flags']) for row in report['witnesses']} == {
+        (row['stock_function'], row['native_function'], row['stock_flags'])
+        for row in json.loads((inputs / 'inferred.json').read_text())['witnesses']}
     definition = read('inferred.def')
     assert {line.split('(', 1)[1].split(',', 1)[0] for line in definition.splitlines()
             if line.startswith('NATIVE_FUNCTION(') and 'KF_RELEASE' in line} == expected

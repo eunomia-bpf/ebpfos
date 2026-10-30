@@ -18,7 +18,7 @@
 using namespace llvm;
 using namespace llvm::object;
 namespace {
-constexpr unsigned Release = 1u << 1;
+constexpr unsigned Release = 1u << 1, Sleepable = 1u << 5, RcuProtected = 1u << 11;
 Function *forwardedRelease(Function &function)
 {
  if (function.isDeclaration() || function.isVarArg() || function.isInterposable() ||
@@ -87,7 +87,7 @@ int main(int argc,char **argv)
   if (!(bits & Release)) continue;
   auto *root = image.type(id);if (!root || !btf_is_func(root)) return 3;
   auto name = image.name(id);
-  if (bits != Release) {
+  if (bits & ~(Release | Sleepable | RcuProtected)) {
    refused.push_back(json::Object{{"stock_function",name},{"reason","additional stock effects require separate modeling"}});
    continue;
   }
@@ -122,6 +122,16 @@ int main(int argc,char **argv)
      targetId=ids[0];
     }
    }
+   if (reason.empty()) {
+    // Extra stock entry restrictions must already be present on this
+    // Native declaration. Never infer them from a release or discard them
+    // while following another forwarding edge. The complete requirements
+    // above reapply these existing declaration flags to retained images.
+    StringRef native=registry.entries.at(target->getName().str()).arguments.back();
+    if (((bits & Sleepable) && !native.contains("KF_SLEEPABLE")) ||
+        ((bits & RcuProtected) && !native.contains("KF_RCU_PROTECTED")))
+     reason="additional stock contexts absent from Native contract";
+   }
    if (!reason.empty()) {
     refused.push_back(json::Object{{"stock_function",name},{"forwarder",sourceName},{"reason",reason}});
     break;
@@ -133,7 +143,7 @@ int main(int argc,char **argv)
     require(targetName,"require_release");
    }
    witnesses.push_back(json::Object{{"stock_function",name},{"native_function",targetName},
-     {"stock_btf_id",id},{"native_btf_id",targetId},
+     {"stock_btf_id",id},{"native_btf_id",targetId},{"stock_flags",bits},
      {"forwarder",sourceName},{"forwarder_btf_id",sourceId},{"added_release",added},
      {"source_line",source->getSubprogram() ? source->getSubprogram()->getLine() : 0}});
    sourceId=targetId;

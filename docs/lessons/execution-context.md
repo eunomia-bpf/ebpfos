@@ -110,6 +110,17 @@ The [October17 native reference-contract family/CSVs](../../experiments/p-asm-fi
 The [October30 checked release-chain extension](../../experiments/formal-f8-native-release-chains/analysis.md) applies that same proof at every forwarding edge, preserving the original stock release witness. A valid prefix can establish a Native contract while an inner changed argument or reserved argument-name mismatch stops further inheritance. Same-type pointers and counters still supply no reference domain. Focused host controls and real KVM execution of the inference compiler pass, including repeat application; toy release bodies do not execute and new endpoint verifier admission remains unproved. This does not close general reference acquisition or lifetime derivation.
 
 
+The [matched release-context controls](../../experiments/formal-f8-native-release-contexts/analysis.md)
+allow that existing release proof when the stock wrapper also requires sleepable
+or RCU-protected entry and the Native declaration already records those exact
+requirements. Check every forwarding edge; a missing inner context stops that
+root's propagation. Keep complete context requirements and all declaration
+flags when reapplying retained-image metadata. Other stock flags remain
+unmodeled, including the permissive RCU pointer flag. This adds no context
+assumption or root reference. KVM executes the inference compiler, with new
+endpoint verifier admission and release-body execution still unproved.
+
+
 The [October17 boundary-contract composition/CSVs](../../experiments/p-asm-files/boundary-contract-composition-20261017/analysis.md) catches the next consumer after source inference:the explicit compiler-catalog selector rejects newly required stock flags before a native import can be built. Preserve all old flags,export choices and argument contracts,then admit only additional sleepability,RCU-protection or release requirements;an inline selection gaining these duties becomes a checked native call. All141 such entries renew in an8224-entry matching cohort. Do not auto-adopt the29 separate argument-contract changes,including arg:address:they need their own source proof. KVM rechecks12288 reference pairs and9 retained scheduler bindings,not8224 compiled source bodies.
 
 

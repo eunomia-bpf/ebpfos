@@ -32,6 +32,21 @@ NOINLINE void native_shifted(struct object *p) { native_release(p); }
 NOINLINE void native_tagged(struct object *p) { native_release(p); }
 NOINLINE void native_reserved(struct object *p) { native_release(p); }
 NOINLINE void native_effects(struct object *p) { native_release(p); }
+NOINLINE void native_rcu_effects(struct object *p) { native_release(p); }
+NOINLINE void native_combined_effects(struct object *p) { native_release(p); }
+NOINLINE void native_sleep_leaf(struct object *p) { __atomic_fetch_sub(&p->rcu_users,1,3); capture(p); }
+NOINLINE void native_sleep_mid(struct object *p) { native_sleep_leaf(p); }
+NOINLINE void native_missing_sleep(struct object *p) { native_release(p); }
+NOINLINE void native_missing_rcu(struct object *p) { native_release(p); }
+NOINLINE void native_partial_context(struct object *p) { native_release(p); }
+NOINLINE void native_unsupported(struct object *p) { native_release(p); }
+NOINLINE void stock_rcu_effects(struct object *p) { native_rcu_effects(p); }
+NOINLINE void stock_combined_effects(struct object *p) { native_combined_effects(p); }
+NOINLINE void stock_sleep_chain(struct object *p) { native_sleep_mid(p); }
+NOINLINE void stock_missing_sleep(struct object *p) { native_missing_sleep(p); }
+NOINLINE void stock_missing_rcu(struct object *p) { native_missing_rcu(p); }
+NOINLINE void stock_partial_context(struct object *p) { native_partial_context(p); }
+NOINLINE void stock_unsupported(struct object *p) { native_unsupported(p); }
 NOINLINE void native_wrongtype(struct other *p) { capture(p); }
 NOINLINE void unregistered(struct object *p) { native_release(p); }
 NOINLINE void native_chain_leaf(struct object *p) { __atomic_fetch_sub(&p->rcu_users,1,3); capture(p); }
@@ -56,8 +71,17 @@ ids = {}
 
 index = 1
 
+native_contexts = dict(native_effects=32, native_rcu_effects=2048, native_combined_effects=2080,
+                       native_sleep_mid=32, native_sleep_leaf=32, native_partial_context=32)
+stock_contexts = dict(stock_effects=32, stock_rcu_effects=2048, stock_combined_effects=2080,
+                      stock_sleep_chain=32, stock_missing_sleep=32, stock_missing_rcu=2048,
+                      stock_partial_context=2080, stock_unsupported=128)
+
+
 def pairs(functions, stock=False):
-    return ','.join('{' + str(ids[n]) + ',' + str(34 if n == 'stock_effects' else 2 if stock else 64) + '}' for n in functions)
+    # The retained image intentionally predates complete declaration effects.
+    return ','.join('{' + str(ids[n]) + ',' + str((2 | stock_contexts.get(n, 0)) if stock else 64) + '}' for n in functions)
+
 
 def infer(label, definition, contexts):
     run([a.tools / 'native-reference-contracts', w / 'native.bc', w / 'image.o', definition, contexts,
@@ -102,33 +126,56 @@ const struct native_set ebpfos_native_ids __attribute__((section(".BTF_ids"),use
     run(['clang-18', '-c', w / 'metadata.c', '-o', w / 'metadata.o'])
     run(['llvm-objcopy-18', '--add-section', '.BTF=' + str(w / 'native.btf'), w / 'native.o', w / 'typed.o'])
     run(['ld.lld-18', '-r', w / 'typed.o', w / 'metadata.o', '-o', w / 'image.o'])
-    (w / 'base.def').write_text(''.join('NATIVE_FUNCTION(%s, %s, KF_DESTRUCTIVE)\n' % (n, n) for n in native))
+    (w / 'base.def').write_text(''.join('NATIVE_FUNCTION(%s, %s, KF_DESTRUCTIVE%s%s)\n' %
+        (n, n, ' | KF_SLEEPABLE' if native_contexts.get(n, 0) & 32 else '',
+         ' | KF_RCU_PROTECTED' if native_contexts.get(n, 0) & 2048 else '') for n in native))
     (w / 'contexts.json').write_text(json.dumps(dict(required_contexts=[dict(function='native_effects', require_sleepable=True)])))
     r = infer('inferred', w / 'base.def', w / 'contexts.json')
     expected = {('stock_release','native_release'), ('stock_chain','native_chain_mid'),
                 ('stock_chain','native_chain_leaf'), ('stock_chain_alias','native_chain_mid'),
                 ('stock_inner_reserved','native_inner_reserved'),
-                ('stock_chain_alias','native_chain_leaf'), ('stock_inner_shifted','native_inner_shifted')}
+                ('stock_chain_alias','native_chain_leaf'), ('stock_inner_shifted','native_inner_shifted'),
+                ('stock_effects','native_effects'), ('stock_rcu_effects','native_rcu_effects'),
+                ('stock_combined_effects','native_combined_effects'), ('stock_sleep_chain','native_sleep_mid'),
+                ('stock_sleep_chain','native_sleep_leaf')}
     check('exact forwarding release closes over each checked edge',
           {(x['stock_function'],x['native_function']) for x in r['witnesses']} == expected)
     selected_names = {target for _,target in expected}
     requirements = {row['function'] for row in r['required_contexts'] if row.get('require_release')}
     check('complete release requirements cover exactly inherited targets', requirements == selected_names)
     (w/'expected-releases.json').write_text(json.dumps(sorted(selected_names)))
+    expected_contexts = {name: {key: True for flag, key in [(32, 'require_sleepable'), (2048, 'require_rcu_protected')]
+                               if bits & flag} for name, bits in native_contexts.items()}
+    (w/'expected-contexts.json').write_text(json.dumps(expected_contexts))
+    actual_contexts = {row['function']: {key: row.get(key) for key in ['require_sleepable', 'require_rcu_protected']
+                                        if row.get(key)} for row in r['required_contexts']}
+    check('all existing context restrictions retain complete requirements',
+          all(actual_contexts.get(name) == context for name, context in expected_contexts.items()))
     check('equal pointer types do not merge reference domains', 'KF_RELEASE' not in
           next(x for x in (w / 'inferred.def').read_text().splitlines() if x.startswith('NATIVE_FUNCTION(native_wrong_domain,')))
     reasons = {x['stock_function']: x['reason'] for x in r['unmodeled']}
     check('inner argument-name contract stops inheritance',
           reasons.get('stock_inner_reserved') == 'source argument-name contracts differ' and
           next(row for row in r['unmodeled'] if row['stock_function'] == 'stock_inner_reserved')['forwarder'] == 'native_inner_reserved')
-    for name in ['stock_extra', 'stock_shifted', 'stock_tagged', 'stock_reserved', 'stock_effects', 'stock_wrongtype', 'stock_unregistered']:
+    for name in ['stock_extra', 'stock_shifted', 'stock_tagged', 'stock_reserved', 'stock_missing_sleep', 'stock_missing_rcu', 'stock_partial_context', 'stock_unsupported', 'stock_wrongtype', 'stock_unregistered']:
         check(name + ' refuses', name in reasons)
+    for name in ['stock_missing_sleep', 'stock_missing_rcu', 'stock_partial_context']:
+        check(name + ' preserves missing context barrier', reasons[name] == 'additional stock contexts absent from Native contract')
+    check('unmodeled stock permission flags remain unresolved', reasons['stock_unsupported'] == 'additional stock effects require separate modeling')
+    check('inner forwarding needs matching existing contexts',
+          next(row for row in r['unmodeled'] if row['stock_function'] == 'stock_effects')['forwarder'] == 'native_effects')
     before = (w / 'image.o').read_bytes()
     run([a.tools / 'apply-context-flags', w / 'image.o', w / 'inferred.json', w / 'applied.json'])
     after = (w / 'image.o').read_bytes()
     applied = json.loads((w / 'applied.json').read_text())
-    check('only release and inherited sleepability bits change', len(before) == len(after) and
-          sorted(x ^ y for x, y in zip(before, after) if x != y) == [2] * len(selected_names) + [32])
+    expected_flags = {name: 64 | native_contexts.get(name, 0) | (2 if name in selected_names else 0)
+                      for name in selected_names | native_contexts.keys()}
+    check('complete per-function context and release flags are retained',
+          {row['function']: row['after_flags'] for row in applied['functions']} == expected_flags)
+    expected_delta = sorted(byte for flags in expected_flags.values()
+                            for byte in (flags ^ 64).to_bytes(4, 'little') if byte)
+    check('only release and already recorded context bits change', len(before) == len(after) and
+          sorted(x ^ y for x, y in zip(before, after) if x != y) == expected_delta)
     check('native release is an ownership requirement', next(x for x in applied['functions'] if x['function'] == 'native_release')['after_flags'] == 66)
     repeat = infer('repeat', w / 'inferred.def', w / 'inferred.json')
     check('repeat preserves registry and complete requirements', (w / 'repeat.def').read_bytes() == (w / 'inferred.def').read_bytes() and
