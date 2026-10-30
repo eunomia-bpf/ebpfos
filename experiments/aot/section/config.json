@@ -505,5 +505,13 @@
     "unit": "results/section/consumed-native-note-unit.log",
     "kvm": "results/section/consumed-native-note-kvm",
     "change": "Omit empty consumed native-sequence metadata from the final link; preserve all emitted payload sections and relocations."
+  },
+  "layout_refresh": {
+    "module": "tools/componentizer/whole_kernel/source_ownership.cpp",
+    "mode": "--layouts",
+    "unit": "results/section/source-layout-reader-unit.log",
+    "kvm": "results/section/source-layout-reader-kvm",
+    "diagnosis": "results/section/boot-rdinit-probe",
+    "basis": "Changed physical compiled record layouts select whole source translation units even when C source checksums match. No runtime checks or admission claims."
   }
 }

@@ -29,10 +29,28 @@ def main():
   assert fresh['source_checksum']==hashlib.md5(debug.read_bytes()).hexdigest()!=expected
   old={r['function']:r for r in map(json.loads,subprocess.check_output([str(tool),str(unit)],text=True).splitlines())}
   assert old['owned']['source_checksum']==expected
+  # Header/configuration changes can move fields without changing the C
+  # file checksum. Compare the compiled layouts, never today's header.
+  header=root/'shape.h';consumer=root/'consumer.c'
+  consumer.write_text('#include "shape.h"\nlong field(struct shape *p){return p->value;}\n')
+  header.write_text('struct shape { long first; long value; };\n')
+  before_layout=root/'before-layout.bc';after_layout=root/'after-layout.bc'
+  subprocess.run(['clang-18','-O0','-g','-emit-llvm','-c',consumer,'-o',before_layout],check=True)
+  header.write_text('struct shape { long first; long added[3]; long value; };\n')
+  subprocess.run(['clang-18','-O0','-g','-emit-llvm','-c',consumer,'-o',after_layout],check=True)
+  owners=[json.loads(subprocess.check_output([tool,path],text=True)) for path in [before_layout,after_layout]]
+  assert owners[0]['source_checksum']==owners[1]['source_checksum']
+  def layouts(path):
+   return [json.loads(row['layout']) for row in map(json.loads,subprocess.check_output([tool,'--layouts',path],text=True).splitlines())]
+  before_shape=next(r for r in layouts(before_layout) if r['name']=='shape')
+  after_shape=next(r for r in layouts(after_layout) if r['name']=='shape')
+  assert before_shape['size']==128 and after_shape['size']==320
+  assert before_shape['members'][-1]['offset']==64 and after_shape['members'][-1]['offset']==256
+  assert layouts(before_layout)==layouts(before_layout)
   both=list(map(json.loads,subprocess.check_output([str(tool),str(unit),str(root/'fresh.bc')],text=True).splitlines()))
   assert {(r['input'],r['function']) for r in both}=={
    (str(unit),'owned'),(str(unit),'unknown'),(str(root/'fresh.bc'),'owned')},both
   broken=root/'broken.bc';broken.write_bytes(b'not LLVM bitcode')
   refusal=subprocess.run([str(tool),str(broken)],capture_output=True)
   assert refusal.returncode!=0 and not refusal.stdout
- print('PASS: lazy ownership, external declarations, unknown ownership, unchanged input, malformed refusal')
+ print('PASS: lazy ownership, compiled header layouts, unchanged input, malformed refusal')

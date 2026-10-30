@@ -66,6 +66,56 @@ def execute_pair(tmp_path, output, kernel, native, linked, source, *, linker_scr
 
 
 @pytest.mark.guest
+def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path):
+    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    if not supplied or not codegen:
+        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER and WK_NATIVE_CODEGEN')
+    from tests.toolchain import build
+    kernel = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')/'header-layout'
+    output.mkdir(parents=True, exist_ok=True)
+    header, source = tmp_path/'layout.h', tmp_path/'source.c'
+    source.write_text('#include "layout.h"\n'
+        '__attribute__((section(".init.text"),noinline)) '
+        'unsigned long section_header_layout(struct header_record *p){return p->value;}\n')
+    flags = ['clang-18', '-O2', '-g', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387']
+    versions = []
+    reader = build('whole_kernel/source_ownership.cpp')
+    for label, declaration in [('old', 'unsigned long first,value;'),
+                                ('current', 'unsigned long first,added[3],value;')]:
+        header.write_text('struct header_record {'+declaration+'};\n')
+        bitcode = tmp_path/(label+'.bc')
+        subprocess.run([*flags, '-emit-llvm', '-c', source, '-o', bitcode], check=True)
+        owner = json.loads(subprocess.check_output([reader, bitcode], text=True))
+        layouts = [json.loads(row['layout']) for row in map(json.loads,
+            subprocess.check_output([reader, '--layouts', bitcode], text=True).splitlines())]
+        versions.append((owner, next(row for row in layouts if row['name'] == 'header_record')))
+    assert versions[0][0]['source_checksum'] == versions[1][0]['source_checksum']
+    assert versions[0][1]['members'][-1]['offset'] == 64
+    assert versions[1][1]['members'][-1]['offset'] == 256
+    native, lowered, load, obj = (tmp_path/name for name in
+        ('native.o', 'lowered.bc', 'load.bc', 'program.o'))
+    subprocess.run([*flags, '-c', source, '-o', native], check=True)
+    subprocess.run(['opt-18', '-load-pass-plugin='+str(build('plan/x86_ir_pass.cpp', plugin=True)),
+                    '-passes=p-x86-lower,default<O2>,verify', tmp_path/'current.bc', '-o', lowered], check=True)
+    subprocess.run([build('../aot/census_unit.cpp'), lowered, 'section_header_layout', load], check=True)
+    subprocess.run([codegen, '-stack-size-section', load, '-o', obj], check=True)
+    entries = export_fixture(tmp_path, output, kernel, supplied, native,
+        [dict(object=str(obj), program='__wk_load_test', target='section_header_layout', tier='auto')])
+    linked = tmp_path/'linked.o'
+    link(native, linked, tmp_path/'tiers.csv', replacements=entries)
+    execute_pair(tmp_path, output, kernel, native, linked, r'''
+#include <stdio.h>
+struct header_record {unsigned long first,added[3],value;};
+extern unsigned long section_header_layout(struct header_record *);
+int main(void){struct header_record value={1,{2,3,4},29};
+ if(section_header_layout(&value)!=29)return 1;
+ puts("refreshed header layout matches current native fields");return 0;}
+''')
+
+
+@pytest.mark.guest
 def test_runtime_immediate_keeps_original_boot_patch_table(request, tmp_path):
     supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
     codegen = os.environ.get('WK_NATIVE_CODEGEN')

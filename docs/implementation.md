@@ -80,7 +80,7 @@ The standing lanes are IMAGE, COMPILER, VERIFIER, LINK and MEASURE. Temporary ag
 | Agent | Problem |
 |---|---|
 | STORAGE | Complete: storage refusals deleted separately; original-symbol runtime and AOT binding implemented; focused unit/lit and real KVM comparisons pass. Handed to IMAGE (IMAGE dir RUNG1): /workspaces/STORAGE-inputs/build/kernel-globals.so, exact selection command and limits in experiments/p-compiler/storage-symbols/analysis.md. Full-image wiring/link/boot belongs to IMAGE. |
-| SECTION | Section and native ABI mechanisms pass focused export/execution controls. Runtime patch records now bind from actual JIT output, and source lowering retains original native boot patch loops. Matching full source recompilation is running before configured link and KVM boot; completion report remains pending. |
+| SECTION | Section preservation and configured link pass without modpost mismatches. Focused unit/KVM controls pass. Full AOT reaches exec but stalls: retained bodies use stale task-field offsets despite matching C checksums. Shared source reader now exposes compiled record layouts; refresh the affected translation-unit class before final boot and report. |
 | COMPILER | Inline assembly integration (C6), then remaining compiler failure classes; storage references belong to STORAGE |
 | VERIFIER | Preserve each function's program type, arguments and sleepability in component loads; then remaining verifier classes and source-derived F8 execution contexts. Focused context, clone and AOT unit/KVM controls and full make test pass; MEASURE's matched parity comparison remains open. |
 | RUNG1 | Configuration ladder A3d, rung 1 then up: every compiled function runs as eBPF from boot and matches native |

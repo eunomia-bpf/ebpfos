@@ -8,6 +8,15 @@ requires an explicit opt-in for its BTF API. The existing standalone build and
 BTF/source discovery in KVM pass before commit. Capturing the same header is not
 enough if its newly required dependency is absent from a consumer's build.
 
+W6's October30 focused kernel build crashed in Clang's source checksum reader
+while using the changing shared checkout (`results/w6/entries/kernel-build.log`).
+An immutable source copy avoids that input-lifetime risk. Kbuild owns
+`O/source` as a symlink to the source tree: it is not a snapshot directory.
+Use a distinct destination, establish that it is absent before copying, and
+exclude Git metadata during the copy. Do not remove files through `O/source`.
+The mistaken retry through that link was stopped and the submodule gitdir
+pointer restored before work continued.
+
 The [RT operations-table execution and CSVs](../../experiments/rt-linking/component-tables-execution-20261028/analysis.md) repeat stale SDK object reuse: copying libbpf source with preserved timestamps leaves a newer cached object unchanged, and the native descriptor load returns EINVAL. A fresh output directory passes the same 72 KVM checks; component-library builds now force the upstream libbpf rebuild. The private module SDK also must match the image release exactly: an unwanted LOCALVERSION plus suffix caused an initial vermagic refusal. Both failures remain raw.
 
 IMAGE's [rung-1 startup integration](../../experiments/aot/a3d/rung1/startup-source/analysis.md)
@@ -1433,3 +1442,5 @@ target produced them. The complete source, commands, generated SDK and tested
 images remain under `/workspaces/v-inputs/l5-module-args/`.
 
 The October29 MMIO verification source archive [record](../../experiments/p-compiler/c5-word-memory/analysis.md) follows live-checkout failures that included a Clang lexer error and segfault while a source file was rewritten. A fixed main-plus-owned-code source archive retains its pinned kernel and prepared include context, including the standard header-export helper and saved refcount command. Compiler tools from different input roots also need separate build caches: EBPFOS_TEST_TOOLS selects that cache, and lit forwards it to its child processes. EBPFOS_TEST_HISTORY supplies the read-only history fixture for the existing historical-commit assertions without attaching the input archive to a Git worktree. The ordinary default is unchanged. Preserve constant pools in export preparation and their data sidecars in the final link; missing these produced retained ENOENT and undefined-pool setup failures. Exclude bulky retired history payloads from the test input and remove a superseded input copy immediately. The raw setup failures remain under results/compile2-word-memory/.
+
+SECTION’s configured AOT boot reached exec but retained futex code used an old task field offset while the current native definition used the new offset. The C source checksum was unchanged. A source-file checksum alone cannot select the refresh class after header or configuration changes. The existing source-ownership reader now exposes physical compiled record layouts; compare those retained layouts with the current native IR and rebuild the affected translation units together. Focused unit and KVM evidence is under `results/section/source-layout-reader-*`. No runtime check or per-function fallback is added; full-image startup remains a separate required check.
