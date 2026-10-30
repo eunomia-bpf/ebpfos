@@ -15,6 +15,7 @@
 #include "../btf_debug_types.h"
 #include "../idioms/writable_byte_arguments.h"
 #include "../idioms/readonly_argument_contracts.h"
+#include "../idioms/readonly_record_arguments.h"
 #include "../idioms/buffer_size_arguments.h"
 #include "../idioms/container_argument_contracts.h"
 #include "../idioms/object_writes.h"
@@ -858,6 +859,10 @@ int main(int argc, char **argv) {
   // bounds or lifetime assumptions manufactured by a diagnostic caller.
   if(TrustedEntry)
     ebpfos::readonly_arguments::retainPreparedPrimitiveReadContracts(*m,true);
+  if(TrustedEntry && !Btf.empty()) {
+    ebpfos::ImageTypes types(Btf.c_str(),m->getDataLayout());
+    ebpfos::readonly_arguments::retainRecordReadContracts(*m,types);
+  }
   // Choose diagnostic inputs from the actual code-address register ABI, before
   // making a caller. A one-byte data map is not a function address or scalar.
   component_link::lowerCodeAddressArguments(*m);

@@ -1,0 +1,59 @@
+"""Read-only record arguments retain layout and never gain write authority."""
+import subprocess
+from tests.toolchain import build
+
+SOURCE=r'''
+struct object {unsigned field;const unsigned *pointer;};
+#define GLOBAL __attribute__((noinline))
+GLOBAL unsigned scalar(const struct object *p) {return p->field;}
+GLOBAL unsigned pointer(const struct object *p) {return *p->pointer;}
+GLOBAL unsigned nullable(const struct object *p) {return p ? p->field : 0;}
+GLOBAL unsigned forward(const struct object *p) {return scalar(p);}
+GLOBAL unsigned writer(struct object *p) {p->field=17;return p->field;}
+GLOBAL unsigned indirect_writer(struct object *p) {return writer(p);}
+GLOBAL void escape(const struct object *p) {extern void save(const struct object *);save(p);}
+GLOBAL const struct object *returned(const volatile struct object *p) {(void)p->field;return (void *)p;}
+GLOBAL unsigned explicit_role(const struct object *p __attribute__((btf_decl_tag("arg:trusted")))) {return p->field;}
+GLOBAL unsigned unused(const struct object *p) {return 17;}
+GLOBAL void atomic(struct object *p) {__atomic_fetch_add(&p->field,1,__ATOMIC_RELAXED);}
+GLOBAL void captured(const struct object *p) {extern const struct object *slot;slot=p;}
+GLOBAL unsigned addr(const struct object *p) {return (unsigned long)p;}
+GLOBAL unsigned unknown_nocapture(const struct object *p) {unsigned x=p->field;extern void unknown(const struct object *);unknown(p);return x;}
+GLOBAL unsigned declared_reader(const struct object *p) {extern unsigned external_reader(const struct object *);return external_reader(p);}
+GLOBAL unsigned user_role(const struct object __attribute__((btf_type_tag("user"))) *p) {return p->field;}
+
+'''
+
+def test_record_readers(tmp_path):
+    source=tmp_path/'source.c';source.write_text(SOURCE);bc=tmp_path/'source.bc';obj=tmp_path/'source.o'
+    common=['clang-18','-target','bpf','-O1','-g','-fno-inline','-fno-delete-null-pointer-checks']
+    subprocess.run([*common,'-emit-llvm','-c',source,'-o',bc],check=True)
+    subprocess.run([*common,'-c',source,'-o',obj],check=True)
+    emitter=build('whole_kernel/test_record_readers.cpp')
+    run=subprocess.run([emitter,bc,obj],capture_output=True,text=True,check=True)
+    assert set(run.stdout.splitlines())=={'scalar,1,arg:untrusted','pointer,1,arg:untrusted',
+        'nullable,1,arg:untrusted','forward,1,arg:untrusted','explicit_role,1,arg:trusted'}
+    # Declaration effects require both read-only and no-capture promises.
+    text=tmp_path/'calls.ll';subprocess.run(['llvm-dis-18',bc,'-o',text],check=True)
+    ir=text.read_text().replace('@unknown(ptr noundef', '@unknown(ptr nocapture noundef').replace('@external_reader(ptr noundef', '@external_reader(ptr nocapture readonly noundef')
+    text.write_text(ir)
+    run=subprocess.run([emitter,text,obj],capture_output=True,text=True,check=True)
+    assert 'unknown_nocapture,1,arg:untrusted' not in run.stdout
+    assert 'declared_reader,1,arg:untrusted' in run.stdout
+    assert 'user_role,1,arg:untrusted' not in run.stdout
+    # An identically named shorter native record cannot supply a source layout.
+    source.write_text('struct object {unsigned field;};unsigned keep(struct object *p) {return p->field;}')
+    subprocess.run([*common,'-c',source,'-o',obj],check=True)
+    run=subprocess.run([emitter,bc,obj],capture_output=True,text=True,check=True)
+    assert run.stdout.splitlines()==['explicit_role,1,arg:trusted']
+    # The production driver must retain the same source type for renamed
+    # helpers, independent of a native function with the same spelling.
+    native=tmp_path/'native.c';native.write_text('struct object {unsigned field;const unsigned *pointer;};unsigned keep(struct object *p) {return p->field;}')
+    subprocess.run([*common,'-c',native,'-o',obj],check=True)
+    ll=tmp_path/'renamed.ll'
+    subprocess.run(['llvm-dis-18',bc,'-o',ll],check=True)
+    ll.write_text(ll.read_text().replace('@scalar(', '@scalar.clone('))
+    driver=build('whole_kernel/batch_driver.cpp');out=tmp_path/'driver.bc'
+    subprocess.run([driver,'--input',ll,'--entry','scalar.clone','--trusted-entry','--btf',obj,'--out',out],check=True)
+    emitted=tmp_path/'emitted.ll';subprocess.run(['llvm-dis-18',out,'-o',emitted],check=True)
+    assert 'arg:untrusted' in emitted.read_text()

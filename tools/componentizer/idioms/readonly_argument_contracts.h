@@ -228,8 +228,8 @@ inline bool primitiveReadContract(Argument &argument,bool inferOriginalReads=fal
         source && primitiveMemoryPointer(*argument.getParent(),argument.getArgNo(),source) &&
         scalarMemoryReads(argument);
 }
-inline unsigned retainPreparedPrimitiveReadContracts(Module &module,
-                                                     bool inferOriginalReads=false) {
+inline unsigned retainReadContracts(Module &module,
+    function_ref<bool(Argument &)> selects) {
     unsigned changed=0;
     for(Function &function:module) {
       auto *scope=function.getSubprogram();
@@ -237,7 +237,7 @@ inline unsigned retainPreparedPrimitiveReadContracts(Module &module,
           scope->getType()->getTypeArray().size()!=function.arg_size()+1)continue;
       SmallPtrSet<Argument *,8> selected;
       for(Argument &argument:function.args()) {
-        if(primitiveReadContract(argument,inferOriginalReads))selected.insert(&argument);
+        if(selects(argument))selected.insert(&argument);
       }
       if(selected.empty())continue;
       ebpfos::scope::record(function,"A");
@@ -265,6 +265,13 @@ inline unsigned retainPreparedPrimitiveReadContracts(Module &module,
       scope->replaceRetainedNodes(MDTuple::get(context,retained));changed+=selected.size();
     }
     return changed;
+}
+
+inline unsigned retainPreparedPrimitiveReadContracts(Module &module,
+                                                     bool inferOriginalReads=false) {
+    return retainReadContracts(module,[&](Argument &argument) {
+        return primitiveReadContract(argument,inferOriginalReads);
+    });
 }
 
 // Unobserved pointees, address equality and read-only scalar field accesses

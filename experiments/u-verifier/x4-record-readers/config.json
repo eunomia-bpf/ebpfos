@@ -1,0 +1,43 @@
+{
+  "item": "X4",
+  "failure_class": "btf_prototype",
+  "status": "Focused compiler units and paired KVM pass; code step landed. Complete make test remains in progress with retained shared libbpf/UAPI failures and repaired-library retries. No milestone or class completion claim.",
+  "source": "experiments/u-verifier/x4-primitive-readers/failure-ranking.csv; retained results/verify3-primitive-readers/after diagnostics",
+  "cause": "The source reader record is described as writable fixed byte memory at global calls, erasing typed field write authority. Preserve a matching read-only source record instead of weakening write checks.",
+  "rule": "Reuse the upstream arg:untrusted record rule under option A. Original complete read-only use graphs plus full matching core record layout emit the existing tag. Pointer fields retain the typed verifier rules; no trusted provenance, nonnull, extent, write or lifetime permission is added.",
+  "implementation": [
+    "tools/componentizer/idioms/readonly_record_arguments.h",
+    "tools/componentizer/idioms/readonly_argument_contracts.h",
+    "tools/componentizer/whole_kernel/batch_driver.cpp"
+  ],
+  "kernel": {
+    "image": "/workspaces/u-inputs/x4-typed-results/current/bzImage",
+    "vmlinux": "/workspaces/u-inputs/x4-typed-results/current/vmlinux",
+    "source": "Retained base65ab583f13ac6314a71dde44ff55f84612090dae with readonly, NULL, scalar and typed-result patches listed in experiments/u-verifier/x4-typed-results/config.json",
+    "change": "None for this rule; both compiler arms use the same prepared guest."
+  },
+  "compiler": "LLVM18.1.3; production batch driver and shared contract emitter; stock LLVM BPF fixture backend identical in both arms.",
+  "inputs": "/workspaces/u-inputs/x4-record-readers",
+  "raw": "results/u-x4-record-readers",
+  "tests": [
+    "C++ source graph and BTF-layout units, including renamed production-driver helper",
+    "Paired same-guest KVM fixtures: scalar/nullable/pointer-field/forwarding reads and original stack arguments; unsafe write and trust controls load only",
+    "make test"
+  ],
+  "limits": "Focused mechanism only. No original Linux-body or whole-image admission claim. MEASURE owns coverage; writable typed arguments remain a separate obligation within this class.",
+  "failed_attempts": [
+    "Initial fixture used signed char rather than the prepared kernel unsigned-char convention and correctly failed the complete layout comparison before guest loading.",
+    "Initial KVM nullable input specialized to a constant-only body; use a volatile source value to retain the original reader and call. Volatile owner read twice invalidated the NULL guard; use the checked loaded value. No verifier check relaxed.",
+    "Initial full make test host target rejected the missing pytest-xdist -n option. Installed pytest-xdist and restarted complete make test.",
+    "An unoptimized fixture caller still allowed singleton-argument specialization of unsafe callees; an empty register barrier now retains the actual pointer and intended rejection. Unsafe cases are load-only.",
+    "The first exact-negative diagnostic check expected different wording for the unchanged verifier permission rejection; retain its actual is-not-writable error.",
+    "The optional executable-byte comparison initially imported absent pyelftools; use the existing repository ELF reader instead, without adding a dependency.",
+    "A --guest invocation of the host-only units deselected them and is not validation; the direct focused unit receipt records the executed assertions.",
+    "The full suite hit a shared libbpf/UAPI mismatch for BPF_BTF_SOURCE. The selected headers now define it and the library rebuild succeeds; retain the first failure and complete retry verdicts."
+  ],
+  "validation": {
+    "unit": "results/u-x4-record-readers/unit-direct-exit.json: rc0; assertions include original production driver",
+    "KVM": "results/u-x4-record-readers/kvm-final-checked-exit.json: rc0; executable bytes identical across both arms; positive executions and exact negative reasons pass",
+    "make_test": "In progress: results/u-x4-record-readers/make-test.log includes shared BPF_BTF_SOURCE header failures. Library rebuild succeeds; retry/compiler and full results pending."
+  }
+}
