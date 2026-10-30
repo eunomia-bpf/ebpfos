@@ -251,3 +251,23 @@ this integration does not execute the original interrupt path. IMAGE's primary
 PoC records its real JIT emission/export. Current full-image inputs must use
 this shared fix before full export; no alternate name mapper or runtime check.
 Full AOT/native workload acceptance remains open.
+
+The refreshed configured-source export exposes a separate weak-storage binding
+failure. `results/section/configured-native-bindings-export/batch-000/run/export.stderr.gz` reports strong extern `ebpfos_native_entry_function_count`
+unresolved, loading `object-262.o` before verifier/JIT processing. The plan
+selects `configured_10232`, whose `load.bc` declares that symbol and the related
+entry-table pointers as strong external `.ksyms` imports. The original header
+`kernel/kernel/ebpfos/function_entry_slots.h` declares them `__weak`, and
+`llvm-nm-18` on both `/workspaces/SECTION-inputs/native.vmlinux` and
+`export-guest.vmlinux` reports them as undefined weak symbols. Their absence
+is intentional source behavior, not a missing strong native definition.
+
+This is source weak-linkage loss in the storage-binding pipeline, not an
+assembly backend/JIT rejection. The existing typed storage binder in
+`tools/componentizer/native_set/typed_kernel_globals.h` unconditionally sets
+external linkage; that is a candidate transformation to check against the
+original weak input. Preserve the original weak semantics generically rather
+than inventing storage, supplying a guessed value, filtering this function or
+labeling it native. Storage references remain delegated; IMAGE/SECTION own
+this export integration. No storage/compiler/kernel change or execution gain
+is claimed by this diagnosis.
