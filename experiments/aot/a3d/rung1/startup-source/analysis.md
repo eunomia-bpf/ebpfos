@@ -64,6 +64,7 @@ the normal verifier rejection and live-attachment requirements.
 | Repeated PIC packaging | Existing BTF tag survives; focused units, native/JIT KVM calls and addresses, and complete retained-input preparation pass |
 | Matching native/source capture | Current native object and optimized/non-LTO IR retained together; native BusyBox and virtio match original oracle |
 | Host C++ diagnostics | Actual BTF enum reader compiles with SDK flags and retains its invalid-index exception on host and KVM |
+| Supplied full-source handoff | Source producer complete; reuse contract passes unit control and matched startup KVM export; full-source admission and boot pending |
 | Coherent current startup pipeline | Committed tools compile all configured non-LTO modules; matching-image JIT export, ordinary Kbuild link and native/AOT KVM output agree |
 | Committed x87 operand support | Unit controls and native/JIT value, memory, register and stack-state comparisons pass; module unloading remains unavailable |
 | Committed backend build inputs | Existing source capture retains the complete build recipe and aliases; matching backend unit and KVM value comparisons pass |
@@ -396,3 +397,26 @@ No new wrapper, driver or pipeline is introduced. The preparation controller
 reads its recipe on entry, so an already running controller uses the correction
 on its next normal invocation. This argument repair supplies no new full-source
 boot or coverage claim.
+
+The complete configured-source producer has now exited and retained its result
+and per-body raw outcomes. The existing supplied-input ladder recipe consumes
+that result, with no compiler command, then uses the shared census packaging,
+pool preparation and upstream verifier/JIT export. Stage publication is enabled
+so an available compiler result need not wait for later preparation to succeed.
+MEASURE owns that invocation and the resulting measurements; IMAGE consumes
+the complete export manifest for the ordered boot comparison. The captured
+native image, object, source modules and configuration remain together.
+The original same-image KOperation tool has prepared its binding input.
+
+A focused orchestration unit confirms that supplied results reach packaging
+and verification without invoking the compiler. The existing matched startup
+class also exports in real KVM with the recipe's executable and guest settings.
+This checks the handoff envelope, not admission of the full source result.
+Full-source verification, image linking and boot remain unfinished.
+
+The completed source outputs and the same invocation's extracted inputs are
+now retained in a closed, readable workspace archive. Recovery restores their
+original node paths, including absolute source links; the current node inputs
+remain available. This preserves the actual result for MEASURE without a new
+extraction or native recapture. The archive check and recovery path are
+recorded in the rung configuration and run data.

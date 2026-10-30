@@ -86,5 +86,7 @@
   "source_compilation": "/var/tmp/IMAGE/matched-compiled",
   "build_time_verification_recipe": "experiments/measure/ladder/supplied-inputs.json",
   "source_binding_file": "/workspaces/IMAGE-inputs/01-minimal-matched/full-bindings.csv",
-  "full_export_manifest": "/workspaces/IMAGE-inputs/01-minimal-matched/full-export/manifest.json"
+  "full_export_manifest": "/workspaces/IMAGE-inputs/01-minimal-matched/full-export/manifest.json",
+  "source_compilation_archive": "/workspaces/IMAGE-inputs/01-minimal-matched/source-compiled-and-extracted.tar.gz",
+  "source_compilation_recovery": "Extract the archive with tar -xzf ARCHIVE -C /var/tmp before reusing evicted node inputs. It preserves IMAGE/matched-compiled and compiler-source-kr_pn52p, including the absolute source.bc targets and backend logs."
 }

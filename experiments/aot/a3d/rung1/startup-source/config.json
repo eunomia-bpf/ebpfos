@@ -110,7 +110,7 @@
     "raw_oracle": "results/rung1-minimal/matching-cohort-native-oracle",
     "raw_source_guest_drift": "results/rung1-minimal/source-guest-name-drift",
     "record_frame_kernel_fix": "d5166a8bea50d2c2382255995e4f2f3fbcefafb8",
-    "scope": "All configured non-LTO startup C control passes; fresh full-source compilation is active. All-body export/link/boot still pending.",
+    "scope": "Configured non-LTO startup control passes. Complete configured-source producer has finished with outcomes retained; full-source admission/link/boot remain open.",
     "raw_source_control_compile": "results/rung1-minimal/matched-startup-source-compile.log",
     "raw_prepare": "results/rung1-minimal/matched-startup-prepare.log",
     "raw_export": "results/rung1-minimal/matched-startup-export-kvm",
@@ -158,5 +158,15 @@
     "driver": "/workspaces/IMAGE-inputs/exporter/image_export",
     "recipe": "experiments/measure/ladder/config.json",
     "scope": "Every ladder verification command uses existing executable; matched startup source KVM export control only."
-  }
+  },
+  "supplied_full_handoff": {
+    "recipe": "experiments/measure/ladder/supplied-inputs.json",
+    "census": "/var/tmp/IMAGE/matched-compiled",
+    "producer": "results/rung1-minimal/matching-cohort-full-source-compile.log",
+    "unit": "results/rung1-minimal/supplied-full-handoff-unit.log",
+    "kvm": "results/rung1-minimal/supplied-full-handoff-kvm",
+    "scope": "MEASURE reuses the completed source attempt through shared post stages without recompiling. Focused KVM covers the startup class only."
+  },
+  "matching_full_source_archive": "/workspaces/IMAGE-inputs/01-minimal-matched/source-compiled-and-extracted.tar.gz",
+  "matching_full_source_archive_check": "results/rung1-minimal/matching-full-source-archive.log"
 }

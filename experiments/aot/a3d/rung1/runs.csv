@@ -59,3 +59,4 @@ image-matching-full-bindings,prepare,pass: original same-image KOperation IDs re
 image-matching-full-source,source-producer,completed: outcomes retained from every configured source module; no full-rung boot claim,results/rung1-minimal/matching-cohort-full-source-compile.log
 image-supplied-full-handoff,unit,pass: supplied compiler results reach post stages without new compilation,results/rung1-minimal/supplied-full-handoff-unit.log
 image-supplied-full-handoff,KVM,pass: matched startup class exports with the handoff executable and guest settings; full-source admission pending,results/rung1-minimal/supplied-full-handoff-kvm
+image-matching-source-retention,input-retention,pass: closed source outputs and extracted inputs archived and readable; originals preserved,results/rung1-minimal/matching-full-source-archive.log
