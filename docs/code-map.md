@@ -2137,6 +2137,7 @@ Prepare configured source units and compiler inputs; shared image and evaluation
 | build-trusted-component.sh | [tools/componentizer/whole_kernel/build-trusted-component.sh](../tools/componentizer/whole_kernel/build-trusted-component.sh) | Sourced by tools/compiler.py. |
 | build.sh | [tools/componentizer/whole_kernel/build.sh](../tools/componentizer/whole_kernel/build.sh) | Sourced by tools/compiler.py; arguments and $0 retain the original recipe. |
 | commands.json | [tools/componentizer/whole_kernel/commands.json](../tools/componentizer/whole_kernel/commands.json) | Register the whole kernel operations of the shared compiler command. |
+| compile_source.py | [tools/componentizer/whole_kernel/compile_source.py](../tools/componentizer/whole_kernel/compile_source.py) | Compile every configured definition through the shared stages, retaining source and backend outcomes for AOT packaging without measuring coverage. |
 | compiled_calls.cpp | [tools/componentizer/whole_kernel/compiled_calls.cpp](../tools/componentizer/whole_kernel/compiled_calls.cpp) | Retain direct-call and hardware-event dependencies introduced by compilation. |
 | component_rebuild_inventory.cpp | [tools/componentizer/whole_kernel/component_rebuild_inventory.cpp](../tools/componentizer/whole_kernel/component_rebuild_inventory.cpp) | Select a whole-image source class for rebuilding retained component outputs. |
 | default_scope.h | [tools/componentizer/whole_kernel/default_scope.h](../tools/componentizer/whole_kernel/default_scope.h) | Shared default scope definitions for whole kernel. |
@@ -2532,7 +2533,6 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | census_export.py | [tools/aot/census_export.py](../tools/aot/census_export.py) | Admit and export a census in bounded build guests, then join its manifests. |
 | census_report.py | [tools/aot/census_report.py](../tools/aot/census_report.py) | Rank all AOT census failures by the phase that actually refused a body. |
 | census_unit.cpp | [tools/aot/census_unit.cpp](../tools/aot/census_unit.cpp) | Prepare an already lowered census unit for build-time admission and export. |
-| compile_class.py | [tools/aot/compile_class.py](../tools/aot/compile_class.py) | Build configured source through the shared upstream compiler pipeline. |
 | constant_names.cpp | [tools/aot/constant_names.cpp](../tools/aot/constant_names.cpp) | Identify constants whose source explicitly permits private copies. |
 | constant_pools.py | [tools/aot/constant_pools.py](../tools/aot/constant_pools.py) | Bind address-insignificant source constants to final-image ELF data pools. |
 | elf.py | [tools/aot/elf.py](../tools/aot/elf.py) | Small ELF64 relocatable editor used by the AOT section linker. Uses tools/aot/elf.py for section decoding and preserves NOBITS filtering. |

@@ -23,6 +23,16 @@ LTO. The existing namespace tool applies objcopy prefixes to their symbols and
 assembly references. `source-modules.json` keeps the modules separate so early
 position-independent C retains its own code model.
 
+Use `python3 tools/compiler.py whole-kernel compile-source` with every
+`--source` module from that list, the matching `--native` image and the current
+`--compiler` directory. It compiles every definition through the shared stages
+without a census or historical recipe. Its per-invocation native type data is
+independent of older image aliases in the compiler directory.
+`census.py --census COMPILATION_DIRECTORY` consumes `compilation.json` and the
+retained lowered inputs through the existing packaging and export path. A
+failure before backend emission stays a pipeline failure; an actual backend
+refusal retains its raw command result.
+
 Prepare AOT source with `batch_units --native-pointer-results` before
 optimization. Its module flag keeps pointer results in the native ABI through
 the shared finite-result and cursor passes, preserving all pointer and scalar

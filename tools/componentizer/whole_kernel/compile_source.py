@@ -1,0 +1,99 @@
+"""Build configured source through the shared upstream compiler pipeline.
+
+This produces compiler inputs for AOT export, without measuring image coverage
+or assigning a tier. The production verifier/JIT loader decides those later.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import csv
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+
+from tools.kvm_guest import wait_for_guest_memory
+from runtime.link.pipeline import PipelineBug
+
+
+def compile_source(source, compiler, native, output, jobs=2):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'eval/whole_image'))
+    import run as runner
+    sources = [source] if isinstance(source, (str, Path)) else source
+    sources = [Path(path).resolve() for path in sources]
+    compiler, output = map(lambda p: Path(p).resolve(), (compiler, output))
+    output.mkdir(parents=True, exist_ok=True)
+    (output/'compilation.json').unlink(missing_ok=True)
+    runner.CACHE = None
+    runner.BPF_CPU = 'v4'
+    runner.FROZEN_STAGES = None
+    # Each rung supplies its own layouts. A compiler directory can be reused
+    # across rungs; its earlier vmlinux alias must not select old BTF.
+    runner.KERNEL_BUILD = output/'native-image'
+    runner.KERNEL_BUILD.mkdir(exist_ok=True)
+    target = runner.KERNEL_BUILD/'vmlinux'
+    target.unlink(missing_ok=True)
+    target.symlink_to(Path(native).resolve())
+    inventory = []
+    for index, source in enumerate(sources):
+        extracted = output/'source' if len(sources) == 1 else output/'source'/str(index)
+        command = [str(compiler/'units'), '--input', str(source), '--out', str(extracted),
+                   '--native-pointer-results']
+        log = output/('extract.log' if len(sources) == 1 else f'extract-{index}.log')
+        with log.open('w') as stream:
+            subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
+        with (extracted/'functions-0.tsv').open() as stream:
+            for row in csv.DictReader(stream, delimiter='\t'):
+                row['input'] = extracted/(row['id']+'.bc')
+                if len(sources) != 1:
+                    row['id'] = f'{index}_{row["id"]}'
+                inventory.append(row)
+
+    wait_for_guest_memory('AOT source class')
+    def one(row):
+        folder = output/row['id']
+        folder.mkdir(exist_ok=True)
+        # The extractor and this directory are owned by the same run. Move
+        # its unit instead of keeping another full copy of every definition.
+        row['input'].replace(folder/'source.bc')
+        planned = runner.stages(compiler, folder/'source.bc', folder)
+        try:
+            stage, message, obj = runner.lower(compiler, folder/'source.bc', folder, folder/'logs', planned)
+        except PipelineBug as error:
+            # Retain an actual compiler failure without cancelling unrelated
+            # definitions or turning this preparation bug into a native tier.
+            stage, message, obj = str(error).split(':', 1)[0], str(error), None
+        if obj:
+            lowered = runner.final_lowered_unit(folder, planned)
+            lowered.replace(folder/'lowered.bc')
+        # Keep source, the final compiler input, logs and the actual backend
+        # object. On failure also retain the input of the failing stage.
+        names = [name for name, _, _ in planned]
+        keep = names[-1] if stage == 'codegen' else (
+            names[names.index(stage)-1] if stage in names and names.index(stage) else None)
+        for name in names:
+            if name != keep:
+                (folder/(name+'.bc')).unlink(missing_ok=True)
+        return dict(id=row['id'], function=row['function'], stage=stage,
+                    object=str(obj) if obj else '', error=message)
+
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        records = list(pool.map(one, inventory))
+    (output/'compilation.json').write_text(json.dumps(records, indent=2)+'\n')
+    return records
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ('compiler', 'native', 'output'):
+        parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--source', type=Path, action='append', required=True,
+                        help='configured compiler module; repeat for non-LTO C inputs')
+    parser.add_argument('--jobs', type=int, default=2)
+    args = parser.parse_args(argv)
+    compile_source(args.source, args.compiler, args.native, args.output, args.jobs)
+
+
+if __name__ == '__main__':
+    main()

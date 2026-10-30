@@ -64,5 +64,10 @@
     "kind": "shell",
     "shell": "sh",
     "source": "build-native-backend.sh"
+  },
+  "compile-source": {
+    "kind": "python",
+    "source": "compile_source.py",
+    "help": "Compile every configured source definition through the shared compiler stages"
   }
 }
