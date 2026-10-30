@@ -658,3 +658,14 @@ October19 [split-record provider rebuild/CSVs](../../experiments/p-asm-files/spl
 The [October19 entry-site rebuild/CSV](../../experiments/p-asm-files/entry-site-selection-20261019/setup-failures.csv) reused an old import receipt after its object paths hadbeen retired under the pushed-data rule. Native compilation finished butexport discovery correctly refused the missing object. Resume the frozen native units with the retained registry's checked-provider replay andno new caller requests;do not recreate a retired object orclaim a new binding. The failed command andresume seed remain under `results/p-entry-site-selection-20261019/`;the105-entry registry is preserved.
 
 The [October25 stable-fix source-register replay/CSV](../../experiments/p-asm-files/change-source-registers-20261025/analysis.md) finds three opaque C declarations still carrying arguments erased from the image’s private ABI. Keep the reduced exports and add complete source-register entries by cloning the original instructions with their live inputs mapped to original slots; never fill missing pointers or invent dropped computations. Only flag-only, ordinary register interfaces qualify: explicit, source and implicit formal-name contracts refuse translation. Selection strips only the frontend’s exact boundary suffix, then checks registration, unchanged flags and matching image prototypes. The matched 100-fix replay gains three verifier attempts and no admissions; one new generated entry still refuses before its body.
+
+AOTALL's missing-native-BTF class needs a source namespace, not a fabricated
+kernel type. `BPF_BTF_SOURCE` resolves built-in functions and storage from the
+program's own BTF only in the trusted tier. A real matched KVM control also
+found that a positive user BTF descriptor could reach the ordinary native
+variable path; that path now requires kernel BTF. Normal source-namespace
+loads reject, while trusted copy and function/data-address cases match native
+C. Module references keep their existing BTF and lifetime path. Raw controls:
+`results/aotall-a3/source-extern-final-baseline/` and
+`results/aotall-a3/source-extern-repaired-retry/`; the failed timer boot is
+retained separately.

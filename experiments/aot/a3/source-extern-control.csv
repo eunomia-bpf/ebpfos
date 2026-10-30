@@ -1,0 +1,16 @@
+phase,case,tier,load_error,executions,passed,raw
+before,copy_case,normal,-22,0,1,results/aotall-a3/source-extern-final-baseline
+before,address_case,normal,-22,0,1,results/aotall-a3/source-extern-final-baseline
+before,function_address_case,normal,-22,0,1,results/aotall-a3/source-extern-final-baseline
+before,copy_case,trusted,-22,0,1,results/aotall-a3/source-extern-final-baseline
+before,address_case,trusted,-22,0,1,results/aotall-a3/source-extern-final-baseline
+before,function_address_case,trusted,-22,0,1,results/aotall-a3/source-extern-final-baseline
+before,address_case,normal-user-btf,0,1,1,results/aotall-a3/source-extern-final-baseline
+after,copy_case,normal,-13,0,1,results/aotall-a3/source-extern-repaired-retry
+after,address_case,normal,-13,0,1,results/aotall-a3/source-extern-repaired-retry
+after,function_address_case,normal,-13,0,1,results/aotall-a3/source-extern-repaired-retry
+after,copy_case,trusted,0,256,1,results/aotall-a3/source-extern-repaired-retry
+after,address_case,trusted,0,1,1,results/aotall-a3/source-extern-repaired-retry
+after,function_address_case,trusted,0,1,1,results/aotall-a3/source-extern-repaired-retry
+after,address_case,normal-user-btf,-13,0,1,results/aotall-a3/source-extern-repaired-retry
+aot-linked,exported-call-and-address-relocations,trusted,0,256,1,results/aotall-a3/source-extern-aot-linked;results/aotall-a3/source-extern-export

@@ -34,6 +34,13 @@ ID reference. AOTLINK resolves those against the final BTF before final link;
 a numeric ID from the build guest is not a final-image ID. Kfunc IDs used
 only by the verifier become ordinary calls to their named kernel functions.
 
+Build-time loading can use `BPF_BTF_SOURCE` for built-in native externs absent
+from kernel BTF. This namespace takes its types from the program's source BTF
+and is accepted only in the trusted tier. Normal verification also rejects
+user BTF file descriptors as descriptions of native storage. Function calls
+and function/data addresses still export as ordinary symbolic relocations;
+module references retain the existing kernel/module BTF path and lifetime.
+
 The build driver runs the kernel's objtool on every emitted object before
 linking. Its normal stack, IBT and noinstr validation and ORC generation
 apply. The object retains the configured entry ENDBR, native stack frame,

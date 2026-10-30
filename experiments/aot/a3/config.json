@@ -33,5 +33,8 @@
   "compiled_callee_providers": "/workspaces/aotall-inputs/native-symbols-resolved/providers.json",
   "generated_callee_class": "results/aotall-a3/generated-closure-preparation",
   "generated_callee_exports": "/workspaces/aotall-inputs/export-generated-closure/manifest.json",
-  "generated_callee_class_compiler": "/var/tmp/orgt-test-tools/up-aot-census_unit"
+  "generated_callee_class_compiler": "/var/tmp/orgt-test-tools/up-aot-census_unit",
+  "source_extern_producer": "results/aotall-a3/source-extern-native-final.status.json",
+  "source_extern_kernel": "998161a871d9fb0548bb59092ec80b818254763c",
+  "source_extern_controls": "results/aotall-a3/source-extern-final-baseline;results/aotall-a3/source-extern-repaired-retry"
 }
