@@ -8,15 +8,6 @@ requires an explicit opt-in for its BTF API. The existing standalone build and
 BTF/source discovery in KVM pass before commit. Capturing the same header is not
 enough if its newly required dependency is absent from a consumer's build.
 
-W6's October30 focused kernel build crashed in Clang's source checksum reader
-while using the changing shared checkout (`results/w6/entries/kernel-build.log`).
-An immutable source copy avoids that input-lifetime risk. Kbuild owns
-`O/source` as a symlink to the source tree: it is not a snapshot directory.
-Use a distinct destination, establish that it is absent before copying, and
-exclude Git metadata during the copy. Do not remove files through `O/source`.
-The mistaken retry through that link was stopped and the submodule gitdir
-pointer restored before work continued.
-
 The [RT operations-table execution and CSVs](../../experiments/rt-linking/component-tables-execution-20261028/analysis.md) repeat stale SDK object reuse: copying libbpf source with preserved timestamps leaves a newer cached object unchanged, and the native descriptor load returns EINVAL. A fresh output directory passes the same 72 KVM checks; component-library builds now force the upstream libbpf rebuild. The private module SDK also must match the image release exactly: an unwanted LOCALVERSION plus suffix caused an initial vermagic refusal. Both failures remain raw.
 
 IMAGE's [rung-1 startup integration](../../experiments/aot/a3d/rung1/startup-source/analysis.md)
