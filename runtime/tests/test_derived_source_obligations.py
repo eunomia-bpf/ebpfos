@@ -1196,10 +1196,25 @@ void escaped_restore(void) { unsigned long flags=saved_off(); poison(&flags); re
 void wrong_mask(void) { unsigned long flags=saved_off(); if(flags & 1024) asm volatile("sti" ::: "memory"); }
 void changed_restore(void) { unsigned long flags=saved_off(); flags=0; restore_value(flags); lockdep_assert_irqs_enabled(); }
 void truncated_restore(void) { unsigned long flags=saved_off(); unsigned char low=flags; if(low & 512) asm volatile("sti" ::: "memory"); lockdep_assert_irqs_enabled(); }
+void masked_compound_restore(void) { unsigned long flags=saved_off(); flags &= 512; restore_value(flags); }
+void or_compound_restore(void) { unsigned long flags=saved_off(); flags |= 0; restore_value(flags); }
+void xor_compound_restore(void) { unsigned long flags=saved_off(); flags ^= 0; restore_value(flags); }
+void result_compound_restore(void) { unsigned long flags=saved_off(); if(flags &= 512) asm volatile("sti" ::: "memory"); }
+unsigned long mask_compound_helper(unsigned long flags) { flags &= 512; return flags; }
+void helper_compound_restore(void) { unsigned long flags=saved_off(); restore_value(mask_compound_helper(flags)); }
+void cleared_compound(void) { unsigned long flags=saved_off(); flags &= 0; restore_value(flags); lockdep_assert_irqs_enabled(); }
+void toggled_compound(void) { unsigned long flags=saved_off(); flags ^= 512; restore_value(flags); lockdep_assert_irqs_enabled(); }
+void narrowed_compound(void) { unsigned long flags=saved_off(); unsigned char low=0; low |= flags & 512; if(low) asm volatile("sti" ::: "memory"); lockdep_assert_irqs_enabled(); }
+void boolean_compound_restore(void) { unsigned long flags=saved_off(); _Bool enabled=0; if(enabled |= flags & 512) asm volatile("sti" ::: "memory"); }
+void precision_compound_restore(void) { unsigned long flags=saved_off(); unsigned _BitInt(10) masked=0; masked |= flags & 512; restore_value(masked); }
+void compound_field(struct flags_record *p) { p->flags &= 512; }
+void arithmetic_field(struct flags_record *p) { p->flags += 1; }
+void increment_field(struct flags_record *p) { p->flags++; }
+void decrement_field(struct flags_record *p) { --p->flags; }
 int flag_handler(int irq, void *data) { hold(&flag_guard); drop(&flag_guard); return 0; }
 void flag_registration(void) { request_irq(1,flag_handler,0,"flags",0); }
-struct file_operations { void (*a)(void),(*b)(void),(*c)(void),(*d)(void),(*e)(struct flags_record *),(*f)(void),(*g)(void),(*h)(void),(*i)(void),(*j)(void),(*k)(void),(*l)(void),(*m)(void),(*n)(void),(*o)(void),(*p)(void),(*q)(void),(*r)(void); };
-const struct file_operations flag_operations = { task_read, still_enabled, no_irq_grant, protected_read, read_field, conditional_restore, helper_restore, copied_restore, nested_restore, boolean_restore, loop_restore, escaped_restore, wrong_mask, changed_restore, truncated_restore, lexical_loop_restore, integer_conversion_restore, sequenced_restore };
+struct file_operations { void (*a)(void),(*b)(void),(*c)(void),(*d)(void),(*e)(struct flags_record *),(*f)(void),(*g)(void),(*h)(void),(*i)(void),(*j)(void),(*k)(void),(*l)(void),(*m)(void),(*n)(void),(*o)(void),(*p)(void),(*q)(void),(*r)(void),(*s)(void),(*t)(void),(*u)(void),(*v)(void),(*w)(void),(*x)(void),(*y)(void),(*z)(void),(*aa)(void),(*ab)(void); };
+const struct file_operations flag_operations = { task_read, still_enabled, no_irq_grant, protected_read, read_field, conditional_restore, helper_restore, copied_restore, nested_restore, boolean_restore, loop_restore, escaped_restore, wrong_mask, changed_restore, truncated_restore, lexical_loop_restore, integer_conversion_restore, sequenced_restore, masked_compound_restore, or_compound_restore, xor_compound_restore, result_compound_restore, helper_compound_restore, cleared_compound, toggled_compound, narrowed_compound, boolean_compound_restore, precision_compound_restore };
 ''')
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                '-Xclang', 'ebpfos-source-context-effects', '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
@@ -1209,7 +1224,10 @@ const struct file_operations flag_operations = { task_read, still_enabled, no_ir
     rows = {r['name']: r['resources'] for r in document['functions']}
     names = ['task_read', 'still_enabled', 'no_irq_grant', 'protected_read', 'read_field', 'conditional_restore',
              'helper_restore', 'copied_restore', 'nested_restore', 'boolean_restore', 'loop_restore', 'lexical_loop_restore', 'integer_conversion_restore', 'sequenced_restore',
-             'escaped_restore', 'wrong_mask', 'changed_restore', 'truncated_restore']
+             'escaped_restore', 'wrong_mask', 'changed_restore', 'truncated_restore',
+             'masked_compound_restore', 'or_compound_restore', 'xor_compound_restore', 'result_compound_restore',
+             'helper_compound_restore', 'cleared_compound', 'toggled_compound', 'narrowed_compound',
+             'boolean_compound_restore', 'precision_compound_restore']
     variants = {name+('-off' if c['functions'][0]['before']['irq_disabled'] else '-on'): c
                 for name in names for c in rows[name]['certificates']}
     rejected = {}
@@ -1222,7 +1240,7 @@ const struct file_operations flag_operations = { task_read, still_enabled, no_ir
             rejected[label] = 'IRQ-shared lock requires disabled interrupts'
         elif label.startswith(('escaped_restore-', 'wrong_mask-')):
             rejected[label] = 'return obligations differ'
-        elif label.startswith(('changed_restore-', 'truncated_restore-')):
+        elif label.startswith(('changed_restore-', 'truncated_restore-', 'cleared_compound-', 'narrowed_compound-')) or label == 'toggled_compound-on':
             rejected[label] = 'interrupts must be enabled'
     # Without a caller's scalar relation the helper's off-entry contract
     # retains both return states; an on-entry helper can only remain on.
@@ -1302,3 +1320,57 @@ def test_saved_irq_flags_restore_original_state(source_irq_flag_reads, tmp_path)
         for c in rows[name]['certificates']:
             admit(library, c)
             assert c['functions'][0]['before'] == c['functions'][0]['after'], name
+
+
+def test_bitwise_compound_updates_preserve_saved_flag_values(source_irq_flag_reads, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, rows, _, _, _ = source_irq_flag_reads
+    library = tmp_path/'compound-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for name in ['masked_compound_restore', 'or_compound_restore', 'xor_compound_restore',
+                 'result_compound_restore', 'helper_compound_restore', 'boolean_compound_restore', 'precision_compound_restore']:
+        assert rows[name]['complete'] and rows[name]['certificates'], name
+        for c in rows[name]['certificates']:
+            admit(library, c)
+            assert c['functions'][0]['before'] == c['functions'][0]['after'], name
+
+
+def test_source_read_modify_writes_retain_input_reads(source_irq_flag_reads):
+    _, rows, _, _, document = source_irq_flag_reads
+    for name in ['compound_field', 'arithmetic_field', 'increment_field', 'decrement_field']:
+        accesses = [a['event'] for a in rows[name]['accesses'] if a['event']['address'].get('field') == 'flags']
+        assert [a['operation'] for a in accesses] == ['load', 'store'], name
+    record = next(r for r in document['types'] if r['name'] == 'flags_record')
+    users = next(f for f in record['fields'] if f['name'] == 'flags')['source_users']
+    for row in document['functions']:
+        if row['name'] in ['compound_field', 'arithmetic_field', 'increment_field', 'decrement_field']:
+            assert {u['operation'] for u in users if u['function'] == row['id']} == {'load', 'store'}
+
+
+def test_compound_store_projection_preserves_control_uses(artifacts):
+    work, _ = artifacts
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    protocols = {}
+    for control in [False, True]:
+        for mask in [7, 3]:
+            label = ('control' if control else 'field')+str(mask)
+            source, facts, output = (work/(label+suffix) for suffix in ['.c', '.json', '.derived.json'])
+            body = ('if(p->value &= '+str(mask)+') return 1; return 0;' if control else
+                    'p->value &= '+str(mask)+'; return 0;')
+            source.write_text('struct rmw_protocol { unsigned value; }; unsigned update(struct rmw_protocol *p) {'+body+'}\n')
+            subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
+                            '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
+                            '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts, source], check=True)
+            subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
+            record = next(r for r in json.loads(output.read_text())['types'] if r['name'] == 'rmw_protocol')
+            protocol = record['derived_protocol']
+            assert protocol['complete'] and protocol['memory_users_complete']
+            protocols[label] = protocol['protocol']
+    # Changed field values are delegated to F7's range check. Their use as
+    # source control remains part of the independently compared protocol.
+    assert protocols['field7'] == protocols['field3']
+    assert protocols['control7'] != protocols['control3']

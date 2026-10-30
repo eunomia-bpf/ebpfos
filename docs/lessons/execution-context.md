@@ -380,3 +380,12 @@ names, and keep escaped/volatile values unknown. Proved predicate truth can
 remove a source edge; an unknown mask or unbound argument must retain its
 paths. This neither acquires a resource nor proves reference lifetime. The
 source/value/pruning correspondence remains a premise; KVM checks metadata.
+
+The [compound-update controls](../../experiments/formal-f8-source-compound-updates/analysis.md)
+find a lost saved IF relation after a bitwise compound assignment and a
+missing field input read. Retain the update's read point, Clang computation
+and destination conversions, and its observed result through the existing
+scalar path. Arithmetic values remain unknown. Unused field result metadata
+must not pin values delegated to F7 range checks; a result used by source
+control must retain its operator and operands. Paired projection controls
+cover both cases. Guest checks execute generated metadata, not update bodies.

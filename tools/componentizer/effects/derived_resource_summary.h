@@ -135,7 +135,7 @@ inline J::Value scalarExpression(const J::Value &v,const std::string &scope,bool
  auto *o=v.getAsObject();if(!o)return J::Value(v);J::Object out;
  for(auto &[key,x]:*o)out[key]=scalarExpression(x,scope,prefix);
  auto root=o->getString("root").value_or("");
- if(root=="argument" || root=="local" || root=="call_result" || root=="scalar_read" || root=="scalar_return")
+ if(root=="argument" || root=="local" || root=="call_result" || root=="scalar_read" || root=="scalar_update" || root=="scalar_return")
   out["scalar_scope"]=prefix?scope+o->getString("scalar_scope").value_or("").str():scope;
  if(prefix && root=="scalar_cell")if(auto cell=o->getString("cell"))out["cell"]=scope+cell->str();
  return std::move(out);
@@ -147,6 +147,7 @@ inline std::string scalarCell(const J::Value &v) {
  auto root=o->getString("root");
  if(root=="local")if(auto id=o->getInteger("declaration_id"))return scope->str()+"/local:"+std::to_string(*id);
  if(root=="argument")if(auto id=o->getInteger("index"))return scope->str()+"/arg:"+std::to_string(*id);
+ if(root=="scalar_update")if(auto id=o->getInteger("expression_id"))return scope->str()+"/update:"+std::to_string(*id);
  if(root=="scalar_read")if(auto id=o->getInteger("expression_id"))return scope->str()+"/read:"+std::to_string(*id);
  if(root=="call_result")if(auto id=o->getInteger("expression_id"))return scope->str()+"/call:"+std::to_string(*id);
  if(root=="scalar_return")return scope->str()+"/return";
@@ -404,8 +405,16 @@ public:
     }
     if(op=="store" && e->get("address")) {
      auto cell=scalarCell(scalarExpression(*e->get("address"),f.id));
-     assign(cell,e->getString("assignment")=="=" && e->get("value")?
-      scalarExpression(*e->get("value"),f.id):J::Value(nullptr));
+     auto *stored=e->getString("assignment")=="="?e->get("value"):e->get("updated_value");
+     assign(cell,stored?scalarExpression(*stored,f.id):J::Value(nullptr));
+     if(auto *value=e->get("result")) {
+      auto result=scalarExpression(*value,f.id);auto target=scalarCell(result);
+      auto *o=result.getAsObject();auto type=scalarType(o?o->getObject("type"):nullptr);
+      if(!target.empty() && type.bits) {
+       s.scalarTypes.emplace(target,type);
+       assign(target,stored?scalarExpression(*stored,f.id):J::Value(nullptr));
+      }
+     }
     }
     if(op=="call")call(index,*e,s,block,nextId,bindings);
     else if(op=="context") {

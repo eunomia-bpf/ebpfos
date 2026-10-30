@@ -88,7 +88,13 @@ source memory-obligation path. A recognized snapshot supplies its IF-bit
 relation to LLVM KnownBits over copied automatic integers, source helper
 arguments/returns and typed predicates. Clang integer conversions/precision,
 read points and lifetime ends retain the original values through mutation and
-loops. Only proved branch truth removes an edge; unknown values retain paths.
+loops. Compound assignments and increments retain the lvalue input read.
+Compound values use Clang computation and destination conversions; supported
+bitwise updates and observed assignment results share the existing KnownBits
+transfer, while arithmetic results stay unknown. Only proved branch truth
+removes an edge; unknown values retain paths. Field-store value/result metadata
+remains delegated to F7 ranges, while updates used as control keep their
+operator and operands in the source protocol.
 Integer copies confer no resource ownership. Assembly memory protocols,
 memory-backed flags and unbound scalar-entry relations remain unproved.
 Unsupported assembly stays unresolved. Missing source-point

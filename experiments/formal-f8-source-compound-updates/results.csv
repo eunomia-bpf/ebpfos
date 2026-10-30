@@ -1,0 +1,7 @@
+check,verdict,seconds,evidence,scope
+baseline compound source controls,gaps reproduced,1.12,results/verifier-f8-source-compound-updates/before.log,Masked restore rejected; compound field input read missing
+candidate store protocol projection,regression caught,0.75,results/verifier-f8-source-compound-updates/protocol-first.log,Unused field result metadata pinned values; fixed before final tests
+production source and final summary builds,pass,,results/verifier-f8-source-compound-updates/build-source.log;results/verifier-f8-source-compound-updates/build-effects-final.log,Existing shared commands and build directory
+focused source/context units,pass,9.05,results/verifier-f8-source-compound-updates/unit-final.log,Typed bitwise updates/results; Boolean and precision controls; changed/narrowed states; load/store facts; source protocol projection; unchanged LLVM
+existing Lean models,pass,,results/verifier-f8-source-compound-updates/lean.log,Core.ContextTyping and Core.DerivedResources unchanged; no new theorem
+final generated source contracts in KVM,pass,29.91,results/verifier-f8-source-compound-updates/kvm-final.log,Unchanged C metadata checker; valid and rejected compound/saved-flag contracts plus existing context controls; no source/BPF/physical IRQ execution

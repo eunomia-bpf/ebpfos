@@ -89,7 +89,9 @@ inline J::Object value(ASTContext &c,const Expr *expression,const FunctionDecl *
   out["root"]="call_result";out["expression_id"]=int64_t(call->getExprLoc().getRawEncoding());out["site"]=location(c,call->getExprLoc());
   out["offset"]=int64_t(c.getSourceManager().getFileOffset(c.getSourceManager().getExpansionLoc(call->getExprLoc())));
  } else if(auto *b=dyn_cast<BinaryOperator>(e)) {
-  out["root"]="binary";out["operation"]=b->getOpcodeStr().str();
+  out["root"]=isa<CompoundAssignOperator>(b) && b->getType()->isIntegerType()?"scalar_update":"binary";
+  if(isa<CompoundAssignOperator>(b))out["expression_id"]=int64_t(b->getExprLoc().getRawEncoding());
+  out["operation"]=b->getOpcodeStr().str();
   out["left"]=value(c,b->getLHS(),owner);out["right"]=value(c,b->getRHS(),owner);
  } else if(auto *init=dyn_cast<InitListExpr>(e)) {
   out["root"]="aggregate";J::Array elements;
@@ -545,6 +547,16 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
     events.push_back(std::move(obligation));
     boundMarkers.insert(i);
    }
+   // Compound assignments and increments read their lvalue as part of the
+   // update, without a separate implicit lvalue-to-rvalue CFG statement.
+   auto readUpdate=[&](const Expr *address,const Expr *update) {
+    J::Object result{{"root","scalar_read"},{"type",type(c,address->getType())},
+     {"expression_id",int64_t(update->getExprLoc().getRawEncoding())},{"address",value(c,address,f)}};
+    events.push_back(J::Object{{"operation","load"},{"address",value(c,address,f)},
+     {"result",J::Object(result)},{"source",location(c,update->getBeginLoc())},
+     {"offset",int64_t(sm.getFileOffset(sm.getExpansionLoc(update->getBeginLoc())))}});
+    return result;
+   };
    if(auto *call=dyn_cast<CallExpr>(s)) {
     event["operation"]="call";event["callee"]=call->getDirectCallee()?symbol(call->getDirectCallee()):"";
     event["callee_internal"]=call->getDirectCallee() && call->getDirectCallee()->getStorageClass()==SC_Static;
@@ -554,6 +566,15 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
    } else if(auto *b=dyn_cast<BinaryOperator>(s);b && b->isAssignmentOp()) {
     event["operation"]="store";event["address"]=value(c,b->getLHS(),f);
     event["value"]=value(c,b->getRHS(),f);event["assignment"]=b->getOpcodeStr().str();
+    if(auto *compound=dyn_cast<CompoundAssignOperator>(b)) {
+     auto before=readUpdate(compound->getLHS(),compound);
+     J::Object promoted{{"root","cast"},{"type",type(c,compound->getComputationLHSType())},{"operand",std::move(before)}};
+     J::Object operation{{"root","binary"},{"type",type(c,compound->getComputationResultType())},
+      {"operation",compound->getOpcodeStr().drop_back().str()},
+      {"left",std::move(promoted)},{"right",value(c,compound->getRHS(),f)}};
+     event["updated_value"]=J::Object{{"root","cast"},{"type",type(c,compound->getLHS()->getType())},{"operand",std::move(operation)}};
+     if(compound->getType()->isIntegerType())event["result"]=value(c,compound,f);
+    }
    } else if(auto *decl=dyn_cast<DeclStmt>(s)) {
     for(auto *d:decl->decls())if(auto *v=dyn_cast<VarDecl>(d))
      events.push_back(J::Object{{"operation","initialize"},{"name",v->getNameAsString()},
@@ -565,6 +586,7 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
     event["operation"]="load";event["address"]=value(c,cast->getSubExpr(),f);
     if(cast->getType()->isIntegerType())event["result"]=value(c,cast,f);
    } else if(auto *u=dyn_cast<UnaryOperator>(s);u && u->isIncrementDecrementOp()) {
+    readUpdate(u->getSubExpr(),u);
     event["operation"]="store";event["address"]=value(c,u->getSubExpr(),f);event["assignment"]=UnaryOperator::getOpcodeStr(u->getOpcode()).str();
    } else if(auto *assembly=dyn_cast<AsmStmt>(s)) {
     for(auto &assemblyEvent:assemblyEvents(c,assembly,f))events.push_back(std::move(assemblyEvent));
