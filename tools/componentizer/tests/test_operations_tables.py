@@ -244,3 +244,41 @@ void inherit(long *inode, struct object *parent) {
 '''
         self.assertTrue(all(not row['eligible'] for row in self.analyze(code, debug=True).values()))
         self.assertTrue(all(not row['eligible'] for row in self.analyze(code).values()))
+
+
+    def test_nested_storage_paths_follow_source_fields_at_initialized_offsets(self):
+        source = self.work/'nested.c'
+        source.write_text(r"""
+typedef long (*method)(long);
+long first(long x){return x+1;} long second(long x){return x+2;}
+extern typeof(first) alias __attribute__((alias("first")));
+struct leaf {method calls[2][2];};
+struct holder {long flags;struct leaf embedded[2];};
+const struct holder root[2] = {
+ {11, {{{{first,second},{second,first}}},{{{second,first},{first,second}}}}},
+ {22, {{{{second,first},{first,second}}},{{{first,second},{second,alias}}}}}
+};
+method bare = alias;
+method callbacks[2] = {first,second};
+union alternatives {method first;method second;};
+union alternatives choice = {.second=second};
+struct __attribute__((packed)) packed {char byte;method call;};
+const struct packed packed = {7,first};
+_Atomic(method) atomic_callback = first;
+void *code_address = first;
+""")
+        ir=self.work/'nested.bc'
+        subprocess.run(['clang-18','-g','-O1','-emit-llvm','-c',source,'-o',ir],check=True)
+        rows={r['symbol']:r for r in json.loads(subprocess.check_output([self.tool,ir]))['tables']}
+        assert rows['root']['bindings_complete']
+        bindings={b['slot']:b['function'] for b in rows['root']['bindings']}
+        assert bindings['[0].embedded[0].calls[0][1]']=='second'
+        assert bindings['[1].embedded[1].calls[1][1]']=='first'
+        assert rows['bare']['bindings']==[dict(slot='',function='first')]
+        assert rows['callbacks']['bindings']==[dict(slot='[0]',function='first'),dict(slot='[1]',function='second')]
+        assert {b['slot'] for b in rows['choice']['bindings']}=={'first','second'}
+        assert rows['packed']['bindings']==[dict(slot='call',function='first')]
+        assert rows['atomic_callback']['bindings']==[dict(slot='',function='first')]
+        assert rows['code_address']['bindings']==[]
+        assert not rows['code_address']['bindings_complete']
+        assert not any(n.startswith('llvm.') for n in rows)

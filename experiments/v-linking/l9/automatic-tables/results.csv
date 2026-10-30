@@ -1,0 +1,5 @@
+run,phase,result,raw
+automatic-tables,focused_source_and_component_units,pass,results/autobind-l9/typed-storage-holder-unit.log
+automatic-tables,automatic_holder_verified_execution,pass,results/autobind-l9/final-automatic-holder-kvm
+automatic-tables,private_holder_guest_discovery,pass,results/autobind-l9/final-private-holder-discovery-kvm
+automatic-tables,shared_source_btf_shapes_guest,pass,results/autobind-l9/shared-source-shapes-kvm

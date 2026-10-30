@@ -17,8 +17,10 @@ targets. Explicit `entry_bindings` lists are complete; methods absent from them
 need no independent patchable entry. See the [table-entry PoC](../../experiments/v-linking/l9/table-entries/analysis.md).
 The [source-image table PoC](../../experiments/v-linking/l9/image-tables/analysis.md)
 connects these bindings to the existing image transaction with verified eBPF
-callbacks and no owner handoff. Automatic discovery and republishing of all
-holders remain unfinished.
+callbacks and no owner handoff. The [automatic table-holder PoC](../../experiments/v-linking/l9/automatic-tables/analysis.md)
+now derives initialized nested-table methods and their private storage holders
+through the same compiler and image transaction. Dynamic bindings and complete
+republishing of all holders remain unfinished.
 
 The current [mapping experiment](../../experiments/v-linking/l9/mapping/analysis.md)
 remains uncommitted in the kernel. Synchronous real-path selection, composition,

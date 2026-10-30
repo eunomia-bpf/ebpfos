@@ -60,7 +60,7 @@ tools/compiler.py enters componentizer/driver.py. Each area registers its comman
 | native_linkage_metadata.h | [tools/componentizer/native_linkage_metadata.h](../tools/componentizer/native_linkage_metadata.h) | Shared native linkage metadata definitions for componentizer. |
 | native_sections.h | [tools/componentizer/native_sections.h](../tools/componentizer/native_sections.h) | Shared native sections definitions for componentizer. |
 | operations_owners.cpp | [tools/componentizer/operations_owners.cpp](../tools/componentizer/operations_owners.cpp) | Shared immutable table objects keep their address. Entry binding is local to that object only when no other owner or caller can reach the function. |
-| operations_tables.cpp | [tools/componentizer/operations_tables.cpp](../tools/componentizer/operations_tables.cpp) | Read-only link analysis: copying a table must not change pointer comparisons. |
+| operations_tables.cpp | [tools/componentizer/operations_tables.cpp](../tools/componentizer/operations_tables.cpp) | Derive initialized callback paths through shared source types; retain separate safety analysis for optional table copying. |
 | program_storage.h | [tools/componentizer/program_storage.h](../tools/componentizer/program_storage.h) | Shared program storage definitions for componentizer. |
 | scalar_storage_expression.h | [tools/componentizer/scalar_storage_expression.h](../tools/componentizer/scalar_storage_expression.h) | Shared scalar storage expression definitions for componentizer. |
 | side_storage.h | [tools/componentizer/side_storage.h](../tools/componentizer/side_storage.h) | Shared side storage definitions for componentizer. |
@@ -95,6 +95,7 @@ Read BTF, derive binding/type descriptions and supply the shared type model to c
 | Module | Path | Job |
 |---|---|---|
 | binding_points.cpp | [tools/componentizer/btf/binding_points.cpp](../tools/componentizer/btf/binding_points.cpp) | Discover binding shapes, without an interface-name list or an admission gate. |
+| source_bindings.h | [tools/componentizer/btf/source_bindings.h](../tools/componentizer/btf/source_bindings.h) | Shared source-type binding shapes and concrete callback paths for BTF discovery and initialized-table analysis. |
 | btf_c_enums.h | [tools/componentizer/btf/btf_c_enums.h](../tools/componentizer/btf/btf_c_enums.h) | Shared btf c enums definitions for btf. |
 | btf_c_layouts.h | [tools/componentizer/btf/btf_c_layouts.h](../tools/componentizer/btf/btf_c_layouts.h) | Shared btf c layouts definitions for btf. |
 | btf_header.c | [tools/componentizer/btf/btf_header.c](../tools/componentizer/btf/btf_header.c) | Emit the actual prototype's type closure through libbpf, without C parsing. |
@@ -179,7 +180,7 @@ Prepare component members, typed imports and native entry layouts; the runtime c
 | loaded_exports.cpp | [tools/componentizer/component_link/loaded_exports.cpp](../tools/componentizer/component_link/loaded_exports.cpp) | Implement loaded exports in component link. |
 | loaded_exports.h | [tools/componentizer/component_link/loaded_exports.h](../tools/componentizer/component_link/loaded_exports.h) | Shared loaded exports definitions for component link. |
 | memory_call_contracts.h | [tools/componentizer/component_link/memory_call_contracts.h](../tools/componentizer/component_link/memory_call_contracts.h) | Shared memory call contracts definitions for component link. |
-| minimal_components.h | [tools/componentizer/component_link/minimal_components.h](../tools/componentizer/component_link/minimal_components.h) | Attach private members to direct callers and constant-storage holders without merging the holders; indirect target sets remain open. |
+| minimal_components.h | [tools/componentizer/component_link/minimal_components.h](../tools/componentizer/component_link/minimal_components.h) | Derive function and initialized-table holder components with private transitive members and separate callable versus text entries; indirect target sets remain open. |
 | module_scope.cpp | [tools/componentizer/component_link/module_scope.cpp](../tools/componentizer/component_link/module_scope.cpp) | Retain an entire source module, including its owned callback/data tables. This is source selection only, before the normal compiler and verifier. |
 | native_argument_requirements.h | [tools/componentizer/component_link/native_argument_requirements.h](../tools/componentizer/component_link/native_argument_requirements.h) | Shared native argument requirements definitions for component link. |
 | native_array_shapes.h | [tools/componentizer/component_link/native_array_shapes.h](../tools/componentizer/component_link/native_array_shapes.h) | Shared native array shapes definitions for component link. |

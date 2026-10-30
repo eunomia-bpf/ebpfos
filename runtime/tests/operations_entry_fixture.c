@@ -36,7 +36,17 @@ BODY long v_ops_step_v1(long value) { return value + 330; }
 BODY long v_ops_other_v1(long value) { return value + 440; }
 BODY long v_ops_step_v2(long value) { return value + 3330; }
 BODY long v_ops_other_v2(long value) { return value + 4440; }
+#ifdef V_OPS_NESTED_TABLE
+struct callback_holder {unsigned long tag;struct v_operations methods[2];};
+static const struct callback_holder v_ops_callbacks[2] = {
+ {11,{{v_ops_step,v_ops_other},{v_ops_step,v_ops_other}}},
+ {22,{{v_ops_step,v_ops_other},{v_ops_step,v_ops_other}}}
+};
+#define ORIGINAL_METHODS (&v_ops_callbacks[1].methods[1])
+#else
 static const struct v_operations v_ops_callbacks = {.step=v_ops_step,.other=v_ops_other};
+#define ORIGINAL_METHODS (&v_ops_callbacks)
+#endif
 BTF_ID_LIST_SINGLE(v_ops_type, struct, v_operations)
 static u32 live_type;
 struct object {
@@ -53,15 +63,15 @@ static int fixture_open(struct inode *inode, struct file *file)
  struct object *object = kzalloc(sizeof(*object), GFP_KERNEL);
  if (!object) return -ENOMEM;
 #if defined(V_OPS_NO_OWNER)
- object->methods = &v_ops_callbacks;
+ object->methods = ORIGINAL_METHODS;
 #elif defined(V_OPS_RESERVE)
  object->owner = ebpfos_operations_reserve(live_type, GFP_KERNEL);
  if (IS_ERR(object->owner)) {int error=PTR_ERR(object->owner);kfree(object);return error;}
- object->methods = ebpfos_operations_resolve(object->owner, &v_ops_callbacks);
+ object->methods = ebpfos_operations_resolve(object->owner, ORIGINAL_METHODS);
 #else
- object->lease = ebpfos_operations_current(&v_ops_callbacks, live_type, sizeof(v_ops_callbacks), THIS_MODULE);
+ object->lease = ebpfos_operations_current(ORIGINAL_METHODS, live_type, sizeof(v_ops_callbacks), THIS_MODULE);
  if (IS_ERR(object->lease)) {int error=PTR_ERR(object->lease);kfree(object);return error;}
- object->methods = object->lease ? ebpfos_operations_table(object->lease) : &v_ops_callbacks;
+ object->methods = object->lease ? ebpfos_operations_table(object->lease) : ORIGINAL_METHODS;
 #endif
  file->private_data = object;return 0;
 }
@@ -89,7 +99,7 @@ static long command(struct file *file, unsigned int number, long tag)
 {
  struct object *object = file->private_data;
 #ifdef V_OPS_NO_ENTRY
- if (number == 0x402) return object->methods == &v_ops_callbacks;
+ if (number == 0x402) return object->methods == ORIGINAL_METHODS;
  if (number == 0x403) return ebpfos_ptview_entry((unsigned long)v_ops_step);
 #endif
  if (number == STEP) return object->methods->step(7);

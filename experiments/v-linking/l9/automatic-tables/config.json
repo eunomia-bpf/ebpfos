@@ -1,0 +1,63 @@
+{
+  "question": "Can source/BTF-derived storage holders publish unpatchable methods without hand-written table bindings?",
+  "scope": "Initialized callback storage and its private source holders; not complete L9",
+  "kernel": "Linux 7.1.8 from da9bb376 plus the uncommitted synchronous mapping backend",
+  "image": "/workspaces/link-inputs/bzImage",
+  "kernel_config": "/workspaces/link-inputs/kernel.config",
+  "source": "/workspaces/link-inputs/source",
+  "build": "/workspaces/link-inputs/build",
+  "inputs": "/workspaces/link-inputs/automatic-tables",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/wk-inputs/w2-native-encoder/pahole",
+  "encoder_versions": "Distinct prepared binaries, both v1.31",
+  "fixture": "runtime/tests/operations_entry_fixture.c",
+  "fixture_flags": [
+    "-fno-lto",
+    "-DV_OPS_NO_ENTRY",
+    "-DV_OPS_NO_OWNER",
+    "-DV_OPS_NESTED_TABLE"
+  ],
+  "replacement_source": "runtime/tests/generated_operations.bpf.c",
+  "source_flags": [
+    "-O2",
+    "-g",
+    "-DSOURCE_TABLE",
+    "-DSOURCE_NESTED_TABLE",
+    "-DSOURCE_DISCOVERY"
+  ],
+  "source_ir_flags": [
+    "-target",
+    "bpf",
+    "-emit-llvm"
+  ],
+  "native_properties_flags": [
+    "-DSOURCE_NATIVE",
+    "-fno-pie",
+    "-no-pie"
+  ],
+  "discovery": "/workspaces/link-inputs/tools/link-units-static /workspaces/link-inputs/automatic-tables/source.bc /workspaces/link-inputs/automatic-tables/native --components",
+  "catalog": "/workspaces/link-inputs/automatic-tables/catalog.json",
+  "compilation": "runtime.link.image_source.compile_components using the complete discovered catalog",
+  "compiler_modules": [
+    "tools/componentizer/whole_kernel/trusted_component.cpp",
+    "tools/componentizer/whole_kernel/batch_driver.cpp",
+    "tools/componentizer/component_link/native_component.cpp"
+  ],
+  "lowering_and_storage": "opt-18 -passes=verify {input} -o {output}; scalar callback bodies need no architecture or data-import lowering",
+  "program_tier": "Callbacks accepted as verified eBPF by the kernel; the module supplies the original Native control",
+  "publication": "image-link --module operations_entry_fixture --cgroup /sys/fs/cgroup/image-table /image/image.tsv -- /controller --observe 337 449 selected-checks.csv",
+  "focused_unit": "runtime/tests/test_minimal_components.py runtime/tests/test_binding_points.py tools/componentizer/tests/test_operations_tables.py",
+  "kvm_execution": "RT_IMAGE_OPERATIONS_INPUTS=/workspaces/link-inputs/automatic-tables python -m pytest runtime/tests/test_generated_operations_kvm.py -k image --guest --kernel-image=/workspaces/link-inputs/bzImage --guest-results=results/autobind-l9/final-automatic-holder-kvm",
+  "kvm_discovery": [
+    "results/autobind-l9/final-private-holder-discovery-kvm",
+    "results/autobind-l9/shared-source-shapes-kvm"
+  ],
+  "execution_raw": "results/autobind-l9/final-automatic-holder-kvm",
+  "unit_raw": "results/autobind-l9/typed-storage-holder-unit.log",
+  "diagnostics": [
+    "results/autobind-l9/recursive-link-units-static-build.log",
+    "results/autobind-l9/recursive-holder-unit.log"
+  ],
+  "diagnostic_limits": "Initial static link had libraries before object inputs; an early unit invocation used the stale reader. Neither failure is treated as a pass."
+}

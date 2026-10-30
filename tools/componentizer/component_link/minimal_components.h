@@ -65,6 +65,12 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    }
   }
  }
+ auto tableAnalysis=Tables(module).run({});
+ const auto &tableRows=*tableAnalysis.getAsObject()->getArray("tables");
+ std::set<unsigned> tableMethods;
+ for(auto &value:tableRows)for(auto &binding:*value.getAsObject()->getArray("bindings"))
+  if(auto found=index.find(binding.getAsObject()->getString("function")->str());found!=index.end())tableMethods.insert(found->second);
+ std::vector<bool> patchableFunctions(nodes.size());
  std::set<unsigned> seeds;
  for(unsigned id=0;id<nodes.size();++id) {
   bool patchable=nodes[id].body&&!nodes[id].definitions.empty(),hasEntry=false;
@@ -72,8 +78,9 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    bool available=kinds[symbol]=="ftrace"||kinds[symbol]=="reserved_instruction";
    patchable&=available;hasEntry|=available;
   }
+  patchableFunctions[id]=patchable;
   if(nodes[id].body) {
-   if(hasEntry||incoming[id].empty()||assemblyReferences.count(nodes[id].name))
+   if(hasEntry||(incoming[id].empty()&&!tableMethods.count(id))||assemblyReferences.count(nodes[id].name))
     seeds.insert(id);
    if(!patchable&&!nodes[id].boot)
     for(auto caller:incoming[id])if(!nodes[caller].boot)privateMembers[caller].insert(id);
@@ -84,8 +91,8 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  }
  std::map<unsigned,std::set<unsigned>> groups;
  std::set<unsigned> covered;
- auto attach=[&](unsigned seed) {
-  auto &ids=groups[seed];std::vector<unsigned> pending{seed};
+ auto attach=[&](unsigned group,std::vector<unsigned> pending) {
+  auto &ids=groups[group];
   while(!pending.empty()) {
    unsigned id=pending.back();pending.pop_back();
    if(!ids.insert(id).second)continue;
@@ -93,15 +100,27 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    pending.insert(pending.end(),privateMembers[id].begin(),privateMembers[id].end());
   }
  };
- for(auto seed:seeds)attach(seed);
+ for(auto seed:seeds)attach(seed,{seed});
+ // Unpatchable callbacks live in their storage holder, while each direct
+ // caller still owns its private copy. Publish each original field once.
+ std::map<unsigned,const json::Object *> tableGroups;
+ std::map<unsigned,std::set<unsigned>> tableEntries;
+ unsigned nextGroup=nodes.size();
+ for(auto &value:tableRows) {
+  const auto &table=*value.getAsObject();std::vector<unsigned> methods;
+  for(auto &binding:*table.getArray("bindings"))if(auto found=index.find(binding.getAsObject()->getString("function")->str());
+    found!=index.end()&&nodes[found->second].body&&!patchableFunctions[found->second])methods.push_back(found->second);
+  if(methods.empty())continue;
+  unsigned group=nextGroup++;tableGroups[group]=&table;
+  tableEntries[group].insert(methods.begin(),methods.end());attach(group,std::move(methods));
+ }
  // Retain disconnected private cycles as explicit native exceptions.
- for(unsigned id=0;id<nodes.size();++id)if(nodes[id].body&&!covered.count(id))attach(id);
- auto tableAnalysis=Tables(module).run({});
- const auto &tableRows=*tableAnalysis.getAsObject()->getArray("tables");
+ for(unsigned id=0;id<nodes.size();++id)if(nodes[id].body&&!covered.count(id))attach(id,{id});
  json::Array components,assignments;
  for(auto &[group,ids]:groups) {
   std::set<std::string> members,sourceMembers,entryNames,imports,unbound,nativeHolders;
-  bool missing=!assemblyComplete,boot=nodes[group].boot;unsigned indirect=0,assembly=0;
+  const json::Object *ownedTable=tableGroups.count(group)?tableGroups[group]:nullptr;
+  bool missing=!assemblyComplete,boot=ownedTable?true:nodes[group].boot;unsigned indirect=0,assembly=0;
   for(auto id:ids) {
    sourceMembers.insert(nodes[id].name);missing|=nodes[id].missing;
    if(!nodes[id].body){if(id==group&&!nodes[id].boot)nativeHolders.insert(nodes[id].definitions.begin(),nodes[id].definitions.end());continue;}
@@ -109,12 +128,14 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   }
   for(auto id:ids)if(nodes[id].body) {
    auto *function=module.getFunction(nodes[id].name);
-   bool entry=id==group;
+   bool entry=ownedTable?tableEntries[group].count(id):id==group;
    if(entry&&!nodes[id].boot) {
     entryNames.insert(nodes[id].name);
-    if(nodes[id].definitions.empty())unbound.insert(nodes[id].name);
-    for(auto &symbol:nodes[id].definitions)
-     if(kinds[symbol]!="ftrace"&&kinds[symbol]!="reserved_instruction")unbound.insert(symbol);
+    if(!ownedTable) {
+     if(nodes[id].definitions.empty())unbound.insert(nodes[id].name);
+     for(auto &symbol:nodes[id].definitions)
+      if(kinds[symbol]!="ftrace"&&kinds[symbol]!="reserved_instruction")unbound.insert(symbol);
+    }
    }
    for(auto &instruction:instructions(*function))if(auto *call=dyn_cast<CallBase>(&instruction)) {
     if(call->isInlineAsm()){++assembly;continue;}
@@ -133,33 +154,55 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    if(kinds[holder]!="ftrace"&&kinds[holder]!="reserved_instruction")unbound.insert(holder);
   }
   if(members.empty())continue;
-  std::string rootName=nodes[group].body?nodes[group].name:*nodes[group].definitions.begin();
-  std::string name="function:"+rootName;
-  std::set<std::string> privateNames=members;privateNames.erase(rootName);
+  std::string rootName=ownedTable?ownedTable->getString("symbol")->str():
+   nodes[group].body?nodes[group].name:*nodes[group].definitions.begin();
+  std::string name=(ownedTable?"operations:":"function:")+rootName;
+  std::set<std::string> privateNames=members;if(!ownedTable)privateNames.erase(rootName);
   for(auto &member:members)assignments.push_back(json::Object{{"function",member},{"component",name}});
   json::Array tables,bindings,tableRefusals,entryBindings;
-  for(auto id:ids)if(nodes[id].body&&entryNames.count(nodes[id].name))
-   for(auto &target:nodes[id].definitions)if(kinds[target]!="discarded_text")
-    entryBindings.push_back(json::Object{{"function",nodes[id].name},{"target",target}});
   for(auto &value:tableRows) {
    const auto &table=*value.getAsObject();json::Array selected;
+   if(ownedTable&&ownedTable!=&table)continue;
+   auto owns=[&](StringRef method) {
+    if(!entryNames.count(method.str()))return false;
+    if(ownedTable)return true;
+    auto source=index.find(method.str());
+    return method==rootName&&source!=index.end()&&patchableFunctions[source->second];
+   };
    for(auto &binding:*table.getArray("bindings"))
-    if(members.count(binding.getAsObject()->getString("function")->str()))selected.push_back(binding);
+    if(owns(*binding.getAsObject()->getString("function")))selected.push_back(binding);
    bool relevant=false;
-   for(auto &method:*table.getArray("methods"))relevant|=members.count(method.getAsString()->str());
+   for(auto &method:*table.getArray("methods"))relevant|=owns(*method.getAsString());
    if(!relevant)continue;
    if(!table.getBoolean("eligible").value_or(false)||!table.getBoolean("bindings_complete").value_or(false)) {
     tableRefusals.push_back(json::Object{{"symbol",table.getString("symbol")->str()},
      {"barriers",json::Array(*table.getArray("barriers"))},{"bindings_complete",table.getBoolean("bindings_complete").value_or(false)}});
-    continue;
+    // These barriers govern optional table copying. Per-view publication
+    // preserves the original storage address and still compiles its methods.
+    if(!table.getBoolean("bindings_complete").value_or(false))continue;
    }
    auto symbol=table.getString("native_symbol").value_or(*table.getString("symbol"));
    tables.push_back(json::Object{{"symbol",symbol.str()},{"type",table.getString("type")->str()},{"path",""}});
    for(auto &binding:selected) {
-    auto row=*binding.getAsObject();row["table"]=symbol.str();bindings.push_back(std::move(row));
+    auto row=*binding.getAsObject();row["table"]=symbol.str();
+    auto method=row.getString("function")->str();entryNames.insert(method);
+    // A table dispatches to a callable program without requiring an
+    // independent native text patch for that method.
+    unbound.erase(method);
+    if(auto source=index.find(method);source!=index.end())
+     for(auto &target:nodes[source->second].definitions)unbound.erase(target);
+    bindings.push_back(std::move(row));
    }
   }
-  components.push_back(json::Object{{"id",name},{"kind","function"},
+  if(!ownedTable)for(auto id:ids)if(nodes[id].body&&entryNames.count(nodes[id].name))
+   for(auto &target:nodes[id].definitions)
+    if(kinds[target]=="ftrace"||kinds[target]=="reserved_instruction")
+     entryBindings.push_back(json::Object{{"function",nodes[id].name},{"target",target}});
+  if(ownedTable)for(auto &entry:entryNames) {
+   bool bound=false;for(auto &binding:bindings)bound|=binding.getAsObject()->getString("function")==entry;
+   if(!bound)unbound.insert(entry);
+  }
+  json::Object component{{"id",name},{"kind",ownedTable?"operations":"function"},
    {"root_function",rootName},{"private_members",strings(privateNames)},
    {"members",strings(members)},{"source_functions",strings(sourceMembers)},
    {"entry_points",strings(entryNames)},{"entry_bindings",std::move(entryBindings)},{"imports",strings(imports)},
@@ -167,8 +210,10 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    {"inline_ranges_complete",!missing},{"open_indirect_calls",int64_t(indirect)},
    {"assembly_sites",int64_t(assembly)},{"owned_types",json::Array{}},
    {"owned_types_complete",false},{"operations_tables",std::move(tables)},{"bindings",std::move(bindings)},
-   {"operations_table_refusals",std::move(tableRefusals)},
-   {"replaceable",!boot&&!missing&&unbound.empty()&&nativeHolders.empty()&&!entryNames.empty()}});
+   {"operations_table_copy_barriers",std::move(tableRefusals)},
+   {"replaceable",!boot&&!missing&&unbound.empty()&&nativeHolders.empty()&&!entryNames.empty()}};
+  if(ownedTable)component.erase("root_function");
+  components.push_back(std::move(component));
  }
  return json::Object{{"components",std::move(components)},{"component_assignments",std::move(assignments)},
   {"component_rule","one function with private transitive inline, noinstr and unpatchable members; shared updates republish all holders"},

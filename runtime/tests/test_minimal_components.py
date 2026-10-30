@@ -20,15 +20,24 @@ def test_private_callbacks_follow_their_storage_holders(tmp_path):
                     '-o', tmp_path/'source.bc'], check=True)
     catalog = json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
         tmp_path/'source.bc', tmp_path/'native', '--components']))
-    by_root = {c['root_function']: c for c in catalog['components']}
+    by_root = {c['root_function']: c for c in catalog['components'] if c['kind']=='function'}
     assert set(by_root) == {'rt_min_a', 'rt_min_b', 'rt_min_c'}
     for root in ('rt_min_a', 'rt_min_b'):
         component = by_root[root]
         assert set(component['members']) == {root, 'rt_min_bridge', 'rt_min_noinstr'}
         assert component['entry_points'] == [root]
+        assert component['entry_bindings'] == [dict(function=root,target=root)]
+        assert not any(t['symbol']=='rt_min_held' for t in component['operations_tables'])
         assert component['replaceable']
         assert component['open_indirect_calls']
     assert by_root['rt_min_c']['members'] == ['rt_min_c']
+    storage=next(c for c in catalog['components'] if c['id']=='operations:rt_min_held')
+    assert set(storage['private_members'])=={'rt_min_bridge','rt_min_noinstr'}
+    assert storage['entry_points']==['rt_min_bridge','rt_min_noinstr']
+    assert storage['entry_bindings']==[]
+    assert {t['symbol'] for t in storage['operations_tables']}=={'rt_min_held'}
+    assert {c['id'] for c in catalog['components'] if 'rt_min_bridge' in c['members']}=={
+        'function:rt_min_a','function:rt_min_b','operations:rt_min_held'}
 
 
 def test_minimal_partition_and_single_component_object(tmp_path):
@@ -104,3 +113,24 @@ def test_minimal_partition_and_single_component_object(tmp_path):
     with pytest.raises(subprocess.CalledProcessError):
         ComponentVersion.build(holder,tmp_path/'input.bc',
                                work=tmp_path/'incomplete',out=tmp_path/'incomplete.o')
+
+
+def test_unpatchable_methods_get_automatic_nested_table_bindings(tmp_path):
+    source = ROOT/'runtime/tests/generated_operations.bpf.c'
+    flags = ['clang-18','-g','-O2','-DSOURCE_DISCOVERY','-DSOURCE_TABLE','-DSOURCE_NESTED_TABLE',
+             '-I'+str(ROOT/'kernel/tools/include/uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
+             '-I/usr/include/x86_64-linux-gnu']
+    subprocess.run([*flags,'-DSOURCE_NATIVE','-fno-pie','-no-pie',source,'-o',tmp_path/'native'],check=True)
+    subprocess.run([tmp_path/'native'],check=True)
+    subprocess.run([*flags,'-target','bpf','-emit-llvm','-c',source,'-o',tmp_path/'source.bc'],check=True)
+    catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc',tmp_path/'native','--components']))
+    component=next(c for c in catalog['components'] if c['id']=='operations:v_ops_callbacks')
+    assert component['entry_points']==['v_ops_other','v_ops_step']
+    assert component['entry_bindings']==[]
+    assert set(component['private_members'])=={'v_ops_step','v_ops_other'}
+    assert component['replaceable'] and not component['unbound_entries']
+    for name,field in [('v_ops_step','step'),('v_ops_other','other')]:
+        assert {b['slot'] for b in component['bindings'] if b['function']==name}=={
+            f'[{i}].methods[{j}].{field}' for i in (0,1) for j in (0,1)}
+    assert {t['symbol'] for t in component['operations_tables']}=={'v_ops_callbacks'}

@@ -34,14 +34,21 @@ def test_private_callback_holders(request, tmp_path):
     assert read('native.rc').strip() == b'0'
     assert read('reader.rc').strip() == b'0', read('reader.stderr')
     components = json.loads(read('components.json'))['components']
-    by_root = {c['root_function']: c for c in components}
+    by_root = {c['root_function']: c for c in components if c['kind']=='function'}
     assert set(by_root) == {'rt_min_a', 'rt_min_b', 'rt_min_c'}
     for root in ('rt_min_a', 'rt_min_b'):
         assert set(by_root[root]['members']) == {root, 'rt_min_bridge', 'rt_min_noinstr'}
         assert by_root[root]['entry_points'] == [root]
+        assert by_root[root]['entry_bindings'] == [dict(function=root,target=root)]
+        assert not any(t['symbol']=='rt_min_held' for t in by_root[root]['operations_tables'])
         assert by_root[root]['replaceable']
         assert by_root[root]['open_indirect_calls']
     assert by_root['rt_min_c']['members'] == ['rt_min_c']
+    storage=next(c for c in components if c['id']=='operations:rt_min_held')
+    assert set(storage['private_members'])=={'rt_min_bridge','rt_min_noinstr'}
+    assert storage['entry_points']==['rt_min_bridge','rt_min_noinstr']
+    assert storage['entry_bindings']==[]
+    assert {t['symbol'] for t in storage['operations_tables']}=={'rt_min_held'}
 
 
 @pytest.mark.guest

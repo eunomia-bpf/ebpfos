@@ -16,7 +16,9 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
 #include "native_set/native_table_entry.h"
+#include "btf/source_bindings.h"
 #include <deque>
+#include <functional>
 #include <map>
 #include <set>
 #include <string>
@@ -47,6 +49,7 @@ struct Table {
  GlobalVariable *global;
  StructType *type;
  Names methods, barriers;
+ std::map<uint64_t,Function *> callbacks;
 };
 
 class Tables {
@@ -218,7 +221,7 @@ class Tables {
   auto *field = dyn_cast<ConstantInt>(it->get());
   if (!first || !first->isZero() || !field || field->getZExtValue() >= record->getNumElements()) return false;
   for (auto &name : names)
-   if (typeName(record) != typeName(tables.at(name).type) ||
+   if (!tables.at(name).type || typeName(record) != typeName(tables.at(name).type) ||
        layout.getTypeAllocSize(record) != layout.getTypeAllocSize(tables.at(name).type)) return false;
   for (auto *use : gep->users())
    if (!isa<LoadInst>(use)) return false;
@@ -250,7 +253,7 @@ class Tables {
     bool firstField = true;
     for (auto &name : names) {
      auto *record = tables.at(name).type;
-     firstField &= record->getNumElements() &&
+     firstField &= record && record->getNumElements() &&
        layout.getTypeStoreSize(read->getType()) <= layout.getTypeAllocSize(record->getElementType(0));
     }
     if (!firstField) reject(names, "unresolved_table_read");
@@ -304,18 +307,29 @@ public:
   for (auto *record : module.getIdentifiedStructTypes())
    if (record->isSized()) records[typeName(record)].push_back(record);
   for (auto &global : module.globals()) {
+   if (global.getName()=="llvm.used" || global.getName()=="llvm.compiler.used") continue;
    auto *record = dyn_cast<StructType>(global.getValueType());
-   if (!record || !record->isSized() || !global.hasInitializer() ||
+   if (!global.hasInitializer() || !global.getValueType()->isSized() ||
        (!types.empty() && !types.count(typeName(record)))) continue;
-   auto *initializer = dyn_cast<ConstantStruct>(global.getInitializer());
-   if (!initializer) continue;
-   Names methods;
-   for (auto &operand : initializer->operands())
-    if (auto *function = dyn_cast<Function>(operand->stripPointerCasts())) methods.insert(function->getName().str());
-   if (methods.empty()) continue;
-   Table table{&global, record, std::move(methods), {}};
+   Table table{&global, record, {}, {}, {}};
+   std::function<void(Constant *,uint64_t)> visit = [&](Constant *value,uint64_t offset) {
+    if (auto *function = dyn_cast<Function>(value->stripPointerCastsAndAliases())) {
+     table.callbacks[offset] = function;table.methods.insert(function->getName().str());return;
+    }
+    if (auto *aggregate = dyn_cast<ConstantStruct>(value)) {
+     auto *positions = layout.getStructLayout(aggregate->getType());
+     for (unsigned i = 0; i < aggregate->getNumOperands(); ++i)
+      visit(aggregate->getOperand(i),offset + positions->getElementOffsetInBits(i));
+    } else if (auto *array = dyn_cast<ConstantArray>(value)) {
+     uint64_t stride = layout.getTypeAllocSize(array->getType()->getElementType()).getFixedValue() * 8;
+     for (unsigned i = 0; i < array->getNumOperands(); ++i) visit(array->getOperand(i),offset + i * stride);
+    }
+   };
+   visit(global.getInitializer(),0);
+   if (table.methods.empty()) continue;
    if (!global.isConstant()) table.barriers.insert("mutable_table");
-   tables.emplace(global.getName().str(), std::move(table));
+   if (!record) table.barriers.insert("non_record_storage");
+   tables.emplace(global.getName().str(),std::move(table));
   }
   for (auto &function : module)
    for (auto &instruction : instructions(function)) {
@@ -350,26 +364,22 @@ public:
    auto &table = entry.second;json::Array methods, barriers;
    for (auto &method : table.methods) methods.push_back(method);
    for (auto &barrier : table.barriers) barriers.push_back(barrier);
-   // Debug member names connect an IR operand to the running BTF field.
-   // LLVM aggregate indices are not C/BTF member indices (padding/bitfields).
+   // Source debug paths identify callback cells. LLVM's physical aggregate
+   // indices are not C/BTF field names, particularly for arrays and unions.
    SmallVector<DIGlobalVariableExpression *,2> debug;
    table.global->getDebugInfo(debug);
-   std::map<uint64_t,Names> fields;
-   for(auto *expression:debug)
-    if(auto *record=dyn_cast_or_null<DICompositeType>(unqualified(expression->getVariable()->getType())))
-     for(auto *element:record->getElements())
-      if(auto *field=dyn_cast<DIDerivedType>(element))
-       if(field->getTag()==dwarf::DW_TAG_member&&!field->getName().empty())
-        fields[field->getOffsetInBits()].insert(field->getName().str());
-   json::Array bindings;bool complete=true;
-   auto *initializer=cast<ConstantStruct>(table.global->getInitializer());
-   auto *positions=layout.getStructLayout(table.type);
-   for(unsigned i=0;i<initializer->getNumOperands();++i)
-    if(auto *function=dyn_cast<Function>(initializer->getOperand(i)->stripPointerCastsAndAliases())) {
-     auto &names=fields[positions->getElementOffsetInBits(i)];
-     if(names.size()!=1){complete=false;continue;}
-     bindings.push_back(json::Object{{"slot",*names.begin()},{"function",function->getName().str()}});
-    }
+   json::Array shapes;
+   for (auto *expression : debug) {
+    auto slots = ebpfos::SourceBindings::slots(expression->getVariable()->getType());
+    for (auto &slot : slots) shapes.push_back(std::move(slot));
+   }
+   json::Array bindings;bool complete = true;
+   for (auto &[offset,function] : table.callbacks) {
+    auto paths = ebpfos::SourceBindings::callbackPaths(shapes,offset);
+    if (paths.empty()) complete = false;
+    for (auto &path : paths)
+     bindings.push_back(json::Object{{"slot",path},{"function",function->getName().str()}});
+   }
    json::Object row{{"bindings",std::move(bindings)},{"bindings_complete",complete},
     {"symbol", entry.first}, {"type", typeName(table.type)},
     {"eligible", table.barriers.empty()}, {"methods", std::move(methods)}, {"barriers", std::move(barriers)}};
