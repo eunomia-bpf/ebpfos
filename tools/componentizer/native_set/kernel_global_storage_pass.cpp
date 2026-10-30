@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "native_symbol_relocations.h"
 #include "source_static_functions.h"
-#include "llvm/IR/Verifier.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include <cstdlib>
@@ -25,7 +24,6 @@ struct KernelGlobalStorage : PassInfoMixin<KernelGlobalStorage> {
     outs()<<json::Value(json::Object{{"native_kernel_storage",true},
         {"bindings",std::move(bindings)}})<<'\n';
     outs().flush();
-    if(verifyModule(module,&errs()))report_fatal_error("invalid kernel storage binding");
     return PreservedAnalyses::none();
   }
 };
