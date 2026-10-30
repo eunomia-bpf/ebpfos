@@ -162,3 +162,11 @@ separate from the unsupported original startup image. AOT live evidence is
 available. Runtime phase stdout and publication/restore controls pass, but
 separate workload-stderr records are missing; the runtime report remains
 unknown rather than silently weakening the output comparison.
+
+IMAGE's completed native24 configured-source result has a separate
+[compiler-stage recipe](../rungs/01-minimal-matched-source/config.json) and
+[report](../rungs/01-minimal-matched-source/2026-10-30/analysis.md). It reuses
+the matching prepared inventory and reads the existing compiler receipt;
+it launches no compiler, packaging, verifier, linker or guest stage. The
+startup AOT placement rows are absent from this compiler report. Whole-source
+verification/export and the matching full-source image remain pending.

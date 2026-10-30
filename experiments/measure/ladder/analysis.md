@@ -374,6 +374,49 @@ invocation will consume the corrected recipe and reuse completed stages.
 No worker was stopped or duplicated. Any earlier transport failure stays in
 raw evidence and supplies no compiler/verifier verdict.
 
+## Completed native24 source compilation
+
+Question: can the completed matching configured-source compilation be reported
+before its full-source export and image are ready?
+
+Setup: IMAGE c4e789232c and cd7bd49718 hand off the completed canonical source
+attempt at `/var/tmp/IMAGE/matched-compiled/compilation.json`, produced by its
+immutable committed5c91 compiler tools. The native24 ELF, source modules,
+configuration and existing supplied-matched-rungs inventory remain one
+captured cohort. Native24 is Linux7.1.8 clang/LLD18.1.3 #24 built18:34:45UTC;
+the modified source snapshot and repairs are recorded by the producer, with
+no clean source identity asserted. The source outputs and extracted inputs
+are retained in IMAGE's closed workspace archive.
+
+The same `measure` command, using the new
+[compiler-stage recipe](../rungs/01-minimal-matched-source/config.json), reads
+those existing results and the matching native ELF. It performs no source
+extraction, native rebuild, recompilation or inventory refresh. It starts no
+parallel preparation/verification pipeline while the independent six-rung
+worker remains active. The compiler-stage report and per-definition rows
+are published in the [separate report](../rungs/01-minimal-matched-source/2026-10-30/analysis.md).
+The ELF reader took2.7971033938229084seconds. Raw commands and outputs are
+retained under `results/measure-native24-source-compilation-20261030/`;
+the source compilation itself is retained by IMAGE under
+`results/rung1-minimal/matching-cohort-full-source-compile.log`.
+
+| Completed source-stage check | Result |
+|---|---|
+| Matching native/source inventory | Reused unchanged |
+| Actual completed compiler receipt | Consumed by the existing reader |
+| Six fields and per-definition rows | Published; later-stage fields unknown |
+| Compiler, packaging, verifier, linker or guest invocation | None started by this stage report |
+| Existing independent matrix worker | Continues its minimal-rung compilation |
+| Startup and other-cohort reports | Preserved unchanged |
+
+Limits: this establishes eBPF emission for the reported configured C
+definitions. It supplies no upstream verifier acceptance, full-source image
+placement, boot parity or live-replacement claim. No startup image rows are
+joined to the new full-source compiler result, and no numerical gain is
+inferred from earlier unknown compilation totals. Full-source verification
+uses the supplied recipe only when it can run without a parallel pipeline;
+the IMAGE manifest and ordered boot follow those actual results.
+
 ## LIVEAOT transaction records
 
 Question: can the same measurement command consume LIVEAOT's completed
@@ -431,7 +474,8 @@ verifier safety proof. Incomplete whole-source compiler receipts stay unknown.
 Conclusion: completed native, compilation, admission, boot and live stages are
 published through the existing command as evidence becomes available. The
 fresh native/source captures are complete for all ladder recipes. All-module
-compilation is active at the minimal rung; later compilation, upstream
+compilation in the fresh matrix is active at the minimal rung. The separate
+native24 compiler stage is now reported; later matrix compilation, upstream
 verification and ordered full-source boots remain open. Runtime totals await
 the missing workload-stderr evidence.
 No compiler, verifier, JIT, link or runtime mechanism is changed here.

@@ -1,0 +1,21 @@
+{
+  "definitions": [
+    "/workspaces/measure-inputs/supplied-matched-rungs/01-minimal/source-inventory/0/functions.tsv",
+    "/workspaces/measure-inputs/supplied-matched-rungs/01-minimal/source-inventory/1/functions.tsv",
+    "/workspaces/measure-inputs/supplied-matched-rungs/01-minimal/source-inventory/2/functions.tsv"
+  ],
+  "native_vmlinux": "/workspaces/rung1-inputs/01-minimal-matched/native.vmlinux",
+  "native_source_root": "/workspaces/aotinit-inputs/source",
+  "inventory_source_root": "aotinit-inputs/source",
+  "kernel_identity": "Retained modified Linux 7.1.8 source base ea90a38f04a0c4ba64b53e93e6501d4cf06a4474 plus producer-recorded native catalogue and trusted KOperation descriptor repairs; exact guest identities remain in paired raw KVM outputs. No clean kernel commit is asserted for this snapshot.",
+  "staged": true,
+  "measurement_rung": "01-minimal-matched-source",
+  "census": "/var/tmp/IMAGE/matched-compiled",
+  "compiler_identity": "IMAGE immutable compiler-matched committed5c91 tools; complete configured-source attempt handed off in c4e789232c/cd7bd49718; exact per-body results retained by producer.",
+  "input_scope": "Completed native24 matching configured-source compilation; all prepared full-LTO and non-LTO startup source modules, full native ELF C denominator. Upstream verification/export and AOT image not yet supplied. No startup-AOT tier rows are mixed into this compiler report.",
+  "intake": "IMAGE configured-source compilation finished20:57; retained native24/source/compiler cohort and existing inventory reused without native build, source extraction, recompilation or inventory refresh.",
+  "completed_milestones": [
+    "IMAGE-native24-configured-source-compilation-complete"
+  ],
+  "milestone_evidence": "IMAGE c4e789232cf722476650fe0ec24aee3dd3ed7263 and cd7bd49718c9f82ceb8902004e9c6742997defd7; experiments/aot/a3d/rung1/startup-source/analysis.md; raw results/rung1-minimal/matching-cohort-full-source-compile.log; archived /workspaces/IMAGE-inputs/01-minimal-matched/source-compiled-and-extracted.tar.gz"
+}
