@@ -89,10 +89,13 @@ relation to LLVM KnownBits over copied automatic integers, source helper
 arguments/returns and typed predicates. Clang integer conversions/precision,
 read points and lifetime ends retain the original values through mutation and
 loops. Compound assignments and increments retain the lvalue input read.
-Compound values use Clang computation and destination conversions; supported
-bitwise updates and observed assignment results share the existing KnownBits
-transfer, while arithmetic results stay unknown. Only proved branch truth
-removes an edge; unknown values retain paths. Field-store value/result metadata
+Integer assignment results, including plain `=`, are captured at their
+stores after destination conversion, including bit-field precision. Compound
+computations retain Clang's promoted types. Supported values share the existing
+KnownBits transfer; arithmetic results stay unknown. Short-circuit `&&` and
+`||` blocks retain Clang's true/false successor order alongside statement
+conditions. Only proved branch truth removes an edge; unknown values retain
+paths. Field-store value/result metadata
 remains delegated to F7 ranges, while updates used as control keep their
 operator and operands in the source protocol.
 Integer copies confer no resource ownership. A typed pointer-use footprint

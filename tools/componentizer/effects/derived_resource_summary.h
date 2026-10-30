@@ -182,11 +182,13 @@ inline std::string directPointerOrigin(const J::Value &v) {
  if(o->getString("root")=="unary" && o->getString("operation")=="&")if(auto *value=o->get("operand"))return scalarOrigin(*value);
  return {};
 }
+// Captured integer reads/update results carry values, not the address used
+// to obtain them. Their load/store CFG events check that address and value.
 inline std::set<std::string> pointerOrigins(const J::Value &v) {
  std::set<std::string> found;
  std::function<void(const J::Value &)> visit=[&](const J::Value &value) {
   if(auto *a=value.getAsArray()){for(auto &x:*a)visit(x);return;}
-  auto *o=value.getAsObject();if(!o || o->getString("root")=="scalar_read")return;
+  auto *o=value.getAsObject();if(!o || o->getString("root")=="scalar_read" || o->getString("root")=="scalar_update")return;
   auto origin=directPointerOrigin(value);if(!origin.empty())found.insert(origin);
   for(auto &[key,x]:*o)if(key!="type")visit(x);
  };
@@ -194,7 +196,7 @@ inline std::set<std::string> pointerOrigins(const J::Value &v) {
 }
 inline bool opaquePointerValue(const J::Value &v) {
  if(auto *a=v.getAsArray()){for(auto &x:*a)if(opaquePointerValue(x))return true;return false;}
- auto *o=v.getAsObject();if(!o || o->getString("root")=="scalar_read")return false;
+ auto *o=v.getAsObject();if(!o || o->getString("root")=="scalar_read" || o->getString("root")=="scalar_update")return false;
  if(o->getString("root")=="unknown" && o->getString("expression") && !o->getString("constant"))return true;
  for(auto &[key,x]:*o)if(key!="type" && opaquePointerValue(x))return true;
  return false;

@@ -400,3 +400,15 @@ must name the same caller object, and frame setup must not clear borrowed
 storage. Keep bare pointer memory unknown. An available helper's real store
 replaces the saved value; it is not a read-only promise. Guest checks execute
 metadata, and bounds/reference lifetime remain separate obligations.
+
+The [source assignment result controls](../../experiments/formal-f8-source-assignment-values/analysis.md)
+reproduce a missing relation when a plain assignment is used as a value.
+Capture its converted result at the actual store, including Boolean, `_BitInt`
+and bit-field precision; do not reread the destination after later writes.
+Chained results, returns and arguments reuse the compound-update transfer.
+A direct short-circuit condition also needs Clang's logical CFG successor
+truth labels: statement edges alone leave a false bypass even when the left
+value is known true. Unknown branches still retain all paths. Captured integer
+results do not publish their destination pointer; their actual store events
+still check pointer and unknown-expression escapes. These are metadata facts,
+not memory bounds, reference lifetime or a new source/code-generation proof.

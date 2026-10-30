@@ -1,0 +1,6 @@
+check,verdict,seconds,evidence,scope
+baseline assignment condition,missing relation reproduced,1.53,results/verifier-f8-source-assignment-values/before-valid.log,Initial before.log is a fixture compilation error; baseline assertion stops at direct condition
+final shared producer builds,pass,,results/verifier-f8-source-assignment-values/build-source-logical.log;results/verifier-f8-source-assignment-values/build-effects.log,Existing source and summary commands; no parallel pipeline
+focused source/context units,pass,10.05,results/verifier-f8-source-assignment-values/unit-final.log,"Converted results, short-circuit order, helper memory, protocol controls and conservative negatives; unchanged LLVM"
+existing Lean models,pass,,results/verifier-f8-source-assignment-values/lean-final.log,Unchanged Core.ContextTyping and Core.DerivedResources; initial missing PATH is diagnostic only
+generated contracts in real KVM,pass,27.44,results/verifier-f8-source-assignment-values/kvm.log,Unchanged C metadata checker; source/BPF/physical IRQ bodies do not execute

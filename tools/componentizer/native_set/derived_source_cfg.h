@@ -91,8 +91,8 @@ inline J::Object value(ASTContext &c,const Expr *expression,const FunctionDecl *
   out["root"]="call_result";out["expression_id"]=int64_t(call->getExprLoc().getRawEncoding());out["site"]=location(c,call->getExprLoc());
   out["offset"]=int64_t(c.getSourceManager().getFileOffset(c.getSourceManager().getExpansionLoc(call->getExprLoc())));
  } else if(auto *b=dyn_cast<BinaryOperator>(e)) {
-  out["root"]=isa<CompoundAssignOperator>(b) && b->getType()->isIntegerType()?"scalar_update":"binary";
-  if(isa<CompoundAssignOperator>(b))out["expression_id"]=int64_t(b->getExprLoc().getRawEncoding());
+  out["root"]=b->isAssignmentOp() && b->getType()->isIntegerType()?"scalar_update":"binary";
+  if(b->isAssignmentOp())out["expression_id"]=int64_t(b->getExprLoc().getRawEncoding());
   out["operation"]=b->getOpcodeStr().str();
   out["left"]=value(c,b->getLHS(),owner);out["right"]=value(c,b->getRHS(),owner);
  } else if(auto *init=dyn_cast<InitListExpr>(e)) {
@@ -573,15 +573,23 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
    } else if(auto *b=dyn_cast<BinaryOperator>(s);b && b->isAssignmentOp()) {
     event["operation"]="store";event["address"]=value(c,b->getLHS(),f);
     event["value"]=value(c,b->getRHS(),f);event["assignment"]=b->getOpcodeStr().str();
+    // Assignment expressions produce the stored value, including a
+    // bit-field's narrower precision, rather than rereading the lvalue.
+    auto converted=[&](J::Value input) {
+     auto destination=type(c,b->getLHS()->getType());
+     if(auto *field=b->getLHS()->getSourceBitField())
+      destination["value_bits"]=int64_t(field->getBitWidthValue(c));
+     return J::Object{{"root","cast"},{"type",std::move(destination)},{"operand",std::move(input)}};
+    };
     if(auto *compound=dyn_cast<CompoundAssignOperator>(b)) {
      auto before=readUpdate(compound->getLHS(),compound);
      J::Object promoted{{"root","cast"},{"type",type(c,compound->getComputationLHSType())},{"operand",std::move(before)}};
      J::Object operation{{"root","binary"},{"type",type(c,compound->getComputationResultType())},
       {"operation",compound->getOpcodeStr().drop_back().str()},
       {"left",std::move(promoted)},{"right",value(c,compound->getRHS(),f)}};
-     event["updated_value"]=J::Object{{"root","cast"},{"type",type(c,compound->getLHS()->getType())},{"operand",std::move(operation)}};
-     if(compound->getType()->isIntegerType())event["result"]=value(c,compound,f);
-    }
+     event["updated_value"]=converted(std::move(operation));
+    } else if(b->getType()->isIntegerType())event["value"]=converted(value(c,b->getRHS(),f));
+    if(b->getType()->isIntegerType())event["result"]=value(c,b,f);
    } else if(auto *decl=dyn_cast<DeclStmt>(s)) {
     for(auto *d:decl->decls())if(auto *v=dyn_cast<VarDecl>(d))
      events.push_back(J::Object{{"operation","initialize"},{"name",v->getNameAsString()},
@@ -614,7 +622,8 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
   if(auto *condition=dyn_cast_or_null<Expr>(block->getTerminatorCondition())) {
    row["condition"]=value(c,condition,f);
    auto *terminator=block->getTerminatorStmt();
-   if(block->succ_size()==2 && (isa_and_nonnull<IfStmt>(terminator) || isa_and_nonnull<WhileStmt>(terminator) ||
+   auto *logical=dyn_cast_or_null<BinaryOperator>(terminator);
+   if(block->succ_size()==2 && ((logical && logical->isLogicalOp()) || isa_and_nonnull<IfStmt>(terminator) || isa_and_nonnull<WhileStmt>(terminator) ||
       isa_and_nonnull<ForStmt>(terminator) || isa_and_nonnull<DoStmt>(terminator))) {
     J::Array edges;unsigned index=0;
     for(auto edge:block->succs()) {

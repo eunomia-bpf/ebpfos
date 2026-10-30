@@ -1207,6 +1207,28 @@ void toggled_compound(void) { unsigned long flags=saved_off(); flags ^= 512; res
 void narrowed_compound(void) { unsigned long flags=saved_off(); unsigned char low=0; low |= flags & 512; if(low) asm volatile("sti" ::: "memory"); lockdep_assert_irqs_enabled(); }
 void boolean_compound_restore(void) { unsigned long flags=saved_off(); _Bool enabled=0; if(enabled |= flags & 512) asm volatile("sti" ::: "memory"); }
 void precision_compound_restore(void) { unsigned long flags=saved_off(); unsigned _BitInt(10) masked=0; masked |= flags & 512; restore_value(masked); }
+void assignment_condition_restore(void) { unsigned long flags=saved_off(); unsigned long copy; if((copy=flags) & 512) asm volatile("sti" ::: "memory"); }
+void assignment_chain_restore(void) { unsigned long flags=saved_off(); unsigned long first; unsigned long second; if((first=second=flags) & 512) asm volatile("sti" ::: "memory"); }
+unsigned long assignment_helper(unsigned long flags) { unsigned long copy; return copy=flags; }
+void assignment_return_restore(void) { unsigned long flags=saved_off(); restore_value(assignment_helper(flags)); }
+void assignment_argument_restore(void) { unsigned long flags=saved_off(); unsigned long copy; restore_value(copy=flags); }
+void assignment_boolean_restore(void) { unsigned long flags=saved_off(); _Bool enabled; if((enabled=flags & 512)) asm volatile("sti" ::: "memory"); }
+void assignment_precision_restore(void) { unsigned long flags=saved_off(); unsigned _BitInt(10) copy; if((copy=flags) & 512) asm volatile("sti" ::: "memory"); }
+void assignment_sequenced_restore(void) { unsigned long flags=saved_off(); unsigned long copy; if(((copy=flags) & 512) && (copy=0,1)) asm volatile("sti" ::: "memory"); }
+unsigned long assignment_memory_helper(unsigned long *slot, unsigned long flags) { return *slot=flags; }
+void assignment_memory_restore(void) { unsigned long flags=saved_off(); unsigned long copy; restore_value(assignment_memory_helper(&copy,flags)); }
+unsigned long assignment_leak_helper(unsigned long *slot) { unsigned long address; return address=(unsigned long)slot; }
+unsigned long assignment_hidden_helper(unsigned long *slot) { unsigned long address; return address=_Generic(slot, unsigned long *: (unsigned long)slot); }
+void assignment_hidden_escape(void) { unsigned long flags=saved_off(); assignment_hidden_helper(&flags); restore_value(flags); }
+void assignment_address_escape(void) { unsigned long flags=saved_off(); assignment_leak_helper(&flags); restore_value(flags); }
+void assignment_or_restore(void) { unsigned long flags=saved_off(); unsigned long copy; if(((copy=flags) & 512) || (copy=0,0)) asm volatile("sti" ::: "memory"); }
+void assignment_unknown_branch(void) { unsigned long flags=saved_off(); unsigned long copy; if(((copy=flags) & 512) && loop_condition) asm volatile("sti" ::: "memory"); }
+void assignment_narrowed(void) { unsigned long flags=saved_off(); unsigned char copy; if((copy=flags) & 512) asm volatile("sti" ::: "memory"); lockdep_assert_irqs_enabled(); }
+void assignment_wrong_mask(void) { unsigned long flags=saved_off(); unsigned long copy; if((copy=flags & 1024)) asm volatile("sti" ::: "memory"); }
+struct flag_bits { unsigned low:1; signed sign:1; unsigned wide:10; };
+void assignment_bitfield_restore(void) { unsigned long flags=saved_off(); struct flag_bits bits; if((bits.wide=flags) & 512) asm volatile("sti" ::: "memory"); }
+void assignment_signed_bitfield_restore(void) { unsigned long flags=saved_off(); struct flag_bits bits; if((bits.sign=1)==-1) restore_value(flags); }
+void assignment_bitfield_narrowed(void) { unsigned long flags=saved_off(); struct flag_bits bits; if((bits.low=flags & 512)) asm volatile("sti" ::: "memory"); lockdep_assert_irqs_enabled(); }
 void compound_field(struct flags_record *p) { p->flags &= 512; }
 void arithmetic_field(struct flags_record *p) { p->flags += 1; }
 void increment_field(struct flags_record *p) { p->flags++; }
@@ -1235,6 +1257,7 @@ void memory_generic_escape(void) { unsigned long flags; write_word(&flags); hold
 int flag_handler(int irq, void *data) { hold(&flag_guard); drop(&flag_guard); return 0; }
 void flag_registration(void) { request_irq(1,flag_handler,0,"flags",0); }
 struct file_operations { void (*a)(void),(*b)(void),(*c)(void),(*d)(void),(*e)(struct flags_record *),(*f)(void),(*g)(void),(*h)(void),(*i)(void),(*j)(void),(*k)(void),(*l)(void),(*m)(void),(*n)(void),(*o)(void),(*p)(void),(*q)(void),(*r)(void),(*s)(void),(*t)(void),(*u)(void),(*v)(void),(*w)(void),(*x)(void),(*y)(void),(*z)(void),(*aa)(void),(*ab)(void); };
+const struct file_operations assignment_operations = { .a=assignment_condition_restore, .b=assignment_chain_restore, .c=assignment_return_restore, .d=assignment_argument_restore, .f=assignment_boolean_restore, .g=assignment_precision_restore, .h=assignment_sequenced_restore, .i=assignment_narrowed, .j=assignment_wrong_mask, .k=assignment_bitfield_restore, .l=assignment_signed_bitfield_restore, .m=assignment_bitfield_narrowed, .n=assignment_memory_restore, .o=assignment_address_escape, .p=assignment_or_restore, .q=assignment_unknown_branch, .r=assignment_hidden_escape };
 const struct file_operations flag_operations = { task_read, still_enabled, no_irq_grant, protected_read, read_field, conditional_restore, helper_restore, copied_restore, nested_restore, boolean_restore, loop_restore, escaped_restore, wrong_mask, changed_restore, truncated_restore, lexical_loop_restore, integer_conversion_restore, sequenced_restore, masked_compound_restore, or_compound_restore, xor_compound_restore, result_compound_restore, helper_compound_restore, cleared_compound, toggled_compound, narrowed_compound, boolean_compound_restore, precision_compound_restore };
 const struct file_operations memory_flag_operations = { .a=memory_restore, .b=memory_forwarded, .c=memory_nested, .d=memory_lock_restore,
  .f=memory_opaque, .g=memory_return_escape, .h=memory_partial, .i=memory_volatile, .j=memory_same_alias, .k=memory_wrong_type, .l=memory_generic_escape };
@@ -1251,6 +1274,10 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
              'masked_compound_restore', 'or_compound_restore', 'xor_compound_restore', 'result_compound_restore',
              'helper_compound_restore', 'cleared_compound', 'toggled_compound', 'narrowed_compound',
              'boolean_compound_restore', 'precision_compound_restore',
+             'assignment_condition_restore', 'assignment_chain_restore', 'assignment_return_restore', 'assignment_argument_restore',
+             'assignment_boolean_restore', 'assignment_precision_restore', 'assignment_sequenced_restore',
+             'assignment_memory_restore', 'assignment_address_escape', 'assignment_hidden_escape', 'assignment_or_restore', 'assignment_unknown_branch', 'assignment_narrowed', 'assignment_wrong_mask', 'assignment_bitfield_restore',
+             'assignment_signed_bitfield_restore', 'assignment_bitfield_narrowed',
              'memory_restore', 'memory_forwarded', 'memory_nested', 'memory_lock_restore',
              'memory_opaque', 'memory_return_escape', 'memory_partial', 'memory_volatile', 'memory_same_alias', 'memory_wrong_type', 'memory_generic_escape']
     variants = {name+('-off' if c['functions'][0]['before']['irq_disabled'] else '-on'): c
@@ -1263,9 +1290,11 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
             rejected[label] = 'interrupts must be enabled'
         elif label == 'no_irq_grant-on':
             rejected[label] = 'IRQ-shared lock requires disabled interrupts'
-        elif label.startswith(('wrong_mask-', 'memory_opaque-', 'memory_return_escape-', 'memory_partial-', 'memory_volatile-', 'memory_wrong_type-', 'memory_generic_escape-')):
+        elif label == 'assignment_unknown_branch-on':
             rejected[label] = 'return obligations differ'
-        elif label.startswith(('changed_restore-', 'truncated_restore-', 'cleared_compound-', 'narrowed_compound-')) or label == 'toggled_compound-on':
+        elif label.startswith(('assignment_hidden_escape-', 'assignment_address_escape-', 'assignment_wrong_mask-', 'wrong_mask-', 'memory_opaque-', 'memory_return_escape-', 'memory_partial-', 'memory_volatile-', 'memory_wrong_type-', 'memory_generic_escape-')):
+            rejected[label] = 'return obligations differ'
+        elif label.startswith(('assignment_narrowed-', 'assignment_bitfield_narrowed-', 'changed_restore-', 'truncated_restore-', 'cleared_compound-', 'narrowed_compound-')) or label == 'toggled_compound-on':
             rejected[label] = 'interrupts must be enabled'
     # Without a caller's scalar relation the helper's off-entry contract
     # retains both return states; an on-entry helper can only remain on.
@@ -1381,7 +1410,8 @@ def test_source_read_modify_writes_retain_input_reads(source_irq_flag_reads):
             assert {u['operation'] for u in users if u['function'] == row['id']} == {'load', 'store'}
 
 
-def test_compound_store_projection_preserves_control_uses(artifacts):
+@pytest.mark.parametrize("operation", ["&=", "="])
+def test_compound_store_projection_preserves_control_uses(artifacts, operation):
     work, _ = artifacts
     plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
     tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
@@ -1390,8 +1420,8 @@ def test_compound_store_projection_preserves_control_uses(artifacts):
         for mask in [7, 3]:
             label = ('control' if control else 'field')+str(mask)
             source, facts, output = (work/(label+suffix) for suffix in ['.c', '.json', '.derived.json'])
-            body = ('if(p->value &= '+str(mask)+') return 1; return 0;' if control else
-                    'p->value &= '+str(mask)+'; return 0;')
+            body = ('if(p->value '+operation+' '+str(mask)+') return 1; return 0;' if control else
+                    'p->value '+operation+' '+str(mask)+'; return 0;')
             source.write_text('struct rmw_protocol { unsigned value; }; unsigned update(struct rmw_protocol *p) {'+body+'}\n')
             subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
                             '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
@@ -1435,3 +1465,20 @@ def test_known_source_pointer_write_changes_the_saved_value(source_irq_flag_read
     for c in rows['escaped_restore']['certificates']:
         admit(library, c)
         assert c['functions'][0]['after']['irq_disabled'] is True
+
+
+def test_assignment_results_preserve_converted_values_at_source_points(source_irq_flag_reads, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, rows, _, _, _ = source_irq_flag_reads
+    library = tmp_path/'assignment-result-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for name in ['assignment_condition_restore', 'assignment_chain_restore', 'assignment_return_restore',
+                 'assignment_argument_restore', 'assignment_boolean_restore', 'assignment_precision_restore',
+                 'assignment_sequenced_restore', 'assignment_or_restore', 'assignment_memory_restore', 'assignment_bitfield_restore', 'assignment_signed_bitfield_restore']:
+        assert rows[name]['complete'] and rows[name]['certificates'], name
+        for c in rows[name]['certificates']:
+            admit(library, c)
+            assert c['functions'][0]['before'] == c['functions'][0]['after'], name
