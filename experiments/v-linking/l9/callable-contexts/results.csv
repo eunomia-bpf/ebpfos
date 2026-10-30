@@ -1,0 +1,8 @@
+control,result,evidence
+Earlier native-name hint selects peer prototype despite matching returns,reproduced failure,results/autobind-l9/callback-context-baseline-kvm
+Program source identity overrides renamed and numeric hints,"pass, verified eBPF",results/autobind-l9/callback-context-final-kvm
+Native context receipt matches actual method prototype,pass,results/autobind-l9/callback-context-final-kvm
+Legacy adapter with a valid hint remains supported,pass,results/autobind-l9/callback-context-final-unit.log
+Text publication retains its explicit target behavior,pass,results/autobind-l9/callback-context-final-unit.log
+"Per-view selection, stable table address, rollback and failed fields",pass,results/autobind-l9/callback-context-final-kvm
+Module release,pass,results/autobind-l9/callback-context-final-kvm

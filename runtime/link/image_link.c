@@ -382,7 +382,12 @@ static int load_object_attempt(struct object *object)
       bpf_program__expected_attach_type(program) == BPF_TRACE_REPLACE) {
    const char *target = entry->target;
    if (entry->table_only) {
-    int id = entry->target_id ?: rt_btf_callable_target(source_types, bpf_object__btf(object->bpf), target);
+    const char *section = bpf_program__section_name(program);
+    const char *source = !strncmp(section, "component/", 10) ? section + 10 : target;
+    /* A prepared target/ID is a hint. It can name a peer source method
+     * after native symbol renaming; retain this program's source identity. */
+    int id = rt_btf_callable_target(source_types, bpf_object__btf(object->bpf), source);
+    if (id < 0) id = entry->target_id ?: rt_btf_callable_target(source_types, bpf_object__btf(object->bpf), target);
     const struct btf_type *function = id > 0 ? btf__type_by_id(source_types, id) : NULL;
     if (function && btf_is_func(function)) {
      entry->target_id = id;target = btf__name_by_offset(source_types, function->name_off);

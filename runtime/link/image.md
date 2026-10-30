@@ -173,7 +173,10 @@ clang-18 -O2 -g -static -std=gnu11 -Wall -Wextra -Werror \
 `callable_bindings` records a method's native callable definitions independently
 of text publication. The packager retains those identities in existing
 `component.target` BTF tags, including table-only methods. Both loaders use the
-same provider-BTF resolver for load prototypes. An alias on that method takes
+same provider-BTF resolver for load prototypes. The component program's source
+section (or the component member's source name) remains authoritative when a
+prepared native name or numeric ID is only a hint. Hints remain available when
+that source identity cannot resolve. An alias on that method takes
 precedence when its source spelling names another native function; neither a
 matching prototype nor another method's tag establishes identity. These tags
 grant no verifier permission, and `entry_bindings` still alone selects text

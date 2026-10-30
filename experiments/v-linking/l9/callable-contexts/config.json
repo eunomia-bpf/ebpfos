@@ -1,0 +1,36 @@
+{
+  "question": "Does a table-only program retain its own native load context when preparation rewrites target names or caches prototype IDs?",
+  "kernel_commit": "4b2caa5739d07f4437b6d7b9fc5bd540f0de8b12",
+  "tested_kernel_source": "Archived da9bb376 plus pending synchronous per-view mappings and the committed publication/code lease separation; not current whole-image kernel HEAD",
+  "kernel_image": "/workspaces/link-inputs/dynamic-holders/bzImage",
+  "build": "/workspaces/link-inputs/build",
+  "inputs": "/workspaces/link-inputs/callback-contexts",
+  "base_inputs": "/workspaces/link-inputs/swapped-callbacks",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "fixture": "runtime/tests/operations_entry_fixture.c: nested renamed table, permuted callback native names, no patch entries or owner API",
+  "source": "runtime/tests/generated_operations.bpf.c: SOURCE_DISCOVERY SOURCE_TABLE SOURCE_NESTED_TABLE SOURCE_LOCAL_TABLE; native properties add SOURCE_NATIVE SOURCE_NATIVE_TABLE_NAMES SOURCE_NATIVE_METHOD_NAMES SOURCE_NATIVE_METHOD_SWAP",
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/link-inputs/build/native-encoder/pahole",
+  "compiler_path": "Previously prepared source component through compile_components/trusted_component/batch_driver/native_component, with source-derived callable BTF tags",
+  "controls": [
+    "Original source-named image",
+    "Native names substituted into the table-only target hints",
+    "Cached nominal-name BTF IDs supplied as hints"
+  ],
+  "context_expectation": "Actual native FUNC IDs from the matched module split BTF and prepared kernel base; original image first confirms these IDs against live loading",
+  "receipt": "Existing image-link --result output, used only for actual attach prototype assertions; no new report generator",
+  "unit_logs": [
+    "results/autobind-l9/callback-context-final-unit.log",
+    "results/autobind-l9/callback-context-component-unit.log"
+  ],
+  "baseline_raw": "results/autobind-l9/callback-context-baseline-kvm",
+  "baseline_loader": "/workspaces/link-inputs/callback-contexts/baseline-image-link",
+  "execution_raw": "results/autobind-l9/callback-context-final-kvm",
+  "kvm_command": "RT_CONTEXT_OPERATIONS_INPUTS=/workspaces/link-inputs/callback-contexts /workspaces/u-inputs/test-venv/bin/python -m pytest runtime/tests/test_generated_operations_kvm.py -k contexts --guest --kernel-image=/workspaces/link-inputs/dynamic-holders/bzImage --guest-results=results/autobind-l9/callback-context-final-kvm",
+  "limits": [
+    "Focused scalar-method fixture; no whole-image completeness claim",
+    "Existing native FUNC BTF requirement remains",
+    "Deferred origin inheritance, mutable per-object choices and complete graph reclamation remain open"
+  ],
+  "earlier_passing_raw": "results/autobind-l9/callback-context-fixed-kvm"
+}

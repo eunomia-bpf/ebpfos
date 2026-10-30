@@ -348,3 +348,12 @@ The shared resolver does not select a function by a compatible prototype or
 another method's tag. Real KVM admits the methods as verified eBPF and checks
 their actual attach BTF identities. Those names grant no field write authority,
 object ownership or lifetime.
+
+
+The [callable-context PoC](../../experiments/v-linking/l9/callable-contexts/analysis.md)
+reproduces matching return values with the wrong native attach prototype when
+names are permuted and preparation has already supplied a target hint. Preserve
+the program section's or member's source identity through that lookup, then
+consult hints if it cannot resolve. A source-named plan and a native-named plan
+can identify different functions with the same spelling. The focused KVM check
+reads actual attach BTF IDs; execution output alone missed this context error.

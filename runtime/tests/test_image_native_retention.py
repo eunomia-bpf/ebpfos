@@ -113,3 +113,70 @@ int main(int argc, char **argv) {
                     peer.replace('\t-\n','\tother-frames.tsv\n')):
         plan.write_text(first+invalid+other)
         subprocess.run([binary,plan,'1'],check=True)
+
+
+@pytest.mark.parametrize('section',['source_method','legacy_adapter'])
+@pytest.mark.parametrize('table_only',[False,True])
+def test_table_load_context_preserves_program_source_identity(tmp_path,section,table_only):
+    library=libbpf()
+    uapi=tmp_path/'uapi/linux';uapi.mkdir(parents=True)
+    subprocess.run(['sh','scripts/headers_install.sh','include/uapi/linux/bpf_kernel_rule.h',
+                    str(uapi/'bpf_kernel_rule.h')],cwd=ROOT/'kernel',check=True)
+    program=tmp_path/'method.c'
+    program.write_text('__attribute__((noinline,btf_decl_tag("component.target/native_method"))) '
+                       'long source_method(long x){return x+1;}\n'
+                       '__attribute__((section("component/'+section+'"))) '
+                       'int load(unsigned long *ctx){return source_method(ctx[0]);}\n')
+    obj=tmp_path/'method.o'
+    subprocess.run(['clang-18','-target','bpf','-O2','-g','-c',program,'-o',obj],check=True)
+    source=tmp_path/'context.c'
+    source.write_text(r'''#include <bpf/libbpf.h>
+static int selected_target(struct bpf_program *, int, const char *);
+#define bpf_program__set_attach_target selected_target
+#define main image_link_main
+#include "runtime/link/image_link.c"
+#undef main
+#undef bpf_program__set_attach_target
+#include <assert.h>
+static int actual,wanted_id;
+static const char *wanted;
+static int selected_target(struct bpf_program *program, int fd, const char *name) {
+ (void)program;(void)fd;
+ assert(!strcmp(name,wanted));
+ assert(entries[0].target_id==(uint32_t)wanted_id);
+ return -ECANCELED; /* Stop before any kernel load; KVM checks execution. */
+}
+int main(int argc,char **argv) {
+ assert(argc==4);
+ struct btf *native=btf__new_empty();assert(!libbpf_get_error(native));
+ int integer=btf__add_int(native,"long",8,BTF_INT_SIGNED);
+ int prototype=btf__add_func_proto(native,integer);
+ actual=btf__add_func(native,"native_method",BTF_FUNC_GLOBAL,prototype);
+ int peer=btf__add_func(native,"peer",BTF_FUNC_GLOBAL,prototype);
+ assert(actual>0&&peer>0);source_types=native;
+ const char *names[]={"peer","source_method","peer"};
+ for(unsigned i=0;i<3;++i) {
+  struct object object={.path=argv[1]};
+  struct entry entry={.object=&object,.program="load",.target=(char*)names[i],
+      .table_only=true,.target_id=i?peer:0};
+  if(atoi(argv[2])) {entry.target="native_method";entry.target_id=actual;}
+  wanted="native_method";wanted_id=actual;
+  if(!atoi(argv[3])) {
+   entry.table_only=false;entry.target="peer";
+   wanted="peer";wanted_id=entry.target_id;
+  }
+  entries=&entry;count=1;
+  assert(load_object_attempt(&object)==-ECANCELED);
+  bpf_object__close(object.bpf);
+  for(size_t h=0;h<object.nhandlers;++h)libbpf_unregister_prog_handler(object.handlers[h]);
+  free(object.handlers);
+ }
+ btf__free(native);return 0;
+}
+''')
+    binary=tmp_path/'context'
+    subprocess.run(['clang-18','-O2','-ffunction-sections','-fdata-sections','-Wl,--gc-sections',
+                    '-I'+str(ROOT),'-I'+str(tmp_path/'uapi'),'-I'+str(WORK/'uapi'),
+                    '-I'+str(ROOT/'kernel/tools/lib'),source,library,'-lelf','-lz','-lzstd',
+                    '-o',binary],check=True)
+    subprocess.run([binary,obj,str(int(section=='legacy_adapter')),str(int(table_only))],check=True)

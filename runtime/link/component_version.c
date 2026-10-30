@@ -757,7 +757,7 @@ static int prepare_tables(struct rt_component_version *v, const char *module)
  for (size_t i = 0; i < v->count; ++i) {
   struct member *member = &v->members[i];
   if (!member->entry || !member->table_only || member->kind == 3) continue;
-  int id = rt_btf_callable_target(btf, bpf_object__btf(v->object), member->target);
+  int id = rt_btf_callable_target(btf, bpf_object__btf(v->object), member->name);
   if (id < 0) continue; /* The ordinary loader still decides an unresolved target. */
   const struct btf_type *function = btf__type_by_id(btf, id);
   char *name = strdup(btf__name_by_offset(btf, function->name_off));

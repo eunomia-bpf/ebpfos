@@ -40,6 +40,11 @@ keeps native callable identities independently of text entries. Renamed and
 permuted callback names load through one shared provider-BTF resolver in the
 image and component-version paths, with verified eBPF table methods.
 
+The [callable-context PoC](../../experiments/v-linking/l9/callable-contexts/analysis.md)
+keeps each table method's source identity when preparation rewrites native
+names or supplies cached IDs. Real KVM checks actual attach prototypes;
+matching return values alone did not detect the baseline context error.
+
 The current [mapping experiment](../../experiments/v-linking/l9/mapping/analysis.md)
 remains uncommitted in the kernel. Synchronous real-path selection, composition,
 rollback and release pass KVM. The full acceptance arm fails deferred origin
