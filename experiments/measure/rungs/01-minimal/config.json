@@ -1,0 +1,52 @@
+{
+  "measurement_rung": "01-minimal",
+  "definitions": "/workspaces/measure-inputs/supplied-rungs/01-minimal/source-inventory/functions.tsv",
+  "census": "/workspaces/rung1-inputs/01-minimal/compiled",
+  "native_vmlinux": "/workspaces/rung1-inputs/01-minimal/native.vmlinux",
+  "boot": {
+    "native_image": "/workspaces/rung1-inputs/01-minimal/native.bzImage",
+    "aot_image": "/workspaces/rung1-inputs/01-minimal/aot.bzImage",
+    "cycles": 1,
+    "mode": "aot",
+    "memory_mib": 2048,
+    "timeout_seconds": 180,
+    "extra_qemu_args": [
+      "-device",
+      "virtio-serial-pci",
+      "-chardev",
+      "null,id=rungconsole",
+      "-device",
+      "virtconsole,chardev=rungconsole",
+      "-drive",
+      "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on"
+    ],
+    "workloads": [
+      {
+        "name": "busybox",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-c",
+          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+        ]
+      },
+      {
+        "name": "virtio",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -c /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+        ]
+      }
+    ],
+    "aot_vmlinux": "/workspaces/rung1-inputs/01-minimal/aot.vmlinux"
+  },
+  "native_source_root": "/workspaces/aotinit-inputs/source",
+  "inventory_source_root": "aotinit-inputs/source",
+  "kernel_identity": "Supplied modified Linux 7.1.8 source snapshot; IMAGE records base ea90a38f04a0c4ba64b53e93e6501d4cf06a4474. This is not asserted to be a clean kernel commit.",
+  "compiler_identity": "Supplied current compiler tools at /workspaces/rung1-inputs/compiler; production source compilation records at /workspaces/rung1-inputs/01-minimal/compiled/compilation.json.",
+  "input_scope": "Native and final AOT ELF C definitions joined to the supplied source inventory. Non-LTO startup C remains in the ELF denominator; missing source compilation receipts remain unknown.",
+  "live_evidence": "No completed live publication/restore receipt for this AOT image has been supplied; live-replaceable remains unknown.",
+  "intake": "Native inputs and inventory are prepared. Run this recipe when IMAGE supplies the completed AOT image and compiler records; it is not yet attached to the ready-rung command."
+}

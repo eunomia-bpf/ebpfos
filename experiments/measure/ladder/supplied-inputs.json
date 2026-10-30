@@ -1,0 +1,26 @@
+{
+  "source": "/workspaces/aotinit-inputs/source",
+  "work": "/workspaces/measure-inputs/build",
+  "inputs": "/workspaces/measure-inputs/supplied-rungs",
+  "raw": "measure-supplied-rungs-20261030",
+  "rungs": [
+    {
+      "name": "01-minimal",
+      "native_config": "/workspaces/rung1-inputs/01-minimal/kernel.config",
+      "native_image": "/workspaces/rung1-inputs/01-minimal/native.bzImage",
+      "native_vmlinux": "/workspaces/rung1-inputs/01-minimal/native.vmlinux",
+      "commands": {
+        "source-inventory": [
+          "/var/tmp/orgt-test-tools/whole_kernel-split",
+          "--input",
+          "/workspaces/rung1-inputs/01-minimal/linked-ir.bc",
+          "--out",
+          "/workspaces/measure-inputs/supplied-rungs/01-minimal/source-inventory",
+          "--selection-file",
+          "/dev/null"
+        ]
+      },
+      "definitions": "/workspaces/measure-inputs/supplied-rungs/01-minimal/source-inventory/functions.tsv"
+    }
+  ]
+}

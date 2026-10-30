@@ -13,6 +13,54 @@ from tools.eval import cli, measure
 
 
 class Measurement(unittest.TestCase):
+    def test_resume_uses_the_requested_inventory_command_and_retains_the_old_result(self):
+        with tempfile.TemporaryDirectory() as directory:
+            raw=Path(directory)
+            measure.run_step(raw,'inventory',[sys.executable,'-c','print("old inventory")'],heavy=False)
+            measure.run_step(raw,'inventory',[sys.executable,'-c','print("new source inventory")'],resume=True,heavy=False)
+            saved=raw/'inventory-previous-000'
+            self.assertEqual((saved/'inventory.log').read_text(),'old inventory\n')
+            self.assertEqual(json.loads((saved/'inventory-status.json').read_text())['returncode'],0)
+            self.assertEqual((raw/'inventory.log').read_text(),'new source inventory\n')
+
+    def test_supplied_native_inputs_prepare_their_own_inventory_without_a_build(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);native=p/'image-inputs';native.mkdir()
+            (native/'kernel.config').write_text('CONFIG_64BIT=y\n')
+            inputs=p/'measure-inputs'
+            recipe=p/'ladder.json'
+            recipe.write_text(json.dumps(dict(work=str(p/'active-build'),inputs=str(inputs),
+                source='source',raw='raw',rungs=[dict(name='minimal',
+                    native_config=str(native/'kernel.config'),native_vmlinux=str(native/'native.vmlinux'),
+                    native_image=str(native/'native.bzImage'),definitions=str(inputs/'minimal/source-inventory/functions.tsv'),
+                    commands={'inventory':['inventory']})])))
+            def execute(raw,stage,argv,**options):
+                if stage.endswith('-inventory'):
+                    target=inputs/'minimal/source-inventory';target.mkdir()
+                    (target/'functions.tsv').write_text('id\tfunction\tsource\n0\tf\tf.c\n')
+                else:
+                    self.assertEqual(stage,'minimal-dwarf')
+                    self.assertEqual(argv[-1],str(native/'native.vmlinux'))
+            with patch.object(measure,'ROOT',p),patch.object(measure,'run_step',side_effect=execute), \
+                    patch.object(measure,'image_definitions',return_value=[dict(id='f',function='f',source='f.c')]) as definitions:
+                self.assertEqual(measure.prepare_ladder(recipe,inventory_only=True),0)
+            self.assertFalse((p/'active-build').exists())
+            self.assertEqual(definitions.call_args.args[0],native/'native.vmlinux')
+            self.assertEqual((inputs/'minimal/kernel.config').read_bytes(),(native/'kernel.config').read_bytes())
+            receipt=json.loads((inputs/'minimal/preparation.json').read_text())
+            self.assertEqual(receipt['native_image'],str(native/'native.bzImage'))
+            self.assertEqual(receipt['inventory'],str(inputs/'minimal/source-inventory/functions.tsv'))
+            self.assertEqual(receipt['status'],'native_prepared')
+
+            # An earlier inventory without C source paths must not suppress
+            # the requested replacement table just because the rung exists.
+            receipt['inventory']=str(inputs/'minimal/old-inventory.tsv')
+            (inputs/'minimal/preparation.json').write_text(json.dumps(receipt))
+            with patch.object(measure,'ROOT',p),patch.object(measure,'run_step') as run, \
+                    patch.object(measure,'image_definitions',return_value=[dict(id='f',function='f',source='f.c')]):
+                self.assertEqual(measure.prepare_ladder(recipe,inventory_only=True),0)
+            self.assertEqual([call.args[1] for call in run.call_args_list],['minimal-inventory','minimal-dwarf'])
+
     def test_interrupted_stage_retry_preserves_its_original_output_and_command(self):
         with tempfile.TemporaryDirectory() as directory:
             raw=Path(directory)
@@ -281,7 +329,9 @@ class Measurement(unittest.TestCase):
                     patch.object(measure, 'run_step') as run:
                 self.assertEqual(measure.measure(config, p/'daily.csv', p/'raw'), 0)
             self.assertEqual([c.args[2][2] for c in run.call_args_list if c.args[2][1]=='-m'],
-                             ['tools.aot.census_export', 'tools.aot.build', 'tools.aot.boot'])
+                             ['tools.aot.census_export', 'tools.aot.build', 'tools.eval'])
+            boot_argv = next(c.args[2] for c in run.call_args_list if c.args[1] == 'boot')
+            self.assertEqual(boot_argv[:4], [sys.executable, '-m', 'tools.eval', 'image-workloads'])
             row = next(r for r in csv.DictReader((p/'daily.csv').open()) if r['record']=='function')
             self.assertEqual(row['tier'], 'trusted')
             self.assertEqual(row['verified'], '0')

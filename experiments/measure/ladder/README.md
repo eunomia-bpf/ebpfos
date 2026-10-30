@@ -1,27 +1,87 @@
 # A3d preparation
 
+The completed native input intake and its limits are recorded in
+[analysis.md](analysis.md), with verdicts and timings in [runs.csv](runs.csv).
+
 Prepare all six configurations now, before waiting for AOT boots. The command
 is python3 -m tools.eval measure --prepare-ladder followed by config.json.
 The cumulative fragments are minimal, networking, filesystems, isolation,
 BPF subsystem, and the retained full kernel configuration. They are resolved
-by the kernel's own Kconfig; resolved configs remain with each rung's inputs.
+by the kernel's own Kconfig, starting with tinyconfig and the shared BusyBox
+and AOT fragments used by RUNG1; resolved configs remain with each rung's inputs.
+The first preparation was cancelled because its allnoconfig base omitted
+procfs, sysfs and the virtio devices required by the product workload. Its
+cancellation receipt stays with the original raw logs. The superseded partial
+build was deleted before restarting in the same build directory.
 
 All native builds use tools.compiler whole-kernel build-source-image, which
-retains that configured image's linked source IR. The shared source inventory
-reader and compiler pass process that rung's own IR. The final ELF and C
+retains that configured image's linked source IR. The existing source splitter
+provides every definition's C source path, with unit-file output disabled;
+the compiler pass processes that rung's own IR. The final ELF and C
 inventory define the denominator. Counts are never projected from a larger
 rung. One expanded build at /workspaces/measure-inputs/build is reused for
 all rungs; durable inputs live under /workspaces/measure-inputs/rungs/.
+All native inventories and denominators are prepared before compiler passes.
+Use `--inventory-only` with `--prepare-ladder` to stop after that first pass;
+a later preparation invocation reuses those inventories. An interrupted
+preparation retains its active stage, and a failed compiler pass keeps its
+native inventory available.
+Changing the supplied ELF or inventory path refreshes preparation. A resumed
+stage reuses its receipt only for the recorded command; replacing that command
+keeps the old output and verdict before running the requested reader.
 
-The current compiler pass uses the retained WK 20261029 snapshot, its recorded
-lowering recipe, and the rung's native ELF for type data. The existing runner
-still consumes its recorded canonical CPU/assembly support tables; that
-limitation stays explicit and does not imply a fully refreshed compiler.
+The compiler pass invokes the shared current `tools.aot.compile_class` command
+with the supplied RUNG1 compiler tools and the rung's own native ELF for type
+data. Its `compilation.json` records feed the measurement reader directly;
+failures before backend emission leave compilation unknown. Earlier
+`*-compile.json` files retain the original frozen-WK preparation recipe and
+are superseded by the commands in the current ladder config.
 New failures go to the owning lane. No verifier load or boot occurs during
 preparation. Rung execution measures follow separately after the AOT image
 boots and matches native. Full measurement and preparation remain in progress;
 no denominator or compile count is claimed before its build completes.
 
-Raw preparation logs: results/measure-ladder-20261030/. The earlier broad
+These are preparation configurations, not completed distinct measurements. The shared
+boot base already enables BPF, so the isolation and BPF configurations currently have
+identical settings. They must not be presented as different configurations.
+Final reports use the supplied product image and its own compiler receipts;
+changes to the product configuration require corresponding native inputs.
+
+Raw current preparation logs: results/measure-ladder-kvm-config-20261030/.
+The cancelled preparation is in results/measure-ladder-20261030/. The earlier broad
 measurement was explicitly stopped to reuse its one build for this ladder;
 its raw output and negative exit remain under results/measure-2026-10-30/.
+
+Run `python3 -m tools.eval measure --ladder experiments/measure/ladder/config.json`
+to measure every supplied rung. Each rung supplies `measurement.json` in its
+input directory, or names a recipe through its `measurement` field. Missing
+recipes are printed as `awaiting_inputs`; they do not suppress another rung.
+Actual measurements keep their independent daily
+schedule and six-number reports under experiments/measure/rungs/. A missing
+inventory records a failed input stage with unknown values, rather than
+leaving the attempt labelled as running.
+
+A rung may supply its completed native/AOT images without a `link` command;
+MEASURE then reads that image and performs its own paired KVM comparisons.
+This avoids rebuilding the supplied mechanism. The current focused unit
+controls and retained v9 KVM comparison are recorded in [runs.csv](runs.csv).
+The failed missing-image and early-clock controls remain visible there.
+
+IMAGE's matching native rung is consumed by [supplied-inputs.json](supplied-inputs.json)
+through the same `--prepare-ladder --inventory-only` command. Its native image,
+ELF and kernel configuration remain in IMAGE's input directory; measurement
+stores only its inventory and denominator under
+`/workspaces/measure-inputs/supplied-rungs/01-minimal`. This preparation never
+touches the active Kbuild directory. The existing source splitter writes the
+complete inventory with C source paths; an empty unit-output selection disables
+unused bitcode files while retaining every inventory row. The batch compiler's
+inventory lacks those source paths and is not substituted for this input.
+
+The [measurement recipe](../rungs/01-minimal/config.json) is ready for IMAGE's
+AOT output and current compiler records. It is not yet attached to the
+ready-rung command because no AOT image has been supplied. Missing compilation
+receipts, including the currently uncaptured non-LTO C startup source, remain
+unknown. A native-only KVM control matches IMAGE's BusyBox and virtio stdout
+and stderr; it establishes neither AOT execution nor coverage. Raw input
+preparation is in `results/measure-supplied-rungs-20261030/`; KVM output is in
+`results/measure-supplied-native-kvm-20261030/`.

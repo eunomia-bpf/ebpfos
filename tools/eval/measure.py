@@ -38,8 +38,8 @@ def done_items(path):
     return sorted(re.findall(r'^\| (\w+) \| \*\*Done\b', read(path), re.M))
 
 
-def command(module, options):
-    argv = [sys.executable, '-m', module]
+def command(module, options, *subcommands):
+    argv = [sys.executable, '-m', module, *subcommands]
     for key, value in options.items():
         if value is False or value is None:
             continue
@@ -58,26 +58,29 @@ def memory_record(raw, stage):
 
 def run_step(raw, stage, argv, *, resume=False, heavy=True):
     status_path = raw/(stage+'-status.json')
-    if resume and status_path.exists():
+    command_path = raw/(stage+'-command.json')
+    same_command = resume and command_path.exists() and json.loads(command_path.read_text()) == argv
+    if resume and status_path.exists() and same_command:
         status = json.loads(status_path.read_text())
         if status['returncode']:
             raise RuntimeError(f'{stage} exited {status["returncode"]}; see {raw / (stage+".log")}')
         return
-    if resume and (raw/(stage+'.log')).exists():
-        # A killed controller has no exit receipt. Keep its actual output
-        # before retrying, rather than replacing the only raw failure record.
+    if resume and any((raw/(stage+suffix)).exists() for suffix in ('.log', '-status.json', '-command.json')):
+        # Keep an interrupted stage or a replaced input command's output,
+        # including its actual exit receipt when one exists.
+        label = 'previous' if status_path.exists() else 'interrupted'
         index = 0
-        while (raw/f'{stage}-interrupted-{index:03d}').exists():
+        while (raw/f'{stage}-{label}-{index:03d}').exists():
             index += 1
-        previous = raw/f'{stage}-interrupted-{index:03d}'
+        previous = raw/f'{stage}-{label}-{index:03d}'
         previous.mkdir()
-        for suffix in ('.log', '-command.json', '-memory.txt'):
+        for suffix in ('.log', '-command.json', '-memory.txt', '-status.json'):
             path = raw/(stage+suffix)
             if path.exists():
                 path.rename(previous/path.name)
     if heavy:
         memory_record(raw, stage)
-    (raw/(stage+'-command.json')).write_text(json.dumps(argv, indent=2)+'\n')
+    command_path.write_text(json.dumps(argv, indent=2)+'\n')
     before = time.monotonic()
     print(stage+': '+ ' '.join(map(str, argv)), flush=True)
     with (raw/(stage+'.log')).open('w') as log:
@@ -357,6 +360,9 @@ def prepare_ladder(path, *, inventory_only=False):
     for rung in spec['rungs']:
         target = inputs/rung['name']
         target.mkdir(exist_ok=True)
+        if rung.get('native_config'):
+            shutil.copyfile(rung['native_config'], target/'kernel.config')
+            continue
         if (target/'kernel.config').exists():
             continue
         work.mkdir(parents=True, exist_ok=True)
@@ -372,10 +378,17 @@ def prepare_ladder(path, *, inventory_only=False):
         name = rung['name']
         target = inputs/name
         receipt = target/'preparation.json'
-        if receipt.exists() and json.loads(receipt.read_text())['status'] in {'native_prepared', 'prepared'}:
-            continue
-        result = dict(status='building',native_image=str(target/'bzImage'),
-                      inventory=str(target/'inventory/functions-0.tsv'),raw=str(raw))
+        image = Path(rung.get('native_vmlinux', target/'vmlinux'))
+        inventory_path = Path(rung.get('definitions', target/'inventory/functions-0.tsv'))
+        if receipt.exists():
+            previous = json.loads(receipt.read_text())
+            if (previous['status'] in {'native_prepared', 'prepared'} and
+                    previous.get('native_vmlinux', str(target/'vmlinux')) == str(image) and
+                    previous['inventory'] == str(inventory_path)):
+                continue
+        result = dict(status='building',native_image=str(rung.get('native_image', target/'bzImage')),
+                      native_vmlinux=str(image),
+                      inventory=str(inventory_path),raw=str(raw))
         def record(stage):
             result['stage'] = stage
             receipt.write_text(json.dumps(result,indent=2)+'\n')
@@ -390,9 +403,9 @@ def prepare_ladder(path, *, inventory_only=False):
             dwarf = raw/(name+'-dwarf.log')
             record('dwarf')
             run_step(raw, name+'-dwarf', [spec.get('dwarfdump','llvm-dwarfdump-18'),
-                '--debug-info','--recurse-depth=1',str(target/'vmlinux')],resume=True)
-            inventory = table(target/'inventory/functions-0.tsv','\t')
-            definitions = image_definitions(target/'vmlinux',inventory,dwarf)
+                '--debug-info','--recurse-depth=1',str(image)],resume=True)
+            inventory = table(inventory_path,'\t')
+            definitions = image_definitions(image,inventory,dwarf)
             write_tiers(target/'definitions.csv',definitions)
             result.update(status='native_prepared',definitions=len(definitions))
             receipt.write_text(json.dumps(result,indent=2)+'\n')
@@ -518,7 +531,7 @@ def measure(config, output, raw, *, completed=None, resume=False):
         # belongs here and reads the linked image's embedded placement table.
         boot_path = raw/'boot.json'
         boot_path.write_text(json.dumps(boot, indent=2)+'\n')
-        run_step(raw, stage, command('tools.aot.boot', dict(config=boot_path, out=raw/'boot')), resume=resume)
+        run_step(raw, stage, command('tools.eval', dict(config=boot_path, out=raw/'boot'), 'image-workloads'), resume=resume)
         stage = 'comparison'
         compare_stderr(boot, raw/'boot')
         stage = 'image-tiers'

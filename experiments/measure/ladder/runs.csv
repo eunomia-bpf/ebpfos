@@ -5,3 +5,8 @@ v9-control,KVM comparison,passed: native/AOT stdout and stderr match; final ELF 
 inventory-first-focused,unit,passed,0.93,results/measure-development/inventory-first-controls.log
 full-suite-failed-tests-fresh,unit,passed in fresh process; original full-suite failures retained,251.94,results/measure-development/full-suite-failure-recheck.log
 initial-sessions-interrupted,preparation and make test,interrupted without exit receipts; no completion claim,,results/measure-development/lost-sessions.json
+supplied-native-inputs,KVM native control,passed: supplied BusyBox and virtio stdout/stderr match; no AOT execution claim,4.080618316307664,results/measure-supplied-native-kvm-20261030
+source-inventory-refresh,native preparation,passed for completed native rungs through BPF; full configuration building,,results/measure-development/source-inventory-refresh.log
+supplied-native-focused,unit,passed,0.80,results/measure-development/supplied-native-controls.log
+serialized-full-test,make test,failed: shared native_epoch.cpp missing nativeEntryLandingPadBytes during setup,1701.4854141073301,results/measure-development/make-test-current.log
+shared-boot-cli,KVM comparison and final ELF tiers,passed: retained native/AOT outputs match through shared image-workloads CLI; no ladder coverage claim,10.344631698913872,results/measure-command-kvm-20261030-shared-cli

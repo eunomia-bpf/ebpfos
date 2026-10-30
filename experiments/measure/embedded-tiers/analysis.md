@@ -95,7 +95,9 @@ the missing-image/early-clock failures are retained in
 [ladder/runs.csv](../ladder/runs.csv). These controls do not establish a
 completed ladder measurement. The first full test session disappeared after
 reporting migration/packaging failures, both of which pass in a fresh process.
-A current full `make test` is running with a durable exit record under
-`results/measure-development/make-test-current-status.json`; no full-suite
-success is claimed before it finishes. Interrupted native preparation is
+The serialized full `make test` failed during shared native_epoch tool setup;
+its exit record is under `results/measure-development/make-test-current-status.json`.
+A separate retry follows the shared header repair; full-suite success remains
+unclaimed. Current native intake, source inventories and their limits are in
+[ladder/analysis.md](../ladder/analysis.md). Interrupted native preparation is
 resumed separately, and a retry now preserves incomplete stage output.

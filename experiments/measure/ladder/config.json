@@ -1,8 +1,8 @@
 {
-  "source": "/workspaces/aotall-inputs/source",
+  "source": "/workspaces/aotinit-inputs/source",
   "work": "/workspaces/measure-inputs/build",
   "inputs": "/workspaces/measure-inputs/rungs",
-  "raw": "measure-ladder-20261030",
+  "raw": "measure-ladder-kvm-config-20261030",
   "rungs": [
     {
       "name": "01-minimal",
@@ -13,28 +13,65 @@
           "tools/compiler.py",
           "whole-kernel",
           "build-source-image",
-          "/workspaces/aotall-inputs/source",
+          "/workspaces/aotinit-inputs/source",
           "/workspaces/measure-inputs/rungs/01-minimal/kernel.config",
           "/workspaces/measure-inputs/build",
           "/workspaces/measure-inputs/rungs/01-minimal"
         ],
         "inventory": [
-          "/var/tmp/orgt-test-tools/whole_kernel-batch_units",
+          "/var/tmp/orgt-test-tools/whole_kernel-split",
           "--input",
           "/workspaces/measure-inputs/rungs/01-minimal/linked-ir.bc",
           "--out",
-          "/workspaces/measure-inputs/rungs/01-minimal/inventory",
-          "--inventory"
+          "/workspaces/measure-inputs/rungs/01-minimal/source-inventory",
+          "--selection-file",
+          "/dev/null"
         ],
         "compile": [
           "python3",
           "-m",
-          "tools.eval",
-          "measure",
-          "--compile-inputs",
-          "/workspaces/repository/experiments/measure/ladder/01-minimal-compile.json"
+          "tools.aot.compile_class",
+          "--source",
+          "/workspaces/measure-inputs/rungs/01-minimal/linked-ir.bc",
+          "--compiler",
+          "/workspaces/rung1-inputs/compiler",
+          "--native",
+          "/workspaces/measure-inputs/rungs/01-minimal/vmlinux",
+          "--output",
+          "/workspaces/repository/results/measure-ladder-kvm-config-20261030/01-minimal",
+          "--jobs",
+          "2"
         ]
-      }
+      },
+      "configure": [
+        [
+          "make",
+          "-C",
+          "/workspaces/aotinit-inputs/source",
+          "O=/workspaces/measure-inputs/build",
+          "LLVM=-18",
+          "tinyconfig"
+        ],
+        [
+          "/workspaces/aotinit-inputs/source/scripts/kconfig/merge_config.sh",
+          "-m",
+          "-O",
+          "/workspaces/measure-inputs/build",
+          "/workspaces/measure-inputs/build/.config",
+          "/workspaces/repository/experiments/measure/ladder/01-minimal.config",
+          "/workspaces/repository/configs/busybox-minimal.config",
+          "/workspaces/repository/configs/aot-minimal.config"
+        ],
+        [
+          "make",
+          "-C",
+          "/workspaces/aotinit-inputs/source",
+          "O=/workspaces/measure-inputs/build",
+          "LLVM=-18",
+          "olddefconfig"
+        ]
+      ],
+      "definitions": "/workspaces/measure-inputs/rungs/01-minimal/source-inventory/functions.tsv"
     },
     {
       "name": "02-network",
@@ -45,28 +82,65 @@
           "tools/compiler.py",
           "whole-kernel",
           "build-source-image",
-          "/workspaces/aotall-inputs/source",
+          "/workspaces/aotinit-inputs/source",
           "/workspaces/measure-inputs/rungs/02-network/kernel.config",
           "/workspaces/measure-inputs/build",
           "/workspaces/measure-inputs/rungs/02-network"
         ],
         "inventory": [
-          "/var/tmp/orgt-test-tools/whole_kernel-batch_units",
+          "/var/tmp/orgt-test-tools/whole_kernel-split",
           "--input",
           "/workspaces/measure-inputs/rungs/02-network/linked-ir.bc",
           "--out",
-          "/workspaces/measure-inputs/rungs/02-network/inventory",
-          "--inventory"
+          "/workspaces/measure-inputs/rungs/02-network/source-inventory",
+          "--selection-file",
+          "/dev/null"
         ],
         "compile": [
           "python3",
           "-m",
-          "tools.eval",
-          "measure",
-          "--compile-inputs",
-          "/workspaces/repository/experiments/measure/ladder/02-network-compile.json"
+          "tools.aot.compile_class",
+          "--source",
+          "/workspaces/measure-inputs/rungs/02-network/linked-ir.bc",
+          "--compiler",
+          "/workspaces/rung1-inputs/compiler",
+          "--native",
+          "/workspaces/measure-inputs/rungs/02-network/vmlinux",
+          "--output",
+          "/workspaces/repository/results/measure-ladder-kvm-config-20261030/02-network",
+          "--jobs",
+          "2"
         ]
-      }
+      },
+      "configure": [
+        [
+          "make",
+          "-C",
+          "/workspaces/aotinit-inputs/source",
+          "O=/workspaces/measure-inputs/build",
+          "LLVM=-18",
+          "tinyconfig"
+        ],
+        [
+          "/workspaces/aotinit-inputs/source/scripts/kconfig/merge_config.sh",
+          "-m",
+          "-O",
+          "/workspaces/measure-inputs/build",
+          "/workspaces/measure-inputs/build/.config",
+          "/workspaces/repository/experiments/measure/ladder/02-network.config",
+          "/workspaces/repository/configs/busybox-minimal.config",
+          "/workspaces/repository/configs/aot-minimal.config"
+        ],
+        [
+          "make",
+          "-C",
+          "/workspaces/aotinit-inputs/source",
+          "O=/workspaces/measure-inputs/build",
+          "LLVM=-18",
+          "olddefconfig"
+        ]
+      ],
+      "definitions": "/workspaces/measure-inputs/rungs/02-network/source-inventory/functions.tsv"
     },
     {
       "name": "03-filesystems",
@@ -77,28 +151,65 @@
           "tools/compiler.py",
           "whole-kernel",
           "build-source-image",
-          "/workspaces/aotall-inputs/source",
+          "/workspaces/aotinit-inputs/source",
           "/workspaces/measure-inputs/rungs/03-filesystems/kernel.config",
           "/workspaces/measure-inputs/build",
           "/workspaces/measure-inputs/rungs/03-filesystems"
         ],
         "inventory": [
-          "/var/tmp/orgt-test-tools/whole_kernel-batch_units",
+          "/var/tmp/orgt-test-tools/whole_kernel-split",
           "--input",
           "/workspaces/measure-inputs/rungs/03-filesystems/linked-ir.bc",
           "--out",
-          "/workspaces/measure-inputs/rungs/03-filesystems/inventory",
-          "--inventory"
+          "/workspaces/measure-inputs/rungs/03-filesystems/source-inventory",
+          "--selection-file",
+          "/dev/null"
         ],
         "compile": [
           "python3",
           "-m",
-          "tools.eval",
-          "measure",
-          "--compile-inputs",
-          "/workspaces/repository/experiments/measure/ladder/03-filesystems-compile.json"
+          "tools.aot.compile_class",
+          "--source",
+          "/workspaces/measure-inputs/rungs/03-filesystems/linked-ir.bc",
+          "--compiler",
+          "/workspaces/rung1-inputs/compiler",
+          "--native",
+          "/workspaces/measure-inputs/rungs/03-filesystems/vmlinux",
+          "--output",
+          "/workspaces/repository/results/measure-ladder-kvm-config-20261030/03-filesystems",
+          "--jobs",
+          "2"
         ]
-      }
+      },
+      "configure": [
+        [
+          "make",
+          "-C",
+          "/workspaces/aotinit-inputs/source",
+          "O=/workspaces/measure-inputs/build",
+          "LLVM=-18",
+          "tinyconfig"
+        ],
+        [
+          "/workspaces/aotinit-inputs/source/scripts/kconfig/merge_config.sh",
+          "-m",
+          "-O",
+          "/workspaces/measure-inputs/build",
+          "/workspaces/measure-inputs/build/.config",
+          "/workspaces/repository/experiments/measure/ladder/03-filesystems.config",
+          "/workspaces/repository/configs/busybox-minimal.config",
+          "/workspaces/repository/configs/aot-minimal.config"
+        ],
+        [
+          "make",
+          "-C",
+          "/workspaces/aotinit-inputs/source",
+          "O=/workspaces/measure-inputs/build",
+          "LLVM=-18",
+          "olddefconfig"
+        ]
+      ],
+      "definitions": "/workspaces/measure-inputs/rungs/03-filesystems/source-inventory/functions.tsv"
     },
     {
       "name": "04-isolation",
@@ -109,28 +220,65 @@
           "tools/compiler.py",
           "whole-kernel",
           "build-source-image",
-          "/workspaces/aotall-inputs/source",
+          "/workspaces/aotinit-inputs/source",
           "/workspaces/measure-inputs/rungs/04-isolation/kernel.config",
           "/workspaces/measure-inputs/build",
           "/workspaces/measure-inputs/rungs/04-isolation"
         ],
         "inventory": [
-          "/var/tmp/orgt-test-tools/whole_kernel-batch_units",
+          "/var/tmp/orgt-test-tools/whole_kernel-split",
           "--input",
           "/workspaces/measure-inputs/rungs/04-isolation/linked-ir.bc",
           "--out",
-          "/workspaces/measure-inputs/rungs/04-isolation/inventory",
-          "--inventory"
+          "/workspaces/measure-inputs/rungs/04-isolation/source-inventory",
+          "--selection-file",
+          "/dev/null"
         ],
         "compile": [
           "python3",
           "-m",
-          "tools.eval",
-          "measure",
-          "--compile-inputs",
-          "/workspaces/repository/experiments/measure/ladder/04-isolation-compile.json"
+          "tools.aot.compile_class",
+          "--source",
+          "/workspaces/measure-inputs/rungs/04-isolation/linked-ir.bc",
+          "--compiler",
+          "/workspaces/rung1-inputs/compiler",
+          "--native",
+          "/workspaces/measure-inputs/rungs/04-isolation/vmlinux",
+          "--output",
+          "/workspaces/repository/results/measure-ladder-kvm-config-20261030/04-isolation",
+          "--jobs",
+          "2"
         ]
-      }
+      },
+      "configure": [
+        [
+          "make",
+          "-C",
+          "/workspaces/aotinit-inputs/source",
+          "O=/workspaces/measure-inputs/build",
+          "LLVM=-18",
+          "tinyconfig"
+        ],
+        [
+          "/workspaces/aotinit-inputs/source/scripts/kconfig/merge_config.sh",
+          "-m",
+          "-O",
+          "/workspaces/measure-inputs/build",
+          "/workspaces/measure-inputs/build/.config",
+          "/workspaces/repository/experiments/measure/ladder/04-isolation.config",
+          "/workspaces/repository/configs/busybox-minimal.config",
+          "/workspaces/repository/configs/aot-minimal.config"
+        ],
+        [
+          "make",
+          "-C",
+          "/workspaces/aotinit-inputs/source",
+          "O=/workspaces/measure-inputs/build",
+          "LLVM=-18",
+          "olddefconfig"
+        ]
+      ],
+      "definitions": "/workspaces/measure-inputs/rungs/04-isolation/source-inventory/functions.tsv"
     },
     {
       "name": "05-bpf",
@@ -141,28 +289,65 @@
           "tools/compiler.py",
           "whole-kernel",
           "build-source-image",
-          "/workspaces/aotall-inputs/source",
+          "/workspaces/aotinit-inputs/source",
           "/workspaces/measure-inputs/rungs/05-bpf/kernel.config",
           "/workspaces/measure-inputs/build",
           "/workspaces/measure-inputs/rungs/05-bpf"
         ],
         "inventory": [
-          "/var/tmp/orgt-test-tools/whole_kernel-batch_units",
+          "/var/tmp/orgt-test-tools/whole_kernel-split",
           "--input",
           "/workspaces/measure-inputs/rungs/05-bpf/linked-ir.bc",
           "--out",
-          "/workspaces/measure-inputs/rungs/05-bpf/inventory",
-          "--inventory"
+          "/workspaces/measure-inputs/rungs/05-bpf/source-inventory",
+          "--selection-file",
+          "/dev/null"
         ],
         "compile": [
           "python3",
           "-m",
-          "tools.eval",
-          "measure",
-          "--compile-inputs",
-          "/workspaces/repository/experiments/measure/ladder/05-bpf-compile.json"
+          "tools.aot.compile_class",
+          "--source",
+          "/workspaces/measure-inputs/rungs/05-bpf/linked-ir.bc",
+          "--compiler",
+          "/workspaces/rung1-inputs/compiler",
+          "--native",
+          "/workspaces/measure-inputs/rungs/05-bpf/vmlinux",
+          "--output",
+          "/workspaces/repository/results/measure-ladder-kvm-config-20261030/05-bpf",
+          "--jobs",
+          "2"
         ]
-      }
+      },
+      "configure": [
+        [
+          "make",
+          "-C",
+          "/workspaces/aotinit-inputs/source",
+          "O=/workspaces/measure-inputs/build",
+          "LLVM=-18",
+          "tinyconfig"
+        ],
+        [
+          "/workspaces/aotinit-inputs/source/scripts/kconfig/merge_config.sh",
+          "-m",
+          "-O",
+          "/workspaces/measure-inputs/build",
+          "/workspaces/measure-inputs/build/.config",
+          "/workspaces/repository/experiments/measure/ladder/05-bpf.config",
+          "/workspaces/repository/configs/busybox-minimal.config",
+          "/workspaces/repository/configs/aot-minimal.config"
+        ],
+        [
+          "make",
+          "-C",
+          "/workspaces/aotinit-inputs/source",
+          "O=/workspaces/measure-inputs/build",
+          "LLVM=-18",
+          "olddefconfig"
+        ]
+      ],
+      "definitions": "/workspaces/measure-inputs/rungs/05-bpf/source-inventory/functions.tsv"
     },
     {
       "name": "06-full",
@@ -173,28 +358,65 @@
           "tools/compiler.py",
           "whole-kernel",
           "build-source-image",
-          "/workspaces/aotall-inputs/source",
+          "/workspaces/aotinit-inputs/source",
           "/workspaces/measure-inputs/rungs/06-full/kernel.config",
           "/workspaces/measure-inputs/build",
           "/workspaces/measure-inputs/rungs/06-full"
         ],
         "inventory": [
-          "/var/tmp/orgt-test-tools/whole_kernel-batch_units",
+          "/var/tmp/orgt-test-tools/whole_kernel-split",
           "--input",
           "/workspaces/measure-inputs/rungs/06-full/linked-ir.bc",
           "--out",
-          "/workspaces/measure-inputs/rungs/06-full/inventory",
-          "--inventory"
+          "/workspaces/measure-inputs/rungs/06-full/source-inventory",
+          "--selection-file",
+          "/dev/null"
         ],
         "compile": [
           "python3",
           "-m",
-          "tools.eval",
-          "measure",
-          "--compile-inputs",
-          "/workspaces/repository/experiments/measure/ladder/06-full-compile.json"
+          "tools.aot.compile_class",
+          "--source",
+          "/workspaces/measure-inputs/rungs/06-full/linked-ir.bc",
+          "--compiler",
+          "/workspaces/rung1-inputs/compiler",
+          "--native",
+          "/workspaces/measure-inputs/rungs/06-full/vmlinux",
+          "--output",
+          "/workspaces/repository/results/measure-ladder-kvm-config-20261030/06-full",
+          "--jobs",
+          "2"
         ]
-      }
+      },
+      "configure": [
+        [
+          "make",
+          "-C",
+          "/workspaces/aotinit-inputs/source",
+          "O=/workspaces/measure-inputs/build",
+          "LLVM=-18",
+          "tinyconfig"
+        ],
+        [
+          "/workspaces/aotinit-inputs/source/scripts/kconfig/merge_config.sh",
+          "-m",
+          "-O",
+          "/workspaces/measure-inputs/build",
+          "/workspaces/measure-inputs/build/.config",
+          "/workspaces/repository/experiments/measure/ladder/06-full.config",
+          "/workspaces/repository/configs/busybox-minimal.config",
+          "/workspaces/repository/configs/aot-minimal.config"
+        ],
+        [
+          "make",
+          "-C",
+          "/workspaces/aotinit-inputs/source",
+          "O=/workspaces/measure-inputs/build",
+          "LLVM=-18",
+          "olddefconfig"
+        ]
+      ],
+      "definitions": "/workspaces/measure-inputs/rungs/06-full/source-inventory/functions.tsv"
     }
   ]
 }
