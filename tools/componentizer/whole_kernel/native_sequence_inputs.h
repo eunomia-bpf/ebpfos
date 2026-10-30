@@ -22,15 +22,20 @@ inline void markNativeSequenceInputs(llvm::Module &module) {
     // Linux's current stack pointer. Empty compiler barriers need no bytes.
     for (const auto &constraint : assembly->ParseConstraints()) {
       if (constraint.Type == InlineAsm::isClobber) continue;
-      for (StringRef code : constraint.Codes) {
-        if (!code.starts_with("{") || !code.ends_with("}")) continue;
-        StringRef name = code.drop_front().drop_back();
-        unsigned number;
-        StringRef numeric = name;
-        if (numeric.consume_front("r") && !numeric.getAsInteger(10, number) && number < 8)
-          continue; // existing BPF physical register syntax
-        native = true;
-      }
+      auto architectural = [&](const InlineAsm::ConstraintCodeVector &codes) {
+        for (StringRef code : codes) {
+          if (!code.starts_with("{") || !code.ends_with("}")) continue;
+          StringRef name = code.drop_front().drop_back();
+          unsigned number;
+          StringRef numeric = name;
+          if (numeric.consume_front("r") && !numeric.getAsInteger(10, number) && number < 8)
+            continue; // existing BPF physical register syntax
+          native = true;
+        }
+      };
+      architectural(constraint.Codes);
+      for (const auto &alternative : constraint.multipleAlternatives)
+        architectural(alternative.Codes);
     }
     if (native) call->addFnAttr(Attribute::get(module.getContext(), "bpf.native-asm"));
   }

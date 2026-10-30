@@ -65,6 +65,11 @@ captured on every exit, including taken asm goto edges. Memory operands retain
 their selected displacement, including x86's `H` next-word modifier. Unsupported
 constraints or assembler forms produce the backend's actual diagnostic.
 
+Coordinated constraint alternatives select one column for the whole statement,
+using the actual immediate ranges and register or memory operands. The `Q` and
+`R` constraints use LLVM register classes for the mapped high-byte and legacy
+x86 registers, so allocation preserves those restrictions before MC assembly.
+
 The format is [native-sequence.md](../../../../runtime/link/native-sequence.md).
 The source driver marks x86 assembly with `bpf.native-asm`. Earlier BPF assembly
 keeps its own form, including `bpf.asm` on narrow return-value masks. Empty

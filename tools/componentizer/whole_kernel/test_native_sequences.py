@@ -52,8 +52,27 @@ def test_backend_native_sequences(tmp_path):
                          'atomic_or_byte', 'percpu_flags', 'unoptimized',
                          'duplicate_fixed_scratch', 'tied_fixed_scratch',
                          'att_variant', 'intel_variant', 'memory_high',
-                         'scratch_output_goto', 'flag_output_goto'}
+                         'scratch_output_goto', 'flag_output_goto',
+                         'constraint_column_register', 'constraint_column_literal',
+                         'constraint_column_range', 'constraint_column_tied',
+                         'constraint_column_empty',
+                         'high_byte', 'legacy_registers'}
     text = lambda name: rows[name]['sections']['.text'].data
+    for name in ('constraint_column_register', 'constraint_column_range'):
+        # An invalid immediate in the first column selects the second column
+        # for the output too: x86 DX is BPF R3, not the first column's AX/R0.
+        assert rows[name]['bindings'][0][1] == 3
+    assert rows['constraint_column_literal']['bindings'][0][1] == 0
+    assert len(rows['constraint_column_literal']['bindings']) == 1
+    assert text('constraint_column_literal') == bytes.fromhex('48c7c011000000')
+    assert rows['constraint_column_tied']['bindings'][0][1] == 0
+    assert rows['constraint_column_tied']['bindings'][1][1] == 0
+    assert text('constraint_column_empty') == b''
+    assert [binding[1] for binding in rows['constraint_column_empty']['bindings']] == [0, 0]
+    for name, permitted in [('high_byte', {0, 3, 4, 6}),
+                            ('legacy_registers', {0, 1, 2, 3, 4, 6})]:
+        assert len(rows[name]['bindings']) == 2
+        assert all(binding[1] in permitted for binding in rows[name]['bindings'])
     for name, capture in [('scratch_output_goto', '4c89d8'),
                           ('flag_output_goto', '0f92c00fb6c0')]:
         assert text(name).count(bytes.fromhex(capture)) == 2

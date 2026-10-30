@@ -9,7 +9,8 @@ struct static_key_false;
 extern struct static_key_false inlineasm_codegen_key;
 #define INLINEASM_CASE_LIST(X) \
 	X(binding) X(register_map) X(scratch_goto) X(flag_goto) X(memory_high) X(atomic) \
-	X(barrier) X(irq) X(cpuid) X(msr) X(static_key) X(alternative) X(sections) X(exception)
+	X(barrier) X(irq) X(cpuid) X(msr) X(static_key) X(alternative) X(sections) X(exception) \
+	X(constraint_columns) X(high_byte) X(legacy_registers)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(void *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -28,12 +29,12 @@ INLINEASM_FN inlineasm_case_binding(void *context)
 INLINEASM_FN inlineasm_case_register_map(void *context)
 {
 	unsigned long a, b, c, d, e, g;
-	register unsigned long f asm("r8"), h asm("r13"), i asm("r14"), j asm("r15");
+	register unsigned long f asm("r8"), h asm("r13"), i asm("r14"), j asm("r15"), k asm("r9");
 	asm volatile("movq $1,%0; movq $2,%1; movq $3,%2; movq $4,%3; movq $5,%4; "
-		"movq $6,%5; movq $7,%6; movq $8,%7; movq $9,%8; movq $10,%9"
+		"movq $6,%5; movq $7,%6; movq $8,%7; movq $9,%8; movq $10,%9; movq $11,%10"
 		: "=a"(a), "=D"(b), "=S"(c), "=d"(d), "=c"(e), "=r"(f),
-		  "=b"(g), "=r"(h), "=r"(i), "=r"(j));
-	return a + 3*b + 5*c + 7*d + 11*e + 13*f + 17*g + 19*h + 23*i + 29*j;
+		  "=b"(g), "=r"(h), "=r"(i), "=r"(j), "=r"(k));
+	return a + 3*b + 5*c + 7*d + 11*e + 13*f + 17*g + 19*h + 23*i + 29*j + 31*k;
 }
 INLINEASM_FN inlineasm_case_scratch_goto(void *context)
 {
@@ -60,6 +61,29 @@ INLINEASM_FN inlineasm_case_memory_high(void *context)
 	unsigned long result;
 	asm volatile("movq %H1,%0" : "=r"(result) : "m"(input->words));
 	return result;
+}
+INLINEASM_FN inlineasm_case_constraint_columns(void *context)
+{
+	unsigned long result, immediate, value = ((struct inlineasm_input *)context)->value;
+	/* The variable needs the second column; the literal can use the first.
+	 * Outputs and inputs must select the same column in each statement.
+	 */
+	asm volatile("movq %1,%0" : "=a,d"(result) : "I,r"(value));
+	asm volatile("movq %1,%0" : "=a,d"(immediate) : "I,r"(17UL));
+	asm volatile("" : "+a,d"(result));
+	return (result ^ immediate) & 0x7fffffff;
+}
+INLINEASM_FN inlineasm_case_high_byte(void *context)
+{
+	unsigned long result, value = ((struct inlineasm_input *)context)->value;
+	asm volatile("movzbl %h1,%k0" : "=Q"(result) : "Q"(value));
+	return result;
+}
+INLINEASM_FN inlineasm_case_legacy_registers(void *context)
+{
+	unsigned long result, value = ((struct inlineasm_input *)context)->value;
+	asm volatile("movq %1,%0; addq $7,%0" : "=R"(result) : "R"(value) : "cc");
+	return result & 0x7fffffff;
 }
 INLINEASM_FN inlineasm_case_atomic(void *context)
 {

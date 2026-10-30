@@ -93,7 +93,7 @@
 
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
-@@ -0,0 +1,501 @@
+@@ -0,0 +1,540 @@
 +//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
 +// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -213,8 +213,56 @@
 +  if (Code=="Z") return isUInt<32>(U);
 +  return false;
 +}
++// Select the same column for every operand. LLVM represents comma-separated
++// source alternatives with '|'; choosing a column independently per operand
++// would create a constraint combination the source never allowed.
++std::optional<std::string> selectCode(const InlineAsm::ConstraintInfo &C,
++                                     Value *Input) {
++  if (C.isIndirect) {
++    for (StringRef Code:C.Codes)
++      if (Code=="m" || Code=="o" || Code=="V" || Code=="g" || Code=="X")
++        return Code.str();
++    return std::nullopt;
++  }
++  for (StringRef Code:C.Codes)
++    if (acceptsImmediate(Code,Input)) return Code.str();
++  for (StringRef Code:C.Codes)
++    if (Code.starts_with("{") || (!Code.empty() && isDigit(Code.front())) ||
++        (Code.size()==1 && StringRef("rqQRlgXabcdSD").contains(Code)))
++      return Code.str();
++  return std::nullopt;
++}
++void selectAlternatives(InlineAsm::ConstraintInfoVector &Constraints,
++                        CallBase &Call) {
++  unsigned Columns=1;
++  for (const auto &C:Constraints) if (C.isMultipleAlternative)
++    Columns=std::max(Columns,unsigned(C.multipleAlternatives.size()));
++  if (Columns==1) return;
++  unsigned Best=Columns,BestCost=~0u;
++  for (unsigned Column=0;Column<Columns;++Column) {
++    unsigned Argument=0,Cost=0;
++    bool Viable=true;
++    for (auto C:Constraints) {
++      if (C.isMultipleAlternative) {
++        if (Column>=C.multipleAlternatives.size()) {Viable=false;break;}
++        C.selectAlternative(Column);
++      }
++      Value *Input=C.hasArg()?Call.getArgOperand(Argument++):nullptr;
++      if (C.Type==InlineAsm::isClobber || C.Type==InlineAsm::isLabel) continue;
++      auto Code=selectCode(C,Input);
++      if (!Code) {Viable=false;break;}
++      // Prefer a literal when it satisfies the original x86 range. The
++      // remaining register and memory choices use ordinary LLVM allocation.
++      Cost+=acceptsImmediate(*Code,Input)?0:1;
++    }
++    if (Viable && Cost<BestCost) {Best=Column;BestCost=Cost;}
++  }
++  if (Best==Columns) fail("no viable coordinated constraint alternative");
++  for (auto &C:Constraints) if (C.isMultipleAlternative) C.selectAlternative(Best);
++}
 +void prepare(CallBase &Call, InlineAsm &Asm) {
 +  auto Constraints=Asm.ParseConstraints();
++  selectAlternatives(Constraints,Call);
 +  json::Array Widths, Properties, PhysicalOperands;
 +  std::string NewConstraints, Suffix;
 +  unsigned Argument=0, Output=0, Operand=0, PhysicalClobbers=0, Scratch=0;
@@ -224,7 +272,6 @@
 +    NewConstraints+=C;
 +  };
 +  for (auto &C:Constraints) {
-+    if (C.isMultipleAlternative) fail("multiple alternative constraints are not yet represented");
 +    if (C.Codes.empty()) fail("empty operand constraint");
 +    StringRef Code=C.Codes.front();
 +    if (C.Type==InlineAsm::isClobber) {
@@ -256,19 +303,9 @@
 +    if (Width>64) fail("operand needs multiple general registers");
 +    Widths.push_back(Width);
 +    unsigned Property=(C.Type==InlineAsm::isOutput?2:1) | (C.hasMatchingInput()?5:0) | (C.isEarlyClobber?8:0) | (C.isIndirect?16:0);
-+    // Select a viable alternative, respecting x86 immediate ranges. This is
-+    // essential for constraints such as N{dx}, Ir and er: an out-of-range
-+    // constant still has its ordinary register route.
-+    if (C.Codes.size()>1) {
-+      bool Selected=false;
-+      for (StringRef Candidate:C.Codes) if (acceptsImmediate(Candidate,Input)) {
-+        Code=Candidate;Selected=true;break;
-+      }
-+      if (!Selected) for (StringRef Candidate:C.Codes) {
-+        if (Candidate.starts_with("{") || Candidate=="r" || Candidate=="q" ||
-+            (C.isIndirect && Candidate=="m")) {Code=Candidate;break;}
-+      }
-+    }
++    auto Choice=selectCode(C,Input);
++    if (!Choice) fail("no viable operand constraint");
++    Code=*Choice;
 +    std::string Selected;int Physical=-1;
 +    if (Code.starts_with("{@cc") && Code.ends_with("}")) {
 +      StringRef CC=Code.drop_front(4).drop_back();
@@ -300,12 +337,14 @@
 +      Physical=PhysicalOperands[Match].getAsInteger().value_or(-1);
 +    } else if (C.isIndirect) Selected="m";
 +    else if (acceptsImmediate(Code,Input)) Selected="i";
++    else if (Code=="Q" || Code=="R") Selected=Code.str();
 +    else if (Code=="r" || Code=="q" || Code=="l" || Code=="g" || Code=="X") Selected="r";
 +    else fail("unsupported operand constraint "+Code);
 +    // Repeated explicit inputs for one fixed register describe one incoming
 +    // hardware value. Carrier setup does not require IR pointer identity.
 +    Properties.push_back(Property);PhysicalOperands.push_back(Physical);
 +    std::string Constraint=(C.Type==InlineAsm::isOutput?"=":"");
++    if (C.isCommutative) Constraint+='%';
 +    if (C.isEarlyClobber) Constraint+='&';
 +    if (C.isIndirect) Constraint+='*';
 +    append(Constraint+Selected);++Operand;
@@ -647,3 +686,38 @@
    Analysis
    AsmPrinter
    BPFDesc
+--- a/llvm/lib/Target/BPF/BPFRegisterInfo.td
++++ b/llvm/lib/Target/BPF/BPFRegisterInfo.td
+@@ -53,3 +53,10 @@
+   R11, // Stack Ptr
+   R10  // Frame Ptr
+ )>;
++
++// x86 inline assembly register restrictions, under the fixed JIT mapping.
++// Q can name AH/CH/DH/BH; R admits the legacy registers, without R8--R15.
++def NativeHighByte : RegisterClass<"BPF", [i64], 64,
++  (add R0, R4, R3, R6)>;
++def NativeLegacy : RegisterClass<"BPF", [i64], 64,
++  (add R0, R4, R3, R6, R1, R2)>;
+--- a/llvm/lib/Target/BPF/BPFISelLowering.cpp
++++ b/llvm/lib/Target/BPF/BPFISelLowering.cpp
+@@ -250,6 +250,8 @@
+     switch (Constraint[0]) {
+     default:
+       break;
++    case 'Q':
++    case 'R':
+     case 'w':
+       return C_RegisterClass;
+     }
+@@ -267,6 +269,10 @@
+     switch (Constraint[0]) {
+     case 'r': // GENERAL_REGS
+       return std::make_pair(0U, &BPF::GPRRegClass);
++    case 'Q':
++      return std::make_pair(0U, &BPF::NativeHighByteRegClass);
++    case 'R':
++      return std::make_pair(0U, &BPF::NativeLegacyRegClass);
+     case 'w':
+       if (HasAlu32)
+         return std::make_pair(0U, &BPF::GPR32RegClass);

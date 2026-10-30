@@ -143,6 +143,36 @@ define i64 @existing_bpf_r8() {
 }
 attributes #0 = { "bpf.asm" }
 
+; Select a single constraint column for the statement, using actual inputs.
+define i64 @constraint_column_register(i64 %value) {
+ %v=call i64 asm "movq $1,$0", "={ax}|{dx},I|r"(i64 %value)
+ ret i64 %v
+}
+define i64 @constraint_column_literal() {
+ %v=call i64 asm "movq $1,$0", "={ax}|{dx},I|r"(i64 17)
+ ret i64 %v
+}
+define i64 @constraint_column_range() {
+ %v=call i64 asm "movq $1,$0", "={ax}|{dx},I|r"(i64 64)
+ ret i64 %v
+}
+define i64 @constraint_column_tied(i64 %value) {
+ %v=call i64 asm "incq $0", "={ax}|{dx},0|0,~{flags}"(i64 %value)
+ ret i64 %v
+}
+define i64 @constraint_column_empty(i64 %value) {
+ %v=call i64 asm "", "={ax}|{dx},0|0"(i64 %value)
+ ret i64 %v
+}
+define i64 @high_byte(i64 %value) {
+ %v=call i64 asm "movzbl ${1:h},${0:k}", "=Q,Q"(i64 %value)
+ ret i64 %v
+}
+define i64 @legacy_registers(i64 %value) {
+ %v=call i64 asm "movq $1,$0", "=R,R"(i64 %value)
+ ret i64 %v
+}
+
 ; The H memory modifier selects the next eight-byte word.
 define i64 @memory_high(ptr %pointer) {
  %v=call i64 asm "movq ${1:H},$0", "=r,*m"(ptr elementtype([2 x i64]) %pointer)
