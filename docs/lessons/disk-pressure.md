@@ -714,3 +714,11 @@ The [October27 V repeated-switch trace storage/CSVs](../../experiments/v-linking
 The [October28 V raw retirement and CSV](../../experiments/v-linking/raw-retirement-20261028/analysis.md) delete 103 pushed result directories/archives representing 19.168 GiB, retaining reusable inputs under `/workspaces/v-inputs/`. Three source directories disappear during the inventory and newly created archives appear under the same names: record those missing paths without assigning deletion bytes, then check the archives separately. A slow read-only input walk is interrupted before deletion; cached directory-entry checks replace per-file metadata work. The workspace also expands from 314 to 346 GiB during this interval, so its capacity increase is kept separate from reclaimed raw bytes. One unmatched 126-byte historical receipt remains rather than assuming its analysis was pushed. No compiler, kernel link or KVM run is added.
 
 The October30 Longhorn recovery lost a just-created pointer-cell commit and emptied its publication logs while leaving the source edits. Do not infer durability or publication from an earlier success message after storage recovery. Recommit the owned source edits, retain the empty logs as unavailable evidence, rerun the affected unit/KVM controls and publish the new commit before its parent gitlink. The [pointer-cell PoC](../../experiments/u-verifier/x4-pointer-globals/analysis.md) records this recovery.
+
+The [October 30 startup source controls](../../experiments/aot/a3d/rung1/startup-source/analysis.md)
+retire saved LTO stages after the configured optimized IR and native object are
+captured. Later links consume that native object. Fresh AOT packaging uses the
+existing input-retention helper instead of copying each lowered unit. Remove a
+previous destination before retaining a new input, so replacing a producer
+cannot overwrite another retained inode. Unit controls and real startup AOT
+KVM comparison pass; active source compilation and uncited results remain.

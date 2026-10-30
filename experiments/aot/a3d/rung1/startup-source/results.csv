@@ -12,3 +12,6 @@ terminal_backend_refresh,pass: source passes not replayed; previous diagnostics 
 refreshed_backend_boot,pass: native/AOT BusyBox and virtio output matches,results/rung1-minimal/named-register-startup-native-aot
 local_type_and_global_controls,pass: separate local layouts and shared global behavior survive extraction,results/rung1-minimal/shared-live-debug-unit-controls.log
 shared_debug_startup_boot,pass: native/AOT BusyBox and virtio output matches,results/rung1-minimal/shared-live-debug-startup-native-aot
+native_capture_scratch_retirement,pass: optimized IR and matching native object remain usable after saved stages are removed,results/rung1-minimal/durable-input-retention-units.log
+retained_input_replacement,pass: packaged source keeps its earlier bytes when a producer is replaced,results/rung1-minimal/durable-input-retention-units.log
+retained_input_startup_boot,pass: native/AOT BusyBox and virtio output matches,results/rung1-minimal/pinned-startup-native-aot

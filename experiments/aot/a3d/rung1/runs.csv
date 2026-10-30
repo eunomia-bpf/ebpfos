@@ -52,3 +52,6 @@ image-debug-type-sharing-export,KVM,pass: source startup class exports through u
 image-debug-type-sharing-boot,KVM,pass: AOT BusyBox and virtio output matches native,results/rung1-minimal/shared-live-debug-startup-native-aot
 image-replace-debug-copying-run,compiler,interrupted deliberately to use immutable debug type sharing; not an OOM or compiler verdict,results/rung1-minimal/source-context-replacement.json
 image-integrated-mapped-register-controls,unit,pass: committed register mapping and source extraction controls,results/rung1-minimal/integrated-register-focused-units.log
+image-superseded-build-cleanup,storage,pass: removed prior LTO/link/compiler scratch; retained active inputs and all results,results/rung1-minimal/superseded-output-cleanup.json
+image-durable-input-retention,unit,pass: source capture survives scratch retirement; pinned inputs survive producer replacement,results/rung1-minimal/durable-input-retention-units.log
+image-pinned-input-startup,KVM,pass: exported startup AOT image matches native BusyBox and virtio output,results/rung1-minimal/pinned-startup-native-aot

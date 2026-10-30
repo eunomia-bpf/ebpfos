@@ -37,6 +37,9 @@ def test_lto_producer_retains_original_runtime_capture_cells(tmp_path):
     assert any(s.name == 'runtime_shift_p_runtime_shift' for s in image.sections)
     text = subprocess.check_output(['llvm-dis-18', optimized, '-o', '-'], text=True)
     assert '__ebpfos_captured_runtime_ptr_p_runtime_value' in text
+    assert (tmp_path/'copy.o').read_bytes() == output.read_bytes()
+    assert not list(tmp_path.glob('vmlinux.o.*.bc'))
+    assert not (tmp_path/'vmlinux.o.lto.o').exists()
 
 
 

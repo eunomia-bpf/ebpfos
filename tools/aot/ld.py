@@ -31,7 +31,9 @@ def main():
     if not config.get('reuse_native'):
         with tempfile.TemporaryDirectory(prefix='aot-native-link-', dir='/var/tmp') as temporary:
             result = subprocess.run([real_ld,
-                *(['--load-pass-plugin='+config['lto_pass']] if config.get('lto_pass') else []), *link_arguments(args, temporary)])
+                *(['--load-pass-plugin='+config['lto_pass']] if config.get('lto_pass') else []),
+                *(['--save-temps'] if config.get('native_ir') else []),
+                *link_arguments(args, temporary)])
         if result.returncode:
             return result.returncode
     if not selected:
@@ -41,11 +43,19 @@ def main():
     if not config.get('reuse_native'):
         shutil.copyfile(output, native)
         if config.get('native_ir'):
-            # Capture the optimized source used by this native image.
+            # Retain the actual configured, optimized native input for
+            # compiler classes affected by source/layout drift. LLVM emits
+            # this after the final LTO callbacks, before machine lowering.
             candidates = list(Path('.').glob(output+'.*.opt.bc'))
             if len(candidates) != 1:
                 raise ValueError('Native LTO did not produce its optimized IR')
             shutil.copyfile(candidates[0], config['native_ir'])
+            # The configured source and pre-objtool native object are now
+            # retained. LLVM's other saved stages and machine temporary are
+            # reproducible scratch, not inputs to later image links.
+            for stage in Path('.').glob(output+'.*.bc'):
+                stage.unlink()
+            Path(output+'.lto.o').unlink(missing_ok=True)
     if config.get('capture_native'):
         return 0
     entries = json.loads(Path(config['manifest']).read_text()) if config.get('manifest') else None

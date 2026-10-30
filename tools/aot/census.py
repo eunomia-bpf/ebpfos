@@ -14,6 +14,7 @@ from runtime.link.image import prepare as prepare_image
 from tools.aot.elf import ELF
 from tools.aot.frames import frames
 from tools.aot.prepare import prepare as prepare_export
+from tools.aot.reemit import pin
 from tools.aot.link import read_tiers, write_tiers
 
 
@@ -74,8 +75,9 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         elif reuse_lowered:
             source.symlink_to((Path(reuse_lowered)/str(index)/'source.bc').resolve())
         else:
+            source.unlink(missing_ok=True)
             if compilation.is_file():
-                source.write_bytes((census/str(index)/'lowered.bc').read_bytes())
+                pin(census/str(index)/'lowered.bc', source)
             else:
                 source.write_bytes(gzip.decompress((census/'units'/f'{index}.bc.gz').read_bytes()))
         try:

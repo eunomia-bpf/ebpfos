@@ -38,6 +38,7 @@ and comparisons are retained at the locations in results.csv.
 | Ordinary constants and assembly | Keep their existing instruction encoders and relocations |
 | Native and startup AOT image links | Complete through normal Kbuild |
 | Unsupported named-register intrinsics | Original upstream backend diagnostic is a normal body failure; supported bodies still emit |
+| Native capture and packaging storage | Durable inputs survive intermediate retirement and later producer replacement |
 | Debug type sharing | Local type layouts and shared-global behavior retain their source meaning |
 | Backend-only re-emission | Retained terminal IR is reused; source failures and earlier raw diagnostics survive |
 | Separate native and AOT KVM boots | BusyBox and virtio output matches |
@@ -83,6 +84,17 @@ record layouts with the same spelling and compare shared-global behavior with
 native C. The startup KVM comparison still passes. The earlier broad run was
 interrupted deliberately to use this repair; its raw diagnostics are retained.
 This is not an OOM observation or a bound on future extraction memory.
+
+Native source capture requests LLVM's saved stages, retains the optimized IR
+and matching pre-objtool object, then removes the saved intermediate stages and
+machine temporary. Later image links use the retained native object. Packaging
+reuses the existing input-retention helper: a hard link keeps the lowered input
+without another data copy on the same filesystem, with copying retained as the
+cross-filesystem fallback. Replacing a producer or repeating packaging preserves
+the earlier input inode and bytes. Focused controls exercise both properties;
+the retained-input startup image still matches native in KVM. Superseded link
+products and old compiler binaries were also removed from this lane's inputs.
+The active full source run and every raw result were retained.
 
 ## Limits
 

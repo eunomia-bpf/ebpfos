@@ -44,6 +44,22 @@ def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
     assert [entry['target'] for entry in entries] == ['boot']
     assert (output/'7/source.bc').read_bytes() == (compiled/'7/lowered.bc').read_bytes()
     assert (output/'export/files.json').is_file()
+    assert (output/'7/source.bc').samefile(compiled/'7/lowered.bc')
+    # A later compiler invocation replaces its output. The prepared object's
+    # matching input must retain the earlier bytes without another data copy.
+    original = (output/'7/source.bc').read_bytes()
+    previous = tmp_path/'previous-source.bc'
+    previous.hardlink_to(output/'7/source.bc')
+    replacement = compiled/'7/replacement.bc'
+    source.write_text('long boot(long x) { return x + 19; }\n')
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm', '-c',
+                    source, '-o', replacement], check=True)
+    replacement.replace(compiled/'7/lowered.bc')
+    assert (output/'7/source.bc').read_bytes() == original
+    prepare(compiled, native, output, build('../aot/census_unit.cpp'),
+            Path('/usr/bin/llc-18'))
+    assert (output/'7/source.bc').samefile(compiled/'7/lowered.bc')
+    assert previous.read_bytes() == original
 
 
 def test_source_pass_failure_cannot_publish_a_partial_rung(tmp_path):
