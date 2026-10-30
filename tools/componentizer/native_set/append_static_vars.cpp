@@ -52,7 +52,8 @@ int main(int argc,char **argv) {
     auto sections=old.find(BTF_KIND_DATASEC,section);
     if(sections.size()!=1) {
       if(retainedStorage) {
-        fprintf(stderr,"ambiguous retained section %s\n",section.c_str());return 7;
+        for(unsigned sec:sections) {retained[sec]={};extents[sec]=0;}
+        fprintf(stderr,"omitted ambiguous retained section %s\n",section.c_str());
       }
       continue;
     }
@@ -60,7 +61,8 @@ int main(int argc,char **argv) {
     uint64_t extent;
     if(!locals.sectionExtent(section,extent) || extent>UINT32_MAX) {
       if(retainedStorage && btf_vlen(oldArea)) {
-        fprintf(stderr,"unresolved retained section %s\n",section.c_str());return 7;
+        retained[sec]={};extents[sec]=0;
+        fprintf(stderr,"omitted unresolved retained section %s\n",section.c_str());
       }
       continue;
     }
@@ -89,10 +91,12 @@ int main(int argc,char **argv) {
     for(unsigned k=1;k<live.size();++k)
       if(uint64_t(live[k-1].offset)+live[k-1].size>live[k].offset)valid=false;
     if(!valid) {
-      // A retained link must never publish old coordinates when an existing
-      // persistent allocation cannot be identified in the new machine ELF.
+      // Do not publish stale coordinates or stop compilation when an optional
+      // allocation description no longer matches the native ELF. The source
+      // importer emits ordinary symbol references without this typed view.
       if(retainedStorage) {
-        fprintf(stderr,"unresolved retained allocation in section %s\n",section.c_str());return 7;
+        retained[sec]={};extents[sec]=extent;
+        fprintf(stderr,"omitted unresolved retained allocations in section %s\n",section.c_str());
       }
       continue;
     }
@@ -250,7 +254,8 @@ int main(int argc,char **argv) {
       if(btf__add_datasec_var_info(out,cell.type,cell.offset,cell.size)<0)return 5;
   }
   // A native value expression is not proof of the source compiler's value
-  // representation. The ordinary importer refuses this unresolved contract.
+  // representation. The typed importer withholds that view; ordinary symbol
+  // binding still runs.
   for(auto c:cells)if(c.encoded)
     if(btf__add_decl_tag(out,native_set::encodedStorageContract,c.id,-1)<0)return 5;
   if(native_set::describeGlobalStorageViews(out)<0)return 6;

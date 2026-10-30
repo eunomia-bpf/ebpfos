@@ -23,7 +23,11 @@ The encoder selects a local ELF object by its native DWARF address, section
 and exact extent. It publishes that object's actual ELF name, including any
 function prefix or LTO suffix. It accepts only a single address location;
 computed values, split storage, TLS, executable/nonallocated sections,
-interior aliases, exact aliases and incompatible extents refuse. For relocatable
+interior aliases, exact aliases and incompatible extents receive no allocated
+VAR description from this encoder. These are typed-description limits, not
+function or component refusals. The shared source importer still emits ordinary
+relocations against original native symbols; missing symbols reach the linker.
+For relocatable
 ELF inputs, DWFL's relocated section base is subtracted before
 comparing against the section-relative symbol value. Linked images retain
 absolute addresses. The existing
@@ -42,9 +46,9 @@ clang++-18 -std=c++17 -Ikernel/tools/lib -Ikernel/tools/include tools/componenti
 python3 tools/componentizer/native_set/test_static_storage_encoding.py --before "$UPSTREAM_PAHOLE" --after "$PAHOLE_BUILD/pahole" --reader "$STATIC_VAR_READER" --out "$STATIC_VAR_TEST_OUTPUT"
 ```
 
-The ten-function PoC retains five newly described allocations and five
-refusals. Two further allocation controls reject interior aliasing and a
-wrong ELF symbol extent. It compares allocated machine bytes before and
+The focused encoder PoC describes matching allocations and omits unsupported
+typed descriptions. Further controls cover interior aliasing and a wrong
+ELF symbol extent. It compares allocated machine bytes before and
 after metadata encoding. Fixtures with intentionally invalid debug/symbol
 metadata are never executed.
 
@@ -62,7 +66,9 @@ type graph, including annotations. A unique complete named record fixes its
 child identities through its existing edges; other roots require independently
 unique nominal records, including records below pointers or arrays. Ambiguity,
 overlap, changed layout, variable contracts and init/exit/per-CPU storage
-refuse. Function prototypes and record graphs stay unchanged. Existing VARs
+do not gain typed allocation descriptions. Unresolved retained coordinates
+are omitted while nominal type IDs are preserved; they do not stop source
+compilation. Function prototypes and record graphs stay unchanged. Existing VARs
 may receive the ordinary typedef/storage-view normalization; DATASEC coordinates
 rebase to the actual ELF before selected cells are appended.
 The ordinary storage views describe the appended non-record values.
@@ -79,7 +85,8 @@ array of complete fixed-stride elements, including records containing pointers,
 and a distinct matching ELF object. The nominal C type stays unchanged; the
 VAR cell and DATASEC bounds describe the actual object and section. The compiler
 separately checks source layouts and direct accesses against the real extent,
-and refuses unproved offsets. This changes no pointer or store contract. [Default preparation check](../../../experiments/u-imports/fresh-flexible-storage-20261015/analysis.md).
+and withholds typed views for unproved offsets. Ordinary symbol binding still
+runs, and the verifier decides the access. This changes no pointer or store contract. [Default preparation check](../../../experiments/u-imports/fresh-flexible-storage-20261015/analysis.md).
 
 The retained path needs LLVM18 development libraries to build the projector.
 Without `--storage-btf`, retained storage-view refresh and fresh image

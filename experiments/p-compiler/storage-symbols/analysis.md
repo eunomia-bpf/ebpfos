@@ -92,6 +92,7 @@ memory.
 | Native-object binding on the startup AOT kernel | Runtime and moved-data AOT module outputs match native with the original `.o` as the storage input | `kvm-original-object-final/`, `kvm-original-object-final.log` |
 | Local data built into the startup AOT kernel | Ordinary verified address load matches that boot's kallsyms value; AOT export retains the original kernel static name | `kvm-core-static-address/native-runtime/kernel-address/`, `kvm-core-static-address.log` |
 | Prepared optimized shared storage pass | Its IR matches the prior tested input; real runtime/AOT KVM comparisons pass when the fixture loads this prepared module | `prepared-storage-plugin-host.log`, `prepared-storage-plugin-unit.log`, `kvm-prepared-storage-plugin/` |
+| Retained allocation metadata that cannot be refreshed | No preparation abort; stale allocation cells are omitted, nominal IDs survive and source bodies retain ordinary symbol references | `refusal-deletion-retained-unit.log`, `kvm-retained-refusal-deletion/` |
 | Full rung-1 AOT kernel boot | Pending; full configured-source AOT boot not yet established | Inputs under `/workspaces/IMAGE-inputs/01-minimal/` |
 
 These finite controls establish the tested storage behavior, not a safety
@@ -225,3 +226,19 @@ run's frozen producers were left unchanged. It supplies no full-rung boot
 result. Remaining superseded STORAGE kernel objects were removed; the sole
 build directory retains current fixture inputs, prepared images and tools,
 while all raw results remain intact.
+
+The operator's storage design check traced the encoder's listed omissions
+through production preparation and import. The pahole extension skips an
+allocated VAR description for computed/split values, TLS, unsuitable sections,
+aliases and incompatible extents; that skip does not reject a function.
+A separate retained refresh did stop the image: `append_static_vars.cpp`
+returned an error for ambiguous sections or allocation coordinates that could
+not be refreshed. Those stops are now deleted. The refresh omits unsafe
+allocation cells while preserving nominal IDs, and the normal source importer
+continues with ordinary symbol relocations. The retained unit controls now
+check successful output, unchanged source bodies and no typed binding for the
+stale anchor. The KVM fixture runs this production refresh on its actual
+source type graph before importing storage, then passes runtime/AOT native
+comparisons and verified address controls. Its raw refresh log records the
+omitted descriptions. This deletion is committed separately from further
+name-recovery changes. The full configured-source rung boot is still open.

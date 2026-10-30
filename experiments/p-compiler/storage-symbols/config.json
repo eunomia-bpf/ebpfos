@@ -85,5 +85,12 @@
     "unit": "results/storage-symbols/prepared-storage-plugin-unit.log",
     "kvm": "results/storage-symbols/kvm-prepared-storage-plugin/",
     "integration": "Prepared for the next image integration boundary; active IMAGE compiler inputs were not changed"
+  },
+  "retained_refusal_deletion": {
+    "code": "tools/componentizer/native_set/append_static_vars.cpp",
+    "behavior": "Omit unresolved optional allocation cells and preserve nominal IDs instead of aborting preparation",
+    "unit": "results/storage-symbols/refusal-deletion-retained-unit.log",
+    "kvm": "results/storage-symbols/kvm-retained-refusal-deletion/",
+    "fixture": "Production completer refreshes actual source BTF against the native object before storage import"
   }
 }

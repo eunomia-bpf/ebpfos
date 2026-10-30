@@ -42,11 +42,20 @@ def main():
   for arm in ['before','after']:
    wrapper=d/(arm+'.py');target=d/(arm+'.btf')
    wrapper.write_text(relink.storage_encoder_wrapper(a.views.resolve(),btf_source=(d/'old.btf').resolve(),pahole=d/'absent-pahole',storage_completer=a.encoder.resolve()if arm=='after'else None))
-   run(case+'-'+arm,['python3','-P',wrapper,'--btf_encode_detached='+str(target),d/'machine'],expected=7 if arm=='after'and not valid else 0)
-   if arm=='after'and not valid:
-    assert target.read_bytes()==(d/'before.btf').read_bytes();rows.append(dict(case=case,arm=arm,completion_rc=7,published_partial=False));continue
+   run(case+'-'+arm,['python3','-P',wrapper,'--btf_encode_detached='+str(target),d/'machine'])
    run(case+'-'+arm+'-image',['llvm-objcopy-18','--add-section=.BTF='+str(target),d/'machine',d/(arm+'-image')])
-   q=run(case+'-'+arm+'-bind',[a.globals,d/'source.bc',d/(arm+'-image'),d/(arm+'.bc')]);bound={x['symbol']for x in json.loads(q.stdout)if x['status']=='typed kernel symbol'}
+   q=run(case+'-'+arm+'-bind',[a.globals,d/'source.bc',d/(arm+'-image'),d/(arm+'.bc')]);bindings=json.loads(q.stdout);bound={x['symbol']for x in bindings if x['status']=='typed kernel symbol'}
+   run(case+'-'+arm+'-bodies',['llvm-diff-18',d/'source.bc',d/(arm+'.bc'),*[x+'_cell'for x in ['signed','byte','array','record','const','bool']],'retained_entry','main'])
+   if arm=='after'and not valid:
+    assert 'retained_anchor' not in bound,(case,bindings)
+    assert any(x['symbol']=='retained_anchor'and x['status']=='native symbol relocation'for x in bindings),(case,bindings)
+    native=btf_types(d/(arm+'-image'))
+    anchor=next(i for i,t in native.items()if t['kind']==14 and t['name']=='retained_anchor')
+    assert not any(ident==anchor for t in native.values()if t['kind']==15 for ident,offset,size in struct.iter_unpack('<III',t['payload']))
+    for id,typ in before.items():
+     if typ['kind']not in [14,15]:assert native[id]==typ,(case,id,typ,native[id])
+    run(case+'-strict-untyped',[a.globals,d/'source.bc',d/(arm+'-image'),d/'strict.bc','--require-bound'])
+    rows.append(dict(case=case,arm=arm,completion_rc=0,typed_anchor=False,ordinary_relocation=True));continue
    wanted={'retained_anchor'}
    if arm=='after':
     wanted|={name+'.value'for name in ['signed_cell','byte_cell','array_cell','record_cell','const_cell','bool_cell']}
@@ -56,7 +65,6 @@ def main():
    assert bound==wanted,(case,arm,bound,wanted)
    if arm=='after'and case in missing:
     run(case+'-strict-absent',[a.globals,d/'source.bc',d/(arm+'-image'),d/'strict.bc','--require-bound'])
-   run(case+'-'+arm+'-bodies',['llvm-diff-18',d/'source.bc',d/(arm+'.bc'),*[x+'_cell'for x in ['signed','byte','array','record','const','bool']],'retained_entry','main'])
    native=btf_types(d/(arm+'-image'))
    if arm=='before':before=native
    else:

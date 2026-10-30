@@ -74,3 +74,5 @@ header-source-kvm,KVM runtime and AOT,pass; matching primary native/BPF C file s
 prepared-storage-plugin-host,focused compiler comparison,pass; optimized shared module emits the prior KVM-tested storage IR,results/storage-symbols/prepared-storage-plugin-host.log
 prepared-storage-plugin-unit,focused unit,pass; original source storage allocations and names preserved,results/storage-symbols/prepared-storage-plugin-unit.log
 prepared-storage-plugin-kvm,KVM runtime and AOT,pass; prepared optimized pass binds originals; core address verified; moved-data AOT agrees with native,results/storage-symbols/kvm-prepared-storage-plugin/
+retained-refusal-deletion-unit,focused retained storage unit,pass; unresolved allocations omit typed cells without preparation abort; ordinary references and nominal IDs preserved,results/storage-symbols/refusal-deletion-retained-unit.log
+retained-refusal-deletion-kvm,KVM runtime and AOT,pass; production retained metadata refresh feeds ordinary storage binding and native comparisons,results/storage-symbols/kvm-retained-refusal-deletion/

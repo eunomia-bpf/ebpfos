@@ -59,6 +59,16 @@ def test_storage_symbols(guest_arguments):
     # object. Its section offsets are not final runtime addresses.
     run('source', ['clang-18', '-O1', '-g', '-target', 'bpf', '-emit-llvm', '-c',
                    '-x', 'c', native/'storage_symbols_fixture.c', '-o', work/'source.bc'])
+    # Retained type IDs can outlive the allocation coordinates they described.
+    # Refresh those optional descriptions through the production completer;
+    # unavailable coordinates must still reach ordinary symbol compilation.
+    run('storage-type-object', ['llc-18', '-march=bpf', '-filetype=obj', work/'source.bc', '-o', work/'storage-types.o'])
+    run('storage-type-data', ['llvm-objcopy-18', '--dump-section=.BTF='+str(work/'storage-types.btf'), work/'storage-types.o'])
+    completer = build('native_set/append_static_vars.cpp')
+    run('retained-storage', [completer, native/'storage_symbols_fixture.o', work/'storage-types.btf',
+        work/'retained-types.btf', '--retained-storage'])
+    run('retained-storage-image', ['llvm-objcopy-18', '--add-section=.BTF='+str(work/'retained-types.btf'),
+        native/'storage_symbols_fixture.o', work/'storage-image.o'])
     source_ir = run('source-ir', ['llvm-dis-18', work/'source.bc', '-o', '-']).decode()
     first, second = '@storage_file.llvm.741', '@storage_read.cache.llvm.742'
     assert first in source_ir and second in source_ir
@@ -69,7 +79,7 @@ def test_storage_symbols(guest_arguments):
         'native_set/kernel_global_storage_pass.cpp', plugin=True)
     run('storage', ['opt-18', '-load-pass-plugin='+str(plugin),
                    '-passes=ebpfos-native-kernel-globals,verify', work/'source.ll', '-o', work/'bound.bc'],
-        env={**os.environ, 'EBPFOS_NATIVE_IMAGE':str(native/'storage_symbols_fixture.o')})
+        env={**os.environ, 'EBPFOS_NATIVE_IMAGE':str(work/'storage-image.o')})
     include = ['-I/usr/include/x86_64-linux-gnu', '-I'+str(ROOT/'kernel/tools/lib'),
                '-I'+str(ROOT/'kernel/include/uapi')]
     run('entry', ['clang-18', '-O2', '-g', '-target', 'bpf', *include, '-emit-llvm', '-c',
