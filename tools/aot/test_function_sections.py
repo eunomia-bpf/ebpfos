@@ -129,3 +129,24 @@ def test_section_placement_preserves_original_pre_symbol_call_padding(tmp_path):
     _, _, section, start, _ = next(image.functions())
     assert start == 16
     assert not image.sections[section].data[start:].startswith(b'\x0f\x1f\x44\x00\x08')
+
+
+def test_native_irq_regions_keep_original_instructions(tmp_path):
+    from tools.componentizer.plan.test_asm_irq_koperations import source
+    plugin=build('plan/x86_ir_pass.cpp',plugin=True)
+    text=source.replace('EFFECT','').replace('RESTORE','102')
+    text=text.replace('@region(i64 %data) {','@region(i64 %data) #0 {')
+    text+='\nattributes #0 = { "ebpfos.native.section"=".init.text" }\n'
+    before,after=tmp_path/'source.ll',tmp_path/'lowered.ll'
+    before.write_text(text)
+    subprocess.run(['opt-18','-load-pass-plugin='+str(plugin),'-passes=p-x86-lower,verify',
+                    '-S',before,'-o',after],check=True)
+    result=after.read_text()
+    assert 'asm sideeffect "cli"' in result
+    assert 'asm sideeffect "sti"' in result
+    assert 'bpf_local_irq_save' not in result and 'bpf_local_irq_restore' not in result
+    # The flags reader may use its single read operation. The source CLI/STI
+    # region must not turn into the synthetic composite save/restore calls.
+    for line in result.splitlines():
+        if 'call' in line and 'inttoptr' in line:
+            assert 'i64 101 to ptr' not in line and 'i64 102 to ptr' not in line

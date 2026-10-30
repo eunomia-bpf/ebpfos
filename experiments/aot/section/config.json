@@ -576,8 +576,16 @@
     "unit": "results/section/weak-native-import-unit-final.log",
     "kvm": "results/section/weak-native-import-kvm-guards",
     "class_source": "/workspaces/SECTION-inputs/weak-import-class/source.bc",
-    "selection": "Every configured native IR function referencing an extern_weak declaration; generic class selection, no named-body exceptions.",
+    "selection": "Every configured native IR body referencing an extern_weak declaration, plus all transitive callers; no named-body exceptions.",
     "limits": "KVM covers absent weak data and function addresses. An exploratory guarded call to an absent native function remains unable to resolve its callable contract; retained in weak-native-import-kvm-final.",
     "exporter_refresh": "Shared cac1aee117 already removes unused trusted-root attachment binding. Rebuilt the existing frozen production image exporter; no kernel change."
+  },
+  "native_irq_operations": {
+    "module": "tools/componentizer/plan/x86_ir_pass.cpp",
+    "cause": "Legacy IRQ-region synthesis emits composite cli_save/restore operations that are not component KOperations. Native source definitions must retain original instructions.",
+    "rule": "A module with native definition metadata keeps source IRQ regions; original inline asm reaches the existing upstream backend/JIT. Standalone proof-recipe IR retains its existing lowering.",
+    "unit": "results/section/native-irq-source-unit.log",
+    "kvm": "results/section/native-irq-source-kvm",
+    "limits": "KVM proves actual trusted JIT emission/export and the init section; the privileged IRQ path is not executed by this focused control."
   }
 }

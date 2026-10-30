@@ -38,6 +38,7 @@
 #include "asm_direction_flag.h"
 #include "asm_user_window.h"
 #include "asm_irq_exports.h"
+#include "../native_sections.h"
 #include "mc_bit_update.h"
 #include "asm_inline_requirements.h"
 #include "mc_locked_bit_update.h"
@@ -1236,12 +1237,19 @@ struct Lower : PassInfoMixin<Lower> {
         if (!function.isDeclaration())
           changed += asm_lifter::liftUserWindows(function,
               machineFeatures?&*machineFeatures:nullptr);
-    if (x86Source)
+    // Native definitions retain their original IRQ instructions. Replacing
+    // a whole IRQ region with a synthetic save/restore KOperation changes
+    // the source call path and names a composite operation, not one opcode.
+    // Keep the standalone proof-recipe lowering for its explicit IR inputs.
+    bool nativeDefinitions = llvm::any_of(M, [](const Function &function) {
+      return function.hasFnAttribute(ebpfos::NativeSection);
+    });
+    if (x86Source && !nativeDefinitions)
       for (Function &function : M)
         if (!function.isDeclaration())
           changed += asm_irq_exports::liftEffectLeaf(function,
               matchPushfPopKoperation, irqOpcode);
-    if (x86Source)
+    if (x86Source && !nativeDefinitions)
       for (Function &function : M)
         if (!function.isDeclaration())
           changed += liftLocalIrqRegions(function, pushf64BtfId);
