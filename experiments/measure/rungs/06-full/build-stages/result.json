@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "stage": "definitions",
+  "error": "",
+  "raw": "/workspaces/repository/results/measure-staged-ladder-20261030/06-full-measurement",
+  "definition_image": "/workspaces/measure-inputs/staged-rungs/06-full/native.vmlinux",
+  "step_seconds": 3.129681196063757,
+  "completed_items": [],
+  "timestamp": "2026-10-30T21:05:20.231305+00:00"
+}

@@ -357,6 +357,16 @@ recipe uses the same resolved configuration as isolation, so it supplies no
 claim of a distinct completed configuration. The full native capture is now
 active in the final rung's separate build directory.
 
+The [fresh full-configuration definition stage](../rungs/06-full/build-stages/analysis.md)
+has completed the native/source preparation pass. Its native build took
+907.163383807987seconds, and its ELF reader took3.129681196063757seconds.
+The command published this configuration's denominator and per-definition
+rows; later fields remain unknown. This is a host definition stage, with no
+new guest execution claim. Every rung now has its own retained native/source
+inputs and expanded build. The same controller has entered all-module
+compilation at the minimal rung using IMAGE's committed compiler tools;
+upstream verification and ordered boot comparisons remain unfinished.
+
 IMAGE corrected the shared ladder exporter path in88baf26254 to the actual
 `exporter/image_export` executable. The current controller read its recipe
 before that commit and keeps its original argument; the next normal command
@@ -420,7 +430,8 @@ verifier safety proof. Incomplete whole-source compiler receipts stay unknown.
 
 Conclusion: completed native, compilation, admission, boot and live stages are
 published through the existing command as evidence becomes available. The
-fresh native/source captures are complete through the BPF recipe;
-remaining captures, all-rung compilation/verification and ordered full-source
-boots remain open. Runtime totals await the missing workload-stderr evidence.
+fresh native/source captures are complete for all ladder recipes. All-module
+compilation is active at the minimal rung; later compilation, upstream
+verification and ordered full-source boots remain open. Runtime totals await
+the missing workload-stderr evidence.
 No compiler, verifier, JIT, link or runtime mechanism is changed here.

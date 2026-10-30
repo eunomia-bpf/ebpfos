@@ -1,0 +1,11 @@
+{
+  "staged": true,
+  "definitions": [
+    "/workspaces/measure-inputs/staged-rungs/06-full/source-inventory/0/functions.tsv",
+    "/workspaces/measure-inputs/staged-rungs/06-full/source-inventory/1/functions.tsv",
+    "/workspaces/measure-inputs/staged-rungs/06-full/source-inventory/2/functions.tsv"
+  ],
+  "census": "/workspaces/measure-inputs/staged-rungs/06-full/compiled",
+  "native_vmlinux": "/workspaces/measure-inputs/staged-rungs/06-full/native.vmlinux",
+  "measurement_rung": "06-full"
+}
