@@ -95,6 +95,15 @@ checks both retained output and the new exit receipt. The native preparation
 and full test run restart with file-backed output, independent process
 sessions and explicit exit records. [Measurement controls](../../experiments/measure/ladder/runs.csv).
 
+The 07:38 UTC storage restart killed the pending measurement test processes
+without an exit receipt. The restored Python environment also lacked pytest.
+The first recovery attempt records that setup failure; installing the declared
+`requirements-test.txt` restores the test dependencies, and fresh focused
+controls pass before the full check restarts through the existing Makefile
+lock. Completed native builds and KVM controls are retained. The
+[measurement report](../../experiments/measure/ladder/analysis.md) records the
+interruption separately from compiler, verifier and execution outcomes.
+
 
 2026-10-19 retention recurrence: a following hint reader had moved to the
 published successor in memory while its process arguments still named the

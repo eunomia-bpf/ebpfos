@@ -45,7 +45,8 @@ command and output remain under `results/measure-full-native-kvm-20261030/`.
 | Focused input, resume and command/CLI unit controls | Pass |
 | Six summary metrics with native causes retained per definition | Pass in unit control |
 | Retained v9 native/AOT comparison through shared image-workloads CLI, followed by final-ELF tier reader | Pass |
-| Serialized full make test | Failed during shared native_epoch tool setup; retry requested after its header repair |
+| Serialized full make test | Previous setup failure retained; retry interrupted by storage restart; fresh run pending |
+| Focused measurement/CLI controls after environment recovery | Pass |
 
 [runs.csv](runs.csv) retains verdicts, timings and raw output locations.
 Native preparation records and definition tables remain beside their input
@@ -58,8 +59,20 @@ inventory reader; it starts no native rebuild.
 The full test failure is retained in
 `results/measure-development/make-test-current.log`: the shared tool called
 `nativeEntryLandingPadBytes` without its current declaration during setup.
-Its subsequent retry has a separate log and durable exit record under
-`results/measure-development/make-test-inputs-retry*`.
+Its subsequent retry was interrupted without an exit receipt when the
+Workspace restarted after the operator-reported storage fault at 07:38 UTC.
+The old processes are absent; that run supplies no completion verdict.
+Its original output remains under
+`results/measure-development/make-test-inputs-retry*`, with the interruption
+record in `results/measure-development/workspace-restart-20261030.json`.
+
+The first recovery test stopped immediately because the restarted Python
+environment lacked pytest. Installing the declared `requirements-test.txt`
+restores pytest and lit in the Python environment used by Make. The focused
+measurement/CLI controls then pass. The fresh full run uses the existing
+Makefile lock and writes `results/measure-development/make-test-post-restart-ready*`;
+its verdict remains pending. Completed native builds and KVM controls are not
+replayed, and no interrupted job is called a compiler or verifier rejection.
 
 The input reader now accepts supplied native configuration and ELF paths.
 Changing the requested inventory path refreshes that rung's metadata. A

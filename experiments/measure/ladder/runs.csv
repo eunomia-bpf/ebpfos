@@ -17,3 +17,7 @@ final-source-reader,inventory metadata refresh,completed using existing native s
 native-source-scope,source intake,incomplete: source inventory tables have headers only; handed to IMAGE; no compiler or verifier verdict,,results/measure-native-source-scope-20261030
 six-metrics,unit,passed: exactly six summary metrics and causes retained per definition,2.18,results/measure-development/six-metrics-controls.log
 full-native-control,KVM native control,passed: full native BusyBox and virtio stdout/stderr match supplied minimal baseline; no AOT execution claim,9.120939803309739,results/measure-full-native-kvm-20261030
+workspace-restart,make test,interrupted: operator-reported storage restart; old process absent and no exit receipt; no completion verdict,,results/measure-development/workspace-restart-20261030.json
+post-restart-before-dependencies,make test,failed: restored Python environment lacks pytest,0.03584123123437166,results/measure-development/make-test-post-restart.log
+post-restart-dependencies,environment,restored declared requirements-test.txt in the Python environment used by Make,,results/measure-development/test-dependencies-post-restart.log
+post-restart-focused,unit,passed after restoring declared dependencies,2.24,results/measure-development/measure-post-restart-ready-controls.log
