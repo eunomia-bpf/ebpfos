@@ -134,5 +134,14 @@
     "kbuild": "results/rung1-minimal/link-config-restore-kbuild.log",
     "kvm": "results/rung1-minimal/link-config-restored-native-aot",
     "setup": "Prepared work directory configured with rung2 network fragment, then link-only requested saved rung1 native24 config and startup manifest."
+  },
+  "output_streams": {
+    "before_unit": "results/rung1-minimal/output-streams-before-unit.log",
+    "before_kvm": "results/rung1-minimal/output-streams-before-kvm",
+    "unit": "results/rung1-minimal/output-streams-fixed-unit.log",
+    "negative_kvm": "results/rung1-minimal/output-streams-fixed-negative-kvm",
+    "positive_kvm": "results/rung1-minimal/output-streams-fixed-positive-kvm",
+    "negative_setup": "Same stdout; each kernel prints its own /proc/version on stderr. Different native and AOT build versions must mismatch.",
+    "scope": "Output comparator only; startup AOT control, not full-source rung completion."
   }
 }

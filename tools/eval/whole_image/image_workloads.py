@@ -112,7 +112,7 @@ def run(config, raw, work):
                     row.update(returncode=status, nanoseconds='', operations=case.get('operations', ''),
                                ns_per_operation='', unit=case.get('unit', ''), coverage=config['coverage'])
                 data = read(name+'.stdout')
-                outputs[arm][name] = data
+                outputs[arm][name] = (data, read(name+'.stderr'))
                 if 'elapsed_column' in case or 'elapsed_field' in case:
                     timing = read(case['timing_csv']) if 'timing_csv' in case else data
                     reader = csv.DictReader if 'elapsed_field' in case else csv.reader
@@ -129,8 +129,11 @@ def run(config, raw, work):
                 comparison = dict(cycle=cycle)
                 if not aot:
                     comparison['arm'] = arm
+                native_out, native_err = outputs['native'][case['name']]
+                linked_out, linked_err = outputs[arm][case['name']]
                 comparison.update(workload=case['name'],
-                                  matched=compare_output(case, outputs['native'][case['name']], outputs[arm][case['name']]))
+                                  matched=(compare_output(case, native_out, linked_out) and
+                                           native_err == linked_err))
                 if not aot:
                     comparison['coverage'] = config['coverage']
                 comparisons.append(comparison)

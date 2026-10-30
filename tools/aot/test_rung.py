@@ -47,7 +47,7 @@ def test_clock_requirement_follows_actual_workload(tmp_path, monkeypatch, timed)
         folder = raw/label
         folder.mkdir()
         for name, value in {'launch.rc':'0', 'busybox.rc':'0',
-                            'busybox.stdout':'ok,42\n'}.items():
+                            'busybox.stdout':'ok,42\n', 'busybox.stderr':''}.items():
             (folder/(name+'.gz')).write_bytes(gzip.compress(value.encode()))
     monkeypatch.setattr(boot, 'guest', guest)
     # The older shared boot tool also collected tiers; this test concerns

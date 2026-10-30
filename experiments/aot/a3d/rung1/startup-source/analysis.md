@@ -53,6 +53,7 @@ the normal verifier rejection and live-attachment requirements.
 | Backend-only re-emission | Retained terminal IR is reused; source failures and earlier raw diagnostics survive |
 | Current inline-assembly compiler on the minimal guest | Native/JIT value, memory, register and interrupt-state comparisons pass; module unloading is disabled |
 | Separate native and AOT KVM boots | BusyBox and virtio output matches |
+| Both workload output streams | Real KVM stderr-only difference is rejected; BusyBox, virtio and nonempty diagnostic parity pass |
 | Default transport without pagemap | Existing serial framing returns the original archive after RAM setup or helper failure |
 | Existing RAM transport | Pagemap-enabled KVM control returns the exact binary payload through QEMU memory |
 | Build-only source context | Normal verifier rejects the missing target; trusted JIT emits in the native context; live attachment still needs a target |
@@ -366,3 +367,14 @@ The actual build directory was configured with the network fragment, then
 linked the saved minimal startup manifest with its minimal config restored.
 Separate native/AOT KVM boots still match BusyBox and virtio output. This
 validates configuration switching, not a completed full-source boot rung.
+
+The shared boot comparator previously saved stderr without including it in the
+comparison. A negative control prints the same stdout in both boots and sends
+`/proc/version` to stderr. The native and startup AOT build versions differ;
+the old comparator incorrectly accepts them. The existing comparator now
+compares stderr exactly in addition to its existing stdout comparison, including
+when a timed workload selects stable stdout columns. Focused controls cover
+mismatches in either stream. Real KVM reruns reject the stderr-only difference
+and accept the ordinary BusyBox and virtio cases plus a matching nonempty
+stderr diagnostic. This repairs the output comparison; it does not establish
+full-source execution. Earlier comparisons checked stdout only.
