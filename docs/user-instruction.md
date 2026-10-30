@@ -1232,3 +1232,11 @@ Recorded 2026-10-30.
 - Every running task file was rewritten as one clean task that quotes the governing design text, removing stacked and conflicting instructions. The coordinator checks each dispatched task against the design documents.
 - A temporary lane, CONFORM, finds code that contradicts the design or AGENTS.md. CONFORM and CLEANUP list candidates; the coordinator approves them against the design, without operator approval; then the agent cleans them.
 - Full `make test` runs one at a time under a lock in the Makefile.
+
+> 另外, 代码是不是只有一套, 软件工程是不是也要改进? 不能各自做各自的代码, 代码模块功能不能重复.
+
+> (STORAGE, SECTION) 这两个先做. 先确保删掉旧的拒绝, 然后去实现机制.
+
+Recorded 2026-10-30.
+- AGENTS.md now requires one codebase with one implementation per function. Agents extend the owning module, never add parallel tools, and list module owners in docs/code-map.md, which CLEANUP writes.
+- STORAGE and SECTION go first, and each first deletes the old refusals on its path.
