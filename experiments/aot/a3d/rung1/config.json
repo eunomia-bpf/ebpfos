@@ -55,7 +55,7 @@
   "kernel_source_note": "Retained base and previously recorded published repairs, including trusted source context, source symbol aliases, native argument and record-frame support. Native object and actual source IR were captured together with the shared current producer; this is not a clean pinned kernel snapshot.",
   "trusted_descriptor_kernel_commit": "144c4299d070f54707fdc2e19041ca7a67c30684",
   "pic_aot_jit_kernel_commit": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9",
-  "compiler_note": "Frozen committed5c91 tools; matching native24 configured-source producer finished with outcomes retained in source_compilation. MEASURE consumes that existing result through the supplied-input recipe for packaging and build-time verification. Full-source export/link/boot remain open.",
+  "compiler_note": "Frozen5c91 configured-source producer and shared native-ABI packaging have completed. Pool/binding preparation is active through the supplied stage record; MEASURE resumes whole-source verifier/JIT export after it. Full-source link and boot remain open.",
   "export_kernel_image": "/workspaces/IMAGE-inputs/01-minimal-matched/native.bzImage",
   "export_kernel_config": "/workspaces/IMAGE-inputs/01-minimal-matched/kernel.config",
   "export_kernel_btf": "/workspaces/IMAGE-inputs/01-minimal-matched/native.vmlinux",
@@ -88,5 +88,6 @@
   "source_binding_file": "/workspaces/IMAGE-inputs/01-minimal-matched/full-bindings.csv",
   "full_export_manifest": "/workspaces/IMAGE-inputs/01-minimal-matched/full-export/manifest.json",
   "source_compilation_archive": "/workspaces/IMAGE-inputs/01-minimal-matched/source-compiled-and-extracted.tar.gz",
-  "source_compilation_recovery": "Extract the archive with tar -xzf ARCHIVE -C /var/tmp before reusing evicted node inputs. It preserves IMAGE/matched-compiled and compiler-source-kr_pn52p, including the absolute source.bc targets and backend logs."
+  "source_compilation_recovery": "Extract the archive with tar -xzf ARCHIVE -C /var/tmp before reusing evicted node inputs. It preserves IMAGE/matched-compiled and compiler-source-kr_pn52p, including the absolute source.bc targets and backend logs.",
+  "full_prepared_inputs": "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared"
 }

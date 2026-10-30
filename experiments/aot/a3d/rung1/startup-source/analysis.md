@@ -420,3 +420,17 @@ original node paths, including absolute source links; the current node inputs
 remain available. This preserves the actual result for MEASURE without a new
 extraction or native recapture. The archive check and recovery path are
 recorded in the rung configuration and run data.
+
+IMAGE has now run the shared full-cohort native-ABI packaging command using
+that same supplied-recipe stage record. It completed successfully, so the
+framework can resume from that record instead of repackaging it. The original
+source compiler and whole-batch verifier were not rerun. IMAGE is preparing
+the resulting pools and same-image bindings through the next shared stage.
+
+The focused source-packaging/reuse units pass. A KVM control takes every
+configured non-LTO C module from these new full-source packages and exports
+that complete startup class through the actual upstream verifier/JIT. This
+checks the new artifacts, not full-source admission or AOT boot. An initial
+control setup omitted its local entries.json and failed before guest launch;
+that raw setup error remains, and the corrected control supplies the file.
+Full-source pool completion, verifier/JIT export, linking and boot remain open.

@@ -60,3 +60,6 @@ image-matching-full-source,source-producer,completed: outcomes retained from eve
 image-supplied-full-handoff,unit,pass: supplied compiler results reach post stages without new compilation,results/rung1-minimal/supplied-full-handoff-unit.log
 image-supplied-full-handoff,KVM,pass: matched startup class exports with the handoff executable and guest settings; full-source admission pending,results/rung1-minimal/supplied-full-handoff-kvm
 image-matching-source-retention,input-retention,pass: closed source outputs and extracted inputs archived and readable; originals preserved,results/rung1-minimal/matching-full-source-archive.log
+image-full-source-packaging,prepare,pass: matching source result packaged with shared native ABI command and canonical stage receipt,results/measure-supplied-minimal-matched-20261030/01-minimal-package.log
+image-full-source-package-control,unit,pass: source packaging and supplied-result reuse controls,results/rung1-minimal/full-source-package-focused-unit.log
+image-full-source-startup-control,KVM,pass: configured non-LTO class from new packages reaches actual upstream verifier and JIT export; full-source admission pending,results/rung1-minimal/full-packaged-startup-control-fixed-kvm

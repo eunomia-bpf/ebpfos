@@ -168,5 +168,12 @@
     "scope": "MEASURE reuses the completed source attempt through shared post stages without recompiling. Focused KVM covers the startup class only."
   },
   "matching_full_source_archive": "/workspaces/IMAGE-inputs/01-minimal-matched/source-compiled-and-extracted.tar.gz",
-  "matching_full_source_archive_check": "results/rung1-minimal/matching-full-source-archive.log"
+  "matching_full_source_archive_check": "results/rung1-minimal/matching-full-source-archive.log",
+  "full_source_packages": {
+    "inputs": "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared",
+    "stage": "results/measure-supplied-minimal-matched-20261030/01-minimal-package-status.json",
+    "unit": "results/rung1-minimal/full-source-package-focused-unit.log",
+    "kvm": "results/rung1-minimal/full-packaged-startup-control-fixed-kvm",
+    "scope": "Package stage complete; new-package non-LTO class KVM control passes; pools active and full admission/boot pending."
+  }
 }
