@@ -45,7 +45,7 @@ def build(compiler, kernel_build, output, work):
     if not module.exists():
         module.symlink_to(ROOT / 'runtime/tests/inlineasm_codegen_control.c')
     (work / 'Makefile').write_text('obj-m += inlineasm_codegen_control.o\n'
-        f'ccflags-y += -I{ROOT / "runtime/tests"} -fno-omit-frame-pointer\n')
+        f'ccflags-y += -I{ROOT / "runtime/tests"} -fno-omit-frame-pointer -m80387\n')
     subprocess.run(['make', '-C', kernel_build, 'LLVM=-18', 'M=' + str(work),
                     'KBUILD_EXTRA_SYMBOLS=' + str(kernel_build / 'vmlinux.symvers'),
                     'modules'], check=True)

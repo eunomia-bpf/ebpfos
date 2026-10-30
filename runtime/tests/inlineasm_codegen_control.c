@@ -33,6 +33,7 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 	struct inlineasm_input native, compiled;
 	struct bpf_prog *program;
 	unsigned long before, after;
+	unsigned short native_stack, compiled_stack;
 	register unsigned long rb asm("rbx") = 0x1111222233334444UL;
 	register unsigned long r12 asm("r12") = 0x123456789abcdef0UL;
 	register unsigned long r13 asm("r13") = 0x2222333344445555UL;
@@ -55,16 +56,19 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 	/* Test context for the original source's vector operations, shared by
 	 * the native oracle and JIT invocation. This is not a program adapter.
 	 */
-	kernel_fpu_begin();
+	kernel_fpu_begin_mask(KFPU_387 | KFPU_MXCSR);
 	request.native = (u32)cases[index].function(&native);
+	asm volatile("fnstsw %0" : "=a"(native_stack) : : "memory");
 	asm volatile("pushfq; popq %0" : "=r"(before));
 	asm volatile("" : "+r"(rb), "+r"(r12), "+r"(r13), "+r"(r14), "+r"(r15));
 	request.actual = bpf_prog_run(program, &compiled);
+	asm volatile("fnstsw %0" : "=a"(compiled_stack) : : "memory");
 	asm volatile("" : "+r"(rb), "+r"(r12), "+r"(r13), "+r"(r14), "+r"(r15));
 	asm volatile("pushfq; popq %0" : "=r"(after));
 	kernel_fpu_end();
 	request.registers_match = rb == 0x1111222233334444UL && r12 == 0x123456789abcdef0UL &&
-		r13 == 0x2222333344445555UL && r14 == 0x3333444455556666UL && r15 == 0x4444555566667777UL;
+		r13 == 0x2222333344445555UL && r14 == 0x3333444455556666UL && r15 == 0x4444555566667777UL &&
+		!((native_stack ^ compiled_stack) & 0x3800);
 	request.irq_match = !((before ^ after) & 512);
 	migrate_enable();
 	request.memory_match = !memcmp(&native, &compiled, sizeof(native));

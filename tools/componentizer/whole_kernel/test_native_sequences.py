@@ -15,6 +15,10 @@ HEADER = struct.Struct('<IIHH7I4H4I')
      'intentional native assembler rejection'),
     ('', 'i64', 'call void asm sideeffect "nop", "~{not_a_native_register}"()\n ret i64 0',
      'unsupported clobber {not_a_native_register}'),
+    ('', 'i64', '%v = call double asm sideeffect "fld1", "=f"()\n ret i64 0',
+     'x87 outputs need fixed stack registers'),
+    ('', 'i64', '%v = call double asm sideeffect "fld $1", "={st},{st(1)}"(double 1.0)\n ret i64 0',
+     'x87 stack inputs and outputs must be contiguous'),
     ('declare ptr @llvm.frameaddress.p0(i32 immarg)', 'ptr',
      '%frame = call ptr @llvm.frameaddress.p0(i32 1)\n ret ptr %frame',
      'unimplemented opcode:'),
@@ -130,6 +134,26 @@ def compile_fixture(tmp_path):
     return result, ordinary
 
 
+def test_extended_integer_asm_carrier(tmp_path):
+    compiler = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
+    if not compiler:
+        pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN to the C6 LLVM BPF target')
+    source, output = tmp_path/'extended.ll', tmp_path/'extended.o'
+    source.write_text('''target triple = "bpf"
+target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
+define void @identity(ptr %input,ptr %output) {
+ %v=load x86_fp80,ptr %input
+ %r=call x86_fp80 asm sideeffect "", "=r,0"(x86_fp80 %v) #0
+ store x86_fp80 %r,ptr %output
+ ret void
+}
+attributes #0 = { "bpf.asm" }
+''')
+    subprocess.run([compiler, source, '-o', output], check=True)
+    image = ELF(output, machine=247)
+    assert not any(s.name == '.bpf.native' for s in image.sections)
+
+
 def test_backend_native_sequences(tmp_path):
     rows, ordinary = compile_fixture(tmp_path)
     assert set(rows) == {'barrier', 'static_key', 'irq_save', 'irq_restore', 'cpuid',
@@ -154,7 +178,10 @@ def test_backend_native_sequences(tmp_path):
                          'vector_words', 'float_value', 'double_value',
                          'fixed_vector_value', 'mmx_value', 'wide_vector_value',
                          'early_vector_value', 'byte_vector_value', 'zmm_value',
-                         'evex_value', 'repeated_vector_inputs', 'equivalent_vector_inputs'}
+                         'evex_value', 'repeated_vector_inputs', 'equivalent_vector_inputs',
+                         'x87_abs', 'x87_add', 'x87_generic', 'x87_push',
+                         'x87_alias_outputs', 'x87_extended', 'x87_extended_goto',
+                         'x87_repeated_extended'}
     text = lambda name: rows[name]['sections']['.text'].data
     assert text('native_non_gpr_clobbers') == bytes.fromhex('660fefc0')
     assert text('native_non_gpr_clobbers_intel') == text('native_non_gpr_clobbers')
@@ -178,6 +205,12 @@ def test_backend_native_sequences(tmp_path):
     assert len(rows['repeated_vector_inputs']['bindings']) == 20
     assert len(text('repeated_vector_inputs')) in (5, 6)  # one MOVD and the source NOP
     assert text('equivalent_vector_inputs') == text('repeated_vector_inputs')
+    assert bytes.fromhex('d9e1') in text('x87_abs')
+    assert bytes.fromhex('dec1') in text('x87_add')
+    assert bytes.fromhex('d8c1') in text('x87_generic')
+    assert bytes.fromhex('d9c0') in text('x87_push')
+    assert bytes.fromhex('d9eb') in text('x87_alias_outputs')
+    assert len(rows['x87_extended_goto']['targets']) == 1
     for name in ('constraint_column_register', 'constraint_column_range'):
         # An invalid immediate in the first column selects the second column
         # for the output too: x86 DX is BPF R3, not the first column's AX/R0.

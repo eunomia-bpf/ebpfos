@@ -60,7 +60,7 @@ carriers and the existing native sequence. Fixed registers, ties, early
 clobbers, byte lanes and both goto paths pass unit/native KVM controls in
 `results/asm/vector-operands-complete-kvm/`. Wider/MMX/extended bindings have
 object checks, not execution credit. Ordinary function ABI decomposition is
-unchanged; x87 stack constraints and scalable vectors remain backend limits.
+unchanged; scalable vectors remain a backend limit.
 The equivalent-input fix avoids needless extended registers and ISA changes;
 its raw object diagnostic was not executed. New runner extracts are in
 `operand-results.csv` so the earlier CSV remains within its file-size rule.
@@ -82,3 +82,10 @@ suite. The coordinator runs it centrally each hour and routes regressions to
 their originating lane, which fixes them first. Host controls ran during shared
 pipeline consolidation; that common command module has since landed as
 `08f70a567c`. Whole-image acceptance still belongs to MEASURE.
+
+X87 stack constraints now use the same transport, with tied/popped inputs,
+typed aliases and padded extended carriers. Standard SSA/CFG utilities
+restore extended results across asm-goto PHIs. Focused unit and real KVM
+controls pass, including complete memory, caller stack position, registers,
+IRQ and unload. Final raw: `results/asm/x87-stack-kvm/`. Only the native test
+module enables x87 and initializes the test context; no product ABI/helper.

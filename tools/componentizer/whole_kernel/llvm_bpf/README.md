@@ -109,3 +109,9 @@ callee-saved registers and interrupt state in KVM. It also exercises dynamic
 jump labels, alternatives, exception recovery and arbitrary shared ELF sections.
 Its input adapter preserves every function body and retargets the fixture's
 scalar ABI. This is a focused compiler test; MEASURE owns coverage reporting.
+
+X87 stack constraints use the same native sequence, including implicitly
+popped/tied inputs, typed aliases and extended results. Non-power-of-two
+floating values use padded integer carriers and standard SSA/CFG restoration
+on every asm-goto edge. Ordinary BPF-asm carriers share that normalization.
+No runtime context helper or function-entry ABI is introduced.

@@ -431,3 +431,63 @@ define void @equivalent_vector_inputs(ptr %input) {
  call void asm sideeffect "nop", "v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v"(float %v0,float %v1,float %v2,float %v3,float %v4,float %v5,float %v6,float %v7,float %v8,float %v9,float %v10,float %v11,float %v12,float %v13,float %v14,float %v15,float %v16,float %v17,float %v18,float %v19)
  ret void
 }
+
+define void @x87_abs(ptr %input,ptr %output) {
+ %v=load double,ptr %input
+ %r=call double asm sideeffect "fabs", "={st},0"(double %v)
+ store double %r,ptr %output
+ ret void
+}
+define void @x87_add(ptr %left,ptr %right,ptr %output) {
+ %a=load double,ptr %left
+ %b=load double,ptr %right
+ %r=call double asm sideeffect "faddp", "={st},0,{st(1)},~{st(1)}"(double %a,double %b)
+ store double %r,ptr %output
+ ret void
+}
+define void @x87_generic(ptr %left,ptr %right,ptr %output) {
+ %a=load double,ptr %left
+ %b=load double,ptr %right
+ %r=call double asm sideeffect "fadd $2,$0", "=&{st},0,f"(double %a,double %b)
+ store double %r,ptr %output
+ ret void
+}
+define void @x87_push(ptr %input,ptr %output) {
+ %a=load double,ptr %input
+ %r=call double asm sideeffect "fld $1", "=&{st},f"(double %a)
+ store double %r,ptr %output
+ ret void
+}
+define void @x87_alias_outputs(ptr %output) {
+ %r=call {float,double} asm sideeffect "fldpi", "={st},={st}"()
+ %a=extractvalue {float,double} %r,0
+ %b=extractvalue {float,double} %r,1
+ store float %a,ptr %output
+ %p=getelementptr i8,ptr %output,i64 8
+ store double %b,ptr %p
+ ret void
+}
+define void @x87_extended(ptr %input,ptr %output) {
+ %a=load x86_fp80,ptr %input
+ %r=call x86_fp80 asm sideeffect "fabs", "={st},0"(x86_fp80 %a)
+ store x86_fp80 %r,ptr %output
+ ret void
+}
+define void @x87_extended_goto(ptr %input,ptr %output,i64 %flag) {
+entry:
+ %a=load x86_fp80,ptr %input
+ %r=callbr x86_fp80 asm sideeffect "fabs; testq $$1,$2; jnz ${3:l}", "={st},0,r,!i,~{flags}"(x86_fp80 %a,i64 %flag)
+ to label %fallthrough [label %join]
+fallthrough:
+ br label %join
+join:
+ %v=phi x86_fp80 [%r,%entry],[%r,%fallthrough]
+ store x86_fp80 %v,ptr %output
+ ret void
+}
+
+define void @x87_repeated_extended(ptr %input) {
+ %v=load x86_fp80,ptr %input
+ call void asm sideeffect "nop", "f,f,f,f,f,f,f,f,f,f"(x86_fp80 %v,x86_fp80 %v,x86_fp80 %v,x86_fp80 %v,x86_fp80 %v,x86_fp80 %v,x86_fp80 %v,x86_fp80 %v,x86_fp80 %v,x86_fp80 %v)
+ ret void
+}

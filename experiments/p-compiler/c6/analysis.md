@@ -137,10 +137,28 @@ remain authoritative. Input bytes and relocations do not change. Bitcode stays
 with the native linker; section placement can read stripped BTF ELF inputs
 without requiring a symbol table. This rule covers native and compiled inputs.
 
+The transport now handles x87 stack operands. It loads declared inputs in
+stack order, accounts for tied results and implicitly popped inputs, saves
+each distinct result at extended precision, drops unused inputs and converts
+typed aliases independently. Extended floating values use padded integer
+carriers with their original width retained. Standard CFG and SSA utilities
+restore extended results on every asm-goto edge, including PHI uses. The same
+normalization fixes the escaped BPF-asm extended carrier that crashed LLVM;
+repeated extended inputs share their conversion.
+
+The native test module enables x87 with `-m80387`. Its existing FPU test
+context initializes x87 and MXCSR. Caller-state comparisons now include the
+x87 stack position. Finite arithmetic, sine/cosine, status reads, aliased
+outputs and extended values on both goto paths match native, including bytes
+outside the extended payload. No product helper, wrapper or ABI is added.
+
 ## Results
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| x87 layouts, extended PHI/goto restoration and ordinary integer carriers | Pass | `results/asm/x87-patch-unit.log` |
+| Rejected x87 layouts retain whole-function compiler outcomes | Pass | `results/asm/x87-rejections-unit.log` |
+| Native x87 arithmetic, stack effects, typed aliases and extended goto values | Match; full memory, caller stack position, registers, IRQ and unload pass | `results/asm/x87-stack-kvm/run/` |
 | Floating-point/vector bit carriers, packed byte lanes, fixed/wide bindings and repeated/equivalent inputs | Pass | `results/asm/vector-operands-alias-unit.log` |
 | Shared C scalar bit patterns, vector arithmetic, early clobbers and both goto paths | Match; full memory, saved registers, IRQ and unload pass | `results/asm/vector-operands-complete-kvm/run/` |
 | Advanced vector native C acceptance | Accepted; object checks only | `results/asm/vector-operands-native-wide.json` |
@@ -218,6 +236,19 @@ native control also hit Clang's high-byte/REX encoding error, retained in
 
 ## Limits
 
+The x87 controls use finite inputs under the initialized, masked test context;
+arbitrary rounding modes, unmasked traps and mixed x87/MMX contexts are not
+proved. Native probes reject a generic stack output, a hole in fixed inputs
+and an incompatible integer tie (`x87-native-probes.json`); no gain is claimed
+for them. The old route rejected a stack operand (`x87-before.json`) and its
+direct extended integer carrier crashed LLVM (`x87-f80-carrier-before.json`).
+Padded transport avoids that unsupported coercion. The first native module
+build failed because kernel flags disabled long-double support, and an
+attempted positive return-ABI spelling was unsupported. Neither attempt ran a
+guest. The corrected native flag, context and final caller-state comparison
+pass. The saved patch rebuild and unit evidence are in
+`x87-patch-{configure,build,unit}.log`; raw execution is `x87-stack-kvm/run/`.
+
 The old backend rejects a native-accepted XMM clobber; the retained empty
 clobber probe emits ordinary BPF without a native record
 (`non-gpr-clobber-before.json`). Native C vector/MMX and contiguous x87 clobber
@@ -237,8 +268,8 @@ The program bodies are trusted eBPF. MEASURE alone measures the configured image
 this report makes no coverage claim.
 
 Floating-point and vector asm values are carried as bits, without ordinary
-floating-point arithmetic lowering or a new SSE function-entry ABI. The x87
-stack constraints and scalable vectors remain separate backend limitations.
+floating-point arithmetic lowering or a new floating-point function-entry ABI.
+Scalable vectors and remaining register-allocation cases remain backend limits.
 LLVM may still fail to allocate a carrier group; this is an actual backend
 decision. The first vector-word trial exposed the difference between lane
 expansion and packed words (`vector-operands-unit.log`); the target split/join
@@ -302,3 +333,7 @@ pushes work again and the earlier root and kernel commits are published. Pull
 still cannot rebase across the shared dirty checkout; current publication logs
 are `results/asm/backend-outcomes-{pull,push,kernel-push}.log`. The earlier
 credential failures remain in the historical raw logs.
+
+The x87 milestone passes rebuilt-patch unit controls and the final native KVM
+comparison in `results/asm/x87-stack-kvm/`, using the same build and prepared
+guest. No whole-image gain or general floating-point ABI is claimed.

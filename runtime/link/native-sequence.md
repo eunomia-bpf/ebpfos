@@ -46,6 +46,11 @@ the source lane width. The embedded native moves transfer those words to the
 selected SIMD register and capture its outputs on every exit; wider transfers
 use ordinary private LLVM spill storage. These are operand transfers, with no
 change to the record layout or the ordinary function-entry ABI.
+x87 operands use these same rows, with their extended width retained while
+LLVM uses padded carriers. Native stack inputs are loaded and distinct
+outputs captured at extended precision; typed aliases round independently.
+Tied/popped inputs and unused stack entries are consumed on every exit.
+Source FPU-context obligations remain unchanged.
 BPF masks use register numbers as bit positions. The mapping is
 `0:rax, 1:rdi, 2:rsi, 3:rdx, 4:rcx, 5:r8, 6:rbx, 7:r13,
 8:r14, 9:r15, 10:rbp, 11:rsp, 12:r9, 14:rbp`. Registers 11/14

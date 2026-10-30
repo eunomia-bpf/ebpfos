@@ -93,7 +93,7 @@
 
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
-@@ -0,0 +1,884 @@
+@@ -0,0 +1,1098 @@
 +//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
 +// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -129,6 +129,8 @@
 +#include "llvm/Support/JSON.h"
 +#include "llvm/Support/SourceMgr.h"
 +#include "llvm/Support/TargetSelect.h"
++#include "llvm/Transforms/Utils/BasicBlockUtils.h"
++#include "llvm/Transforms/Utils/SSAUpdater.h"
 +#include <array>
 +#include <map>
 +#include <set>
@@ -212,7 +214,8 @@
 +  unsigned File, Bits, Count;
 +  int Fixed=-1;
 +  std::string name(unsigned N) const {
-+    return std::string(File?"mm":Bits<=128?"xmm":Bits<=256?"ymm":"zmm")+
++    if (File==2) return N?"st("+std::to_string(N)+")":"st";
++    return std::string(File==1?"mm":Bits<=128?"xmm":Bits<=256?"ymm":"zmm")+
 +           std::to_string(N);
 +  }
 +};
@@ -221,8 +224,16 @@
 +    return NativeValueRegister{0,Width<=128?128u:Width<=256?256u:512u,
 +                               Code=="v" && Width>256?32u:16u,Code=="Yz"?0:-1};
 +  if (Code=="y") return NativeValueRegister{1,64,8};
++  if (Code=="f" || Code=="t" || Code=="u")
++    return NativeValueRegister{2,80,8,Code=="t"?0:Code=="u"?1:-1};
 +  if (!Code.consume_front("{") || !Code.consume_back("}")) return std::nullopt;
 +  std::string Lower=Code.lower();Code=Lower;
++  if (Code=="st") return NativeValueRegister{2,80,8,0};
++  if (Code.consume_front("st(") && Code.consume_back(")")) {
++    unsigned N;
++    if (!Code.getAsInteger(10,N) && N<8) return NativeValueRegister{2,80,8,int(N)};
++    return std::nullopt;
++  }
 +  unsigned File=0,Bits;
 +  if (Code.consume_front("xmm")) Bits=128;
 +  else if (Code.consume_front("ymm")) Bits=256;
@@ -232,6 +243,112 @@
 +  unsigned N,Count=File?8:32;
 +  if (Code.getAsInteger(10,N) || N>=Count) return std::nullopt;
 +  return NativeValueRegister{File,Bits,Count,int(N)};
++}
++std::string transferKey(StringRef Name,unsigned Width) {
++  return Name.starts_with("st")?Name.str()+":"+std::to_string(Width):Name.str();
++}
++// LLVM's generic inline-asm coercion only has simple integer MVTs. Preserve
++// an extended floating value in a padded integer, then restore its source
++// type on every edge using the standard CFG and SSA utilities.
++CallBase *normalizeExtendedValues(CallBase &Call,InlineAsm &Asm) {
++  auto *Original=Asm.getFunctionType();auto &C=Call.getContext();
++  auto carrier=[&](Type *T)->Type * {
++    if (T->isFloatingPointTy() && !isPowerOf2_64(typeWidth(T)))
++      return IntegerType::get(C,PowerOf2Ceil(typeWidth(T)));
++    return T;
++  };
++  Type *OldReturn=Original->getReturnType(),*NewReturn=carrier(OldReturn);
++  if (auto *S=dyn_cast<StructType>(OldReturn)) {
++    SmallVector<Type *,4> Fields;
++    for (Type *T:S->elements()) Fields.push_back(carrier(T));
++    if (!std::equal(Fields.begin(),Fields.end(),S->element_begin()))
++      NewReturn=StructType::get(C,Fields,S->isPacked());
++  }
++  bool Changed=NewReturn!=OldReturn;
++  for (Value *V:Call.args()) Changed|=carrier(V->getType())!=V->getType();
++  if (!Changed) return nullptr;
++  SmallVector<Metadata *,8> Widths;
++  unsigned Argument=0,Output=0;
++  for (const auto &Constraint:Asm.ParseConstraints()) {
++    if (Constraint.Type==InlineAsm::isClobber) continue;
++    unsigned Width=0;
++    if (Constraint.Type!=InlineAsm::isLabel) {
++      Type *T;
++      if (Constraint.Type==InlineAsm::isOutput && !Constraint.isIndirect)
++        T=OldReturn->isStructTy()?OldReturn->getStructElementType(Output++):OldReturn;
++      else T=Call.getArgOperand(Argument++)->getType();
++      Width=Constraint.isIndirect?64:typeWidth(T);
++    }
++    Widths.push_back(ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(C),Width)));
++  }
++  IRBuilder<> B(&Call);
++  SmallVector<Value *,8> Arguments;
++  SmallVector<Type *,8> Parameters;
++  std::map<Value *,Value *> Converted;
++  for (Type *T:Original->params()) Parameters.push_back(carrier(T));
++  for (Value *V:Call.args()) {
++    Type *T=carrier(V->getType());
++    if (T!=V->getType()) {
++      auto *&Bits=Converted[V];
++      if (!Bits) Bits=B.CreateZExt(B.CreateBitCast(V,IntegerType::get(C,typeWidth(V->getType()))),T);
++      V=Bits;
++    }
++    Arguments.push_back(V);
++  }
++  auto *FT=FunctionType::get(NewReturn,Parameters,Original->isVarArg());
++  auto *NewAsm=InlineAsm::get(FT,Asm.getAsmString(),Asm.getConstraintString(),
++      Asm.hasSideEffects(),Asm.isAlignStack(),Asm.getDialect(),Asm.canThrow());
++  SmallVector<OperandBundleDef,2> Bundles;Call.getOperandBundlesAsDefs(Bundles);
++  CallBase *New;
++  if (auto *Branch=dyn_cast<CallBrInst>(&Call)) {
++    SmallVector<BasicBlock *,4> Destinations(Branch->getIndirectDests());
++    New=B.CreateCallBr(FT,NewAsm,Branch->getDefaultDest(),Destinations,Arguments,Bundles);
++  } else if (auto *Invoke=dyn_cast<InvokeInst>(&Call))
++    New=B.CreateInvoke(FT,NewAsm,Invoke->getNormalDest(),Invoke->getUnwindDest(),Arguments,Bundles);
++  else {
++    auto *Plain=B.CreateCall(FT,NewAsm,Arguments,Bundles);
++    Plain->setTailCallKind(cast<CallInst>(Call).getTailCallKind());New=Plain;
++  }
++  New->setCallingConv(Call.getCallingConv());New->setAttributes(Call.getAttributes());
++  New->copyMetadata(Call);New->setDebugLoc(Call.getDebugLoc());
++  New->setMetadata("bpf.native.widths",MDNode::get(C,Widths));
++  if (OldReturn==NewReturn) {
++    if (!OldReturn->isVoidTy()) Call.replaceAllUsesWith(New);
++    Call.eraseFromParent();return New;
++  }
++  auto restore=[&](IRBuilder<> &Builder)->Value * {
++    auto convert=[&](Value *V,Type *T) {
++      if (V->getType()==T) return V;
++      return Builder.CreateBitCast(Builder.CreateTrunc(V,IntegerType::get(C,typeWidth(T))),T);
++    };
++    if (auto *S=dyn_cast<StructType>(OldReturn)) {
++      Value *Result=PoisonValue::get(S);
++      for (unsigned I=0;I<S->getNumElements();++I)
++        Result=Builder.CreateInsertValue(Result,convert(Builder.CreateExtractValue(New,I),S->getElementType(I)),I);
++      return Result;
++    }
++    return convert(New,OldReturn);
++  };
++  auto *Proxy=new FreezeInst(PoisonValue::get(OldReturn),"asm.original",New);
++  Call.replaceAllUsesWith(Proxy);Call.eraseFromParent();
++  if (!New->isTerminator()) {
++    B.SetInsertPoint(New->getNextNode());Proxy->replaceAllUsesWith(restore(B));
++  } else {
++    SSAUpdater SSA;SSA.Initialize(OldReturn,"asm.restored");
++    SmallVector<BasicBlock *,4> Destinations;
++    if (auto *Invoke=dyn_cast<InvokeInst>(New)) Destinations.push_back(Invoke->getNormalDest());
++    else for (unsigned I=0;I<New->getNumSuccessors();++I) Destinations.push_back(New->getSuccessor(I));
++    SmallPtrSet<BasicBlock *,4> Seen;
++    for (auto *Dest:Destinations) if (Seen.insert(Dest).second) {
++      unsigned Index=0;while (New->getSuccessor(Index)!=Dest) ++Index;
++      auto *Edge=SplitKnownCriticalEdge(New,Index,CriticalEdgeSplittingOptions().setMergeIdenticalEdges(),"asm.bits");
++      B.SetInsertPoint(Edge->getTerminator());SSA.AddAvailableValue(Edge,restore(B));
++    }
++    SmallVector<Use *,8> Uses;for (Use &U:Proxy->uses()) Uses.push_back(&U);
++    for (Use *U:Uses) SSA.RewriteUse(*U);
++    SSA.UpdateDebugValues(Proxy);
++  }
++  Proxy->eraseFromParent();return New;
 +}
 +// Serialize original operand widths and effects before SelectionDAG coerces
 +// narrow values and turns x86 constraints into target-register constraints.
@@ -304,11 +421,14 @@
 +void prepare(CallBase &Call, InlineAsm &Asm,
 +             std::array<AllocaInst *,4> &HighStorage,
 +             std::map<std::string,AllocaInst *> &ValueStorage) {
++  if (auto *New=normalizeExtendedValues(Call,Asm)) {
++    prepare(*New,*cast<InlineAsm>(New->getCalledOperand()),HighStorage,ValueStorage);return;
++  }
 +  auto Constraints=Asm.ParseConstraints();
 +  selectAlternatives(Constraints,Call);
 +  json::Array Widths, Properties, PhysicalOperands, NativeClobbers, ValueOperands;
-+  std::array<uint64_t,2> ValueClobbers{},ValueInputs{},ValueOutputs{},ValueEarly{},
-+                         FixedInputs{},FixedOutputs{},FixedEarly{};
++  std::array<uint64_t,3> ValueClobbers{},ValueInputs{},ValueOutputs{},ValueEarly{},
++                         FixedInputs{},FixedOutputs{},FixedEarly{},ValueTied{};
 +  std::map<std::pair<unsigned,Value *>,unsigned> InputValues;
 +  auto inputBits=[&](Value *V) {
 +    SmallPtrSet<Value *,8> Seen;
@@ -338,19 +458,24 @@
 +                       unsigned Width,Value *Input) {
 +    Input=inputBits(Input);
 +    if (Width>R.Bits) fail("value is wider than its native register");
-+    unsigned F=R.File,N=0;uint64_t Used=ValueClobbers[F];
++    unsigned F=R.File,N=0;
++    if (F==2 && C.Type==InlineAsm::isOutput && R.Fixed<0)
++      fail("x87 outputs need fixed stack registers");
++    uint64_t Clobbers=F==2?0:ValueClobbers[F];
++    uint64_t Early=F==2?(ValueEarly[F]&ValueTied[F]):(ValueEarly[F]|FixedEarly[F]);
++    uint64_t Used=Clobbers;
 +    if (C.Type==InlineAsm::isOutput) {
 +      Used|=ValueOutputs[F]|FixedOutputs[F];
 +      if (C.isEarlyClobber || C.hasMatchingInput()) Used|=ValueInputs[F]|FixedInputs[F];
-+    } else Used|=ValueInputs[F]|FixedInputs[F]|ValueEarly[F]|FixedEarly[F];
++    } else Used|=ValueInputs[F]|FixedInputs[F]|Early;
 +    auto Same=InputValues.find({F,Input});
 +    if (C.Type==InlineAsm::isInput && R.Fixed<0 && Same!=InputValues.end() &&
 +        Same->second<R.Count &&
-+        !((ValueClobbers[F]|ValueEarly[F]|FixedEarly[F])&(uint64_t(1)<<Same->second))) {
++        !((Clobbers|Early)&(uint64_t(1)<<Same->second))) {
 +      N=Same->second;
 +    } else if (R.Fixed>=0) {
 +      N=R.Fixed;
-+      if (ValueClobbers[F]&(uint64_t(1)<<N)) fail("native operand overlaps a clobber");
++      if (Clobbers&(uint64_t(1)<<N)) fail("native operand overlaps a clobber");
 +    } else {
 +      while (N<R.Count && (Used&(uint64_t(1)<<N))) ++N;
 +      if (N==R.Count) fail("cannot allocate native assembly register operands");
@@ -358,7 +483,7 @@
 +    uint64_t Bit=uint64_t(1)<<N;
 +    if (C.Type==InlineAsm::isOutput) {
 +      ValueOutputs[F]|=Bit;
-+      if (C.hasMatchingInput()) ValueInputs[F]|=Bit;
++      if (C.hasMatchingInput()) {ValueInputs[F]|=Bit;ValueTied[F]|=Bit;}
 +      if (C.isEarlyClobber) ValueEarly[F]|=Bit;
 +    } else {ValueInputs[F]|=Bit;InputValues[{F,Input}]=N;}
 +    return R.name(N);
@@ -409,6 +534,8 @@
 +      Input=Call.getArgOperand(Argument++);Ty=Input->getType();
 +    }
 +    unsigned Width=C.isIndirect?64:typeWidth(Ty);
++    if (auto *Saved=Call.getMetadata("bpf.native.widths"))
++      Width=mdconst::extract<ConstantInt>(Saved->getOperand(Operand))->getZExtValue();
 +    Widths.push_back(Width);
 +    unsigned Property=(C.Type==InlineAsm::isOutput?2:1) | (C.hasMatchingInput()?5:0) | (C.isEarlyClobber?8:0) | (C.isIndirect?16:0);
 +    auto Choice=selectCode(C,Input);
@@ -503,20 +630,28 @@
 +  }
 +  json::Object ValueSlots;
 +  unsigned SourceOperands=ValueOperands.size();
-+  for (unsigned N=0;N<SourceOperands;++N) {
-+    auto Name=ValueOperands[N].getAsString().value_or("");
-+    if (Name.empty() || Widths[N].getAsInteger().value()<=64 || ValueSlots.get(Name)) continue;
++  auto addValueSlot=[&](StringRef Name,unsigned Width) {
++    auto Key=transferKey(Name,Width);
++    if (ValueSlots.get(Key)) return;
 +    auto R=valueRegister("{"+Name.str()+"}",0).value();
-+    auto *&Slot=ValueStorage[Name.str()];
++    auto *&Slot=ValueStorage[Key];
 +    if (!Slot) {
-+      Slot=Entry.CreateAlloca(ArrayType::get(Entry.getInt64Ty(),R.Bits/64),nullptr,"asm.value.transfer");
++      Slot=Entry.CreateAlloca(ArrayType::get(Entry.getInt64Ty(),divideCeil(R.Bits,64u)),nullptr,"asm.value.transfer");
 +      Slot->setAlignment(Align(8));
 +    }
-+    ValueSlots[Name]=Operand++;
++    ValueSlots[Key]=Operand++;
 +    SlotArguments.push_back({Arguments.size(),Slot->getAllocatedType()});
 +    Arguments.push_back(Slot);ParameterTypes.push_back(Slot->getType());
 +    append("*m");Widths.push_back(64);Properties.push_back(17);
 +    PhysicalOperands.push_back(-1);ValueOperands.push_back("");
++  };
++  for (unsigned N=0;N<SourceOperands;++N) {
++    std::string Name=ValueOperands[N].getAsString().value_or("").str();
++    if (Name.empty()) continue;
++    unsigned Width=Widths[N].getAsInteger().value();
++    bool Stack=StringRef(Name).starts_with("st");
++    if (Width>64 || Stack) addValueSlot(Name,Width);
++    if (Stack && (Properties[N].getAsInteger().value()&2)) addValueSlot(Name,80);
 +  }
 +  if (HighRegisters && !(Flags&2)) {Flags|=2;clobber("~{memory}");}
 +  if (!ValueSlots.empty() && !(Flags&2)) {Flags|=2;clobber("~{memory}");}
@@ -525,6 +660,7 @@
 +      {"physical",std::move(PhysicalOperands)}, {"flags",Flags},
 +      {"high_slots",std::move(HighSlots)},
 +      {"value_registers",std::move(ValueOperands)}, {"value_slots",std::move(ValueSlots)},
++      {"x87_pops",ValueClobbers[2]},
 +      {"clobbers",PhysicalClobbers}, {"scratch",Scratch},
 +      {"native_clobbers",std::move(NativeClobbers)},
 +      {"intel",Asm.getDialect()==InlineAsm::AD_Intel}, {"epilogue",Suffix}};
@@ -680,6 +816,9 @@
 +    for (Instruction &I:make_early_inc_range(instructions(F))) {
 +      auto *Call=dyn_cast<CallBase>(&I);
 +      auto *Asm=Call?dyn_cast<InlineAsm>(Call->getCalledOperand()):nullptr;
++      if (Asm) if (auto *New=normalizeExtendedValues(*Call,*Asm)) {
++        Call=New;Asm=cast<InlineAsm>(Call->getCalledOperand());Changed=true;
++      }
 +      if (!Asm || !Call->hasFnAttr("bpf.native-asm") || StringRef(Asm->getAsmString()).starts_with(Prefix)) continue;
 +      if (M.getDataLayout().isBigEndian()) fail("native x86 sequences require little-endian BPF");
 +      prepare(*Call,*Asm,HighStorage,ValueStorage);Changed=true;
@@ -783,6 +922,12 @@
 +      auto Name=ValueRegisters?(*ValueRegisters)[N].getAsString().value_or(""):StringRef();
 +      if (!Name.empty()) {
 +        std::string Register=Name.str();
++        if (Name.starts_with("st")) {
++          if (Modifier=="y" && Name=="st") Register="st(0)";
++          else if (!Modifier.empty() && Modifier!="V" && Modifier!="y")
++            fail("unsupported x87 register modifier "+Modifier);
++          return Intel || Modifier=="V"?Register:"%"+Register;
++        }
 +        if (!Modifier.empty() && Modifier!="V") {
 +          if (Name.starts_with("mm") || (Modifier!="x" && Modifier!="t" && Modifier!="g"))
 +            fail("unsupported native value register modifier "+Modifier);
@@ -858,6 +1003,10 @@
 +  };
 +  std::string SourceBody=expand(Line.second);
 +  std::string Setup,Finish,HighStores,HighLoads,ValueSetup,ValueStores,ValueLoads;
++  std::string StackSetup,StackStores,StackLoads;
++  std::map<unsigned,unsigned> StackInputs;
++  std::map<unsigned,SmallVector<unsigned,2>> StackOutputs;
++  uint64_t StackTied=0;
 +  std::set<std::pair<std::string,unsigned>> ValueInputsCopied;
 +  auto move=[&](StringRef Opcode,StringRef From,StringRef To) {
 +    return Opcode.str()+" "+(Intel?To.str()+","+From.str():From.str()+","+To.str())+"\n";
@@ -867,6 +1016,18 @@
 +    if (Name.empty()) continue;
 +    const auto &O=Operands[N];unsigned Width=(*Widths)[N].getAsInteger().value();
 +    if (O.Flag.isRegUseKind() && !ValueInputsCopied.insert({Name.str(),Width}).second) continue;
++    if (Name.starts_with("st")) {
++      auto R=valueRegister("{"+Name.str()+"}",Width).value();
++      if (O.Flag.isRegUseKind()) {
++        auto I=StackInputs.find(R.Fixed);
++        if (I==StackInputs.end() || Width>(*Widths)[I->second].getAsInteger().value())
++          StackInputs[R.Fixed]=N;
++      } else {
++        StackOutputs[R.Fixed].push_back(N);
++        if ((*Properties)[N].getAsInteger().value()&4) StackTied|=uint64_t(1)<<R.Fixed;
++      }
++      continue;
++    }
 +    auto Native=print(N,"");
 +    if (Width<=64) {
 +      auto Carrier=registerText(nativeFromBPF(regNumber(MI.getOperand(O.Begin),TRI)),Width<=32?32:64,false,Intel);
@@ -879,7 +1040,7 @@
 +      auto R=valueRegister("{"+Name.str()+"}",Width).value();
 +      if (Width>R.Bits || O.Count!=divideCeil(Width,64u))
 +        fail("native value carrier group changed width");
-+      unsigned Slot=ValueSlots->getInteger(Name).value();
++      unsigned Slot=ValueSlots->getInteger(transferKey(Name,Width)).value();
 +      std::string Opcode=R.Bits==128?"movdqu":R.Bits==256?"vmovdqu":"vmovdqu64";
 +      if (R.Fixed>=16) Opcode="vmovdqu64";
 +      for (unsigned Part=0;Part<O.Count;++Part) {
@@ -891,6 +1052,59 @@
 +      }
 +      if (O.Flag.isRegUseKind()) ValueSetup+=move(Opcode,memory(Slot),Native);
 +      else ValueStores+=move(Opcode,Native,memory(Slot));
++    }
++  }
++  auto stackMemory=[&](StringRef Name,unsigned Width) {
++    unsigned Slot=ValueSlots->getInteger(transferKey(Name,Width)).value();
++    auto Text=memory(Slot);
++    if (Intel) Text=(Width==32?"dword ptr ":Width==64?"qword ptr ":"tbyte ptr ")+Text;
++    return Text;
++  };
++  auto stackOp=[&](StringRef Base,unsigned Width) {
++    return Base.str()+(Intel?"":Width==32?"s":Width==64?"l":"t");
++  };
++  uint64_t Inputs=0,Outputs=0;
++  for (auto &[R,N]:StackInputs) Inputs|=uint64_t(1)<<R;
++  for (auto &[R,Ops]:StackOutputs) Outputs|=uint64_t(1)<<R;
++  if ((Inputs&(Inputs+1)) || (Outputs&(Outputs+1)))
++    fail("x87 stack inputs and outputs must be contiguous from the top");
++  uint64_t Consumed=Inputs&(StackTied|Meta.getInteger("x87_pops").value_or(0));
++  unsigned Remaining=llvm::popcount(Inputs)-llvm::popcount(Consumed);
++  if (Remaining+llvm::popcount(Outputs)>8) fail("x87 stack operands exceed the native stack");
++  for (auto I=StackInputs.rbegin();I!=StackInputs.rend();++I) {
++    unsigned N=I->second,Width=(*Widths)[N].getAsInteger().value();
++    const auto &O=Operands[N];auto Name=(*ValueRegisters)[N].getAsString().value();
++    if (Width!=32 && Width!=64 && Width!=80) fail("unsupported x87 value width");
++    unsigned Slot=ValueSlots->getInteger(transferKey(Name,Width)).value();
++    for (unsigned Part=0;Part<O.Count;++Part) {
++      auto Carrier=registerText(nativeFromBPF(regNumber(MI.getOperand(O.Begin+Part),TRI)),Width<=32?32:64,false,Intel);
++      auto Address=memory(Slot,Part*8);
++      if (Intel) Address=(Width<=32?"dword ptr ":"qword ptr ")+Address;
++      StackSetup+=move(Intel?"mov":Width<=32?"movl":"movq",Carrier,Address);
++    }
++    StackSetup+=stackOp("fld",Width)+" "+stackMemory(Name,Width)+"\n";
++  }
++  // Save each distinct result at full precision before dropping dead inputs.
++  // Typed reloads then round each output independently, including aliases.
++  for (auto &[R,Ops]:StackOutputs) {
++    auto Name=(*ValueRegisters)[Ops.front()].getAsString().value();
++    StackStores+=stackOp("fstp",80)+" "+stackMemory(Name,80)+"\n";
++  }
++  for (unsigned I=0;I<Remaining;++I) StackStores+=Intel?"fstp st(0)\n":"fstp %st(0)\n";
++  std::set<std::string> Rounded;
++  for (auto &[R,Ops]:StackOutputs) for (unsigned N:Ops) {
++    auto Name=(*ValueRegisters)[N].getAsString().value();
++    unsigned Width=(*Widths)[N].getAsInteger().value();const auto &O=Operands[N];
++    if (Width!=32 && Width!=64 && Width!=80) fail("unsupported x87 value width");
++    if (Width!=80 && Rounded.insert(transferKey(Name,Width)).second)
++      StackStores+=stackOp("fld",80)+" "+stackMemory(Name,80)+"\n"+
++                   stackOp("fstp",Width)+" "+stackMemory(Name,Width)+"\n";
++    unsigned Slot=ValueSlots->getInteger(transferKey(Name,Width)).value();
++    for (unsigned Part=0;Part<O.Count;++Part) {
++      auto Carrier=registerText(nativeFromBPF(regNumber(MI.getOperand(O.Begin+Part),TRI)),Width<=32?32:64,false,Intel);
++      auto Address=memory(Slot,Part*8);
++      if (Intel) Address=(Width<=32?"dword ptr ":"qword ptr ")+Address;
++      StackLoads+=move(Intel?"mov":Width<=32?"movl":"movq",Address,Carrier);
 +    }
 +  }
 +  std::map<unsigned,unsigned> ScratchInputs;
@@ -935,8 +1149,8 @@
 +  if (Intel) Prologue+=".intel_syntax noprefix\n";
 +  // Save every high-byte result before flag/scratch/result carriers can
 +  // overwrite another byte in the same native register.
-+  std::string Captures=HighStores+ValueStores+expand(FlagCopies)+Finish+HighLoads+ValueLoads;
-+  std::string Body=Prologue+ValueSetup+Setup+SourceBody+"\n"+Captures;
++  std::string Captures=HighStores+ValueStores+StackStores+expand(FlagCopies)+Finish+HighLoads+ValueLoads+StackLoads;
++  std::string Body=Prologue+ValueSetup+StackSetup+Setup+SourceBody+"\n"+Captures;
 +  if (CaptureGotos && !Gotos.empty()) {
 +    // callbr results are available on every edge in LLVM 18 too. Capture
 +    // flag and scratch outputs before leaving the native fragment, ahead
