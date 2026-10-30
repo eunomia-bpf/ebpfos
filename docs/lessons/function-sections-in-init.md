@@ -103,3 +103,14 @@ a build-only source member without a resident native entry, keeping its tracing
 type and source instructions. Verified loads still require their native context;
 the existing live-link path still requires a real target. Focused KVM controls
 exercise trusted emission and reject live attachment without that target.
+
+The source-class refresh must also preserve external source declarations.
+An upstream LLVM subset extraction drops the source type descriptions of
+cut definitions; the existing component extractor retains them. Typed native
+declarations can themselves carry metadata referring to globals or other
+declarations. Both shared extraction paths now remap those references into
+the output module. The per-function extractor closes metadata dependencies
+after ordinary dead-code cleanup, so a source-only reference cannot leave
+a dangling value or lose its initializer. The focused unit control reproduces
+the old parser failure and checks nested declaration/global dependencies;
+the KVM control uses the canonical GPL source packaging before native calls.

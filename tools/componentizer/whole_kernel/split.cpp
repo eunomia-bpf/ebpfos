@@ -114,7 +114,7 @@ int main(int argc, char **argv) {
         if (function.isDeclaration()) {
           function.setLinkage(GlobalValue::ExternalLinkage);
           if (!ebpfos::native_set::preserveExtractedDeclaration(
-                  *source->getFunction(function.getName()), function))
+                  *source->getFunction(function.getName()), function, map))
             function.setSection("");
         } else {
           function.setLinkage(function.getName() == root.getName()

@@ -3,6 +3,7 @@ import gzip
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 
 import pytest
@@ -216,10 +217,11 @@ def test_changed_source_initializers_jit_link_and_execution(request, tmp_path):
     output.mkdir(parents=True, exist_ok=True)
     source = tmp_path/'source.c'
     body = ('struct record {unsigned long left,right,owner;};\n'
+            'extern unsigned long _copy_from_user(void *,const void *,unsigned long) __attribute__((section(".ksyms")));\n'
             '__attribute__((noinline)) void init_left(struct record *p){p->left=1;BODY}\n'
             '__attribute__((noinline)) void init_right(struct record *p){p->right=2;BODY}\n'
             '__attribute__((section("syscall"))) int entry(struct record *p){'
-            'init_left(p);init_right(p);return 0;}\n'
+            'init_left(p);init_right(p);return (int)_copy_from_user(p,p,0);}\n'
             'char LICENSE[] __attribute__((section("license"),used))="GPL";\n')
     source.write_text(body.replace('BODY', ''))
     old, current, native, obj, bpf = (tmp_path/name for name in
@@ -229,12 +231,29 @@ def test_changed_source_initializers_jit_link_and_execution(request, tmp_path):
     for target, flags in [(current, ['-emit-llvm']), (native, ['-ffunction-sections']),
                           (bpf, ['-target', 'bpf', '-emit-llvm'])]:
         subprocess.run(['clang-18', '-O2', '-g', *flags, '-c', source, '-o', target], check=True)
+    # A real native boundary can carry metadata referring to another source
+    # object. Its declaration and that object must belong to the extracted
+    # module before serialization; no executable instruction is added here.
+    text = subprocess.check_output(['llvm-dis-18', bpf, '-o', '-'], text=True)
+    metadata_id = max(map(int, re.findall(r'^!(\d+) =', text, re.M)))+1
+    declaration = next(line for line in text.splitlines()
+                       if line.startswith('declare ') and '@_copy_from_user(' in line)
+    text = text.replace(declaration, declaration.replace(
+        'declare ', f'declare !source.boundary !{metadata_id} ', 1))
+    annotated = tmp_path/'annotated.ll'
+    annotated.write_text(text+'\n@source_metadata_state = external global i64\n'+
+                         f'!{metadata_id} = !{{ptr @source_metadata_state}}\n')
+    subprocess.run(['llvm-as-18', annotated, '-o', bpf], check=True)
     units = tmp_path/'units'
     subprocess.run([build('whole_kernel/batch_units.cpp'), '--input', bpf, '--out', units,
                     '--select-function=entry', '--direct-call-closure'], check=True)
     unit, = units.glob('*.bc')
+    extracted = subprocess.check_output(['llvm-dis-18', unit, '-o', '-'], text=True)
+    assert '!source.boundary' in extracted and '@source_metadata_state = external global i64' in extracted
+    packaged = tmp_path/'load.bc'
+    subprocess.run([build('../aot/census_unit.cpp'), unit, 'entry', packaged], check=True)
     subprocess.run(['llc-18', '-mtriple=bpf', '-stack-size-section', '-filetype=obj',
-                    unit, '-o', obj], check=True)
+                    packaged, '-o', obj], check=True)
     records = [json.loads(line) for line in subprocess.check_output(
         [build('whole_kernel/source_ownership.cpp'), old, current], text=True).splitlines()]
     prior = {r['function']: r for r in records if r['input'] == str(old)}
@@ -242,15 +261,16 @@ def test_changed_source_initializers_jit_link_and_execution(request, tmp_path):
                r['source_checksum'] != prior[r['function']]['source_checksum']}
     assert {'init_left', 'init_right'} <= changed
     exports = export_fixture(tmp_path, output, kernel, supplied, native,
-        [dict(object=str(obj), program='entry', target='entry', tier='auto')])
+        [dict(object=str(obj), program='__wk_load_test', target='entry', tier='auto')])
     linked = tmp_path/'linked.o'
     link(native, linked, tmp_path/'tiers.csv', replacements=exports)
     execute_pair(tmp_path, output, kernel, native, linked,
         '#include <stdio.h>\nstruct record{unsigned long left,right,owner;};\n'
         'extern void init_left(struct record*),init_right(struct record*);\n'
+        'extern int entry(struct record*);\nunsigned long _copy_from_user(void *to,const void *from,unsigned long n){return 7;}\n'
         'int main(void){struct record p={17,19,0xfeedface};init_left(&p);'
         'if(p.left!=1||p.owner)return 1;p.owner=0xfeedface;init_right(&p);'
-        'if(p.right!=2||p.owner)return 1;puts("current source initializers match native");return 0;}\n')
+        'if(p.right!=2||p.owner||entry(&p)!=7)return 1;puts("current source initializers match native");return 0;}\n')
 
 
 @pytest.mark.guest

@@ -6,7 +6,10 @@ import subprocess
 import tempfile
 
 SOURCE = '''target triple = "x86_64-unknown-linux-gnu"
-declare !ebpfos.native.entry !0 void @native() section ".ksyms"
+@native_state = global i64 23, !source.related !2
+@nested_state = global i64 71
+declare !ebpfos.native.entry !0 !source.contract !1 void @native() section ".ksyms"
+declare !source.contract !3 void @metadata_only() section ".ksyms"
 define i32 @root() {
   call void @native()
   %value = call i32 @ordinary()
@@ -17,6 +20,9 @@ define i32 @ordinary() section ".ksyms" {
   ret i32 7
 }
 !0 = !{!"native", !"native", i32 1, i32 2}
+!1 = !{ptr @native_state, ptr @metadata_only}
+!2 = !{ptr @nested_state}
+!3 = !{ptr @nested_state}
 '''
 
 def main():
@@ -40,4 +46,10 @@ def main():
             assert 'section ".ksyms"' in native and '!ebpfos.native.entry' in native
             assert 'section ".ksyms"' not in ordinary and '!ebpfos.native.entry' not in ordinary
             assert 'call void @native' in text and 'call i32 @ordinary' in text
+            assert '!source.contract' in native
+            assert '@native_state =' in text and 'global i64 23' in text
+            assert '@nested_state =' in text and 'global i64 71' in text
+            assert 'ptr @native_state, ptr @metadata_only' in text
+            assert 'declare !source.contract' in text
+            subprocess.run(['opt-18', '-passes=verify', output/'0.bc', '-disable-output'], check=True)
             print(tool.name + ': native import preserved; cut ordinary callee unresolved PASS')

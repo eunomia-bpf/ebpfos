@@ -119,6 +119,7 @@ class References : public ValueMaterializer {
 public:
   SmallVector<std::pair<GlobalVariable *, WeakTrackingVH>, 16> globals;
   SmallVector<std::pair<WeakTrackingVH, MDNode *>, 16> constantFormals;
+  SmallVector<std::pair<Function *, WeakTrackingVH>, 16> nativeDeclarations;
   explicit References(Module &m) : unit(m) {}
   Value *materialize(Value *value) override {
     if (auto *f = dyn_cast<Function>(value)) {
@@ -129,8 +130,11 @@ public:
           f->getAddressSpace(), f->getName(), &unit);
       copy->copyAttributesFrom(f); copy->setLinkage(GlobalValue::ExternalLinkage);
       copy->setComdat(nullptr); copy->setSection("");
-      if (ebpfos::native_set::preserveExtractedDeclaration(*f, *copy))
+      if (f->isDeclaration() && f->getSection() == ".ksyms") {
+        copy->setSection(f->getSection());
+        nativeDeclarations.emplace_back(f, copy);
         return copy;
+      }
       if (auto *facts=ebpfos::sourceNativeConstantFormals(*f))
         constantFormals.emplace_back(copy,facts);
       // The declaration may have no debug scope below. Transport the source
@@ -505,9 +509,22 @@ int main(int argc, char **argv) {
         function->setMetadata(ebpfos::nativeConstantFormals,
             MapMetadata(entry.second,mapping,RF_None,nullptr,&references));
     }
-    for (size_t n = 0; n < references.globals.size(); ++n) {
-      auto *original = references.globals[n].first;
-      auto *global = dyn_cast_or_null<GlobalVariable>(references.globals[n].second);
+    // Native declaration contracts can introduce globals, whose initializers
+    // and contracts can introduce more declarations. Close both sets after
+    // DCE, remapping every value into this unit rather than retaining pointers
+    // into the source module.
+    size_t declarationIndex = 0, globalIndex = 0;
+    while (declarationIndex < references.nativeDeclarations.size() ||
+           globalIndex < references.globals.size()) {
+      if (declarationIndex < references.nativeDeclarations.size()) {
+        auto entry = references.nativeDeclarations[declarationIndex++];
+        if (auto *function = dyn_cast_or_null<Function>(entry.second))
+          ebpfos::native_set::preserveExtractedDeclaration(
+              *entry.first, *function, mapping, &references);
+        continue;
+      }
+      auto *original = references.globals[globalIndex].first;
+      auto *global = dyn_cast_or_null<GlobalVariable>(references.globals[globalIndex++].second);
       if (!global) continue;
       // An attachment can introduce another source object. Materialize its
       // real initializer too; metadata references remain source effects.

@@ -231,7 +231,7 @@
       "--output",
       "/workspaces/SECTION-inputs/changed-source-compiled",
       "--jobs",
-      "4"
+      "8"
     ],
     "native_target_deferral_unit": [
       "/var/tmp/section-test-venv/bin/python",
@@ -264,6 +264,18 @@
       "runtime/tests/test_section_metadata_kvm.py",
       "-k",
       "trusted_unbound or section_metadata_jit_link"
+    ],
+    "declaration_metadata_kvm": [
+      "/var/tmp/section-test-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--guest",
+      "--kernel-image=/workspaces/SECTION-inputs/export-guest.bzImage",
+      "--guest-results=results/section/declaration-metadata-remap-final-kvm",
+      "runtime/tests/test_section_metadata_kvm.py",
+      "-k",
+      "changed_source"
     ]
   },
   "test_environment": {
@@ -329,7 +341,8 @@
     ],
     "reader": "tools/componentizer/whole_kernel/source_ownership.cpp",
     "output": "/workspaces/SECTION-inputs/changed-source",
-    "rule": "A different nonempty compiled source-file checksum identifies source drift. Re-extract all configured definitions sharing the changed current source-file checksum, then run the existing compiler. This is a refresh class, not an admission check or a claim that equal checksums prove complete source/header equivalence."
+    "rule": "A different nonempty compiled source-file checksum identifies source drift. Re-extract all configured definitions sharing the changed current source-file checksum, then run the existing compiler. This is a refresh class, not an admission check or a claim that equal checksums prove complete source/header equivalence.",
+    "extractor": "Existing tools/componentizer/whole_kernel/trusted_component.cpp cuts the selected source-file class from the full configured native IR while retaining actual external declarations and source prototypes."
   },
   "symbol_refreshed_manifest": "/workspaces/SECTION-inputs/placed-symbol-refreshed/manifest.json",
   "unit_invocation_correction": "The first direct Python invocation only loaded the unit helper, whose assertions live in main(). It was not a unit pass. The intended helper runner subsequently invoked the assertions successfully; original and corrected raw logs are retained.",
@@ -351,5 +364,6 @@
   },
   "native_target_deletion_kernel_commit": "fc201969eebb4364c4e21846baa10d3bfbaec39a",
   "trusted_unbound_kernel_commit": "e2492c6ad9263bbab050aa865aba4a2597b275c6",
-  "trusted_unbound_source": "Existing privileged trusted tier may emit a source tracing/replacement body before a resident entry exists. Normal verified loads retain native-context checking; live attachment still requires target BTF."
+  "trusted_unbound_source": "Existing privileged trusted tier may emit a source tracing/replacement body before a resident entry exists. Normal verified loads retain native-context checking; live attachment still requires target BTF.",
+  "changed_source_declaration_metadata": "Existing shared extracted_declarations.h remaps native contract values with the same LLVM value map as executable operands. batch_units closes declaration/global metadata dependencies after DCE; split uses its existing full clone value map."
 }
