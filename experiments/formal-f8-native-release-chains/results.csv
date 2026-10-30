@@ -1,0 +1,5 @@
+check,verdict,seconds,evidence
+baseline,expected-chain-assertion-failure,,results/verifier-native-release-chains/before.log
+production-static-build,pass,,results/verifier-native-release-chains/build-static-final.log
+compiler-unit,pass,0.25,results/verifier-native-release-chains/unit-final.log
+kvm-compiler-inference,pass,8.79,results/verifier-native-release-chains/kvm.log

@@ -1,4 +1,4 @@
-"""Compiler-derived provider facts are checked by the real kernel verifier."""
+"""Native provider verifier controls and compiler contract inference in KVM."""
 import csv
 import gzip
 import io
@@ -111,3 +111,49 @@ def test_native_memory_contracts(request, tmp_path):
                 assert int(row['result']) == expected & 0xffffffff, (case, row)
         assert 'relies on verifier option C' in read('positive-0.verifier')
         assert 'relies on verifier option D' in read('positive-0.verifier')
+
+
+@pytest.mark.guest
+def test_native_reference_contract_inference(request, tmp_path):
+    """Execute the production inference tool; no synthetic release body runs."""
+    supplied = os.environ.get('NATIVE_REFERENCE_CONTRACT_INPUTS')
+    tool = os.environ.get('NATIVE_REFERENCE_CONTRACT_TOOL')
+    if not supplied or not tool:
+        pytest.skip('set NATIVE_REFERENCE_CONTRACT_INPUTS and NATIVE_REFERENCE_CONTRACT_TOOL')
+    inputs = Path(supplied)
+    image = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')
+    assert image and output
+    output.mkdir(parents=True, exist_ok=True)
+    expected = set(json.loads((inputs / 'expected-releases.json').read_text()))
+    files = {name: inputs / name for name in ('native.bc', 'image.o', 'base.def', 'contexts.json')}
+    files['infer'] = Path(tool)
+    launch = '/infer /native.bc /image.o /base.def /contexts.json /output/inferred.def /output/inferred.json > /output/infer.log 2>&1\necho $? > /output/infer.rc\n'
+    launch += '/infer /native.bc /image.o /output/inferred.def /output/inferred.json /output/repeat.def /output/repeat.json > /output/repeat.log 2>&1\necho $? > /output/repeat.rc\n'
+    memory = subprocess.check_output(['free', '-g'], text=True)
+    (output / 'memory.txt').write_text(memory)
+    assert int(memory.splitlines()[1].split()[-1]) >= 6
+    guest(tmp_path / 'inference', output, image.resolve(), files, launch, 'inference',
+          memory_mib=2048, timeout_seconds=180, retire_staging=True)
+
+    def read(name):
+        return gzip.decompress((output / 'inference' / (name + '.gz')).read_bytes()).decode()
+
+    for label in ('infer', 'repeat'):
+        assert read(label + '.rc').strip() == '0', read(label + '.log')
+    report = json.loads(read('inferred.json'))
+    repeat = json.loads(read('repeat.json'))
+    assert {row['native_function'] for row in report['witnesses']} == expected
+    assert {row['function'] for row in report['required_contexts'] if row.get('require_release')} == expected
+    definition = read('inferred.def')
+    assert {line.split('(', 1)[1].split(',', 1)[0] for line in definition.splitlines()
+            if line.startswith('NATIVE_FUNCTION(') and 'KF_RELEASE' in line} == expected
+    assert read('repeat.def') == definition
+    assert repeat['required_contexts'] == report['required_contexts']
+    assert all(not row['added_release'] for row in repeat['witnesses'])
+    assert {(row['stock_function'], row['native_function'], row['forwarder'])
+            for row in repeat['witnesses']} == {
+                (row['stock_function'], row['native_function'], row['forwarder'])
+                for row in report['witnesses']}
+    assert {row['stock_function']: row['reason'] for row in report['unmodeled']} == {
+        row['stock_function']: row['reason'] for row in json.loads((inputs / 'inferred.json').read_text())['unmodeled']}

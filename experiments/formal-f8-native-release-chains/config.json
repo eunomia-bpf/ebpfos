@@ -1,0 +1,19 @@
+{
+  "question": "Can the existing stock KF_RELEASE contract follow every exact checked identity-forwarding edge?",
+  "raw": "results/verifier-native-release-chains",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-release-chain-inputs",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "kernel_sha256": "4614ffdc4138fe7da7af76978483884c64fff64c3cd4afa57267bd740d58bc0b",
+  "tool": "tools/componentizer/native_set/native_reference_contracts.cpp",
+  "compiler": "clang++-18 / LLVM 18",
+  "btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "guest_test": "runtime/tests/test_native_memory_contracts_kvm.py::test_native_reference_contract_inference",
+  "unit_entry": "tests.compiler.run_case.run:tools/componentizer/native_set/test_native_reference_contracts.py",
+  "guest_environment": {
+    "NATIVE_REFERENCE_CONTRACT_INPUTS": "/workspaces/VERIFIER-inputs/build/f8-release-chain-inputs/final",
+    "NATIVE_REFERENCE_CONTRACT_TOOL": "/workspaces/VERIFIER-inputs/build/native-reference-contracts"
+  },
+  "packaging": "Same production C++ implementation statically linked with LLVM, libbpf and system archives for guest execution; source object precedes archives",
+  "scope": "Compiler contract inference in KVM; no release-body execution or new verifier admission claim"
+}

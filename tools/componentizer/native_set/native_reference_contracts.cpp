@@ -85,43 +85,59 @@ int main(int argc,char **argv)
  }
  for (auto [id,bits] : flags) {
   if (!(bits & Release)) continue;
-  auto *type = image.type(id);if (!type || !btf_is_func(type)) return 3;
-  auto name = image.name(id);auto *source = module->getFunction(name);
-  auto *target = source ? forwardedRelease(*source) : nullptr;
-  std::string reason;
-  if (bits != Release) reason = "additional stock effects require separate modeling";
-  else if (!target) reason = "not an exact identity-argument forwarding body";
-  else if (!registry.entries.count(target->getName().str())) reason = "target is not registered";
-  else {
-   auto ids = image.find(BTF_KIND_FUNC,target->getName());std::set<std::pair<unsigned,unsigned>> seen;
-   if (ids.size() != 1 || !image.sameGraph(type->type,image.type(ids[0])->type,seen))
-    reason = "physical or logical prototype differs";
-   else if (image.storageDeclTags[id] != image.storageDeclTags[ids[0]])
-    reason = "source argument contracts differ";
-   else {
-    auto *a = image.type(type->type), *b = image.type(image.type(ids[0])->type);
-    for (unsigned i = 0; i < btf_vlen(a); ++i) {
-     StringRef x = btf__name_by_offset(image.data,btf_params(a)[i].name_off);
-     StringRef y = btf__name_by_offset(image.data,btf_params(b)[i].name_off);
-     if ((x.contains("__") || y.contains("__")) && x != y)
-      reason = "source argument-name contracts differ";
-    }
-    if (!reason.empty()) {
-     refused.push_back(json::Object{{"stock_function",name},{"reason",reason}});
-     continue;
-    }
-    auto targetName = target->getName().str();auto &row = registry.entries.at(targetName);
-    bool added = !StringRef(row.arguments.back()).contains("KF_RELEASE");
-    if (selected.insert(targetName).second) {
-     if (added) row.arguments.back() += " | KF_RELEASE";
-     require(targetName,"require_release");
-    }
-    witnesses.push_back(json::Object{{"stock_function",name},{"native_function",targetName},
-      {"stock_btf_id",id},{"native_btf_id",ids[0]},{"added_release",added},
-      {"source_line",source->getSubprogram() ? source->getSubprogram()->getLine() : 0}});
-   }
+  auto *root = image.type(id);if (!root || !btf_is_func(root)) return 3;
+  auto name = image.name(id);
+  if (bits != Release) {
+   refused.push_back(json::Object{{"stock_function",name},{"reason","additional stock effects require separate modeling"}});
+   continue;
   }
-  if (!reason.empty()) refused.push_back(json::Object{{"stock_function",name},{"reason",reason}});
+  // Every accepted body has one successor. Follow that relation without a
+  // depth bound, retaining the original stock contract as the domain witness.
+  std::set<unsigned> visited;unsigned sourceId=id;
+  while (visited.insert(sourceId).second) {
+   auto *type=image.type(sourceId);auto sourceName=image.name(sourceId);
+   auto *source=module->getFunction(sourceName);
+   auto *target=source ? forwardedRelease(*source) : nullptr;
+   std::string reason;unsigned targetId=0;
+   if (!target) {
+    // A reached implementation need not itself be a forwarding body. Its
+    // inherited contract is already established by the preceding edge.
+    if (sourceId != id) break;
+    reason="not an exact identity-argument forwarding body";
+   } else if (!registry.entries.count(target->getName().str())) reason="target is not registered";
+   else {
+    auto ids=image.find(BTF_KIND_FUNC,target->getName());std::set<std::pair<unsigned,unsigned>> seen;
+    if (ids.size()!=1 || !image.sameGraph(type->type,image.type(ids[0])->type,seen))
+     reason="physical or logical prototype differs";
+    else if (image.storageDeclTags[sourceId]!=image.storageDeclTags[ids[0]])
+     reason="source argument contracts differ";
+    else {
+     auto *a=image.type(type->type), *b=image.type(image.type(ids[0])->type);
+     for (unsigned i=0;i<btf_vlen(a);++i) {
+      StringRef x=btf__name_by_offset(image.data,btf_params(a)[i].name_off);
+      StringRef y=btf__name_by_offset(image.data,btf_params(b)[i].name_off);
+      if ((x.contains("__") || y.contains("__")) && x!=y)
+       reason="source argument-name contracts differ";
+     }
+     targetId=ids[0];
+    }
+   }
+   if (!reason.empty()) {
+    refused.push_back(json::Object{{"stock_function",name},{"forwarder",sourceName},{"reason",reason}});
+    break;
+   }
+   auto targetName=target->getName().str();auto &row=registry.entries.at(targetName);
+   bool added=!StringRef(row.arguments.back()).contains("KF_RELEASE");
+   if (selected.insert(targetName).second) {
+    if (added) row.arguments.back()+=" | KF_RELEASE";
+    require(targetName,"require_release");
+   }
+   witnesses.push_back(json::Object{{"stock_function",name},{"native_function",targetName},
+     {"stock_btf_id",id},{"native_btf_id",targetId},
+     {"forwarder",sourceName},{"forwarder_btf_id",sourceId},{"added_release",added},
+     {"source_line",source->getSubprogram() ? source->getSubprogram()->getLine() : 0}});
+   sourceId=targetId;
+  }
  }
  std::ofstream definition(argv[5]);if (!definition) return 4;
  for (auto row : registry.directives) {
