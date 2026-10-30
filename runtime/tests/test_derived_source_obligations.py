@@ -429,11 +429,21 @@ def test_empty_operand_free_assembly_preserves_resource_state(source_sleep_contr
 
 @pytest.fixture(scope='module')
 def source_declared_contracts(artifacts):
+    return _source_declared_contracts(artifacts, shared=False)
+
+
+@pytest.fixture(scope='module')
+def source_shared_contracts(artifacts):
+    return _source_declared_contracts(artifacts, shared=True)
+
+
+def _source_declared_contracts(artifacts, *, shared):
     work, _ = artifacts
     plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
     tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    source, facts = work/'declared.c', work/'declared.source-facts.json'
-    source.write_text(r'''
+    label = 'shared' if shared else 'declared'
+    source, facts = work/(label+'.c'), work/(label+'.source-facts.json')
+    text = r'''
 #include "compiler-context-analysis.h"
 token_context_lock(RCU);
 extern void primitive_enter(void) __acquires(RCU);
@@ -454,15 +464,21 @@ void guarded(void) { enter(); requirement(); leave(); }
 void missing(void) { requirement(); }
 void excluded(void) { enter(); exclusion(); leave(); }
 void unproved(void) { pretend_enter(); requirement(); pretend_exit(); }
+int attempt(void) __cond_acquires(true, RCU);
+int attempt(void) { return 0; }
 struct file_operations { void (*guarded)(void); void (*missing)(void); };
 const struct file_operations operations = { guarded, missing };
-''')
+'''
+    if shared:
+        text = text.replace('__acquires(', '__acquires_shared(').replace('__releases(', '__releases_shared(')
+        text = text.replace('__must_hold(', '__must_hold_shared(').replace('__cond_acquires(', '__cond_acquires_shared(')
+    source.write_text(text)
     compile_args = ['clang-18', '-I'+str(ROOT/'kernel/include/linux')]
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                '-Xclang', 'ebpfos-source-context-effects',
                '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
     subprocess.run([*compile_args, '-fsyntax-only', *observe, source], check=True)
-    out = work/'declared.derived.json'
+    out = work/(label+'.derived.json')
     subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', out], check=True)
     rows = {row['name']: row['resources'] for row in json.loads(out.read_text())['functions']}
     variants = {name: next(c for c in rows[name]['certificates']
@@ -470,21 +486,22 @@ const struct file_operations operations = { guarded, missing };
                 for name in ['guarded', 'missing'] if rows[name]['certificates']}
     for name, extra in [('plain', []), ('observed', observe)]:
         subprocess.run([*compile_args, '-O1', '-g', '-emit-llvm', '-c', source,
-                        *extra, '-o', work/(name+'-declared.bc')], check=True)
-    subprocess.run(['llvm-diff-18', work/'plain-declared.bc', work/'observed-declared.bc'], check=True)
+                        *extra, '-o', work/(name+'-'+label+'.bc')], check=True)
+    subprocess.run(['llvm-diff-18', work/('plain-'+label+'.bc'), work/('observed-'+label+'.bc')], check=True)
     return work, rows, variants
 
 
-def test_source_bodies_preserve_declared_context_contracts(source_declared_contracts, tmp_path):
+@pytest.mark.parametrize('contracts', ['source_declared_contracts', 'source_shared_contracts'])
+def test_source_bodies_preserve_declared_context_contracts(request, contracts, tmp_path):
     import ctypes
     from runtime.link.context_contract import admit
-    _, rows, variants = source_declared_contracts
+    _, rows, variants = request.getfixturevalue(contracts)
     assert rows['requirement']['required'] == ['global:RCU']
     assert rows['exclusion']['excluded'] == ['global:RCU']
     assert rows['enter']['acquired'] == ['global:RCU']
     assert rows['leave']['released'] == ['global:RCU']
     assert rows['guarded']['complete'] and rows['missing']['complete']
-    for name in ['pretend_enter', 'pretend_exit', 'excluded', 'unproved']:
+    for name in ['pretend_enter', 'pretend_exit', 'excluded', 'unproved', 'attempt']:
         assert not rows[name]['complete'] and not rows[name]['certificates'], name
     library = tmp_path/'declared-check.so'
     subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
@@ -493,3 +510,35 @@ def test_source_bodies_preserve_declared_context_contracts(source_declared_contr
     admit(library, variants['guarded'])
     with pytest.raises(OSError, match='original caller context differs'):
         admit(library, variants['missing'])
+
+
+def test_shared_context_metadata_matches_both_annotation_modes(source_shared_contracts):
+    work, _, _ = source_shared_contracts
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    facts = json.loads((work/'shared.source-facts.json').read_text())
+    def declared(rows, name):
+        return next(row for row in rows if row['function'] == name)['derived_cfg']['declared_resources']
+    for name, operation in [('enter', 'acquire'), ('leave', 'release'), ('requirement', 'require')]:
+        effects = declared(facts, name)
+        assert len(effects) == 1 and effects[0]['operation'] == operation and effects[0]['shared']
+    conditional = declared(facts, 'attempt')
+    assert len(conditional) == 1 and conditional[0]['operation'] == 'unresolved' and conditional[0]['shared']
+    source = work/'shared.c'
+    # Suppress only this header's annotation branch to compare executable
+    # graphs with and without retained context tags, using Clang in both arms.
+    bare = work/'shared-no-tags.bc'
+    subprocess.run(['clang-18', '-D__CHECKER__', '-I'+str(ROOT/'kernel/include/linux'),
+                    '-O1', '-g', '-emit-llvm', '-c', source, '-o', bare], check=True)
+    subprocess.run(['llvm-diff-18', bare, work/'plain-shared.bc'], check=True)
+    semantic = work/'shared-capabilities.json'
+    subprocess.run(['clang-18', '-DWARN_CONTEXT_ANALYSIS', '-Dbool=_Bool',
+                    '-D__always_inline=inline __attribute__((always_inline))',
+                    '-I'+str(ROOT/'kernel/include/linux'), '-fsyntax-only',
+                    '-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
+                    '-Xclang', 'ebpfos-source-context-effects',
+                    '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', semantic,
+                    source], check=True)
+    rows = json.loads(semantic.read_text())
+    for name, operation in [('enter', 'acquire'), ('leave', 'release'), ('requirement', 'require'), ('attempt', 'try_acquire')]:
+        effects = declared(rows, name)
+        assert len(effects) == 1 and effects[0]['operation'] == operation and effects[0]['shared']

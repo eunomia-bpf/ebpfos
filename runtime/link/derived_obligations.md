@@ -38,7 +38,10 @@ The `source-facts` stage derives must-held resource states through source CFG
 joins and loops, binds exact direct-call summaries across units, and retains
 release/reacquire as a break in continuous lifetime protection. Explicit
 primitive declaration effects remain Native trust premises. A visible function
-body retains declared entry requirements and exclusions. Declared acquisition
+body retains declared entry requirements and exclusions. Shared acquire/release
+and conditional-acquire annotations survive warning-disabled builds as distinct
+BTF tags. The source reader retains shared mode and avoids duplicating a
+semantic Clang effect when its BTF copy is also present. Declared acquisition
 and release effects must follow from that body; a declaration alone cannot
 supply ownership for a body that does nothing. Unknown effects,
 recursive resource summaries, ambiguous resource aliases and missing bodies

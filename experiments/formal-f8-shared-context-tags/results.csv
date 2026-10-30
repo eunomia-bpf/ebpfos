@@ -1,0 +1,5 @@
+check,verdict,seconds,evidence,scope
+old shared annotation path,regression reproduced,0.54,results/verifier-f8-shared/before.log,Shared source acquisition disappeared with warning analysis disabled
+production source-context build,pass,,results/verifier-f8-shared/build-contexts.log,Existing shared compiler command
+source and context controls,pass,3.89,results/verifier-f8-shared/unit.log,Distinct shared metadata in both modes; semantic/BTF deduplication; executable LLVM unchanged
+exclusive/shared generated certificates in KVM,pass,13.62,results/verifier-f8-shared/kvm.log,Actual C checker accepts balanced scopes and rejects missing scope; conditionals unresolved

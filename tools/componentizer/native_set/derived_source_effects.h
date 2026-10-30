@@ -55,18 +55,19 @@ inline J::Array declaredResources(const FunctionDecl *function) {
   if(auto *a=dyn_cast<TryAcquireCapabilityAttr>(attr)) {
    semantic=true;
    for(auto *e:a->args())effects.push_back(J::Object{{"operation","try_acquire"},{"resource",value(c,e,function)},
-    {"success",value(c,a->getSuccessValue(),function)},{"source",location(c,function->getLocation())}});
+    {"shared",a->isShared()},{"success",value(c,a->getSuccessValue(),function)},{"source",location(c,function->getLocation())}});
   }
  }
  if(!semantic)for(auto *attr:function->specific_attrs<BTFDeclTagAttr>()) {
   auto tag=attr->getBTFDeclTag();
-  for(auto operation:{"acquire","release","require","require_shared","exclude","try_acquire"}) {
+  for(auto operation:{"acquire","acquire_shared","release","release_shared","require","require_shared","exclude","try_acquire","try_acquire_shared"}) {
    std::string prefix="context_"+std::string(operation)+":";
    if(!tag.starts_with(prefix))continue;
    auto expression=tag.drop_front(prefix.size());
-   if(llvm::StringRef(operation)=="try_acquire") {
-    effects.push_back(J::Object{{"operation","unresolved"},{"reason","conditional context tag requires return-path binding"},{"annotation",tag.str()}});
-   } else add(llvm::StringRef(operation)=="require_shared"?"require":operation,llvm::StringRef(operation)=="require_shared",
+   llvm::StringRef normalized=operation;bool shared=normalized.consume_back("_shared");
+   if(normalized=="try_acquire") {
+    effects.push_back(J::Object{{"operation","unresolved"},{"shared",shared},{"reason","conditional context tag requires return-path binding"},{"annotation",tag.str()}});
+   } else add(normalized,shared,
        taggedResource(c,function,expression),"source BTF context tag");
   }
  }

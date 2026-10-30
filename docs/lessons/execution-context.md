@@ -257,3 +257,16 @@ from an annotation on an empty body. External primitive effects remain Native
 trust premises. The focused host/KVM controls use the actual kernel context
 annotation header and generated certificates; they execute the existing C
 metadata checker, not the source functions or BPF bodies.
+
+
+The [shared-annotation control](../../experiments/formal-f8-shared-context-tags/analysis.md)
+finds that the kernel context header retained exclusive annotations but dropped
+shared acquire/release and conditional-acquire annotations when warnings were
+off. RCU source APIs use the shared forms. Retain distinct shared BTF tags in
+both annotation modes and normalize them in the existing source-effect reader,
+keeping the shared bit. Prefer semantic Clang attributes over their BTF copies
+so one acquisition does not become two. Conditional ownership still needs its
+return-path proof; a shared annotation grants no exclusive write authority.
+Focused source and KVM certificate controls preserve the missing-scope
+rejection. Executable LLVM graphs match with context tags suppressed; no
+source body or BPF body executes in that guest control.

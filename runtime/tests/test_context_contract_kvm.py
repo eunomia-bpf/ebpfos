@@ -11,7 +11,7 @@ import time
 import pytest
 from tools.kvm_guest import guest
 from tests.toolchain import build
-from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts
+from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -143,13 +143,14 @@ def test_source_sleep_marker_order(request, tmp_path, source_sleep_contracts):
 
 
 @pytest.mark.guest
-def test_source_declared_context_contracts(request, tmp_path, source_declared_contracts):
-    _, rows, variants = source_declared_contracts
+@pytest.mark.parametrize('contracts', ['source_declared_contracts', 'source_shared_contracts'])
+def test_source_declared_context_contracts(request, tmp_path, contracts):
+    _, rows, variants = request.getfixturevalue(contracts)
     assert set(variants) == {'guarded', 'missing'}
-    for name in ['pretend_enter', 'pretend_exit', 'excluded', 'unproved']:
+    for name in ['pretend_enter', 'pretend_exit', 'excluded', 'unproved', 'attempt']:
         assert not rows[name]['complete'] and not rows[name]['certificates'], name
     _check_context_certificates_in_guest(request, tmp_path, variants,
-        {'missing': 'original caller context differs'}, 'declared-contexts')
+        {'missing': 'original caller context differs'}, contracts)
 
 
 def _check_context_certificates_in_guest(request, tmp_path, variants, rejected, label):
