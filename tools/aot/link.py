@@ -106,8 +106,6 @@ def link(source, output, record, *, census=None, replacements=None, btf_ids=None
         if len(choices) != 1:
             raise ValueError('AOT manifest has an absent or ambiguous native function: '+name)
         section = next(iter(choices))
-        if section in tiers:
-            raise ValueError('AOT manifest repeats an aliased native body: '+name)
         tiers[section] = tier
     rows = []
     for _, name, section, offset, size in functions:

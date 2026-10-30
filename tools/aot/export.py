@@ -77,13 +77,7 @@ def collect(raw, output, native, tool, config, sites=None, constant_pools=None):
             source = output/('raw-'+destination.name)
             source.write_bytes(gzip.decompress((raw/'run/objects'/(row['file']+'.gz')).read_bytes()))
             native_section = image.sections[selected].name if selected is not None else '.text.'+name
-            try:
-                finish(source, destination, mapped, section=native_section)
-                # Kbuild runs objtool on the complete native/AOT image, where
-                # caller sections, noreturn targets and pointer holders exist.
-                # A fragment cannot supply that whole-image link context.
-            except (ValueError, subprocess.CalledProcessError) as error:
-                reason = 'objtool_or_placement: ' + str(error)
+            finish(source, destination, mapped, section=native_section)
             if not reason:
                 entry = dict(function=name, object=str(destination.resolve()), tier=tier)
                 if row['program'] in constant_pools:

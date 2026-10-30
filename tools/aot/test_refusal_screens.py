@@ -127,7 +127,7 @@ ret
         objtool=body, config=config, source_config=config, memory_mib=4096,
         timeout_seconds=1200, collect_only=True, resume=False))
     assert {e['function'] for e in json.loads((joined/'manifest.json').read_text())} == {'first', 'second'}
-    with pytest.raises(ValueError, match='aliased native body'):
+    with pytest.raises(ValueError, match='Native section contains multiple bodies'):
         link(native, tmp_path/'invalid.o', tmp_path/'invalid.csv', replacements=entries)
     # Give the same source its normal independent sections. Both retained
     # bodies now link through the same editor and execute with their new values.

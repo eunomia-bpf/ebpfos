@@ -223,8 +223,6 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
                     or section.name.startswith('.orc_') or section.name in REGENERATED
                     or section.name == '.bpf.aot.offsets'):
                 continue
-            if section.header[2] & 0x200:
-                raise ValueError('JIT section groups require prior resolution')
             section_map[number] = image.add_section(section.name, section.data,
                 flags=section.header[2], align=section.header[8], kind=section.header[1],
                 entsize=section.header[9])
