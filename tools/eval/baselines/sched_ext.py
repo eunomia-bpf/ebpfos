@@ -14,9 +14,7 @@ from tools.kvm_guest import guest
 from tools.eval.whole_image.scratch_space import allocated, CAP_BYTES, RESERVE_BYTES
 
 
-def packed(path, value):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(gzip.compress(value if isinstance(value, bytes) else json.dumps(value).encode()))
+from tools.eval.baselines.tty import packed
 
 
 def main():

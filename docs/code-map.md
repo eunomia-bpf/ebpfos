@@ -2915,7 +2915,7 @@ The baseline subcommands build and run native, livepatch, tracing and sched_ext 
 | call_probe.c | [tools/eval/baselines/call_probe.c](../tools/eval/baselines/call_probe.c) | A measurement caller, identical in every baseline arm. |
 | calls.py | [tools/eval/baselines/calls.py](../tools/eval/baselines/calls.py) | Measure a real exported kernel function through native/livepatch/ftrace. |
 | replay.py | [tools/eval/baselines/replay.py](../tools/eval/baselines/replay.py) | Replay an exact saved baseline once in a fresh KVM guest. |
-| sched_ext.py | [tools/eval/baselines/sched_ext.py](../tools/eval/baselines/sched_ext.py) | Build and run the upstream scx_simple scheduler against native CFS/EEVDF. Duplicate candidate: tools/eval/baselines/tty.py:packed (ONECODE-006; bytes/JSON gzip writer). |
+| sched_ext.py | [tools/eval/baselines/sched_ext.py](../tools/eval/baselines/sched_ext.py) | Build and run the upstream scx_simple scheduler against native CFS/EEVDF. Uses baselines/tty.py for compressed bytes and JSON writing. |
 | sched_ext_switch.cpp | [tools/eval/baselines/sched_ext_switch.cpp](../tools/eval/baselines/sched_ext_switch.cpp) | Observe upstream sched_ext attachment and retirement from user space. |
 | sched_ext_switch.py | [tools/eval/baselines/sched_ext_switch.py](../tools/eval/baselines/sched_ext_switch.py) | Measure upstream sched_ext attach/detach intervals with saved inputs. |
 | summary.py | [tools/eval/baselines/summary.py](../tools/eval/baselines/summary.py) | Summarize retained baseline windows without mixing their timing scopes. |
