@@ -512,6 +512,20 @@
     "unit": "results/section/source-layout-reader-unit.log",
     "kvm": "results/section/source-layout-reader-kvm",
     "diagnosis": "results/section/boot-rdinit-probe",
-    "basis": "Changed physical compiled record layouts select whole source translation units even when C source checksums match. No runtime checks or admission claims."
+    "basis": "Compiled-layout inspection diagnosed stale retained task fields despite identical C checksums. Diagnostic layouts do not prove equivalence. Regenerate all current configured native IR definitions through the existing compiler, rather than selecting bodies by checksum or a type fingerprint."
+  },
+  "configured_cohort_refresh": {
+    "source": "/workspaces/SECTION-inputs/changed-source/source.bc",
+    "native_ir": "/workspaces/SECTION-inputs/native-opt.bc",
+    "native_image": "/workspaces/SECTION-inputs/native.bzImage",
+    "guest": "/workspaces/SECTION-inputs/export-guest.bzImage",
+    "scope": "Every definition in the matching optimized native LLVM IR; compiler and JIT decide emission.",
+    "extraction": "results/section/configured-cohort-extraction-retry.log",
+    "compile": "results/section/configured-cohort-source-compile.log",
+    "scratch": "/var/tmp/section-configured-compile",
+    "source_config": "/workspaces/SECTION-inputs/kernel.config",
+    "previous_source_build": "results/section/source-before-layout-refresh.tar.gz",
+    "diagnostic_scan": "results/section/retained-layout-scan-stop.log",
+    "stale_fields": "results/section/stale-task-layout.json"
   }
 }
