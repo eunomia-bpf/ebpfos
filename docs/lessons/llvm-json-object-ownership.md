@@ -125,3 +125,11 @@ The [October18 local-atomic analyzer](../../experiments/wk-whole-kernel/local-at
 October24 [native assembly import discovery/CSV](../../experiments/v-linking/native-asm-imports-20261024/analysis.md): a refusal helper accepted StringRef from temporary toString(Error) results and retained it in JSON. Four negative assembly controls then produced invalid UTF-8 before any module could be admitted. Store owned strings for the root, dependency and reason when accumulating the row. The initial parser failures remain in results/v-native-asm-20261024/planner-host02.log; all159 final controls, including the exact external-symbol and directive refusals, use the repaired producer.
 
 The [October27 V private-record epoch/CSVs](../../experiments/v-linking/private-record-epoch-20261027/analysis.md) repeats borrowed report storage in module-local names and exception messages. Own names with `.str()` and exceptions with `std::string(error.what())` before their inputs die; the malformed UTF-8 receipt remains a diagnostic. The corrected strict contract compares all 195 emitted functions, and its repeated reports parse before native compilation or KVM execution.
+
+LINK's binding reader repeated this failure while retaining optimized inline
+holders and source storage after releasing each LLVM module. Own record, global,
+holder and section names before keeping their JSON rows. The first host control
+retains the malformed names in
+`results/autobind-l9/binding-source-storage-holders-direct.log`; the corrected
+host and real guest controls are recorded in
+[the discovery report](../../experiments/v-linking/l9/discovery/analysis.md).
