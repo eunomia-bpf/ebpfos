@@ -19,8 +19,7 @@ from scheduler_kinds import KINDS,kind
 ROOT=Path(__file__).resolve().parents[3]
 
 
-def read(path):
-    return json.loads(gzip.decompress(path.read_bytes()))
+from hub_checks import read
 
 
 def parts(out,prefix,fields,records):

@@ -12,8 +12,7 @@ from call_free_closure import complete_loaded
 from report import owner
 
 
-def read(path):
-    return json.loads(gzip.decompress(path.read_bytes()))
+from hub_checks import read
 
 
 def report(raw, out):

@@ -2692,7 +2692,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | evidence.py | [tools/eval/whole_image/evidence.py](../tools/eval/whole_image/evidence.py) | Publish the batch's measured analysis and small CSV before raw cleanup. |
 | field_metadata.py | [tools/eval/whole_image/field_metadata.py](../tools/eval/whole_image/field_metadata.py) | Retain C++ source-write and field-invariant metadata in normal builds. |
 | full_comparison.py | [tools/eval/whole_image/full_comparison.py](../tools/eval/whole_image/full_comparison.py) | Compare the completed epoch, without rerunning compilation or verification. |
-| full_detail.py | [tools/eval/whole_image/full_detail.py](../tools/eval/whole_image/full_detail.py) | Extract completed-epoch closure, cache and link-gap tables from frozen data. |
+| full_detail.py | [tools/eval/whole_image/full_detail.py](../tools/eval/whole_image/full_detail.py) | Extract completed-epoch closure, cache and link-gap tables from frozen data. Uses hub_checks.read for retained compressed JSON artifacts. |
 | function_selection.py | [tools/eval/whole_image/function_selection.py](../tools/eval/whole_image/function_selection.py) | Select diagnostic roots with their real eBPF callee closure. |
 | headline_attribution.py | [tools/eval/whole_image/headline_attribution.py](../tools/eval/whole_image/headline_attribution.py) | Freeze the coordinator's observed headline drop and subsequent checked gains. |
 | headline_changes.py | [tools/eval/whole_image/headline_changes.py](../tools/eval/whole_image/headline_changes.py) | Explain named link and witness gains/losses against published headline values. |
@@ -2712,7 +2712,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | native_callers.py | [tools/eval/whole_image/native_callers.py](../tools/eval/whole_image/native_callers.py) | Cause-first feedback for original callers of compiler-marked kfunc imports. |
 | native_dependencies.py | [tools/eval/whole_image/native_dependencies.py](../tools/eval/whole_image/native_dependencies.py) | Account for actual compiler-marked native kfunc edges, per caller. |
 | object_closure.py | [tools/eval/whole_image/object_closure.py](../tools/eval/whole_image/object_closure.py) | Audit emitted call closures using exact P9 objects and actual kernel receipts. |
-| open_image_frontier.py | [tools/eval/whole_image/open_image_frontier.py](../tools/eval/whole_image/open_image_frontier.py) | Reparse only published open-image batches; do not run a compiler or guest. |
+| open_image_frontier.py | [tools/eval/whole_image/open_image_frontier.py](../tools/eval/whole_image/open_image_frontier.py) | Reparse only published open-image batches; do not run a compiler or guest. Uses hub_checks.read for retained compressed JSON artifacts. |
 | open_image_watch.py | [tools/eval/whole_image/open_image_watch.py](../tools/eval/whole_image/open_image_watch.py) | Own the sole image-wide open-boundary census and refresh committed rules. |
 | owned_rows.py | [tools/eval/whole_image/owned_rows.py](../tools/eval/whole_image/owned_rows.py) | Commit explicit evidence paths and owned table rows without foreign hunks. |
 | per_function_native.py | [tools/eval/whole_image/per_function_native.py](../tools/eval/whole_image/per_function_native.py) | Apply the open native boundary to each actual unit, preserving its root. |
