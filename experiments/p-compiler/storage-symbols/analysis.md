@@ -65,12 +65,14 @@ memory.
 | Full-LTO original sections and anonymous pools | Native symbols survive; BPF pool names occur in that same native object | `paired-pools-unit.log`, `focused-before-publication.log` |
 | Exchanged static suffixes with and without native type records | Old readers reference the other allocation; batch binding restores the native references | `static-cycle-before.log`, `static-cycle-final-unit.log` |
 | Function statics across native and BPF frontends | Original C scope survives native debug rebasing; matching succeeds with either available debug spelling | `static-cycle-final-unit.log` |
+| Central storage regressions | Individual lit cases pass with ordinary references carrying no typed field permission; function comparison projects recovered names for typed and untyped references | `central-fresh_storage-fixed.log`, `central-retained_storage-fixed.log`, `central-source_static_variables-fixed.log` |
 | Existing pool regression | Original emitted name and ELF symbol retained; function and data byte comparisons pass | `named-pool-regression-v2.log`, `focused-before-publication.log` |
 | Runtime reader of original allocations, including the anonymous string | Native and trusted eBPF outputs match in KVM | `kvm-static-cycle-final/native-runtime/` |
 | Address-only program | Ordinary verification succeeds; AOT export refers to `storage_global` | `kvm-static-cycle-final/native-runtime/address/` |
 | Reads through untyped addresses | Ordinary verifier rejects the access; trusted execution matches native | `kvm-static-cycle-final/native-runtime/verifier.log.gz` |
 | Missing original storage | The real linker reports an undefined `storage_global` | `kvm-static-cycle-final/missing-native-storage.log.gz` |
 | AOT body linked into its original object with moved data | Module loads and compiled reader matches native in KVM | `kvm-static-cycle-final/aot/`, `kvm-static-cycle-final.log` |
+| Central regression execution control | Runtime and AOT native comparisons pass again in KVM | `kvm-central-regressions/`, `kvm-central-regressions.log` |
 | Public symbol beside an unrelated LTO-suffixed static | Old lookup falsely reports ambiguity; exact-name lookup passes | `kvm-collision-before/`, `kvm-collision-after-v2/` |
 | Retained rung source integration | Pushed storage export changes applied after its native build finished | `rung-export-patch-apply.log` |
 | Rung-1 native inputs | Refreshed with the storage kernel changes; IMAGE native BusyBox and virtio KVM controls pass | `../rung1-minimal/native-module-allocator-build.log`, `../rung1-minimal/native-module-control/` |
@@ -109,3 +111,15 @@ received no passing execution credit.
 
 The generic storage mechanism and focused execution controls are delivered.
 The remaining task acceptance condition is the rung-1 AOT kernel boot.
+
+The central test run at `20261030T0941Z` exposed stale expectations in the
+fresh-storage, retained-storage and source-static tests. Their individual
+reruns reproduced the failures. Unbound original globals now become untyped
+external references, so their source initializers cannot grant field write
+permissions. Completed matching native descriptions still produce the
+expected typed writer declarations. The function comparison also needs to
+project recovered native names for untyped references, including the unequal
+extent case. The same field-analysis executable finds the expected record
+field on the original source input, isolating the changed storage input from
+concurrent uncommitted edits. Only test expectations changed in this repair;
+the individual lit reruns and the runtime/AOT KVM control pass.

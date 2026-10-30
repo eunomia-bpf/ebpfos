@@ -102,8 +102,10 @@ def main():
             assert bound==wanted,(case,arm,bound,wanted,bindings)
             run(case+'-'+arm+'-text',['llvm-dis-18',output,'-o',folder/(arm+'.ll')])
             restored=(folder/(arm+'.ll')).read_text()
+            # Native names are recovered for ordinary relocations as well
+            # as typed bindings, including a mismatched storage extent.
             for native,old in spelling.items():
-                if native in bound:restored=re.sub(r'@'+re.escape(native)+r'(?=[^a-zA-Z0-9_.$]|$)','@'+old,restored)
+                restored=re.sub(r'@'+re.escape(native)+r'(?=[^a-zA-Z0-9_.$]|$)','@'+old,restored)
             (folder/(arm+'-projected.ll')).write_text(restored)
             run(case+'-'+arm+'-functions',['llvm-diff-18',folder/'input.ll',folder/(arm+'-projected.ll'),*functions])
             strict=folder/(arm+'-strict.bc');result=run(case+'-'+arm+'-strict',[tool.resolve(),folder/'input.ll',folder/'typed-image',strict,'--require-bound'],True)

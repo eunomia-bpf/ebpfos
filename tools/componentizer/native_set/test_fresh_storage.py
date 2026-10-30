@@ -48,10 +48,12 @@ def main():
     table=folder/(arm+'-writes.tsv')
     run(arm+'-writes',[a.fields.resolve(),'--input',folder/(arm+'.bc'),'--btf',folder/(arm+'-image'),'--table',folder/(arm+'-facts.tsv'),'--report',folder/(arm+'-sites.tsv'),'--load-table',table])
     declarations=list(csv.DictReader(table.open(),delimiter='\t'))
-    expected_writers={'signed_cell','byte_cell','array_cell','record_cell','bool_cell'}if arm=='after'else {'record_cell'}
+    # Missing native descriptions now produce untyped external references,
+    # which must not inherit field permissions from a source initializer.
+    expected_writers={'signed_cell','byte_cell','array_cell','record_cell','bool_cell'}if arm=='after'else set()
     assert {x['function']for x in declarations}==expected_writers,(arm,declarations)
-    expected_locations={('record_cell',0,4)}
-    if arm=='after':expected_locations|={('signed_cell',0,4),('byte_cell',0,1),('array_cell',4,4),('bool_cell',0,1)}
+    expected_locations=set()
+    if arm=='after':expected_locations={('record_cell',0,4),('signed_cell',0,4),('byte_cell',0,1),('array_cell',4,4),('bool_cell',0,1)}
     expected_locations={(name,at,width) for name,start,size in expected_locations for at,width in scalar_subspans({(start,size)})}
     assert {(x['function'],int(x['offset']),int(x['size']))for x in declarations}==expected_locations
     if arm=='after':
