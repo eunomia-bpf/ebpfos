@@ -2562,7 +2562,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | recover_constants.cpp | [tools/aot/recover_constants.cpp](../tools/aot/recover_constants.cpp) | Recover data still named by a census result codec after ordinary LLVM DCE. |
 | reemit.py | [tools/aot/reemit.py](../tools/aot/reemit.py) | Re-emit prepared boot inputs with a repaired upstream BPF backend. |
 | replace.py | [tools/aot/replace.py](../tools/aot/replace.py) | Combine a relocatable JIT function with its native link context. |
-| rung.py | [tools/aot/rung.py](../tools/aot/rung.py) | Configure an AOT kernel rung in its one reusable Kbuild directory. |
+| rung.py | [tools/aot/rung.py](../tools/aot/rung.py) | Resolve the tiny base and requested AOT fragments through Kbuild without adding unrelated menu defaults. |
 | sections.py | [tools/aot/sections.py](../tools/aot/sections.py) | Read the source section records carried through the LLVM BPF backend. |
 | source_imports.cpp | [tools/aot/source_imports.cpp](../tools/aot/source_imports.cpp) | Resolve absent native imports from the census's already compiled bodies. |
 | source_imports.h | [tools/aot/source_imports.h](../tools/aot/source_imports.h) | Shared source imports definitions for aot. |

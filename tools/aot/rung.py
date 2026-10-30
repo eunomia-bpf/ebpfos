@@ -13,7 +13,9 @@ def configure(source, work, fragments):
     subprocess.run([*make, 'tinyconfig'], check=True)
     subprocess.run([str(source/'scripts/kconfig/merge_config.sh'), '-m', '-O', str(work),
                     str(work/'.config'), *map(str, fragments)], check=True)
-    subprocess.run([*make, 'olddefconfig'], check=True)
+    # Honor only the tiny base and requested fragments. olddefconfig would
+    # enable unrelated defaults when a fragment opens a new Kconfig menu.
+    subprocess.run([*make, 'KCONFIG_ALLCONFIG='+str(work/'.config'), 'allnoconfig'], check=True)
     return work/'.config'
 
 

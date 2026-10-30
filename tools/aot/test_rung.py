@@ -18,6 +18,10 @@ def test_minimal_rung_enables_virtio_transport_in_kernel_kconfig(tmp_path):
                  'PRINTK', 'TTY', 'VIRTIO_PCI', 'VIRTIO_CONSOLE', 'VIRTIO_BLK',
                  'BPF_EVENTS', 'KPROBE_EVENTS'):
         assert 'CONFIG_'+name+'=y' in resolved, name
+    # Opening ACPI for virtual CPU discovery must not select its ordinary
+    # optional hardware drivers or debug output.
+    assert 'CONFIG_ACPI_BATTERY=y' not in resolved
+    assert 'CONFIG_ACPI_DEBUG=y' not in resolved
 
 
 def test_rung_configures_tiny_before_ordered_fragments(tmp_path, monkeypatch):
@@ -30,7 +34,8 @@ def test_rung_configures_tiny_before_ordered_fragments(tmp_path, monkeypatch):
         ['make', '-C', str(source), 'O='+str(work), 'LLVM=-18', 'tinyconfig'],
         [str(source/'scripts/kconfig/merge_config.sh'), '-m', '-O', str(work),
          str(work/'.config'), *map(str, fragments)],
-        ['make', '-C', str(source), 'O='+str(work), 'LLVM=-18', 'olddefconfig']]
+        ['make', '-C', str(source), 'O='+str(work), 'LLVM=-18',
+         'KCONFIG_ALLCONFIG='+str(work/'.config'), 'allnoconfig']]
 
 
 @pytest.mark.parametrize('timed', [False, True])
