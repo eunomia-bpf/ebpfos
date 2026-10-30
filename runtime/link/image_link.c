@@ -30,7 +30,6 @@ struct object {
  size_t nframes;
  int *handlers;
  size_t nhandlers;
- enum bpf_prog_type load_type; /* zero selects the native tracing context */
  struct entry *loading;
  char *log;
  int load_error;
@@ -42,6 +41,9 @@ struct entry {
  struct object *object;
  char *program, *target;
  unsigned tier;
+ enum bpf_prog_type program_type;
+ enum bpf_attach_type attach_type;
+ uint32_t program_flags, attach_id;
  bool automatic;
  bool fd_owned;
  int verified_error;
@@ -79,12 +81,8 @@ static bool reserve_file_descriptors(struct rlimit *original)
 static int prepare_program(struct bpf_program *program,
                            struct bpf_prog_load_opts *opts, long cookie)
 {
- struct object *object = (void *)cookie;
- struct entry *entry = NULL;
- for (size_t i = 0; i < count; ++i)
-  if (entries[i].object == object && !strcmp(entries[i].program, bpf_program__name(program)))
-   entry = &entries[i];
- if (!entry) return -ENOENT;
+ struct entry *entry = (void *)cookie;
+ struct object *object = entry->object;
  if (object->loading && object->loading != entry && object->loading->automatic) {
   free(object->loading->verification);
   object->loading->verification = strdup(object->log);
@@ -92,10 +90,15 @@ static int prepare_program(struct bpf_program *program,
  }
  object->loading = entry;
  if (entry->automatic) object->log[0] = 0;
- if (entry->target_id && object->load_type != BPF_PROG_TYPE_SYSCALL) {
+ if (entry->target_id && bpf_program__type(program) == BPF_PROG_TYPE_TRACING &&
+     bpf_program__expected_attach_type(program) == BPF_TRACE_REPLACE) {
   opts->attach_btf_id = entry->target_id;
   opts->attach_btf_obj_fd = source_fd;
  }
+ entry->program_type = bpf_program__type(program);
+ entry->attach_type = opts->expected_attach_type;
+ entry->program_flags = opts->prog_flags;
+ entry->attach_id = opts->attach_btf_id;
  if (entry->tier != BPF_PROG_TIER_TRUSTED) return 0;
  opts->trusted_stack_sizes = NULL;opts->trusted_stack_size_cnt = 0;
  if (!opts->func_info_cnt || opts->func_info_rec_size < sizeof(struct bpf_func_info))
@@ -222,12 +225,13 @@ static int load_object_attempt(struct object *object)
  if (libbpf_get_error(probe)) return object->load_error = libbpf_get_error(probe);
  struct bpf_program *program;
  bpf_object__for_each_program(program, probe) {
-  struct libbpf_prog_handler_opts opts = {
-   .sz = sizeof(opts), .cookie = (long)object, .prog_prepare_load_fn = prepare_program,
-  };
-  int id = libbpf_register_prog_handler(bpf_program__section_name(program),
-                          object->load_type ?: BPF_PROG_TYPE_TRACING,
-                          object->load_type == BPF_PROG_TYPE_SYSCALL ? 0 : BPF_TRACE_REPLACE, &opts);
+  const char *section = bpf_program__section_name(program);
+  /* Only the compiler's native entry section needs a custom handler.
+   * Keep libbpf's own program type, arguments and preparation for all other
+   * sections, including sleepable syscall/tracing and packet contexts. */
+  if (strncmp(section, "component/", 10)) continue;
+  int id = libbpf_register_prog_handler(section, BPF_PROG_TYPE_TRACING,
+                                       BPF_TRACE_REPLACE, NULL);
   if (id < 0) {rc = id;break;}
   int *ids = reallocarray(object->handlers, object->nhandlers + 1, sizeof(*ids));
   if (!ids) {libbpf_unregister_prog_handler(id);rc = -ENOMEM;break;}
@@ -263,9 +267,10 @@ static int load_object_attempt(struct object *object)
   program = bpf_object__find_program_by_name(object->bpf, entry->program);
   if (!program) return -ENOENT;
   bpf_program__set_autoload(program, true);
-  bpf_program__set_flags(program, BPF_F_EBPFOS_COMPONENT |
-                       (entry->tier == BPF_PROG_TIER_TRUSTED ? BPF_F_TRUSTED_KERNEL : 0) |
-                       (object->load_type == BPF_PROG_TYPE_SYSCALL ? BPF_F_SLEEPABLE : 0));
+  rc = bpf_program__set_prepare_load_fn(program, prepare_program, (long)entry);
+  if (rc) return rc;
+  bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_EBPFOS_COMPONENT |
+                       (entry->tier == BPF_PROG_TIER_TRUSTED ? BPF_F_TRUSTED_KERNEL : 0));
   /* One reusable buffer bounds memory independently of image size. Preserve
    * each rejected program's raw log before reopening the object for retry. */
   if (entry->automatic) {
@@ -274,7 +279,8 @@ static int load_object_attempt(struct object *object)
     * without an instruction trace that can overflow on a successful proof. */
    bpf_program__set_log_level(program, 4);
   }
-  if (object->load_type != BPF_PROG_TYPE_SYSCALL) {
+  if (bpf_program__type(program) == BPF_PROG_TYPE_TRACING &&
+      bpf_program__expected_attach_type(program) == BPF_TRACE_REPLACE) {
    rc = bpf_program__set_attach_target(program, 0, entry->target);
    if (rc) return rc;
   }

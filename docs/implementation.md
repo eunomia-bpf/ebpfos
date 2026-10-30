@@ -74,17 +74,16 @@ Later, and not scheduled now:
 
 ## Lanes
 
-One temporary agent per problem, each stopping when its problem is solved (operator, 2026-10-30: "一个问题都拍给一个 agent, 按照问题划分"). No agent waits for another.
+The standing lanes are IMAGE, COMPILER, VERIFIER, LINK and MEASURE. Temporary agents run only when the operator assigns them a problem. No agent waits for another.
 
 | Agent | Problem |
 |---|---|
 | STORAGE | References to kernel globals and statics become relocations; the storage refusal is removed; the AOT image exports symbol addresses for runtime binding |
 | SECTION | IR sections survive compiler/BPF/JIT export and linking; full configuration links without a new modpost mismatch. Focused KVM passes; refresh old backend outputs before the full image boot. |
 | COMPILER | Inline assembly integration (C6), then remaining compiler failure classes; storage references belong to STORAGE |
-| PCTX | The component path verifies what per-function verification does (program_context first), then the remaining verifier classes |
+| VERIFIER | Preserve each function's program type, arguments and sleepability in component loads; then remaining verifier classes and source-derived F8 execution contexts. Focused context, clone and AOT unit/KVM controls and full make test pass; MEASURE's matched parity comparison remains open. |
 | RUNG1 | Configuration ladder A3d, rung 1 then up: every compiled function runs as eBPF from boot and matches native |
 | CLEANUP | One pipeline replacing the duplicated tools, dead code removed, code map updated, bulky history archived |
 | LINK | Automatic late binding from BTF with per-view mappings and holder publication, without added entries; then L5 layout changes from derived users, populations and lifetimes |
 | LAYOUT | L5 owned-type layout changes from derived users, populations and lifetimes |
 | MEASURE | The single measurement of [measurement.md](measurement.md), six numbers per ladder rung; builds no measured mechanism |
-| CONTEXT | F8 execution contexts, derived facts and contract checking at link admission |

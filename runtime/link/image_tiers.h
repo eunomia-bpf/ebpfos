@@ -84,6 +84,8 @@ static void entry_receipt(FILE *file, const struct entry *entry)
  fprintf(file, ",\"program\":");json_string(file, entry->program);
  fprintf(file, ",\"tier\":");json_string(file, entry->fd < 0 ? "native" :
          entry->tier == BPF_PROG_TIER_TRUSTED ? "trusted" : "verified");
+ fprintf(file, ",\"context\":{\"program_type\":%u,\"attach_type\":%u,\"flags\":%u,\"attach_btf_id\":%u}",
+         entry->program_type, entry->attach_type, entry->program_flags, entry->attach_id);
  fprintf(file, ",\"verified_error\":%d,\"rejection\":", entry->verified_error);
  if (entry->rejection) json_string(file, entry->rejection);else fputs("null", file);
  fputs(",\"verifier_log\":", file);

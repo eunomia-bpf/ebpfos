@@ -1248,3 +1248,13 @@ Recorded 2026-10-30. Duplicate modules are one problem, so the ONECODE temporary
 > 不需要代码结构和 lane 绑定. 代码结构只是应该写清楚
 
 Recorded 2026-10-30. The code map has no owner column and moved out of the design documents to docs/code-map.md. ONECODE rewrites it clearly from its module inventory, and whoever adds, moves or merges a module updates it in the same commit.
+
+2026-10-30, PCTX: "Load each component with its original function's real program type, arguments and sleepability, with nothing loosened in the verifier." "Only MEASURE measures coverage. Prove your change with focused unit and KVM tests and report no counts."
+
+Recorded 2026-10-30.
+
+> You are the VERIFIER standing lane.
+
+> Commit prefix "VERIFIER: ".
+
+> Never edit docs/design.md, docs/design/ or formal/design.md; only the coordinator does. Implementation details go into your experiment analysis.md.

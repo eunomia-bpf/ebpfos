@@ -9,7 +9,6 @@ int main(int argc, char **argv)
 {
   if (argc != 2 || read_plan(argv[1]) || count != 1) return 2;
   for (struct object *object = objects; object; object = object->next) {
-    object->load_type = BPF_PROG_TYPE_SYSCALL;
     if (load_object(object)) return 3;
   }
   puts("tier,matched");

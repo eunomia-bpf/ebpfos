@@ -1,0 +1,17 @@
+run,test,result,pytest_seconds,raw,limit
+unit-focused,section types and callback installation,pass,0.77,results/pctx-program-context/unit-focused.log,host diagnostic only
+kvm,initial mixed-context fixture,fail,53.13,results/pctx-program-context/kvm,raw-tracepoint test-run is unsupported; fixture aborted
+kvm-fixed,corrected raw load control,fail,34.00,results/pctx-program-context/kvm-fixed,tracing return and native callable fixture errors
+kvm-native,native callable control,fail,53.87,results/pctx-program-context/kvm-native,LLVM folded the constant callee despite noinline
+kvm-contract,matched contexts and trusted retry,fail,59.27,results/pctx-program-context/kvm-contract,guest completed; Python compared the trusted-tier flag as context
+kvm-final,individual and bundled contexts plus syscall execution,pass,42.35,results/pctx-program-context/kvm-final,focused fixtures only; no whole-image parity claim
+unit-final,final section types and callback installation,pass,1.82,results/pctx-program-context/unit-final.log,host diagnostic only
+kvm-export,individual and bundled contexts plus production AOT export,pass,54.79,results/pctx-program-context/kvm-export,focused fixtures only; no whole-image parity claim
+make-test-serial,complete host and compiler check,interrupted,,results/pctx-program-context/make-test-serial-interrupted.log,explicitly stopped to run same scope with parallel workers; no verdict
+make-test-worker-start,complete host and compiler check,fail,7.64,results/pctx-program-context/make-test-worker-start-failed.log,worker import of a concurrently removed tools.execution_slots helper; no tests ran
+make-test-shared,full host and compiler check,fail,884.48,results/pctx-program-context/make-test-shared-failed.log,cache migration error and outdated pipeline/ELF fixtures; warm launcher passes current focused retry
+shared-checks-repaired,current failing shared checks,pass,3.68,results/pctx-program-context/shared-checks-repaired.log,focused host checks only
+kvm-api-final,final callback configuration and cloned contexts plus AOT export,pass,15.49,results/pctx-program-context/kvm-api-final,focused purpose-built inputs only
+make-test,complete host and compiler check,pass,,results/pctx-program-context/make-test.log,whole shared tree; no whole-image coverage measurement
+unit-api-final,final section types and callback setup,pass,0.37,results/pctx-program-context/unit-api-final.log,host diagnostic only
+kvm-entry-final,direct entry metadata and original contexts with AOT export,pass,12.61,results/pctx-program-context/kvm-entry-final,focused purpose-built inputs only

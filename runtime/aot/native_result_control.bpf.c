@@ -19,7 +19,7 @@ const unsigned long *cursor_result(unsigned n, const unsigned long *p)
   return p + (n & 3);
 }
 
-SEC("native_result")
+SEC("syscall")
 unsigned native_result_case(struct result_context *context)
 {
   unsigned n = context->selector;

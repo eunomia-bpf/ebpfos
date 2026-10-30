@@ -31,10 +31,9 @@ int main(int argc, char **argv)
 	rc = read_plan(argv[1]);
 	if (rc) return 2;
 	reserve_file_descriptors(&original);
-	/* Build artifacts have no live replacement target. Native BTF imports
-	 * still resolve through libbpf, and load_object keeps verifier-first tiers. */
-	for (struct object *object = objects; object; object = object->next)
-		object->load_type = BPF_PROG_TYPE_SYSCALL;
+	/* Export does not attach programs. Native component entry contexts still
+	 * use their source BTF arguments; changing them to syscall contexts would
+	 * replace typed native pointers with unrelated syscall-buffer arguments. */
 	for (struct object *object = objects; object; object = object->next) {
 		rc = load_object(object);
 		for (size_t i = 0; i < count; i++) {
