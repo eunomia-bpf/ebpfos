@@ -601,6 +601,7 @@ Apply generic LLVM lowerings and emit source-derived verifier facts; stage tests
 | field_authority.h | [tools/componentizer/idioms/field_authority.h](../tools/componentizer/idioms/field_authority.h) | Shared field authority definitions for idioms. |
 | field_authority_load.c | [tools/componentizer/idioms/field_authority_load.c](../tools/componentizer/idioms/field_authority_load.c) | Implement field authority load in idioms. |
 | field_census.cpp | [tools/componentizer/idioms/field_census.cpp](../tools/componentizer/idioms/field_census.cpp) | Read-only source access inventory. BTF names fields; it grants no authority. |
+| field_write_table.cpp | [tools/componentizer/idioms/field_write_table.cpp](../tools/componentizer/idioms/field_write_table.cpp) | Generate source/BTF field-write tables and supporting evidence without rewriting instructions or BTF. |
 | finite-effect-loops-fixture.c | [tools/componentizer/idioms/finite-effect-loops-fixture.c](../tools/componentizer/idioms/finite-effect-loops-fixture.c) | Test input for idioms: finite effect loops fixture. |
 | finite_data_addresses.h | [tools/componentizer/idioms/finite_data_addresses.h](../tools/componentizer/idioms/finite_data_addresses.h) | Shared finite data addresses definitions for idioms. |
 | finite_effect_loops.h | [tools/componentizer/idioms/finite_effect_loops.h](../tools/componentizer/idioms/finite_effect_loops.h) | Expose small, exact-trip memory effects to ordinary LLVM alias analysis. |
