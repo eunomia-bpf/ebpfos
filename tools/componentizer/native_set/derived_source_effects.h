@@ -86,15 +86,21 @@ inline J::Object resourceCFG(FunctionDecl *function,llvm::ArrayRef<SourceContext
    std::string encoded;llvm::raw_string_ostream out(encoded);
    out<<event.getString("callee").value_or("")<<':'<<J::Value(*event.get("result"))<<':'<<J::Value(*event.get("arguments"));return encoded;
   }
-  bool visitStmt(Stmt *s)override {
-   auto *call=dyn_cast<CallExpr>(s);if(!call || !call->getDirectCallee())return true;
-   J::Array args;for(auto *a:call->arguments())args.push_back(value(context,a,owner));
-   J::Object descriptor{{"callee",symbol(call->getDirectCallee())},{"result",value(context,call,owner)},{"arguments",J::Array(args)}};
-   auto effects=declaredResources(call->getDirectCallee());
+  void record(const J::Object &descriptor,const FunctionDecl *callee) {
+   auto effects=declaredResources(callee);auto &args=*descriptor.getArray("arguments");
    for(auto &v:effects)if(auto *e=v.getAsObject())if(auto *resource=e->get("resource"))(*e)["resource"]=bindResource(*resource,args);
    auto id=key(descriptor);auto found=contracts.find(id);
    if(found!=contracts.end() && J::Value(J::Array(found->second))!=J::Value(J::Array(effects)))ambiguous.insert(id);
    else contracts[id]=std::move(effects);
+  }
+  void visitDecl(Decl *d)override {
+   if(auto *v=dyn_cast<VarDecl>(d))if(auto *cleanup=v->getAttr<CleanupAttr>())
+    record(cleanupCall(context,v,owner),cleanup->getFunctionDecl());
+  }
+  bool visitStmt(Stmt *s)override {
+   auto *call=dyn_cast<CallExpr>(s);if(!call || !call->getDirectCallee())return true;
+   J::Array args;for(auto *a:call->arguments())args.push_back(value(context,a,owner));
+   record(callEvent(call->getDirectCallee(),value(context,call->getCallee(),owner),std::move(args),value(context,call,owner)),call->getDirectCallee());
    return true;
   }
  } calls(c,function);

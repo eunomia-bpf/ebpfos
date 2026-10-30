@@ -412,3 +412,14 @@ value is known true. Unknown branches still retain all paths. Captured integer
 results do not publish their destination pointer; their actual store events
 still check pointer and unknown-expression escapes. These are metadata facts,
 not memory bounds, reference lifetime or a new source/code-generation proof.
+
+The [source cleanup controls](../../experiments/formal-f8-source-cleanup-calls/analysis.md)
+reproduce an unknown effect for C cleanup attributes despite Clang retaining
+the exact callback and CFG position. Record the existing implicit call rather
+than discard it or add a wrapper. Reuse ordinary call contracts and typed
+address binding, keep cleanup before lifetime end, and preserve reverse
+order through returns, jumps and loops. Cleanup integer locals still need
+the private pointer-use footprint. An integer parameter is copied local
+storage, not an unstable pointer or caller ownership; only pointer values
+need the pointer-stability check. Unknown callbacks/destructors stay
+unresolved, and callback discovery establishes no reference-count proof.

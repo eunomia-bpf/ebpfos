@@ -107,6 +107,15 @@ memory premise. Opaque/escaping/unknown syntax, incompatible types or domains
 and volatile uses remain unknown. This does not establish memory bounds or
 reference lifetime. Assembly memory protocols, general memory-backed flags
 and unbound scalar-entry relations remain unproved.
+C cleanup attributes retain their actual Clang CFG calls before lifetime
+ends, including reverse declaration order, returns, jumps and loop exits.
+Their typed declarations and argument addresses use the same call/contract
+path as explicit calls; available bodies contribute ordered effects and
+unavailable bodies require the existing explicit Native contracts. Integer
+cleanup locals are address-taking candidates, admitted to value facts only
+through the existing private source pointer-use footprint. Copied scalar
+parameters remain local storage without receiving caller resource ownership.
+Unknown cleanup bodies and C++ implicit destructors remain unresolved.
 Unsupported assembly stays unresolved. Missing source-point
 evidence stays unresolved. The producer chooses no code tier.
 

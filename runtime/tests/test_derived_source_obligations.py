@@ -1155,7 +1155,7 @@ def source_irq_flag_reads(artifacts):
     tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
     source, facts, output = (work/name for name in ['irq-flag-reads.c', 'irq-flag-reads.json', 'irq-flag-reads.derived.json'])
     source.write_text(r'''
-struct raw_spinlock { int value; };
+struct __attribute__((capability("mutex"))) raw_spinlock { int value; };
 struct flags_record { unsigned long flags; };
 struct raw_spinlock flag_guard;
 extern void hold(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_acquire:p")));
@@ -1254,9 +1254,35 @@ void different_word(unsigned long long *slot) { *slot=0; }
 void memory_wrong_type(void) { unsigned long flags; write_word(&flags); different_word(&flags); read_word_restore(&flags); }
 unsigned long *generic_word(unsigned long *p) { return _Generic(p, unsigned long *: p); }
 void memory_generic_escape(void) { unsigned long flags; write_word(&flags); hold(&flag_guard); opaque_word(generic_word(&flags),&flag_guard); drop(&flag_guard); read_word_restore(&flags); }
+void cleanup_restore(unsigned long *slot) { restore_value(*slot); }
+void cleanup_unlock(unsigned *unused) { drop(&flag_guard); }
+void cleanup_sleep(unsigned *unused) { might_sleep(); }
+extern void cleanup_native_drop(unsigned *slot) __attribute__((release_capability(&flag_guard)));
+extern void cleanup_opaque(unsigned *slot);
+void cleanup_flags_restore(void) { unsigned long flags __attribute__((cleanup(cleanup_restore)))=saved_off(); }
+void cleanup_nested_restore(void) { unsigned long outer __attribute__((cleanup(cleanup_restore)))=saved_off(); unsigned long inner __attribute__((cleanup(cleanup_restore)))=saved_off(); }
+void cleanup_lock_restore(void) { unsigned long flags __attribute__((cleanup(cleanup_restore)))=saved_off(); unsigned unlock __attribute__((cleanup(cleanup_unlock)))=0; hold(&flag_guard); }
+void cleanup_wrong_order(void) { unsigned unlock __attribute__((cleanup(cleanup_unlock)))=0; unsigned long flags __attribute__((cleanup(cleanup_restore)))=saved_off(); hold(&flag_guard); }
+void cleanup_native_release(void) { unsigned unlock __attribute__((cleanup(cleanup_native_drop)))=0; asm volatile("cli" ::: "memory"); hold(&flag_guard); }
+void cleanup_missing_release(void) { unsigned unlock __attribute__((cleanup(cleanup_native_drop)))=0; }
+void cleanup_atomic_sleep(void) { unsigned sleep __attribute__((cleanup(cleanup_sleep)))=0; asm volatile("cli" ::: "memory"); }
+void cleanup_unknown(void) { unsigned slot __attribute__((cleanup(cleanup_opaque)))=0; }
+unsigned long cleanup_return_flags(void) { unsigned long flags __attribute__((cleanup(cleanup_restore)))=saved_off(); return flags; }
+void cleanup_return_restore(void) { unsigned long flags=cleanup_return_flags(); asm volatile("cli" ::: "memory"); restore_value(flags); }
+void cleanup_early_restore(int early) { unsigned long flags __attribute__((cleanup(cleanup_restore)))=saved_off(); if(early) return; }
+void cleanup_early_caller(void) { cleanup_early_restore(loop_condition); }
+void cleanup_loop_restore(void) { while(loop_condition) { unsigned long flags __attribute__((cleanup(cleanup_restore)))=saved_off(); } }
+void cleanup_shadow_restore(void) { unsigned long flags __attribute__((cleanup(cleanup_restore)))=saved_off(); { unsigned long flags __attribute__((cleanup(cleanup_restore)))=saved_off(); } }
+void cleanup_goto(int jump) { { unsigned long flags __attribute__((cleanup(cleanup_restore)))=saved_off(); if(jump) goto done; } done: ; }
+void cleanup_goto_caller(void) { cleanup_goto(loop_condition); }
+void cleanup_clear(unsigned long *slot) { *slot=0; restore_value(*slot); }
+unsigned long cleanup_return_changed(void) { unsigned long flags __attribute__((cleanup(cleanup_clear)))=saved_off(); return flags; }
+void cleanup_changed_return_caller(void) { unsigned long flags=cleanup_return_changed(); asm volatile("cli" ::: "memory"); restore_value(flags); }
+void cleanup_clobber(void) { unsigned long flags __attribute__((cleanup(cleanup_clear)))=saved_off(); }
 int flag_handler(int irq, void *data) { hold(&flag_guard); drop(&flag_guard); return 0; }
 void flag_registration(void) { request_irq(1,flag_handler,0,"flags",0); }
 struct file_operations { void (*a)(void),(*b)(void),(*c)(void),(*d)(void),(*e)(struct flags_record *),(*f)(void),(*g)(void),(*h)(void),(*i)(void),(*j)(void),(*k)(void),(*l)(void),(*m)(void),(*n)(void),(*o)(void),(*p)(void),(*q)(void),(*r)(void),(*s)(void),(*t)(void),(*u)(void),(*v)(void),(*w)(void),(*x)(void),(*y)(void),(*z)(void),(*aa)(void),(*ab)(void); };
+const struct file_operations cleanup_operations = { .a=cleanup_flags_restore, .b=cleanup_nested_restore, .c=cleanup_lock_restore, .d=cleanup_wrong_order, .f=cleanup_native_release, .g=cleanup_missing_release, .h=cleanup_atomic_sleep, .i=cleanup_unknown, .j=cleanup_return_restore, .k=cleanup_early_caller, .l=cleanup_loop_restore, .m=cleanup_clobber, .n=cleanup_shadow_restore, .o=cleanup_goto_caller, .p=cleanup_changed_return_caller };
 const struct file_operations assignment_operations = { .a=assignment_condition_restore, .b=assignment_chain_restore, .c=assignment_return_restore, .d=assignment_argument_restore, .f=assignment_boolean_restore, .g=assignment_precision_restore, .h=assignment_sequenced_restore, .i=assignment_narrowed, .j=assignment_wrong_mask, .k=assignment_bitfield_restore, .l=assignment_signed_bitfield_restore, .m=assignment_bitfield_narrowed, .n=assignment_memory_restore, .o=assignment_address_escape, .p=assignment_or_restore, .q=assignment_unknown_branch, .r=assignment_hidden_escape };
 const struct file_operations flag_operations = { task_read, still_enabled, no_irq_grant, protected_read, read_field, conditional_restore, helper_restore, copied_restore, nested_restore, boolean_restore, loop_restore, escaped_restore, wrong_mask, changed_restore, truncated_restore, lexical_loop_restore, integer_conversion_restore, sequenced_restore, masked_compound_restore, or_compound_restore, xor_compound_restore, result_compound_restore, helper_compound_restore, cleared_compound, toggled_compound, narrowed_compound, boolean_compound_restore, precision_compound_restore };
 const struct file_operations memory_flag_operations = { .a=memory_restore, .b=memory_forwarded, .c=memory_nested, .d=memory_lock_restore,
@@ -1278,6 +1304,8 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
              'assignment_boolean_restore', 'assignment_precision_restore', 'assignment_sequenced_restore',
              'assignment_memory_restore', 'assignment_address_escape', 'assignment_hidden_escape', 'assignment_or_restore', 'assignment_unknown_branch', 'assignment_narrowed', 'assignment_wrong_mask', 'assignment_bitfield_restore',
              'assignment_signed_bitfield_restore', 'assignment_bitfield_narrowed',
+             'cleanup_flags_restore', 'cleanup_nested_restore', 'cleanup_lock_restore', 'cleanup_wrong_order',
+             'cleanup_native_release', 'cleanup_missing_release', 'cleanup_atomic_sleep', 'cleanup_return_restore', 'cleanup_early_caller', 'cleanup_loop_restore', 'cleanup_clobber', 'cleanup_shadow_restore', 'cleanup_goto_caller', 'cleanup_changed_return_caller',
              'memory_restore', 'memory_forwarded', 'memory_nested', 'memory_lock_restore',
              'memory_opaque', 'memory_return_escape', 'memory_partial', 'memory_volatile', 'memory_same_alias', 'memory_wrong_type', 'memory_generic_escape']
     variants = {name+('-off' if c['functions'][0]['before']['irq_disabled'] else '-on'): c
@@ -1290,6 +1318,14 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
             rejected[label] = 'interrupts must be enabled'
         elif label == 'no_irq_grant-on':
             rejected[label] = 'IRQ-shared lock requires disabled interrupts'
+        elif label == 'cleanup_missing_release-on':
+            rejected[label] = 'invalid function context contract'
+        elif label == 'cleanup_missing_release-off':
+            rejected[label] = 'original caller context differs'
+        elif label == 'cleanup_wrong_order-on':
+            rejected[label] = 'invalid block context'
+        elif label.startswith('cleanup_atomic_sleep-'):
+            rejected[label] = 'sleep in atomic context'
         elif label == 'assignment_unknown_branch-on':
             rejected[label] = 'return obligations differ'
         elif label.startswith(('assignment_hidden_escape-', 'assignment_address_escape-', 'assignment_wrong_mask-', 'wrong_mask-', 'memory_opaque-', 'memory_return_escape-', 'memory_partial-', 'memory_volatile-', 'memory_wrong_type-', 'memory_generic_escape-')):
@@ -1482,3 +1518,26 @@ def test_assignment_results_preserve_converted_values_at_source_points(source_ir
         for c in rows[name]['certificates']:
             admit(library, c)
             assert c['functions'][0]['before'] == c['functions'][0]['after'], name
+
+
+def test_source_cleanup_calls_preserve_scope_exit_order(source_irq_flag_reads, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, rows, _, _, _ = source_irq_flag_reads
+    library = tmp_path/'cleanup-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for name in ['cleanup_flags_restore', 'cleanup_nested_restore', 'cleanup_lock_restore',
+                 'cleanup_return_restore', 'cleanup_early_caller', 'cleanup_loop_restore', 'cleanup_shadow_restore', 'cleanup_goto_caller', 'cleanup_changed_return_caller']:
+        assert rows[name]['complete'] and rows[name]['certificates'], name
+        for c in rows[name]['certificates']:
+            admit(library, c)
+            assert c['functions'][0]['before'] == c['functions'][0]['after'], name
+    for name in ['cleanup_native_release', 'cleanup_missing_release', 'cleanup_wrong_order', 'cleanup_atomic_sleep', 'cleanup_clobber']:
+        assert rows[name]['complete'] and rows[name]['certificates'], name
+    for name in ['cleanup_native_release', 'cleanup_clobber']:
+        for c in rows[name]['certificates']:
+            admit(library, c)
+            assert c['functions'][0]['after']['irq_disabled'] is True, name
+    assert not rows['cleanup_unknown']['complete'] and not rows['cleanup_unknown']['certificates']

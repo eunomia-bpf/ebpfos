@@ -107,6 +107,30 @@ inline J::Object value(ASTContext &c,const Expr *expression,const FunctionDecl *
  } else {out["root"]="unknown";out["expression"]=e->getStmtClassName();}
  return out;
 }
+// Explicit and implicit C calls use one event shape. Cleanup attributes
+// already execute in compiled C; only their Clang CFG occurrence is recorded.
+inline J::Object callEvent(const FunctionDecl *callee,J::Value target,J::Array arguments,J::Value result) {
+ return J::Object{{"operation","call"},{"callee",callee?symbol(callee):""},
+  {"callee_internal",callee && callee->getStorageClass()==SC_Static},
+  {"target",std::move(target)},{"arguments",std::move(arguments)},{"result",std::move(result)}};
+}
+inline J::Object cleanupCall(ASTContext &c,const VarDecl *variable,const FunctionDecl *owner) {
+ auto *callee=variable->getAttr<CleanupAttr>()->getFunctionDecl();
+ auto *reference=DeclRefExpr::Create(c,NestedNameSpecifierLoc(),SourceLocation(),const_cast<VarDecl *>(variable),false,
+  variable->getLocation(),variable->getType(),VK_LValue);
+ J::Array args;args.push_back(J::Object{{"root","unary"},{"operation","&"},
+  {"type",type(c,c.getPointerType(variable->getType()))},{"operand",value(c,reference,owner)}});
+ auto where=variable->getLocation();
+ auto event=callEvent(callee,J::Object{{"root","function"},{"name",symbol(callee)},{"type",type(c,callee->getType())}},
+  std::move(args),J::Object{{"root","call_result"},{"type",type(c,callee->getReturnType())},
+   {"expression_id",int64_t(where.getRawEncoding())}});
+ event["implicit_cleanup"]=true;
+ // The declaration anchors display metadata; execution order comes from the
+ // actual CFGCleanupFunction element, including every scope-exit edge.
+ event["source"]=location(c,where);
+ event["offset"]=int64_t(c.getSourceManager().getFileOffset(c.getSourceManager().getExpansionLoc(where)));
+ return event;
+}
 // One walk over declarations and statements is enough for this C producer.
 // Keep this separate from the compiler's generic RecursiveASTVisitor: each
 // additional visitor instantiates the complete Clang C++ traversal machinery.
@@ -362,7 +386,10 @@ class PointerValues : public SourceWalk {
  std::map<const VarDecl *,Point> initializers;
  std::set<const VarDecl *> repeated,unsafe,scalars,scalarUnsafe,scalarAddresses;
  void visitDecl(Decl *d)override {
-  if(auto *v=dyn_cast<VarDecl>(d);v && v->getDeclContext()==owner && v->getType()->isIntegerType())scalars.insert(v);
+  if(auto *v=dyn_cast<VarDecl>(d);v && v->getDeclContext()==owner && v->getType()->isIntegerType()) {
+   scalars.insert(v);
+   if(v->hasAttr<CleanupAttr>())scalarAddresses.insert(v);
+  }
  }
  std::map<const VarDecl *,std::vector<const DeclRefExpr *>> reads;
  std::optional<Point> point(const Stmt *node) {
@@ -452,7 +479,7 @@ public:
    auto *reference=DeclRefExpr::Create(context,NestedNameSpecifierLoc(),SourceLocation(),const_cast<VarDecl *>(v),false,
      v->getLocation(),v->getType(),VK_LValue);
    bool trackable=!v->hasGlobalStorage() && !v->getType().isVolatileQualified() &&
-    !v->hasAttr<AsmLabelAttr>() && !v->hasAttr<CleanupAttr>() && !scalarUnsafe.count(v);
+    !v->hasAttr<AsmLabelAttr>() && !scalarUnsafe.count(v);
    variables.push_back(J::Object{{"value",value(context,reference,owner)},
     {"trackable",trackable && !scalarAddresses.count(v)},
     {"address_trackable",trackable && scalarAddresses.count(v) && !v->getType().isConstQualified()}});
@@ -533,7 +560,9 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
      if(v->getType()->isIntegerType())events.push_back(J::Object{{"operation","end_scalar_lifetime"},
       {"name",v->getNameAsString()},{"declaration_id",int64_t(v->getLocation().getRawEncoding())}});
     }
-    if(element.getKind()==CFGElement::CleanupFunction || element.getAs<CFGImplicitDtor>())
+    if(auto cleanup=element.getAs<CFGCleanupFunction>())
+     events.push_back(cleanupCall(c,cleanup->getVarDecl(),f));
+    else if(element.getAs<CFGImplicitDtor>())
      events.push_back(J::Object{{"operation","implicit_cleanup"}});
     continue;
    }
@@ -565,11 +594,8 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
     return result;
    };
    if(auto *call=dyn_cast<CallExpr>(s)) {
-    event["operation"]="call";event["callee"]=call->getDirectCallee()?symbol(call->getDirectCallee()):"";
-    event["callee_internal"]=call->getDirectCallee() && call->getDirectCallee()->getStorageClass()==SC_Static;
-    event["target"]=value(c,call->getCallee(),f);J::Array args;
-    for(auto *a:call->arguments())args.push_back(value(c,a,f));event["arguments"]=std::move(args);
-    event["result"]=value(c,call,f);
+    J::Array args;for(auto *a:call->arguments())args.push_back(value(c,a,f));
+    event=callEvent(call->getDirectCallee(),value(c,call->getCallee(),f),std::move(args),value(c,call,f));
    } else if(auto *b=dyn_cast<BinaryOperator>(s);b && b->isAssignmentOp()) {
     event["operation"]="store";event["address"]=value(c,b->getLHS(),f);
     event["value"]=value(c,b->getRHS(),f);event["assignment"]=b->getOpcodeStr().str();

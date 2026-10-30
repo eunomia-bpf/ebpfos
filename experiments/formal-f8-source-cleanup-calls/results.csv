@@ -1,0 +1,7 @@
+check,verdict,seconds,evidence,scope
+baseline cleanup facts,unresolved effect reproduced,1.37,results/verifier-f8-source-cleanup-calls/before.log,Assertion stops at direct cleanup; not evidence for all later negatives
+final shared source and summary builds,pass,,results/verifier-f8-source-cleanup-calls/build-source-copies.log;results/verifier-f8-source-cleanup-calls/build-effects.log,Existing compiler commands; tools replaced in the retained build directory
+focused source/context units,pass,10.28,results/verifier-f8-source-cleanup-calls/unit-final-check.log,"Cleanup order, paths, copied scalar binding, mutation/return, explicit Native contract and unknown body; unchanged LLVM"
+focused checker diagnostics,actual reasons retained,,results/verifier-f8-source-cleanup-calls/negative-diagnostic.log,"Missing ownership, wrong IRQ/lock order and atomic sleep; intermediate expected-error mismatch retained"
+existing Lean models,pass,,results/verifier-f8-source-cleanup-calls/lean.log,Unchanged Core.ContextTyping and Core.DerivedResources; no new correspondence theorem
+generated contracts in real KVM,pass,25.04,results/verifier-f8-source-cleanup-calls/kvm.log,Unchanged C metadata checker only; no source/BPF/physical IRQ execution

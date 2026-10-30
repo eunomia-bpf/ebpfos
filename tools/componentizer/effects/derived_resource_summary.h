@@ -78,14 +78,17 @@ inline J::Value bindResource(const J::Value &v,const J::Array *actuals=nullptr,
  if(o->getString("root")=="argument") {
   auto n=o->getInteger("index");
   if(!n || *n<0)return J::Object{{"root","unknown"}};
+  auto *type=o->getObject("type");
   if(actuals) {
-   auto *type=o->getObject("type");
    if(!type || !type->getBoolean("pointer").value_or(false))
     return J::Object{{"root","unknown"},{"reason","argument copy is not caller resource storage"}};
    if(size_t(*n)>=actuals->size())return J::Object{{"root","unknown"}};
    return J::Value((*actuals)[*n]);
   }
-  if(bindings && !bindings->stableArguments.count(*n))
+  // Non-pointer parameters are this invocation's copied local storage.
+  // They need no stable-pointer proof; actual substitution above and
+  // resourceIdentity still forbid treating their values as caller ownership.
+  if(bindings && (!type || type->getBoolean("pointer").value_or(false)) && !bindings->stableArguments.count(*n))
    return J::Object{{"root","unknown"},{"reason","source pointer value is not proved stable"}};
  }
  if(bindings && o->getString("root")=="local")if(auto id=o->getInteger("declaration_id")) {
