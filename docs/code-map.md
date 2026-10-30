@@ -2926,14 +2926,14 @@ The baseline subcommands build and run native, livepatch, tracing and sched_ext 
 
 ## Guest execution
 
-All consumers can use GuestProcess for process lifetime control or guest() for staging, execution and output collection. __main__.py exposes that package command. memory.py and export.c supply its memory transport. runtime/tests/guest.py is a duplicate staging/launch implementation submitted for review.
+All consumers can use GuestProcess for process lifetime control or guest() for staging, execution and output collection. __main__.py exposes that package command. memory.py and export.c supply its memory transport. run_test adapts pytest commands to the same staging, launch and output collection implementation.
 
 <details>
 <summary>Modules</summary>
 
 | Module | Path | Job |
 |---|---|---|
-| __init__.py | [tools/kvm_guest/__init__.py](../tools/kvm_guest/__init__.py) | Stage and run guests, optionally require a timing clock, and retain serial output and exported files. |
+| __init__.py | [tools/kvm_guest/__init__.py](../tools/kvm_guest/__init__.py) | Stage and run guests, optionally require a timing clock, and retain serial output and exported files. Uses run_test() in tools/kvm_guest for pytest adaptation and the same guest staging and launch implementation. |
 | __main__.py | [tools/kvm_guest/__main__.py](../tools/kvm_guest/__main__.py) | Launch a bounded guest: python3 -m tools.kvm_guest. |
 | export.c | [tools/kvm_guest/export.c](../tools/kvm_guest/export.c) | Export the guest output archive through the shared memory transport. |
 | memory.py | [tools/kvm_guest/memory.py](../tools/kvm_guest/memory.py) | Transport guest output through QEMU memory and supervise the existing guest process. |
@@ -3058,7 +3058,7 @@ Kbuild selects these objects through Kconfig and Makefile. function_entries.c ow
 
 ## Runtime tests
 
-Pytest host controls exercise the runtime libraries; guest-marked controls load or invoke their fixtures in real KVM. The C, C++, BPF and shell files here are their prepared inputs and controllers. They call the production compiler, libbpf runtime and shared guest package; the candidate duplicate guest helper is called out in the inventory.
+Pytest host controls exercise the runtime libraries; guest-marked controls load or invoke their fixtures in real KVM. The C, C++, BPF and shell files here are their prepared inputs and controllers. They call the production compiler, libbpf runtime and shared guest package; pytest commands use the shared guest package through run_test().
 
 <details>
 <summary>Modules</summary>
@@ -3140,7 +3140,6 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | global_writes_check.c | [runtime/tests/global_writes_check.c](../runtime/tests/global_writes_check.c) | Implement global writes check in tests. |
 | global_writes_entry.bpf.c | [runtime/tests/global_writes_entry.bpf.c](../runtime/tests/global_writes_entry.bpf.c) | Implement global writes entry BPF in tests. |
 | group_epoch_fixture.h | [runtime/tests/group_epoch_fixture.h](../runtime/tests/group_epoch_fixture.h) | Test input for tests: group epoch fixture. |
-| guest.py | [runtime/tests/guest.py](../runtime/tests/guest.py) | Stage and launch small pytest guests and return serial output; duplicates the shared guest implementation. Duplicate candidate: tools/kvm_guest/__init__.py (ONECODE-001; guest staging and launch). |
 | handle_binding_check.c | [runtime/tests/handle_binding_check.c](../runtime/tests/handle_binding_check.c) | Implement handle binding check in tests. |
 | handle_binding_fixture.c | [runtime/tests/handle_binding_fixture.c](../runtime/tests/handle_binding_fixture.c) | Test input for tests: handle binding fixture. |
 | handle_binding_fixture.h | [runtime/tests/handle_binding_fixture.h](../runtime/tests/handle_binding_fixture.h) | Test input for tests: handle binding fixture. |
@@ -3259,7 +3258,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_bounded_readonly_kvm.py | [runtime/tests/test_bounded_readonly_kvm.py](../runtime/tests/test_bounded_readonly_kvm.py) | Finite source offsets keep original indexed reads within checked regions. |
 | test_btf_method_slots.py | [runtime/tests/test_btf_method_slots.py](../runtime/tests/test_btf_method_slots.py) | Resolve real BTF storage paths without interface names or owner hooks. |
 | test_btf_shared_base.py | [runtime/tests/test_btf_shared_base.py](../runtime/tests/test_btf_shared_base.py) | Regression for the resolver crash while cloning split BTF with a shared base. |
-| test_busybox_guest.py | [runtime/tests/test_busybox_guest.py](../runtime/tests/test_busybox_guest.py) | BusyBox pipeline and file access in the selected real guest kernel. |
+| test_busybox_guest.py | [runtime/tests/test_busybox_guest.py](../runtime/tests/test_busybox_guest.py) | BusyBox pipeline and file access in the selected real guest kernel. Uses run_test() in tools/kvm_guest for pytest adaptation and the same guest staging and launch implementation. |
 | test_call_site_kvm.py | [runtime/tests/test_call_site_kvm.py](../runtime/tests/test_call_site_kvm.py) | Direct caller switching of unpadded module entries, in real KVM. |
 | test_cgroup_composition_kvm.py | [runtime/tests/test_cgroup_composition_kvm.py](../runtime/tests/test_cgroup_composition_kvm.py) | Independent components share one cgroup selection in a real KVM guest. |
 | test_cgroup_entry_kvm.py | [runtime/tests/test_cgroup_entry_kvm.py](../runtime/tests/test_cgroup_entry_kvm.py) | Cgroup entry-link transitions in a real KVM guest. |
@@ -3320,7 +3319,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_inlineasm_codegen_kvm.py | [runtime/tests/test_inlineasm_codegen_kvm.py](../runtime/tests/test_inlineasm_codegen_kvm.py) | Real KVM comparison of compiler-produced native sequences with shared C. |
 | test_inlining_records.py | [runtime/tests/test_inlining_records.py](../runtime/tests/test_inlining_records.py) | Real Clang and opt inlining records retain the emitted bitcode bytes. |
 | test_instruction_budget_kvm.py | [runtime/tests/test_instruction_budget_kvm.py](../runtime/tests/test_instruction_budget_kvm.py) | Verify and execute a bounded loop that exceeds the former work budget. |
-| test_kernel_bpf.py | [runtime/tests/test_kernel_bpf.py](../runtime/tests/test_kernel_bpf.py) | Load, run and reject real BPF programs in the selected kernel. |
+| test_kernel_bpf.py | [runtime/tests/test_kernel_bpf.py](../runtime/tests/test_kernel_bpf.py) | Load, run and reject real BPF programs in the selected kernel. Uses run_test() in tools/kvm_guest for pytest adaptation and the same guest staging and launch implementation. |
 | test_kernel_rule_kvm.py | [runtime/tests/test_kernel_rule_kvm.py](../runtime/tests/test_kernel_rule_kvm.py) | Focused L6 rule decisions and real NET_RX callbacks; no image-wide claim. |
 | test_kvm_guest.py | [runtime/tests/test_kvm_guest.py](../runtime/tests/test_kvm_guest.py) | Host diagnostics for guest timeout, parent death and group cleanup. |
 | test_kvm_guest_kvm.py | [runtime/tests/test_kvm_guest_kvm.py](../runtime/tests/test_kvm_guest_kvm.py) | Scoped KVM lifecycle controls; reads an existing image in place. |
@@ -3482,7 +3481,7 @@ These shared arena pointer storage controls and inputs exercise the existing com
 | README.md | [tests/arena-pointer-storage/README.md](../tests/arena-pointer-storage/README.md) | Documentation: Stored pointer execution diagnostic |
 | operation.bpf.c | [tests/arena-pointer-storage/operation.bpf.c](../tests/arena-pointer-storage/operation.bpf.c) | Typed source for the upstream arena storage experiment, not Linux lowering. |
 | probe.c | [tests/arena-pointer-storage/probe.c](../tests/arena-pointer-storage/probe.c) | Upstream storage-contract experiment; never used as an eBPFOS compiler. |
-| test_guest.py | [tests/arena-pointer-storage/test_guest.py](../tests/arena-pointer-storage/test_guest.py) | Run the upstream arena storage probe with a prepared BPF instruction file. |
+| test_guest.py | [tests/arena-pointer-storage/test_guest.py](../tests/arena-pointer-storage/test_guest.py) | Run the upstream arena storage probe with a prepared BPF instruction file. Uses run_test() in tools/kvm_guest for pytest adaptation and the same guest staging and launch implementation. |
 
 </details>
 
@@ -4192,7 +4191,7 @@ These shared may goto loop bound controls and inputs exercise the existing compi
 | probe_may_goto.c | [tests/may-goto-loop-bound/probe_may_goto.c](../tests/may-goto-loop-bound/probe_may_goto.c) | Does a may_goto-bounded list-walk loop verify and execute upstream? The frontier loop (wake_up_var) is a pointer-chasing walk whose trip count the verifier cannot prove, and it dies with "infinite loop detected" because two iterated stat... |
 | probe_may_goto_loop.c | [tests/may-goto-loop-bound/probe_may_goto_loop.c](../tests/may-goto-loop-bound/probe_may_goto_loop.c) | Minimal: does a may_goto loop iterate at all on this kernel? |
 | probe_may_goto_walk.c | [tests/may-goto-loop-bound/probe_may_goto_walk.c](../tests/may-goto-loop-bound/probe_may_goto_walk.c) | Does a may_goto-bounded pointer-chasing walk preserve a *long* list traversal, and what does the time-slice exit do to a walk that has no natural terminator? probe_may_goto.c established the verifier half (case A ordinary backedge REJECT... |
-| test_guest.py | [tests/may-goto-loop-bound/test_guest.py](../tests/may-goto-loop-bound/test_guest.py) | Upstream may_goto verifier and JIT tests in the selected guest kernel. |
+| test_guest.py | [tests/may-goto-loop-bound/test_guest.py](../tests/may-goto-loop-bound/test_guest.py) | Upstream may_goto verifier and JIT tests in the selected guest kernel. Uses run_test() in tools/kvm_guest for pytest adaptation and the same guest staging and launch implementation. |
 
 </details>
 

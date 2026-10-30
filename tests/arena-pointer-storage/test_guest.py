@@ -6,7 +6,7 @@ import subprocess
 
 import pytest
 
-from runtime.tests.guest import run
+from tools.kvm_guest import run_test as run
 
 
 @pytest.mark.guest

@@ -157,7 +157,7 @@ echo RT_COMPONENT_RESULTS_END
     return prefix+(serial if transport=='compare' else '')+ram_export(archive)
 
 
-def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=1800,retire_staging=False,on_serial=None,require_tsc=True):
+def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=1800,retire_staging=False,on_serial=None,require_tsc=True,cpus=4):
     fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
     for name in ['bin','dev','proc','sys','output','trace','tmp']:(fs/name).mkdir()
     shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
@@ -211,7 +211,7 @@ echo RT_COMPONENT_COMPLETE
         stream.write(archive.stdout)
     # Both arms use the same explicit clock contract. Check actual before/after
     # readbacks as well; forcing a clock is not a cross-CPU synchronization proof.
-    args=['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','4','-m',str(memory_mib),'-kernel',str(image),'-initrd',str(initrd),'-append','console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init'+(' '+kernel_args if kernel_args else ''),'-nographic','-no-reboot']
+    args=['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp',str(cpus),'-m',str(memory_mib),'-kernel',str(image),'-initrd',str(initrd),'-append','console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init'+(' '+kernel_args if kernel_args else ''),'-nographic','-no-reboot']
     args.extend(map(str,extra_qemu_args))
     packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image_sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode())
     serial=fs.parent/'serial.log'
@@ -259,6 +259,22 @@ echo RT_COMPONENT_COMPLETE
         initrd.unlink()
         serial.unlink()
 
+
+
+def run_test(request, tmp_path, files, command):
+    """Run a pytest command through the shared guest and return its serial output."""
+    image = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')
+    if image is None or not image.is_file() or output is None:
+        raise ValueError('guest tests require --kernel-image and --guest-results')
+    raw = output / request.node.name.replace('[', '-').replace(']', '')
+    raw.mkdir(parents=True, exist_ok=True)
+    guest(tmp_path, raw, image, {'bin/'+name: source for name, source in files.items()},
+          command, 'guest', memory_mib=512, cpus=1, timeout_seconds=120,
+          require_tsc=False, retire_staging=True)
+    text = gzip.decompress((raw/'guest-serial.log.gz').read_bytes()).decode()
+    assert gzip.decompress((raw/'guest/launch.rc.gz').read_bytes()).strip() == b'0', text[-12000:]
+    return text
 
 
 def run_guests(arms, run, *, jobs=2, receipt):
