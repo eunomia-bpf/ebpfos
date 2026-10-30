@@ -18,3 +18,10 @@ retained_input_startup_boot,pass: native/AOT BusyBox and virtio output matches,r
 node_source_cache,pass: extracted inputs use selected scratch and earlier bytes survive producer replacement,results/rung1-minimal/node-source-cache-units.log
 node_source_cache_export,pass: configured non-LTO startup sources export through the native verifier/JIT,results/rung1-minimal/node-source-cache-export
 node_source_cache_boot,pass: native/AOT BusyBox and virtio output matches,results/rung1-minimal/node-source-cache-native-aot
+current_inlineasm_minimal_guest,pass: native/JIT checker agrees on values memory registers and interrupt state,results/rung1-minimal/minimal-inlineasm-integration
+current_inlineasm_cleanup,unavailable: harness fails because CONFIG_MODULE_UNLOAD is disabled,results/rung1-minimal/minimal-inlineasm-integration/run/unload.stderr.gz
+optimized_shared_passes,pass: configured non-LTO C compiles and packages with optimized shared passes and tested backend,results/rung1-minimal/optimized-startup-prepare.log
+optimized_unit_controls,pass: source compilation and packaging controls,results/rung1-minimal/optimized-startup-unit-controls-final.log
+optimized_startup_export,pass: refreshed production exporter and upstream verifier/JIT export the startup sources,results/rung1-minimal/optimized-startup-export
+optimized_startup_boot,pass: native/AOT BusyBox and virtio output matches,results/rung1-minimal/optimized-startup-native-aot
+working_tree_backend_build,fail: unfinished x87 edit uses C++20 std::string operation in C++17 build; candidate unused,results/rung1-minimal/optimized-shared-producers/build/bpf-codegen.gz

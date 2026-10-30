@@ -11,11 +11,16 @@
   "source_modules": "/workspaces/IMAGE-inputs/01-minimal/source-modules.json",
   "source_scope": "Every non-LTO C module discovered from the configured vmlinux archive; full-LTO source compilation continues separately.",
   "kernel_config": "kernel.config",
-  "compiler": "Current shared LLVM passes and modified upstream LLVM18.1.3 BPF target; packaging retains LLVM PIC Level in function BTF.",
+  "compiler": "Optimized shared LLVM passes and extractor in /workspaces/IMAGE-inputs/compiler-optimized; frozen modified upstream LLVM18.1.3 scalar/vector backend /workspaces/IMAGE-inputs/compiler/bpf-codegen.complete. Packaging retains LLVM PIC Level in function BTF. Active full source compilation keeps its earlier frozen producer.",
   "guest": "Real KVM, static BusyBox initramfs, virtio console and block; serial result transport",
   "workload_recipe": "../config.json",
   "raw_unit": "results/rung1-minimal/pic-packaging-export-units.log",
   "raw_export": "results/rung1-minimal/pic-startup-export",
   "raw_boot": "results/rung1-minimal/startup-pic-native-aot-serial",
-  "tier": "trusted; no static safety proof claimed"
+  "tier": "trusted; no static safety proof claimed",
+  "raw_optimized_prepare": "results/rung1-minimal/optimized-startup-prepare.log",
+  "raw_optimized_export": "results/rung1-minimal/optimized-startup-export",
+  "raw_optimized_boot": "results/rung1-minimal/optimized-startup-native-aot",
+  "raw_inlineasm_integration": "results/rung1-minimal/minimal-inlineasm-integration",
+  "inlineasm_limit": "Checker succeeds; harness cleanup fails because the minimal configuration disables module unloading."
 }

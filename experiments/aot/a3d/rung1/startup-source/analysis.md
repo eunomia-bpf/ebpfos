@@ -40,8 +40,10 @@ and comparisons are retained at the locations in results.csv.
 | Unsupported named-register intrinsics | Original upstream backend diagnostic is a normal body failure; supported bodies still emit |
 | Native capture and packaging storage | Durable inputs survive intermediate retirement and later producer replacement |
 | Extracted source scratch | Node scratch holds immutable copies; rerunning the producer preserves the earlier input |
+| Optimized shared passes | Configured non-LTO sources compile, package, export and boot with native output parity |
 | Debug type sharing | Local type layouts and shared-global behavior retain their source meaning |
 | Backend-only re-emission | Retained terminal IR is reused; source failures and earlier raw diagnostics survive |
+| Current inline-assembly compiler on the minimal guest | Native/JIT value, memory, register and interrupt-state comparisons pass; module unloading is disabled |
 | Separate native and AOT KVM boots | BusyBox and virtio output matches |
 
 The first startup AOT image reset before Linux printed output. An older saved
@@ -109,6 +111,28 @@ in the ordinary image link. Separate native/AOT boots still match BusyBox and
 virtio output. The active full source run continues with its earlier producer;
 its closed source copies were relocated to node scratch while ongoing outputs
 and raw results were preserved.
+
+The newer upstream BPF backend also passes the shared inline-assembly C
+fixture against this minimal native guest. This includes named registers and
+scalar/vector operands, which have gained compiler support since the earlier
+diagnostic control above. The fixture builds its native module against the
+retained rung build and uses the same source for its BPF bodies. The module
+loads and its checker succeeds. The existing harness subsequently reports a
+cleanup failure: `rmmod` returns `Function not implemented` because this
+configuration disables `CONFIG_MODULE_UNLOAD`. That harness failure is retained;
+it is not a JIT rejection or a passing module-lifecycle test. This checks the
+compiler/JIT combination, not the pending full configured-source image.
+
+The ordinary shared compiler build recipe prepares optimized LLVM passes for
+later image inputs. The completed pass and extractor builds, together with the
+tested scalar/vector backend, compile every configured non-LTO C source in this
+control. The refreshed production exporter admits and exports the bodies in
+the native guest; the ordinary image link and native/AOT BusyBox and virtio
+comparison pass. The active full source run keeps its earlier frozen tools.
+The same tool-build attempt also reached an unfinished working-tree x87 edit:
+its backend build failed on a C++20 string operation under the C++17 recipe.
+That candidate is not used. Its build diagnostic is retained alongside the
+successful pass-build commands; no complete tool-build success is claimed.
 
 ## Limits
 
