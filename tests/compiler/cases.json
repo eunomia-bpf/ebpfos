@@ -14987,41 +14987,6 @@
     "unknown": []
   },
   {
-    "path": "tools/componentizer/plan/test_loop_graph_steps.py",
-    "required": [],
-    "args": {},
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/plan/test_loop_iterators.py",
-    "required": [],
-    "args": {},
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/plan/test_loop_large_iterators.py",
-    "required": [],
-    "args": {},
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/plan/test_loop_nested_iterators.py",
-    "required": [],
-    "args": {},
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/plan/test_loop_steps.py",
-    "required": [],
-    "args": {},
-    "external": [],
-    "unknown": []
-  },
-  {
     "path": "tools/componentizer/plan/test_memcpy_loops.py",
     "required": [],
     "args": {},

@@ -20,7 +20,7 @@ class SnapshotTests(unittest.TestCase):
             source = work/'original'
             selected = ['tools/compiler.py', 'tools/componentizer/driver.py',
                         'tools/componentizer/whole_kernel/commands.json',
-                        'tools/componentizer/whole_kernel/preflight.py']
+                        'tools/componentizer/whole_kernel/audit_call_abi.py']
             for name in selected:
                 target = source/name; target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes((ROOT/name).read_bytes())
@@ -33,6 +33,6 @@ class SnapshotTests(unittest.TestCase):
                 names = set(archive.getnames())
                 self.assertTrue(set(selected) <= names)
             result = subprocess.run([sys.executable, str(Path(kit['source'])/'tools/compiler.py'),
-                                     'whole-kernel', 'preflight', '--help'], capture_output=True, text=True)
+                                     'whole-kernel', 'audit-call-abi', '--help'], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertIn('--functions', result.stdout)
+            self.assertIn('--root', result.stdout)
