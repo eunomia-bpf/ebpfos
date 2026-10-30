@@ -267,3 +267,15 @@ int main(void) {
     subprocess.run(['clang-18', '-Wno-override-module', main, native,
                     '-o', tmp_path/'check'], check=True)
     subprocess.run([tmp_path/'check'], check=True)
+
+
+def test_system_map_keeps_device_table_storage_names(tmp_path):
+    from pathlib import Path
+    source = tmp_path/'table.c'
+    source.write_text('const unsigned long __mod_device_table__fixture__ids[2]={17,29};\n')
+    obj = tmp_path/'table.o'
+    subprocess.run(['clang-18','-c',source,'-o',obj],check=True)
+    names = subprocess.check_output(['llvm-nm-18','-n',obj])
+    script = Path(__file__).resolve().parents[2]/'kernel/scripts/mksysmap'
+    mapped = subprocess.check_output(['sed','-f',script],input=names)
+    assert b'__mod_device_table__fixture__ids' in mapped

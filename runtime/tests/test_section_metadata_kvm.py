@@ -363,7 +363,7 @@ int main(int argc,char **argv) {
 
 @pytest.mark.guest
 @pytest.mark.parametrize("export_cli", [False, True])
-@pytest.mark.parametrize("native_operand", ["address", "call"])
+@pytest.mark.parametrize("native_operand", ["address", "call", "device-table"])
 def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, export_cli, native_operand):
     supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
     if not supplied:
@@ -376,8 +376,12 @@ def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, ex
         ('source.c', 'source.bc', 'load.bc', 'program.o', 'native.o'))
     # printk is present in the minimal boot rung; ftrace_stub needs the
     # optional function tracer. Address relocation grants no callable ABI.
-    target_symbol = '_printk' if native_operand == 'address' else '__SCT__bpf_arch_pred_flush'
-    if native_operand == 'address':
+    target_symbol = (os.environ.get('SECTION_DEVICE_TABLE_SYMBOL')
+                     if native_operand == 'device-table' else
+                     '_printk' if native_operand == 'address' else '__SCT__bpf_arch_pred_flush')
+    if not target_symbol:
+        pytest.skip('set SECTION_DEVICE_TABLE_SYMBOL for the configured device-table control')
+    if native_operand != 'call':
         source.write_text('extern void callback(unsigned long,unsigned long,void*,void*) __asm__("'+target_symbol+'");\n'
             '__attribute__((section(".init.text"),noinline)) unsigned long native_address(void){'
             'return (unsigned long)&callback;}\n')
@@ -422,10 +426,10 @@ def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, ex
                row['section'] == '.init.text.native_address' for row in exports)
     linked = tmp_path/'linked.o'
     link(native, linked, tmp_path/'tiers.csv', replacements=exports)
-    if native_operand == 'address':
+    if native_operand != 'call':
         check_source = ('#include <stdio.h>\nextern unsigned long native_address(void);\n'
-            'void _printk(unsigned long a,unsigned long b,void*c,void*d){}\n'
-            'int main(void){if(native_address()!=(unsigned long)&_printk)return 1;'
+            'void '+target_symbol+'(unsigned long a,unsigned long b,void*c,void*d){}\n'
+            'int main(void){if(native_address()!=(unsigned long)&'+target_symbol+')return 1;'
             'puts("native function address remains symbolic");return 0;}\n')
     else:
         check_source = ('#include <stdio.h>\nextern unsigned long native_address(void);\n'

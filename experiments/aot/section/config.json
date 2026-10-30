@@ -540,6 +540,31 @@
       "ready_unit": "results/section/configured-resume-ready-unit.log",
       "controller_unit": "results/section/configured-checkpoint-ready-unit.log",
       "ready_kvm": "results/section/configured-resume-ready-kvm"
+    },
+    "compile_result": "Complete: final actual outcome class compiled. No coverage claim.",
+    "compile_outcomes": "results/section/configured-cohort-compile-outcomes.log",
+    "package": "results/section/configured-cohort-source-package.log",
+    "prepared_scratch": "/var/tmp/section-configured-prepared",
+    "assembly_native_bindings": {
+      "shared_fix": "9a9ae598322b49e5b3bfd8c23b0496a1f3c8aa31",
+      "backend": "/workspaces/IMAGE-inputs/native-asm-binding-codegen",
+      "unit": "results/section/configured-native-bindings-unit.log",
+      "kvm": "results/section/configured-native-bindings-kvm",
+      "package": "results/section/configured-native-bindings-package.log",
+      "previous_export": "results/section/configured-cohort-source-export"
     }
+  },
+  "native_device_table_names": {
+    "kernel_modules": [
+      "scripts/Makefile.vmlinux",
+      "scripts/mksysmap"
+    ],
+    "native_relinker": "tools/componentizer/native_set/relink_registered_image.py",
+    "cause": "Final ELF and kallsyms stripped a live device-table name referenced by compiled code. Preserve existing storage and its name.",
+    "native_link": "results/section/device-symbols-native-link.log",
+    "unit": "results/section/device-symbols-unit.log",
+    "kvm": "results/section/device-symbols-kvm",
+    "previous_images": "results/section/native-before-device-symbols.tar.gz",
+    "cohort": "Retained native.o and optimized source IR unchanged; relinked native and export guest are exact image copies."
   }
 }

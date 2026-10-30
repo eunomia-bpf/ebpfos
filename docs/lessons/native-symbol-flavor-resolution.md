@@ -65,3 +65,13 @@ literal names and addends; the actual failing input exports through the
 original guest after repair. This is a JIT/export control, not full-rung boot
 evidence. The [PoC](../../experiments/aot/a3d/rung1/native-asm-bindings/analysis.md)
 records the raw kernel diagnostic and the discarded memory-contract diagnosis.
+
+The configured-source SECTION export also reached a live device table whose
+name Linux removed from the final ELF and kallsyms. Its allocation still
+existed, so retaining source metadata alone could not resolve the import.
+Kbuild's final packaging, system-map filtering and the existing native relinker
+now preserve device-table names. The original native object and source IR
+remain unchanged; relinked oracle and export guest use the same image. The
+focused actual JIT/export and final address comparison pass under
+`results/section/device-symbols-kvm`; this does not establish the pending full
+configured AOT boot.

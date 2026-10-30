@@ -662,7 +662,7 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
     run("linked-storage-embed", ["llvm-objcopy-18", "--update-section", ".BTF=" + str(final_btf),
         "vmlinux.unstripped"])
     run("linux-vmlinux", ["llvm-objcopy-18", "--set-section-flags", ".modinfo=noload", "vmlinux.unstripped", "vmlinux"])
-    run("linux-strip-modinfo", ["llvm-objcopy-18", "--remove-section=.modinfo", "-w", "--strip-unneeded-symbol=__mod_device_table__*", "vmlinux"])
+    run("linux-strip-modinfo", ["llvm-objcopy-18", "--remove-section=.modinfo", "vmlinux"])
     package_boot_image(base, source, output, run, saved, dependencies)
     with gzip.open(raw / "native-link-script.py.gz", "wb") as stream:
         stream.write(Path(__file__).read_bytes())
