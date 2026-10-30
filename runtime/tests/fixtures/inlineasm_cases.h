@@ -11,11 +11,34 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(binding) X(register_map) X(scratch_goto) X(flag_goto) X(memory_high) X(atomic) \
 	X(barrier) X(irq) X(cpuid) X(msr) X(static_key) X(alternative) X(sections) X(exception) \
 	X(constraint_columns) X(high_byte) X(legacy_registers) X(accumulator_choice) X(fixed_high_aliases) \
-	X(wide_accumulator_pair) X(wide_pair_goto) X(wide_register_group)
+	X(wide_accumulator_pair) X(wide_pair_goto) X(wide_register_group) X(named_registers)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(void *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
 #define INLINEASM_FN __attribute__((__noinline__, __used__, __no_instrument_function__)) unsigned long
+
+register unsigned long inlineasm_native_sp asm("rsp");
+register unsigned long inlineasm_native_fp asm("rbp");
+register unsigned int inlineasm_native_esp asm("esp");
+register unsigned int inlineasm_native_ebp asm("ebp");
+
+INLINEASM_FN inlineasm_case_named_registers(void *context)
+{
+	struct inlineasm_input *input = context;
+	unsigned long sp = inlineasm_native_sp, fp = inlineasm_native_fp, asm_sp, asm_fp;
+	unsigned int esp = inlineasm_native_esp, ebp = inlineasm_native_ebp, asm_esp, asm_ebp;
+	asm volatile("movq %%rsp,%0; movq %%rbp,%1; movl %%esp,%2; movl %%ebp,%3"
+		: "=r"(asm_sp), "=r"(asm_fp), "=r"(asm_esp), "=r"(asm_ebp));
+	/* Write the original full-width values back; narrow writes would truncate
+	 * the kernel stack address. Compare within each invocation, since native
+	 * and JIT frames have different addresses and layouts.
+	 */
+	inlineasm_native_sp = sp;
+	inlineasm_native_fp = fp;
+	input->words[0] = (sp ^ asm_sp) | (fp ^ asm_fp);
+	input->words[1] = (esp ^ asm_esp) | (ebp ^ asm_ebp);
+	return input->value ^ input->words[0] ^ input->words[1];
+}
 
 INLINEASM_FN inlineasm_case_binding(void *context)
 {

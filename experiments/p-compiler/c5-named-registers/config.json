@@ -1,0 +1,22 @@
+{
+  "question": "Can native x86 named-register intrinsics use the existing BPF/JIT register ABI instead of aborting compilation?",
+  "compiler": "/workspaces/asm-inputs/build/bpf-codegen",
+  "compiler_identity": "LLVM 18.1.3 with repository upstream BPF patches",
+  "build": "/workspaces/asm-inputs/build",
+  "implementation": "tools/componentizer/whole_kernel/llvm_bpf/backend-errors.patch",
+  "source": "runtime/tests/fixtures/inlineasm_cases.h",
+  "unit_command": "WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/asm-inputs/build/bpf-codegen /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q tools/componentizer/whole_kernel/test_native_sequences.py tools/componentizer/whole_kernel/test_native_sequence_inputs.py",
+  "unit_raw": "results/asm/named-register-unit-retry.log",
+  "kernel": "Linux 7.1.8+ #3 SMP PREEMPT Fri Oct 30 01:25:40 UTC 2026 x86_64; prepared modified predecessor image, not clean current kernel HEAD",
+  "kernel_build": "/workspaces/asmjit-inputs/build",
+  "image": "/workspaces/inlineasm-inputs/transport/bzImage",
+  "guest": "KVM, host CPU, 4 vCPUs, 2048 MiB, noapic; BusyBox initramfs",
+  "kvm_raw": "results/asm/named-register-kvm-corrected",
+  "kvm_driver": "python3 -m tools.componentizer.whole_kernel.native_sequence_kvm",
+  "inputs": "/workspaces/asm-inputs/codegen-kvm",
+  "work": "/workspaces/asm-inputs/build/kvm-control",
+  "kvm_csv": "experiments/p-compiler/c6/results.csv",
+  "native_setup": "Both fixture builds retain frame pointers. Native module marks the deliberately written-back SP/BP control STACK_FRAME_NON_STANDARD so objtool does not infer an unknown frame.",
+  "scope": "Native-accepted C stack/frame register reads, narrow aliases and full-width self writes. IR object checks also exercise native LLVM reserved-register names. No narrow stack/frame writes executed, no C global r14/r15 claim, no arbitrary stack-switch or whole-image claim.",
+  "validation_policy": "Focused unit and real KVM before commit; coordinator owns full make test; MEASURE owns image acceptance."
+}

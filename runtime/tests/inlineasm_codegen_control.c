@@ -6,7 +6,13 @@
 #include <linux/miscdevice.h>
 #include <linux/uaccess.h>
 #include <linux/vmalloc.h>
+#include <linux/objtool.h>
 #include "fixtures/inlineasm_cases.h"
+
+/* The source control deliberately writes SP and BP back through register
+ * variables. Objtool cannot follow that saved-value equality.
+ */
+STACK_FRAME_NON_STANDARD(inlineasm_case_named_registers);
 
 DEFINE_STATIC_KEY_FALSE(inlineasm_codegen_key);
 EXPORT_SYMBOL_GPL(inlineasm_codegen_key);

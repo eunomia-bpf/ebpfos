@@ -27,7 +27,7 @@ def build(compiler, kernel_build, output, work):
     subprocess.run(['clang++-18', *flags, '-O0', '-std=c++17',
                     fixture / 'inlineasm_retarget.cpp', '-o', adapter], check=True)
     source, lowered = output / 'native.bc', output / 'bpf.bc'
-    subprocess.run(['clang-18', '-x', 'c', '-O2', '-fno-stack-protector',
+    subprocess.run(['clang-18', '-x', 'c', '-O2', '-fno-stack-protector', '-fno-omit-frame-pointer',
                     '-fno-asynchronous-unwind-tables', '-emit-llvm', '-c',
                     fixture / 'inlineasm_cases.h', '-o', source], check=True)
     subprocess.run([adapter, source, lowered], check=True)
@@ -45,7 +45,7 @@ def build(compiler, kernel_build, output, work):
     if not module.exists():
         module.symlink_to(ROOT / 'runtime/tests/inlineasm_codegen_control.c')
     (work / 'Makefile').write_text('obj-m += inlineasm_codegen_control.o\n'
-        f'ccflags-y += -I{ROOT / "runtime/tests"}\n')
+        f'ccflags-y += -I{ROOT / "runtime/tests"} -fno-omit-frame-pointer\n')
     subprocess.run(['make', '-C', kernel_build, 'LLVM=-18', 'M=' + str(work),
                     'KBUILD_EXTRA_SYMBOLS=' + str(kernel_build / 'vmlinux.symvers'),
                     'modules'], check=True)

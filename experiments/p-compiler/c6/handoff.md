@@ -44,6 +44,12 @@ JIT relocation/frame forms and the dynamic section allocator's CONFIG_MODULES
 requirement remain actual compiler/JIT limits; no tool screens functions ahead
 of those decisions. Such failures retain the original whole function.
 
+Native named stack/frame register intrinsics now share the existing JIT register
+mapping with assembly operands; narrow reads and full-width self writes pass
+the corrected shared-C KVM run in `results/asm/named-register-kvm-corrected/`.
+The [named-register PoC](../c5-named-registers/analysis.md) records the native
+test's nonstandard-stack annotation and IR-only reserved-register limits.
+
 Storage references now belong to STORAGE. After inline-assembly integration,
 COMPILER works remaining actual backend failure classes using MEASURE records;
 no storage changes, coverage run or temporary-agent STOP are part of this lane.

@@ -28,10 +28,11 @@ of the stock BPF target's options.
 Apply `backend-errors.patch` after `native-sequences.patch` for an explicit
 source directory; `auto` applies it in that order. It keeps unimplemented custom
 operations and unsupported named-register intrinsics as ordinary LLVM emission
-errors, with their original diagnostic.
+errors, with their original diagnostic. Native x86 stack, frame and reserved
+register names use the existing JIT register mapping, including the 32-bit
+stack and frame aliases.
 The existing producer reports its body-error status, so a caller can retain the
-complete native function and continue compiling other functions. This changes
-no operation's availability;
+complete native function and continue compiling other functions;
 unexpected crashes and input or output failures keep their separate outcomes.
 
 Pass `auto` as the source directory to fetch only the pinned BPF target files,

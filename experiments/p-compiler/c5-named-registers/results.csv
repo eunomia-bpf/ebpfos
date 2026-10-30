@@ -1,0 +1,11 @@
+control,result,raw
+native C stack/frame aliases,pass,results/asm/named-register-native-aliases.json
+old BPF named stack read,compiler abort,results/asm/named-register-before.json
+patched BPF same stack read,emits object,results/asm/named-register-after.json
+patch configuration and build,pass,results/asm/named-register-build.log
+initial object assertions,write-only callee-saved values elided like native LLVM; assertion corrected,results/asm/named-register-unit.log
+focused bindings and failure isolation,pass,results/asm/named-register-unit-retry.log
+initial native module build,objtool cannot follow deliberate SP/BP equality; no guest credit,results/asm/named-register-kvm.log
+corrected native/trusted JIT comparison,pass,results/asm/named-register-kvm-corrected/run/check.stdout.gz
+module load and unload,pass,results/asm/named-register-kvm-corrected/run/unload.rc.gz
+C global r14/r15 probe,native frontend rejects; no execution credit,results/asm/named-register-native.json

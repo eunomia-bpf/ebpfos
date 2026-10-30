@@ -98,5 +98,9 @@
   "wide_integer_word_order": "results/asm/wide-pair-word-order.json",
   "wide_integer_build_raw": "results/asm/wide-pair-patch-build.log",
   "wide_integer_scope": "Native-accepted 128-bit C controls: MUL outputs with full-word stores, read/write pair on both goto paths, and general wide register groups. Raw-tracepoint return plus complete context memory compared. No wide global-call ABI or image coverage claim.",
-  "wide_integer_excluded_probe": "results/asm/wide-generic-256-native.json: native Clang rejects the asm input type; no execution credit."
+  "wide_integer_excluded_probe": "results/asm/wide-generic-256-native.json: native Clang rejects the asm input type; no execution credit.",
+  "named_register_rule": "Native x86 named-register intrinsics use the existing BPF/JIT mapping; unsupported names retain ordinary compiler rejection.",
+  "named_register_unit_raw": "results/asm/named-register-unit-retry.log",
+  "named_register_kvm_raw": "results/asm/named-register-kvm-corrected",
+  "named_register_report": "experiments/p-compiler/c5-named-registers/analysis.md"
 }

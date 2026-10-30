@@ -69,6 +69,12 @@ the words in reverse order, so a high-word-only result reads the low product.
 The fixed pair uses LLVM's existing physical-register constraint machinery;
 there is no runtime word swap, helper or added call.
 
+Native stack/frame register intrinsics now use the existing JIT register
+mapping, alongside inline assembly that reads those same registers. Native C
+relations, low-word reads and full-width self writes pass the shared KVM
+comparison. The [named-register PoC](../c5-named-registers/analysis.md) records
+the native source scope, corrected objtool test annotation and remaining limits.
+
 Expected native-assembly rejections now use LLVM normal fatal-error reporting.
 The existing codegen driver retains their full diagnostic and returns its
 body-emission status to the shared emitter. The caller removes partial
@@ -95,6 +101,7 @@ without requiring a symbol table. This rule covers native and compiled inputs.
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| Native named stack/frame registers, assembly relations and full-width self writes | Match; memory, saved registers, IRQ and unload pass | `results/asm/named-register-kvm-corrected/run/` |
 | Old backend and coordinated constraints | Actual backend rejection reproduced | `results/asm/before-constraints.log` |
 | Old empty-register-alternative input | Actual register-allocation failure reproduced | `results/asm/empty-columns-before.log` |
 | Backend records, bindings, masks and goto deltas | Pass | `results/asm/backend-empty-columns-unit.log` |
