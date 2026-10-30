@@ -88,15 +88,20 @@ def place(entries, native, source_sections, decoder, output):
                     address_taken.add(target)
     permanent = {name for name in graph if name in known and lifetime(known[name]) == 'permanent'}
     permanent |= address_taken
+    reached = {family: closure({name for name in graph if name in known and
+                               lifetime(known[name]) == family}, graph)
+               for family in ('init', 'exit', 'ref', 'noinstr')}
+    # A helper shared by different source families cannot acquire either
+    # caller's shorter or special lifetime. This is the same join used by
+    # the compiler's section attribute producer.
+    permanent |= {name for name in helpers
+                  if sum(name in names for names in reached.values()) > 1}
     permanent = closure(permanent, graph)
-    init = {name for name in graph if name in known and lifetime(known[name]) == 'init'}
-    init = closure(init, graph)-permanent
+    init = reached['init']-permanent
     extra = {}
     for family in ('exit', 'noinstr'):
-        seeds = {name for name in graph if name in known and lifetime(known[name]) == family}
-        extra[family] = closure(seeds, graph)-permanent
-    ref = {name for name in graph if name in known and lifetime(known[name]) == 'ref'}
-    ref = closure(ref, graph)-permanent
+        extra[family] = reached[family]-permanent
+    ref = reached['ref']-permanent
     # A compiler-created helper is not an original Linux entry point. If no
     # permanent caller or escaped address reaches it, boot-only lifetime is
     # sufficient even when it was exported unused beside a permanent root.

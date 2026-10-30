@@ -99,3 +99,20 @@ def test_source_family_survives_existing_native_definition_and_helper_chain(tmp_
     check.write_text('extern int root(void); int main(void) {return root()!=17;}')
     subprocess.run(['clang-18', '-static', check, linked, '-o', tmp_path/'check'], check=True)
     subprocess.run([tmp_path/'check'], check=True)
+
+
+@pytest.mark.parametrize('family', ['.text', '.exit.text', '.ref.text', '.noinstr.text'])
+def test_shared_boot_and_other_family_helper_stays_permanent(tmp_path, decoder, family):
+    def compile(name, body):
+        source, obj = tmp_path/(name+'.c'), tmp_path/(name+'.o')
+        source.write_text(body)
+        subprocess.run(['clang-18', '-O2', '-ffunction-sections', '-c', source, '-o', obj], check=True)
+        return obj
+    native = compile('native', 'int boot(void){return 1;} int resident(void){return 2;}')
+    entries = [dict(function=name, object=str(compile(name, body)), tier='trusted')
+               for name, body in [('boot', 'extern int helper(void);int boot(void){return helper();}'),
+                                  ('resident', 'extern int helper(void);int resident(void){return helper();}'),
+                                  ('helper', 'int helper(void){return 7;}')]]
+    placed, _ = place(entries, native, {'boot': '.init.text', 'resident': family},
+                      decoder, tmp_path/'placed')
+    assert next(e for e in placed if e['function'] == 'helper')['section'] == '.text.helper'
