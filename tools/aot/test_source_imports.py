@@ -211,3 +211,28 @@ int main(void)
         '-I'+str(root/'kernel/tools/include/uapi'),'-I'+str(root/'kernel/tools/lib'),
         *objects,'-lelf','-lz','-lzstd','-o',tmp_path/'aliases'],check=True)
     subprocess.run([tmp_path/'aliases'],check=True)
+
+
+@pytest.mark.parametrize('prototype,arguments', [
+    ('void', ''),
+    ('i64', 'ptr %p, i64 %n'),
+    ('{i64, i64}', '[2 x i64] %v'),
+])
+def test_native_direct_declaration_reaches_backend_without_source_di(tmp_path, prototype, arguments):
+    source, load, obj = (tmp_path/n for n in ('source.ll', 'load.bc', 'program.o'))
+    types = ', '.join(part.strip().rsplit(' ', 1)[0] for part in arguments.split(', '))
+    values = ', '.join(part.strip().rsplit(' ', 1)[0]+' zeroinitializer' for part in arguments.split(', ')) if arguments else ''
+    source.write_text('target triple = "bpf"\n'
+        f'declare {prototype} @native_assembly({types}) section ".ksyms"\n'
+        f'define void @root() {{ call {prototype} @native_assembly({values})\nret void }}\n')
+    subprocess.run([build('../aot/census_unit.cpp'), source, 'root', load], check=True)
+    text = subprocess.check_output(['llvm-dis-18', load, '-o', '-'], text=True)
+    assert '!DISubprogram(name: "native_assembly", linkageName: "native_assembly"' in text
+    assert '!"ksym:name:native_assembly"' in text
+    result = subprocess.run(['llc-18', '-mtriple=bpf', '-filetype=obj', load, '-o', obj], capture_output=True)
+    if prototype.startswith('{'):
+        assert result.returncode and b'only small returns supported' in result.stderr
+    else:
+        result.check_returncode()
+        names = subprocess.check_output([build('../aot/native_functions.c'), obj], text=True).splitlines()
+        assert 'native_assembly' in names

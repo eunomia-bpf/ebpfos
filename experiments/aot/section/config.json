@@ -457,5 +457,15 @@
     "failed_guest": "results/section/native-abi-matching-source-export/input-device-unavailable.serial.log",
     "current_export": "results/section/native-abi-matching-ram-export",
     "current_output": "/workspaces/SECTION-inputs/native-abi-matching-ram-exports"
+  },
+  "native_declaration_metadata": {
+    "compiler_module": "tools/componentizer/component_link/private_subprograms.h",
+    "scope": "Use physical LLVM signature metadata only for missing native declaration DI; preserve existing DI and infer no pointee contracts.",
+    "unit": "results/section/native-declaration-prototype-unit-final.log",
+    "private_definition_control": "results/section/native-declaration-private-definition-unit",
+    "kvm": "results/section/native-declaration-prototype-kvm",
+    "package": "results/section/native-declaration-prototype-package.log",
+    "class_export": "results/section/native-declaration-prototype-class-export",
+    "class_output": "/workspaces/SECTION-inputs/native-declaration-prototype-class-exports"
   }
 }

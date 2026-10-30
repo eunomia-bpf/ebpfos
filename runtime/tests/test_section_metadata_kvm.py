@@ -208,27 +208,34 @@ int main(int argc,char **argv) {
 
 @pytest.mark.guest
 @pytest.mark.parametrize("export_cli", [False, True])
-def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, export_cli):
+@pytest.mark.parametrize("native_operand", ["address", "call"])
+def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, export_cli, native_operand):
     supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
     if not supplied:
         pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER to the current image_export driver')
     from tests.toolchain import build
     kernel = request.config.getoption('--kernel-image')
-    output = request.config.getoption('--guest-results')/'native-function-address'
+    output = request.config.getoption('--guest-results')/('native-function-'+native_operand)
     output.mkdir(parents=True, exist_ok=True)
     source, original, load, obj, native = (tmp_path/name for name in
         ('source.c', 'source.bc', 'load.bc', 'program.o', 'native.o'))
-    source.write_text('extern void callback(unsigned long,unsigned long,void*,void*) __asm__("ftrace_stub");\n'
-        '__attribute__((section(".init.text"),noinline)) unsigned long native_address(void){'
-        'return (unsigned long)&callback;}\n')
+    target_symbol = 'ftrace_stub' if native_operand == 'address' else '__SCT__bpf_arch_pred_flush'
+    if native_operand == 'address':
+        source.write_text('extern void callback(unsigned long,unsigned long,void*,void*) __asm__("'+target_symbol+'");\n'
+            '__attribute__((section(".init.text"),noinline)) unsigned long native_address(void){'
+            'return (unsigned long)&callback;}\n')
+    else:
+        source.write_text('extern void callback(void) __asm__("'+target_symbol+'");\n'
+            '__attribute__((section(".init.text"),noinline)) unsigned long native_address(void){'
+            'callback();return 17;}\n')
     subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
                     '-c', source, '-o', original], check=True)
     text = subprocess.check_output(['llvm-dis-18', original, '-o', '-'], text=True)
-    assert 'declare ' in text and '@ftrace_stub(' in text
+    assert 'declare ' in text and '@'+target_symbol+'(' in text
     # The failing retained input lost its declaration DI during extraction.
     # Reproduce that metadata shape while retaining every source instruction.
     declaration = next(line for line in text.splitlines()
-                       if line.startswith('declare ') and '@ftrace_stub(' in line)
+                       if line.startswith('declare ') and '@'+target_symbol+'(' in line)
     stripped = re.sub(r' !dbg ![0-9]+', '', declaration)
     assert stripped != declaration
     (tmp_path/'address-without-prototype.ll').write_text(text.replace(declaration, stripped))
@@ -256,11 +263,17 @@ def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, ex
                row['section'] == '.init.text.native_address' for row in exports)
     linked = tmp_path/'linked.o'
     link(native, linked, tmp_path/'tiers.csv', replacements=exports)
-    execute_pair(tmp_path, output, kernel, native, linked,
-        '#include <stdio.h>\nextern unsigned long native_address(void);\n'
-        'void ftrace_stub(unsigned long a,unsigned long b,void*c,void*d){}\n'
-        'int main(void){if(native_address()!=(unsigned long)&ftrace_stub)return 1;'
-        'puts("native function address remains symbolic");return 0;}\n')
+    if native_operand == 'address':
+        check_source = ('#include <stdio.h>\nextern unsigned long native_address(void);\n'
+            'void ftrace_stub(unsigned long a,unsigned long b,void*c,void*d){}\n'
+            'int main(void){if(native_address()!=(unsigned long)&ftrace_stub)return 1;'
+            'puts("native function address remains symbolic");return 0;}\n')
+    else:
+        check_source = ('#include <stdio.h>\nextern unsigned long native_address(void);\n'
+            'static unsigned called;void __SCT__bpf_arch_pred_flush(void){called++;}\n'
+            'int main(void){if(native_address()!=17||called!=1)return 1;'
+            'puts("native assembly call remains symbolic");return 0;}\n')
+    execute_pair(tmp_path, output, kernel, native, linked, check_source)
 
 
 @pytest.mark.guest
