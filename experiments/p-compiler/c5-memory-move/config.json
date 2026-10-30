@@ -1,0 +1,19 @@
+{
+  "question": "Lower large constant memory moves through the existing overlap-aware LLVM loop rule.",
+  "lane": "COMPILER",
+  "ranking": "experiments/p-compiler/c5/class-order.csv: built-in-function backend errors; actual retained memmove diagnostics in results/extract/component-census/per-component.jsonl.gz. This is existing measurement feedback, not a new coverage run.",
+  "compiler": "Modified upstream LLVM BPF 18.1.3 at /workspaces/asm-inputs/build/bpf-codegen",
+  "plugin": "/workspaces/asm-inputs/build/memory-loops/memory.so",
+  "source": "tools/componentizer/idioms/memory_loops.cpp",
+  "build": "/workspaces/asm-inputs/build",
+  "kernel_build": "/workspaces/asmjit-inputs/build",
+  "kernel_image": "/workspaces/inlineasm-inputs/transport/bzImage",
+  "kernel_identity": "Linux 7.1.8+ #3 SMP PREEMPT Fri Oct 30 01:25:40 UTC 2026; prepared patched predecessor image, not a clean snapshot of current kernel HEAD.",
+  "guest": "KVM host CPU, BusyBox initramfs, noapic",
+  "shared_fixture": "runtime/tests/fixtures/memory_move.h",
+  "unit_command": "python3 -c \"from tests.compiler.run_case import run; run('tools/componentizer/idioms/test_memory_loops.py', ['--plugin','/workspaces/asm-inputs/build/memory-loops/memory.so'])\"",
+  "kvm_command": "WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/asm-inputs/build/bpf-codegen MEMORY_MOVE_PLUGIN=/workspaces/asm-inputs/build/memory-loops/memory.so MEMORY_MOVE_KERNEL_BUILD=/workspaces/asmjit-inputs/build /workspaces/u-inputs/test-venv/bin/python -m pytest -q --guest runtime/tests/test_memory_move_kvm.py --kernel-image=/workspaces/inlineasm-inputs/transport/bzImage --guest-results=results/compiler-memory-move/kvm --basetemp=/workspaces/asm-inputs/build/memory-move-kvm",
+  "make_test": "Invoked before these commits; pending through repository test lock. results/asm/make-test-annotations.log. No full pass claimed.",
+  "status": "Focused host and real KVM controls pass; full repository validation and publication pending.",
+  "coverage": "MEASURE owns configured-image acceptance. No coverage measurement or gain claimed."
+}

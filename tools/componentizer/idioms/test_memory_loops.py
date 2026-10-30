@@ -14,7 +14,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='memory-loops-') as directory:
         build = Path(directory)
         # Dynamic and large constant copies/clears become loops. Small
-        # constants, volatile operations and constant moves stay unchanged.
+        # constants and volatile operations stay unchanged.
         cases = (
             ('set64', 'memset', 'i64', '%n', '%byte', False, 1, True),
             ('set32', 'memset', 'i32', '%n', '%byte', False, 1, True),
@@ -35,6 +35,10 @@ def main():
             ('move64', 'memmove', 'i64', '%n', None, False, 1, True),
             ('move32', 'memmove', 'i32', '%n', None, False, 1, True),
             ('move_constant', 'memmove', 'i64', '17', None, False, 1, False),
+            ('move_inline_ceiling', 'memmove', 'i64', '1024', None, False, 8, False),
+            ('move_large', 'memmove', 'i64', '1025', None, False, 1, True),
+            ('move_large32', 'memmove', 'i32', '4096', None, False, 8, True),
+            ('move_large_volatile', 'memmove', 'i64', '4096', None, True, 1, False),
             ('move_volatile', 'memmove', 'i64', '%n', None, True, 1, False),
         )
         for name, kind, width, length, fill, volatile, align, changed in cases:
@@ -84,6 +88,10 @@ define void @move_bytes(ptr %p,ptr %q,i64 %n) {
   call void @llvm.memmove.p0.p0.i64(ptr align 1 %p,ptr align 1 %q,i64 %n,i1 false)
   ret void
 }
+define void @move_large(ptr %p,ptr %q) {
+  call void @llvm.memmove.p0.p0.i64(ptr align 1 %p,ptr align 1 %q,i64 1025,i1 false)
+  ret void
+}
 define void @set_large(ptr %p,i8 %byte) {
   call void @llvm.memset.p0.i64(ptr align 1 %p,i8 %byte,i64 1025,i1 false)
   ret void
@@ -99,6 +107,7 @@ define void @copy_large(ptr %p,ptr %q) {
 extern void set_bytes(unsigned char *,unsigned char,unsigned long);
 extern void copy_bytes(unsigned char *,unsigned char *,unsigned long);
 extern void move_bytes(unsigned char *,unsigned char *,unsigned long);
+extern void move_large(unsigned char *,unsigned char *);
 extern void set_large(unsigned char *,unsigned char);
 extern void copy_large(unsigned char *,unsigned char *);
 int main(void) {
@@ -138,7 +147,14 @@ int main(void) {
       if(large_dst[i]!=(i>=3 && i<1028 ? large_src[i+2] : (i*37+byte)&255) ||
          large_src[i]!=((i*53+byte)&255))return 1;
   }
-  puts("HOST_MEMORY cases=33922 PASS");return 0;
+  for(unsigned int d=0;d<32;++d)for(unsigned int s=0;s<32;++s) {
+    unsigned char before[1100];
+    for(unsigned int i=0;i<1100;++i)before[i]=large_dst[i]=(i*53+17)&255;
+    move_large(large_dst+d,large_dst+s);
+    for(unsigned int i=0;i<1100;++i)
+      if(large_dst[i]!=(i>=d && i<d+1025 ? before[s+i-d] : before[i]))return 1;
+  }
+  puts("HOST_MEMORY dynamic_and_large_overlap PASS");return 0;
 }
 ''')
         baseline = build / 'baseline.bc'
@@ -161,6 +177,6 @@ int main(void) {
             executable = build / label
             subprocess.run(['clang-18', '-O2', driver, bitcode, '-o', executable], check=True)
             outputs.append(subprocess.check_output([executable], text=True))
-        assert outputs == ['HOST_MEMORY cases=33922 PASS\n'] * 3, outputs
+        assert outputs == ['HOST_MEMORY dynamic_and_large_overlap PASS\n'] * 3, outputs
         print('host_byte_semantics PASS', flush=True)
         print('late_O2_memory_loops BPF_CODEGEN_PASS', flush=True)

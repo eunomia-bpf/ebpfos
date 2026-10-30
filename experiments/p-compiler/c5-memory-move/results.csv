@@ -1,0 +1,13 @@
+test,observation,raw
+backend baseline,rejects large constant memmove,results/compiler-memory-move/before.log
+host semantics and BPF emission,pass,results/compiler-memory-move/unit.log
+KVM check.stdout,load fd=4 log=trusted kernel tier: safety proof skipped,results/compiler-memory-move/kvm/run/check.stdout.gz
+KVM check.stdout,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/compiler-memory-move/kvm/run/check.stdout.gz
+KVM check.stdout,,results/compiler-memory-move/kvm/run/check.stdout.gz
+KVM check.stdout,native comparison kind=0 match=1,results/compiler-memory-move/kvm/run/check.stdout.gz
+KVM check.stdout,native comparison kind=1 match=1,results/compiler-memory-move/kvm/run/check.stdout.gz
+KVM check.stdout,native comparison kind=2 match=1,results/compiler-memory-move/kvm/run/check.stdout.gz
+KVM module.rc,0,results/compiler-memory-move/kvm/run/module.rc.gz
+KVM check.rc,0,results/compiler-memory-move/kvm/run/check.rc.gz
+KVM unload.rc,0,results/compiler-memory-move/kvm/run/unload.rc.gz
+KVM launch.rc,0,results/compiler-memory-move/kvm/run/launch.rc.gz

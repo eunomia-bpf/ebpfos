@@ -40,7 +40,7 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
           if (!set->isVolatile() && needsLoop(set->getLength()))
             sets.push_back(set);
         if (auto *move = dyn_cast<MemMoveInst>(&instruction))
-          if (!move->isVolatile() && !isa<ConstantInt>(move->getLength()) &&
+          if (!move->isVolatile() && needsLoop(move->getLength()) &&
               move->getSourceAddressSpace() == 0 &&
               move->getDestAddressSpace() == 0)
             moves.push_back(move);
@@ -59,19 +59,21 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
       if (!ebpfos::expandLocalSuffixSet(*set)) expandMemSetAsLoop(set);
       set->eraseFromParent();
     }
-    unsigned expandedMoves = 0;
+    unsigned expandedMoves = 0, constantMoves = 0;
     for (MemMoveInst *move : moves) {
       // LLVM's overlap-aware expansion chooses a forward or backward copy;
       // using the memcpy expansion here would corrupt overlapping ranges.
       if (!expandMemMoveAsLoop(move, tti)) continue;
+      constantMoves += isa<ConstantInt>(move->getLength());
       move->eraseFromParent();
       ++expandedMoves;
     }
     errs() << "MEMORY_LOOPS dynamic_memcpy=" << copies.size() - constantCopies
            << " dynamic_memset=" << sets.size() - constantSets
-           << " dynamic_memmove=" << expandedMoves
+           << " dynamic_memmove=" << expandedMoves - constantMoves
            << " constant_memcpy=" << constantCopies
-           << " constant_memset=" << constantSets << '\n';
+           << " constant_memset=" << constantSets
+           << " constant_memmove=" << constantMoves << '\n';
     return copies.empty() && sets.empty() && !expandedMoves && !atomicUpdates && !suffixSets
         ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
