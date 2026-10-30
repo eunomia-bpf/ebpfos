@@ -306,6 +306,20 @@ without an assigned compiler, verifier or execution verdict.
 | Full-source ladder compilation and upstream verification | Active preparation; no completion claim |
 | Live-replaceable | Unknown, awaiting LIVEAOT's completed record contract |
 
+Staged publication now bypasses the historical once-daily gate: a completed
+stage does not need a new top-level schedule token. The regression preserves
+the preceding failed report while allowing the next stage report; all44
+focused measurement/CLI controls pass in0.91seconds. The same command produced
+the [next matching startup report](../rungs/01-minimal-matched/2026-10-30-02/analysis.md)
+without changing the completion tokens. Real KVM native24/startup AOT26
+BusyBox/virtio stdout and stderr parity passes. The runtime transaction still
+returns `EOPNOTSUPP`, so the overall command exits1 and runtime running remains
+unknown. The retained raw commands, images, archives and comparisons are under
+`results/measure-staged-cadence-kvm-20261030/`; total command stage time is
+19.571141751483083seconds. This remains the startup class, with full-source
+compilation/verification preparation active separately and live counting
+awaiting LIVEAOT. Older report configs and outcomes are unchanged.
+
 Conclusion: native input intake and each recipe's native ELF inventory and
 denominator are prepared through the existing command. Complete original-source
 capture for the preparation builds remains an IMAGE issue. The matching

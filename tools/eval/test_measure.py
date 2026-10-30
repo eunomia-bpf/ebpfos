@@ -555,6 +555,21 @@ class Measurement(unittest.TestCase):
                 self.assertEqual(measure.main(argv), 0)
                 self.assertEqual(run.call_args.args[1].name, date+'-02.csv')
 
+    def test_staged_publication_is_not_blocked_by_the_legacy_daily_limit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);(p/'docs').mkdir()
+            (p/'docs/implementation.md').write_text('| A3d | **In progress.** | IMAGE |\n')
+            config=p/'config.json';config.write_text('{"staged":true}')
+            date=measure.datetime.now(measure.timezone.utc).strftime('%Y-%m-%d')
+            prior=p/'out'/date;prior.mkdir(parents=True)
+            failed=dict(status='failed',completed_items=[],timestamp='1',raw='old-raw')
+            (prior/'result.json').write_text(json.dumps(failed))
+            with patch.object(measure,'ROOT',p),patch.object(measure,'measure',return_value=0) as run:
+                self.assertEqual(measure.main(['--config',str(config),'--out',str(p/'out')]),0)
+                self.assertEqual(run.call_args.args[1].name,date+'-02.csv')
+                self.assertEqual(run.call_args.kwargs['completed'],[])
+            self.assertEqual(json.loads((prior/'result.json').read_text()),failed)
+
     def test_completed_substep_allows_one_attempt_while_parent_rung_remains_open(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory);(p/'docs').mkdir()

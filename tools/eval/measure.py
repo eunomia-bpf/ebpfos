@@ -761,7 +761,7 @@ def main(argv=None):
             saved_config = json.loads((receipt.parent/'config.json').read_text())
             return measure(saved_config, receipt.parent.with_suffix('.csv'), Path(last['raw']),
                            completed=last['completed_items'], resume=True)
-        if not set(completed)-set(last['completed_items']):
+        if not config.get('staged') and not set(completed)-set(last['completed_items']):
             print('Already measured today; no newly completed milestone.')
             return 0 if last['status'] == 'passed' and last.get('runtime_status') != 'failed' else 1
     suffix = '' if not previous else '-'+str(len(previous)+1).zfill(2)

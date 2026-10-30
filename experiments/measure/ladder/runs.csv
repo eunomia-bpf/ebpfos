@@ -44,3 +44,5 @@ operator-staged-native-definitions,definitions stage,published each completed na
 operator-staged-runtime-controls,unit,passed staged admission/boot failure preservation and runtime transaction outcome controls,0.88,results/measure-development/staged-runtime-final-controls-7.log
 matched-startup-runtime,runtime KVM transaction,failed: upstream verified rejection followed by trusted retry; runtime linking EOPNOTSUPP; no running claim,,results/measure-staged-runtime-matched-20261030/runtime
 matched-startup-aot-stages,AOT KVM comparison and stage report,passed native24/AOT25 workload stdout/stderr parity; runtime path failed; stage rows retained,28.18821072485298,results/measure-staged-runtime-matched-20261030
+staged-cadence-controls,unit,passed stage publication without a new schedule token; prior report preserved,0.91,results/measure-development/staged-cadence-controls.log
+staged-cadence-matched-startup,runtime and AOT KVM,native24/startup AOT26 stdout and stderr parity passed; runtime EOPNOTSUPP retained; startup class only,19.571141751483083,results/measure-staged-cadence-kvm-20261030
