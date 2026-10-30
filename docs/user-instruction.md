@@ -1258,3 +1258,7 @@ Recorded 2026-10-30.
 > Commit prefix "VERIFIER: ".
 
 > Never edit docs/design.md, docs/design/ or formal/design.md; only the coordinator does. Implementation details go into your experiment analysis.md.
+
+> 建议改成: 提交前只跑改动相关的单元测试和 KVM 测试; 全量测试统一跑, 每小时在 main 上跑一轮, 谁的提交弄坏了就交给谁修。按你说的.
+
+Recorded 2026-10-30. In AGENTS.md, lanes now run focused unit and KVM tests before committing. The coordinator runs the full `make test` on `main` once an hour under the existing lock and sends each failure to the lane whose commit caused it.
