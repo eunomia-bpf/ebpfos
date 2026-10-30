@@ -63,3 +63,6 @@ image-matching-source-retention,input-retention,pass: closed source outputs and 
 image-full-source-packaging,prepare,pass: matching source result packaged with shared native ABI command and canonical stage receipt,results/measure-supplied-minimal-matched-20261030/01-minimal-package.log
 image-full-source-package-control,unit,pass: source packaging and supplied-result reuse controls,results/rung1-minimal/full-source-package-focused-unit.log
 image-full-source-startup-control,KVM,pass: configured non-LTO class from new packages reaches actual upstream verifier and JIT export; full-source admission pending,results/rung1-minimal/full-packaged-startup-control-fixed-kvm
+image-full-source-pools,prepare,pass: complete source input pools and same-image bindings prepared with canonical stage receipt,results/measure-supplied-minimal-matched-20261030/01-minimal-pools.log
+image-full-source-pools-control,unit,pass: existing pool preparation and native-link controls,results/rung1-minimal/full-source-pools-focused-unit.log
+image-full-pooled-startup-control,KVM,pass: final pooled startup source class reaches upstream verifier and JIT export; full-source admission pending,results/rung1-minimal/full-pooled-startup-control-kvm

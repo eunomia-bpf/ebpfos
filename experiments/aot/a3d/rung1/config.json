@@ -55,7 +55,7 @@
   "kernel_source_note": "Retained base and previously recorded published repairs, including trusted source context, source symbol aliases, native argument and record-frame support. Native object and actual source IR were captured together with the shared current producer; this is not a clean pinned kernel snapshot.",
   "trusted_descriptor_kernel_commit": "144c4299d070f54707fdc2e19041ca7a67c30684",
   "pic_aot_jit_kernel_commit": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9",
-  "compiler_note": "Frozen5c91 configured-source producer and shared native-ABI packaging have completed. Pool/binding preparation is active through the supplied stage record; MEASURE resumes whole-source verifier/JIT export after it. Full-source link and boot remain open.",
+  "compiler_note": "Frozen5c91 configured-source attempt, shared native-ABI packaging, constant pools and same-image bindings have completed. Prepared full-source inputs are ready for MEASURE verifier/JIT export through the supplied recipe; full-source link and boot remain open.",
   "export_kernel_image": "/workspaces/IMAGE-inputs/01-minimal-matched/native.bzImage",
   "export_kernel_config": "/workspaces/IMAGE-inputs/01-minimal-matched/kernel.config",
   "export_kernel_btf": "/workspaces/IMAGE-inputs/01-minimal-matched/native.vmlinux",

@@ -434,3 +434,12 @@ checks the new artifacts, not full-source admission or AOT boot. An initial
 control setup omitted its local entries.json and failed before guest launch;
 that raw setup error remains, and the corrected control supplies the file.
 Full-source pool completion, verifier/JIT export, linking and boot remain open.
+
+Full-cohort constant pools and same-image bindings have also completed through
+the existing supplied stage record. MEASURE can now resume at whole-source
+verifier/JIT export, reusing both successful preparation stages. Existing pool
+unit controls pass, and the final pooled non-LTO startup class passes actual
+upstream verifier/JIT export in KVM. The complete prepared inputs remain in the
+workspace; this is input preparation and a focused artifact check, not a claim
+that the full source has passed admission or booted. No source compilation or
+whole-batch verifier run was duplicated by IMAGE.
