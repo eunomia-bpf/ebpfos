@@ -4,6 +4,27 @@ Grouping each failure by both its cause and the entire idiom set makes one commo
 
 ## What happened
 
+On October 30, an all-source export stopped at `bpf_stream_stage_printk`
+with `-EOPNOTSUPP`, alongside messages that native callees required a complete
+memory contract. COMPILER initially treated those messages as the cause and
+changed the contract guard. Its unchanged-guest control already loaded and
+executed the trusted call successfully, with the same messages in its verifier
+log. The guard change and the incorrect test assertion were removed before
+publication. In [the CFG walk](../../kernel/kernel/bpf/cfg.c), a failed
+`bpf_fetch_kfunc_arg_meta` lookup can leave a diagnostic without terminating
+trusted preparation. The actual export failure was the variadic entry's fixed
+tracing model; the existing shared native-prefix planner fixed that class.
+Preserve the syscall result and executed control separately from nearby log
+text. Raw controls remain in
+`results/asm/trusted-native-before-kvm/trusted-native-memory/run/` and
+`results/asm/trusted-native-after-kvm/trusted-native-memory/run/`; the original
+export failure is in `results/rung1-minimal/full-source-ramfs-kvm/`. The initial
+control's overall failure came from a wrong expectation about trusted registered
+calls, not from the successful memory call. This supplies no contract-relaxation
+or compiler-admission gain. IMAGE's variadic before/after controls are in
+`results/rung1-minimal/native-prefix-before-kvm/` and
+`results/rung1-minimal/native-prefix-after-kvm/`.
+
 The [October 19 complete pipe cut](../../experiments/wk-whole-kernel/pipe-current-refresh/analysis.md) catches two dependency-reporting traps. Its saved `blocking_callees` includes transitive source reach beyond failed bodies; labeling that list as emitted load blockers produces 599 ranked names. The corrected observed-load ranking contains only `do_pipe2`, blocking two syscall wrappers, and preserves their original libbpf BTF failures. Separately, the shared dependency screen skipped every object containing exception metadata or a native-import section. Both wrappers contain event metadata **and** a genuine unresolved ordinary call. Inspect executable direct-call relocations within those objects; retain event-only obligations for closure and satisfy only actual declared native edges. Eleven host controls and a readback of all 40 compiled objects distinguish both cases without another KVM run or changing bytecode, own admission or closure counts. The initial observer and corrected screen evidence remain compressed under the cited raw run.
 
 The [native argument register readback/CSV](../../experiments/v-verifier/NATIVE-ARGUMENT-REGISTERS-20261014.md) finds six producer states behind the same 70 scalar-only-pointee errors: scalar 30, bounded memory 20, stack 14, map value 3 and qualified untrusted memory 3. Read the actual argument state immediately before the rejected kfunc call. A nominal struct description cannot recover a pointer loaded as scalar from map storage, and a typed incoming-object contract does not describe a stack constructor. An unrelated atomic differential supplies no validation of these producer repairs; defer differential work until the group gains admissions. No new execution or admission gain follows from this saved-log audit. The [October 19 pipe recurrence](../../experiments/wk-whole-kernel/pipe-current-refresh/native-pointee-producers.csv) retains another six actual stops: three stack wait-queue entries, one stack varargs object, and scalar inputs to `fput`/`kfree`. Callees, argument registers and instruction positions remain a breakdown of one normalized class, with zero additional compiler/KVM calls.
