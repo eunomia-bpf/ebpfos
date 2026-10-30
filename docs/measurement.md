@@ -6,7 +6,7 @@ All coverage numbers come from one framework, one command and one measurement ag
 
 Each measurement reports exactly these six numbers, for one kernel commit and configuration:
 
-1. **Definitions.** The C function definitions in the configured image: the ELF function symbols that come from C source. Functions written in assembly source files and compiler-generated aliases are excluded. This is the denominator.
+1. **Definitions.** The C function definitions in the configured image: the ELF function symbols that come from C source. Functions written in assembly source files and compiler-generated aliases are excluded. This is the denominator. Each rung of the configuration ladder (A3d) has its own denominator, and each rung is reported separately.
 2. **Compiled.** Definitions the compiler emits as eBPF.
 3. **Running as eBPF from boot.** Definitions whose eBPF body runs in the booted AOT image, verified or trusted. This counts only when the image boots in KVM and its BusyBox and evaluation outputs match native Linux.
 4. **Verified.** Running definitions whose program the upstream verifier accepted.

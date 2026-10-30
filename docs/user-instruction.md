@@ -1198,3 +1198,11 @@ At each step, record which functions run as eBPF, which tier each is in, and why
 > Type each entry by its context: task, softirq, hard interrupt, NMI or boot. Check lock, interrupt, RCU, reference and sleeping obligations statically across calls between eBPF and native code. Prove in Lean that typed calls respect their context. Wire the checker into link admission with V, and test it in KVM on real task, softirq and interrupt paths.
 
 The repository rules remain in AGENTS.md; F8 builds the mechanism and focused controls, while MEASURE alone owns whole-image measurement.
+
+> 我觉得不是 bysect, 是不是把 kernel config 改的更小, 从 minimal 开始一点点往上加模块? 你想想?
+
+Recorded 2026-10-30.
+- The AOT image grows by a configuration ladder instead of by splitting the function set (A3d).
+- The rungs run from tinyconfig plus a KVM BusyBox boot up to the full configuration.
+- Each rung is measured and fixed before the next.
+- Measurement reports each rung with its own denominator.
