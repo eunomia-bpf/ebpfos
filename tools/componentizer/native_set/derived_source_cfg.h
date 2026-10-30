@@ -9,6 +9,8 @@
 #include <clang/AST/ParentMapContext.h>
 #include <optional>
 #include <clang/Basic/SourceManager.h>
+#include <clang/Basic/TargetInfo.h>
+#include "../plan/asm_lifter.h"
 #include <llvm/Support/JSON.h>
 #include <llvm/ADT/ArrayRef.h>
 #include <set>
@@ -294,6 +296,14 @@ inline J::Object assemblyEvent(ASTContext &c,const AsmStmt *assembly) {
    auto clobber=gnu->getClobber(i);clobbers.push_back(clobber.str());
    preserved &= clobber=="memory" || clobber=="cc";
   }
+  // Use the lowering pass's MC decoder, not assembly spelling. Source
+  // operands, branches or nonstandard clobbers remain explicit obligations.
+  bool irqShape=gnu->isVolatile() && !gnu->getNumInputs() && !gnu->getNumOutputs() &&
+    !gnu->isAsmGoto() && c.getTargetInfo().getTriple().isX86();
+  for(unsigned i=0;i<gnu->getNumClobbers();i++)
+   irqShape &= gnu->getClobber(i)=="memory" || gnu->getClobber(i)=="cc";
+  if(irqShape)if(auto state=asm_lifter::irqState(gnu->generateAsmString(c)))
+   event["irq_effect"]=*state?"disable_irq":"enable_irq";
   event["template"]=gnu->getAsmString()->getString().str();
   event["clobbers"]=std::move(clobbers);event["context_preserved"]=preserved;
  }

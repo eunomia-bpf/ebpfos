@@ -42,12 +42,12 @@ This supplies no ownership or physical interrupt transition.
 
 The `source-facts` stage derives must-held resource states through source CFG
 joins and loops, binds exact direct-call summaries across units, and retains
-release/reacquire as a break in continuous lifetime protection. Calls retain
-the union of resources held at each original sleep or blocking-lock site.
-A consumed resource absent at every such site can be released before the
-blocking observation; a resource held at any site stays in that check.
-Transient callee-held resources and the unchanged caller frame contribute
-without copying callee CFGs. Exit effects and inherited lifetime losses remain. Explicit
+release/reacquire as a break in continuous lifetime protection. Call analysis
+composes the typed callee action graph, preserving source points, edges and
+the unchanged caller frame. This retains transient IRQ states and resources
+at each blocking site; the blocking-held union remains an observation.
+Only analysis metadata expands, with executable functions and calls unchanged.
+Exit effects and inherited lifetime losses remain. Explicit
 primitive declaration effects remain Native trust premises. A visible function
 body retains declared entry requirements and exclusions. Shared acquire/release
 and conditional-acquire annotations survive warning-disabled builds as distinct
@@ -77,8 +77,11 @@ Actual pointer loads, mutations and escaping addresses still need their own
 value-flow evidence. Argument copies and pointer slots do not become lock
 objects. This is address identity, not a pointer lifetime or write grant.
 IRQ-enabled and IRQ-disabled source assertions retain ordered CFG points and
-propagate through direct calls. Supported summaries keep IRQ state unchanged;
-physical IRQ save/restore still needs its own derivation. Missing source-point
+propagate through direct calls. The source reader shares the lowering pass's
+MC decoder for single operand-free volatile x86 CLI/STI effects. Certificates
+follow reachable source-block/IRQ-state pairs through joins and loops, retaining
+every return for the existing checker. Unsupported assembly stays unresolved.
+Saved flags/restore still needs its own derivation. Missing source-point
 evidence stays unresolved. The producer chooses no code tier.
 
 Complete supported summaries supply the existing P7 context certificate

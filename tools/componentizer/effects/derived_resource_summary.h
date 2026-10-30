@@ -129,6 +129,7 @@ inline bool resourceStorageMayOverlap(const ResourceStorage &a,const ResourceSto
  return a.offset<=b.offset?b.offset-a.offset<a.bits:a.offset-b.offset<b.bits;
 }
 struct ResourceSummary {
+ unsigned entry=0;
  ResourceFlow flow;
  std::vector<ResourceBlock> blocks;
  std::map<std::string,J::Value> expressions;
@@ -151,8 +152,8 @@ class SourceResources {
    operation=="require"?ResourceAction::Require:operation=="exclude"?ResourceAction::Exclude:ResourceAction::Unknown;
   return {k,name,{}};
  }
- void call(size_t owner,const J::Object &e,ResourceSummary &s,std::vector<ResourceAction> &actions,
-           const ResourceBindings &bindings) {
+ void call(size_t owner,const J::Object &e,ResourceSummary &s,ResourceBlock &block,
+           unsigned &nextId,const ResourceBindings &bindings) {
   auto targets=resolve(owner,e);auto *actuals=e.getArray("arguments");J::Array boundActuals;
   if(actuals) {
    for(auto &actual:*actuals)boundActuals.push_back(bindResource(actual,nullptr,&bindings));
@@ -160,49 +161,45 @@ class SourceResources {
   }
   if(targets.size()==1 && status[targets[0]]!=1 && actuals) {
    const auto &callee=derive(targets[0]);
-   if(!callee.flow.complete){actions.push_back({ResourceAction::Unknown,{},{}});return;}
-   auto bind=[&](const std::string &token,llvm::StringRef op) {
+   if(!callee.flow.complete){block.actions.push_back({ResourceAction::Unknown,{},{}});return;}
+   auto bind=[&](const std::string &token) {
+    if(token.empty())return std::string{};
     auto found=callee.expressions.find(token);
-    if(found==callee.expressions.end()){actions.push_back({ResourceAction::Unknown,{},{}});return;}
+    if(found==callee.expressions.end())return std::string{};
     auto bound=bindResource(found->second,*actuals);
-    // Globals keep their defining unit when translated into a caller.
-    auto a=action(s,op,bound,functions[owner].unit);
-    actions.push_back(std::move(a));
+    return action(s,"require",bound,functions[owner].unit).resource;
    };
-   for(auto &t:callee.flow.required)bind(t,"require");
-   for(auto &t:callee.flow.excluded)bind(t,"exclude");
-   // Supported source effects do not change IRQ state. Keep each assertion
-   // at the call, including requirements inferred through nested callees.
-   if(callee.flow.requiresIrqsDisabled)actions.push_back({ResourceAction::RequireIrqsDisabled,{},{}});
-   if(callee.flow.requiresIrqsEnabled)actions.push_back({ResourceAction::RequireIrqsEnabled,{},{}});
-   // Keep all blocking-point permissions without copying the callee CFG.
-   // A resource absent at every blocking site may be dropped before the
-   // observation. The union retains any site where it is still held.
-   for(auto &t:callee.flow.invalidated)if(callee.flow.required.count(t) && !callee.flow.released.count(t)) {
-    bind(t,"release");
-    if(callee.blockingHeld.count(t))bind(t,"acquire");
+   for(auto &t:callee.flow.required)block.actions.push_back({ResourceAction::Require,bind(t),{}});
+   for(auto &t:callee.flow.excluded)block.actions.push_back({ResourceAction::Exclude,bind(t),{}});
+   // Compose analysis graphs only. Keep all source points and edges, rather
+   // than replacing transient IRQ/lock/lifetime states by an entry/exit set.
+   // Executable code and the ordinary call path are never cloned or changed.
+   std::map<unsigned,unsigned> ids;
+   for(auto &b:callee.blocks)if(callee.flow.before.count(b.id))ids[b.id]=nextId++;
+   unsigned continuation=nextId++;
+   auto successors=std::move(block.successors);
+   block.successors={ids.at(callee.entry)};s.blocks.push_back(std::move(block));
+   for(auto &b:callee.blocks)if(ids.count(b.id)) {
+    ResourceBlock copy{ids.at(b.id),{}, {}};
+    for(auto &a:b.actions)copy.actions.push_back({a.kind,bind(a.resource),bind(a.parent)});
+    for(auto next:b.successors)copy.successors.push_back(ids.at(next));
+    if(b.successors.empty())copy.successors.push_back(continuation);
+    s.blocks.push_back(std::move(copy));
    }
-   for(auto &t:callee.flow.released)if(!callee.blockingHeld.count(t))bind(t,"release");
-   for(auto &t:callee.blockingHeld)if(!callee.flow.required.count(t))bind(t,"acquire");
-   if(callee.flow.maySleep)actions.push_back({ResourceAction::Sleep,{},{}});
-   for(auto &t:callee.blockingHeld)if(!callee.flow.required.count(t) && !callee.flow.acquired.count(t))bind(t,"release");
-   for(auto &t:callee.flow.invalidated)if(callee.flow.required.count(t) &&
-     !callee.flow.released.count(t) && !callee.blockingHeld.count(t))bind(t,"acquire");
-   for(auto &t:callee.flow.released)if(callee.blockingHeld.count(t))bind(t,"release");
-   for(auto &t:callee.flow.acquired)if(!callee.blockingHeld.count(t))bind(t,"acquire");
+   block={continuation,{},std::move(successors)};
    return;
   }
   // Only a source declaration's explicit primitive effect may describe an
   // unavailable body. It is retained as a Native trust premise, not proved.
   auto *effects=e.getArray("resource_effects");
   if(!targets.empty() || !effects || effects->empty()) {
-   actions.push_back({ResourceAction::Unknown,{},{}});return;
+   block.actions.push_back({ResourceAction::Unknown,{},{}});return;
   }
   for(auto &v:*effects) {
    auto *effect=v.getAsObject();auto *resource=effect?effect->get("resource"):nullptr;
-   if(!resource){actions.push_back({ResourceAction::Unknown,{},{}});continue;}
+   if(!resource){block.actions.push_back({ResourceAction::Unknown,{},{}});continue;}
    auto bound=bindResource(*resource,nullptr,&bindings);
-   actions.push_back(action(s,effect->getString("operation").value_or(""),bound,functions[owner].unit));
+   block.actions.push_back(action(s,effect->getString("operation").value_or(""),bound,functions[owner].unit));
   }
  }
 public:
@@ -280,6 +277,10 @@ public:
    s.flow.complete=false;s.flow.errors.push_back("source CFG unavailable");status[index]=2;return s;
   }
   auto bindings=resourceBindings(*cfg);
+  s.entry=cfg->getInteger("entry").value_or(-1);
+  unsigned nextId=0;
+  for(auto &v:*blocks)if(auto *b=v.getAsObject())if(auto id=b->getInteger("id"))
+   if(*id>=0)nextId=std::max(nextId,unsigned(*id)+1);
   // A visible body does not erase the source declaration's contract.
   // Preconditions constrain its entry. Acquires/releases must follow from
   // the actual body; copying a promised effect would fabricate ownership.
@@ -301,7 +302,7 @@ public:
    if(auto *events=b->getArray("events"))for(auto &v:*events) {
     auto *e=v.getAsObject();if(!e){block.actions.push_back({ResourceAction::Unknown,{},{}});continue;}
     auto op=e->getString("operation").value_or("");
-    if(op=="call")call(index,*e,s,block.actions,bindings);
+    if(op=="call")call(index,*e,s,block,nextId,bindings);
     else if(op=="context") {
      auto effect=e->getString("effect");
      if((effect=="requires_resource" || effect=="excludes_resource") && e->get("resource"))
@@ -311,9 +312,14 @@ public:
        effect=="requires_irqs_disabled"?ResourceAction::RequireIrqsDisabled:
        effect=="requires_irqs_enabled"?ResourceAction::RequireIrqsEnabled:ResourceAction::Unknown,{},{}});
     }
+    else if(op=="assembly" && e->getString("irq_effect")) {
+     auto irq=e->getString("irq_effect");
+     block.actions.push_back({irq=="disable_irq"?ResourceAction::DisableIrqs:
+       irq=="enable_irq"?ResourceAction::EnableIrqs:ResourceAction::Unknown,{},{}});
+    }
     else if((op=="assembly" && !e->getBoolean("context_preserved").value_or(false)) || op=="implicit_cleanup")block.actions.push_back({ResourceAction::Unknown,{},{}});
     else if(op=="load" || op=="store") {
-     s.accesses.push_back(J::Object{{"block",*id},{"action",int64_t(block.actions.size())},{"event",J::Object(*e)}});
+     s.accesses.push_back(J::Object{{"block",block.id},{"action",int64_t(block.actions.size())},{"event",J::Object(*e)}});
      auto *address=e->getObject("address");auto *type=address?address->getObject("type"):nullptr;
      if(op=="store" && type && type->getBoolean("pointer").value_or(false))
       block.actions.push_back({ResourceAction::Unknown,{},{}});
@@ -387,7 +393,7 @@ inline J::Object resourceSummaryJSON(const ResourceSummary &s) {
   J::Array actions,successors;
   for(auto &a:b.actions)actions.push_back(J::Object{{"operation",a.kind==ResourceAction::Acquire?"acquire":a.kind==ResourceAction::Release?"release":
    a.kind==ResourceAction::Require?"require":a.kind==ResourceAction::Exclude?"exclude":a.kind==ResourceAction::Sleep?"sleep":
-   a.kind==ResourceAction::RequireIrqsDisabled?"require_irqs_disabled":a.kind==ResourceAction::RequireIrqsEnabled?"require_irqs_enabled":"unresolved"},{"resource",a.resource}});
+   a.kind==ResourceAction::RequireIrqsDisabled?"require_irqs_disabled":a.kind==ResourceAction::RequireIrqsEnabled?"require_irqs_enabled":a.kind==ResourceAction::DisableIrqs?"disable_irq":a.kind==ResourceAction::EnableIrqs?"enable_irq":"unresolved"},{"resource",a.resource}});
   for(auto n:b.successors)successors.push_back(n);
   auto before=s.flow.before.find(b.id),after=s.flow.after.find(b.id);
   blocks.push_back(J::Object{{"id",b.id},{"actions",std::move(actions)},{"successors",std::move(successors)},

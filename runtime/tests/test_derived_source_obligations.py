@@ -186,7 +186,6 @@ const struct file_operations resource_operations = { .run = balanced };
     assert not rows['two_roots']['complete']
     site = next(r for r in rows['balanced']['accesses'] if r['event']['operation'] == 'store')
     block = next(b for b in rows['balanced']['blocks'] if b['id'] == site['block'])
-    assert [a['operation'] for a in block['actions']][:2] == ['exclude', 'acquire']
     assert site['held'] == ['&(arg:0->guard)']
     assert rows['balanced']['kinds'] == {'&(arg:0->guard)': 'spin'}
     assert rows['balanced']['certificates']
@@ -362,7 +361,7 @@ void irq_conflict(void) { lockdep_assert_irqs_enabled(); irq_off(); }
 void irq_off_nested(void) { irq_nested(); }
 #define irq_nested_on() do { lockdep_assert_irqs_enabled(); } while (0)
 void irq_on_nested(void) { irq_nested_on(); }
-void irq_opaque(void) { __asm__ __volatile__("cli" ::: "memory"); irq_off(); }
+void irq_opaque(void) { __asm__ __volatile__("cli; sti" ::: "memory"); irq_off(); }
 struct file_operations { void (*irq_a)(void); void (*irq_b)(void); void (*irq_c)(void); void (*irq_d)(void); void (*irq_e)(void); void (*irq_f)(void); void (*irq_g)(void); void (*irq_h)(void); void (*irq_i)(void); void (*before)(struct raw_spinlock *); void (*under)(struct raw_spinlock *); void (*after)(struct raw_spinlock *); void (*fault)(struct raw_spinlock *); void (*nested)(struct raw_spinlock *); void (*barrier)(struct raw_spinlock *); void (*sleep_barrier)(struct raw_spinlock *); void (*flags)(struct raw_spinlock *); void (*barrier_call)(struct raw_spinlock *); };
 const struct file_operations operations = { irq_off, irq_on, irq_off_forward, irq_on_forward, irq_off_branch, irq_off_loop, irq_conflict, irq_off_nested, irq_on_nested, before_lock, under_lock, after_lock, fault_under_lock, nested_fault_under_lock, barrier_balanced, barrier_under_lock, flags_barrier, barrier_call };
 ''')
@@ -714,9 +713,9 @@ def test_calls_preserve_blocking_resource_states(source_blocking_contracts, tmp_
         if name.startswith('good') and accepted:
             admit(library, variant)
         elif name.startswith('bad') and not accepted:
-            with pytest.raises(OSError, match='sleep in atomic context'):
+            with pytest.raises(OSError, match='blocking lock in atomic context' if name == 'bad_mutex' else 'sleep in atomic context'):
                 admit(library, variant)
-    with pytest.raises(OSError, match='inherited token released'):
+    with pytest.raises(OSError, match='invalid block context'):
         admit(library, variants['lifetime'])
 
 
@@ -1051,3 +1050,99 @@ def test_lock_diagnostics_bind_typed_resources_at_the_source_point(source_alias_
         event, = [e for e in nested['effects'] if e['macro'] == marker]
         assert event['effect'] == 'requires_resource'
         assert event['shared'] == (marker == 'lockdep_assert_held_read')
+
+
+@pytest.fixture(scope='module')
+def source_irq_transitions(artifacts):
+    work, _ = artifacts
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    source, facts, output = (work/name for name in ['irq-transitions.c', 'irq-transitions.json', 'irq-transitions.derived.json'])
+    source.write_text(r'''
+struct raw_spinlock { int value; };
+struct raw_spinlock guard;
+extern int condition;
+extern void hold(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_acquire:p")));
+extern void drop(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_release:p")));
+extern int request_irq(unsigned, int (*)(int,void *), unsigned long, const char *, void *);
+#define lockdep_assert_irqs_disabled() do { asm volatile("" ::: "memory"); } while (0)
+#define lockdep_assert_irqs_enabled() do { asm volatile("" ::: "memory"); } while (0)
+#define might_sleep() do { asm volatile("" ::: "memory"); } while (0)
+void off(void) { asm volatile("cli # source IRQ off" ::: "memory"); }
+void on(void) { asm volatile("sti" ::: "memory", "cc"); }
+void pulse(void) { on(); off(); }
+void good(void) { off(); hold(&guard); lockdep_assert_irqs_disabled(); drop(&guard); on(); }
+void nested(void) { good(); }
+void guarded(struct raw_spinlock *p) { off(); hold(p); drop(p); on(); }
+void good_binding(void) { guarded(&guard); }
+void bad_return(void) { if(condition) off(); else on(); }
+void bad_pulse(void) { off(); hold(&guard); pulse(); drop(&guard); on(); }
+void bad_sleep(void) { off(); might_sleep(); on(); }
+void good_sleep(void) { good(); might_sleep(); }
+void good_join(void) { if(condition) off(); on(); lockdep_assert_irqs_enabled(); }
+void good_loop(void) { while(condition) { off(); on(); } on(); }
+void bad_assert(void) { off(); lockdep_assert_irqs_enabled(); on(); }
+void unsupported_pair(void) { asm volatile("cli; sti" ::: "memory"); }
+void unsupported_data(void) { asm volatile(".byte 0xfa" ::: "memory"); }
+void unsupported_input(void) { asm volatile("cli" :: "r"(condition) : "memory"); }
+int handler(int irq, void *data) { hold(&guard); drop(&guard); return 0; }
+void registration(void) { request_irq(1,handler,0,"irq",0); }
+struct file_operations { void (*a)(void),(*b)(void),(*c)(void),(*d)(void),(*e)(void),(*f)(void),(*g)(void),(*h)(void),(*i)(void),(*j)(void),(*k)(void),(*l)(void),(*m)(void); };
+const struct file_operations operations = { good, nested, bad_pulse, bad_sleep, good_sleep, good_join, good_loop, bad_assert, unsupported_pair, unsupported_data, unsupported_input, good_binding, bad_return };
+''')
+    observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
+               '-Xclang', 'ebpfos-source-context-effects', '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
+    subprocess.run(['clang-18', '-fsyntax-only', *observe, source], check=True)
+    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
+    rows = {r['name']: r['resources'] for r in json.loads(output.read_text())['functions']}
+    names = ['good', 'nested', 'bad_pulse', 'bad_sleep', 'good_sleep', 'good_join', 'good_loop', 'bad_assert', 'good_binding', 'bad_return']
+    variants = {name+('-off' if c['functions'][0]['before']['irq_disabled'] else '-on'): c
+                for name in names for c in rows[name]['certificates']}
+    rejected = {label: ('invalid block context' if label.startswith('bad_pulse-') else
+                       'return obligations differ' if label.startswith('bad_return-') else
+                       'sleep in atomic context' if label.startswith('bad_sleep-') else 'interrupts must be enabled')
+                for label in variants if label.startswith('bad_')}
+    for label, flags in [('plain', []), ('observed', observe)]:
+        subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source,
+                        *flags, '-o', work/(label+'-irq-transitions.bc')], check=True)
+    subprocess.run(['llvm-diff-18', work/'plain-irq-transitions.bc', work/'observed-irq-transitions.bc'], check=True)
+    return work, rows, variants, rejected
+
+
+def test_source_irq_transitions_keep_calls_and_transient_states(source_irq_transitions, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    work, rows, variants, rejected = source_irq_transitions
+    for name in ['good', 'nested', 'bad_pulse', 'bad_sleep', 'good_sleep', 'good_join', 'good_loop', 'bad_assert', 'good_binding', 'bad_return']:
+        assert rows[name]['complete'] and rows[name]['certificates'], name
+    for name in ['unsupported_pair', 'unsupported_data', 'unsupported_input']:
+        assert not rows[name]['complete'] and not rows[name]['certificates'], name
+    assert all(c['functions'][0]['after']['irq_disabled'] is False
+               for name in ['good', 'nested', 'good_join', 'good_loop'] for c in rows[name]['certificates'])
+    assert any(step['operation'] == 'enable_irq' for c in rows['bad_pulse']['certificates']
+               for block in c['functions'][0]['blocks'] for step in block['steps'])
+    library = tmp_path/'physical-irq-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for label, data in variants.items():
+        if label in rejected:
+            with pytest.raises(OSError, match=rejected[label]):
+                admit(library, data)
+        else:
+            admit(library, data)
+
+
+def test_source_irq_decoding_uses_the_configured_target(source_irq_transitions):
+    work, _, _, _ = source_irq_transitions
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    facts, output = work/'non-x86-irq.json', work/'non-x86-irq.derived.json'
+    subprocess.run(['clang-18', '--target=aarch64-linux-gnu', '-fsyntax-only',
+                    '-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
+                    '-Xclang', 'ebpfos-source-context-effects', '-Xclang', '-plugin-arg-ebpfos-source-context-effects',
+                    '-Xclang', facts, work/'irq-transitions.c'], check=True)
+    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
+    rows = {r['name']: r['resources'] for r in json.loads(output.read_text())['functions']}
+    for name in ['off', 'on', 'good']:
+        assert not rows[name]['complete'] and not rows[name]['certificates'], name

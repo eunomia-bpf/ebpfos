@@ -356,6 +356,23 @@ static bool parse(StringRef text, SmallVectorImpl<MCInst> &instructions,
   return true;
 }
 
+// Shared source/IR recognition of a single operand-free IRQ-state instruction.
+// MC decides the opcode and rejects data, prefixes and extra instructions.
+inline std::optional<bool> irqState(StringRef assembly) {
+  std::string expanded;
+  if (!expand(assembly, {}, expanded)) return {};
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registers;
+  std::unique_ptr<MCInstrInfo> opcodes;
+  if (!parse(expanded, instructions, registers, opcodes, {}, true) ||
+      instructions.size() != 1 || instructions[0].getFlags() ||
+      instructions[0].getNumOperands()) return {};
+  auto opcode = opcodes->getName(instructions[0].getOpcode());
+  if (opcode == "CLI") return true;
+  if (opcode == "STI") return false;
+  return {};
+}
+
 static bool supported(StringRef opcode, const MCInst &instruction) {
   if (instruction.getFlags() || instruction.getNumOperands() < 2) return false;
   for (unsigned bits : {32U, 64U}) {

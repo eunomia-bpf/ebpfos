@@ -351,3 +351,13 @@ be exported blindly as entry absence: a preceding release can establish it.
 Keep the pointwise exclusion check and infer entry absence from initial
 resource assumptions. Conflicting entry duties and still-held exclusions
 continue to fail. Focused KVM controls execute metadata checks only.
+
+The [source IRQ-transition controls](../../experiments/formal-f8-source-irq/analysis.md)
+find valid CLI/STI lock scopes unresolved and an entry/exit call summary
+unable to describe a brief enable before disable. Share the existing MC
+decoder with the source reader; preserve typed callee action graphs in
+analysis metadata and follow source-block/IRQ-state pairs through joins and
+loops. Retain each intermediate and return state for the unchanged checker.
+Executable functions and calls stay intact. Source/MC/code-generation
+correspondence remains a premise; KVM executes metadata checks, not privileged
+IRQ instructions. Saved-state restoration remains open.

@@ -11,7 +11,7 @@ import time
 import pytest
 from tools.kvm_guest import guest
 from tests.toolchain import build
-from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts, source_interrupt_sharing
+from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts, source_interrupt_sharing, source_irq_transitions
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -159,7 +159,8 @@ def test_source_call_blocking_states(request, tmp_path, source_blocking_contract
     _, rows, variants = source_blocking_contracts
     assert rows['lifetime']['invalidated'] == ['arg:0']
     rejected = {name: 'sleep in atomic context' for name in variants if name.startswith('bad')}
-    rejected['lifetime'] = 'return obligations differ: inherited token released'
+    rejected['lifetime'] = 'invalid block context'
+    rejected['bad_mutex'] = 'blocking lock in atomic context'
     _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'call-blocking')
 
 
@@ -305,3 +306,10 @@ def test_source_interrupt_shared_resources(request, tmp_path, source_interrupt_s
     assert not rows['bound_irq']['resources']['complete']
     assert not rows['bound_irq']['resources']['certificates']
     _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'global-irq-sharing')
+
+
+@pytest.mark.guest
+def test_source_irq_transitions(request, tmp_path, source_irq_transitions):
+    _, rows, variants, rejected = source_irq_transitions
+    assert rows['nested']['complete'] and variants
+    _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'source-irq-transitions')

@@ -426,15 +426,8 @@ static bool irqOpcode(CallInst *call, StringRef opcode) {
     if (code != "{memory}" && code != "{dirflag}" && code != "{fpsr}" &&
         code != "{flags}" && code != "{cc}") return false;
   }
-  std::string expanded;
-  if (!asm_lifter::expand(assembly->getAsmString(), {}, expanded)) return false;
-  SmallVector<MCInst> instructions;
-  std::unique_ptr<MCRegisterInfo> registers;
-  std::unique_ptr<MCInstrInfo> opcodes;
-  return asm_lifter::parse(expanded, instructions, registers, opcodes, {}, true) &&
-         instructions.size() == 1 && !instructions[0].getFlags() &&
-         !instructions[0].getNumOperands() &&
-         opcodes->getName(instructions[0].getOpcode()) == opcode;
+  auto state = asm_lifter::irqState(assembly->getAsmString());
+  return state && opcode == (*state ? "CLI" : "STI");
 }
 
 static unsigned liftLocalIrqRegions(Function &function, unsigned flagsBtfId = 0) {
