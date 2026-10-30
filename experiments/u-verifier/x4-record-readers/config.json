@@ -1,7 +1,7 @@
 {
   "item": "X4",
   "failure_class": "btf_prototype",
-  "status": "Production environment integration corrected. Original-source units and actual production packaging-path KVM pass. Complete clean make test is running after repaired shared libbpf/UAPI failures; no milestone or class completion.",
+  "status": "Focused mechanism finished: compiler units, paired KVM and complete make test pass. BTF argument class and X4 remain active; MEASURE owns coverage.",
   "source": "experiments/u-verifier/x4-primitive-readers/failure-ranking.csv; retained results/verify3-primitive-readers/after diagnostics",
   "cause": "The source reader record is described as writable fixed byte memory at global calls, erasing typed field write authority. Preserve a matching read-only source record instead of weakening write checks.",
   "rule": "Reuse the upstream arg:untrusted record rule under option A. Original complete read-only use graphs plus full matching core record layout emit the existing tag. Pointer fields retain the typed verifier rules; no trusted provenance, nonnull, extent, write or lifetime permission is added.",
@@ -39,7 +39,7 @@
   "validation": {
     "unit": "results/u-x4-record-readers/unit-direct-exit.json: rc0; assertions include original production driver",
     "KVM": "results/u-x4-record-readers/kvm-final-checked-exit.json: rc0; executable bytes identical across both arms; positive executions and exact negative reasons pass",
-    "make_test": "In progress: results/u-x4-record-readers/make-test.log includes shared BPF_BTF_SOURCE header failures. Library rebuild succeeds; retry/compiler and full results pending.",
+    "make_test": "results/u-x4-record-readers/make-test-exit.json: rc0",
     "environment_unit": "results/u-x4-record-readers/environment-unit-exit.json: rc0; actual compile_trusted packaging API omits --btf and retains the inferred contract",
     "environment_KVM": "results/u-x4-record-readers/kvm-environment-exit.json: rc0; actual production packaging path, original program executes, generated load-only caller removed; executable bytes match baseline; unsafe trust promotion rejects without execution"
   },

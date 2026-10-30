@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import shutil
 import pytest
 from tools.aot.elf import ELF
 from tests.toolchain import build,libbpf
@@ -91,6 +92,9 @@ def test_record_reader_environment_path(request,tmp_path):
         packaged=tmp_path/f'package-{case}'
         compile_trusted([dict(ir=str(before),function='entry',target='entry',tier='auto')],
             packaged,driver=driver,codegen='llc-18',environment={'EBPFOS_TYPE_BTF':supplied})
+        for receipt in packaged.iterdir():
+            if receipt.name.endswith(('.json','.log')):
+                shutil.copy2(receipt,output/(packaged.name+'-'+receipt.name))
         command=json.loads((packaged/'component-0.driver.json').read_text());assert '--btf'not in command
         after=tmp_path/f'after-{case}.bc';obj=tmp_path/f'case-{case}.o';prior=tmp_path/f'prior-{case}.o'
         run([emitter,'--source-program',packaged/'component-0.load.bc','entry',after])

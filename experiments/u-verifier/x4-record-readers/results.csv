@@ -1,0 +1,7 @@
+check,result,evidence
+Source graph and complete BTF layout,pass,results/u-x4-record-readers/unit-direct-exit.json
+Production driver and renamed helper,pass,results/u-x4-record-readers/unit-direct.log
+Paired KVM scalar nullable pointer-field forwarding and stack reads,pass,results/u-x4-record-readers/kvm-final-checked.log
+Executable instruction identity,pass,results/u-x4-record-readers/kvm-final-checked/record-readers/build.json
+Unsafe write and trusted-pointer controls,load rejection without execution,results/u-x4-record-readers/kvm-final-checked/record-readers/after
+Complete make test,pass,results/u-x4-record-readers/make-test-exit.json
