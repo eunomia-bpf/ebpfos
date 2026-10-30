@@ -18,7 +18,6 @@
 #include "finite_effect_loops.h"
 #include "subtraction_loops.h"
 #include "source_loop_progress.h"
-#include "halving_loop_bounds.h"
 #include "scalar_shift_counts.h"
 #include "scalar_pair_progress.h"
 #include "finite_loop_calls.h"
@@ -45,17 +44,6 @@ struct FiniteEffectCleanup : PassInfoMixin<FiniteEffectCleanup> {
     cleanup.addPass(InstCombinePass());
     cleanup.addPass(SimplifyCFGPass());
     cleanup.run(function, analyses);
-    return PreservedAnalyses::none();
-  }
-};
-// Expose only the newly proved geometric guard to subsequent loop analysis.
-// An unconditional late InstCombine can undo unrelated zero-count lowering.
-struct CanonicalHalvingLoopBounds : PassInfoMixin<CanonicalHalvingLoopBounds> {
-  PreservedAnalyses run(Function &function, FunctionAnalysisManager &analyses) {
-    auto preserved=ebpfos::HalvingLoopBounds().run(function,analyses);
-    if(preserved.areAllPreserved())return preserved;
-    analyses.invalidate(function,preserved);
-    InstCombinePass().run(function,analyses);
     return PreservedAnalyses::none();
   }
 };
@@ -100,7 +88,7 @@ struct ConstantLoopCounts : PassInfoMixin<ConstantLoopCounts> {
     auto &loops=analyses.getResult<LoopAnalysis>(function);
     auto &evolution=analyses.getResult<ScalarEvolutionAnalysis>(function);
     SCEVExpander expander(evolution,function.getParent()->getDataLayout(),"exact.loop.count");
-    struct Plan {Loop *loop;BranchInst *branch;const SCEV *backedges;Value *expanded=nullptr;bool bound=false;};
+    struct Plan {Loop *loop;BranchInst *branch;const SCEV *backedges;Value *expanded=nullptr;};
     SmallVector<Plan> plans;
     for (auto *loop:loops.getLoopsInPreorder()) {
       auto *latch=loop->getLoopLatch(),*outside=loop->getLoopPreheader();
@@ -108,19 +96,7 @@ struct ConstantLoopCounts : PassInfoMixin<ConstantLoopCounts> {
       auto *branch=dyn_cast<BranchInst>(latch->getTerminator());
       if (!branch || !branch->isConditional() ||
           (branch->getSuccessor(0)!=loop->getHeader() && branch->getSuccessor(1)!=loop->getHeader())) continue;
-      // An early exit prevents an exact count, but SCEV may still prove a
-      // constant upper bound from a source pointer range. Preserve every
-      // original test and effect, adding only that proved redundant bound.
-      // Capture the proof before checked address lowering obscures the
-      // relationship between the cursor and its end pointer.
-      if (loop->getExitingBlock()!=latch) {
-        SmallPtrSet<Value *,32> conditionValues;
-        auto *maximum=dyn_cast<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop));
-        if (symbolic && maximum && maximum->getAPInt().getActiveBits()<=63 &&
-            addressCondition(branch->getCondition(),conditionValues))
-          plans.push_back({loop,branch,maximum,nullptr,true});
-        continue;
-      }
+      if (loop->getExitingBlock()!=latch) continue;
       const SCEV *count=evolution.getBackedgeTakenCount(loop);
       auto *constant=dyn_cast<SCEVConstant>(count);
       if (constant) {
@@ -149,14 +125,9 @@ struct ConstantLoopCounts : PassInfoMixin<ConstantLoopCounts> {
       counter->addIncoming(builder.CreateAdd(counter,builder.getInt64(1)),latch);
       Value *backedges=builder.CreateZExtOrTrunc(plan.expanded,builder.getInt64Ty());
       Value *again=builder.CreateICmpULT(counter,backedges);
-      if (plan.bound) {
-        Value *source=plan.branch->getCondition();
-        if (plan.branch->getSuccessor(0)!=header)source=builder.CreateNot(source);
-        again=builder.CreateAnd(source,again);
-      }
       if (plan.branch->getSuccessor(0)!=header) again=builder.CreateNot(again);
       plan.branch->setCondition(again);
-      errs()<<(plan.bound?"source_loop_bound ":isa<SCEVConstant>(plan.backedges)?"constant_loop_count ":"exact_loop_count ")
+      errs()<<(isa<SCEVConstant>(plan.backedges)?"constant_loop_count ":"exact_loop_count ")
           <<function.getName()<<" backedges="<<*plan.backedges<<'\n';
     }
     return plans.empty()?PreservedAnalyses::all():PreservedAnalyses::none();
@@ -201,7 +172,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
       }
       if (name!="ebpfos-constant-loop-counts" && name!="ebpfos-exact-loop-counts") return false;
       passes.addPass(ConstantLoopCounts(name=="ebpfos-exact-loop-counts"));
-      passes.addPass(CanonicalHalvingLoopBounds());return true;
+      return true;
     });
   }};
 }

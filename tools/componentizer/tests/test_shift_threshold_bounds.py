@@ -58,13 +58,13 @@ def main():
     (out/'source.ll').write_text(source)
     run('bounds',['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),
         '-passes=function(ebpfos-exact-loop-counts),verify','-S',out/'source.ll','-o',out/'bounded.ll'])
-    # The pass must reject the nonterminating controls before an executable
-    # diagnostic is run. They are never called by the native comparison.
+    # Source loop predicates remain intact, including nonterminating controls.
+    # Those controls are never called by the native comparison.
     import re
     bounded = (out/'bounded.ll').read_text()
     transformed = {m[1] for m in re.finditer(r'^define [^\n]*@(\w+)\([^\n]*\).*?^}', bounded,re.M|re.S)
         if 'halving.iteration' in m[0]}
-    assert transformed == set(cases), transformed
+    assert not transformed, transformed
     declarations = ''.join(f'extern "C" unsigned long {name}(' +
         ('unsigned char' if width==8 else 'unsigned long') + ', ' +
         ('unsigned char' if width==8 else 'unsigned long') + ');\n'

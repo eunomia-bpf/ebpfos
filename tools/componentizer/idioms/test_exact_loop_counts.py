@@ -32,7 +32,7 @@ class ExactLoops(unittest.TestCase):
             self.assertNotIn('loop_count early_exit', result.stderr)
             self.assertNotIn('source_loop_bound data_dependent', result.stderr)
             self.assertNotIn('source_loop_bound early_exit', result.stderr)
-            self.assertIn('source_loop_bound bounded_pointer_scan', result.stderr)
+            self.assertNotIn('source_loop_bound bounded_pointer_scan', result.stderr)
             scalar_result = subprocess.run(['opt-18', '-load-pass-plugin='+str(work/'pass.so'),
                 '-passes=function(loop-simplify,ebpfos-exact-loop-counts,instcombine,simplifycfg,dce),verify',
                 HERE/'scalar-loop-count-fixture.ll', '-o', work/'scalar-lowered.bc'],
@@ -66,7 +66,7 @@ class ExactLoops(unittest.TestCase):
                 self.assertEqual(*map(bytes, buffers))
                 self.assertEqual(bytes(buffers[0])[:8]+bytes(buffers[0])[8+count:], bytes([0xa5]*(160-count)))
                 # Early NUL/character exits, the complete range, and output
-                # canaries must survive adding the source-proved upper bound.
+                # canaries must survive without an extra loop predicate.
                 scan = (ctypes.c_ubyte*514)(*([97]*514))
                 position=case%514
                 if position<512:scan[position]=0 if case<514 else ord('!')

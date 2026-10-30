@@ -35,49 +35,6 @@ struct FiniteLoopCalls : llvm::PassInfoMixin<FiniteLoopCalls> {
     return true;
   }
 
-  static unsigned describeBounds(llvm::Function &function,
-                                 llvm::FunctionAnalysisManager &analyses) {
-    using namespace llvm;
-    auto &loops = analyses.getResult<LoopAnalysis>(function);
-    auto &evolution = analyses.getResult<ScalarEvolutionAnalysis>(function);
-    struct Bound { Loop *loop; BranchInst *branch; uint64_t maximum; unsigned continuing; };
-    SmallVector<Bound, 8> bounds;
-    for (Loop *loop : loops.getLoopsInPreorder()) {
-      auto *latch = loop->getLoopLatch();
-      auto *branch = latch ? dyn_cast<BranchInst>(latch->getTerminator()) : nullptr;
-      if (!branch || !branch->isConditional()) continue;
-      unsigned continuing = branch->getSuccessor(0) == loop->getHeader() ? 0 : 1;
-      if (branch->getSuccessor(continuing) != loop->getHeader() ||
-          loop->contains(branch->getSuccessor(1 - continuing))) continue;
-      auto *maximum = dyn_cast<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop));
-      if (!maximum || maximum->getAPInt().ugt(1024)) continue;
-      bounds.push_back({loop, branch, maximum->getAPInt().getZExtValue(), continuing});
-    }
-    // Obtain every source proof before editing the function. A header visit
-    // numbered k can take the backedge only when k < the proved maximum.
-    // Thus this additional predicate never changes a defined source path.
-    for (auto bound : bounds) {
-      auto &dominance = analyses.getResult<DominatorTreeAnalysis>(function);
-      auto &assumptions = analyses.getResult<AssumptionAnalysis>(function);
-      simplifyLoop(bound.loop, &dominance, &loops, &evolution, &assumptions, nullptr, false);
-      if (!bound.loop->getLoopPreheader()) continue;
-      IRBuilder<> builder(bound.branch);
-      builder.SetCurrentDebugLocation(bound.branch->getDebugLoc());
-      auto *iteration = PHINode::Create(builder.getInt64Ty(), 2, "source.iteration",
-                                       &*bound.loop->getHeader()->begin());
-      iteration->addIncoming(builder.getInt64(0), bound.loop->getLoopPreheader());
-      auto *next = builder.CreateAdd(iteration, builder.getInt64(1));
-      iteration->addIncoming(next, bound.loop->getLoopLatch());
-      Value *source = bound.branch->getCondition();
-      if (bound.continuing) source = builder.CreateNot(source);
-      Value *again = builder.CreateAnd(source,
-          builder.CreateICmpULT(iteration, builder.getInt64(bound.maximum)));
-      if (bound.continuing) again = builder.CreateNot(again);
-      bound.branch->setCondition(again);
-    }
-    return bounds.size();
-  }
-
   llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &analyses) {
     using namespace llvm;
     auto &functions = analyses.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
@@ -226,15 +183,12 @@ struct FiniteLoopCallBounds : llvm::PassInfoMixin<FiniteLoopCallBounds> {
     bool changed = false;
     for (Function &function : module) if (!function.isDeclaration() &&
         function.getMetadata("ebpfos.finite-loop-calls")) {
-      unsigned bounds = FiniteLoopCalls::describeBounds(function, functions);
-      functions.invalidate(function, PreservedAnalyses::none());
       unsigned unrolled = unrollSmall(function, functions);
       functions.invalidate(function, PreservedAnalyses::none());
       unsigned guards = normalizeShiftGuards(function, functions);
       function.setMetadata("ebpfos.finite-loop-calls", nullptr);
       functions.invalidate(function, PreservedAnalyses::none());
-      errs() << "finite_loop_call_bounds " << function.getName() << " loops=" << bounds
-             << " unrolled=" << unrolled << " shift_guards=" << guards << '\n';
+      errs() << "finite_loop_call_bounds " << function.getName() << " unrolled=" << unrolled << " shift_guards=" << guards << '\n';
       changed = true;
     }
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();

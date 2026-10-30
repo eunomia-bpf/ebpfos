@@ -82,85 +82,6 @@ struct ScalarPairProgress : llvm::PassInfoMixin<ScalarPairProgress> {
       if(phis!=1 || !outputs || !mask->getType()->isIntegerTy(width(w)) || !f.getSubprogram() || !f.getSubprogram()->getUnit())continue;
       masks.push_back({l,w,w->getIncomingValueForBlock(p),mask});
     }
-    struct Plan {Loop *loop;BasicBlock *exit,*guard;unsigned bound;};
-    SmallVector<Plan,4> plans;
-    for(auto *l:li.getLoopsInPreorder()) {
-      auto *p=l->getLoopPredecessor(),*b=l->getLoopLatch();
-      if(!p || !b || !pure(l))continue;
-      auto *back=dyn_cast<BranchInst>(b->getTerminator());
-      if(!back || !back->isUnconditional() || back->getSuccessor(0)!=l->getHeader())continue;
-      for(auto &right:l->getHeader()->phis()) {
-        unsigned width=right.getType()->isIntegerTy()?right.getType()->getIntegerBitWidth():0;
-        if((width!=32 && width!=64) || right.getNumIncomingValues()!=2)continue;
-        auto *min=dyn_cast<IntrinsicInst>(right.getIncomingValueForBlock(b));
-        if(!min || min->getIntrinsicID()!=Intrinsic::umin)continue;
-        V *normalized=min->getArgOperand(0);
-        if(min->getArgOperand(1)!=&right)continue;
-        PHINode *left=nullptr;bool binary=false;
-        if(auto *phi=dyn_cast_or_null<PHINode>(odd(normalized));phi && phi->getParent()==l->getHeader()) {
-          left=phi;binary=true;if(!odd(right.getIncomingValueForBlock(p)))continue;
-        } else {
-          for(auto m:masks)if(unbox(normalized)==m.word && l->contains(m.loop) && m.initial->getType()==right.getType()) {
-            left=dyn_cast<PHINode>(m.initial);break;
-          }
-          bool initial=false;
-          for(auto m:masks)if(unbox(right.getIncomingValueForBlock(p))==m.word && !l->contains(m.loop))initial=true;
-          if(!initial)continue;
-        }
-        if(!left || left->getParent()!=l->getHeader() || left->getNumIncomingValues()!=2 || left->getType()!=right.getType())continue;
-        V *next=left->getIncomingValueForBlock(b),*diff=next;
-        if(!binary) {
-          auto *add=dyn_cast_or_null<BinaryOperator>(half(next));
-          if(!add || add->getOpcode()!=Instruction::Add)continue;
-          auto *select=dyn_cast<SelectInst>(add->getOperand(0));
-          if(!select || !match(select->getTrueValue(),PatternMatch::m_Zero()) || select->getFalseValue()!=min)continue;
-          diff=half(add->getOperand(1));if(!diff)continue;
-        }
-        auto *sub=dyn_cast<BinaryOperator>(diff);
-        if(!sub || sub->getOpcode()!=Instruction::Sub || sub->getOperand(1)!=min)continue;
-        auto *max=dyn_cast<IntrinsicInst>(sub->getOperand(0));
-        if(!max || max->getIntrinsicID()!=Intrinsic::umax || max->getArgOperand(0)!=normalized || max->getArgOperand(1)!=&right)continue;
-        BasicBlock *exit=nullptr,*guard=nullptr;
-        for(auto *block:l->blocks()) {
-          auto *br=dyn_cast<BranchInst>(block->getTerminator());
-          if(!br || !br->isConditional())continue;
-          auto *eq=dyn_cast<ICmpInst>(br->getCondition());
-          if(!eq || eq->getPredicate()!=ICmpInst::ICMP_EQ || eq->getOperand(0)!=normalized || eq->getOperand(1)!=&right ||
-             l->contains(br->getSuccessor(0)) || !dt.dominates(BasicBlockEdge(block,br->getSuccessor(1)),b))continue;
-          bool available=true;
-          for(auto &phi:br->getSuccessor(0)->phis()) {
-            auto *value=phi.getIncomingValueForBlock(block);
-            if(!value || !dt.dominates(value,b->getTerminator()))available=false;
-          }
-          if(available){exit=br->getSuccessor(0);guard=block;break;}
-        }
-        if(!exit)continue;
-        // All defined iterations have positive operands: cttz normalization
-        // returns an odd nonzero word; a mask-loop exit requires word&mask!=0.
-        // Equal operands leave through the source guard. In the binary form,
-        // odd max/min give a positive even difference and its next odd word
-        // is <=(max-min)/2. In the masked form next=((max-min)/2+{0,min})/2
-        // is <=(max+min)/4, with the addition <=max (no wrap). In either form
-        // the positive mathematical product falls by >=2 per backedge.
-        // Its initial value is <2^(2w); thus <2w backedges on defined paths.
-        plans.push_back({l,exit,guard,2*width});break;
-      }
-    }
-
-    for(auto plan:plans) {
-      auto *b=plan.loop->getLoopLatch();auto *br=cast<BranchInst>(b->getTerminator());IRBuilder<> ir(br);
-      ir.SetCurrentDebugLocation(br->getDebugLoc());
-      auto *counter=PHINode::Create(ir.getInt64Ty(),2,"progress.iteration",&*plan.loop->getHeader()->begin());
-      counter->addIncoming(ir.getInt64(0),plan.loop->getLoopPredecessor());
-      auto *next=ir.CreateAdd(counter,ir.getInt64(1));counter->addIncoming(next,b);
-      auto *again=ir.CreateICmpULT(next,ir.getInt64(plan.bound));
-      if(plan.exit) {
-        for(auto &phi:plan.exit->phis())phi.addIncoming(phi.getIncomingValueForBlock(plan.guard),b);
-        auto *replacement=BranchInst::Create(plan.loop->getHeader(),plan.exit,again,br);
-        replacement->setDebugLoc(br->getDebugLoc());replacement->setMetadata(LLVMContext::MD_loop,br->getMetadata(LLVMContext::MD_loop));br->eraseFromParent();
-      }else br->setCondition(ir.CreateAnd(br->getCondition(),again));
-      errs()<<"pair_progress_bound "<<f.getName()<<" iterations<="<<plan.bound<<'\n';
-    }
     for(auto m:masks) {
       auto *parent=f.getSubprogram();auto *module=f.getParent();auto *type=m.word->getType();
       auto *helper=Function::Create(FunctionType::get(type,{type,type},false),GlobalValue::ExternalLinkage,
@@ -177,12 +98,10 @@ struct ScalarPairProgress : llvm::PassInfoMixin<ScalarPairProgress> {
       auto *loop=BasicBlock::Create(f.getContext(),"normalize",helper);
       auto *exit=BasicBlock::Create(f.getContext(),"exit",helper);
       IRBuilder<> ir(entry);ir.SetCurrentDebugLocation(DILocation::get(f.getContext(),parent->getLine(),0,scope));ir.CreateBr(loop);ir.SetInsertPoint(loop);
-      auto *word=ir.CreatePHI(type,2);auto *counter=ir.CreatePHI(ir.getInt64Ty(),2);
-      word->addIncoming(helper->getArg(0),entry);counter->addIncoming(ir.getInt64(0),entry);
-      auto *next=ir.CreateAdd(counter,ir.getInt64(1));counter->addIncoming(next,loop);
+      auto *word=ir.CreatePHI(type,2);
+      word->addIncoming(helper->getArg(0),entry);
       word->addIncoming(ir.CreateLShr(word,ConstantInt::get(type,1)),loop);
-      ir.CreateCondBr(ir.CreateAnd(ir.CreateICmpEQ(ir.CreateAnd(word,helper->getArg(1)),ConstantInt::get(type,0)),
-        ir.CreateICmpULT(next,ir.getInt64(width(m.word)))),loop,exit);
+      ir.CreateCondBr(ir.CreateICmpEQ(ir.CreateAnd(word,helper->getArg(1)),ConstantInt::get(type,0)),loop,exit);
       ir.SetInsertPoint(exit);ir.CreateRet(word);
       auto *block=m.word->getParent();auto *branch=cast<BranchInst>(block->getTerminator());
       IRBuilder<> call(branch);call.SetCurrentDebugLocation(branch->getDebugLoc());
@@ -197,7 +116,7 @@ struct ScalarPairProgress : llvm::PassInfoMixin<ScalarPairProgress> {
       }}
       errs()<<"mask_normalize "<<f.getName()<<" iterations<="<<width(helper->getArg(0))<<'\n';
     }
-    return plans.empty() && masks.empty()?PreservedAnalyses::all():PreservedAnalyses::none();
+    return masks.empty()?PreservedAnalyses::all():PreservedAnalyses::none();
   }
 };
 }

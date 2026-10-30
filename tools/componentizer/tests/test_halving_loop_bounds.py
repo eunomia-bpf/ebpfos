@@ -63,7 +63,8 @@ def main():
     (args.out/'transform.log').write_text(result.stderr)
     matched = {line.split()[1] for line in result.stderr.splitlines()
                if line.startswith('halving_loop_bound ')}
-    assert matched == {'positive', 'plain', 'reversed', 'unguarded'}, result.stderr
+    assert not matched, result.stderr
+    assert 'halving.iteration' not in fixed.read_text()
     # Initial zero can decrement and wrap on the first iteration. The first
     # shift still removes one bit; the full 64-iteration boundary is required.
     values = [0, 1, 2, 3, 7, 8, 255, 256, (1 << 63), (1 << 64)-1]

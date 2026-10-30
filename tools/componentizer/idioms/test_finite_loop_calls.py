@@ -59,7 +59,7 @@ def main():
      assert re.sub(r'!\d+', '!metadata', body(before,name))==re.sub(r'!\d+', '!metadata', body(after,name)),name
     for name in ['fixed','larger']:
      assert 'call i64 @walk' not in body(after,name)
-     assert 'finite_loop_call_bounds '+name+' loops=1' in r.stderr
+     assert 'finite_loop_call_bounds '+name+' unrolled=' in r.stderr
     # Repeating the late pass changes no function body.
     run(['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-finite-loop-call-bounds,verify','-S',a.out/'after.ll','-o',a.out/'again.ll'])
     assert re.sub(r';[^\n]*|!\d+', '', '\n'.join(re.findall(r'^define .*?^}',after,re.M|re.S)))==re.sub(r';[^\n]*|!\d+', '', '\n'.join(re.findall(r'^define .*?^}',(a.out/'again.ll').read_text(),re.M|re.S)))

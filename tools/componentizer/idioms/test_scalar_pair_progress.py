@@ -72,8 +72,8 @@ class Progress(unittest.TestCase):
     return r.stderr
    text=(b/'source.ll').read_text()+pair_ir(64,'reduce_pair')+pair_ir(32,'reduce_narrow');(b/'source.ll').write_text(text);out=lower('lowered',text)
    self.assertIn('mask_normalize masked_word iterations<=64',out)
-   self.assertIn('pair_progress_bound reduce_pair iterations<=128',out)
-   self.assertIn('pair_progress_bound reduce_narrow iterations<=64',out)
+   self.assertNotIn('pair_progress_bound reduce_pair',out)
+   self.assertNotIn('pair_progress_bound reduce_narrow',out)
    self.assertNotIn('mask_normalize',lower('no_progress',text.replace('!"llvm.loop.mustprogress"','!"diagnostic.no.progress"')))
    self.assertNotIn('mask_normalize',lower('signed_scan',text.replace('lshr i64','ashr i64')))
    self.assertNotIn('pair_progress_bound',lower('signed_order',text.replace('@llvm.umin.','@llvm.smin.').replace('@llvm.umax.','@llvm.smax.')))
