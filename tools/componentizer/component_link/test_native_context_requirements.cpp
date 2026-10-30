@@ -77,5 +77,14 @@ int main(int argc,char **argv) {
    assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty()==expected);
    btf__free(n);btf__free(c);++checks;
   }
+ // No native FUNC means no declared caller precondition or transfer.
+ for(unsigned mode=0;mode<3;++mode) {
+  auto *n=btf__new_empty(),*c=btf__new_empty();
+  int word=btf__add_int(c,"u64",8,0),proto=btf__add_func_proto(c,word);
+  int fn=btf__add_func(c,"entry",BTF_FUNC_GLOBAL,proto);
+  if(mode)assert(btf__add_decl_tag(c,mode==1?"context_require:lock":"context_acquire:lock",fn,-1)>0);
+  assert(cell_context_requirements(n,nullptr,c,btf__type_by_id(c,fn))==(mode==0));
+  btf__free(n);btf__free(c);
+ }
  std::printf("native context contracts: %u compiler/kernel parity controls passed\n",checks);
 }

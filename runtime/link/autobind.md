@@ -45,6 +45,14 @@ keeps each table method's source identity when preparation rewrites native
 names or supplies cached IDs. Real KVM checks actual attach prototypes;
 matching return values alone did not detect the baseline context error.
 
+The [field-prototype PoC](../../experiments/v-linking/l9/field-prototypes/analysis.md)
+loads table callbacks from their actual field prototypes when native FUNC
+records are absent. Both loaders retain the shared provider-BTF path resolver;
+the kernel retains the shared callable contract and resolves the exact export
+from the original callback address. A missing function record cannot discharge extra argument or context
+requirements. Field prototypes cannot create
+text trampolines. No instructions are added to ordinary calls.
+
 The current [mapping experiment](../../experiments/v-linking/l9/mapping/analysis.md)
 remains uncommitted in the kernel. Synchronous real-path selection, composition,
 rollback and release pass KVM. The full acceptance arm fails deferred origin

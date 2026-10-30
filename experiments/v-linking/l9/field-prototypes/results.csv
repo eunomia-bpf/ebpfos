@@ -1,0 +1,11 @@
+control,result,evidence
+Missing native callback FUNC records with earlier loader,reproduced load failure,results/autobind-l9/field-proto-baseline-kvm
+Field-only image and component loads,"pass; verified eBPF",results/autobind-l9/field-proto-final-kvm/prototypes
+Actual load prototypes override native-name and cached-ID hints,pass,results/autobind-l9/field-proto-final-kvm/prototypes
+Missing native annotations grant no argument or context contracts,pass,results/autobind-l9/field-proto-contract-unit.log
+Bare field prototypes cannot create text trampolines,pass,results/autobind-l9/field-proto-final-kvm/prototypes
+Resident FUNC route regression,pass,results/autobind-l9/field-proto-final-kvm/callbacks
+Selection and rollback with original table addresses,pass,results/autobind-l9/field-proto-final-kvm
+Invalid fields and conflicting bindings publish nothing,pass,results/autobind-l9/field-proto-final-kvm
+Module release,pass,results/autobind-l9/field-proto-final-kvm
+Native executable bytes unchanged by metadata control,pass,results/autobind-l9/field-proto-native-bytes-final-unit.log

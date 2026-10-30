@@ -176,7 +176,11 @@ of text publication. The packager retains those identities in existing
 same provider-BTF resolver for load prototypes. The component program's source
 section (or the component member's source name) remains authoritative when a
 prepared native name or numeric ID is only a hint. Hints remain available when
-that source identity cannot resolve. An alias on that method takes
+that source identity cannot resolve. If its native FUNC record is absent,
+the actual table field supplies the load FUNC_PROTO before those hints.
+Publication still resolves the original callback address and checks its exact
+export identity and callable contract. A field prototype alone cannot create
+a text trampoline. An alias on that method takes
 precedence when its source spelling names another native function; neither a
 matching prototype nor another method's tag establishes identity. These tags
 grant no verifier permission, and `entry_bindings` still alone selects text

@@ -180,3 +180,67 @@ int main(int argc,char **argv) {
                     '-I'+str(ROOT/'kernel/tools/lib'),source,library,'-lelf','-lz','-lzstd',
                     '-o',binary],check=True)
     subprocess.run([binary,obj,str(int(section=='legacy_adapter')),str(int(table_only))],check=True)
+
+
+def test_table_load_uses_field_prototype_before_cached_function_hint(tmp_path):
+    library=libbpf()
+    uapi=tmp_path/'uapi/linux';uapi.mkdir(parents=True)
+    subprocess.run(['sh','scripts/headers_install.sh','include/uapi/linux/bpf_kernel_rule.h',
+                    str(uapi/'bpf_kernel_rule.h')],cwd=ROOT/'kernel',check=True)
+    source=tmp_path/'body.c';obj=tmp_path/'body.o'
+    source.write_text('__attribute__((noinline)) long method(long x){return x+1;}\n'
+                      '__attribute__((section("component/method"))) '
+                      'int load(unsigned long *ctx){return method(ctx[0]);}\n')
+    subprocess.run(['clang-18','-target','bpf','-O2','-g','-c',source,'-o',obj],check=True)
+    check=tmp_path/'check.c'
+    check.write_text(r'''#include <bpf/libbpf.h>
+static int selected_target(struct bpf_program *,int,const char *);
+static int load_attempt(struct bpf_object *);
+#define bpf_program__set_attach_target selected_target
+#define bpf_object__load load_attempt
+#define main image_link_main
+#include "runtime/link/image_link.c"
+#undef main
+#undef bpf_object__load
+#undef bpf_program__set_attach_target
+#include <assert.h>
+static int selected_target(struct bpf_program *p,int fd,const char *name) {
+ (void)p;(void)fd;(void)name;assert(0);return -EINVAL;
+}
+static int load_attempt(struct bpf_object *object) {
+ struct bpf_program *program=bpf_object__find_program_by_name(object,"load");
+ struct bpf_prog_load_opts opts={.sz=sizeof(opts)};
+ assert(entries[0].field_proto);
+ assert(!prepare_program(program,&opts,(long)&entries[0]));
+ assert(opts.attach_btf_id==entries[0].target_id&&opts.attach_btf_obj_fd==23);
+ assert(btf_is_func_proto(btf__type_by_id(source_types,opts.attach_btf_id)));
+ return -ECANCELED;
+}
+int main(int argc,char **argv) {
+ assert(argc==2);
+ struct btf *native=btf__new_empty();assert(!libbpf_get_error(native));
+ int word=btf__add_int(native,"long",8,BTF_INT_SIGNED);
+ int proto=btf__add_func_proto(native,word);
+ assert(!btf__add_func_param(native,"value",word));
+ int peer=btf__add_func(native,"peer",BTF_FUNC_GLOBAL,proto);
+ int pointer=btf__add_ptr(native,proto),record=btf__add_struct(native,"holder",8);
+ assert(!btf__add_field(native,"callback",pointer,0,0));
+ source_types=native;source_fd=23;
+ char log[1]={0};struct object object={.path=argv[1],.log=log};
+ struct entry entry={.object=&object,.program="load",.target="peer",.table_only=true,.target_id=peer};
+ struct image_method method={.field="callback",.entry=&entry};
+ struct image_table table={.name="table",.fd=0,.type=record,.methods=&method,.count=1};
+ entries=&entry;count=1;tables=&table;
+ assert(load_object_attempt(&object)==-ECANCELED);
+ assert(entry.target_id==(uint32_t)proto);
+ bpf_object__close(object.bpf);
+ for(size_t h=0;h<object.nhandlers;++h)libbpf_unregister_prog_handler(object.handlers[h]);
+ free(object.handlers);btf__free(native);return 0;
+}
+''')
+    binary=tmp_path/'check'
+    subprocess.run(['clang-18','-O2','-ffunction-sections','-fdata-sections','-Wl,--gc-sections',
+                    '-I'+str(ROOT),'-I'+str(tmp_path/'uapi'),'-I'+str(WORK/'uapi'),
+                    '-I'+str(ROOT/'kernel/tools/lib'),check,library,'-lelf','-lz','-lzstd',
+                    '-o',binary],check=True)
+    subprocess.run([binary,obj],check=True)

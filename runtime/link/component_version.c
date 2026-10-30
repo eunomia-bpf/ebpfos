@@ -31,6 +31,7 @@ struct member {
  char **bindings;size_t binding_count;
  struct bpf_program *program;
  int fd, entry, kind, table_only; /* BTF global=1, static=2; staged native=3 */
+ uint32_t field_proto;int field_source;
  char *log;
  struct bpf_ebpfos_field_access *writes;size_t write_count;
 };
@@ -98,6 +99,8 @@ void rt_component_version_close(struct rt_component_version *version)
   if (!version->skeleton && version->members[i].fd >= 0) close(version->members[i].fd);
   for(size_t b=0;b<version->members[i].binding_count;++b)free(version->members[i].bindings[b]);
   free(version->members[i].writes);
+  if (version->members[i].field_proto && version->members[i].field_source > 0)
+   close(version->members[i].field_source);
   free(version->members[i].bindings);
   free(version->members[i].name);free(version->members[i].target);free(version->members[i].log);
  }
@@ -422,6 +425,15 @@ static int prepare_writes(struct rt_component_version *v,const char *module)
 }
 static int prepare_tables(struct rt_component_version *v, const char *module);
 static int populate_tables(struct rt_component_version *v);
+static int prepare_field_program(struct bpf_program *program,
+ struct bpf_prog_load_opts *opts, long cookie)
+{
+ struct member *member = (void *)cookie;
+ (void)program;
+ opts->attach_btf_id = member->field_proto;
+ opts->attach_btf_obj_fd = member->field_source;
+ return 0;
+}
 int rt_component_version_load(struct rt_component_version *v, const char *logs, const char *module)
 {
  int error;char path[PATH_MAX];
@@ -445,6 +457,11 @@ int rt_component_version_load(struct rt_component_version *v, const char *logs, 
  error = prepare_tables(v,module);if (error) return error;
  for (size_t i = 0; i < v->count; ++i) {
   if (!v->members[i].entry) continue;
+  if (v->members[i].field_proto) {
+   error = bpf_program__set_prepare_load_fn(v->members[i].program, prepare_field_program, (long)&v->members[i]);
+   if (error) return error;
+   continue;
+  }
   error = bpf_program__set_attach_target(v->members[i].program,0,
    v->members[i].kind!=3&&v->members[i].binding_count?v->members[i].bindings[0]:v->members[i].target);
   if (error) return error;
@@ -773,9 +790,17 @@ static int prepare_tables(struct rt_component_version *v, const char *module)
   /* Resolve field positions from the actual Linux BTF, not the marker's size. */
   for (size_t b = 0; b < table->count; ++b) {
    char ordinal[16];snprintf(ordinal, sizeof(ordinal), "%u", table->bindings[b].slot);
+   uint32_t prototype;
    error = rt_btf_method_slot(btf, type,
-    table->bindings[b].field ? table->bindings[b].field : ordinal, &table->bindings[b].slot);
+    table->bindings[b].field ? table->bindings[b].field : ordinal, &table->bindings[b].slot, &prototype);
    if (error) goto done;
+   struct member *member = table->bindings[b].member;
+   if (member->entry && member->table_only && member->kind != 3 && !member->field_proto &&
+       rt_btf_callable_target(btf, bpf_object__btf(v->object), member->name) < 0) {
+    int fd = source > 0 ? fcntl(source, F_DUPFD_CLOEXEC, 0) : 0;
+    if (fd < 0) {error = -errno;goto done;}
+    member->field_proto = prototype;member->field_source = fd;
+   }
   }
  }
  error = 0;

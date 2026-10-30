@@ -45,7 +45,7 @@ struct entry {
  enum bpf_prog_type program_type;
  enum bpf_attach_type attach_type;
  uint32_t program_flags, attach_id;
- bool automatic, table_only;
+ bool automatic, table_only, field_proto;
  bool fd_owned;
  size_t load_index; /* First row for this object/program; targets stay distinct. */
  int verified_error;
@@ -306,7 +306,7 @@ static int populate_image_tables(int **out, size_t *out_count)
   for (size_t i = 0; i < table->count; ++i) {
    if (table->methods[i].entry->fd < 0) continue;
    uint32_t offset;
-   error = rt_btf_method_slot(source_types, table->type, table->methods[i].field, &offset);
+   error = rt_btf_method_slot(source_types, table->type, table->methods[i].field, &offset, NULL);
    if (error) break;
    for (size_t j = 0; j < loaded; ++j)
     if (methods[j].offset == offset && methods[j].fd != table->methods[i].entry->fd) {error = -ENOTUNIQ;break;}
@@ -387,6 +387,17 @@ static int load_object_attempt(struct object *object)
     /* A prepared target/ID is a hint. It can name a peer source method
      * after native symbol renaming; retain this program's source identity. */
     int id = rt_btf_callable_target(source_types, bpf_object__btf(object->bpf), source);
+    if (id < 0) {
+     for (struct image_table *table = tables; table && !entry->field_proto; table = table->next)
+      for (size_t m = 0; table->fd >= 0 && m < table->count; ++m) {
+       if (table->methods[m].entry != entry) continue;
+       uint32_t offset, prototype;
+       rc = rt_btf_method_slot(source_types, table->type, table->methods[m].field, &offset, &prototype);
+       if (rc) continue; /* Publication diagnoses an invalid binding after load. */
+       entry->target_id = prototype;entry->field_proto = true;break;
+      }
+    }
+    if (entry->field_proto) continue;
     if (id < 0) id = entry->target_id ?: rt_btf_callable_target(source_types, bpf_object__btf(object->bpf), target);
     const struct btf_type *function = id > 0 ? btf__type_by_id(source_types, id) : NULL;
     if (function && btf_is_func(function)) {

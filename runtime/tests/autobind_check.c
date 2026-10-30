@@ -106,7 +106,7 @@ static int version_map(struct btf *source, int source_fd, unsigned variable,
   require("load_native_version", program >= 0, 1);
   programs[j] = program;
   unsigned at;
-  require("changed_field", rt_btf_method_slot(source, type, fields[j], &at), 0);
+  require("changed_field", rt_btf_method_slot(source, type, fields[j], &at, NULL), 0);
   uint64_t value = program;
   memcpy((char *)bytes + at, &value, sizeof(value));
  }

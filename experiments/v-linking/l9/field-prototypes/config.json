@@ -1,0 +1,41 @@
+{
+  "question": "Can table methods bind without native FUNC records, using actual field prototypes and existing per-view publication?",
+  "source_inputs": "/workspaces/link-inputs/field-prototypes",
+  "compiled_programs": "/workspaces/link-inputs/swapped-callbacks/image",
+  "prior_compiler_setup": "experiments/v-linking/l9/callable-contexts/config.json",
+  "kernel_release": "7.1.8",
+  "kernel_image": "/workspaces/link-inputs/field-prototypes/bzImage",
+  "kernel_config_sha256": "10fb979ed024f91fdcde6977ce68fe57f004bcc3ab15c573c7fbd12fd2815f24",
+  "kernel_image_sha256": "8196bd7f026879ed7ad8edea12986f7e2ce9351516ac93b4e5f758891ad8e681",
+  "kernel_source": "/workspaces/link-inputs/source",
+  "kernel_base": "da9bb376 with pending synchronous per-view mappings, LINK lease separation 4b2caa5739d07f4437b6d7b9fc5bd540f0de8b12, SECTION targetless trusted load e2492c6ad9263bbab050aa865aba4a2597b275c6 and this field-prototype change",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/link-inputs/build/native-encoder/pahole",
+  "module_flags": "obj-m += operations_entry_fixture.o\nccflags-y += -fno-lto -DV_OPS_NO_ENTRY -DV_OPS_NO_OWNER -DV_OPS_NESTED_TABLE -DV_OPS_STORAGE_NAMES -DV_OPS_METHOD_NAMES -DV_OPS_METHOD_SWAP\n",
+  "missing_func_control": "llvm-objcopy-18 extracts and updates only .BTF; its v_ops_step and v_ops_other string entries become x_ops_step and x_ops_other. Native ELF symbol names, all executable bytes, table storage and field prototypes are retained.",
+  "expected_load_prototypes": "/workspaces/link-inputs/field-prototypes/contexts.json, derived from the matched module field paths using the shared BTF resolver",
+  "guest_test": "RT_PROTOTYPE_OPERATIONS_INPUTS=/workspaces/link-inputs/field-prototypes RT_CALLBACK_OPERATIONS_INPUTS=/workspaces/link-inputs/field-prototypes/regression /workspaces/u-inputs/test-venv/bin/python -m pytest runtime/tests/test_generated_operations_kvm.py -k \"prototypes or callbacks\" --guest --kernel-image=/workspaces/link-inputs/field-prototypes/bzImage --guest-results=results/autobind-l9/field-proto-final-kvm",
+  "raw_baseline": "results/autobind-l9/field-proto-baseline-kvm",
+  "raw_first_run": "results/autobind-l9/field-proto-fixed-kvm (positive paths pass; invalid-field arm fails because prepared source omitted the already committed SECTION targetless trusted load)",
+  "raw_final": "results/autobind-l9/field-proto-final-kvm",
+  "unit_logs": [
+    "results/autobind-l9/field-proto-complete-unit.log",
+    "results/autobind-l9/field-proto-contract-unit.log",
+    "results/autobind-l9/field-proto-native-bytes-final-unit.log"
+  ],
+  "build_logs": [
+    "results/autobind-l9/field-proto-integrated-kbuild.log",
+    "results/autobind-l9/field-proto-integrated-module-build.log",
+    "results/autobind-l9/field-proto-loader-build.log"
+  ],
+  "limits": [
+    "Focused scalar-method fixture; no whole-image claim",
+    "Per-view backend remains uncommitted pending deferred-origin acceptance",
+    "Mutable object choices and complete graph reclamation remain open",
+    "No full make test, census or coverage measurement"
+  ],
+  "kernel_delta": "/workspaces/link-inputs/field-prototypes/field-prototypes.patch",
+  "existing_section_delta": "/workspaces/link-inputs/field-prototypes/section-no-target.patch",
+  "kernel_commit": "e106ae9bc2c038749ef14c7131d095577a7db358"
+}

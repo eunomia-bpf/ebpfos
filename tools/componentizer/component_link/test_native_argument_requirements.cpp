@@ -40,7 +40,8 @@ int main() {
  auto check=[&](const Tags &native,const Tags &compiled,bool expected,
                 bool nullableName=false,unsigned compiledCount=2) {
   Declaration n(2,native,nullableName),c(compiledCount,compiled);
-  bool kernel=cell_argument_requirements(n.types,btf__type_by_id(n.types,n.function),c.types,c.function);
+  bool kernel=cell_argument_requirements(n.types,btf__type_by_id(n.types,n.function),
+   btf__type_by_id(n.types,btf__type_by_id(n.types,n.function)->type),c.types,c.function);
   auto refusal=ebpfos::component_link::entryArgumentRefusal(n.types,n.function,c.types,c.function);
   assert(kernel==expected);assert(refusal.empty()==kernel);++checks;
  };
@@ -64,5 +65,12 @@ int main() {
  check({},{{-1,"arg:ctx"}},true);
  check({}, {},true,false,1);
  check({},{{1,"arg:untrusted"}},false,false,1);
+ // A field prototype without a FUNC grants none of that function's tags.
+ for(auto tag:{"arg:readonly","arg:sz:1","arg:max:65535","arg:ctx","arg:future"}) {
+  Declaration n(2,{{0,tag}}),c(2,{{0,tag}});
+  auto *np=btf__type_by_id(n.types,btf__type_by_id(n.types,n.function)->type);
+  assert(cell_argument_requirements(n.types,nullptr,np,c.types,c.function)==
+         (std::string(tag)=="arg:readonly"));
+ }
  std::printf("native argument requirements: %u host/kernel parity controls\n",checks);
 }

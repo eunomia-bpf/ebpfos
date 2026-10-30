@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "../link/component_version.h"
 #include "../link/cgroup_rule.h"
+#include "../link/btf_slots.h"
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <errno.h>
@@ -71,8 +72,20 @@ int main(int argc,char **argv) {
    const char *member=rt_component_version_member(v,i);
    const char *expected=!strcmp(member,members[0])?argv[8]:argv[9];
    const struct btf_type *function=btf__type_by_id(native,info.attach_btf_id);
-   check("component_load_prototype",function&&btf_is_func(function)&&
-         !strcmp(expected,btf__name_by_offset(native,function->name_off)));
+   if (!strncmp(expected,"field:",6)) {
+    int variable=btf__find_by_name_kind(native,argv[3],BTF_KIND_VAR);
+    uint32_t offset,prototype;
+    check("component_missing_native_func",btf__find_by_name_kind(native,expected+6,BTF_KIND_FUNC)<0);
+    check("component_field_variable",variable>0);
+    check("component_field_prototype",!rt_btf_method_slot(native,btf__type_by_id(native,variable)->type,
+     fields[!strcmp(member,members[0])?0:1],&offset,&prototype));
+    check("component_load_prototype",info.attach_btf_id==prototype&&function&&btf_is_func_proto(function));
+    int invalid=bpf_link_create(rt_component_version_program(v,i),0,BPF_TRACE_REPLACE,NULL);
+    check("component_no_prototype_trampoline",invalid<0);
+    if (invalid>=0) close(invalid);
+   } else
+    check("component_load_prototype",function&&btf_is_func(function)&&
+          !strcmp(expected,btf__name_by_offset(native,function->name_off)));
   }
   btf__free(native);btf__free(base);
   int link=rt_component_version_bind_cgroup(v,"/sys/fs/cgroup/image-table");

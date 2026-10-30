@@ -44,7 +44,7 @@ int main(int argc,char **argv) {
   if(mode==20)assert(btf__add_decl_tag(n,"arg:range:3",nf,0)>0);
   bool expected=mode==0 || mode==1 || mode==12 || mode>=21;
   assert(ebpfos::component_link::scalarRecordInputs(n,nf,c,cf)==expected);
-  assert(cell_scalar_record_inputs(n,btf__type_by_id(n,nf),c,btf__type_by_id(c,cf),false)==expected);
+  assert(cell_scalar_record_inputs(n,btf__type_by_id(n,nf),btf__type_by_id(n,btf__type_by_id(n,nf)->type),c,btf__type_by_id(c,cf),false)==expected);
   if(expected)assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty());
   if(mode==19)assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty());
   ++checks;
@@ -173,7 +173,7 @@ int main(int argc,char **argv) {
   if(mode==9)btf__add_decl_tag(c,"arg:range:3",cf,2);
   bool expected=mode==0 || mode==11 || mode==12 || (mode==5 && bytes==8);
   assert(ebpfos::component_link::scalarRecordInputs(n,nf,c,cf)==expected);
-  assert(cell_scalar_record_inputs(n,btf__type_by_id(n,nf),c,btf__type_by_id(c,cf),false)==expected);
+  assert(cell_scalar_record_inputs(n,btf__type_by_id(n,nf),btf__type_by_id(n,btf__type_by_id(n,nf)->type),c,btf__type_by_id(c,cf),false)==expected);
   assert(ebpfos::component_link::entryTypeRefusal(n,nf,c,cf).empty()==expected);
   checks+=3;btf__free(n);btf__free(c);
  }

@@ -49,7 +49,7 @@ static inline int rt_btf_path_index(const char *text, size_t length, uint32_t *o
  * retain the older member-index API; arrays accept [index] or dotted indices.
  * Data pointers are never followed into separately owned allocations. */
 static inline int rt_btf_method_slot(const struct btf *btf, uint32_t root,
- const char *path, uint32_t *offset)
+ const char *path, uint32_t *offset, uint32_t *prototype_id)
 {
  long long size = btf__resolve_size(btf, root);
  uint64_t at = 0;
@@ -111,7 +111,9 @@ static inline int rt_btf_method_slot(const struct btf *btf, uint32_t root,
  if (!prototype || !btf_is_func_proto(prototype)) return -EINVAL;
  if (at > UINT32_MAX || at > (uint64_t)size || sizeof(uint64_t) > (uint64_t)size - at)
   return -ERANGE;
- *offset = at;return 0;
+ *offset = at;
+ if (prototype_id) *prototype_id = id;
+ return 0;
 }
 /* Both component and image owners use the actual provider VAR for map layout. */
 static inline int rt_btf_operations_prepare(const struct btf *btf, int source,

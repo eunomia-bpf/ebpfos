@@ -41,8 +41,9 @@ static unsigned variable(const char *name) {
  return btf__type_by_id(types, id)->type;
 }
 static void slot(unsigned root, const char *path, unsigned expected) {
- unsigned at = ~0U;assert(!rt_btf_method_slot(types, root, path, &at));
+ unsigned at = ~0U, prototype = 0;assert(!rt_btf_method_slot(types, root, path, &at, &prototype));
  assert(at == expected);
+ assert(prototype && btf_is_func_proto(btf__type_by_id(types, prototype)));
 }
 int main(int argc, char **argv) {
  assert(argc == 2);types = btf__parse(argv[1], 0);assert(!libbpf_get_error(types));
@@ -57,14 +58,14 @@ int main(int argc, char **argv) {
  slot(variable("global_callback"), "", 0);
  slot(variable("anon"), "@0.cb", offsetof(struct anonymous, cb));
  slot(variable("packed"), "cb", offsetof(struct packed, cb));
- assert(rt_btf_method_slot(types, root, "nested[2].callbacks[0][0]", &ignored) == -ERANGE);
- assert(rt_btf_method_slot(types, root, "nested[0].callbacks[2][0]", &ignored) == -ERANGE);
- assert(rt_btf_method_slot(types, root, "nested[4294967296].callbacks[0][0]", &ignored) == -EINVAL);
+ assert(rt_btf_method_slot(types, root, "nested[2].callbacks[0][0]", &ignored, NULL) == -ERANGE);
+ assert(rt_btf_method_slot(types, root, "nested[0].callbacks[2][0]", &ignored, NULL) == -ERANGE);
+ assert(rt_btf_method_slot(types, root, "nested[4294967296].callbacks[0][0]", &ignored, NULL) == -EINVAL);
  const char *bad[] = {"flags", "table.callbacks[0][0]", "missing", "nested[]",
   "nested[-1]", "nested[1", "nested[1]callbacks[0][0]", "choice.", ".choice.first",
   "nested.1].callbacks[0][0]", "nested[1]].callbacks[0][0]"};
  for (unsigned i = 0; i < sizeof(bad)/sizeof(*bad); ++i)
-  assert(rt_btf_method_slot(types, root, bad[i], &ignored) < 0);
+  assert(rt_btf_method_slot(types, root, bad[i], &ignored, NULL) < 0);
  btf__free(types);return 0;
 }
 ''')
