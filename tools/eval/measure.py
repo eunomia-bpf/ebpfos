@@ -13,6 +13,7 @@ import json
 import posixpath
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -321,6 +322,83 @@ def compare_diagnostics(spec, output):
     return result
 
 
+def prepare_ladder(path):
+    """Prepare every configuration through the shared build/compiler tools."""
+    spec = json.loads(Path(path).read_text())
+    work, inputs = Path(spec['work']), Path(spec['inputs'])
+    raw = ROOT/'results'/spec['raw']
+    raw.mkdir(parents=True, exist_ok=True)
+    inputs.mkdir(parents=True, exist_ok=True)
+    source = Path(spec['source'])
+    # Resolve all six configurations before starting any expensive build.
+    for rung in spec['rungs']:
+        target = inputs/rung['name']
+        target.mkdir(exist_ok=True)
+        if (target/'kernel.config').exists():
+            continue
+        work.mkdir(parents=True, exist_ok=True)
+        run_step(raw, rung['name']+'-config',
+                 ['make','-C',str(source),'O='+str(work),'LLVM=-18',
+                  'KCONFIG_ALLCONFIG='+str(Path(rung['fragment']).resolve()),
+                  'allnoconfig'])
+        shutil.copyfile(work/'.config', target/'kernel.config')
+    failed = False
+    for rung in spec['rungs']:
+        name = rung['name']
+        target = inputs/name
+        receipt = target/'preparation.json'
+        if receipt.exists() and json.loads(receipt.read_text())['status'] == 'prepared':
+            continue
+        result = dict(status='building',native_image=str(target/'bzImage'),
+                      inventory=str(target/'inventory/functions-0.tsv'),raw=str(raw))
+        try:
+            for stage, argv in rung['commands'].items():
+                if stage == 'compile':
+                    continue
+                run_step(raw, name+'-'+stage, argv, resume=True)
+            dwarf = raw/(name+'-dwarf.log')
+            run_step(raw, name+'-dwarf', [spec.get('dwarfdump','llvm-dwarfdump-18'),
+                '--debug-info','--recurse-depth=1',str(target/'vmlinux')],resume=True)
+            inventory = table(target/'inventory/functions-0.tsv','\t')
+            definitions = image_definitions(target/'vmlinux',inventory,dwarf)
+            write_tiers(target/'definitions.csv',definitions)
+            result.update(status='native_prepared',definitions=len(definitions))
+            receipt.write_text(json.dumps(result,indent=2)+'\n')
+            if 'compile' in rung['commands']:
+                run_step(raw,name+'-compile',rung['commands']['compile'],resume=True)
+            result['status'] = 'prepared'
+        except (OSError,ValueError,RuntimeError) as error:
+            failed = True
+            result.update(status='failed',error=str(error))
+            print(str(error),file=sys.stderr,flush=True)
+        receipt.write_text(json.dumps(result,indent=2)+'\n')
+    return int(failed)
+
+
+def compile_inputs(path):
+    """Run the existing whole-image compiler without starting verifier guests."""
+    spec = json.loads(Path(path).read_text())
+    sys.path.insert(0,str(Path(__file__).with_name('whole_image')))
+    import run as compiler
+    from single_pass_benchmark import restore
+    inputs, tools, raw = (Path(spec[key]) for key in ('inputs','compiler','raw'))
+    tools.mkdir(parents=True,exist_ok=True)
+    raw.mkdir(parents=True,exist_ok=True)
+    compiler.CACHE = None
+    compiler.KERNEL_BUILD = inputs
+    compiler.FROZEN_STAGES = restore(tools,Path(spec['snapshot']),{})
+    compiler.BPF_CPU = 'v4'
+    prepared = inputs/'prepared'
+    run_step(raw,'prepare',[str(tools/'units'),'--input',str(inputs/'linked-ir.bc'),
+        '--out',str(prepared),'--prepare','--preserve-source-bodies'],resume=True)
+    run_step(raw,'inventory',[str(tools/'units'),'--input',str(prepared/'linked.bc'),
+        '--out',str(inputs/'inventory'),'--inventory'],resume=True)
+    rows = table(inputs/'inventory/functions-0.tsv','\t')
+    memory_record(raw,'compile')
+    compiler.compile_all(tools,raw,prepared/'linked.bc',rows,spec.get('jobs',2),0)
+    return 0
+
+
 def measure(config, output, raw, *, completed=None, resume=False):
     output, raw = Path(output), Path(raw)
     raw.mkdir(parents=True, exist_ok=True)
@@ -422,7 +500,15 @@ def main(argv=None):
     parser.add_argument('--raw', type=Path)
     parser.add_argument('--resume', action='store_true', help='finish reporting the latest attempt; reuse recorded stage outcomes')
     parser.add_argument('--rung', help='configuration ladder rung; keeps reports and daily scheduling separate')
+    parser.add_argument('--prepare-ladder', type=Path,
+                        help='prepare each configured rung through shared build and compiler commands')
+    parser.add_argument('--compile-inputs', type=Path,
+                        help='run the shared compile pass on a configured rung source image')
     args = parser.parse_args(argv)
+    if args.compile_inputs:
+        return compile_inputs(args.compile_inputs)
+    if args.prepare_ladder:
+        return prepare_ladder(args.prepare_ladder)
     config = json.loads(args.config.read_text())
     rung = args.rung or config.get('measurement_rung')
     if rung:

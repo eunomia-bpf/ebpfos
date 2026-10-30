@@ -133,3 +133,12 @@ The [mergeable-byte comparison and CSVs](../../experiments/rt-linking/readonly-b
 `native_private_values.cpp SOURCE_IR ORIGINAL_IR REPORT` compares the old integer/aggregate and existing original-allocation value predicates for described storage with the same exact IR name. Build it against LLVM 18 like native_storage.cpp. It grants no private alias, owner/type contract or installed binding. The [private-value continuation and CSVs](../../experiments/rt-linking/private-values-20261027/analysis.md) measure 289 complete image private-value-subcheck gains without losses and retain actual source-plan results on the 3,707/current 1,997/historical 1,465 names. Session and rt session remain the public interface.
 
 `native_private_values.cpp ... --addresses` also records current refusal leaves and direct data-target linkage/definition facts for private shapes and public definitions. It handles described declarations without assuming an initializer. The [data-address comparison and CSVs](../../experiments/rt-linking/data-addresses-20261027/analysis.md) clear ten conditional whole-image private-value subchecks and four public-storage checks without losses, while retaining actual source plans on all frozen lists. The mode grants no original alias or installed binding.
+
+`measure --prepare-ladder experiments/measure/ladder/config.json` resolves all
+rung configurations first, then builds their native source images, C inventory,
+ELF denominator and compile pass through the existing shared tools in order.
+The queue reuses one build directory and retains each rung's images/IR and
+compiler receipts under its own input directory. A failed rung keeps its raw
+error and does not prevent the next rung from being prepared. Denominators
+are retained before the compile pass, independently of boot readiness.
+`--compile-inputs` runs the shared compiler pass without verifier guests.
