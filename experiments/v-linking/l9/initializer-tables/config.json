@@ -1,0 +1,42 @@
+{
+  "question": "Can an unpatchable initializer in a readonly operations table publish a private callback graph that survives table and loader retirement?",
+  "inputs": "/workspaces/link-inputs/initializer-holders",
+  "kernel": "Linux 7.1.8; matched archived LINK kernel plus operations graph leases; CONFIG_EBPFOS_AUTOBIND=n, CONFIG_EBPFOS_PTVIEW=y",
+  "kernel_commit": "06498fce7a8496bcf5705dd8d63248afa4b23f63",
+  "build": "/workspaces/link-inputs/build",
+  "kernel_config": "/workspaces/link-inputs/initializer-holders/kernel.config",
+  "source": "runtime/tests/operations_entry_fixture.c",
+  "source_command": "/workspaces/link-inputs/initializer-holders/source-command.json",
+  "source_ir": "/workspaces/link-inputs/initializer-holders/source.bc",
+  "native_property_image": "/workspaces/link-inputs/initializer-holders/native",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "module_flags": [
+    "V_OPS_NO_ENTRY",
+    "V_OPS_NO_OWNER",
+    "V_OPS_DYNAMIC_HOLDER",
+    "V_OPS_DEFERRED_HOLDER",
+    "V_OPS_INITIALIZER_TABLE"
+  ],
+  "catalog_reader": "/workspaces/link-inputs/tools/link-units",
+  "baseline_kernel": "/workspaces/link-inputs/initializer-holders/baseline-bzImage",
+  "kernel_image": "/workspaces/link-inputs/initializer-holders/bzImage",
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/link-inputs/build/native-encoder/pahole",
+  "guest_command": "RT_INITIALIZER_OPERATIONS_INPUTS=/workspaces/link-inputs/initializer-holders /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py -k initializers --guest --kernel-image /workspaces/link-inputs/initializer-holders/bzImage --guest-results results/autobind-l9/initializer-holder-final-kvm",
+  "regression_command": "RT_TABLE_ONLY_OPERATIONS_INPUTS=/workspaces/link-inputs/initializer-holders/table-regression /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py -k \"[table]\" --guest --kernel-image /workspaces/link-inputs/initializer-holders/bzImage --guest-results results/autobind-l9/initializer-holder-table-regression-kvm",
+  "unit_logs": [
+    "results/autobind-l9/initializer-holder-source-unit.log",
+    "results/autobind-l9/initializer-holder-image-unit.log"
+  ],
+  "source_build_log": "results/autobind-l9/initializer-holder-final-source.log",
+  "build_logs": [
+    "results/autobind-l9/initializer-holder-kbuild.log",
+    "results/autobind-l9/initializer-holder-matched-module.log",
+    "results/autobind-l9/initializer-holder-table-module.log"
+  ],
+  "limits": [
+    "Diagnostic Native fixture uses the existing optional operations-current boundary for initializer selection; default owner-free dispatch is not established.",
+    "Address-taken graphs remain conservatively retained by the existing journal; eventual graph reclamation is unproved.",
+    "No real ext4/socket/scheduler per-container acceptance or preinitialized deferred-origin claim."
+  ]
+}

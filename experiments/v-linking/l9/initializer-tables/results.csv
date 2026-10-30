@@ -1,0 +1,8 @@
+control,result,evidence
+Old kernel with the same compiled source image,reproduced EOPNOTSUPP at operations-map preparation,results/autobind-l9/initializer-holder-baseline-guest
+Readonly table ownership and mutable storage/direct-call regression,pass,results/autobind-l9/initializer-holder-source-unit.log
+Source compilation and loader interfaces,pass,results/autobind-l9/initializer-holder-image-unit.log
+Unpatchable table initializer publication,pass; trusted eBPF,results/autobind-l9/initializer-holder-final-kvm
+Private method and deferred callback execution after owner closes,pass,results/autobind-l9/initializer-holder-final-kvm
+Native objects and restored new objects,pass,results/autobind-l9/initializer-holder-final-kvm
+Ordinary table update rollback and module removal,pass,results/autobind-l9/initializer-holder-table-regression-kvm

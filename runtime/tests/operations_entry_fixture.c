@@ -82,7 +82,12 @@ void v_ops_initialize(struct v_operations *out) __asm__("v_ops_native_initialize
 __attribute__((__noinline__,optnone)) __visible void v_ops_native_initialize_peer(struct v_operations *out)
 {out->step=v_ops_step;out->other=v_ops_other;}
 #endif
-__attribute__((__noinline__,optnone)) __visible void v_ops_initialize(struct v_operations *out)
+#ifdef V_OPS_INITIALIZER_TABLE
+#define INITIALIZER __attribute__((__noinline__,optnone,no_instrument_function)) __visible
+#else
+#define INITIALIZER __attribute__((__noinline__,optnone)) __visible
+#endif
+INITIALIZER void v_ops_initialize(struct v_operations *out)
 {
  out->step=v_ops_step;out->other=v_ops_other;
 #ifdef V_OPS_DEFERRED_HOLDER
@@ -90,6 +95,12 @@ __attribute__((__noinline__,optnone)) __visible void v_ops_initialize(struct v_o
  timer_setup(&out->timer, v_ops_timer, 0);
 #endif
 }
+#ifdef V_OPS_INITIALIZER_TABLE
+struct initializer_operations {void (*initialize)(struct v_operations *);};
+static const struct initializer_operations v_ops_initializers = {.initialize=v_ops_initialize};
+BTF_ID_LIST_SINGLE(v_initializer_type, struct, initializer_operations)
+static u32 live_initializer_type;
+#endif
 #endif
 #ifdef V_OPS_STORAGE_NAMES
 #define TABLE_NAME __asm__("v_ops_native_callbacks")
@@ -147,11 +158,23 @@ static int fixture_open(struct inode *inode, struct file *file)
  init_completion(&object->local_methods.work_done);
  init_completion(&object->local_methods.timer_done);
 #endif
+#ifdef V_OPS_INITIALIZER_TABLE
+ {
+  struct ebpfos_operations *initializer = ebpfos_operations_current(&v_ops_initializers,
+   live_initializer_type, sizeof(v_ops_initializers), THIS_MODULE);
+  const struct initializer_operations *methods;
+  if (IS_ERR(initializer)) {kfree(object);return PTR_ERR(initializer);}
+  methods = initializer ? ebpfos_operations_table(initializer) : &v_ops_initializers;
+  READ_ONCE(methods->initialize)(&object->local_methods);
+  ebpfos_operations_put(initializer);
+ }
+#else
 #ifdef V_OPS_ENTRY_NAMES
  if (file->f_flags & O_APPEND) v_ops_native_initialize_peer(&object->local_methods);
  else
 #endif
  v_ops_initialize(&object->local_methods);
+#endif
  object->methods=&object->local_methods;
 #elif defined(V_OPS_NO_OWNER)
  object->methods = ORIGINAL_METHODS;
@@ -215,7 +238,11 @@ static long command(struct file *file, unsigned int number, long tag)
 #ifdef V_OPS_NO_ENTRY
 #ifdef V_OPS_DYNAMIC_HOLDER
  if (number == 0x402) return object->methods == &object->local_methods;
+#ifdef V_OPS_INITIALIZER_TABLE
+ if (number == 0x404) return !!ebpfos_ptview_entry((unsigned long)READ_ONCE(v_ops_initializers.initialize));
+#else
  if (number == 0x404) return !!ebpfos_ptview_entry((unsigned long)v_ops_initialize);
+#endif
 #ifdef V_OPS_ENTRY_NAMES
  if (number == 0x405) return !!ebpfos_ptview_entry((unsigned long)v_ops_native_initialize_peer);
 #endif
@@ -255,7 +282,13 @@ static int ready_get(char *buffer, const struct kernel_param *unused)
 static const struct kernel_param_ops ready_ops = {.get=ready_get};
 module_param_cb(ready, &ready_ops, NULL, 0400);
 static int __init start(void)
-{ live_type = btf_module_type_id(THIS_MODULE, v_ops_type[0]);return live_type ? misc_register(&device) : -ENOENT; }
+{
+#ifdef V_OPS_INITIALIZER_TABLE
+ live_initializer_type = btf_module_type_id(THIS_MODULE, v_initializer_type[0]);
+ if (!live_initializer_type) return -ENOENT;
+#endif
+ live_type = btf_module_type_id(THIS_MODULE, v_ops_type[0]);return live_type ? misc_register(&device) : -ENOENT;
+}
 static void __exit finish(void) { misc_deregister(&device); }
 module_init(start);module_exit(finish);
 MODULE_LICENSE("GPL");

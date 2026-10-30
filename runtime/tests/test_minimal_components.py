@@ -10,6 +10,33 @@ from runtime.link.component_version import ComponentVersion
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def test_callback_storage_does_not_make_its_readers_private_callers(tmp_path):
+    source=tmp_path/'holders.c'
+    source.write_text('''
+    __attribute__((noinline,no_instrument_function)) static long callback(long x) {return x+7;}
+    struct callbacks {long (*call)(long);};
+    const struct callbacks methods __attribute__((used))={callback};
+    __attribute__((noinline)) const struct callbacks *lookup(void) {return &methods;}
+    __attribute__((noinline)) long direct(long x) {return callback(x);}
+    #ifndef SOURCE_IR
+    int main(void) {return lookup()->call(1)!=8 || direct(2)!=9;}
+    #endif
+    ''')
+    flags=['clang-18','-g','-O1','-fno-inline']
+    subprocess.run([*flags,'-fno-pie','-no-pie',source,'-o',tmp_path/'native'],check=True)
+    subprocess.run([tmp_path/'native'],check=True)
+    subprocess.run([*flags,'-DSOURCE_IR','-emit-llvm','-c',source,'-o',tmp_path/'source.bc'],check=True)
+    catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc',tmp_path/'native','--components']))
+    components={c['id']:c for c in catalog['components']}
+    assert components['function:lookup']['members']==['lookup']
+    assert set(components['function:direct']['members'])=={'direct','callback'}
+    assert components['operations:methods']['members']==['callback']
+    assert [{k:b[k] for k in ('table','slot','function')}
+            for b in components['operations:methods']['bindings']]==[
+        dict(table='methods',slot='call',function='callback')]
+
+
 def test_private_callbacks_follow_their_storage_holders(tmp_path):
     source = ROOT/'runtime/tests/minimal_components_source.c'
     flags = ['clang-18', '-g', '-O2', '-DPOINTER_HOLDERS']

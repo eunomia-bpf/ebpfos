@@ -237,7 +237,7 @@ int main(int argc,char **argv) {
   int deferred=!!getenv("RT_DEFERRED_HOLDER");
   int original=object();observe("native",original,37,49);
   check("original_has_no_entry",ioctl(original,0x403,0)==0);
-  check("holder_has_original_entry",ioctl(original,0x404,0)==1);
+  check("holder_has_original_entry",ioctl(original,0x404,0)==!getenv("RT_INITIALIZER_TABLE"));
   if(bindings)check("peer_has_original_entry",ioctl(original,0x405,0)==1);
   long native_work=0,native_timer=0;
   if(deferred) {

@@ -13,21 +13,27 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image', 'dynamic', 'deferred', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
+@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image', 'dynamic', 'deferred', 'initializers', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
     assert image and raw
     if mode!='objects':raw=raw/mode
     raw.mkdir(parents=True,exist_ok=True)
-    deferred=mode=='deferred'
+    initializer=mode=='initializers'
+    deferred=mode in ('deferred','initializers')
     if deferred:
         catalog=json.loads((inputs/'catalog.json').read_text())
-        holder=next(c for c in catalog['components'] if c['root_function']=='v_ops_initialize')
+        holder=next(c for c in catalog['components'] if c['id']==('operations:v_ops_initializers' if initializer else 'function:v_ops_initialize'))
         assert {'v_ops_work','v_ops_timer'} <= set(holder['private_members'])
-        assert holder['entry_points']==['v_ops_initialize'] and not holder['bindings']
+        assert holder['entry_points']==['v_ops_initialize']
+        if initializer:
+            assert holder['entry_bindings']==[]
+            assert [{k:b[k] for k in ('table','slot','function')} for b in holder['bindings']]==[
+                dict(table='v_ops_initializers',slot='initialize',function='v_ops_initialize')]
+        else:assert not holder['bindings']
         mode='dynamic'
     preparation=mode=='preparation'
     if preparation:mode='nulls'
@@ -118,6 +124,7 @@ done
         command='export RT_NULL_METHODS=1\n'+command
     if preparation:command='export RT_PREPARE_ACTIVE_VIEW=1\n'+command
     if deferred:command='export RT_DEFERRED_HOLDER=1\n'+command
+    if initializer:command='export RT_INITIALIZER_TABLE=1\n'+command
     if mode=='module_rules':command='''/bin/busybox insmod /peer-fixture.ko > /output/insmod-peer.stdout 2> /output/insmod-peer.stderr
 echo "$?" > /output/insmod-peer.rc
 /bin/busybox mount -t cgroup2 none /sys/fs/cgroup
@@ -187,7 +194,7 @@ exit "$module_rc"
         log=read('controller.stdout')
         target='v_ops_native_initialize' if mode=='bindings' else 'v_ops_initialize'
         assert 'loaded\t'+target+'\ttrusted\t' in log
-        bound='2' if mode=='bindings' else '1'
+        bound='0' if initializer else '2' if mode=='bindings' else '1'
         assert 'linked\t'+bound+'\n' in log and 'restored\t'+bound+'\n' in log
         if mode=='bindings':
             assert {'selected_peer','retained_peer_after_detach','restored_peer','peer_has_original_entry'} <= {c['check'] for c in checks}

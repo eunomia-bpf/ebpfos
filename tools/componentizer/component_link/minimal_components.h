@@ -49,6 +49,15 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  for(unsigned id=0;id<nodes.size();++id)for(auto &copy:nodes[id].copies)
   if(kinds[copy]!="discarded_text")for(auto owner:owners[copy])
    if(owner!=id)privateMembers[owner].insert(id);
+ auto tableAnalysis=Tables(module).run({});
+ auto &tableRows=*tableAnalysis.getAsObject()->getArray("tables");
+ // A readonly table is a publication holder. Its readers do not own the
+ // stored functions; mutable storage still carries state through its users.
+ std::set<const GlobalVariable *> storageHolders;
+ for(auto &value:tableRows)if(auto *table=value.getAsObject())
+  if(auto name=table->getString("symbol"))
+   if(auto *global=module.getGlobalVariable(*name,true);global&&global->isConstant())
+    storageHolders.insert(global);
  std::vector<std::set<unsigned>> incoming(nodes.size());
  for(auto &function:module)if(!function.isDeclaration()) {
   auto target=index.find(function.getName().str());if(target==index.end())continue;
@@ -62,14 +71,13 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
     } else if(isa<Constant>(user)) {
      // Retention metadata does not dispatch through the retained addresses.
      if(auto *global=dyn_cast<GlobalVariable>(user))
-      if(global->getName()=="llvm.used"||global->getName()=="llvm.compiler.used")continue;
+      if(global->getName()=="llvm.used"||global->getName()=="llvm.compiler.used"||
+         storageHolders.count(global))continue;
      pending.push_back(user);
     }
    }
   }
  }
- auto tableAnalysis=Tables(module).run({});
- auto &tableRows=*tableAnalysis.getAsObject()->getArray("tables");
  for(auto &value:tableRows) {
   auto *table=value.getAsObject();auto source=table->getString("symbol")->str();
   if(auto *global=module.getGlobalVariable(source,true);global&&global->hasLocalLinkage())
