@@ -11,7 +11,7 @@
   "source_modules": "/workspaces/IMAGE-inputs/01-minimal/source-modules.json",
   "source_scope": "Every non-LTO C module discovered from the configured vmlinux archive; full-LTO source compilation continues separately.",
   "kernel_config": "kernel.config",
-  "compiler": "Optimized shared LLVM passes and extractor in /workspaces/IMAGE-inputs/compiler-optimized; frozen modified upstream LLVM18.1.3 scalar/vector backend /workspaces/IMAGE-inputs/compiler/bpf-codegen.complete. Packaging retains LLVM PIC Level in function BTF. Active full source compilation keeps its earlier frozen producer.",
+  "compiler": "Optimized shared LLVM passes and extractor in /workspaces/IMAGE-inputs/compiler-optimized; startup terminal emission now uses modified upstream LLVM18.1.3 backend /workspaces/IMAGE-inputs/compiler/bpf-codegen.x87 (9769959894). Active full source compilation keeps its earlier frozen producer.",
   "guest": "Real KVM, static BusyBox initramfs, virtio console and block; default launcher returns its original serial archive when the minimal guest cannot use RAM export",
   "workload_recipe": "../config.json",
   "raw_unit": "results/rung1-minimal/pic-packaging-export-units.log",
@@ -31,5 +31,17 @@
     "input": "/workspaces/IMAGE-inputs/transport-payload.bin",
     "raw": "results/rung1-minimal/transport-ram-final-control",
     "scope": "Existing RAM transport byte preservation only; no AOT execution claim"
-  }
+  },
+  "export_guest": {
+    "image": "/workspaces/IMAGE-inputs/export-guest/native.bzImage",
+    "config": "/workspaces/IMAGE-inputs/export-guest/kernel.config",
+    "native_btf": "/workspaces/IMAGE-inputs/export-guest/native.vmlinux",
+    "kernel_patch": "e2492c6ad9263bbab050aa865aba4a2597b275c6",
+    "note": "Separate native build-time verifier/JIT guest, same configuration. The captured original native oracle/object/source IR stay unchanged. The build uses the current native section producer, including its working-tree runtime-capture update."
+  },
+  "raw_export_guest_source_context": "results/rung1-minimal/export-guest-source-context",
+  "raw_retained_link_unit": "results/rung1-minimal/retained-link-unit.log",
+  "raw_retained_link_boot": "results/rung1-minimal/retained-link-native-aot",
+  "raw_x87_unit": "results/rung1-minimal/integrated-x87-committed-units.log",
+  "raw_x87_execution": "results/rung1-minimal/integrated-x87-minimal-kvm"
 }

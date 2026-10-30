@@ -2527,7 +2527,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | boot_scope.py | [tools/aot/boot_scope.py](../tools/aot/boot_scope.py) | Select boot milestones from Linux's sections and initcall relocations. |
 | btf.py | [tools/aot/btf.py](../tools/aot/btf.py) | Bind materialized BTF IDs to the final image, never to the build guest. |
 | btf_ids.c | [tools/aot/btf_ids.c](../tools/aot/btf_ids.c) | Resolve A1's symbolic scalar IDs with the image's ordinary libbpf reader. |
-| build.py | [tools/aot/build.py](../tools/aot/build.py) | Build native and AOT images and retain the actual LTO and non-LTO C inputs, following their saved Kbuild producers. |
+| build.py | [tools/aot/build.py](../tools/aot/build.py) | Build native and AOT images, retain actual LTO and non-LTO C inputs, and relink retained native objects through final Kbuild stages without rebuilding unused frontend inputs. |
 | build_export.py | [tools/aot/build_export.py](../tools/aot/build_export.py) | Build the A1 guest drivers against the producer kernel's own userspace SDK. |
 | capture_sites.py | [tools/aot/capture_sites.py](../tools/aot/capture_sites.py) | Carry the census compiler's bound runtime captures into its AOT manifest. |
 | census.py | [tools/aot/census.py](../tools/aot/census.py) | Package shared compiler results with the common emitter and prepare complete AOT export plans. |

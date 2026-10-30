@@ -27,6 +27,14 @@ virtio devices. The workloads compare shell output, the virtio console device,
 the block input's known contents and its sysfs size. Raw commands, guest output
 and comparisons are retained at the locations in results.csv.
 
+The later build-time verifier guest uses this configuration with upstream
+kernel repair `e2492c6ad`: trusted build-only source can retain its native
+context without a resident entry. The earlier native oracle, pre-objtool
+object and configured source IR remain unchanged. The separate native guest
+supplies the upstream verifier and JIT for export. Its native BusyBox and
+virtio outputs match the retained oracle, and focused KVM controls retain
+the normal verifier rejection and live-attachment requirements.
+
 ## Results
 
 | Case | Result |
@@ -47,6 +55,9 @@ and comparisons are retained at the locations in results.csv.
 | Separate native and AOT KVM boots | BusyBox and virtio output matches |
 | Default transport without pagemap | Existing serial framing returns the original archive after RAM setup or helper failure |
 | Existing RAM transport | Pagemap-enabled KVM control returns the exact binary payload through QEMU memory |
+| Build-only source context | Normal verifier rejects the missing target; trusted JIT emits in the native context; live attachment still needs a target |
+| Retained-native relink | Cached frontend inputs stay unused; objtool, BTF, kallsyms and boot-image generation complete; KVM matches native |
+| Committed x87 operand support | Unit controls and native/JIT value, memory, register and stack-state comparisons pass; module unloading remains unavailable |
 
 The first startup AOT image reset before Linux printed output. An older saved
 exporter had erased source-symbol relocation identity; rebuilding the current
@@ -149,6 +160,28 @@ The same tool-build attempt also reached an unfinished working-tree x87 edit:
 its backend build failed on a C++20 string operation under the C++17 recipe.
 That candidate is not used. Its build diagnostic is retained alongside the
 successful pass-build commands; no complete tool-build success is claimed.
+
+The committed x87 repair now builds through the same upstream target recipe.
+The shared unit fixture acquired newer, uncommitted modifier-A cases during
+that build; its initial failure is retained. Matching unit inputs from the
+committed x87 change pass. The shared C fixture from that same change builds
+against the minimal kernel and its actual JIT checker agrees with native,
+including extended values and x87 stack state. The harness still reports
+unavailable module unloading, as above. The startup class is re-emitted from
+its retained lowered IR, packaged and exported through the updated guest.
+KOperation IDs are rebound from the captured source BTF to that guest's BTF.
+
+Reusing one Kbuild directory also exposed unused native recompilation when
+the last input used another compiler pass path. The final link already reads
+the captured `native.o`. The build command now runs from Kbuild's prepared
+output directory and avoids its directory-printing re-exec, which drops the
+input-reuse options. It retains cached native frontend outputs and finds
+unused archive and object prerequisites in the saved native link command. A real GNU Make control
+fails if those inputs or the whole-source frontend run, and confirms that
+the output retains the original ELF function. The initial real attempt
+exposed Kbuild's recursive Make behavior and was stopped with its log kept.
+The corrected relink runs the normal final stages without recompiling the
+unused kernel C objects. Its startup AOT image still matches native in KVM.
 
 ## Limits
 

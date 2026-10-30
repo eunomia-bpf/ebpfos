@@ -729,3 +729,14 @@ lowered inputs and objects remain durable. Repeated-producer unit controls and
 the source-cache startup KVM comparison pass. Completed extraction copies from
 the active earlier run were relocated without changing ongoing stage outputs
 or deleting raw evidence.
+
+Reusing that one build directory for another prepared image also changed the
+compiler pass paths and made a retained-native relink rebuild unused C inputs.
+The link still consumed the earlier `native.o`. The shared build now retains
+the prepared native frontend and unused prerequisites from its saved link
+command, while running final Kbuild stages. GNU Make does not inherit `-o`:
+Kbuild's directory-printing re-exec dropped the first attempt's options.
+Entering the prepared output directory with `--no-print-directory` avoids
+that re-exec. A recursive Make control with failing unused prerequisites and
+the actual startup-image KVM comparison pass; the initial rebuild log remains
+in the [startup PoC](../../experiments/aot/a3d/rung1/startup-source/analysis.md).

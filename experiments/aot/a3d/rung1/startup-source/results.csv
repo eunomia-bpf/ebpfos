@@ -28,3 +28,13 @@ working_tree_backend_build,fail: unfinished x87 edit uses C++20 std::string oper
 transport_fallback_unit,pass: archive preserved after RAM preparation/helper failure with legacy framing and shell errexit,results/rung1-minimal/transport-fallback-unit.log
 transport_default_minimal_boot,pass: real missing-pagemap failure returns complete native/AOT archives and matching workloads,results/rung1-minimal/transport-fallback-final-native-aot
 transport_ram_control,pass: pagemap-enabled guest still returns exact binary payload through QEMU memory,results/rung1-minimal/transport-ram-final-control
+committed_x87_unit,pass: matching committed fixture exercises upstream backend operands and rejection outcomes,results/rung1-minimal/integrated-x87-committed-units.log
+later_modifier_fixture,fail: newer working fixture requires modifier-A support absent from this frozen backend,results/rung1-minimal/integrated-x87-backend-units.log
+x87_minimal_execution,pass: native/JIT checker agrees on operands memory registers and stack state,results/rung1-minimal/integrated-x87-minimal-kvm
+x87_minimal_cleanup,unavailable: CONFIG_MODULE_UNLOAD is disabled,results/rung1-minimal/integrated-x87-minimal-kvm/run/unload.stderr.gz
+export_guest_native,pass: updated native verifier guest matches retained native BusyBox and virtio output,results/rung1-minimal/export-guest-oracle-control
+export_guest_source_context,pass: verified rejection retained and trusted source emits without retagging or live attachment,results/rung1-minimal/export-guest-source-context
+retained_link_before,fail: GNU Make control visits unused native archives,results/rung1-minimal/retained-link-before-unit.log
+retained_link_unit,pass: real recursive Make retains original ELF without unused archives objects or frontend work,results/rung1-minimal/retained-link-unit.log
+retained_link_initial,interrupted: Kbuild re-exec dropped non-inherited options and rebuilt unused objects,results/rung1-minimal/retained-link-startup-initial.log
+retained_link_boot,pass: normal final Kbuild stages complete and native/AOT BusyBox and virtio outputs match,results/rung1-minimal/retained-link-native-aot

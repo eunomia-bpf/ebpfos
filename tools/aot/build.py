@@ -180,10 +180,36 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
         settings['x86_decoder'] = str(decoder)
     path.write_text(json.dumps(settings, indent=2)+'\n')
     wait_for_guest_memory()
+    link_make = [*make, '-W', 'vmlinux.a']
+    if settings['reuse_native']:
+        # The wrapper consumes the retained native.o, not these frontend
+        # inputs. Keep Kbuild's final link and objtool without recompiling
+        # unused archives when this build last served another image input.
+        subprocess.run([*make, 'outputmakefile'], env=env, check=True)
+        link_make = [*make]
+        # -o is not inherited by recursive make. Start in Kbuild's prepared
+        # output directory and suppress its directory-printing re-exec so
+        # it applies before walking native prerequisites.
+        link_make[2] = str(work)
+        # Cached linker scripts and module lists also depend on Kbuild's
+        # phony whole-source frontend. They belong to this prepared build.
+        link_make += ['--no-print-directory', '-o', '.']
+        ignored = {'vmlinux.a'}
+        recipe = work/'.vmlinux.o.cmd'
+        if recipe.is_file():
+            command = recipe_commands(recipe)[0]
+            result = command[command.index('-o')+1] if '-o' in command else ''
+            ignored.update(arg for arg in command if not arg.startswith('-')
+                           and arg != result and Path(arg).suffix in ('.a', '.o'))
+        for name in sorted(ignored):
+            dependency = Path(name)
+            if dependency.is_absolute() and dependency.is_relative_to(work):
+                name = str(dependency.relative_to(work))
+            link_make += ['-o', name]
     # The manifest/JSON contents are not Kbuild prerequisites. Force the
     # wrapper to consume this invocation's inputs even when LD is unchanged.
     (work/'vmlinux.o').unlink(missing_ok=True)
-    subprocess.run([*make, '-W', 'vmlinux.a', 'LD='+str(ROOT/'tools/aot/ld.py'),
+    subprocess.run([*link_make, 'LD='+str(ROOT/'tools/aot/ld.py'),
                     'bzImage', 'vmlinux'], env=env, check=True)
     counts = json.loads((inputs/'counts.json').read_text())
     if names and resolve(tool, work/'vmlinux', names) != counts['btf_ids']:
@@ -194,7 +220,7 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
         path.write_text(json.dumps(settings, indent=2)+'\n')
         wait_for_guest_memory()
         (work/'vmlinux.o').unlink(missing_ok=True)
-        subprocess.run([*make, '-W', 'vmlinux.a', 'LD='+str(ROOT/'tools/aot/ld.py'),
+        subprocess.run([*link_make, 'LD='+str(ROOT/'tools/aot/ld.py'),
                         'bzImage', 'vmlinux'], env=env, check=True)
         counts = json.loads((inputs/'counts.json').read_text())
         if resolve(tool, work/'vmlinux', names) != counts['btf_ids']:

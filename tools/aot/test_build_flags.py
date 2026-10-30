@@ -1,6 +1,8 @@
 """Native capture uses the current producer; relinking reuses its compiler flags."""
 from tools.aot import build
 from tools.aot.build import compiler_flags
+import subprocess
+from tools.aot.elf import ELF
 
 
 def test_external_pass_also_runs_current_entry_producer(tmp_path):
@@ -34,3 +36,49 @@ def test_native_build_accepts_its_resolved_config_in_place(tmp_path, monkeypatch
     assert result == {'native_image': str(inputs/'native.bzImage')}
     assert (inputs/'kernel.config').read_bytes() == config.read_bytes()
     assert (inputs/'native.bzImage').read_bytes() == b'boot image'
+
+
+def test_retained_native_link_does_not_rebuild_its_unused_archives(tmp_path, monkeypatch):
+    source, work, inputs = (tmp_path/name for name in ('source', 'build', 'inputs'))
+    for path in (source, work, inputs):
+        path.mkdir()
+    (work/'.config').write_text('CONFIG_LTO_CLANG_FULL=y\n')
+    (work/'linker.lds').write_text('cached native linker layout\n')
+    code = tmp_path/'native.c'
+    code.write_text('long original(long x) { return x+7; }\n')
+    subprocess.run(['clang-18', '-ffunction-sections', '-c', code,
+                    '-o', inputs/'native.o'], check=True)
+    # These native archives belong to another saved producer. Rebuilding any
+    # of them is an error: the retained native.o supplies the final link.
+    (work/'.vmlinux.o.cmd').write_text('savedcmd_vmlinux.o := ld -r -o vmlinux.o '
+        '--whole-archive vmlinux.a --no-whole-archive '+str(work/'support.a')+' direct.o\n')
+    (source/'Makefile').write_text('''
+# Like Kbuild, re-exec once to establish --no-print-directory. GNU Make
+# deliberately does not inherit -o into that recursive invocation.
+ifeq ($(filter --no-print-directory,$(MAKEFLAGS)),)
+.PHONY: recursive
+$(MAKECMDGOALS): recursive ;
+recursive:
+	$(MAKE) --no-print-directory -f '''+str(source/'Makefile')+''' $(MAKECMDGOALS)
+else
+.PHONY: outputmakefile FORCE bzImage vmlinux .
+outputmakefile:
+	@echo 'include '''+str(source/'Makefile')+''' ' > "$(O)/Makefile"
+.: FORCE
+	@echo 'unused native frontend visited' >&2
+	@false
+linker.lds: .
+vmlinux.a support.a direct.o: FORCE
+	@echo 'unused native archive rebuilt' >&2
+	@false
+vmlinux.o: vmlinux.a support.a direct.o
+	$(LD) -r -o vmlinux.o vmlinux.a support.a direct.o
+bzImage vmlinux: vmlinux.o linker.lds
+	@mkdir -p "$(O)/arch/x86/boot"
+	@cp vmlinux.o "$(O)/vmlinux"
+	@echo boot > "$(O)/arch/x86/boot/bzImage"
+endif
+''')
+    monkeypatch.setattr(build, 'wait_for_guest_memory', lambda: None)
+    build.build(source, work, inputs, work/'.config', link_only=True)
+    assert {name for _, name, _, _, _ in ELF(inputs/'aot.vmlinux').functions()} == {'original'}

@@ -175,9 +175,12 @@ a completed image with mismatched IDs. Guest IDs are never copied as final
 constants. The lower-level `link.py` accepts `--btf-image` and `--btf-tool`.
 
 `build.py --link-only` reuses the native relocatable input in `INPUTS/native.o`
-and runs the normal final Kbuild stages again. When reusing a prepared build,
-`--function-pass` keeps its original pass path in the compiler flags so the
-link step does not recompile unchanged inputs. Retain the matching native
+and runs the normal final Kbuild stages again. It reuses the prepared native
+frontend outputs, including its linker script and module lists, without
+rebuilding unused archives or objects when compiler pass paths change.
+Use the build prepared with the matching kernel configuration. Saved compiler
+flags are retained; `--function-pass` supplies the original pass path for
+older inputs without that record. Retain the matching native
 images beside that input; only the new AOT images and tier files are replaced.
 The initial native build captures that input before the ordinary objtool pass.
 Pass the source recipe's encoder with `--pahole`; older encoders can omit the

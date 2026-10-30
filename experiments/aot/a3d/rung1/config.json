@@ -55,5 +55,9 @@
   "kernel_source_note": "Retained source base plus pushed optional catalogue, trusted descriptor and source PIC AOT repairs. Native and startup-only AOT boots match; full configured source compilation is in progress.",
   "trusted_descriptor_kernel_commit": "144c4299d070f54707fdc2e19041ca7a67c30684",
   "pic_aot_jit_kernel_commit": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9",
-  "compiler_note": "Current complete-source invocation uses frozen shared-type extractor units.next and the upstream BPF backend with the committed native-register mapping (507069290e). Earlier focused startup evidence names its actual producer commands separately. The current AOT image is still the startup-only control."
+  "compiler_note": "Active complete-source invocation retains compiler-next units.next and bpf-codegen.named. compiler-final now supplies committed x87 backend bpf-codegen.x87 for terminal re-emission after completion. Startup-only AOT control was refreshed through the updated verifier guest and matches the retained native oracle; the full rung remains open.",
+  "export_kernel_image": "/workspaces/IMAGE-inputs/export-guest/native.bzImage",
+  "export_kernel_config": "/workspaces/IMAGE-inputs/export-guest/kernel.config",
+  "export_kernel_btf": "/workspaces/IMAGE-inputs/export-guest/native.vmlinux",
+  "export_kernel_note": "Separate same-configuration native verifier/JIT guest with upstream e2492c6ad trusted build-only source emission. Original native oracle, native.o, source modules and active source compiler remain unchanged."
 }
