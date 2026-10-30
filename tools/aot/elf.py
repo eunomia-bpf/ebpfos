@@ -24,7 +24,7 @@ class Section:
 
 class ELF:
     def __init__(self, path, *, relocatable=True, machine=62):
-        data = Path(path).read_bytes()
+        data = path if isinstance(path, bytes) else Path(path).read_bytes()
         self.header = list(EHDR.unpack_from(data))
         if (self.header[0][:6] != b'\x7fELF\x02\x01' or
                 self.header[2] != machine or
