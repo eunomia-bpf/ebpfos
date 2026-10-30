@@ -166,6 +166,20 @@ static int packageIR(const char *catalog, const char *input, const char *output)
   {
     std::map<std::string,SmallVector<Metadata *,4>> tags;
     std::set<std::pair<std::string,std::string>> seen;
+    // Retain each load root's exact source callable even when the original
+    // field is NULL and supplies no resident native symbol to look up.
+    for(auto &[name,root]:roots) {
+      if(nativeEntries.count(name))continue;
+      auto *scope=root->getSubprogram();if(!scope)continue;
+      std::string value="component.entry/"+name;bool present=false;
+      for(auto *annotation:scope->getAnnotations()) {
+        auto *node=dyn_cast<MDNode>(annotation);if(!node||node->getNumOperands()!=2)continue;
+        auto *kind=dyn_cast<MDString>(node->getOperand(0)),*text=dyn_cast<MDString>(node->getOperand(1));
+        if(kind&&text&&kind->getString()=="btf_decl_tag"&&text->getString()==value)present=true;
+      }
+      if(!present)tags[root->getName().str()].push_back(MDNode::get(context,
+        {MDString::get(context,"btf_decl_tag"),MDString::get(context,value)}));
+    }
     for(auto key:{"entry_bindings","callable_bindings"})
     if(auto *bindings=component->getArray(key))for(auto &value:*bindings) {
       auto *binding=value.getAsObject();if(!binding)return 2;

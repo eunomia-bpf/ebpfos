@@ -362,3 +362,47 @@ def test_table_callables_keep_native_identity_without_text_bindings(tmp_path):
     _,aliased=sections(Path(entry['object']).read_bytes())
     assert {n:d for n,(h,d) in original.items() if h[2]&4}=={
         n:d for n,(h,d) in aliased.items() if h[2]&4}
+
+
+@pytest.mark.parametrize('renamed',[False,True])
+def test_each_load_root_keeps_its_exact_source_callable(tmp_path,renamed):
+    from tests.toolchain import ROOT, libbpf
+    source=tmp_path/'methods.c';ir=tmp_path/'methods.bc'
+    names=['renamed_first' if renamed else 'first','second']
+    source.write_text(('long first(long) __asm__(\"renamed_first\");' if renamed else '')+
+                      'long first(long x){return x+11;} long second(long x){return x+22;}')
+    subprocess.run(['clang-18','-target','bpf','-O2','-g','-emit-llvm','-c',source,'-o',ir],check=True)
+    component=dict(id='operations:callbacks',members=names,
+                   entry_points=names,entry_bindings=[])
+    entries,native=compile_components(Components(dict(components=[component])),ir,tmp_path/'image',
+        extractor=build('whole_kernel/trusted_component.cpp'),
+        lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
+        storage=['opt-18','-passes=verify','{input}','-o','{output}'],
+        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'))
+    assert not native and {e['target'] for e in entries}==set(names)
+    check=tmp_path/'check.c'
+    check.write_text(r'''#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+#include <assert.h>
+#include <string.h>
+int main(int argc,char **argv) {
+ assert(argc==4);struct btf *types=btf__parse_elf(argv[1],0);assert(!libbpf_get_error(types));
+ int root=btf__find_by_name_kind(types,argv[2],BTF_KIND_FUNC);
+ int source=btf__find_by_name_kind(types,argv[3],BTF_KIND_FUNC);assert(root>0&&source>0&&root!=source);
+ unsigned found=0;
+ for(unsigned id=1;id<btf__type_cnt(types);++id) {
+  const struct btf_type *tag=btf__type_by_id(types,id);if(!btf_is_decl_tag(tag))continue;
+  const char *name=btf__name_by_offset(types,tag->name_off);
+  if(strncmp(name,"component.entry/",16))continue;
+  assert(tag->type!=(unsigned)source);
+  if(tag->type!=(unsigned)root)continue;
+  assert(btf_decl_tag(tag)->component_idx==-1&&!strcmp(name+16,argv[3]));++found;
+ }
+ assert(found==1);btf__free(types);return 0;
+}
+''')
+    binary=tmp_path/'check';library=libbpf()
+    subprocess.run(['clang-18','-O2','-I'+str(ROOT/'kernel/tools/lib'),check,library,
+                    '-lelf','-lz','-lzstd','-o',binary],check=True)
+    for entry in entries:
+        subprocess.run([binary,entry['object'],entry['program'],entry['target']],check=True)

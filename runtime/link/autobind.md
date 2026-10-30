@@ -59,6 +59,11 @@ field. Both loaders and source ABI planning reuse the kernel's existing
 layout comparison. The preference selects a load context for an already
 named function; it selects no export and refuses no function.
 
+The [NULL-method PoC](../../experiments/v-linking/l9/null-methods/analysis.md)
+binds empty callback fields using the exact source callable retained on each
+load root. The same cold callable contract checks publication. Missing source
+identity publishes nothing; populated fields still accept older objects.
+
 The current [mapping experiment](../../experiments/v-linking/l9/mapping/analysis.md)
 remains uncommitted in the kernel. Synchronous real-path selection, composition,
 rollback and release pass KVM. The full acceptance arm fails deferred origin

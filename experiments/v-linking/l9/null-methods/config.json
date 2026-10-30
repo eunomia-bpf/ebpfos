@@ -1,0 +1,42 @@
+{
+  "question": "Can the existing operations-map publisher bind NULL function-pointer fields to an exact component entry without an old native symbol?",
+  "inputs": "/workspaces/link-inputs/null-methods",
+  "source": "runtime/tests/generated_operations.bpf.c",
+  "source_ir": "/workspaces/link-inputs/union-prototypes/source.bc",
+  "catalog": "/workspaces/link-inputs/union-prototypes/catalog.json",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "kernel": "Linux 7.1.8; archived da9bb376 with pending synchronous mappings, committed lease/field-prototype/union-context changes and SECTION targetless trusted load support, plus this cold NULL-field change",
+  "kernel_commit": "5d2c2b9b9405a2d114b5398dda483f837883b9d6",
+  "kernel_image": "/workspaces/link-inputs/null-methods/bzImage",
+  "build": "/workspaces/link-inputs/build",
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/link-inputs/build/native-encoder/pahole",
+  "module_source": "runtime/tests/operations_entry_fixture.c",
+  "module_makefile": "obj-m += operations_entry_fixture.o\nccflags-y += -fno-lto -DV_OPS_NO_ENTRY -DV_OPS_NO_OWNER -DV_OPS_NESTED_TABLE -DV_OPS_STORAGE_NAMES -DV_OPS_METHOD_NAMES -DV_OPS_METHOD_SWAP -DV_OPS_UNION_TABLE -DV_OPS_NULL_METHODS\n",
+  "baseline_loader": "/workspaces/link-inputs/null-methods/baseline-image-link",
+  "baseline_fixture": "/workspaces/link-inputs/null-methods/baseline-fixture.ko",
+  "baseline_image": "/workspaces/link-inputs/null-methods/baseline-image",
+  "baseline_kernel": "/workspaces/link-inputs/union-prototypes/bzImage",
+  "metadata": "Existing source packager emits component.entry/<source> on each BTF load root; Native FUNC names in the fixture are removed only by renaming their .BTF strings, preserving symbols and executable code.",
+  "baseline_raw": "results/autobind-l9/null-method-baseline-kvm",
+  "final_raw": "results/autobind-l9/null-method-final-kvm",
+  "kvm_command": "RT_NULL_OPERATIONS_INPUTS=/workspaces/link-inputs/null-methods RT_UNION_OPERATIONS_INPUTS=/workspaces/link-inputs/null-methods/legacy-regression /workspaces/u-inputs/test-venv/bin/python -m pytest runtime/tests/test_generated_operations_kvm.py -k \"nulls or unions\" --guest --kernel-image=/workspaces/link-inputs/null-methods/bzImage --guest-results=results/autobind-l9/null-method-final-kvm",
+  "unit_logs": [
+    "results/autobind-l9/null-method-final-unit.log",
+    "results/autobind-l9/null-method-identity-unit.log",
+    "results/autobind-l9/null-method-namespace-final-unit.log",
+    "results/autobind-l9/null-method-bytes-unit.log"
+  ],
+  "build_logs": [
+    "results/autobind-l9/null-method-final-kbuild.log",
+    "results/autobind-l9/null-method-matched-module-build.log",
+    "results/autobind-l9/null-method-final-regression-module-build.log",
+    "results/autobind-l9/null-method-source-compile.log"
+  ],
+  "limits": [
+    "Focused scalar callbacks in immutable Native tables; no claim about writable object mappings.",
+    "No whole-image completeness or deferred-origin acceptance claim.",
+    "Deferred origin, mutable per-object choices and complete graph reclamation remain open.",
+    "No full make test, census or coverage measurement."
+  ]
+}

@@ -60,6 +60,11 @@ __attribute__((__noinline__,optnone)) __visible void v_ops_initialize(struct v_o
 #define TABLE_NAME
 #endif
 #ifdef V_OPS_NESTED_TABLE
+#ifdef V_OPS_NULL_METHODS
+#define ORIGINAL_PAIR {0,0}
+#else
+#define ORIGINAL_PAIR {v_ops_step,v_ops_other}
+#endif
 struct callback_holder {
  unsigned long tag;
 #ifdef V_OPS_UNION_TABLE
@@ -74,8 +79,8 @@ struct callback_holder {
 #endif
 };
 static const struct callback_holder v_ops_callbacks[2] TABLE_NAME = {
- {.tag=11,.methods={{v_ops_step,v_ops_other},{v_ops_step,v_ops_other}}},
- {.tag=22,.methods={{v_ops_step,v_ops_other},{v_ops_step,v_ops_other}}}
+ {.tag=11,.methods={ORIGINAL_PAIR,ORIGINAL_PAIR}},
+ {.tag=22,.methods={ORIGINAL_PAIR,ORIGINAL_PAIR}}
 };
 #define ORIGINAL_METHODS (&v_ops_callbacks[1].methods[1])
 #else
@@ -155,8 +160,14 @@ static long command(struct file *file, unsigned int number, long tag)
 #endif
  if (number == 0x403) return ebpfos_ptview_entry((unsigned long)v_ops_step);
 #endif
+#ifdef V_OPS_NULL_METHODS
+ if (number == 0x406) return !!object->methods->step | (!!object->methods->other << 1);
+ if (number == STEP) return object->methods->step ? object->methods->step(7) : 37;
+ if (number == OTHER) return object->methods->other ? object->methods->other(9) : 49;
+#else
  if (number == STEP) return object->methods->step(7);
  if (number == OTHER) return object->methods->other(9);
+#endif
  return number + tag;
 }
 BODY long v_ops_ioctl(struct file *file, unsigned int number, unsigned long argument) { return command(file, number, 20); }

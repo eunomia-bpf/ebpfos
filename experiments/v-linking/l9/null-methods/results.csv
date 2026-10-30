@@ -1,0 +1,12 @@
+control,result,evidence
+Earlier publisher with NULL original fields,reproduced publication failure after verified loads,results/autobind-l9/null-method-baseline-kvm
+Exact source entry for NULL fields,pass; verified eBPF,results/autobind-l9/null-method-final-kvm/nulls
+Image and component paths with all declared union bindings,pass,results/autobind-l9/null-method-final-kvm/nulls
+Native fields are NULL before selection and after rollback,pass,results/autobind-l9/null-method-final-kvm/nulls
+Missing and wrong source metadata publish nothing,pass,results/autobind-l9/null-method-final-kvm/nulls
+Invalid and conflicting fields publish nothing,pass,results/autobind-l9/null-method-final-kvm/nulls
+Legacy unmarked objects on populated fields,pass; verified eBPF,results/autobind-l9/null-method-final-kvm/unions
+Original table address and module release,pass,results/autobind-l9/null-method-final-kvm
+Root metadata ownership and renamed source symbols,pass,results/autobind-l9/null-method-identity-unit.log
+Source identities exclude native aliases,pass,results/autobind-l9/null-method-namespace-final-unit.log
+Metadata changes no executable sections,pass,results/autobind-l9/null-method-bytes-unit.log

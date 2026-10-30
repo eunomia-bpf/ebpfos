@@ -13,9 +13,9 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image', 'dynamic', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions'])
+@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image', 'dynamic', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
@@ -27,16 +27,20 @@ def test_generated_operations(request,tmp_path,mode):
     files={name:inputs/source for name,source in dict(controller='controller',
         **{'fixture.ko':'fixture.ko','first.o':'v_ops_step-330.o','next.o':'v_ops_step-3330.o','other.o':'v_ops_other-330.o'}).items()}
     if mode=='objects':files['bpftool']=inputs/'bpftool'
-    if mode in ('image','dynamic','bindings','callbacks','contexts','prototypes','unions'):
+    if mode in ('image','dynamic','bindings','callbacks','contexts','prototypes','unions','nulls'):
         files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko','image-link':inputs/'image-link'}
-        for directory in (['image','bad-image','conflict-image'] if mode in ('image','callbacks','contexts','prototypes','unions') else ['image','missing-target-image','bad-target-image'] if mode=='bindings' else ['image']):
+        for directory in (['image','bad-image','conflict-image'] if mode in ('image','callbacks','contexts','prototypes','unions','nulls') else ['image','missing-target-image','bad-target-image'] if mode=='bindings' else ['image']):
             for path in (inputs/directory).iterdir():
                 if path.is_file():files[directory+'/'+path.name]=path
 
+    if mode=='nulls':
+        for directory in ('unmarked-image','wrong-source-image'):
+            for path in (inputs/directory).iterdir():
+                if path.is_file():files[directory+'/'+path.name]=path
     command = '''/controller @MODE@ > /output/controller.stdout 2> /output/controller.stderr
 rc=$?
 echo "$rc" > /output/controller.rc'''
-    if mode in ('image','callbacks','contexts','prototypes','unions'):
+    if mode in ('image','callbacks','contexts','prototypes','unions','nulls'):
         command = '''/bin/busybox mount -t cgroup2 none /sys/fs/cgroup
 /bin/busybox mkdir /sys/fs/cgroup/image-table
 /controller --observe 37 49 native-checks.csv > /output/native.stdout 2> /output/native.stderr
@@ -54,26 +58,26 @@ for attempt in bad-image conflict-image; do
 done
 echo "$native_rc" > /output/native.rc
 echo "$restored_rc" > /output/restored.rc'''
-    if mode in ('callbacks','contexts','prototypes','unions'):
+    if mode in ('callbacks','contexts','prototypes','unions','nulls'):
         catalog=json.loads((inputs/'catalog.json').read_text())
         table=next(c for c in catalog['components'] if c['kind']=='operations')
         bindings=[next(b for b in reversed(table['bindings']) if b['function']==name
-                       and (mode!='unions' or '.methods[' in b['slot']))
+                       and (mode not in ('unions','nulls') or '.methods[' in b['slot']))
                   for name in ('v_ops_step','v_ops_other')]
         invocation=['/controller','--component-image','/image/object-0.o',bindings[0]['table']]
         for b in bindings:invocation.extend([b['slot'],b['function']])
-        if mode in ('prototypes','unions'):
+        if mode in ('prototypes','unions','nulls'):
             for c in table['callable_bindings']:c['target']='field:'+c['target']
         invocation.extend(next(c['target'] for c in table['callable_bindings'] if c['function']==b['function'])
                           for b in bindings)
-        if mode=='unions':
+        if mode in ('unions','nulls'):
             manifest=tmp_path/'component-fields.tsv'
             manifest.write_text(''.join(b['function']+'\t'+b['slot']+'\n' for b in table['bindings']))
             files['component-fields.tsv']=manifest
             invocation.append('/component-fields.tsv')
         command += '\n'+shlex.join(invocation)+' > /output/component.stdout 2> /output/component.stderr\n'
         command += 'echo "$?" > /output/component.rc\n'
-    if mode in ('contexts','prototypes','unions'):
+    if mode in ('contexts','prototypes','unions','nulls'):
         for directory in ('name-image','id-image'):
             for path in (inputs/directory).iterdir():
                 if path.is_file():files[directory+'/'+path.name]=path
@@ -99,6 +103,9 @@ for attempt in missing-target-image bad-target-image; do
  echo "$?" > /output/$attempt-observed.rc
 done
 '''
+    if mode=='nulls':
+        command=command.replace('for attempt in bad-image conflict-image;', 'for attempt in bad-image conflict-image unmarked-image wrong-source-image;')
+        command='export RT_NULL_METHODS=1\n'+command
     launch='''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox mkdir -p /sys/fs/bpf /sys/fs/cgroup
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
@@ -117,12 +124,12 @@ done
 echo "$module_rc" > /output/rmmod.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 exit "$module_rc"
-'''.replace('@COMMAND@', command).replace('@MODE@', {'objects':'','table':'--table-entry','mapping':'--mapping-entry','image':'','dynamic':'','bindings':'','callbacks':'','contexts':'','prototypes':'','unions':''}[mode]).replace('@DYNAMIC@', '--dynamic-bindings' if mode=='bindings' else '--dynamic-lifetime')
+'''.replace('@COMMAND@', command).replace('@MODE@', {'objects':'','table':'--table-entry','mapping':'--mapping-entry','image':'','dynamic':'','bindings':'','callbacks':'','contexts':'','prototypes':'','unions':'','nulls':''}[mode]).replace('@DYNAMIC@', '--dynamic-bindings' if mode=='bindings' else '--dynamic-lifetime')
     (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch),indent=2)+'\n')
     guest(tmp_path,raw,image,files,launch,'run',memory_mib=2048,timeout_seconds=180,retire_staging=True)
     def read(name):return gzip.decompress((raw/'run'/(name+'.gz')).read_bytes()).decode()
     for name in ['insmod','controller','rmmod']:assert read(name+'.rc').strip()=='0',read(name+'.stderr')
-    if mode in ('contexts','prototypes','unions'):
+    if mode in ('contexts','prototypes','unions','nulls'):
         expected=json.loads((inputs/'contexts.json').read_text())
         for phase in ('image','name-image','id-image'):
             if phase!='image':
@@ -163,8 +170,8 @@ exit "$module_rc"
         assert 'restored_dynamic,37,49\n' in log
         assert 'verified rejection\t'+target+'\t' in read('controller.stderr')
         return
-    if mode in ('image','callbacks','contexts','prototypes','unions'):
-        if mode in ('callbacks','contexts','prototypes','unions'):
+    if mode in ('image','callbacks','contexts','prototypes','unions','nulls'):
+        if mode in ('callbacks','contexts','prototypes','unions','nulls'):
             assert read('component.rc').strip()=='0',read('component.stderr')
             checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
             assert checks and all(c['passed']=='1' for c in checks)
@@ -173,7 +180,7 @@ exit "$module_rc"
             checks=list(csv.DictReader(io.StringIO(read(phase+'-checks.csv'))))
             assert checks and all(c['passed']=='1' for c in checks)
         for phase in ['native','restored']:assert read(phase+'.rc').strip()=='0'
-        for attempt in ['bad-image','conflict-image']:
+        for attempt in (['bad-image','conflict-image','unmarked-image','wrong-source-image'] if mode=='nulls' else ['bad-image','conflict-image']):
             assert read(attempt+'.rc').strip()!='0'
             assert read(attempt+'-observed.rc').strip()=='0'
             assert 'loaded\t' in read(attempt+'.stdout') and 'linked\t' not in read(attempt+'.stdout')

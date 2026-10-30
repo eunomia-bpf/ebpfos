@@ -188,6 +188,11 @@ matching prototype nor another method's tag establishes identity. These tags
 grant no verifier permission, and `entry_bindings` still alone selects text
 targets.
 
+Newly packaged load roots retain their source callable in BTF. This also lets
+the existing table plan bind a method whose original pointer is NULL. The
+kernel requires an exact source identity and the normal field/ABI/context
+checks; older objects remain usable on populated fields.
+
 Discovered `entry_bindings` supply the actual native target names. A source
 entry may have several surviving native definitions. Repeated object/program
 rows in `image.tsv` share one program load and tier decision, while every native

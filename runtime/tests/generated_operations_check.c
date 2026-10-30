@@ -27,6 +27,7 @@ static int object(void) {return object_with_flags(0);}
 static void observe(const char *phase,int fd,long expected,long expected_other) {
  long step=ioctl(fd,0x400,0),other=ioctl(fd,0x401,0);
  printf("%s,%ld,%ld\n",phase,step,other);check(phase,step==expected&&other==expected_other);
+ if(getenv("RT_NULL_METHODS"))check("null_method_storage",ioctl(fd,0x406,0)==(expected==337?3:0));
 }
 static struct rt_component_version *version(const char *path,const char *member,const char *field) {
  struct rt_component_version *v=NULL;const char *names[]={member},*fields[]={field};
@@ -119,6 +120,7 @@ int main(int argc,char **argv) {
   printf("observed,%ld,%ld\n",step,other);
   check("observed_step",step==strtol(argv[2],NULL,10));
   check("observed_other",other==strtol(argv[3],NULL,10));
+  if(getenv("RT_NULL_METHODS"))check("null_method_storage",ioctl(fd,0x406,0)==(step==337?3:0));
   check("original_has_no_entry",ioctl(fd,0x403,0)==0);
   check("original_table_address",ioctl(fd,0x402,0)==1);
   close(fd);fclose(checks);return 0;

@@ -122,3 +122,40 @@ int main(void) {
                     '-I'+str(library.parent.parent/'uapi'),library,
                     '-lelf','-lz','-lzstd','-o',binary],check=True)
     subprocess.run([binary],check=True)
+
+
+def test_source_callable_identity_does_not_follow_native_aliases(tmp_path):
+    # Exercise the real cold matcher: a source entry name and a resident
+    # native symbol are different identity domains, even with equal prototypes.
+    contract=(ROOT/'kernel/kernel/ebpfos/function_contract.h').read_text()
+    start=contract.index('static bool cell_export_name(')
+    matcher=contract[start:contract.index('\n}\n',start)+3]
+    source=tmp_path/'names.c'
+    source.write_text(r'''#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+#include <assert.h>
+#include <string.h>
+typedef unsigned u32;
+#define btf_type_by_id btf__type_by_id
+#define btf_type_is_func btf_is_func
+#define btf_name_by_offset btf__name_by_offset
+'''+matcher+r'''
+int main(void) {
+ struct btf *types=btf__new_empty();assert(!libbpf_get_error(types));
+ int word=btf__add_int(types,"long",8,BTF_INT_SIGNED),proto=btf__add_func_proto(types,word);
+ int entry=btf__add_func(types,"source",BTF_FUNC_GLOBAL,proto);
+ int peer=btf__add_func(types,"peer",BTF_FUNC_GLOBAL,proto);
+ assert(entry>0&&peer>0);
+ assert(btf__add_decl_tag(types,"component.target/source",peer,-1)>0);
+ assert(cell_export_name("source",types,entry,false));
+ assert(!cell_export_name("source",types,peer,false));
+ assert(cell_export_name("source",types,peer,true));
+ assert(!cell_export_name("missing",types,entry,false));
+ btf__free(types);return 0;
+}
+''')
+    binary=tmp_path/'names';library=libbpf()
+    subprocess.run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,
+                    '-I'+str(ROOT/'kernel/tools/lib'),'-I'+str(library.parent.parent/'uapi'),
+                    library,'-lelf','-lz','-lzstd','-o',binary],check=True)
+    subprocess.run([binary],check=True)
