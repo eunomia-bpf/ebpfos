@@ -231,3 +231,17 @@ the existing C checker. The guest executes that metadata checker, not an
 unsafe source body, and this does not demonstrate whole-image admission.
 Raw failing controls are `results/verifier-f8-sleep/before.log` and
 `results/verifier-f8-sleep/nested-before.log`.
+
+
+The [empty compiler-barrier control](../../experiments/formal-f8-empty-barriers/analysis.md)
+finds an unresolved resource summary for a balanced source lock because its
+empty `asm volatile` barrier clears inferred ownership. Empty GNU assembly
+without operands or branches and with only memory/condition-code clobbers
+has no context transfer. Retain its ordering and clobber facts while carrying
+resource state through it. This fact grants no SMP or lifetime proof and
+removes no barrier from executable IR. Operand-bearing, branch and nonempty
+assembly still need their actual effect contracts. Clang puts `asm goto` in
+the CFG terminator; visiting only CFG elements omitted its effect entirely.
+Use the same event handler for both placements. Generated host/KVM
+certificates check balanced locks and preserve the rejection of sleeping
+under a held lock; the guest executes the metadata checker only.

@@ -254,6 +254,28 @@ public:
  }
 };
 
+inline J::Object assemblyEvent(ASTContext &c,const AsmStmt *assembly) {
+ J::Object event;
+ event["operation"]="assembly";
+ // An empty operand-free compiler barrier emits no instruction and has
+ // no execution-context transfer. Keep its ordering/clobber facts; an
+ // output, input, branch or other clobber still needs its own contract.
+ if(auto *gnu=dyn_cast<GCCAsmStmt>(assembly)) {
+  J::Array clobbers;
+  bool preserved=gnu->getAsmString()->getString().trim().empty() &&
+   !gnu->getNumInputs() && !gnu->getNumOutputs() && !gnu->isAsmGoto();
+  for(unsigned i=0;i<gnu->getNumClobbers();i++) {
+   auto clobber=gnu->getClobber(i);clobbers.push_back(clobber.str());
+   preserved &= clobber=="memory" || clobber=="cc";
+  }
+  event["template"]=gnu->getAsmString()->getString().str();
+  event["clobbers"]=std::move(clobbers);event["context_preserved"]=preserved;
+ }
+ event["source"]=location(c,assembly->getBeginLoc());
+ event["offset"]=int64_t(c.getSourceManager().getFileOffset(c.getSourceManager().getExpansionLoc(assembly->getBeginLoc())));
+ return event;
+}
+
 struct SourceContextMarker { SourceLocation location; std::string effect; };
 
 inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers={}) {
@@ -288,7 +310,7 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
  }
  for(auto *p:f->parameters())parameters.push_back(type(c,p->getType()));
  for(auto *block:*graph) {
-  J::Array events,successors;
+  J::Array events,successors;bool containsTerminator=false;
   for(auto edge:block->succs())if(auto *next=edge.getReachableBlock())successors.push_back(next->getBlockID());
   for(auto &element:*block) {
    auto statement=element.getAs<CFGStmt>();
@@ -298,6 +320,7 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
     continue;
    }
    auto *s=statement->getStmt();J::Object event;
+   containsTerminator |= s==block->getTerminatorStmt();
    auto &sm=c.getSourceManager();auto point=s->getBeginLoc();
    // Even a diagnostic compiled to an empty statement has a source CFG
    // location. Keep its obligation here, after prior resource operations.
@@ -327,7 +350,7 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
     event["operation"]="load";event["address"]=value(c,cast->getSubExpr(),f);
    } else if(auto *u=dyn_cast<UnaryOperator>(s);u && u->isIncrementDecrementOp()) {
     event["operation"]="store";event["address"]=value(c,u->getSubExpr(),f);event["assignment"]=UnaryOperator::getOpcodeStr(u->getOpcode()).str();
-   } else if(isa<AsmStmt>(s)) {event["operation"]="assembly";}
+   } else if(auto *assembly=dyn_cast<AsmStmt>(s)) {event=assemblyEvent(c,assembly);}
    else if(auto *ret=dyn_cast<ReturnStmt>(s)) {
     event["operation"]="return";if(ret->getRetValue())event["value"]=value(c,ret->getRetValue(),f);
    } else continue;
@@ -335,6 +358,10 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
    event["offset"]=int64_t(c.getSourceManager().getFileOffset(c.getSourceManager().getExpansionLoc(s->getBeginLoc())));
    events.push_back(std::move(event));
   }
+  // Clang places asm goto in the terminator, not in the CFG elements.
+  // It needs the same effect obligation as assembly in an ordinary block.
+  if(auto *assembly=dyn_cast_or_null<AsmStmt>(block->getTerminatorStmt());assembly && !containsTerminator)
+   events.push_back(assemblyEvent(c,assembly));
   J::Object row{{"id",block->getBlockID()},{"events",std::move(events)},{"successors",std::move(successors)}};
   if(auto *condition=dyn_cast_or_null<Expr>(block->getTerminatorCondition()))row["condition"]=value(c,condition,f);
   if(auto *terminator=block->getTerminatorStmt())row["terminator"]=terminator->getStmtClassName();

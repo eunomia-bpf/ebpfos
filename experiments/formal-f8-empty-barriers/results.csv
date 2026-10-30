@@ -1,0 +1,8 @@
+check,verdict,seconds,evidence,scope
+scratch preparation,setup failure,0.15,results/verifier-f8-barriers/missing-scratch.log,Missing scratch parent; corrected before runs
+old empty-barrier summary,regression reproduced,0.52,results/verifier-f8-barriers/before.log,Balanced ownership was lost at empty compiler barrier
+initial producer build,compiler error,,results/verifier-f8-barriers/build-contexts.log,Clang18 getClobber API corrected
+initial source controls,regression found,3.21,results/verifier-f8-barriers/unit.log,Empty asm goto terminator had no assembly event
+initial generated barrier certificates in KVM,pass,9.58,results/verifier-f8-barriers/kvm.log,Before terminator repair; actual C metadata checker only
+final source and context controls,pass,3.32,results/verifier-f8-barriers/unit-final.log,Shared production plugin/tool; statement and terminator assembly; unchanged LLVM bodies
+final generated certificates in KVM,pass,7.18,results/verifier-f8-barriers/kvm-final.log,Actual C checker accepts balanced barriers and rejects sleep under lock

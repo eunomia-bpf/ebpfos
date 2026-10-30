@@ -135,7 +135,9 @@ int main(void) {
 @pytest.mark.guest
 def test_source_sleep_marker_order(request, tmp_path, source_sleep_contracts):
     from runtime.link.context_contract import certificate
-    _, variants, _, _ = source_sleep_contracts
+    _, variants, rows, _ = source_sleep_contracts
+    assert not next(row for row in rows if row["name"] == "branch_barrier")["resources"]["complete"]
+    assert {"barrier_balanced", "barrier_under_lock", "flags_barrier", "barrier_call"} <= variants.keys()
     declarations, checks = [], []
     for number, (name, data) in enumerate(variants.items()):
         program = certificate(data)
@@ -190,7 +192,7 @@ def test_source_sleep_marker_order(request, tmp_path, source_sleep_contracts):
                             f'{prefix}_resources,{program.resource_count},{prefix}_functions,'
                             f'{program.function_count},{prefix}_entries,{program.entry_count}'+'};')
         result = f'rt_context_check(&{prefix},&error)'
-        if name in ('under_lock','fault_under_lock','nested_fault_under_lock'):
+        if name in ('under_lock','fault_under_lock','nested_fault_under_lock','barrier_under_lock'):
             checks.append(f'if({result}!=-1 || strcmp(error.reason,"sleep in atomic context"))return 2;')
         else:
             checks.append(f'if({result})return 1;')

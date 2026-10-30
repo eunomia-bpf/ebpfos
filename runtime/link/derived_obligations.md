@@ -11,6 +11,11 @@ stores, local initializers, assembly sites, branch conditions and returns.
 Sleeping diagnostics retain their CFG point even when compiled out. Calls
 inside macros retain their exact token position; an unbound or conditional
 marker remains an obligation rather than becoming an entry-only check.
+Empty operand-free GNU assembly with only memory/condition-code clobbers
+retains its template and clobbers but preserves resource state. This is a
+context fact only: the compiler barrier stays in executable IR, and no
+cross-CPU ordering or lifetime proof follows. Other assembly stays unresolved. Assembly terminators (`asm goto`) retain
+the same event and obligation as assembly among CFG statements.
 The type companion retains source record layouts and global initializers.
 File-operation slots, timer/softirq registrations, IRQ/NMI registrations,
 threaded IRQ callbacks, syscall tables and initcall sections provide source

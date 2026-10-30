@@ -338,8 +338,18 @@ void fault_under_lock(struct raw_spinlock *p) { acquire(p); might_fault(); relea
 #define locked_fault(p) do { acquire(p); might_fault(); release(p); } while (0)
 void nested_fault_under_lock(struct raw_spinlock *p) { locked_fault(p); }
 void conditional(struct raw_spinlock *p) { acquire(p); might_sleep_if(condition); release(p); }
-struct file_operations { void (*before)(struct raw_spinlock *); void (*under)(struct raw_spinlock *); void (*after)(struct raw_spinlock *); void (*fault)(struct raw_spinlock *); void (*nested)(struct raw_spinlock *); };
-const struct file_operations operations = { before_lock, under_lock, after_lock, fault_under_lock, nested_fault_under_lock };
+#define barrier() __asm__ __volatile__("" ::: "memory")
+void barrier_balanced(struct raw_spinlock *p) { acquire(p); barrier(); release(p); }
+void barrier_leaf(void) { barrier(); }
+void barrier_call(struct raw_spinlock *p) { acquire(p); barrier_leaf(); release(p); }
+void barrier_under_lock(struct raw_spinlock *p) { acquire(p); barrier(); might_sleep(); release(p); }
+void operand_barrier(struct raw_spinlock *p) { __asm__ __volatile__("" : "+m" (*p)); }
+void input_barrier(struct raw_spinlock *p) { __asm__ __volatile__("" : : "r" (p) : "memory"); }
+void instruction_barrier(struct raw_spinlock *p) { __asm__ __volatile__("nop" ::: "memory"); }
+void branch_barrier(struct raw_spinlock *p) { __asm__ goto("cli; jmp %l0" : : : "memory" : out); out:; }
+void flags_barrier(struct raw_spinlock *p) { __asm__ __volatile__(" \n\t" ::: "cc"); }
+struct file_operations { void (*before)(struct raw_spinlock *); void (*under)(struct raw_spinlock *); void (*after)(struct raw_spinlock *); void (*fault)(struct raw_spinlock *); void (*nested)(struct raw_spinlock *); void (*barrier)(struct raw_spinlock *); void (*sleep_barrier)(struct raw_spinlock *); void (*flags)(struct raw_spinlock *); void (*barrier_call)(struct raw_spinlock *); };
+const struct file_operations operations = { before_lock, under_lock, after_lock, fault_under_lock, nested_fault_under_lock, barrier_balanced, barrier_under_lock, flags_barrier, barrier_call };
 ''')
     subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
                     '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
@@ -350,7 +360,7 @@ const struct file_operations operations = { before_lock, under_lock, after_lock,
     rows = json.loads(out.read_text())['functions']
     variants = {row['name']: next(c for c in row['resources']['certificates']
                                   if not c['functions'][0]['before']['irq_disabled'])
-                for row in rows if row['name'] in ('before_lock', 'under_lock', 'after_lock', 'fault_under_lock', 'nested_fault_under_lock')}
+                for row in rows if row['name'] in ('before_lock', 'under_lock', 'after_lock', 'fault_under_lock', 'nested_fault_under_lock', 'barrier_balanced', 'barrier_under_lock', 'flags_barrier', 'barrier_call') and row['resources']['certificates']}
     # Legacy facts have only a function-level marker. They cannot establish
     # the resource state at that source operation.
     legacy = json.loads(facts.read_text())
@@ -385,6 +395,33 @@ def test_sleep_markers_use_the_resource_state_at_the_source_point(source_sleep_c
         with pytest.raises(OSError, match='sleep in atomic context'):
             admit(library, variants[name])
     assert not next(row for row in rows if row['name'] == 'conditional')['resources']['complete']
-    for name in variants:
+    for name in ['before_lock', 'under_lock', 'after_lock', 'fault_under_lock', 'nested_fault_under_lock', 'barrier_under_lock']:
         row = next(row for row in legacy if row['name'] == name)
         assert not row['resources']['complete'] and not row['resources']['certificates']
+
+
+def test_empty_operand_free_assembly_preserves_resource_state(source_sleep_contracts, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    work, variants, rows, _ = source_sleep_contracts
+    facts = json.loads((work/"sleep.source-facts.json").read_text())
+    barrier = next(row for row in facts if row["function"] == "barrier_balanced")
+    assembly = next(event for block in barrier["derived_cfg"]["blocks"]
+                    for event in block["events"] if event["operation"] == "assembly")
+    assert assembly["context_preserved"] and assembly["clobbers"] == ["memory"]
+    for name in ['barrier_balanced', 'barrier_under_lock', 'flags_barrier', 'barrier_call']:
+        row = next(row for row in rows if row['name'] == name)
+        assert row['resources']['complete'], row['resources']['unresolved']
+        assert name in variants
+    for name in ['operand_barrier', 'input_barrier', 'instruction_barrier', 'branch_barrier']:
+        row = next(row for row in rows if row['name'] == name)
+        assert not row['resources']['complete'] and not row['resources']['certificates'], name
+    library = tmp_path/'barrier-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    admit(library, variants['barrier_balanced'])
+    admit(library, variants['barrier_call'])
+    admit(library, variants['flags_barrier'])
+    with pytest.raises(OSError, match='sleep in atomic context'):
+        admit(library, variants['barrier_under_lock'])

@@ -158,7 +158,7 @@ public:
     if(op=="call")call(index,*e,s,block.actions);
     else if(op=="context")block.actions.push_back({e->getString("effect")=="may_sleep"?
       ResourceAction::Sleep:ResourceAction::Unknown,{},{}});
-    else if(op=="assembly" || op=="implicit_cleanup")block.actions.push_back({ResourceAction::Unknown,{},{}});
+    else if((op=="assembly" && !e->getBoolean("context_preserved").value_or(false)) || op=="implicit_cleanup")block.actions.push_back({ResourceAction::Unknown,{},{}});
     else if(op=="load" || op=="store") {
      s.accesses.push_back(J::Object{{"block",*id},{"action",int64_t(block.actions.size())},{"event",J::Object(*e)}});
      auto *address=e->getObject("address");auto *type=address?address->getObject("type"):nullptr;
