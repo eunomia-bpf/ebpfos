@@ -237,7 +237,7 @@ def cause_rows(config):
     return causes
 
 
-def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=None):
+def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=None, admitted=False):
     installed = defaultdict(list)
     for row in tiers:
         installed[row['function']].append(row)
@@ -251,16 +251,19 @@ def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=
         copies = installed.get(definition.get('native_entry') or name, [])
         tier = (max((r['tier'] for r in copies),
                     key={'verified': 0, 'trusted': 1, 'native': 2}.__getitem__)
-                if copies else 'absent')
+                if copies and all(r['tier'] in ('verified', 'trusted', 'native') for r in copies) else 'unknown')
         if booted and tier in ('verified', 'trusted') and not mismatch:
             # A linked eBPF body is positive compiler evidence, including
             # classes re-emitted since the retained compiler census.
             emitted = 1
         cause = ''
-        if not booted:
+        if not (booted or admitted):
             cause = 'image_not_measured'
         elif not copies:
-            tier, cause = 'unknown', 'missing_image_tier_record'
+            if admitted and emitted == 0:
+                tier, cause = 'native', source.get('measurement_compiler_cause', 'compiler:'+source['compiler_stage'])
+            else:
+                tier, cause = 'unknown', 'missing_image_tier_record'
         elif tier == 'native':
             if mismatch:
                 cause = 'source definition binding mismatch'
@@ -278,9 +281,9 @@ def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=
                           source.get('measurement_compiler_cause', 'compiler:'+source.get('compiler_stage', 'unknown'))
                           if not source['compiled'] else '')
         yield dict(id=definition['id'], function=name, source=definition.get('source', ''),
-                   tier=tier if booted else 'unknown', cause=cause, compiler_cause=compiler_cause, compiled=emitted,
+                   tier=tier if booted or admitted else 'unknown', cause=cause, compiler_cause=compiler_cause, compiled=emitted,
                    running_ebpf=int(tier in ('verified', 'trusted')) if booted and tier != 'unknown' else '',
-                   verified=int(tier == 'verified') if booted and tier != 'unknown' else '',
+                   verified=int(tier == 'verified') if (booted or admitted) and tier != 'unknown' else '',
                    live_replaceable=(int(name in live and tier in ('verified', 'trusted'))
                                      if live is not None and booted and tier != 'unknown' else ''))
 
@@ -292,20 +295,21 @@ def summary_rows(rows, status):
     for metric, column in [('compiled', 'compiled'), ('running_ebpf_from_boot', 'running_ebpf'),
                            ('verified', 'verified'), ('live_replaceable', 'live_replaceable')]:
         result.append(dict(metric=metric, cause='', value=count(column), status=status))
-    complete = status == 'passed' and all(r['tier'] in ('verified', 'trusted', 'native') for r in rows)
+    complete = status in ('passed', 'verified') and all(r['tier'] in ('verified', 'trusted', 'native') for r in rows)
     result.append(dict(metric='native', cause='', value=sum(r['tier'] == 'native' for r in rows)
                        if complete else '', status=status))
     return result
 
 
-def compare_stderr(config, raw):
+def compare_stderr(config, raw, *, runtime=False):
     """The shared boot command compares stable stdout; also retain stderr parity."""
     rows = []
     for cycle in range(config.get('cycles', 3)):
         for case in config['workloads']:
             name = case['name']
-            native = read(raw/f'{cycle:02d}-native'/(name+'.stderr.gz'))
-            aot = read(raw/f'{cycle:02d}-aot'/(name+'.stderr.gz'))
+            prefix = ('c'+str(cycle).zfill(2)+'-' if config.get('cycles', 1) > 1 else '') if runtime else f'{cycle:02d}-'
+            native = read(raw/(prefix+'native')/(name+'.stderr.gz'))
+            aot = read(raw/(prefix+('linked' if runtime else 'aot'))/(name+'.stderr.gz'))
             rows.append(dict(cycle=cycle, workload=name, matched=int(native == aot)))
     write_tiers(raw/'stderr-comparison.csv', rows)
     if not all(row['matched'] for row in rows):
@@ -379,7 +383,7 @@ def prepare_ladder(path, *, inventory_only=False):
         name = rung['name']
         target = inputs/name
         receipt = target/'preparation.json'
-        image = Path(rung.get('native_vmlinux', target/'vmlinux'))
+        image = Path(rung.get('native_vmlinux', rung.get('image', target/'vmlinux')))
         supplied = bool(rung.get('native_vmlinux'))
         inventory_path = rung.get('definitions', str(target/'inventory/functions-0.tsv'))
         if receipt.exists() and not supplied and not rung.get('source_modules'):
@@ -424,6 +428,10 @@ def prepare_ladder(path, *, inventory_only=False):
             write_tiers(target/'definitions.csv',definitions)
             result.update(status='native_prepared',definitions=len(definitions))
             receipt.write_text(json.dumps(result,indent=2)+'\n')
+            if spec.get('staged'):
+                measurement = dict(staged=True, definitions=result['inventory'], census=rung['census'],
+                                   native_vmlinux=result['native_vmlinux'], measurement_rung=name)
+                measure(measurement, ROOT/'experiments/measure/rungs'/name/'build-stages.csv', raw/(name+'-measurement'))
         except (OSError,ValueError,RuntimeError) as error:
             failed = True
             result.update(status='failed',error=str(error))
@@ -434,16 +442,42 @@ def prepare_ladder(path, *, inventory_only=False):
     for rung in spec['rungs']:
         receipt = inputs/rung['name']/'preparation.json'
         result = json.loads(receipt.read_text())
-        if result['status'] == 'prepared':
+        if result['status'] == 'prepared' and not rung.get('post_compile'):
             continue
-        if result['status'] != 'native_prepared':
+        if result['status'] not in ('native_prepared', 'prepared'):
             failed = True
             continue
         try:
+            if rung.get('compiler'):
+                modules = json.loads(read(rung['source_modules']))
+                argv = [sys.executable, 'tools/compiler.py', 'whole-kernel', 'compile-source',
+                        '--compiler', rung['compiler'], '--native', result['native_vmlinux'],
+                        '--output', rung['census'], '--jobs', str(rung.get('jobs', 2))]
+                for module in modules:
+                    argv += ['--source', module]
+                result['stage'] = 'compile'
+                receipt.write_text(json.dumps(result,indent=2)+'\n')
+                source_inputs = Path(rung['census'])/'source-inputs'
+                source_inputs.mkdir(parents=True, exist_ok=True)
+                run_step(raw,rung['name']+'-compile',argv,resume=True,
+                         env=dict(os.environ, TMPDIR=str(source_inputs)))
+                measurement = dict(staged=True, definitions=result['inventory'], census=rung['census'],
+                                   native_vmlinux=result['native_vmlinux'], measurement_rung=rung['name'])
+                measure(measurement, ROOT/'experiments/measure/rungs'/rung['name']/'build-stages.csv',
+                        raw/(rung['name']+'-measurement'))
             if 'compile' in rung['commands']:
                 result['stage'] = 'compile'
                 receipt.write_text(json.dumps(result,indent=2)+'\n')
                 run_step(raw,rung['name']+'-compile',rung['commands']['compile'],resume=True)
+            if rung.get('post_compile'):
+                for stage, argv in rung['post_compile'].items():
+                    result['stage'] = stage
+                    receipt.write_text(json.dumps(result,indent=2)+'\n')
+                    run_step(raw,rung['name']+'-'+stage,argv,resume=True)
+                measurement = dict(staged=True, definitions=result['inventory'], census=rung['census'],
+                                   native_vmlinux=result['native_vmlinux'], measurement_rung=rung['name'],
+                                   verification_records=rung['verification_records'], export_records=rung['verification_records'])
+                measure(measurement, ROOT/'experiments/measure/rungs'/rung['name']/'build-stages.csv', raw/(rung['name']+'-measurement'))
             result.update(status='prepared',stage='complete')
             result.pop('error',None)
         except (OSError,ValueError,RuntimeError) as error:
@@ -485,6 +519,8 @@ def measure_ladder(path, output, *, raw=None, resume=False):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     results = []
+    if spec.get('staged'):
+        prepare_ladder(path)
     for rung in spec['rungs']:
         name = rung['name']
         recipe = Path(rung.get('measurement', str(Path(spec['inputs'])/name/'measurement.json')))
@@ -520,8 +556,18 @@ def measure(config, output, raw, *, completed=None, resume=False):
         timestamp=datetime.now(timezone.utc).isoformat()), indent=2)+'\n')
     definition_image = config.get('native_vmlinux', '')
     status, error, stage, tiers, definitions, compiled = 'failed', '', 'inputs', [], [], {}
+    admitted = False
+    def checkpoint(name):
+        rows = list(definition_rows(definitions, compiled, tiers, cause_rows(config), admitted=admitted))
+        publish_measurement(config, report/'stages'/(name+'.csv'), raw, rows,
+                            'verified' if admitted else ('definitions' if name == 'definitions' else 'compiled'), '', name, definition_image, completed)
     try:
-        inventory = table(config['definitions'], '\t')
+        definitions_path = (json.loads(read(config['definitions_manifest']))['inventory']
+                            if config.get('definitions_manifest') else config['definitions'])
+        inventory = table(definitions_path, '\t')
+        if config.get('compile'):
+            stage = 'compile'
+            run_step(raw, stage, config['compile'], resume=resume)
         compiled = compiler_rows(config['census'])
         stage = 'native-definitions'
         run_step(raw, stage, [config.get('dwarfdump', 'llvm-dwarfdump-18'), '--debug-info',
@@ -529,9 +575,50 @@ def measure(config, output, raw, *, completed=None, resume=False):
         origins = dict(source_root=config.get('native_source_root'),
                        inventory_root=config.get('inventory_source_root', 'kernel-src'))
         definitions = image_definitions(config['native_vmlinux'], inventory, raw/(stage+'.log'), **origins)
+        if config.get('staged'):
+            checkpoint('compilation' if (Path(config['census'])/'compilation.json').exists() or compiled else 'definitions')
         stage = 'export'
         if config.get('export'):
             run_step(raw, stage, command('tools.aot.census_export', config['export']), resume=resume)
+        if config.get('verification_records'):
+            tiers = [dict(row, tier=row.get('load_tier') or row.get('tier', 'unknown'))
+                     for row in table(config['verification_records'])]
+            admitted = True
+            checkpoint('verification')
+        if config.get('runtime'):
+            stage = 'runtime'
+            runtime = dict(config['runtime'])
+            if runtime.get('files_manifest'):
+                runtime['files'] = {**runtime.get('files', {}), **{'image/'+name: path for name, path in json.loads(read(runtime.pop('files_manifest'))).items()}}
+            runtime_config = raw/'runtime.json'
+            runtime_config.write_text(json.dumps(runtime, indent=2)+'\n')
+            runtime_status, runtime_error, runtime_tiers = 'failed', '', []
+            try:
+                run_step(raw, stage, command('tools.eval', dict(config=runtime_config, out=raw/'runtime'), 'image-workloads'), resume=resume)
+                compare_stderr(runtime, raw/'runtime', runtime=True)
+                cycles = runtime.get('cycles', 1)
+                for cycle in range(cycles):
+                    label = f'c{cycle:02d}-linked' if cycles > 1 else 'linked'
+                    receipt = json.loads(read(raw/'runtime'/label/'tiers.json.gz'))
+                    if receipt['returncode']:
+                        raise RuntimeError('runtime transaction failed; see '+str(raw/'runtime'/label))
+                    for row in receipt['functions']:
+                        copies = [copy['load'] for copy in row['copies'] if 'load' in copy]
+                        published = copies and all(copy.get('publication') and copy['publication']['published'] for copy in copies)
+                        runtime_tiers.append(dict(row, tier=row['tier'] if published or row['tier'] == 'native' else 'unknown'))
+                runtime_status = 'passed'
+            except (OSError, ValueError, RuntimeError) as failure:
+                runtime_error = str(failure)
+            runtime_rows = list(definition_rows(definitions, compiled, runtime_tiers, cause_rows(config), booted=runtime_status == 'passed'))
+            publish_measurement(dict(config, measurement_path='runtime'), report/'stages/runtime.csv', raw,
+                                runtime_rows, runtime_status, runtime_error, stage, definition_image, completed)
+            if runtime_status != 'passed':
+                print(runtime_error, file=sys.stderr, flush=True)
+        if config.get('staged') and 'boot' not in config and 'link' not in config:
+            status, stage = 'passed', 'verification' if admitted else ('compilation' if (Path(config['census'])/'compilation.json').exists() or compiled else 'definitions')
+            rows = list(definition_rows(definitions, compiled, tiers, cause_rows(config), admitted=admitted))
+            return publish_measurement(config, output, raw, rows, status, error, stage,
+                                       definition_image, completed)
         stage = 'link'
         if 'link' in config:
             run_step(raw, stage, command('tools.aot.build', config['link']), resume=resume)
@@ -567,20 +654,37 @@ def measure(config, output, raw, *, completed=None, resume=False):
     # unknown values. Do not read secondary export diagnostics in that case.
     causes = cause_rows(config) if definitions else {}
     rows = list(definition_rows(definitions, compiled, tiers, causes,
-                                booted=status == 'passed', live=live))
+                                booted=status == 'passed', live=live, admitted=admitted))
+    return publish_measurement(config, output, raw, rows, status, error, stage,
+                               definition_image, completed)
+
+
+def publish_measurement(config, output, raw, rows, status, error, stage, definition_image, completed):
+    """Write the existing six-field report at each completed measurement stage."""
+    report = output.with_suffix('')
+    report.mkdir(parents=True, exist_ok=True)
+    (report/'config.json').write_text(json.dumps(config, indent=2)+'\n')
     timings = [json.loads(path.read_text())['seconds'] for path in raw.glob('*-status.json')
                if 'seconds' in json.loads(path.read_text())]
     seconds = sum(timings) if timings else ''
-    fields = ['record', 'metric', 'value', 'status', 'id', 'function', 'source', 'tier',
+    path = config.get('measurement_path', 'aot' if stage == 'image-tiers' else 'build')
+    fields = ['path', 'record', 'metric', 'value', 'status', 'id', 'function', 'source', 'tier',
               'cause', 'compiler_cause', 'compiled', 'running_ebpf', 'verified', 'live_replaceable', 'step_seconds']
     summary = summary_rows(rows, status)
-    combined = [dict(record='summary', step_seconds=seconds, **r) for r in summary]
-    combined += [dict(record='function', status=status, **r) for r in rows]
+    if config.get('measurement_path') == 'runtime':
+        for row in summary:
+            if row['metric'] == 'running_ebpf_from_boot':
+                row['metric'] = 'running_ebpf_runtime'
+    combined = [dict(path=path, record='summary', step_seconds=seconds, **r) for r in summary]
+    combined += [dict(path=path, record='function', status=status, **r) for r in rows]
     write_tiers(output, [{key: r.get(key, '') for key in fields} for r in combined])
     receipt = dict(status=status, stage=stage, error=error, raw=str(raw),
                    definition_image=definition_image,
                    step_seconds=seconds,
                    completed_items=completed or [], timestamp=datetime.now(timezone.utc).isoformat())
+    runtime_receipt = report/'stages/runtime/result.json'
+    if config.get('runtime') and runtime_receipt.exists():
+        receipt['runtime_status'] = json.loads(runtime_receipt.read_text())['status']
     (report/'result.json').write_text(json.dumps(receipt, indent=2)+'\n')
     lane_csv = output.parent/'runs.csv'
     runs = read_tiers(lane_csv) if lane_csv.exists() else []
@@ -589,21 +693,24 @@ def measure(config, output, raw, *, completed=None, resume=False):
     runs = [r for r in runs if r['raw'] != str(raw)]+[record]
     write_tiers(lane_csv, runs)
     diagnostic = compare_diagnostics(config['diagnostics'], report) if config.get('diagnostics') else None
-    lines = ['# AOT measurement', '',
+    lines = ['# Kernel measurement', '', 'Path: '+path+'. Stage: '+stage+'.', '', 'Scope: '+config.get('input_scope', 'Configured C definitions; missing stage evidence remains unknown.') , '',
              'Question: how many C definitions in the configured ELF image compile, run from boot, verify, and can be replaced live?', '',
              'Setup: the compiler census, original definition inventory, native kernel, exporter, linker and workloads are named in [config.json](config.json). Raw commands, failures and KVM output: `'+str(raw)+'`.', '',
              'Definition image: `'+str(definition_image)+'`. If linking fails, this is the native baseline; no completed AOT denominator is claimed.', '',
              '| Measure | Definitions |', '|---|---:|']
-    for row in summary_rows(rows, status):
+    for row in summary:
         lines.append('| '+row['metric']+(' / '+row['cause'] if row['cause'] else '')+' | '+str(row['value'] if row['value'] != '' else 'unknown')+' |')
-    lines += ['', 'Result: '+status+'. '+error, '',
+    lines += ['', ('Result: '+status+'. '+error).rstrip(), '',
               'Limits: installed eBPF from boot is image placement, not a call witness for every body. Missing compile or same-image live-publication evidence is unknown. Trusted code has no verifier safety claim. Other coverage reports are diagnostics with different inputs and counting units.']
     if diagnostic:
         lines += ['', 'The saved diagnostic join is in [diagnostics.json](diagnostics.json) and the bounded diagnostic CSV parts. It reruns no compiler or guest and establishes no causal delta.']
-    lines += ['', 'Conclusion: '+('The paired KVM workloads match; the table describes this image only.' if status == 'passed' else
-                                 'This attempt does not establish running-image coverage; the failed stage remains with its owning lane.'), '']
-    (report/'analysis.md').write_text('\n'.join(lines))
-    return 0 if status == 'passed' else 1
+    conclusion = ('This stage failed; earlier completed snapshots remain available.' if error else
+                  'The runtime transaction workloads match native Linux.' if path == 'runtime' else
+                  'The paired AOT workloads match native Linux; this describes the supplied image only.' if stage == 'image-tiers' else
+                  'The completed stages are published; unavailable later stages remain unknown.')
+    lines += ['', 'Conclusion: '+conclusion, '']
+    (report/'analysis.md').write_text('\n'.join(line.rstrip() for line in lines))
+    return 0 if status == 'passed' and receipt.get('runtime_status') != 'failed' else 1
 
 
 def main(argv=None):
@@ -656,7 +763,7 @@ def main(argv=None):
                            completed=last['completed_items'], resume=True)
         if not set(completed)-set(last['completed_items']):
             print('Already measured today; no newly completed milestone.')
-            return 0 if last['status'] == 'passed' else 1
+            return 0 if last['status'] == 'passed' and last.get('runtime_status') != 'failed' else 1
     suffix = '' if not previous else '-'+str(len(previous)+1).zfill(2)
     name = date+suffix
     raw = args.raw or ROOT/'results'/('measure-'+(rung+'-' if rung else '')+name)

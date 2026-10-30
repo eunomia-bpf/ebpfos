@@ -1,0 +1,118 @@
+{
+  "measurement_rung": "01-minimal-matched",
+  "definitions": [
+    "/workspaces/measure-inputs/supplied-matched-rungs/01-minimal/source-inventory/0/functions.tsv",
+    "/workspaces/measure-inputs/supplied-matched-rungs/01-minimal/source-inventory/1/functions.tsv",
+    "/workspaces/measure-inputs/supplied-matched-rungs/01-minimal/source-inventory/2/functions.tsv"
+  ],
+  "census": "/var/tmp/IMAGE/matched-startup-compiled",
+  "native_vmlinux": "/workspaces/rung1-inputs/01-minimal-matched/native.vmlinux",
+  "boot": {
+    "native_image": "/workspaces/rung1-inputs/01-minimal-matched/native.bzImage",
+    "aot_image": "/workspaces/rung1-inputs/01-minimal-matched/aot.bzImage",
+    "cycles": 1,
+    "mode": "aot",
+    "memory_mib": 2048,
+    "timeout_seconds": 180,
+    "extra_qemu_args": [
+      "-device",
+      "virtio-serial-pci",
+      "-chardev",
+      "null,id=rungconsole",
+      "-device",
+      "virtconsole,chardev=rungconsole",
+      "-drive",
+      "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on"
+    ],
+    "workloads": [
+      {
+        "name": "busybox",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-c",
+          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+        ]
+      },
+      {
+        "name": "virtio",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -c /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+        ]
+      }
+    ],
+    "aot_vmlinux": "/workspaces/rung1-inputs/01-minimal-matched/aot.vmlinux",
+    "export_transport": "serial"
+  },
+  "native_source_root": "/workspaces/aotinit-inputs/source",
+  "inventory_source_root": "aotinit-inputs/source",
+  "kernel_identity": "Retained modified Linux 7.1.8 source base ea90a38f04a0c4ba64b53e93e6501d4cf06a4474 plus producer-recorded native catalogue and trusted KOperation descriptor repairs; exact guest identities remain in paired raw KVM outputs. No clean kernel commit is asserted for this snapshot.",
+  "compiler_identity": "IMAGE compiler-matched built from committed5c91 source; current configured startup receipts only; full source compile remains pending.",
+  "input_scope": "Native24/source matching set; supplied startup compiled bodies only; full configured ELF denominator; stage metrics remain unknown where receipts are missing.",
+  "live_evidence": "No completed live publication/restore receipt for this AOT image has been supplied; live-replaceable remains unknown.",
+  "intake": "Operator-approved stage publication and runtime comparison, matching startup milestone; full rung incomplete.",
+  "export_records": [
+    "/workspaces/rung1-inputs/01-minimal-matched/startup-export/functions.csv"
+  ],
+  "raw_load_diagnostics": "results/rung1-minimal/module-source-export/",
+  "completed_milestones": [
+    "operator-staged-runtime-20261030",
+    "IMAGE-matched-startup-native24"
+  ],
+  "milestone_evidence": "experiments/aot/a3d/rung1/startup-source/analysis.md; IMAGE commit 3022ea4260 records focused unit and paired KVM completion. Parent all-source rung remains open.",
+  "staged": true,
+  "verification_records": [
+    "/workspaces/rung1-inputs/01-minimal-matched/startup-export/functions.csv"
+  ],
+  "runtime": {
+    "kernel_image": "/workspaces/rung1-inputs/01-minimal-matched/native.bzImage",
+    "bundle": "/var/tmp/IMAGE/matched-startup-prepared/export",
+    "loader": "/workspaces/LIVEAOT-inputs/build/image-link",
+    "files": {
+      "image/object-0.o": "/var/tmp/IMAGE/matched-startup-prepared/0_0/program.o",
+      "image/frames-0.tsv": "/var/tmp/IMAGE/matched-startup-prepared/frames-0.tsv",
+      "image/object-1.o": "/var/tmp/IMAGE/matched-startup-prepared/0_1/program.o",
+      "image/frames-1.tsv": "/var/tmp/IMAGE/matched-startup-prepared/frames-1.tsv",
+      "image/object-2.o": "/var/tmp/IMAGE/matched-startup-prepared/1_0/program.o",
+      "image/frames-2.tsv": "/var/tmp/IMAGE/matched-startup-prepared/frames-2.tsv",
+      "image/image.tsv": "/var/tmp/IMAGE/matched-startup-prepared/export/image.tsv"
+    },
+    "workloads": [
+      {
+        "name": "busybox",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-c",
+          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+        ]
+      },
+      {
+        "name": "virtio",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -c /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+        ]
+      }
+    ],
+    "cycles": 1,
+    "memory_mib": 2048,
+    "timeout_seconds": 180,
+    "extra_qemu_args": [
+      "-device",
+      "virtio-serial-pci",
+      "-chardev",
+      "null,id=rungconsole",
+      "-device",
+      "virtconsole,chardev=rungconsole",
+      "-drive",
+      "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on"
+    ],
+    "coverage": "configured matched native24; every supplied startup compiled body; full-LTO receipts pending"
+  }
+}

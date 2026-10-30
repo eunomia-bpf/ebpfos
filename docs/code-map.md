@@ -2628,7 +2628,7 @@ python3 -m tools.eval enters cli.py and dispatches commands.py handlers. measure
 | cli.py | [tools/eval/cli.py](../tools/eval/cli.py) | Dispatch evaluation subcommands to their library handlers while preserving their execution context. |
 | commands.py | [tools/eval/commands.py](../tools/eval/commands.py) | Register evaluation and baseline subcommands and their library handlers. |
 | conftest.py | [tools/eval/conftest.py](../tools/eval/conftest.py) | Use the eval libraries' command-line module names in pytest too. |
-| measure.py | [tools/eval/measure.py](../tools/eval/measure.py) | Prepare the configured measurement, boot the AOT image and compare it with native Linux. |
+| measure.py | [tools/eval/measure.py](../tools/eval/measure.py) | Publish definition, compilation and upstream-admission stages; compare AOT and verifier-first runtime paths with native Linux through the shared tools. |
 | ptview.py | [tools/eval/ptview.py](../tools/eval/ptview.py) | Run and extract the focused L8 KVM comparison; raw output stays in results/. |
 | ptview_pcid.py | [tools/eval/ptview_pcid.py](../tools/eval/ptview_pcid.py) | L8b capability-labelled microbenchmarks and concurrent read(2) controls. Uses the existing evaluation text reader through an import alias. |
 | refusals.py | [tools/eval/refusals.py](../tools/eval/refusals.py) | Inventory refusal diagnostics and match them to retained function failures. Uses the existing evaluation text reader through an import alias. |

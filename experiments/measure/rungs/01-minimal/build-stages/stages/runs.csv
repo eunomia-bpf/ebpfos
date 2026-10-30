@@ -1,0 +1,2 @@
+run,status,definitions,compiled,running_ebpf_from_boot,verified,live_replaceable,native,step_seconds,raw
+definitions,definitions,22743,,,,,,2.7137613939121366,/workspaces/repository/results/measure-staged-ladder-20261030/01-minimal-measurement

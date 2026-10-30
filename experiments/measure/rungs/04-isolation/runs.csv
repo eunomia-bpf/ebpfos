@@ -1,0 +1,2 @@
+run,status,definitions,compiled,running_ebpf_from_boot,verified,live_replaceable,native,step_seconds,raw
+2026-10-30,passed,30046,,,,,,5.736744150519371,results/measure-native-stages-20261030/04-isolation

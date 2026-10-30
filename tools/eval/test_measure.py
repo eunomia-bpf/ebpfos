@@ -187,6 +187,30 @@ class Measurement(unittest.TestCase):
             self.assertEqual(calls[:3],[['tinyconfig'],['merge-shared-fragments'],['olddefconfig']])
             self.assertEqual((p/'inputs/minimal/kernel.config').read_text(),'resolved config\n')
 
+    def test_each_rung_compiles_every_module_and_verifier_failure_does_not_stop_next_rung(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);(p/'kernel.config').write_text('CONFIG_64BIT=y\n')
+            (p/'modules.json').write_text(json.dumps(['lto.bc','startup.bc']))
+            rungs=[dict(name=name,native_config=str(p/'kernel.config'),native_vmlinux='native',commands={},source_modules=str(p/'modules.json'),inventory_tool='split',compiler='compiler',census=str(p/name),post_compile={'verification':['load']},verification_records=['loads.csv']) for name in ['first','second']]
+            recipe=p/'config.json';recipe.write_text(json.dumps(dict(source='source',work=str(p/'build'),inputs=str(p/'inputs'),raw='raw',rungs=rungs)))
+            compiles=[]
+            def execute(raw,stage,argv,**options):
+                if '-source-inventory-' in stage:
+                    target=Path(argv[argv.index('--out')+1]);target.mkdir(parents=True)
+                    (target/'functions.tsv').write_text('id\tfunction\n0\tf\n')
+                if stage.endswith('-compile'):compiles.append(argv)
+                if stage=='first-verification':raise RuntimeError('real verifier transport failure')
+            with patch.object(measure,'ROOT',p),patch.object(measure,'run_step',side_effect=execute),patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]),patch.object(measure,'measure'):
+                self.assertEqual(measure.prepare_ladder(recipe),1)
+            self.assertEqual(len(compiles),2)
+            for argv in compiles:
+                self.assertEqual([argv[i+1] for i,v in enumerate(argv) if v=='--source'],['lto.bc','startup.bc'])
+            first=json.loads((p/'inputs/first/preparation.json').read_text())
+            second=json.loads((p/'inputs/second/preparation.json').read_text())
+            self.assertEqual(first['stage'],'verification')
+            self.assertIn('transport failure',first['error'])
+            self.assertEqual(second['status'],'prepared')
+
     def test_interrupted_rung_preparation_retains_its_active_stage(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory);work=p/'build';inputs=p/'inputs'
@@ -317,6 +341,76 @@ class Measurement(unittest.TestCase):
             self.assertEqual(by_name['backend']['compiled'],0)
             self.assertEqual(by_name['unattempted']['compiled'],'')
             self.assertIn('unsupported LLVM opcode',by_name['backend']['compiler_cause'])
+
+    def test_build_verdicts_are_published_before_boot_and_survive_boot_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory)
+            (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')
+            (p/'compilation.json').write_text(json.dumps([dict(function='f',stage='compiled')]))
+            (p/'loads.csv').write_text('function,load_tier\nf,verified\n')
+            config=dict(staged=True,definitions=str(p/'definitions.tsv'),census=str(p),
+                        native_vmlinux='native',verification_records=str(p/'loads.csv'),
+                        boot=dict(aot_vmlinux='aot'))
+            def step(raw,stage,*args,**kwargs):
+                if stage=='boot':
+                    checkpoint=p/'today/stages/verification.csv'
+                    summary={r['metric']:r['value'] for r in csv.DictReader(checkpoint.open()) if r['record']=='summary'}
+                    self.assertEqual(summary['verified'],'1')
+                    self.assertEqual(summary['running_ebpf_from_boot'],'')
+                    raise RuntimeError('boot unavailable')
+            with patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]),patch.object(measure,'run_step',side_effect=step):
+                self.assertEqual(measure.measure(config,p/'today.csv',p/'raw'),1)
+            self.assertTrue((p/'today/stages/compilation.csv').exists())
+            self.assertTrue((p/'today/stages/verification/result.json').exists())
+
+    def test_verifier_rejection_is_trusted_before_boot_and_backend_failure_is_native(self):
+        definitions=[dict(id=n,function=n) for n in ['good','trusted','backend']]
+        compiled={n:dict(compiled=n!='backend',compiler_stage='codegen') for n in ['good','trusted','backend']}
+        rows=list(measure.definition_rows(definitions,compiled,[dict(function='good',tier='verified'),
+                  dict(function='trusted',tier='trusted')],{},admitted=True))
+        self.assertEqual([r['tier'] for r in rows],['verified','trusted','native'])
+        summary={r['metric']:r['value'] for r in measure.summary_rows(rows,'verified')}
+        self.assertEqual(summary['verified'],1)
+        self.assertEqual(summary['native'],1)
+        self.assertEqual(summary['running_ebpf_from_boot'],'')
+        self.assertEqual(summary['live_replaceable'],'')
+
+    def test_runtime_path_counts_publication_only_after_shared_workload_comparison(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);(p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')
+            (p/'compilation.json').write_text(json.dumps([dict(function='f',stage='compiled')]))
+            (p/'preparation.json').write_text(json.dumps(dict(inventory=[str(p/'definitions.tsv')])))
+            (p/'files.json').write_text(json.dumps({'object.o':'/source/body.o','frames.tsv':'/source/frames.tsv'}))
+            config=dict(staged=True,definitions_manifest=str(p/'preparation.json'),census=str(p),native_vmlinux='native',runtime=dict(cycles=1,files_manifest=str(p/'files.json')))
+            def step(raw,stage,*args,**kwargs):
+                if stage=='runtime':
+                    forwarded=json.loads((raw/'runtime.json').read_text())
+                    self.assertEqual(forwarded['files'],{'image/object.o':'/source/body.o','image/frames.tsv':'/source/frames.tsv'})
+                    folder=raw/'runtime/linked';folder.mkdir(parents=True)
+                    receipt=dict(returncode=0,functions=[dict(function='f',tier='trusted',copies=[dict(load=dict(publication=dict(published=True,restored=True)))])])
+                    (folder/'tiers.json.gz').write_bytes(gzip.compress(json.dumps(receipt).encode()))
+            with patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]),patch.object(measure,'run_step',side_effect=step),patch.object(measure,'compare_stderr') as comparison:
+                self.assertEqual(measure.measure(config,p/'today.csv',p/'raw'),0)
+                self.assertTrue(comparison.call_args.kwargs['runtime'])
+                self.assertEqual(comparison.call_args.args[1],p/'raw/runtime')
+            rows=list(csv.DictReader((p/'today/stages/runtime.csv').open()))
+            self.assertEqual(next(r['value'] for r in rows if r['metric']=='running_ebpf_runtime'),'1')
+            self.assertEqual(next(r['value'] for r in rows if r['metric']=='live_replaceable'),'')
+
+    def test_runtime_failure_does_not_suppress_aot_and_sets_command_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);(p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')
+            (p/'compilation.json').write_text(json.dumps([dict(function='f',stage='compiled')]))
+            config=dict(staged=True,definitions=str(p/'definitions.tsv'),census=str(p),native_vmlinux='native',runtime={},boot=dict(aot_vmlinux='aot'))
+            config['runtime']=dict(cycles=1)
+            def step(raw,stage,*args,**kwargs):
+                if stage=='runtime':raise RuntimeError('runtime publication unsupported')
+            with patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]),patch.object(measure,'run_step',side_effect=step) as run,patch.object(measure,'compare_stderr'),patch.object(measure,'image_tiers',return_value=[dict(function='f',tier='trusted')]):
+                self.assertEqual(measure.measure(config,p/'today.csv',p/'raw'),1)
+                self.assertIn('boot',[c.args[1] for c in run.call_args_list])
+            receipt=json.loads((p/'today/result.json').read_text())
+            self.assertEqual(receipt['status'],'passed')
+            self.assertEqual(receipt['runtime_status'],'failed')
 
     def test_missing_image_placement_keeps_running_and_native_totals_unknown(self):
         rows = list(measure.definition_rows([dict(id='0',function='f')],

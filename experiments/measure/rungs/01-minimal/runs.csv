@@ -1,3 +1,5 @@
 run,status,definitions,compiled,running_ebpf_from_boot,verified,live_replaceable,native,step_seconds,raw
 2026-10-30,failed,20580,,,,,,8.829556454904377,results/measure-startup-aot-20261030/01-minimal
 2026-10-30-02,passed,20580,,3,0,,20577,13.625055903568864,results/measure-startup-pic-aot-20261030/01-minimal
+2026-10-30-03,passed,22743,,,,,,3.549752955324948,results/measure-native-stages-20261030/01-minimal
+build-stages,passed,22743,,,,,,2.7137613939121366,/workspaces/repository/results/measure-staged-ladder-20261030/01-minimal-measurement

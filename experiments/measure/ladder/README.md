@@ -126,3 +126,28 @@ the older measured startup inputs. Its native BusyBox/virtio control passes;
 the matching full-source compiler/image handoff remains pending. The existing
 startup measurement recipe is retained until that handoff supplies its actual
 compiler and load records. See the current intake result in [analysis.md](analysis.md).
+
+The operator's stage/runtime update is implemented by the same command.
+`staged` recipes publish definition and compilation snapshots before a boot is
+available; `verification_records` supplies actual upstream load tiers for the
+build-time snapshot. A failed boot keeps those snapshots under `stages/`.
+A `runtime` recipe invokes the existing verifier-first `image-workloads`
+transaction against the same configuration's native kernel. Its six-field
+report uses `running_ebpf_runtime` for the running metric and remains separate
+from the AOT path. Workload stdout/stderr and actual publication receipts are
+required for a positive runtime result. Live replacement remains unknown
+until LIVEAOT supplies its completed counting records.
+
+The current matching startup run has a passing AOT comparison and a failed
+runtime publication (`EOPNOTSUPP` after the actual verifier/trusted retry).
+Both outcomes and the build snapshots are retained in
+[the matching stage report](../rungs/01-minimal-matched/2026-10-30/analysis.md).
+The completed old native preparations have now published their definition
+stages through [prepared-stages.json](prepared-stages.json), using the same
+command. Their incomplete source captures supply no compiler/verifier totals.
+The main ladder recipe uses separate build directories under
+`/workspaces/measure-inputs/builds/<rung>` and IMAGE's committed
+`compiler-matched` tools. Fresh native captures, compilation of every supplied
+module and upstream verification are configured for every rung; boot recipes
+remain ordered by rung. Do not launch a duplicate preparation while the
+recorded current preparation is active.

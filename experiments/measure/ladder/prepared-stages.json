@@ -1,0 +1,29 @@
+{
+  "inputs": "/workspaces/measure-inputs/staged-rungs",
+  "rungs": [
+    {
+      "name": "01-minimal",
+      "measurement": "experiments/measure/rungs/01-minimal/native-input.json"
+    },
+    {
+      "name": "02-network",
+      "measurement": "experiments/measure/rungs/02-network/native-input.json"
+    },
+    {
+      "name": "03-filesystems",
+      "measurement": "experiments/measure/rungs/03-filesystems/native-input.json"
+    },
+    {
+      "name": "04-isolation",
+      "measurement": "experiments/measure/rungs/04-isolation/native-input.json"
+    },
+    {
+      "name": "05-bpf",
+      "measurement": "experiments/measure/rungs/05-bpf/native-input.json"
+    },
+    {
+      "name": "06-full",
+      "measurement": "experiments/measure/rungs/06-full/native-input.json"
+    }
+  ]
+}

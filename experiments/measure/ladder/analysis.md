@@ -248,6 +248,64 @@ new full-source compilation and matching image; the default measurement
 recipe continues to describe the separately published startup attempt until
 that handoff is ready. No clean kernel/source identity is asserted.
 
+The operator subsequently authorized publication at completed stages, the
+runtime transaction path beside AOT, and compilation/verification across the
+whole ladder before its ordered boot comparisons. The same measurement module
+now writes each completed stage through its existing report writer. Build
+admission is reported independently of workload boot; a verifier rejection
+followed by trusted admission stays trusted. A later runtime or AOT failure
+cannot erase the compilation/verification snapshot. Missing original-source
+or admission records remain unknown.
+
+The existing `image-workloads` runtime transaction consumes every supplied
+matching startup object, on native24. It reaches the upstream verifier, which
+rejects the native sequence for the verified tier, and retries trusted. The
+transaction then returns `EOPNOTSUPP` during linking, before its workload. This
+supplies no runtime running total and is not a compiler/JIT native verdict.
+The actual failure and owner stderr are retained under
+`results/measure-staged-runtime-matched-20261030/runtime/`. LIVEAOT owns the
+replacement mechanisms and the counting-record contract; no live capability
+is inferred from a successful load or a target catalogue.
+
+Separate AOT boots of native24 and startup AOT25 match BusyBox and virtio
+stdout and stderr. Actual Linux7.1.8 clang/LLD18.1.3 identities, serial logs,
+launch commands, image hashes, result archives and comparisons are retained
+under `results/measure-staged-runtime-matched-20261030/boot/`. Native24 was
+built18:34:45UTC, AOT25 at19:02:53UTC; each guest uses four CPUs and2GiB RAM.
+The [matching report](../rungs/01-minimal-matched/2026-10-30/analysis.md) and
+its compilation, verification and runtime snapshots publish the six fields
+and per-definition rows for each path. Its AOT result passes, runtime result
+fails, and the command returns failure overall. Compiler/verifier totals for
+the unattempted full source remain unknown. The new denominator belongs to
+native24/AOT25, and is not used to claim a causal delta against source8.
+
+All completed original native preparation denominators also have stage
+reports, produced by `measure --ladder prepared-stages.json`, under each rung.
+Those original source inventories were incomplete; these reports publish
+only the available definition stage. Isolation and BPF still share a resolved
+configuration and are not distinct completed ladder configurations. The
+current main ladder recipe starts fresh native captures through the existing
+shared builder, retains a separate expanded build for each rung, compiles all
+manifest modules with IMAGE's committed compiler tools, and invokes shared
+packaging, pools/binding and upstream KVM export. No compiler, verifier, JIT,
+entry-replacement or image mechanism is developed here. The new source capture
+is needed because the old modules cannot supply actual C bodies. Compiler
+inputs needed for later packaging remain durable workspace inputs. The
+initial preparation orchestration was interrupted to integrate the complete
+stage recipe; partial Kbuild objects and raw logs remain for ordinary reuse,
+without an assigned compiler, verifier or execution verdict.
+
+| Stage/runtime update check | Result |
+|---|---|
+| Completed original native definition stages across the ladder | Published by the same command, with unavailable later stages unknown |
+| Compilation and build-admission snapshots before boot | Retained with per-definition rows |
+| Matching native24/startup AOT25 BusyBox and virtio | Real paired KVM stdout/stderr parity passes |
+| Same startup bodies through the runtime transaction | Actual upstream load/retry then unsupported publication; running unknown |
+| Runtime failure beside a passing AOT path | Both outcomes retained; command reports overall failure |
+| Every module compiled and later rungs continue after a verifier-stage failure | Focused regression passes |
+| Full-source ladder compilation and upstream verification | Active preparation; no completion claim |
+| Live-replaceable | Unknown, awaiting LIVEAOT's completed record contract |
+
 Conclusion: native input intake and each recipe's native ELF inventory and
 denominator are prepared through the existing command. Complete original-source
 capture for the preparation builds remains an IMAGE issue. The matching

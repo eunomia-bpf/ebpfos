@@ -1,0 +1,10 @@
+{
+  "status": "definitions",
+  "stage": "definitions",
+  "error": "",
+  "raw": "/workspaces/repository/results/measure-staged-ladder-20261030/01-minimal-measurement",
+  "definition_image": "/workspaces/measure-inputs/staged-rungs/01-minimal/native.vmlinux",
+  "step_seconds": 2.7137613939121366,
+  "completed_items": [],
+  "timestamp": "2026-10-30T19:32:50.127236+00:00"
+}

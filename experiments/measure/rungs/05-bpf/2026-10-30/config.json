@@ -1,0 +1,13 @@
+{
+  "staged": true,
+  "measurement_rung": "05-bpf",
+  "definitions": "/workspaces/measure-inputs/rungs/05-bpf/source-inventory/functions.tsv",
+  "census": "/workspaces/measure-inputs/rungs/05-bpf/compiled",
+  "native_vmlinux": "/workspaces/measure-inputs/rungs/05-bpf/vmlinux",
+  "completed_milestones": [
+    "operator-staged-native-inventories-20261030"
+  ],
+  "input_scope": "Completed original native preparation for this configuration. Source capture was incomplete; no compilation or verifier outcome is inferred. Fresh complete source build/compile is active through the main ladder recipe.",
+  "native_source_root": "/workspaces/aotinit-inputs/source",
+  "inventory_source_root": "aotinit-inputs/source"
+}
