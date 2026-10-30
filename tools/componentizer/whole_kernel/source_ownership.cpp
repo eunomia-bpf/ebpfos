@@ -42,7 +42,7 @@ static int read(StringRef path, bool layouts) {
     std::set<std::string> emitted;
     for (auto *type : finder.types()) {
       auto *record = dyn_cast<DICompositeType>(type);
-      if (!record || record->getName().empty() || record->isForwardDecl() ||
+      if (!record || record->isForwardDecl() ||
           (record->getTag() != dwarf::DW_TAG_structure_type &&
            record->getTag() != dwarf::DW_TAG_class_type &&
            record->getTag() != dwarf::DW_TAG_union_type)) continue;
@@ -55,6 +55,7 @@ static int read(StringRef path, bool layouts) {
                 {"tag", int64_t(member->getTag())}, {"offset", int64_t(member->getOffsetInBits())},
                 {"size", int64_t(member->getSizeInBits())}});
       json::Object layout{{"name", record->getName()}, {"tag", int64_t(record->getTag())},
+          {"file", record->getFilename()}, {"line", int64_t(record->getLine())},
           {"size", int64_t(record->getSizeInBits())}, {"align", int64_t(record->getAlignInBits())},
           {"members", std::move(members)}};
       std::string signature = formatv("{0}", json::Value(std::move(layout))).str();

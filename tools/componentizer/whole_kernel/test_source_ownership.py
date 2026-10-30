@@ -33,10 +33,10 @@ def main():
   # file checksum. Compare the compiled layouts, never today's header.
   header=root/'shape.h';consumer=root/'consumer.c'
   consumer.write_text('#include "shape.h"\nlong field(struct shape *p){return p->value;}\n')
-  header.write_text('struct shape { long first; long value; };\n')
+  header.write_text('struct shape { union { long first; }; long value; };\n')
   before_layout=root/'before-layout.bc';after_layout=root/'after-layout.bc'
   subprocess.run(['clang-18','-O0','-g','-emit-llvm','-c',consumer,'-o',before_layout],check=True)
-  header.write_text('struct shape { long first; long added[3]; long value; };\n')
+  header.write_text('struct shape { union { long first; }; long added[3]; long value; };\n')
   subprocess.run(['clang-18','-O0','-g','-emit-llvm','-c',consumer,'-o',after_layout],check=True)
   owners=[json.loads(subprocess.check_output([tool,path],text=True)) for path in [before_layout,after_layout]]
   assert owners[0]['source_checksum']==owners[1]['source_checksum']
@@ -46,6 +46,9 @@ def main():
   after_shape=next(r for r in layouts(after_layout) if r['name']=='shape')
   assert before_shape['size']==128 and after_shape['size']==320
   assert before_shape['members'][-1]['offset']==64 and after_shape['members'][-1]['offset']==256
+  anonymous=next(r for r in layouts(before_layout) if not r['name'])
+  assert anonymous['members'][0]['name']=='first' and anonymous['size']==64
+  assert Path(anonymous['file']).name=='shape.h' and anonymous['line']==1
   assert layouts(before_layout)==layouts(before_layout)
   both=list(map(json.loads,subprocess.check_output([str(tool),str(unit),str(root/'fresh.bc')],text=True).splitlines()))
   assert {(r['input'],r['function']) for r in both}=={

@@ -512,7 +512,10 @@
     "unit": "results/section/source-layout-reader-unit.log",
     "kvm": "results/section/source-layout-reader-kvm",
     "diagnosis": "results/section/boot-rdinit-probe",
-    "basis": "Compiled-layout inspection diagnosed stale retained task fields despite identical C checksums. Diagnostic layouts do not prove equivalence. Regenerate all current configured native IR definitions through the existing compiler, rather than selecting bodies by checksum or a type fingerprint."
+    "basis": "Compiled-layout inspection diagnosed stale retained task fields despite identical C checksums. Diagnostic layouts do not prove equivalence. Regenerate all current configured native IR definitions through the existing compiler, rather than selecting bodies by checksum or a type fingerprint.",
+    "origins": "Record diagnostics include anonymous composites and source file/line so imported native descriptions are distinguishable from retained source descriptions. Diagnostic only; the configured rebuild does not use layout equality as an admission or reuse gate.",
+    "origin_unit": "results/section/source-layout-origin-unit.log",
+    "origin_kvm": "results/section/source-layout-origin-kvm"
   },
   "configured_cohort_refresh": {
     "source": "/workspaces/SECTION-inputs/changed-source/source.bc",

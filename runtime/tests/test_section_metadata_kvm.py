@@ -83,7 +83,7 @@ def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path):
     versions = []
     reader = build('whole_kernel/source_ownership.cpp')
     for label, declaration in [('old', 'unsigned long first,value;'),
-                                ('current', 'unsigned long first,added[3],value;')]:
+                                ('current', 'unsigned long first; union {unsigned long added[3];}; unsigned long value;')]:
         header.write_text('struct header_record {'+declaration+'};\n')
         bitcode = tmp_path/(label+'.bc')
         subprocess.run([*flags, '-emit-llvm', '-c', source, '-o', bitcode], check=True)
@@ -94,6 +94,7 @@ def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path):
     assert versions[0][0]['source_checksum'] == versions[1][0]['source_checksum']
     assert versions[0][1]['members'][-1]['offset'] == 64
     assert versions[1][1]['members'][-1]['offset'] == 256
+    assert Path(versions[1][1]['file']).name == 'layout.h'
     native, lowered, load, obj = (tmp_path/name for name in
         ('native.o', 'lowered.bc', 'load.bc', 'program.o'))
     subprocess.run([*flags, '-c', source, '-o', native], check=True)
@@ -107,9 +108,9 @@ def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path):
     link(native, linked, tmp_path/'tiers.csv', replacements=entries)
     execute_pair(tmp_path, output, kernel, native, linked, r'''
 #include <stdio.h>
-struct header_record {unsigned long first,added[3],value;};
+struct header_record {unsigned long first;union {unsigned long added[3];};unsigned long value;};
 extern unsigned long section_header_layout(struct header_record *);
-int main(void){struct header_record value={1,{2,3,4},29};
+int main(void){struct header_record value={.first=1,.added={2,3,4},.value=29};
  if(section_header_layout(&value)!=29)return 1;
  puts("refreshed header layout matches current native fields");return 0;}
 ''')
