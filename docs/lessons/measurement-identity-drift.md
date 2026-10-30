@@ -1084,3 +1084,27 @@ hard hrtimer controls execute the verified bodies, preserve the Native caller's
 resources and restore the original entries. This is a fixture binding repair,
 not an ABI or verifier rule change. Failed and passing evidence is retained in
 `results/formal-f8/`; the finished item uses `experiments/formal-f8/analysis.md`.
+
+MEASURE's October 29 full tests ran across live assembly-test edits. The saved
+trace renders `AssertionError: 0 == 0` beside a current `assertEqual(..., 0)`
+line because the worker had loaded the preceding `assertNotEqual` code object.
+The current assembly controls pass in fresh processes. A later run also hit
+libbpf's new `BPF_BTF_SOURCE` use before all header views agreed; its current
+library build succeeds. Preserve those failures without interpreting the
+current source line as the code that executed. Logs and focused replays are
+under `results/measure-development/`; the completed check and fresh replays
+are recorded with `experiments/measure/2026-10-29/analysis.md`.
+The next parallel validation saw test_entry_instruction_formats.py disappear
+between pytest-xdist workers' collection, so their node lists differed.
+MEASURE switched the host run to one collector; no production code or foreign
+test was changed to work around that collection race.
+
+The later combined check again loaded an older native-contract expected set
+(including weak_reader); the current control passes alone. Its private-holder
+publication failure does reproduce against current files, so live edits do
+not explain every failure. Keep the full failure and a fresh replay, and hand
+the reproducible disagreement to the owner. MEASURE's completed diagnostics
+and validation details are in experiments/measure/2026-10-29/validation.json;
+the required full make test is still failing and M1 remains open. The
+command step lands with passing focused unit and KVM comparison controls;
+the failed full check and its cause remain explicit in the owner handoff.

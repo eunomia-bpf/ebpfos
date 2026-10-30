@@ -1,5 +1,9 @@
 # W2: complete prepared source entry transaction
 
+Measurement status: **diagnostic**. This after-boot entry transaction does
+not establish AOT execution from boot. See
+[measurement.md](../../../docs/measurement.md).
+
 W2 is complete for the configured source image. The code is merged, `make test`
 passes, and the full entry transaction works in KVM. One L1 `bpf_link` publishes
 all 2,639 prepared native entry points. BusyBox runs while they are installed;

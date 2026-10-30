@@ -1,0 +1,6 @@
+{
+  "old_bindings": "experiments/wk-whole-kernel/link-census/20261026T031352Z/in-place-names.csv",
+  "component_functions": "results/extract/component-census/per-function.jsonl.gz",
+  "components": "results/extract/component-census/per-component.jsonl.gz",
+  "w2": "results/extract/w2-kvm-entry/linked/tiers.json.gz"
+}

@@ -1,0 +1,63 @@
+{
+  "files": {
+    "low-level": "/workspaces/wk-inputs/w3/low-level"
+  },
+  "workloads": [
+    {
+      "name": "busybox",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+      ]
+    },
+    {
+      "name": "syscalls",
+      "argv": [
+        "/low-level",
+        "syscall"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 32769,
+      "unit": "ns/syscall-workload-operation"
+    },
+    {
+      "name": "page-faults",
+      "argv": [
+        "/low-level",
+        "page-fault"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "context-switches",
+      "argv": [
+        "/low-level",
+        "context-switch"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "memory_mib": 2048,
+  "timeout_seconds": 180,
+  "native_image": "/workspaces/aotlink-inputs/census-pilot/native.bzImage",
+  "aot_image": "/workspaces/aotlink-inputs/census-pilot/aot.bzImage",
+  "aot_vmlinux": "/workspaces/aotlink-inputs/census-pilot/aot.vmlinux",
+  "tiers_csv": "/workspaces/aotlink-inputs/census-pilot/tiers.csv",
+  "mode": "jit",
+  "cycles": 1
+}

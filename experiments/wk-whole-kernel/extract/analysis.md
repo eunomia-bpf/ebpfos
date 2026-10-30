@@ -1,5 +1,9 @@
 # EXTRACT: complete W2 source extraction
 
+Measurement status: **diagnostic**. The component census and W2 transaction
+below do not measure an AOT image executing from boot. See
+[the measurement definitions](../../../docs/measurement.md).
+
 **Extraction refusals are zero.** All 8,358 formerly refused components now extract successfully. A fresh full-catalog compilation also records no extraction refusals. The W2 transaction and the requested component census both completed in real KVM.
 
 | Completed measurement | Verified source functions | Trusted source functions | Native source functions |

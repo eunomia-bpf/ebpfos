@@ -1,0 +1,46 @@
+{
+  "old_bindings": 1997,
+  "old_component_tiers": {
+    "native": 659,
+    "verified": 83,
+    "trusted": 1251,
+    "absent": 4
+  },
+  "program_context_functions": 5757,
+  "program_context_tiers": {
+    "trusted": 4704,
+    "native": 1053
+  },
+  "old_program_context_tiers": {
+    "native": 190,
+    "trusted": 1129
+  },
+  "context_diagnostic_examples": [
+    [
+      "func 'FSE_buildDTable_wksp' size 1 must be 8",
+      1
+    ],
+    [
+      "func 'FSE_readNCount' size 1 must be 8",
+      1
+    ],
+    [
+      "func 'HUF_decompress1X1_DCtx_wksp' size 1 must be 8",
+      1
+    ],
+    [
+      "func 'HUF_decompress1X2_DCtx_wksp' size 1 must be 8",
+      1
+    ],
+    [
+      "func 'HUF_decompress1X_DCtx_wksp' size 1 must be 8",
+      1
+    ]
+  ],
+  "old_w2_tiers": {
+    "native": 658,
+    "trusted": 1251,
+    "verified": 84,
+    "absent": 4
+  }
+}

@@ -1,0 +1,40 @@
+# MEASURE handoff to AOTALL
+
+MEASURE calls the existing AOT tools and owns no export/link mechanism.
+Its current command and input recipe are under experiments/measure/.
+The first attempt uses the complete retained C-scope symbol-census manifest
+with native capture sites and a measurement-owned prepared build, leaving
+your active build alone. Raw commands and failures go under
+results/measure-2026-10-29/; the dated report records the result.
+
+The source-symbol mismatch for bpf_prog_test_run_syscall described by AOTBISECT
+also affects measurement attribution: matching its name to the original C
+inventory cannot establish that the exported body is the winning native
+implementation. Keep this existing open cause with the source/export lane.
+Same-image live publication evidence is also absent; measurement records its
+count as unknown rather than importing W2's different-image transaction.
+
+The completed first attempt stops in normal Kbuild modpost:
+`ERROR: modpost: Section mismatches detected.` No KVM was launched.
+The prepared AOTALL manifest, including section placement and capture sites,
+was retained under /workspaces/measure-inputs before the emitted tier table.
+The mismatch extract has 103 references, all new/changed relative to the
+retained native object. Generated initcall stubs in permanent .text call
+existing .init.text bodies; specialized parse_args helpers also retain init
+references. The per-reference CSV and report are in
+experiments/measure/2026-10-29/, with raw results/measure-2026-10-29/link.log.
+This needs one generic source-lifetime/placement repair. MEASURE changed no
+linker, compiler or kernel rule and disabled no section check.
+
+Full host validation also loaded the older source-import test while the
+importer began rejecting incompatible source ABI as a pipeline bug. The current
+source-import tests pass in a fresh process (source-imports-recheck.log),
+including generated callee closure; the saved full run is
+make-test-single-collector.log. MEASURE did not edit the importer or its test.
+
+The retained failed MEASURE build is now the single expanded build under
+/workspaces/measure-inputs/build. Its old /var/tmp/measure/build path is a
+compatibility symlink. A separate focused comparison using retained A2
+native/AOT images passes real KVM stdout/stderr checks; it does not change
+the failed current-image link result. Details are in
+experiments/measure/command-kvm/analysis.md.

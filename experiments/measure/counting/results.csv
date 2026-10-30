@@ -1,0 +1,13 @@
+population,tier,functions
+old_component_tiers,native,659
+old_component_tiers,verified,83
+old_component_tiers,trusted,1251
+old_component_tiers,absent,4
+old_w2_tiers,trusted,1251
+old_w2_tiers,native,658
+old_w2_tiers,verified,84
+old_w2_tiers,absent,4
+program_context_tiers,trusted,4704
+program_context_tiers,native,1053
+old_program_context_tiers,trusted,1129
+old_program_context_tiers,native,190

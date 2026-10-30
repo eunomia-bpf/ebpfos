@@ -1,0 +1,41 @@
+{
+  "command": "make -j2 test",
+  "python": "/workspaces/verify3-inputs/test-venv/bin/python",
+  "pytest_options": "-n 4 --dist=loadscope --basetemp=/var/tmp/measure/combined-tests",
+  "lit_jobs": 4,
+  "lit": "env -u PYTEST_ADDOPTS /workspaces/verify3-inputs/test-venv/bin/python -c \"from lit.main import main; main()\"",
+  "full_result": "failed",
+  "returncode": 2,
+  "host": {
+    "failed": 2,
+    "passed": 1902,
+    "skipped": 47,
+    "seconds": 1181.54
+  },
+  "compiler": {
+    "passed": 364,
+    "unsupported": 198,
+    "seconds": 1678.62
+  },
+  "full_log": "results/measure-development/make-test-combined.log",
+  "replay": {
+    "failed": 1,
+    "passed": 1,
+    "seconds": 37.02,
+    "log": "results/measure-development/combined-failures-recheck.log"
+  },
+  "current_failure": "runtime/tests/test_private_layout_users.py::test_private_layout_member_publishes_each_holder",
+  "measurement_controls": {
+    "passed": 17,
+    "log": "results/measure-development/command-controls-current.log"
+  },
+  "owner_note": "experiments/v-linking/measure-test-handoff.md",
+  "m1_status": "in_progress: full host check and current-image AOT link remain open",
+  "focused_kvm": {
+    "status": "passed",
+    "seconds": 20.71478803548962,
+    "raw": "results/measure-command-kvm-20261030",
+    "config": "experiments/measure/command-kvm/config.json",
+    "report": "experiments/measure/command-kvm/analysis.md"
+  }
+}

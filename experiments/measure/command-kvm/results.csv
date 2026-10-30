@@ -1,0 +1,6 @@
+check,workload,stdout,stderr,verdict,seconds,raw
+paired output,busybox,passed,passed,passed,,results/measure-command-kvm-20261030/boot
+paired output,syscalls,passed,passed,passed,,results/measure-command-kvm-20261030/boot
+paired output,page-faults,passed,passed,passed,,results/measure-command-kvm-20261030/boot
+paired output,context-switches,passed,passed,passed,,results/measure-command-kvm-20261030/boot
+complete comparison,,,,passed,20.71478803548962,results/measure-command-kvm-20261030
