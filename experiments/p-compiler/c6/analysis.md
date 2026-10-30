@@ -7,6 +7,7 @@ lowering, while the existing x86 JIT and AOT exporter preserve its bytes,
 register bindings, goto edges, sections and relocations?
 Do the native and JIT comparisons also start from equivalent initialized
 x87/MXCSR contexts when an asm-goto edge leaves caller-clobbered state?
+Does the load retain the compiler's actual function and stack-layout records?
 
 ## Setup
 
@@ -197,10 +198,20 @@ disproved that expectation and it was removed. The final unit checks the input
 binding, source instruction and goto target transport. No producer or JIT
 cleanup rule is changed. The context helpers remain test setup.
 
+The same test runner now compiles with debug information and loads the BTF
+from the resulting object. It uses the emitted function IDs and stack-layout
+tags instead of manufacturing a replacement prototype. This makes the existing
+native-frame contract reach the verifier and JIT for every control. The object
+is sent through the same guest transport as the instructions and native records.
+A host control confirms that a source local requiring alignment retains that
+requirement and the actual compiler frame size in BTF.
+
 ## Results
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| Emitted function and stack-layout BTF, including an aligned source local | Focused unit controls pass | `results/asm/compiler-btf-unit.log` |
+| Existing shared C controls loaded with the compiler's BTF | Native matches trusted JIT; ordinary verifier rejects; full memory, caller state and unload pass | `results/asm/compiler-btf-kvm/run/` |
 | Input-only x87 asm goto in a shared sequential FPU context | Misleading caller-state mismatch; both native and JIT leave an input on the taken edge | `results/asm/x87-input-goto-before-kvm/run/`, `results/asm/x87-input-goto-native-disasm.log` |
 | Initial cleanup assertion | Incorrect expectation, removed after checking native output | `results/asm/x87-input-goto-before-unit.log` |
 | Input/goto transport and existing backend controls | Pass | `results/asm/x87-matching-context-unit.log` |
@@ -294,6 +305,10 @@ native control also hit Clang's high-byte/REX encoding error, retained in
 `fixed-high-fixture-native.log`; it supplies no execution evidence.
 
 ## Limits
+
+The BTF-loader milestone retains the compiler's contracts; it adds no compiler
+admission or frame-alignment implementation. The aligned-local control checks
+object metadata on the host. It does not yet supply aligned-frame KVM evidence.
 
 The matching-context repair is a test-controller change, not a new compiler
 admission or whole-image gain. Linux's existing FPU helpers initialize x87 and
@@ -431,3 +446,5 @@ unit and KVM controls in `results/asm/full-register-name-kvm/`.
 Independent initialized x87/MXCSR contexts also retain native/JIT parity for
 input-only asm goto in `results/asm/x87-matching-context-kvm/`. The previous
 shared-context mismatch required a test repair, with no compiler/JIT change.
+Loading the actual compiler BTF also passes focused unit and KVM controls in
+`results/asm/compiler-btf-kvm/`. Native frame-alignment emission remains open.

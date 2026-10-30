@@ -27,7 +27,7 @@ def build(compiler, kernel_build, output, work):
     subprocess.run(['clang++-18', *flags, '-O0', '-std=c++17',
                     fixture / 'inlineasm_retarget.cpp', '-o', adapter], check=True)
     source, lowered = output / 'native.bc', output / 'bpf.bc'
-    subprocess.run(['clang-18', '-x', 'c', '-O2', '-fno-stack-protector', '-fno-omit-frame-pointer',
+    subprocess.run(['clang-18', '-x', 'c', '-O2', '-g', '-fno-stack-protector', '-fno-omit-frame-pointer',
                     '-fno-asynchronous-unwind-tables', '-emit-llvm', '-c',
                     fixture / 'inlineasm_cases.h', '-o', source], check=True)
     subprocess.run([adapter, source, lowered], check=True)
@@ -63,7 +63,8 @@ def run(inputs, image, output, table):
         raise RuntimeError('less than 6 GiB available before KVM')
     output.mkdir(parents=True, exist_ok=True)
     (output / 'memory.txt').write_text(memory)
-    files = {'check': inputs / 'check', 'control.ko': inputs / 'control.ko'}
+    files = {'check': inputs / 'check', 'control.ko': inputs / 'control.ko',
+             'inputs/compiled.bpf.o': inputs / 'compiled.bpf.o'}
     for path in [inputs / 'entries', inputs / 'records', *inputs.glob('*.insns')]:
         files['inputs/' + path.name] = path
     launch = ('uname -a > /output/uname\n'

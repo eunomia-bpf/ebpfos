@@ -27,26 +27,27 @@ int main(int argc, char **argv)
 {
 	char path[512], name[64]; unsigned int frame; size_t record_size;
 	FILE *manifest; void *records; int device, failed=0;
+	struct btf *btf;
 	if (argc!=2) return 2;
 	setvbuf(stdout,NULL,_IONBF,0);
 	snprintf(path,sizeof(path),"%s/records",argv[1]); records=read_file(path,&record_size);
 	snprintf(path,sizeof(path),"%s/entries",argv[1]); manifest=fopen(path,"r");
 	device=open("/dev/inlineasm_codegen",O_RDWR);
 	if (!records || !manifest || device<0) return 2;
+	snprintf(path,sizeof(path),"%s/compiled.bpf.o",argv[1]);
+	btf=btf__parse_elf(path,NULL);
+	if (libbpf_get_error(btf) || btf__load_into_kernel(btf)) return 2;
 	while (fscanf(manifest,"%63s %u",name,&frame)==2) {
 		char log[32768]={}; size_t size; void *code;
-		struct btf *btf=btf__new_empty(); struct bpf_func_info function={};
+		struct bpf_func_info function={};
 		struct bpf_prog_info info={}; uint32_t length=sizeof(info);
-		int integer=btf__add_int(btf,"unsigned long",8,0), pointer=btf__add_ptr(btf,0);
-		int proto=btf__add_func_proto(btf,integer), fd;
+		int fd;
 		LIBBPF_OPTS(bpf_prog_load_opts,opts,.prog_flags=BPF_F_EBPFOS_COMPONENT|BPF_F_TRUSTED_KERNEL,
 			.log_level=1,.log_buf=log,.log_size=sizeof(log),
 			.trusted_stack_sizes=&frame,.trusted_stack_size_cnt=1,
 			.native_seqs=records,.native_seqs_size=record_size);
-		btf__add_func_param(btf,"context",pointer);
 		snprintf(path,sizeof(path),"inlineasm_case_%s",name);
-		function.type_id=btf__add_func(btf,path,BTF_FUNC_GLOBAL,proto);
-		if (btf__load_into_kernel(btf)) return 2;
+		function.type_id=btf__find_by_name_kind(btf,path,BTF_KIND_FUNC);
 		opts.prog_btf_fd=btf__fd(btf); opts.func_info=&function;
 		opts.func_info_cnt=1; opts.func_info_rec_size=sizeof(function);
 		snprintf(path,sizeof(path),"%s/%s.insns",argv[1],name); code=read_file(path,&size);
@@ -81,8 +82,8 @@ int main(int argc, char **argv)
 		}
 		close(fd);
 next:
-		free(code); btf__free(btf);
+		free(code);
 	}
-	close(device); fclose(manifest); free(records);
+	close(device); fclose(manifest); free(records); btf__free(btf);
 	return failed;
 }

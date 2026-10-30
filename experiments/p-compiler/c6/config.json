@@ -9,16 +9,16 @@
   "kernel_inputs": "/workspaces/asm-inputs/transport",
   "raw": "results/asm",
   "coverage": "MEASURE alone owns whole-image measurement; COMPILER reports focused mechanism controls.",
-  "status": "Native assembly operand and goto controls pass focused unit and native KVM comparisons. The controller now initializes x87/MXCSR separately for each oracle, correcting a shared-context false mismatch. Image integration remains MEASURE work.",
+  "status": "Shared C controls pass native KVM with the compiler-emitted BTF and frame tags, and separate initialized x87/MXCSR contexts. Aligned-frame emission and image integration remain open.",
   "shared_source": "runtime/tests/fixtures/inlineasm_cases.h",
   "unit_environment": {
     "WK_NATIVE_SEQUENCE_CODEGEN": "/workspaces/asm-inputs/build/bpf-codegen"
   },
-  "unit_raw": "results/asm/x87-matching-context-unit.log",
+  "unit_raw": "results/asm/compiler-btf-unit.log",
   "kernel_identity": "Linux 7.1.8+ #3 SMP PREEMPT Fri Oct 30 01:25:40 UTC 2026 x86_64; modified ASMJIT guest, not claimed as a clean source snapshot",
   "kernel_config": "/workspaces/asmjit-inputs/kernel.config",
   "guest": "KVM, host CPU, 4 vCPUs, 2048 MiB, noapic",
-  "kvm_raw": "results/asm/x87-matching-context-kvm",
+  "kvm_raw": "results/asm/compiler-btf-kvm",
   "kvm_command": [
     "python3",
     "-m",
@@ -34,7 +34,7 @@
     "--work",
     "/workspaces/asm-inputs/build/kvm-control",
     "--output",
-    "results/asm/x87-matching-context-kvm",
+    "results/asm/compiler-btf-kvm",
     "--csv",
     "experiments/p-compiler/c6/register-results.csv"
   ],
@@ -152,5 +152,7 @@
   "x87_context_before": "results/asm/x87-input-goto-before-kvm",
   "x87_context_native_disassembly": "results/asm/x87-input-goto-native-disasm.log",
   "x87_context_bad_assertion": "results/asm/x87-input-goto-before-unit.log: pop-on-both-edges expectation contradicted native output and was removed.",
-  "x87_context_scope": "Test harness only. No compiler, JIT, record layout, symbol binding, new admission or image-gain claim. These helpers initialize x87/MXCSR, not every SIMD payload register or arbitrary control state."
+  "x87_context_scope": "Test harness only. No compiler, JIT, record layout, symbol binding, new admission or image-gain claim. These helpers initialize x87/MXCSR, not every SIMD payload register or arbitrary control state.",
+  "compiler_btf_rule": "The existing fixture builder keeps source debug information, sends its compiled object to the same guest and loads its actual BTF/function IDs/frame-layout tags. Handwritten replacement function prototypes are removed.",
+  "compiler_btf_limits": "Host control checks a source aligned local frame contract. This milestone supplies no aligned-frame KVM execution or whole-image gain claim."
 }

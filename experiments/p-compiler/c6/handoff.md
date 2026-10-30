@@ -119,3 +119,10 @@ Raw x87-input-goto-before-kvm/ and native disassembly retain the diagnosis.
 Corrected x87-matching-context-kvm/ passes both paths and prior controls.
 No compiler cleanup rule changes. New rows use register-results.csv because
 the earlier operand-results.csv is near its file-size rule.
+
+The existing runner now builds source debug information and carries the actual
+compiled.bpf.o to the guest. The loader parses its BTF once and uses its emitted
+function IDs and stack-layout tags; handwritten replacement prototypes are
+removed. Existing controls pass native/trusted KVM in compiler-btf-kvm/.
+compiler-btf-unit.log checks a source aligned local's actual frame/alignment
+tag. Aligned-frame execution and emission still need their own focused proof.

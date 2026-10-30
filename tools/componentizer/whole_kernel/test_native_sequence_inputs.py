@@ -6,6 +6,7 @@ import subprocess
 
 import pytest
 from tools.aot.elf import ELF
+from tools.aot.frames import frames
 
 
 def test_equivalent_fixed_scratch_inputs(tmp_path):
@@ -26,3 +27,25 @@ define i64 @equivalent_fixed_scratch(i64 %value) noinline optnone {
     records = next(s.data for s in obj.sections if s.name == '.bpf.native')
     assert struct.unpack_from('<I', records)[0] == 0x3151534e
     assert struct.unpack_from('<H', records, 46)[0] == 1 << 11
+
+
+def test_compiler_stack_contract(tmp_path):
+    compiler = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
+    if not compiler:
+        pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN to the C6 LLVM BPF target')
+    source, ir, output = tmp_path/'aligned.c', tmp_path/'aligned.bc', tmp_path/'aligned.o'
+    source.write_text('''unsigned long aligned(void *context) {
+ unsigned long local __attribute__((aligned(32))) = *(unsigned long *)context;
+ asm volatile("incq %0" : "+m"(local) : : "cc");
+ return local;
+}
+''')
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+                    '-c', source, '-o', ir], check=True)
+    subprocess.run([compiler, '-stack-size-section', ir, '-o', output], check=True)
+    image = ELF(output, machine=247)
+    btf = next(section.data for section in image.sections if section.name == '.BTF')
+    # The actual local extent and required alignment must reach the loader.
+    tag = f'bpf:stack-args:0:0:{frames(output)["aligned"]}:32'.encode() + b'\0'
+    assert tag in btf
+    assert any(section.name == '.bpf.native' for section in image.sections)

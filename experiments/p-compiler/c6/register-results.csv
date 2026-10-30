@@ -1203,3 +1203,605 @@ utc,test,observation,raw
 2026-10-30T13:48:30.783697+00:00,native comparison,compare name=x87_status input=1 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/x87-matching-context-kvm
 2026-10-30T13:48:30.783701+00:00,native comparison,compare name=x87_status input=19 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/x87-matching-context-kvm
 2026-10-30T13:48:30.783705+00:00,native comparison,compare name=x87_status input=1024 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/x87-matching-context-kvm
+2026-10-30T14:00:36.415632+00:00,native comparison,normal name=accumulator_choice rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415656+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415662+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415666+00:00,native comparison,load name=accumulator_choice fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415670+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415674+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415678+00:00,native comparison,compare name=accumulator_choice input=0 enabled=0 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415682+00:00,native comparison,compare name=accumulator_choice input=1 enabled=0 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415686+00:00,native comparison,compare name=accumulator_choice input=19 enabled=0 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415691+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=0 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415695+00:00,native comparison,compare name=accumulator_choice input=0 enabled=1 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415700+00:00,native comparison,compare name=accumulator_choice input=1 enabled=1 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415704+00:00,native comparison,compare name=accumulator_choice input=19 enabled=1 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415708+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=1 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415713+00:00,native comparison,normal name=alternative rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415717+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415721+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415724+00:00,native comparison,load name=alternative fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415728+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415732+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415735+00:00,native comparison,compare name=alternative input=0 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415739+00:00,native comparison,compare name=alternative input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415743+00:00,native comparison,compare name=alternative input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415747+00:00,native comparison,compare name=alternative input=1024 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415751+00:00,native comparison,compare name=alternative input=0 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415758+00:00,native comparison,compare name=alternative input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415764+00:00,native comparison,compare name=alternative input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415768+00:00,native comparison,compare name=alternative input=1024 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415772+00:00,native comparison,normal name=atomic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415776+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415780+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415783+00:00,native comparison,load name=atomic fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415788+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415792+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415795+00:00,native comparison,compare name=atomic input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415799+00:00,native comparison,compare name=atomic input=1 enabled=0 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415803+00:00,native comparison,compare name=atomic input=19 enabled=0 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415807+00:00,native comparison,compare name=atomic input=1024 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415810+00:00,native comparison,compare name=atomic input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415814+00:00,native comparison,compare name=atomic input=1 enabled=1 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415818+00:00,native comparison,compare name=atomic input=19 enabled=1 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415822+00:00,native comparison,compare name=atomic input=1024 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415826+00:00,native comparison,normal name=barrier rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415830+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415834+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415839+00:00,native comparison,load name=barrier fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415843+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415847+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415850+00:00,native comparison,compare name=barrier input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415854+00:00,native comparison,compare name=barrier input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.415858+00:00,native comparison,compare name=barrier input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416025+00:00,native comparison,compare name=barrier input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416031+00:00,native comparison,compare name=barrier input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416035+00:00,native comparison,compare name=barrier input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416039+00:00,native comparison,compare name=barrier input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416044+00:00,native comparison,compare name=barrier input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416048+00:00,native comparison,normal name=binding rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416052+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416056+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416059+00:00,native comparison,load name=binding fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416063+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416067+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416070+00:00,native comparison,compare name=binding input=0 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416074+00:00,native comparison,compare name=binding input=1 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416077+00:00,native comparison,compare name=binding input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416081+00:00,native comparison,compare name=binding input=1024 enabled=0 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416085+00:00,native comparison,compare name=binding input=0 enabled=1 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416089+00:00,native comparison,compare name=binding input=1 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416093+00:00,native comparison,compare name=binding input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416097+00:00,native comparison,compare name=binding input=1024 enabled=1 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416101+00:00,native comparison,normal name=constraint_columns rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416105+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416109+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416112+00:00,native comparison,load name=constraint_columns fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416116+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416120+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416123+00:00,native comparison,compare name=constraint_columns input=0 enabled=0 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416127+00:00,native comparison,compare name=constraint_columns input=1 enabled=0 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416131+00:00,native comparison,compare name=constraint_columns input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416135+00:00,native comparison,compare name=constraint_columns input=1024 enabled=0 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416139+00:00,native comparison,compare name=constraint_columns input=0 enabled=1 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416143+00:00,native comparison,compare name=constraint_columns input=1 enabled=1 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416147+00:00,native comparison,compare name=constraint_columns input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416151+00:00,native comparison,compare name=constraint_columns input=1024 enabled=1 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416155+00:00,native comparison,normal name=cpuid rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416159+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416163+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416166+00:00,native comparison,load name=cpuid fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416170+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416174+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416177+00:00,native comparison,compare name=cpuid input=0 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416181+00:00,native comparison,compare name=cpuid input=1 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416185+00:00,native comparison,compare name=cpuid input=19 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416189+00:00,native comparison,compare name=cpuid input=1024 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416193+00:00,native comparison,compare name=cpuid input=0 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416197+00:00,native comparison,compare name=cpuid input=1 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416201+00:00,native comparison,compare name=cpuid input=19 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416208+00:00,native comparison,compare name=cpuid input=1024 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416212+00:00,native comparison,normal name=double_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416217+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416230+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416233+00:00,native comparison,load name=double_operands fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416237+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416241+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416244+00:00,native comparison,compare name=double_operands input=0 enabled=0 native=2701668720 actual=2701668720 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416248+00:00,native comparison,compare name=double_operands input=1 enabled=0 native=2701668721 actual=2701668721 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416252+00:00,native comparison,compare name=double_operands input=19 enabled=0 native=2701668707 actual=2701668707 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416257+00:00,native comparison,compare name=double_operands input=1024 enabled=0 native=2701669744 actual=2701669744 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416261+00:00,native comparison,compare name=double_operands input=0 enabled=1 native=2701668720 actual=2701668720 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416265+00:00,native comparison,compare name=double_operands input=1 enabled=1 native=2701668721 actual=2701668721 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416269+00:00,native comparison,compare name=double_operands input=19 enabled=1 native=2701668707 actual=2701668707 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416274+00:00,native comparison,compare name=double_operands input=1024 enabled=1 native=2701669744 actual=2701669744 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416278+00:00,native comparison,normal name=exception rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416282+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416286+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416289+00:00,native comparison,load name=exception fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416293+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416297+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416300+00:00,native comparison,compare name=exception input=0 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416304+00:00,native comparison,compare name=exception input=1 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416308+00:00,native comparison,compare name=exception input=19 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416312+00:00,native comparison,compare name=exception input=1024 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416316+00:00,native comparison,compare name=exception input=0 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416320+00:00,native comparison,compare name=exception input=1 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416324+00:00,native comparison,compare name=exception input=19 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416328+00:00,native comparison,compare name=exception input=1024 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416332+00:00,native comparison,normal name=fixed_high_aliases rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416336+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416340+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416343+00:00,native comparison,load name=fixed_high_aliases fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416347+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416351+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416354+00:00,native comparison,compare name=fixed_high_aliases input=0 enabled=0 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416358+00:00,native comparison,compare name=fixed_high_aliases input=1 enabled=0 native=1275594244 actual=1275594244 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416362+00:00,native comparison,compare name=fixed_high_aliases input=19 enabled=0 native=1578768406 actual=1578768406 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416367+00:00,native comparison,compare name=fixed_high_aliases input=1024 enabled=0 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416371+00:00,native comparison,compare name=fixed_high_aliases input=0 enabled=1 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416375+00:00,native comparison,compare name=fixed_high_aliases input=1 enabled=1 native=1275594244 actual=1275594244 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416379+00:00,native comparison,compare name=fixed_high_aliases input=19 enabled=1 native=1578768406 actual=1578768406 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416393+00:00,native comparison,compare name=fixed_high_aliases input=1024 enabled=1 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416397+00:00,native comparison,normal name=flag_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416402+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416406+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416409+00:00,native comparison,load name=flag_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416412+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416416+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416419+00:00,native comparison,compare name=flag_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416423+00:00,native comparison,compare name=flag_goto input=1 enabled=0 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416436+00:00,native comparison,compare name=flag_goto input=19 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416440+00:00,native comparison,compare name=flag_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416444+00:00,native comparison,compare name=flag_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416448+00:00,native comparison,compare name=flag_goto input=1 enabled=1 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416452+00:00,native comparison,compare name=flag_goto input=19 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416456+00:00,native comparison,compare name=flag_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416461+00:00,native comparison,normal name=float_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416465+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416469+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416472+00:00,native comparison,load name=float_operands fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416476+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416480+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416483+00:00,native comparison,compare name=float_operands input=0 enabled=0 native=1877482242 actual=1877482242 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416487+00:00,native comparison,compare name=float_operands input=1 enabled=0 native=1877482243 actual=1877482243 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416491+00:00,native comparison,compare name=float_operands input=19 enabled=0 native=1877482257 actual=1877482257 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416495+00:00,native comparison,compare name=float_operands input=1024 enabled=0 native=1877483266 actual=1877483266 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416499+00:00,native comparison,compare name=float_operands input=0 enabled=1 native=1877482242 actual=1877482242 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416503+00:00,native comparison,compare name=float_operands input=1 enabled=1 native=1877482243 actual=1877482243 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416507+00:00,native comparison,compare name=float_operands input=19 enabled=1 native=1877482257 actual=1877482257 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416512+00:00,native comparison,compare name=float_operands input=1024 enabled=1 native=1877483266 actual=1877483266 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416516+00:00,native comparison,normal name=full_register_name rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416520+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416524+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416527+00:00,native comparison,load name=full_register_name fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416531+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416535+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416538+00:00,native comparison,compare name=full_register_name input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416542+00:00,native comparison,compare name=full_register_name input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416546+00:00,native comparison,compare name=full_register_name input=19 enabled=0 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416550+00:00,native comparison,compare name=full_register_name input=1024 enabled=0 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416554+00:00,native comparison,compare name=full_register_name input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416558+00:00,native comparison,compare name=full_register_name input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416561+00:00,native comparison,compare name=full_register_name input=19 enabled=1 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416565+00:00,native comparison,compare name=full_register_name input=1024 enabled=1 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416570+00:00,native comparison,normal name=high_byte rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416574+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416578+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416581+00:00,native comparison,load name=high_byte fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416584+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416588+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416591+00:00,native comparison,compare name=high_byte input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416595+00:00,native comparison,compare name=high_byte input=1 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416599+00:00,native comparison,compare name=high_byte input=19 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416603+00:00,native comparison,compare name=high_byte input=1024 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416607+00:00,native comparison,compare name=high_byte input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416611+00:00,native comparison,compare name=high_byte input=1 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416614+00:00,native comparison,compare name=high_byte input=19 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416618+00:00,native comparison,compare name=high_byte input=1024 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416632+00:00,native comparison,normal name=indirect_call rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416637+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416641+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416644+00:00,native comparison,load name=indirect_call fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416647+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416651+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416654+00:00,native comparison,compare name=indirect_call input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416658+00:00,native comparison,compare name=indirect_call input=1 enabled=0 native=90 actual=90 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416662+00:00,native comparison,compare name=indirect_call input=19 enabled=0 native=72 actual=72 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416666+00:00,native comparison,compare name=indirect_call input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416670+00:00,native comparison,compare name=indirect_call input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416674+00:00,native comparison,compare name=indirect_call input=1 enabled=1 native=90 actual=90 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416678+00:00,native comparison,compare name=indirect_call input=19 enabled=1 native=72 actual=72 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416682+00:00,native comparison,compare name=indirect_call input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416686+00:00,native comparison,normal name=irq rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416690+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416694+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416697+00:00,native comparison,load name=irq fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416701+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416705+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416708+00:00,native comparison,compare name=irq input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416711+00:00,native comparison,compare name=irq input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416715+00:00,native comparison,compare name=irq input=19 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416719+00:00,native comparison,compare name=irq input=1024 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416723+00:00,native comparison,compare name=irq input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416727+00:00,native comparison,compare name=irq input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416731+00:00,native comparison,compare name=irq input=19 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416734+00:00,native comparison,compare name=irq input=1024 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416738+00:00,native comparison,normal name=legacy_registers rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416742+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416746+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416749+00:00,native comparison,load name=legacy_registers fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416753+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416757+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416760+00:00,native comparison,compare name=legacy_registers input=0 enabled=0 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416764+00:00,native comparison,compare name=legacy_registers input=1 enabled=0 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416768+00:00,native comparison,compare name=legacy_registers input=19 enabled=0 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416772+00:00,native comparison,compare name=legacy_registers input=1024 enabled=0 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416776+00:00,native comparison,compare name=legacy_registers input=0 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416780+00:00,native comparison,compare name=legacy_registers input=1 enabled=1 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416784+00:00,native comparison,compare name=legacy_registers input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416788+00:00,native comparison,compare name=legacy_registers input=1024 enabled=1 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416792+00:00,native comparison,normal name=memory_high rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416796+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416800+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416803+00:00,native comparison,load name=memory_high fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416807+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416810+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416813+00:00,native comparison,compare name=memory_high input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416817+00:00,native comparison,compare name=memory_high input=1 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416821+00:00,native comparison,compare name=memory_high input=19 enabled=0 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416835+00:00,native comparison,compare name=memory_high input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416840+00:00,native comparison,compare name=memory_high input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416844+00:00,native comparison,compare name=memory_high input=1 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416848+00:00,native comparison,compare name=memory_high input=19 enabled=1 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416852+00:00,native comparison,compare name=memory_high input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416856+00:00,native comparison,normal name=modifier_fallback rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416860+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416864+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416879+00:00,native comparison,load name=modifier_fallback fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416883+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416887+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416890+00:00,native comparison,compare name=modifier_fallback input=0 enabled=0 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416894+00:00,native comparison,compare name=modifier_fallback input=1 enabled=0 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416898+00:00,native comparison,compare name=modifier_fallback input=19 enabled=0 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416902+00:00,native comparison,compare name=modifier_fallback input=1024 enabled=0 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416906+00:00,native comparison,compare name=modifier_fallback input=0 enabled=1 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416910+00:00,native comparison,compare name=modifier_fallback input=1 enabled=1 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416914+00:00,native comparison,compare name=modifier_fallback input=19 enabled=1 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416918+00:00,native comparison,compare name=modifier_fallback input=1024 enabled=1 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416922+00:00,native comparison,normal name=msr rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416926+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416930+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416933+00:00,native comparison,load name=msr fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416936+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416940+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416943+00:00,native comparison,compare name=msr input=0 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416947+00:00,native comparison,compare name=msr input=1 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416951+00:00,native comparison,compare name=msr input=19 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416955+00:00,native comparison,compare name=msr input=1024 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416959+00:00,native comparison,compare name=msr input=0 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416963+00:00,native comparison,compare name=msr input=1 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416967+00:00,native comparison,compare name=msr input=19 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416970+00:00,native comparison,compare name=msr input=1024 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416974+00:00,native comparison,normal name=named_registers rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416979+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416983+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416986+00:00,native comparison,load name=named_registers fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416989+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416993+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.416996+00:00,native comparison,compare name=named_registers input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417000+00:00,native comparison,compare name=named_registers input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417004+00:00,native comparison,compare name=named_registers input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417008+00:00,native comparison,compare name=named_registers input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417012+00:00,native comparison,compare name=named_registers input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417016+00:00,native comparison,compare name=named_registers input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417020+00:00,native comparison,compare name=named_registers input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417024+00:00,native comparison,compare name=named_registers input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417028+00:00,native comparison,normal name=register_map rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417032+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417048+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417052+00:00,native comparison,load name=register_map fd=6 frame=8 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417056+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417060+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417063+00:00,native comparison,compare name=register_map input=0 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417067+00:00,native comparison,compare name=register_map input=1 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417071+00:00,native comparison,compare name=register_map input=19 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417075+00:00,native comparison,compare name=register_map input=1024 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417079+00:00,native comparison,compare name=register_map input=0 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417083+00:00,native comparison,compare name=register_map input=1 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417087+00:00,native comparison,compare name=register_map input=19 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417091+00:00,native comparison,compare name=register_map input=1024 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417095+00:00,native comparison,normal name=scratch_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417099+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417103+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417106+00:00,native comparison,load name=scratch_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417109+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417113+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417116+00:00,native comparison,compare name=scratch_goto input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417120+00:00,native comparison,compare name=scratch_goto input=1 enabled=0 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417124+00:00,native comparison,compare name=scratch_goto input=19 enabled=0 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417128+00:00,native comparison,compare name=scratch_goto input=1024 enabled=0 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417132+00:00,native comparison,compare name=scratch_goto input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417136+00:00,native comparison,compare name=scratch_goto input=1 enabled=1 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417140+00:00,native comparison,compare name=scratch_goto input=19 enabled=1 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417144+00:00,native comparison,compare name=scratch_goto input=1024 enabled=1 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417148+00:00,native comparison,normal name=sections rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417152+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417156+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417159+00:00,native comparison,load name=sections fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417163+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417167+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417170+00:00,native comparison,compare name=sections input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417174+00:00,native comparison,compare name=sections input=1 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417177+00:00,native comparison,compare name=sections input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417181+00:00,native comparison,compare name=sections input=1024 enabled=0 native=1028 actual=1028 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417185+00:00,native comparison,compare name=sections input=0 enabled=1 native=5 actual=5 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417189+00:00,native comparison,compare name=sections input=1 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417193+00:00,native comparison,compare name=sections input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417197+00:00,native comparison,compare name=sections input=1024 enabled=1 native=1032 actual=1032 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417201+00:00,native comparison,normal name=static_key rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417205+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417209+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417212+00:00,native comparison,load name=static_key fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417216+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417220+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417223+00:00,native comparison,compare name=static_key input=0 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417227+00:00,native comparison,compare name=static_key input=1 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417231+00:00,native comparison,compare name=static_key input=19 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417234+00:00,native comparison,compare name=static_key input=1024 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417246+00:00,native comparison,compare name=static_key input=0 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417250+00:00,native comparison,compare name=static_key input=1 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417254+00:00,native comparison,compare name=static_key input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417258+00:00,native comparison,compare name=static_key input=1024 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417262+00:00,native comparison,normal name=vector_bytes rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417266+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417270+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417273+00:00,native comparison,load name=vector_bytes fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417277+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417281+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417284+00:00,native comparison,compare name=vector_bytes input=0 enabled=0 native=134768735 actual=134768735 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417288+00:00,native comparison,compare name=vector_bytes input=1 enabled=0 native=134768732 actual=134768732 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417292+00:00,native comparison,compare name=vector_bytes input=19 enabled=0 native=134768718 actual=134768718 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417296+00:00,native comparison,compare name=vector_bytes input=1024 enabled=0 native=134769759 actual=134769759 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417300+00:00,native comparison,compare name=vector_bytes input=0 enabled=1 native=134768735 actual=134768735 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417304+00:00,native comparison,compare name=vector_bytes input=1 enabled=1 native=134768732 actual=134768732 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417308+00:00,native comparison,compare name=vector_bytes input=19 enabled=1 native=134768718 actual=134768718 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417312+00:00,native comparison,compare name=vector_bytes input=1024 enabled=1 native=134769759 actual=134769759 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417316+00:00,native comparison,normal name=vector_clobber rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417321+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417324+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417327+00:00,native comparison,load name=vector_clobber fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417331+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417335+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417338+00:00,native comparison,compare name=vector_clobber input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417342+00:00,native comparison,compare name=vector_clobber input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417346+00:00,native comparison,compare name=vector_clobber input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417350+00:00,native comparison,compare name=vector_clobber input=1024 enabled=0 native=7168 actual=7168 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417354+00:00,native comparison,compare name=vector_clobber input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417358+00:00,native comparison,compare name=vector_clobber input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417362+00:00,native comparison,compare name=vector_clobber input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417366+00:00,native comparison,compare name=vector_clobber input=1024 enabled=1 native=7168 actual=7168 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417370+00:00,native comparison,normal name=vector_early rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417374+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417378+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417381+00:00,native comparison,load name=vector_early fd=6 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417393+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417397+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417400+00:00,native comparison,compare name=vector_early input=0 enabled=0 native=19088726 actual=19088726 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417404+00:00,native comparison,compare name=vector_early input=1 enabled=0 native=4275878569 actual=4275878569 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417408+00:00,native comparison,compare name=vector_early input=19 enabled=0 native=4275878587 actual=4275878587 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417413+00:00,native comparison,compare name=vector_early input=1024 enabled=0 native=4275878230 actual=4275878230 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417417+00:00,native comparison,compare name=vector_early input=0 enabled=1 native=19088726 actual=19088726 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417421+00:00,native comparison,compare name=vector_early input=1 enabled=1 native=4275878569 actual=4275878569 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417425+00:00,native comparison,compare name=vector_early input=19 enabled=1 native=4275878587 actual=4275878587 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417429+00:00,native comparison,compare name=vector_early input=1024 enabled=1 native=4275878230 actual=4275878230 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417433+00:00,native comparison,normal name=vector_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417437+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417449+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417452+00:00,native comparison,load name=vector_goto fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417456+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417460+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417463+00:00,native comparison,compare name=vector_goto input=0 enabled=0 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417467+00:00,native comparison,compare name=vector_goto input=1 enabled=0 native=911487607 actual=911487607 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417471+00:00,native comparison,compare name=vector_goto input=19 enabled=0 native=911487603 actual=911487603 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417475+00:00,native comparison,compare name=vector_goto input=1024 enabled=0 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417479+00:00,native comparison,compare name=vector_goto input=0 enabled=1 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417483+00:00,native comparison,compare name=vector_goto input=1 enabled=1 native=911487607 actual=911487607 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417487+00:00,native comparison,compare name=vector_goto input=19 enabled=1 native=911487603 actual=911487603 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417491+00:00,native comparison,compare name=vector_goto input=1024 enabled=1 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417495+00:00,native comparison,normal name=vector_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417500+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417503+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417506+00:00,native comparison,load name=vector_operands fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417510+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417514+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417517+00:00,native comparison,compare name=vector_operands input=0 enabled=0 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417521+00:00,native comparison,compare name=vector_operands input=1 enabled=0 native=640959174 actual=640959174 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417525+00:00,native comparison,compare name=vector_operands input=19 enabled=0 native=640959202 actual=640959202 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417529+00:00,native comparison,compare name=vector_operands input=1024 enabled=0 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417533+00:00,native comparison,compare name=vector_operands input=0 enabled=1 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417538+00:00,native comparison,compare name=vector_operands input=1 enabled=1 native=640959174 actual=640959174 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417542+00:00,native comparison,compare name=vector_operands input=19 enabled=1 native=640959202 actual=640959202 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417546+00:00,native comparison,compare name=vector_operands input=1024 enabled=1 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417550+00:00,native comparison,normal name=wide_accumulator_pair rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417554+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417558+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417561+00:00,native comparison,load name=wide_accumulator_pair fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417565+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417569+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417572+00:00,native comparison,compare name=wide_accumulator_pair input=0 enabled=0 native=1985229329 actual=1985229329 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417576+00:00,native comparison,compare name=wide_accumulator_pair input=1 enabled=0 native=1923030427 actual=1923030427 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417580+00:00,native comparison,compare name=wide_accumulator_pair input=19 enabled=0 native=2156782063 actual=2156782063 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417584+00:00,native comparison,compare name=wide_accumulator_pair input=1024 enabled=0 native=2719255309 actual=2719255309 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417589+00:00,native comparison,compare name=wide_accumulator_pair input=0 enabled=1 native=1985229329 actual=1985229329 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417593+00:00,native comparison,compare name=wide_accumulator_pair input=1 enabled=1 native=1923030427 actual=1923030427 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417597+00:00,native comparison,compare name=wide_accumulator_pair input=19 enabled=1 native=2156782063 actual=2156782063 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417601+00:00,native comparison,compare name=wide_accumulator_pair input=1024 enabled=1 native=2719255309 actual=2719255309 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417605+00:00,native comparison,normal name=wide_pair_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417610+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417613+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417616+00:00,native comparison,load name=wide_pair_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417620+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417624+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417627+00:00,native comparison,compare name=wide_pair_goto input=0 enabled=0 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417631+00:00,native comparison,compare name=wide_pair_goto input=1 enabled=0 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417643+00:00,native comparison,compare name=wide_pair_goto input=19 enabled=0 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417648+00:00,native comparison,compare name=wide_pair_goto input=1024 enabled=0 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417652+00:00,native comparison,compare name=wide_pair_goto input=0 enabled=1 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417656+00:00,native comparison,compare name=wide_pair_goto input=1 enabled=1 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417660+00:00,native comparison,compare name=wide_pair_goto input=19 enabled=1 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417664+00:00,native comparison,compare name=wide_pair_goto input=1024 enabled=1 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417668+00:00,native comparison,normal name=wide_register_group rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417673+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417677+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417680+00:00,native comparison,load name=wide_register_group fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417683+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417687+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417690+00:00,native comparison,compare name=wide_register_group input=0 enabled=0 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417694+00:00,native comparison,compare name=wide_register_group input=1 enabled=0 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417698+00:00,native comparison,compare name=wide_register_group input=19 enabled=0 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417702+00:00,native comparison,compare name=wide_register_group input=1024 enabled=0 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417706+00:00,native comparison,compare name=wide_register_group input=0 enabled=1 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417710+00:00,native comparison,compare name=wide_register_group input=1 enabled=1 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417714+00:00,native comparison,compare name=wide_register_group input=19 enabled=1 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417718+00:00,native comparison,compare name=wide_register_group input=1024 enabled=1 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417722+00:00,native comparison,normal name=x87_abs rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417727+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417730+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417733+00:00,native comparison,load name=x87_abs fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417737+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417741+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417744+00:00,native comparison,compare name=x87_abs input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417748+00:00,native comparison,compare name=x87_abs input=1 enabled=0 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417752+00:00,native comparison,compare name=x87_abs input=19 enabled=0 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417756+00:00,native comparison,compare name=x87_abs input=1024 enabled=0 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417760+00:00,native comparison,compare name=x87_abs input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417764+00:00,native comparison,compare name=x87_abs input=1 enabled=1 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417768+00:00,native comparison,compare name=x87_abs input=19 enabled=1 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417772+00:00,native comparison,compare name=x87_abs input=1024 enabled=1 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417776+00:00,native comparison,normal name=x87_add rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417780+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417784+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417787+00:00,native comparison,load name=x87_add fd=6 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417791+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417795+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417798+00:00,native comparison,compare name=x87_add input=0 enabled=0 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417802+00:00,native comparison,compare name=x87_add input=1 enabled=0 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417806+00:00,native comparison,compare name=x87_add input=19 enabled=0 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417810+00:00,native comparison,compare name=x87_add input=1024 enabled=0 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417814+00:00,native comparison,compare name=x87_add input=0 enabled=1 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417818+00:00,native comparison,compare name=x87_add input=1 enabled=1 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417822+00:00,native comparison,compare name=x87_add input=19 enabled=1 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417826+00:00,native comparison,compare name=x87_add input=1024 enabled=1 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417837+00:00,native comparison,normal name=x87_aliases rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417842+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417846+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417849+00:00,native comparison,load name=x87_aliases fd=6 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417853+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417856+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417859+00:00,native comparison,compare name=x87_aliases input=0 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417864+00:00,native comparison,compare name=x87_aliases input=1 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417882+00:00,native comparison,compare name=x87_aliases input=19 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417887+00:00,native comparison,compare name=x87_aliases input=1024 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417891+00:00,native comparison,compare name=x87_aliases input=0 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417895+00:00,native comparison,compare name=x87_aliases input=1 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417899+00:00,native comparison,compare name=x87_aliases input=19 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417903+00:00,native comparison,compare name=x87_aliases input=1024 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417907+00:00,native comparison,normal name=x87_extended rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417911+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417915+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417918+00:00,native comparison,load name=x87_extended fd=6 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417922+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417927+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417930+00:00,native comparison,compare name=x87_extended input=0 enabled=0 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417935+00:00,native comparison,compare name=x87_extended input=1 enabled=0 native=1144209406 actual=1144209406 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417940+00:00,native comparison,compare name=x87_extended input=19 enabled=0 native=1144209388 actual=1144209388 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417944+00:00,native comparison,compare name=x87_extended input=1024 enabled=0 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417948+00:00,native comparison,compare name=x87_extended input=0 enabled=1 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417952+00:00,native comparison,compare name=x87_extended input=1 enabled=1 native=1144209406 actual=1144209406 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417956+00:00,native comparison,compare name=x87_extended input=19 enabled=1 native=1144209388 actual=1144209388 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417962+00:00,native comparison,compare name=x87_extended input=1024 enabled=1 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417967+00:00,native comparison,normal name=x87_extended_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417971+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417975+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417979+00:00,native comparison,load name=x87_extended_goto fd=6 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417984+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417989+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417992+00:00,native comparison,compare name=x87_extended_goto input=0 enabled=0 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.417996+00:00,native comparison,compare name=x87_extended_goto input=1 enabled=0 native=70467582 actual=70467582 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418000+00:00,native comparison,compare name=x87_extended_goto input=19 enabled=0 native=70467564 actual=70467564 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418004+00:00,native comparison,compare name=x87_extended_goto input=1024 enabled=0 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418008+00:00,native comparison,compare name=x87_extended_goto input=0 enabled=1 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418012+00:00,native comparison,compare name=x87_extended_goto input=1 enabled=1 native=70467582 actual=70467582 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418016+00:00,native comparison,compare name=x87_extended_goto input=19 enabled=1 native=70467564 actual=70467564 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418021+00:00,native comparison,compare name=x87_extended_goto input=1024 enabled=1 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418025+00:00,native comparison,normal name=x87_generic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418029+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418033+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418036+00:00,native comparison,load name=x87_generic fd=6 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418040+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418044+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418059+00:00,native comparison,compare name=x87_generic input=0 enabled=0 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418063+00:00,native comparison,compare name=x87_generic input=1 enabled=0 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418068+00:00,native comparison,compare name=x87_generic input=19 enabled=0 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418072+00:00,native comparison,compare name=x87_generic input=1024 enabled=0 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418076+00:00,native comparison,compare name=x87_generic input=0 enabled=1 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418080+00:00,native comparison,compare name=x87_generic input=1 enabled=1 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418084+00:00,native comparison,compare name=x87_generic input=19 enabled=1 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418088+00:00,native comparison,compare name=x87_generic input=1024 enabled=1 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418092+00:00,native comparison,normal name=x87_input_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418096+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418100+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418103+00:00,native comparison,load name=x87_input_goto fd=6 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418107+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418111+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418114+00:00,native comparison,compare name=x87_input_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418118+00:00,native comparison,compare name=x87_input_goto input=1 enabled=0 native=1073741825 actual=1073741825 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418122+00:00,native comparison,compare name=x87_input_goto input=19 enabled=0 native=1073741843 actual=1073741843 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418126+00:00,native comparison,compare name=x87_input_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418130+00:00,native comparison,compare name=x87_input_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418134+00:00,native comparison,compare name=x87_input_goto input=1 enabled=1 native=1073741825 actual=1073741825 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418138+00:00,native comparison,compare name=x87_input_goto input=19 enabled=1 native=1073741843 actual=1073741843 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418143+00:00,native comparison,compare name=x87_input_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418147+00:00,native comparison,normal name=x87_push rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418151+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418155+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418158+00:00,native comparison,load name=x87_push fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418162+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418165+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418168+00:00,native comparison,compare name=x87_push input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418172+00:00,native comparison,compare name=x87_push input=1 enabled=0 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418176+00:00,native comparison,compare name=x87_push input=19 enabled=0 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418180+00:00,native comparison,compare name=x87_push input=1024 enabled=0 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418184+00:00,native comparison,compare name=x87_push input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418188+00:00,native comparison,compare name=x87_push input=1 enabled=1 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418192+00:00,native comparison,compare name=x87_push input=19 enabled=1 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418196+00:00,native comparison,compare name=x87_push input=1024 enabled=1 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418201+00:00,native comparison,normal name=x87_sincos rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418205+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418209+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418212+00:00,native comparison,load name=x87_sincos fd=6 frame=64 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418216+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418220+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418223+00:00,native comparison,compare name=x87_sincos input=0 enabled=0 native=2159807074 actual=2159807074 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418227+00:00,native comparison,compare name=x87_sincos input=1 enabled=0 native=2155892257 actual=2155892257 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418231+00:00,native comparison,compare name=x87_sincos input=19 enabled=0 native=2649023650 actual=2649023650 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418235+00:00,native comparison,compare name=x87_sincos input=1024 enabled=0 native=2009997200 actual=2009997200 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418239+00:00,native comparison,compare name=x87_sincos input=0 enabled=1 native=2159807074 actual=2159807074 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418243+00:00,native comparison,compare name=x87_sincos input=1 enabled=1 native=2155892257 actual=2155892257 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418255+00:00,native comparison,compare name=x87_sincos input=19 enabled=1 native=2649023650 actual=2649023650 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418259+00:00,native comparison,compare name=x87_sincos input=1024 enabled=1 native=2009997200 actual=2009997200 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418263+00:00,native comparison,normal name=x87_status rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418267+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418271+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418274+00:00,native comparison,load name=x87_status fd=6 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418278+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418282+00:00,native comparison,,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418285+00:00,native comparison,compare name=x87_status input=0 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418289+00:00,native comparison,compare name=x87_status input=1 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418293+00:00,native comparison,compare name=x87_status input=19 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418297+00:00,native comparison,compare name=x87_status input=1024 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418301+00:00,native comparison,compare name=x87_status input=0 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418305+00:00,native comparison,compare name=x87_status input=1 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418309+00:00,native comparison,compare name=x87_status input=19 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
+2026-10-30T14:00:36.418313+00:00,native comparison,compare name=x87_status input=1024 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/compiler-btf-kvm
