@@ -30,9 +30,11 @@
   "status": "Focused unit and KVM runtime/AOT controls pass with exchanged static labels and retained native C scopes. Rung-1 AOT kernel boot remains required.",
   "kernel_loader_change": "0980b8f43c72a24f41b37e7818006488c6e30b5d (pushed; exact ELF-name binding, no LTO-suffix aliases)",
   "full_test": "Central coordinator only under the updated operator rule; STORAGE queued retry stopped. No full-suite pass claimed.",
-  "rung_handoff": "Applied the existing pushed storage kernel metadata/JIT patch to retained /workspaces/aotinit-inputs/source after its native build finished, at an idle build boundary. The saved native ELF, linked IR and guest image predate this patch and must be regenerated through the existing native build before source compilation/AOT export.",
+  "rung_handoff": "Pushed storage kernel metadata/JIT changes are integrated into retained /workspaces/aotinit-inputs/source. The existing IMAGE build refreshed native ELF, linked IR, source module list and guest image; its native BusyBox/virtio KVM control passed. All-emitted-body AOT image and boot remain open.",
   "rung_export_patch": "/workspaces/STORAGE-inputs/storage-export-kernel.patch (fc10e2e47 mechanism; applied and reverse dry-run confirmed, raw rung-export-patch-apply.log)",
   "focused_unit": "results/storage-symbols/static-cycle-final-unit.log",
   "focused_kvm": "results/storage-symbols/kvm-static-cycle-final/ and kvm-static-cycle-final.log",
-  "static_identity": "Shared source-static name binding resolves the complete compiler-name permutation before imports; native producer preserves enclosing C debug scopes, and matching accepts native linkage or C scope with original identity/allocation checks."
+  "static_identity": "Shared source-static name binding resolves the complete compiler-name permutation before imports; native producer preserves enclosing C debug scopes, and matching accepts native linkage or C scope with original identity/allocation checks.",
+  "rung_native_control": "results/rung1-minimal/native-module-control/ (IMAGE-owned native control, not AOT boot)",
+  "compiler_static_identity_change": "a473bac7158e4246e1d12b5d781a6dbdbedf85d2 (pushed)"
 }

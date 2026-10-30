@@ -78,7 +78,7 @@ The standing lanes are IMAGE, COMPILER, VERIFIER, LINK and MEASURE. Temporary ag
 
 | Agent | Problem |
 |---|---|
-| STORAGE | Refusal deletion and original-symbol relocations are pushed. Focused unit and KVM runtime/AOT controls pass, including exchanged static labels and preserved C scopes. The kernel export patch is integrated into the retained rung source; the existing rung build is refreshing native inputs. Rung-1 AOT kernel boot remains required. Evidence: experiments/p-compiler/storage-symbols/. |
+| STORAGE | Refusal deletion, original-symbol relocations and shared static-name/C-scope fixes are pushed; focused unit and KVM runtime/AOT controls pass. The storage kernel patch is integrated into the refreshed rung native inputs, whose IMAGE native KVM control passes. Rung-1 all-emitted-body AOT kernel boot remains required. Evidence: experiments/p-compiler/storage-symbols/. |
 | SECTION | IR sections survive compiler/BPF/JIT export and linking; full configuration links without a new modpost mismatch. Focused KVM passes; refresh old backend outputs before the full image boot. |
 | COMPILER | Inline assembly integration (C6), then remaining compiler failure classes; storage references belong to STORAGE |
 | VERIFIER | Preserve each function's program type, arguments and sleepability in component loads; then remaining verifier classes and source-derived F8 execution contexts. Focused context, clone and AOT unit/KVM controls and full make test pass; MEASURE's matched parity comparison remains open. |
