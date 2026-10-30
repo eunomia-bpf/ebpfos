@@ -47,6 +47,25 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
     rows.push_back(json::Object{{"symbol",global.getName().str()},
         {"status","native symbol relocation"}});
   };
+  // Generated side fields can precede their original owner in LLVM's list.
+  // Bind the native owners first; then the existing role validator can
+  // distinguish private side fields from ordinary Linux allocations.
+  SmallVector<GlobalVariable *,16> pending;
+  for(GlobalVariable &global:module.globals())
+    if(!global.getMetadata("ebpfos.side.storage"))pending.push_back(&global);
+  for(GlobalVariable &global:module.globals())
+    if(global.getMetadata("ebpfos.side.storage"))pending.push_back(&global);
+  for(GlobalVariable *candidate:pending) {
+    GlobalVariable &global=*candidate;
+    if(global.getSection()==".ksyms" || privateStorage(global))continue;
+    if(!uses.live.contains(&global) && !uses.opaque)continue;
+    std::string original=global.getName().str();
+    if(global.hasLocalLinkage())
+      if(auto native=statics.find(global);native && !module.getNamedValue(*native))
+        global.setName(*native);
+    declaration(global);
+    if(global.getName()!=original)rows.back().getAsObject()->insert({"source_symbol",original});
+  }
   // LLVM aliases must name definitions. A native data alias is another
   // original symbol reference, rather than an alias to an external BPF VAR.
   for(GlobalAlias &alias:make_early_inc_range(module.aliases())) {
@@ -61,16 +80,8 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
     global->takeName(&alias);alias.replaceAllUsesWith(global);alias.eraseFromParent();
     if(live)declaration(*global);
   }
-  for(GlobalVariable &global:module.globals()) {
-    if(global.getSection()==".ksyms" || privateStorage(global))continue;
-    if(!uses.live.contains(&global) && !uses.opaque)continue;
-    std::string original=global.getName().str();
-    if(global.hasLocalLinkage())
-      if(auto native=statics.find(global);native && !module.getNamedValue(*native))
-        global.setName(*native);
-    declaration(global);
-    if(global.getName()!=original)rows.back().getAsObject()->insert({"source_symbol",original});
-  }
+  for(GlobalVariable &global:module.globals())ebpfos::bindSideStorage(global);
+  for(Function &function:module)ebpfos::bindSideWrites(function);
   debug.finalize();
   if(!removed.empty())if(auto *units=module.getNamedMetadata("llvm.dbg.cu"))
     for(auto *node:units->operands()) {

@@ -14,11 +14,12 @@
   "tests": {
     "host": "Missing descriptions, physical/source mismatch, missing symbols, live/unused data aliases and absent debug info emit BPF relocations; reader instructions are unchanged. Unit alias operand comparison ignores debug-only records.",
     "compiler_controls": "Direct native storage, per-CPU typing, encoded values, source static identity and retained storage controls pass. Typed capability and source layout rejection controls remain effective; strict emission now succeeds via untyped native relocations.",
-    "make_test": "Full suite pending. The v3 host run failed an old expected-abort assertion in test_native_storage_image while that test changed in the shared tree. Other host cases passed; its compiler phase is still running. Current test rerun pending. Raw results/p-c5/native-relocations-controls/make-test-native-relocations-v3.log.gz.",
+    "make_test": "Full make test is running with the native-word-memory backend and a separate node test cache. Earlier integration expectations changed while v3 was loaded; the fresh run uses the current expectations.",
     "kvm": "Production fallback emits a const-void relocation for init_top_pgt against the preceding native image lacking its BTF VAR. Normal verification rejects direct access to the scalar address; privileged trusted load uses actual compiler stack sizes. Execution matches native C. Raw normal and trusted logs retained.",
     "kvm_current_backend": "Passes with the current native-word-memory backend. Same real native allocation, scalar-address rejection retained, trusted execution matches native C. Raw results/p-c5/native-relocations-guest-current-backend.",
     "private_storage": "Production helper preserves generated BPF caller storage and its aliases, while source-backed Linux objects become external native references. Anonymous-constant role controls pass.",
-    "backend": "Current word-memory, native call-clobber, variadic, bit-count and frame controls pass."
+    "backend": "Current word-memory, native call-clobber, variadic, bit-count and frame controls pass.",
+    "side_fields": "Focused C++ control passes: a private field precedes its still-defined native owner; its key follows the final native symbol. Generated input aliases and side-field aliases remain private, and LLVM verifies the resulting module. Host control only; no side-field KVM execution claim."
   },
   "scope": "No whole-image coverage measurement. MEASURE owns the one running-image measurement. C5 remains open.",
   "inputs": "/workspaces/ebpfos-p-inputs/c5/native-relocations",
@@ -28,5 +29,6 @@
   "failures": "Earlier alias comparisons and an unused data alias revealed fixture equivalence and LLVM declaration-validity issues. Both corrected. The first full run was stopped after an outdated strict-refusal expectation; current full suite is pending. Raw logs remain under native-relocations-controls.",
   "function_tiers": "experiments/p-compiler/c5/native-relocations-functions.csv",
   "raw_current_backend": "results/p-c5/native-relocations-guest-current-backend",
-  "status": "Compiler rule implemented; focused compiler controls and real KVM pass. Full-suite completion remains pending. C5 remains open for other compiler and integration classes. No mechanism-lane coverage measurement."
+  "status": "Compiler rule and side-field ordering implemented; focused compiler controls and native-symbol KVM pass. Full-suite completion remains pending. C5 remains open for shared symbol/export and remaining compiler classes. No coverage measurement.",
+  "test_cache": "/var/tmp/ebpfos-p/test-tools, selected with EBPFOS_TEST_TOOLS; active shared build locks were preserved"
 }

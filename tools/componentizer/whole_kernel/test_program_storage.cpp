@@ -4,6 +4,7 @@
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Module.h"
+#include "llvm/IR/Verifier.h"
 #include <cassert>
 using namespace llvm;
 int main() {
@@ -39,6 +40,13 @@ int main() {
   source->eraseMetadata(LLVMContext::MD_dbg);
   source->setMetadata("ebpfos.source.global.debug",MDNode::get(context,description));
   assert(!ebpfos::isProgramStorage(*source));
+  // A private added field precedes its still-defined native owner. Its
+  // source key must follow the owner's final native symbol after binding.
+  auto *side=new GlobalVariable(module,word,false,GlobalValue::InternalLinkage,
+      ConstantInt::get(word,0),"added",source);
+  side->setSection(".data.side.source_key.extra");
+  side->setMetadata("ebpfos.side.storage",MDNode::get(context,
+      {ValueAsMetadata::get(source),MDString::get(context,"extra"),MDString::get(context,"source_key")}));
   // Exercise production emission: a marker cannot make original Linux
   // storage private. Generated caller inputs and their aliases stay private.
   auto *function=Function::Create(FunctionType::get(word,false),
@@ -47,11 +55,18 @@ int main() {
   input->setInitializer(ConstantInt::get(word,0));
   auto *alias=GlobalAlias::create(word,0,GlobalValue::InternalLinkage,"caller_alias",input,&module);
   auto *a=builder.CreateLoad(word,alias),*b=builder.CreateLoad(word,source);
-  builder.CreateRet(builder.CreateAdd(a,b));
+  auto *sideAlias=GlobalAlias::create(word,0,GlobalValue::InternalLinkage,"side_alias",side,&module);
+  auto *extra=builder.CreateLoad(word,sideAlias);
+  builder.CreateRet(builder.CreateAdd(builder.CreateAdd(a,b),extra));
   auto rows=ebpfos::native_set::importNativeSymbolRelocations(module,nullptr);
   assert(rows.size()==1);
   assert(rows.front().getAsObject()->getString("symbol")=="linux_object");
   assert(!source->hasInitializer() && source->getSection()==".ksyms");
   assert(input->hasInitializer() && input->hasLocalLinkage());
   assert(module.getNamedAlias("caller_alias")==alias);
+  assert(side->hasInitializer() && side->hasLocalLinkage());
+  assert(side->getSection()==".data.side.linux_object.extra");
+  assert(ebpfos::isSideStorage(*side,true));
+  assert(module.getNamedAlias("side_alias")==sideAlias);
+  assert(!verifyModule(module,&errs()));
 }
