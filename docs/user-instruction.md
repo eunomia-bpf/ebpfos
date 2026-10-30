@@ -1198,3 +1198,30 @@ At each step, record which functions run as eBPF, which tier each is in, and why
 > Type each entry by its context: task, softirq, hard interrupt, NMI or boot. Check lock, interrupt, RCU, reference and sleeping obligations statically across calls between eBPF and native code. Prove in Lean that typed calls respect their context. Wire the checker into link admission with V, and test it in KVM on real task, softirq and interrupt paths.
 
 The repository rules remain in AGENTS.md; F8 builds the mechanism and focused controls, while MEASURE alone owns whole-image measurement.
+
+> 我觉得不是 bysect, 是不是把 kernel config 改的更小, 从 minimal 开始一点点往上加模块? 你想想?
+
+Recorded 2026-10-30.
+- The AOT image grows by a configuration ladder instead of by splitting the function set (A3d).
+- The rungs run from tinyconfig plus a KVM BusyBox boot up to the full configuration.
+- Each rung is measured and fixed before the next.
+- Measurement reports each rung with its own denominator.
+
+> 你还是保持 5 个 agent 吧 / 算了你还是全部开起来吧, 但是不要等待 / ...不要过多的分工? 代码整理了吗 / (on the five-line proposal) 对, 这样做
+
+Recorded 2026-10-30.
+- The work is split by problem: STORAGE, SECTION, ASM, PCTX, RUNG1 and CLEANUP, each a temporary agent, plus LNK (linking items) and FM (measurement and F8). No agent waits for another.
+- CLEANUP consolidates the duplicated pipelines into one and archives bulky historical data.
+- FM alone measures.
+
+> 以后还是 5 个 lane 吧, 除非我说临时的, 临时做完是不是不用重新开?
+
+> agent 禁止改设计文档, 设计文档只允许你来改
+
+> 干嘛跑测试? 是不是要限制全量测试和 kvm?
+
+Recorded 2026-10-30.
+- There are five standing lanes: IMAGE, COMPILER, VERIFIER, LINK and MEASURE.
+- Temporary agents run only when the operator says so, and are not restarted when done.
+- Agents may not edit the design documents.
+- The test and KVM policy awaits the operator's choice.
