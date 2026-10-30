@@ -1,0 +1,6 @@
+check,verdict,seconds,evidence
+baseline,expected-return-mismatch,3.93,results/verifier-f8-source-shifts/before-valid.log
+effects-build,pass,,results/verifier-f8-source-shifts/build-effects-final.log
+source-context-unit,pass,28.99,results/verifier-f8-source-shifts/unit.log
+kvm-metadata,pass,11.72,results/verifier-f8-source-shifts/kvm.log
+existing-lean,pass,,results/verifier-f8-source-shifts/lean.log

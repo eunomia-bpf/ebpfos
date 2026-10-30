@@ -75,6 +75,18 @@ inline std::optional<ScalarBits> scalarBits(const J::Value &v,const ScalarEnviro
    auto a=scalarConvert(*left,type),b=scalarConvert(*right,type);
    return ScalarBits{llvm::KnownBits::computeForAddSub(op=="+",false,a,b),false};
   }
+  // C promotes each shift operand separately. Retain the RHS precision;
+  // truncating it to the LHS width could turn an invalid count into zero.
+  // LLVM's shift transfer can discard poison amounts, so first establish
+  // that every represented C count is nonnegative and below the LHS width.
+  if(o->getObject("type")->getBoolean("signed")==false && (op=="<<" || op==">>")) {
+   auto *rhs=o->getObject("right");auto *rhsType=rhs?rhs->getObject("type"):nullptr;
+   if(!rhsType || !rhsType->getBoolean("signed").has_value() ||
+      (right->sign && !right->bits.isNonNegative()) ||
+      right->bits.getMaxValue().getLimitedValue()>=type.bits)return unknown;
+   auto a=scalarConvert(*left,type);
+   return ScalarBits{op=="<<"?llvm::KnownBits::shl(a,right->bits):llvm::KnownBits::lshr(a,right->bits),false};
+  }
   if(op=="==" || op=="!=") {
    // C promotes narrow integers before comparison. The result type gives
    // the target's int width; larger operands retain their common width.

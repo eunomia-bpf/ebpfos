@@ -1,0 +1,23 @@
+{
+  "question": "Can typed unsigned source shifts preserve saved IF bits without assuming invalid C shift counts are defined?",
+  "raw": "results/verifier-f8-source-shifts",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-shift-inputs",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "kernel_sha256": "4614ffdc4138fe7da7af76978483884c64fff64c3cd4afa57267bd740d58bc0b",
+  "effects_build": "python3 tools/compiler.py effects build-derived-obligations /workspaces/VERIFIER-inputs/build/derived-obligations",
+  "source_plugin": "/workspaces/VERIFIER-inputs/build/source-context.so; unchanged existing production source observer",
+  "unit": [
+    "runtime/tests/test_derived_source_obligations.py",
+    "runtime/tests/test_context_contract.py"
+  ],
+  "kvm": "runtime/tests/test_context_contract_kvm.py::test_source_irq_flag_reads",
+  "scope": "Unsigned shifts in source KnownBits facts; unchanged C metadata checker executes in KVM, no source/Native/BPF shift or IRQ bodies execute",
+  "final_evidence": [
+    "build-effects-final.log",
+    "unit.log",
+    "kvm.log",
+    "kvm/",
+    "lean.log"
+  ]
+}

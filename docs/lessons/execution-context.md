@@ -423,6 +423,15 @@ missing signedness retain possible paths; arithmetic does not itself disable
 interrupts or acquire a saved-state token. Guest checks execute metadata, not
 the source arithmetic or IRQ instructions.
 
+The [source-shift controls](../../experiments/formal-f8-source-shifts/analysis.md)
+use the same KnownBits path for explicitly unsigned shifts. C promotes the
+operands separately: retain a wide or narrow count's own precision and prove
+all represented counts nonnegative and below the left width before calling
+LLVM. Its transfer can discard poison shift amounts, so a zero left value or
+hardware count masking cannot justify invalid C shifts. Negative narrow signed,
+oversized wide and missing-type counts remain unknown. Guest checks execute
+metadata; invalid source controls never execute their bodies.
+
 The [increment-result controls](../../experiments/formal-f8-increment-values/analysis.md)
 reuse the captured update path for built-in integer values: postfix returns
 the saved read, prefix the converted store. Do not reread a mutated local or

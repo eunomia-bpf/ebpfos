@@ -128,6 +128,13 @@ KnownBits add/subtract transfer at the promoted expression's actual precision,
 with modular wraparound and no signed no-overflow premise. Clang's later
 destination conversion still applies. Unknown carry/borrow paths remain;
 signed or missing-signedness arithmetic and unsupported operators stay unknown.
+Explicitly unsigned left/right shifts use LLVM KnownBits only when the
+count's recorded type and known bits prove every amount nonnegative and below
+the promoted left operand's precision. Each operand retains its own promoted
+precision; a wide count cannot truncate into a valid amount. This check precedes
+LLVM transfer because its poison semantics can discard invalid counts. Signed
+left operands, missing signedness and uncertain/out-of-range amounts stay
+unknown, including a zero value shifted by an unproved amount.
 Incoming KnownBits facts join at each source-block/IRQ-state point; only bits
 known on every incoming path remain, and weakened facts requeue the transfer.
 This closes changing counters without enumerating every concrete value or
