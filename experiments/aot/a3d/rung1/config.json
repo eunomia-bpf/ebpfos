@@ -55,7 +55,7 @@
   "kernel_source_note": "Retained base and previously recorded published repairs, including trusted source context, source symbol aliases, native argument and record-frame support. Native object and actual source IR were captured together with the shared current producer; this is not a clean pinned kernel snapshot.",
   "trusted_descriptor_kernel_commit": "144c4299d070f54707fdc2e19041ca7a67c30684",
   "pic_aot_jit_kernel_commit": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9",
-  "compiler_note": "The frozen configured-source attempt remains unchanged. Native-ABI packages are being re-emitted from retained load.bc with the shared native assembly binding repair; no extraction or source lowering is repeated. Whole-source JIT export/link/boot remain pending.",
+  "compiler_note": "The frozen configured-source attempt remains unchanged. All retained ABI-restored inputs have been re-emitted with the shared native assembly binding repair, then prepared with constants and bindings. Whole-source upstream JIT export is active on original native24; link and full-rung boot remain open.",
   "export_kernel_image": "/workspaces/IMAGE-inputs/01-minimal-matched/native.bzImage",
   "export_kernel_config": "/workspaces/IMAGE-inputs/01-minimal-matched/kernel.config",
   "export_kernel_btf": "/workspaces/IMAGE-inputs/01-minimal-matched/native.vmlinux",
@@ -96,7 +96,10 @@
     "sha256": "986b46b829b06ae04b142a8134d9f282bedc10dfa4660737e81fb3f628d2a7ff",
     "inputs": "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared-native-bindings",
     "raw": "results/rung1-minimal/native-asm-binding-full-prepare.log",
-    "status": "Full retained-input backend refresh active; then shared pools and whole-source upstream JIT export. Original native guest/source are unchanged.",
-    "report": "experiments/aot/a3d/rung1/native-asm-bindings/analysis.md"
-  }
+    "status": "All retained backend packages and pools/bindings completed successfully. Whole-source upstream JIT export is active; full-rung link/boot remain open.",
+    "report": "experiments/aot/a3d/rung1/native-asm-bindings/analysis.md",
+    "export_raw": "results/measure-supplied-minimal-matched-20261030/01-minimal-native-bindings-verification-kvm",
+    "export_output": "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-native-bindings"
+  },
+  "retired_old_objects": "Superseded full-prepared program.o/compiled.o/root object aliases and leaked program.tmp.o were retired; source.bc/load.bc and constants remain. New load.bc links require that old IR tree."
 }

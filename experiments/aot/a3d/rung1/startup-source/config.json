@@ -170,13 +170,14 @@
   "matching_full_source_archive": "/workspaces/IMAGE-inputs/01-minimal-matched/source-compiled-and-extracted.tar.gz",
   "matching_full_source_archive_check": "results/rung1-minimal/matching-full-source-archive.log",
   "full_source_packages": {
-    "inputs": "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared",
+    "inputs": "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared-native-bindings",
     "stage": "results/measure-supplied-minimal-matched-20261030/01-minimal-package-status.json",
     "unit": "results/rung1-minimal/full-source-package-focused-unit.log",
     "kvm": "results/rung1-minimal/full-packaged-startup-control-fixed-kvm",
-    "scope": "Package, pools and same-image bindings complete. Final pooled non-LTO class KVM export control passes. Full-source verification/link/boot remain open.",
+    "scope": "All retained inputs re-emitted with the native binding fix; packages and pools/bindings complete. Whole-source JIT export active. Full-rung boot remains open.",
     "pool_stage": "results/measure-supplied-minimal-matched-20261030/01-minimal-pools-status.json",
     "pool_unit": "results/rung1-minimal/full-source-pools-focused-unit.log",
-    "pool_kvm": "results/rung1-minimal/full-pooled-startup-control-kvm"
+    "pool_kvm": "results/rung1-minimal/full-pooled-startup-control-kvm",
+    "binding_repair_report": "experiments/aot/a3d/rung1/native-asm-bindings/analysis.md"
   }
 }

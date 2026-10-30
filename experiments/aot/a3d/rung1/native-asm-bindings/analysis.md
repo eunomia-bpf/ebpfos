@@ -18,6 +18,9 @@ The focused control re-emits the retained ABI-restored input with the updated up
 | Native operand binding units before repair | Tagged function and address imports retain the wrong alias; untagged controls pass. | `results/rung1-minimal/native-asm-binding-before-unit.log` |
 | Focused units after repair | Native target names and relocation addends are retained for function imports, address imports and ordinary symbols. Existing source-import and native-sequence controls pass. | `results/rung1-minimal/native-asm-binding-focused-unit.log` |
 | Original failing input in KVM after repair | The production loader retries the verified rejection in the trusted tier. The upstream JIT emits code and the AOT exporter writes its relocatable object. | `results/rung1-minimal/native-asm-binding-control-kvm` |
+| Unchanged-object preparation before cleanup | Repeated preparation leaves a temporary hard link. | `results/rung1-minimal/native-asm-pool-cleanup-before-unit.log` |
+| Pool preparation after cleanup | Copied-pool and unchanged-object units pass; the original failing source class still JITs and exports in KVM. | `results/rung1-minimal/native-asm-pool-cleanup-focused-unit.log`, `results/rung1-minimal/native-asm-pool-cleanup-kvm` |
+| Complete retained-input refresh and pools | Both shared stages completed successfully; the new prepared set is ready for image export. | `results/measure-supplied-minimal-matched-20261030/01-minimal-package-status.json`, `01-minimal-pools-status.json` |
 
 The cleanup follow-up uses the existing real-file preparation unit with both a copied pool and an unchanged scalar body. The unchanged arm failed before repair because `program.tmp.o` survived repeated preparation. Both arms now preserve their compiler bytes and leave no temporary object. Focused units pass in `results/rung1-minimal/native-asm-pool-cleanup-focused-unit.log`; the unchanged input still loads, JITs and exports in KVM at `results/rung1-minimal/native-asm-pool-cleanup-kvm`. The failed before control is retained in `native-asm-pool-cleanup-before-unit.log`.
 
@@ -33,7 +36,7 @@ The first diagnostic route was incorrect: an ordinary unannotated string reader 
 
 ## Limits
 
-The focused KVM check proves actual JIT emission and export of the observed failing input. It does not execute that interrupt path, establish a safety proof for trusted assembly, or establish full-rung boot parity. The complete retained packages must use the updated backend before the whole-source export and native/AOT boot comparison resume. MEASURE owns coverage and whole-image accounting.
+The focused KVM check proves actual JIT emission and export of the observed failing input. It does not execute that interrupt path, establish a safety proof for trusted assembly, or establish full-rung boot parity. The complete retained packages and their constants/bindings now use the updated backend. Whole-source upstream JIT export is active; native/AOT full-image boot comparison remains pending. MEASURE owns coverage and whole-image accounting.
 
 ## Conclusion
 

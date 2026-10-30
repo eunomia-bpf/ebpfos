@@ -22,5 +22,11 @@
       "results/asm/native-symbol-integration-kvm",
       "results/asm/native-symbol-integration-aot-kvm"
     ]
+  },
+  "complete_refresh": {
+    "inputs": "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared-native-bindings",
+    "package_status": "results/measure-supplied-minimal-matched-20261030/01-minimal-package-status.json",
+    "pools_status": "results/measure-supplied-minimal-matched-20261030/01-minimal-pools-status.json",
+    "scope": "Preparation complete; whole-source upstream JIT export active, full-rung boot open"
   }
 }

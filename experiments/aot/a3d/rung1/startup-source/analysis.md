@@ -447,7 +447,8 @@ whole-batch verifier run was duplicated by IMAGE.
 The subsequent full-source KVM export stopped in the trusted JIT on an
 unresolved compiler address alias inside carried assembly. The generic
 [native binding repair](../native-asm-bindings/analysis.md) passes focused units
-and exports that actual failing input through the original native guest. The
-retained full-source load inputs are now being re-emitted with the fixed
-backend; no source extraction or source lowering is repeated. Whole-rung
-export, link and boot parity remain open.
+and exports that actual failing input through the original native guest. All
+retained full-source load inputs have been re-emitted with the fixed backend,
+and their constant pools and bindings are complete. No source extraction or
+source lowering was repeated. Whole-source upstream JIT export is active on
+the original guest; full-rung link and boot parity remain open.

@@ -71,3 +71,5 @@ image-native-asm-binding,KVM,pass: original failing carried assembly input reach
 image-native-asm-binding-reuse,unit,pass: supplied source result and retained package re-emission,results/rung1-minimal/native-asm-binding-reuse-unit.log
 image-pool-temporary-links,unit,pass: repeated pool and unchanged-object preparation preserves bytes and retires temporary names,results/rung1-minimal/native-asm-pool-cleanup-focused-unit.log
 image-pool-temporary-links,KVM,pass: original failing source class still JITs and exports after temporary-link cleanup,results/rung1-minimal/native-asm-pool-cleanup-kvm
+image-native-binding-full-packages,prepare,pass: all retained load inputs re-emitted with fixed backend; no source extraction/lowering repeated,results/measure-supplied-minimal-matched-20261030/01-minimal-package-status.json
+image-native-binding-full-pools,prepare,pass: complete refreshed constants and same-image bindings; whole-source JIT export active,results/measure-supplied-minimal-matched-20261030/01-minimal-pools-status.json
