@@ -26,6 +26,11 @@ sequence currently fails in the JIT: safely reserving its stack needs a
 native frame contract rather than hidden slots in the assembly's stack area.
 An operand bound directly to the BPF frame pointer also needs the fixed RBP
 layout; the JIT rejects that binding when C4 uses R12 for a realigned frame.
+The current compiler uses the existing incoming-frame alias for native RBP/EBP
+and materializes aligned local addresses into allocated registers. It protects
+those address registers through result captures before register allocation.
+Older records embedding the local-frame register still encounter that actual
+JIT limitation. No record layout or JIT byte rewrite is added.
 
 Native-sequence programs use Linux's shared module section allocator and
 architecture finalizer, with the normal BPF JIT memory charge. The generated

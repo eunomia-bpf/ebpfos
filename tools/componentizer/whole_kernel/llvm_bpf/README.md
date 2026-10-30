@@ -31,6 +31,8 @@ operations and unsupported named-register intrinsics as ordinary LLVM emission
 errors, with their original diagnostic. Native x86 stack, frame and reserved
 register names use the existing JIT register mapping, including the 32-bit
 stack and frame aliases.
+Native RBP/EBP uses the existing incoming-frame register alias, separate from
+the local-frame register that the JIT can remap for stack alignment.
 The existing producer reports its body-error status, so a caller can retain the
 complete native function and continue compiling other functions;
 unexpected crashes and input or output failures keep their separate outcomes.
@@ -81,6 +83,11 @@ registers unchanged, and register-width/family modifiers leave constants in
 their ordinary immediate form.
 The `V` modifier selects the full 64-bit GPR name without `%`, including when
 the source operand has a narrow type, matching the native x86 printer.
+For aligned local frames, ordinary LLVM instructions materialize memory
+addresses into allocated GPRs before the sequence. Address carriers remain
+live through output captures; the existing selector marks their competing
+output carriers early-clobber before allocation. Ordinary frames keep their
+existing constraints. The JIT still emits the native fragment unchanged.
 
 Native non-GPR clobber names use that same x86 MC register parser. BPF has no
 values allocated in those registers, so their bytes need no GPR binding or

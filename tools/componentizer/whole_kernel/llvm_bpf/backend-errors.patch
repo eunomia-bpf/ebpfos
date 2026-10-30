@@ -23,8 +23,8 @@
 +    StringRef Name(RegName);
 +    if (Name == "rsp") return BPF::R11;
 +    if (Name == "esp") return BPF::W11;
-+    if (Name == "rbp") return BPF::R10;
-+    if (Name == "ebp") return BPF::W10;
++    if (Name == "rbp") return BPF::R14;
++    if (Name == "ebp") return BPF::W14;
 +    if (Name == "r14") return BPF::R8;
 +    if (Name == "r15") return BPF::R9;
 +    report_fatal_error("Named registers not implemented for this target", false);

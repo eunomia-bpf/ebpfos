@@ -8,6 +8,7 @@ register bindings, goto edges, sections and relocations?
 Do the native and JIT comparisons also start from equivalent initialized
 x87/MXCSR contexts when an asm-goto edge leaves caller-clobbered state?
 Does the load retain the compiler's actual function and stack-layout records?
+Can native register bindings and memory operands survive an aligned local frame?
 
 ## Setup
 
@@ -206,10 +207,35 @@ is sent through the same guest transport as the instructions and native records.
 A host control confirms that a source local requiring alignment retains that
 requirement and the actual compiler frame size in BTF.
 
+Native RBP/EBP bindings now use the existing incoming-frame register alias,
+separate from LLVM's local-frame base. For aligned frames, the instruction
+selector materializes each frame address into an allocated GPR. The existing
+native-sequence operand decoder is shared with a pre-allocation step that keeps
+output carriers from overwriting address inputs before result captures finish.
+The same frame-address rule covers source operands and generated transfer
+storage. Ordinary frames retain their previous allocation constraints.
+The compiler emits ordinary address calculations; no new call, runtime check,
+storage mechanism, native-record format or JIT rewrite is added.
+
+The shared C control requires an aligned local, reads RBP through both a named
+register and an asm binding, updates local memory, computes a vector result,
+clobbers R12 and takes either asm-goto edge. The old producer reaches the JIT
+and fails with `native sequence RBP binding cannot address a realigned BPF frame`.
+The corrected producer passes the native comparison, including complete context
+memory and caller state. An initial allocation change protected outputs in
+ordinary frames too and caused unit register-pressure failures. The final
+pre-allocation step uses the actual aligned-frame requirement; the ordinary
+controls pass again.
+
 ## Results
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| Original aligned-frame emission | Actual trusted JIT rejection, `fd=-524` | `results/asm/aligned-frame-before-kvm/run/` |
+| Initial broad output protection | Unit register-pressure failure; superseded by aligned-frame selection | `results/asm/aligned-frame-unit.log` |
+| Saved patch rebuild and frame/register/operand controls | Pass | `results/asm/aligned-frame-patch-{configure,build,unit}.log` |
+| Aligned address carriers, physical frame aliases and goto capture constraints | Focused unit controls pass | `results/asm/aligned-frame-goto-unit.log` |
+| Shared C aligned local, RBP bindings, vector captures, R12 clobber and both goto paths | Native matches trusted JIT; ordinary verifier rejects; full memory, caller registers, IRQ and unload pass | `results/asm/aligned-frame-goto-kvm/run/` |
 | Emitted function and stack-layout BTF, including an aligned source local | Focused unit controls pass | `results/asm/compiler-btf-unit.log` |
 | Existing shared C controls loaded with the compiler's BTF | Native matches trusted JIT; ordinary verifier rejects; full memory, caller state and unload pass | `results/asm/compiler-btf-kvm/run/` |
 | Input-only x87 asm goto in a shared sequential FPU context | Misleading caller-state mismatch; both native and JIT leave an input on the taken edge | `results/asm/x87-input-goto-before-kvm/run/`, `results/asm/x87-input-goto-native-disasm.log` |
@@ -306,9 +332,14 @@ native control also hit Clang's high-byte/REX encoding error, retained in
 
 ## Limits
 
-The BTF-loader milestone retains the compiler's contracts; it adds no compiler
-admission or frame-alignment implementation. The aligned-local control checks
-object metadata on the host. It does not yet supply aligned-frame KVM evidence.
+Compiler BTF loading retains the frame contract. The aligned-local metadata
+unit checks the emitted contract; the aligned-frame KVM row additionally
+exercises its address bindings and captures. The control uses a source local
+with explicit alignment. It does not establish arbitrary frame-layout parity,
+private-stack configurations, `alignstack`-flag asm or new AOT execution for
+this source form. The JIT still rejects legacy records whose embedded bytes
+assume a local-frame register that it must remap. Whole-image acceptance
+remains MEASURE work.
 
 The matching-context repair is a test-controller change, not a new compiler
 admission or whole-image gain. Linux's existing FPU helpers initialize x87 and
@@ -447,4 +478,7 @@ Independent initialized x87/MXCSR contexts also retain native/JIT parity for
 input-only asm goto in `results/asm/x87-matching-context-kvm/`. The previous
 shared-context mismatch required a test repair, with no compiler/JIT change.
 Loading the actual compiler BTF also passes focused unit and KVM controls in
-`results/asm/compiler-btf-kvm/`. Native frame-alignment emission remains open.
+`results/asm/compiler-btf-kvm/`.
+Aligned local-frame emission now also passes the saved-patch unit controls and
+the native comparison in `results/asm/aligned-frame-goto-kvm/`. Explicit
+`alignstack`-flag statements remain outside this result.

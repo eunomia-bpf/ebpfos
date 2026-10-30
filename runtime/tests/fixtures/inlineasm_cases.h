@@ -16,7 +16,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(vector_operands) X(vector_early) X(vector_goto) X(float_operands) X(double_operands) X(vector_bytes) \
 	X(x87_abs) X(x87_add) X(x87_generic) X(x87_push) X(x87_sincos) X(x87_status) \
 	X(x87_aliases) X(x87_extended) X(x87_extended_goto) X(indirect_call) X(modifier_fallback) \
-	X(full_register_name) X(x87_input_goto)
+	X(full_register_name) X(x87_input_goto) X(aligned_frame)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(void *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -67,6 +67,27 @@ INLINEASM_FN inlineasm_case_full_register_name(void *context)
 		: "=&r"(result) : "a"((unsigned int)input->value) : "cc");
 	input->words[0] = result;
 	return input->value + result;
+}
+
+INLINEASM_SSE INLINEASM_FN inlineasm_case_aligned_frame(void *context)
+{
+	struct inlineasm_input *input = context;
+	unsigned long local __attribute__((aligned(32))) = input->value, observed_fp;
+	asm volatile("movq %%rbp,%0; addq $3,%1"
+		: "=&r"(observed_fp), "+m"(local) : : "cc");
+	register unsigned long bound_fp asm("rbp");
+	asm volatile("" : "=r"(bound_fp));
+	inlineasm_vector value = {local, (inlineasm_native_fp ^ observed_fp) | (bound_fp ^ observed_fp)};
+	inlineasm_vector other = {17, input->value ^ 0x55};
+	unsigned long tag = 0;
+	asm goto("paddq %1,%0; xorq %%r12,%%r12; testq $1,%2; jnz %l[odd]"
+		: "+x"(value) : "x"(other), "r"(input->value) : "r12", "cc" : odd);
+	goto capture;
+odd:
+	tag = 1UL << 30;
+capture:
+	__builtin_memcpy(input->words, &value, sizeof(value));
+	return input->words[0] ^ input->words[1] ^ tag;
 }
 
 INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_input_goto(void *context)

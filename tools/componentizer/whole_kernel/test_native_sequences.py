@@ -62,14 +62,14 @@ define i64 @good() { ret i64 42 }
 
 @pytest.mark.parametrize('name, width, register', [
     ('rsp', 64, 11), ('esp', 32, 11),
-    ('rbp', 64, 10), ('ebp', 32, 10),
+    ('rbp', 64, 14), ('ebp', 32, 14),
     ('r14', 64, 8), ('r15', 64, 9),
 ])
 def test_named_native_registers(tmp_path, name, width, register):
     compiler = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
     if not compiler:
         pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN to the C6 LLVM BPF target')
-    source, output = tmp_path/'register.ll', tmp_path/'register.o'
+    source = tmp_path/'register.ll'
     source.write_text(f'''target triple = "bpf"
 target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
 declare i{width} @llvm.read_register.i{width}(metadata)
@@ -82,12 +82,14 @@ define void @write_reg(i{width} %v) {{
   call void @llvm.write_register.i{width}(metadata !0, i{width} %v)
   ret void
 }}
+define i{width} @inline_read() {{
+  %v = call i{width} asm sideeffect "", "={{{name}}}"()
+  ret i{width} %v
+}}
 !0 = !{{!"{name}"}}
 ''')
-    subprocess.run([compiler, source, '-o', output], check=True)
-    image = ELF(output, machine=247)
-    functions = {name: list(struct.iter_unpack('<BBhi', image.sections[section].data[start:start+size]))
-                 for _, name, section, start, size in image.functions()}
+    rows, functions = compile_fixture(tmp_path, source)
+    assert rows['inline_read']['bindings'][0][1] == register
     move = 0xbf if width == 64 else 0xbc
     assert any(op == move and regs >> 4 == register
                for op, regs, off, imm in functions['read_reg'])
@@ -199,7 +201,8 @@ def test_backend_native_sequences(tmp_path):
                          'x87_alias_outputs', 'x87_extended', 'x87_extended_goto',
                          'x87_repeated_extended', 'x87_input_goto', 'indirect_call', 'register_prefix',
                          'vector_register_prefix', 'x87_register_prefix',
-                         'modifier_fallback', 'immediate_modifiers', 'immediate_modifiers_intel'}
+                         'modifier_fallback', 'immediate_modifiers', 'immediate_modifiers_intel',
+                         'aligned_transfer_goto'}
     text = lambda name: rows[name]['sections']['.text'].data
     assert text('native_non_gpr_clobbers') == bytes.fromhex('660fefc0')
     assert text('native_non_gpr_clobbers_intel') == text('native_non_gpr_clobbers')
@@ -231,6 +234,11 @@ def test_backend_native_sequences(tmp_path):
     assert len(rows['x87_extended_goto']['targets']) == 1
     assert len(rows['x87_input_goto']['targets']) == 1
     assert bytes.fromhex('d9e4') in text('x87_input_goto')  # source FTST
+    aligned = rows['aligned_transfer_goto']
+    assert len(aligned['targets']) == 1
+    assert not aligned['header'][11] & (1 << 10)
+    assert aligned['header'][14] == 1 << 12
+    assert all(binding[3] & 8 for binding in aligned['bindings'] if binding[3] & 2)
     indirect = subprocess.run(['llvm-objdump-18', '-d', tmp_path/'indirect_call.o'],
                               check=True, capture_output=True, text=True).stdout
     assert 'callq\t*%' in indirect

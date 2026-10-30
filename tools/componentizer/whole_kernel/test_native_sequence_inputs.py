@@ -48,4 +48,7 @@ def test_compiler_stack_contract(tmp_path):
     # The actual local extent and required alignment must reach the loader.
     tag = f'bpf:stack-args:0:0:{frames(output)["aligned"]}:32'.encode() + b'\0'
     assert tag in btf
-    assert any(section.name == '.bpf.native' for section in image.sections)
+    native = next(section.data for section in image.sections if section.name == '.bpf.native')
+    # The native fragment receives an allocated address, independent of
+    # the JIT's choice of local-frame base for the aligned stack.
+    assert not struct.unpack_from('<H', native, 40)[0] & (1 << 10)

@@ -56,6 +56,11 @@ BPF masks use register numbers as bit positions. The mapping is
 8:r14, 9:r15, 10:rbp, 11:rsp, 12:r9, 14:rbp`. Registers 11/14
 are explicit native stack-ABI operands, reserved from ordinary allocation.
 Register 13 is reserved for verifier argument typing, never an assembly operand.
+Native RBP/EBP bindings use register 14. Register 10 describes the local frame,
+which the JIT can remap when it aligns the stack. The compiler materializes
+aligned local addresses into ordinary allocated GPRs before a native sequence
+and keeps those address carriers live through result captures. The native
+fragment therefore does not embed that remapped local-frame register.
 Physical masks
 use the x86 encoding order `rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8..r15`.
 The compiler declares mapped clobbers to register allocation. The JIT includes

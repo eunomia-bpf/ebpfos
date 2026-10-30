@@ -503,6 +503,22 @@ odd:
  ret i64 1
 }
 
+define void @aligned_transfer_goto(ptr %input,ptr %output,i64 %flag) {
+entry:
+ %local=alloca i64,align 32
+ store i64 %flag,ptr %local
+ call void asm sideeffect "incq $0", "=*m,*m,~{flags}"(ptr elementtype(i64) %local,ptr elementtype(i64) %local)
+ %v=load <2 x i64>,ptr %input
+ %r=callbr <2 x i64> asm sideeffect "paddq $1,$0; xorq %r12,%r12; testq $$1,$2; jnz ${4:l}", "=x,x,r,0,!i,~{r12},~{flags}"(<2 x i64> <i64 17,i64 31>,i64 %flag,<2 x i64> %v)
+ to label %even [label %odd]
+even:
+ store <2 x i64> %r,ptr %output
+ ret void
+odd:
+ store <2 x i64> %r,ptr %output
+ ret void
+}
+
 define i64 @indirect_call(ptr %target,i64 %value) {
  %pair=call {i64,i64} asm sideeffect "call ${2:A}", "={ax},={di},r,1,~{cx},~{dx},~{si},~{r8},~{r9},~{r10},~{r11},~{flags},~{memory}"(ptr %target,i64 %value)
  %r=extractvalue {i64,i64} %pair,0

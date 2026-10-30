@@ -9,16 +9,16 @@
   "kernel_inputs": "/workspaces/asm-inputs/transport",
   "raw": "results/asm",
   "coverage": "MEASURE alone owns whole-image measurement; COMPILER reports focused mechanism controls.",
-  "status": "Shared C controls pass native KVM with the compiler-emitted BTF and frame tags, and separate initialized x87/MXCSR contexts. Aligned-frame emission and image integration remain open.",
+  "status": "Aligned local-frame native assembly passes focused unit and real native KVM controls, including physical frame bindings, vector captures, R12 clobber and both goto paths. Explicit alignstack-flag asm and image integration remain open.",
   "shared_source": "runtime/tests/fixtures/inlineasm_cases.h",
   "unit_environment": {
     "WK_NATIVE_SEQUENCE_CODEGEN": "/workspaces/asm-inputs/build/bpf-codegen"
   },
-  "unit_raw": "results/asm/compiler-btf-unit.log",
+  "unit_raw": "results/asm/aligned-frame-goto-unit.log",
   "kernel_identity": "Linux 7.1.8+ #3 SMP PREEMPT Fri Oct 30 01:25:40 UTC 2026 x86_64; modified ASMJIT guest, not claimed as a clean source snapshot",
   "kernel_config": "/workspaces/asmjit-inputs/kernel.config",
   "guest": "KVM, host CPU, 4 vCPUs, 2048 MiB, noapic",
-  "kvm_raw": "results/asm/compiler-btf-kvm",
+  "kvm_raw": "results/asm/aligned-frame-goto-kvm",
   "kvm_command": [
     "python3",
     "-m",
@@ -34,7 +34,7 @@
     "--work",
     "/workspaces/asm-inputs/build/kvm-control",
     "--output",
-    "results/asm/compiler-btf-kvm",
+    "results/asm/aligned-frame-goto-kvm",
     "--csv",
     "experiments/p-compiler/c6/register-results.csv"
   ],
@@ -154,5 +154,11 @@
   "x87_context_bad_assertion": "results/asm/x87-input-goto-before-unit.log: pop-on-both-edges expectation contradicted native output and was removed.",
   "x87_context_scope": "Test harness only. No compiler, JIT, record layout, symbol binding, new admission or image-gain claim. These helpers initialize x87/MXCSR, not every SIMD payload register or arbitrary control state.",
   "compiler_btf_rule": "The existing fixture builder keeps source debug information, sends its compiled object to the same guest and loads its actual BTF/function IDs/frame-layout tags. Handwritten replacement function prototypes are removed.",
-  "compiler_btf_limits": "Host control checks a source aligned local frame contract. This milestone supplies no aligned-frame KVM execution or whole-image gain claim."
+  "compiler_btf_limits": "Actual compiler BTF retains frame contracts; aligned-frame execution is recorded separately.",
+  "aligned_frame_rule": "Use the existing native incoming-frame alias for physical RBP/EBP. Materialize aligned local addresses into allocated GPRs and protect their lifetime through captures before allocation. Share the existing operand decoder; leave ordinary frame constraints unchanged. No new call, runtime check, storage mechanism, native format or JIT rewrite.",
+  "aligned_frame_before": "results/asm/aligned-frame-before-kvm",
+  "aligned_frame_rejected_trial": "results/asm/aligned-frame-unit.log: broad output protection caused ordinary-frame register-pressure failures; final protection uses actual aligned-frame requirements.",
+  "aligned_frame_patch_build": "results/asm/aligned-frame-patch-build.log",
+  "aligned_frame_patch_unit": "results/asm/aligned-frame-patch-unit.log",
+  "aligned_frame_limits": "Source aligned local with direct memory update, physical frame observations, vector outputs and R12 clobber on both goto paths. No arbitrary frame-layout parity, private-stack, alignstack-flag asm, new AOT execution or image-gain claim."
 }

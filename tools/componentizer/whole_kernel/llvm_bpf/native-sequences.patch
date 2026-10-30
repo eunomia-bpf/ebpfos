@@ -91,9 +91,40 @@
    }
  };
 
+--- a/llvm/lib/Target/BPF/BPFISelDAGToDAG.cpp
++++ b/llvm/lib/Target/BPF/BPFISelDAGToDAG.cpp
+@@ -12,6 +12,7 @@
+ //===----------------------------------------------------------------------===//
+
+ #include "BPF.h"
++#include "BPFNativeSequence.h"
+ #include "BPFInstrInfo.h"
+ #include "BPFRegisterInfo.h"
+ #include "BPFSubtarget.h"
+@@ -58,6 +59,7 @@
+     // Reset the subtarget each time through.
+     Subtarget = &MF.getSubtarget<BPFSubtarget>();
+     bool Changed = SelectionDAGISel::runOnMachineFunction(MF);
++    Changed |= protectBPFNativeAsmAddresses(MF);
+     // An IR unreachable terminator has no execution semantics. Its machine
+     // block still needs an eBPF boundary instead of falling into the next
+     // subprogram. Do this before frame lowering, including at -O0. Explicit
+@@ -189,6 +191,12 @@
+   }
+
+   SDLoc DL(Op);
++  // An aligned native frame can use a different hardware base from RBP.
++  // Materialize its ordinary LLVM address before binding native asm bytes
++  // to a fixed GPR, instead of embedding the virtual frame register.
++  if (isa<FrameIndexSDNode>(Op0) &&
++      CurDAG->getMachineFunction().getFrameInfo().getMaxAlign()>Align(8))
++    Op0=SDValue(CurDAG->getMachineNode(BPF::MOV_rr,DL,MVT::i64,Op0),0);
+   SDValue AluOp = CurDAG->getTargetConstant(ISD::ADD, DL, MVT::i32);
+   OutOps.push_back(Op0);
+   OutOps.push_back(Op1);
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
-@@ -0,0 +1,1102 @@
+@@ -0,0 +1,1130 @@
 +//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
 +// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -108,6 +139,7 @@
 +#include "BPFSubtarget.h"
 +#include "llvm/CodeGen/AsmPrinter.h"
 +#include "llvm/CodeGen/MachineFunction.h"
++#include "llvm/CodeGen/MachineFrameInfo.h"
 +#include "llvm/IR/Constants.h"
 +#include "llvm/IR/InlineAsm.h"
 +#include "llvm/IR/IRBuilder.h"
@@ -165,7 +197,7 @@
 +         Name.equals_insensitive("{ch}") || Name.equals_insensitive("{dh}");
 +}
 +int bpfRegister(unsigned Native) {
-+  static const int Map[] = {0,4,3,6,11,10,2,1,5,12,-1,-1,-1,7,8,9};
++  static const int Map[] = {0,4,3,6,11,14,2,1,5,12,-1,-1,-1,7,8,9};
 +  return Map[Native];
 +}
 +unsigned nativeFromBPF(unsigned BPFReg) {
@@ -696,6 +728,18 @@
 +  InlineAsm::Flag Flag;
 +  unsigned Begin=0, Count=0;
 +};
++SmallVector<Operand,8> nativeOperands(const MachineInstr &MI) {
++  SmallVector<Operand,8> Operands;
++  for (unsigned I=InlineAsm::MIOp_FirstOperand; I<MI.getNumOperands();) {
++    const auto &MO=MI.getOperand(I);
++    if (!MO.isImm()) break; // implicit registers and location metadata
++    InlineAsm::Flag Flag(MO.getImm());unsigned Count=Flag.getNumOperandRegisters();
++    if (!Count || I+Count>=MI.getNumOperands()) fail("malformed machine operand group");
++    if (!Flag.isClobberKind()) Operands.push_back({Flag,I+1,Count});
++    I+=1+Count;
++  }
++  return Operands;
++}
 +std::string selectVariant(StringRef Text, bool Intel) {
 +  int Current=-1;unsigned Wanted=Intel?1:0;
 +  std::string Result;
@@ -826,6 +870,28 @@
 +  }
 +  return Changed;
 +}
++bool llvm::protectBPFNativeAsmAddresses(MachineFunction &MF) {
++  if (MF.getFrameInfo().getMaxAlign()<=Align(8)) return false;
++  bool Changed=false;
++  for (MachineBasicBlock &MBB:MF) for (MachineInstr &MI:MBB) {
++    if (!MI.isInlineAsm() || !StringRef(MI.getOperand(0).getSymbolName()).starts_with(Prefix)) continue;
++    auto Operands=nativeOperands(MI);
++    if (none_of(Operands,[](const Operand &O) {return O.Flag.isMemKind();})) continue;
++    // Address carriers remain live through the native sequence, including
++    // generated output captures after the source instructions. Keep defs
++    // from sharing those input registers before ordinary allocation.
++    for (auto &O:Operands) if (O.Flag.isRegDefKind()) {
++      InlineAsm::Flag Flag(InlineAsm::Kind::RegDefEarlyClobber,O.Count);
++      unsigned RC;
++      if (O.Flag.hasRegClassConstraint(RC)) Flag.setRegClass(RC);
++      Flag.setRegMayBeFolded(O.Flag.getRegMayBeFolded());
++      MI.getOperand(O.Begin-1).setImm(Flag);
++      for (unsigned I=0;I<O.Count;++I) MI.getOperand(O.Begin+I).setIsEarlyClobber();
++      Changed=true;
++    }
++  }
++  return Changed;
++}
 +bool llvm::selectBPFNativeSequences(MachineFunction &MF) {
 +  bool Changed=false;
 +  const auto &TII=*MF.getSubtarget<BPFSubtarget>().getInstrInfo();
@@ -849,15 +915,7 @@
 +  auto *ValueSlots=Meta.getObject("value_slots");
 +  bool Intel=Meta.getBoolean("intel").value_or(false);
 +  const auto &TRI=*MI.getMF()->getSubtarget().getRegisterInfo();
-+  SmallVector<Operand,8> Operands;
-+  for (unsigned I=InlineAsm::MIOp_FirstOperand; I<MI.getNumOperands();) {
-+    const auto &MO=MI.getOperand(I);
-+    if (!MO.isImm()) break; // implicit registers and location metadata
-+    InlineAsm::Flag Flag(MO.getImm());unsigned Count=Flag.getNumOperandRegisters();
-+    if (!Count || I+Count>=MI.getNumOperands()) fail("malformed machine operand group");
-+    if (!Flag.isClobberKind()) Operands.push_back({Flag,I+1,Count});
-+    I+=1+Count;
-+  }
++  auto Operands=nativeOperands(MI);
 +  if (!Widths || !Properties || Widths->size()!=Operands.size() || Properties->size()!=Operands.size())
 +    fail("operand description changed during machine lowering");
 +  struct Binding {unsigned Operand,Reg,Width,Flags;};
@@ -967,6 +1025,7 @@
 +    if (MO.isMBB() || MO.isBlockAddress()) {label(MO);continue;}
 +    if (!MO.isReg()) continue;
 +    unsigned Flags=(*Properties)[N].getAsInteger().value_or(0);
++    if (O.Flag.isRegDefEarlyClobberKind()) Flags|=8;
 +    unsigned Width=(*Widths)[N].getAsInteger().value_or(64);
 +    unsigned Parts=O.Flag.isMemKind()?1:O.Count;
 +    for (unsigned Part=0;Part<Parts;++Part) {
@@ -1198,7 +1257,7 @@
 +}
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.h
-@@ -0,0 +1,15 @@
+@@ -0,0 +1,16 @@
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 +#ifndef LLVM_LIB_TARGET_BPF_NATIVESEQUENCE_H
 +#define LLVM_LIB_TARGET_BPF_NATIVESEQUENCE_H
@@ -1209,6 +1268,7 @@
 +class Module;
 +class MachineFunction;
 +bool prepareBPFNativeInlineAsm(Module &M);
++bool protectBPFNativeAsmAddresses(MachineFunction &MF);
 +bool selectBPFNativeSequences(MachineFunction &MF);
 +void emitBPFNativeSequence(AsmPrinter &AP, const MachineInstr &MI,
 +                           uint32_t &RecordOffset);

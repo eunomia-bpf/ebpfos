@@ -125,4 +125,16 @@ compiled.bpf.o to the guest. The loader parses its BTF once and uses its emitted
 function IDs and stack-layout tags; handwritten replacement prototypes are
 removed. Existing controls pass native/trusted KVM in compiler-btf-kvm/.
 compiler-btf-unit.log checks a source aligned local's actual frame/alignment
-tag. Aligned-frame execution and emission still need their own focused proof.
+tag. Aligned-frame execution is recorded below.
+
+Aligned local frames now pass focused unit and real KVM controls. Native RBP/EBP
+uses the existing incoming-frame alias; aligned frame addresses are materialized
+into allocated GPRs. The existing operand decoder serves both final emission
+and pre-allocation address-lifetime protection. Ordinary frame constraints stay
+unchanged. The first broad protection attempt caused register-pressure failures
+and was replaced before publication. Final raw aligned-frame-goto-kvm/ covers
+local memory, both RBP read forms, vector outputs, R12 clobber and both goto
+paths with full memory/caller state. The original JIT rejection remains in
+aligned-frame-before-kvm/. Saved patch rebuild and focused units pass. No
+kernel/JIT/record change, new runtime check, helper or storage mechanism.
+Explicit alignstack-flag asm and private-stack configurations remain unproved.

@@ -2,6 +2,18 @@
 
 Whole-function assembly lifting can model SIMD registers and frame data correctly while creating more stack storage than the BPF backend supports.
 
+The [October 30 native-sequence comparison](../../experiments/p-compiler/c6/analysis.md)
+exposes a separate frame-address trap. An aligned local frame can use a different
+hardware base from native RBP. Embedding the virtual BPF frame register in native
+bytes then reaches an actual JIT rejection. Native RBP bindings use the existing
+incoming-frame alias; ordinary LLVM instructions materialize aligned local
+addresses into allocated GPRs. Those addresses must stay live until output
+captures finish. Protecting every ordinary output instead caused register
+pressure in unit controls; the final pre-allocation rule applies to aligned
+frames. Focused units and real KVM comparisons pass with local memory, vector
+outputs, an R12 clobber and both asm-goto paths. Failed and corrected runs are
+retained in the report and its `register-results.csv`.
+
 ## What happened
 
 The [file-assembly history](../history/2026-10-10-p-asm-files-rounds.md) and [inline archive](../history/2026-10-10-p-inline-asm-rounds.md) record SHA-256 RORX gaining IR then hitting stack limits, and constant-table/frame work progressing independently of admission. The [inner-iterator history](../history/2026-10-10-p-planner-rounds.md) records `__zap_vma_range` exceeding the stack limit before mutually exclusive iterator resources shared storage. These are separate observed frame-pressure cases.
@@ -63,7 +75,8 @@ owns that distinct proof obligation. Core exception and per-CPU binding stops
 in the adjacent pressure CSV remain independent; more spill probes do not
 supply their missing source contracts or a memory-model permission.
 
-[AGENTS.md](../../AGENTS.md) keeps verifier budgets unchanged; [design Compilation/Execution](../design.md) allows generic transformations and faithful bounded re-entry.
+These historical trials used their then-current budgets. Current budget approvals
+are recorded in [AGENTS.md](../../AGENTS.md).
 
 The [private-frame column trial/CSV](../../experiments/p-asm-files/private-frame-columns-20261010.csv),
 raw `results/p-private-frame-columns-20261010.tar.gz`, partitions the same
