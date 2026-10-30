@@ -64,9 +64,12 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         record = dict(id=index, function=name, native_sections=';'.join(functions.get(name, [])),
                       status='', error='')
         reusable = previous.get(str(index), {}).get('status') == 'prepared'
+        # A supplied source closure changes the compiler input even when the
+        # root's retained package succeeded. Reuse its source, then link those
+        # definitions and emit again instead of returning the old object.
         if reusable:
             source.symlink_to((Path(reuse_prepared)/str(index)/'source.bc').resolve())
-            if not refresh_symbols:
+            if not refresh_symbols and not providers:
                 load.symlink_to((Path(reuse_prepared)/str(index)/load.name).resolve())
                 if not reemit_codegen:
                     obj.symlink_to((Path(reuse_prepared)/str(index)/obj.name).resolve())
@@ -81,13 +84,13 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             else:
                 source.write_bytes(gzip.decompress((census/'units'/f'{index}.bc.gz').read_bytes()))
         try:
-            if not (reusable and not refresh_symbols):
+            if not (reusable and not refresh_symbols and not providers):
                 command = [compiler,
                            *(['--imports', providers, native_symbols] if providers else []),
-                           *(['--refresh-symbols'] if reusable and refresh_symbols else []),
+                           *(['--refresh-symbols'] if reusable and refresh_symbols and not providers else []),
                            source, name, load]
                 rc = run(folder, 'package', command, environment={'TMPDIR': '/var/tmp'},
-                         success_codes=(0, 3) if reusable and refresh_symbols else (0,))
+                         success_codes=(0, 3) if reusable and refresh_symbols and not providers else (0,))
                 if rc == 3:
                     load.symlink_to((Path(reuse_prepared)/str(index)/load.name).resolve())
                     if not reemit_codegen:

@@ -4,6 +4,16 @@ An offline compiler/admission cache can save substantial repeated work, but must
 
 ## What happened
 
+The [rung-1 startup integration](../../experiments/aot/a3d/rung1/startup-source/analysis.md)
+repeats input omission in the AOT packager's reuse path. An earlier successful
+root object was returned even when a source provider map supplied a missing
+callee; symbol-only refresh could also skip that input. The reuse path now
+retains the source but runs full packaging and emission for supplied providers.
+A real compiler control retains the old object and checks that the new object
+contains the callee. Separate KVM guests export through the upstream JIT and
+run the native and linked results with matching values. This supplies no full
+rung result or coverage measurement.
+
 The October16 [scheduler audit recovery/CSV](../history/wk-runs/wk-sched-compiler-refresh-20261016T084732Z/receipt-audit-recovery.md) finds12 archived successful receipts whose same-key shared cache entries were subsequently replaced by another lane's successful observations. JSON verdicts match; dynamic addresses in verifier text differ. Comparing raw bytes to the latest cache writer wrongly stops publication. The audit instead replays the retained raw triplets and their object-specific input bindings; the separate physical-object check retains all776 exact ELF/input bindings. A later host retry also exposes copied rejection evidence suppressing cross-load reconstruction, so derived evidence is cleared before replay. All stored named-body flags then reproduce, with0 additional compiler/KVM calls;49 host controls retain wrong-key, missing/duplicate, changed-verdict and unsupported-admission refusals. Both initial failures, all12 pairs and executed readers remain compressed in the cited raw run. P9 input keys and verifier semantics stay unchanged.
 
 The [October 13 same-image rerun readback/CSV](../history/wk-runs/wk-20261013T132940Z-input-context.md)

@@ -59,6 +59,7 @@ the normal verifier rejection and live-attachment requirements.
 | Retained-native relink | Cached frontend inputs stay unused; objtool, BTF, kallsyms and boot-image generation complete; KVM matches native |
 | Committed x87 operand support | Unit controls and native/JIT value, memory, register and stack-state comparisons pass; module unloading remains unavailable |
 | Committed backend build inputs | Existing source capture retains the complete build recipe and aliases; matching backend unit and KVM value comparisons pass |
+| Reused package with source callees | New callees enter the emitted object; upstream JIT export, linking and native/JIT KVM values agree |
 
 The first startup AOT image reset before Linux printed output. An older saved
 exporter had erased source-symbol relocation identity; rebuilding the current
@@ -197,6 +198,25 @@ runs in the minimal native guest: module insertion and the upstream JIT checker
 succeed, including aligned frames, while value, memory, register and interrupt
 observations agree with native. Module removal remains unavailable, so the
 harness records that cleanup failure and supplies no lifecycle claim.
+
+A retained successful AOT package originally ignored a newly supplied source
+provider map. Both ordinary reuse and symbol-only refresh returned its earlier
+object without the requested callee. The existing census packager now reuses
+the retained source and repeats full packaging and backend emission when
+providers are supplied. The source providers already have their native ABI
+restored. A real compiler control keeps the earlier object unchanged while
+the new object contains the helper definition. The focused KVM test uses the
+production exporter and upstream verifier/JIT in the native export guest,
+links both exported source bodies through the existing AOT linker, then runs
+native and JIT executables in a second KVM guest. Their values agree. The
+export takes the trusted tier after the normal verifier rejection; no verifier
+proof is claimed. This fixture tests package reuse and callee closure while
+the configured full-body image remains under preparation.
+
+Closed terminal IR is also retained in workspace archives before its raw views
+move to node scratch. The native source modules, oracle and image inputs stay
+in place. Superseded compiler objects and link intermediates are retired;
+uncited raw results are preserved.
 
 ## Limits
 

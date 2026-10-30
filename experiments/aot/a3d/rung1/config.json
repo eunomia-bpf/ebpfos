@@ -55,9 +55,14 @@
   "kernel_source_note": "Retained source base plus pushed optional catalogue, trusted descriptor and source PIC AOT repairs. Native and startup-only AOT boots match; full configured source compilation is in progress.",
   "trusted_descriptor_kernel_commit": "144c4299d070f54707fdc2e19041ca7a67c30684",
   "pic_aot_jit_kernel_commit": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9",
-  "compiler_note": "Active complete-source invocation retains compiler-next units.next and bpf-codegen.named. compiler-final now supplies committed x87 backend bpf-codegen.x87 for terminal re-emission after completion. Startup-only AOT control was refreshed through the updated verifier guest and matches the retained native oracle; the full rung remains open.",
+  "compiler_note": "Full configured source compilation and canonical all-terminal retry with committed b1fd5b9590 backend are finished. Every successful compiled definition is being packaged through the existing AOT path; full-body export/link/boot remains pending. Original native oracle #8 and startup AOT #19 remain the paired controls.",
   "export_kernel_image": "/workspaces/IMAGE-inputs/export-guest/native.bzImage",
   "export_kernel_config": "/workspaces/IMAGE-inputs/export-guest/kernel.config",
   "export_kernel_btf": "/workspaces/IMAGE-inputs/export-guest/native.vmlinux",
-  "export_kernel_note": "Separate same-configuration native verifier/JIT guest with upstream e2492c6ad trusted build-only source emission. Original native oracle, native.o, source modules and active source compiler remain unchanged."
+  "export_kernel_note": "Separate same-configuration native verifier/JIT guest with upstream e2492c6ad trusted build-only source emission. Original native oracle, native.o, source modules and active source compiler remain unchanged.",
+  "terminal_ir_archives": [
+    "/workspaces/IMAGE-inputs/01-minimal/lowered-inputs.tar.xz",
+    "/workspaces/IMAGE-inputs/01-minimal/lowered-inputs-late.tar.gz"
+  ],
+  "terminal_ir_recovery": "Extract both archives under /var/tmp/IMAGE/lowered-cache if node scratch is lost; their existing workspace lowered.bc views refer there. Native source modules and BTF remain unchanged."
 }

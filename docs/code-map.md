@@ -2530,7 +2530,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | build.py | [tools/aot/build.py](../tools/aot/build.py) | Build native and AOT images, retain actual LTO and non-LTO C inputs, and relink retained native objects through final Kbuild stages without rebuilding unused frontend inputs. |
 | build_export.py | [tools/aot/build_export.py](../tools/aot/build_export.py) | Build the A1 guest drivers against the producer kernel's own userspace SDK. |
 | capture_sites.py | [tools/aot/capture_sites.py](../tools/aot/capture_sites.py) | Carry the census compiler's bound runtime captures into its AOT manifest. |
-| census.py | [tools/aot/census.py](../tools/aot/census.py) | Package shared compiler results with the common emitter and prepare complete AOT export plans. |
+| census.py | [tools/aot/census.py](../tools/aot/census.py) | Package shared compiler results with the common emitter; supplied source callees rebuild retained packages before export. |
 | census_export.py | [tools/aot/census_export.py](../tools/aot/census_export.py) | Admit and export a census in bounded build guests, then join its manifests. |
 | census_report.py | [tools/aot/census_report.py](../tools/aot/census_report.py) | Rank all AOT census failures by the phase that actually refused a body. |
 | census_unit.cpp | [tools/aot/census_unit.cpp](../tools/aot/census_unit.cpp) | Restore native ABI and source sections for export; keep callable BTF import names aligned with ELF symbols and their actual native targets. |

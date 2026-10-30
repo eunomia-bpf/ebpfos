@@ -53,5 +53,12 @@
     "package_unit": "results/rung1-minimal/committed-backend-package-unit.log",
     "execution": "results/rung1-minimal/committed-backend-minimal-kvm",
     "limit": "Insertion and JIT/native comparisons pass; module unloading is disabled by the minimal config."
+  },
+  "retained_source_providers": {
+    "before_unit": "results/rung1-minimal/import-reuse-before-unit.log",
+    "unit": "results/rung1-minimal/import-reuse-focused-unit.log",
+    "kvm": "results/rung1-minimal/import-reuse-kvm",
+    "kernel": "/workspaces/IMAGE-inputs/export-guest/native.bzImage",
+    "scope": "Canonical packager reuse, upstream trusted JIT export and linked native/JIT execution; not a full rung."
   }
 }

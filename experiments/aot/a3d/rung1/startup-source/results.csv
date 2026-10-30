@@ -43,3 +43,6 @@ committed_backend_build,pass: canonical upstream LLVM recipe from committed b1fd
 committed_backend_unit,pass: matching committed native-sequence unit fixtures,results/rung1-minimal/committed-backend-native-units.log
 committed_backend_kvm,pass: insertion and JIT checker agree with native values memory registers IRQ and aligned frames,results/rung1-minimal/committed-backend-minimal-kvm
 committed_backend_cleanup,unavailable: CONFIG_MODULE_UNLOAD is disabled,results/rung1-minimal/committed-backend-minimal-kvm/run/unload.stderr.gz
+retained_source_provider_before,fail: ordinary reuse and symbol-only refresh omit supplied callee from real backend output,results/rung1-minimal/import-reuse-before-unit.log
+retained_source_provider_unit,pass: supplied definitions trigger full packaging and fresh backend output; previous object remains unchanged,results/rung1-minimal/import-reuse-focused-unit.log
+retained_source_provider_kvm,pass: upstream trusted JIT exports both source bodies; AOT linker and separate native/JIT guest executions agree,results/rung1-minimal/import-reuse-kvm

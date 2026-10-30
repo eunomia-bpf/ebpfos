@@ -273,3 +273,49 @@ int main(void) {
     result = subprocess.run([build('../aot/census_unit.cpp'), source, 'caller', packaged],
                             capture_output=True, text=True)
     assert result.returncode and 'unrestored native cursor ABI: writer' in result.stderr
+
+
+def prepare_retained_source_provider(tmp_path, refresh_symbols=False):
+    source = tmp_path/'source.c'
+    source.write_text('extern long helper(long); long root(long x) { return helper(x)+7; }\n')
+    helper = tmp_path/'helper.c'
+    helper.write_text('long helper(long x) { return x*13; }\n')
+    native = tmp_path/'native.o'
+    for c_source, obj in ((source, tmp_path/'root.native.o'), (helper, tmp_path/'helper.native.o')):
+        subprocess.run(['clang-18', '-O2', '-g', '-ffunction-sections', '-c',
+                        c_source, '-o', obj], check=True)
+    subprocess.run(['ld.lld-18', '-r', tmp_path/'root.native.o', tmp_path/'helper.native.o',
+                    '-o', native], check=True)
+    census = tmp_path/'census'
+    unit = census/'7'
+    unit.mkdir(parents=True)
+    for c_source, output in ((source, unit/'lowered.bc'), (helper, tmp_path/'helper.bc')):
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+                        '-c', c_source, '-o', output], check=True)
+    (census/'compilation.json').write_text(json.dumps([
+        dict(id='7', function='root', stage='compiled')]))
+    compiler = build('../aot/census_unit.cpp')
+    previous = tmp_path/'previous'
+    prepare(census, native, previous, compiler, '/usr/bin/llc-18', jobs=1)
+    subprocess.run([compiler, tmp_path/'helper.bc', 'helper', tmp_path/'helper-load.bc'],
+                   check=True)
+    providers = tmp_path/'providers.json'
+    providers.write_text(json.dumps({'helper':str(tmp_path/'helper-load.bc')}))
+    native_functions = tmp_path/'native-functions.txt'
+    native_functions.write_text('')
+    output = tmp_path/'closed'
+    prepare(census, native, output, compiler, '/usr/bin/llc-18', jobs=1,
+            reuse_prepared=previous, providers=providers, native_symbols=native_functions,
+            refresh_symbols=refresh_symbols)
+    return native, previous, output
+
+
+@pytest.mark.parametrize('refresh_symbols', [False, True])
+def test_retained_package_closes_new_source_providers(tmp_path, refresh_symbols):
+    native, previous, output = prepare_retained_source_provider(tmp_path, refresh_symbols)
+    from tools.aot.elf import ELF
+    names = lambda path: {name for _, name, _, _, _ in ELF(path, machine=247).functions()}
+    assert 'helper' not in names(previous/'7/program.o')
+    assert 'helper' in names(output/'7/program.o')
+    assert not (output/'7/load.bc').is_symlink()
+    assert not (output/'7/program.o').is_symlink()
