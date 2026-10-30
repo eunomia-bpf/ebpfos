@@ -101,12 +101,12 @@ define void @write_reg(i{width} %v) {{
                    for op, regs, off, imm in functions['write_reg'])
 
 
-def compile_fixture(tmp_path):
+def compile_fixture(tmp_path, source=None):
     codegen = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
     if not codegen:
         pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN to the C6 LLVM BPF target')
     path = tmp_path / 'program.o'
-    subprocess.run([codegen, Path(__file__).with_name('native_sequence_fixture.ll'),
+    subprocess.run([codegen, source or Path(__file__).with_name('native_sequence_fixture.ll'),
                     '-o', path], check=True)
     obj = ELF(path, machine=247)
     records = next(s.data for s in obj.sections if s.name == '.bpf.native')
@@ -132,6 +132,22 @@ def compile_fixture(tmp_path):
                                 sections={s.name: s for s in native.sections},
                                 object=native, slot=slot, code=code)
     return result, ordinary
+
+
+@pytest.mark.parametrize('width', [8, 16, 32, 64])
+@pytest.mark.parametrize('dialect', ['', 'inteldialect '])
+@pytest.mark.parametrize('constraint, name', [('ax', b'rax'), ('r8', b'r8')])
+def test_full_register_name(tmp_path, width, dialect, constraint, name):
+    source = tmp_path/'full-register-name.ll'
+    source.write_text(f'''target triple = "bpf"
+target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
+define void @register_name(i{width} %value) {{
+ call void asm sideeffect {dialect}".pushsection .rodata.name,\\22a\\22; .asciz \\22${{0:V}}\\22; .popsection", "{{{constraint}}}"(i{width} %value)
+ ret void
+}}
+''')
+    rows, _ = compile_fixture(tmp_path, source)
+    assert rows['register_name']['sections']['.rodata.name'].data == name + b'\0'
 
 
 def test_extended_integer_asm_carrier(tmp_path):

@@ -9,16 +9,16 @@
   "kernel_inputs": "/workspaces/asm-inputs/transport",
   "raw": "results/asm",
   "coverage": "MEASURE alone owns whole-image measurement; COMPILER reports focused mechanism controls.",
-  "status": "Native register modifiers and operand-kind fallbacks pass focused unit and real native KVM comparisons, alongside prior integer/vector/x87 and JIT/AOT controls. Image integration remains MEASURE work.",
+  "status": "Native register modifier width selection and operand-kind fallbacks pass focused unit and real native KVM comparisons, alongside prior integer/vector/x87 and JIT/AOT controls. Image integration remains MEASURE work.",
   "shared_source": "runtime/tests/fixtures/inlineasm_cases.h",
   "unit_environment": {
     "WK_NATIVE_SEQUENCE_CODEGEN": "/workspaces/asm-inputs/build/bpf-codegen"
   },
-  "unit_raw": "results/asm/kind-modifiers-patch-unit.log",
+  "unit_raw": "results/asm/full-register-name-unit.log",
   "kernel_identity": "Linux 7.1.8+ #3 SMP PREEMPT Fri Oct 30 01:25:40 UTC 2026 x86_64; modified ASMJIT guest, not claimed as a clean source snapshot",
   "kernel_config": "/workspaces/asmjit-inputs/kernel.config",
   "guest": "KVM, host CPU, 4 vCPUs, 2048 MiB, noapic",
-  "kvm_raw": "results/asm/kind-modifiers-kvm",
+  "kvm_raw": "results/asm/full-register-name-kvm",
   "kvm_command": [
     "python3",
     "-m",
@@ -34,7 +34,7 @@
     "--work",
     "/workspaces/asm-inputs/build/kvm-control",
     "--output",
-    "results/asm/kind-modifiers-kvm",
+    "results/asm/full-register-name-kvm",
     "--csv",
     "experiments/p-compiler/c6/operand-results.csv"
   ],
@@ -140,5 +140,11 @@
   "modifier_before": "results/asm/kind-modifiers-before.json",
   "modifier_build": "results/asm/kind-modifiers-patch-build.log",
   "modifier_limits": "Native register strings and constant spelling receive object checks; executed control is integer arithmetic. No new floating ABI or symbol binding.",
-  "non_gpr_test_context": "Native and trusted JIT run inside Linux kernel_fpu_begin/end in the test harness. Baseline SSE and subsequent x87 operand controls execute; advanced vector and MMX forms receive object checks only."
+  "non_gpr_test_context": "Native and trusted JIT run inside Linux kernel_fpu_begin/end in the test harness. Baseline SSE and subsequent x87 operand controls execute; advanced vector and MMX forms receive object checks only.",
+  "full_register_name_rule": "Native V modifier selects the complete 64-bit GPR name without percent for every source operand width. Existing printer only; no runtime check, new call, JIT or record-layout change.",
+  "full_register_name_native": "results/asm/full-register-name-native.json",
+  "full_register_name_before_unit": "results/asm/full-register-name-before-unit.log",
+  "full_register_name_before_kvm": "results/asm/full-register-name-before-kvm",
+  "full_register_name_build": "results/asm/full-register-name-build.log",
+  "full_register_name_limits": "Local assembler conditional exposes register-name semantics. AX/R8 names across widths and dialects receive object checks. No Linux thunk binding, new symbol importer, general ABI or new AOT execution claim."
 }

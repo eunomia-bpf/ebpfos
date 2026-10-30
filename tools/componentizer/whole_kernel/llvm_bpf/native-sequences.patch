@@ -944,9 +944,9 @@
 +      if (Modifier=="b" || Modifier=="h") Width=8;
 +      else if (Modifier=="w") Width=16;
 +      else if (Modifier=="k") Width=32;
-+      else if (Modifier=="q") Width=64;
++      else if (Modifier=="q" || Modifier=="V") Width=64;
 +      else if (Modifier=="z") return Width<=8?"b":Width<=16?"w":Width<=32?"l":"q";
-+      else if (!Modifier.empty() && Modifier!="a" && Modifier!="V") fail("unsupported register modifier "+Modifier);
++      else if (!Modifier.empty() && Modifier!="a") fail("unsupported register modifier "+Modifier);
 +      std::string R=registerText(Native<0?nativeFromBPF(Reg):Native,Width,Modifier=="h" || (High && Width<=8),Intel || Modifier=="V");
 +      if (Modifier=="a") return Intel?"["+R+"]":"("+R+")";
 +      return Prefix+R;

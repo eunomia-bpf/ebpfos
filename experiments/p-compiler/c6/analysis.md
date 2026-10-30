@@ -171,10 +171,25 @@ same printer, without changing constraint selection or recognizing instruction
 patterns. Native-accepted register arithmetic previously failed with
 `unsupported register modifier c`; the shared C version now reaches the JIT.
 
+The `V` modifier now selects the full 64-bit GPR name even for a narrow
+operand. Previously it only removed `%`, keeping the narrow register name.
+Native Clang prints `rax` for the same narrow AX binding, while the old
+producer prints `eax`. Linux uses this modifier to construct register-named
+indirect-call symbols in `asm/nospec-branch.h`. The focused shared C source
+uses an assembler conditional to expose the spelling difference without
+depending on an imported thunk. Before the fix, its return value and context
+memory differ in real KVM; after the generic width-selection fix, both match
+native. The original assembly retains its own instructions and compile-time
+conditional. No product runtime check, call, JIT change or record change is added.
+
 ## Results
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| Native full-register names for narrow and full-width AX/R8 operands | Native accepts and prints full names | `results/asm/full-register-name-native.json` |
+| Old producer's narrow `V` spelling and shared C execution | Unit mismatch; native/JIT return and memory mismatch in KVM | `results/asm/full-register-name-before-unit.log`, `results/asm/full-register-name-before-kvm/run/` |
+| Corrected width selection in both assembly dialects | Focused unit controls pass | `results/asm/full-register-name-unit.log` |
+| Shared C assembler conditional using a narrow operand's `V` name | Native matches trusted JIT; ordinary verifier rejects; full memory, caller registers, IRQ and unload pass | `results/asm/full-register-name-kvm/run/` |
 | Native register arithmetic and operand-kind modifier spelling | Native accepts; old backend rejects `c` on a register | `results/asm/kind-modifiers-native.json`, `results/asm/kind-modifiers-before.json` |
 | General/vector/x87 register modifiers and AT&T/Intel constant spelling | Pass after saved-patch rebuild | `results/asm/kind-modifiers-patch-unit.log` |
 | Shared C arithmetic using `c` and `P` register operands | Native matches trusted JIT; ordinary verifier rejects; full memory, caller registers, IRQ and unload pass | `results/asm/kind-modifiers-kvm/run/` |
@@ -273,6 +288,11 @@ The operand-kind follow-up rebuild is recorded in
 `results/asm/kind-modifiers-patch-{configure,build}.log`. Register strings and
 constant spelling are object checks; the executed control is integer arithmetic.
 These rules do not add a floating-point function ABI or new symbol binding.
+The `V` execution control tests the register-name semantics through a local
+assembler conditional; it is not a Linux thunk-binding or new AOT execution
+claim. AX/R8 names across operand widths and dialects receive object checks.
+The negative KVM run is a real observed miscompile, not an admission failure.
+The corrected compiler build is in `results/asm/full-register-name-build.log`.
 
 The x87 controls use finite inputs under the initialized, masked test context;
 arbitrary rounding modes, unmasked traps and mixed x87/MMX contexts are not
@@ -379,3 +399,5 @@ The indirect-register modifier milestone also passes focused object controls
 and the shared native KVM comparison in `results/asm/indirect-register-kvm-fixed/`.
 Operand-kind modifier fallbacks also pass rebuilt-patch unit checks and the
 shared native KVM comparison in `results/asm/kind-modifiers-kvm/`.
+The `V` width rule repairs the observed native/JIT mismatch and passes focused
+unit and KVM controls in `results/asm/full-register-name-kvm/`.

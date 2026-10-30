@@ -102,3 +102,11 @@ all families; width/family modifiers on constants keep their ordinary spelling
 in either dialect. Native-accepted register arithmetic formerly failed on c;
 focused object controls and shared C native/trusted KVM comparisons now pass
 in `results/asm/kind-modifiers-kvm/`, with full memory and saved caller state.
+
+The V modifier now forces the full 64-bit GPR name for every source width.
+The previous producer used narrow names after removing percent; a shared C
+assembler conditional returns and stores the wrong value in the real negative
+KVM run. Corrected native/trusted KVM matches in full-register-name-kvm/;
+raw full-register-name-before-kvm/ retains the observed miscompile. Unit
+controls cover AX/R8 bindings across widths and both assembly dialects.
+No imported thunk, new runtime check, helper or format change is involved.
