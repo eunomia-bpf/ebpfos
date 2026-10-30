@@ -1483,7 +1483,6 @@ Retain original native symbol, type, argument, source and storage facts across c
 | test_encoded_storage.py | [tools/componentizer/native_set/test_encoded_storage.py](../tools/componentizer/native_set/test_encoded_storage.py) | Describe compressed native integer cells without inventing source decoding. |
 | test_encoded_value_guest.py | [tools/componentizer/native_set/test_encoded_value_guest.py](../tools/componentizer/native_set/test_encoded_value_guest.py) | Execute storage-width normalization against separate native C in KVM. |
 | test_encoded_values.py | [tools/componentizer/native_set/test_encoded_values.py](../tools/componentizer/native_set/test_encoded_values.py) | Compose retained two-state value expressions before binding native bytes. |
-| test_entry_report_reservations.py | [tools/componentizer/native_set/test_entry_report_reservations.py](../tools/componentizer/native_set/test_entry_report_reservations.py) | Exercise native reservation selection, not admission or execution. |
 | test_equality_kernel_globals.py | [tools/componentizer/native_set/test_equality_kernel_globals.py](../tools/componentizer/native_set/test_equality_kernel_globals.py) | Base-address comparisons do not expose nested callback layouts. |
 | test_equivalent_aliases.py | [tools/componentizer/native_set/test_equivalent_aliases.py](../tools/componentizer/native_set/test_equivalent_aliases.py) | Generic identical-body alias controls, with no native entry execution. |
 | test_export_catalog_composition.py | [tools/componentizer/native_set/test_export_catalog_composition.py](../tools/componentizer/native_set/test_export_catalog_composition.py) | Compose redirects and new APIs without losing registration-only providers. |
@@ -1865,7 +1864,6 @@ Lower architecture operations and assembly through LLVM and retain their machine
 | test_asm_xchg.py | [tools/componentizer/plan/test_asm_xchg.py](../tools/componentizer/plan/test_asm_xchg.py) | Check asm xchg in plan. |
 | test_call_abi_pack.py | [tools/componentizer/plan/test_call_abi_pack.py](../tools/componentizer/plan/test_call_abi_pack.py) | Check frame-packed direct calls preserve values and emit BPF ELF. |
 | test_dead_stackframes.py | [tools/componentizer/plan/test_dead_stackframes.py](../tools/componentizer/plan/test_dead_stackframes.py) | Check dead stackframes in plan. |
-| test_global_preflight.py | [tools/componentizer/plan/test_global_preflight.py](../tools/componentizer/plan/test_global_preflight.py) | Saved-result comparisons require no product generator or source classifier. |
 | test_koperation_btf.c | [tools/componentizer/plan/test_koperation_btf.c](../tools/componentizer/plan/test_koperation_btf.c) | Check koperation btf in plan. |
 | test_koperation_btf.py | [tools/componentizer/plan/test_koperation_btf.py](../tools/componentizer/plan/test_koperation_btf.py) | Check catalog ABI discovery through real libbpf C type metadata. |
 | test_koperation_data.py | [tools/componentizer/plan/test_koperation_data.py](../tools/componentizer/plan/test_koperation_data.py) | Orchestrate tests of the C++ MC encoder; Python produces no product data. |
@@ -2389,7 +2387,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | native_component.py | [runtime/link/native_component.py](../runtime/link/native_component.py) | Build and install staged native members through the component interface. |
 | object_epoch.h | [runtime/link/object_epoch.h](../runtime/link/object_epoch.h) | Native owner metadata, separate from the managed payload. Version IDs name the owner's prepared layout/conversion generations; the link plan retains their BTF hashes. Zero is invalid, including during conversion or after free. Call only ... |
 | object_side.h | [runtime/link/object_side.h](../runtime/link/object_side.h) | Native first-use/lifetime adapter, not an ordinary-call accessor. The owner supplies a live original object, its existing exclusion, drained operations and aliases, and a complete free hook. Cache the returned pointer only after success;... |
-| pipeline.py | [runtime/link/pipeline.py](../runtime/link/pipeline.py) | Run compiler stages and distinguish actual backend emission failures from pipeline errors. |
+| pipeline.py | [runtime/link/pipeline.py](../runtime/link/pipeline.py) | Run shared compiler commands, distinguish fresh and cached backend refusals from pipeline errors, and recover saved LLVM recipes. |
 | ptview.md | [runtime/link/ptview.md](../runtime/link/ptview.md) | Documentation: L8 page-table prototype |
 | resource_lock.py | [runtime/link/resource_lock.py](../runtime/link/resource_lock.py) | Protect a shared output directory from concurrent writers and snapshots. |
 | sdk.py | [runtime/link/sdk.py](../runtime/link/sdk.py) | Headers shared by runtime builders using a frozen Linux SDK. |
@@ -2609,6 +2607,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | test_native_scope.py | [tools/aot/test_native_scope.py](../tools/aot/test_native_scope.py) | Assembly origin cannot undo successful emission; actual ELF bodies still link. |
 | test_native_sections.py | [tools/aot/test_native_sections.py](../tools/aot/test_native_sections.py) | A real ELF link keeps unknown assembly storage within native boot ranges. |
 | test_native_sequence.py | [tools/aot/test_native_sequence.py](../tools/aot/test_native_sequence.py) | ELF-link diagnostics for C6 metadata; execution is checked separately in KVM. |
+| test_native_source.py | [tools/aot/test_native_source.py](../tools/aot/test_native_source.py) | Non-LTO inputs follow their native compilation and object namespaces. |
 | test_pass_cache.py | [tools/aot/test_pass_cache.py](../tools/aot/test_pass_cache.py) | Identical compiler plugins must not invalidate every native Kbuild input. |
 | test_recover_constants.py | [tools/aot/test_recover_constants.py](../tools/aot/test_recover_constants.py) | Result codecs keep copied bytes or the actual native allocation. |
 | test_reemit.py | [tools/aot/test_reemit.py](../tools/aot/test_reemit.py) | A repaired backend must replace stale emission while retaining its IR. |
@@ -2655,7 +2654,7 @@ python3 -m tools.eval enters cli.py and dispatches commands.py handlers. measure
 
 ## Whole-image evaluation libraries
 
-run.py orchestrates compiler and guest work; it calls shared compiler and runtime modules. pipeline.py recovers saved recipes rather than implementing the compiler command boundary. The remaining modules handle inputs, cached offline results, scoped diagnostics, retained evidence and comparisons. image_workloads.py supplies the common workload script and comparison functions; the same loop now runs AOT boot comparisons. Only the measurement command supplies coverage.
+run.py orchestrates compiler and guest work; it calls shared compiler and runtime modules. runtime/link/pipeline.py owns compiler commands, outcomes and saved recipes; run.py supplies its existing cache executor. The remaining modules handle inputs, cached offline results, scoped diagnostics, retained evidence and comparisons. image_workloads.py supplies the common workload script and comparison functions; the same loop now runs AOT boot comparisons. Only the measurement command supplies coverage.
 
 <details>
 <summary>Modules</summary>
@@ -2701,7 +2700,6 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | hub_board.py | [tools/eval/whole_image/hub_board.py](../tools/eval/whole_image/hub_board.py) | Keep scoped hub measurements beside, and distinct from, full-run totals. |
 | hub_checks.py | [tools/eval/whole_image/hub_checks.py](../tools/eval/whole_image/hub_checks.py) | Scoped, pushed-rule hub feedback; the separate full watcher stays running. |
 | hub_sources.py | [tools/eval/whole_image/hub_sources.py](../tools/eval/whole_image/hub_sources.py) | Build scoped compiler tools from committed sources using existing P9 recipes. |
-| image.py | [tools/eval/whole_image/image.py](../tools/eval/whole_image/image.py) | Build an evaluation kernel image from committed source and invoke the census command. |
 | image_tiers.py | [tools/eval/whole_image/image_tiers.py](../tools/eval/whole_image/image_tiers.py) | Prepare a verifier-first image transaction in bounded component batches. |
 | image_workloads.py | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) | Run native, AOT, entry-linked and baseline workload arms through one per-cycle comparison and timing loop. |
 | kernel_comparison.py | [tools/eval/whole_image/kernel_comparison.py](../tools/eval/whole_image/kernel_comparison.py) | Join audited stock/L1 measurements without reusing image-local bindings. |
@@ -2715,8 +2713,6 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | open_image_frontier.py | [tools/eval/whole_image/open_image_frontier.py](../tools/eval/whole_image/open_image_frontier.py) | Reparse only published open-image batches; do not run a compiler or guest. Uses hub_checks.read for retained compressed JSON artifacts. |
 | open_image_watch.py | [tools/eval/whole_image/open_image_watch.py](../tools/eval/whole_image/open_image_watch.py) | Own the sole image-wide open-boundary census and refresh committed rules. |
 | owned_rows.py | [tools/eval/whole_image/owned_rows.py](../tools/eval/whole_image/owned_rows.py) | Commit explicit evidence paths and owned table rows without foreign hunks. |
-| per_function_native.py | [tools/eval/whole_image/per_function_native.py](../tools/eval/whole_image/per_function_native.py) | Apply the open native boundary to each actual unit, preserving its root. |
-| pipeline.py | [tools/eval/whole_image/pipeline.py](../tools/eval/whole_image/pipeline.py) | Recover the saved compiler recipe and pass ordering for retained evaluation inputs. |
 | prefix_refresh.py | [tools/eval/whole_image/prefix_refresh.py](../tools/eval/whole_image/prefix_refresh.py) | Refresh named deltas and emitted closure using existing P9 artifacts only. |
 | prefix_report.py | [tools/eval/whole_image/prefix_report.py](../tools/eval/whole_image/prefix_report.py) | Derive cause-first clusters and matched closure movement from frozen snapshots. |
 | preparation_results.py | [tools/eval/whole_image/preparation_results.py](../tools/eval/whole_image/preparation_results.py) | Reuse finished offline load preparation without restoring intermediate IR. |
@@ -2851,7 +2847,6 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | test_optimizer_cache.py | [tools/eval/whole_image/test_optimizer_cache.py](../tools/eval/whole_image/test_optimizer_cache.py) | Late-rule invalidation must preserve upstream results and O2 callbacks. |
 | test_owned_rows.py | [tools/eval/whole_image/test_owned_rows.py](../tools/eval/whole_image/test_owned_rows.py) | Real local-Git controls for the observed concurrent shared-row trap. |
 | test_packed_scope_records.py | [tools/eval/whole_image/test_packed_scope_records.py](../tools/eval/whole_image/test_packed_scope_records.py) | Check packed scope records in whole image. |
-| test_per_function_native.py | [tools/eval/whole_image/test_per_function_native.py](../tools/eval/whole_image/test_per_function_native.py) | Check per function native in whole image. |
 | test_pipeline.py | [tools/eval/whole_image/test_pipeline.py](../tools/eval/whole_image/test_pipeline.py) | Recovery regression: changed pass wiring with unchanged saved binaries. |
 | test_pipeline_outcomes.py | [tools/eval/whole_image/test_pipeline_outcomes.py](../tools/eval/whole_image/test_pipeline_outcomes.py) | Every evaluation lowering/link stage shares the production error boundary. |
 | test_pointer_store_diagnostics.py | [tools/eval/whole_image/test_pointer_store_diagnostics.py](../tools/eval/whole_image/test_pointer_store_diagnostics.py) | Retained L1 diagnostics must survive named-body and completed-report parsing. |
