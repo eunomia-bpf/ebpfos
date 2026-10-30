@@ -20,13 +20,21 @@ import tempfile
 import time
 
 
-def ram_export(archive):
+def serial_export(archive, framing='RT_COMPONENT_RESULTS'):
+    return (f'echo {framing}_BEGIN\n/bin/busybox base64 '+
+            shlex.quote(str(archive))+f'\necho {framing}_END\n')
+
+
+def ram_export(archive, framing='RT_COMPONENT_RESULTS'):
     path = shlex.quote(str(archive))
-    return ('if [ ! -r /proc/self/pagemap ]; then\n'
+    attempt = ('if [ ! -r /proc/self/pagemap ]; then\n'
             ' /bin/busybox mkdir -p /proc\n'
             ' /bin/busybox mount -t proc proc /proc\nfi\n'
             f'rt_export_hash=$(/bin/busybox sha256sum {path})\n'
             f'/wk-export {path} "${{rt_export_hash%% *}}"\n')
+    # Include preparation in the attempt: retained PID1 scripts can use -e,
+    # and a kernel without pagemap may already have /proc mounted.
+    return '{\n'+attempt+'} || {\n'+serial_export(archive, framing)+'}\n' if framing else attempt
 
 
 def cpio_entry(name, data, mode=0o100755):
@@ -62,15 +70,16 @@ def prepare(argv):
         if framing == 'WK_RESULTS' and command.endswith(' | /bin/busybox base64'):
             target = '/tmp/wk-fast-export.bin'
             replacement = ('/bin/busybox mkdir -p /tmp\n(set -o pipefail; '+command.rsplit(' | ',1)[0]+
-                           ' > '+target+') || exit 1\n'+ram_export(target))
+                           ' > '+target+') || exit 1\n'+ram_export(target,
+                           None if os.environ.get('KVM_EXPORT_TRANSPORT')=='compare' else framing))
         elif command.startswith('/bin/busybox base64 '):
             target = shlex.split(command)[2]
-            replacement = ram_export(target)
+            replacement = ram_export(target,
+                None if os.environ.get('KVM_EXPORT_TRANSPORT')=='compare' else framing)
         else:
             return None
         if os.environ.get('KVM_EXPORT_TRANSPORT')=='compare':
-            serial=(f'echo {framing}_BEGIN\n/bin/busybox base64 '+
-                    shlex.quote(target)+f'\necho {framing}_END\n')
+            serial=serial_export(target, framing)
             position=replacement.index('rt_export_hash=')
             replacement=replacement[:position]+serial+replacement[position:]
             framing=None
@@ -181,7 +190,7 @@ def supervise(prepared):
                                     while chunk:=stream.read(49152):emit(base64.b64encode(chunk)+b'\n')
                                 emit(framing.encode()+b'_END\n')
                             emit(line+b'\n')
-                            if destination and line in (b'RT_COMPONENT_COMPLETE',b'WK_COMPLETE'):
+                            if (destination or 'serial_export_seconds' in metadata) and line in (b'RT_COMPONENT_COMPLETE',b'WK_COMPLETE'):
                                 # Some configured kernels only halt on poweroff.
                                 # Reclaim after the real completion marker, so
                                 # the retained controller need not kill the

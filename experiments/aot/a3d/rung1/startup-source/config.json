@@ -12,7 +12,7 @@
   "source_scope": "Every non-LTO C module discovered from the configured vmlinux archive; full-LTO source compilation continues separately.",
   "kernel_config": "kernel.config",
   "compiler": "Optimized shared LLVM passes and extractor in /workspaces/IMAGE-inputs/compiler-optimized; frozen modified upstream LLVM18.1.3 scalar/vector backend /workspaces/IMAGE-inputs/compiler/bpf-codegen.complete. Packaging retains LLVM PIC Level in function BTF. Active full source compilation keeps its earlier frozen producer.",
-  "guest": "Real KVM, static BusyBox initramfs, virtio console and block; serial result transport",
+  "guest": "Real KVM, static BusyBox initramfs, virtio console and block; default launcher returns its original serial archive when the minimal guest cannot use RAM export",
   "workload_recipe": "../config.json",
   "raw_unit": "results/rung1-minimal/pic-packaging-export-units.log",
   "raw_export": "results/rung1-minimal/pic-startup-export",
@@ -22,5 +22,14 @@
   "raw_optimized_export": "results/rung1-minimal/optimized-startup-export",
   "raw_optimized_boot": "results/rung1-minimal/optimized-startup-native-aot",
   "raw_inlineasm_integration": "results/rung1-minimal/minimal-inlineasm-integration",
-  "inlineasm_limit": "Checker succeeds; harness cleanup fails because the minimal configuration disables module unloading."
+  "inlineasm_limit": "Checker succeeds; harness cleanup fails because the minimal configuration disables module unloading.",
+  "raw_transport_unit": "results/rung1-minimal/transport-fallback-unit.log",
+  "raw_transport_minimal_boot": "results/rung1-minimal/transport-fallback-final-native-aot",
+  "transport_ram_control": {
+    "image": "/workspaces/inlineasm-inputs/transport/bzImage",
+    "config": "/workspaces/asmjit-inputs/kernel.config",
+    "input": "/workspaces/IMAGE-inputs/transport-payload.bin",
+    "raw": "results/rung1-minimal/transport-ram-final-control",
+    "scope": "Existing RAM transport byte preservation only; no AOT execution claim"
+  }
 }

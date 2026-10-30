@@ -2915,7 +2915,7 @@ All consumers can use GuestProcess for process lifetime control or guest() for s
 | __init__.py | [tools/kvm_guest/__init__.py](../tools/kvm_guest/__init__.py) | Build guest initramfs, launch QEMU, collect serial and exported files, and adapt pytest through the same guest path. |
 | __main__.py | [tools/kvm_guest/__main__.py](../tools/kvm_guest/__main__.py) | Launch a bounded guest: python3 -m tools.kvm_guest. |
 | export.c | [tools/kvm_guest/export.c](../tools/kvm_guest/export.c) | Export the guest output archive through the shared memory transport. |
-| memory.py | [tools/kvm_guest/memory.py](../tools/kvm_guest/memory.py) | Transport guest output through QEMU memory and supervise the existing guest process. |
+| memory.py | [tools/kvm_guest/memory.py](../tools/kvm_guest/memory.py) | Transport guest output through QEMU memory, retain shared serial framing after a RAM export failure, and supervise the existing guest process. |
 
 </details>
 
@@ -3289,7 +3289,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_instruction_budget_kvm.py | [runtime/tests/test_instruction_budget_kvm.py](../runtime/tests/test_instruction_budget_kvm.py) | Verify and execute a bounded loop that exceeds the former work budget. |
 | test_kernel_bpf.py | [runtime/tests/test_kernel_bpf.py](../runtime/tests/test_kernel_bpf.py) | Load, run and reject real BPF programs in the selected kernel. Uses run_test() in tools/kvm_guest for pytest adaptation and the same guest staging and launch implementation. |
 | test_kernel_rule_kvm.py | [runtime/tests/test_kernel_rule_kvm.py](../runtime/tests/test_kernel_rule_kvm.py) | Focused L6 rule decisions and real NET_RX callbacks; no image-wide claim. |
-| test_kvm_guest.py | [runtime/tests/test_kvm_guest.py](../runtime/tests/test_kvm_guest.py) | Host diagnostics for guest timeout, parent death and group cleanup. |
+| test_kvm_guest.py | [runtime/tests/test_kvm_guest.py](../runtime/tests/test_kvm_guest.py) | Host diagnostics for guest timeout, parent death, group cleanup and result transport. |
 | test_kvm_guest_kvm.py | [runtime/tests/test_kvm_guest_kvm.py](../runtime/tests/test_kvm_guest_kvm.py) | Scoped KVM lifecycle controls; reads an existing image in place. |
 | test_layout_callbacks_kvm.py | [runtime/tests/test_layout_callbacks_kvm.py](../runtime/tests/test_layout_callbacks_kvm.py) | Source-derived callback users publish together, preserving an unrelated type. |
 | test_layout_flow.py | [runtime/tests/test_layout_flow.py](../runtime/tests/test_layout_flow.py) | All nominal records and call-local opaque lifetime flow, without type lists. |

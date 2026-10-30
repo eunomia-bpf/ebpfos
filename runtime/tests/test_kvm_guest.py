@@ -161,3 +161,55 @@ class GuestLifecycle(unittest.TestCase):
             finally:
                 if child.poll() is None:
                     child.kill(); child.wait()
+
+
+class GuestOutputTransport(unittest.TestCase):
+    def test_failed_ram_helper_preserves_the_archive_and_legacy_framing(self):
+        import base64
+        from tools.kvm_guest.memory import ram_export
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            archive = folder/'archive with spaces'
+            original = bytes(range(256))*2
+            archive.write_bytes(original)
+            helper = folder/'helper'
+            # A pagemap failure can follow the first RAM header. No complete
+            # memory export exists; the original archive must still arrive.
+            helper.write_text('#!/bin/sh\necho RT_RAM_BEGIN 512 fixturehash\nexit 1\n')
+            helper.chmod(0o755)
+            for framing in ('RT_COMPONENT_RESULTS', 'WK_RESULTS'):
+                script = ram_export(archive, framing).replace(
+                    '/wk-export ', shlex.quote(str(helper))+' ').replace(
+                    '/proc/self/pagemap', shlex.quote(str(archive)))
+                # A failed mount must not trip the caller's errexit before
+                # the unavailable helper can return the serial archive.
+                script = script.replace(shlex.quote(str(archive))+' ]; then',
+                                        shlex.quote(str(folder/'absent'))+' ]; then')
+                script = script.replace('/bin/busybox mount -t proc proc /proc', '/bin/false')
+                result = subprocess.run(['/bin/busybox', 'sh', '-e', '-c', script],
+                                        capture_output=True, check=True)
+                data = result.stdout.split((framing+'_BEGIN\n').encode(), 1)[1]
+                encoded, after = data.split((framing+'_END').encode(), 1)
+                self.assertEqual(base64.b64decode(encoded), original)
+                self.assertEqual(after.strip(), b'')
+                self.assertEqual(archive.read_bytes(), original)
+
+    def test_success_and_compare_do_not_repeat_serial_framing(self):
+        from tools.kvm_guest import guest_export
+        from tools.kvm_guest.memory import ram_export
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = Path(tmp)/'archive'
+            archive.write_bytes(b'result')
+            helper = Path(tmp)/'helper'
+            helper.write_text('#!/bin/sh\necho RAM_OK\n')
+            helper.chmod(0o755)
+            script = ram_export(archive).replace('/wk-export ',
+                shlex.quote(str(helper))+' ').replace('/proc/self/pagemap',
+                shlex.quote(str(archive)))
+            result = subprocess.run(['/bin/busybox', 'sh', '-c', script],
+                                    capture_output=True, check=True)
+            self.assertEqual(result.stdout.strip(), b'RAM_OK')
+            with patch.dict(os.environ, {'KVM_EXPORT_TRANSPORT': 'compare'}):
+                self.assertEqual(guest_export(archive=archive).count(
+                    'echo RT_COMPONENT_RESULTS_BEGIN'), 1)

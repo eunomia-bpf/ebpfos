@@ -25,3 +25,6 @@ optimized_unit_controls,pass: source compilation and packaging controls,results/
 optimized_startup_export,pass: refreshed production exporter and upstream verifier/JIT export the startup sources,results/rung1-minimal/optimized-startup-export
 optimized_startup_boot,pass: native/AOT BusyBox and virtio output matches,results/rung1-minimal/optimized-startup-native-aot
 working_tree_backend_build,fail: unfinished x87 edit uses C++20 std::string operation in C++17 build; candidate unused,results/rung1-minimal/optimized-shared-producers/build/bpf-codegen.gz
+transport_fallback_unit,pass: archive preserved after RAM preparation/helper failure with legacy framing and shell errexit,results/rung1-minimal/transport-fallback-unit.log
+transport_default_minimal_boot,pass: real missing-pagemap failure returns complete native/AOT archives and matching workloads,results/rung1-minimal/transport-fallback-final-native-aot
+transport_ram_control,pass: pagemap-enabled guest still returns exact binary payload through QEMU memory,results/rung1-minimal/transport-ram-final-control

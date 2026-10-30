@@ -45,6 +45,8 @@ and comparisons are retained at the locations in results.csv.
 | Backend-only re-emission | Retained terminal IR is reused; source failures and earlier raw diagnostics survive |
 | Current inline-assembly compiler on the minimal guest | Native/JIT value, memory, register and interrupt-state comparisons pass; module unloading is disabled |
 | Separate native and AOT KVM boots | BusyBox and virtio output matches |
+| Default transport without pagemap | Existing serial framing returns the original archive after RAM setup or helper failure |
+| Existing RAM transport | Pagemap-enabled KVM control returns the exact binary payload through QEMU memory |
 
 The first startup AOT image reset before Linux printed output. An older saved
 exporter had erased source-symbol relocation identity; rebuilding the current
@@ -62,6 +64,20 @@ The initial comparison attempt used the harness's default RAM result transport,
 which the minimal kernel does not provide. That guest reached userspace but
 could not return its result archive. The existing serial transport completed
 the native and AOT comparison; the failed attempt remains in the raw evidence.
+
+The shared launcher now retains that same archive through its existing serial
+format when RAM preparation or its helper fails. Both legacy framing formats
+use one serial formatter. The whole RAM attempt is covered, including mount
+failure in retained scripts using shell `-e`. Completion through either
+transport releases the guest through the existing completion marker. Host
+controls exercise failure after a partial RAM header, archive preservation,
+successful helper output and comparison-mode framing. Real default-launcher
+native/AOT boots hit the missing-pagemap error, return the complete serial
+archive, and match BusyBox and virtio output. A separate retained fuller image
+at `/workspaces/inlineasm-inputs/transport/bzImage`, with pagemap enabled in
+`/workspaces/asmjit-inputs/kernel.config`, still exports a binary input exactly
+through QEMU memory. Its kernel version is retained in that run's output;
+this control makes a transport claim, not an AOT execution claim.
 
 The broader source run exposed an unsupported named-register intrinsic in the
 upstream BPF target. LLVM's generic hook aborted instead of producing the same

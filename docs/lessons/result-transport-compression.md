@@ -14,6 +14,17 @@ the parent environment or adding kernel features. Both attempts remain in
 the [lane CSV](../../experiments/measure/ladder/runs.csv); this is result
 transport evidence, with no compiled-body or coverage claim.
 
+The IMAGE startup control repeats that missing-pagemap failure. The shared
+launcher now sends the original archive through its existing serial framing
+when RAM preparation or its helper fails. This also covers retained scripts
+using shell `-e` and either legacy framing format. Serial formatting has one
+implementation. The ordinary completion marker retires the guest after either
+transport finishes. Focused host controls and default-launcher native/AOT KVM
+comparisons pass on the minimal image; a pagemap-enabled guest still returns
+the exact binary payload through QEMU memory. The [startup PoC and CSV](../../experiments/aot/a3d/rung1/startup-source/analysis.md)
+retain both paths and the earlier failure. No kernel feature is added for
+result export, and the full configured-source rung remains open.
+
 WK's changed-rule replay spent 691 seconds in stock load batches while compressed saturated logs travelled over the canonical guest's serial console. A prior [UART clock control](uart-clock-transport-control.md) slowed the measured path, so a new control changed compression after loading rather than the image or clock.
 
 On 2026-10-10 [152548ca](https://github.com/eunomia-bpf/ebpfos/commit/152548ca8d054900d17334d55275917d8c0e8692), one stock KVM guest transferred two real saved loader triplets six times, alternating BusyBox gzip and checksummed zstd level 1. The same complete 16,783,360-byte tar became 329,834 versus 154,694 bytes. Transfers took 14.828–14.872 versus 6.761–6.983 seconds; every recovered tar and all six members were byte-identical. This guest performed zero BPF loads or entries. A separate ordinary WK KVM guest admitted the actual named `to_ratio` body through the new transport, with its eight original instructions intact; its entry was never executed. [Analysis and adjacent CSV](../history/wk-runs/wk-20261010T110731Z-result-compression.md) cite `results/wk-20261010T110731Z/result-compression/`, executed scripts and compressed serials.

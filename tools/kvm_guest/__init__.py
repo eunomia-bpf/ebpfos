@@ -142,19 +142,16 @@ if [ "$rt_archive_result" -ne 0 ]; then
  echo RT_COMPONENT_ARCHIVE_ERROR "$rt_archive_result"
 fi
 '''
-    serial=f'''
-echo RT_COMPONENT_RESULTS_BEGIN
-/bin/busybox base64 {target}
-echo RT_COMPONENT_RESULTS_END
-'''
-    transport=os.environ.get('KVM_EXPORT_TRANSPORT','serial')
-    if transport=='serial':return prefix+serial
     sys.path.insert(0,str(Path(__file__).resolve().parent))
     if __package__:
-        from .memory import ram_export
+        from .memory import ram_export, serial_export
     else:
-        from memory import ram_export
-    return prefix+(serial if transport=='compare' else '')+ram_export(archive)
+        from memory import ram_export, serial_export
+    serial=serial_export(archive)
+    transport=os.environ.get('KVM_EXPORT_TRANSPORT','serial')
+    if transport=='serial':return prefix+serial
+    return prefix+(serial if transport=='compare' else '')+ram_export(
+        archive, None if transport=='compare' else 'RT_COMPONENT_RESULTS')
 
 
 def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=1800,retire_staging=False,on_serial=None,require_tsc=True,cpus=4):
