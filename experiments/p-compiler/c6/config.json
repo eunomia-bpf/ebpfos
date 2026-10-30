@@ -9,7 +9,7 @@
   "kernel_inputs": "/workspaces/asm-inputs/transport",
   "raw": "results/asm",
   "coverage": "MEASURE alone owns whole-image measurement; COMPILER reports focused mechanism controls.",
-  "status": "Explicit alignstack and aligned local-frame native assembly pass focused unit and real native KVM controls with the existing frame contract. Missing-contract requests still reject in the JIT. Image integration remains MEASURE work.",
+  "status": "Current shared source controls pass native/JIT export and native/AOT KVM comparison after normal original-object replacement and Kbuild validation, including aligned locals, explicit alignment, goto and exception paths. Configured-image acceptance remains with MEASURE.",
   "shared_source": "runtime/tests/fixtures/inlineasm_cases.h",
   "unit_environment": {
     "WK_NATIVE_SEQUENCE_CODEGEN": "/workspaces/asm-inputs/build/bpf-codegen"
@@ -169,5 +169,20 @@
   "alignstack_setup_failure": "results/asm/alignstack-before-kvm: missing retained debug formal name caused BTF rejection before JIT; corrected in the LLVM input.",
   "alignstack_image": "/workspaces/asm-inputs/transport/alignstack.bzImage",
   "alignstack_negative": "Existing raw consumer loads the same bytecode without native frame declaration. JIT rejection diagnostic and failure are checked; the program is not invoked.",
-  "alignstack_limits": "Focused shared LLVM body and existing C controls, not a Linux-function coverage or new AOT execution claim. Old/new guests differ by shared kernel work. Private-stack configurations and arbitrary frame-layout parity remain unproved."
+  "alignstack_limits": "Focused shared LLVM body and existing C controls, not a Linux-function coverage or new AOT execution claim. Old/new guests differ by shared kernel work. Private-stack configurations and arbitrary frame-layout parity remain unproved.",
+  "source_aot_rule": "Extend existing side-code retirement to exception fixup entry points and anonymous side sections reached by displaced bodies. Preserve public entries and retained code/data/record edges with the existing decoded closure. Keep Linux annotated entry boundaries first. No new product call, check, descriptor, wire format or pipeline.",
+  "source_aot_export_helper": "runtime/aot/export.h:aot_export_fd",
+  "source_aot_raw": "results/asm/source-aot-manifest-kvm",
+  "source_aot_export_raw": "results/asm/source-aot-checked-export-kvm",
+  "source_aot_before": "results/asm/complete-source-aot-kvm.log: actual original-object link fails at .fixup live native reference",
+  "source_aot_setup_failure": "results/asm/complete-source-aot-fixed-kvm.log: duplicate objtool invocation leaves ORC sections before normal Kbuild validation; no guest ran",
+  "source_aot_unit": "results/asm/source-aot-commit-unit.log; earlier combined compiler/format controls: results/asm/source-aot-final-unit.log",
+  "source_aot_initial_unit": "results/asm/side-code-unit.log: anonymous whole-section candidate hid annotated partial-retirement boundaries; corrected before publication",
+  "source_aot_csv": "experiments/p-compiler/c6/aot-results.csv",
+  "source_aot_module": "/workspaces/asm-inputs/build/aot-module/inlineasm_codegen_aot.ko",
+  "source_aot_command": "python3 -m tools.componentizer.whole_kernel.native_sequence_kvm --compiler /workspaces/asm-inputs/build/bpf-codegen --kernel-build /workspaces/asmjit-inputs/build --image /workspaces/asm-inputs/transport/alignstack.bzImage --inputs /workspaces/asm-inputs/codegen-kvm --work /workspaces/asm-inputs/build/aot-module --output results/asm/source-aot-manifest-kvm --csv experiments/p-compiler/c6/aot-results.csv --exported results/asm/source-aot-checked-export-kvm",
+  "source_aot_scope": "Direct calls to actually linked AOT symbols, full unsigned-long C returns, complete context memory, callee-saved GPR/IRQ/x87-stack state, normal static-key/alternative/exception handling. Native oracle comes from the original source module. Raw-tracepoint JIT comparisons retain their public 32-bit return scope.",
+  "source_aot_limits": "Focused module execution, not a new whole-kernel boot or coverage result. Unknown live side code stays intact and can still produce actual link failures. No arbitrary callee ABI, private-stack, advanced-vector or unmasked-FPU claim.",
+  "source_aot_cleanup": "Removed superseded original aot-module build products within the existing compiler build; current AOT module reuses the original LLVM native object. No raw result deleted.",
+  "source_aot_replacement_request": "The complete compiler entry manifest supplies the replacement request; a missing export cannot silently leave an original native body in the AOT path."
 }

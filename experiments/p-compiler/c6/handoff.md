@@ -162,3 +162,25 @@ with a 32-byte aligned local pass in results/asm/frame-intrinsics-kvm/. The
 object-only nonzero-depth checks. No new helper, check, verifier capability or
 coverage claim. This is a backend-only rule for a future normal image emission;
 do not restart or mutate IMAGE's current prepared inputs or compiler aliases.
+
+The current shared C/LLVM source controls now also export their actual JIT
+objects through runtime/aot/export.h and run as AOT bodies installed by the
+existing finish/replace_functions path in the original native object context.
+Normal Kbuild owns final objtool and module linking. The same checker/controller
+compares native and AOT full-width C returns, complete context memory and
+caller state. Native/JIT export and native/AOT KVM pass on guest #10 in
+source-aot-checked-export-kvm/ and source-aot-manifest-kvm/. The original native
+module provides the oracle table; the translated function has no new helper
+or runtime check. Alignment, explicit alignstack, goto, x87/vector and fault
+fixups all participate through the one shared case manifest.
+
+Original-object replacement exposed orphan .fixup jumps after __ex_table
+retirement. Existing tools/aot/alternatives.py now includes exception entry
+bounds and anonymous side sections reached from displaced bodies, with its
+existing decoded reference closure retaining public entries, shared records,
+live data/code edges and in-place fallthrough. Known annotated bounds precede
+whole-section candidates. Focused units pass; original failure and initial
+ordering regression retained raw. No second retirement module. AOT source
+extracts use aot-results.csv; stack-results.csv is retained below its size cap.
+No full make test, kernel rebuild, image census or coverage claim. IMAGE's
+active full-source packaging remains untouched. PoC: analysis.md/config.json.

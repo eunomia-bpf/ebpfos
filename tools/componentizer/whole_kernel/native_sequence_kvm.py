@@ -11,6 +11,9 @@ import tempfile
 
 from tools.aot.elf import ELF
 from tools.aot.frames import frames
+from tools.aot.jit import finish
+from tools.aot.replace import replace_functions
+from tools.aot.x86 import build_decoder
 from tools.kvm_guest import guest
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -56,6 +59,7 @@ def build(compiler, kernel_build, output, work):
     subprocess.run(['clang-18', '-O2', '-fno-pic', '-fno-pie', '-mcmodel=kernel',
                     '-mstack-alignment=8', '-c', fixture / 'inlineasm_alignstack.ll',
                     '-o', work / 'alignstack.o'], check=True)
+    shutil.copy2(work / 'alignstack.o', output / 'alignstack.o')
     (work / 'Makefile').write_text('obj-m += inlineasm_codegen_control.o\n'
         'inlineasm_codegen_control-y := control_impl.o alignstack.o\n'
         f'ccflags-y += -I{ROOT / "runtime/tests"} -fno-omit-frame-pointer -m80387\n')
@@ -63,6 +67,7 @@ def build(compiler, kernel_build, output, work):
                     'KBUILD_EXTRA_SYMBOLS=' + str(kernel_build / 'vmlinux.symvers'),
                     'modules'], check=True)
     shutil.copy2(work / 'inlineasm_codegen_control.ko', output / 'control.ko')
+    shutil.copy2(work / 'Module.symvers', output / 'Module.symvers')
     for name, source in [('check', 'inlineasm_codegen_check.c'),
                          ('stack-reject', 'native_sequence_check.c')]:
         subprocess.run(['cc', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'),
@@ -72,7 +77,48 @@ def build(compiler, kernel_build, output, work):
                         '-o', output / name], check=True)
 
 
-def run(inputs, image, output, table):
+def build_aot(inputs, kernel_build, exported, work):
+    """Replace the shared control's actual bodies with their upstream JIT ELF."""
+    work.mkdir(parents=True, exist_ok=True)
+    module = work / 'aot_control.c'
+    if not module.exists():
+        module.symlink_to(ROOT / 'runtime/tests/inlineasm_codegen_control.c')
+    flags = f'ccflags-y += -I{ROOT / "runtime/tests"} -fno-omit-frame-pointer -m80387 -DINLINEASM_AOT\n'
+    makefile = work / 'Makefile'
+    makefile.write_text('obj-m += inlineasm_codegen_aot.o\n'
+        'inlineasm_codegen_aot-y := aot_control.o alignstack.o\n' + flags)
+    command = ['make', '-C', kernel_build, 'LLVM=-18', 'M=' + str(work),
+               'KBUILD_EXTRA_SYMBOLS=' + str(kernel_build / 'vmlinux.symvers') + ' ' +
+               str(inputs / 'Module.symvers')]
+    subprocess.run([*command, 'aot_control.o'], check=True)
+    shutil.copy2(inputs / 'alignstack.o', work / 'alignstack.o')
+    subprocess.run(['ld.lld-18', '-r', work / 'aot_control.o', work / 'alignstack.o',
+                    '-o', work / 'native.o'], check=True)
+    rows = csv.reader(gzip.decompress((exported / 'run/exports.csv.gz').read_bytes()).decode().splitlines())
+    objects = {}
+    for program, index, function, tier, error, filename, size in rows:
+        if error != '0':
+            raise RuntimeError(f'upstream JIT export failed for {function}: {error}')
+        raw, final = work / filename, work / (filename + '.finished.o')
+        raw.write_bytes(gzip.decompress((exported / 'run' / (filename + '.gz')).read_bytes()))
+        finish(raw, final)
+        objects[function] = final
+    native = ELF(work / 'native.o')
+    decoder = work / 'decoder.so'
+    build_decoder(ROOT / 'kernel', kernel_build, decoder)
+    # The compiler's complete manifest supplies the replacement request.
+    # A missing export must not silently leave an oracle body in the AOT path.
+    requested = {'inlineasm_case_' + line.split()[0]: objects['inlineasm_case_' + line.split()[0]]
+                 for line in (inputs / 'entries').read_text().splitlines()}
+    replace_functions(native, requested, decoder=decoder)
+    native.write(work / 'joined.o')
+    makefile.write_text('obj-m += inlineasm_codegen_aot.o\n'
+        'inlineasm_codegen_aot-y := joined.o\n' + flags)
+    subprocess.run([*command, 'modules'], check=True)
+    return work / 'inlineasm_codegen_aot.ko'
+
+
+def run(inputs, image, output, table, *, aot=None):
     memory = subprocess.check_output(['free', '-g'], text=True)
     if int(memory.splitlines()[1].split()[-1]) < 6:
         raise RuntimeError('less than 6 GiB available before KVM')
@@ -83,15 +129,21 @@ def run(inputs, image, output, table):
              'stack-reject': inputs / 'stack-reject',
              'reject/0.insns': inputs / 'alignstack.insns',
              'reject/0.records': inputs / 'records'}
+    if aot:
+        files['aot.ko'] = aot
     for path in [inputs / 'entries', inputs / 'records', *inputs.glob('*.insns')]:
         files['inputs/' + path.name] = path
     launch = ('uname -a > /output/uname\n'
               'insmod /control.ko > /output/module.stdout 2> /output/module.stderr\n'
-              'echo $? > /output/module.rc\n'
-              '/check /inputs > /output/check.stdout 2> /output/check.stderr\n'
+              'echo $? > /output/module.rc\n' +
+              ('insmod /aot.ko > /output/aot-module.stdout 2> /output/aot-module.stderr\n'
+               'echo $? > /output/aot-module.rc\n' if aot else '') +
+              '/check /inputs' + (' --aot' if aot else '') + ' > /output/check.stdout 2> /output/check.stderr\n'
               'echo $? > /output/check.rc\n'
               '/stack-reject /reject --jit-reject > /output/stack-reject.stdout 2> /output/stack-reject.stderr\n'
-              'echo $? > /output/stack-reject.rc\n'
+              'echo $? > /output/stack-reject.rc\n' +
+              ('rmmod inlineasm_codegen_aot > /output/aot-unload.stdout 2> /output/aot-unload.stderr\n'
+               'echo $? > /output/aot-unload.rc\n' if aot else '') +
               'unload_status=1\nattempts=0\n'
               'while test "$attempts" -lt 100; do\n'
               '  if rmmod inlineasm_codegen_control >> /output/unload.stdout 2>> /output/unload.stderr; then\n'
@@ -109,13 +161,16 @@ def run(inputs, image, output, table):
                 writer = csv.writer(stream, lineterminator='\n')
                 if new:
                     writer.writerow(['utc', 'test', 'observation', 'raw'])
-                for label, filename in [('native comparison', 'check.stdout.gz'),
+                for label, filename in [('native AOT comparison' if aot else 'native comparison', 'check.stdout.gz'),
                                          ('missing native frame', 'stack-reject.stdout.gz')]:
                     raw = output / 'run' / filename
                     lines = gzip.decompress(raw.read_bytes()).decode().splitlines() if raw.exists() else []
                     for line in lines or ['no comparison output']:
                         writer.writerow([datetime.now(timezone.utc).isoformat(), label, line, str(output)])
-    for name in ('module.rc', 'check.rc', 'stack-reject.rc', 'unload.rc'):
+    statuses = ['module.rc', 'check.rc', 'stack-reject.rc', 'unload.rc']
+    if aot:
+        statuses += ['aot-module.rc', 'aot-unload.rc']
+    for name in statuses:
         value = gzip.decompress((output / 'run' / (name + '.gz')).read_bytes()).strip()
         if value != b'0':
             raise RuntimeError(f'{name}: {value!r}; raw output: {output}')
@@ -133,6 +188,11 @@ if __name__ == '__main__':
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--csv', type=Path, required=True)
+    parser.add_argument('--exported', type=Path, help='run AOT bodies from this prior JIT export')
     args = parser.parse_args()
-    build(args.compiler, args.kernel_build, args.inputs, args.work)
-    run(args.inputs, args.image, args.output, args.csv)
+    if args.exported:
+        aot = build_aot(args.inputs, args.kernel_build, args.exported, args.work)
+        run(args.inputs, args.image, args.output, args.csv, aot=aot)
+    else:
+        build(args.compiler, args.kernel_build, args.inputs, args.work)
+        run(args.inputs, args.image, args.output, args.csv)

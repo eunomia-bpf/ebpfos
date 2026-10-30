@@ -10,6 +10,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/ioctl.h>
+#include "../aot/export.h"
 struct inlineasm_request {
 	char name[64]; uint32_t fd, enabled;
 	uint64_t input, native, actual, memory_match, registers_match, irq_match;
@@ -25,48 +26,56 @@ static void *read_file(const char *path, size_t *size)
 }
 int main(int argc, char **argv)
 {
-	char path[512], name[64]; unsigned int frame; size_t record_size;
-	FILE *manifest; void *records; int device, failed=0;
-	struct btf *btf;
-	if (argc!=2) return 2;
+	char path[512], name[64]; unsigned int frame; size_t record_size=0;
+	FILE *manifest, *exports=NULL; void *records=NULL; int device, failed=0;
+	struct btf *btf=NULL;
+	bool aot=argc==3 && !strcmp(argv[2],"--aot");
+	if (argc!=2 && !aot) return 2;
 	setvbuf(stdout,NULL,_IONBF,0);
-	snprintf(path,sizeof(path),"%s/records",argv[1]); records=read_file(path,&record_size);
 	snprintf(path,sizeof(path),"%s/entries",argv[1]); manifest=fopen(path,"r");
-	device=open("/dev/inlineasm_codegen",O_RDWR);
-	if (!records || !manifest || device<0) return 2;
-	snprintf(path,sizeof(path),"%s/compiled.bpf.o",argv[1]);
-	btf=btf__parse_elf(path,NULL);
-	if (libbpf_get_error(btf) || btf__load_into_kernel(btf)) return 2;
+	device=open(aot ? "/dev/inlineasm_codegen_aot" : "/dev/inlineasm_codegen",O_RDWR);
+	if (!manifest || device<0) return 2;
+	if (!aot) {
+		snprintf(path,sizeof(path),"%s/records",argv[1]); records=read_file(path,&record_size);
+		exports=fopen("/output/exports.csv","w");
+		if (!records || !exports) return 2;
+		snprintf(path,sizeof(path),"%s/compiled.bpf.o",argv[1]);
+		btf=btf__parse_elf(path,NULL);
+		if (libbpf_get_error(btf) || btf__load_into_kernel(btf)) return 2;
+	}
 	while (fscanf(manifest,"%63s %u",name,&frame)==2) {
-		char log[32768]={}; size_t size; void *code;
+		char log[32768]={}; size_t size; void *code=NULL;
 		struct bpf_func_info function={};
 		struct bpf_prog_info info={}; uint32_t length=sizeof(info);
-		int fd;
+		int fd=-1;
 		LIBBPF_OPTS(bpf_prog_load_opts,opts,.prog_flags=BPF_F_EBPFOS_COMPONENT|BPF_F_TRUSTED_KERNEL,
 			.log_level=1,.log_buf=log,.log_size=sizeof(log),
 			.trusted_stack_sizes=&frame,.trusted_stack_size_cnt=1,
 			.native_seqs=records,.native_seqs_size=record_size);
-		snprintf(path,sizeof(path),"inlineasm_case_%s",name);
-		function.type_id=btf__find_by_name_kind(btf,path,BTF_KIND_FUNC);
-		opts.prog_btf_fd=btf__fd(btf); opts.func_info=&function;
-		opts.func_info_cnt=1; opts.func_info_rec_size=sizeof(function);
-		snprintf(path,sizeof(path),"%s/%s.insns",argv[1],name); code=read_file(path,&size);
-		if (!code) return 2;
-		opts.prog_flags=BPF_F_EBPFOS_COMPONENT;
-		opts.trusted_stack_sizes=NULL; opts.trusted_stack_size_cnt=0;
-		fd=bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
-		int rejected=fd<0 && strstr(log,"native sequence requires the privileged trusted kernel tier");
-		printf("normal name=%s rejected=%d log=%s\n",name,rejected,log);
-		if (fd>=0) close(fd);
-		failed|=!rejected;
-		memset(log,0,sizeof(log));
-		opts.prog_flags|=BPF_F_TRUSTED_KERNEL;
-		opts.trusted_stack_sizes=&frame; opts.trusted_stack_size_cnt=1;
-		fd=bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
-		printf("load name=%s fd=%d frame=%u log=%s\n",name,fd,frame,log);
-		if (fd<0) {failed=1; goto next;}
-		if (bpf_prog_get_info_by_fd(fd,&info,&length) || info.tier!=BPF_PROG_TIER_TRUSTED || !info.jited_prog_len)
-			{failed=1; close(fd); goto next;}
+		if (!aot) {
+			snprintf(path,sizeof(path),"inlineasm_case_%s",name);
+			function.type_id=btf__find_by_name_kind(btf,path,BTF_KIND_FUNC);
+			opts.prog_btf_fd=btf__fd(btf); opts.func_info=&function;
+			opts.func_info_cnt=1; opts.func_info_rec_size=sizeof(function);
+			snprintf(path,sizeof(path),"%s/%s.insns",argv[1],name); code=read_file(path,&size);
+			if (!code) return 2;
+			opts.prog_flags=BPF_F_EBPFOS_COMPONENT;
+			opts.trusted_stack_sizes=NULL; opts.trusted_stack_size_cnt=0;
+			fd=bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
+			int rejected=fd<0 && strstr(log,"native sequence requires the privileged trusted kernel tier");
+			printf("normal name=%s rejected=%d log=%s\n",name,rejected,log);
+			if (fd>=0) close(fd);
+			failed|=!rejected;
+			memset(log,0,sizeof(log));
+			opts.prog_flags|=BPF_F_TRUSTED_KERNEL;
+			opts.trusted_stack_sizes=&frame; opts.trusted_stack_size_cnt=1;
+			fd=bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
+			printf("load name=%s fd=%d frame=%u log=%s\n",name,fd,frame,log);
+			if (fd<0) {failed=1; goto next;}
+			if (bpf_prog_get_info_by_fd(fd,&info,&length) || info.tier!=BPF_PROG_TIER_TRUSTED || !info.jited_prog_len)
+				{failed=1; close(fd); goto next;}
+			failed|=aot_export_fd(fd,name,"/output",exports)!=0;
+		}
 		for (unsigned int enabled=0;enabled<2;enabled++) {
 			const unsigned long inputs[]={0,1,19,1024};
 			for (unsigned int i=0;i<sizeof(inputs)/sizeof(inputs[0]);i++) {
@@ -80,10 +89,10 @@ int main(int argc, char **argv)
 				failed|=!match;
 			}
 		}
-		close(fd);
+		if (fd>=0) close(fd);
 next:
 		free(code);
 	}
-	close(device); fclose(manifest); free(records); btf__free(btf);
+	close(device); fclose(manifest); if (exports) fclose(exports); free(records); btf__free(btf);
 	return failed;
 }

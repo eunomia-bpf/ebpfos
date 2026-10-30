@@ -15,8 +15,10 @@
  */
 STACK_FRAME_NON_STANDARD(inlineasm_case_named_registers);
 
+#ifndef INLINEASM_AOT
 DEFINE_STATIC_KEY_FALSE(inlineasm_codegen_key);
 EXPORT_SYMBOL_GPL(inlineasm_codegen_key);
+#endif
 struct inlineasm_request {
 	char name[64];
 	u32 fd, enabled;
@@ -25,6 +27,12 @@ struct inlineasm_request {
 struct inlineasm_case { const char *name; unsigned long (*function)(void *); };
 #define CASE(name) { #name, inlineasm_case_##name },
 static const struct inlineasm_case cases[] = { INLINEASM_CASE_LIST(CASE) };
+#ifdef INLINEASM_AOT
+extern const struct inlineasm_case *inlineasm_codegen_native_cases;
+#else
+const struct inlineasm_case *inlineasm_codegen_native_cases = cases;
+EXPORT_SYMBOL_GPL(inlineasm_codegen_native_cases);
+#endif
 static void *fault_area;
 #undef CASE
 static __attribute__((__noinline__, __no_instrument_function__))
@@ -37,7 +45,9 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 {
 	struct inlineasm_request request;
 	struct inlineasm_input native, compiled;
+#ifndef INLINEASM_AOT
 	struct bpf_prog *program;
+#endif
 	unsigned long before, after;
 	unsigned short native_stack, compiled_stack;
 	register unsigned long rb asm("rbx") = 0x1111222233334444UL;
@@ -51,8 +61,10 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 	for (index = 0; index < ARRAY_SIZE(cases); index++)
 		if (!strcmp(request.name, cases[index].name)) break;
 	if (index == ARRAY_SIZE(cases)) return -ENOENT;
+#ifndef INLINEASM_AOT
 	program = bpf_prog_get_type(request.fd, BPF_PROG_TYPE_RAW_TRACEPOINT);
 	if (IS_ERR(program)) return PTR_ERR(program);
+#endif
 	if (request.enabled) static_branch_enable(&inlineasm_codegen_key);
 	else static_branch_disable(&inlineasm_codegen_key);
 	native = (struct inlineasm_input){request.input,
@@ -64,7 +76,13 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 	 * the native oracle and JIT invocation. This is not a program adapter.
 	 */
 	kernel_fpu_begin_mask(KFPU_387 | KFPU_MXCSR);
-	request.native = (u32)cases[index].function(&native);
+	request.native = inlineasm_codegen_native_cases[index].function(&native);
+#ifndef INLINEASM_AOT
+	/* The raw-tracepoint runner's public result is 32 bits. AOT uses the
+	 * source unsigned-long return directly and compares its complete value.
+	 */
+	request.native = (u32)request.native;
+#endif
 	asm volatile("fnstsw %0" : "=a"(native_stack) : : "memory");
 	/* Give each oracle the same initialized x87/MXCSR context. An asm-goto
 	 * edge can leave caller-clobbered x87 state behind.
@@ -73,7 +91,11 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 	kernel_fpu_begin_mask(KFPU_387 | KFPU_MXCSR);
 	asm volatile("pushfq; popq %0" : "=r"(before));
 	asm volatile("" : "+r"(rb), "+r"(r12), "+r"(r13), "+r"(r14), "+r"(r15));
+#ifdef INLINEASM_AOT
+	request.actual = cases[index].function(&compiled);
+#else
 	request.actual = bpf_prog_run(program, &compiled);
+#endif
 	asm volatile("fnstsw %0" : "=a"(compiled_stack) : : "memory");
 	asm volatile("" : "+r"(rb), "+r"(r12), "+r"(r13), "+r"(r14), "+r"(r15));
 	asm volatile("pushfq; popq %0" : "=r"(after));
@@ -84,11 +106,18 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 	request.irq_match = !((before ^ after) & 512);
 	migrate_enable();
 	request.memory_match = !memcmp(&native, &compiled, sizeof(native));
+#ifndef INLINEASM_AOT
 	bpf_prog_put(program);
+#endif
 	return copy_to_user((void __user *)argument, &request, sizeof(request)) ? -EFAULT : 0;
 }
 static const struct file_operations operations = {.owner=THIS_MODULE, .unlocked_ioctl=check};
-static struct miscdevice device = {.minor=MISC_DYNAMIC_MINOR, .name="inlineasm_codegen", .fops=&operations};
+#ifdef INLINEASM_AOT
+#define INLINEASM_DEVICE "inlineasm_codegen_aot"
+#else
+#define INLINEASM_DEVICE "inlineasm_codegen"
+#endif
+static struct miscdevice device = {.minor=MISC_DYNAMIC_MINOR, .name=INLINEASM_DEVICE, .fops=&operations};
 static int __init start(void)
 {
 	int error;

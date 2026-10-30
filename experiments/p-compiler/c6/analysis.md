@@ -10,6 +10,8 @@ x87/MXCSR contexts when an asm-goto edge leaves caller-clobbered state?
 Does the load retain the compiler's actual function and stack-layout records?
 Can native register bindings and memory operands survive an aligned local frame?
 Can an explicit `alignstack` statement use the existing native frame contract?
+Can the same current source controls run as exported AOT bodies in their
+original native object context, including frame alignment and exception paths?
 
 ## Setup
 
@@ -44,6 +46,20 @@ The boot guest reports Linux `7.1.8+ #9 SMP PREEMPT`, built October 30 at
 kernel plus the focused built-in control, not a clean snapshot of kernel HEAD.
 Its seed configuration and retained build are under `/workspaces/asmjit-inputs`.
 KVM uses the host CPU, a BusyBox initramfs and `noapic`.
+
+The current source AOT control uses the same shared C and LLVM inputs as the
+native/JIT comparison. Its userspace checker calls the existing
+`runtime/aot/export.h` exporter for each actual JIT body. The existing AOT
+`finish` and `replace_functions` modules install those bodies into the compiled
+test module's original object context. Normal Kbuild runs final objtool and
+links the module, including its original alternatives, jump labels, exception
+records and native storage bindings. The original native module supplies the
+oracle's function table. The same comparison harness calls the linked AOT
+bodies directly, with complete unsigned-long return values, context memory,
+callee-saved GPR, IRQ and x87-stack checks. These calls and test-context helpers
+belong to the test harness; no helper or check is added to a translated function.
+This uses the same October 30 guest `#10` as the explicit-alignment control;
+no kernel build or configuration change is made in this milestone.
 
 [config.json](config.json) records the inputs and commands. Shared-C observations
 append to [results.csv](results.csv); JIT/AOT observations append to
@@ -249,10 +265,32 @@ the program; its rejection mode no longer needs the execution device. Both
 checks use the existing guest runner. There is no per-statement stack adapter,
 runtime check, hidden storage, new wire format or new verifier rule.
 
+The original source-object AOT link exposed orphan native side code: removing
+an exception-table record left `.fixup` bytes jumping into a displaced function.
+The existing alternative-code retirement module now also uses exception entry
+points and follows anonymous side sections reached by displaced code. Its
+existing decoded-reference closure preserves shared entries, public symbols,
+retained data pointers, local branches and in-place fallthrough. Known Linux
+entry annotations take precedence over whole-section candidates. Unreachable
+old bytes become NOPs at their original offsets and lose their old relocations;
+the newly exported source bytes and records use their existing import path.
+
+The first preparation also ran objtool on the joined object before normal
+Kbuild ran it again, producing an already-present ORC-section error. The runner
+now leaves final validation to normal Kbuild. This setup error ran no guest.
+The LLVM native object is reused from the existing source build, and both JIT
+and AOT use the same checker and comparison implementation.
+
 ## Results
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| Current source JIT objects exported by the existing exporter | Pass; actual trusted JIT output retained | `results/asm/source-aot-checked-export-kvm/run/` |
+| Original native-object replacement | Stops at a retained `.fixup` jump into displaced code | `results/asm/complete-source-aot-kvm.log` |
+| Side-code retirement, shared/live entries, decoder absence and existing compiler/AOT controls | Focused units pass | `results/asm/source-aot-commit-unit.log`, `source-aot-final-unit.log` |
+| Initial candidate ordering | Existing annotated-entry unit fails; corrected before publication | `results/asm/side-code-unit.log`, `side-code-final-unit.log` |
+| Duplicate objtool invocation during preparation | Existing ORC section rejects the setup; final runner uses normal Kbuild validation | `results/asm/complete-source-aot-fixed-kvm.log` |
+| Current shared source linked as AOT, including alignment, goto, vector/x87 and exception controls | Native/AOT parity with full C return values, complete context memory and caller state | `results/asm/source-aot-manifest-kvm/run/` |
 | Explicit alignment request with the compiler's native frame contract on the old guest | Actual JIT rejection | `results/asm/alignstack-contract-before-kvm/run/` |
 | Alignment flag, actual stack-layout BTF and existing backend/format controls | Focused unit controls pass | `results/asm/alignstack-unit.log` |
 | Shared LLVM body with explicit alignment and local-memory update on the rebuilt guest | Native matches trusted JIT; ordinary verifier rejects; full memory, caller state and unload pass | `results/asm/alignstack-contract-kvm/run/` |
@@ -362,8 +400,9 @@ native control also hit Clang's high-byte/REX encoding error, retained in
 Compiler BTF loading retains the frame contract. The aligned-local metadata
 unit checks the emitted contract; the aligned-frame KVM row additionally
 exercises its address bindings and captures. The control uses a source local
-with explicit alignment. It does not establish arbitrary frame-layout parity,
-private-stack configurations or new AOT execution for this source form. The
+with explicit alignment. It does not establish arbitrary frame-layout parity
+or private-stack configurations. Current source AOT execution is recorded
+separately above, including aligned locals and the explicit alignment flag. The
 explicit-alignment result uses the native frame contract; it does not grant
 permission to omit that contract. The initial LLVM fixture lacked a retained
 debug argument name and failed BTF loading before reaching the JIT; that setup
@@ -374,6 +413,13 @@ through the existing runner's CSV argument. The JIT still rejects legacy records
 assume a local-frame register that it must remap. Whole-image acceptance
 remains MEASURE work.
 
+The current source AOT run is a loaded-module control, not a new whole-kernel
+boot or image-coverage result. Its extract is [aot-results.csv](aot-results.csv).
+Anonymous side sections are retired as a whole only when their reference
+closure establishes that they are dead. Otherwise their bytes remain and a
+live reference into a displaced body still causes an actual link failure.
+The rule does not infer hidden assembly targets or grant memory capabilities.
+
 The matching-context repair is a test-controller change, not a new compiler
 admission or whole-image gain. Linux's existing FPU helpers initialize x87 and
 MXCSR for these controls; this does not claim to initialize every SIMD payload
@@ -383,8 +429,9 @@ are in [register-results.csv](register-results.csv), using the runner's existing
 CSV argument; the previous operand CSV remains below its file-size rule.
 
 The indirect-call execution control uses an integer native leaf with declared
-caller clobbers. It does not establish arbitrary callee ABIs, stack realignment
-or new AOT execution evidence for this source form. Its first native-module
+caller clobbers. It does not establish arbitrary callee ABIs or stack
+realignment. The current source AOT run additionally
+executes this same declared-leaf control. Its first native-module
 build failed because the kernel's `noinline` macro expanded inside an attribute;
 using the existing double-underscore attribute spelling fixes the test source
 (`results/asm/indirect-register-kvm.log`). That build ran no guest. The corrected
@@ -395,8 +442,9 @@ The operand-kind follow-up rebuild is recorded in
 constant spelling are object checks; the executed control is integer arithmetic.
 These rules do not add a floating-point function ABI or new symbol binding.
 The `V` execution control tests the register-name semantics through a local
-assembler conditional; it is not a Linux thunk-binding or new AOT execution
-claim. AX/R8 names across operand widths and dialects receive object checks.
+assembler conditional; it is not a Linux thunk-binding claim. The same source
+now also executes through AOT. AX/R8 names across operand widths and dialects
+receive object checks.
 The negative KVM run is a real observed miscompile, not an admission failure.
 The corrected compiler build is in `results/asm/full-register-name-build.log`.
 
@@ -460,6 +508,12 @@ No instruction-pattern screen, per-site helper, interpreter, separate code
 cache or call-path check is introduced.
 
 ## Conclusion
+
+The current shared source controls now also pass real native/AOT KVM
+comparisons after normal native-object replacement and Kbuild validation.
+The generic side-code retirement rule clears the observed orphan-fixup link
+failure while retaining the live-reference protections. This adds focused
+source AOT evidence; configured-image acceptance remains with MEASURE.
 
 The generic producer, JIT and AOT route execute the focused inline-assembly
 controls, including built-in boot execution and runtime patching. Compiler commits `9b02ccc74d`, `11802b0fb6` and `644205f471` are on local

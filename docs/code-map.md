@@ -2196,7 +2196,7 @@ Prepare configured source units and compiler inputs; shared image and evaluation
 | native_scalar_results.h | [tools/componentizer/whole_kernel/native_scalar_results.h](../tools/componentizer/whole_kernel/native_scalar_results.h) | Shared native scalar results definitions for whole kernel. |
 | native_sequence_fixture.ll | [tools/componentizer/whole_kernel/native_sequence_fixture.ll](../tools/componentizer/whole_kernel/native_sequence_fixture.ll) | LLVM IR fixture: native_sequence_fixture.ll. |
 | native_sequence_inputs.h | [tools/componentizer/whole_kernel/native_sequence_inputs.h](../tools/componentizer/whole_kernel/native_sequence_inputs.h) | Shared native sequence inputs definitions for whole kernel. |
-| native_sequence_kvm.py | [tools/componentizer/whole_kernel/native_sequence_kvm.py](../tools/componentizer/whole_kernel/native_sequence_kvm.py) | Focused native/BPF comparisons using shared C and LLVM inputs, plus the missing-frame JIT rejection control. |
+| native_sequence_kvm.py | [tools/componentizer/whole_kernel/native_sequence_kvm.py](../tools/componentizer/whole_kernel/native_sequence_kvm.py) | Compare shared C/LLVM native, trusted JIT and linked AOT bodies through the existing export/object replacement modules; retain the missing-frame JIT rejection control. |
 | native_storage_inputs.h | [tools/componentizer/whole_kernel/native_storage_inputs.h](../tools/componentizer/whole_kernel/native_storage_inputs.h) | Shared native storage inputs definitions for whole kernel. |
 | native_targets.cpp | [tools/componentizer/whole_kernel/native_targets.cpp](../tools/componentizer/whole_kernel/native_targets.cpp) | Resolve source component entries against the execution image's real BTF. |
 | native_va_list_driver.cpp | [tools/componentizer/whole_kernel/native_va_list_driver.cpp](../tools/componentizer/whole_kernel/native_va_list_driver.cpp) | Implement native va list driver in whole kernel. |
@@ -2519,7 +2519,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | Module | Path | Job |
 |---|---|---|
 | README.md | [tools/aot/README.md](../tools/aot/README.md) | Documentation: Ahead-of-time image linking |
-| alternatives.py | [tools/aot/alternatives.py](../tools/aot/alternatives.py) | Retire unused native alternative code after its original body is replaced. |
+| alternatives.py | [tools/aot/alternatives.py](../tools/aot/alternatives.py) | Retire orphan native alternative, exception-fixup and anonymous side code with decoded live-reference closure. |
 | bind_koperations.py | [tools/aot/bind_koperations.py](../tools/aot/bind_koperations.py) | Relocate census KOperation IDs and their declared payload fields before admission. |
 | bisect_imports.py | [tools/aot/bisect_imports.py](../tools/aot/bisect_imports.py) | Describe unresolved imports in a JIT-exported bisection selection. |
 | bisect_inputs.py | [tools/aot/bisect_inputs.py](../tools/aot/bisect_inputs.py) | Pin a small bisection input set independently of its exporting lane. |
@@ -2567,7 +2567,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | source_imports.cpp | [tools/aot/source_imports.cpp](../tools/aot/source_imports.cpp) | Resolve absent native imports from the census's already compiled bodies. |
 | source_imports.h | [tools/aot/source_imports.h](../tools/aot/source_imports.h) | Shared source imports definitions for aot. |
 | source_sections.cpp | [tools/aot/source_sections.cpp](../tools/aot/source_sections.cpp) | Recover original section metadata before the BPF admission object repacks it. |
-| test_alternatives.py | [tools/aot/test_alternatives.py](../tools/aot/test_alternatives.py) | Retired alternative bytes must not retain relocations into removed code. |
+| test_alternatives.py | [tools/aot/test_alternatives.py](../tools/aot/test_alternatives.py) | Check orphan side-code retirement and preservation of shared entries, public symbols, data pointers and native branch closure. |
 | test_bind_koperations.py | [tools/aot/test_bind_koperations.py](../tools/aot/test_bind_koperations.py) | Rebind only declared KOperation ID fields, preserving ordinary scalar bits. |
 | test_bisect.py | [tools/aot/test_bisect.py](../tools/aot/test_bisect.py) | Controls for multiple boot defects and interacting replacement sets. |
 | test_bisect_imports.py | [tools/aot/test_bisect_imports.py](../tools/aot/test_bisect_imports.py) | An open missing-callee defect retains complete native caller bodies. |
@@ -3121,8 +3121,8 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | image_canary_probe.c | [runtime/tests/image_canary_probe.c](../runtime/tests/image_canary_probe.c) | Implement image canary probe in tests. |
 | image_link_versions.bpf.c | [runtime/tests/image_link_versions.bpf.c](../runtime/tests/image_link_versions.bpf.c) | A real nonzero frame is needed to test the compiler frame-size handoff. |
 | image_source_probe.c | [runtime/tests/image_source_probe.c](../runtime/tests/image_source_probe.c) | Observe Linux-source entry calls and restoration off the source call path. |
-| inlineasm_codegen_check.c | [runtime/tests/inlineasm_codegen_check.c](../runtime/tests/inlineasm_codegen_check.c) | Implement inlineasm codegen check in tests. |
-| inlineasm_codegen_control.c | [runtime/tests/inlineasm_codegen_control.c](../runtime/tests/inlineasm_codegen_control.c) | Implement inlineasm codegen control in tests. |
+| inlineasm_codegen_check.c | [runtime/tests/inlineasm_codegen_check.c](../runtime/tests/inlineasm_codegen_check.c) | Load actual compiler BTF, compare native/JIT or AOT results and export through the shared AOT helper. |
+| inlineasm_codegen_control.c | [runtime/tests/inlineasm_codegen_control.c](../runtime/tests/inlineasm_codegen_control.c) | One shared native/JIT/AOT comparison implementation, with the original source oracle and complete memory/caller-state checks. |
 | kernel_rule.bpf.c | [runtime/tests/kernel_rule.bpf.c](../runtime/tests/kernel_rule.bpf.c) | Implement kernel rule BPF in tests. |
 | kernel_rule_callbacks_check.h | [runtime/tests/kernel_rule_callbacks_check.h](../runtime/tests/kernel_rule_callbacks_check.h) | Both Linux callback prototypes share the admitted table/member cache rule. |
 | kernel_rule_check.c | [runtime/tests/kernel_rule_check.c](../runtime/tests/kernel_rule_check.c) | Implement kernel rule check in tests. |
@@ -3286,7 +3286,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_image_workloads_kvm.py | [runtime/tests/test_image_workloads_kvm.py](../runtime/tests/test_image_workloads_kvm.py) | The W3 runner on a partial entry-link fixture, not a whole eBPF kernel. |
 | test_imports.py | [runtime/tests/test_imports.py](../runtime/tests/test_imports.py) | Observed missing imports may select checked declarations, never invent them. |
 | test_inline_inputs.py | [runtime/tests/test_inline_inputs.py](../runtime/tests/test_inline_inputs.py) | Keep every plausible compiler input when copied records lose filenames. |
-| test_inlineasm_codegen_kvm.py | [runtime/tests/test_inlineasm_codegen_kvm.py](../runtime/tests/test_inlineasm_codegen_kvm.py) | Real KVM comparison of compiler-produced native sequences with shared C. |
+| test_inlineasm_codegen_kvm.py | [runtime/tests/test_inlineasm_codegen_kvm.py](../runtime/tests/test_inlineasm_codegen_kvm.py) | Real KVM comparisons of the shared source with compiler-produced native sequences and linked AOT bodies. |
 | test_inlining_records.py | [runtime/tests/test_inlining_records.py](../runtime/tests/test_inlining_records.py) | Real Clang and opt inlining records retain the emitted bitcode bytes. |
 | test_instruction_budget_kvm.py | [runtime/tests/test_instruction_budget_kvm.py](../runtime/tests/test_instruction_budget_kvm.py) | Verify and execute a bounded loop that exceeds the former work budget. |
 | test_kernel_bpf.py | [runtime/tests/test_kernel_bpf.py](../runtime/tests/test_kernel_bpf.py) | Load, run and reject real BPF programs in the selected kernel. Uses run_test() in tools/kvm_guest for pytest adaptation and the same guest staging and launch implementation. |

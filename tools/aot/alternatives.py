@@ -1,4 +1,4 @@
-"""Retire unused native alternative code after its original body is replaced."""
+"""Retire orphan native side code after its original body is replaced."""
 from bisect import bisect_right
 import struct
 
@@ -13,7 +13,7 @@ def contains(ranges, section, offset):
 
 
 def retired_replacements(image, replaced, width, patch_tables, decoder=None):
-    """Return orphan alternative ranges; preserve all externally reached code.
+    """Return orphan side-code ranges; preserve all externally reached code.
 
     x86 alt_instr ends with instrlen/replacementlen. Its two PC-relative
     fields name the original site and the replacement bytes. A replacement
@@ -42,6 +42,32 @@ def retired_replacements(image, replaced, width, patch_tables, decoder=None):
                 continue
             target = candidates if image.symbol_sections[original_info >> 32] in replaced else live
             target.setdefault(section, set()).add((start, end))
+    # Exception entries identify in-place fixup entry points. Adjacent entries
+    # bound candidates; decoded local edges below retain shared tails and
+    # fallthrough from any live entry.
+    fixups = {}
+    for rel in image.sections:
+        if rel.header[1] != 4 or image.sections[rel.header[7]].name != '__ex_table':
+            continue
+        entries = {RELA.unpack_from(rel.data, at)[0]: RELA.unpack_from(rel.data, at)
+                   for at in range(0, len(rel.data), RELA.size)}
+        for at in range(0, len(image.sections[rel.header[7]].data), patch_tables['__ex_table']):
+            original, fixup = entries.get(at), entries.get(at+4)
+            if original is None or fixup is None:
+                continue
+            _, info, addend = fixup
+            section = image.symbol_sections[info >> 32]
+            if image.sections[section].name != '.fixup':
+                continue
+            start = image.symbols[info >> 32][4]+addend
+            fixups.setdefault(section, {}).setdefault(start, []).append(
+                image.symbol_sections[original[1] >> 32] in replaced)
+    for section, entries in fixups.items():
+        starts = sorted(entries)
+        for start, end in zip(starts, starts[1:]+[len(image.sections[section].data)]):
+            target = candidates if all(entries[start]) else live
+            target.setdefault(section, set()).add((start, end))
+
     # Linux also annotates independently extractable special-section entries.
     # Use the same boundaries as objtool's create_fake_symbols(), rather than
     # guessing auxiliary instruction sequences or assigning whole sections.
@@ -59,6 +85,34 @@ def retired_replacements(image, replaced, width, patch_tables, decoder=None):
     for section, starts in annotated.items():
         starts = sorted(starts)
         candidates.setdefault(section, set()).update(zip(starts, starts[1:]+[len(image.sections[section].data)]))
+    # Inline asm can branch into an anonymous side section without a patch
+    # table. Only consider sections actually reached by displaced code, with
+    # no independently visible entry or function. Any retained code/data edge
+    # below keeps the section. Never infer ownership from a section spelling.
+    functions = {section for _, _, section, _, _ in image.functions()}
+    visible = {section for symbol, section in zip(image.symbols, image.symbol_sections)
+               if symbol[1] >> 4 and 0 < section < len(image.sections)}
+    protected = replaced | functions | visible | set(live)
+    anonymous = set()
+    changed = True
+    while changed:
+        changed = False
+        for rel in image.sections:
+            if (rel.header[1] != 4 or
+                    rel.header[7] not in replaced and rel.header[7] not in candidates):
+                continue
+            for at in range(0, len(rel.data), RELA.size):
+                _, info, _ = RELA.unpack_from(rel.data, at)
+                section = image.symbol_sections[info >> 32]
+                if (0 < section < len(image.sections) and image.sections[section].header[2] & 4
+                        and section not in protected and section not in candidates):
+                    anonymous.add(section)
+                    candidates[section] = {(0, len(image.sections[section].data))}
+                    changed = True
+    for symbol, section in zip(image.symbols, image.symbol_sections):
+        if symbol[1] >> 4:
+            live.setdefault(section, set()).update((start, end)
+                for start, end in candidates.get(section, ()) if start <= symbol[4] < end)
     ranges = {}
     for section, intervals in candidates.items():
         kept = sorted((start, end) for start, end in intervals
@@ -91,11 +145,11 @@ def retired_replacements(image, replaced, width, patch_tables, decoder=None):
                       for rel in image.sections if rel.header[1] == 4 and rel.header[7] == section
                       for at in range(0, len(rel.data), RELA.size)}
             edges[section] = instruction_edges(decoder, image.sections[section].data, places,
-                fallthrough=image.sections[section].name == '.altinstr_aux')
+                fallthrough=image.sections[section].name != '.altinstr_replacement')
     else:
         # Auxiliary entries execute in place. Without decoded fallthrough and
         # local branch edges their independent retirement is not established.
-        for section in annotated:
+        for section in set(annotated) | set(fixups) | anonymous:
             ranges[section] = []
     # Keep a range if live allocated code/data reaches it outside the patch
     # tables being retired. Repeat because retaining one range can make its
@@ -148,7 +202,7 @@ def erase_replacements(image, ranges):
         data = bytearray(image.sections[section].data)
         for start, end in intervals:
             if not 0 <= start <= end <= len(data):
-                raise ValueError('Native alternative range exceeds its code section')
+                raise ValueError('Native side-code range exceeds its code section')
             data[start:end] = b'\x90'*(end-start)
         image.sections[section].data = bytes(data)
     for rel in image.sections:

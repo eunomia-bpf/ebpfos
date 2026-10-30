@@ -23,3 +23,16 @@ are `results/aotbisect-a3b/pass2/` and `pass3/`; the later guest output is in
 native. Host controls also retain shared alternatives and execute retained
 auxiliary branch chains. These results establish the observed link repair,
 not correctness of all possible native alternative graphs.
+
+The October 30 shared-source inline-assembly AOT control exposed the same
+problem in `.fixup`: retiring `__ex_table` left its fixup jump into the
+displaced body. Exception entry points now bound candidate ranges in the
+same retirement module. Anonymous side sections reached from displaced code
+use the same reference closure; independently visible entries and retained
+code/data references keep them live. Decoded in-place fallthrough is required.
+Collect Linux's annotated entry boundaries before whole-section candidates:
+the reverse order conservatively kept an entire `.altinstr_aux` section and
+regressed its existing partial-retirement control. The corrected focused
+units and real native/AOT KVM results are in the
+[C6 report](../../experiments/p-compiler/c6/analysis.md), with the initial unit
+failure retained in `results/asm/side-code-unit.log`.
