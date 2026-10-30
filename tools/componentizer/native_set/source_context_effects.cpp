@@ -295,17 +295,20 @@ public:
       return found;
     };
     llvm::json::Array edges,effects,annotations;
+    std::vector<ebpfos::contexts::SourceContextMarker> functionMarkers;
     for(auto &name:calls)edges.push_back(name);
     for(auto &event:state->events) {
       auto location=sm.getExpansionLoc(event.location);
       if(location.isInvalid() || sm.getFileID(location)!=sm.getFileID(begin) ||
           sm.getFileOffset(location)<sm.getFileOffset(begin) || sm.getFileOffset(location)>sm.getFileOffset(end))continue;
+      functionMarkers.push_back({event.location,event.effect});
       effects.push_back(llvm::json::Object{{"effect",event.effect},{"macro",event.macro},
           {"file",sm.getFilename(location).str()},{"line",sm.getSpellingLineNumber(location)},
           {"local_rcu_held",event.effect=="requires_rcu" && locallyProtected(location)}});
     }
     for(auto &event:markers) {
       auto location=sm.getExpansionLoc(event.location);
+      functionMarkers.push_back({event.location,event.effect});
       effects.push_back(llvm::json::Object{{"effect",event.effect},{"macro",event.macro},
           {"file",sm.getFilename(location).str()},{"line",sm.getSpellingLineNumber(location)}});
     }
@@ -316,7 +319,7 @@ public:
         {"source_md5",digest(location)},{"internal",f->getStorageClass()==SC_Static},
         {"forwarding_scope",forwardingScope(f)},
         {"calls",std::move(edges)},{"effects",std::move(effects)},{"annotations",std::move(annotations)},
-        {"rcu_call_sites",std::move(rcu.calls)},{"derived_cfg",ebpfos::contexts::resourceCFG(f)},
+        {"rcu_call_sites",std::move(rcu.calls)},{"derived_cfg",ebpfos::contexts::resourceCFG(f,functionMarkers)},
         {"entry_contexts",contextEntries->forFunction(f)}});
     return true;
   }

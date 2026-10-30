@@ -1,0 +1,27 @@
+{
+  "question": "Keep sleeping obligations at the original source CFG point",
+  "lane": "VERIFIER",
+  "status": "focused marker-order mechanism validated; broader F8 remains open",
+  "source_modules": [
+    "tools/componentizer/native_set/derived_source_cfg.h",
+    "tools/componentizer/native_set/derived_source_effects.h",
+    "tools/componentizer/native_set/source_context_effects.cpp",
+    "tools/componentizer/effects/derived_resource_summary.h",
+    "tools/componentizer/effects/derived_context_certificate.h"
+  ],
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "guest_image": "/workspaces/ptview-inputs/bzImage",
+  "guest_image_sha256": "4614ffdc4138fe7da7af76978483884c64fff64c3cd4afa57267bd740d58bc0b",
+  "guest_version": "Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-bjggn) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Thu Oct 29 17:57:56 UTC 2026",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-sleep-inputs",
+  "build_directory": "/workspaces/VERIFIER-inputs/build",
+  "unit": "results/verifier-f8-sleep/production-final.log",
+  "KVM": "results/verifier-f8-sleep/kvm-final.log",
+  "scope": "Current source-derived metadata and the actual C checker. Known IRQ-enabled task certificate; no unsafe source function or BPF body executes. No verifier change or coverage measurement.",
+  "full_suite": "Coordinator-owned hourly main run under current AGENTS.md",
+  "production_builds": [
+    "results/verifier-f8-sleep/build-contexts-final.log",
+    "results/verifier-f8-sleep/build-derived.log"
+  ],
+  "production_control": "results/verifier-f8-sleep/production-final.log"
+}

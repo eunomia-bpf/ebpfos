@@ -4,9 +4,11 @@
 // by a Linux configuration. This produces facts; it admits no executable code.
 #include <clang/AST/RecursiveASTVisitor.h>
 #include <clang/Analysis/CFG.h>
+#include <clang/Analysis/Analyses/Dominators.h>
 #include <clang/AST/RecordLayout.h>
 #include <clang/Basic/SourceManager.h>
 #include <llvm/Support/JSON.h>
+#include <llvm/ADT/ArrayRef.h>
 #include <set>
 #include <map>
 namespace ebpfos::contexts {
@@ -252,11 +254,38 @@ public:
  }
 };
 
-inline J::Object cfg(FunctionDecl *f) {
+struct SourceContextMarker { SourceLocation location; std::string effect; };
+
+inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers={}) {
  auto &c=f->getASTContext();CFG::BuildOptions options;options.setAllAlwaysAdd();options.AddImplicitDtors=true;
  auto graph=CFG::buildCFG(f,f->getBody(),&c,options);
  if(!graph)return J::Object{{"complete",false},{"reason","source CFG unavailable"}};
- J::Array blocks,parameters;
+ J::Array blocks,parameters;std::set<size_t> boundMarkers;
+ std::map<size_t,const CFGBlock *> markerBlocks;
+ auto matches=[&](SourceLocation point,SourceLocation marker) {
+  if(point.isInvalid() || marker.isInvalid())return false;
+  // A call inside an enclosing macro keeps its exact token position. Using
+  // the outermost expansion would move it before earlier lock operations.
+  return marker.isMacroID()?point==marker:c.getSourceManager().getExpansionLoc(point)==marker;
+ };
+ if(!markers.empty()) {
+  CFGDomTree dominance(graph.get());
+  for(size_t i=0;i<markers.size();i++) {
+   std::set<const CFGBlock *> candidates;
+   auto marker=markers[i].location;
+   if(marker.isInvalid())continue;
+   for(auto *block:*graph)for(auto &element:*block)if(auto statement=element.getAs<CFGStmt>())
+    if(matches(statement->getStmt()->getBeginLoc(),marker) &&
+       dominance.getBase().isReachableFromEntry(block))candidates.insert(block);
+   // A macro may expand into several blocks. Its obligation belongs at
+   // the first matching point which dominates that entire expansion.
+   for(auto *candidate:candidates) {
+    bool first=true;
+    for(auto *other:candidates)first &= dominance.dominates(candidate,other);
+    if(first){markerBlocks.emplace(i,candidate);break;}
+   }
+  }
+ }
  for(auto *p:f->parameters())parameters.push_back(type(c,p->getType()));
  for(auto *block:*graph) {
   J::Array events,successors;
@@ -269,6 +298,17 @@ inline J::Object cfg(FunctionDecl *f) {
     continue;
    }
    auto *s=statement->getStmt();J::Object event;
+   auto &sm=c.getSourceManager();auto point=s->getBeginLoc();
+   // Even a diagnostic compiled to an empty statement has a source CFG
+   // location. Keep its obligation here, after prior resource operations.
+   for(size_t i=0;i<markers.size();i++)if(!boundMarkers.count(i)) {
+    auto marker=markers[i].location;
+    if(!matches(point,marker) ||
+       !markerBlocks.count(i) || markerBlocks.at(i)!=block)continue;
+    events.push_back(J::Object{{"operation","context"},{"effect",markers[i].effect},
+     {"source",location(c,marker)},{"offset",int64_t(sm.getFileOffset(sm.getExpansionLoc(marker)))}});
+    boundMarkers.insert(i);
+   }
    if(auto *call=dyn_cast<CallExpr>(s)) {
     event["operation"]="call";event["callee"]=call->getDirectCallee()?symbol(call->getDirectCallee()):"";
     event["callee_internal"]=call->getDirectCallee() && call->getDirectCallee()->getStorageClass()==SC_Static;
@@ -303,6 +343,7 @@ inline J::Object cfg(FunctionDecl *f) {
   blocks.push_back(std::move(row));
  }
  return J::Object{{"complete",true},{"entry",graph->getEntry().getBlockID()},{"exit",graph->getExit().getBlockID()},
-  {"parameters",std::move(parameters)},{"blocks",std::move(blocks)}};
+  {"parameters",std::move(parameters)},{"context_markers_complete",boundMarkers.size()==markers.size()},
+  {"blocks",std::move(blocks)}};
 }
 } // namespace ebpfos::contexts

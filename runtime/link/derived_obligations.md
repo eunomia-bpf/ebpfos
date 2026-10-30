@@ -8,6 +8,9 @@ selected or excluded by the producer, and no instruction is added to it.
 
 Each function retains its ordered source CFG, calls and arguments, loads,
 stores, local initializers, assembly sites, branch conditions and returns.
+Sleeping diagnostics retain their CFG point even when compiled out. Calls
+inside macros retain their exact token position; an unbound or conditional
+marker remains an obligation rather than becoming an entry-only check.
 The type companion retains source record layouts and global initializers.
 File-operation slots, timer/softirq registrations, IRQ/NMI registrations,
 threaded IRQ callbacks, syscall tables and initcall sections provide source

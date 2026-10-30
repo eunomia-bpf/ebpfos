@@ -315,3 +315,76 @@ def test_f7_checks_every_linked_copy_of_a_private_source_writer(private_writer_c
                     ROOT/'runtime/link/state_contract.c', '-o', library], check=True)
     with pytest.raises(OSError):
         admit_state(ctypes.CDLL(str(library), use_errno=True), [[summary, summary]])
+
+
+@pytest.fixture(scope='module')
+def source_sleep_contracts(artifacts):
+    work, _ = artifacts
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    source, facts = work/'sleep.c', work/'sleep.source-facts.json'
+    source.write_text(r'''
+#define might_sleep() do {} while (0)
+#define might_sleep_if(x) do { if (x) {} } while (0)
+void might_fault(void) {}
+extern int condition;
+struct raw_spinlock { int held; };
+extern void acquire(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_acquire:p")));
+extern void release(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_release:p")));
+void before_lock(struct raw_spinlock *p) { might_sleep(); acquire(p); release(p); }
+void under_lock(struct raw_spinlock *p) { acquire(p); might_sleep(); release(p); }
+void after_lock(struct raw_spinlock *p) { acquire(p); release(p); might_sleep(); }
+void fault_under_lock(struct raw_spinlock *p) { acquire(p); might_fault(); release(p); }
+#define locked_fault(p) do { acquire(p); might_fault(); release(p); } while (0)
+void nested_fault_under_lock(struct raw_spinlock *p) { locked_fault(p); }
+void conditional(struct raw_spinlock *p) { acquire(p); might_sleep_if(condition); release(p); }
+struct file_operations { void (*before)(struct raw_spinlock *); void (*under)(struct raw_spinlock *); void (*after)(struct raw_spinlock *); void (*fault)(struct raw_spinlock *); void (*nested)(struct raw_spinlock *); };
+const struct file_operations operations = { before_lock, under_lock, after_lock, fault_under_lock, nested_fault_under_lock };
+''')
+    subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
+                    '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
+                    '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts,
+                    source], check=True)
+    out = work/'sleep.derived.json'
+    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', out], check=True)
+    rows = json.loads(out.read_text())['functions']
+    variants = {row['name']: next(c for c in row['resources']['certificates']
+                                  if not c['functions'][0]['before']['irq_disabled'])
+                for row in rows if row['name'] in ('before_lock', 'under_lock', 'after_lock', 'fault_under_lock', 'nested_fault_under_lock')}
+    # Legacy facts have only a function-level marker. They cannot establish
+    # the resource state at that source operation.
+    legacy = json.loads(facts.read_text())
+    for row in legacy:
+        row['derived_cfg'].pop('context_markers_complete', None)
+        for block in row['derived_cfg']['blocks']:
+            block['events'] = [event for event in block['events'] if event['operation'] != 'context']
+    old_facts = work/'sleep-legacy.json'
+    old_facts.write_text(json.dumps(legacy))
+    Path(str(old_facts)+'.types.json').write_bytes(Path(str(facts)+'.types.json').read_bytes())
+    old_result = work/'sleep-legacy.derived.json'
+    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', old_facts, '--output', old_result], check=True)
+    for name, extra in [('plain', []), ('observed', ['-Xclang', '-load', '-Xclang', plugin,
+            '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects'])]:
+        subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source,
+                        *extra, '-o', work/(name+'-sleep.bc')], check=True)
+    subprocess.run(['llvm-diff-18', work/'plain-sleep.bc', work/'observed-sleep.bc'], check=True)
+    return work, variants, rows, json.loads(old_result.read_text())['functions']
+
+
+def test_sleep_markers_use_the_resource_state_at_the_source_point(source_sleep_contracts, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    library = tmp_path/'sleep-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    _, variants, rows, legacy = source_sleep_contracts
+    admit(library, variants['before_lock'])
+    admit(library, variants['after_lock'])
+    for name in ['under_lock', 'fault_under_lock', 'nested_fault_under_lock']:
+        with pytest.raises(OSError, match='sleep in atomic context'):
+            admit(library, variants[name])
+    assert not next(row for row in rows if row['name'] == 'conditional')['resources']['complete']
+    for name in variants:
+        row = next(row for row in legacy if row['name'] == name)
+        assert not row['resources']['complete'] and not row['resources']['certificates']

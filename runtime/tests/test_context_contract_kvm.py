@@ -11,7 +11,7 @@ import time
 import pytest
 from tools.kvm_guest import guest
 from tests.toolchain import build
-from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract
+from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -130,3 +130,82 @@ int main(void) {
     assert gzip.decompress((output/'run/check.rc.gz').read_bytes()).strip() == b'0'
     assert b'wide=compatible;narrow=writer leaves peer invariant' in gzip.decompress(
         (output/'run/check.log.gz').read_bytes())
+
+
+@pytest.mark.guest
+def test_source_sleep_marker_order(request, tmp_path, source_sleep_contracts):
+    from runtime.link.context_contract import certificate
+    _, variants, _, _ = source_sleep_contracts
+    declarations, checks = [], []
+    for number, (name, data) in enumerate(variants.items()):
+        program = certificate(data)
+        prefix = f'case_{number}'
+        def state(value, suffix):
+            held = ','.join(str(value.held[i]) for i in range(program.resource_count))
+            stack = ','.join(str(value.irq_stack[i]) for i in range(value.irq_depth))
+            declarations.extend([f'static const unsigned char {suffix}_held[] = {{{held}}};',
+                                 f'static const size_t {suffix}_stack[] = {{{stack}}};'])
+            return ('{'+f'.kind={value.kind},.sleepable={value.sleepable},'
+                    f'.irq_disabled={value.irq_disabled},.held={suffix}_held,'
+                    f'.irq_stack={suffix}_stack,.irq_depth={value.irq_depth}'+'}')
+        resources = []
+        for i in range(program.resource_count):
+            resource = program.resources[i]
+            resources.append('{'+f'{json.dumps(resource.name.decode())},'
+                             f'{json.dumps(resource.object.decode())},{resource.kind}'+'}')
+        declarations.append(f'static const struct rt_context_resource {prefix}_resources[] = '+
+                            '{'+','.join(resources)+'};')
+        functions = []
+        for i in range(program.function_count):
+            function, blocks = program.functions[i], []
+            for j in range(function.block_count):
+                block = function.blocks[j]
+                label = f'{prefix}_f{i}_b{j}'
+                steps = ['{'+f'{op.operation},{op.resource},{op.other},{op.callee}'+'}'
+                         for op in [block.steps[k] for k in range(block.step_count)]]
+                declarations.append(f'static const struct rt_context_step {label}_steps[] = '+
+                                    '{'+','.join(steps)+'};')
+                edges = ','.join(str(block.successors[k]) for k in range(block.successor_count))
+                declarations.append(f'static const size_t {label}_edges[] = '+'{'+edges+'};')
+                blocks.append('{.before='+state(block.before,label)+
+                              f',.steps={label}_steps,.step_count={block.step_count},'
+                              f'.successors={label}_edges,.successor_count={block.successor_count}'+'}')
+            label = f'{prefix}_f{i}'
+            declarations.append(f'static const struct rt_context_block {label}_blocks[] = '+
+                                '{'+','.join(blocks)+'};')
+            functions.append('{.name='+json.dumps(function.name.decode())+
+                             ',.before='+state(function.before,label+'_before')+
+                             ',.after='+state(function.after,label+'_after')+
+                             f',.blocks={label}_blocks,.block_count={function.block_count},'
+                             f'.external={function.external},.may_sleep={function.may_sleep}'+'}')
+        declarations.append(f'static const struct rt_context_function {prefix}_functions[] = '+
+                            '{'+','.join(functions)+'};')
+        entries = ['{.function='+str(program.entries[i].function)+
+                   ',.before='+state(program.entries[i].before,f'{prefix}_e{i}_before')+
+                   ',.after='+state(program.entries[i].after,f'{prefix}_e{i}_after')+'}'
+                   for i in range(program.entry_count)]
+        declarations.append(f'static const struct rt_context_entry {prefix}_entries[] = '+
+                            '{'+','.join(entries)+'};')
+        declarations.append(f'static const struct rt_context_program {prefix} = '+'{'+
+                            f'{prefix}_resources,{program.resource_count},{prefix}_functions,'
+                            f'{program.function_count},{prefix}_entries,{program.entry_count}'+'};')
+        result = f'rt_context_check(&{prefix},&error)'
+        if name in ('under_lock','fault_under_lock','nested_fault_under_lock'):
+            checks.append(f'if({result}!=-1 || strcmp(error.reason,"sleep in atomic context"))return 2;')
+        else:
+            checks.append(f'if({result})return 1;')
+    source, binary = tmp_path/'check.c', tmp_path/'check'
+    source.write_text('#include "context_contract.h"\n#include <string.h>\n#include <stdio.h>\n'+
+                      '\n'.join(declarations)+'\nint main(void){struct rt_context_error error={};\n'+
+                      '\n'.join(checks)+'\nputs("source sleep ordering checked");return 0;}\n')
+    subprocess.run(['clang-18','-static','-Wall','-Wextra','-Werror',
+                    '-I'+str(ROOT/'runtime/link'),source,ROOT/'runtime/link/context_contract.c',
+                    '-o',binary],check=True)
+    memory = subprocess.check_output(['free','-g'],text=True)
+    assert int(memory.splitlines()[1].split()[-1]) >= 6, memory
+    output = request.config.getoption('--guest-results')/'sleep-order'
+    guest(tmp_path/'guest',output,request.config.getoption('--kernel-image'),{'check':binary},
+          '/check > /output/check.log 2>&1\necho $? > /output/check.rc\n','run',
+          memory_mib=2048,timeout_seconds=180,retire_staging=True)
+    assert gzip.decompress((output/'run/check.rc.gz').read_bytes()).strip() == b'0'
+    assert b'source sleep ordering checked' in gzip.decompress((output/'run/check.log.gz').read_bytes())

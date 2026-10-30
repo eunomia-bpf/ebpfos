@@ -218,3 +218,16 @@ The [October20 constant-body measurements](../../experiments/eval/witnessed-cons
 The [real-file context trial/CSV](../../experiments/rt-linking/object-contexts-20261025/analysis.md) distinguishes task selection from object ownership: a held `/dev/zero` file retains its resolved callback in a workqueue and hard timer interrupt after selection clears; a kernel-worker open resolves globally. Both native and verified equivalent versions pass16,384 calls. Capture the actual operations-slot target before invoking it, retain the file through interrupt completion, and restrict the fixture to the known non-sleeping operation. Normalize `in_hardirq()` with `!!`: it returns a mask, not necessarily1. The fresh U reader retains operations-table callback returns and refuses0→7, so equivalent-body dispatch evidence cannot stand in for a semantic-change or benefit claim.
 
 The [October27 V concurrent epoch/CSVs](../../experiments/v-linking/concurrent-execution-20261027/analysis.md) adds two real Linux getter callers outside the replaced bodies. Each diagnostic thread owns its buffer and compares the initial logical value, avoiding direct layout reads while migration runs. Cold publication must retry a found frame or an unreliable busy stack before touching data; fourteen combined refusals retain a false snapshot flag, then the run completes 335 assertions and 246,001 measured iterations without value errors. These are controlled getter contexts on a dormant hardware driver, not a proof for active hardware, NMI/MCE or arbitrary future users. No check or counter is inserted into a Linux body.
+
+
+The [source sleeping-marker regression](../../experiments/formal-f8-sleep-order/analysis.md)
+reproduces a certificate-order error: a function-level `might_sleep` marker
+checked at entry misses a later held spin lock. Matching only the outermost
+macro expansion also moves an empty `might_fault` call before a lock inside
+the same macro. Bind diagnostics in the original CFG and retain exact token
+positions for calls inside macros; unbound and conditional markers stay
+unresolved. Focused host and KVM controls pass generated certificates through
+the existing C checker. The guest executes that metadata checker, not an
+unsafe source body, and this does not demonstrate whole-image admission.
+Raw failing controls are `results/verifier-f8-sleep/before.log` and
+`results/verifier-f8-sleep/nested-before.log`.

@@ -72,8 +72,8 @@ inline J::Array declaredResources(const FunctionDecl *function) {
  }
  return effects;
 }
-inline J::Object resourceCFG(FunctionDecl *function) {
- auto graph=cfg(function);auto &c=function->getASTContext();
+inline J::Object resourceCFG(FunctionDecl *function,llvm::ArrayRef<SourceContextMarker> markers={}) {
+ auto graph=cfg(function,markers);auto &c=function->getASTContext();
  struct Calls : SourceWalk {
   ASTContext &context;const FunctionDecl *owner;
   std::map<std::string,J::Array> contracts;

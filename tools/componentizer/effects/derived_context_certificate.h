@@ -34,9 +34,6 @@ inline J::Array contextCertificates(const ResourceSummary &s,unsigned entry,cons
    exit.insert(s.flow.acquired.begin(),s.flow.acquired.end());
    for(auto *b:ordered) {
     J::Array steps,successors;
-    // The source may_sleep marker is conservative across paths. It is an
-    // entry precondition, never an operation inserted into the kernel body.
-    if(b->id==entry && s.flow.maySleep)steps.push_back(J::Object{{"operation","sleep"}});
     for(auto &a:b->actions) {
      if(a.kind==ResourceAction::Exclude)continue; // solver checks its absence
      const char *operation=a.kind==ResourceAction::Acquire?"acquire":a.kind==ResourceAction::Release?"release":

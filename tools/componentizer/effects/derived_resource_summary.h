@@ -156,6 +156,8 @@ public:
     auto *e=v.getAsObject();if(!e){block.actions.push_back({ResourceAction::Unknown,{},{}});continue;}
     auto op=e->getString("operation").value_or("");
     if(op=="call")call(index,*e,s,block.actions);
+    else if(op=="context")block.actions.push_back({e->getString("effect")=="may_sleep"?
+      ResourceAction::Sleep:ResourceAction::Unknown,{},{}});
     else if(op=="assembly" || op=="implicit_cleanup")block.actions.push_back({ResourceAction::Unknown,{},{}});
     else if(op=="load" || op=="store") {
      s.accesses.push_back(J::Object{{"block",*id},{"action",int64_t(block.actions.size())},{"event",J::Object(*e)}});
@@ -192,11 +194,13 @@ public:
    if(a.kind==ResourceAction::Acquire && expression!=s.expressions.end() && resourceKind(expression->second)=="mutex")
     s.flow.maySleep=true;
   }
-  // Source diagnostic markers are preconditions even in configurations that
-  // omit their executable expansion. Conditional markers remain unresolved.
+  // Compiled-out diagnostics still need an ordered source point. A bare
+  // function-level marker cannot establish the held resources at that point.
   if(auto *effects=f.source->getArray("effects"))for(auto &v:*effects)if(auto *e=v.getAsObject()) {
    auto effect=e->getString("effect").value_or("");
-   if(effect=="may_sleep")s.flow.maySleep=true;
+   if(effect=="may_sleep" && !cfg->getBoolean("context_markers_complete").value_or(false)) {
+    s.flow.complete=false;s.flow.errors.push_back("sleep obligation has no ordered source point");
+   }
    else if(effect.starts_with("conditional_") || effect.starts_with("requires_")) {
     s.flow.complete=false;s.flow.errors.push_back("source diagnostic requires ordered resource binding: "+effect.str());
    }

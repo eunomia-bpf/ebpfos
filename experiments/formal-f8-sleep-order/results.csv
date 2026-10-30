@@ -1,0 +1,5 @@
+check,verdict,seconds,evidence,scope
+before-fix marker under lock,regression reproduced,28.29,results/verifier-f8-sleep/before.log,Known IRQ-enabled generated certificate was incorrectly accepted
+nested-macro control before token fix,regression reproduced,0.66,results/verifier-f8-sleep/nested-before.log,Outermost expansion matching lost acquisition order
+production source and context-requirement controls,pass,2.74,results/verifier-f8-sleep/production-final.log,Source facts; direct and nested ordering; legacy and conditional obligations; unchanged LLVM bodies
+production-generated certificates in KVM,pass,15.91,results/verifier-f8-sleep/kvm-final.log,Actual C checker executes; unsafe source bodies do not
