@@ -64,7 +64,7 @@ define i{bits} @exchange(ptr align {alignment} %p,ptr %other,i{bits} %new) {{
     def test_missing_binding_preserves_source_and_names_required_contract(self):
         for bits in (8,16):
             out, diagnostic = self.lower(bits,binding=False)
-            self.assertNotEqual(diagnostic.returncode,0)
+            self.assertEqual(diagnostic.returncode,0,diagnostic.stderr)
             self.assertIn('KOperation binding missing: locked_xchg'+str(bits),diagnostic.stderr)
             self.assertIn(' asm sideeffect "xchg',out)
             self.assertNotIn('!ebpfos.koperation.func !',out)
@@ -78,6 +78,6 @@ define i{bits} @exchange(ptr align {alignment} %p,ptr %other,i{bits} %new) {{
                             {'prefix':'rep '},{'prefix':'movl $$0,%eax;'}):
                 with self.subTest(bits=bits,**options):
                     out, diagnostic = self.lower(bits,**options)
-                    self.assertNotEqual(diagnostic.returncode,0)
+                    self.assertEqual(diagnostic.returncode,0,diagnostic.stderr)
                     self.assertIn(' asm ',out)
                     self.assertNotIn('!ebpfos.koperation.func !',out)

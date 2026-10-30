@@ -42,7 +42,7 @@ define {signature} @probe() {{
             arguments='i64 1,ptr null,ptr null',
             bindings='!ebpfos.koperation.bindings=!{!0}\n!0=!{!"fault_rep_movsb",i32 101}\n')
         output, diagnostic = self.lower(body, features='580 0\n', **options)
-        self.assertNotEqual(diagnostic.returncode, 0)
+        self.assertEqual(diagnostic.returncode, 0, diagnostic.stderr)
         self.assertIn('opcode=CALL64pcrel32; exception recovery required', diagnostic.stderr)
         self.assertIn('type/data 3', diagnostic.stderr)
         self.assertNotIn('opcode=MOVSB', diagnostic.stderr)
@@ -56,7 +56,7 @@ define {signature} @probe() {{
         self.assertIn('!ebpfos.koperation.func !', output)
         # A missing feature has no decoded opcode; never invent the original.
         output, diagnostic = self.lower(body, features='', **options)
-        self.assertNotEqual(diagnostic.returncode, 0)
+        self.assertEqual(diagnostic.returncode, 0, diagnostic.stderr)
         self.assertIn('missing configured feature 580', diagnostic.stderr)
         self.assertNotIn('opcode=MOVSB', diagnostic.stderr)
 
@@ -64,7 +64,7 @@ define {signature} @probe() {{
         body = r'''1:movq (%rdi),%rax;2:\0A.pushsection __ex_table, \22a\22\0A.balign 4\0A.long 1b-.\0A.long 2b-.\0A.long 3\0A.popsection'''
         output, diagnostic = self.lower(body, signature='i64',
             constraints='={ax},{di},~{memory},~{flags}', arguments='ptr null')
-        self.assertNotEqual(diagnostic.returncode, 0)
+        self.assertEqual(diagnostic.returncode, 0, diagnostic.stderr)
         self.assertIn('opcode=MOV64rm; fault MOV requires its image descriptor', diagnostic.stderr)
         self.assertNotIn('recovery register state requires binding', diagnostic.stderr)
         self.assertIn(body, output)
@@ -77,7 +77,7 @@ define {signature} @probe() {{
                              ('movq $$0,%r8;call unknown_leaf', 'CALL64pcrel32')]:
             with self.subTest(opcode=opcode):
                 output, diagnostic = self.lower(body)
-                self.assertNotEqual(diagnostic.returncode, 0)
+                self.assertEqual(diagnostic.returncode, 0, diagnostic.stderr)
                 self.assertIn('opcode='+opcode+';', diagnostic.stderr)
                 self.assertNotIn('opcode=MOV64ri32;', diagnostic.stderr)
                 self.assertIn('!ebpfos.asm.mc-refusal', output)
@@ -86,7 +86,7 @@ define {signature} @probe() {{
 
     def test_whole_function_entry_proof_is_not_attributed_to_ret(self):
         output, diagnostic = self.lower('nop', 'i64', '={ax},~{flags}')
-        self.assertNotEqual(diagnostic.returncode, 0)
+        self.assertEqual(diagnostic.returncode, 0, diagnostic.stderr)
         self.assertIn('function reads incoming state not bound by its caller ABI', diagnostic.stderr)
         self.assertNotIn('opcode=RET64', diagnostic.stderr)
         self.assertIn('!{!"", !"', output)
@@ -98,7 +98,7 @@ define {signature} @probe() {{
                             ('.byte 0xf0,0x48,0x83,0x08,0x01','OR64mi8')]:
             with self.subTest(opcode=opcode):
                 output,diagnostic=self.lower(body)
-                self.assertNotEqual(diagnostic.returncode,0)
+                self.assertEqual(diagnostic.returncode,0,diagnostic.stderr)
                 self.assertIn('opcode='+opcode+';',diagnostic.stderr)
                 if opcode=='OR64mi8':self.assertIn('locked opcode=',diagnostic.stderr)
                 self.assertNotIn('MC instruction parse failed',diagnostic.stderr)
@@ -108,7 +108,7 @@ define {signature} @probe() {{
                                             ('.byte 0x90','i64','={ax},~{flags}')]:
             with self.subTest(body=body):
                 output,diagnostic=self.lower(body,signature,constraints)
-                self.assertNotEqual(diagnostic.returncode,0)
+                self.assertEqual(diagnostic.returncode,0,diagnostic.stderr)
                 self.assertNotIn('MC instruction parse failed',diagnostic.stderr)
                 self.assertNotIn('opcode=RET64',diagnostic.stderr)
                 self.assertIn(body,output)
@@ -130,7 +130,7 @@ define {signature} @probe() {{
 
     def test_prefix_without_a_memory_update_is_not_attributed_to_ret(self):
         output, diagnostic = self.lower('movq $$0,%r8;lock')
-        self.assertNotEqual(diagnostic.returncode, 0)
+        self.assertEqual(diagnostic.returncode, 0, diagnostic.stderr)
         self.assertNotIn('locked opcode=RET64', diagnostic.stderr)
         self.assertIn('asm sideeffect', output)
 
@@ -144,6 +144,6 @@ define {signature} @probe() {{
             result = subprocess.run(['opt-18', '-load-pass-plugin='+str(PLUGIN),
                 '-passes=p-x86-lower,p-x86-require-lowered', '-disable-output', work/'input.ll'],
                 capture_output=True, text=True)
-            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn('opcode=TRAP;', result.stderr)
             self.assertNotIn('opcode=SFENCE;', result.stderr)

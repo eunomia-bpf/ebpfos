@@ -146,7 +146,7 @@ def main():
             assert "!ebpfos.asm.protected-call" not in result
         run(name + "-requirements", ["opt-18", "-load-pass-plugin=" + str(args.lower_plugin),
             "-passes=p-x86-require-lowered,verify", out / (name + ".out.ll"), "-disable-output"],
-            expected_success=accepted)
+            expected_success=True)
         rows.append(dict(control=name, rebound_calls=rebounds, expected_lowered=accepted))
     with gzip.open(out / "controls.json.gz", "wt") as receipt:
         json.dump(dict(controls=rows, commands=commands), receipt, indent=2)

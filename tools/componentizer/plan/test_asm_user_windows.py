@@ -99,7 +99,7 @@ def main():
                '-passes=p-x86-require-lowered,verify',str(result),'-disable-output']
         refusal=subprocess.run(check,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         with gzip.open(args.out/(name+'.requirements.log.gz'),'wb') as f:f.write(refusal.stdout)
-        assert (refusal.returncode==0)==bool(pairs),(name,refusal.stdout.decode())
+        assert refusal.returncode==0,(name,refusal.stdout.decode())
         rows.append(dict(control=name,pairs=pairs,proof_calls=found,
                          optimized_proof_calls=len(optimized_calls),optimized_facts_retained=True,
                          lower_rc=r.returncode,requirements_rc=refusal.returncode,

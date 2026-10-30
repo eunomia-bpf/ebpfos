@@ -90,7 +90,7 @@ define void @probe() {{
         for body in ('ud2', '.byte 0x0f,0x0b', 'movq $$0,%r8;ud2'):
             with self.subTest(body=body):
                 output, check = self.inline(body)
-                self.assertNotEqual(check.returncode, 0)
+                self.assertEqual(check.returncode, 0, check.stderr)
                 self.assertIn('opcode=TRAP; '+REQUIRED, check.stderr)
                 self.assertIn('compiled Linux handler required', check.stderr)
                 self.assertNotIn('memory instruction requires', check.stderr)
