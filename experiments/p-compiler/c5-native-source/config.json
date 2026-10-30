@@ -1,0 +1,29 @@
+{
+  "item": "C5 materialized record extent drift",
+  "status": "Compiler producer implemented; focused unit and independent ordinary-verifier KVM controls pass; full make test is running. Native/AOT source integration remains open.",
+  "claim": "../claims.csv: P materialized record extent relocation",
+  "rule": "Retain the same configured, optimized full-LTO module used by native machine-code emission. The source-image command publishes that module as linked-ir.bc. It does not guess already-folded constants or override C layouts from incomplete BTF information. No function-specific code or runtime check.",
+  "production": "tools/componentizer/whole_kernel/native_linkage_names.cpp; tools/componentizer/whole_kernel/build-source-image.sh",
+  "output_environment": "EBPFOS_NATIVE_SOURCE_IR",
+  "unit": "tools/componentizer/whole_kernel/test_native_source_capture.py",
+  "guest": "tools/componentizer/whole_kernel/test_native_record_extent_guest.py",
+  "kernel": "/workspaces/ebpfos-p-inputs/c5/native-flexible/bzImage",
+  "kernel_source": "/workspaces/ebpfos-p-inputs/c4/record-result-source",
+  "configured_build": "/var/tmp/ebpfos-p/c4/result-kernel-build",
+  "codegen": "/workspaces/compile2-inputs/native-word-memory-codegen",
+  "durable_inputs": "/workspaces/ebpfos-p-inputs/c5/native-source",
+  "scope": "Focused compiler mechanism evidence only; no whole-image measurement or coverage claim. AOTALL owns rebuilding/exporting the affected native-source class; the original failing boot has not been repaired by this lane.",
+  "raw": "results/p-c5/native-source-guest-v5",
+  "controls": "results/p-c5/native-source-controls",
+  "make_test": "The earlier full make test caught the initial missing FileSystem include (now fixed; named-pool controls rerun and pass) and concurrent shared source-layout/provider-contract failures. Its compiler phase was stopped after host failure. A full current-candidate make test is running at /var/tmp/ebpfos-p/c5/record-extent/make-test-candidate.log. No candidate-wide suite pass claimed.",
+  "failures": {
+    "guest-v1": "Host fixture compile failed because a Linux attribute macro expanded inside an attribute spelling. Fixed the fixture.",
+    "guest-v2": "Host entry link failed because the BPF fixture omitted native short wchar. Fixed the fixture command.",
+    "guest-v3": "Native comparisons pass in KVM, but the test omitted standard BPF export preparation and therefore used caller-context verification. Not accepted as independent verification.",
+    "guest-v4": "No new guest execution: reused staging directory existed. Retained raw output, retired own old staging, and enabled normal staging retirement.",
+    "guest-v5": "KVM passes with the production subprogram export pass; the ordinary global is independently verified."
+  },
+  "limits": "This is a current-native-source producer and focused compiler control, not a fix for arbitrary old already-folded IR. AOTALL must feed fresh native source through its ordinary compiler/export path. The original fpu_flush_thread panic has not been rerun or declared repaired. BTF-only external C record layouts were considered experimentally and discarded because BTF does not retain all C alignment and source information.",
+  "custom_preparation_plugin": "Caller-supplied preparation plugins retain their prior --save-temps input route; default native preparation captures only the requested final module.",
+  "production_build": "Production build-native-linkage command passes; lld loads that plugin, and its captured module matches the module used by the KVM control."
+}

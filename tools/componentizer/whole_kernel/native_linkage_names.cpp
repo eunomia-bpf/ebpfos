@@ -2,9 +2,13 @@
 // Keep native linkage names and original boot captures for compiled readers.
 #include "../debug_linkage.h"
 #include "../plan/runtime_capture.h"
+#include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
+#include "llvm/Support/FileSystem.h"
+#include "llvm/Support/ToolOutputFile.h"
+#include <cstdlib>
 using namespace llvm;
 namespace {
 struct NativeLinkageNames : PassInfoMixin<NativeLinkageNames> {
@@ -73,12 +77,34 @@ struct NativeLinkageNames : PassInfoMixin<NativeLinkageNames> {
     return changed?PreservedAnalyses::none():PreservedAnalyses::all();
   }
 };
+// The eBPF compiler must start from the same configured source as native
+// code. sizeof and pointer strides may already be constants here: they
+// cannot be recovered by relocating field accesses in an older module.
+// Capture only the final full-LTO module, after the native preparation
+// passes, rather than publishing one frontend unit or all lld temporaries.
+struct NativeSource : PassInfoMixin<NativeSource> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    const char *path=std::getenv("EBPFOS_NATIVE_SOURCE_IR");
+    if(!path || !*path)return PreservedAnalyses::all();
+    std::error_code error;
+    ToolOutputFile output(path,error,sys::fs::OF_None);
+    if(error)report_fatal_error(Twine("cannot write native source IR: ")+error.message());
+    WriteBitcodeToFile(module,output.os());
+    output.os().flush();
+    if(output.os().has_error())report_fatal_error("cannot write native source IR");
+    output.keep();
+    return PreservedAnalyses::all();
+  }
+};
 }
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"native-linkage-names",LLVM_VERSION_STRING,
     [](PassBuilder &builder) {
       builder.registerFullLinkTimeOptimizationLastEPCallback(
-        [](ModulePassManager &passes,OptimizationLevel){passes.addPass(NativeLinkageNames());});
+        [](ModulePassManager &passes,OptimizationLevel){
+          passes.addPass(NativeLinkageNames());
+          passes.addPass(NativeSource());
+        });
       builder.registerPipelineParsingCallback([](StringRef name,ModulePassManager &passes,
           ArrayRef<PassBuilder::PipelineElement>) {
         if(name!="wk-native-linkage-names")return false;

@@ -12,6 +12,18 @@ python3 tools/compiler.py whole-kernel build .build/function-split
   --closure --selection-file selected-ids.txt
 ```
 
+`whole-kernel build-source-image` writes `linked-ir.bc` from the native
+image's configured full-LTO link, after native preparation and before machine
+code generation. The preparation pass writes this module when
+`EBPFOS_NATIVE_SOURCE_IR` names its output. The default recipe retains this
+input without saving every linker temporary; a caller-supplied older plugin
+keeps the existing linker-temporary route. Module and decompressor links do
+not replace the kernel input. The recipe publishes the input after the image
+build succeeds. Re-emitting an older prepared module with a newer backend
+does not update constants already folded from `sizeof`, array strides or
+field offsets; compiling the native link's source retains its configured C
+layouts and winning definitions without guessing numeric constants.
+
 `functions.tsv` records stable input-order IDs, source locations, direct
 calls and callee IDs, indirect calls, inline assembly sites and extracted
 definition counts. `--start` and `--count` select a range;

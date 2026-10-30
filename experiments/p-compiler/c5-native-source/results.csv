@@ -1,0 +1,8 @@
+control,verdict,evidence,limits
+native LTO source capture,pass,results/p-c5/native-source-controls/unit-v2.log.gz,host compiler control; native instructions unchanged; current extents and strides retained; numeric literals unchanged
+native source and existing linkage controls,pass,results/p-c5/native-source-controls/unit-complete.log.gz,host controls; native instructions and original local-symbol identities preserved
+configured record expressions in KVM,pass,results/p-c5/native-source-guest-v5,ordinary verified global; native results match; independent verification; no static caller-context fallback
+make test,running,/var/tmp/ebpfos-p/c5/record-extent/make-test-baseline.log,started before this producer change; no completed candidate-wide suite pass claimed
+initial make test,failed,results/p-c5/native-source-controls/make-test-baseline.partial.log.gz,initial missing include fixed; named-pool controls pass; shared source-layout/provider-contract failures retained; current candidate suite running
+named-pool regression controls,pass,results/p-c5/native-source-controls/pool-controls.log.gz,current compiler fixes the initial include error without changing local pool bytes
+production producer build and LTO load,pass,results/p-c5/native-source-controls/production-build.log.gz,production plugin output matches the KVM source module

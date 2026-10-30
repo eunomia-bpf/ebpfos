@@ -1,0 +1,14 @@
+{
+  "milestone": "C5 compiler storage relocation rule",
+  "status": "implemented; C5 remains open",
+  "configuration": "../c5/native-relocations-config.json",
+  "lane_results": "../results.csv",
+  "function_tiers": "../c5/native-relocations-functions.csv",
+  "input_directory": "/workspaces/ebpfos-p-inputs/c5/native-relocations",
+  "kernel": "/workspaces/ebpfos-p-inputs/c5/native-flexible/bzImage",
+  "native_image": "/workspaces/ebpfos-p-inputs/c5/native-flexible/vmlinux",
+  "backend": "/workspaces/compile2-inputs/native-word-memory-codegen",
+  "raw": "results/p-c5/native-relocations-guest-current-backend",
+  "controls": "results/p-c5/native-relocations-controls",
+  "measurement": "No mechanism-lane coverage measurement. MEASURE owns coverage."
+}

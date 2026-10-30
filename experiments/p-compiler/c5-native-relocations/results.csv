@@ -1,0 +1,7 @@
+control,verdict,evidence,scope
+native-symbol relocation emission,pass,tools/componentizer/native_set/test_native_symbol_relocations.py,focused host compiler controls
+private side-field owner order,pass,results/p-c5/native-relocations-controls/native-relocations-side-storage-verified.log.gz,host control; no side-field guest claim
+weak native external binding,pass,results/p-c5/native-relocations-controls/native-relocations-weak-control.log.gz,host ELF control; no weak-symbol guest claim
+make test,pass,results/p-c5/native-relocations-controls/make-test-native-relocations-v5.log.gz,full suite with normal fixtures and current backend
+normal native-address verification,expected rejection,results/p-c5/native-relocations-guest-current-backend/flexible-native,scalar address has no inferred memory capability
+trusted native-address execution,pass,results/p-c5/native-relocations-guest-current-backend/flexible-native,KVM; compiled reader matches native C on the same Linux allocation
