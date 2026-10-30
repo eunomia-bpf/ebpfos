@@ -40,6 +40,8 @@ def prepare(inputs, names_tool, bindings, jobs=4):
         retained.unlink(missing_ok=True)
         os.link(bound.resolve(), retained)
         retained.replace(obj)
+        # POSIX rename keeps both names when they already share an inode.
+        retained.unlink(missing_ok=True)
         for path in (with_pools, bound):
             path.unlink()
         return {**entry, 'object': str(obj),

@@ -2,7 +2,7 @@
 
 ## Question
 
-Does an assembly operand retain the native symbol named by the compiler binding when its LLVM value is an imported function-address alias?
+Does an assembly operand retain the native symbol named by the compiler binding when its LLVM value is an imported function-address alias? Does the shared pool preparation retire its temporary hard links when the object bytes are unchanged?
 
 ## Setup
 
@@ -19,9 +19,15 @@ The focused control re-emits the retained ABI-restored input with the updated up
 | Focused units after repair | Native target names and relocation addends are retained for function imports, address imports and ordinary symbols. Existing source-import and native-sequence controls pass. | `results/rung1-minimal/native-asm-binding-focused-unit.log` |
 | Original failing input in KVM after repair | The production loader retries the verified rejection in the trusted tier. The upstream JIT emits code and the AOT exporter writes its relocatable object. | `results/rung1-minimal/native-asm-binding-control-kvm` |
 
+The cleanup follow-up uses the existing real-file preparation unit with both a copied pool and an unchanged scalar body. The unchanged arm failed before repair because `program.tmp.o` survived repeated preparation. Both arms now preserve their compiler bytes and leave no temporary object. Focused units pass in `results/rung1-minimal/native-asm-pool-cleanup-focused-unit.log`; the unchanged input still loads, JITs and exports in KVM at `results/rung1-minimal/native-asm-pool-cleanup-kvm`. The failed before control is retained in `native-asm-pool-cleanup-before-unit.log`.
+
+COMPILER independently rebuilt the same binding fix and landed shared source native/JIT and direct native/AOT fixture comparisons in `a05297963b`. Those controls pass under `results/asm/native-symbol-integration-kvm` and `results/asm/native-symbol-integration-aot-kvm`; they do not execute the original interrupt path or establish full-image parity.
+
 ## Change
 
 The existing native-import name reader now handles both functions and global address imports through one annotation reader. The native assembly emitter uses that same binding instead of printing the compiler alias. Symbol addends remain unchanged. The existing source debug reader accepts const globals so the backend can reuse it. No verifier rule or runtime check changes.
+
+Retiring superseded objects exposed a temporary hard-link leak in the existing pool preparation. POSIX rename leaves both names when they already refer to the same inode. Preparation now removes its temporary name after replacement, covering changed and unchanged objects alike. This changes neither emitted bytes nor admission. The old emitted objects and leftover links were retired after their consumers finished; their IR, frozen backend, images and all raw results remain. The retirement receipt is `results/rung1-minimal/native-asm-binding-superseded-objects.json.gz`.
 
 The first diagnostic route was incorrect: an ordinary unannotated string reader executes in the trusted tier on both the original and diagnostic guests. Its memory-contract messages did not explain the whole-source failure. Those controls and the failed diagnostic guest build remain under `results/rung1-minimal/trusted-memory-*` and `jit-diagnostic-guest-build.log`; the exploratory verifier, JIT logging and test changes were removed.
 

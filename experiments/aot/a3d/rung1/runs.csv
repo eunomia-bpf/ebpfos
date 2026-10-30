@@ -69,3 +69,5 @@ image-full-pooled-startup-control,KVM,pass: final pooled startup source class re
 image-native-asm-binding,unit,pass: native binding names and addends; source-import controls,results/rung1-minimal/native-asm-binding-focused-unit.log
 image-native-asm-binding,KVM,pass: original failing carried assembly input reaches upstream trusted JIT and AOT export; full rung pending,results/rung1-minimal/native-asm-binding-control-kvm
 image-native-asm-binding-reuse,unit,pass: supplied source result and retained package re-emission,results/rung1-minimal/native-asm-binding-reuse-unit.log
+image-pool-temporary-links,unit,pass: repeated pool and unchanged-object preparation preserves bytes and retires temporary names,results/rung1-minimal/native-asm-pool-cleanup-focused-unit.log
+image-pool-temporary-links,KVM,pass: original failing source class still JITs and exports after temporary-link cleanup,results/rung1-minimal/native-asm-pool-cleanup-kvm

@@ -3,6 +3,8 @@ import struct
 import subprocess
 import json
 
+import pytest
+
 from tests.toolchain import build
 from tools.aot.constant_pools import pool
 from tools.aot.elf import ELF
@@ -65,13 +67,15 @@ def test_source_address_significance_controls_copying(tmp_path):
     assert details == dict(names=['allowed'], anonymous=False)
 
 
-def test_preparation_reuses_one_directory_and_restarts_from_compiler_bytes(tmp_path):
+@pytest.mark.parametrize("with_pool", [True, False])
+def test_preparation_reuses_one_directory_and_restarts_from_compiler_bytes(tmp_path, with_pool):
     from tools.aot.prepare_image_inputs import prepare
     unit = tmp_path/'0'
     unit.mkdir()
     source = unit/'source.c'
-    source.write_text('static const unsigned long table[]={5,17,31,63};\n'
-                      'unsigned long root(unsigned n){return table[n&3];}\n')
+    source.write_text('static const unsigned long table[]={5,17,31,63};\n' +
+                      ('unsigned long root(unsigned n){return table[n&3];}\n' if with_pool else
+                       'unsigned long root(unsigned n){return n*13;}\n'))
     subprocess.run(['clang-18', '-g', '-O1', '-target', 'bpf', '-emit-llvm', '-S',
                     source, '-o', unit/'load.bc'], check=True)
     # LLVM omits the private pool's object symbol. Its source still explicitly
@@ -89,8 +93,8 @@ def test_preparation_reuses_one_directory_and_restarts_from_compiler_bytes(tmp_p
     prepare(tmp_path, names, {}, jobs=1)
     first = (unit/'program.o').read_bytes()
     assert (unit/'compiled.o').read_bytes() == original
-    assert (unit/'constants.o').exists()
-    assert b'aot:constant-pool:' in first
+    assert (unit/'constants.o').exists() == with_pool
+    assert (b'aot:constant-pool:' in first) == with_pool
     prepare(tmp_path, names, {}, jobs=1)
     assert (unit/'program.o').read_bytes() == first
     assert (unit/'compiled.o').read_bytes() == original

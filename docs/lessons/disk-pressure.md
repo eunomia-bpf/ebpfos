@@ -758,3 +758,14 @@ failure remains raw. The fixture now follows Kbuild's `bzImage: vmlinux`
 dependency and keeps its failing unused frontend and archive prerequisites.
 The focused unit rerun and retained-image Kbuild link pass; the startup PoC
 records the paired KVM result.
+
+The rung 1 native-binding refresh found another retained-output trap: replacing
+a destination with a temporary hard link to the same inode is a POSIX rename
+no-op, so the temporary name still owns the emitted object after normal
+retirement. The existing pool preparation now unlinks that temporary name
+after replacement. Repeated real-file controls cover copied pools and unchanged
+objects; the unchanged control fails before repair, and focused units plus
+actual upstream JIT/export KVM pass afterward. Superseded object links were
+retired while preserving IR, frozen tools, images and raw results. The
+[native-binding PoC](../../experiments/aot/a3d/rung1/native-asm-bindings/analysis.md)
+records the same-inode control and the retirement receipt.

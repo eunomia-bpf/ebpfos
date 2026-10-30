@@ -2,3 +2,6 @@ check,verdict,raw
 before-unit,expected binding failure,results/rung1-minimal/native-asm-binding-before-unit.log
 unit,pass,results/rung1-minimal/native-asm-binding-focused-unit.log
 KVM-export,pass,results/rung1-minimal/native-asm-binding-control-kvm
+temporary-link-before,expected leaked temporary object,results/rung1-minimal/native-asm-pool-cleanup-before-unit.log
+temporary-link-unit,pass,results/rung1-minimal/native-asm-pool-cleanup-focused-unit.log
+temporary-link-KVM,pass,results/rung1-minimal/native-asm-pool-cleanup-kvm
