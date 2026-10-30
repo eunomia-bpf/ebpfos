@@ -66,6 +66,11 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 	kernel_fpu_begin_mask(KFPU_387 | KFPU_MXCSR);
 	request.native = (u32)cases[index].function(&native);
 	asm volatile("fnstsw %0" : "=a"(native_stack) : : "memory");
+	/* Give each oracle the same initialized x87/MXCSR context. An asm-goto
+	 * edge can leave caller-clobbered x87 state behind.
+	 */
+	kernel_fpu_end();
+	kernel_fpu_begin_mask(KFPU_387 | KFPU_MXCSR);
 	asm volatile("pushfq; popq %0" : "=r"(before));
 	asm volatile("" : "+r"(rb), "+r"(r12), "+r"(r13), "+r"(r14), "+r"(r15));
 	request.actual = bpf_prog_run(program, &compiled);

@@ -492,6 +492,17 @@ define void @x87_repeated_extended(ptr %input) {
  ret void
 }
 
+define i64 @x87_input_goto(ptr %input,i64 %flag) {
+entry:
+ %v=load double,ptr %input
+ callbr void asm sideeffect "ftst; testq $$1,$1; jnz ${2:l}", "{st},r,!i,~{flags}"(double %v,i64 %flag)
+ to label %even [label %odd]
+even:
+ ret i64 0
+odd:
+ ret i64 1
+}
+
 define i64 @indirect_call(ptr %target,i64 %value) {
  %pair=call {i64,i64} asm sideeffect "call ${2:A}", "={ax},={di},r,1,~{cx},~{dx},~{si},~{r8},~{r9},~{r10},~{r11},~{flags},~{memory}"(ptr %target,i64 %value)
  %r=extractvalue {i64,i64} %pair,0

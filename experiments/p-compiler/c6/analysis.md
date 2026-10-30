@@ -5,6 +5,8 @@
 Can the BPF backend carry source x86 inline assembly without a per-instruction
 lowering, while the existing x86 JIT and AOT exporter preserve its bytes,
 register bindings, goto edges, sections and relocations?
+Do the native and JIT comparisons also start from equivalent initialized
+x87/MXCSR contexts when an asm-goto edge leaves caller-clobbered state?
 
 ## Setup
 
@@ -182,10 +184,27 @@ memory differ in real KVM; after the generic width-selection fix, both match
 native. The original assembly retains its own instructions and compile-time
 conditional. No product runtime check, call, JIT change or record change is added.
 
+The differential controller now initializes the same x87/MXCSR context
+separately for each oracle. The input-only x87 asm-goto control exposed an
+incorrect test assumption: native Clang leaves its x87 input on the taken edge,
+as does the existing BPF producer. Running the JIT after native in one shared
+context compares different starting stack positions. The resulting mismatch
+does not establish a backend error. The native module's disassembly confirms
+its edge behavior; the corrected independent contexts give matching native/JIT
+returns, complete memory and caller-state observations on both paths.
+The first unit assertion required a pop on both exits; the native disassembly
+disproved that expectation and it was removed. The final unit checks the input
+binding, source instruction and goto target transport. No producer or JIT
+cleanup rule is changed. The context helpers remain test setup.
+
 ## Results
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| Input-only x87 asm goto in a shared sequential FPU context | Misleading caller-state mismatch; both native and JIT leave an input on the taken edge | `results/asm/x87-input-goto-before-kvm/run/`, `results/asm/x87-input-goto-native-disasm.log` |
+| Initial cleanup assertion | Incorrect expectation, removed after checking native output | `results/asm/x87-input-goto-before-unit.log` |
+| Input/goto transport and existing backend controls | Pass | `results/asm/x87-matching-context-unit.log` |
+| Separate initialized x87/MXCSR contexts, including input-only goto paths | Native matches trusted JIT; ordinary verifier rejects; full memory, caller registers, IRQ and unload pass | `results/asm/x87-matching-context-kvm/run/` |
 | Native full-register names for narrow and full-width AX/R8 operands | Native accepts and prints full names | `results/asm/full-register-name-native.json` |
 | Old producer's narrow `V` spelling and shared C execution | Unit mismatch; native/JIT return and memory mismatch in KVM | `results/asm/full-register-name-before-unit.log`, `results/asm/full-register-name-before-kvm/run/` |
 | Corrected width selection in both assembly dialects | Focused unit controls pass | `results/asm/full-register-name-unit.log` |
@@ -275,6 +294,14 @@ native control also hit Clang's high-byte/REX encoding error, retained in
 `fixed-high-fixture-native.log`; it supplies no execution evidence.
 
 ## Limits
+
+The matching-context repair is a test-controller change, not a new compiler
+admission or whole-image gain. Linux's existing FPU helpers initialize x87 and
+MXCSR for these controls; this does not claim to initialize every SIMD payload
+register or test arbitrary FPU-control changes. The failed sequential-context
+run and its disproved cleanup assertion remain raw evidence. New observations
+are in [register-results.csv](register-results.csv), using the runner's existing
+CSV argument; the previous operand CSV remains below its file-size rule.
 
 The indirect-call execution control uses an integer native leaf with declared
 caller clobbers. It does not establish arbitrary callee ABIs, stack realignment
@@ -401,3 +428,6 @@ Operand-kind modifier fallbacks also pass rebuilt-patch unit checks and the
 shared native KVM comparison in `results/asm/kind-modifiers-kvm/`.
 The `V` width rule repairs the observed native/JIT mismatch and passes focused
 unit and KVM controls in `results/asm/full-register-name-kvm/`.
+Independent initialized x87/MXCSR contexts also retain native/JIT parity for
+input-only asm goto in `results/asm/x87-matching-context-kvm/`. The previous
+shared-context mismatch required a test repair, with no compiler/JIT change.

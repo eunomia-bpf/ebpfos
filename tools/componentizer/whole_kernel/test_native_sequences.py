@@ -197,7 +197,7 @@ def test_backend_native_sequences(tmp_path):
                          'evex_value', 'repeated_vector_inputs', 'equivalent_vector_inputs',
                          'x87_abs', 'x87_add', 'x87_generic', 'x87_push',
                          'x87_alias_outputs', 'x87_extended', 'x87_extended_goto',
-                         'x87_repeated_extended', 'indirect_call', 'register_prefix',
+                         'x87_repeated_extended', 'x87_input_goto', 'indirect_call', 'register_prefix',
                          'vector_register_prefix', 'x87_register_prefix',
                          'modifier_fallback', 'immediate_modifiers', 'immediate_modifiers_intel'}
     text = lambda name: rows[name]['sections']['.text'].data
@@ -229,6 +229,8 @@ def test_backend_native_sequences(tmp_path):
     assert bytes.fromhex('d9c0') in text('x87_push')
     assert bytes.fromhex('d9eb') in text('x87_alias_outputs')
     assert len(rows['x87_extended_goto']['targets']) == 1
+    assert len(rows['x87_input_goto']['targets']) == 1
+    assert bytes.fromhex('d9e4') in text('x87_input_goto')  # source FTST
     indirect = subprocess.run(['llvm-objdump-18', '-d', tmp_path/'indirect_call.o'],
                               check=True, capture_output=True, text=True).stdout
     assert 'callq\t*%' in indirect

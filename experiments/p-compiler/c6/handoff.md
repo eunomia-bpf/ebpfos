@@ -110,3 +110,12 @@ KVM run. Corrected native/trusted KVM matches in full-register-name-kvm/;
 raw full-register-name-before-kvm/ retains the observed miscompile. Unit
 controls cover AX/R8 bindings across widths and both assembly dialects.
 No imported thunk, new runtime check, helper or format change is involved.
+
+The native/JIT test controller now gives each invocation a fresh initialized
+x87/MXCSR context. An input-only x87 asm-goto control leaves caller-clobbered
+stack state on its taken edge in both native Clang and the existing producer;
+sequential calls sharing that state falsely disagree on their final position.
+Raw x87-input-goto-before-kvm/ and native disassembly retain the diagnosis.
+Corrected x87-matching-context-kvm/ passes both paths and prior controls.
+No compiler cleanup rule changes. New rows use register-results.csv because
+the earlier operand-results.csv is near its file-size rule.

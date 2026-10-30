@@ -16,7 +16,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(vector_operands) X(vector_early) X(vector_goto) X(float_operands) X(double_operands) X(vector_bytes) \
 	X(x87_abs) X(x87_add) X(x87_generic) X(x87_push) X(x87_sincos) X(x87_status) \
 	X(x87_aliases) X(x87_extended) X(x87_extended_goto) X(indirect_call) X(modifier_fallback) \
-	X(full_register_name)
+	X(full_register_name) X(x87_input_goto)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(void *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -67,6 +67,21 @@ INLINEASM_FN inlineasm_case_full_register_name(void *context)
 		: "=&r"(result) : "a"((unsigned int)input->value) : "cc");
 	input->words[0] = result;
 	return input->value + result;
+}
+
+INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_input_goto(void *context)
+{
+	struct inlineasm_input *input = context;
+	inlineasm_double a = {.bits = 0x3ff0000000000000UL | input->value << 20};
+	unsigned long tag = 0;
+	asm goto("ftst; testq $1,%1; jnz %l[odd]"
+		: : "t"(a.value), "r"(input->value) : "cc" : odd);
+	goto done;
+odd:
+	tag = 1UL << 30;
+done:
+	input->words[0] = a.bits;
+	return input->value ^ tag;
 }
 
 INLINEASM_SSE INLINEASM_FN inlineasm_case_x87_abs(void *context)

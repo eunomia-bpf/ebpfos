@@ -2,6 +2,17 @@
 
 An instruction can return the expected integer while changing carry, overflow, direction flag or atomicity incorrectly. These effects drive later Linux control flow and memory access.
 
+The [October 30 native-assembly comparison](../../experiments/p-compiler/c6/analysis.md)
+also exposes a test-state trap. Native Clang and the BPF producer both leave
+an x87 input on a taken asm-goto edge. Sequential oracle calls in one FPU
+context therefore report different final stack positions despite matching
+per-invocation effects. Fresh initialized x87/MXCSR contexts for each oracle
+repair the comparison; no compiler cleanup change is needed. Native module
+disassembly disproves the initial assertion that both exits must pop the input.
+Raw failed and corrected runs remain in `results/asm/x87-input-goto-before-kvm/`
+and `results/asm/x87-matching-context-kvm/`; observations are in the report's
+`register-results.csv`.
+
 The [October18 scalar-store comparison](../../experiments/u-imports/store-widths-20261018/analysis.md)
 finds the existing source-width repair applied only to argument objects. Native
 global stores were still merged across BTF fields; redundant-byte removal also
