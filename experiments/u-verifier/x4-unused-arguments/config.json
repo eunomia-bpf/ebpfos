@@ -1,0 +1,45 @@
+{
+  "item": "X4",
+  "failure_class": "btf_prototype",
+  "status": "Kernel rule and focused units, paired KVM and attachment safety controls pass. Full make test is running; no milestone completion or whole-image claim.",
+  "source": "Claimed BTF argument family in experiments/u-verifier/claims.csv. Retained source example: always_delete_dentry ignores its pointer formal; the saved program_context wrapper error is separate from the reproduced ordinary BTF pointer-contract failure.",
+  "rule": "An ordinary global pointer formal whose incoming register is unread in the upstream verifier's conservative liveness analysis needs no memory contract. Its independent callee proof leaves that register NOT_INIT. Explicit argument roles, type tags, callbacks, entry contexts and stack arguments retain their rules. Replacements inherit absent input capabilities; tracing cannot read those argument slots. Callers still prove definite initialization because tracing helpers can copy raw argument bits.",
+  "implementation": [
+    "kernel/include/linux/bpf.h",
+    "kernel/kernel/bpf/btf.c",
+    "kernel/kernel/bpf/verifier.c"
+  ],
+  "runtime_change": "None. No source instruction, new tag, call-path check or separate verifier.",
+  "kernel": {
+    "baseline_image": "/workspaces/u-inputs/x4-typed-results/current/bzImage",
+    "baseline_vmlinux": "/workspaces/u-inputs/x4-typed-results/current/vmlinux",
+    "source": "Retained base65ab583f13ac6314a71dde44ff55f84612090dae plus permanent byte, NULL, scalar and typed-result patches listed in x4-typed-results/config.json, then this unread-argument patch. This is not the moving shared kernel HEAD.",
+    "build": "/workspaces/u-inputs/build",
+    "source_cache": "/var/tmp/ebpfos-u-x4-native-readonly/source",
+    "candidate_image": "/workspaces/u-inputs/x4-unused-arguments/current/bzImage",
+    "patch": "/workspaces/u-inputs/x4-unused-arguments/kernel.patch",
+    "commit": "ea90a38f04a0c4ba64b53e93e6501d4cf06a4474"
+  },
+  "compiler": "Clang/LLVM18.1.3; function-local simplification preserves real calls and BTF signatures. Stock upstream llc for ordinary fixtures; retained production upstream BPF backend with native-ABI support for the sixth-register fixture.",
+  "production_backend": "/workspaces/u-inputs/x4-unused-arguments/bpf-codegen, copied from /workspaces/compile2-inputs/compiler/bpf-codegen",
+  "inputs": "/workspaces/u-inputs/x4-unused-arguments",
+  "raw": "results/u-x4-unused-arguments",
+  "tests": [
+    "Actual upstream ABI/liveness predicate compiled with real libbpf BTF records; no BPF acceptance model",
+    "Paired previous/candidate KVM using identical source fixtures; positive programs execute only after normal verification",
+    "Replacement and tracing input-capability controls; unsafe fixtures load only",
+    "make test"
+  ],
+  "limits": "No source-body or whole-image admission claim; MEASURE owns coverage. Call instructions conservatively read forwarded arguments, so transitive ignored formals remain unchanged. Native stack arguments keep their existing contracts.",
+  "failed_attempts": [
+    "The initial sixth-argument fixture used stock llc and failed before any guest: stack arguments not supported. Retain kvm-baseline.log and its actual backend failure. The paired test instead uses the existing production native-ABI backend.",
+    "Interactive managed jobs stopped twice before completion when the turn continued; partial build and make-test logs have no exit verdict. Detached runners resume the one build directory and start a fresh full test run. No termination cause is inferred.",
+    "The paired KVM contracts pass, but the first attachment fixture sets the component flag on SOCKET_FILTER/EXT, which that load API disallows before verification. Remove the fixture-only flag and use standard BPF program types; do not change the API or verifier rule. Preserve kvm-final.log and raw attachment diagnostics."
+  ],
+  "validation": {
+    "unit": "results/u-x4-unused-arguments/unit-exit.json: rc0; actual predicate and register mapping",
+    "paired_KVM": "results/u-x4-unused-arguments/kvm-final.log: both baseline and candidate contract tests pass with the same fixture objects. Aggregate rc1 is the separate initial attachment API-flag setup failure.",
+    "attachment_KVM": "results/u-x4-unused-arguments/kvm-attachments-exit.json: rc0; standard socket, replacement and tracing program types",
+    "make_test": "Running: results/u-x4-unused-arguments/make-test.log; no completion receipt yet."
+  }
+}

@@ -1,0 +1,98 @@
+"""Unread pointer formals grant no capability and keep explicit roles checked."""
+import csv,gzip,io,json,os,struct,subprocess
+from pathlib import Path
+import pytest
+from tests.toolchain import libbpf
+from tools.kvm_guest import guest
+ROOT=Path(__file__).resolve().parents[2]
+
+@pytest.fixture(scope='module')
+def unused_objects(request,tmp_path_factory):
+    supplied=os.environ.get('EBPFOS_UNUSED_ARGUMENT_BTF')
+    if not supplied:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_BTF to the retained image vmlinux')
+    work=tmp_path_factory.mktemp('unused-arguments');output=request.config.getoption('--guest-results')/'unused-arguments'
+    output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
+    includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(work)]
+    def run(argv):
+        argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
+        commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr));(output/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');r.check_returncode();return r.stdout
+    header=work/'header';run(['cc','-O2',*includes,ROOT/'tools/componentizer/btf/btf_header.c',library,'-lelf','-lz','-lzstd','-o',header])
+    (work/'native_types.h').write_text(run([header,supplied,'anon_inode_getfile','try_module_get']))
+    loader=work/'check';run(['cc','-O2','-static',*includes,ROOT/'runtime/tests/record_readers_check.c',library,'-lelf','-lz','-lzstd','-o',loader])
+    files={'check':loader};generator=os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
+    if not generator:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI BPF backend')
+    for case in range(14):
+        before=work/f'before-{case}.bc';bc=work/f'case-{case}.bc';obj=work/f'case-{case}.o'
+        run(['clang-18','-target','bpf','-O2','-Xclang','-disable-llvm-passes','-g','-funsigned-char',f'-DCASE={case}',*includes,'-emit-llvm','-c',ROOT/'runtime/tests/unused_arguments.bpf.c','-o',before])
+        # Keep the real call and BTF signature: function-local simplification
+        # removes unused spills without interprocedural constant specialization.
+        run(['opt-18','-passes=function(mem2reg,instcombine,simplifycfg)',before,'-o',bc])
+        if case==13:run([generator,'-mcpu=v3',bc,'-o',obj])
+        else:run(['llc-18','-mcpu=v3','-filetype=obj',bc,'-o',obj])
+        files[f'case-{case}.o']=obj
+    # Remove the only R2 producer in the real two-argument caller. The
+    # callee ignores R2, but tracing helpers could copy its raw bits; callers
+    # must still establish definite initialization. This unsafe object is
+    # loaded only, never executed.
+    data=bytearray(files['case-9.o'].read_bytes())
+    offset=struct.unpack_from('<Q',data,40)[0]
+    stride,count,names=struct.unpack_from('<HHH',data,58)
+    headers=[struct.unpack_from('<IIQQQQIIQQ',data,offset+i*stride)for i in range(count)]
+    strings=headers[names];strings=data[strings[4]:strings[4]+strings[5]]
+    section=next(h for h in headers if strings[h[0]:].split(b'\0')[0]==b'syscall')
+    producers=[i for i in range(section[4],section[4]+section[5],8)if data[i:i+8]==b'\x79\x12\x00\x00\x00\x00\x00\x00']
+    assert len(producers)==1,producers
+    data[producers[0]+1]=0x10 # load R0 instead, leaving incoming R2 unset
+    obj=work/'case-14.o';obj.write_bytes(data);files['case-14.o']=obj
+    return work,output,files
+
+@pytest.mark.guest
+@pytest.mark.parametrize('arm',['baseline','candidate'])
+def test_unused_argument_contracts(request,unused_objects,arm):
+    work,output,files=unused_objects
+    baseline=os.environ.get('BPF_UNUSED_BASELINE_IMAGE')
+    if arm=='baseline'and not baseline:pytest.skip('set BPF_UNUSED_BASELINE_IMAGE for paired previous-verifier control')
+    image=Path(baseline)if arm=='baseline'else request.config.getoption('--kernel-image')
+    safe=[7]if arm=='baseline'else[0,1,2,7,9,13]
+    mask=sum(1<<i for i in safe)
+    guest(work/arm,output,image,files,'/check '+str(mask)+' '+' '.join(f'/case-{i}.o'for i in range(15))+
+          ' > /output/results.csv 2> /output/loader.log\n',arm,memory_mib=2048,timeout_seconds=240,retire_staging=True)
+    def read(name):return gzip.decompress((output/arm/(name+'.gz')).read_bytes()).decode()
+    rows=list(csv.DictReader(io.StringIO(read('results.csv'))));assert len(rows)==15,rows
+    for i,row in enumerate(rows):
+        assert (row['loaded']=='1')==(i in safe),(arm,i,row,read(f'case-{i}.verifier')[-3000:])
+        if i in safe:
+            assert row['tier']=='0'and int(row['verified_insns'])>0,row
+            assert row['run_error']=='0'and row['return_value']=='17',row
+        else:assert row['run_error']=='-1',row
+    if arm=='baseline':
+        assert 'fixed memory cannot erase typed write authority'in read('case-0.verifier')
+        assert 'size cannot be determined'in read('case-1.verifier')
+    else:
+        assert 'fixed memory cannot erase typed write authority'in read('case-3.verifier')
+        assert 'fixed memory cannot erase typed write authority'in read('case-4.verifier')
+        assert 'typed pointer requires a pointer'in read('case-6.verifier')
+        assert 'incompatible address space'in read('case-8.verifier')
+        assert 'R2 !read_ok'in read('case-14.verifier')
+
+@pytest.mark.guest
+def test_unused_argument_attachments(request,unused_objects):
+    work,output,_=unused_objects
+    library=libbpf()
+    includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(work)]
+    loader=work/'attach-check'
+    subprocess.run(['cc','-O2','-static',*includes,str(ROOT/'runtime/tests/unused_arguments_attach_check.c'),str(library),'-lelf','-lz','-lzstd','-o',str(loader)],check=True,capture_output=True,text=True)
+    files={'check':loader}
+    for case in range(5):
+        before=work/f'attach-before-{case}.bc';bc=work/f'attach-{case}.bc';obj=work/f'attach-{case}.o'
+        subprocess.run(['clang-18','-target','bpf','-O2','-Xclang','-disable-llvm-passes','-g','-funsigned-char',f'-DCASE={case}',*includes,'-emit-llvm','-c',str(ROOT/'runtime/tests/unused_arguments_attach.bpf.c'),'-o',str(before)],check=True,capture_output=True,text=True)
+        subprocess.run(['opt-18','-passes=function(mem2reg,instcombine,simplifycfg)',str(before),'-o',str(bc)],check=True,capture_output=True,text=True)
+        subprocess.run(['llc-18','-mcpu=v3','-filetype=obj',str(bc),'-o',str(obj)],check=True,capture_output=True,text=True)
+        files[f'attach-{case}.o']=obj
+    guest(work/'attachments',output,request.config.getoption('--kernel-image'),files,
+          '/check > /output/attachments.csv 2> /output/attachments.log\n','attachments',memory_mib=2048,timeout_seconds=240,retire_staging=True)
+    def read(name):return gzip.decompress((output/'attachments'/(name+'.gz')).read_bytes()).decode()
+    rows=list(csv.DictReader(io.StringIO(read('attachments.csv'))));assert len(rows)==4,read('attachments.log')
+    assert [r['verdict']for r in rows]==['accepted','rejected','rejected','accepted']
+    assert 'R1 !read_ok'in read('attach-2.verifier')
+    assert 'has no input contract'in read('attach-3.verifier')

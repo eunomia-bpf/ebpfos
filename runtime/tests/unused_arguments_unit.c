@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Exercise the actual ABI/liveness eligibility predicate, not BPF acceptance. */
+#include <assert.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <bpf/btf.h>
+#include <linux/bpf.h>
+typedef uint32_t u32;
+typedef uint64_t u64;
+#define BIT(i) (1U << (i))
+#define BIT_ULL(i) (UINT64_C(1) << (i))
+#define BPF_REG_ARG6 BPF_REG_12
+struct bpf_native_arg {int reg;unsigned size,words;};
+struct bpf_subprog_info {bool native_frame,is_cb;unsigned start;struct {bool result_buffer;struct bpf_native_arg args[32];}native_abi;};
+struct bpf_func_info_aux {bool verified;uint64_t unused_arg_mask;};
+struct bpf_prog_aux {struct btf *btf;struct bpf_func_info_aux *func_info_aux;};
+struct bpf_prog {unsigned type;struct bpf_prog_aux *aux;};
+struct bpf_insn_aux_data {uint16_t live_regs_before;};
+struct bpf_verifier_env {struct bpf_prog *prog;unsigned exception_callback_subprog;struct bpf_insn_aux_data *insn_aux_data;};
+#define btf_type_by_id btf__type_by_id
+#define btf_type_is_type_tag btf_is_type_tag
+#include "unused_functions.h"
+int main(void) {
+ struct btf *btf=btf__new_empty();assert(btf);
+ int integer=btf__add_int(btf,"word",4,BTF_INT_SIGNED);assert(integer>0);
+ int pointer=btf__add_ptr(btf,integer);assert(pointer>0);
+ int constant=btf__add_const(btf,integer),cp=btf__add_ptr(btf,constant);assert(cp>0);
+ int tag=btf__add_type_tag(btf,"rcu",integer),qualified=btf__add_ptr(btf,tag);assert(qualified>0);
+ struct bpf_func_info_aux functions[2]={};
+ struct bpf_prog_aux aux={.btf=btf,.func_info_aux=functions};
+ struct bpf_prog prog={.type=BPF_PROG_TYPE_SYSCALL,.aux=&aux};
+ struct bpf_insn_aux_data live[2]={};
+ struct bpf_verifier_env env={.prog=&prog,.insn_aux_data=live};
+ struct bpf_subprog_info sub={.start=1};
+ const struct btf_type *p=btf__type_by_id(btf,pointer);
+ assert(btf_global_pointer_arg_unused(&prog,1,&sub,&env,p,0));
+ live[1].live_regs_before=BIT(BPF_REG_1);
+ assert(!btf_global_pointer_arg_unused(&prog,1,&sub,&env,p,0));
+ assert(btf_global_pointer_arg_unused(&prog,1,&sub,&env,p,1));
+ live[1].live_regs_before=0;
+ assert(btf_global_pointer_arg_unused(&prog,1,&sub,&env,btf__type_by_id(btf,cp),0));
+ assert(!btf_global_pointer_arg_unused(&prog,1,&sub,&env,btf__type_by_id(btf,qualified),0));
+ assert(!btf_global_pointer_arg_unused(&prog,0,&sub,&env,p,0));
+ sub.is_cb=true;assert(!btf_global_pointer_arg_unused(&prog,1,&sub,&env,p,0));sub.is_cb=false;
+ env.exception_callback_subprog=1;assert(!btf_global_pointer_arg_unused(&prog,1,&sub,&env,p,0));env.exception_callback_subprog=0;
+ prog.type=BPF_PROG_TYPE_EXT;assert(!btf_global_pointer_arg_unused(&prog,1,&sub,&env,p,0));prog.type=BPF_PROG_TYPE_SYSCALL;
+ sub.native_frame=true;sub.native_abi.result_buffer=true;
+ sub.native_abi.args[1]=(struct bpf_native_arg){.reg=5,.size=8,.words=1};
+ live[1].live_regs_before=BIT(BPF_REG_1);
+ assert(btf_global_pointer_arg_unused(&prog,1,&sub,&env,p,0));
+ live[1].live_regs_before=BIT(BPF_REG_ARG6);
+ assert(!btf_global_pointer_arg_unused(&prog,1,&sub,&env,p,0));
+ sub.native_abi.args[1].reg=-1;live[1].live_regs_before=0;
+ assert(!btf_global_pointer_arg_unused(&prog,1,&sub,&env,p,0));
+ sub.native_abi.args[1]=(struct bpf_native_arg){.reg=0,.size=16,.words=2};
+ assert(!btf_global_pointer_arg_unused(&prog,1,&sub,&env,p,0));
+ functions[1].unused_arg_mask=BIT_ULL(0);
+ assert(!btf_global_pointer_arg_unused(&prog,1,&sub,NULL,p,0));
+ functions[1].verified=true;
+ assert(btf_global_pointer_arg_unused(&prog,1,&sub,NULL,p,0));
+ assert(!btf_global_pointer_arg_unused(&prog,1,&sub,NULL,p,1));
+ btf__free(btf);return 0;
+}
