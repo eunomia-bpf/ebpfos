@@ -37,7 +37,10 @@ The join emits metadata and never chooses a code tier.
 The `source-facts` stage derives must-held resource states through source CFG
 joins and loops, binds exact direct-call summaries across units, and retains
 release/reacquire as a break in continuous lifetime protection. Explicit
-primitive declaration effects remain Native trust premises. Unknown effects,
+primitive declaration effects remain Native trust premises. A visible function
+body retains declared entry requirements and exclusions. Declared acquisition
+and release effects must follow from that body; a declaration alone cannot
+supply ownership for a body that does nothing. Unknown effects,
 recursive resource summaries, ambiguous resource aliases and missing bodies
 retain unresolved obligations. The producer chooses no code tier.
 

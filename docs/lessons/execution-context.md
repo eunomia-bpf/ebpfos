@@ -245,3 +245,15 @@ the CFG terminator; visiting only CFG elements omitted its effect entirely.
 Use the same event handler for both placements. Generated host/KVM
 certificates check balanced locks and preserve the rejection of sleeping
 under a held lock; the guest executes the metadata checker only.
+
+
+The [declared source-duty control](../../experiments/formal-f8-declared-contracts/analysis.md)
+reproduces a missing RCU obligation: the source join preferred a visible empty
+body and lost its `__must_hold(RCU)` declaration. The unchanged checker then
+accepted a certificate without that duty. Keep declaration requirements and
+exclusions at entry even when a body is available, and check promised
+acquire/release effects against the derived body. Do not manufacture ownership
+from an annotation on an empty body. External primitive effects remain Native
+trust premises. The focused host/KVM controls use the actual kernel context
+annotation header and generated certificates; they execute the existing C
+metadata checker, not the source functions or BPF bodies.

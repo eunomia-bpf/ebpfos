@@ -1,0 +1,6 @@
+check,verdict,seconds,evidence,scope
+old declared requirement,regression reproduced,0.56,results/verifier-f8-declared/before.log,Visible body lost its declared RCU requirement
+old missing-duty certificate,incorrectly accepted,,results/verifier-f8-declared/before-checker.log,Unchanged host C checker accepted metadata that omitted the declaration duty
+production summary build,pass,,results/verifier-f8-declared/build-derived.log,Existing shared compiler command
+source and context unit controls,pass,3.38,results/verifier-f8-declared/unit.log,Actual annotation header; declared entry duties and body-effect validation; unchanged LLVM bodies
+generated declaration and sleep certificates in KVM,pass,11.62,results/verifier-f8-declared/kvm.log,Actual C checker; balanced RCU accepted and missing original-caller scope rejected

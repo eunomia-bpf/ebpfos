@@ -11,7 +11,7 @@ import time
 import pytest
 from tools.kvm_guest import guest
 from tests.toolchain import build
-from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts
+from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -134,10 +134,26 @@ int main(void) {
 
 @pytest.mark.guest
 def test_source_sleep_marker_order(request, tmp_path, source_sleep_contracts):
-    from runtime.link.context_contract import certificate
     _, variants, rows, _ = source_sleep_contracts
     assert not next(row for row in rows if row["name"] == "branch_barrier")["resources"]["complete"]
     assert {"barrier_balanced", "barrier_under_lock", "flags_barrier", "barrier_call"} <= variants.keys()
+    rejected = {name: "sleep in atomic context" for name in
+                ['under_lock', 'fault_under_lock', 'nested_fault_under_lock', 'barrier_under_lock']}
+    _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'sleep-order')
+
+
+@pytest.mark.guest
+def test_source_declared_context_contracts(request, tmp_path, source_declared_contracts):
+    _, rows, variants = source_declared_contracts
+    assert set(variants) == {'guarded', 'missing'}
+    for name in ['pretend_enter', 'pretend_exit', 'excluded', 'unproved']:
+        assert not rows[name]['complete'] and not rows[name]['certificates'], name
+    _check_context_certificates_in_guest(request, tmp_path, variants,
+        {'missing': 'original caller context differs'}, 'declared-contexts')
+
+
+def _check_context_certificates_in_guest(request, tmp_path, variants, rejected, label):
+    from runtime.link.context_contract import certificate
     declarations, checks = [], []
     for number, (name, data) in enumerate(variants.items()):
         program = certificate(data)
@@ -192,22 +208,22 @@ def test_source_sleep_marker_order(request, tmp_path, source_sleep_contracts):
                             f'{prefix}_resources,{program.resource_count},{prefix}_functions,'
                             f'{program.function_count},{prefix}_entries,{program.entry_count}'+'};')
         result = f'rt_context_check(&{prefix},&error)'
-        if name in ('under_lock','fault_under_lock','nested_fault_under_lock','barrier_under_lock'):
-            checks.append(f'if({result}!=-1 || strcmp(error.reason,"sleep in atomic context"))return 2;')
+        if name in rejected:
+            checks.append(f'if({result}!=-1 || strcmp(error.reason,{json.dumps(rejected[name])}))return 2;')
         else:
             checks.append(f'if({result})return 1;')
     source, binary = tmp_path/'check.c', tmp_path/'check'
     source.write_text('#include "context_contract.h"\n#include <string.h>\n#include <stdio.h>\n'+
                       '\n'.join(declarations)+'\nint main(void){struct rt_context_error error={};\n'+
-                      '\n'.join(checks)+'\nputs("source sleep ordering checked");return 0;}\n')
+                      '\n'.join(checks)+'\nputs("source context certificates checked");return 0;}\n')
     subprocess.run(['clang-18','-static','-Wall','-Wextra','-Werror',
                     '-I'+str(ROOT/'runtime/link'),source,ROOT/'runtime/link/context_contract.c',
                     '-o',binary],check=True)
     memory = subprocess.check_output(['free','-g'],text=True)
     assert int(memory.splitlines()[1].split()[-1]) >= 6, memory
-    output = request.config.getoption('--guest-results')/'sleep-order'
+    output = request.config.getoption('--guest-results')/label
     guest(tmp_path/'guest',output,request.config.getoption('--kernel-image'),{'check':binary},
           '/check > /output/check.log 2>&1\necho $? > /output/check.rc\n','run',
           memory_mib=2048,timeout_seconds=180,retire_staging=True)
     assert gzip.decompress((output/'run/check.rc.gz').read_bytes()).strip() == b'0'
-    assert b'source sleep ordering checked' in gzip.decompress((output/'run/check.log.gz').read_bytes())
+    assert b'source context certificates checked' in gzip.decompress((output/'run/check.log.gz').read_bytes())

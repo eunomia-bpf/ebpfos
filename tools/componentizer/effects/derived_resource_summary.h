@@ -146,10 +146,22 @@ public:
   if(!blocks || !cfg->getBoolean("complete").value_or(false)) {
    s.flow.complete=false;s.flow.errors.push_back("source CFG unavailable");status[index]=2;return s;
   }
+  // A visible body does not erase the source declaration's contract.
+  // Preconditions constrain its entry. Acquires/releases must follow from
+  // the actual body; copying a promised effect would fabricate ownership.
+  std::vector<ResourceAction> preconditions,postconditions;
+  if(auto *declared=cfg->getArray("declared_resources"))for(auto &v:*declared) {
+   auto *e=v.getAsObject();auto *resource=e?e->get("resource"):nullptr;
+   if(!resource){preconditions.push_back({ResourceAction::Unknown,{},{}});continue;}
+   auto a=action(s,e->getString("operation").value_or(""),*resource,f.unit);
+   if(a.kind==ResourceAction::Acquire || a.kind==ResourceAction::Release)postconditions.push_back(a);
+   else preconditions.push_back(a);
+  }
   for(auto &v:*blocks) {
    auto *b=v.getAsObject();if(!b)continue;
    auto id=b->getInteger("id");if(!id || *id<0)continue;
    ResourceBlock block{unsigned(*id),{}, {}};
+   if(*id==cfg->getInteger("entry").value_or(-1))block.actions=preconditions;
    if(auto *edges=b->getArray("successors"))for(auto &next:*edges)
     if(auto n=next.getAsInteger();n && *n>=0)block.successors.push_back(*n);
    if(auto *events=b->getArray("events"))for(auto &v:*events) {
@@ -169,6 +181,13 @@ public:
    s.blocks.push_back(std::move(block));
   }
   s.flow=resourceFlow(s.blocks,cfg->getInteger("entry").value_or(-1));
+  for(auto &a:postconditions) {
+   const auto &actual=a.kind==ResourceAction::Acquire?s.flow.acquired:s.flow.released;
+   if(a.resource.empty() || !actual.count(a.resource)) {
+    s.flow.complete=false;
+    s.flow.errors.push_back("declared resource effect not established by source body: "+a.resource);
+   }
+  }
   std::set<int64_t> argumentRoots;bool globalRoot=false;
   std::function<void(const J::Value &)> roots=[&](const J::Value &v) {
    auto *o=v.getAsObject();if(!o)return;

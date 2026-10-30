@@ -425,3 +425,71 @@ def test_empty_operand_free_assembly_preserves_resource_state(source_sleep_contr
     admit(library, variants['flags_barrier'])
     with pytest.raises(OSError, match='sleep in atomic context'):
         admit(library, variants['barrier_under_lock'])
+
+
+@pytest.fixture(scope='module')
+def source_declared_contracts(artifacts):
+    work, _ = artifacts
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    source, facts = work/'declared.c', work/'declared.source-facts.json'
+    source.write_text(r'''
+#include "compiler-context-analysis.h"
+token_context_lock(RCU);
+extern void primitive_enter(void) __acquires(RCU);
+extern void primitive_exit(void) __releases(RCU);
+void enter(void) __acquires(RCU);
+void enter(void) { primitive_enter(); }
+void leave(void) __releases(RCU);
+void leave(void) { primitive_exit(); }
+void requirement(void) __must_hold(RCU);
+void requirement(void) {}
+void exclusion(void) __must_not_hold(RCU);
+void exclusion(void) {}
+void pretend_enter(void) __acquires(RCU);
+void pretend_enter(void) {}
+void pretend_exit(void) __releases(RCU);
+void pretend_exit(void) {}
+void guarded(void) { enter(); requirement(); leave(); }
+void missing(void) { requirement(); }
+void excluded(void) { enter(); exclusion(); leave(); }
+void unproved(void) { pretend_enter(); requirement(); pretend_exit(); }
+struct file_operations { void (*guarded)(void); void (*missing)(void); };
+const struct file_operations operations = { guarded, missing };
+''')
+    compile_args = ['clang-18', '-I'+str(ROOT/'kernel/include/linux')]
+    observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
+               '-Xclang', 'ebpfos-source-context-effects',
+               '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
+    subprocess.run([*compile_args, '-fsyntax-only', *observe, source], check=True)
+    out = work/'declared.derived.json'
+    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', out], check=True)
+    rows = {row['name']: row['resources'] for row in json.loads(out.read_text())['functions']}
+    variants = {name: next(c for c in rows[name]['certificates']
+                           if not c['functions'][0]['before']['irq_disabled'])
+                for name in ['guarded', 'missing'] if rows[name]['certificates']}
+    for name, extra in [('plain', []), ('observed', observe)]:
+        subprocess.run([*compile_args, '-O1', '-g', '-emit-llvm', '-c', source,
+                        *extra, '-o', work/(name+'-declared.bc')], check=True)
+    subprocess.run(['llvm-diff-18', work/'plain-declared.bc', work/'observed-declared.bc'], check=True)
+    return work, rows, variants
+
+
+def test_source_bodies_preserve_declared_context_contracts(source_declared_contracts, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, rows, variants = source_declared_contracts
+    assert rows['requirement']['required'] == ['global:RCU']
+    assert rows['exclusion']['excluded'] == ['global:RCU']
+    assert rows['enter']['acquired'] == ['global:RCU']
+    assert rows['leave']['released'] == ['global:RCU']
+    assert rows['guarded']['complete'] and rows['missing']['complete']
+    for name in ['pretend_enter', 'pretend_exit', 'excluded', 'unproved']:
+        assert not rows[name]['complete'] and not rows[name]['certificates'], name
+    library = tmp_path/'declared-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    admit(library, variants['guarded'])
+    with pytest.raises(OSError, match='original caller context differs'):
+        admit(library, variants['missing'])
