@@ -2322,7 +2322,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 |---|---|---|
 | api.py | [runtime/link/api.py](../runtime/link/api.py) | Expose the component catalog, BPF component versions, links and staged native versions as one library. |
 | autobind.md | [runtime/link/autobind.md](../runtime/link/autobind.md) | Documentation: Automatic binding (L9, in progress) |
-| btf_slots.h | [runtime/link/btf_slots.h](../runtime/link/btf_slots.h) | Shared btf slots definitions for link. |
+| btf_slots.h | [runtime/link/btf_slots.h](../runtime/link/btf_slots.h) | Resolve callback fields, contained arrays and standalone callback storage from the provider BTF during link preparation. |
 | cgroup_rule.c | [runtime/link/cgroup_rule.c](../runtime/link/cgroup_rule.c) | Implement cgroup rule in link. |
 | cgroup_rule.h | [runtime/link/cgroup_rule.h](../runtime/link/cgroup_rule.h) | A verified predicate over the operation's cgroup ancestry. The cgroup FD supplies a scalar context key; it is never a version attachment target. |
 | compatibility.py | [runtime/link/compatibility.py](../runtime/link/compatibility.py) | Compare source effects before publishing native or eBPF versions. |
@@ -3043,7 +3043,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 
 | Module | Path | Job |
 |---|---|---|
-| autobind_check.c | [runtime/tests/autobind_check.c](../runtime/tests/autobind_check.c) | Implement autobind check in tests. |
+| autobind_check.c | [runtime/tests/autobind_check.c](../runtime/tests/autobind_check.c) | Load source-built Native versions through BTF storage paths and exercise shared real objects and rollback. |
 | autobind_fixture.c | [runtime/tests/autobind_fixture.c](../runtime/tests/autobind_fixture.c) | Test input for tests: autobind fixture. |
 | autobind_fixture.h | [runtime/tests/autobind_fixture.h](../runtime/tests/autobind_fixture.h) | Test input for tests: autobind fixture. |
 | binding_source.c | [runtime/tests/binding_source.c](../runtime/tests/binding_source.c) | Test input for tests: binding source. |
@@ -3184,7 +3184,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | pointer_globals_fixture.c | [runtime/tests/pointer_globals_fixture.c](../runtime/tests/pointer_globals_fixture.c) | Provide live module globals, arrays, callbacks and per-CPU pointer cells for KVM. |
 | pointer_globals_types.c | [runtime/tests/pointer_globals_types.c](../runtime/tests/pointer_globals_types.c) | Exercise actual kernel BTF pointer decoding with real metadata. |
 | population_spans_check.c | [runtime/tests/population_spans_check.c](../runtime/tests/population_spans_check.c) | Host diagnostic of the same stopped-epoch adapter used by the KVM case. |
-| prepare_autobind.sh | [runtime/tests/prepare_autobind.sh](../runtime/tests/prepare_autobind.sh) | Build or invoke prepare autobind for tests. |
+| prepare_autobind.sh | [runtime/tests/prepare_autobind.sh](../runtime/tests/prepare_autobind.sh) | Reuse one kernel build for the automatic-binding controls without source instrumentation. |
 | prepare_context_contract.sh | [runtime/tests/prepare_context_contract.sh](../runtime/tests/prepare_context_contract.sh) | Build or invoke prepare context contract for tests. |
 | prepare_handle_binding.sh | [runtime/tests/prepare_handle_binding.sh](../runtime/tests/prepare_handle_binding.sh) | Prepare L7 against an already built kernel with overlayfs and namespaces. |
 | prepare_state_contract.sh | [runtime/tests/prepare_state_contract.sh](../runtime/tests/prepare_state_contract.sh) | Reuse a matched L7/L8 kernel; one F7 module build, never another kernel link. |

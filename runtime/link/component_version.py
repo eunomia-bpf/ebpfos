@@ -418,8 +418,6 @@ class ComponentVersion:
                 if table.get('path'):
                     raise OSError(errno.EOPNOTSUPP, 'nested operations tables require native BTF support')
                 bindings = [b for b in component['bindings'] if b['table'] == table['symbol']]
-                if any('.' in b['slot'] for b in bindings):
-                    raise OSError(errno.EOPNOTSUPP, 'nested method slots require native BTF support')
                 bound = (C.c_char_p * len(bindings))(*[b['function'].encode() for b in bindings])
                 if any(not str(b['slot']).isdigit() for b in bindings):
                     function = getattr(self.lib, 'rt_component_version_add_table_fields', None)

@@ -1,0 +1,16 @@
+{
+  "question": "Can contained callback storage use provider BTF through the existing operations-map mechanism?",
+  "scope": "Cold preparation and release; no selected replacement execution or coverage measurement",
+  "kernel_commit": "da9bb376db9105f0273092d635bf36dcc6f11a6f",
+  "kernel_image": "/workspaces/link-inputs/native-bzImage",
+  "kernel_config": "/workspaces/link-inputs/native-kernel.config",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/wk-inputs/w2-native-encoder/pahole",
+  "btf_encoder_versions": "Both report v1.31; they are distinct prepared binaries",
+  "source_instrumentation": "disabled",
+  "guest_cpu": "host,pcid=off,la57=off",
+  "guest_test": "runtime/tests/test_autobind_kvm.py -k 'storage or native'",
+  "unit_test": "runtime/tests/test_btf_method_slots.py",
+  "raw": "results/autobind-l9/committed-cold-retry-kvm"
+}

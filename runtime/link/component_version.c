@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "component_version.h"
 #include "cgroup_rule.h"
+#include "btf_slots.h"
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
@@ -749,9 +750,10 @@ static int prepare_tables(struct rt_component_version *v, const char *module)
   if (variable < 0) {error = variable;goto done;}
   const struct btf_type *var = btf__type_by_id(btf,variable);
   int type = btf__resolve_type(btf,var->type);if (type < 0) {error = type;goto done;}
-  const struct btf_type *record = btf__type_by_id(btf,type);
-  if (!btf_is_struct(record)) {error = -EINVAL;goto done;}
-  table->size = record->size;
+  long long size = btf__resolve_size(btf, type);
+  if (size < 0) {error = size;goto done;}
+  if (!size || size > UINT32_MAX) {error = -EINVAL;goto done;}
+  table->size = size;
   LIBBPF_OPTS(bpf_map_create_opts, options,.btf_vmlinux_value_type_id = type,
    .map_extra = variable,.value_type_btf_obj_fd = source,
    .map_flags = source ? BPF_F_VTYPE_BTF_OBJ_FD : 0);
@@ -761,25 +763,10 @@ static int prepare_tables(struct rt_component_version *v, const char *module)
   table->fd = bpf_map__fd(table->map);
   /* Resolve field positions from the actual Linux BTF, not the marker's size. */
   for (size_t b = 0; b < table->count; ++b) {
-   if (table->bindings[b].field) {
-    uint32_t found = btf_vlen(record);
-    for (uint32_t slot = 0; slot < btf_vlen(record); ++slot)
-     if (!strcmp(table->bindings[b].field,btf__name_by_offset(btf,btf_members(record)[slot].name_off))) {
-      if (found != btf_vlen(record)) {error = -EINVAL;goto done;}
-      found = slot;
-     }
-    if (found == btf_vlen(record)) {error = -ENOENT;goto done;}
-    table->bindings[b].slot = found;
-   }
-   uint32_t slot = table->bindings[b].slot;
-   if (slot >= btf_vlen(record) || btf_member_bitfield_size(record,slot) ||
-       btf_member_bit_offset(record,slot) % 8) {error = -EINVAL;goto done;}
-   uint32_t member_type = btf__resolve_type(btf,btf_members(record)[slot].type);
-   const struct btf_type *pointer = btf__type_by_id(btf,member_type);
-   if (!pointer || !btf_is_ptr(pointer)) {error = -EINVAL;goto done;}
-   const struct btf_type *prototype = btf__type_by_id(btf,btf__resolve_type(btf,pointer->type));
-   if (!prototype || !btf_is_func_proto(prototype)) {error = -EINVAL;goto done;}
-   table->bindings[b].slot = btf_member_bit_offset(record,slot)/8;
+   char ordinal[16];snprintf(ordinal, sizeof(ordinal), "%u", table->bindings[b].slot);
+   error = rt_btf_method_slot(btf, type,
+    table->bindings[b].field ? table->bindings[b].field : ordinal, &table->bindings[b].slot);
+   if (error) goto done;
   }
  }
  error = 0;

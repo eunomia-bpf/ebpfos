@@ -1,0 +1,8 @@
+run,phase,result,raw
+provider-paths,focused_units,pass,results/autobind-l9/focused-restart-bindings.log
+cold-clean,guest_native_and_storage,pass,results/autobind-l9/cold-clean-kvm
+cold-restart,guest_native_and_storage,pass,results/autobind-l9/cold-restart-kvm
+committed-cold-interrupted,guest_native_and_storage,interrupted_empty_log_no_verdict,results/autobind-l9/committed-cold-kvm.log
+committed-cold-retry,guest_native_and_storage,pass,results/autobind-l9/committed-cold-retry-kvm
+repository-restart,repository_tests,interrupted_no_verdict,results/autobind-l9/make-test-after-restart.log
+before-land,focused_units,pass,results/autobind-l9/focused-before-land.log
