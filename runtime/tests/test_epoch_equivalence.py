@@ -63,25 +63,11 @@ int other(void){return flag+3;}
                 ir = subprocess.check_output(['llvm-dis-18', str(root/'package.bc'), '-o', '-'], text=True)
                 self.assertEqual(sum(line.startswith('@values =') for line in ir.splitlines()), 1)
                 self.assertNotIn('@values.', ir)
-                # Add an unrelated existing reservation, then append this unit.
-                ir += '\n@seed_entries = private constant [1 x ptr] [ptr @other]\n'
-                ir += '@ebpfos_native_entry_functions = constant ptr @seed_entries\n'
-                ir += '@ebpfos_native_entry_function_count = constant i32 1\n'
-                # The existing entry already has the ordinary compiler padding.
-                ir = '\n'.join(line.replace(' !dbg ', ' "patchable-function-entry"="5" !dbg ', 1)
-                    if line.startswith('define ') and '@other(' in line else line
-                    for line in ir.splitlines())+'\n'
-                (root/'reservation.ll').write_text(ir)
-                assembled = subprocess.run(['llvm-as-18', str(root/'reservation.ll'), '-o',
-                    str(root/'reservation.bc')], capture_output=True)
-                self.assertEqual(assembled.returncode, 0, assembled.stderr)
-                reserved = subprocess.run([tool, '--reserve', str(root/'reservation.bc'),
-                    str(root/'roots.txt'), str(root/'reserved.bc'), str(root/'reservations.json')], capture_output=True)
-                self.assertEqual(reserved.returncode, 0, reserved.stderr)
-                reservation = json.loads((root/'reservations.json').read_text())
-                self.assertEqual(reservation['previous_reservations'], 1)
-                self.assertEqual(reservation['added_reservations'], 6)
-                self.assertEqual(reservation['reservations'], 7)
+                # Layout preparation must preserve the source callback bodies
+                # without inserting instructions to make their entries patchable.
+                self.assertNotIn('"patchable-function-entry"', ir)
+                self.assertNotIn('@ebpfos_native_entry_functions', ir)
+                self.assertNotIn('@ebpfos_native_entry_function_count', ir)
                 return receipt
             return json.loads((root/'report.json').read_text())
 
@@ -119,7 +105,7 @@ int other(void){return flag+3;}
         self.assertFalse(result['allowed'])
         self.assertEqual(result['reason'], 'module metadata differs')
 
-    def test_native_package_keeps_one_storage_and_appends_all_reservations(self):
+    def test_native_package_keeps_one_storage_without_entry_padding(self):
         self.compare(native=True)
 
     def test_native_package_refuses_changed_algorithm(self):
