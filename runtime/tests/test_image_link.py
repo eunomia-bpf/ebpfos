@@ -45,3 +45,22 @@ def test_compiler_frames(tmp_path):
     entries[0]['object'] = str(corrupt)
     plan = prepare(entries, tmp_path/'invalid')
     assert (plan.parent/'frames-0.tsv').read_text() == ''
+
+
+def test_table_only_entries_share_their_original_storage_plan(tmp_path):
+    source = tmp_path/'source.c'
+    source.write_text('long first(long x){return x+1;} long second(long x){return x+2;}')
+    obj = tmp_path/'source.o'
+    subprocess.run(['clang-18','-target','bpf','-g','-O2','-c',source,'-o',obj],check=True)
+    entries = [dict(object=str(obj),program=name,target='shared_callback',tier='verified',
+                    text_target=False,operations_bindings=[dict(table='original_storage',
+                    slot=field,function=name)]) for name,field in [('first','nested.call'),('second','other[1]')]]
+    plan = prepare(entries,tmp_path/'image')
+    rows = [line.split('\t') for line in plan.read_text().splitlines()]
+    assert all(row[-2:]==['0','table'] for row in rows)
+    assert (plan.parent/'operations.tsv').read_text().splitlines()==[
+        'object-0.o\toriginal_storage\tnested.call\tfirst',
+        'object-0.o\toriginal_storage\tother[1]\tsecond']
+    # Preparing a later text-only transaction must remove obsolete bindings.
+    prepare([dict(object=str(obj),program='first',target='first',tier='verified')],plan.parent)
+    assert (plan.parent/'operations.tsv').read_text()==''

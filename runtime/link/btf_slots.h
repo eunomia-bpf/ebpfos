@@ -2,6 +2,10 @@
 #ifndef RT_BTF_SLOTS_H
 #define RT_BTF_SLOTS_H
 #include <bpf/btf.h>
+#include <bpf/bpf.h>
+#include <bpf/libbpf.h>
+#include <stdlib.h>
+#include <unistd.h>
 #include <errno.h>
 #include <stdint.h>
 #include <string.h>
@@ -85,5 +89,42 @@ static inline int rt_btf_method_slot(const struct btf *btf, uint32_t root,
  if (at > UINT32_MAX || at > (uint64_t)size || sizeof(uint64_t) > (uint64_t)size - at)
   return -ERANGE;
  *offset = at;return 0;
+}
+/* Both component and image owners use the actual provider VAR for map layout. */
+static inline int rt_btf_operations_prepare(const struct btf *btf, int source,
+ const char *name, struct bpf_map *map, uint32_t *type, uint32_t *size)
+{
+ int variable = btf__find_by_name_kind(btf, name, BTF_KIND_VAR);
+ if (variable < 0) return variable;
+ const struct btf_type *var = btf__type_by_id(btf, variable);
+ int resolved = btf__resolve_type(btf, var->type);
+ if (resolved < 0) return resolved;
+ long long bytes = btf__resolve_size(btf, resolved);
+ if (bytes < 0) return bytes;
+ if (!bytes || bytes > UINT32_MAX) return -EINVAL;
+ LIBBPF_OPTS(bpf_map_create_opts, options, .btf_vmlinux_value_type_id = resolved,
+  .map_extra = variable, .value_type_btf_obj_fd = source,
+  .map_flags = source ? BPF_F_VTYPE_BTF_OBJ_FD : 0);
+ int fd = bpf_map_create(BPF_MAP_TYPE_OPERATIONS, NULL, 4, bytes, 1, &options);
+ if (fd < 0) return fd;
+ int error = bpf_map__reuse_fd(map, fd);close(fd);
+ if (error) return error;
+ *type = resolved;*size = bytes;return 0;
+}
+struct rt_btf_method {uint32_t offset;int fd;};
+static inline int rt_btf_operations_populate(int map, uint32_t size,
+ const struct rt_btf_method *methods, size_t count)
+{
+ void *value = calloc(1, size);uint32_t key = 0;
+ if (!value) return -ENOMEM;
+ for (size_t i = 0; i < count; ++i) {
+  uint64_t fd = methods[i].fd;
+  if (methods[i].offset > size || sizeof(fd) > size - methods[i].offset) {
+   free(value);return -EINVAL;
+  }
+  memcpy((char *)value + methods[i].offset, &fd, sizeof(fd));
+ }
+ int error = bpf_map_update_elem(map, &key, value, BPF_ANY);
+ free(value);return error;
 }
 #endif

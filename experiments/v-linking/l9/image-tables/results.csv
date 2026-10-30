@@ -1,0 +1,6 @@
+run,phase,result,raw
+image-tables,focused_loader_units,pass,results/autobind-l9/image-table-unit.log
+image-tables,focused_source_units,pass,results/autobind-l9/image-table-source-unit.log
+image-tables,source_image_guest,pass,results/autobind-l9/image-table-source-kvm
+image-tables,missing_and_conflicting_field_guest,pass,results/autobind-l9/image-table-conflict-kvm
+image-tables,component_api_regression_guest,pass,results/autobind-l9/image-table-component-regression-kvm

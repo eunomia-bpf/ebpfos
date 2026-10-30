@@ -21,6 +21,7 @@
 #include <string.h>
 #include "entry_bpf.h"
 #include "cgroup_rule.h"
+#include "btf_slots.h"
 
 struct frame { char *name; uint32_t size; };
 struct object {
@@ -44,7 +45,7 @@ struct entry {
  enum bpf_prog_type program_type;
  enum bpf_attach_type attach_type;
  uint32_t program_flags, attach_id;
- bool automatic;
+ bool automatic, table_only;
  bool fd_owned;
  int verified_error;
  char *rejection, *verification;
@@ -57,6 +58,15 @@ static struct entry *entries;
 static size_t count;
 static int source_fd;
 static bool keep_native_components;
+static const struct btf *source_types;
+struct image_method {char *field;struct entry *entry;};
+struct image_table {
+ char *name;int fd;uint32_t type, size;
+ struct image_method *methods;size_t count;
+ struct image_table *next;
+};
+static struct image_table *tables;
+
 
 static bool reserve_file_descriptors(struct rlimit *original)
 {
@@ -178,12 +188,16 @@ static int read_plan(const char *path)
   char *cursor = line, *field[5];
   line[strcspn(line, "\r\n")] = 0;
   for (size_t i = 0; i < 5; ++i) field[i] = strsep(&cursor, "\t");
-  uint32_t target_id = 0;
+  uint32_t target_id = 0;bool table_only = false;
   if (cursor) {
-   char *end;errno = 0;
-   unsigned long value = strtoul(cursor, &end, 10);
-   if (errno || end == cursor || *end || !value || value > UINT32_MAX) {rc = -EINVAL;break;}
+   char *id = strsep(&cursor, "\t"), *end;errno = 0;
+   unsigned long value = strtoul(id, &end, 10);
+   if (errno || end == id || *end || value > UINT32_MAX) {rc = -EINVAL;break;}
    target_id = value;
+   if (cursor) {
+    if (strcmp(cursor, "table")) {rc = -EINVAL;break;}
+    table_only = true;
+   } else if (!value) {rc = -EINVAL;break;}
   }
   for (size_t i = 0; i < 5; ++i)
    if (!field[i] || !*field[i]) rc = -EINVAL;
@@ -192,7 +206,7 @@ static int read_plan(const char *path)
   bool automatic = !strcmp(field[3], "auto");
   if (strcmp(field[3], "trusted") && strcmp(field[3], "verified") && !automatic) {rc = -EINVAL;break;}
   for (size_t i = 0; i < count; ++i)
-   if ((!strcmp(entries[i].target, field[2]) && entries[i].target_id == target_id) ||
+   if ((!table_only && !entries[i].table_only && !strcmp(entries[i].target, field[2]) && entries[i].target_id == target_id) ||
        (!strcmp(entries[i].object->path, field[0]) && !strcmp(entries[i].program, field[1]))) rc = -EINVAL;
   if (rc) break;
   struct object *object;
@@ -210,12 +224,90 @@ static int read_plan(const char *path)
   entries = grown;
   entries[count] = (struct entry){.object = object, .program = strdup(field[1]),
                  .target = strdup(field[2]), .tier = tier, .automatic = automatic,
-                 .target_id = target_id, .fd = -1};
+                 .target_id = target_id, .table_only = table_only, .fd = -1};
   ++count;
   if (!entries[count-1].program || !entries[count-1].target) {rc = -ENOMEM;break;}
  }
  if (ferror(file)) rc = -EIO;
  free(line);fclose(file);return rc;
+}
+
+/* The image manifest carries the compiler's table fields, not a second layout
+ * description. Resolve all objects against the same live provider BTF. */
+static int read_tables(void)
+{
+ FILE *file = fopen("operations.tsv", "r");
+ if (!file) return errno == ENOENT ? 0 : -errno;
+ char *line = NULL;size_t length = 0;int error = 0;
+ while (getline(&line, &length, file) >= 0) {
+  line[strcspn(line, "\r\n")] = 0;
+  char *cursor = line, *field[4];
+  for (size_t i = 0; i < 4; ++i) field[i] = strsep(&cursor, "\t");
+  if (cursor || !field[0] || !*field[0] || !field[1] || !*field[1] ||
+      !field[2] || !field[3] || !*field[3]) {error = -EINVAL;break;}
+  struct entry *entry = NULL;
+  for (size_t i = 0; i < count; ++i)
+   if (!strcmp(entries[i].object->path, field[0]) && !strcmp(entries[i].program, field[3])) {entry = &entries[i];break;}
+  if (!entry) {error = -ENOENT;break;}
+  struct image_table *table;
+  for (table = tables; table; table = table->next) if (!strcmp(table->name, field[1])) break;
+  if (!table) {
+   table = calloc(1, sizeof(*table));if (!table) {error = -ENOMEM;break;}
+   table->name = strdup(field[1]);table->fd = -1;table->next = tables;tables = table;
+   if (!table->name) {error = -ENOMEM;break;}
+  }
+  struct image_method *methods = reallocarray(table->methods, table->count + 1, sizeof(*methods));
+  if (!methods) {error = -ENOMEM;break;}
+  table->methods = methods;
+  char *name = strdup(field[2]);if (!name) {error = -ENOMEM;break;}
+  table->methods[table->count++] = (struct image_method){name, entry};
+ }
+ if (ferror(file)) error = -EIO;
+ free(line);fclose(file);return error;
+}
+static int prepare_image_table(struct object *object, struct bpf_map *map)
+{
+ const char *name = bpf_map__name(map);
+ if (!strncmp(name, "__ops_", 6)) name += 6;
+ for (struct image_table *table = tables; table; table = table->next) {
+  if (strcmp(table->name, name)) continue;
+  bool used = false;
+  for (size_t i = 0; i < table->count; ++i) used |= table->methods[i].entry->object == object;
+  if (!used) continue;
+  if (table->fd >= 0) return bpf_map__reuse_fd(map, table->fd);
+  int error = rt_btf_operations_prepare(source_types, source_fd, table->name, map, &table->type, &table->size);
+  if (error) return error;
+  table->fd = fcntl(bpf_map__fd(map), F_DUPFD_CLOEXEC, 0);
+  return table->fd < 0 ? -errno : 0;
+ }
+ return bpf_map__set_autocreate(map, false);
+}
+static int populate_image_tables(int **out, size_t *out_count)
+{
+ size_t number = 0;
+ for (struct image_table *table = tables; table; table = table->next) ++number;
+ int *fds = calloc(number ? number : 1, sizeof(*fds));
+ if (!fds) return -ENOMEM;
+ *out = fds;*out_count = 0;
+ for (struct image_table *table = tables; table; table = table->next) {
+  struct rt_btf_method *methods = calloc(table->count ? table->count : 1, sizeof(*methods));
+  if (!methods) return -ENOMEM;
+  size_t loaded = 0;int error = 0;
+  for (size_t i = 0; i < table->count; ++i) {
+   if (table->methods[i].entry->fd < 0) continue;
+   uint32_t offset;
+   error = rt_btf_method_slot(source_types, table->type, table->methods[i].field, &offset);
+   if (error) break;
+   for (size_t j = 0; j < loaded; ++j)
+    if (methods[j].offset == offset && methods[j].fd != table->methods[i].entry->fd) {error = -ENOTUNIQ;break;}
+   if (error) break;
+   methods[loaded++] = (struct rt_btf_method){offset, table->methods[i].entry->fd};
+  }
+  if (!error && loaded) error = rt_btf_operations_populate(table->fd, table->size, methods, loaded);
+  free(methods);if (error) return error;
+  if (loaded) fds[(*out_count)++] = table->fd;
+ }
+ return 0;
 }
 
 static int load_object_attempt(struct object *object)
@@ -242,11 +334,7 @@ static int load_object_attempt(struct object *object)
  object->bpf = bpf_object__open_file(object->path, NULL);
  rc = libbpf_get_error(object->bpf);
  if (rc) {object->bpf = NULL;object->load_error = rc;return rc;}
- /* Entry replacement keeps native operations tables and their function
-  * addresses. The packager's operations maps are placeholders for table
-  * version publication, which this owner does not request. A real program
-  * reference still fails relocation when its map has no file descriptor.
-  */
+ /* Table markers use the same provider-BTF layout as component versions. */
  struct bpf_map *map;
  bpf_object__for_each_map(map, object->bpf) {
   /* This loader exposes program/map descriptors, not skeleton data pointers.
@@ -257,8 +345,9 @@ static int load_object_attempt(struct object *object)
    rc = bpf_map__set_map_flags(map, bpf_map__map_flags(map) & ~BPF_F_MMAPABLE);
    if (rc) return rc;
   }
-  if (bpf_map__type(map) == BPF_MAP_TYPE_OPERATIONS)
-   bpf_map__set_autocreate(map, false);
+  if (bpf_map__type(map) == BPF_MAP_TYPE_OPERATIONS) {
+   rc = prepare_image_table(object, map);if (rc) return rc;
+  }
  }
  bpf_object__for_each_program(program, object->bpf) bpf_program__set_autoload(program, false);
  for (size_t i = 0; i < count; ++i) {
@@ -404,7 +493,7 @@ int main(int argc, char **argv)
 {
  const char *module = NULL;char *cgroup = NULL, *result_path = NULL;
  int arg = 1, rc = 0, link = -1, btf_fd = -1, cgroup_fd = -1;
- struct btf *types = NULL;uint32_t *targets = NULL;int *programs = NULL;
+ struct btf *types = NULL;uint32_t *targets = NULL;int *programs = NULL, *operations = NULL;size_t operations_count = 0;
  struct rlimit workload_files;
  bool restore_files = false;
  bool published = false, restored = false;
@@ -415,14 +504,14 @@ int main(int argc, char **argv)
   arg += 2;
  }
  if (argc > arg && !strcmp(argv[arg], "--keep-native")) {keep_native_components = true;++arg;}
- if (argc > 3 && !strcmp(argv[arg], "--module")) {module = argv[arg+1];arg += 2;}
- else if (argc > 3 && !strcmp(argv[arg], "--cgroup")) {
+ if (argc > arg+1 && !strcmp(argv[arg], "--module")) {module = argv[arg+1];arg += 2;}
+ if (argc > arg+1 && !strcmp(argv[arg], "--cgroup")) {
   cgroup = realpath(argv[arg+1], NULL);
   if (!cgroup) {perror("cgroup");return 1;}
   arg += 2;
  }
  if (argc < arg+3 || strcmp(argv[arg+1], "--")) {
-  fprintf(stderr, "usage: image-link [--result PATH] [--keep-native] [--module NAME | --cgroup PATH] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
+  fprintf(stderr, "usage: image-link [--result PATH] [--keep-native] [--module NAME] [--cgroup PATH] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
  }
  setvbuf(stdout, NULL, _IOLBF, 0);
  rc = read_plan(argv[arg]);
@@ -440,7 +529,8 @@ int main(int argc, char **argv)
  if (rc) goto done;
  btf_fd = source_btf(module, &types);
  if (btf_fd < 0) {rc = btf_fd;goto done;}
- source_fd = btf_fd;
+ source_fd = btf_fd;source_types = types;
+ rc = read_tables();if (rc) goto done;
  if (cgroup) {
   cgroup_fd = open(cgroup, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
   if (cgroup_fd < 0) {rc = -errno;goto done;}
@@ -462,7 +552,7 @@ int main(int argc, char **argv)
   bpf_object__close(object->bpf);object->bpf = NULL;
  }
  for (size_t i = 0; i < count; ++i) {
-  if (entries[i].fd < 0) continue;
+  if (entries[i].fd < 0 || entries[i].table_only) continue;
   int id = entries[i].target_id ?: btf__find_by_name_kind(types, entries[i].target, BTF_KIND_FUNC);
   if (id < 0) {
    fprintf(stderr, "native target %s: %s (%d)\n", entries[i].target, strerror(-id), id);
@@ -474,14 +564,20 @@ int main(int argc, char **argv)
   }
   targets[i] = id;
  }
- for (size_t i = 0; i < count; ++i) if (entries[i].fd >= 0) {
+ for (size_t i = 0; i < count; ++i) if (entries[i].fd >= 0 && !entries[i].table_only) {
   targets[linked_count] = targets[i];programs[linked_count++] = entries[i].fd;
  }
+ rc = populate_image_tables(&operations, &operations_count);if (rc) goto done;
  if (cgroup) {
   struct bpf_kernel_rule_version version = {.function_count=linked_count,
-   .function_btf_ids=(uintptr_t)targets,.function_prog_fds=(uintptr_t)programs};
+   .function_btf_ids=(uintptr_t)targets,.function_prog_fds=(uintptr_t)programs,
+   .operations_count=operations_count,.operations_fds=(uintptr_t)operations};
   link = rt_cgroup_rule_create(cgroup_fd, &version, 1, NULL, 0);
- } else link = rt_entry_link_create(btf_fd, targets, programs, linked_count);
+ } else {
+  struct rt_entry_objects objects = {.target_fd=btf_fd,.targets=targets,.programs=programs,
+   .count=linked_count,.operations=operations,.operations_count=operations_count};
+  link = rt_entry_objects_link(&objects);
+ }
  if (link < 0) {rc = -errno;goto done;}
  printf("linked\t%zu\n", linked_count);
  published = true;
@@ -527,7 +623,13 @@ done:
   free(entries[i].program);free(entries[i].target);free(entries[i].sizes);
   free(entries[i].rejection);free(entries[i].verification);
  }
- free(entries);free(targets);free(programs);
+ for (struct image_table *table = tables, *next; table; table = next) {
+  next = table->next;
+  if (table->fd >= 0) close(table->fd);
+  for (size_t i = 0; i < table->count; ++i) free(table->methods[i].field);
+  free(table->methods);free(table->name);free(table);
+ }
+ free(operations);free(entries);free(targets);free(programs);
  struct btf *base = module && types && !libbpf_get_error(types) ? (struct btf *)btf__base_btf(types) : NULL;
  if (!libbpf_get_error(types)) btf__free(types);
  btf__free(base);if (btf_fd > 0) close(btf_fd);

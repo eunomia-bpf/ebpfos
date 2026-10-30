@@ -15,8 +15,10 @@ and [discovery PoC](../../experiments/v-linking/l9/discovery/analysis.md).
 The component loader keeps table-callable programs separate from native text
 targets. Explicit `entry_bindings` lists are complete; methods absent from them
 need no independent patchable entry. See the [table-entry PoC](../../experiments/v-linking/l9/table-entries/analysis.md).
-This is a publication primitive; automatic republishing of all holders remains
-unfinished.
+The [source-image table PoC](../../experiments/v-linking/l9/image-tables/analysis.md)
+connects these bindings to the existing image transaction with verified eBPF
+callbacks and no owner handoff. Automatic discovery and republishing of all
+holders remain unfinished.
 
 The current [mapping experiment](../../experiments/v-linking/l9/mapping/analysis.md)
 remains uncommitted in the kernel. Synchronous real-path selection, composition,

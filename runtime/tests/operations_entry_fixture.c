@@ -40,7 +40,8 @@ static const struct v_operations v_ops_callbacks = {.step=v_ops_step,.other=v_op
 BTF_ID_LIST_SINGLE(v_ops_type, struct, v_operations)
 static u32 live_type;
 struct object {
-#ifdef V_OPS_RESERVE
+#if defined(V_OPS_NO_OWNER)
+#elif defined(V_OPS_RESERVE)
  struct ebpfos_operations_owner *owner;
 #else
  struct ebpfos_operations *lease;
@@ -51,7 +52,9 @@ static int fixture_open(struct inode *inode, struct file *file)
 {
  struct object *object = kzalloc(sizeof(*object), GFP_KERNEL);
  if (!object) return -ENOMEM;
-#ifdef V_OPS_RESERVE
+#if defined(V_OPS_NO_OWNER)
+ object->methods = &v_ops_callbacks;
+#elif defined(V_OPS_RESERVE)
  object->owner = ebpfos_operations_reserve(live_type, GFP_KERNEL);
  if (IS_ERR(object->owner)) {int error=PTR_ERR(object->owner);kfree(object);return error;}
  object->methods = ebpfos_operations_resolve(object->owner, &v_ops_callbacks);
@@ -65,7 +68,8 @@ static int fixture_open(struct inode *inode, struct file *file)
 static int fixture_release(struct inode *inode, struct file *file)
 {
  struct object *object = file->private_data;
-#ifdef V_OPS_RESERVE
+#if defined(V_OPS_NO_OWNER)
+#elif defined(V_OPS_RESERVE)
  ebpfos_operations_owner_put(object->owner);
 #else
  ebpfos_operations_put(object->lease);

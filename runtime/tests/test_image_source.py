@@ -269,3 +269,28 @@ def test_native_import_presence_is_left_to_the_execution_image(tmp_path):
         target_resolver=build('whole_kernel/native_targets.cpp'),image_btf=image)
     assert [e['target'] for e in resolved]==['first','second']
     assert not native
+
+
+def test_source_table_methods_reach_one_image_transaction(tmp_path):
+    source = tmp_path/'callbacks.c'
+    source.write_text('long first(long x){return x+11;} long second(long x){return x+22;}')
+    ir = tmp_path/'callbacks.bc'
+    subprocess.run(['clang-18','-target','bpf','-g','-O2','-emit-llvm','-c',source,'-o',ir],check=True)
+    components = [dict(id='function:'+name,members=[name],entry_points=[name],
+                       entry_bindings=[],operations_tables=[dict(symbol='callbacks',path='')],
+                       bindings=[dict(table='callbacks',slot=slot,function=name)])
+                  for name,slot in [('first','nested.first'),('second','other[1]')]]
+    output = tmp_path/'image'
+    entries,native = compile_components(Components(dict(components=components)),ir,output,
+        extractor=build('whole_kernel/trusted_component.cpp'),
+        lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
+        storage=['opt-18','-passes=verify','{input}','-o','{output}'],
+        driver=build('whole_kernel/batch_driver.cpp'),
+        packager=build('component_link/native_component.cpp'))
+    assert not native
+    assert all(not e['text_target'] for e in entries)
+    assert [e['operations_bindings'] for e in entries] == [c['bindings'] for c in components]
+    assert all(row.split('\t')[-1]=='table' for row in (output/'image.tsv').read_text().splitlines())
+    assert (output/'operations.tsv').read_text().splitlines() == [
+        'object-0.o\tcallbacks\tnested.first\t__wk_load_test_0',
+        'object-1.o\tcallbacks\tother[1]\t__wk_load_test_0']

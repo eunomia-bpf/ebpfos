@@ -70,6 +70,11 @@ def _compile_trusted(entries, out, *, driver, codegen, packager=None, environmen
             record.update(object=str(obj), program=f'__wk_load_test_{ordinal}', tier='auto')
             if component is not None:
                 record.update(component_id=component['id'], members=component['members'])
+                if 'entry_bindings' in component:
+                    record['text_target'] = any(b['function'] == entry['function']
+                                                for b in component['entry_bindings'])
+                record['operations_bindings'] = [b for b in component.get('bindings', [])
+                                                  if b['function'] == entry['function']]
             if scopes:
                 record['scope_records'] = scopes
             prepared.append(record)
@@ -90,14 +95,15 @@ def _prepare(entries, out, *, frame_reader=frames):
         if entry['tier'] not in ('verified', 'trusted', 'auto'):
             raise ValueError('image entries must be compiled eBPF')
         target = (entry['target'], entry.get('target_btf_id', 0))
-        if target in targets:
-            raise ValueError('duplicate target: ' + entry['target'])
-        targets.add(target)
+        if entry.get('text_target', True):
+            if target in targets:
+                raise ValueError('duplicate target: ' + entry['target'])
+            targets.add(target)
         path = Path(entry['object']).resolve(strict=True)
         objects.setdefault(path, []).append(entry)
-    if not targets:
+    if not objects:
         raise ValueError('empty image transaction')
-    lines = []
+    lines, tables = [], []
     for index, (path, group) in enumerate(objects.items()):
         obj = f'object-{index}.o'
         destination = out / obj
@@ -126,13 +132,21 @@ def _prepare(entries, out, *, frame_reader=frames):
             (out / frames).write_text(''.join(f'{name}\t{size}\n' for name, size in sorted(sizes.items())))
         for entry in group:
             fields = [obj, entry['program'], entry['target'], entry['tier'], frames]
-            if entry.get('target_btf_id'):
+            if not entry.get('text_target', True):
+                fields.extend([str(entry.get('target_btf_id', 0)), 'table'])
+            elif entry.get('target_btf_id'):
                 fields.append(str(entry['target_btf_id']))
             if any(not field or any(c in field for c in '\t\r\n') for field in fields):
                 raise ValueError('invalid entry manifest field')
             lines.append('\t'.join(fields) + '\n')
+            for binding in entry.get('operations_bindings', []):
+                row = [obj, binding['table'], str(binding['slot']), entry['program']]
+                if any(any(c in field for c in '\t\r\n') for field in row):
+                    raise ValueError('invalid table binding manifest field')
+                tables.append('\t'.join(row) + '\n')
     plan = out / 'image.tsv'
     plan.write_text(''.join(lines))
+    (out/'operations.tsv').write_text(''.join(tables))
     # A private source member can occur in several component objects. Keep
     # those copies so the transaction reports the weakest resident tier once
     # per function, rather than counting entry programs as source functions.

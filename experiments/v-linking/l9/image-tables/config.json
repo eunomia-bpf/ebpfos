@@ -1,0 +1,46 @@
+{
+  "question": "Can the shared source-image transaction publish callable table methods without text patches or owner handoff?",
+  "kernel": "Linux 7.1.8 from da9bb376 plus uncommitted synchronous mapping backend; not the current whole-image kernel",
+  "image": "/workspaces/link-inputs/bzImage",
+  "kernel_config": "/workspaces/link-inputs/kernel.config",
+  "build": "/workspaces/link-inputs/build",
+  "source": "/workspaces/link-inputs/source",
+  "inputs": "/workspaces/link-inputs/image-tables",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/wk-inputs/w2-native-encoder/pahole",
+  "encoder_versions": "Distinct prepared binaries, both v1.31",
+  "fixture": "runtime/tests/operations_entry_fixture.c",
+  "fixture_flags": [
+    "-fno-lto",
+    "-DV_OPS_NO_ENTRY",
+    "-DV_OPS_NO_OWNER"
+  ],
+  "replacement_source": "runtime/tests/generated_operations.bpf.c",
+  "source_flags": [
+    "clang-18",
+    "-target",
+    "bpf",
+    "-g",
+    "-O2",
+    "-emit-llvm"
+  ],
+  "compilation_entry": "runtime.link.image_source.compile_components",
+  "extractor": "tools/componentizer/whole_kernel/trusted_component.cpp",
+  "driver": "tools/componentizer/whole_kernel/batch_driver.cpp",
+  "packager": "tools/componentizer/component_link/native_component.cpp",
+  "lowering_and_storage": "opt-18 -passes=verify {input} -o {output}; the focused scalar bodies need no architecture or storage lowering",
+  "catalog": "/workspaces/link-inputs/image-tables/image/catalog.json",
+  "component_records": "Separate source members v_ops_step and v_ops_other; complete empty entry_bindings; field bindings to step and other of v_ops_callbacks",
+  "publication": "image-link --module operations_entry_fixture --cgroup /sys/fs/cgroup/image-table /image/image.tsv -- /controller --observe 337 449 selected-checks.csv",
+  "program_tier": "Callbacks accepted by the kernel verifier as eBPF; Native fixture is the separate original control",
+  "owner_cooperation": "V_OPS_NO_OWNER builds the fixture with a direct original table assignment and no operations-owner API calls",
+  "negative_controls": "bad-image substitutes absent for step; conflict-image substitutes step for other; both load programs before link preparation fails",
+  "unit_logs": [
+    "results/autobind-l9/image-table-unit.log",
+    "results/autobind-l9/image-table-source-unit.log"
+  ],
+  "kvm_command": "RT_IMAGE_OPERATIONS_INPUTS=/workspaces/link-inputs/image-tables /workspaces/u-inputs/test-venv/bin/python -m pytest runtime/tests/test_generated_operations_kvm.py -k image --guest --kernel-image=/workspaces/link-inputs/bzImage --guest-results=results/autobind-l9/image-table-conflict-kvm",
+  "raw": "results/autobind-l9/image-table-conflict-kvm",
+  "component_regression_raw": "results/autobind-l9/image-table-component-regression-kvm"
+}

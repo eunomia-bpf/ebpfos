@@ -753,20 +753,9 @@ static int prepare_tables(struct rt_component_version *v, const char *module)
  struct btf *btf = types ? types : base;
  for (size_t i = 0; i < v->table_count; ++i) {
   struct operations_table *table = &v->tables[i];
-  int variable = btf__find_by_name_kind(btf,table->name,BTF_KIND_VAR);
-  if (variable < 0) {error = variable;goto done;}
-  const struct btf_type *var = btf__type_by_id(btf,variable);
-  int type = btf__resolve_type(btf,var->type);if (type < 0) {error = type;goto done;}
-  long long size = btf__resolve_size(btf, type);
-  if (size < 0) {error = size;goto done;}
-  if (!size || size > UINT32_MAX) {error = -EINVAL;goto done;}
-  table->size = size;
-  LIBBPF_OPTS(bpf_map_create_opts, options,.btf_vmlinux_value_type_id = type,
-   .map_extra = variable,.value_type_btf_obj_fd = source,
-   .map_flags = source ? BPF_F_VTYPE_BTF_OBJ_FD : 0);
-  int fd = bpf_map_create(BPF_MAP_TYPE_OPERATIONS,NULL,4,table->size,1,&options);
-  if (fd < 0) {error = fd;goto done;}
-  error = bpf_map__reuse_fd(table->map,fd);close(fd);if (error) goto done;
+  uint32_t type;
+  error = rt_btf_operations_prepare(btf,source,table->name,table->map,&type,&table->size);
+  if (error) goto done;
   table->fd = bpf_map__fd(table->map);
   /* Resolve field positions from the actual Linux BTF, not the marker's size. */
   for (size_t b = 0; b < table->count; ++b) {
@@ -783,14 +772,13 @@ done:
 static int populate_tables(struct rt_component_version *v)
 {
  for (size_t i = 0; i < v->table_count; ++i) {
-  struct operations_table *table = &v->tables[i];void *value = calloc(1,table->size);uint32_t key = 0;
-  if (!value) return -ENOMEM;
-  for (size_t b = 0; b < table->count; ++b) {
-   uint64_t fd = table->bindings[b].member->fd;
-   if (table->bindings[b].slot+sizeof(fd) > table->size) {free(value);return -EINVAL;}
-   memcpy((char *)value+table->bindings[b].slot,&fd,sizeof(fd));
-  }
-  int error = bpf_map_update_elem(table->fd,&key,value,BPF_ANY);free(value);if (error) return error;
+  struct operations_table *table = &v->tables[i];
+  struct rt_btf_method *methods = calloc(table->count ? table->count : 1,sizeof(*methods));
+  if (!methods) return -ENOMEM;
+  for (size_t b = 0; b < table->count; ++b)
+   methods[b] = (struct rt_btf_method){table->bindings[b].slot, table->bindings[b].member->fd};
+  int error = rt_btf_operations_populate(table->fd,table->size,methods,table->count);
+  free(methods);if (error) return error;
  }
  return 0;
 }

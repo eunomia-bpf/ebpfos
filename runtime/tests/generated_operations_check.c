@@ -4,6 +4,7 @@
 #include <bpf/bpf.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -38,10 +39,21 @@ static void group(const char *path) {
 int main(int argc,char **argv) {
  table_only=argc>1;
  int mapping=table_only&&!strcmp(argv[1],"--mapping-entry");
- checks=fopen("/output/checks.csv","w");if(!checks)return 1;fputs("check,passed\n",checks);
+ char checks_path[PATH_MAX];
+ snprintf(checks_path,sizeof(checks_path),"/output/%s",argc==5&&!strcmp(argv[1],"--observe")?argv[4]:"checks.csv");
+ checks=fopen(checks_path,"w");if(!checks)return 1;fputs("check,passed\n",checks);
  FILE *dev=fopen("/sys/class/misc/v-operations/dev","r");unsigned major,minor;
  check("device_metadata",!!dev);check("device_numbers",fscanf(dev,"%u:%u",&major,&minor)==2);fclose(dev);
  check("device",!mknod("/dev/v-operations",S_IFCHR|0600,makedev(major,minor))||errno==EEXIST);
+ if(argc==5&&!strcmp(argv[1],"--observe")) {
+  int fd=object();long step=ioctl(fd,0x400,0),other=ioctl(fd,0x401,0);
+  printf("observed,%ld,%ld\n",step,other);
+  check("observed_step",step==strtol(argv[2],NULL,10));
+  check("observed_other",other==strtol(argv[3],NULL,10));
+  check("original_has_no_entry",ioctl(fd,0x403,0)==0);
+  check("original_table_address",ioctl(fd,0x402,0)==1);
+  close(fd);fclose(checks);return 0;
+ }
  check("bpffs",!mount("bpf","/sys/fs/bpf","bpf",0,NULL));
  struct rt_component_version *first=version("/first.o","v_ops_step","step"),
   *next=version("/next.o","v_ops_step","step"),*other=version("/other.o","v_ops_other","other");

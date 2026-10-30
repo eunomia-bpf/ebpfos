@@ -29,6 +29,17 @@ compiler's complete component membership, source/ABI checks and dependency
 bindings must already be prepared; this loader does not discover components
 or turn a partial list into a whole-image claim.
 
+Table methods can set `text_target: false` and carry `operations_bindings`
+records (`table`, `slot`, `function`). Source-component compilation derives
+these from the component's complete `entry_bindings` list and table bindings.
+Preparation writes `operations.tsv` beside `image.tsv`; keep both with the
+prepared objects. The image owner uses the provider BTF and the shared component
+map helpers to merge fields for the same original table across objects. It
+loads the callable programs, then publishes text targets and tables together.
+`--module NAME --cgroup PATH` resolves module BTF while selecting through the
+existing cgroup rule path. A missing field or conflicting replacements for one
+field leave the transaction unpublished.
+
 For final compiler-produced component IR, records can instead give `ir` and
 `function`, alongside `target`, `tier` and an optional `target_btf_id`.
 Entries sharing an IR file belong to one component. Pass `--driver PATH`

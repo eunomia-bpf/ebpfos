@@ -2321,7 +2321,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 |---|---|---|
 | api.py | [runtime/link/api.py](../runtime/link/api.py) | Expose the component catalog, BPF component versions, links and staged native versions as one library. |
 | autobind.md | [runtime/link/autobind.md](../runtime/link/autobind.md) | Documentation: Automatic binding (L9, in progress) |
-| btf_slots.h | [runtime/link/btf_slots.h](../runtime/link/btf_slots.h) | Resolve callback fields, contained arrays and standalone callback storage from the provider BTF during link preparation. |
+| btf_slots.h | [runtime/link/btf_slots.h](../runtime/link/btf_slots.h) | Resolve provider-BTF callback paths and share operations-map layout and value preparation between component and image loaders. |
 | cgroup_rule.c | [runtime/link/cgroup_rule.c](../runtime/link/cgroup_rule.c) | Implement cgroup rule in link. |
 | cgroup_rule.h | [runtime/link/cgroup_rule.h](../runtime/link/cgroup_rule.h) | A verified predicate over the operation's cgroup ancestry. The cgroup FD supplies a scalar context key; it is never a version attachment target. |
 | compatibility.py | [runtime/link/compatibility.py](../runtime/link/compatibility.py) | Compare source effects before publishing native or eBPF versions. |
@@ -2348,9 +2348,9 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | epoch_snapshot.h | [runtime/link/epoch_snapshot.h](../runtime/link/epoch_snapshot.h) | Staged native source adapters supply storage and enumerate live payloads. Every operation here belongs to one stopped transaction. targets are not object references: begin discards them before the next enumeration, and restore is valid o... |
 | source_compatibility.h | [runtime/link/host/source_compatibility.h](../runtime/link/host/source_compatibility.h) | A session retains global and every published view's source effects. Closing a descriptor or changing selection does not retire an object's contract. A named owner may retire only after its code's last kernel lease is gone. Native bodies ... |
 | image.md | [runtime/link/image.md](../runtime/link/image.md) | Documentation: Loading an eBPF image transaction |
-| image.py | [runtime/link/image.py](../runtime/link/image.py) | Package compiler outputs and prepare shared entry plans using the common emitter and ELF frame reader. |
+| image.py | [runtime/link/image.py](../runtime/link/image.py) | Package compiler outputs and prepare text-entry and table-field plans using the common emitter and ELF frame reader. |
 | image_contracts.py | [runtime/link/image_contracts.py](../runtime/link/image_contracts.py) | Run shared compiler contract passes before component entry packaging. |
-| image_link.c | [runtime/link/image_link.c](../runtime/link/image_link.c) | Load source-context objects through verification, trusted retry and the upstream JIT; publish live entries and supply the AOT export loader. |
+| image_link.c | [runtime/link/image_link.c](../runtime/link/image_link.c) | Load source-context objects through verification, trusted retry and the upstream JIT; publish text entries and shared table fields in one transaction; supply the AOT export loader. |
 | image_native.py | [runtime/link/image_native.py](../runtime/link/image_native.py) | List every native source member and its reason in a prepared image. |
 | image_rebuild.py | [runtime/link/image_rebuild.py](../runtime/link/image_rebuild.py) | Recompile a source failure class and prepare the complete image transaction. |
 | image_source.py | [runtime/link/image_source.py](../runtime/link/image_source.py) | Compile source components through the shared compiler and prepare their image transaction. |
