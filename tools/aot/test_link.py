@@ -289,7 +289,7 @@ def test_manifest_excludes_build_entries_and_uses_actual_verified_export(tmp_pat
     records, selected = tmp_path/'objects.csv', tmp_path/'selection.csv'
     records.write_text('program,index,tier,error,file,bytes\n'
                        'p,0,1,0,original.o,0\np,1,0,0,wrapper.o,0\np,2,0,0,original.o,0\n')
-    entries = manifest([records], native_image=native, limit=1, selection=selected)
+    entries = manifest([records], native_image=native, selection=selected)
     assert entries == [dict(function='original', object=str(original), tier='verified')]
     rows = list(csv.DictReader(selected.open()))
     assert [row['selected'] for row in rows] == ['False', 'False', 'True']

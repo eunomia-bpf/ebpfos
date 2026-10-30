@@ -16,6 +16,32 @@ def test_source_and_image_member_layout(tmp_path):
         source_layout(source, image)
 
 
+@pytest.mark.parametrize('error,tier', [('7', '1'), ('0', '9'), ('0', '1')])
+def test_export_errors_raise_recorded_pipeline_bugs(tmp_path, error, tier):
+    import gzip
+    import json
+    from runtime.link.pipeline import PipelineBug
+    from tools.aot.export import collect
+
+    source = tmp_path/'source.c'
+    source.write_text('int body(void) { return 1; }')
+    native = tmp_path/'native.o'
+    subprocess.run(['clang-18', '-c', source, '-o', native], check=True)
+    objects = tmp_path/'raw/run/objects'
+    objects.mkdir(parents=True)
+    (objects.parent/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
+    (objects/'loads.csv.gz').write_bytes(gzip.compress(b'function,tier,load_error,verified_error\nbody,trusted,0,-13\n'))
+    (objects/'objects.csv.gz').write_bytes(gzip.compress(
+        f'program,index,function,tier,error,file,bytes\nentry,0,body,{tier},{error},body.o,3\n'.encode()))
+    (objects/'body.o.gz').write_bytes(gzip.compress(b'bad'))
+    output = tmp_path/'output'
+    with pytest.raises(PipelineBug):
+        collect(tmp_path/'raw', output, native, None, None)
+    receipt = json.loads((output/'aot-export.pipeline-bug.json').read_text())
+    assert receipt['outcome'] == 'pipeline_bug'
+    assert not (output/'manifest.json').exists()
+
+
 def test_census_root_absent_from_native_still_enters_the_image(tmp_path):
     # This is a collector/linker ELF fixture, not a verifier or JIT receipt.
     import csv
@@ -54,6 +80,8 @@ ret
     raw = tmp_path/'raw'
     objects = raw/'run/objects'
     objects.mkdir(parents=True)
+    (objects.parent/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
+    (objects/'loads.csv.gz').write_bytes(gzip.compress(b'function,tier,load_error,verified_error\norphan,trusted,0,-13\n'))
     (objects/'orphan.o.gz').write_bytes(gzip.compress(exported.read_bytes()))
     (objects/'objects.csv.gz').write_bytes(gzip.compress(
         ('program,index,function,tier,error,file,bytes\nentry-0,1,orphan,1,0,orphan.o,'+
@@ -68,3 +96,47 @@ ret
     source.write_text('extern int orphan(void),resident(void);int main(void){return orphan()!=41||resident()!=1;}')
     subprocess.run(['clang-18', '-no-pie', source, output, '-o', tmp_path/'check'], check=True)
     subprocess.run([tmp_path/'check'], check=True)
+
+
+def test_exporter_failure_cannot_publish_an_empty_or_stale_manifest(tmp_path):
+    import gzip
+    from runtime.link.pipeline import PipelineBug
+    from tools.aot.export import collect
+    raw = tmp_path/'raw/run'
+    raw.mkdir(parents=True)
+    (raw/'export.rc.gz').write_bytes(gzip.compress(b'2\n'))
+    output = tmp_path/'output'
+    output.mkdir()
+    (output/'manifest.json').write_text('[]\n')
+    with pytest.raises(PipelineBug) as error:
+        collect(tmp_path/'raw', output, tmp_path/'unused-native', None, None)
+    assert error.value.__cause__.returncode == 2
+    assert not (output/'manifest.json').exists()
+
+
+@pytest.mark.parametrize('tier,error', [('native', -95), ('pipeline_bug', -2), ('trusted', -13)])
+def test_empty_export_requires_success_or_a_real_jit_verdict(tmp_path, tier, error):
+    import csv
+    import gzip
+    from runtime.link.pipeline import PipelineBug
+    from tools.aot.export import collect
+    source = tmp_path/'native.c'
+    source.write_text('int body(void) { return 1; }')
+    native = tmp_path/'native.o'
+    subprocess.run(['clang-18', '-c', source, '-o', native], check=True)
+    objects = tmp_path/'raw/run/objects'
+    objects.mkdir(parents=True)
+    (objects.parent/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
+    (objects/'objects.csv.gz').write_bytes(gzip.compress(b'program,index,function,tier,error,file,bytes\n'))
+    (objects/'loads.csv.gz').write_bytes(gzip.compress(
+        f'function,tier,load_error,verified_error\nbody,{tier},{error},-13\n'.encode()))
+    output = tmp_path/'output'
+    if tier != 'native':
+        with pytest.raises(PipelineBug):
+            collect(tmp_path/'raw', output, native, None, None)
+        assert not (output/'manifest.json').exists()
+    else:
+        assert collect(tmp_path/'raw', output, native, None, None) == []
+        records = list(csv.DictReader((output/'functions.csv').open()))
+        assert records[0]['load_tier'] == 'native'
+        assert records[0]['reason'] == 'jit_errno_-95'

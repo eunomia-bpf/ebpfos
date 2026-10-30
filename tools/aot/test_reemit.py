@@ -1,13 +1,86 @@
-"""Re-emission preserves its producer and refreshes retained compiler bytes."""
+"""A repaired backend must replace stale emission while retaining its IR."""
+import csv
+import gzip
 import json
-import shutil
+from pathlib import Path
+import struct
 import subprocess
 
+import pytest
+
+from tools.aot.census import prepare
 from tools.aot.elf import ELF
-from tools.aot.reemit import reemit
+
+
+def immediate(path):
+    image = ELF(path, machine=247)
+    _, _, section, offset, size = next(f for f in image.functions() if f[1] == 'sample')
+    code = image.sections[section].data[offset:offset+size]
+    return next(value for op, regs, _, value in struct.iter_unpack('<BBhi', code)
+                if op in (0xb4, 0xb7) and regs & 15 == 0)
+
+
+@pytest.fixture
+def inputs(tmp_path):
+    census, previous = tmp_path/'records', tmp_path/'previous'
+    (census/'rows').mkdir(parents=True)
+    (previous/'7').mkdir(parents=True)
+    (census/'rows/7.json.gz').write_bytes(gzip.compress(json.dumps(
+        dict(id=7, function='sample', compiled=True)).encode()))
+    (previous/'preparation.csv').write_text('id,function,status\n7,sample,prepared\n')
+    source = tmp_path/'source.c'
+    def write(value):
+        source.write_text('__attribute__((noinline)) long sample(void) { return '+str(value)+'; }\n'
+            '__attribute__((section("component/sample"))) long __wk_load_test(void *ctx) '
+            '{ return sample(); }\n')
+    write(1)
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fstack-size-section',
+                    '-c', source, '-o', previous/'7/program.o'], check=True)
+    write(42)
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+                    '-c', source, '-o', previous/'7/load.bc'], check=True)
+    (previous/'7/source.bc').write_bytes((previous/'7/load.bc').read_bytes())
+    native = tmp_path/'native.o'
+    subprocess.run(['clang-18', '-O2', '-ffunction-sections', '-c', source, '-o', native], check=True)
+    return census, previous, native
+
+
+@pytest.mark.parametrize('refresh_symbols', [False, True])
+def test_reemit_uses_retained_ir_even_when_packaging_is_unchanged(tmp_path, inputs, refresh_symbols):
+    census, previous, native = inputs
+    compiler = tmp_path/'unchanged-packager'
+    compiler.write_text('#!/bin/sh\nexit 3\n')
+    compiler.chmod(0o755)
+    retained = tmp_path/'retained'
+    prepare(census, native, retained, compiler, 'llc-18', jobs=1, reuse_prepared=previous)
+    assert immediate(retained/'7/program.o') == 1
+    output = tmp_path/'reemit'
+    prepare(census, native, output, compiler, 'llc-18', jobs=1,
+            reuse_prepared=previous, refresh_symbols=refresh_symbols, reemit_codegen=True)
+    assert immediate(output/'7/program.o') == 42
+    assert immediate(previous/'7/program.o') == 1
+    assert (output/'7/load.bc').resolve() == (previous/'7/load.bc').resolve()
+    assert not (output/'7/program.o').is_symlink()
+
+
+def test_backend_failure_does_not_reuse_old_success(tmp_path, inputs):
+    census, previous, native = inputs
+    backend = tmp_path/'rejecting-backend'
+    backend.write_text('#!/bin/sh\nexit 8\n')
+    backend.chmod(0o755)
+    output = tmp_path/'rejected'
+    prepare(census, native, output, 'unused-packager', backend, jobs=1,
+            reuse_prepared=previous, reemit_codegen=True)
+    assert json.loads((output/'entries.json').read_text()) == []
+    assert (output/'export/image.tsv').read_text() == ''
+    row = next(csv.DictReader((output/'preparation.csv').open()))
+    assert row['status'] == 'codegen_failed' and row['error'] == '8'
+    assert not (output/'7/program.o').exists()
 
 
 def test_boot_reemit_owns_outputs_and_survives_producer_retirement(tmp_path):
+    import shutil
+    from tools.aot.reemit import reemit
     prepared, output = tmp_path/'producer', tmp_path/'recompiled'
     unit = prepared/'17'
     unit.mkdir(parents=True)

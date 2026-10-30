@@ -1,5 +1,6 @@
 """Compiler metadata for trusted image transactions, without kernel execution."""
 import shutil
+import json
 import subprocess
 
 import pytest
@@ -17,18 +18,19 @@ def test_compiler_frames(tmp_path):
     subprocess.run([clang, '-target', 'bpf', '-O2', '-g', '-fstack-size-section',
                     '-c', source, '-o', obj], check=True)
     entries = [dict(object=str(obj), program='root', target='body', tier='trusted')]
-    plan = prepare(entries, tmp_path / 'plan', readelf=readelf)
+    plan = prepare(entries, tmp_path / 'plan')
     sizes = dict(line.split('\t') for line in (plan.parent/'frames-0.tsv').read_text().splitlines())
     assert int(sizes['body']) >= 16
     assert (plan.parent/'object-0.o').resolve() == obj
-    from tools.aot.frames import frames
-    direct = prepare(entries, tmp_path/'direct', frame_reader=frames)
-    assert (direct.parent/'frames-0.tsv').read_bytes() == (plan.parent/'frames-0.tsv').read_bytes()
+    records = json.loads(subprocess.check_output([readelf, '--elf-output-style=JSON',
+                         '--stack-sizes', obj], text=True))[0]['StackSizes']
+    expected = {name: str(row['Entry']['Size']) for row in records for name in row['Entry']['Functions']}
+    assert sizes == expected
     # Normal verification can compute its frame use without this optional
     # compiler section. Preparation must not invent a zero trusted frame.
     subprocess.run([clang, '-target', 'bpf', '-O2', '-g', '-c', source, '-o', obj], check=True)
     entries[0]['tier'] = 'auto'
-    plan = prepare(entries, tmp_path / 'missing', readelf=readelf)
+    plan = prepare(entries, tmp_path / 'missing')
     assert (plan.parent/'frames-0.tsv').read_text() == ''
 
     # A malformed legacy section must not block a real load which can use
@@ -41,6 +43,5 @@ def test_compiler_frames(tmp_path):
     subprocess.run(['llvm-objcopy-18', '--add-section=.stack_sizes='+str(damaged),
                     obj, corrupt], check=True)
     entries[0]['object'] = str(corrupt)
-    for label, reader in [('readelf', None), ('ELF', frames)]:
-        plan = prepare(entries, tmp_path/label, readelf=readelf, frame_reader=reader)
-        assert (plan.parent/'frames-0.tsv').read_text() == ''
+    plan = prepare(entries, tmp_path/'invalid')
+    assert (plan.parent/'frames-0.tsv').read_text() == ''

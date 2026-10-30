@@ -72,7 +72,12 @@ class NativeComponent:
         run('native-build', command)
         versions = native/'versions.json'
         run('packager', [packager, catalog, versions, work/'descriptor.bc'])
-        run('object', ['llc-18', '-march=bpf', '-mcpu=v3', '-filetype=obj', work/'descriptor.bc', '-o', out/'version.o'])
+        from .pipeline import emit, codegen_flags
+        backend = configuration.get('codegen', 'llc-18')
+        if '/' in backend:
+            backend = str((source.parent/backend).resolve())
+        emit(work, work/'descriptor.bc', out/'version.o',
+             codegen=backend, flags=codegen_flags('v3'), name='object')
         document = json.loads(versions.read_text())
         document.update(component=component['id'], staged=True)
         shutil.copy2(native/(document['module']+'.ko'), out/'native.ko')

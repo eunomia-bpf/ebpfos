@@ -23,6 +23,12 @@ initially failed to build: LLVM 18's `json::Array::push_back` accepts a
 Copy the stored object before moving that copy into the output array;
 moving the stored object itself would consume data needed by later requests.
 
+CLEANUP's inherited native-target resolver repeats that build error while
+retaining unresolved entries for the real loader. Copy the JSON object and
+move the copy into the output array. The focused source-image controls cover
+unresolved targets and native imports; raw failure and retry are retained in
+`results/cleanup-pipeline/`.
+
 The repaired reader retains identical observations for two requests of
 `__memcpy`. A reconstructed failing source/recipe and the passing duplicate
 readback are compressed under `results/p-native-symbols-20261012/`.

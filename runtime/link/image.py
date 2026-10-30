@@ -6,14 +6,22 @@ records supply trusted frames; no bound is guessed from BPF instructions.
 """
 import argparse
 import json
-import os
 from pathlib import Path
 import subprocess
 import struct
 import sys
 
+from tools.aot.frames import frames
+from .pipeline import emit, run, stage
+
 
 def compile_trusted(entries, out, *, driver, codegen, packager=None, environment=None):
+    with stage(out, 'compile'):
+        return _compile_trusted(entries, out, driver=driver, codegen=codegen,
+                                packager=packager, environment=environment)
+
+
+def _compile_trusted(entries, out, *, driver, codegen, packager=None, environment=None):
     """Package final compiler-produced component IR, then prepare its entries.
 
     Component discovery, source lowering and native import binding precede this
@@ -31,8 +39,9 @@ def compile_trusted(entries, out, *, driver, codegen, packager=None, environment
         contract_recipe = (environment or {}).get('EBPFOS_IMAGE_CONTRACTS')
         if contract_recipe:
             from .image_contracts import prepare_component
-            ir, scopes = prepare_component(ir, out, index,
-                json.loads(Path(contract_recipe).read_text()), environment=environment)
+            with stage(out, f'component-{index}.contracts'):
+                ir, scopes = prepare_component(ir, out, index,
+                    json.loads(Path(contract_recipe).read_text()), environment=environment)
         roots = out/f'component-{index}.entries'
         roots.write_text(''.join(e['function']+'\n' for e in group))
         load = out/f'component-{index}.load.bc'
@@ -51,13 +60,11 @@ def compile_trusted(entries, out, *, driver, codegen, packager=None, environment
             commands.append([str(packager), '--ir', str(catalog), str(load), str(packaged)])
             steps.append('package')
             load = packaged
-        commands.append([str(codegen), '-mtriple=bpf', '-mcpu=v4', '-stack-size-section', '-filetype=obj', str(load), '-o', str(obj)])
-        steps.append('codegen')
         for step, command in zip(steps, commands):
-            (out/f'component-{index}.{step}.json').write_text(json.dumps(command)+'\n')
-            with (out/f'component-{index}.{step}.log').open('wb') as stream:
-                subprocess.run(command, env={**os.environ, **(environment or {})},
-                               stdout=stream, stderr=subprocess.STDOUT, check=True)
+            run(out, f'component-{index}.{step}', command,
+                environment=environment)
+        emit(out, load, obj, codegen=codegen, environment=environment,
+             name=f'component-{index}.codegen')
         for ordinal, entry in enumerate(group):
             record = {k: v for k, v in entry.items() if k not in ('ir', 'function', 'component')}
             record.update(object=str(obj), program=f'__wk_load_test_{ordinal}', tier='auto')
@@ -69,7 +76,12 @@ def compile_trusted(entries, out, *, driver, codegen, packager=None, environment
     return prepared
 
 
-def prepare(entries, out, *, readelf='llvm-readelf-18', frame_reader=None):
+def prepare(entries, out, *, frame_reader=frames):
+    with stage(out, 'image-prepare'):
+        return _prepare(entries, out, frame_reader=frame_reader)
+
+
+def _prepare(entries, out, *, frame_reader=frames):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     objects = {}
@@ -96,23 +108,10 @@ def prepare(entries, out, *, readelf='llvm-readelf-18', frame_reader=None):
         frames = '-'
         if any(e['tier'] in ('trusted', 'auto') for e in group):
             try:
-                if frame_reader:
-                    sizes = frame_reader(path)
-                    records = []
-                else:
-                    result = subprocess.run([readelf, '--elf-output-style=JSON', '--stack-sizes', path],
-                                        check=True, capture_output=True, text=True)
-                    records = json.loads(result.stdout)[0]['StackSizes']
-                    sizes = {}
-                for record in records:
-                    value = record['Entry']
-                    for name in value['Functions']:
-                        size = value['Size']
-                        if not isinstance(size, int) or not 0 <= size <= 0xffffffff:
-                            raise ValueError('invalid compiler stack size: ' + name)
-                        if name in sizes and sizes[name] != size:
-                            raise ValueError('ambiguous compiler stack size: ' + name)
-                        sizes[name] = size
+                sizes = frame_reader(path)
+                for name, size in sizes.items():
+                    if not isinstance(size, int) or not 0 <= size <= 0xffffffff:
+                        raise ValueError('invalid compiler stack size: ' + name)
             except (ValueError, KeyError, IndexError, TypeError, StopIteration,
                     struct.error, FileNotFoundError, subprocess.CalledProcessError) as error:
                 # This legacy table is optional for normal verification and
@@ -157,7 +156,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('entries', type=Path, help='JSON array: object, program, target, tier')
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--readelf', default='llvm-readelf-18')
     parser.add_argument('--driver', type=Path, help='shared compiler load driver, required for IR entries')
     parser.add_argument('--codegen', default='llc-18')
     parser.add_argument('--packager', type=Path, help='shared native-component packager for discovered component records')
@@ -168,7 +166,7 @@ def main():
             parser.error('IR entries require --driver')
         entries = compile_trusted(entries, args.out, driver=args.driver.resolve(), codegen=args.codegen,
                                   packager=args.packager.resolve() if args.packager else None)
-    print(prepare(entries, args.out, readelf=args.readelf))
+    print(prepare(entries, args.out))
 
 
 if __name__ == '__main__':

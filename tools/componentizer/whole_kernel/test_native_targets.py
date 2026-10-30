@@ -1,4 +1,4 @@
-"""Real image BTF resolves native entries; a missing entry keeps the plan incomplete."""
+"""Real image BTF supplies hints; unresolved entries still reach the loader."""
 import json
 import subprocess
 
@@ -23,6 +23,7 @@ def test_native_target_resolution(tmp_path):
     records.append(dict(target='missing', object='missing.o', program='missing', tier='trusted'))
     entries.write_text(json.dumps(records))
     result = subprocess.run([tool, image, entries, catalog, output])
-    assert result.returncode == 1
+    assert result.returncode == 0
     target = json.loads(output.read_text())
     assert target['unbound'] == [dict(source='missing', native_definitions=[], reason='native BTF entry missing')]
+    assert target['entries'][1] == records[1]

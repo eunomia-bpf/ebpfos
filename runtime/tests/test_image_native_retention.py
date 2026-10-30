@@ -1,4 +1,4 @@
-"""A failed object stays wholly native before independent entries publish."""
+"""Only observed JIT failure selects native; other failures are pipeline bugs."""
 import json
 import subprocess
 import errno
@@ -39,9 +39,12 @@ int main(int argc, char **argv) {
  assert(!failed.native_error && set[1].fd==44);
  failed.loading=NULL;
  assert(!retain_native_object(&failed,-EINVAL));
- /* Libbpf can reject native imports while opening the object, before its
-  * program callback runs. The actual error still keeps this whole object. */
+ /* A libbpf relocation failure is a pipeline bug, not a JIT decision. */
  failed.load_error=refusal;
+ assert(!retain_native_object(&failed,refusal));
+ assert(!failed.native_error && set[1].fd==44);
+ /* An actual missing JIT image is the only loader native outcome. */
+ failed.native_error=refusal;
  assert(retain_native_object(&failed,refusal));
  assert(set[0].fd==-1 && set[1].fd==-1 && set[2].fd==55);
  assert(failed.native_error==refusal);

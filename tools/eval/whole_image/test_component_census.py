@@ -25,43 +25,49 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
                   entry_points=['unrelated'], replaceable=True)
     output = tmp_path/'output'
     lowering = build('plan/x86_ir_pass.cpp', plugin=True)
-    entries, native = compile_catalog(Components(dict(components=[component, failed])), ir, output,
-        jobs=1, window=1,
+    options = dict(jobs=1, window=1,
         extractor=build('whole_kernel/trusted_component.cpp'),
         lowering=['opt-18', '-load-pass-plugin='+str(lowering), '-passes=p-x86-lower,verify',
                   '{input}', '-o', '{output}'],
         storage=['opt-18', '-passes=verify', '{input}', '-o', '{output}'],
         driver=build('whole_kernel/batch_driver.cpp'), packager=build('component_link/native_component.cpp'))
+    catalog = Components(dict(components=[component]))
+    entries, native = compile_catalog(catalog, ir, output, **options)
     assert len(entries) == 2 and len({entry['object'] for entry in entries}) == 1
+    assert not native
     sections = subprocess.check_output(['llvm-readelf-18', '-SW', entries[0]['object']], text=True)
     assert 'component/first' in sections and 'component/second' in sections
     assert 'component/helper' not in sections
     symbols = subprocess.check_output(['llvm-nm-18', entries[0]['object']], text=True)
     assert all(name in symbols for name in ('first', 'second', 'helper'))
     assert 'unrelated' not in symbols
-    failure = compile_failure(failed, native[0], output, 1)
-    assert failure['failed_member'] == 'missing'
-    assert failure['stage'] == 'extract'
-    assert failure['failure_class'] == 'missing_source_member'
     assert [entry['target'] for entry in entries] == ['first', 'second']
     assert {entry['census_component_index'] for entry in entries} == {0}
-    assert native[0]['census_local_index'] == 0
     # A completed window is reused explicitly, without invoking extraction or
     # lowering again. It keeps its original global component ordinal.
-    resumed, refused = compile_catalog(Components(dict(components=[component, failed])), ir, output,
-                                       jobs=1, window=1, resume=True)
+    resumed, refused = compile_catalog(catalog, ir, output, jobs=1, window=1, resume=True)
     assert resumed == entries and refused == native
+    # Missing source is an extraction pipeline error, not native execution.
+    from runtime.link.pipeline import PipelineBug
+    missing_output = tmp_path/'missing-output'
+    with pytest.raises(PipelineBug, match='extract: pipeline bug'):
+        compile_catalog(Components(dict(components=[failed])), ir, missing_output, **options)
+    assert 'missing source member' in (missing_output/'part-0/extract.log').read_text()
 
 
 def test_failed_member_makes_entire_component_native_and_retains_proof_failure():
     component = dict(members=['entry', 'private'])
     log = "Validating private() func#2...\n0: (79) r0 = *(u64 *)(r1 +0)\nR1 invalid mem access 'scalar'\n"
-    result = load_verdict(component, dict(rc=-13), dict(rc=-22), log,
-                          'libbpf: failed to resolve extern private')
+    from runtime.link.pipeline import PipelineBug
+    with pytest.raises(PipelineBug):
+        load_verdict(component, dict(rc=-13), dict(rc=-22), log,
+                     'libbpf: failed to resolve extern private')
+    result = load_verdict(component, dict(rc=-13), dict(rc=-95, native_error=-95), log,
+                          'upstream JIT returned no image')
     assert result['tier'] == 'native'
     assert result['failure']['verified_failure']['failed_member'] == 'private'
     assert result['failure']['verified_failure']['failure_class'] == 'pointer_provenance'
-    assert result['failure']['failure_class'] == 'unresolved_symbol'
+    assert result['failure']['stage'] == 'trusted_load'
     result['component'] = 'function:entry'
     rows = list(function_rows([dict(component, id='function:entry')], [result]))
     assert [row['tier'] for row in rows] == ['native', 'native']
@@ -114,9 +120,9 @@ def test_measurement_timeout_is_not_a_verifier_rejection():
     assert result['failure']['failure_class'] == 'verified_load_timeout'
     assert result['failure']['failed_member'] is None
     assert result['verified_load']['rc'] is None
-    result = load_verdict(dict(members=['entry']), timeout, timeout)
-    assert result['tier'] == 'native'
-    assert result['failure']['failure_class'] == 'trusted_load_timeout'
+    from runtime.link.pipeline import PipelineBug
+    with pytest.raises(PipelineBug):
+        load_verdict(dict(members=['entry']), timeout, timeout)
 
 
 def test_saved_attribution_keeps_named_body_evidence_and_removes_container_guesses():

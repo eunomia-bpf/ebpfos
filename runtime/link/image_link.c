@@ -215,7 +215,7 @@ static int read_plan(const char *path)
   if (!entries[count-1].program || !entries[count-1].target) {rc = -ENOMEM;break;}
  }
  if (ferror(file)) rc = -EIO;
- free(line);fclose(file);return rc ?: (count ? 0 : -EINVAL);
+ free(line);fclose(file);return rc;
 }
 
 static int load_object_attempt(struct object *object)
@@ -307,6 +307,10 @@ static int load_object_attempt(struct object *object)
   struct bpf_prog_info info = {};uint32_t size = sizeof(info);
   if (bpf_prog_get_info_by_fd(entry->fd, &info, &size)) return -errno;
   if (info.tier != entry->tier) return -EINVAL;
+  if (!info.jited_prog_len) {
+   object->native_error = -EOPNOTSUPP;
+   return object->native_error;
+  }
   printf("loaded\t%s\t%s\t%u\t%u\n", entry->target,
          info.tier == BPF_PROG_TIER_TRUSTED ? "trusted" : "verified", info.id, info.jited_prog_len);
  }
@@ -315,14 +319,10 @@ static int load_object_attempt(struct object *object)
 
 static bool retain_native_object(struct object *object, int rc)
 {
- /* Keep only an actual libbpf/kernel load failure, before publication.
-  * The execution image decides native import compatibility; a host BTF
-  * prediction cannot replace its relocation decision. Resource and plan
-  * errors still abort. No entry of a failed object may be published, and
-  * explicit update transactions stay strict. */
- if (!object->load_error || object->load_error != rc ||
-     (rc != -EACCES && rc != -EINVAL && rc != -E2BIG &&
-      rc != -EOPNOTSUPP && rc != -EPROTOTYPE && rc != -ENOENT && rc != -ESRCH)) return false;
+ /* Only an observed missing JIT image permits native retention. A generic
+  * libbpf/load errno cannot identify a JIT failure: relocation, contracts,
+  * missing inputs and resource failures must remain raised pipeline bugs. */
+ if (!object->native_error || object->native_error != rc) return false;
  object->native_rejection = strdup(*object->log ? object->log : strerror(-rc));
  if (!object->native_rejection) return false;
  object->native_error = rc;
@@ -426,6 +426,7 @@ int main(int argc, char **argv)
  }
  setvbuf(stdout, NULL, _IOLBF, 0);
  rc = read_plan(argv[arg]);
+ if (!rc && !count) rc = -EINVAL;
  if (rc) goto done;
  restore_files = reserve_file_descriptors(&workload_files);
  /* Relative object/frame paths in the plan resolve beside the plan. */
@@ -446,21 +447,9 @@ int main(int argc, char **argv)
  }
  targets = calloc(count, sizeof(*targets));programs = calloc(count, sizeof(*programs));
  if (!targets || !programs || count > UINT32_MAX) {rc = -ENOMEM;goto done;}
- for (size_t i = 0; i < count; ++i) {
-  int id = entries[i].target_id ?: btf__find_by_name_kind(types, entries[i].target, BTF_KIND_FUNC);
-  if (id < 0) {
-   fprintf(stderr, "native target %s: %s (%d)\n", entries[i].target, strerror(-id), id);
-   rc = id;goto done;
-  }
-  const struct btf_type *type = btf__type_by_id(types, id);
-  if (!type || !btf_is_func(type) || strcmp(entries[i].target, btf__name_by_offset(types, type->name_off))) {
-   rc = -EINVAL;goto done;
-  }
-  targets[i] = id;
- }
  for (struct object *object = objects; object; object = object->next) {
   rc = load_object(object);
-  if (rc) {fprintf(stderr, "load %s: %s (%d)\n", object->path, strerror(-rc), rc);goto done;}
+  if (rc) {fprintf(stderr, "pipeline bug: load %s: %s (%d)\n", object->path, strerror(-rc), rc);goto done;}
   if (object->native_error) continue;
   /* The program descriptors retain the kernel programs, maps and BTF. Drop
    * libbpf's userspace relocation/type data before opening the next object;
@@ -471,6 +460,19 @@ int main(int argc, char **argv)
    entries[i].fd = fd;entries[i].fd_owned = true;
   }
   bpf_object__close(object->bpf);object->bpf = NULL;
+ }
+ for (size_t i = 0; i < count; ++i) {
+  if (entries[i].fd < 0) continue;
+  int id = entries[i].target_id ?: btf__find_by_name_kind(types, entries[i].target, BTF_KIND_FUNC);
+  if (id < 0) {
+   fprintf(stderr, "native target %s: %s (%d)\n", entries[i].target, strerror(-id), id);
+   rc = id;goto done;
+  }
+  const struct btf_type *type = btf__type_by_id(types, id);
+  if (!type || !btf_is_func(type) || strcmp(entries[i].target, btf__name_by_offset(types, type->name_off))) {
+   rc = -EINVAL;goto done;
+  }
+  targets[i] = id;
  }
  for (size_t i = 0; i < count; ++i) if (entries[i].fd >= 0) {
   targets[linked_count] = targets[i];programs[linked_count++] = entries[i].fd;

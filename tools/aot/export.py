@@ -30,9 +30,26 @@ def source_layout(source_config, image_config):
 
 
 def collect(raw, output, native, tool, config, sites=None, constant_pools=None, sections=None):
+    from runtime.link.pipeline import stage
+    Path(output).mkdir(parents=True, exist_ok=True)
+    (Path(output)/'manifest.json').unlink(missing_ok=True)
+    with stage(output, "aot-export"):
+        from runtime.link.pipeline import command_result
+        export_rc = int(gzip.decompress((raw/'run/export.rc.gz').read_bytes()))
+        command_result(export_rc, ['image_export'])
+        return _collect(raw, output, native, tool, config, sites, constant_pools, sections)
+
+
+def _collect(raw, output, native, tool, config, sites=None, constant_pools=None, sections=None):
     output.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader(io.StringIO(gzip.decompress(
         (raw/'run/objects/objects.csv.gz').read_bytes()).decode())))
+    loads = list(csv.DictReader(io.StringIO(gzip.decompress(
+        (raw/'run/objects/loads.csv.gz').read_bytes()).decode())))
+    for row in loads:
+        if row['tier'] not in ('verified', 'trusted', 'native') or (
+                (row['tier'] == 'native') != (int(row['load_error']) < 0)):
+            raise RuntimeError('AOT load failed without a JIT verdict: '+str(row))
     # A source member can also be exported as another unit's subprogram.
     # Prefer an actual accepted export over a trusted copy of the same body.
     rows.sort(key=lambda row: (row['error'] != '0', row['tier'] != '0'))
@@ -43,6 +60,11 @@ def collect(raw, output, native, tool, config, sites=None, constant_pools=None, 
     for index, name, section, offset, size in image.functions():
         functions.setdefault(name, []).append((index, section, offset, size))
     manifest, records, extra = [], [], {}
+    for row in loads:
+        if row['tier'] == 'native':
+            records.append(dict(function=row['function'], program='', index='',
+                                load_tier='native', export_errno='', object='',
+                                reason='jit_errno_'+row['load_error']))
     used_bodies, used_names = set(), set()
     for row in rows:
         name = row['function']
@@ -54,7 +76,7 @@ def collect(raw, output, native, tool, config, sites=None, constant_pools=None, 
         reason = ''
         selected = None
         if row['error'] != '0':
-            reason = 'jit_errno_' + row['error']
+            raise RuntimeError('AOT export failed after load: ' + name + ': ' + row['error'])
         elif not choices:
             if name in extra:
                 continue
@@ -68,7 +90,7 @@ def collect(raw, output, native, tool, config, sites=None, constant_pools=None, 
         # resolves its displaced instructions and surviving references.
         tier = {0: 'verified', 1: 'trusted'}.get(int(row['tier']), 'native')
         if not reason and tier == 'native':
-            reason = 'not_an_ebpf_program'
+            raise RuntimeError('AOT export returned an unknown tier: ' + name)
         mapped = sites.get(name, [])
         # Original native patch records belong to displaced instructions.
         # The JIT object and objtool describe the generated instructions;

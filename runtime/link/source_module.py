@@ -3,6 +3,7 @@ import gzip,json,sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 from runtime.native.native_build import compiler_command
+from .pipeline import emit, codegen_flags
 
 
 def compile_units(*,build,recipe,units,work,out,run):
@@ -16,7 +17,7 @@ def compile_units(*,build,recipe,units,work,out,run):
  return sources,effects
 
 
-def compile_callbacks(*,effects,root,driver,btf,work,out,run,entry_section='raw_tp/rt_callback_load',prefix_name='callback',native_file_input=False,native_entry_contracts=False):
+def compile_callbacks(*,effects,root,driver,btf,work,out,run,entry_section='raw_tp/rt_callback_load',prefix_name='callback',native_file_input=False,native_entry_contracts=False,codegen='llc-18'):
  """Use LLVM extraction and the shared load driver; stock admission is later.
 
  This direct LLVM path retains the declared C ABI. Unsupported instructions,
@@ -35,7 +36,7 @@ def compile_callbacks(*,effects,root,driver,btf,work,out,run,entry_section='raw_
   run(prefix.name+'-driver',[driver,'--input',optimized,'--entry',root,'--entry-section',entry_section,'--zero-unused-inputs','--native-export-names','--btf',btf,'--out',load,*(['--native-file-input'] if native_file_input else []),*(['--native-entry-contracts'] if native_entry_contracts else [])])
   names=run(prefix.name+'-names',[driver,'--input',load,'--source-names','--out','/dev/null'])
   compiled=dict(line.split('\t') for line in names.decode().splitlines())[root]
-  run(prefix.name+'-object',['llc-18','-march=bpf','-mcpu=v3','-filetype=obj',load,'-o',obj])
+  emit(out,load,obj,codegen=codegen,flags=codegen_flags('v3'),name=prefix.name+'-object')
   for path in [selected,optimized,load,obj]:(out/(path.name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
   objects.append(dict(object=str(obj),program='__wk_load_test',compiled_function=compiled))
  return objects

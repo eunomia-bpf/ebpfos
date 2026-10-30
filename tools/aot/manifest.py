@@ -13,7 +13,7 @@ from tools.aot.elf import ELF
 from tools.aot.link import write_tiers
 
 
-def manifest(records, *, native_image=None, limit=None, selection=None):
+def manifest(records, *, native_image=None, selection=None):
     native = None
     if native_image:
         native = {}
@@ -28,7 +28,7 @@ def manifest(records, *, native_image=None, limit=None, selection=None):
                                 tier=row['tier'], selected=False, reason='export failed')
                 decisions.append(decision)
                 if int(row['error']):
-                    continue
+                    raise ValueError('AOT export failed: '+str(path)+': '+row['error'])
                 tier = {'0': 'verified', '1': 'trusted'}.get(row['tier'])
                 if tier is None:
                     raise ValueError('Exporter record has no eBPF tier: '+str(path))
@@ -43,9 +43,6 @@ def manifest(records, *, native_image=None, limit=None, selection=None):
                     continue
                 if name in entries and (entries[name]['tier'] == 'verified' or tier == 'trusted'):
                     decision['reason'] = 'another export supplies this body'
-                    continue
-                if name not in entries and limit is not None and len(entries) >= limit:
-                    decision['reason'] = 'staged image limit'
                     continue
                 if name in entries:
                     for old in decisions[:-1]:
@@ -69,12 +66,9 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--native', type=Path,
                         help='identify JIT definitions absent from the optimized native image')
-    parser.add_argument('--limit', type=int, help='initial staged image size; omit for all available original functions')
     parser.add_argument('--selection', type=Path)
     args = parser.parse_args()
-    if args.limit is not None and args.limit <= 0:
-        parser.error('--limit must be positive')
-    entries = manifest(args.records, native_image=args.native, limit=args.limit,
+    entries = manifest(args.records, native_image=args.native,
                        selection=args.selection or args.output.with_suffix('.selection.csv'))
     args.output.write_text(json.dumps(entries, indent=2)+'\n')
 

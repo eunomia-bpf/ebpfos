@@ -74,7 +74,8 @@ static int read_function_members(void)
 
 static unsigned member_tier(const struct function_member *member)
 {
- if (!member->entry || member->entry->fd < 0) return 2;
+ if (!member->entry) return 2;
+ if (member->entry->fd < 0) return member->entry->object->native_error ? 2 : 3;
  return member->entry->tier == BPF_PROG_TIER_TRUSTED ? 1 : 0;
 }
 
@@ -82,7 +83,7 @@ static void entry_receipt(FILE *file, const struct entry *entry)
 {
  fprintf(file, "{\"target\":");json_string(file, entry->target);
  fprintf(file, ",\"program\":");json_string(file, entry->program);
- fprintf(file, ",\"tier\":");json_string(file, entry->fd < 0 ? "native" :
+ fprintf(file, ",\"tier\":");json_string(file, entry->fd < 0 ? entry->object->native_error ? "native" : "pipeline_bug" :
          entry->tier == BPF_PROG_TIER_TRUSTED ? "trusted" : "verified");
  fprintf(file, ",\"context\":{\"program_type\":%u,\"attach_type\":%u,\"flags\":%u,\"attach_btf_id\":%u}",
          entry->program_type, entry->attach_type, entry->program_flags, entry->attach_id);
@@ -99,8 +100,8 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
 {
  FILE *file = fopen(path, "we");
  if (!file) return -errno;
- const char *tiers[] = {"verified", "trusted", "native"};
- size_t counts[3] = {}, loaded[2] = {};
+ const char *tiers[] = {"verified", "trusted", "native", "pipeline_bug"};
+ size_t counts[4] = {}, loaded[2] = {};
  for (size_t i = 0; i < count; ++i) if (entries[i].fd >= 0)
   ++loaded[entries[i].tier == BPF_PROG_TIER_TRUSTED ? 1 : 0];
  fprintf(file, "{\"returncode\":%d,\"linked_entries\":%zu,\"restored_entries\":%zu,"
@@ -127,11 +128,11 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
   }
   fputs("]}", file);i = end;
  }
- fprintf(file, "],\"function_counts\":{\"verified\":%zu,\"trusted\":%zu,\"native\":%zu}}\n",
-         counts[0], counts[1], counts[2]);
+ fprintf(file, "],\"function_counts\":{\"verified\":%zu,\"trusted\":%zu,\"native\":%zu},\"pipeline_bugs\":%zu}\n",
+         counts[0], counts[1], counts[2], counts[3]);
  int result = ferror(file) ? -EIO : 0;
  if (fclose(file) && !result) result = -errno;
- printf("functions\tverified\t%zu\ttrusted\t%zu\tnative\t%zu\n", counts[0], counts[1], counts[2]);
+ printf("functions\tverified\t%zu\ttrusted\t%zu\tnative\t%zu\tpipeline_bugs\t%zu\n", counts[0], counts[1], counts[2], counts[3]);
  return result;
 }
 

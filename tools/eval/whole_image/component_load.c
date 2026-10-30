@@ -66,8 +66,8 @@ int main(int argc, char **argv)
  FILE *result = fopen(path, "w");
  if (!result) return 3;
  fprintf(result, "{\"rc\":%d,\"stage\":\"%s\",\"tier\":\"%s\",\"programs\":%zu,"
-         "\"verifier_log_bytes\":%zu,\"verifier_log_full\":%s}\n",
-         rc, stage, argv[3], count, used, used >= census_log_size-1 ? "true" : "false");
+         "\"verifier_log_bytes\":%zu,\"verifier_log_full\":%s,\"native_error\":%d}\n",
+         rc, stage, argv[3], count, used, used >= census_log_size-1 ? "true" : "false", objects->native_error);
  fclose(result);
  /* Process exit closes all program/map fds. No entry link was created. */
  return 0;

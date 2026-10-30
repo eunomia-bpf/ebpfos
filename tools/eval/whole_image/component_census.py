@@ -108,6 +108,11 @@ def load_verdict(component, verified, trusted, verified_log='', trusted_log=''):
     checks = verdicts(verified_log, verified['rc'] != 0, verifier_failure)
     failed = next((c for c in checks if c['verdict'] == 'rejected'
                    and c['function'] in component['members']), None)
+    if verified['rc'] != 0 and not (trusted and trusted['rc'] == 0):
+        if not (trusted and trusted.get('native_error')):
+            from runtime.link.pipeline import PipelineBug
+            raise PipelineBug('component load failed without a JIT emission verdict: '+
+                              json.dumps(dict(verified=verified, trusted=trusted)))
     tier = 'verified' if verified['rc'] == 0 else 'trusted' if trusted and trusted['rc'] == 0 else 'native'
     failure = None
     if verified.get('outcome') in {'timeout', 'kernel_fault'}:

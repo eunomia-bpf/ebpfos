@@ -2349,9 +2349,9 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | epoch_snapshot.h | [runtime/link/epoch_snapshot.h](../runtime/link/epoch_snapshot.h) | Staged native source adapters supply storage and enumerate live payloads. Every operation here belongs to one stopped transaction. targets are not object references: begin discards them before the next enumeration, and restore is valid o... |
 | source_compatibility.h | [runtime/link/host/source_compatibility.h](../runtime/link/host/source_compatibility.h) | A session retains global and every published view's source effects. Closing a descriptor or changing selection does not retire an object's contract. A named owner may retire only after its code's last kernel lease is gone. Native bodies ... |
 | image.md | [runtime/link/image.md](../runtime/link/image.md) | Documentation: Loading an eBPF image transaction |
-| image.py | [runtime/link/image.py](../runtime/link/image.py) | Prepare the objects, entry plans and compiler frames for one image transaction. |
+| image.py | [runtime/link/image.py](../runtime/link/image.py) | Package compiler outputs and prepare shared entry plans using the common emitter and ELF frame reader. |
 | image_contracts.py | [runtime/link/image_contracts.py](../runtime/link/image_contracts.py) | Run shared compiler contract passes before component entry packaging. |
-| image_link.c | [runtime/link/image_link.c](../runtime/link/image_link.c) | Load image objects with their section-defined contexts, attempt verification, retain trusted-tier results and publish one entry transaction. |
+| image_link.c | [runtime/link/image_link.c](../runtime/link/image_link.c) | Load source-context objects through verification, trusted retry and the upstream JIT; publish live entries and supply the AOT export loader. |
 | image_native.py | [runtime/link/image_native.py](../runtime/link/image_native.py) | List every native source member and its reason in a prepared image. |
 | image_rebuild.py | [runtime/link/image_rebuild.py](../runtime/link/image_rebuild.py) | Recompile a source failure class and prepare the complete image transaction. |
 | image_source.py | [runtime/link/image_source.py](../runtime/link/image_source.py) | Compile source components through the shared compiler and prepare their image transaction. |
@@ -2378,7 +2378,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | ptview.md | [runtime/link/ptview.md](../runtime/link/ptview.md) | Documentation: L8 page-table prototype |
 | resource_lock.py | [runtime/link/resource_lock.py](../runtime/link/resource_lock.py) | Protect a shared output directory from concurrent writers and snapshots. |
 | sdk.py | [runtime/link/sdk.py](../runtime/link/sdk.py) | Headers shared by runtime builders using a frozen Linux SDK. |
-| source_module.py | [runtime/link/source_module.py](../runtime/link/source_module.py) | Build source-effect inputs and native versions from full Linux C units. |
+| source_module.py | [runtime/link/source_module.py](../runtime/link/source_module.py) | Build source-effect and callback inputs; emit callback objects through the shared compiler command implementation. |
 | source_names.py | [runtime/link/source_names.py](../runtime/link/source_names.py) | Resolve a named C cut through its retained Linux archive and Kbuild recipes. |
 | source_populations.py | [runtime/link/source_populations.py](../runtime/link/source_populations.py) | Read nominal private C record populations from configured kernel recipes. |
 | state_admission.c | [runtime/link/state_admission.c](../runtime/link/state_admission.c) | Implement state admission in link. |
@@ -2529,7 +2529,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | build.py | [tools/aot/build.py](../tools/aot/build.py) | Build native and AOT images and retain the actual LTO and non-LTO C inputs, following their saved Kbuild producers. |
 | build_export.py | [tools/aot/build_export.py](../tools/aot/build_export.py) | Build the A1 guest drivers against the producer kernel's own userspace SDK. |
 | capture_sites.py | [tools/aot/capture_sites.py](../tools/aot/capture_sites.py) | Carry the census compiler's bound runtime captures into its AOT manifest. |
-| census.py | [tools/aot/census.py](../tools/aot/census.py) | Prepare original function bodies from shared compiler results for AOT export. |
+| census.py | [tools/aot/census.py](../tools/aot/census.py) | Package shared compiler results with the common emitter and prepare complete AOT export plans. |
 | census_export.py | [tools/aot/census_export.py](../tools/aot/census_export.py) | Admit and export a census in bounded build guests, then join its manifests. |
 | census_report.py | [tools/aot/census_report.py](../tools/aot/census_report.py) | Rank all AOT census failures by the phase that actually refused a body. |
 | census_unit.cpp | [tools/aot/census_unit.cpp](../tools/aot/census_unit.cpp) | Prepare an already lowered census unit for build-time admission and export. |
@@ -2537,7 +2537,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | constant_names.cpp | [tools/aot/constant_names.cpp](../tools/aot/constant_names.cpp) | Identify constants whose source explicitly permits private copies. |
 | constant_pools.py | [tools/aot/constant_pools.py](../tools/aot/constant_pools.py) | Bind address-insignificant source constants to final-image ELF data pools. |
 | elf.py | [tools/aot/elf.py](../tools/aot/elf.py) | Small ELF64 relocatable editor used by the AOT section linker. Uses tools/aot/elf.py for section decoding and preserves NOBITS filtering. |
-| export.py | [tools/aot/export.py](../tools/aot/export.py) | Export a focused source-function batch through the image's verifier and JIT. |
+| export.py | [tools/aot/export.py](../tools/aot/export.py) | Collect production loader and JIT exports; reject failed processes and load errors before publishing a manifest. |
 | frames.py | [tools/aot/frames.py](../tools/aot/frames.py) | Read LLVM's ELF stack-size metadata without starting readelf per unit. |
 | function_sections.cpp | [tools/aot/function_sections.cpp](../tools/aot/function_sections.cpp) | Clang -ffunction-sections does not split explicitly placed kernel bodies. |
 | jit.py | [tools/aot/jit.py](../tools/aot/jit.py) | Finish objects emitted by the image's x86 BPF JIT with native patch tables. |

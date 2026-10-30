@@ -7,6 +7,13 @@ links. `NativeComponent` builds and installs whole-source native exceptions.
 See [the component interface](link/component_version.md) for the version and
 link operations.
 
+Image builds and live replacements share `link/pipeline.py` for compiler
+commands and their outcomes, `link/image.py` for entry plans and compiler
+frames, and `link/image_link.c` for verifier-first loading, trusted retry and
+the upstream JIT. AOT export includes that loader; measurement invokes the
+same compiler and image tools. A preparation failure is a raised pipeline
+error. Only backend or JIT emission failure supplies a native exception.
+
 | Directory | Code |
 |---|---|
 | `link/` | Component versions, entry links, source compatibility and link units. |

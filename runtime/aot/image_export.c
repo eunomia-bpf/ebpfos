@@ -39,11 +39,14 @@ int main(int argc, char **argv)
 		for (size_t i = 0; i < count; i++) {
 			if (entries[i].object != object) continue;
 			fprintf(loads, "%s,%s,%d,%d\n", entries[i].target,
-				rc ? "native" : entries[i].tier == BPF_PROG_TIER_VERIFIED ? "verified" : "trusted",
+				rc ? object->native_error ? "native" : "pipeline_bug" : entries[i].tier == BPF_PROG_TIER_VERIFIED ? "verified" : "trusted",
 				rc, entries[i].verified_error);
 		}
 		fflush(loads);
-		if (rc) { fprintf(stderr, "load %s: %d\n", object->path, rc); result = 1; }
+		if (rc) {
+			fprintf(stderr, "%s: load %s: %d\n", object->native_error ? "JIT failure" : "pipeline bug", object->path, rc);
+			if (!object->native_error) { result = 1; break; }
+		}
 		for (size_t i = 0; i < count; i++) {
 			if (entries[i].object != object) continue;
 			char label[64];

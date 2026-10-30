@@ -8,6 +8,7 @@ import subprocess
 import pytest
 
 from runtime.link.image import prepare
+from runtime.link.pipeline import emit
 from tools.kvm_guest import guest
 
 
@@ -29,8 +30,10 @@ __attribute__((section("component/b"))) int load_b(unsigned long *ctx) { return 
 char LICENSE[] __attribute__((section("license"))) = "GPL";
 ''')
     obj = tmp_path/'tiers.o'
-    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fstack-size-section',
-                    '-c', source, '-o', obj], check=True)
+    ir = tmp_path/'tiers.bc'
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+                    '-c', source, '-o', ir], check=True)
+    emit(tmp_path, ir, obj, codegen='llc-18')
     bundle = tmp_path/'image'
     bundle.mkdir()
     (bundle/'native.json').write_text(json.dumps([dict(members=['native_only'], reason='not lowerable')]))
@@ -62,3 +65,21 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
     assert rejected['verified_error'] < 0 and rejected['rejection']
     assert read('linked.txt') == '308,411,1\n'
     assert read('native.txt') == read('restored.txt') == '8,11,1\n'
+
+
+@pytest.mark.guest
+def test_empty_aot_export_is_valid_without_a_live_publication(request, tmp_path):
+    supplied = os.environ.get('EBPFOS_AOT_EXPORT')
+    if not supplied:
+        pytest.skip('set EBPFOS_AOT_EXPORT to the production AOT exporter')
+    plan = tmp_path/'image.tsv'
+    plan.write_text('')
+    output = request.config.getoption('--guest-results')
+    guest(tmp_path/'guest', output, request.config.getoption('--kernel-image'),
+          {'image_export': Path(supplied), 'image.tsv': plan},
+          'set -e\n/image_export /image.tsv /output/objects\n', 'empty-export',
+          memory_mib=2048, timeout_seconds=180, retire_staging=True)
+    raw = output/'empty-export'
+    assert gzip.decompress((raw/'launch.rc.gz').read_bytes()).strip() == b'0'
+    table = gzip.decompress((raw/'objects/objects.csv.gz').read_bytes()).decode()
+    assert table == 'program,index,function,tier,error,file,bytes\n'

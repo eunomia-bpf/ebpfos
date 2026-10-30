@@ -1,20 +1,19 @@
 """Compile discovered source components for a trusted image transaction.
 
-Source transformations run only in the shared C++ compiler tools. A failed
-component stays native as a whole, including its private members.
+Source transformations run only in the shared C++ compiler tools. Only a BPF
+backend refusal keeps a component native, including its private members.
 The result lists both executable entries and the explicit native exceptions.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
-import os
 from pathlib import Path
 import shutil
-import subprocess
 import tempfile
 
 from .components import Components
 from .image import compile_trusted, prepare
+from .pipeline import BackendFailure, run, stage
 
 
 def compilation_entries(component):
@@ -67,21 +66,22 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
     description = out/'catalog.json'
     description.write_text(json.dumps(catalog.catalog)+'\n')
     extraction = [str(extractor), '--catalog', str(source), str(description), str(work)]
-    (out/'extract.json').write_text(json.dumps(extraction)+'\n')
-    with (out/'extract.log').open('wb') as log:
-        subprocess.run(extraction, env={**os.environ, **(environment or {})},
-                       stdout=log, stderr=subprocess.STDOUT, check=True)
-    shutil.copyfile(work/'source-status.json', out/'source-status.json')
-    extracted_status = {s['index']: s['returncode'] for s in json.loads((out/'source-status.json').read_text())}
+    run(out, 'extract', extraction, environment=environment)
+    with stage(out, 'extract-status'):
+        shutil.copyfile(work/'source-status.json', out/'source-status.json')
+        extracted_status = {s['index']: s['returncode'] for s in json.loads((out/'source-status.json').read_text())}
     def compile_component(item):
+        with stage(out/f'component-{item[0]}', 'compile'):
+            return compile_one(item)
+
+    def compile_one(item):
         ordinal, component = item
         members = component['members']
         directory = out/f'component-{ordinal}'
         directory.mkdir(exist_ok=True)
-        if extracted_status[ordinal]:
-            return [], dict(component=component['id'], members=members,
-                               reason='source extraction refused component',
-                               returncode=extracted_status[ordinal], logs=str(out/'extract.log'))
+        with stage(directory, 'extract'):
+            if extracted_status[ordinal]:
+                raise RuntimeError(f'source extraction failed: {extracted_status[ordinal]}; see {out}/extract.log')
         description = directory/'component.json'
         description.write_text(json.dumps(component)+'\n')
         scratch = work/f'component-{ordinal}'
@@ -93,10 +93,7 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
         compiled, refusal = [], None
         try:
             for step, command in commands:
-                (directory/(step+'.json')).write_text(json.dumps(command)+'\n')
-                with (directory/(step+'.log')).open('wb') as log:
-                    subprocess.run(command, env={**os.environ, **(environment or {})},
-                                   stdout=log, stderr=subprocess.STDOUT, check=True)
+                run(directory, step, command, environment=environment)
             # Live entry discovery does not decide whether source can compile.
             # Boot-only or fully private groups still have their real bodies;
             # make those reachable for compilation and let target resolution
@@ -107,16 +104,16 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
                      for name in names]
             compiled = compile_trusted(roots, scratch, driver=driver, packager=packager,
                                        codegen=codegen, environment=environment)
-        except subprocess.CalledProcessError as error:
+        except BackendFailure as error:
             refusal = dict(component=component['id'], members=members,
-                               reason='compiler refused component', command=list(map(str, error.cmd)),
+                               reason='BPF backend cannot emit component', command=list(map(str, error.cmd)),
                                returncode=error.returncode, logs=str(directory))
         else:
             for entry in compiled:
                 entry['object'] = str(directory/Path(entry['object']).name)
         finally:
             # Keep reusable objects and raw diagnostics; bitcode is scratch.
-            for path in scratch.iterdir():
+            for path in scratch.iterdir() if scratch.exists() else ():
                 if path.suffix != '.bc':
                     shutil.copyfile(path, directory/path.name)
             shutil.rmtree(scratch)
@@ -138,8 +135,8 @@ def prepare_components(catalog, entries, native, out, *, target_resolver=None,
                        image_btf=None, require_all=False):
     """Resolve compiled component entries and prepare one publication.
 
-    Missing native BTF entries leave their entire component native. Other
-    components continue; an update of a shared member still needs every holder.
+    Target lookup supplies optional binding hints, never a native decision.
+    Unresolved targets reach the execution image loader with their source name.
     Compiler outputs can be retained while this final link-preparation step runs.
     """
     out = Path(out).resolve()
@@ -154,28 +151,10 @@ def prepare_components(catalog, entries, native, out, *, target_resolver=None,
             raise ValueError('native target resolution requires the execution image BTF')
         command = [str(target_resolver), str(image_btf), str(out/'programs.json'),
                    str(out/'catalog.json'), str(out/'targets.json')]
-        (out/'targets-command.json').write_text(json.dumps(command)+'\n')
-        with (out/'targets.log').open('wb') as log:
-            result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
-        if result.returncode not in (0, 1):
-            raise subprocess.CalledProcessError(result.returncode, command)
-        resolution = json.loads((out/'targets.json').read_text())
-        unbound = resolution['unbound']
-        if result.returncode and not unbound:
-            raise subprocess.CalledProcessError(result.returncode, command)
-        by_entry = {name: c for c in catalog.list() for name in compilation_entries(c)}
-        refused = {}
-        for row in unbound:
-            component = by_entry[row['source']]
-            refused.setdefault(component['id'], []).append(row)
-        bad_objects = {e['object'] for e in entries
-                       if by_entry[e['target']]['id'] in refused}
-        for component in catalog.list():
-            if component['id'] in refused:
-                native.append(dict(component=component['id'], members=component['members'],
-                    reason='native target resolution refused component',
-                    targets=refused[component['id']], logs=str(out/'targets.log')))
-        entries = [e for e in resolution['entries'] if e['object'] not in bad_objects]
+        run(out, 'targets', command)
+        with stage(out, 'targets-result'):
+            resolution = json.loads((out/'targets.json').read_text())
+            entries = resolution['entries']
     (out/'native.json').write_text(json.dumps(native, indent=2)+'\n')
     (out/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
     if require_all and native:

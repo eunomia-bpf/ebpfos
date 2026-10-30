@@ -11,8 +11,8 @@ import json
 import os
 from pathlib import Path
 import shutil
-import subprocess
 
+from runtime.link.pipeline import BackendFailure, emit, run
 from tools.aot.boot_scope import scopes
 from tools.aot.link import write_tiers
 
@@ -25,12 +25,16 @@ def pin(source, destination):
         shutil.copyfile(source, destination)
 
 
-def reemit(prepared, native, source_sections, codegen, output, jobs=2):
+def reemit(prepared, native, source_sections, codegen, output, jobs=2, selection=None):
     prepared, output = Path(prepared), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
+    for artifact in ('manifest.json',):
+        (output/artifact).unlink(missing_ok=True)
     sections, stages, _ = scopes(native, source_sections)
+    selected = stages['early'] if selection is None else set(selection)
     entries = [entry for entry in json.loads((prepared/'entries.json').read_text())
-               if entry['target'] in stages['early']]
+               if entry['target'] in selected]
+    (output/'entries.json').unlink(missing_ok=True)
 
     def one(original):
         source = Path(original['object']).parent
@@ -38,18 +42,22 @@ def reemit(prepared, native, source_sections, codegen, output, jobs=2):
         folder.mkdir(exist_ok=True)
         for name in ('source.bc', 'load.bc'):
             destination = folder/name
-            if not destination.exists():
-                pin(source/name, destination)
+            original_ir = Path(original['ir']) if name == 'load.bc' and original.get('ir') else source/name
+            if not destination.exists() or not destination.samefile(original_ir):
+                destination.unlink(missing_ok=True)
+                pin(original_ir, destination)
         obj = folder/'program.o'
         # prepare_image_inputs retains compiled.o before binding constants.
         # A retry must replace that input too, without truncating a hard link.
         obj.unlink(missing_ok=True)
         (folder/'compiled.o').unlink(missing_ok=True)
-        command = [str(codegen), '-mtriple=bpf', '-mcpu=v4', '-stack-size-section',
-                   '-filetype=obj', str(folder/'load.bc'), '-o', str(obj)]
-        with (folder/'codegen.log').open('w') as log:
-            rc = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
-                                env={**os.environ, 'TMPDIR': '/var/tmp'}).returncode
+        try:
+            emit(folder, folder/'load.bc', obj, codegen=codegen,
+                 environment={'TMPDIR': '/var/tmp'})
+            rc = 0
+        except BackendFailure as error:
+            rc = error.returncode
+        command = json.loads((folder/'codegen.json').read_text())
         record = dict(id=source.name, function=original['target'], rc=rc, command=command)
         entry = {key: value for key, value in original.items() if key != 'constant_pool'}
         entry['object'] = str(obj)
@@ -79,6 +87,8 @@ def package_class(class_inputs, compiler, native, source_sections, codegen, outp
     """
     class_inputs, output = Path(class_inputs), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
+    (output/'manifest.json').unlink(missing_ok=True)
+    (output/'entries.json').unlink(missing_ok=True)
     _, stages, _ = scopes(native, source_sections)
     entries, records = [], []
     for table in sorted(class_inputs.glob('functions-*.tsv')):
@@ -91,14 +101,10 @@ def package_class(class_inputs, compiler, native, source_sections, codegen, outp
             source, load = folder/'source.bc', folder/'load.bc'
             if not source.exists():
                 pin(class_inputs/index/'types.bc', source)
-            with (folder/'package.log').open('w') as log:
-                rc = subprocess.run([str(compiler), str(source), name, str(load)],
-                                    stdout=log, stderr=subprocess.STDOUT).returncode
-            records.append(dict(id=index, function=name, status='prepared' if rc == 0
-                                else 'package_failed', error=rc))
-            if rc == 0:
-                entries.append(dict(object=str(folder/'program.o'), program='__wk_load_test',
-                                    target=name, tier='auto'))
+            run(folder, 'package', [compiler, source, name, load])
+            records.append(dict(id=index, function=name, status='prepared', error=0))
+            entries.append(dict(object=str(folder/'program.o'), program='__wk_load_test',
+                                target=name, tier='auto'))
     (output/'package-results.json').write_text(json.dumps(records, indent=2)+'\n')
     (output/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
     # Reuse the ordinary emitter and keep the source package in this same
@@ -115,6 +121,8 @@ def main():
     for name in ('native', 'source-sections', 'codegen', 'output'):
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=2)
+    parser.add_argument('--selection', type=Path,
+                        help='repair a complete named class, including permanent functions')
     args = parser.parse_args()
     sections = json.loads(args.source_sections.read_text())
     if args.class_inputs:
@@ -123,7 +131,9 @@ def main():
         package_class(args.class_inputs, args.compiler, args.native, sections,
                       args.codegen.resolve(), args.output)
     else:
-        reemit(args.prepared, args.native, sections, args.codegen.resolve(), args.output, args.jobs)
+        selection = {row['function'] for row in json.loads(args.selection.read_text())} if args.selection else None
+        reemit(args.prepared, args.native, sections, args.codegen.resolve(), args.output, args.jobs,
+               selection=selection)
 
 
 if __name__ == '__main__':

@@ -3,12 +3,82 @@ import subprocess
 import json
 import csv
 import gzip
+from pathlib import Path
 
 import pytest
 
 from tests.toolchain import build
 from tools.aot.frames import frames
 from tools.aot.census import prepare
+
+
+def test_aot_plan_keeps_the_production_target_binding(tmp_path):
+    from tools.aot.prepare import prepare as prepare_export
+    source, output = tmp_path/'source', tmp_path/'export'
+    source.mkdir()
+    (source/'entries.json').write_text(json.dumps([
+        dict(object=str(source/'body.o'), program='entry', target='body')]))
+    (source/'image.tsv').write_text('body.o\tentry\tbody\ttrusted\tframes.tsv\t123\n')
+    prepare_export(source, output)
+    assert (output/'image.tsv').read_text() == 'body.o\tentry\tbody\tauto\tframes.tsv\t123\n'
+
+
+def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
+    source = tmp_path/'native.c'
+    source.write_text('long boot(long x) { return x + 17; }\n')
+    native = tmp_path/'native.o'
+    subprocess.run(['clang-18', '-c', source, '-o', native], check=True)
+    compiled, output = tmp_path/'compiled', tmp_path/'prepared'
+    (compiled/'7').mkdir(parents=True)
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm', '-c',
+                    source, '-o', compiled/'7/lowered.bc'], check=True)
+    (compiled/'compilation.json').write_text(json.dumps([
+        dict(id='7', function='boot', stage='compiled'),
+        dict(id='8', function='backend_failure', stage='codegen')]))
+    logs = compiled/'8/logs'
+    logs.mkdir(parents=True)
+    (logs/'codegen.gz').write_bytes(gzip.compress(b'{"rc":8,"argv":["bpf-codegen"]}\nbody emission failed'))
+    prepare(compiled, native, output, build('../aot/census_unit.cpp'),
+            Path('/usr/bin/llc-18'))
+    entries = json.loads((output/'entries.json').read_text())
+    assert [entry['target'] for entry in entries] == ['boot']
+    assert (output/'7/source.bc').read_bytes() == (compiled/'7/lowered.bc').read_bytes()
+    assert (output/'export/files.json').is_file()
+
+
+def test_source_pass_failure_cannot_publish_a_partial_rung(tmp_path):
+    source = tmp_path/'native.c'
+    source.write_text('int boot(void) { return 17; }\n')
+    subprocess.run(['clang-18', '-c', source, '-o', tmp_path/'native.o'], check=True)
+    compiled, output = tmp_path/'compiled', tmp_path/'prepared'
+    compiled.mkdir(); output.mkdir()
+    (compiled/'compilation.json').write_text(json.dumps([
+        dict(id='7', function='boot', stage='assembly')]))
+    (output/'entries.json').write_text('[]\n')
+    with pytest.raises(RuntimeError, match='before backend emission'):
+        prepare(compiled, tmp_path/'native.o', output, tmp_path/'unused', tmp_path/'unused')
+    assert not (output/'entries.json').exists()
+
+
+@pytest.mark.parametrize('returncode', [1, 3, 5, 124, -9])
+def test_codegen_stage_bug_is_not_an_all_native_image(tmp_path, returncode):
+    from runtime.link.pipeline import PipelineBug
+    source = tmp_path/'native.c'
+    source.write_text('int boot(void) { return 17; }\n')
+    subprocess.run(['clang-18', '-c', source, '-o', tmp_path/'native.o'], check=True)
+    compiled, output = tmp_path/'compiled', tmp_path/'prepared'
+    logs = compiled/'7/logs'
+    logs.mkdir(parents=True)
+    (compiled/'compilation.json').write_text(json.dumps([
+        dict(id='7', function='boot', stage='codegen')]))
+    (logs/'codegen.gz').write_bytes(gzip.compress(json.dumps(
+        dict(rc=returncode, argv=['bpf-codegen'])).encode()+b'\nraw error'))
+    output.mkdir()
+    (output/'entries.json').write_text('[]\n')
+    with pytest.raises(PipelineBug):
+        prepare(compiled, tmp_path/'native.o', output, tmp_path/'unused', tmp_path/'unused')
+    assert not (output/'entries.json').exists()
+    assert not (output/'manifest.json').exists()
 
 
 def test_packaging_bug_retains_diagnostics_without_publishing_partial_image(tmp_path):

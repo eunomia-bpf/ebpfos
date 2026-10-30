@@ -1,6 +1,9 @@
-"""The source pipeline keeps component failures native and packages one transaction."""
+"""Backend refusal is native; preparation failures are raised pipeline bugs."""
 import json
 import subprocess
+
+import pytest
+from runtime.link.pipeline import PipelineBug
 
 from runtime.link.components import Components
 from runtime.link.image_source import compile_components
@@ -15,7 +18,7 @@ def test_source_components_transaction(tmp_path):
     ir = tmp_path/'source.bc'
     subprocess.run(['clang-18', '-g', '-O2', '-fno-inline', '-emit-llvm', '-c', source, '-o', ir], check=True)
     components = [dict(id='function:'+name, members=[name], entry_points=[name], replaceable=True)
-                  for name in ('native', 'entry', 'missing')]
+                  for name in ('native', 'entry')]
     components.append(dict(id='function:holder', root_function='holder',
                            members=['holder', 'native'], entry_points=[], replaceable=False))
     lower = build('plan/x86_ir_pass.cpp', plugin=True)
@@ -28,12 +31,11 @@ def test_source_components_transaction(tmp_path):
         packager=build('component_link/native_component.cpp'), jobs=2)
     assert [e['target'] for e in entries] == ['native', 'entry', 'holder']
     assert len({e['object'] for e in entries}) == 3
-    assert [e['members'] for e in native] == [['missing']]
+    assert not native
     assert len((output/'image.tsv').read_text().splitlines()) == 3
     assert json.loads((output/'catalog.json').read_text())['components'][-1]['entry_points'] == []
     assert json.loads((output/'entries.json').read_text()) == entries
     assert not list(output.glob('component-*/*.bc'))
-    assert 'missing source member' in (output/'extract.log').read_text()
     # The entry object calls the separate native entry. It does not retain a
     # private copy of that other component's body or an added call adapter.
     symbols = subprocess.check_output(['llvm-nm-18', entries[1]['object']], text=True)
@@ -102,7 +104,7 @@ def test_shared_member_republishes_all_private_holders(tmp_path):
     assert len(compiled) == 2 and not native
     # A real missing source body still cannot publish a partial update.
     components[1]['members'].append('missing')
-    with pytest.raises(ValueError, match='native or refused holders'):
+    with pytest.raises(PipelineBug, match='extract: pipeline bug'):
         compile_components(Components(dict(components=components)), ir, tmp_path/'refused',
                            changed_members=['shared'], **options)
     assert not (tmp_path/'refused/image.tsv').exists()
@@ -132,7 +134,7 @@ def test_catalog_extraction_preserves_components_across_context_refresh(tmp_path
     assert '"arg:nonnull"' in text and '"loop:kernel_protocol"' in text
 
 
-def test_missing_native_target_refuses_its_whole_component(tmp_path):
+def test_missing_native_target_reaches_the_execution_image(tmp_path):
     import pytest
     from runtime.link.image_source import prepare_components
     image_source = tmp_path/'image.c'
@@ -159,19 +161,18 @@ def test_missing_native_target_refuses_its_whole_component(tmp_path):
     output = inputs(tmp_path/'prepared')
     resolved, native = prepare_components(catalog, entries, [], output,
                                          target_resolver=resolver, image_btf=image)
-    assert [e['target'] for e in resolved] == ['third']
-    assert len(native) == 1 and native[0]['members'] == ['first', 'second']
-    assert native[0]['targets'][0]['source'] == 'second'
-    assert native[0]['targets'][0]['reason'] == 'native BTF entry missing'
-    assert len((output/'image.tsv').read_text().splitlines()) == 1
-    assert json.loads((output/'native.json').read_text()) == native
-    with pytest.raises(ValueError, match='native or refused holders'):
-        prepare_components(catalog, entries, [], inputs(tmp_path/'update'),
+    assert [e['target'] for e in resolved] == ['first', 'second', 'third']
+    assert not native
+    assert len((output/'image.tsv').read_text().splitlines()) == 3
+    assert json.loads((output/'targets.json').read_text())['unbound'][0]['source'] == 'second'
+    resolved, native = prepare_components(catalog, entries, [], inputs(tmp_path/'update'),
                            target_resolver=resolver, image_btf=image, require_all=True)
-    assert not (tmp_path/'update/image.tsv').exists()
-    with pytest.raises(subprocess.CalledProcessError):
+    assert not native and len(resolved) == 3
+    with pytest.raises(PipelineBug, match='targets: pipeline bug'):
         prepare_components(catalog, entries, [], inputs(tmp_path/'bad-image'),
                            target_resolver=resolver, image_btf=tmp_path/'absent.btf')
+    error = json.loads((tmp_path/'bad-image/targets.pipeline-bug.json').read_text())
+    assert error['outcome'] == 'pipeline_bug' and error['returncode'] != 0
 
 
 def test_private_abi_inventory_selects_all_holders_and_excludes_entries(tmp_path):

@@ -43,6 +43,7 @@ int main(int argc,char **argv) {
       if(symbols!=definitions.end())for(auto &name:symbols->second)names.push_back(name);
       unbound.push_back(json::Object{{"source",source->str()},{"native_definitions",std::move(names)},
           {"reason",ids.empty()?"native BTF entry missing":"native BTF entry ambiguous"}});
+      auto record=*entry;resolved.push_back(std::move(record));
       continue;
     }
     // Only the execution image can decide import relocation and ABI
@@ -50,8 +51,7 @@ int main(int argc,char **argv) {
     auto record=*entry;record["source_function"]=source->str();record["target"]=target;
     record["target_btf_id"]=int64_t(ids.front());resolved.push_back(std::move(record));
   }
-  bool incomplete=!unbound.empty();
   std::error_code error;raw_fd_ostream output(argv[4],error);if(error)return 2;
   output<<json::Value(json::Object{{"entries",std::move(resolved)},{"unbound",std::move(unbound)}})<<'\n';
-  return incomplete?1:0;
+  return 0;
 }

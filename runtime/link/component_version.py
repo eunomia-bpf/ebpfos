@@ -180,8 +180,9 @@ class ComponentVersion:
         subprocess.run(['python3', ROOT/'tools/compiler.py', 'component-link',
                         'build-native-component', tool], check=True)
         subprocess.run([tool, '--ir', catalog, Path(ir).resolve(), work/'component.bc'], check=True)
-        subprocess.run(['llc-18', '-march=bpf', '-mcpu=v3', '-filetype=obj', *codegen_flags,
-                        work/'component.bc', '-o', out], check=True)
+        from .pipeline import emit, codegen_flags as target_flags
+        emit(work, work/'component.bc', out, codegen='llc-18',
+             flags=[*target_flags('v3'), *codegen_flags])
         return out
 
     @classmethod
