@@ -177,3 +177,27 @@ def test_import_constant_formal_symbols_belong_to_the_cut(tmp_path, value):
     for name, path in [('before', before), ('after', after)]:
         subprocess.run(['llvm-extract-18', '--func=entry', path, '-o', tmp_path/(name+'.root.bc')], check=True)
     subprocess.run(['llvm-diff-18', tmp_path/'before.root.bc', tmp_path/'after.root.bc'], check=True)
+
+
+@pytest.mark.parametrize('kind', ['global', 'function'])
+def test_optional_native_import_keeps_source_null_guard(tmp_path, kind):
+    source=tmp_path/'weak.c'
+    source.write_text(('extern long optional __attribute__((weak));\n'
+        'long entry(void){return &optional ? optional : 17;}\n') if kind=='global' else
+        ('extern long optional(void) __attribute__((weak));\n'
+         'long entry(void){return optional ? optional() : 17;}\n'))
+    before,cut=tmp_path/'source.bc',tmp_path/'cut.bc'
+    subprocess.run(['clang-18','-O2','-g','-emit-llvm','-c',source,'-o',before],check=True)
+    plan=tmp_path/'plan.json';plan.write_text(json.dumps(dict(members=['entry'],entry_points=['entry'])))
+    subprocess.run([build('whole_kernel/trusted_component.cpp'),before,plan,cut],check=True)
+    units=tmp_path/'units'
+    subprocess.run([build('whole_kernel/batch_units.cpp'),'--input',cut,'--out',units],check=True)
+    for label,path in [('cut',cut),('unit',units/'0.bc')]:
+        optimized=tmp_path/(label+'.bc')
+        subprocess.run(['opt-18','-passes=default<O2>',path,'-o',optimized],check=True)
+        text=subprocess.check_output(['llvm-dis-18',optimized,'-o','-'],text=True)
+        assert 'extern_weak' in text
+        assert 'icmp' in text and 'null' in text
+        main=tmp_path/'main.c';main.write_text('extern long entry(void);int main(void){return entry()!=17;}\n')
+        subprocess.run(['clang-18',main,optimized,'-o',tmp_path/'check'],check=True)
+        subprocess.run([tmp_path/'check'],check=True)

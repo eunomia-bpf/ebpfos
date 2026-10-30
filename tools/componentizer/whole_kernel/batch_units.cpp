@@ -128,7 +128,8 @@ public:
       materializeBody(*f);
       auto *copy = Function::Create(f->getFunctionType(), GlobalValue::ExternalLinkage,
           f->getAddressSpace(), f->getName(), &unit);
-      copy->copyAttributesFrom(f); copy->setLinkage(GlobalValue::ExternalLinkage);
+      copy->copyAttributesFrom(f); copy->setLinkage(f->hasExternalWeakLinkage() ?
+          GlobalValue::ExternalWeakLinkage : GlobalValue::ExternalLinkage);
       copy->setComdat(nullptr); copy->setSection("");
       if (f->isDeclaration() && f->getSection() == ".ksyms") {
         copy->setSection(f->getSection());
@@ -215,7 +216,8 @@ public:
       // one-definition binding in LLVM linkage while keeping external users:
       // mutable state must neither be privatized nor cloned at component link.
       // Unresolved/replaceable definitions retain their ordinary linkage.
-      copy->setLinkage(g->hasUniqueInitializer() || g->hasWeakODRLinkage() ||
+      copy->setLinkage(g->hasExternalWeakLinkage() ? GlobalValue::ExternalWeakLinkage :
+          g->hasUniqueInitializer() || g->hasWeakODRLinkage() ||
           g->hasLinkOnceODRLinkage() ? GlobalValue::WeakODRLinkage :
           GlobalValue::ExternalLinkage);
       // Declarations also carry source storage contracts (for example an

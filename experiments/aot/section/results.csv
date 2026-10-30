@@ -168,3 +168,9 @@ configured-native-bindings-unit,pass,2.37,results/section/configured-native-bind
 configured-native-bindings-kvm,pass,41.22,results/section/configured-native-bindings-kvm,Address and call controls retain sections and symbolic final relocations through actual upstream JIT.
 native-device-table-map-unit,pass,1.28,results/section/device-symbols-unit.log,Actual object symbol survives the Kbuild system-map transformation.
 native-device-table-kvm,pass,20.85,results/section/device-symbols-kvm,Relinked original native object retains device-table name; actual upstream JIT export and native/AOT address execution comparison pass.
+configured-native-bindings-package,pass,,results/section/configured-native-bindings-package-outcome.log;results/section/configured-native-bindings-pools.log,All retained configured source inputs re-emitted and packaged; old object cache retired while IR and diagnostics remain.
+weak-native-import-initial-unit,failed,,results/section/weak-native-import-unit.log,Initial correction missed declaration normalization after cloning; source null guards still optimized away.
+weak-native-import-unit,pass,16.76,results/section/weak-native-import-unit-final.log,Both extraction paths preserve extern_weak; O2 keeps source guards and native missing-symbol execution passes.
+weak-native-import-initial-kvm,fixture failed,,results/section/weak-native-import-kvm.log,Initial fixture omitted BTF from its native object. No product execution claimed.
+weak-native-call-kvm,failed,,results/section/weak-native-import-kvm-final,Missing weak global path passed; exploratory absent native function call cannot resolve its callable contract.
+weak-native-import-kvm,pass,30.84,results/section/weak-native-import-kvm-guards,"Actual compiler, JIT, sectioned export and native/AOT execution preserve missing weak data and function-address guards. No absent-callee execution claim."

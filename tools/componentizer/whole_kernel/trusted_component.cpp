@@ -36,7 +36,8 @@ public:
     if (auto *function=dyn_cast<Function>(value)) {
       auto *copy=Function::Create(function->getFunctionType(),GlobalValue::ExternalLinkage,
           function->getAddressSpace(),function->getName(),&module);
-      copy->copyAttributesFrom(function);copy->setLinkage(GlobalValue::ExternalLinkage);
+      copy->copyAttributesFrom(function);copy->setLinkage(function->hasExternalWeakLinkage() ?
+          GlobalValue::ExternalWeakLinkage : GlobalValue::ExternalLinkage);
       copy->setComdat(nullptr);copy->setSection("");
       functions.emplace_back(function,copy);return copy;
     }
@@ -45,7 +46,8 @@ public:
           GlobalValue::ExternalLinkage,nullptr,global->getName(),nullptr,
           global->getThreadLocalMode(),global->getAddressSpace());
       copy->copyAttributesFrom(global);copy->setComdat(nullptr);
-      copy->setLinkage(GlobalValue::ExternalLinkage);
+      copy->setLinkage(global->hasExternalWeakLinkage() ?
+          GlobalValue::ExternalWeakLinkage : GlobalValue::ExternalLinkage);
       globals.emplace_back(global,copy);return copy;
     }
     if (auto *alias=dyn_cast<GlobalAlias>(value)) {
@@ -187,7 +189,7 @@ static int extractComponent(Module *source, const json::Object *component, Strin
     }
     function.setSection(".ksyms");function.setDSOLocal(false);
     function.setVisibility(GlobalValue::DefaultVisibility);
-    function.setLinkage(GlobalValue::ExternalLinkage);
+    if (!function.hasExternalWeakLinkage()) function.setLinkage(GlobalValue::ExternalLinkage);
   }
   // CloneModule's cut declarations do not retain a definition's variable DI.
   // Keep the original storage type for the existing BTF storage binder.
@@ -198,7 +200,7 @@ static int extractComponent(Module *source, const json::Object *component, Strin
       global.getDebugInfo(existing);
       if (existing.empty()) for (auto *description:descriptions) global.addDebugInfo(description);
     }
-    global.setLinkage(GlobalValue::ExternalLinkage);
+    if (!global.hasExternalWeakLinkage()) global.setLinkage(GlobalValue::ExternalLinkage);
     global.setVisibility(GlobalValue::DefaultVisibility);global.setDSOLocal(false);
   }
   debug.finalize();

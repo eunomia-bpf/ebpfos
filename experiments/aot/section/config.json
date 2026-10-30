@@ -566,5 +566,18 @@
     "kvm": "results/section/device-symbols-kvm",
     "previous_images": "results/section/native-before-device-symbols.tar.gz",
     "cohort": "Retained native.o and optimized source IR unchanged; relinked native and export guest are exact image copies."
+  },
+  "weak_native_imports": {
+    "modules": [
+      "tools/componentizer/whole_kernel/trusted_component.cpp",
+      "tools/componentizer/whole_kernel/batch_units.cpp"
+    ],
+    "cause": "Source extraction erased extern_weak linkage; optimization then removed the original null guard and export requested a strong absent symbol.",
+    "unit": "results/section/weak-native-import-unit-final.log",
+    "kvm": "results/section/weak-native-import-kvm-guards",
+    "class_source": "/workspaces/SECTION-inputs/weak-import-class/source.bc",
+    "selection": "Every configured native IR function referencing an extern_weak declaration; generic class selection, no named-body exceptions.",
+    "limits": "KVM covers absent weak data and function addresses. An exploratory guarded call to an absent native function remains unable to resolve its callable contract; retained in weak-native-import-kvm-final.",
+    "exporter_refresh": "Shared cac1aee117 already removes unused trusted-root attachment binding. Rebuilt the existing frozen production image exporter; no kernel change."
   }
 }

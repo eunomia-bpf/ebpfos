@@ -682,3 +682,47 @@ int main(void) {
  puts("source constant pool values agree");return 0;
 }
 ''')
+
+
+@pytest.mark.guest
+@pytest.mark.parametrize('kind', ['global', 'function'])
+def test_optional_native_import_keeps_null_guard(request, tmp_path, kind):
+    driver=os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    codegen=os.environ.get('WK_NATIVE_CODEGEN')
+    compiler=os.environ.get('SECTION_SOURCE_COMPILER')
+    if not driver or not codegen or not compiler:
+        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER, WK_NATIVE_CODEGEN and SECTION_SOURCE_COMPILER')
+    from tests.toolchain import build
+    from tools.componentizer.whole_kernel.compile_source import compile_source
+    kernel=request.config.getoption('--kernel-image')
+    output=request.config.getoption('--guest-results')/('weak-'+kind)
+    output.mkdir(parents=True,exist_ok=True)
+    source=tmp_path/'source.c'
+    declaration=('extern unsigned long __section_optional_native __attribute__((weak));\n'
+                 if kind=='global' else
+                 'extern unsigned long __section_optional_native(void) __attribute__((weak));\n')
+    expression=('&__section_optional_native ? __section_optional_native : 17'
+                if kind=='global' else
+                '__section_optional_native ? 23 : 17')
+    source.write_text(declaration+'__attribute__((section(".init.text"),noinline)) '
+        'unsigned long section_weak_import(void){return '+expression+';}\n')
+    native,original,cut,load,obj=(tmp_path/n for n in ('native.o','source.bc','cut.bc','load.bc','program.o'))
+    flags=['clang-18','-O2','-g','-mno-sse','-mno-sse2','-mno-mmx','-mno-80387']
+    subprocess.run([*flags,'-ffunction-sections','-c',source,'-o',native],check=True)
+    subprocess.run([os.environ.get('RT_NATIVE_PAHOLE','pahole'),'-J',native],check=True)
+    subprocess.run([*flags,'-emit-llvm','-c',source,'-o',original],check=True)
+    plan=tmp_path/'component.json'
+    plan.write_text(json.dumps(dict(members=['section_weak_import'],entry_points=['section_weak_import'])))
+    subprocess.run([build('whole_kernel/trusted_component.cpp'),original,plan,cut],check=True)
+    compiled=tmp_path/'compiled'
+    rows=compile_source(cut,compiler,native,compiled,jobs=1)
+    assert all(r['stage']=='compiled' for r in rows)
+    unit=compiled/rows[0]['id']
+    subprocess.run([build('../aot/census_unit.cpp'),unit/'lowered.bc','section_weak_import',load],check=True)
+    subprocess.run([codegen,'-stack-size-section',load,'-o',obj],check=True)
+    entries=export_fixture(tmp_path,output,kernel,driver,native,
+        [dict(object=str(obj),program='__wk_load_test',target='section_weak_import',tier='auto')])
+    linked=tmp_path/'linked.o';link(native,linked,tmp_path/'tiers.csv',replacements=entries)
+    execute_pair(tmp_path,output,kernel,native,linked,
+        '#include <stdio.h>\nextern unsigned long section_weak_import(void);\n'
+        'int main(void){if(section_weak_import()!=17)return 1;puts("optional native import retains source guard");return 0;}\n')
