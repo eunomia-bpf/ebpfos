@@ -1238,5 +1238,9 @@ Recorded 2026-10-30.
 > (STORAGE, SECTION) 这两个先做. 先确保删掉旧的拒绝, 然后去实现机制.
 
 Recorded 2026-10-30.
-- AGENTS.md now requires one codebase with one implementation per function. Agents extend the owning module, never add parallel tools, and list module owners in docs/code-map.md, which CLEANUP writes.
+- AGENTS.md now requires one codebase with one implementation per function. Agents extend the owning module, never add parallel tools, and list module owners in docs/design/code-map.md, which the coordinator keeps. The ONECODE temporary agent finds and merges duplicate modules.
 - STORAGE and SECTION go first, and each first deletes the old refusals on its path.
+
+> 这个是不是开 临时 lane
+
+Recorded 2026-10-30. Duplicate modules are one problem, so the ONECODE temporary agent handles them and stops when done.
