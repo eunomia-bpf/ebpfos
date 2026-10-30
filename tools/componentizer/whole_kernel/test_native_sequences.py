@@ -150,7 +150,11 @@ def test_backend_native_sequences(tmp_path):
                          'accumulator_pair_low', 'accumulator_pair_high',
                          'accumulator_pair_input', 'wide_general_registers',
                          'native_non_gpr_clobbers', 'native_non_gpr_clobbers_intel',
-                         'empty_native_clobbers'}
+                         'empty_native_clobbers', 'vector_value', 'vector_value_intel',
+                         'vector_words', 'float_value', 'double_value',
+                         'fixed_vector_value', 'mmx_value', 'wide_vector_value',
+                         'early_vector_value', 'byte_vector_value', 'zmm_value',
+                         'evex_value', 'repeated_vector_inputs', 'equivalent_vector_inputs'}
     text = lambda name: rows[name]['sections']['.text'].data
     assert text('native_non_gpr_clobbers') == bytes.fromhex('660fefc0')
     assert text('native_non_gpr_clobbers_intel') == text('native_non_gpr_clobbers')
@@ -159,6 +163,21 @@ def test_backend_native_sequences(tmp_path):
     assert rows['empty_native_clobbers']['header'][11:15] == (0, 1, 1, 0)
     assert 'empty_compiler_barrier' not in rows
     assert ordinary['empty_compiler_barrier'] == [(0xb7, 0, 0, 42), (0x95, 0, 0, 0)]
+    assert text('vector_value') == text('vector_value_intel')
+    assert bytes.fromhex('660fd4c0') in text('vector_value')
+    assert bytes.fromhex('660fd4db') in text('fixed_vector_value')
+    assert bytes.fromhex('0f57c0') in text('float_value')
+    assert bytes.fromhex('660f57c0') in text('double_value')
+    assert bytes.fromhex('0fefc0') in text('mmx_value')
+    assert bytes.fromhex('f30f6fca660fd4cb') in text('early_vector_value')
+    assert len(rows['vector_value']['bindings']) == 5
+    assert len(rows['wide_vector_value']['bindings']) == 9
+    assert len(rows['byte_vector_value']['bindings']) == 5
+    assert len(rows['zmm_value']['bindings']) == 17
+    assert len(rows['evex_value']['bindings']) == 5
+    assert len(rows['repeated_vector_inputs']['bindings']) == 20
+    assert len(text('repeated_vector_inputs')) in (5, 6)  # one MOVD and the source NOP
+    assert text('equivalent_vector_inputs') == text('repeated_vector_inputs')
     for name in ('constraint_column_register', 'constraint_column_range'):
         # An invalid immediate in the first column selects the second column
         # for the output too: x86 DX is BPF R3, not the first column's AX/R0.

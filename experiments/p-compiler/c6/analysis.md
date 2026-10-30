@@ -88,6 +88,33 @@ arithmetic in XMM0 and stores both words. The native oracle and JIT invocation
 run inside Linux's FPU context helpers in the test harness. Those helpers are
 test setup; no helper is added to a compiled program or its production caller.
 
+Scalar floating-point and fixed-vector operands now travel through the same
+producer as raw bits in ordinary integer carriers. The BPF target's existing
+split/join hooks pack vector lanes into contiguous words for inline assembly;
+ordinary function ABI decomposition keeps its existing path. Native register
+selection honors fixed registers, ties, early clobbers, clobber aliases and
+coordinated alternatives. Narrow generic bindings use the baseline register
+bank; wider values and explicitly named extended registers retain their source
+instruction requirements. Scalar transfers use native register moves. Wider
+transfers use ordinary private LLVM spill storage, reused across statements.
+All outputs are captured before leaving on either fallthrough or goto edges.
+The JIT, record layout and AOT exporter are unchanged.
+
+Repeated values share a native register and input transfer. LLVM's instruction
+simplifier and transparent bit casts also identify equivalent bit patterns.
+This fixes an observed intermediate object that needlessly used extended
+registers, introducing AVX-512 moves into a source that native LLVM compiled
+with ordinary SSE (`vector-operands-equivalent-disasm-before.log`). That
+intermediate object was not executed. The repaired equivalent-input control
+has the same ordinary move and source NOP as the repeated-input control.
+
+The shared C operand controls keep integer entry/return signatures and enable
+SSE2 for native compilation. They exercise NaN payload bit patterns, packed
+word and byte lanes, a fixed vector register, early clobbers and both goto
+paths. The existing FPU test context covers both native and JIT execution.
+Advanced vector and MMX forms receive object checks, with native Clang source
+acceptance recorded separately; they receive no instruction-execution credit.
+
 Expected native-assembly rejections now use LLVM normal fatal-error reporting.
 The existing codegen driver retains their full diagnostic and returns its
 body-emission status to the shared emitter. The caller removes partial
@@ -114,6 +141,9 @@ without requiring a symbol table. This rule covers native and compiled inputs.
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| Floating-point/vector bit carriers, packed byte lanes, fixed/wide bindings and repeated/equivalent inputs | Pass | `results/asm/vector-operands-alias-unit.log` |
+| Shared C scalar bit patterns, vector arithmetic, early clobbers and both goto paths | Match; full memory, saved registers, IRQ and unload pass | `results/asm/vector-operands-complete-kvm/run/` |
+| Advanced vector native C acceptance | Accepted; object checks only | `results/asm/vector-operands-native-wide.json` |
 | Non-GPR native clobbers, Intel/AT&T bytes, mixed-case GPR effects and empty barrier classification | Pass | `results/asm/non-gpr-clobber-patch-unit.log` |
 | Packed native vector arithmetic and full-width memory stores, with source FPU context supplied by the test harness | Match; saved registers, IRQ and unload pass | `results/asm/non-gpr-clobber-patch-kvm/run/` |
 | Native named stack/frame registers, assembly relations and full-width self writes | Match; memory, saved registers, IRQ and unload pass | `results/asm/named-register-kvm-corrected/run/` |
@@ -206,12 +236,19 @@ assembly, concurrent ordering, whole-function closures or whole-image coverage.
 The program bodies are trusted eBPF. MEASURE alone measures the configured image;
 this report makes no coverage claim.
 
-The backend still diagnoses SSA operands outside its integer register ABI,
-including values requiring vector and floating-point register classes.
-Non-GPR clobber declarations need no such values and now use native MC.
-Only baseline SSE instructions execute in the focused vector control; the
-other native clobber families receive object checks, not instruction execution
-credit. The source's FPU context discipline remains required, as in native
+Floating-point and vector asm values are carried as bits, without ordinary
+floating-point arithmetic lowering or a new SSE function-entry ABI. The x87
+stack constraints and scalable vectors remain separate backend limitations.
+LLVM may still fail to allocate a carrier group; this is an actual backend
+decision. The first vector-word trial exposed the difference between lane
+expansion and packed words (`vector-operands-unit.log`); the target split/join
+rule fixes it for every lane width. The saved patch rebuild and subsequent
+equivalent-input incremental rebuild pass. Raw build logs are
+`vector-operands-final-build.log` and `vector-operands-alias-build.log`.
+Only baseline SSE executes in the operand controls; advanced vector and MMX
+forms receive object checks, not instruction-execution credit. Arbitrary FPU
+rounding/exception behavior and mixed x87/MMX contexts are not tested. The
+source's FPU context discipline remains required, as in native
 Linux; the compiler adds no context helper. LLVM decides whether it
 can assign a register group; the native accumulator pair has its architectural
 RAX/RDX shape. The focused wide controls use native-accepted 128-bit integers.
@@ -245,6 +282,12 @@ Wide integer bindings and ordered accumulator pairs pass focused object controls
 and the rebuilt-patch native comparison in `results/asm/wide-pair-patch-kvm/`.
 Native non-GPR clobbers pass the saved patch rebuild and object controls plus
 the real vector/memory comparison in `results/asm/non-gpr-clobber-patch-kvm/`.
+Scalar/vector operand carriers pass focused unit checks and the native
+comparison in `results/asm/vector-operands-complete-kvm/`. The new observations
+are in [operand-results.csv](operand-results.csv), using the existing runner's
+CSV option; the earlier [results.csv](results.csv) stays below its file-size
+rule. Superseded compiler-source and old memory-control build outputs under
+this lane's input directory were removed; cited raw results remain intact.
 The [backend-outcome PoC](../c5-backend-outcomes/analysis.md) also records the
 repaired ordinary rejection of unsupported custom operations.
 

@@ -55,7 +55,15 @@ empty architectural-clobber statements; ordinary empty compiler barriers remain
 BPF. The saved patch rebuild, object controls and real packed-vector/full-memory
 comparison pass in `results/asm/non-gpr-clobber-patch-kvm/`. The test harness
 supplies Linux's FPU context for both oracles; no production helper is inserted.
-Vector/floating-point SSA operands remain a separate actual backend limit.
+Scalar floating-point and fixed-vector asm operands now use packed integer
+carriers and the existing native sequence. Fixed registers, ties, early
+clobbers, byte lanes and both goto paths pass unit/native KVM controls in
+`results/asm/vector-operands-complete-kvm/`. Wider/MMX/extended bindings have
+object checks, not execution credit. Ordinary function ABI decomposition is
+unchanged; x87 stack constraints and scalable vectors remain backend limits.
+The equivalent-input fix avoids needless extended registers and ISA changes;
+its raw object diagnostic was not executed. New runner extracts are in
+`operand-results.csv` so the earlier CSV remains within its file-size rule.
 
 Storage references now belong to STORAGE. After inline-assembly integration,
 COMPILER works remaining actual backend failure classes using MEASURE records;

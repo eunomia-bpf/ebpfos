@@ -81,6 +81,12 @@ synthetic save. Empty architectural clobbers also take the native route;
 ordinary empty compiler barriers retain their existing form. Source FPU and
 machine-state context obligations remain the same as in native code.
 
+Scalar floating-point and fixed-vector asm operands use packed integer bit
+carriers through LLVM's existing split/join hooks. Fixed native registers,
+ties, early clobbers and repeated/equivalent inputs retain their constraints.
+Wider transfers use ordinary LLVM spill space, with captures on every goto
+exit. This changes neither the function-entry ABI nor the native record layout.
+
 Coordinated constraint alternatives select one column for the whole statement,
 using the actual immediate ranges and register or memory operands. The scalar `A`, `Q` and
 `R` constraints use LLVM register classes for the mapped accumulator choices,

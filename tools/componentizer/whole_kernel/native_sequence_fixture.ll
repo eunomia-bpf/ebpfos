@@ -305,3 +305,129 @@ define i64 @empty_compiler_barrier() {
  call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"()
  ret i64 42
 }
+
+define void @vector_value(ptr %input,ptr %output) {
+ %v=load <2 x i64>,ptr %input
+ %r=call <2 x i64> asm sideeffect "paddq $1,$0", "=x,0"(<2 x i64> %v)
+ store <2 x i64> %r,ptr %output
+ ret void
+}
+define void @vector_value_intel(ptr %input,ptr %output) {
+ %v=load <2 x i64>,ptr %input
+ %r=call <2 x i64> asm sideeffect inteldialect "paddq $0,$1", "=x,0"(<2 x i64> %v)
+ store <2 x i64> %r,ptr %output
+ ret void
+}
+define void @vector_words(ptr %input,ptr %output) {
+ %v=load <4 x i32>,ptr %input
+ %r=call <4 x i32> asm sideeffect "pxor $1,$0", "=x,0"(<4 x i32> %v)
+ store <4 x i32> %r,ptr %output
+ ret void
+}
+define void @float_value(ptr %input,ptr %output) {
+ %v=load float,ptr %input
+ %r=call float asm sideeffect "xorps $1,$0", "=x,0"(float %v)
+ store float %r,ptr %output
+ ret void
+}
+define void @double_value(ptr %input,ptr %output) {
+ %v=load double,ptr %input
+ %r=call double asm sideeffect "xorpd $1,$0", "=x,0"(double %v)
+ store double %r,ptr %output
+ ret void
+}
+define void @fixed_vector_value(ptr %input,ptr %output) {
+ %v=load <2 x i64>,ptr %input
+ %r=call <2 x i64> asm sideeffect "paddq $1,$0", "={xmm3},0"(<2 x i64> %v)
+ store <2 x i64> %r,ptr %output
+ ret void
+}
+define void @mmx_value(ptr %input,ptr %output) {
+ %v=load <2 x i32>,ptr %input
+ %r=call <2 x i32> asm sideeffect "pxor $1,$0", "=y,0"(<2 x i32> %v)
+ store <2 x i32> %r,ptr %output
+ ret void
+}
+define void @wide_vector_value(ptr %input,ptr %output) {
+ %v=load <4 x i64>,ptr %input
+ %r=call <4 x i64> asm sideeffect "vpaddq $1,$0,$0", "=x,0"(<4 x i64> %v)
+ store <4 x i64> %r,ptr %output
+ ret void
+}
+define void @early_vector_value(ptr %left,ptr %right,ptr %output) {
+ %a=load <2 x i64>,ptr %left
+ %b=load <2 x i64>,ptr %right
+ %r=call <2 x i64> asm sideeffect "movdqu $1,$0; paddq $2,$0", "=&x,x,x,~{xmm0}"(<2 x i64> %a,<2 x i64> %b)
+ store <2 x i64> %r,ptr %output
+ ret void
+}
+define void @byte_vector_value(ptr %input,ptr %output) {
+ %v=load <16 x i8>,ptr %input
+ %r=call <16 x i8> asm sideeffect "paddb $1,$0", "=x,0"(<16 x i8> %v)
+ store <16 x i8> %r,ptr %output
+ ret void
+}
+define void @zmm_value(ptr %input,ptr %output) {
+ %v=load <8 x i64>,ptr %input
+ %r=call <8 x i64> asm sideeffect "vpaddq $1,$0,$0", "=v,0"(<8 x i64> %v)
+ store <8 x i64> %r,ptr %output
+ ret void
+}
+define void @evex_value(ptr %input,ptr %output) {
+ %v=load <2 x i64>,ptr %input
+ %r=call <2 x i64> asm sideeffect "vpxorq $1,$0,$0", "={xmm31},0"(<2 x i64> %v)
+ store <2 x i64> %r,ptr %output
+ ret void
+}
+
+define void @repeated_vector_inputs(ptr %input) {
+ %v=load float,ptr %input
+ call void asm sideeffect "nop", "x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x"(float %v,float %v,float %v,float %v,float %v,float %v,float %v,float %v,float %v,float %v,float %v,float %v,float %v,float %v,float %v,float %v,float %v,float %v,float %v,float %v)
+ ret void
+}
+
+define void @equivalent_vector_inputs(ptr %input) {
+ %bits=load i32,ptr %input
+ %a0=add i32 %bits,0
+ %v0=bitcast i32 %a0 to float
+ %a1=add i32 %bits,0
+ %v1=bitcast i32 %a1 to float
+ %a2=add i32 %bits,0
+ %v2=bitcast i32 %a2 to float
+ %a3=add i32 %bits,0
+ %v3=bitcast i32 %a3 to float
+ %a4=add i32 %bits,0
+ %v4=bitcast i32 %a4 to float
+ %a5=add i32 %bits,0
+ %v5=bitcast i32 %a5 to float
+ %a6=add i32 %bits,0
+ %v6=bitcast i32 %a6 to float
+ %a7=add i32 %bits,0
+ %v7=bitcast i32 %a7 to float
+ %a8=add i32 %bits,0
+ %v8=bitcast i32 %a8 to float
+ %a9=add i32 %bits,0
+ %v9=bitcast i32 %a9 to float
+ %a10=add i32 %bits,0
+ %v10=bitcast i32 %a10 to float
+ %a11=add i32 %bits,0
+ %v11=bitcast i32 %a11 to float
+ %a12=add i32 %bits,0
+ %v12=bitcast i32 %a12 to float
+ %a13=add i32 %bits,0
+ %v13=bitcast i32 %a13 to float
+ %a14=add i32 %bits,0
+ %v14=bitcast i32 %a14 to float
+ %a15=add i32 %bits,0
+ %v15=bitcast i32 %a15 to float
+ %a16=add i32 %bits,0
+ %v16=bitcast i32 %a16 to float
+ %a17=add i32 %bits,0
+ %v17=bitcast i32 %a17 to float
+ %a18=add i32 %bits,0
+ %v18=bitcast i32 %a18 to float
+ %a19=add i32 %bits,0
+ %v19=bitcast i32 %a19 to float
+ call void asm sideeffect "nop", "v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v"(float %v0,float %v1,float %v2,float %v3,float %v4,float %v5,float %v6,float %v7,float %v8,float %v9,float %v10,float %v11,float %v12,float %v13,float %v14,float %v15,float %v16,float %v17,float %v18,float %v19)
+ ret void
+}

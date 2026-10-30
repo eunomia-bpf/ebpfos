@@ -40,6 +40,12 @@ width describes that part. An indirect memory operand binds its address register
 Flags are input=1, output=2, tied=4, early-clobber=8,
 address=16, fixed-register=32. A tied operand can have both input and output.
 Immediate and symbol operands are already assembled and have no binding row.
+Floating-point and fixed-vector values use bit-pattern carriers in these same
+rows. Vector parts are packed into contiguous integer words, independent of
+the source lane width. The embedded native moves transfer those words to the
+selected SIMD register and capture its outputs on every exit; wider transfers
+use ordinary private LLVM spill storage. These are operand transfers, with no
+change to the record layout or the ordinary function-entry ABI.
 BPF masks use register numbers as bit positions. The mapping is
 `0:rax, 1:rdi, 2:rsi, 3:rdx, 4:rcx, 5:r8, 6:rbx, 7:r13,
 8:r14, 9:r15, 10:rbp, 11:rsp, 12:r9, 14:rbp`. Registers 11/14
