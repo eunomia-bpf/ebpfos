@@ -1,0 +1,5 @@
+check,verdict,seconds,evidence
+current-baseline,expected-unresolved,1.66,results/verifier-f8-readonly-pointer-slots/before-current.log
+current-source-context-unit,pass,16.74,results/verifier-f8-readonly-pointer-slots/unit-current-final.log
+current-kvm,pass,43.55,results/verifier-f8-readonly-pointer-slots/kvm-current-final.log
+current-lean,pass,,results/verifier-f8-readonly-pointer-slots/lean-current.log

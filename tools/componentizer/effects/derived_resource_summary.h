@@ -15,6 +15,8 @@ inline J::Value scopedResource(const J::Value &v,const std::string &unit) {
 // unrecognized class grants no blocking or lifetime capability.
 inline llvm::StringRef resourceKind(const J::Value &v) {
  auto *o=v.getAsObject();auto *t=o?o->getObject("type"):nullptr;
+ // A symbolic borrowed load needs a proved private caller binding.
+ if(o && o->getString("root")=="slot_load")return "unresolved";
  if(t && t->getInteger("pointer_depth").value_or(0)>1)return "unresolved";
  auto record=t?t->getString("record").value_or(""):llvm::StringRef{};
  if(record=="raw_spinlock" || record=="spinlock")return "spin";
@@ -44,6 +46,7 @@ inline std::string resourceIdentity(const J::Value &value,const std::string &uni
   return "global:"+(o->getBoolean("internal").value_or(false)?o->getString("unit").value_or(unit).str()+":"+o->getString("source").value_or("").str()+":":"")+name->str();
  }
  auto part=[&](llvm::StringRef key){auto *v=o->get(key);return v?resourceIdentity(*v,unit):std::string{};};
+ if(root=="slot_load") {auto base=part("base");return base.empty()?"":"load("+base+")";}
  if(root=="member") {
   auto *type=o->getObject("type");
   if(type && type->getBoolean("pointer").value_or(false))return {};
@@ -64,7 +67,9 @@ inline std::string resourceIdentity(const J::Value &value,const std::string &uni
 }
 struct ResourceBindings {
  std::map<int64_t,J::Value> locals;
- std::set<int64_t> stableArguments;
+ std::set<int64_t> stableArguments,readOnlySlots;
+ // Proven private pointer slots retain storage separately from their value.
+ std::map<int64_t,J::Value> slots;
 };
 inline ResourceBindings resourceBindings(const J::Object &cfg) {
  ResourceBindings bindings;
@@ -75,16 +80,35 @@ inline ResourceBindings resourceBindings(const J::Object &cfg) {
    if(auto id=e->getInteger("declaration_id"))if(auto *value=e->get("value"))bindings.locals.emplace(*id,J::Value(*value));
  return bindings;
 }
+inline const J::Value *roundTripOperand(const J::Object &o) {
+ if(o.getString("root")!="unary")return nullptr;
+ auto *operand=o.getObject("operand");if(!operand || operand->getString("root")!="unary")return nullptr;
+ auto operation=o.getString("operation");auto inner=operand->getString("operation");
+ return (operation=="&" && inner=="*") || (operation=="*" && inner=="&")?operand->get("operand"):nullptr;
+}
 // Shared source parameter/local binding. A local ID denotes its Clang
 // declaration, so same-line shadowed names cannot merge resource identities.
 inline J::Value bindResource(const J::Value &v,const J::Array *actuals=nullptr,
- const ResourceBindings *bindings=nullptr,std::set<int64_t> expanding={}) {
+ const ResourceBindings *bindings=nullptr,std::set<int64_t> expanding={},bool address=false) {
  auto *o=v.getAsObject();if(!o)return J::Value(v);
+ auto root=o->getString("root");auto operation=o->getString("operation");
+ if(auto *value=roundTripOperand(*o))return bindResource(*value,actuals,bindings,std::move(expanding),address);
+ if(root=="unary")if(auto *operand=o->getObject("operand")) {
+  if(operation=="&" && bindings && operand->getString("root")=="local")if(auto id=operand->getInteger("declaration_id")) {
+   auto slot=bindings->slots.find(*id);
+   if(slot!=bindings->slots.end()) {
+    if(!expanding.insert(*id).second)return J::Object{{"root","unknown"}};
+    return J::Object{{"root","pointer_slot"},{"type",J::Value(*o->get("type"))},
+     {"value",bindResource(slot->second,nullptr,bindings,std::move(expanding))}};
+   }
+  }
+ }
  if(o->getString("root")=="argument") {
   auto n=o->getInteger("index");
   if(!n || *n<0)return J::Object{{"root","unknown"}};
   auto *type=o->getObject("type");
   if(actuals) {
+   if(address)return J::Object{{"root","unknown"},{"reason","parameter slot is local copied storage"}};
    if(!type || !type->getBoolean("pointer").value_or(false))
     return J::Object{{"root","unknown"},{"reason","argument copy is not caller resource storage"}};
    if(size_t(*n)>=actuals->size())return J::Object{{"root","unknown"}};
@@ -96,7 +120,7 @@ inline J::Value bindResource(const J::Value &v,const J::Array *actuals=nullptr,
   if(bindings && (!type || type->getBoolean("pointer").value_or(false)) && !bindings->stableArguments.count(*n))
    return J::Object{{"root","unknown"},{"reason","source pointer value is not proved stable"}};
  }
- if(bindings && o->getString("root")=="local")if(auto id=o->getInteger("declaration_id")) {
+ if(bindings && !address && o->getString("root")=="local")if(auto id=o->getInteger("declaration_id")) {
   auto found=bindings->locals.find(*id);
   if(found!=bindings->locals.end()) {
    if(!expanding.insert(*id).second)return J::Object{{"root","unknown"},{"reason","cyclic source alias"}};
@@ -105,14 +129,17 @@ inline J::Value bindResource(const J::Value &v,const J::Array *actuals=nullptr,
  }
  J::Object copy(*o);
  for(auto key:{"base","operand","left","right","index_value"})if(auto *part=o->get(key))
-  copy[key]=bindResource(*part,actuals,bindings,expanding);
+  copy[key]=bindResource(*part,actuals,bindings,expanding,root=="unary" && operation=="&" && llvm::StringRef(key)=="operand");
+ if(root=="slot_load")if(auto *base=copy.getObject("base"))if(base->getString("root")=="pointer_slot")
+  if(auto *value=base->get("value"))return J::Value(*value);
+ if(!address && root=="unary" && operation=="*")if(auto *operand=copy.getObject("operand")) {
+  if(operand->getString("root")=="pointer_slot")if(auto *value=operand->get("value"))return J::Value(*value);
+  if(bindings && operand->getString("root")=="argument")if(auto index=operand->getInteger("index"))
+   if(bindings->readOnlySlots.count(*index))return J::Object{{"root","slot_load"},{"type",J::Value(*o->get("type"))},{"base",J::Object(*operand)}};
+ }
  // Builtin address/dereference round trips retain the same source object.
  // A remaining dereference is still a load, not a new ownership token.
- if(copy.getString("root")=="unary")if(auto *operand=copy.getObject("operand"))
-  if(operand->getString("root")=="unary" &&
-     ((copy.getString("operation")=="&" && operand->getString("operation")=="*") ||
-      (copy.getString("operation")=="*" && operand->getString("operation")=="&")))
-   if(auto *value=operand->get("operand"))return J::Value(*value);
+ if(auto *value=roundTripOperand(copy))return J::Value(*value);
  return std::move(copy);
 }
 inline J::Value bindResource(const J::Value &v,const J::Array &actuals) {return bindResource(v,&actuals);}
@@ -177,9 +204,23 @@ inline bool sameScalarStorage(ScalarType a,ScalarType b) {
  return a.bits && a.bits==b.bits && a.storageBits && a.storageBits==b.storageBits && a.boolean==b.boolean &&
   !a.memoryKind.empty() && a.memoryKind==b.memoryKind && a.addressSpace==b.addressSpace;
 }
-inline std::string scalarOrigin(const J::Value &v) {
+inline const J::Object *pointedPointer(const J::Object *type) {
+ auto *p=type?type->getObject("pointer_pointee"):nullptr;
+ return p && p->getBoolean("pointer").value_or(false) && !p->getBoolean("volatile").value_or(false)?p:nullptr;
+}
+inline bool samePointerStorage(const J::Object *a,const J::Object *b) {
+ return a && b && a->getBoolean("pointer").value_or(false) && b->getBoolean("pointer").value_or(false) &&
+  !a->getBoolean("volatile").value_or(false) && !b->getBoolean("volatile").value_or(false) &&
+  a->getInteger("bits").value_or(0)>0 && a->getInteger("bits")==b->getInteger("bits") &&
+  a->getString("unqualified") && a->getString("unqualified")==b->getString("unqualified") &&
+  a->getInteger("address_space")==b->getInteger("address_space") && a->getString("record_source")==b->getString("record_source");
+}
+inline bool sameMemoryStorage(const J::Object *a,const J::Object *b) {
+ return sameScalarStorage(pointedScalar(a),pointedScalar(b)) || samePointerStorage(pointedPointer(a),pointedPointer(b));
+}
+inline std::string storageOrigin(const J::Value &v) {
  auto *o=v.getAsObject();auto *t=o?o->getObject("type"):nullptr;
- if(!t || !t->getBoolean("integer").value_or(false))return {};
+ if(!t || (!t->getBoolean("integer").value_or(false) && !t->getBoolean("pointer").value_or(false)))return {};
  if(o->getString("root")=="local")if(auto id=o->getInteger("declaration_id"))return "local:"+std::to_string(*id);
  if(o->getString("root")=="argument")if(auto id=o->getInteger("index"))return "value_arg:"+std::to_string(*id);
  return {};
@@ -187,7 +228,7 @@ inline std::string scalarOrigin(const J::Value &v) {
 inline std::string directPointerOrigin(const J::Value &v) {
  auto *o=v.getAsObject();auto *t=o?o->getObject("type"):nullptr;if(!t || !t->getBoolean("pointer").value_or(false))return {};
  if(o->getString("root")=="argument")if(auto id=o->getInteger("index"))return "pointer:"+std::to_string(*id);
- if(o->getString("root")=="unary" && o->getString("operation")=="&")if(auto *value=o->get("operand"))return scalarOrigin(*value);
+ if(o->getString("root")=="unary" && o->getString("operation")=="&")if(auto *value=o->get("operand"))return storageOrigin(*value);
  return {};
 }
 // Captured integer reads/update results carry values, not the address used
@@ -196,7 +237,7 @@ inline std::set<std::string> pointerOrigins(const J::Value &v) {
  std::set<std::string> found;
  std::function<void(const J::Value &)> visit=[&](const J::Value &value) {
   if(auto *a=value.getAsArray()){for(auto &x:*a)visit(x);return;}
-  auto *o=value.getAsObject();if(!o || o->getString("root")=="scalar_read" || o->getString("root")=="scalar_update")return;
+  auto *o=value.getAsObject();if(!o || o->getString("root")=="scalar_read" || o->getString("root")=="scalar_update" || o->getString("root")=="slot_load")return;
   auto origin=directPointerOrigin(value);if(!origin.empty())found.insert(origin);
   for(auto &[key,x]:*o)if(key!="type")visit(x);
  };
@@ -204,7 +245,7 @@ inline std::set<std::string> pointerOrigins(const J::Value &v) {
 }
 inline bool opaquePointerValue(const J::Value &v) {
  if(auto *a=v.getAsArray()){for(auto &x:*a)if(opaquePointerValue(x))return true;return false;}
- auto *o=v.getAsObject();if(!o || o->getString("root")=="scalar_read" || o->getString("root")=="scalar_update")return false;
+ auto *o=v.getAsObject();if(!o || o->getString("root")=="scalar_read" || o->getString("root")=="scalar_update" || o->getString("root")=="slot_load")return false;
  if(o->getString("root")=="unknown" && o->getString("expression") && !o->getString("constant"))return true;
  for(auto &[key,x]:*o)if(key!="type" && opaquePointerValue(x))return true;
  return false;
@@ -237,27 +278,31 @@ class SourceResources {
  std::vector<ResourceSummary> summaries;
  std::vector<std::set<unsigned>> memoryPointers;
  // A source pointer footprint proves only typed direct accesses/forwarding.
- // Unknown calls, casts, publication and incompatible accesses revoke it.
+ // Integer pointees permit typed access; pointer pointees permit reads only.
+ // Unknown calls, writes to pointer slots, casts and publication revoke it.
  std::set<std::string> memoryEscapes(size_t owner) {
   std::set<std::string> bad;auto *cfg=functions[owner].source->getObject("derived_cfg");
   auto *blocks=cfg?cfg->getArray("blocks"):nullptr;if(!blocks)return bad;
   auto bindings=resourceBindings(*cfg);bool opaque=false;
+  if(auto *parameters=cfg->getArray("parameters"))for(auto index:memoryPointers[owner])
+   if(index<parameters->size() && pointedPointer((*parameters)[index].getAsObject()))bindings.readOnlySlots.insert(index);
   auto forbid=[&](const J::Value &v){auto bound=bindResource(v,nullptr,&bindings);opaque |= opaquePointerValue(bound);auto origins=pointerOrigins(bound);bad.insert(origins.begin(),origins.end());};
   auto all=[&] {
    for(auto index:memoryPointers[owner])bad.insert("pointer:"+std::to_string(index));
-   if(auto *variables=cfg->getArray("scalar_variables"))for(auto &v:*variables)if(auto *o=v.getAsObject())
-    if(auto *value=o->get("value")){auto origin=scalarOrigin(*value);if(!origin.empty())bad.insert(origin);}
+   for(auto key:{"scalar_variables","pointer_variables"})if(auto *variables=cfg->getArray(key))for(auto &v:*variables)if(auto *o=v.getAsObject())
+    if(auto *value=o->get("value")){auto origin=storageOrigin(*value);if(!origin.empty())bad.insert(origin);}
   };
   for(auto &v:*blocks)if(auto *b=v.getAsObject())if(auto *events=b->getArray("events"))for(auto &v:*events)if(auto *e=v.getAsObject()) {
    auto op=e->getString("operation");
    if(op=="load" || op=="store")if(auto *address=e->get("address")) {
-    auto *raw=address->getAsObject();auto *rt=raw?raw->getObject("type"):nullptr;
+    auto bound=bindResource(*address,nullptr,&bindings,{},true);auto *o=bound.getAsObject();bool direct=false;
+    auto *rt=o?o->getObject("type"):nullptr;
     bool pointerRead=op=="load" && rt && rt->getBoolean("pointer").value_or(false) &&
-      (raw->getString("root")=="argument" || raw->getString("root")=="local");
-    auto bound=bindResource(*address,nullptr,&bindings);auto *o=bound.getAsObject();bool direct=false;
+      (o->getString("root")=="argument" || o->getString("root")=="local");
     if(o && o->getString("root")=="unary" && o->getString("operation")=="*")if(auto *pointer=o->get("operand")) {
      auto *p=pointer->getAsObject();auto *type=p?p->getObject("type"):nullptr;
-     direct=!directPointerOrigin(*pointer).empty() && sameScalarStorage(pointedScalar(type),scalarType(o->getObject("type"))) &&
+     direct=!directPointerOrigin(*pointer).empty() && (sameScalarStorage(pointedScalar(type),scalarType(o->getObject("type"))) ||
+       (op=="load" && samePointerStorage(pointedPointer(type),o->getObject("type")))) &&
       !o->getObject("type")->getBoolean("volatile").value_or(false);
     }
     if(!pointerRead && !direct) {
@@ -285,7 +330,7 @@ class SourceResources {
      if(targets.size()==1 && !directPointerOrigin(bound).empty() && memoryPointers[targets[0]].count(j)) {
       auto *target=functions[targets[0]].source->getObject("derived_cfg");auto *parameters=target?target->getArray("parameters"):nullptr;
       auto *p=parameters && j<parameters->size()?(*parameters)[j].getAsObject():nullptr;
-      safe=sameScalarStorage(pointedScalar(a?a->getObject("type"):nullptr),pointedScalar(p));
+      safe=sameMemoryStorage(a?a->getObject("type"):nullptr,p);
      }
      if(!safe)bad.insert(origins.begin(),origins.end());
     }
@@ -300,7 +345,7 @@ class SourceResources {
   for(size_t i=0;i<functions.size();i++) {
    auto *cfg=functions[i].source->getObject("derived_cfg");if(!cfg || !cfg->getBoolean("complete").value_or(false))continue;
    if(auto *parameters=cfg->getArray("parameters"))for(size_t j=0;j<parameters->size();j++)if(auto *p=(*parameters)[j].getAsObject())
-    if(p->getBoolean("stable_pointer").value_or(false) && pointedScalar(p).bits)memoryPointers[i].insert(j);
+    if(p->getBoolean("stable_pointer").value_or(false) && (pointedScalar(p).bits || pointedPointer(p)))memoryPointers[i].insert(j);
   }
   bool changed=true;
   while(changed) {
@@ -310,6 +355,21 @@ class SourceResources {
     for(auto index:before)if(bad.count("pointer:"+std::to_string(index))){memoryPointers[i].erase(index);changed=true;}
    }
   }
+ }
+ ResourceBindings bindingsFor(size_t owner) {
+  auto *cfg=functions[owner].source->getObject("derived_cfg");if(!cfg)return {};
+  auto bindings=resourceBindings(*cfg);auto bad=memoryEscapes(owner);
+  if(auto *parameters=cfg->getArray("parameters"))for(auto index:memoryPointers[owner])
+   if(index<parameters->size() && pointedPointer((*parameters)[index].getAsObject()))bindings.readOnlySlots.insert(index);
+  if(auto *variables=cfg->getArray("pointer_variables"))for(auto &v:*variables)if(auto *o=v.getAsObject())
+   if(o->getBoolean("address_trackable").value_or(false))if(auto *value=o->getObject("value"))if(auto id=value->getInteger("declaration_id"))
+    if(!bad.count(storageOrigin(J::Object(*value))))if(auto *init=o->get("initializer")) {
+     auto *initial=init->getAsObject();
+     if(samePointerStorage(value->getObject("type"),initial?initial->getObject("type"):nullptr)) {
+      bindings.locals.emplace(*id,J::Value(*init));bindings.slots.emplace(*id,J::Value(*init));
+     }
+    }
+  return bindings;
  }
  std::string memoryAddress(size_t owner,const J::Value &address,const ResourceBindings &bindings) {
   auto bound=bindResource(address,nullptr,&bindings);auto direct=scalarCell(scalarExpression(bound,functions[owner].id));
@@ -450,7 +510,7 @@ public:
   std::vector<Binding> calls;
   for(size_t i=0;i<functions.size();i++) {
    auto *cfg=functions[i].source->getObject("derived_cfg");if(!cfg)continue;
-   auto bindings=resourceBindings(*cfg);
+   auto bindings=bindingsFor(i);
    if(auto *blocks=cfg->getArray("blocks"))for(auto &v:*blocks)if(auto *b=v.getAsObject())
     if(auto *events=b->getArray("events"))for(auto &v:*events)if(auto *e=v.getAsObject();e && e->getString("operation")=="call")
      if(auto *actuals=e->getArray("arguments")) {
@@ -500,20 +560,20 @@ public:
   if(!blocks || !cfg->getBoolean("complete").value_or(false)) {
    s.flow.complete=false;s.flow.errors.push_back("source CFG unavailable");status[index]=2;return s;
   }
-  auto bindings=resourceBindings(*cfg);
+  auto bindings=bindingsFor(index);
   s.entry=cfg->getInteger("entry").value_or(-1);
   auto escaped=memoryEscapes(index);
   if(auto *variables=cfg->getArray("scalar_variables"))for(auto &v:*variables)
    if(auto *o=v.getAsObject())if(auto *value=o->get("value"))
     if(o->getBoolean("trackable").value_or(false) ||
-      (o->getBoolean("address_trackable").value_or(false) && !escaped.count(scalarOrigin(*value)))) {
+      (o->getBoolean("address_trackable").value_or(false) && !escaped.count(storageOrigin(*value)))) {
     auto expression=scalarExpression(*value,f.id);auto cell=scalarCell(expression);
     auto *e=expression.getAsObject();auto type=scalarType(e?e->getObject("type"):nullptr);
     if(!cell.empty() && type.bits)s.scalarTypes.emplace(cell,type);
    }
   if(auto *parameters=cfg->getArray("parameters"))for(size_t i=0;i<parameters->size();i++) {
    auto cell=f.id+"/arg:"+std::to_string(i);s.parameters.push_back(s.scalarTypes.count(cell)?cell:"");
-   if(memoryPointers[index].count(i)) {
+   if(memoryPointers[index].count(i) && pointedScalar((*parameters)[i].getAsObject()).bits) {
     auto type=pointedScalar((*parameters)[i].getAsObject());type.borrowed=true;
     auto memory=f.id+"/memory:"+std::to_string(i);s.scalarTypes.emplace(memory,type);s.memoryParameters[i]=memory;
    }
@@ -530,7 +590,7 @@ public:
   if(auto *declared=cfg->getArray("declared_resources"))for(auto &v:*declared) {
    auto *e=v.getAsObject();auto *resource=e?e->get("resource"):nullptr;
    if(!resource){preconditions.push_back({ResourceAction::Unknown,{},{}});continue;}
-   auto a=action(s,e->getString("operation").value_or(""),*resource,f.unit);
+   auto a=action(s,e->getString("operation").value_or(""),bindResource(*resource,nullptr,&bindings),f.unit);
    if(a.kind==ResourceAction::Acquire || a.kind==ResourceAction::Release)postconditions.push_back(a);
    else preconditions.push_back(a);
   }

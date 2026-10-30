@@ -1,0 +1,12 @@
+{
+  "raw": "results/verifier-f8-readonly-pointer-slots",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-readonly-slot-inputs",
+  "selected_source": "/var/tmp/verifier-readonly-current-source",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "kernel_sha256": "4614ffdc4138fe7da7af76978483884c64fff64c3cd4afa57267bd740d58bc0b",
+  "baseline": "before-current.log",
+  "unit": "unit-current-final.log",
+  "kvm": "kvm-current-final.log",
+  "scope": "private automatic pointer storage with dominating initializer and proved typed read-only source footprint; no general reference lifetime or physical context inference"
+}

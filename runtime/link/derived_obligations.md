@@ -133,6 +133,16 @@ unavailable bodies require the existing explicit Native contracts. Integer
 cleanup locals are address-taking candidates, admitted to value facts only
 through the existing private source pointer-use footprint. Copied scalar
 parameters remain local storage without receiving caller resource ownership.
+Private automatic pointer variables can also bind source helpers that only
+read their storage. The same typed pointer-use footprint closes those reads
+and forwarding calls; mutation, publication, incompatible/volatile access and
+unknown calls revoke it. Initializers must dominate explicit uses and actual
+cleanup elements. The binder distinguishes the variable address from its
+pointer value; a borrowed load has no resolved resource kind until a proved
+private caller binding supplies that value. Pointer parameters' copied slots
+and global pointer storage receive no private premise. This adds no storage
+or runtime operation. Conditional resource joins, general pointer returns and
+reference lifetime remain open.
 Unknown cleanup bodies and C++ implicit destructors remain unresolved.
 Unsupported assembly stays unresolved. Missing source-point
 evidence stays unresolved. The producer chooses no code tier.

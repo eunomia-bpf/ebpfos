@@ -57,7 +57,7 @@ inline J::Value protocolValue(const J::Value &v,llvm::StringRef record,bool &opa
  bool scalarStore=op=="store" && address && address->getString("record")==record && t && t->getBoolean("integer").value_or(false);
  J::Object out;
  for(auto &[key,part]:*o) {
-  if(key=="source" || key=="offset" || key=="record_source" || key=="declaration_id" || key=="expression_id" || key=="scalar_variables")continue;
+  if(key=="source" || key=="offset" || key=="record_source" || key=="declaration_id" || key=="expression_id" || key=="scalar_variables" || key=="pointer_variables")continue;
   if(scalarStore && (key=="value" || key=="updated_value" || key=="assignment" || key=="result"))continue;
   out[key]=protocolValue(part,record,opaque);
  }

@@ -444,6 +444,17 @@ overlapping subobjects unresolved. Mixed forms must still expose duplicate
 acquisition, and neither by-value copies nor address spelling grant ownership.
 This metadata identity establishes no pointer lifetime or write authority.
 
+The [read-only pointer-storage controls](../../experiments/formal-f8-readonly-pointer-slots/analysis.md)
+require both stable initialization and a closed read-only source footprint.
+Use the existing pointer-use solver for scalar memory and pointer reads;
+never substitute a pointer's initializer underneath its address. Keep that
+storage separate until a proved load, and substitute caller values once.
+Bare borrowed loads retain unresolved resource kinds, while the caller must
+still supply lock ownership. Initializers must dominate cleanup CFG elements
+as well as explicit uses; casts, mutation, volatile storage and escapes stay
+unresolved. Known pointer identity proves neither target lifetime nor a new
+reference. Conditional resource joins remain a separate obligation.
+
 Immutable callback discovery still needs a dispatch relation. Reuse the existing
 operations-table reader's actual target and bit offset; require matching storage
 layout, qualifiers, configured unit and fixed source prototype before composing
@@ -464,11 +475,11 @@ point. Until its effects are modeled, keep resource flow and memory-user closure
 unresolved and revoke private pointer-use assumptions. The
 [source atomic report](../../experiments/formal-f8-source-atomic-effects/analysis.md)
 separates baseline metadata acceptance from physical execution; no unsafe body
-ran. The earlier pointer-storage draft exposed the same AST omission, but that
-draft's broader pointer binding remains separate and uncommitted.
-That draft's `__atomic_store_n(slot,&other)` control produced false balanced
-metadata which the unchanged checker accepted; no such pointer binding was
-committed. Keep unknown atomic effects explicit instead of trusting a missing event.
+ran. The earlier pointer-storage draft exposed the same AST omission: its
+`__atomic_store_n(slot,&other)` control produced false balanced metadata which
+the unchanged checker accepted. That unsafe intermediate producer was not
+committed. The separate pointer-storage binding now lands with atomic effects
+explicit and unresolved; keep them visible instead of trusting a missing event.
 
 Execution kind and sleep permission are independent fields of the existing
 C/Lean context state. The source serializer formerly hardcoded task entries
