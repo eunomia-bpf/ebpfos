@@ -1,0 +1,10 @@
+check,verdict,seconds,evidence,scope
+old source assertion controls,regressions reproduced,0.90,results/verifier-f8-irq-requirements/before.log;results/verifier-f8-irq-requirements/before-summary.json;results/verifier-f8-irq-requirements/before-checker.log,Disabled assertion unresolved; enabled assertion omitted and its old certificate accepted with IRQ-disabled metadata
+first implementation with nested controls,nested source-point gap reproduced,5.51,results/verifier-f8-irq-requirements/unit.log;results/verifier-f8-irq-requirements/kvm-final.log,Exact nested empty macro marker had no bound CFG point; corrected by expansion ancestry
+initial KVM invocation,no guest executed,3.54,results/verifier-f8-irq-requirements/kvm.log,Outdated test name; corrected before credited guest checks
+first nested guest controls,expected-reason mismatch,19.05,results/verifier-f8-irq-requirements/kvm-nested.log,IRQ test supplied a prefix where helper compares full error text; sleeping marker guest control passes
+production source and summary builds,pass,,results/verifier-f8-irq-requirements/build-source-nested.log;results/verifier-f8-irq-requirements/build-effects.log,Existing shared compiler commands and retained build directory
+source/context unit controls,pass,8.94,results/verifier-f8-irq-requirements/unit-nested.log,Ordered assertions and call requirements; nested macros; branches; loops; all context kinds; state transitions; legacy evidence; unchanged LLVM
+resource-flow unit controls,pass,,results/verifier-f8-irq-requirements/resource-flow.exit,Reachable IRQ requirements retained; unreachable duties absent
+Lean context typing and reached IRQ requirement,pass,,results/verifier-f8-irq-requirements/lean-reached.log;results/verifier-f8-irq-requirements/lean-reached.exit,Lean 4.19.0; source/entry/Native correspondence remain premises
+corrected generated IRQ certificates in KVM,pass,9.32,results/verifier-f8-irq-requirements/kvm-exact.log,Actual C checker; exact wrong-state refusals and saved/transient-state controls

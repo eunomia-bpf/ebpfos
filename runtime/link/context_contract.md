@@ -14,7 +14,10 @@ Saved interrupt flags carry their previous state and must be restored in
 nesting order. An IRQ-shared spinlock additionally requires disabled local
 interrupts throughout ownership. The checker validates every intermediate state,
 so briefly enabling interrupts and disabling them again cannot hide inside a
-balanced block or a Native call. Ordinary spinlocks retain their source protocol.
+balanced block or a Native call. Source IRQ-enabled and IRQ-disabled
+assertions check the state at their original point without changing it. A
+saved-state round trip cannot hide an assertion made in the wrong state.
+Ordinary spinlocks retain their source protocol.
 Lock release, RCU exit and reference release consume a held
 token. A blocking lock or sleeping call additionally needs task or ready boot
 context, enabled interrupts, and no held spinlock or ordinary RCU read scope.
@@ -68,6 +71,11 @@ IRQ-shared lock is held. `checked_inherited_token_continuity` establishes
 the uninterrupted presence of inherited tokens at reached source points.
 Opaque Native contracts promise this continuity as well as their final state;
 their internal implementation remains a source premise.
+`permitted_irq_requirement` establishes the IRQ state required by an assertion;
+`irq_requirement_preserves_state` shows that this metadata duty grants no
+state change. `checked_irq_requirement` gives that condition at every reached
+assertion in a checked graph. Source capture and correspondence remain
+separate premises.
 Native primitive implementations, source coverage, actual entry context,
 resource identity and code-generation correspondence remain premises. The
 theorem does not prove global deadlock freedom, all interrupt nesting protocols

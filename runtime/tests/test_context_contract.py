@@ -94,6 +94,27 @@ def test_reference_lifetime_and_nested_irq_tokens(library):
                             op('restore_irq', 'inner_flags'), op('restore_irq', 'flags')]))
 
 
+@pytest.mark.parametrize('kind,irq', [('task', False), ('task', True),
+    ('softirq', False), ('softirq', True), ('hardirq', True), ('nmi', True), ('boot', False), ('boot', True)])
+def test_irq_assertions_check_the_current_state_without_changing_it(library, kind, irq):
+    for disabled in [False, True]:
+        action = op('require_irqs_disabled' if disabled else 'require_irqs_enabled')
+        data = program([action], before=state(kind, irq=irq, sleepable=kind == 'task'))
+        if irq == disabled:
+            admit(library, data)
+        else:
+            with pytest.raises(OSError, match='interrupts must be'):
+                admit(library, data)
+    admit(library, program([op('save_irq', 'flags'), op('require_irqs_disabled'),
+                            op('restore_irq', 'flags'),
+                            op('require_irqs_disabled' if irq else 'require_irqs_enabled')],
+                           before=state(kind, irq=irq, sleepable=kind == 'task')))
+    with pytest.raises(OSError, match='interrupts must be'):
+        admit(library, program([op('enable_irq' if irq else 'disable_irq'),
+                                op('require_irqs_disabled' if irq else 'require_irqs_enabled'),
+                                op('disable_irq' if irq else 'enable_irq')], before=state(kind, irq=irq, sleepable=kind == 'task')))
+
+
 def test_native_call_contracts_preserve_the_callers_resources(library):
     p = program([op('call', callee=1)])
     initial = p['functions'][0]['before']

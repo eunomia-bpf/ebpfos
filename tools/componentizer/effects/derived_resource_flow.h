@@ -10,7 +10,7 @@
 #include <vector>
 namespace ebpfos::contexts {
 struct ResourceAction {
- enum Kind { Acquire, Release, Require, Exclude, Sleep, Unknown } kind;
+ enum Kind { Acquire, Release, Require, Exclude, Sleep, RequireIrqsDisabled, RequireIrqsEnabled, Unknown } kind;
  std::string resource;
  // A get-reference action requires its parent before acquiring the new token.
  std::string parent;
@@ -31,6 +31,7 @@ struct ResourceFlow {
  std::map<unsigned,std::set<std::string>> before, after;
  std::vector<std::string> errors;
  bool maySleep=false, complete=true;
+ bool requiresIrqsDisabled=false, requiresIrqsEnabled=false;
 };
 inline std::set<std::string> intersection(const std::set<std::string> &a,const std::set<std::string> &b) {
  std::set<std::string> result;
@@ -42,7 +43,8 @@ inline ResourceFlow resourceFlow(const std::vector<ResourceBlock> &blocks,unsign
  for(auto &block:blocks) {
   if(!graph.emplace(block.id,&block).second)result.errors.push_back("duplicate source block");
   for(auto &a:block.actions) {
-   if(a.resource.empty() && a.kind!=ResourceAction::Sleep && a.kind!=ResourceAction::Unknown)
+   if(a.resource.empty() && a.kind!=ResourceAction::Sleep && a.kind!=ResourceAction::Unknown &&
+      a.kind!=ResourceAction::RequireIrqsDisabled && a.kind!=ResourceAction::RequireIrqsEnabled)
     result.errors.push_back("source resource identity unavailable");
    if(!a.resource.empty())result.touched.insert(a.resource);
    if(!a.parent.empty())result.touched.insert(a.parent);
@@ -120,6 +122,8 @@ inline ResourceFlow resourceFlow(const std::vector<ResourceBlock> &blocks,unsign
     if(held.count(a.resource))result.errors.push_back("excluded resource held: "+a.resource);
     break;
    case ResourceAction::Sleep:result.maySleep=true;break;
+   case ResourceAction::RequireIrqsDisabled:result.requiresIrqsDisabled=true;break;
+   case ResourceAction::RequireIrqsEnabled:result.requiresIrqsEnabled=true;break;
    case ResourceAction::Unknown:result.errors.push_back("source effect unresolved");break;
    }
    transferResource(held,a);

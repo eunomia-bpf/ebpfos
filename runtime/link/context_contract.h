@@ -25,7 +25,7 @@ struct rt_context_state {
 enum rt_context_operation {
  RT_CTX_ACQUIRE, RT_CTX_RELEASE, RT_CTX_USE, RT_CTX_GET_REF,
  RT_CTX_SAVE_IRQ, RT_CTX_RESTORE_IRQ, RT_CTX_DISABLE_IRQ, RT_CTX_ENABLE_IRQ,
- RT_CTX_SLEEP, RT_CTX_CALL
+ RT_CTX_SLEEP, RT_CTX_CALL, RT_CTX_REQUIRE_IRQS_DISABLED, RT_CTX_REQUIRE_IRQS_ENABLED
 };
 struct rt_context_step {
  enum rt_context_operation operation;

@@ -27,4 +27,10 @@ int main() {
  auto consumes=resourceFlow({{0,{{A::Release,"borrow",{}}},{}}},0);
  assert(consumes.complete && consumes.required.count("borrow") && consumes.released.count("borrow"));
  assert(consumes.excluded.empty());
+ auto irq=resourceFlow({{0,{{A::RequireIrqsDisabled,{},{}}},{1}},
+                       {1,{{A::RequireIrqsEnabled,{},{}}},{}},
+                       {2,{{A::Unknown,{},{}}},{}}},0);
+ assert(irq.complete && irq.requiresIrqsDisabled && irq.requiresIrqsEnabled && irq.touched.empty());
+ auto unreachable=resourceFlow({{0,{},{}},{1,{{A::RequireIrqsDisabled,{},{}}},{}}},0);
+ assert(unreachable.complete && !unreachable.requiresIrqsDisabled && !unreachable.requiresIrqsEnabled);
 }

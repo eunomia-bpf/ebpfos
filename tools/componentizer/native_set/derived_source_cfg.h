@@ -378,9 +378,16 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
  std::map<size_t,const CFGBlock *> markerBlocks;
  auto matches=[&](SourceLocation point,SourceLocation marker) {
   if(point.isInvalid() || marker.isInvalid())return false;
-  // A call inside an enclosing macro keeps its exact token position. Using
-  // the outermost expansion would move it before earlier lock operations.
-  return marker.isMacroID()?point==marker:c.getSourceManager().getExpansionLoc(point)==marker;
+  auto &sm=c.getSourceManager();
+  if(!marker.isMacroID())return sm.getExpansionLoc(point)==marker;
+  // Keep the exact invocation inside an enclosing macro. An empty nested
+  // diagnostic still contributes CFG points from its own expansion; follow
+  // that expansion chain without merging other tokens of the outer macro.
+  while(point.isMacroID()) {
+   if(point==marker)return true;
+   point=sm.getImmediateExpansionRange(point).getBegin();
+  }
+  return point==marker;
  };
  if(!markers.empty()) {
   for(size_t i=0;i<markers.size();i++) {

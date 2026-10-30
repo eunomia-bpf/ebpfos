@@ -67,6 +67,7 @@ public:
     else if(name=="lockdep_assert_held" || name=="lockdep_assert_held_read" ||
             name=="lockdep_assert_held_write")effect="requires_lock";
     else if(name=="lockdep_assert_irqs_disabled")effect="requires_irqs_disabled";
+    else if(name=="lockdep_assert_irqs_enabled")effect="requires_irqs_enabled";
     else if(name=="lockdep_assert_preemption_disabled")effect="requires_preemption_disabled";
     // A nested diagnostic inherits its enclosing conditional macro. Do not
     // turn GFP-dependent sleepability into an unconditional requirement.

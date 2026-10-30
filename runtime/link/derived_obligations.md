@@ -62,7 +62,10 @@ identity; immediately dereferencing an address does not expose the slot.
 Actual pointer loads, mutations and escaping addresses still need their own
 value-flow evidence. Argument copies and pointer slots do not become lock
 objects. This is address identity, not a pointer lifetime or write grant.
-The producer chooses no code tier.
+IRQ-enabled and IRQ-disabled source assertions retain ordered CFG points and
+propagate through direct calls. Supported summaries keep IRQ state unchanged;
+physical IRQ save/restore still needs its own derivation. Missing source-point
+evidence stays unresolved. The producer chooses no code tier.
 
 Complete supported summaries supply the existing P7 context certificate
 format. The runtime marshals them into the C checker after code loading.

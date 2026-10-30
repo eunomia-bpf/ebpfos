@@ -175,6 +175,31 @@ def test_source_resource_aliases(request, tmp_path, source_alias_contracts):
         {'shadowed': 'original caller context differs'}, 'source-aliases')
 
 
+@pytest.mark.guest
+def test_source_irq_requirements(request, tmp_path, source_sleep_contracts):
+    from runtime.tests.test_context_contract import op, program, state
+    _, _, rows, _ = source_sleep_contracts
+    variants, rejected = {}, {}
+    for row in rows:
+        name = row['name']
+        if name not in {'irq_off', 'irq_on', 'irq_off_forward', 'irq_on_forward',
+                        'irq_off_branch', 'irq_off_loop', 'irq_conflict', 'irq_off_nested', 'irq_on_nested'}:
+            continue
+        assert row['resources']['complete'] and row['resources']['certificates'], name
+        for cert in row['resources']['certificates']:
+            irq = cert['functions'][0]['before']['irq_disabled']
+            label = name+('-off' if irq else '-on')
+            variants[label] = cert
+            if name == 'irq_conflict' or irq != (not name.startswith('irq_on')):
+                rejected[label] = 'interrupts must be enabled' if irq else 'interrupts must be disabled'
+    variants['saved-state'] = program([op('save_irq', 'flags'), op('require_irqs_disabled'),
+                                      op('restore_irq', 'flags'), op('require_irqs_enabled')])
+    variants['transient-enable'] = program([op('enable_irq'), op('require_irqs_disabled'),
+                                           op('disable_irq')], before=state(irq=True))
+    rejected['transient-enable'] = 'interrupts must be disabled'
+    _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'irq-requirements')
+
+
 def _check_context_certificates_in_guest(request, tmp_path, variants, rejected, label):
     from runtime.link.context_contract import certificate
     declarations, checks = [], []

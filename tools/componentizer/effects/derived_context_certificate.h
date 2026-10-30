@@ -37,9 +37,11 @@ inline J::Array contextCertificates(const ResourceSummary &s,unsigned entry,cons
     for(auto &a:b->actions) {
      if(a.kind==ResourceAction::Exclude)continue; // solver checks its absence
      const char *operation=a.kind==ResourceAction::Acquire?"acquire":a.kind==ResourceAction::Release?"release":
-      a.kind==ResourceAction::Require?"use":"sleep";
+      a.kind==ResourceAction::Require?"use":a.kind==ResourceAction::RequireIrqsDisabled?"require_irqs_disabled":
+      a.kind==ResourceAction::RequireIrqsEnabled?"require_irqs_enabled":"sleep";
      J::Object step{{"operation",operation}};
-     if(a.kind!=ResourceAction::Sleep)step["resource"]=a.resource;
+     if(a.kind==ResourceAction::Acquire || a.kind==ResourceAction::Release || a.kind==ResourceAction::Require)
+      step["resource"]=a.resource;
      steps.push_back(std::move(step));
     }
     for(auto next:b->successors)successors.push_back(ids.at(next));

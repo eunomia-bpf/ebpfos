@@ -5,7 +5,8 @@ import errno
 KINDS = ('task', 'softirq', 'hardirq', 'nmi', 'boot')
 RESOURCES = ('spin', 'mutex', 'rcu', 'reference', 'irq_save', 'spin_irq')
 OPERATIONS = ('acquire', 'release', 'use', 'get_ref', 'save_irq', 'restore_irq',
-              'disable_irq', 'enable_irq', 'sleep', 'call')
+              'disable_irq', 'enable_irq', 'sleep', 'call',
+              'require_irqs_disabled', 'require_irqs_enabled')
 
 
 class Resource(C.Structure):

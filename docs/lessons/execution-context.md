@@ -301,3 +301,14 @@ actual address escapes remain unsafe. A remaining dereference is a load,
 not a resource identity. This changes source metadata only and supplies no
 pointer lifetime or write grant. Focused host/KVM checks execute generated
 certificates through the existing C checker, not source or BPF bodies.
+
+The [source IRQ-assertion controls](../../experiments/formal-f8-irq-requirements/analysis.md)
+find that IRQ-disabled assertions stayed unresolved while IRQ-enabled
+assertions disappeared from otherwise complete summaries. Capture both
+existing Linux assertions and carry their duties through source CFGs and
+calls into the same context checker. They check its current state, without
+changing it or assuming that the assertion made it true. An empty nested
+macro still has CFG points from its own expansion; trace exact expansion
+ancestors instead of merging every token in an enclosing macro. Original
+entry facts and opaque Native effects remain premises. Focused KVM checks
+execute the metadata checker, not source assertions or physical IRQ changes.

@@ -155,6 +155,10 @@ class SourceResources {
    };
    for(auto &t:callee.flow.required)bind(t,"require");
    for(auto &t:callee.flow.excluded)bind(t,"exclude");
+   // Supported source effects do not change IRQ state. Keep each assertion
+   // at the call, including requirements inferred through nested callees.
+   if(callee.flow.requiresIrqsDisabled)actions.push_back({ResourceAction::RequireIrqsDisabled,{},{}});
+   if(callee.flow.requiresIrqsEnabled)actions.push_back({ResourceAction::RequireIrqsEnabled,{},{}});
    // Keep all blocking-point permissions without copying the callee CFG.
    // A resource absent at every blocking site may be dropped before the
    // observation. The union retains any site where it is still held.
@@ -223,8 +227,12 @@ public:
     auto *e=v.getAsObject();if(!e){block.actions.push_back({ResourceAction::Unknown,{},{}});continue;}
     auto op=e->getString("operation").value_or("");
     if(op=="call")call(index,*e,s,block.actions,bindings);
-    else if(op=="context")block.actions.push_back({e->getString("effect")=="may_sleep"?
-      ResourceAction::Sleep:ResourceAction::Unknown,{},{}});
+    else if(op=="context") {
+     auto effect=e->getString("effect");
+     block.actions.push_back({effect=="may_sleep"?ResourceAction::Sleep:
+       effect=="requires_irqs_disabled"?ResourceAction::RequireIrqsDisabled:
+       effect=="requires_irqs_enabled"?ResourceAction::RequireIrqsEnabled:ResourceAction::Unknown,{},{}});
+    }
     else if((op=="assembly" && !e->getBoolean("context_preserved").value_or(false)) || op=="implicit_cleanup")block.actions.push_back({ResourceAction::Unknown,{},{}});
     else if(op=="load" || op=="store") {
      s.accesses.push_back(J::Object{{"block",*id},{"action",int64_t(block.actions.size())},{"event",J::Object(*e)}});
@@ -280,8 +288,10 @@ public:
   // function-level marker cannot establish the held resources at that point.
   if(auto *effects=f.source->getArray("effects"))for(auto &v:*effects)if(auto *e=v.getAsObject()) {
    auto effect=e->getString("effect").value_or("");
-   if(effect=="may_sleep" && !cfg->getBoolean("context_markers_complete").value_or(false)) {
-    s.flow.complete=false;s.flow.errors.push_back("sleep obligation has no ordered source point");
+   if(effect=="may_sleep" || effect=="requires_irqs_disabled" || effect=="requires_irqs_enabled") {
+    if(!cfg->getBoolean("context_markers_complete").value_or(false)) {
+     s.flow.complete=false;s.flow.errors.push_back("context obligation has no ordered source point: "+effect.str());
+    }
    }
    else if(effect.starts_with("conditional_") || effect.starts_with("requires_")) {
     s.flow.complete=false;s.flow.errors.push_back("source diagnostic requires ordered resource binding: "+effect.str());
@@ -298,7 +308,8 @@ inline J::Object resourceSummaryJSON(const ResourceSummary &s) {
  for(auto &b:s.blocks) {
   J::Array actions,successors;
   for(auto &a:b.actions)actions.push_back(J::Object{{"operation",a.kind==ResourceAction::Acquire?"acquire":a.kind==ResourceAction::Release?"release":
-   a.kind==ResourceAction::Require?"require":a.kind==ResourceAction::Exclude?"exclude":a.kind==ResourceAction::Sleep?"sleep":"unresolved"},{"resource",a.resource}});
+   a.kind==ResourceAction::Require?"require":a.kind==ResourceAction::Exclude?"exclude":a.kind==ResourceAction::Sleep?"sleep":
+   a.kind==ResourceAction::RequireIrqsDisabled?"require_irqs_disabled":a.kind==ResourceAction::RequireIrqsEnabled?"require_irqs_enabled":"unresolved"},{"resource",a.resource}});
   for(auto n:b.successors)successors.push_back(n);
   auto before=s.flow.before.find(b.id),after=s.flow.after.find(b.id);
   blocks.push_back(J::Object{{"id",b.id},{"actions",std::move(actions)},{"successors",std::move(successors)},
@@ -318,6 +329,7 @@ inline J::Object resourceSummaryJSON(const ResourceSummary &s) {
  }
  return J::Object{{"complete",s.flow.complete},{"required",tokens(s.flow.required)},{"excluded",tokens(s.flow.excluded)},
   {"acquired",tokens(s.flow.acquired)},{"released",tokens(s.flow.released)},{"invalidated",tokens(s.flow.invalidated)},
-  {"may_sleep",s.flow.maySleep},{"blocking_held",tokens(s.blockingHeld)},{"kinds",std::move(kinds)},{"blocks",std::move(blocks)},{"accesses",std::move(accesses)},{"unresolved",std::move(errors)}};
+  {"may_sleep",s.flow.maySleep},{"requires_irqs_disabled",s.flow.requiresIrqsDisabled},{"requires_irqs_enabled",s.flow.requiresIrqsEnabled},
+  {"blocking_held",tokens(s.blockingHeld)},{"kinds",std::move(kinds)},{"blocks",std::move(blocks)},{"accesses",std::move(accesses)},{"unresolved",std::move(errors)}};
 }
 } // namespace ebpfos::contexts

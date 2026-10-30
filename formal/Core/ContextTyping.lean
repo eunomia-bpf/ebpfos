@@ -49,6 +49,7 @@ inductive Primitive where
   | getRef (token parent : Nat)
   | saveIRQ (token : Nat) | restoreIRQ (token : Nat)
   | disableIRQ | enableIRQ | sleep
+  | requireIRQ (off : Bool)
   deriving DecidableEq
 
 def basicPermitted (rs : List Resource) (s : State) : Primitive → Bool
@@ -64,13 +65,14 @@ def basicPermitted (rs : List Resource) (s : State) : Primitive → Bool
       match s.saved with | (top, _) :: _ => top == t | [] => false
   | .disableIRQ | .enableIRQ => true
   | .sleep => sleepAllowed rs s
+  | .requireIRQ off => s.irqOff == off
 
 /-- Original actions, with no permission test or contract lookup on their
 execution path. The finite certificate proves permitted before each action. -/
 def execute (s : State) : Primitive → State
   | .acquire t | .getRef t _ => {s with held := s.held.set t true}
   | .release t => {s with held := s.held.set t false}
-  | .use _ | .sleep => s
+  | .use _ | .sleep | .requireIRQ _ => s
   | .saveIRQ t => {s with held := s.held.set t true, irqOff := true,
                           saved := (t, s.irqOff) :: s.saved}
   | .restoreIRQ t => {s with held := s.held.set t false, irqOff := (s.saved.head?.map Prod.snd).getD false, saved := s.saved.drop 1}
@@ -81,6 +83,15 @@ def execute (s : State) : Primitive → State
 under an IRQ-shared lock cannot hide inside an otherwise balanced block. -/
 def permitted (rs : List Resource) (s : State) (op : Primitive) : Bool :=
   basicPermitted rs s op && validState rs (execute s op)
+
+/-- An erased source assertion requires the actual IRQ state and supplies
+no new permission or state transfer. Source capture is a separate premise. -/
+theorem irq_requirement_preserves_state (s : State) (off : Bool) :
+    execute s (.requireIRQ off) = s := rfl
+
+theorem permitted_irq_requirement {rs : List Resource} {s : State} {off : Bool}
+    (allowed : permitted rs s (.requireIRQ off) = true) : s.irqOff = off := by
+  simpa [basicPermitted] using (Bool.and_eq_true_iff.mp allowed).1
 
 structure Function where
   before : State
@@ -293,6 +304,12 @@ theorem checked_primitive_obligations {p : Program} (checked : check p = true)
   have same : current = n := Option.some.inj (found.symm.trans lookup); subst current
   obtain ⟨owner, _, allowed⟩ := node_action (checked_node checked lookup)
   simpa [action, state] using (Bool.and_eq_true_iff.mp (by simpa only [action] using allowed)).1
+
+theorem checked_irq_requirement {p : Program} (checked : check p = true)
+    {m : Machine} (typed : Typed p m) {n : Node} (lookup : p.nodes[m.pc]? = some n)
+    {off next} (action : n.action = .primitive (.requireIRQ off) next) :
+    m.state.irqOff = off :=
+  permitted_irq_requirement (checked_primitive_obligations checked typed lookup action)
 
 /-- Typed eBPF and Native calls enter with exactly the callee's declared
 context and resources, at every nesting depth and along arbitrary CFG paths. -/

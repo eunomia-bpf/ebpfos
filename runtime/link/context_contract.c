@@ -68,6 +68,10 @@ static int transfer(const struct rt_context_program *p,struct rt_context_state *
  }
  case RT_CTX_SLEEP:
   return can_sleep(p,s)?0:fail(e,"sleep in atomic context");
+ case RT_CTX_REQUIRE_IRQS_DISABLED:
+  return s->irq_disabled?0:fail(e,"interrupts must be disabled");
+ case RT_CTX_REQUIRE_IRQS_ENABLED:
+  return !s->irq_disabled?0:fail(e,"interrupts must be enabled");
  case RT_CTX_DISABLE_IRQ:s->irq_disabled=1;return 0;
  case RT_CTX_ENABLE_IRQ:s->irq_disabled=0;return 0;
  default:break;

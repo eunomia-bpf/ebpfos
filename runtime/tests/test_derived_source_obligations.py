@@ -327,6 +327,8 @@ def source_sleep_contracts(artifacts):
     source.write_text(r'''
 #define might_sleep() do {} while (0)
 #define might_sleep_if(x) do { if (x) {} } while (0)
+#define lockdep_assert_irqs_disabled() do {} while (0)
+#define lockdep_assert_irqs_enabled() do {} while (0)
 void might_fault(void) {}
 extern int condition;
 struct raw_spinlock { int held; };
@@ -349,8 +351,20 @@ void input_barrier(struct raw_spinlock *p) { __asm__ __volatile__("" : : "r" (p)
 void instruction_barrier(struct raw_spinlock *p) { __asm__ __volatile__("nop" ::: "memory"); }
 void branch_barrier(struct raw_spinlock *p) { __asm__ goto("cli; jmp %l0" : : : "memory" : out); out:; }
 void flags_barrier(struct raw_spinlock *p) { __asm__ __volatile__(" \n\t" ::: "cc"); }
-struct file_operations { void (*before)(struct raw_spinlock *); void (*under)(struct raw_spinlock *); void (*after)(struct raw_spinlock *); void (*fault)(struct raw_spinlock *); void (*nested)(struct raw_spinlock *); void (*barrier)(struct raw_spinlock *); void (*sleep_barrier)(struct raw_spinlock *); void (*flags)(struct raw_spinlock *); void (*barrier_call)(struct raw_spinlock *); };
-const struct file_operations operations = { before_lock, under_lock, after_lock, fault_under_lock, nested_fault_under_lock, barrier_balanced, barrier_under_lock, flags_barrier, barrier_call };
+void irq_off(void) { lockdep_assert_irqs_disabled(); }
+void irq_on(void) { lockdep_assert_irqs_enabled(); }
+void irq_off_forward(void) { irq_off(); }
+void irq_on_forward(void) { irq_on(); }
+void irq_off_branch(void) { if (condition) irq_off(); }
+void irq_off_loop(void) { while (condition) irq_off(); }
+void irq_conflict(void) { lockdep_assert_irqs_enabled(); irq_off(); }
+#define irq_nested() do { lockdep_assert_irqs_disabled(); } while (0)
+void irq_off_nested(void) { irq_nested(); }
+#define irq_nested_on() do { lockdep_assert_irqs_enabled(); } while (0)
+void irq_on_nested(void) { irq_nested_on(); }
+void irq_opaque(void) { __asm__ __volatile__("cli" ::: "memory"); irq_off(); }
+struct file_operations { void (*irq_a)(void); void (*irq_b)(void); void (*irq_c)(void); void (*irq_d)(void); void (*irq_e)(void); void (*irq_f)(void); void (*irq_g)(void); void (*irq_h)(void); void (*irq_i)(void); void (*before)(struct raw_spinlock *); void (*under)(struct raw_spinlock *); void (*after)(struct raw_spinlock *); void (*fault)(struct raw_spinlock *); void (*nested)(struct raw_spinlock *); void (*barrier)(struct raw_spinlock *); void (*sleep_barrier)(struct raw_spinlock *); void (*flags)(struct raw_spinlock *); void (*barrier_call)(struct raw_spinlock *); };
+const struct file_operations operations = { irq_off, irq_on, irq_off_forward, irq_on_forward, irq_off_branch, irq_off_loop, irq_conflict, irq_off_nested, irq_on_nested, before_lock, under_lock, after_lock, fault_under_lock, nested_fault_under_lock, barrier_balanced, barrier_under_lock, flags_barrier, barrier_call };
 ''')
     subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
                     '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
@@ -780,3 +794,37 @@ def test_resource_aliases_need_captured_pointer_stability(source_alias_contracts
     subprocess.run([tool, '--btf', work/'types.o', '--source-facts', legacy, '--output', output], check=True)
     row = next(row for row in json.loads(output.read_text())['functions'] if row['name'] == 'aliased')
     assert not row['resources']['complete'] and not row['resources']['certificates']
+
+
+def test_irq_assertions_bind_source_points_and_propagate_calls(source_sleep_contracts, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, _, rows, legacy = source_sleep_contracts
+    library = tmp_path/'irq-assert-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    names = {'irq_off', 'irq_on', 'irq_off_forward', 'irq_on_forward',
+             'irq_off_branch', 'irq_off_loop', 'irq_conflict', 'irq_off_nested', 'irq_on_nested'}
+    for row in rows:
+        name = row['name']
+        if name not in names:
+            continue
+        summary = row['resources']
+        assert summary['complete'] and summary['certificates'], name
+        operations = {step['operation'] for cert in summary['certificates']
+                      for block in cert['functions'][0]['blocks'] for step in block['steps']}
+        assert ('require_irqs_enabled' if name.startswith('irq_on') else 'require_irqs_disabled') in operations, name
+        for cert in summary['certificates']:
+            irq = cert['functions'][0]['before']['irq_disabled']
+            valid = name != 'irq_conflict' and irq == (not name.startswith('irq_on'))
+            if valid:
+                admit(library, cert)
+            else:
+                with pytest.raises(OSError, match='interrupts must be'):
+                    admit(library, cert)
+    for row in legacy:
+        if row['name'] in names:
+            assert not row['resources']['complete'] and not row['resources']['certificates'], row['name']
+    opaque = next(row for row in rows if row['name'] == 'irq_opaque')
+    assert not opaque['resources']['complete'] and not opaque['resources']['certificates']

@@ -440,7 +440,7 @@ Read source effects and produce state/context obligations for the shared runtime
 | contract.cpp | [tools/componentizer/effects/contract.cpp](../tools/componentizer/effects/contract.cpp) | Implement contract in effects. |
 | contract.h | [tools/componentizer/effects/contract.h](../tools/componentizer/effects/contract.h) | Shared contract definitions for effects. |
 | contract.py | [tools/componentizer/effects/contract.py](../tools/componentizer/effects/contract.py) | Python entry point to the same C++ comparison used by RT's host linker. |
-| derived_context_certificate.h | [tools/componentizer/effects/derived_context_certificate.h](../tools/componentizer/effects/derived_context_certificate.h) | Marshal supported source resource summaries into the existing context certificate format. |
+| derived_context_certificate.h | [tools/componentizer/effects/derived_context_certificate.h](../tools/componentizer/effects/derived_context_certificate.h) | Marshal supported source resource summaries and ordered IRQ-state assertions into the existing context certificate format. |
 | derived_obligations.cpp | [tools/componentizer/effects/derived_obligations.cpp](../tools/componentizer/effects/derived_obligations.cpp) | Join configured source units and derive context closure and supported resource contracts without selecting code tiers. |
 | derived_resource_flow.h | [tools/componentizer/effects/derived_resource_flow.h](../tools/componentizer/effects/derived_resource_flow.h) | Compute must-held resources and lifetime invalidation over source CFG joins and loops; share state transfer with blocking observations and exports. |
 | derived_resource_summary.h | [tools/componentizer/effects/derived_resource_summary.h](../tools/componentizer/effects/derived_resource_summary.h) | Share typed parameter/local binding and builtin pointer round-trip identity; compose direct-call summaries, blocking states, declared duties and lifetime losses. |
@@ -2336,7 +2336,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | components.py | [runtime/link/components.py](../runtime/link/components.py) | Read the compiler's component catalog through the shared RT command/library. |
 | context_admission.c | [runtime/link/context_admission.c](../runtime/link/context_admission.c) | Implement context admission in link. |
 | context_admission.h | [runtime/link/context_admission.h](../runtime/link/context_admission.h) | The owner has already compiled and loaded every proposed program. These calls check the composition before publication; they decide no code tier. |
-| context_contract.c | [runtime/link/context_contract.c](../runtime/link/context_contract.c) | Implement context contract in link. |
+| context_contract.c | [runtime/link/context_contract.c](../runtime/link/context_contract.c) | Check source context/resource certificates and pointwise IRQ-state duties after code loading. |
 | context_contract.h | [runtime/link/context_contract.h](../runtime/link/context_contract.h) | Shared context contract definitions for link. |
 | context_contract.md | [runtime/link/context_contract.md](../runtime/link/context_contract.md) | Documentation: Execution contexts at link admission |
 | context_contract.py | [runtime/link/context_contract.py](../runtime/link/context_contract.py) | Marshal explicit and source-derived certificates into the existing post-load C context checker. |
