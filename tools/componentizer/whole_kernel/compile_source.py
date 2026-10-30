@@ -21,7 +21,8 @@ from tools.kvm_guest import wait_for_guest_memory
 from runtime.link.pipeline import PipelineBug
 
 
-def compile_source(source, compiler, native, output, jobs=2, reemit_codegen=False):
+def compile_source(source, compiler, native, output, jobs=2, reemit_codegen=False,
+                   resume_extracted=None):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'eval/whole_image'))
     import run as runner
     sources = [source] if isinstance(source, (str, Path)) else source
@@ -41,6 +42,15 @@ def compile_source(source, compiler, native, output, jobs=2, reemit_codegen=Fals
     target.unlink(missing_ok=True)
     target.symlink_to(Path(native).resolve())
     def units():
+        if resume_extracted:
+            # Resume the retained inputs of this fixed compiler/native/source
+            # cohort. Completed lowering inputs still reach the backend again.
+            extracted = Path(resume_extracted).resolve()
+            with (extracted/'functions-0.tsv').open() as stream:
+                for row in csv.DictReader(stream, delimiter='\t'):
+                    row['input'] = extracted/(row['id']+'.bc')
+                    yield row
+            return
         # The canonical configured modules stay with the image inputs. Their
         # per-function copies are regenerable scratch, not another workspace
         # copy of the whole source set. A fresh directory preserves inputs
@@ -85,7 +95,7 @@ def compile_source(source, compiler, native, output, jobs=2, reemit_codegen=Fals
         folder = output/row['id']
         folder.mkdir(exist_ok=True)
         planned = runner.stages(compiler, folder/'source.bc', folder)
-        if reemit_codegen:
+        if reemit_codegen or (resume_extracted and (folder/'lowered.bc').is_file()):
             # Reuse the actual input of every completed backend attempt. This
             # is the same terminal stage, without replaying source extraction
             # or earlier LLVM transformations after a backend-only repair.
@@ -124,9 +134,17 @@ def compile_source(source, compiler, native, output, jobs=2, reemit_codegen=Fals
         return dict(id=row['id'], function=row['function'], stage=stage,
                     object=str(obj) if obj else '', error=message)
 
-    with ThreadPoolExecutor(max_workers=jobs) as pool:
-        records = list(pool.map(one, previous if reemit_codegen else units()))
-    (output/'compilation.json').write_text(json.dumps(records, indent=2)+'\n')
+    records = []
+    # Keep actual completed outcomes when a controller is interrupted. The
+    # final manifest remains absent until every input has been attempted.
+    with (output/'compilation.partial.jsonl').open('w', buffering=1) as checkpoint:
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            for row in pool.map(one, previous if reemit_codegen else units()):
+                records.append(row)
+                checkpoint.write(json.dumps(row)+'\n')
+    temporary = output/'compilation.json.new'
+    temporary.write_text(json.dumps(records, indent=2)+'\n')
+    temporary.replace(output/'compilation.json')
     return records
 
 
@@ -139,8 +157,11 @@ def main(argv=None):
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('--reemit-codegen', action='store_true',
                         help='rerun every completed backend attempt on its retained lowered input')
+    parser.add_argument('--resume-extracted', type=Path,
+                        help='continue retained units of the same fixed source/native/compiler cohort; rerun completed backend inputs and lower unfinished units')
     args = parser.parse_args(argv)
-    compile_source(args.source, args.compiler, args.native, args.output, args.jobs, args.reemit_codegen)
+    compile_source(args.source, args.compiler, args.native, args.output, args.jobs,
+                   args.reemit_codegen, args.resume_extracted)
 
 
 if __name__ == '__main__':

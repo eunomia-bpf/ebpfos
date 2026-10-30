@@ -529,6 +529,14 @@
     "source_config": "/workspaces/SECTION-inputs/kernel.config",
     "previous_source_build": "results/section/source-before-layout-refresh.tar.gz",
     "diagnostic_scan": "results/section/retained-layout-scan-stop.log",
-    "stale_fields": "results/section/stale-task-layout.json"
+    "stale_fields": "results/section/stale-task-layout.json",
+    "continuation": {
+      "interruption": "Prior controller exited without a final manifest; emitted objects, retained lowered inputs and original extracted units survived. No completed full-compile claim.",
+      "command": "tools/compiler.py whole-kernel compile-source --resume-extracted /var/tmp/compiler-source-3w868h2k with the same fixed source/native/compiler cohort",
+      "log": "results/section/configured-cohort-source-resume.log",
+      "unit": "results/section/configured-resume-unit-final.log",
+      "kvm": "results/section/configured-resume-kvm",
+      "checkpoint": "compilation.partial.jsonl records actual outcomes; final compilation.json published atomically after all inputs have been attempted."
+    }
   }
 }

@@ -89,6 +89,7 @@ no:
     assert all(path.is_symlink() and path.resolve().is_relative_to(scratch)
                for path in sources)
     originals = {path.resolve(): path.read_bytes() for path in sources}
+    assert [json.loads(line) for line in (output/'compilation.partial.jsonl').read_text().splitlines()] == rows
     failed = next(row for row in rows if row['function'] == 'invalid_source')
     assert failed['object'] == ''
     assert (output/failed['id']/'logs/source-control.pipeline-bug.json').is_file()
@@ -110,6 +111,31 @@ no:
     assert all(Path(row['object']).is_file() for row in completed)
     assert all(list((output/row['id']/'logs').glob('before-*-codegen.gz'))
                for row in completed)
+    extractor.write_text(extractor_text)
+    extractor.chmod(0o755)
+
+    # An interrupted producer may have no final manifest. Continue its real
+    # extracted units, retaining completed lowering and redoing its backend;
+    # unfinished inputs still run the complete compiler pipeline.
+    extracted = sources[0].resolve().parent
+    lowered = output/completed[0]['id']/'lowered.bc'
+    retained = lowered.read_bytes()
+    source_receipt = output/completed[0]['id']/'logs/source-control.gz'
+    source_stamp = source_receipt.stat().st_mtime_ns
+    unfinished = output/completed[1]['id']
+    (unfinished/'lowered.bc').unlink()
+    Path(completed[1]['object']).unlink()
+    (output/'compilation.json').unlink()
+    extractor.unlink()
+    subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel',
+                    'compile-source', '--source', ir, '--compiler', compiler,
+                    '--native', native, '--output', output,
+                    '--resume-extracted', extracted], cwd=root, check=True, timeout=45)
+    resumed = json.loads((output/'compilation.json').read_text())
+    assert {r['function']:r['stage'] for r in resumed} == {r['function']:r['stage'] for r in rows}
+    assert lowered.read_bytes() == retained
+    assert source_receipt.stat().st_mtime_ns == source_stamp
+    assert [json.loads(line) for line in (output/'compilation.partial.jsonl').read_text().splitlines()] == resumed
     extractor.write_text(extractor_text)
     extractor.chmod(0o755)
     subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel',
