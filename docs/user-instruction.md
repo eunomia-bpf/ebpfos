@@ -1269,4 +1269,8 @@ Recorded 2026-10-30.
 - docs/measurement.md now reports each number as soon as its stage finishes, and reports the runtime path beside the AOT path.
 - The A3d ladder compiles and verifies every rung now.
 - Temporary agent LIVEAOT makes live replacement work in the AOT image.
-- Temporary agent BUILDFARM moves heavy builds to g485.
+- No builds move to g485: the operator answered "不要把构建放到 g485", and no BUILDFARM agent was started.
+
+> 不要把构建放到 g485
+
+Recorded 2026-10-30. Builds stay in the ebpfos-dev Workspace on will.
