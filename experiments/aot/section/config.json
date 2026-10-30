@@ -432,5 +432,20 @@
     "full_export_output": "/workspaces/SECTION-inputs/native-function-address-class-exports",
     "mechanism": "Existing native symbol-address descriptions cover function address operands, preserving direct typed calls and exact native symbol aliases through libbpf, kernel preparation and JIT export. No callable prototype or pointer authority is invented. LLVM rebuilds shared constants during replacement.",
     "oracle": "Original matching native/source cohort remains unchanged; the guest differs only in preparation/export metadata support."
+  },
+  "abi_matching_cohort": {
+    "build": "results/section/native-abi-matching-cohort-build.log",
+    "native": "/workspaces/SECTION-inputs/native.vmlinux",
+    "native_object": "/workspaces/SECTION-inputs/native.o",
+    "native_image": "/workspaces/SECTION-inputs/native.bzImage",
+    "native_ir": "/workspaces/SECTION-inputs/native-opt.bc",
+    "source_modules": "/workspaces/SECTION-inputs/source-modules.json",
+    "guest": "/workspaces/SECTION-inputs/export-guest.bzImage",
+    "relationship": "Export guest is an exact copy of the native image; source IR is captured in that same build. All tested preparation/export patches are included in this retained-source snapshot.",
+    "earlier_cohort": "results/section/native-before-abi-support.tar.xz",
+    "earlier_compiler_evidence": "results/section/source-compile-before-abi-cohort.tar.xz",
+    "extraction": "results/section/native-abi-matching-source-extraction.log",
+    "compile": "results/section/native-abi-matching-source-compile.log",
+    "focused_kvm": "results/section/native-abi-matching-kvm"
   }
 }
