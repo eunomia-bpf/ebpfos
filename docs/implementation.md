@@ -78,7 +78,7 @@ The standing lanes are IMAGE, COMPILER, VERIFIER, LINK and MEASURE. Temporary ag
 
 | Agent | Problem |
 |---|---|
-| STORAGE | Storage refusals removed separately; original native-linkage binding pushed in 755b21ac71. Focused unit/lit and alias-bearing runtime/AOT KVM pass, including IMAGE committed address backend b1fd5b9590. TLS reaches a real backend GlobalTLSAddress failure. Full-source compilation has advanced to all-terminal codegen retry; full rung-1 AOT link/boot/native comparison remains required. Evidence: experiments/p-compiler/storage-symbols/. |
+| STORAGE | Complete: storage refusals deleted separately; original-symbol runtime and AOT binding implemented; focused unit/lit and real KVM comparisons pass. Handed to IMAGE (IMAGE dir RUNG1): /workspaces/STORAGE-inputs/build/kernel-globals.so, exact selection command and limits in experiments/p-compiler/storage-symbols/analysis.md. Full-image wiring/link/boot belongs to IMAGE. |
 | SECTION | Section and native-entry preparation controls pass. Native oracle, source IR and export guest have been rebuilt as one matching cohort; its focused KVM frame, address and initializer controls pass. The changed-source class is compiling before the full configured export/link/boot retry. |
 | COMPILER | Inline assembly integration (C6), then remaining compiler failure classes; storage references belong to STORAGE |
 | VERIFIER | Preserve each function's program type, arguments and sleepability in component loads; then remaining verifier classes and source-derived F8 execution contexts. Focused context, clone and AOT unit/KVM controls and full make test pass; MEASURE's matched parity comparison remains open. |

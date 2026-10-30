@@ -27,7 +27,7 @@
   "kernel_change": "fc10e2e47a675db55efd651e04606f7920844229 (pushed; guest uses the same storage kernel changes on the recorded base snapshot)",
   "compiler_change": "c5020180835f9139df773fc294893f68b54de365 (pushed)",
   "deletion_change": "8db86d52a8 (pushed before the mechanism)",
-  "status": "Storage unit and KVM runtime/AOT controls pass. Refreshed native and startup-AOT KVM controls pass; full configured-source rung-1 AOT boot remains required.",
+  "status": "STORAGE complete; original-symbol runtime/AOT mechanism and focused unit/lit/KVM evidence pushed. Full-image integration handed to IMAGE (IMAGE dir RUNG1).",
   "kernel_loader_change": "0980b8f43c72a24f41b37e7818006488c6e30b5d (pushed; exact ELF-name binding, no LTO-suffix aliases)",
   "full_test": "Central coordinator only under the updated operator rule; STORAGE queued retry stopped. No full-suite pass claimed.",
   "rung_handoff": "Storage kernel metadata/JIT changes are integrated into refreshed native inputs. IMAGE native and startup-AOT KVM workload controls pass, including its upstream PIC symbol-address fix. Full configured-source compilation and the full-rung AOT boot remain open.",
@@ -149,5 +149,16 @@
     "kvm": "results/storage-symbols/kvm-committed-address-backend/",
     "result": "Native/runtime reads, verified original addresses, real missing-symbol link and moved-data AOT native comparison pass",
     "scope": "Retained startup-AOT guest and original storage fixture; separate export guest and full configured-source rung boot are not claimed"
+  },
+  "handoff": {
+    "owner": "IMAGE (IMAGE dir RUNG1)",
+    "prepared_pass": "/workspaces/STORAGE-inputs/build/kernel-globals.so",
+    "source": "tools/componentizer/native_set/kernel_global_storage_pass.cpp and shared headers",
+    "mechanism_commit": "755b21ac717c9b13e4f10dee4240936493f6a821",
+    "selection_command": "ln -sfn /workspaces/STORAGE-inputs/build/kernel-globals.so /workspaces/IMAGE-inputs/compiler-final/kernel-globals.so",
+    "stage": "Normal LLVM lowering: ebpfos-native-kernel-globals,verify with EBPFOS_NATIVE_IMAGE set to the matching native ELF",
+    "native_image": "/workspaces/IMAGE-inputs/01-minimal/native.vmlinux",
+    "boundary": "IMAGE selects at its safe compiler-input boundary; active frozen inputs unchanged by STORAGE. Backend-only --reemit-codegen does not replay storage binding.",
+    "remaining_image_work": "Full-image integration, upstream verifier/JIT export, original-object link, rung-1 boot and native comparison"
   }
 }

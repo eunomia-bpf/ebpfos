@@ -2,8 +2,10 @@
 
 Can compiled eBPF use the original kernel allocations through ordinary symbol
 references, both when loaded at runtime and when linked back into the native
-object? The focused controls pass. STORAGE remains open until the rung-1 AOT
-kernel boots; the module controls below do not establish that result.
+object? The focused controls pass, and the STORAGE mechanism is complete.
+Full-image integration and the rung-1 AOT boot are handed to IMAGE (IMAGE dir
+RUNG1). The module controls below establish runtime and AOT storage binding;
+they do not establish a full configured-source image boot.
 
 Predecessor `53a77345a6` removed the allocation refusal and introduced the
 untyped fallback. The remaining IR refusals in the storage pass were removed
@@ -165,7 +167,8 @@ the final strict-link fixture pass in `kvm-static-cycle-final/`. These failures
 received no passing execution credit.
 
 The generic storage mechanism and focused execution controls are delivered.
-The remaining task acceptance condition is the rung-1 AOT kernel boot.
+Full-image integration and the rung-1 AOT kernel boot belong to IMAGE
+(IMAGE dir RUNG1); they are not remaining STORAGE work.
 
 The central test run at `20261030T0941Z` exposed stale expectations in the
 fresh-storage, retained-storage and source-static tests. Their individual
@@ -331,3 +334,31 @@ was removed during IMAGE's disk cleanup after its recorded successful run;
 its raw evidence remains. The sole full-source pipeline has now advanced to
 its normal all-terminal code-generation retry with the committed backend.
 Full-image export, link and native/AOT boot comparison remain outstanding.
+
+STORAGE is complete and handed to IMAGE (IMAGE dir RUNG1). The tested prepared
+pass is `/workspaces/STORAGE-inputs/build/kernel-globals.so`, built from the
+existing `tools/componentizer/native_set/kernel_global_storage_pass.cpp` and
+shared headers, including the original-linkage rule in `755b21ac71`. IMAGE
+needs this file as `kernel-globals.so` in its chosen compiler directory for
+the existing `kernel-globals` LLVM stage. At its next safe compiler-input
+boundary, IMAGE can select the prepared file with:
+
+```sh
+ln -sfn /workspaces/STORAGE-inputs/build/kernel-globals.so /workspaces/IMAGE-inputs/compiler-final/kernel-globals.so
+```
+
+That selection is for normal LLVM lowering through the existing pipeline;
+`--reemit-codegen` alone only repeats the backend and does not rerun storage
+binding. IMAGE owns the integration boundary and any required lowering replay.
+Active frozen compiler inputs have not been changed by STORAGE. The existing
+stage runs `ebpfos-native-kernel-globals,verify` with `EBPFOS_NATIVE_IMAGE`
+pointing to its matching native ELF, currently
+`/workspaces/IMAGE-inputs/01-minimal/native.vmlinux`. No additional tool or
+pipeline is needed.
+
+The separate refusal-deletion commits, ordinary original-symbol bindings,
+actual runtime and moved-data AOT KVM comparisons, and remaining typed-view
+and TLS backend limits are recorded above. Focused unit/lit evidence and the
+committed-address-backend KVM evidence are pushed. IMAGE owns full-image
+export, link and boot/native comparison. STORAGE stops after publishing this
+handoff; no full-image success is claimed here.

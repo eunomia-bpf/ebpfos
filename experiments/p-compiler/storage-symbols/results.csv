@@ -90,3 +90,4 @@ exceptional-storage-publication-kvm,KVM runtime and AOT,pass; alias-bearing orig
 image-current-backend-storage,KVM runtime and AOT,pass; current IMAGE backend and shared storage plugin preserve original addresses and native read results,results/storage-symbols/kvm-image-current-backend/
 committed-address-backend-storage-unit,focused unit,pass; original native linkage recovered across optional typed-allocation cases,results/storage-symbols/committed-address-backend-storage-unit.log
 committed-address-backend-storage-kvm,KVM runtime and AOT,pass; committed native address backend preserves original storage and native results,results/storage-symbols/kvm-committed-address-backend/
+image-handoff,mechanism delivery,STORAGE complete; tested prepared pass and exact selection command handed to IMAGE dir RUNG1; full-image boot not claimed,experiments/p-compiler/storage-symbols/analysis.md
