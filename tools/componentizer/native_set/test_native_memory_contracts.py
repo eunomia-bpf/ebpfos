@@ -48,6 +48,11 @@ N word ignored_role(const word *p__ignore) { return *p__ignore; }
 N word unused_address(void *unused) { return unknown(hidden); }
 N word unused_scalar(word unused) { return unknown(hidden); }
 N word mixed_unused(const word *p, void *unused) { return *p; }
+N word unused_global(void *unused) { return *hidden; }
+N word hidden_register(void *unused) {
+ word value; __asm__ volatile("movq (%%rdi), %0" : "=r"(value) : : "memory"); return value;
+}
+N word hidden_frame(void *unused) { return *(const word *)__builtin_frame_address(0); }
 ''')
     before, after, again = (tmp_path / n for n in ('before.ll', 'after.ll', 'again.ll'))
     run(['clang-18', '-O2', '-g', '-S', '-emit-llvm', source, '-o', before])
@@ -68,7 +73,7 @@ N word mixed_unused(const word *p, void *unused) { return *p; }
         return found
 
     expected = {'pure', 'read_word', 'read_record', 'read_array', 'read_byte',
-                'unused_address', 'unused_scalar', 'mixed_unused'}
+                'unused_global', 'mixed_unused'}
     assert contracts(before) == set()
     assert contracts(after) == expected
     assert contracts(again) == expected

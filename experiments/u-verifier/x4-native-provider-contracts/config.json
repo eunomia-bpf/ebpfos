@@ -16,8 +16,9 @@
   "rule": "Keep the actual Native declaration for existing argument-tag checks. Infer complete Native input-memory interfaces automatically from fixed scalar reads within original pointees or unobserved inputs; unused pointers carry only arg:address.",
   "scope": "C/D remain recorded per caller; Native body safety, progress and original context discipline remain mixed-tier assumptions.",
   "coverage": "MEASURE alone measures and reports coverage under docs/measurement.md. This lane reports focused mechanism checks only.",
-  "full_suite_status": "running; preceding run hit a collection race and a repaired stale refusal assertion",
-  "kvm_receipt": "results/verify2-native-contracts/kvm-stable-exit.json",
-  "unit_log": "results/verify2-native-contracts/unit-stable.log",
-  "full_suite_log": "results/verify2-native-contracts/make-test-fixed.log"
+  "previous_full_suite_receipt": "results/verify2-native-contracts/make-test-fixed-exit.json",
+  "full_suite_status": "failed in shared source-analysis compilation and layout integration; raw diagnostics retained",
+  "kvm_receipt": "results/verify2-native-contracts/kvm-closed-exit.json",
+  "unit_log": "results/verify2-native-contracts/unit-closed.log",
+  "full_suite_log": "results/verify2-native-contracts/make-test-opaque.log"
 }

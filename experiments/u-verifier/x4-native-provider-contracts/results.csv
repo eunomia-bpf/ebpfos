@@ -1,6 +1,7 @@
 check,verdict,elapsed_seconds,raw
 old kernel bound violation,"unsafe admission observed; load-only, never executed",71.184,results/verify2-native-contracts/declaration-probe-exit.json
-repaired kernel and producer pair,pass,134.222,results/verify2-native-contracts/kvm-stable-exit.json
-production compiler; exclusions; repeat; unchanged Native instructions,pass,1.20,results/verify2-native-contracts/unit-stable.log
+old compiler opaque ABI read,"unsafe admission observed; load-only, never executed",48.034,results/verify2-native-contracts/asm-probe-exit.json
+repaired kernel and producer pair,pass,78.634,results/verify2-native-contracts/kvm-closed-exit.json
+production compiler; exclusions; repeat; unchanged Native instructions,pass,1.24,results/verify2-native-contracts/unit-closed.log
 integration expectation leaves assembly to backend,pass,,results/verify2-native-contracts/unsigned-multiply-current.log
-full make test,running; preceding run hit a collection race and a repaired stale refusal assertion,,results/verify2-native-contracts/make-test-fixed.log
+full make test,failed in shared source-analysis compilation and layout integration; raw diagnostics retained,,results/verify2-native-contracts/make-test-opaque.log

@@ -60,7 +60,8 @@ inline void describeUnusedNativeAddresses(llvm::Function &function) {
   }
 }
 // A provider, rather than its caller, describes the complete native memory
-// interface. Infer only bodies whose scalar reads fit the original pointees.
+// interface. Observed inputs permit only bounded scalar reads; unobserved
+// inputs follow the zero-input case, excluding opaque machine/frame reads.
 // Missing facts withhold this annotation; they never prevent compilation.
 inline unsigned inferNativeMemoryContracts(llvm::Module &module) {
   using namespace llvm;
@@ -138,6 +139,21 @@ inline unsigned inferNativeMemoryContracts(llvm::Module &module) {
           argument.hasAttribute(Attribute::SwiftAsync))
         valid = false;
       bounds.push_back(size);
+    }
+    if (!valid) continue;
+    if (unusedInputs) for (Instruction &instruction : instructions(function)) {
+      auto *call = dyn_cast<CallBase>(&instruction);
+      if (!call || isa<DbgInfoIntrinsic>(call)) continue;
+      auto *target = call->getCalledFunction();
+      // Inline assembly and introspection intrinsics can observe incoming
+      // ABI registers or stack arguments without an SSA argument use.
+      if (!target || !target->isIntrinsic() || (target->isIntrinsic() &&
+          target->getIntrinsicID() != Intrinsic::lifetime_start &&
+          target->getIntrinsicID() != Intrinsic::lifetime_end &&
+          (!call->doesNotAccessMemory() || call->getType()->isPointerTy() ||
+           !isSafeToSpeculativelyExecute(call)))) {
+        valid = false; break;
+      }
     }
     if (!valid) continue;
     // With no observed inputs, the memory interface is the same as the

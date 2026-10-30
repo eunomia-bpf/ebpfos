@@ -33,8 +33,16 @@ unsigned long native_memory_limited(unsigned long value
 static const unsigned long ignored_value = 43;
 __bpf_kfunc unsigned long native_memory_ignored(void *unused)
 { return native_memory_unknown(&ignored_value); }
+__bpf_kfunc unsigned long native_memory_unused_global(void *unused)
+{ return READ_ONCE(ignored_value); }
 __bpf_kfunc unsigned long native_memory_mixed(const unsigned long *p, void *unused)
 { return *p; }
+__bpf_kfunc unsigned long native_memory_opaque_asm(void *unused)
+{
+ unsigned long value;
+ asm volatile("movq (%%rdi), %0" : "=r"(value) : : "memory");
+ return value;
+}
 static int __init native_memory_init(void) { return 0; }
 static void __exit native_memory_exit(void) {}
 module_init(native_memory_init);

@@ -22,7 +22,9 @@ extern unsigned long native_memory_user(const unsigned long *) __ksym;
 extern unsigned long native_memory_size_role(const unsigned long *, unsigned long) __ksym;
 extern unsigned long native_memory_limited(unsigned long) __ksym;
 extern unsigned long native_memory_ignored(void *) __ksym;
+extern unsigned long native_memory_unused_global(void *) __ksym;
 extern unsigned long native_memory_mixed(const unsigned long *, void *) __ksym;
+extern unsigned long native_memory_opaque_asm(void *) __ksym;
 unsigned long input;
 SEC("syscall") int entry(void *ctx)
 {
@@ -69,15 +71,19 @@ SEC("syscall") int entry(void *ctx)
 #elif CASE == 18
  return native_memory_limited(input & 7);
 #elif CASE == 19
- return native_memory_ignored((void *)0);
+ return native_memory_unused_global((void *)0);
 #elif CASE == 20
  return native_memory_mixed(&word, (void *)0);
 #elif CASE == 21
  struct task_struct *task = bpf_task_acquire(bpf_get_current_task_btf());
  if (!task) return 0;
- int result = native_memory_ignored(task);
+ int result = native_memory_unused_global(task);
  bpf_task_release(task);
  return result;
+#elif CASE == 22
+ return native_memory_opaque_asm((void *)0);
+#elif CASE == 23
+ return native_memory_ignored((void *)0);
 #endif
 }
 char LICENSE[] SEC("license") = "GPL";

@@ -39,15 +39,16 @@ def test_native_memory_contracts(request, tmp_path):
     run(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/native_call_check.c',
          library, '-lelf', '-lz', '-lzstd', '-o', driver])
     files = {'driver': driver}
-    for case in range(22):
+    for case in range(24):
         obj = tmp_path / f'case-{case}.o'
         run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, f'-DCASE={case}',
              '-c', ROOT / 'runtime/tests/native_memory_entry.c', '-o', obj])
         files[obj.name] = obj
     # Unsafe callers and unsupported provider bodies are always load-only.
     positive = (*range(4), 18, 19, 20)
-    negative = (*range(4, 18), 21)
+    negative = (*range(4, 18), 21, 22, 23)
     kernel_baseline = os.environ.get('NATIVE_MEMORY_KERNEL_BASELINE') == '1'
+    asm_baseline = os.environ.get('NATIVE_MEMORY_ASM_BASELINE') == '1'
     for variant in ('before', 'after'):
         files['provider.ko'] = inputs / (variant + '-provider.ko')
         launch = '/bin/busybox insmod /provider.ko > /output/module.log 2>&1\necho $? > /output/module.rc\n'
@@ -80,7 +81,9 @@ def test_native_memory_contracts(request, tmp_path):
             data = rows(group + '.csv')
             expected = ['0'] * len(data)
             if kernel_baseline and group == 'negative':
-                expected[-2] = '1'  # Retain the observed load-only counterexample.
+                expected[13] = '1'  # Retain the observed load-only counterexample.
+            if asm_baseline and group == 'negative' and variant == 'after':
+                expected[15] = '1'
             assert [row['loaded'] for row in data] == expected
         if variant == 'before':
             assert 'requires a complete memory contract' in read('positive-0.verifier')
@@ -92,6 +95,9 @@ def test_native_memory_contracts(request, tmp_path):
         if not kernel_baseline:
             assert 'scalar' in read('negative-13.verifier')
         assert 'native prototype cannot transfer a modeled reference' in read('negative-14.verifier')
+        if not asm_baseline:
+            assert 'requires a complete memory contract' in read('negative-15.verifier')
+        assert 'requires a complete memory contract' in read('negative-16.verifier')
         for index, case in enumerate(positive):
             data = rows(f'positive-{index}.csv')
             assert len(data) == 256

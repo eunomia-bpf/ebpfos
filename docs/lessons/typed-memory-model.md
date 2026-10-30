@@ -957,6 +957,17 @@ globals and resource-free Native chains remain allowed. Existing registered
 hook/filter rules and typed-callback checks remain independent. Raw inputs
 and failures stay in `results/verify2-native-calls/`.
 
+The October30 provider inference exposed a second boundary: an LLVM formal
+with no SSA use can still be read from its incoming ABI register by inline
+assembly. The first inference gave a void-pointer argument an address-only
+contract and the real verifier admitted the NULL caller. That control was
+load-only and never executed. Opaque assembly, calls without a proved source summary and unsupported machine/frame
+intrinsics now withhold the inferred interface; the Native function still
+compiles. Unit controls preserve machine instructions, and the final KVM
+control rejects the caller. Raw admissions and the repaired result remain in
+`results/verify2-native-contracts/`.
+
+
 F8's context contracts require continuity as well as matching end states.
 A lock or RCU scope released and reacquired under the same name is not the
 same inherited protection; a released reference cannot be recreated as the
