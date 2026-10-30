@@ -159,6 +159,10 @@ static long command(struct file *file, unsigned int number, long tag)
  if (number == 0x402) return object->methods == ORIGINAL_METHODS;
 #endif
  if (number == 0x403) return ebpfos_ptview_entry((unsigned long)v_ops_step);
+ if (number == 0x407) {
+  unsigned long value;
+  return ebpfos_ptview_read_native(&value, (void *)-PAGE_SIZE, sizeof(value));
+ }
 #endif
 #ifdef V_OPS_NULL_METHODS
  if (number == 0x406) return !!object->methods->step | (!!object->methods->other << 1);

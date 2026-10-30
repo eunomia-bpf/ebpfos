@@ -64,6 +64,11 @@ binds empty callback fields using the exact source callable retained on each
 load root. The same cold callable contract checks publication. Missing source
 identity publishes nothing; populated fields still accept older objects.
 
+The [active-preparation PoC](../../experiments/v-linking/l9/active-preparation/analysis.md)
+prepares a fresh component while another view is selected. Cold table and
+callback reads use the original kernel mapping, then restore the calling view
+even on a failed copy. Ordinary method dispatch is unchanged.
+
 The current [mapping experiment](../../experiments/v-linking/l9/mapping/analysis.md)
 remains uncommitted in the kernel. Synchronous real-path selection, composition,
 rollback and release pass KVM. The full acceptance arm fails deferred origin

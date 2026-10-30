@@ -1,0 +1,34 @@
+{
+  "question": "Can a component be prepared from original Native bindings while its caller already has a selected per-view mapping?",
+  "inputs": "/workspaces/link-inputs/active-preparation",
+  "kernel": "Linux 7.1.8; prior matched LINK source with pending synchronous mapping backend plus this cold native-read change",
+  "kernel_commit": "49bcfb4f9b2289711cdecef2599b97c875aaa84a",
+  "kernel_image": "/workspaces/link-inputs/active-preparation/bzImage",
+  "build": "/workspaces/link-inputs/build",
+  "source": "/workspaces/link-inputs/source",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/link-inputs/build/native-encoder/pahole",
+  "fixture": "runtime/tests/operations_entry_fixture.c",
+  "module_makefile": "obj-m += operations_entry_fixture.o\nccflags-y += -fno-lto -DV_OPS_NO_ENTRY -DV_OPS_NO_OWNER -DV_OPS_NESTED_TABLE -DV_OPS_STORAGE_NAMES -DV_OPS_METHOD_NAMES -DV_OPS_METHOD_SWAP -DV_OPS_UNION_TABLE -DV_OPS_NULL_METHODS\n",
+  "compiled_methods": "/workspaces/link-inputs/null-methods/image",
+  "catalog": "/workspaces/link-inputs/null-methods/catalog.json",
+  "baseline_kernel": "/workspaces/link-inputs/null-methods/bzImage",
+  "baseline_fixture": "/workspaces/link-inputs/active-preparation/baseline-fixture.ko",
+  "baseline_raw": "results/autobind-l9/active-prepare-baseline-kvm",
+  "diagnostic_raw": "results/autobind-l9/active-prepare-fixed-kvm; stale fixture after module export-list failure, not final fault-control evidence",
+  "final_raw": "results/autobind-l9/active-prepare-final-kvm",
+  "kvm_command": "RT_PREPARATION_OPERATIONS_INPUTS=/workspaces/link-inputs/active-preparation /workspaces/u-inputs/test-venv/bin/python -m pytest runtime/tests/test_generated_operations_kvm.py -k preparation --guest --kernel-image=/workspaces/link-inputs/active-preparation/bzImage --guest-results=results/autobind-l9/active-prepare-final-kvm",
+  "unit_log": "results/autobind-l9/active-prepare-unit.log",
+  "build_logs": [
+    "results/autobind-l9/active-prepare-final-kbuild.log",
+    "results/autobind-l9/active-prepare-module-exports.log",
+    "results/autobind-l9/active-prepare-final-module-build.log"
+  ],
+  "limits": [
+    "Preparation creates a fresh graph but does not publish it over the active rule.",
+    "Focused immutable-table scalar fixture, not whole-image or deferred-origin acceptance.",
+    "Pending synchronous mapping backend remains uncommitted.",
+    "No full make test, census or coverage measurement."
+  ]
+}

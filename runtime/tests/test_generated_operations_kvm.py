@@ -13,15 +13,17 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image', 'dynamic', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls'])
+@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image', 'dynamic', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
     assert image and raw
     if mode!='objects':raw=raw/mode
     raw.mkdir(parents=True,exist_ok=True)
+    preparation=mode=='preparation'
+    if preparation:mode='nulls'
     memory=subprocess.check_output(['free','-g'],text=True);(raw/'memory.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1])>=6
     files={name:inputs/source for name,source in dict(controller='controller',
@@ -106,6 +108,7 @@ done
     if mode=='nulls':
         command=command.replace('for attempt in bad-image conflict-image;', 'for attempt in bad-image conflict-image unmarked-image wrong-source-image;')
         command='export RT_NULL_METHODS=1\n'+command
+    if preparation:command='export RT_PREPARE_ACTIVE_VIEW=1\n'+command
     launch='''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox mkdir -p /sys/fs/bpf /sys/fs/cgroup
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr

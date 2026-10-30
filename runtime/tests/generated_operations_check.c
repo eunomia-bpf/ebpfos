@@ -41,6 +41,33 @@ static void group(const char *path) {
  int fd=open(path,O_WRONLY);check("group_open",fd>=0);
  check("group_move",write(fd,value,strlen(value))==(ssize_t)strlen(value));close(fd);
 }
+static struct rt_component_version *prepare_image(const char *path,const char *table,
+ const char *const *members,const char *const *fields,const char *manifest_path)
+{
+ struct rt_component_version *v=NULL;
+  check("component_open",!rt_component_version_open(path,members,2,members,2,&v));
+  for(unsigned i=0;i<2;++i)check("component_table_only",!rt_component_version_add_target(v,members[i],NULL));
+  if(manifest_path) {
+   FILE *manifest=fopen(manifest_path,"r");check("component_binding_manifest",!!manifest);
+   char **all_fields=NULL,**all_members=NULL,*line=NULL;size_t size=0,count=0;
+   while(getline(&line,&size,manifest)>=0) {
+    line[strcspn(line,"\r\n")]=0;char *tab=strchr(line,'\t');check("component_binding_row",!!tab);*tab++=0;
+    all_fields=realloc(all_fields,(count+1)*sizeof(*all_fields));
+    all_members=realloc(all_members,(count+1)*sizeof(*all_members));
+    check("component_binding_storage",all_fields&&all_members);
+    all_members[count]=strdup(line);all_fields[count]=strdup(tab);
+    check("component_binding_names",all_members[count]&&all_fields[count]);++count;
+   }
+   check("component_binding_read",!ferror(manifest));free(line);fclose(manifest);
+   check("component_fields",!rt_component_version_add_table_fields(v,table,
+    (const char *const *)all_fields,(const char *const *)all_members,count));
+   for(size_t i=0;i<count;++i){free(all_fields[i]);free(all_members[i]);}
+   free(all_fields);free(all_members);
+  } else
+   check("component_fields",!rt_component_version_add_table_fields(v,table,fields,members,2));
+  check("component_load",!rt_component_version_load(v,NULL,"operations_entry_fixture"));
+ return v;
+}
 int main(int argc,char **argv) {
  if(argc==4&&!strcmp(argv[1],"--dynamic-notify")) {
   char byte='x';int ready=atoi(argv[2]),release=atoi(argv[3]);
@@ -59,27 +86,7 @@ int main(int argc,char **argv) {
   const char *members[]={argv[5],argv[7]},*fields[]={argv[4],argv[6]};
   struct rt_component_version *v=NULL;
   int original=object();observe("component_native",original,37,49);
-  check("component_open",!rt_component_version_open(argv[2],members,2,members,2,&v));
-  for(unsigned i=0;i<2;++i)check("component_table_only",!rt_component_version_add_target(v,members[i],NULL));
-  if(argc==11) {
-   FILE *manifest=fopen(argv[10],"r");check("component_binding_manifest",!!manifest);
-   char **all_fields=NULL,**all_members=NULL,*line=NULL;size_t size=0,count=0;
-   while(getline(&line,&size,manifest)>=0) {
-    line[strcspn(line,"\r\n")]=0;char *tab=strchr(line,'\t');check("component_binding_row",!!tab);*tab++=0;
-    all_fields=realloc(all_fields,(count+1)*sizeof(*all_fields));
-    all_members=realloc(all_members,(count+1)*sizeof(*all_members));
-    check("component_binding_storage",all_fields&&all_members);
-    all_members[count]=strdup(line);all_fields[count]=strdup(tab);
-    check("component_binding_names",all_members[count]&&all_fields[count]);++count;
-   }
-   check("component_binding_read",!ferror(manifest));free(line);fclose(manifest);
-   check("component_fields",!rt_component_version_add_table_fields(v,argv[3],
-    (const char *const *)all_fields,(const char *const *)all_members,count));
-   for(size_t i=0;i<count;++i){free(all_fields[i]);free(all_members[i]);}
-   free(all_fields);free(all_members);
-  } else
-   check("component_fields",!rt_component_version_add_table_fields(v,argv[3],fields,members,2));
-  check("component_load",!rt_component_version_load(v,NULL,"operations_entry_fixture"));
+  v=prepare_image(argv[2],argv[3],members,fields,argc==11?argv[10]:NULL);
   struct btf *base=btf__load_vmlinux_btf();check("component_base_btf",!libbpf_get_error(base));
   struct btf *native=btf__load_module_btf("operations_entry_fixture",base);
   check("component_native_btf",!libbpf_get_error(native));
@@ -111,6 +118,21 @@ int main(int argc,char **argv) {
   observe("component_selected",original,337,449);
   check("component_original_address",ioctl(original,0x402,0)==1);
   check("component_no_patch_entry",ioctl(original,0x403,0)==0);
+  if(getenv("RT_PREPARE_ACTIVE_VIEW")) {
+   struct rt_component_version *next=prepare_image(argv[2],argv[3],members,fields,argc==11?argv[10]:NULL);
+   for(unsigned i=0;i<2;++i) {
+    struct bpf_prog_info before={},after={};unsigned size=sizeof(before);
+    check("component_old_program",!bpf_prog_get_info_by_fd(rt_component_version_program(v,i),&before,&size));
+    size=sizeof(after);
+    check("component_prepared_program",!bpf_prog_get_info_by_fd(rt_component_version_program(next,i),&after,&size));
+    check("component_prepared_verified",after.tier==BPF_PROG_TIER_VERIFIED);
+    check("component_prepared_new_graph",after.id!=before.id);
+   }
+   errno=0;
+   check("component_native_copy_fault",ioctl(original,0x407,0)==-1&&errno==EFAULT);
+   observe("component_still_selected",original,337,449);
+   rt_component_version_close(next);
+  }
   check("component_detach",!rt_component_link_detach(link));close(link);
   observe("component_restored",original,37,49);
   close(original);rt_component_version_close(v);fclose(checks);return 0;

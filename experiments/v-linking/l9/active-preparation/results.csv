@@ -1,0 +1,8 @@
+control,result,evidence
+Earlier publisher prepares from a selected view,reproduced component-load failure,results/autobind-l9/active-prepare-baseline-kvm
+Fresh graph preparation while selected,pass; verified eBPF,results/autobind-l9/active-prepare-final-kvm
+Existing selected behavior after preparation,pass,results/autobind-l9/active-prepare-final-kvm
+Failed native copy restores prior view,pass,results/autobind-l9/active-prepare-final-kvm
+Detach restores original NULL state,pass,results/autobind-l9/active-prepare-final-kvm
+Failed-binding controls and module release,pass,results/autobind-l9/active-prepare-final-kvm
+Shared component and BTF interfaces,pass,results/autobind-l9/active-prepare-unit.log

@@ -3023,7 +3023,7 @@ Kbuild selects these objects through Kconfig and Makefile. function_entries.c ow
 | percpu_xadd.c | [kernel/kernel/ebpfos/percpu_xadd.c](../kernel/kernel/ebpfos/percpu_xadd.c) | Unlocked GS XADD, including its old-value result. Stock selection and load/add/store checks retain the source field's type and write authority. |
 | pointer_tag.c | [kernel/kernel/ebpfos/pointer_tag.c](../kernel/kernel/ebpfos/pointer_tag.c) | Preserve pointer provenance while masking the separate scalar tag half. |
 | pointer_tag.generated.h | [kernel/kernel/ebpfos/pointer_tag.generated.h](../kernel/kernel/ebpfos/pointer_tag.generated.h) | Generated pointer tag definitions consumed by the kernel. |
-| ptview.c | [kernel/kernel/ebpfos/ptview.c](../kernel/kernel/ebpfos/ptview.c) | Per-mm kernel mappings. Only changed leaves and their page-table paths are private. Ordinary data, table addresses and direct callers stay shared. |
+| ptview.c | [kernel/kernel/ebpfos/ptview.c](../kernel/kernel/ebpfos/ptview.c) | Prepare and bind per-view kernel mappings; read original kernel data during cold preparation without exposing the caller's selected replacements. |
 | rdmsr.c | [kernel/kernel/ebpfos/rdmsr.c](../kernel/kernel/ebpfos/rdmsr.c) | Single RDMSR opcodes with their original Linux exception-table types. |
 | rule_context.c | [kernel/kernel/ebpfos/rule_context.c](../kernel/kernel/ebpfos/rule_context.c) | Read-only relations of the operation's context. These run only while a rule resolves; queued work inherits its existing decision instead. |
 | rule_tasks.c | [kernel/kernel/ebpfos/rule_tasks.c](../kernel/kernel/ebpfos/rule_tasks.c) | Only notification, first use, fork and retirement touch rule state. The existing x64 syscall dispatch still performs its single table lookup. |
