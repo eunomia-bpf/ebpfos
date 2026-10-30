@@ -81,6 +81,22 @@ static BODY void v_ops_timer(struct timer_list *timer)
  complete(&out->timer_done);
 }
 #endif
+#ifdef V_OPS_CALLBACK_ALIASES
+#define CALLBACK_ALIAS(name) extern __typeof__(name) name##_alias __attribute__((alias(#name)))
+CALLBACK_ALIAS(v_ops_step);
+CALLBACK_ALIAS(v_ops_other);
+#ifdef V_OPS_DEFERRED_HOLDER
+CALLBACK_ALIAS(v_ops_work);
+CALLBACK_ALIAS(v_ops_timer);
+/* Keep an alias chain in the original Source address operand. */
+extern __typeof__(v_ops_work) v_ops_work_alias_chain __attribute__((alias("v_ops_work_alias")));
+#define STORED_WORK v_ops_work_alias_chain
+#endif
+#define STORED_CALLBACK(name) name##_alias
+#else
+#define STORED_CALLBACK(name) name
+#define STORED_WORK v_ops_work
+#endif
 #ifdef V_OPS_ENTRY_NAMES
 void v_ops_initialize(struct v_operations *out) __asm__("v_ops_native_initialize");
 __attribute__((__noinline__,optnone)) __visible void v_ops_native_initialize_peer(struct v_operations *out)
@@ -97,10 +113,10 @@ __attribute__((__noinline__,optnone)) __visible void v_ops_assign(struct v_opera
 INITIALIZER void v_ops_initialize(struct v_operations *out)
 #endif
 {
- out->step=v_ops_step;out->other=v_ops_other;
+ out->step=STORED_CALLBACK(v_ops_step);out->other=STORED_CALLBACK(v_ops_other);
 #ifdef V_OPS_DEFERRED_HOLDER
- INIT_DELAYED_WORK(&out->work, v_ops_work);
- timer_setup(&out->timer, v_ops_timer, 0);
+ INIT_DELAYED_WORK(&out->work, STORED_WORK);
+ timer_setup(&out->timer, STORED_CALLBACK(v_ops_timer), 0);
 #endif
 }
 #ifdef V_OPS_PATCHABLE_HOLDER

@@ -37,6 +37,42 @@ def test_source_holder_keeps_native_callback_address_import(tmp_path, direct_cal
     assert any(t['kind']==12 and t['name']=='native_callback' for t in types.values())==direct_call
 
 
+def test_source_aliases_bind_to_private_members_only(tmp_path):
+    source=tmp_path/'aliases.c'
+    source.write_text("""
+    __attribute__((noinline)) long private_body(long x) {return x+7;}
+    __attribute__((noinline)) long outside(long x) {return x+80;}
+    extern __typeof__(private_body) private_alias __attribute__((alias("private_body")));
+    extern __typeof__(private_body) private_chain __attribute__((alias("private_alias")));
+    extern __typeof__(outside) outside_alias __attribute__((alias("outside")));
+    extern __typeof__(private_body) weak_alias __attribute__((weak,alias("private_body")));
+    extern __typeof__(private_body) weak_chain __attribute__((weak,alias("private_alias")));
+    struct holder {long (*private_callback)(long),(*native_callback)(long),(*weak_callback)(long),(*weak_chain)(long);};
+    __attribute__((noinline,optnone)) long root(struct holder *out,long x) {
+     out->private_callback=private_chain;out->native_callback=outside_alias;
+     out->weak_callback=weak_alias;out->weak_chain=weak_chain;
+     return private_alias(x)+outside_alias(x);
+    }
+    """)
+    ir=tmp_path/'source.bc'
+    # Keep alias operands explicit; an optional optimizer can fold them first.
+    subprocess.run(['clang-18','-target','bpf','-O2','-Xclang','-disable-llvm-passes','-g','-emit-llvm','-c',source,'-o',ir],check=True)
+    component=dict(id='function:root',members=['root','private_body'],entry_points=['root'])
+    entries,native=compile_components(Components(dict(components=[component])),ir,tmp_path/'image',
+        extractor=build('whole_kernel/trusted_component.cpp'),
+        lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
+        storage=['opt-18','-passes=verify','{input}','-o','{output}'],
+        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'))
+    assert not native
+    from tools.componentizer.tests.test_abi_frame_types import btf_types
+    types=btf_types(Path(entries[0]['object']))
+    tags={t['name'] for t in types.values() if t['kind']==17}
+    assert {'ksym:name:outside_alias','ksym:name:weak_alias','ksym:name:weak_chain'} <= tags
+    assert not {'ksym:name:private_alias','ksym:name:private_chain','ksym:name:private_body'} & tags
+    symbols=subprocess.check_output(['llvm-nm-18',entries[0]['object']],text=True)
+    assert any(line.split()[-1]=='private_body' and line.split()[-2].lower()=='t' for line in symbols.splitlines())
+
+
 def test_source_components_transaction(tmp_path):
     source = tmp_path/'source.c'
     source.write_text('long native(long x){return x*3;} '

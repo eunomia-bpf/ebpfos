@@ -1,0 +1,40 @@
+{
+  "question": "Do aliases in republished holders keep their private callback versions?",
+  "kernel": "Linux 7.1.8; unchanged syscall-holder prepared kernel",
+  "kernel_commit": "9796311bb794dd4f41c4d9412153a4af536c0119",
+  "kernel_image": "/workspaces/link-inputs/syscall-holders/bzImage",
+  "kernel_config": "/workspaces/link-inputs/syscall-holders/kernel.config",
+  "build": "/workspaces/link-inputs/build",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3; shared component extractor, compiler, image loader and upstream BPF JIT",
+  "inputs": "/workspaces/link-inputs/syscall-aliases",
+  "source": "runtime/tests/operations_entry_fixture.c",
+  "source_command": "/workspaces/link-inputs/syscall-aliases/source-command.json",
+  "source_note": "Keep Clang frontend IR before optional LLVM passes, so aliases remain explicit Source operands; no C body rewriting.",
+  "flags": [
+    "V_OPS_NO_ENTRY",
+    "V_OPS_NO_OWNER",
+    "V_OPS_DYNAMIC_HOLDER",
+    "V_OPS_DEFERRED_HOLDER",
+    "V_OPS_SYSCALL_HOLDER",
+    "V_OPS_CALLBACK_ALIASES"
+  ],
+  "changed_members": [
+    "__x64_sys_getpgid"
+  ],
+  "guest_cpu": "host,pcid=off,la57=off",
+  "guest_kernel_args": "pti=off mitigations=off",
+  "baseline": "results/autobind-l9/private-alias-exact-before-kvm",
+  "final": "results/autobind-l9/private-alias-final-kvm",
+  "unit_log": "results/autobind-l9/private-alias-final-unit.log",
+  "build_logs": [
+    "results/autobind-l9/private-alias-module.log",
+    "results/autobind-l9/private-alias-unoptimized-source.log",
+    "results/autobind-l9/private-alias-exact-before-compile.log",
+    "results/autobind-l9/private-alias-after-compile.log",
+    "results/autobind-l9/private-alias-final-compile.log"
+  ],
+  "guest_command": "RT_SYSCALL_HOLDER_INPUTS=/workspaces/link-inputs/syscall-aliases /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py -k syscall_holders --guest --kernel-image /workspaces/link-inputs/syscall-holders/bzImage --guest-results results/autobind-l9/private-alias-final-kvm",
+  "extractor": "/workspaces/link-inputs/tools/source-extractor-private-alias",
+  "baseline_extractor": "/workspaces/link-inputs/tools/source-extractor-before-alias",
+  "baseline_extractor_source_blob": "440a620b7a7d0d0283f8b7781a0ce897d1cd8120"
+}

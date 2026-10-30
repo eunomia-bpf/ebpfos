@@ -1,0 +1,8 @@
+control,result,evidence
+Exact pre-change extractor with identical Source input,trusted load and publication succeed; callbacks incorrectly stay Native,results/autobind-l9/private-alias-exact-before-kvm
+Private aliases and chains for stored callbacks,pass; trusted eBPF,results/autobind-l9/private-alias-final-kvm
+Independent group and preexisting Native object,pass,results/autobind-l9/private-alias-final-kvm
+Real work and timer after rule and loader closure,pass,results/autobind-l9/private-alias-final-kvm
+Syscall and fresh-object rollback,pass,results/autobind-l9/private-alias-final-kvm
+Direct aliases outside members and interposable chains,pass,results/autobind-l9/private-alias-final-unit.log
+Existing Source and minimal component units,pass,results/autobind-l9/private-alias-final-unit.log

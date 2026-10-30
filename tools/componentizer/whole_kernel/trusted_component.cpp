@@ -25,10 +25,13 @@ using namespace llvm;
 
 class TrustedReferences : public ValueMaterializer {
   Module &module;
+  ValueToValueMapTy &map;
+  const std::set<std::string> &members;
 public:
   SmallVector<std::pair<GlobalVariable *, GlobalVariable *>,16> globals;
   SmallVector<std::pair<Function *, Function *>,16> functions;
-  explicit TrustedReferences(Module &module) : module(module) {}
+  TrustedReferences(Module &module, ValueToValueMapTy &map, const std::set<std::string> &members)
+      : module(module), map(map), members(members) {}
   Value *materialize(Value *value) override {
     if (auto *function=dyn_cast<Function>(value)) {
       auto *copy=Function::Create(function->getFunctionType(),GlobalValue::ExternalLinkage,
@@ -46,6 +49,18 @@ public:
       globals.emplace_back(global,copy);return copy;
     }
     if (auto *alias=dyn_cast<GlobalAlias>(value)) {
+      // A non-interposable alias of a private member denotes that private
+      // body, including when its address is stored for later callbacks.
+      // Other aliases retain their original Native binding and ABI.
+      Value *target=alias;
+      while (auto *next=dyn_cast<GlobalAlias>(target->stripPointerCasts())) {
+        if (next->isInterposable()) break;
+        target=next->getAliasee();
+      }
+      if (auto *function=dyn_cast<Function>(target->stripPointerCasts()))
+        if (members.count(function->getName().str()))
+          if (auto found=map.find(function);found!=map.end())
+            return ConstantExpr::getPointerCast(cast<Constant>(found->second),alias->getType());
       if (auto *type=dyn_cast<FunctionType>(alias->getValueType()))
         return Function::Create(type,GlobalValue::ExternalLinkage,
             alias->getAddressSpace(),alias->getName(),&module);
@@ -81,7 +96,7 @@ static int extractComponent(Module *source, const json::Object *component, Strin
   module->setTargetTriple(source->getTargetTriple());module->setDataLayout(source->getDataLayout());
   if (auto *flags=source->getModuleFlagsMetadata())
     for (auto *node:flags->operands()) module->getOrInsertNamedMetadata("llvm.module.flags")->addOperand(node);
-  ValueToValueMapTy map;TrustedReferences references(*module);
+  ValueToValueMapTy map;TrustedReferences references(*module,map,members);
   // Materialize only operands reached from these bodies. Cloning the full
   // image and deleting its unrelated declarations repeats whole-image work
   // for every small component, even after debug inventories are stripped.
