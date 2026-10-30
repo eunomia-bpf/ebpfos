@@ -252,6 +252,18 @@
       "runtime/tests/test_section_metadata_kvm.py",
       "-k",
       "missing_native_target"
+    ],
+    "trusted_unbound_kvm": [
+      "/var/tmp/section-test-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--guest",
+      "--kernel-image=/workspaces/SECTION-inputs/export-guest.bzImage",
+      "--guest-results=results/section/detached-native-context-fixed-kvm",
+      "runtime/tests/test_section_metadata_kvm.py",
+      "-k",
+      "trusted_unbound or section_metadata_jit_link"
     ]
   },
   "test_environment": {
@@ -337,5 +349,7 @@
     "prior_scalar_guest": "/workspaces/SECTION-inputs/export-guest-scalar.bzImage",
     "port_notes": "Existing UAPI source-symbol macro retained; absent native-sequence fields and verifier include added from the upstream patch. The upstream source_component_calls helper accompanies its libbpf call sites."
   },
-  "native_target_deletion_kernel_commit": "fc201969eebb4364c4e21846baa10d3bfbaec39a"
+  "native_target_deletion_kernel_commit": "fc201969eebb4364c4e21846baa10d3bfbaec39a",
+  "trusted_unbound_kernel_commit": "e2492c6ad9263bbab050aa865aba4a2597b275c6",
+  "trusted_unbound_source": "Existing privileged trusted tier may emit a source tracing/replacement body before a resident entry exists. Normal verified loads retain native-context checking; live attachment still requires target BTF."
 }

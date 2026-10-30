@@ -55,7 +55,8 @@ def prepare_fixture(folder):
         name = next(f'body_{i}' for i in range(len(FAMILIES)) if f'define dso_local i64 @body_{i}(' in text)
         load, obj = path.with_suffix('.load.bc'), path.with_suffix('.o')
         subprocess.run([build('../aot/census_unit.cpp'), path, name, load], check=True)
-        subprocess.run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', load, '-o', obj], check=True)
+        subprocess.run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-stack-size-section',
+                        '-filetype=obj', load, '-o', obj], check=True)
         entries.append(dict(object=str(obj), program='__wk_load_test', target=name, tier='auto'))
     return native, entries
 

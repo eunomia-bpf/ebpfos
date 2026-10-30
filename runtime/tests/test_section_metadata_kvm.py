@@ -23,12 +23,16 @@ def read(folder, name):
     return gzip.decompress((folder/'run'/(name+'.gz')).read_bytes())
 
 
-def export_fixture(tmp_path, output, kernel, supplied, native, entries):
+def prepare_inputs(tmp_path, entries):
     prepared = tmp_path/'prepared'
     prepare(entries, prepared, frame_reader=frames)
     (prepared/'entries.json').write_text(json.dumps(entries)+'\n')
     prepare_export(prepared, prepared/'export')
-    files = {name: Path(path) for name, path in json.loads((prepared/'export/files.json').read_text()).items()}
+    return {name: Path(path) for name, path in json.loads((prepared/'export/files.json').read_text()).items()}
+
+
+def export_fixture(tmp_path, output, kernel, supplied, native, entries):
+    files = prepare_inputs(tmp_path, entries)
     sections = load_sections(files)
     files['image_export'] = Path(supplied)
     guest(tmp_path/'export-guest', output/'export', kernel, files,
@@ -99,6 +103,53 @@ int main(void) {
                     '-lelf', '-lz', '-lzstd', '-o', tmp_path/'check'], check=True)
     guest(tmp_path/'guest', output, kernel, {'check': tmp_path/'check', 'source.o': obj},
           '/check > /output/check.stdout 2> /output/check.stderr\necho $? > /output/check.rc\n',
+          'run', memory_mib=1024, timeout_seconds=180, retire_staging=True)
+    assert gzip.decompress((output/'run/check.rc.gz').read_bytes()).strip() == b'0'
+
+
+@pytest.mark.guest
+def test_trusted_unbound_source_keeps_native_context(request, tmp_path):
+    if not os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER'):
+        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER for the current source-export guest')
+    from tests.toolchain import ROOT, libbpf
+    kernel = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')/'trusted-unbound-source'
+    output.mkdir(parents=True, exist_ok=True)
+    source, obj, check = (tmp_path/name for name in ('source.c', 'source.o', 'check.c'))
+    source.write_text('__attribute__((noinline)) long member(long x){return x+7;}\n'
+        '__attribute__((section("component/section_build_only_target"))) '
+        'int root(void *ctx){return member(3);}\n'
+        'char LICENSE[] __attribute__((section("license"),used))="GPL";\n')
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fstack-size-section',
+                    '-c', source, '-o', obj], check=True)
+    files = prepare_inputs(tmp_path,
+        [dict(object=str(obj), program='root', target='section_build_only_target', tier='auto')])
+    check.write_text('#define main image_link_main\n#include '+
+        json.dumps(str(ROOT/'runtime/link/image_link.c'))+'\n#undef main\n'+r'''
+#include <assert.h>
+int main(int argc,char **argv) {
+ assert(argc==2 && !read_plan(argv[1]) && count==1);
+ assert(!load_object(objects));
+ assert(entries[0].verified_error<0 && entries[0].tier==BPF_PROG_TIER_TRUSTED);
+ struct bpf_program *p=bpf_object__find_program_by_name(objects->bpf,"root");assert(p);
+ assert(bpf_program__type(p)==BPF_PROG_TYPE_TRACING);
+ assert(bpf_program__expected_attach_type(p)==BPF_TRACE_REPLACE);
+ struct bpf_prog_info info={};__u32 size=sizeof(info);
+ assert(!bpf_prog_get_info_by_fd(entries[0].fd,&info,&size));
+ assert(info.tier==BPF_PROG_TIER_TRUSTED && info.jited_prog_len);
+ struct bpf_link *link=bpf_program__attach_trace(p);
+ assert(libbpf_get_error(link)<0);
+ puts("trusted source emitted; a live target is still required");
+ bpf_object__close(objects->bpf);return 0;
+}
+''')
+    library = libbpf()
+    subprocess.run(['cc', '-O2', '-static', '-ffunction-sections', '-fdata-sections',
+                    '-Wl,--gc-sections', '-I'+str(library.parent.parent/'uapi'),
+                    '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(ROOT/'kernel/include/uapi'), check, library,
+                    '-lelf', '-lz', '-lzstd', '-o', tmp_path/'check'], check=True)
+    guest(tmp_path/'guest', output, kernel, {**files, 'check': tmp_path/'check'},
+          '/check /image.tsv > /output/check.stdout 2> /output/check.stderr\necho $? > /output/check.rc\n',
           'run', memory_mib=1024, timeout_seconds=180, retire_staging=True)
     assert gzip.decompress((output/'run/check.rc.gz').read_bytes()).strip() == b'0'
 

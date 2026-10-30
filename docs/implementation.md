@@ -79,7 +79,7 @@ The standing lanes are IMAGE, COMPILER, VERIFIER, LINK and MEASURE. Temporary ag
 | Agent | Problem |
 |---|---|
 | STORAGE | Original storage and C-file instance rules are pushed. Optimized shared storage pass is prepared and KVM-tested at /workspaces/STORAGE-inputs/build/kernel-globals.so; existing module and built-in static controls pass. Integrate at the next frozen-input boundary; full configured-source rung-1 AOT boot remains required. Evidence: experiments/p-compiler/storage-symbols/. |
-| SECTION | Section lifetime fixes and full links pass. Changed-source bodies are freshly compiled and packaged; missing native-target lookup now reaches the kernel. Implementing trusted emission for build-only members before the next full KVM boot. |
+| SECTION | Section lifetime fixes and full links pass. Changed-source bodies are freshly compiled and packaged. Missing native targets reach the kernel; trusted build-only emission and live-attachment rejection pass focused KVM tests with the current exporter. Integrating fresh source bodies before the next full KVM boot. |
 | COMPILER | Inline assembly integration (C6), then remaining compiler failure classes; storage references belong to STORAGE |
 | VERIFIER | Preserve each function's program type, arguments and sleepability in component loads; then remaining verifier classes and source-derived F8 execution contexts. Focused context, clone and AOT unit/KVM controls and full make test pass; MEASURE's matched parity comparison remains open. |
 | RUNG1 | Configuration ladder A3d, rung 1 then up: every compiled function runs as eBPF from boot and matches native |

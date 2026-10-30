@@ -98,4 +98,8 @@ kernel from deciding the tier. Source replacement programs now retain their
 tracing type and instructions while a missing native target reaches
 `BPF_PROG_LOAD`. Ordinary targets still resolve normally, and the verified
 load still rejects a missing native context. The focused KVM log records
-that real verifier decision; privileged detached emission is a separate step.
+that real verifier decision. The existing privileged trusted tier can now emit
+a build-only source member without a resident native entry, keeping its tracing
+type and source instructions. Verified loads still require their native context;
+the existing live-link path still requires a real target. Focused KVM controls
+exercise trusted emission and reject live attachment without that target.
