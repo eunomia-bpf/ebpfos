@@ -1,0 +1,6 @@
+check,verdict,seconds,evidence,scope
+baseline mixed object/address capability,unresolved overlap reproduced,0.97,results/verifier-f8-object-address-identity/before.log;results/verifier-f8-object-address-identity/before-cause.log,Direct source summary only; assertion stops at first positive case
+shared source and summary builds,pass,,results/verifier-f8-object-address-identity/build-source.log;results/verifier-f8-object-address-identity/build-effects.log,Existing compiler commands; same retained build directory
+focused source/context units,pass,13.61,results/verifier-f8-object-address-identity/unit.log,Mixed tags/calls/nested bindings and distinct/duplicate/slot/partial-overlap controls; unchanged LLVM
+existing Lean models,pass,,results/verifier-f8-object-address-identity/lean.log,Unchanged Core.ContextTyping and Core.DerivedResources; no new source identity theorem
+generated contracts in real KVM,pass,39.52,results/verifier-f8-object-address-identity/kvm.log,Unchanged C metadata checker only; no source/native/BPF lock execution

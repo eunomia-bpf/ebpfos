@@ -173,7 +173,7 @@ const struct file_operations resource_operations = { .run = balanced };
     for name in ['balanced', 'loop']:
         assert rows[name]['complete'], rows[name]
         assert not rows[name]['required'] and not rows[name]['acquired']
-        assert rows[name]['excluded'] == ['&(arg:0->guard)']
+        assert rows[name]['excluded'] == ['arg:0->guard']
     assert rows['hold']['acquired'] == ['arg:0']
     assert rows['unhold']['required'] == rows['unhold']['released'] == ['arg:0']
     assert rows['caller_recreate']['required'] == rows['caller_recreate']['invalidated'] == ['arg:0']
@@ -181,13 +181,13 @@ const struct file_operations resource_operations = { .run = balanced };
     # A proven read-only local alias binds the same source object. Mutated
     # parameters and potentially aliasing roots retain their obligations.
     assert rows['aliases']['complete']
-    assert rows['aliases']['excluded'] == ['&(arg:0->guard)']
+    assert rows['aliases']['excluded'] == ['arg:0->guard']
     assert not rows['rebind']['complete']
     assert not rows['two_roots']['complete']
     site = next(r for r in rows['balanced']['accesses'] if r['event']['operation'] == 'store')
     block = next(b for b in rows['balanced']['blocks'] if b['id'] == site['block'])
-    assert site['held'] == ['&(arg:0->guard)']
-    assert rows['balanced']['kinds'] == {'&(arg:0->guard)': 'spin'}
+    assert site['held'] == ['arg:0->guard']
+    assert rows['balanced']['kinds'] == {'arg:0->guard': 'spin'}
     assert rows['balanced']['certificates']
     import ctypes
     from runtime.link.context_contract import admit
@@ -777,13 +777,26 @@ void redirected(struct raw_spinlock *p) { redirect(&p,p); hold(p); drop(p); }
 extern void hold_slot(struct raw_spinlock **p) __attribute__((btf_decl_tag("context_acquire:p")));
 extern void drop_slot(struct raw_spinlock **p) __attribute__((btf_decl_tag("context_release:p")));
 void pointer_slot(struct raw_spinlock **p) { struct raw_spinlock **q=p; hold_slot(q); drop_slot(q); }
+struct raw_spinlock global_guard, global_other;
+struct raw_spinlock *global_slot=&global_guard;
+union partial_locks { struct raw_spinlock whole; struct { char pad; struct raw_spinlock tail; } __attribute__((packed)) shifted; } partial;
+extern void hold_global(void) __attribute__((btf_decl_tag("context_acquire:global_guard")));
+extern void drop_global(void) __attribute__((btf_decl_tag("context_release:global_guard")));
+extern void drop_other(void) __attribute__((btf_decl_tag("context_release:global_other")));
+void global_mixed(struct owner *unused) { hold(&global_guard); drop_global(); }
+void global_reverse(struct owner *unused) { hold_global(); drop(&global_guard); }
+void global_nested(struct owner *unused) { struct raw_spinlock *q=&global_guard; hold_forward(q); drop_global(); }
+void global_wrong(struct owner *unused) { hold(&global_guard); drop_other(); }
+void global_double(struct owner *unused) { hold_global(); hold(&global_guard); drop(&global_guard); }
+void global_pointer_slot(struct owner *unused) { hold_slot(&global_slot); drop_slot(&global_slot); }
+void global_partial_overlap(struct owner *unused) { hold(&partial.whole); drop(&partial.shifted.tail); }
 void by_value(struct raw_spinlock p) { struct raw_spinlock *q=&p; hold(q); drop(q); }
 extern void hold_copy(struct raw_spinlock p) __attribute__((btf_decl_tag("context_acquire:p")));
 void copied(struct owner *p) { hold_copy(p->guard); }
 void skipped(struct owner *p) { if(condition)goto use; struct raw_spinlock *q=&p->guard; use: hold(q); drop(q); }
 void shadowed(struct owner *p) { { struct raw_spinlock *q=&p->guard; hold(q); } { struct raw_spinlock *q=&p->other; drop(q); } }
-struct file_operations { void (*a)(struct owner *); void (*b)(struct owner *); void (*c)(struct owner *); void (*d)(struct owner *); void (*s)(struct owner *); void (*slot)(struct raw_spinlock **); void (*round_a)(struct owner *); void (*round_b)(struct owner *); void (*round_c)(struct owner *); void (*parameter)(struct raw_spinlock *); void (*assume_good)(struct owner *); void (*assume_bad)(struct owner *); void (*diag_good)(struct owner *); void (*diag_missing)(struct owner *); void (*diag_absent)(struct owner *); void (*diag_bad_absent)(struct owner *); void (*diag_released)(struct owner *); };
-const struct file_operations operations = { aliased, chained, branched, loop_alias, shadowed, pointer_slot, address_of_deref, deref_address, round_trip_chain, parameter_round_trip, guarded_assumed_member, missing_assumed_member, good_diagnostics, missing_once, good_absence, bad_absence, good_released_absence };
+struct file_operations { void (*a)(struct owner *); void (*b)(struct owner *); void (*c)(struct owner *); void (*d)(struct owner *); void (*s)(struct owner *); void (*slot)(struct raw_spinlock **); void (*round_a)(struct owner *); void (*round_b)(struct owner *); void (*round_c)(struct owner *); void (*parameter)(struct raw_spinlock *); void (*assume_good)(struct owner *); void (*assume_bad)(struct owner *); void (*diag_good)(struct owner *); void (*diag_missing)(struct owner *); void (*diag_absent)(struct owner *); void (*diag_bad_absent)(struct owner *); void (*diag_released)(struct owner *); void (*global_a)(struct owner *),(*global_b)(struct owner *),(*global_c)(struct owner *),(*global_d)(struct owner *),(*global_e)(struct owner *),(*global_f)(struct owner *),(*global_g)(struct owner *); };
+const struct file_operations operations = { aliased, chained, branched, loop_alias, shadowed, pointer_slot, address_of_deref, deref_address, round_trip_chain, parameter_round_trip, guarded_assumed_member, missing_assumed_member, good_diagnostics, missing_once, good_absence, bad_absence, good_released_absence, global_mixed, global_reverse, global_nested, global_wrong, global_double, global_pointer_slot, global_partial_overlap };
 ''')
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                '-Xclang', 'ebpfos-source-context-effects',
@@ -811,25 +824,25 @@ def test_source_resource_aliases_require_stable_values(source_alias_contracts, t
     if accepted:
         for name in ['aliased', 'chained', 'branched', 'loop_alias', 'address_of_deref', 'deref_address', 'round_trip_chain', 'parameter_round_trip', 'guarded_assumed_member', 'good_diagnostics', 'good_absence', 'good_released_absence']:
             assert rows[name]['complete'] and name in variants, name
-            token = 'arg:0' if name == 'parameter_round_trip' else '&(arg:0->guard)'
+            token = 'arg:0' if name == 'parameter_round_trip' else 'arg:0->guard'
             assert rows[name]['kinds'] == {token: 'spin'}, name
     else:
-        for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied', 'loaded_pointer', 'round_trip_load', 'round_trip_escape', 'round_trip_changed', 'assumed_escaped', 'assumed_loaded', 'bad_absence']:
+        for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied', 'loaded_pointer', 'round_trip_load', 'round_trip_escape', 'round_trip_changed', 'assumed_escaped', 'assumed_loaded', 'bad_absence', 'global_double', 'global_pointer_slot', 'global_partial_overlap']:
             assert not rows[name]['complete'] and not rows[name]['certificates'], name
         return
     for name in ['assumed_member', 'assumed_alias']:
-        assert rows[name]['required'] == ['&(arg:0->guard)']
+        assert rows[name]['required'] == ['arg:0->guard']
         assert rows[name]['acquired'] == []
     assert not rows['pointer_slot']['certificates']
     assert rows['pointer_slot']['kinds'] == {'arg:0': 'unresolved'}
-    assert rows['shadowed']['acquired'] == ['&(arg:0->guard)']
-    assert rows['shadowed']['released'] == ['&(arg:0->other)']
+    assert rows['shadowed']['acquired'] == ['arg:0->guard']
+    assert rows['shadowed']['released'] == ['arg:0->other']
     library = tmp_path/'alias-check.so'
     subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
                     ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
     library = ctypes.CDLL(str(library), use_errno=True)
     for name, variant in variants.items():
-        if name in ['shadowed', 'missing_assumed_member', 'missing_once']:
+        if name in ['shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong']:
             with pytest.raises(OSError, match='original caller context differs'):
                 admit(library, variant)
         else:
@@ -1035,7 +1048,7 @@ def test_interrupt_resource_sharing_follows_global_storage(source_interrupt_shar
 
 def test_lock_diagnostics_bind_typed_resources_at_the_source_point(source_alias_contracts):
     work, rows, _ = source_alias_contracts
-    token = '&(arg:0->guard)'
+    token = 'arg:0->guard'
     for name in ['check_direct', 'check_nested', 'check_once']:
         assert rows[name]['complete'] and rows[name]['required'] == [token], name
         assert rows[name]['acquired'] == [] and rows[name]['released'] == [], name
@@ -1541,3 +1554,25 @@ def test_source_cleanup_calls_preserve_scope_exit_order(source_irq_flag_reads, t
             admit(library, c)
             assert c['functions'][0]['after']['irq_disabled'] is True, name
     assert not rows['cleanup_unknown']['complete'] and not rows['cleanup_unknown']['certificates']
+
+
+def test_source_capability_objects_and_addresses_share_identity(source_alias_contracts, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, rows, variants = source_alias_contracts
+    library = tmp_path/'object-address-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for name in ['global_mixed', 'global_reverse', 'global_nested']:
+        assert rows[name]['complete'] and name in variants, name
+        admit(library, variants[name])
+        assert variants[name]['functions'][0]['before'] == variants[name]['functions'][0]['after']
+    assert len(rows['global_mixed']['kinds']) == 1
+    assert rows['global_wrong']['complete'] and 'global_wrong' in variants
+    with pytest.raises(OSError, match='original caller context differs'):
+        admit(library, variants['global_wrong'])
+    for name in ['global_double', 'global_pointer_slot', 'global_partial_overlap']:
+        assert not rows[name]['complete'] and not rows[name]['certificates'], name
+    assert any('resource acquired while held' in error for error in rows['global_double']['unresolved'])
+    assert 'source resource storage overlaps' in rows['global_partial_overlap']['unresolved']

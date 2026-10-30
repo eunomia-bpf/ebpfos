@@ -75,7 +75,13 @@ share one binder. Builtin `&*value` and `*&slot` round trips preserve that
 identity; immediately dereferencing an address does not expose the slot.
 Actual pointer loads, mutations and escaping addresses still need their own
 value-flow evidence. Argument copies and pointer slots do not become lock
-objects. This is address identity, not a pointer lifetime or write grant.
+objects. A typed non-pointer capability object and its address use the same
+source resource identity, so an object-valued contract and a pointer call
+cannot fabricate separate lock scopes. Different globals and subobjects
+remain distinct; pointer slots, casts and partial overlaps keep their existing
+obligations. Duplicate acquisition through mixed object/address forms is
+still a duplicate acquisition. This is address identity, not a pointer
+lifetime or write grant.
 IRQ-enabled and IRQ-disabled source assertions retain ordered CFG points and
 propagate through direct calls. The source reader shares the lowering pass's
 MC decoder for single operand-free volatile x86 CLI/STI effects. Certificates

@@ -423,3 +423,13 @@ the private pointer-use footprint. An integer parameter is copied local
 storage, not an unstable pointer or caller ownership; only pointer values
 need the pointer-stability check. Unknown callbacks/destructors stay
 unresolved, and callback discovery establishes no reference-count proof.
+
+The [object/address identity controls](../../experiments/formal-f8-object-address-identity/analysis.md)
+return to the cleanup control's overlapping resource-expression stop. A
+source capability object and its typed address denote the same object;
+keeping both as separate tokens loses a valid lock/release relation. Normalize
+that exact object relation in the shared resource identity function. Keep
+pointer-slot addresses separate from pointees and keep different/partially
+overlapping subobjects unresolved. Mixed forms must still expose duplicate
+acquisition, and neither by-value copies nor address spelling grant ownership.
+This metadata identity establishes no pointer lifetime or write authority.

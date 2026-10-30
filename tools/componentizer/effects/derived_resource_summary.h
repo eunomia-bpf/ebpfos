@@ -51,7 +51,12 @@ inline std::string resourceIdentity(const J::Value &value,const std::string &uni
   return base.empty() || !field?"":base+(o->getBoolean("arrow").value_or(false)?"->":".")+field->str();
  }
  if(root=="unary" && o->getString("operation")=="&") {
-  auto operand=part("operand");return operand.empty()?"":"&("+operand+")";
+  auto identity=part("operand");auto *operand=o->getObject("operand");
+  auto *type=operand?operand->getObject("type"):nullptr;
+  // A capability object and its address denote the same source object.
+  // The address of a pointer slot is separate storage, not its pointee.
+  if(type && !type->getBoolean("pointer").value_or(false))return identity;
+  return identity.empty()?"":"&("+identity+")";
  }
  // Casts, loaded pointer aliases, variable indices and arithmetic need a
  // value-flow proof. Never turn their spelling into a new ownership token.

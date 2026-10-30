@@ -170,13 +170,15 @@ def test_source_resource_aliases(request, tmp_path, source_alias_contracts):
     assert set(variants) == {'aliased', 'chained', 'branched', 'loop_alias', 'shadowed',
                              'address_of_deref', 'deref_address', 'round_trip_chain', 'parameter_round_trip',
                              'guarded_assumed_member', 'missing_assumed_member',
-                             'good_diagnostics', 'missing_once', 'good_absence', 'good_released_absence'}
+                             'good_diagnostics', 'missing_once', 'good_absence', 'good_released_absence',
+                             'global_mixed', 'global_reverse', 'global_nested', 'global_wrong'}
     for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied',
-                 'loaded_pointer', 'round_trip_load', 'round_trip_escape', 'round_trip_changed', 'assumed_escaped', 'assumed_loaded', 'bad_absence']:
+                 'loaded_pointer', 'round_trip_load', 'round_trip_escape', 'round_trip_changed', 'assumed_escaped', 'assumed_loaded', 'bad_absence',
+                 'global_double', 'global_pointer_slot', 'global_partial_overlap']:
         assert not rows[name]['complete'] and not rows[name]['certificates'], name
     assert not rows['pointer_slot']['certificates']
     _check_context_certificates_in_guest(request, tmp_path, variants,
-        {name: 'original caller context differs' for name in ['shadowed', 'missing_assumed_member', 'missing_once']}, 'source-aliases')
+        {name: 'original caller context differs' for name in ['shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong']}, 'source-aliases')
 
 
 @pytest.mark.guest
