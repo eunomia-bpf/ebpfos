@@ -45,7 +45,12 @@
   "compiler": "/workspaces/rung1-inputs/compiler",
   "source_ir": "/workspaces/rung1-inputs/01-minimal/linked-ir.bc",
   "source_kernel_commit": "ea90a38f04a0c4ba64b53e93e6501d4cf06a4474",
-  "coverage_owner": "FM; this recipe records only mechanism and workload results",
-  "native_source_scope": "Full-LTO source is captured. Non-LTO C objects, including position-independent startup code, need generic source capture and namespace handling; they are not claimed compiled by this input.",
-  "standing_lane_inputs": "/workspaces/IMAGE-inputs"
+  "coverage_owner": "MEASURE; this recipe records only mechanism and workload results",
+  "native_source_scope": "Optimized full-LTO IR plus non-LTO C inputs discovered from the native link archive and saved Kbuild producers; objcopy namespaces apply to source symbols and assembly references. Assembly sources remain native compiler inputs.",
+  "standing_lane_inputs": "/workspaces/IMAGE-inputs",
+  "source_modules": "/workspaces/IMAGE-inputs/01-minimal/source-modules.json",
+  "pahole": "/workspaces/IMAGE-inputs/pahole",
+  "native_btf_note": "The existing pahole linkage rule follows a unique linked ELF entry address when objcopy changed the source name; source prototypes and argument-location checks remain in force.",
+  "native_catalogue_kernel_commit": "3de8424eaba44ed3d87d0559bbe3b6fc0a51f2b0",
+  "kernel_source_note": "Retained kernel source base plus the optional native-catalogue repair and the trusted KOperation descriptor lookup under focused testing; the native control is rebuilt from that source."
 }

@@ -10,3 +10,25 @@ rung1-focused-current-source,unit,pass,results/rung1-minimal/focused-current-sou
 rung1-full-tests-parallel,make test,collection race: tests changed between workers,results/rung1-minimal/make-test-parallel.log
 rung1-intermediate-retention,unit,pass,results/rung1-minimal/focused-retention-tests.log
 image-rung1-native,KVM,pass: BusyBox and virtio controls,results/rung1-minimal/native-control
+image-step-push,publication,blocked: GitHub credentials unavailable,results/rung1-minimal/push-image-step.log
+image-full-test-repairs,unit,pass: cached failure and source/collector controls,results/rung1-minimal/full-test-failures-repaired.log
+image-workspace-restart,infrastructure,"interrupted: running source extraction, native rebuild and tests killed by storage restart",/workspaces/.agent-state/ebpfos-lanes/RUNG1/cont.md
+image-native-source-namespace,compiler,pass: non-LTO startup source compiled and packaged,results/rung1-minimal/native-source-compile.log
+image-native-source-export-before-btf,KVM,fail: native BTF lacked objcopy-renamed startup target before verifier,results/rung1-minimal/native-source-export
+image-native-name-controls,unit,"pass: renamed functions, aliases and relocatable object controls",results/rung1-minimal/renamed-function-controls-restart.log
+image-native-storage-regression,unit,pass: storage encoder controls with function-name repair,results/rung1-minimal/pahole-storage-controls-restart.log
+image-pahole-patches,build,pass: combined patches apply with source context,results/rung1-minimal/pahole-patch-application.log
+image-native-btf-rebuild,build,pass: minimal image rebuilt with renamed startup BTF,results/rung1-minimal/native-btf-build-restart.log
+image-native-source-controls,unit,"pass: shared compiler, source capture and packaging controls",results/rung1-minimal/native-source-shared-module-restart.log
+image-rung-config-controls,unit,pass: virtio and build-time tracing Kconfig dependencies,results/rung1-minimal/rung-config-focused-restart.log
+image-native-source-export-after-btf,KVM,fail: minimal kernel omitted tracing BPF program type; repair in AOT config fragment,results/rung1-minimal/native-source-export-btf
+image-remote-restored,publication,pass: authenticated main is accessible,results/rung1-minimal/remote-access-restart.log
+image-native-bpf-events-control,KVM,pass: BusyBox and virtio console/block,results/rung1-minimal/native-bpf-events-control
+image-startup-current-compiler,compiler,pass: discovered startup C compiled and packaged,results/rung1-minimal/native-source-current-paths-compile.log
+image-startup-hook-rejection,KVM,fail: trusted load could not find existing descriptor registered under another hook,results/rung1-minimal/native-source-export-tracing
+image-trusted-koperation-units,unit,"pass: binding, export and source compiler controls",results/rung1-minimal/trusted-koperation-focused-units.log
+image-explicit-rung-fragments,unit,pass: requested Kconfig choices retained without optional menu defaults,results/rung1-minimal/rung-explicit-fragments.log
+image-native-explicit-config,KVM,pass: exact minimal BusyBox and virtio control; native catalogue registers,results/rung1-minimal/native-explicit-control
+image-optional-native-catalogue,unit,pass: actual resolver keeps present entries and required-set behavior,results/rung1-minimal/optional-catalogue-unit-resolved.log
+image-trusted-descriptor-lookup,KVM,pass: descriptor lookup reaches trusted JIT; emission then lacks module allocator,results/rung1-minimal/minimal-source-export
+image-native-catalogue-kernel-push,publication,pass: native catalogue kernel commit pushed,results/rung1-minimal/kernel-push-catalogue.log

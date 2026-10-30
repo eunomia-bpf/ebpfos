@@ -2590,6 +2590,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | test_native_sections.py | [tools/aot/test_native_sections.py](../tools/aot/test_native_sections.py) | A real ELF link keeps unknown assembly storage within native boot ranges. |
 | test_native_sequence.py | [tools/aot/test_native_sequence.py](../tools/aot/test_native_sequence.py) | ELF-link diagnostics for C6 metadata; execution is checked separately in KVM. |
 | test_native_source.py | [tools/aot/test_native_source.py](../tools/aot/test_native_source.py) | Non-LTO inputs follow their native compilation and object namespaces. |
+| test_optional_catalogue.py | [tools/aot/test_optional_catalogue.py](../tools/aot/test_optional_catalogue.py) | Run the upstream resolver on optional and required kfunc catalogues; retain real entries and leave required missing IDs unchanged. |
 | test_pass_cache.py | [tools/aot/test_pass_cache.py](../tools/aot/test_pass_cache.py) | Identical compiler plugins must not invalidate every native Kbuild input. |
 | test_recover_constants.py | [tools/aot/test_recover_constants.py](../tools/aot/test_recover_constants.py) | Result codecs keep copied bytes or the actual native allocation. |
 | test_reemit.py | [tools/aot/test_reemit.py](../tools/aot/test_reemit.py) | A repaired backend must replace stale emission while retaining its IR. |
