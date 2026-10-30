@@ -14,10 +14,15 @@ procfs, sysfs and the virtio devices required by the product workload. Its
 cancellation receipt stays with the original raw logs. The superseded partial
 build was deleted before restarting in the same build directory.
 
-All native builds use tools.compiler whole-kernel build-source-image, which
-retains that configured image's linked source IR. The existing source splitter
-provides every definition's C source path, with unit-file output disabled;
-the compiler pass processes that rung's own IR. The final ELF and C
+All native builds use tools.compiler whole-kernel build-source-image. The
+current builds finished, and their native ELF definition tables and denominators
+are ready. Their retained source modules produced inventory headers without C
+body rows; source capture is handed to IMAGE, with raw decoded modules under
+`results/measure-native-source-scope-20261030/`. These inputs do not establish
+compiler coverage or complete original-source capture. The existing source
+splitter supplies paths for C bodies actually present in its input, with
+unit-file output disabled. The compiler pass processes that rung's own IR.
+The final ELF and C
 inventory define the denominator. Counts are never projected from a larger
 rung. One expanded build at /workspaces/measure-inputs/build is reused for
 all rungs; durable inputs live under /workspaces/measure-inputs/rungs/.

@@ -12,3 +12,8 @@ serialized-full-test,make test,failed: shared native_epoch.cpp missing nativeEnt
 shared-boot-cli,KVM comparison and final ELF tiers,passed: retained native/AOT outputs match through shared image-workloads CLI; no ladder coverage claim,10.344631698913872,results/measure-command-kvm-20261030-shared-cli
 default-ladder,unit,passed: default command uses supplied rung ELF and independent report directory,1.08,results/measure-development/default-ladder-controls.log
 default-ladder,command,awaiting supplied AOT measurement inputs; no build or coverage claim,,results/measure-development/default-ladder-command.log
+native-ladder-preparation,native builds and denominators,completed native ELF inventories for every recipe; original-source scope incomplete,3202.82188183628,results/measure-development/prepare-ladder-current.log
+final-source-reader,inventory metadata refresh,completed using existing native stages; no native rebuild,,results/measure-development/source-inventory-final-refresh.log
+native-source-scope,source intake,incomplete: source inventory tables have headers only; handed to IMAGE; no compiler or verifier verdict,,results/measure-native-source-scope-20261030
+six-metrics,unit,passed: exactly six summary metrics and causes retained per definition,2.18,results/measure-development/six-metrics-controls.log
+full-native-control,KVM native control,passed: full native BusyBox and virtio stdout/stderr match supplied minimal baseline; no AOT execution claim,9.120939803309739,results/measure-full-native-kvm-20261030

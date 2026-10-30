@@ -291,6 +291,10 @@ class Measurement(unittest.TestCase):
                     dict(g='jit_errno_95'), booted=True, live={'f'}))
         self.assertEqual([r['cause'] for r in rows], ['compiler:codegen', 'jit_errno_95'])
         self.assertEqual([r['live_replaceable'] for r in rows], [0, 0])
+        summary = measure.summary_rows(rows, 'passed')
+        self.assertEqual([r['metric'] for r in summary], ['definitions', 'compiled',
+            'running_ebpf_from_boot', 'verified', 'live_replaceable', 'native'])
+        self.assertEqual(summary[-1]['value'], 2)
         mismatch = list(measure.definition_rows([dict(id='0', function='f', source_mismatch=True)],
                         dict(f=dict(compiled=True)), [dict(function='f', tier='verified')], {}, booted=True))[0]
         self.assertEqual(mismatch['tier'], 'unknown')

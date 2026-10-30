@@ -289,11 +289,9 @@ def summary_rows(rows, status):
     for metric, column in [('compiled', 'compiled'), ('running_ebpf_from_boot', 'running_ebpf'),
                            ('verified', 'verified'), ('live_replaceable', 'live_replaceable')]:
         result.append(dict(metric=metric, cause='', value=count(column), status=status))
-    native = Counter(r['cause'] for r in rows if r['tier'] == 'native')
     complete = status == 'passed' and all(r['tier'] in ('verified', 'trusted', 'native') for r in rows)
-    result.append(dict(metric='native', cause='', value=sum(native.values()) if complete else '', status=status))
-    result.extend(dict(metric='native_by_cause', cause=cause, value=value, status=status)
-                  for cause, value in native.most_common())
+    result.append(dict(metric='native', cause='', value=sum(r['tier'] == 'native' for r in rows)
+                       if complete else '', status=status))
     return result
 
 
