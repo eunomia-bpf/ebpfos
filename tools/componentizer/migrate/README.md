@@ -17,13 +17,19 @@ sites, parameter aliases, return summaries and individual call arguments to the
 same configured-source document. `runtime.link.layout_flow` composes return and
 parameter flow across source units, including erased `void *` interfaces. It
 substitutes each call separately: a shared allocator or release function becomes
-a user of each associated type without joining its callers. Indirect calls and
-missing external bodies retain explicit obligations. These facts automatically
+a user of each associated type without joining its callers. Pointer fields,
+including arrays, global pointer slots and aggregate initializers carry type
+associations between source units. Typed reads constrain opaque allocation
+results; stores and return aliases connect their release users. Allocation size
+and ownership transfer attributes retain the compiler's parameter indexes and
+ownership domains, without a type-specific allocator list. Indirect calls and
+missing external bodies retain explicit obligations, including when a known
+effect attribute alone cannot prove complete layout users. These facts automatically
 join `publication`'s source users; `owned_publication` without a type list selects
 all catalog-owned records. `components discover-users` also defaults to all
 records. Storage declarations describe source populations, not a live heap
-snapshot. Primitive allocation/release effects, pointer-slot flow, complete live
-enumeration and quiescence are still required before general migration can be
+snapshot. Complete primitive effects, indirect targets, arbitrary pointer indirections,
+live enumeration and quiescence are still required before general migration can be
 admitted. This analysis neither selects an execution tier nor refuses function
 compilation.
 

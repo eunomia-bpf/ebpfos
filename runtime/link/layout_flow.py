@@ -9,6 +9,7 @@ from collections import defaultdict
 
 def derive(documents):
     functions, records, storage = {}, {}, []
+    global_stores, global_views = [], []
     direct = defaultdict(set)
     for document in documents:
         flow = document.get('source_flow')
@@ -23,6 +24,8 @@ def derive(documents):
         for row in flow['records']:
             records[row['id']] = row
         storage.extend(flow['storage'])
+        global_stores.extend(flow.get('global_stores', []))
+        global_views.extend(flow.get('global_views', []))
         for record in document['records']:
             if 'id' in record:
                 # The plugin emits the same nominal identity for source users.
@@ -74,6 +77,9 @@ def derive(documents):
             changed |= previous != len(returns[key])
 
     bindings = {key: defaultdict(set) for key in functions}
+    slots = defaultdict(set)
+    parameter_views = {key: defaultdict(set) for key in functions}
+    call_demands = {key: defaultdict(set) for key in functions}
     result_users = defaultdict(set)
     users = defaultdict(set)
     by_source = defaultdict(set)
@@ -90,7 +96,27 @@ def derive(documents):
                 result.add(token[2:])
             elif token.startswith('p:'):
                 result |= bindings[key][int(token[2:])]
+            elif token.startswith(('s:', 'g:')):
+                result |= slots[token]
         return result
+
+    def grow(destination, values):
+        previous = len(destination); destination |= values
+        return previous != len(destination)
+
+    def apply_view(key, tokens, values, *, parameters=False):
+        changed = False
+        for token in tokens:
+            if token.startswith(('s:', 'g:')):
+                changed |= grow(slots[token], values)
+            elif key is not None and token.startswith('p:') and parameters:
+                changed |= grow(parameter_views[key][int(token[2:])], values)
+            elif key is not None and token.startswith('c:'):
+                changed |= grow(call_demands[key][token[2:]], values)
+                # Instantiate symbolic result aliases at this call, rather
+                # than applying a caller's result type to every helper user.
+                changed |= apply_view(key, resolve(key, [token]), values, parameters=parameters)
+        return changed
 
     # Type demand on an allocator result flows into a returned nested call,
     # including calls saved in local aliases before returning.
@@ -107,11 +133,26 @@ def derive(documents):
                         found |= returned_calls(key, call['arguments'][int(value[2:])], seen | {call_id})
         return found
 
-    obligations = {}
+    obligations, allocations, transfers = {}, {}, {}
     changed = True
     while changed:
         changed = False
+        for row in global_views:
+            changed |= apply_view(None, row['values'], {t[2:] for t in row['types']})
+        for row in global_stores:
+            # Constant initializers cannot contain run-time calls or parameters.
+            changed |= grow(slots[row['slot']], {t[2:] for t in row['values'] if t.startswith('t:')} |
+                set().union(*(slots[t] for t in row['values'] if t.startswith(('g:', 's:')))))
         for key, row in functions.items():
+            for view in row.get('views', []):
+                changed |= apply_view(key, view['values'], {t[2:] for t in view['types']}, parameters=True)
+            changed |= apply_view(key, row['returns'], result_users[key])
+            for store in row.get('stores', []):
+                changed |= grow(slots[store['slot']], bound(key, store['values']))
+                changed |= apply_view(key, store['values'], slots[store['slot']])
+            for slot in row.get('observed_slots', []):
+                for record in slots[slot]:
+                    users[record].add(key)
             for values in bindings[key].values():
                 for record in values:
                     users[record].add(key)
@@ -121,10 +162,23 @@ def derive(documents):
             for call_id, call in calls[key].items():
                 arguments = [bound(key, values) for values in call['arguments']]
                 demand = bound(key, call['result_types'])
+                demand |= call_demands[key][call_id]
                 if call_id in returned:
                     demand |= result_users[key]
                 involved = demand | set().union(*arguments)
+                for record in involved:
+                    users[record].add(key)
                 callee = target(call)
+                effects = call.get('effects', {})
+                if demand and effects.get('fresh_result') and effects.get('size_parameters'):
+                    allocations[(key, call_id)] = dict(function=key, call=call, types=sorted(demand))
+                for index, effect in enumerate(effects.get('ownership', [])):
+                    types = set().union(*(arguments[p] for p in effect['parameters'] if p < len(arguments)))
+                    if effect['kind']=='returns':
+                        types |= demand
+                    if types:
+                        transfers[(key, call_id, index)] = dict(function=key, call=call,
+                            effect=effect, types=sorted(types))
                 if callee is None:
                     if involved:
                         obligations[(key, call_id)] = dict(function=key, call=call,
@@ -133,11 +187,15 @@ def derive(documents):
                 for index, values in enumerate(arguments):
                     previous = len(bindings[callee][index]); bindings[callee][index] |= values
                     changed |= previous != len(bindings[callee][index])
+                    changed |= apply_view(key, call['arguments'][index], parameter_views[callee][index], parameters=True)
                 previous = len(result_users[callee]); result_users[callee] |= demand
                 changed |= previous != len(result_users[callee])
     output = []
     for key, record in sorted(records.items()):
         output.append(dict(record, users=[{field: functions[f][field] for field in ('id', 'name', 'file', 'debug_file', 'line', 'column')} for f in sorted(users[key])],
             population_sites=[row for row in storage if 't:'+key in row['types']],
+            pointer_slots=sorted(slot for slot, values in slots.items() if key in values),
+            allocation_sites=[row for row in allocations.values() if key in row['types']],
+            lifetime_sites=[row for row in transfers.values() if key in row['types']],
             obligations=[row for row in obligations.values() if key in row['types']]))
     return dict(records=output, scope='all supplied source records, storage sites and call-flow users; live enumeration, primitive effects, alias exclusion and quiescence remain obligations')

@@ -3087,14 +3087,14 @@
     "raw": "results/v-l5-source-flow",
     "compiler": "Clang/LLVM 18.1.3",
     "kernel": "retained a2e8ab443 plus prior V changes and BPF epoch exports; not current kernel HEAD",
-    "implementation": "configured-source plugin defaults to all nominal records; static and automatic storage declarations; per-call pointer/parameter and return substitution; cross-unit opaque lifetime users feed publication automatically; owned publication defaults to every catalog-owned type",
+    "implementation": "configured-source plugin defaults to all nominal records; static and automatic storage declarations; per-call pointer/parameter and return substitution; cross-unit opaque lifetime users feed publication automatically; owned publication defaults to every catalog-owned type; global and field slots including arrays/initializers; typed slot demand traces opaque allocation results and release users; compiler alloc_size/malloc and ownership attributes supply generic population effect sites",
     "scope": "source storage sites and opaque call users only; no new live heap enumeration, automatic dynamic hook, ownership proof or whole-image measurement",
     "limits": [
       "unknown primitive bodies and indirect calls remain explicit obligations",
-      "pointer-slot flow, complete owned population/lifetime admission and automatic dynamic side/migration remain unfinished"
+      "arbitrary pointer indirections, full live population/lifetime admission and automatic dynamic side/migration remain unfinished"
     ],
     "focused": {
-      "log": "results/v-l5-source-flow/focused02.log",
+      "log": "results/v-l5-source-flow/slots-focused02.log",
       "status": "passed"
     },
     "kvm": {
@@ -3105,16 +3105,17 @@
         "-q",
         "--guest",
         "--kernel-image=/workspaces/v-inputs/l5-source-flow/bzImage",
-        "--guest-results=/workspaces/repository/results/v-l5-source-flow/guest01",
+        "--guest-results=/workspaces/repository/results/v-l5-source-flow/guest-slots",
         "runtime/tests/test_layout_users_kvm.py"
       ],
       "rc": 0,
-      "seconds": 54.184487679973245,
-      "scope": "all-record source intake plan used by retained static source-user epoch fixture; Native and verified conversion dispatch; existing fixed population and lifetime adapters"
+      "seconds": 86.58258962072432,
+      "scope": "retained static source-user migration fixture under final all-record source flow; Native and verified-conversion dispatch; no dynamic heap enumeration or lifecycle-hook execution claim"
     },
     "integration": {
       "status": "running",
-      "log": "results/v-l5-source-flow/make-test01.log"
+      "log": "results/v-l5-source-flow/make-test02.log",
+      "previous": "results/v-l5-source-flow/make-test01-interrupted.json"
     },
     "prepare": "/workspaces/v-inputs/l5-source-flow/prepare.py",
     "run": "/workspaces/v-inputs/l5-source-flow/run.py",

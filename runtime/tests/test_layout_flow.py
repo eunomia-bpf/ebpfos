@@ -1,8 +1,11 @@
 """All nominal records and call-local opaque lifetime flow, without type lists."""
 from pathlib import Path
+import json
+import subprocess
 
 from tests.toolchain import build
 from runtime.link.layout_users import discover
+from runtime.link.layout_users import publication
 from runtime.link.layout_flow import derive
 
 
@@ -76,3 +79,104 @@ def test_macro_call_sites_keep_distinct_arguments(tmp_path):
     b = next(r for r in rows if r['name']=='b')
     assert {o['call']['symbol'] for o in a['obligations']} == {'left'}
     assert {o['call']['symbol'] for o in b['obligations']} == {'right'}
+
+
+def test_private_pointer_slots_connect_allocators_and_release_users(tmp_path):
+    plugin = build('migrate/layout_users.cpp', plugin=True)
+    header = tmp_path/'slots.h'
+    header.write_text('struct a {int x;};struct b {long y;};\n'
+        'struct owner_a {void *data;};struct owner_b {void *data;};\n'
+        'extern void *saved;void *allocate(unsigned long);void release(void *);\n')
+    create = tmp_path/'create.c'
+    create.write_text('#include "slots.h"\n'
+        'extern void *primitive_alloc(unsigned long);extern void primitive_free(void *);\n'
+        'void *saved;void *allocate(unsigned long n){return primitive_alloc(n);}\n'
+        'void release(void *p){primitive_free(p);}\n'
+        'void make_a(struct owner_a *o){o->data=allocate(sizeof(struct a));}\n'
+        'void make_b(struct owner_b *o){o->data=allocate(sizeof(struct b));}\n')
+    users = tmp_path/'users.c'
+    users.write_text('#include "slots.h"\n'
+        'int read_a(struct owner_a *o){struct a *p=o->data;return p->x;}\n'
+        'long read_b(struct owner_b *o){return ((struct b *)o->data)->y;}\n'
+        'void free_a(struct owner_a *o){void *p=o->data;release(p);}\n'
+        'void free_b(struct owner_b *o){release(o->data);}\n'
+        'void save(struct owner_a *o){saved=o->data;}\n'
+        'void free_saved(void){release(saved);}\n')
+    documents = [discover(path, [], plugin=plugin, out=tmp_path/(path.stem+'.json'))
+                 for path in [create, users]]
+    result = derive(documents)
+    a = next(row for row in result['records'] if row['name']=='a')
+    b = next(row for row in result['records'] if row['name']=='b')
+    names = lambda row: {u['name'] for u in row['users']}
+    assert {'make_a', 'read_a', 'free_a', 'save', 'free_saved', 'release', 'allocate'} <= names(a)
+    assert {'make_b', 'read_b', 'free_b', 'release', 'allocate'} <= names(b)
+    assert not {'make_b', 'read_b', 'free_b'} & names(a)
+    assert not {'make_a', 'read_a', 'free_a', 'save', 'free_saved'} & names(b)
+    assert 'g:saved' in a['pointer_slots'] and 'g:saved' not in b['pointer_slots']
+    for record in [a, b]:
+        assert any(o['call'].get('symbol')=='primitive_alloc' for o in record['obligations'])
+        assert any(o['call'].get('symbol')=='primitive_free' for o in record['obligations'])
+
+
+def test_pointer_arrays_and_aggregate_initializers_are_slots(tmp_path):
+    plugin = build('migrate/layout_users.cpp', plugin=True)
+    source = tmp_path/'arrays.c'
+    source.write_text('struct item {int value;};struct owner {void *data[2];};\n'
+        'static struct item existing;struct owner global={.data={&existing,0}};\n'
+        'extern void *primitive_alloc(unsigned long);extern void primitive_free(void *);\n'
+        'void initialize(struct owner *o){o->data[1]=primitive_alloc(sizeof(struct item));}\n'
+        'int read(struct owner *o){return ((struct item *)o->data[0])->value;}\n'
+        'void release(struct owner *o){primitive_free(o->data[1]);}\n')
+    facts = discover(source, [], plugin=plugin, out=tmp_path/'facts.json')
+    row = next(r for r in derive([facts])['records'] if r['name']=='item')
+    assert {'initialize', 'read', 'release'} <= {u['name'] for u in row['users']}
+    assert any(slot.startswith('s:') for slot in row['pointer_slots'])
+    assert {o['call'].get('symbol') for o in row['obligations']} >= {'primitive_alloc', 'primitive_free'}
+
+
+def test_population_effects_come_from_compiler_attributes(tmp_path):
+    plugin = build('migrate/layout_users.cpp', plugin=True)
+    source = tmp_path/'effects.c'
+    source.write_text('struct item {long value;};struct owner {void *data;};\n'
+        'extern void *reserve(unsigned long,unsigned long) __attribute__((malloc,alloc_size(1,2)));\n'
+        'extern void consume(void *) __attribute__((ownership_takes(pool,1)));\n'
+        'void initialize(struct owner *o){o->data=reserve(2,sizeof(struct item));}\n'
+        'long read(struct owner *o){return ((struct item *)o->data)->value;}\n'
+        'void destroy(struct owner *o){consume(o->data);}\n')
+    facts = discover(source, [], plugin=plugin, out=tmp_path/'facts.json')
+    row = next(r for r in derive([facts])['records'] if r['name']=='item')
+    assert [s['call']['symbol'] for s in row['allocation_sites']] == ['reserve']
+    assert row['allocation_sites'][0]['call']['effects']['size_parameters']==[0,1]
+    assert [s['call']['symbol'] for s in row['lifetime_sites']] == ['consume']
+    assert row['lifetime_sites'][0]['effect']==dict(domain='pool',kind='takes',parameters=[0])
+    # An effect contract alone does not prove complete layout users in a body.
+    assert {o['call'].get('symbol') for o in row['obligations']} >= {'reserve', 'consume'}
+
+
+def test_opaque_source_user_joins_the_real_component_publication(tmp_path):
+    plugin = build('migrate/layout_users.cpp', plugin=True)
+    reader = build('component_link/link_units.cpp')
+    source = tmp_path/'functions.c'
+    source.write_text('struct item {unsigned long value;};volatile unsigned long counter;\n'
+        '#define ENTRY __attribute__((noinline,no_instrument_function,patchable_function_entry(5,0)))\n'
+        'ENTRY unsigned long erase(void *p){counter += p!=0;return counter;}\n'
+        'ENTRY unsigned long use(unsigned long raw){struct item *p=(void *)raw;return erase(p)+p->value;}\n')
+    host = tmp_path/'host.c'
+    host.write_text('extern unsigned long use(unsigned long),erase(void *);\n'
+        'static const void *const entries[]={use,erase};\n'
+        'const void *const *const ebpfos_native_entry_functions=entries;\n'
+        'const unsigned ebpfos_native_entry_function_count=2;\n'
+        'static const unsigned char offsets[]={0,0};\n'
+        'const unsigned char *const ebpfos_native_entry_offsets=offsets;int main(void){return 0;}\n')
+    subprocess.run(['clang-18', '-g', '-O2', '-fno-pie', '-no-pie', source, host,
+                    '-o', tmp_path/'native'], check=True)
+    subprocess.run(['clang-18', '-g', '-O2', '-emit-llvm', '-c', source,
+                    '-o', tmp_path/'source.bc'], check=True)
+    facts = discover(source, [], plugin=plugin, out=tmp_path/'facts.json')
+    record = facts['records'][0]
+    assert {u['name'] for u in record['users']}=={'use'}
+    inventory = json.loads(subprocess.check_output([reader, tmp_path/'source.bc', tmp_path/'native']))
+    catalog = json.loads(subprocess.check_output([reader, tmp_path/'source.bc', tmp_path/'native', '--components']))
+    plan = publication(catalog, [facts], inventory, [record['name']])
+    assert plan['targets']==['erase', 'use']
+    assert {u['name'] for u in plan['source_users']}=={'erase', 'use'}

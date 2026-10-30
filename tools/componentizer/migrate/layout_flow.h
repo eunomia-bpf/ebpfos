@@ -2,6 +2,7 @@
 // Source facts for layout populations and opaque lifetime calls. No tier choice.
 #ifndef EBPFOS_LAYOUT_FLOW_H
 #define EBPFOS_LAYOUT_FLOW_H
+#include "clang/AST/Attr.h"
 #include "clang/AST/ParentMapContext.h"
 #include <sstream>
 
@@ -13,7 +14,7 @@ class LayoutFlow : public clang::RecursiveASTVisitor<LayoutFlow> {
  std::map<const clang::CallExpr *,std::string> callIDs;
  std::map<const clang::FunctionDecl *,llvm::json::Object> functions;
  std::map<const clang::RecordDecl *,std::string> records;
- llvm::json::Array storage;
+ llvm::json::Array storage,globalStores,globalViews;
  bool changed=false,collect=false;
  llvm::json::Object identity(clang::SourceLocation location,llvm::StringRef name) {
   auto &sm=compiler.getSourceManager();location=sm.getExpansionLoc(location);
@@ -48,6 +49,10 @@ class LayoutFlow : public clang::RecursiveASTVisitor<LayoutFlow> {
   }
  }
  Tokens types(clang::QualType type) {Tokens result;std::set<const clang::Type *> seen;types(type,result,seen);return result;}
+ bool pointerSlot(clang::QualType type) {
+  while(auto *array=context.getAsArrayType(type))type=array->getElementType();
+  return type->isPointerType();
+ }
  std::string callID(const clang::CallExpr *call) {
   auto found=callIDs.find(call);if(found!=callIDs.end())return found->second;
   auto id=key(call->getExprLoc(),"")+":call:"+std::to_string(callIDs.size());
@@ -57,7 +62,12 @@ class LayoutFlow : public clang::RecursiveASTVisitor<LayoutFlow> {
   if(!expr)return {};Tokens result=types(expr->getType());
   if(auto *ref=llvm::dyn_cast<clang::DeclRefExpr>(expr)) {
    auto found=aliases.find(ref->getDecl());if(found!=aliases.end())result.insert(found->second.begin(),found->second.end());
+   if(auto *var=llvm::dyn_cast<clang::VarDecl>(ref->getDecl()))if(var->hasGlobalStorage()&&pointerSlot(var->getType()))
+    result.insert(globalID(var));
   }
+  if(auto *member=llvm::dyn_cast<clang::MemberExpr>(expr))
+   if(auto *field=llvm::dyn_cast<clang::FieldDecl>(member->getMemberDecl()))if(pointerSlot(field->getType()))
+    result.insert("s:"+recordID(field->getParent())+":"+key(field->getLocation(),field->getName()));
   // A call result is not an alias of every argument. Its typed use supplies
   // the result association separately, at that call site.
   if(auto *call=llvm::dyn_cast<clang::CallExpr>(expr))result.insert("c:"+callID(call));
@@ -69,6 +79,13 @@ class LayoutFlow : public clang::RecursiveASTVisitor<LayoutFlow> {
  }
  void merge(const clang::ValueDecl *decl,const Tokens &value) {
   auto &current=aliases[decl];auto before=current.size();current.insert(value.begin(),value.end());changed|=before!=current.size();
+ }
+ std::string globalID(const clang::VarDecl *decl) {
+  return "g:"+(decl->isExternallyVisible()?decl->getNameAsString():key(decl->getLocation(),decl->getName()));
+ }
+ void store(std::string slot,const Tokens &values) {
+  llvm::json::Object row{{"slot",std::move(slot)},{"values",array(values)}};
+  if(function)functions[function].getArray("stores")->push_back(std::move(row));else globalStores.push_back(std::move(row));
  }
  static llvm::json::Array array(const Tokens &values) {
   llvm::json::Array result;for(auto &value:values)result.push_back(value);return result;
@@ -102,7 +119,8 @@ public:
   // Finite unions over source declarations, independent of statement order.
   do {changed=false;clang::RecursiveASTVisitor<LayoutFlow>::TraverseStmt(decl->getBody());}while(changed);
   collect=true;auto row=identity(decl->getLocation(),decl->getNameAsString());
-  row["returns"]=llvm::json::Array{};row["id"]=functionID(decl);row["external"]=decl->isExternallyVisible();row["calls"]=llvm::json::Array{};
+  row["observed_slots"]=llvm::json::Array{};row["returns"]=llvm::json::Array{};row["stores"]=llvm::json::Array{};row["views"]=llvm::json::Array{};
+  row["id"]=functionID(decl);row["external"]=decl->isExternallyVisible();row["calls"]=llvm::json::Array{};
   llvm::json::Array parameters;
   for(auto *param:decl->parameters())parameters.push_back(array(types(param->getType())));
   row["parameters"]=std::move(parameters);functions[decl]=std::move(row);
@@ -112,6 +130,7 @@ public:
  bool VisitVarDecl(clang::VarDecl *decl) {
   if(function)merge(decl,tokens(decl->getInit()));
   if(function&&!collect)return true;
+  if(decl->hasGlobalStorage()&&pointerSlot(decl->getType())&&decl->hasInit())store(globalID(decl),tokens(decl->getInit()));
   Tokens population;std::set<const clang::Type *> seen;types(decl->getType(),population,seen,false);
   if(population.empty())return true;
   auto row=identity(decl->getLocation(),decl->getNameAsString());row["types"]=array(population);
@@ -123,8 +142,49 @@ public:
   storage.push_back(std::move(row));return true;
  }
  bool VisitBinaryOperator(clang::BinaryOperator *expr) {
-  if(function&&expr->isAssignmentOp())if(auto *ref=llvm::dyn_cast<clang::DeclRefExpr>(expr->getLHS()->IgnoreParenImpCasts()))
-   merge(ref->getDecl(),tokens(expr->getRHS()));return true;
+  if(!function||!expr->isAssignmentOp())return true;
+  auto *left=expr->getLHS()->IgnoreParenImpCasts();auto values=tokens(expr->getRHS());
+  if(auto *ref=llvm::dyn_cast<clang::DeclRefExpr>(left))merge(ref->getDecl(),values);
+  if(collect&&left->getType()->isPointerType()) {
+   while(auto *element=llvm::dyn_cast<clang::ArraySubscriptExpr>(left))left=element->getBase()->IgnoreParenImpCasts();
+   if(auto *ref=llvm::dyn_cast<clang::DeclRefExpr>(left)) {
+    if(auto *var=llvm::dyn_cast<clang::VarDecl>(ref->getDecl()))if(var->hasGlobalStorage())store(globalID(var),values);
+   } else if(auto *member=llvm::dyn_cast<clang::MemberExpr>(left)) {
+    if(auto *field=llvm::dyn_cast<clang::FieldDecl>(member->getMemberDecl()))
+     store("s:"+recordID(field->getParent())+":"+key(field->getLocation(),field->getName()),values);
+   }
+  }
+  return true;
+ }
+ bool VisitCastExpr(clang::CastExpr *expr) {
+  if(function&&!collect)return true;
+  auto target=types(expr->getType());if(target.empty())return true;
+  llvm::json::Object row{{"values",array(tokens(expr->getSubExpr()))},{"types",array(target)}};
+  if(function)functions[function].getArray("views")->push_back(std::move(row));else globalViews.push_back(std::move(row));
+  return true;
+ }
+ bool VisitMemberExpr(clang::MemberExpr *expr) {
+  if(function&&collect)if(auto *field=llvm::dyn_cast<clang::FieldDecl>(expr->getMemberDecl()))if(pointerSlot(field->getType()))
+   functions[function].getArray("observed_slots")->push_back("s:"+recordID(field->getParent())+":"+key(field->getLocation(),field->getName()));
+  return true;
+ }
+ bool VisitDeclRefExpr(clang::DeclRefExpr *expr) {
+  if(function&&collect)if(auto *var=llvm::dyn_cast<clang::VarDecl>(expr->getDecl()))if(var->hasGlobalStorage()&&pointerSlot(var->getType()))
+   functions[function].getArray("observed_slots")->push_back(globalID(var));
+  return true;
+ }
+ bool VisitInitListExpr(clang::InitListExpr *expr) {
+  if((function&&!collect)||!expr->isSemanticForm())return true;
+  auto *type=expr->getType()->getAs<clang::RecordType>();if(!type)return true;
+  auto *record=type->getDecl()->getDefinition();if(!record)return true;
+  unsigned index=0;
+  for(auto *field:record->fields()) {
+   if(expr->getType()->isUnionType()&&field!=expr->getInitializedFieldInUnion())continue;
+   if(index>=expr->getNumInits())break;
+   if(pointerSlot(field->getType()))store("s:"+recordID(record)+":"+key(field->getLocation(),field->getName()),tokens(expr->getInit(index)));
+   ++index;
+  }
+  return true;
  }
  bool VisitReturnStmt(clang::ReturnStmt *stmt) {
   if(function&&collect)for(auto &token:tokens(stmt->getRetValue()))functions[function].getArray("returns")->push_back(token);return true;
@@ -137,6 +197,18 @@ public:
   if(auto *callee=call->getDirectCallee()) {
    row["symbol"]=callee->getNameAsString();row["external"]=callee->isExternallyVisible();
    if(callee->getDefinition())row["callee"]=functionID(callee);
+   llvm::json::Array sizes,ownership;
+   if(auto *size=callee->getAttr<clang::AllocSizeAttr>()) {
+    sizes.push_back(size->getElemSizeParam().getASTIndex());
+    if(size->getNumElemsParam().isValid())sizes.push_back(size->getNumElemsParam().getASTIndex());
+   }
+   for(auto *effect:callee->specific_attrs<clang::OwnershipAttr>()) {
+    llvm::json::Array parameters;for(auto parameter:effect->args())parameters.push_back(parameter.getASTIndex());
+    ownership.push_back(llvm::json::Object{{"domain",effect->getModule()->getName()},
+     {"kind",effect->isReturns()?"returns":effect->isTakes()?"takes":"holds"},{"parameters",std::move(parameters)}});
+   }
+   row["effects"]=llvm::json::Object{{"fresh_result",callee->hasAttr<clang::RestrictAttr>()},
+    {"size_parameters",std::move(sizes)},{"ownership",std::move(ownership)}};
   } else row["indirect"]=true;
   functions[function].getArray("calls")->push_back(std::move(row));return true;
  }
@@ -145,6 +217,7 @@ public:
   for(auto &[decl,row]:functions)rows.push_back(std::move(row));
   for(auto &[decl,id]:records) {auto row=identity(decl->getLocation(),decl->getNameAsString());row["id"]=id;recordRows.push_back(std::move(row));}
   return llvm::json::Object{{"schema",1},{"functions",std::move(rows)},{"storage",std::move(storage)},
+   {"global_stores",std::move(globalStores)},{"global_views",std::move(globalViews)},
    {"records",std::move(recordRows)},
    {"scope","source storage and typed/parameter flow into calls; opaque calls and indirect targets are obligations, not allocator or lifetime proofs"}};
  }
