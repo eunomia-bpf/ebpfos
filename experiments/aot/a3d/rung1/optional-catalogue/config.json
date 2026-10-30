@@ -1,0 +1,15 @@
+{
+  "question": "Can the native catalogue follow a tiny configured kernel without requiring code from disabled features?",
+  "kernel_source_base": "ea90a38f04a0c4ba64b53e93e6501d4cf06a4474",
+  "kernel_catalogue_commit": "3de8424eaba44ed3d87d0559bbe3b6fc0a51f2b0",
+  "kernel_config": "kernel.config",
+  "guest": "KVM with static BusyBox and virtio console/block",
+  "inputs": [
+    "configs/busybox-minimal.config",
+    "configs/aot-minimal.config",
+    "tools/aot/test_optional_catalogue.py"
+  ],
+  "raw_unit": "results/rung1-minimal/optional-catalogue-unit-resolved.log",
+  "raw_kvm": "results/rung1-minimal/native-explicit-control",
+  "source_note": "The retained native source also includes the separately tested trusted descriptor lookup. Its JIT export remains a different open item."
+}

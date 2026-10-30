@@ -16,7 +16,7 @@ def test_minimal_rung_enables_virtio_transport_in_kernel_kconfig(tmp_path):
     resolved = set(config.read_text().splitlines())
     for name in ('64BIT', 'LTO_CLANG_FULL', 'KALLSYMS', 'KALLSYMS_ALL', 'BINFMT_ELF', 'BLK_DEV_INITRD',
                  'PRINTK', 'TTY', 'VIRTIO_PCI', 'VIRTIO_CONSOLE', 'VIRTIO_BLK',
-                 'BPF_EVENTS', 'KPROBE_EVENTS'):
+                 'BPF_EVENTS', 'KPROBE_EVENTS', 'MODULES'):
         assert 'CONFIG_'+name+'=y' in resolved, name
     # Opening ACPI for virtual CPU discovery must not select its ordinary
     # optional hardware drivers or debug output.

@@ -1,0 +1,6 @@
+case,result,raw
+optional_present,pass: ID and flags retained,results/rung1-minimal/optional-catalogue-unit-resolved.log
+optional_absent,pass: omitted from optional set,results/rung1-minimal/optional-catalogue-unit-resolved.log
+required_absent,pass: existing unresolved-ID behavior retained,results/rung1-minimal/optional-catalogue-unit-resolved.log
+native_registration,pass: catalogue registered,results/rung1-minimal/native-explicit-control/native/kernel.log.gz
+minimal_boot,pass: BusyBox and virtio controls,results/rung1-minimal/native-explicit-control
