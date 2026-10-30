@@ -1,0 +1,7 @@
+{
+  "inputs": "/workspaces/measure-inputs/rungs/06-full",
+  "compiler": "/workspaces/measure-inputs/compiler",
+  "raw": "/workspaces/repository/results/measure-ladder-20261030/06-full",
+  "snapshot": "/workspaces/repository/results/wk-20261029T024158Z",
+  "jobs": 2
+}

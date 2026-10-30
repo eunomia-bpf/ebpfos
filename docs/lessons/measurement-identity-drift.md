@@ -1108,3 +1108,11 @@ and validation details are in experiments/measure/2026-10-29/validation.json;
 the required full make test is still failing and M1 remains open. The
 command step lands with passing focused unit and KVM comparison controls;
 the failed full check and its cause remain explicit in the owner handoff.
+
+MEASURE's interrupted October30 build had a config but no result receipt.
+Resume consequently selected the older completed attempt. Write the running
+receipt before input reads, preserving the current raw path and configuration
+through interruption. Keep the wrong projection raw and restore the prior
+published report unchanged. The interruption unit control and evidence are
+in experiments/measure/embedded-tiers/analysis.md. Never infer an exit code
+from a vanished process or a partial log.

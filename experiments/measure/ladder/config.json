@@ -1,0 +1,200 @@
+{
+  "source": "/workspaces/aotall-inputs/source",
+  "work": "/workspaces/measure-inputs/build",
+  "inputs": "/workspaces/measure-inputs/rungs",
+  "raw": "measure-ladder-20261030",
+  "rungs": [
+    {
+      "name": "01-minimal",
+      "fragment": "/workspaces/repository/experiments/measure/ladder/01-minimal.config",
+      "commands": {
+        "native": [
+          "python3",
+          "tools/compiler.py",
+          "whole-kernel",
+          "build-source-image",
+          "/workspaces/aotall-inputs/source",
+          "/workspaces/measure-inputs/rungs/01-minimal/kernel.config",
+          "/workspaces/measure-inputs/build",
+          "/workspaces/measure-inputs/rungs/01-minimal"
+        ],
+        "inventory": [
+          "/var/tmp/orgt-test-tools/whole_kernel-batch_units",
+          "--input",
+          "/workspaces/measure-inputs/rungs/01-minimal/linked-ir.bc",
+          "--out",
+          "/workspaces/measure-inputs/rungs/01-minimal/inventory",
+          "--inventory"
+        ],
+        "compile": [
+          "python3",
+          "-m",
+          "tools.eval",
+          "measure",
+          "--compile-inputs",
+          "/workspaces/repository/experiments/measure/ladder/01-minimal-compile.json"
+        ]
+      }
+    },
+    {
+      "name": "02-network",
+      "fragment": "/workspaces/repository/experiments/measure/ladder/02-network.config",
+      "commands": {
+        "native": [
+          "python3",
+          "tools/compiler.py",
+          "whole-kernel",
+          "build-source-image",
+          "/workspaces/aotall-inputs/source",
+          "/workspaces/measure-inputs/rungs/02-network/kernel.config",
+          "/workspaces/measure-inputs/build",
+          "/workspaces/measure-inputs/rungs/02-network"
+        ],
+        "inventory": [
+          "/var/tmp/orgt-test-tools/whole_kernel-batch_units",
+          "--input",
+          "/workspaces/measure-inputs/rungs/02-network/linked-ir.bc",
+          "--out",
+          "/workspaces/measure-inputs/rungs/02-network/inventory",
+          "--inventory"
+        ],
+        "compile": [
+          "python3",
+          "-m",
+          "tools.eval",
+          "measure",
+          "--compile-inputs",
+          "/workspaces/repository/experiments/measure/ladder/02-network-compile.json"
+        ]
+      }
+    },
+    {
+      "name": "03-filesystems",
+      "fragment": "/workspaces/repository/experiments/measure/ladder/03-filesystems.config",
+      "commands": {
+        "native": [
+          "python3",
+          "tools/compiler.py",
+          "whole-kernel",
+          "build-source-image",
+          "/workspaces/aotall-inputs/source",
+          "/workspaces/measure-inputs/rungs/03-filesystems/kernel.config",
+          "/workspaces/measure-inputs/build",
+          "/workspaces/measure-inputs/rungs/03-filesystems"
+        ],
+        "inventory": [
+          "/var/tmp/orgt-test-tools/whole_kernel-batch_units",
+          "--input",
+          "/workspaces/measure-inputs/rungs/03-filesystems/linked-ir.bc",
+          "--out",
+          "/workspaces/measure-inputs/rungs/03-filesystems/inventory",
+          "--inventory"
+        ],
+        "compile": [
+          "python3",
+          "-m",
+          "tools.eval",
+          "measure",
+          "--compile-inputs",
+          "/workspaces/repository/experiments/measure/ladder/03-filesystems-compile.json"
+        ]
+      }
+    },
+    {
+      "name": "04-isolation",
+      "fragment": "/workspaces/repository/experiments/measure/ladder/04-isolation.config",
+      "commands": {
+        "native": [
+          "python3",
+          "tools/compiler.py",
+          "whole-kernel",
+          "build-source-image",
+          "/workspaces/aotall-inputs/source",
+          "/workspaces/measure-inputs/rungs/04-isolation/kernel.config",
+          "/workspaces/measure-inputs/build",
+          "/workspaces/measure-inputs/rungs/04-isolation"
+        ],
+        "inventory": [
+          "/var/tmp/orgt-test-tools/whole_kernel-batch_units",
+          "--input",
+          "/workspaces/measure-inputs/rungs/04-isolation/linked-ir.bc",
+          "--out",
+          "/workspaces/measure-inputs/rungs/04-isolation/inventory",
+          "--inventory"
+        ],
+        "compile": [
+          "python3",
+          "-m",
+          "tools.eval",
+          "measure",
+          "--compile-inputs",
+          "/workspaces/repository/experiments/measure/ladder/04-isolation-compile.json"
+        ]
+      }
+    },
+    {
+      "name": "05-bpf",
+      "fragment": "/workspaces/repository/experiments/measure/ladder/05-bpf.config",
+      "commands": {
+        "native": [
+          "python3",
+          "tools/compiler.py",
+          "whole-kernel",
+          "build-source-image",
+          "/workspaces/aotall-inputs/source",
+          "/workspaces/measure-inputs/rungs/05-bpf/kernel.config",
+          "/workspaces/measure-inputs/build",
+          "/workspaces/measure-inputs/rungs/05-bpf"
+        ],
+        "inventory": [
+          "/var/tmp/orgt-test-tools/whole_kernel-batch_units",
+          "--input",
+          "/workspaces/measure-inputs/rungs/05-bpf/linked-ir.bc",
+          "--out",
+          "/workspaces/measure-inputs/rungs/05-bpf/inventory",
+          "--inventory"
+        ],
+        "compile": [
+          "python3",
+          "-m",
+          "tools.eval",
+          "measure",
+          "--compile-inputs",
+          "/workspaces/repository/experiments/measure/ladder/05-bpf-compile.json"
+        ]
+      }
+    },
+    {
+      "name": "06-full",
+      "fragment": "/workspaces/repository/experiments/measure/ladder/06-full.config",
+      "commands": {
+        "native": [
+          "python3",
+          "tools/compiler.py",
+          "whole-kernel",
+          "build-source-image",
+          "/workspaces/aotall-inputs/source",
+          "/workspaces/measure-inputs/rungs/06-full/kernel.config",
+          "/workspaces/measure-inputs/build",
+          "/workspaces/measure-inputs/rungs/06-full"
+        ],
+        "inventory": [
+          "/var/tmp/orgt-test-tools/whole_kernel-batch_units",
+          "--input",
+          "/workspaces/measure-inputs/rungs/06-full/linked-ir.bc",
+          "--out",
+          "/workspaces/measure-inputs/rungs/06-full/inventory",
+          "--inventory"
+        ],
+        "compile": [
+          "python3",
+          "-m",
+          "tools.eval",
+          "measure",
+          "--compile-inputs",
+          "/workspaces/repository/experiments/measure/ladder/06-full-compile.json"
+        ]
+      }
+    }
+  ]
+}

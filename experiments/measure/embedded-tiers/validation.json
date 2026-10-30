@@ -1,0 +1,22 @@
+{
+  "focused": {
+    "status": "passed",
+    "log": "results/measure-development/rung-resume-controls.log"
+  },
+  "kvm": {
+    "status": "passed",
+    "raw": "results/measure-embedded-tier-v9-20261030"
+  },
+  "full_test": {
+    "status": "running",
+    "log": "results/measure-development/make-test-rungs.log"
+  },
+  "interrupted": {
+    "status": "no verdict",
+    "log": "results/measure-development/make-test-embedded-tier.log"
+  },
+  "publication": {
+    "status": "credentials blocked",
+    "error": "fatal: could not read Username for https://github.com: No such device or address"
+  }
+}

@@ -23,7 +23,7 @@
     "pahole": "/workspaces/v-inputs/l2-bindings/pahole",
     "jobs": 2,
     "link_only": true,
-    "manifest": "/workspaces/measure-inputs/manifest.json"
+    "manifest": "/workspaces/measure-inputs/current-exports/manifest.json"
   },
   "boot": {
     "files": {
@@ -88,16 +88,10 @@
     "aot_vmlinux": "/workspaces/measure-inputs/aot.vmlinux",
     "tiers_csv": "/workspaces/measure-inputs/tiers.csv"
   },
-  "diagnostics": {
-    "old_bindings": "experiments/wk-whole-kernel/link-census/20261026T031352Z/in-place-names.csv",
-    "component_functions": "results/extract/component-census/per-function.jsonl.gz",
-    "components": "results/extract/component-census/per-component.jsonl.gz",
-    "w2": "results/extract/w2-kvm-entry/linked/tiers.json.gz"
-  },
   "input_scope": "C function symbols in the configured ELF image, identified through concrete C DWARF subprograms and the original C inventory for AOT-restored roots. Compiler aliases and assembly source definitions are excluded. The retained WK 20261029 compile and complete AOTALL C-scope exports are the latest completed inputs available at run start; matching names alone do not repair the known winning-definition discrepancy.",
-  "export_reuse": "The complete retained AOTALL prepared manifest, including native capture sites and source section placement, is copied from /workspaces/aotall-inputs/export-symbol-census/placed/manifest.json. All referenced objects/data are retained in /workspaces/measure-inputs/placed-exports. No second verifier census is run.",
-  "native_baseline": "Read-only copy of AOTBISECT 22:27 native baseline and its prepared build. AOTALL owns the current native rebuild; measurement never edits its active build.",
-  "compiler_identity": "WK retained compiler identity: results/wk-20261029T024158Z/identity.json.gz; AOT packaging/compiler and export guest: experiments/aot/a3/config.json. These are retained snapshots, not a clean build of the live shared checkout.",
+  "export_reuse": "Complete supplied AOTALL prepared exports, with source lifetime placement, backend class re-emissions and runtime captures, retained from /workspaces/aotbisect-inputs/fresh-placed/manifest.json. Every supplied entry is copied by the shared pin tool; no diagnostic subset or open-defect omission is applied.",
+  "native_baseline": "The retained AOTBISECT 22:27 native baseline already copied for the prior attempt is reused with its single prepared MEASURE build. The complete refreshed AOT exports use this native baseline.",
+  "compiler_identity": "Retained WK compiler identity: results/wk-20261029T024158Z/identity.json.gz; complete AOTBISECT input recipe experiments/aot/a3b/config.json records supplied AOTALL/COMPILE2 class re-emissions. These are retained snapshots and class repairs, not a clean build of the live shared checkout.",
   "live_evidence": "No completed same-image live publication receipt is available; live-replaceable remains unknown.",
   "native_vmlinux": "/workspaces/measure-inputs/native.vmlinux",
   "kernel_identity": "Linux 7.1.8, Ubuntu Clang/LLD 18.1.3, from the retained modified AOTALL native source snapshot copied by AOTBISECT. This snapshot has no .git directory; no clean kernel-commit identity is asserted.",

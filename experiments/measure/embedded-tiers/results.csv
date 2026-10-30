@@ -1,0 +1,10 @@
+check,workload,verdict,seconds,raw
+focused unit controls,,passed,2.43,results/measure-development/embedded-tier-controls-current.log
+paired stdout and stderr,busybox,passed,,results/measure-embedded-tier-v9-20261030/boot
+paired stdout and stderr,syscalls,passed,,results/measure-embedded-tier-v9-20261030/boot
+paired stdout and stderr,page-faults,passed,,results/measure-embedded-tier-v9-20261030/boot
+paired stdout and stderr,context-switches,passed,,results/measure-embedded-tier-v9-20261030/boot
+KVM and embedded ELF table,,passed,61.739032284356654,results/measure-embedded-tier-v9-20261030
+retired A2 inputs,,blocked before guest,0.5004715854302049,results/measure-embedded-tier-kvm-20261030
+AOTINIT timing fixture,,blocked before workloads,109.74096353538334,results/measure-embedded-tier-control-20261030
+rung and interruption controls,,passed,0.66,results/measure-development/rung-resume-controls.log

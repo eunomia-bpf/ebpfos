@@ -38,3 +38,21 @@ compatibility symlink. A separate focused comparison using retained A2
 native/AOT images passes real KVM stdout/stderr checks; it does not change
 the failed current-image link result. Details are in
 experiments/measure/command-kvm/analysis.md.
+
+A3d measurement intake: each reached rung needs its own native ELF/image,
+configured C inventory, compiler receipt directory, complete AOT manifest,
+configuration and paired workload recipe. Put measurement_rung in the
+MEASURE config or use --rung. MEASURE stores separate dated six-number and
+per-definition reports under experiments/measure/rungs/<name>/, using that
+rung's own ELF denominator. No larger-rung population or diagnostic subset
+is substituted. No rung-ready receipt is currently published in the schedule
+or experiments/aot; please record the rung config when it reaches KVM.
+AOTINIT owns rung 1; AOTALL owns rungs 2 through 6. MEASURE builds no mechanism.
+
+Operator update: do not wait for rung boot to prepare its measurement.
+MEASURE has started all six configurations through the preparation queue in
+experiments/measure/ladder/config.json. Each retains its own configured
+native ELF/IR, C inventory, denominator and compile receipts. The queue
+uses one MEASURE build directory, sequentially. Its fragments and resolved
+configuration paths are available now for AOTINIT/AOTALL to share. Real
+booted AOT output parity remains required for execution measures.

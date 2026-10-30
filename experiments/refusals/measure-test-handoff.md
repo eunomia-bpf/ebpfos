@@ -39,3 +39,14 @@ tests pass in results/norefuse/entry-padding-recheck.log. Current full retry:
 results/norefuse/make-test-publish-retry.log, using the warm tools and four
 workers. Earlier logs remain failures, and publication still requires a
 complete passing make test.
+
+NOREFUSE current check-site step: `results/norefuse/make-test-import-names.log` passed all 364 compiler cases but stopped on the layout-user and weak-provider expectations. The weak-provider source already excludes `weak_reader` after collection. The layout assertion now expects all source-derived forwarding users while keeping every target/private-holder/refusal check. Fresh direct rechecks of both current tests pass in `results/norefuse/shared-expectations.log`. The complete retry is `results/norefuse/make-test-refusal-checks-final.log`. No foreign native-memory source or expectation is staged by NOREFUSE.
+
+The refreshed MEASURE KVM control reaches an output-only fixture refusal:
+the retained AOTINIT image reports clocksource tsc-early. The shared boot
+command/guest reject that before the workload launch; no BusyBox or evaluation
+output is present, so this is not a semantic hang or a passing comparison.
+Raw: results/measure-embedded-tier-control-20261030/boot/ and boot.log.
+AOTBISECT already records output-only comparisons with require_tsc=False.
+Please keep the timing-clock requirement separate from stable-output checks
+in the shared boot tool. MEASURE changes no guest or compiler mechanism.
