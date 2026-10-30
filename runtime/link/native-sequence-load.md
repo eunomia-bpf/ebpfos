@@ -22,8 +22,9 @@ flags and alignment. The JIT
 preserves the declared r10/r11/r12 scratch clobbers in reserved frame slots,
 without changing flags or the stack pointer within the sequence. Goto exits use an out-of-line
 restore followed by a direct jump to the final BPF label. An `align-stack`
-sequence currently fails in the JIT: safely reserving its stack needs a
-native frame contract rather than hidden slots in the assembly's stack area.
+sequence uses the existing native frame contract and its normal prologue's
+alignment. The JIT rejects the sequence when that contract is absent. It
+reserves no hidden stack area or per-statement stack adjustment for the asm.
 An operand bound directly to the BPF frame pointer also needs the fixed RBP
 layout; the JIT rejects that binding when C4 uses R12 for a realigned frame.
 The current compiler uses the existing incoming-frame alias for native RBP/EBP

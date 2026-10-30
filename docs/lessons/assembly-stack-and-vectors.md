@@ -14,6 +14,16 @@ frames. Focused units and real KVM comparisons pass with local memory, vector
 outputs, an R12 clobber and both asm-goto paths. Failed and corrected runs are
 retained in the report and its `register-results.csv`.
 
+The same report's explicit `alignstack` control shows that the native frame
+contract already supplies its alignment in the normal prologue. The JIT must
+retain rejection when the contract is missing, while accepting the fulfilled
+requirement. The shared LLVM body matches native in the rebuilt KVM guest;
+the existing raw consumer confirms the missing-contract rejection. The first
+fixture's missing retained debug argument name instead failed BTF loading,
+before JIT emission, and supplies no evidence about stack alignment. The raw
+outputs and [stack-results.csv](../../experiments/p-compiler/c6/stack-results.csv)
+keep those outcomes distinct.
+
 ## What happened
 
 The [file-assembly history](../history/2026-10-10-p-asm-files-rounds.md) and [inline archive](../history/2026-10-10-p-inline-asm-rounds.md) record SHA-256 RORX gaining IR then hitting stack limits, and constant-table/frame work progressing independently of admission. The [inner-iterator history](../history/2026-10-10-p-planner-rounds.md) records `__zap_vma_range` exceeding the stack limit before mutually exclusive iterator resources shared storage. These are separate observed frame-pressure cases.

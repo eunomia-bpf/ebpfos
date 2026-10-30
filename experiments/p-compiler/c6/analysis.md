@@ -9,6 +9,7 @@ Do the native and JIT comparisons also start from equivalent initialized
 x87/MXCSR contexts when an asm-goto edge leaves caller-clobbered state?
 Does the load retain the compiler's actual function and stack-layout records?
 Can native register bindings and memory operands survive an aligned local frame?
+Can an explicit `alignstack` statement use the existing native frame contract?
 
 ## Setup
 
@@ -23,6 +24,18 @@ compiled natively and through that BPF backend. Its input adapter retains the
 bodies, changes the target's scalar layout and removes x86 tuning attributes.
 The actual compiler frame sizes go to the privileged trusted loader. The
 runtime guest is Linux `7.1.8+ #3 SMP PREEMPT`, built October 30 at 01:25:40 UTC.
+
+The explicit-alignment control is one [LLVM source body](../../../runtime/tests/fixtures/inlineasm_alignstack.ll),
+compiled natively by Clang 18.1.3 and linked into that same test module, and
+linked into the shared source module for the BPF backend. Both paths retain
+the statement's `alignstack` flag. Its local requires alignment; the statement
+observes RSP and updates that local. The current positive guest is Linux
+`7.1.8+ #10 SMP PREEMPT`, built October 30 at 14:56:54 UTC in the existing
+ASMJIT build directory. Its image is
+`/workspaces/asm-inputs/transport/alignstack.bzImage`. This focused image comes
+from the shared kernel checkout with other lanes' pending edits; it is not a
+clean source snapshot. Kernel commit `75dc2045cd` contains only this lane's
+JIT change. The earlier guest remains the rejection baseline.
 
 The AOT control exports the JIT's objects, finishes their ELF records and links
 those bodies into a module and then into the retained native kernel object.
@@ -227,10 +240,24 @@ ordinary frames too and caused unit register-pressure failures. The final
 pre-allocation step uses the actual aligned-frame requirement; the ordinary
 controls pass again.
 
+The JIT now honors an explicit `alignstack` request when the program already
+has the native frame contract. Its ordinary prologue establishes the alignment
+that the compiler records in BTF. The native-sequence bytes and original flag
+are retained. The JIT still rejects the request without a frame contract.
+The existing raw-input consumer exercises that negative load without invoking
+the program; its rejection mode no longer needs the execution device. Both
+checks use the existing guest runner. There is no per-statement stack adapter,
+runtime check, hidden storage, new wire format or new verifier rule.
+
 ## Results
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| Explicit alignment request with the compiler's native frame contract on the old guest | Actual JIT rejection | `results/asm/alignstack-contract-before-kvm/run/` |
+| Alignment flag, actual stack-layout BTF and existing backend/format controls | Focused unit controls pass | `results/asm/alignstack-unit.log` |
+| Shared LLVM body with explicit alignment and local-memory update on the rebuilt guest | Native matches trusted JIT; ordinary verifier rejects; full memory, caller state and unload pass | `results/asm/alignstack-contract-kvm/run/` |
+| Same bytecode loaded without a native frame declaration | Trusted JIT rejects with the missing-contract diagnostic | `results/asm/alignstack-contract-kvm/run/stack-reject.stdout.gz`, `kernel.log.gz` |
+| Initial LLVM fixture metadata | BTF rejects missing formal argument name before JIT; retained debug argument added | `results/asm/alignstack-before-kvm/run/` |
 | Original aligned-frame emission | Actual trusted JIT rejection, `fd=-524` | `results/asm/aligned-frame-before-kvm/run/` |
 | Initial broad output protection | Unit register-pressure failure; superseded by aligned-frame selection | `results/asm/aligned-frame-unit.log` |
 | Saved patch rebuild and frame/register/operand controls | Pass | `results/asm/aligned-frame-patch-{configure,build,unit}.log` |
@@ -336,8 +363,14 @@ Compiler BTF loading retains the frame contract. The aligned-local metadata
 unit checks the emitted contract; the aligned-frame KVM row additionally
 exercises its address bindings and captures. The control uses a source local
 with explicit alignment. It does not establish arbitrary frame-layout parity,
-private-stack configurations, `alignstack`-flag asm or new AOT execution for
-this source form. The JIT still rejects legacy records whose embedded bytes
+private-stack configurations or new AOT execution for this source form. The
+explicit-alignment result uses the native frame contract; it does not grant
+permission to omit that contract. The initial LLVM fixture lacked a retained
+debug argument name and failed BTF loading before reaching the JIT; that setup
+failure is preserved separately. The old and rebuilt guests also differ by
+shared kernel work, so this is a focused mechanism control, not a controlled
+whole-image gain comparison. New observations use [stack-results.csv](stack-results.csv)
+through the existing runner's CSV argument. The JIT still rejects legacy records whose embedded bytes
 assume a local-frame register that it must remap. Whole-image acceptance
 remains MEASURE work.
 
@@ -480,5 +513,7 @@ shared-context mismatch required a test repair, with no compiler/JIT change.
 Loading the actual compiler BTF also passes focused unit and KVM controls in
 `results/asm/compiler-btf-kvm/`.
 Aligned local-frame emission now also passes the saved-patch unit controls and
-the native comparison in `results/asm/aligned-frame-goto-kvm/`. Explicit
-`alignstack`-flag statements remain outside this result.
+the native comparison in `results/asm/aligned-frame-goto-kvm/`.
+Explicit `alignstack` statements now also match native with the existing frame
+contract in `results/asm/alignstack-contract-kvm/`; omitting the contract still
+reaches the intended JIT rejection.

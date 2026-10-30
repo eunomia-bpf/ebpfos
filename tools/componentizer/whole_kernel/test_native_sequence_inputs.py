@@ -52,3 +52,22 @@ def test_compiler_stack_contract(tmp_path):
     # The native fragment receives an allocated address, independent of
     # the JIT's choice of local-frame base for the aligned stack.
     assert not struct.unpack_from('<H', native, 40)[0] & (1 << 10)
+
+
+def test_explicit_alignstack_contract(tmp_path):
+    from tools.componentizer.whole_kernel.native_sequence_kvm import retarget
+
+    compiler = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
+    if not compiler:
+        pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN to the C6 LLVM BPF target')
+    source = Path(__file__).resolve().parents[3] / 'runtime/tests/fixtures/inlineasm_alignstack.ll'
+    ir, output = tmp_path/'aligned.bc', tmp_path/'aligned.o'
+    retarget(source, ir, tmp_path)
+    subprocess.run([compiler, '-stack-size-section', ir, '-o', output], check=True)
+    image = ELF(output, machine=247)
+    btf = next(section.data for section in image.sections if section.name == '.BTF')
+    tag = f'bpf:stack-args:0:0:{frames(output)["inlineasm_case_alignstack"]}:32'.encode() + b'\0'
+    assert tag in btf
+    native = next(section.data for section in image.sections if section.name == '.bpf.native')
+    assert struct.unpack_from('<I', native, 12)[0] & 8
+    assert not struct.unpack_from('<H', native, 40)[0] & (1 << 10)

@@ -101,8 +101,8 @@ int main(int argc, char **argv)
 	if (argc != 2 && !expect_jit_rejection)
 		return 2;
 	setvbuf(stdout, NULL, _IONBF, 0);
-	device = open("/dev/asmjit", O_RDWR);
-	if (device < 0) {
+	device = expect_jit_rejection ? -1 : open("/dev/asmjit", O_RDWR);
+	if (device < 0 && !expect_jit_rejection) {
 		perror("open /dev/asmjit");
 		return 2;
 	}
@@ -166,7 +166,8 @@ int main(int argc, char **argv)
 			btf__free(btf);
 			free(records);
 			free(code);
-			close(device);
+			if (device >= 0)
+				close(device);
 			return failed;
 		}
 		if (fd < 0) {

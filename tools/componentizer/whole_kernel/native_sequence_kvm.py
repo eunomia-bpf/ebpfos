@@ -1,4 +1,4 @@
-"""Focused native/BPF comparison of one shared C inline-assembly fixture."""
+"""Focused native/BPF comparisons using shared C and LLVM assembly inputs."""
 import argparse
 import csv
 from datetime import datetime, timezone
@@ -16,8 +16,7 @@ from tools.kvm_guest import guest
 ROOT = Path(__file__).resolve().parents[3]
 
 
-def build(compiler, kernel_build, output, work):
-    output.mkdir(parents=True, exist_ok=True)
+def retarget(source, lowered, work):
     work.mkdir(parents=True, exist_ok=True)
     fixture = ROOT / 'runtime/tests/fixtures'
     flags = shlex.split(subprocess.check_output(
@@ -26,11 +25,21 @@ def build(compiler, kernel_build, output, work):
     adapter = work / 'retarget'
     subprocess.run(['clang++-18', *flags, '-O0', '-std=c++17',
                     fixture / 'inlineasm_retarget.cpp', '-o', adapter], check=True)
+    subprocess.run([adapter, source, lowered], check=True)
+
+
+def build(compiler, kernel_build, output, work):
+    output.mkdir(parents=True, exist_ok=True)
+    work.mkdir(parents=True, exist_ok=True)
+    fixture = ROOT / 'runtime/tests/fixtures'
     source, lowered = output / 'native.bc', output / 'bpf.bc'
+    c_source = output / 'native-c.bc'
     subprocess.run(['clang-18', '-x', 'c', '-O2', '-g', '-fno-stack-protector', '-fno-omit-frame-pointer',
                     '-fno-asynchronous-unwind-tables', '-emit-llvm', '-c',
-                    fixture / 'inlineasm_cases.h', '-o', source], check=True)
-    subprocess.run([adapter, source, lowered], check=True)
+                    fixture / 'inlineasm_cases.h', '-o', c_source], check=True)
+    subprocess.run(['llvm-link-18', c_source, fixture / 'inlineasm_alignstack.ll',
+                    '-o', source], check=True)
+    retarget(source, lowered, work)
     obj = output / 'compiled.bpf.o'
     subprocess.run([compiler, '-stack-size-section', lowered, '-o', obj], check=True)
     image, sizes = ELF(obj, machine=247), frames(obj)
@@ -41,20 +50,26 @@ def build(compiler, kernel_build, output, work):
         (output / (name + '.insns')).write_bytes(image.sections[section].data[start:start + size])
         entries.append((name, sizes['inlineasm_case_' + name]))
     (output / 'entries').write_text(''.join(f'{name} {size}\n' for name, size in sorted(entries)))
-    module = work / 'inlineasm_codegen_control.c'
+    module = work / 'control_impl.c'
     if not module.exists():
         module.symlink_to(ROOT / 'runtime/tests/inlineasm_codegen_control.c')
+    subprocess.run(['clang-18', '-O2', '-fno-pic', '-fno-pie', '-mcmodel=kernel',
+                    '-mstack-alignment=8', '-c', fixture / 'inlineasm_alignstack.ll',
+                    '-o', work / 'alignstack.o'], check=True)
     (work / 'Makefile').write_text('obj-m += inlineasm_codegen_control.o\n'
+        'inlineasm_codegen_control-y := control_impl.o alignstack.o\n'
         f'ccflags-y += -I{ROOT / "runtime/tests"} -fno-omit-frame-pointer -m80387\n')
     subprocess.run(['make', '-C', kernel_build, 'LLVM=-18', 'M=' + str(work),
                     'KBUILD_EXTRA_SYMBOLS=' + str(kernel_build / 'vmlinux.symvers'),
                     'modules'], check=True)
     shutil.copy2(work / 'inlineasm_codegen_control.ko', output / 'control.ko')
-    subprocess.run(['cc', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'),
-                    '-I' + str(ROOT / 'kernel/tools/include/uapi'),
-                    ROOT / 'runtime/tests/inlineasm_codegen_check.c',
-                    kernel_build / 'asmjit-libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
-                    '-o', output / 'check'], check=True)
+    for name, source in [('check', 'inlineasm_codegen_check.c'),
+                         ('stack-reject', 'native_sequence_check.c')]:
+        subprocess.run(['cc', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'),
+                        '-I' + str(ROOT / 'kernel/tools/include/uapi'),
+                        ROOT / 'runtime/tests' / source,
+                        kernel_build / 'asmjit-libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
+                        '-o', output / name], check=True)
 
 
 def run(inputs, image, output, table):
@@ -64,7 +79,10 @@ def run(inputs, image, output, table):
     output.mkdir(parents=True, exist_ok=True)
     (output / 'memory.txt').write_text(memory)
     files = {'check': inputs / 'check', 'control.ko': inputs / 'control.ko',
-             'inputs/compiled.bpf.o': inputs / 'compiled.bpf.o'}
+             'inputs/compiled.bpf.o': inputs / 'compiled.bpf.o',
+             'stack-reject': inputs / 'stack-reject',
+             'reject/0.insns': inputs / 'alignstack.insns',
+             'reject/0.records': inputs / 'records'}
     for path in [inputs / 'entries', inputs / 'records', *inputs.glob('*.insns')]:
         files['inputs/' + path.name] = path
     launch = ('uname -a > /output/uname\n'
@@ -72,6 +90,8 @@ def run(inputs, image, output, table):
               'echo $? > /output/module.rc\n'
               '/check /inputs > /output/check.stdout 2> /output/check.stderr\n'
               'echo $? > /output/check.rc\n'
+              '/stack-reject /reject --jit-reject > /output/stack-reject.stdout 2> /output/stack-reject.stderr\n'
+              'echo $? > /output/stack-reject.rc\n'
               'unload_status=1\nattempts=0\n'
               'while test "$attempts" -lt 100; do\n'
               '  if rmmod inlineasm_codegen_control >> /output/unload.stdout 2>> /output/unload.stderr; then\n'
@@ -85,20 +105,23 @@ def run(inputs, image, output, table):
         finally:
             table.parent.mkdir(parents=True, exist_ok=True)
             new = not table.exists()
-            raw = output / 'run/check.stdout.gz'
-            lines = gzip.decompress(raw.read_bytes()).decode().splitlines() if raw.exists() else []
             with table.open('a') as stream:
                 writer = csv.writer(stream, lineterminator='\n')
                 if new:
                     writer.writerow(['utc', 'test', 'observation', 'raw'])
-                for line in lines:
-                    writer.writerow([datetime.now(timezone.utc).isoformat(), 'native comparison', line, str(output)])
-                if not lines:
-                    writer.writerow([datetime.now(timezone.utc).isoformat(), 'guest', 'no comparison output', str(output)])
-    for name in ('module.rc', 'check.rc', 'unload.rc'):
+                for label, filename in [('native comparison', 'check.stdout.gz'),
+                                         ('missing native frame', 'stack-reject.stdout.gz')]:
+                    raw = output / 'run' / filename
+                    lines = gzip.decompress(raw.read_bytes()).decode().splitlines() if raw.exists() else []
+                    for line in lines or ['no comparison output']:
+                        writer.writerow([datetime.now(timezone.utc).isoformat(), label, line, str(output)])
+    for name in ('module.rc', 'check.rc', 'stack-reject.rc', 'unload.rc'):
         value = gzip.decompress((output / 'run' / (name + '.gz')).read_bytes()).strip()
         if value != b'0':
             raise RuntimeError(f'{name}: {value!r}; raw output: {output}')
+    kernel = gzip.decompress((output / 'run/kernel.log.gz').read_bytes()).decode()
+    if 'native sequence align-stack needs a native frame contract' not in kernel:
+        raise RuntimeError(f'missing native-frame JIT rejection diagnostic: {output}')
 
 
 if __name__ == '__main__':

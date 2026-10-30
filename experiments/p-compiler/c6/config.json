@@ -9,16 +9,16 @@
   "kernel_inputs": "/workspaces/asm-inputs/transport",
   "raw": "results/asm",
   "coverage": "MEASURE alone owns whole-image measurement; COMPILER reports focused mechanism controls.",
-  "status": "Aligned local-frame native assembly passes focused unit and real native KVM controls, including physical frame bindings, vector captures, R12 clobber and both goto paths. Explicit alignstack-flag asm and image integration remain open.",
+  "status": "Explicit alignstack and aligned local-frame native assembly pass focused unit and real native KVM controls with the existing frame contract. Missing-contract requests still reject in the JIT. Image integration remains MEASURE work.",
   "shared_source": "runtime/tests/fixtures/inlineasm_cases.h",
   "unit_environment": {
     "WK_NATIVE_SEQUENCE_CODEGEN": "/workspaces/asm-inputs/build/bpf-codegen"
   },
-  "unit_raw": "results/asm/aligned-frame-goto-unit.log",
-  "kernel_identity": "Linux 7.1.8+ #3 SMP PREEMPT Fri Oct 30 01:25:40 UTC 2026 x86_64; modified ASMJIT guest, not claimed as a clean source snapshot",
+  "unit_raw": "results/asm/alignstack-unit.log",
+  "kernel_identity": "Linux 7.1.8+ #10 SMP PREEMPT Fri Oct 30 14:56:54 UTC 2026 x86_64; shared checkout with other pending kernel edits, not a clean source snapshot.",
   "kernel_config": "/workspaces/asmjit-inputs/kernel.config",
   "guest": "KVM, host CPU, 4 vCPUs, 2048 MiB, noapic",
-  "kvm_raw": "results/asm/aligned-frame-goto-kvm",
+  "kvm_raw": "results/asm/alignstack-contract-kvm",
   "kvm_command": [
     "python3",
     "-m",
@@ -28,15 +28,15 @@
     "--kernel-build",
     "/workspaces/asmjit-inputs/build",
     "--image",
-    "/workspaces/inlineasm-inputs/transport/bzImage",
+    "/workspaces/asm-inputs/transport/alignstack.bzImage",
     "--inputs",
     "/workspaces/asm-inputs/codegen-kvm",
     "--work",
     "/workspaces/asm-inputs/build/kvm-control",
     "--output",
-    "results/asm/aligned-frame-goto-kvm",
+    "results/asm/alignstack-contract-kvm",
     "--csv",
-    "experiments/p-compiler/c6/register-results.csv"
+    "experiments/p-compiler/c6/stack-results.csv"
   ],
   "make_test": {
     "status": "Historical shared run failed on stale fixtures; focused fixture repairs pass. Own retry was interrupted without final receipt. Operator now assigns full-suite checks to the coordinator; no further lane full-suite run.",
@@ -147,7 +147,7 @@
   "full_register_name_before_kvm": "results/asm/full-register-name-before-kvm",
   "full_register_name_build": "results/asm/full-register-name-build.log",
   "full_register_name_limits": "Local assembler conditional exposes register-name semantics. AX/R8 names across widths and dialects receive object checks. No Linux thunk binding, new symbol importer, general ABI or new AOT execution claim.",
-  "state_csv": "experiments/p-compiler/c6/register-results.csv",
+  "state_csv": "experiments/p-compiler/c6/stack-results.csv",
   "x87_context_rule": "Initialize x87/MXCSR separately for native and JIT invocations with the existing Linux test-context helpers. Both native Clang and the existing BPF producer leave caller-clobbered stack state on the input-only goto taken edge; sharing that state produced a misleading final-position mismatch.",
   "x87_context_before": "results/asm/x87-input-goto-before-kvm",
   "x87_context_native_disassembly": "results/asm/x87-input-goto-native-disasm.log",
@@ -160,5 +160,14 @@
   "aligned_frame_rejected_trial": "results/asm/aligned-frame-unit.log: broad output protection caused ordinary-frame register-pressure failures; final protection uses actual aligned-frame requirements.",
   "aligned_frame_patch_build": "results/asm/aligned-frame-patch-build.log",
   "aligned_frame_patch_unit": "results/asm/aligned-frame-patch-unit.log",
-  "aligned_frame_limits": "Source aligned local with direct memory update, physical frame observations, vector outputs and R12 clobber on both goto paths. No arbitrary frame-layout parity, private-stack, alignstack-flag asm, new AOT execution or image-gain claim."
+  "aligned_frame_limits": "Source aligned local with direct memory update, physical frame observations, vector outputs and R12 clobber on both goto paths. No arbitrary frame-layout parity, private-stack, alignstack-flag asm, new AOT execution or image-gain claim.",
+  "alignstack_rule": "The JIT accepts the original alignment flag only with the existing native frame contract; its ordinary prologue establishes the declared alignment. Missing-contract requests retain the actual JIT rejection. No per-statement adapter, runtime check, hidden storage, new format or verifier rule.",
+  "alignstack_source": "runtime/tests/fixtures/inlineasm_alignstack.ll",
+  "alignstack_kernel_commit": "75dc2045cd950d5ceffa1ad4571e42478aa4fcbe",
+  "alignstack_kernel_build": "results/asm/alignstack-kernel-build.log",
+  "alignstack_before": "results/asm/alignstack-contract-before-kvm",
+  "alignstack_setup_failure": "results/asm/alignstack-before-kvm: missing retained debug formal name caused BTF rejection before JIT; corrected in the LLVM input.",
+  "alignstack_image": "/workspaces/asm-inputs/transport/alignstack.bzImage",
+  "alignstack_negative": "Existing raw consumer loads the same bytecode without native frame declaration. JIT rejection diagnostic and failure are checked; the program is not invoked.",
+  "alignstack_limits": "Focused shared LLVM body and existing C controls, not a Linux-function coverage or new AOT execution claim. Old/new guests differ by shared kernel work. Private-stack configurations and arbitrary frame-layout parity remain unproved."
 }

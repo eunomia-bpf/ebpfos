@@ -2196,7 +2196,7 @@ Prepare configured source units and compiler inputs; shared image and evaluation
 | native_scalar_results.h | [tools/componentizer/whole_kernel/native_scalar_results.h](../tools/componentizer/whole_kernel/native_scalar_results.h) | Shared native scalar results definitions for whole kernel. |
 | native_sequence_fixture.ll | [tools/componentizer/whole_kernel/native_sequence_fixture.ll](../tools/componentizer/whole_kernel/native_sequence_fixture.ll) | LLVM IR fixture: native_sequence_fixture.ll. |
 | native_sequence_inputs.h | [tools/componentizer/whole_kernel/native_sequence_inputs.h](../tools/componentizer/whole_kernel/native_sequence_inputs.h) | Shared native sequence inputs definitions for whole kernel. |
-| native_sequence_kvm.py | [tools/componentizer/whole_kernel/native_sequence_kvm.py](../tools/componentizer/whole_kernel/native_sequence_kvm.py) | Focused native/BPF comparison of one shared C inline-assembly fixture. |
+| native_sequence_kvm.py | [tools/componentizer/whole_kernel/native_sequence_kvm.py](../tools/componentizer/whole_kernel/native_sequence_kvm.py) | Focused native/BPF comparisons using shared C and LLVM inputs, plus the missing-frame JIT rejection control. |
 | native_storage_inputs.h | [tools/componentizer/whole_kernel/native_storage_inputs.h](../tools/componentizer/whole_kernel/native_storage_inputs.h) | Shared native storage inputs definitions for whole kernel. |
 | native_targets.cpp | [tools/componentizer/whole_kernel/native_targets.cpp](../tools/componentizer/whole_kernel/native_targets.cpp) | Resolve source component entries against the execution image's real BTF. |
 | native_va_list_driver.cpp | [tools/componentizer/whole_kernel/native_va_list_driver.cpp](../tools/componentizer/whole_kernel/native_va_list_driver.cpp) | Implement native va list driver in whole kernel. |
@@ -3103,6 +3103,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | field_readers_check.c | [runtime/tests/field_readers_check.c](../runtime/tests/field_readers_check.c) | Implement field readers check in tests. |
 | fixture_driver.h | [runtime/tests/fixture_driver.h](../runtime/tests/fixture_driver.h) | Test input for tests: fixture driver. |
 | asmjit.py | [runtime/tests/fixtures/asmjit.py](../runtime/tests/fixtures/asmjit.py) | Small C6 JIT/ELF fixtures; no production instruction selection. |
+| inlineasm_alignstack.ll | [runtime/tests/fixtures/inlineasm_alignstack.ll](../runtime/tests/fixtures/inlineasm_alignstack.ll) | Shared LLVM alignment-request body compiled natively and by the BPF backend. |
 | inlineasm_cases.h | [runtime/tests/fixtures/inlineasm_cases.h](../runtime/tests/fixtures/inlineasm_cases.h) | Test input for fixtures: inlineasm cases. |
 | inlineasm_retarget.cpp | [runtime/tests/fixtures/inlineasm_retarget.cpp](../runtime/tests/fixtures/inlineasm_retarget.cpp) | Test input for fixtures: inlineasm retarget. |
 | memory_move.h | [runtime/tests/fixtures/memory_move.h](../runtime/tests/fixtures/memory_move.h) | Test input for fixtures: memory move. |

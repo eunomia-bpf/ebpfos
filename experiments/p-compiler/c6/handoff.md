@@ -137,4 +137,17 @@ local memory, both RBP read forms, vector outputs, R12 clobber and both goto
 paths with full memory/caller state. The original JIT rejection remains in
 aligned-frame-before-kvm/. Saved patch rebuild and focused units pass. No
 kernel/JIT/record change, new runtime check, helper or storage mechanism.
-Explicit alignstack-flag asm and private-stack configurations remain unproved.
+Private-stack configurations remain unproved.
+
+Explicit alignstack now uses the existing native frame contract; absence still
+rejects in the JIT. Kernel 75dc2045cd is pushed before the parent revision.
+One LLVM source body is compiled natively and by BPF, preserving flag8 and its
+actual BTF frame contract. The first fixture lacked a retained argument name,
+so BTF rejected before the JIT; corrected baseline shows the actual old JIT
+rejection. Native/JIT parity and the missing-contract negative load both pass
+in alignstack-contract-kvm/run/ on rebuilt guest #10 (Oct30 14:56:54).
+This is a shared dirty-checkout image, not a clean pinned snapshot. Existing
+ASMJIT build reused. No runtime check, per-statement stack adjustment, hidden
+storage or verifier rule. New rows use stack-results.csv. The test runner
+reuses the existing raw consumer for rejection and the same retarget helper
+for build and unit controls; there is no parallel producer.

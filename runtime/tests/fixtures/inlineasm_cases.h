@@ -16,7 +16,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(vector_operands) X(vector_early) X(vector_goto) X(float_operands) X(double_operands) X(vector_bytes) \
 	X(x87_abs) X(x87_add) X(x87_generic) X(x87_push) X(x87_sincos) X(x87_status) \
 	X(x87_aliases) X(x87_extended) X(x87_extended_goto) X(indirect_call) X(modifier_fallback) \
-	X(full_register_name) X(x87_input_goto) X(aligned_frame)
+	X(full_register_name) X(x87_input_goto) X(aligned_frame) X(alignstack)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(void *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
