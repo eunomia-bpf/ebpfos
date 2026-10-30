@@ -23,7 +23,7 @@ class Section:
 
 
 class ELF:
-    def __init__(self, path, *, relocatable=True, machine=62):
+    def __init__(self, path, *, relocatable=True, machine=62, load_symbols=True):
         data = path if isinstance(path, bytes) else Path(path).read_bytes()
         self.header = list(EHDR.unpack_from(data))
         if (self.header[0][:6] != b'\x7fELF\x02\x01' or
@@ -43,6 +43,8 @@ class ELF:
         names = self.sections[self.shstr].data
         for section in self.sections:
             section.name = self.string(names, section.header[0])
+        if not load_symbols:
+            return
         self.symtab = next(i for i, s in enumerate(self.sections) if s.header[1] == 2)
         table = self.sections[self.symtab]
         self.symbols = [list(SYM.unpack_from(table.data, n))

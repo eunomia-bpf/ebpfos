@@ -58,6 +58,19 @@ def record_run(output, stage):
 from runtime.tests.fixtures.asmjit import ASSEMBLY, GENERIC_ASSEMBLY, make_records, make_generic_records
 
 
+def rejection_fixture(inputs, work):
+    """Ask the JIT itself to reject a relocation form outside version 1."""
+    record = bytearray((inputs / '0.records').read_bytes())
+    header = struct.unpack_from('<IIHH7I4H4I', record)
+    elf = ELF(bytes(record[header[5]:header[5] + header[6]]))
+    index = next(i for i, section in enumerate(elf.sections)
+                 if section.header[1] == 4 and elf.sections[section.header[7]].header[2] & 2)
+    struct.pack_into('<I', record, header[5] + elf.header[6] + index * 64 + 4, 9)
+    destination = work / 'reject.records'
+    destination.write_bytes(record)
+    return {'reject/0.records': destination, 'reject/0.insns': inputs / '0.insns'}
+
+
 def compile_records(compiler, output):
     """Use INLINEASM's production backend for the same differential inputs."""
     lines = ['target triple = "bpf"',
@@ -229,6 +242,116 @@ ret
         raise RuntimeError(f'AOT differential comparison failed: {checks!r}')
 
 
+def boot_probe(inputs, build, image, exported, output, work, *, reuse_native=False):
+    """Relink the retained kernel with focused AOT bodies; reuse its LTO object."""
+    import shlex
+
+    output.mkdir(parents=True, exist_ok=True)
+    work.mkdir(parents=True, exist_ok=True)
+    memory = subprocess.check_output(['free', '-g'], text=True)
+    if int(memory.splitlines()[1].split()[-1]) < 6:
+        raise RuntimeError('less than 6 GiB available before the KVM run')
+    command = ['make', '--no-print-directory', '-C', str(build), '-f',
+               str(ROOT / 'kernel/Makefile'), 'O=' + str(build), 'LLVM=-18', '-j4']
+    if not reuse_native and not (build / 'vmlinux.o').exists():
+        with (output / 'prepare.log').open('w') as log:
+            subprocess.run([*command, 'vmlinux_o'], stdout=log, stderr=subprocess.STDOUT, check=True)
+    if not reuse_native:
+        for name in ('native_sequence_boot.c', 'native_sequence_control.c', 'native_sequence_aot_control.c'):
+            shutil.copy2(ROOT / 'runtime/tests' / name, work / name)
+        saved = (build / 'asmjit-control/.native_sequence_control.o.cmd').read_text().splitlines()[0]
+        lexer = shlex.shlex(saved.split(':=', 1)[1], posix=True, punctuation_chars=';')
+        lexer.whitespace_split = True
+        native_commands = list(lexer)
+        command = native_commands
+        if ';' in command:
+            command = command[:command.index(';')]
+        compile = []
+        skip = False
+        for argument in command:
+            if skip:
+                skip = False
+                continue
+            if argument == '-o':
+                skip = True
+                continue
+            if argument.startswith(('-Wp,-MMD,', '-flto', '-fsplit-lto', '-DKBUILD_BASENAME=', '-DKBUILD_MODNAME=')):
+                continue
+            if argument.endswith('native_sequence_control.c'):
+                continue
+            compile.append(argument)
+        compile += ['-fno-lto', '-DKBUILD_BASENAME="asmjit_boot"', '-DKBUILD_MODNAME="asmjit_boot"', '-DKBUILD_MODFILE="asmjit_boot"',
+                    '-o', str(work / 'boot.o'), str(work / 'native_sequence_boot.c')]
+        subprocess.run(compile, cwd=build, check=True)
+        subprocess.run(['ld.lld-18', '-r', work / 'boot.o', exported / 'jit.o',
+                        '-o', work / 'boot-image.o'], check=True)
+        # This joined image includes ordinary native C. Use its real Kbuild
+        # validation flags (including ORC), rather than the BPF frame validator.
+        import json
+        start = next(i for i, argument in enumerate(native_commands)
+                     if Path(argument).name == 'objtool')
+        validate = [str(build / 'tools/objtool/objtool')]
+        validate += [argument for argument in native_commands[start + 1:-1]
+                     if argument != '--module']
+        validate += ['--werror', str(work / 'boot-image.o')]
+        result = subprocess.run(validate, capture_output=True, text=True)
+        (output / 'objtool.json').write_text(json.dumps(dict(argv=validate, rc=result.returncode,
+                                    stdout=result.stdout, stderr=result.stderr), indent=2) + '\n')
+        result.check_returncode()
+        saved = next(p.read_text().splitlines()[0] for p in build.glob('.vmlinux*.cmd')
+                     if 'scripts/link-vmlinux.sh' in p.read_text().splitlines()[0])
+        previous = shlex.split(saved.split(':=', 1)[1])
+        link = next(i for i, argument in enumerate(previous) if argument.endswith('scripts/link-vmlinux.sh'))
+        flags = previous[link + 3]
+        if str(work / 'boot-image.o') not in shlex.split(flags):
+            flags += ' ' + str(work / 'boot-image.o')
+    command = ['make', '--no-print-directory', '-C', str(build), '-f',
+               str(ROOT / 'kernel/Makefile'), 'O=' + str(build), 'LLVM=-18', '-j4']
+    # Inject only into native vmlinux. The decompressor has a separate link
+    # using the same variable name and must receive its ordinary flags.
+    if not reuse_native:
+        (build / 'vmlinux.unstripped').unlink(missing_ok=True)
+    with (output / 'link.log').open('w') as log:
+        if not reuse_native:
+            subprocess.run([*command, '-o', '.', '-o', 'vmlinux.o', '-o', 'modpost',
+                            'LD=' + str(ROOT / 'tools/aot/ld.py'),
+                            'LDFLAGS_vmlinux=' + flags, 'vmlinux'],
+                           stdout=log, stderr=subprocess.STDOUT, check=True)
+        subprocess.run([*command, '-o', 'vmlinux', 'bzImage'],
+                       stdout=log, stderr=subprocess.STDOUT, check=True)
+    shutil.copy2(build / 'arch/x86/boot/bzImage', image)
+    files = {'check': inputs / 'check', 'inputs/object.bpf.o': inputs / 'object.bpf.o'}
+    files.update(rejection_fixture(inputs, work))
+    for pattern in range(6):
+        for suffix in ('records', 'insns'):
+            files[f'inputs/{pattern}.{suffix}'] = inputs / f'{pattern}.{suffix}'
+    launch = ('dmesg > /output/check.stdout\n'
+              'grep -q "ASMJIT boot status=0" /output/check.stdout\n'
+              'boot_status=$?\n'
+              '/check /inputs >> /output/check.stdout 2> /output/check.stderr\n'
+              'runtime_status=$?\n'
+              '/check /reject --jit-reject > /output/reject.stdout 2> /output/reject.stderr\n'
+              'reject_status=$?\n'
+              'dmesg > /output/reject.kernel\n'
+              'grep -q "native sequence needs explicit RELA addends" /output/reject.kernel\n'
+              'diagnostic_status=$?\n'
+              'test "$boot_status" -eq 0 && test "$runtime_status" -eq 0 && '
+              'test "$reject_status" -eq 0 && test "$diagnostic_status" -eq 0\n'
+              'echo $? > /output/check.rc\n')
+    memory = subprocess.check_output(['free', '-g'], text=True)
+    if int(memory.splitlines()[1].split()[-1]) < 6:
+        raise RuntimeError('less than 6 GiB available before the KVM run')
+    with tempfile.TemporaryDirectory(prefix='asmjit-boot-guest-', dir='/var/tmp') as temporary:
+        try:
+            guest(Path(temporary), output, image, files, launch, 'run', memory_mib=2048,
+                  timeout_seconds=180, retire_staging=True, kernel_args='noapic')
+        finally:
+            record_run(output, 'aot-boot')
+    status = gzip.decompress((output / 'run/check.rc.gz').read_bytes()).strip()
+    if status != b'0':
+        raise RuntimeError(f'AOT boot differential comparison failed: {status!r}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--inputs', type=Path, required=True)
@@ -237,9 +360,15 @@ def main():
     parser.add_argument('--image', type=Path)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--aot', action='store_true')
+    parser.add_argument('--boot', action='store_true')
+    parser.add_argument('--reuse-native', action='store_true', help='compress the retained native boot-control vmlinux')
     parser.add_argument('--exported', type=Path)
     parser.add_argument('--compiler', type=Path)
     args = parser.parse_args()
+    if args.boot:
+        boot_probe(args.inputs, args.build, args.image, args.exported, args.output, args.work,
+                   reuse_native=args.reuse_native)
+        return
     if args.aot:
         aot_probe(args.inputs, args.build, args.image, args.exported, args.output, args.work)
         return

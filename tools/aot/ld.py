@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Kbuild LD wrapper: replace sections before the existing objtool invocation.
 
-Only the relocatable vmlinux.o link is changed. All other linker invocations,
-including final layout, kallsyms, BTF and boot compression, use Kbuild's tools.
+The relocatable vmlinux.o link imports compiled bodies. Final native links also
+place unmatched allocated inputs inside Linux's existing memory ranges. Kbuild
+still supplies the linker, layout, kallsyms, BTF and boot compression.
 """
 import json
 import os
@@ -10,9 +11,11 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.aot.link import link
+from tools.aot.native_sections import link_arguments
 from tools.aot.btf import required_ids, resolve, record_sizes
 from tools.kvm_guest import wait_for_guest_memory
 
@@ -26,8 +29,9 @@ def main():
     selected = output == 'vmlinux.o' and '-r' in args
     config = json.loads(Path(os.environ['AOTLINK_CONFIG']).read_text()) if selected else {}
     if not config.get('reuse_native'):
-        result = subprocess.run([real_ld,
-            *(['--load-pass-plugin='+config['lto_pass']] if config.get('lto_pass') else []), *args])
+        with tempfile.TemporaryDirectory(prefix='aot-native-link-', dir='/var/tmp') as temporary:
+            result = subprocess.run([real_ld,
+                *(['--load-pass-plugin='+config['lto_pass']] if config.get('lto_pass') else []), *link_arguments(args, temporary)])
         if result.returncode:
             return result.returncode
     if not selected:

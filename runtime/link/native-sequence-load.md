@@ -37,6 +37,9 @@ its normal text, read-only data and writable data permissions. Section
 retirement waits for references and RCU readers before releasing storage and
 native symbol owners. The JIT has no list of patch-section kinds and adds no
 call-path check, interpreter or separate code cache.
+Runtime section loading currently requires `CONFIG_MODULES`; without that
+shared allocator the JIT reports an emission failure. The generated image
+also follows the ordinary ftrace initialization and retirement steps.
 
 A1 export retains the original sequence records in a non-allocated
 `.bpf.aot.native` section. Its little-endian header is four u32 values:
@@ -58,6 +61,14 @@ the original section records, including unknown allocated sections. The AOT
 producer fills every gap with INT3 so objtool cannot mistake zero padding for
 instructions. Symbolic fields stay unresolved until the final ELF link.
 
+The final AOT link retains every selector already supplied by Linux's linker
+script. Allocated inputs without a selector join its text, read-only data,
+writable data or BSS output according to their ELF flags and type. This keeps
+unknown assembly storage inside the kernel reservation and its zeroing range;
+otherwise a NOBITS orphan can sit beyond the reserved image and fault at boot.
+Input bytes, section records and relocations are unchanged. The shared linker
+wrapper applies this placement to native and compiled inputs alike.
+
 The current x86 relocation forms are absolute 64/32/32S and PC-relative
 64/32/PLT32. Other forms fail in the JIT with their actual relocation type.
 The focused fixture and its native comparisons are driven by
@@ -66,3 +77,6 @@ in `tools/aot/test_native_sequence.py`. The fixture also covers separate
 records sharing a symbol, an unknown writable section, an auxiliary text
 section, an external PC-relative reference and automatic libbpf object
 loading. Host checks alone are not execution evidence.
+An assembly statement may have empty inline text and still define allocated
+sections used by another statement. The same merge path preserves those
+records; it never requires an instruction in the statement's `.text`.
