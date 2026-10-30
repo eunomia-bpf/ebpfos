@@ -15,7 +15,7 @@ static int epoch_components(struct rt_component_version *const *versions,size_t 
  view->members=calloc(total,sizeof(*view->members));if(!view->members)return -ENOMEM;
  view->count=view->entry_count=total;
  for(size_t i=0;i<count;++i)for(size_t m=0;m<versions[i]->count;++m){
-  struct member *member=&versions[i]->members[m];if(!member->entry)continue;
+  struct member *member=&versions[i]->members[m];if(!member->entry||member->table_only)continue;
   if(member->fd<0)return -EBADF;
   for(size_t b=0;b<(member->binding_count?member->binding_count:1);++b)
    view->members[at++]=(struct member){.name=member->binding_count?member->bindings[b]:member->name,

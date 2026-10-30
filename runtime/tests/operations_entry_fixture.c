@@ -9,7 +9,12 @@
 #include <linux/btf_ids.h>
 #include <linux/bpf_operations.h>
 #include <linux/ebpfos_operations.h>
+#ifdef V_OPS_NO_ENTRY
+#include <linux/ebpfos_ptview.h>
+#define BODY __attribute__((__noinline__,optnone,no_instrument_function)) __visible
+#else
 #define BODY __attribute__((__noinline__,optnone)) __visible
+#endif
 #define STEP 0x400
 #define OTHER 0x401
 static int hold;
@@ -79,6 +84,10 @@ BODY loff_t v_ops_seek_v2(struct file *file, loff_t offset, int whence) { return
 static long command(struct file *file, unsigned int number, long tag)
 {
  struct object *object = file->private_data;
+#ifdef V_OPS_NO_ENTRY
+ if (number == 0x402) return object->methods == &v_ops_callbacks;
+ if (number == 0x403) return ebpfos_ptview_entry((unsigned long)v_ops_step);
+#endif
  if (number == STEP) return object->methods->step(7);
  if (number == OTHER) return object->methods->other(9);
  return number + tag;

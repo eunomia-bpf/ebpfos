@@ -1,0 +1,103 @@
+{
+  "question": "Can table-callable component entries be published without an independent native text patch?",
+  "scope": "Loader publication primitive; not complete automatic holder republishing or L9 acceptance",
+  "kernel": "Linux 7.1.8, source input da9bb376 plus uncommitted instruction-free synchronous mapping experiment",
+  "image": "/workspaces/link-inputs/bzImage",
+  "source": "/workspaces/link-inputs/source",
+  "build": "/workspaces/link-inputs/build",
+  "inputs": "/workspaces/link-inputs/table-only",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/wk-inputs/w2-native-encoder/pahole",
+  "encoder_versions": "Distinct prepared binaries, both v1.31",
+  "fixture": "runtime/tests/operations_entry_fixture.c",
+  "fixture_build_flags": [
+    "-fno-lto",
+    "-DV_OPS_NO_ENTRY"
+  ],
+  "module_build": "make -C /workspaces/link-inputs/source O=/workspaces/link-inputs/build M=/workspaces/link-inputs/build/table-entry-module LLVM=1 PAHOLE=/workspaces/wk-inputs/w2-native-encoder/pahole modules",
+  "packager_build": "python3 tools/compiler.py component-link build-native-component /workspaces/link-inputs/tools/native-component",
+  "package": "/workspaces/link-inputs/tools/native-component INPUT.json INPUT-native.json INPUT.bc; llc-18 -march=bpf -filetype=obj INPUT.bc -o INPUT.o",
+  "component_template": {
+    "id": "operations:v_ops_callbacks",
+    "members": [
+      "v_ops_step"
+    ],
+    "entry_points": [
+      "v_ops_step"
+    ],
+    "entry_bindings": [],
+    "operations_tables": [
+      {
+        "symbol": "v_ops_callbacks",
+        "path": ""
+      }
+    ],
+    "bindings": [
+      {
+        "table": "v_ops_callbacks",
+        "slot": "step",
+        "function": "v_ops_step"
+      }
+    ]
+  },
+  "native_template": {
+    "module": "operations_entry_fixture",
+    "versions": [
+      {
+        "entries": [
+          {
+            "source": "v_ops_step",
+            "target": "v_ops_step_v1"
+          }
+        ]
+      }
+    ]
+  },
+  "inputs_by_object": {
+    "v_ops_step-330": [
+      "v_ops_step",
+      "v_ops_step_v1",
+      "step"
+    ],
+    "v_ops_step-3330": [
+      "v_ops_step",
+      "v_ops_step_v2",
+      "step"
+    ],
+    "v_ops_other-330": [
+      "v_ops_other",
+      "v_ops_other_v1",
+      "other"
+    ]
+  },
+  "controller_sources": [
+    "runtime/tests/generated_operations_check.c",
+    "runtime/link/component_version.c",
+    "runtime/link/kernel_rule.c",
+    "runtime/link/cgroup_rule.c",
+    "runtime/link/state_contract.c",
+    "runtime/link/context_contract.c"
+  ],
+  "controller_build_flags": [
+    "-O2",
+    "-static",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I kernel/tools/include/uapi",
+    "-I kernel/include/uapi",
+    "-I kernel/tools/lib"
+  ],
+  "controller_libraries": [
+    "libbpf.a",
+    "-lelf",
+    "-lz",
+    "-lzstd",
+    "-lpthread"
+  ],
+  "program_tier": "Source-built staged Native diagnostic bodies; rule program verified by the kernel verifier",
+  "unit_command": "/workspaces/u-inputs/test-venv/bin/python -m pytest runtime/tests/test_component_tables.py runtime/tests/test_btf_method_slots.py",
+  "kvm_command": "RT_TABLE_ONLY_OPERATIONS_INPUTS=/workspaces/link-inputs/table-only /workspaces/u-inputs/test-venv/bin/python -m pytest runtime/tests/test_generated_operations_kvm.py -k 'not objects' --guest --kernel-image=/workspaces/link-inputs/bzImage --guest-results=results/autobind-l9/table-entry-kvm",
+  "raw": "results/autobind-l9/table-entry-kvm"
+}

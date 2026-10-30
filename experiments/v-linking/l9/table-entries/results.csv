@@ -1,0 +1,4 @@
+run,phase,result,raw
+table-entry,focused_units,pass,results/autobind-l9/table-entry-loader-unit.log
+table-entry,guest_global_table_publication_update_rollback,pass,results/autobind-l9/table-entry-kvm/table
+table-entry,guest_mapping_original_address_rollback,pass,results/autobind-l9/table-entry-kvm/mapping

@@ -415,6 +415,11 @@ class ComponentVersion:
                 if target is None:
                     raise OSError(errno.EOPNOTSUPP, 'component library lacks native target bindings')
                 _check(target(self.handle, _text(binding['function']), _text(binding['target'])))
+            if 'entry_bindings' in component:
+                bound_entries = {b['function'] for b in component['entry_bindings']}
+                for member in entries:
+                    if member not in bound_entries:
+                        _check(self.lib.rt_component_version_add_target(self.handle, _text(member), None))
             for table in sorted(component.get('operations_tables', []), key=lambda t: t['symbol']):
                 if table.get('path'):
                     raise OSError(errno.EOPNOTSUPP, 'nested operations tables require native BTF support')
@@ -572,7 +577,7 @@ class ComponentEpoch:
             if version.component['id'] != name or version.lib._handle != self.lib._handle:
                 raise ValueError('component identity or library differs')
             bindings = version.component.get('entry_bindings')
-            targets.extend(b['target'] for b in bindings) if bindings else targets.extend(version.component['entry_points'])
+            targets.extend(b['target'] for b in bindings) if bindings is not None else targets.extend(version.component['entry_points'])
         if len(targets) != len(set(targets)) or set(targets) != set(plan['targets']):
             raise ValueError('component entries do not cover the layout users')
 

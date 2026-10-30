@@ -12,6 +12,12 @@ component loader and focused controls. The kernel operations-map path retains
 programs through the same derived callback leaves. See the [storage PoC](../../experiments/v-linking/l9/storage/analysis.md)
 and [discovery PoC](../../experiments/v-linking/l9/discovery/analysis.md).
 
+The component loader keeps table-callable programs separate from native text
+targets. Explicit `entry_bindings` lists are complete; methods absent from them
+need no independent patchable entry. See the [table-entry PoC](../../experiments/v-linking/l9/table-entries/analysis.md).
+This is a publication primitive; automatic republishing of all holders remains
+unfinished.
+
 The current [mapping experiment](../../experiments/v-linking/l9/mapping/analysis.md)
 remains uncommitted in the kernel. Synchronous real-path selection, composition,
 rollback and release pass KVM. The full acceptance arm fails deferred origin

@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 import pytest
-from runtime.link.component_version import ComponentVersion, build_library
+from runtime.link.component_version import ComponentEpoch, ComponentVersion, build_library
 
 ROOT = Path(__file__).resolve().parents[2]
 COMPONENT = dict(members=['rt_component_ioctl','rt_component_seek'],
@@ -32,6 +32,38 @@ def test_embedded_map_is_owned_by_complete_object(artifacts):
         assert version.tables() == [dict(name='rt_component_file_ops',fd=-1)]
         assert len(version.programs()) == 2
 
+
+def test_explicit_table_entries_keep_programs_without_text_targets(artifacts):
+    path, library = artifacts
+    table_only = dict(COMPONENT, entry_bindings=[])
+    with ComponentVersion(table_only, path, library=library) as version:
+        assert len(version.programs()) == 2
+        assert version.tables() == [dict(name='rt_component_file_ops', fd=-1)]
+        # Table-only and native-text declarations cannot silently overwrite
+        # each other's publication contract.
+        assert version.lib.rt_component_version_add_target(
+            version.handle, b'rt_component_seek', b'rt_component_seek') == -errno.EINVAL
+    with ComponentVersion(COMPONENT, path, library=library) as version:
+        assert version.lib.rt_component_version_add_target(
+            version.handle, b'rt_component_seek', b'rt_component_seek') == 0
+
+
+
+def test_explicit_mixed_entries_do_not_turn_table_methods_into_text_targets(artifacts):
+    path, library = artifacts
+    mixed = dict(COMPONENT, id='mixed', entry_bindings=[
+        dict(function='rt_component_ioctl', target='rt_component_ioctl')])
+    with ComponentVersion(mixed, path, library=library) as version:
+        assert version.lib.rt_component_version_add_target(
+            version.handle, b'rt_component_ioctl', None) == -errno.EINVAL
+        assert version.lib.rt_component_version_add_target(
+            version.handle, b'rt_component_seek', b'rt_component_seek') == -errno.EINVAL
+        ComponentEpoch(dict(status='prepared', components=['mixed'],
+                            targets=['rt_component_ioctl']), {'mixed': version})
+    table_only = dict(COMPONENT, id='methods', entry_bindings=[])
+    with ComponentVersion(table_only, path, library=library) as version:
+        ComponentEpoch(dict(status='prepared', components=['methods'], targets=[]),
+                       {'methods': version})
 
 def test_partial_table_set_and_duplicate_slots_refuse(artifacts):
     path, library = artifacts

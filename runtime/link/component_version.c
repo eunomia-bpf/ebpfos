@@ -30,7 +30,7 @@ struct member {
  char *name, *target;
  char **bindings;size_t binding_count;
  struct bpf_program *program;
- int fd, entry, kind; /* BTF global=1, static=2; staged native=3 */
+ int fd, entry, kind, table_only; /* BTF global=1, static=2; staged native=3 */
  char *log;
  struct bpf_ebpfos_field_access *writes;size_t write_count;
 };
@@ -345,7 +345,13 @@ fail:
 int rt_component_version_add_target(struct rt_component_version *v,const char *member,const char *target)
 {
  struct member *entry=find_member(v,member);char *name;char **grown;
- if(!entry||!entry->entry||!target||!*target)return -EINVAL;
+ if(!entry||!entry->entry)return -EINVAL;
+ /* A callable table method need not have an independent native text entry. */
+ if(!target) {
+  if(entry->binding_count)return -EINVAL;
+  entry->table_only=1;return 0;
+ }
+ if(!*target||entry->table_only)return -EINVAL;
  for(size_t i=0;i<entry->binding_count;++i)if(!strcmp(entry->bindings[i],target))return -EEXIST;
  name=strdup(target);if(!name)return -ENOMEM;
  grown=realloc(entry->bindings,(entry->binding_count+1)*sizeof(*grown));
@@ -354,7 +360,7 @@ int rt_component_version_add_target(struct rt_component_version *v,const char *m
 }
 static size_t target_count(const struct rt_component_version *v)
 {
- size_t count=0;for(size_t i=0;i<v->count;++i)if(v->members[i].entry)
+ size_t count=0;for(size_t i=0;i<v->count;++i)if(v->members[i].entry&&!v->members[i].table_only)
   count+=v->members[i].binding_count?v->members[i].binding_count:1;
  return count;
 }
@@ -519,9 +525,10 @@ int rt_component_version_member_entry(const struct rt_component_version *v, size
 {return i < v->count ? v->members[i].entry : -EINVAL;}
 static int entry_programs(const struct rt_component_version *v, int **out)
 {
- int *programs = calloc(target_count(v),sizeof(*programs));size_t n = 0;
+ size_t count = target_count(v);
+ int *programs = calloc(count ? count : 1,sizeof(*programs));size_t n = 0;
  if (!programs) return -ENOMEM;
- for (size_t i = 0; i < v->count; ++i) if (v->members[i].entry)
+ for (size_t i = 0; i < v->count; ++i) if (v->members[i].entry&&!v->members[i].table_only)
   for(size_t b=0;b<(v->members[i].binding_count?v->members[i].binding_count:1);++b)programs[n++]=v->members[i].fd;
  *out = programs;return 0;
 }
@@ -547,7 +554,7 @@ static int create_link(struct rt_component_version *v, const char *module, int c
  targets = calloc(count ? count : 1,sizeof(*targets));if (!targets) {error = -ENOMEM;goto done;}
  error = entry_programs(v,&programs);if (error) goto done;
  size_t n = 0;
- for (size_t i = 0; i < v->count; ++i) if (!objects && v->members[i].entry) {
+ for (size_t i = 0; i < v->count; ++i) if (!objects && v->members[i].entry&&!v->members[i].table_only) {
   struct member *member=&v->members[i];
   for(size_t b=0;b<(member->binding_count?member->binding_count:1);++b) {
    int target = btf__find_by_name_kind(types ? types : base,member->binding_count?member->bindings[b]:member->name,BTF_KIND_FUNC);

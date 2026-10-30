@@ -2327,7 +2327,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | compatibility.py | [runtime/link/compatibility.py](../runtime/link/compatibility.py) | Compare source effects before publishing native or eBPF versions. |
 | compatibility_batch.py | [runtime/link/compatibility_batch.py](../runtime/link/compatibility_batch.py) | Complete source batches across translation units, using U's shared checker. |
 | component_epoch.h | [runtime/link/component_epoch.h](../runtime/link/component_epoch.h) | Borrow entry fds from distinct component objects for one cold transaction. |
-| component_version.c | [runtime/link/component_version.c](../runtime/link/component_version.c) | Load component objects with libbpf and create, update and remove their kernel entry links. |
+| component_version.c | [runtime/link/component_version.c](../runtime/link/component_version.c) | Load component objects with libbpf; publish callable table methods independently of native text targets; create, update and remove their links. |
 | component_version.h | [runtime/link/component_version.h](../runtime/link/component_version.h) | Shared component version definitions for link. |
 | component_version.md | [runtime/link/component_version.md](../runtime/link/component_version.md) | Documentation: Component versions |
 | component_version.py | [runtime/link/component_version.py](../runtime/link/component_version.py) | Bind the C component library to Python and expose version loading, selection and links. |
