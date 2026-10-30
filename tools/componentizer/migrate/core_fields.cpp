@@ -59,7 +59,7 @@ int main(int argc,char **argv) {
   }
   json::Array rewritten;
   auto ownerViews=relocateOwnerFields(*before,*after,rewritten);
-  relocatePointerFields(*before,*after,rewritten);
+  relocatePointerFields(*before,*after,rewritten,&ownerViews);
   for(auto &plan:plans) {
    auto *source=plan.after.global;auto object=source->getName().str();
    auto *native=new GlobalVariable(*after,plan.before.global->getValueType(),source->isConstant(),
