@@ -1,6 +1,6 @@
 --- a/btf_encoder.c
 +++ b/btf_encoder.c
-@@ -2364,6 +2364,46 @@
+@@ -2364,6 +2364,54 @@
  	return false;
  }
  
@@ -17,6 +17,7 @@
 +	GElf_Sym sym;
 +	const char *name = NULL;
 +	GElf_Shdr area;
++	GElf_Ehdr image;
 +	Elf_Scn *section = elf_getscn(encoder->cu->elf, shndx);
 +
 +	if (!section || !gelf_getshdr(section, &area) ||
@@ -25,6 +26,13 @@
 +	    !size || addr < area.sh_addr || addr - area.sh_addr > area.sh_size ||
 +	    size > area.sh_size - (addr - area.sh_addr))
 +		return NULL;
++
++	/* DWFL relocates ET_REL sections, but their ELF symbols still contain
++	 * section-relative values. Compare in that same coordinate system. */
++	if (!gelf_getehdr(encoder->cu->elf, &image))
++		return NULL;
++	if (image.e_type == ET_REL)
++		addr -= area.sh_addr;
 +
 +	elf_symtab__for_each_symbol_index(encoder->symtab, core_id, sym, sym_sec_idx) {
 +		if (sym_sec_idx != shndx || elf_sym__type(&sym) != STT_OBJECT ||
@@ -47,7 +55,7 @@
  static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
  {
  	struct cu *cu = encoder->cu;
-@@ -2386,6 +2426,7 @@
+@@ -2386,6 +2434,7 @@
  		size_t shndx, size;
  		uint64_t addr;
  		int id;
@@ -55,7 +63,7 @@
  
  		/* Skip incomplete (non-defining) declarations */
  		if (var->declaration && !var->spec)
-@@ -2407,7 +2448,14 @@
+@@ -2407,7 +2456,14 @@
  		 * Some variables are GLOBAL but not top_level:
  		 *   e.g. function static variables
  		 */
@@ -71,7 +79,7 @@
  			continue;
  
  		/* addr has to be recorded before we follow spec */
-@@ -2438,8 +2486,9 @@
+@@ -2438,8 +2494,9 @@
  		 * Ensure the variable really is in this section by checking
  		 * the ELF symtab.
  		 */
@@ -83,7 +91,7 @@
  		/* Check for invalid BTF names */
  		if (!btf_name_valid(name)) {
  			dump_invalid_symbol("Found invalid variable name when encoding btf",
-@@ -2472,6 +2521,13 @@
+@@ -2472,6 +2529,13 @@
  				fprintf(stderr, "Ignoring variable '%s' - its offset %zu doesn't fit in a u32\n",
  					name, addr);
  			continue;

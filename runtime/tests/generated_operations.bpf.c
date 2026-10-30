@@ -23,14 +23,24 @@ __attribute__((noinline)) void v_ops_initialize(struct v_operations *out) {
 }
 #endif
 #ifdef SOURCE_TABLE
+#ifdef SOURCE_LOCAL_TABLE
+#define TABLE_STORAGE static
+#else
+#define TABLE_STORAGE
+#endif
+#if defined(SOURCE_NATIVE) && defined(SOURCE_NATIVE_TABLE_NAMES)
+#define TABLE_NAME __asm__("v_ops_native_callbacks")
+#else
+#define TABLE_NAME
+#endif
 #ifdef SOURCE_NESTED_TABLE
 struct callback_holder {unsigned long tag;struct v_operations methods[2];};
-const struct callback_holder v_ops_callbacks[2] __attribute__((used)) = {
+TABLE_STORAGE const struct callback_holder v_ops_callbacks[2] TABLE_NAME __attribute__((used)) = {
  {11,{{v_ops_step,v_ops_other},{v_ops_step,v_ops_other}}},
  {22,{{v_ops_step,v_ops_other},{v_ops_step,v_ops_other}}}
 };
 #else
-const struct v_operations v_ops_callbacks __attribute__((used)) = {v_ops_step,v_ops_other};
+TABLE_STORAGE const struct v_operations v_ops_callbacks TABLE_NAME __attribute__((used)) = {v_ops_step,v_ops_other};
 #endif
 #endif
 #ifndef SOURCE_DISCOVERY

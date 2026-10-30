@@ -1,0 +1,8 @@
+control,result,evidence
+Source storage names with source checksums and DWARF 4,pass,results/autobind-l9/renamed-table-current-source-unit.log
+"Native encoder linked and relocatable storage, aliases, unchanged machine bytes",pass,results/autobind-l9/renamed-table-encoder-final-unit.log
+Original relocatable encoder loses table VAR,reproduced,results/autobind-l9/renamed-table-relative-baseline-unit.log
+Older prepared encoder cannot publish renamed module table,reproduced,results/autobind-l9/renamed-table-kvm
+"Automatic verified table methods, stable address and rollback",pass,results/autobind-l9/renamed-table-final-kvm
+Missing and conflicting fields publish nothing,pass,results/autobind-l9/renamed-table-final-kvm
+Module release,pass,results/autobind-l9/renamed-table-final-kvm

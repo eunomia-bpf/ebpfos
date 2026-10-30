@@ -1,0 +1,58 @@
+{
+  "question": "Can initialized table holders bind their original native storage when source and native symbol names differ, including relocatable module BTF?",
+  "kernel_commit": "4b2caa5739d07f4437b6d7b9fc5bd540f0de8b12",
+  "tested_kernel_source": "Archived da9bb376 plus pending synchronous per-view mappings and the committed publication/code lease separation; not the current whole-image kernel",
+  "kernel_image": "/workspaces/link-inputs/dynamic-holders/bzImage",
+  "inputs": "/workspaces/link-inputs/renamed-tables",
+  "build": "/workspaces/link-inputs/build",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "source": "runtime/tests/generated_operations.bpf.c",
+  "source_flags": [
+    "-O2",
+    "-g",
+    "-DSOURCE_DISCOVERY",
+    "-DSOURCE_TABLE",
+    "-DSOURCE_NESTED_TABLE",
+    "-DSOURCE_LOCAL_TABLE"
+  ],
+  "native_flags": [
+    "-DSOURCE_NATIVE",
+    "-DSOURCE_NATIVE_TABLE_NAMES",
+    "-fno-pie",
+    "-no-pie"
+  ],
+  "native_table": "v_ops_native_callbacks",
+  "source_table": "v_ops_callbacks",
+  "fixture": "runtime/tests/operations_entry_fixture.c",
+  "fixture_flags": [
+    "-fno-lto",
+    "-DV_OPS_NO_ENTRY",
+    "-DV_OPS_NO_OWNER",
+    "-DV_OPS_NESTED_TABLE",
+    "-DV_OPS_STORAGE_NAMES"
+  ],
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/link-inputs/build/native-encoder/pahole",
+  "encoder_version": "pahole v1.31",
+  "encoder_source": "Source copy of the prepared w2 encoder, with its old static-storage patch reversed and the current shared pahole-static-storage.patch applied; source scratch /var/tmp/link-native-encoder-source",
+  "discovery": "/workspaces/link-inputs/tools/link-units source.bc native --components",
+  "source_identity": "Existing native_set::SourceStaticVariables and StaticDataIdentities; names only, no layout/lifetime/write permission",
+  "compiler_path": "compile_components -> trusted_component -> batch_driver -> native_component -> upstream verifier/JIT",
+  "tier": "Verified eBPF table methods",
+  "publication": "Original table VAR in provider split BTF; per-view rule, no text targets or operations-owner API",
+  "unit_logs": [
+    "results/autobind-l9/renamed-table-current-source-unit.log",
+    "results/autobind-l9/renamed-table-final-unit.log",
+    "results/autobind-l9/renamed-table-encoder-final-unit.log"
+  ],
+  "kvm_raw": "results/autobind-l9/renamed-table-final-kvm",
+  "earlier_passing_kvm": "results/autobind-l9/renamed-table-relative-kvm",
+  "failed_execution": "results/autobind-l9/renamed-table-kvm",
+  "failed_diagnostic": "results/autobind-l9/renamed-table-relative-baseline-unit.log",
+  "failed_build": "results/autobind-l9/native-table-reader-build.log",
+  "limits": [
+    "Focused source fixture, not whole-image completeness",
+    "Ambiguous/unresolved source allocations supply no new name hint",
+    "Preinitialized deferred-work origin inheritance remains unresolved"
+  ]
+}

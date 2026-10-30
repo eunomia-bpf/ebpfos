@@ -159,3 +159,24 @@ def test_dynamic_callback_stores_keep_the_private_holder_closure(tmp_path):
         storage=['opt-18','-passes=verify','{input}','-o','{output}'],
         driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'))
     assert [e['target'] for e in entries]==['v_ops_initialize'] and not native
+
+
+@pytest.mark.parametrize('native_flags',[[],['-gdwarf-4']])
+def test_static_table_bindings_follow_native_source_storage(tmp_path,native_flags):
+    source=ROOT/'runtime/tests/generated_operations.bpf.c'
+    flags=['clang-18','-O2','-g','-DSOURCE_DISCOVERY','-DSOURCE_TABLE','-DSOURCE_NESTED_TABLE',
+           '-DSOURCE_LOCAL_TABLE','-I'+str(ROOT/'kernel/tools/include/uapi'),
+           '-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
+    subprocess.run([*flags,*native_flags,'-DSOURCE_NATIVE','-DSOURCE_NATIVE_TABLE_NAMES',
+                    '-fno-pie','-no-pie',source,'-o',tmp_path/'native'],check=True)
+    subprocess.run([tmp_path/'native'],check=True)
+    subprocess.run([*flags,'-target','bpf','-emit-llvm','-c',source,
+                    '-o',tmp_path/'source.bc'],check=True)
+    catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc',tmp_path/'native','--components']))
+    table=next(c for c in catalog['components'] if c['id']=='operations:v_ops_callbacks')
+    assert table['entry_bindings']==[]
+    assert set(table['private_members'])=={'v_ops_step','v_ops_other'}
+    assert {b['table'] for b in table['bindings']}=={'v_ops_native_callbacks'}
+    assert {t['symbol'] for t in table['operations_tables']}=={'v_ops_native_callbacks'}
+    assert table['replaceable'] and not table['unbound_entries']

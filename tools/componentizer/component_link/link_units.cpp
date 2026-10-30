@@ -2,6 +2,7 @@
 // Source declarations and their surviving native copies, without BPF admission.
 #include "native_entry_slots.h"
 #include "../native_set/native_alias.h"
+#include "../native_set/source_static_variables.h"
 #include "../plan/asm_module_symbols.h"
 #include <llvm/DebugInfo/DWARF/DWARFContext.h>
 #include <llvm/DebugInfo/DWARF/DWARFDie.h>
@@ -465,7 +466,15 @@ int main(int argc,char **argv) {
    {"native_definitions",strings(definitions[key])},{"native_copies",strings(owners)}});
  }
  json::Object catalog;
- if(components)catalog=minimalComponents(*module,functions,entries,assemblySymbols.references,!assemblySymbols.parseFailed);
+ if(components) {
+  // Static table names can change independently of their C declarations.
+  // Reuse original-storage recovery; this is a binding hint, not a storage
+  // layout, ownership, lifetime or compilation decision.
+  ebpfos::native_set::StaticDataIdentities allocations(argv[2]);
+  ebpfos::native_set::SourceStaticVariables storage(argv[2],allocations);
+  catalog=minimalComponents(*module,functions,entries,assemblySymbols.references,!assemblySymbols.parseFailed,
+   [&](GlobalVariable &global){return storage.find(global,/*matchExtent=*/false);});
+ }
  json::Object result{{"schema",3},
   {"llvm_definitions",int64_t(roots.size())},
   {"functions",std::move(functions)},{"entries",std::move(entries)},

@@ -23,7 +23,10 @@ The encoder selects a local ELF object by its native DWARF address, section
 and exact extent. It publishes that object's actual ELF name, including any
 function prefix or LTO suffix. It accepts only a single address location;
 computed values, split storage, TLS, executable/nonallocated sections,
-interior aliases, exact aliases and incompatible extents refuse. The existing
+interior aliases, exact aliases and incompatible extents refuse. For relocatable
+ELF inputs, DWFL's relocated section base is subtracted before
+comparing against the section-relative symbol value. Linked images retain
+absolute addresses. The existing
 native DWARF type and all its annotations supply the VAR value type. External
 variable emission is unchanged. Encoding a VAR establishes no pointer trust,
 nullability, write authority or persistent lifetime; the source importer and

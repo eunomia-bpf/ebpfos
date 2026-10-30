@@ -45,15 +45,20 @@ __attribute__((__noinline__,optnone)) __visible void v_ops_native_initialize_pee
 __attribute__((__noinline__,optnone)) __visible void v_ops_initialize(struct v_operations *out)
 {out->step=v_ops_step;out->other=v_ops_other;}
 #endif
+#ifdef V_OPS_STORAGE_NAMES
+#define TABLE_NAME __asm__("v_ops_native_callbacks")
+#else
+#define TABLE_NAME
+#endif
 #ifdef V_OPS_NESTED_TABLE
 struct callback_holder {unsigned long tag;struct v_operations methods[2];};
-static const struct callback_holder v_ops_callbacks[2] = {
+static const struct callback_holder v_ops_callbacks[2] TABLE_NAME = {
  {11,{{v_ops_step,v_ops_other},{v_ops_step,v_ops_other}}},
  {22,{{v_ops_step,v_ops_other},{v_ops_step,v_ops_other}}}
 };
 #define ORIGINAL_METHODS (&v_ops_callbacks[1].methods[1])
 #else
-static const struct v_operations v_ops_callbacks = {.step=v_ops_step,.other=v_ops_other};
+static const struct v_operations v_ops_callbacks TABLE_NAME = {.step=v_ops_step,.other=v_ops_other};
 #define ORIGINAL_METHODS (&v_ops_callbacks)
 #endif
 BTF_ID_LIST_SINGLE(v_ops_type, struct, v_operations)

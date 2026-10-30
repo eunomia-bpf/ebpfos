@@ -30,6 +30,11 @@ preserves every discovered native definition in the source-image transaction,
 including renamed entries. Their shared callable loads once; target checks,
 publication and rollback still cover the complete binding set.
 
+The [renamed-table PoC](../../experiments/v-linking/l9/renamed-tables/analysis.md)
+reuses source-storage recovery for initialized static table bindings. Their
+native names survive module BTF encoding for relocatable ELF inputs; the
+verified methods publish through the same per-view path without owner handoff.
+
 The current [mapping experiment](../../experiments/v-linking/l9/mapping/analysis.md)
 remains uncommitted in the kernel. Synchronous real-path selection, composition,
 rollback and release pass KVM. The full acceptance arm fails deferred origin

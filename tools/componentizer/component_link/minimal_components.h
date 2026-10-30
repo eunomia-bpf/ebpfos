@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include <vector>
+#include <functional>
+#include <optional>
 
 // The existing reader supplies final native owners and transitive inline
 // copies. Attach private copies without merging their holders. Constant
@@ -8,7 +10,8 @@
 // remain open native boundaries.
 static llvm::json::Object minimalComponents(llvm::Module &module,
  const llvm::json::Array &functions, const llvm::json::Array &entries,
- const std::set<std::string> &assemblyReferences, bool assemblyComplete) {
+ const std::set<std::string> &assemblyReferences, bool assemblyComplete,
+ const std::function<std::optional<std::string>(llvm::GlobalVariable &)> &nativeStorage) {
  using namespace llvm;
  struct Node { std::string name; bool body=false, boot=false, missing=false;
   std::set<std::string> copies, definitions; };
@@ -66,7 +69,12 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   }
  }
  auto tableAnalysis=Tables(module).run({});
- const auto &tableRows=*tableAnalysis.getAsObject()->getArray("tables");
+ auto &tableRows=*tableAnalysis.getAsObject()->getArray("tables");
+ for(auto &value:tableRows) {
+  auto *table=value.getAsObject();auto source=table->getString("symbol")->str();
+  if(auto *global=module.getGlobalVariable(source,true);global&&global->hasLocalLinkage())
+   if(auto name=nativeStorage(*global))(*table)["native_symbol"]=*name;
+ }
  std::set<unsigned> tableMethods;
  for(auto &value:tableRows)for(auto &binding:*value.getAsObject()->getArray("bindings"))
   if(auto found=index.find(binding.getAsObject()->getString("function")->str());found!=index.end())tableMethods.insert(found->second);
