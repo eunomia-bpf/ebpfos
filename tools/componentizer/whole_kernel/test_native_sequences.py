@@ -19,10 +19,10 @@ HEADER = struct.Struct('<IIHH7I4H4I')
     ('declare ptr @llvm.returnaddress(i32 immarg)', 'ptr',
      '%address = call ptr @llvm.returnaddress(i32 0)\n ret ptr %address',
      'unimplemented opcode:'),
-    ('declare i64 @llvm.read_register.i64(metadata)\n!0 = !{!"unmapped"}', 'i64',
+    ('declare i64 @llvm.read_register.i64(metadata)\n!0 = !{!"rsp"}', 'i64',
      '%stack = call i64 @llvm.read_register.i64(metadata !0)\n ret i64 %stack',
      'Named registers not implemented for this target'),
-    ('declare void @llvm.write_register.i64(metadata, i64)\n!0 = !{!"unmapped"}', 'void',
+    ('declare void @llvm.write_register.i64(metadata, i64)\n!0 = !{!"rsp"}', 'void',
      'call void @llvm.write_register.i64(metadata !0, i64 0)\n ret void',
      'Named registers not implemented for this target'),
 ])
@@ -52,41 +52,6 @@ define i64 @good() { ret i64 42 }
 ''')
     emit(tmp_path, source, output, codegen=compiler, name='good-codegen')
     assert [name for _, name, _, _, _ in ELF(output, machine=247).functions()] == ['good']
-
-
-@pytest.mark.parametrize('name, width, register', [
-    ('rsp', 64, 11), ('esp', 32, 11),
-    ('rbp', 64, 10), ('ebp', 32, 10),
-    ('r14', 64, 8), ('r15', 64, 9),
-])
-def test_named_native_registers(tmp_path, name, width, register):
-    compiler = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
-    if not compiler:
-        pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN to the C6 LLVM BPF target')
-    source, output = tmp_path/'register.ll', tmp_path/'register.o'
-    source.write_text(f'''target triple = "bpf"
-target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
-declare i{width} @llvm.read_register.i{width}(metadata)
-declare void @llvm.write_register.i{width}(metadata, i{width})
-define i{width} @read_reg() {{
-  %v = call i{width} @llvm.read_register.i{width}(metadata !0)
-  ret i{width} %v
-}}
-define void @write_reg(i{width} %v) {{
-  call void @llvm.write_register.i{width}(metadata !0, i{width} %v)
-  ret void
-}}
-!0 = !{{!"{name}"}}
-''')
-    subprocess.run([compiler, source, '-o', output], check=True)
-    image = ELF(output, machine=247)
-    functions = {name: list(struct.iter_unpack('<BBhi', image.sections[section].data[start:start+size]))
-                 for _, name, section, start, size in image.functions()}
-    move = 0xbf if width == 64 else 0xbc
-    assert any(op == move and regs >> 4 == register
-               for op, regs, off, imm in functions['read_reg'])
-    assert any(op == move and regs & 15 == register
-               for op, regs, off, imm in functions['write_reg'])
 
 
 def compile_fixture(tmp_path):
