@@ -106,6 +106,9 @@ ret
     writer = csv.DictWriter(table, list(rows[0]), lineterminator='\n')
     writer.writeheader(); writer.writerows(rows)
     (objects/'objects.csv.gz').write_bytes(gzip.compress(table.getvalue().encode()))
+    (objects/'loads.csv.gz').write_bytes(gzip.compress(
+        ('function,tier,load_error,verified_error\n' + ''.join(
+            f'{row["function"]},trusted,0,-13\n' for row in rows)).encode()))
     entries = collect(raw, tmp_path/'finished', native, None, None)
     assert {entry['function'] for entry in entries} == {'first', 'second'}
     # The outer batch collector must preserve these independent addresses too.

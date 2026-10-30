@@ -88,6 +88,9 @@ def test_source_sections_survive_backend_and_collection(tmp_path):
         writer = csv.DictWriter(stream, records[0])
         writer.writeheader(); writer.writerows(records)
     (raw/'objects.csv.gz').write_bytes(gzip.compress((tmp_path/'rows.csv').read_bytes()))
+    (raw/'loads.csv.gz').write_bytes(gzip.compress(
+        ('function,tier,load_error,verified_error\n' + ''.join(
+            f'{row["function"]},trusted,0,-13\n' for row in records)).encode()))
     plan_path = tmp_path/'image.tsv'
     plan_path.write_text('\n'.join(plan)+'\n')
     files['image.tsv'] = str(plan_path)

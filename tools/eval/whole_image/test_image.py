@@ -57,7 +57,8 @@ class ImageSelection(unittest.TestCase):
         with patch.object(run,"BPF_CPU","v3"):
             self.assertIn("-mcpu=v3",run.codegen_flags())
         with patch.object(run,"digest",return_value="same"):
-            old=dict(input={"vmlinux.btf":"same","image.bzImage":"same"})
+            old=dict(preserve_source_bodies=True,
+                     input={"vmlinux.btf":"same","image.bzImage":"same"})
             run.configure_image(SimpleNamespace(kernel_build=Path("/image")),old)
             self.assertIn("-mcpu=v3",run.codegen_flags())
             with self.assertRaisesRegex(RuntimeError,"recorded BPF CPU"):
@@ -106,7 +107,8 @@ class ImageSelection(unittest.TestCase):
             emitted.write_bytes(b'changed')
             native = root/'native.def'
             native.write_bytes(b'list')
-            identity = dict(input={'vmlinux.btf':'same', 'image.bzImage':'same',
+            identity = dict(preserve_source_bodies=True,
+                            input={'vmlinux.btf':'same', 'image.bzImage':'same',
                                    'native-set.def':'same', 'native-inline.bc':'before'})
             with patch.object(run, 'digest', return_value='same'):
                 with self.assertRaisesRegex(RuntimeError, 'original inline bodies'):
@@ -151,21 +153,24 @@ class ImageSelection(unittest.TestCase):
         self.assertEqual(run.image_btf(), Path('/tmp/image-test/vmlinux'))
         self.assertEqual(run.image_binary(), Path('/tmp/image-test/arch/x86/boot/bzImage'))
 
-    def test_legacy_resume_keeps_original_image(self):
-        identity = dict(input={'vmlinux.btf':'same','image.bzImage':'same'})
+    def test_recorded_source_recipe_keeps_original_image(self):
+        identity = dict(preserve_source_bodies=True,
+                        input={'vmlinux.btf':'same','image.bzImage':'same'})
         with patch.object(run, 'digest', return_value='same'):
             run.configure_image(SimpleNamespace(kernel_build=None), identity)
         self.assertIsNone(run.KERNEL_BUILD)
         self.assertEqual(run.image_binary(), run.CANONICAL/'image.bzImage')
 
     def test_resume_restores_recorded_build(self):
-        identity = dict(kernel_build='/tmp/recorded-image', input={'vmlinux.btf':'same','image.bzImage':'same'})
+        identity = dict(kernel_build='/tmp/recorded-image', preserve_source_bodies=True,
+                        input={'vmlinux.btf':'same','image.bzImage':'same'})
         with patch.object(run, 'digest', return_value='same'):
             run.configure_image(SimpleNamespace(kernel_build=None), identity)
         self.assertEqual(run.KERNEL_BUILD, Path('/tmp/recorded-image'))
 
     def test_replay_cannot_rebind_numeric_ids_to_a_different_image(self):
-        identity = dict(input={'vmlinux.btf':'before','image.bzImage':'before'})
+        identity = dict(preserve_source_bodies=True,
+                        input={'vmlinux.btf':'before','image.bzImage':'before'})
         with patch.object(run, 'digest', return_value='after'):
             with self.assertRaisesRegex(RuntimeError, 'recompile'):
                 run.configure_image(SimpleNamespace(kernel_build=Path('/tmp/new-image')), identity)

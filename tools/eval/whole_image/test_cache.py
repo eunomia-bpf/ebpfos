@@ -36,6 +36,9 @@ class Caching(unittest.TestCase):
         files.append(tools/'field_authority_load.c')
         (tools/'scope').mkdir()
         files += [tools/'scope'/name for name in ('prepare.py', 'argument_preparation.py')]
+        pipeline = self.root/'runtime/link/pipeline.py'
+        pipeline.parent.mkdir(parents=True)
+        files.append(pipeline)
         for path in files: path.write_bytes(b'original linker dependency')
         scripts = self.root/'scripts'; scripts.mkdir()
         assembly = self.root/'experiments/p-asm-files'; assembly.mkdir(parents=True)
