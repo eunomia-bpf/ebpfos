@@ -50,3 +50,4 @@ static-cycle-kvm-v3,KVM runtime and AOT,pass after native debug scope repair,res
 strict-native-symbols-diagnostic,host identity input,kernel local exports do not resolve through just-symbols; final fixture strictly links retained reader sections,results/storage-symbols/native-symbol-image-strict.log
 static-cycle-kvm-final,KVM runtime and AOT,"pass; strict identity input, weighted reads with exchanged static labels, moved original data and native comparison",results/storage-symbols/kvm-static-cycle-final/
 refreshed-rung-native,integration handoff,existing IMAGE build refreshed inputs after storage patch; native BusyBox and virtio KVM controls pass; AOT boot still open,results/rung1-minimal/native-module-control/
+startup-pic-aot-boot,IMAGE KVM integration,native/startup AOT BusyBox and virtio outputs match; full configured-source rung remains open,results/rung1-minimal/startup-pic-native-aot-serial/

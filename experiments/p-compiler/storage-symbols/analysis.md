@@ -74,7 +74,8 @@ memory.
 | Public symbol beside an unrelated LTO-suffixed static | Old lookup falsely reports ambiguity; exact-name lookup passes | `kvm-collision-before/`, `kvm-collision-after-v2/` |
 | Retained rung source integration | Pushed storage export changes applied after its native build finished | `rung-export-patch-apply.log` |
 | Rung-1 native inputs | Refreshed with the storage kernel changes; IMAGE native BusyBox and virtio KVM controls pass | `../rung1-minimal/native-module-allocator-build.log`, `../rung1-minimal/native-module-control/` |
-| Rung-1 AOT kernel boot | Pending; no all-emitted-body AOT image is available yet | Inputs under `/workspaces/IMAGE-inputs/01-minimal/` |
+| Startup AOT kernel boot | IMAGE native/startup-AOT BusyBox and virtio outputs match in KVM after its upstream PIC address repair | `../rung1-minimal/startup-pic-native-aot-serial/` |
+| Full rung-1 AOT kernel boot | Pending; configured-source compilation is in progress | Inputs under `/workspaces/IMAGE-inputs/01-minimal/` |
 
 These finite controls establish the tested storage behavior, not a safety
 proof for trusted reads or whole-image coverage. An untyped address provides
@@ -82,8 +83,12 @@ no pointee type, bounds, lifetime or write authority. A boot of the linked
 module is not a boot of the rung-1 AOT kernel. The retained rung source now
 contains the storage metadata and JIT changes. Its native ELF, linked IR and
 guest image have been refreshed through the existing build, and IMAGE has
-passed its native BusyBox and virtio KVM controls. The all-emitted-body AOT
-image and its boot remain open. No separate image pipeline was added.
+passed its native BusyBox and virtio KVM controls. IMAGE also booted its
+startup AOT control after preserving source PIC addresses in the upstream
+JIT (`d3a60bf5c`); native and AOT workload outputs match. This control contains
+startup bodies. Compilation of all configured source is still in progress,
+and the full rung AOT image and boot remain open. No separate image pipeline
+was added.
 
 Workspace interruptions at 07:38 and 08:26 UTC killed running jobs and removed
 node-disk test environments. A zero-filled uncommitted CSV record is retained
