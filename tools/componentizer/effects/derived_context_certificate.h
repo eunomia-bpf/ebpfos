@@ -2,7 +2,94 @@
 #pragma once
 #include "derived_resource_summary.h"
 #include <optional>
+#include <llvm/Support/KnownBits.h>
+#include <tuple>
 namespace ebpfos::contexts {
+// KnownBits supplies the integer domain. Unsupported expressions stay unknown;
+// this is source fact propagation, never an executable-code interpreter.
+using ScalarEnvironment=std::map<std::string,llvm::KnownBits>;
+struct ScalarBits {llvm::KnownBits bits;bool sign=false;};
+inline std::optional<bool> scalarTruth(const llvm::KnownBits &v) {
+ if(!v.One.isZero())return true;
+ if(v.isZero())return false;
+ return {};
+}
+inline llvm::KnownBits scalarConvert(const ScalarBits &v,ScalarType type) {
+ if(type.boolean) {
+  llvm::KnownBits result(type.bits);result.Zero.setBitsFrom(1);
+  if(auto truth=scalarTruth(v.bits)){if(*truth)result.One.setBit(0);else result.Zero.setBit(0);}
+  return result;
+ }
+ return v.sign?v.bits.sextOrTrunc(type.bits):v.bits.zextOrTrunc(type.bits);
+}
+inline std::optional<ScalarBits> scalarBits(const J::Value &v,const ScalarEnvironment &values,
+ const std::map<std::string,ScalarType> &types,bool disabled) {
+ auto *o=v.getAsObject();if(!o)return {};
+ auto root=o->getString("root");
+ if(root=="scalar_cell")if(auto cell=o->getString("cell")) {
+  auto type=types.find(cell->str());if(type==types.end())return {};
+  auto found=values.find(cell->str());
+  return ScalarBits{found==values.end()?llvm::KnownBits(type->second.bits):found->second,type->second.sign};
+ }
+ auto type=scalarType(o->getObject("type"));if(!type.bits)return {};
+ ScalarBits unknown{llvm::KnownBits(type.bits),type.sign};
+ if(auto constant=o->getString("constant"))
+  return ScalarBits{llvm::KnownBits::makeConstant(llvm::APInt(type.bits,*constant,10)),type.sign};
+ auto cell=scalarCell(v);
+ if(auto found=values.find(cell);!cell.empty() && found!=values.end())return ScalarBits{found->second,type.sign};
+ if(root=="irq_flags" && type.bits==64) {
+  if(disabled)unknown.bits.Zero.setBit(9);else unknown.bits.One.setBit(9);
+  return unknown;
+ }
+ auto operand=[&](llvm::StringRef key)->std::optional<ScalarBits> {
+  auto *value=o->get(key);return value?scalarBits(*value,values,types,disabled):std::nullopt;
+ };
+ auto boolean=[&](std::optional<bool> truth) {
+  ScalarBits result{llvm::KnownBits(type.bits),type.sign};result.bits.Zero.setBitsFrom(1);
+  if(truth){if(*truth)result.bits.One.setBit(0);else result.bits.Zero.setBit(0);}
+  return result;
+ };
+ if(root=="cast")if(auto value=operand("operand"))return ScalarBits{scalarConvert(*value,type),type.sign};
+ auto op=o->getString("operation");
+ if(root=="unary")if(auto value=operand("operand")) {
+  if(op=="!"){auto truth=scalarTruth(value->bits);return boolean(truth?std::optional<bool>(!*truth):std::nullopt);}
+  if(op=="~") {auto bits=scalarConvert(*value,type);std::swap(bits.Zero,bits.One);return ScalarBits{std::move(bits),type.sign};}
+  if(op=="+")return ScalarBits{scalarConvert(*value,type),type.sign};
+ }
+ if(root=="binary") {
+  auto left=operand("left"),right=operand("right");if(!left || !right)return unknown;
+  if(op==",")return ScalarBits{scalarConvert(*right,type),type.sign};
+  if(op=="&&" || op=="||") {
+   auto a=scalarTruth(left->bits),b=scalarTruth(right->bits);
+   if(op=="&&" && ((a && !*a) || (b && !*b)))return boolean(false);
+   if(op=="||" && ((a && *a) || (b && *b)))return boolean(true);
+   return boolean(a && b?std::optional<bool>(op=="&&"?*a && *b:*a || *b):std::nullopt);
+  }
+  if(op=="&" || op=="|" || op=="^") {
+   auto a=scalarConvert(*left,type),b=scalarConvert(*right,type);
+   return ScalarBits{op=="&"?a&b:op=="|"?a|b:a^b,type.sign};
+  }
+  if(op=="==" || op=="!=") {
+   // C promotes narrow integers before comparison. The result type gives
+   // the target's int width; larger operands retain their common width.
+   unsigned width=std::max({type.bits,left->bits.getBitWidth(),right->bits.getBitWidth()});
+   ScalarType common{width,false,false};auto a=scalarConvert(*left,common),b=scalarConvert(*right,common);
+   std::optional<bool> equal;
+   if(a.Zero.intersects(b.One) || a.One.intersects(b.Zero))equal=false;
+   else if(a.isConstant() && b.isConstant())equal=a.getConstant()==b.getConstant();
+   return boolean(equal?std::optional<bool>(op=="=="?*equal:!*equal):std::nullopt);
+  }
+ }
+ return unknown;
+}
+inline std::string scalarEnvironmentKey(const ScalarEnvironment &values) {
+ std::string text;llvm::raw_string_ostream out(text);
+ for(auto &[cell,bits]:values) {
+  out<<cell.size()<<':'<<cell<<':'<<bits.getBitWidth()<<':';bits.Zero.print(out,false);
+  out<<':';bits.One.print(out,false);out<<';';
+ }
+ return out.str();
+}
 // Emit the existing P7 checker's data format. This only derives metadata;
 // actual code loading and the C context checker decide link admission.
 inline J::Array contextCertificates(const ResourceSummary &s,unsigned entry,const std::string &name,unsigned contexts,unsigned roots) {
@@ -27,24 +114,51 @@ inline J::Array contextCertificates(const ResourceSummary &s,unsigned entry,cons
    }
    // A source join can be reached with either IRQ state. Keep both finite
    // analysis states instead of inventing one common state or losing a path.
-   using Point=std::pair<unsigned,bool>;
+   struct Point {unsigned block;bool disabled;ScalarEnvironment values;};
+   auto key=[](const Point &p){return std::make_tuple(p.block,p.disabled,scalarEnvironmentKey(p.values));};
    std::map<unsigned,const ResourceBlock *> graph;
    for(auto &b:s.blocks)graph[b.id]=&b;
-   std::vector<Point> ordered{{entry,bool(irq)}};
-   std::map<Point,unsigned> ids{{ordered.front(),0}};
-   std::vector<bool> after;
+   std::map<std::pair<unsigned,size_t>,std::vector<const ScalarAssignment *>> assignments;
+   for(auto &a:s.scalarAssignments)assignments[{a.block,a.action}].push_back(&a);
+   std::vector<Point> ordered{{entry,bool(irq),{}}};
+   std::map<std::tuple<unsigned,bool,std::string>,unsigned> ids{{key(ordered.front()),0}};
+   std::vector<std::vector<unsigned>> successors;
    std::optional<bool> exitIRQ;
    for(size_t i=0;i<ordered.size();i++) {
-    auto [id,disabled]=ordered[i];auto *b=graph.at(id);
-    for(auto &a:b->actions) {
-     if(a.kind==ResourceAction::DisableIrqs)disabled=true;
-     if(a.kind==ResourceAction::EnableIrqs)disabled=false;
+    auto point=ordered[i];auto *b=graph.at(point.block);
+    for(size_t j=0;j<=b->actions.size();j++) {
+     if(auto found=assignments.find({b->id,j});found!=assignments.end())for(auto *a:found->second) {
+      auto value=scalarBits(a->value,point.values,s.scalarTypes,point.disabled);
+      if(!value){point.values.erase(a->target);continue;}
+      auto bits=scalarConvert(*value,s.scalarTypes.at(a->target));
+      if(bits.isUnknown())point.values.erase(a->target);else point.values.insert_or_assign(a->target,std::move(bits));
+     }
+     if(j<b->actions.size()) {
+      if(b->actions[j].kind==ResourceAction::DisableIrqs)point.disabled=true;
+      if(b->actions[j].kind==ResourceAction::EnableIrqs)point.disabled=false;
+     }
     }
-    after.push_back(disabled);
-    if(b->successors.empty() && !exitIRQ)exitIRQ=disabled;
+    successors.emplace_back();
+    if(b->successors.empty() && !exitIRQ)exitIRQ=point.disabled;
+    std::optional<bool> truth;
+    if(auto p=s.predicates.find(b->id);p!=s.predicates.end())
+     if(auto bits=scalarBits(p->second,point.values,s.scalarTypes,point.disabled))truth=scalarTruth(bits->bits);
+    auto edges=s.conditionEdges.find(b->id);bool bound=edges!=s.conditionEdges.end();
+    if(bound) {
+     std::vector<unsigned> expected=b->successors,actual;
+     for(auto [next,t]:edges->second)actual.push_back(next);
+     std::sort(expected.begin(),expected.end());std::sort(actual.begin(),actual.end());bound=expected==actual;
+    }
     for(auto next:b->successors) {
-     Point point{next,disabled};
-     if(ids.emplace(point,ordered.size()).second)ordered.push_back(point);
+     if(truth && bound) {
+      bool feasible=false;for(auto [target,t]:edges->second)if(target==next && t==*truth)feasible=true;
+      if(!feasible)continue;
+     }
+     Point reached{next,point.disabled,point.values};auto identity=key(reached);
+     auto [found,fresh]=ids.emplace(std::move(identity),ordered.size());
+     unsigned successor=found->second;
+     if(fresh)ordered.push_back(std::move(reached));
+     successors[i].push_back(successor);
     }
    }
    // Differing return IRQ states remain in the graph. The common checker
@@ -54,8 +168,8 @@ inline J::Array contextCertificates(const ResourceSummary &s,unsigned entry,cons
    for(auto &t:s.flow.released)exit.erase(t);
    exit.insert(s.flow.acquired.begin(),s.flow.acquired.end());
    for(size_t i=0;i<ordered.size();i++) {
-    auto [id,disabled]=ordered[i];auto *b=graph.at(id);
-    J::Array steps,successors;
+    auto id=ordered[i].block;auto disabled=ordered[i].disabled;auto *b=graph.at(id);
+    J::Array steps,successorIds;
     for(auto &a:b->actions) {
      if(a.kind==ResourceAction::Exclude)continue; // solver checks its absence
      const char *operation=a.kind==ResourceAction::Acquire?"acquire":a.kind==ResourceAction::Release?"release":
@@ -67,8 +181,8 @@ inline J::Array contextCertificates(const ResourceSummary &s,unsigned entry,cons
       step["resource"]=a.resource;
      steps.push_back(std::move(step));
     }
-    for(auto next:b->successors)successors.push_back(ids.at({next,after[i]}));
-    blocks.push_back(J::Object{{"before",state(s.flow.before.at(b->id),disabled)},{"steps",std::move(steps)},{"successors",std::move(successors)}});
+    for(auto next:successors[i])successorIds.push_back(next);
+    blocks.push_back(J::Object{{"before",state(s.flow.before.at(b->id),disabled)},{"steps",std::move(steps)},{"successors",std::move(successorIds)}});
    }
    auto before=state(s.flow.required,bool(irq)),returned=state(exit,returnedIRQ);
    // Hardware/source bindings do not confer inferred lock ownership. A

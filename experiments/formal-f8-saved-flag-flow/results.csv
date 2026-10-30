@@ -1,0 +1,6 @@
+check,verdict,seconds,evidence,scope
+baseline conditional restore,missing relation reproduced,0.74,results/verifier-f8-saved-flag-flow/before.log,Existing source flags read and branches; unchanged C checker rejects differing returns
+final source and summary builds,pass,,results/verifier-f8-saved-flag-flow/build-source-reads.log;results/verifier-f8-saved-flag-flow/build-effects-reads.log,Existing shared commands; earlier intermediate builds retained
+focused source/context units,pass,8.59,results/verifier-f8-saved-flag-flow/unit-reads.log,Direct/helper/nested/copy/loop restores; lexical facts; actual read points; bool and integer conversions; unknown/changed/narrow/escaped negatives; unchanged LLVM
+existing Lean models,pass,,results/verifier-f8-saved-flag-flow/lean.log,Core.ContextTyping and Core.DerivedResources unchanged; no new source/value/pruning theorem
+final generated source contracts in KVM,pass,29.15,results/verifier-f8-saved-flag-flow/kvm-final.log,Unchanged C metadata checker; valid and rejected saved-flag contracts plus existing IRQ/blocking/alias/global-sharing controls; no source/BPF/physical IRQ execution

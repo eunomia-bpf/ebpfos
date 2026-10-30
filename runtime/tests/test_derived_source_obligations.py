@@ -1179,10 +1179,27 @@ void narrow_output(void) { unsigned flags; asm volatile("pushfq; popq %0" : "=r"
 void extra_instruction(void) { unsigned long flags; asm volatile("pushfq; popq %0; cli" : "=r"(flags) :: "memory"); }
 void data_output(void) { unsigned long flags; asm volatile("pushfq; popq %0; .byte 0xfa" : "=r"(flags) :: "memory"); }
 void conditional_restore(void) { unsigned long flags=snapshot(); asm volatile("cli" ::: "memory"); if(flags & 512) asm volatile("sti" ::: "memory"); }
+extern int loop_condition;
+unsigned long saved_off(void) { unsigned long flags=snapshot(); asm volatile("cli" ::: "memory"); return flags; }
+int disabled_flags(unsigned long flags) { return !(flags & 512); }
+void restore_value(unsigned long flags) { if(!disabled_flags(flags)) asm volatile("sti" ::: "memory"); }
+void helper_restore(void) { unsigned long flags=saved_off(); restore_value(flags); }
+void copied_restore(void) { unsigned long flags=saved_off(); unsigned long copy=flags; restore_value(copy); }
+void nested_restore(void) { unsigned long first=saved_off(); unsigned long second=saved_off(); restore_value(second); restore_value(first); }
+void boolean_restore(void) { unsigned long flags=saved_off(); _Bool enabled=(_Bool)(flags & 512); if(enabled) asm volatile("sti" ::: "memory"); }
+void loop_restore(void) { unsigned long flags=saved_off(); while(loop_condition) { restore_value(flags); asm volatile("cli" ::: "memory"); } restore_value(flags); }
+void lexical_loop_restore(void) { unsigned long flags=saved_off(); while(loop_condition) { unsigned long inner=saved_off(); restore_value(inner); } restore_value(flags); }
+void integer_conversion_restore(void) { unsigned long flags=saved_off(); signed _BitInt(7) neg=-1; unsigned _BitInt(7) maximum=127; if(neg==maximum) restore_value(flags); }
+void sequenced_restore(void) { unsigned long flags=saved_off(); _Bool enabled=(flags & 512) && (flags=0,1); if(enabled) asm volatile("sti" ::: "memory"); }
+void poison(unsigned long *p) { *p=0; }
+void escaped_restore(void) { unsigned long flags=saved_off(); poison(&flags); restore_value(flags); }
+void wrong_mask(void) { unsigned long flags=saved_off(); if(flags & 1024) asm volatile("sti" ::: "memory"); }
+void changed_restore(void) { unsigned long flags=saved_off(); flags=0; restore_value(flags); lockdep_assert_irqs_enabled(); }
+void truncated_restore(void) { unsigned long flags=saved_off(); unsigned char low=flags; if(low & 512) asm volatile("sti" ::: "memory"); lockdep_assert_irqs_enabled(); }
 int flag_handler(int irq, void *data) { hold(&flag_guard); drop(&flag_guard); return 0; }
 void flag_registration(void) { request_irq(1,flag_handler,0,"flags",0); }
-struct file_operations { void (*a)(void),(*b)(void),(*c)(void),(*d)(void),(*e)(struct flags_record *),(*f)(void); };
-const struct file_operations flag_operations = { task_read, still_enabled, no_irq_grant, protected_read, read_field, conditional_restore };
+struct file_operations { void (*a)(void),(*b)(void),(*c)(void),(*d)(void),(*e)(struct flags_record *),(*f)(void),(*g)(void),(*h)(void),(*i)(void),(*j)(void),(*k)(void),(*l)(void),(*m)(void),(*n)(void),(*o)(void),(*p)(void),(*q)(void),(*r)(void); };
+const struct file_operations flag_operations = { task_read, still_enabled, no_irq_grant, protected_read, read_field, conditional_restore, helper_restore, copied_restore, nested_restore, boolean_restore, loop_restore, escaped_restore, wrong_mask, changed_restore, truncated_restore, lexical_loop_restore, integer_conversion_restore, sequenced_restore };
 ''')
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                '-Xclang', 'ebpfos-source-context-effects', '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
@@ -1190,7 +1207,9 @@ const struct file_operations flag_operations = { task_read, still_enabled, no_ir
     subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
     document = json.loads(output.read_text())
     rows = {r['name']: r['resources'] for r in document['functions']}
-    names = ['task_read', 'still_enabled', 'no_irq_grant', 'protected_read', 'read_field', 'conditional_restore']
+    names = ['task_read', 'still_enabled', 'no_irq_grant', 'protected_read', 'read_field', 'conditional_restore',
+             'helper_restore', 'copied_restore', 'nested_restore', 'boolean_restore', 'loop_restore', 'lexical_loop_restore', 'integer_conversion_restore', 'sequenced_restore',
+             'escaped_restore', 'wrong_mask', 'changed_restore', 'truncated_restore']
     variants = {name+('-off' if c['functions'][0]['before']['irq_disabled'] else '-on'): c
                 for name in names for c in rows[name]['certificates']}
     rejected = {}
@@ -1201,7 +1220,17 @@ const struct file_operations flag_operations = { task_read, still_enabled, no_ir
             rejected[label] = 'interrupts must be enabled'
         elif label == 'no_irq_grant-on':
             rejected[label] = 'IRQ-shared lock requires disabled interrupts'
-        elif label.startswith('conditional_restore-'):
+        elif label.startswith(('escaped_restore-', 'wrong_mask-')):
+            rejected[label] = 'return obligations differ'
+        elif label.startswith(('changed_restore-', 'truncated_restore-')):
+            rejected[label] = 'interrupts must be enabled'
+    # Without a caller's scalar relation the helper's off-entry contract
+    # retains both return states; an on-entry helper can only remain on.
+    for c in rows['restore_value']['certificates']:
+        disabled = c['functions'][0]['before']['irq_disabled']
+        label = 'unbound_restore'+('-off' if disabled else '-on')
+        variants[label] = c
+        if disabled:
             rejected[label] = 'return obligations differ'
     for label, flags in [('plain', []), ('observed', observe)]:
         subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source,
@@ -1258,3 +1287,18 @@ def test_source_flag_read_facts_require_the_x86_64_target(source_irq_flag_reads)
     subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
     row = next(r for r in json.loads(output.read_text())['functions'] if r['name'] == 'snapshot')
     assert not row['resources']['complete'] and not row['resources']['certificates']
+
+
+def test_saved_irq_flags_restore_original_state(source_irq_flag_reads, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, rows, _, _, _ = source_irq_flag_reads
+    library = tmp_path/'saved-flag-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for name in ['conditional_restore', 'helper_restore', 'copied_restore', 'nested_restore', 'boolean_restore', 'loop_restore', 'lexical_loop_restore', 'integer_conversion_restore', 'sequenced_restore']:
+        assert rows[name]['complete'] and rows[name]['certificates'], name
+        for c in rows[name]['certificates']:
+            admit(library, c)
+            assert c['functions'][0]['before'] == c['functions'][0]['after'], name

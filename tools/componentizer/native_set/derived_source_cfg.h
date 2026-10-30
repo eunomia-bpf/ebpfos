@@ -28,7 +28,8 @@ inline std::string location(ASTContext &c,SourceLocation loc) {
 }
 inline J::Object type(ASTContext &c,QualType t) {
  J::Object out{{"c_type",t.getCanonicalType().getAsString()},
-  {"pointer",t->isPointerType()},{"integer",t->isIntegerType()},{"signed",t->isSignedIntegerType()}};
+  {"pointer",t->isPointerType()},{"integer",t->isIntegerType()},{"signed",t->isSignedIntegerType()},{"boolean",t->isBooleanType()}};
+ if(t->isIntegerType())out["value_bits"]=int64_t(c.getIntWidth(t));
  QualType value=t;unsigned depth=0;while(value->isPointerType()){++depth;value=value->getPointeeType();}
  out["pointer_depth"]=depth;
  if(t->isPointerType()) {
@@ -45,6 +46,15 @@ inline J::Object type(ASTContext &c,QualType t) {
  return out;
 }
 inline J::Object value(ASTContext &c,const Expr *expression,const FunctionDecl *owner) {
+ // Preserve integer conversions chosen by Clang. Their precision and
+ // signedness, including _BitInt and Boolean conversion, affect predicates.
+ if(auto *cast=dyn_cast<ImplicitCastExpr>(expression->IgnoreParens()))
+  if(cast->getType()->isIntegerType() && cast->getSubExpr()->getType()->isIntegerType()) {
+   if(cast->getCastKind()==CK_LValueToRValue)
+    return J::Object{{"root","scalar_read"},{"type",type(c,cast->getType())},
+     {"expression_id",int64_t(cast->getExprLoc().getRawEncoding())},{"address",value(c,cast->getSubExpr(),owner)}};
+   return J::Object{{"root","cast"},{"type",type(c,cast->getType())},{"operand",value(c,cast->getSubExpr(),owner)}};
+  }
  const Expr *e=expression->IgnoreParenImpCasts();
  J::Object out{{"type",type(c,e->getType())}};
  Expr::EvalResult evaluated;
@@ -76,7 +86,7 @@ inline J::Object value(ASTContext &c,const Expr *expression,const FunctionDecl *
  } else if(auto *a=dyn_cast<ArraySubscriptExpr>(e)) {
   out["root"]="element";out["base"]=value(c,a->getBase(),owner);out["index_value"]=value(c,a->getIdx(),owner);
  } else if(auto *call=dyn_cast<CallExpr>(e)) {
-  out["root"]="call_result";out["site"]=location(c,call->getExprLoc());
+  out["root"]="call_result";out["expression_id"]=int64_t(call->getExprLoc().getRawEncoding());out["site"]=location(c,call->getExprLoc());
   out["offset"]=int64_t(c.getSourceManager().getFileOffset(c.getSourceManager().getExpansionLoc(call->getExprLoc())));
  } else if(auto *b=dyn_cast<BinaryOperator>(e)) {
   out["root"]="binary";out["operation"]=b->getOpcodeStr().str();
@@ -328,10 +338,11 @@ inline J::Array assemblyEvents(ASTContext &c,const AsmStmt *assembly,const Funct
   if(gnu->getOutputConstraint(i).starts_with("+"))
    events.push_back(J::Object{{"operation","load"},{"address",value(c,gnu->getOutputExpr(i),owner)},
     {"source",location(c,assembly->getBeginLoc())},{"offset",*event.getInteger("offset")}});
+ bool flagsRead=event.getString("irq_effect")=="read_flags";
  events.push_back(std::move(event));
  if(auto *gnu=dyn_cast<GCCAsmStmt>(assembly))for(unsigned i=0;i<gnu->getNumOutputs();i++)
   events.push_back(J::Object{{"operation","store"},{"address",value(c,gnu->getOutputExpr(i),owner)},
-   {"value",J::Object{{"root","unknown"},{"reason","source assembly output"},{"type",type(c,gnu->getOutputExpr(i)->getType())}}},
+   {"value",J::Object{{"root",flagsRead?"irq_flags":"unknown"},{"reason","source assembly output"},{"type",type(c,gnu->getOutputExpr(i)->getType())}}},
    {"assignment","="},{"source",location(c,assembly->getBeginLoc())},
    {"offset",int64_t(c.getSourceManager().getFileOffset(c.getSourceManager().getExpansionLoc(assembly->getBeginLoc())))}});
  return events;
@@ -345,7 +356,10 @@ class PointerValues : public SourceWalk {
  std::map<const Stmt *,Point> points;
  std::set<const Stmt *> ambiguous;
  std::map<const VarDecl *,Point> initializers;
- std::set<const VarDecl *> repeated,unsafe;
+ std::set<const VarDecl *> repeated,unsafe,scalars,scalarUnsafe;
+ void visitDecl(Decl *d)override {
+  if(auto *v=dyn_cast<VarDecl>(d);v && v->getDeclContext()==owner && v->getType()->isIntegerType())scalars.insert(v);
+ }
  std::map<const VarDecl *,std::vector<const DeclRefExpr *>> reads;
  std::optional<Point> point(const Stmt *node) {
   while(node) {
@@ -358,7 +372,24 @@ class PointerValues : public SourceWalk {
  }
  bool visitStmt(Stmt *s)override {
   auto *ref=dyn_cast<DeclRefExpr>(s);auto *v=ref?dyn_cast<VarDecl>(ref->getDecl()):nullptr;
-  if(!v || v->getDeclContext()!=owner || !v->getType()->isPointerType())return true;
+  if(!v || v->getDeclContext()!=owner)return true;
+  if(v->getType()->isIntegerType()) {
+   scalars.insert(v);const Stmt *node=ref;bool safe=false;
+   while(node) {
+    auto parents=context.getParents(*node);if(parents.size()!=1)break;
+    auto *parent=parents[0].get<Stmt>();
+    if(isa_and_nonnull<ParenExpr>(parent)){node=parent;continue;}
+    if(auto *cast=dyn_cast_or_null<ImplicitCastExpr>(parent))safe=cast->getCastKind()==CK_LValueToRValue;
+    if(auto *b=dyn_cast_or_null<BinaryOperator>(parent))safe=b->isAssignmentOp() && b->getLHS()==node;
+    if(auto *u=dyn_cast_or_null<UnaryOperator>(parent))safe=u->isIncrementDecrementOp();
+    if(isa_and_nonnull<GCCAsmStmt>(parent))safe=true; // explicit output stores are retained
+    if(auto *trait=dyn_cast_or_null<UnaryExprOrTypeTraitExpr>(parent))safe=!trait->getTypeOfArgument()->isVariablyModifiedType();
+    break;
+   }
+   if(!safe)scalarUnsafe.insert(v);
+   return true;
+  }
+  if(!v->getType()->isPointerType())return true;
   // Non-VLA sizeof/alignof does not read, write or expose the pointer slot.
   const Stmt *node=ref;
   while(node) {
@@ -400,11 +431,24 @@ public:
    for(auto &element:*block)if(auto statement=element.getAs<CFGStmt>()) {
     auto *s=statement->getStmt();Point here{block,index++};
     if(!points.emplace(s,here).second)ambiguous.insert(s);
-    if(auto *decl=dyn_cast<DeclStmt>(s))for(auto *item:decl->decls())if(auto *v=dyn_cast<VarDecl>(item))
+    if(auto *decl=dyn_cast<DeclStmt>(s))for(auto *item:decl->decls())if(auto *v=dyn_cast<VarDecl>(item)) {
      if(v->hasInit() && !initializers.emplace(v,here).second)repeated.insert(v);
+     if(!decl->isSingleDecl())scalarUnsafe.insert(v);
+    }
    }
   }
   TraverseStmt(f->getBody());
+ }
+ J::Array scalarVariables()const {
+  J::Array variables;
+  for(auto *v:scalars) {
+   auto *reference=DeclRefExpr::Create(context,NestedNameSpecifierLoc(),SourceLocation(),const_cast<VarDecl *>(v),false,
+     v->getLocation(),v->getType(),VK_LValue);
+   bool trackable=!v->hasGlobalStorage() && !v->getType().isVolatileQualified() &&
+    !v->hasAttr<AsmLabelAttr>() && !v->hasAttr<CleanupAttr>() && !scalarUnsafe.count(v);
+   variables.push_back(J::Object{{"value",value(context,reference,owner)},{"trackable",trackable}});
+  }
+  return variables;
  }
  bool stableParameter(const VarDecl *v)const {
   return v->getDeclContext()==owner && v->getType()->isPointerType() &&
@@ -429,7 +473,7 @@ struct SourceContextMarker {
 };
 
 inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers={}) {
- auto &c=f->getASTContext();CFG::BuildOptions options;options.setAllAlwaysAdd();options.AddImplicitDtors=true;
+ auto &c=f->getASTContext();CFG::BuildOptions options;options.setAllAlwaysAdd();options.AddImplicitDtors=true;options.AddLifetime=true;
  auto graph=CFG::buildCFG(f,f->getBody(),&c,options);
  if(!graph)return J::Object{{"complete",false},{"reason","source CFG unavailable"}};
  CFGDomTree dominance(graph.get());PointerValues pointers(f,*graph,dominance);
@@ -475,6 +519,11 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
   for(auto &element:*block) {
    auto statement=element.getAs<CFGStmt>();
    if(!statement) {
+    if(auto ended=element.getAs<CFGLifetimeEnds>()) {
+     auto *v=ended->getVarDecl();
+     if(v->getType()->isIntegerType())events.push_back(J::Object{{"operation","end_scalar_lifetime"},
+      {"name",v->getNameAsString()},{"declaration_id",int64_t(v->getLocation().getRawEncoding())}});
+    }
     if(element.getKind()==CFGElement::CleanupFunction || element.getAs<CFGImplicitDtor>())
      events.push_back(J::Object{{"operation","implicit_cleanup"}});
     continue;
@@ -506,13 +555,15 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
     event["operation"]="store";event["address"]=value(c,b->getLHS(),f);
     event["value"]=value(c,b->getRHS(),f);event["assignment"]=b->getOpcodeStr().str();
    } else if(auto *decl=dyn_cast<DeclStmt>(s)) {
-    for(auto *d:decl->decls())if(auto *v=dyn_cast<VarDecl>(d);v && v->hasInit())
+    for(auto *d:decl->decls())if(auto *v=dyn_cast<VarDecl>(d))
      events.push_back(J::Object{{"operation","initialize"},{"name",v->getNameAsString()},
       {"source",location(c,v->getLocation())},{"declaration_id",int64_t(v->getLocation().getRawEncoding())},
-      {"stable_pointer",pointers.stableLocal(v)},{"type",type(c,v->getType())},{"value",value(c,v->getInit(),f)}});
+      {"stable_pointer",pointers.stableLocal(v)},{"type",type(c,v->getType())},
+      {"value",v->hasInit()?J::Value(value(c,v->getInit(),f)):J::Value(J::Object{{"root","unknown"},{"reason","uninitialized source local"}})}});
     continue;
    } else if(auto *cast=dyn_cast<ImplicitCastExpr>(s);cast && cast->getCastKind()==CK_LValueToRValue) {
     event["operation"]="load";event["address"]=value(c,cast->getSubExpr(),f);
+    if(cast->getType()->isIntegerType())event["result"]=value(c,cast,f);
    } else if(auto *u=dyn_cast<UnaryOperator>(s);u && u->isIncrementDecrementOp()) {
     event["operation"]="store";event["address"]=value(c,u->getSubExpr(),f);event["assignment"]=UnaryOperator::getOpcodeStr(u->getOpcode()).str();
    } else if(auto *assembly=dyn_cast<AsmStmt>(s)) {
@@ -531,14 +582,27 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
   if(auto *assembly=dyn_cast_or_null<AsmStmt>(block->getTerminatorStmt());assembly && !containsTerminator)
    for(auto &assemblyEvent:assemblyEvents(c,assembly,f))events.push_back(std::move(assemblyEvent));
   J::Object row{{"id",block->getBlockID()},{"events",std::move(events)},{"successors",std::move(successors)}};
-  if(auto *condition=dyn_cast_or_null<Expr>(block->getTerminatorCondition()))row["condition"]=value(c,condition,f);
+  if(auto *condition=dyn_cast_or_null<Expr>(block->getTerminatorCondition())) {
+   row["condition"]=value(c,condition,f);
+   auto *terminator=block->getTerminatorStmt();
+   if(block->succ_size()==2 && (isa_and_nonnull<IfStmt>(terminator) || isa_and_nonnull<WhileStmt>(terminator) ||
+      isa_and_nonnull<ForStmt>(terminator) || isa_and_nonnull<DoStmt>(terminator))) {
+    J::Array edges;unsigned index=0;
+    for(auto edge:block->succs()) {
+     if(auto *next=edge.getReachableBlock())edges.push_back(J::Object{{"successor",next->getBlockID()},{"truth",index==0}});
+     ++index;
+    }
+    row["condition_edges"]=std::move(edges);
+   }
+  }
   if(auto *terminator=block->getTerminatorStmt())row["terminator"]=terminator->getStmtClassName();
   if(auto *label=dyn_cast_or_null<CaseStmt>(block->getLabel()))row["case_value"]=value(c,label->getLHS(),f);
   else if(isa_and_nonnull<DefaultStmt>(block->getLabel()))row["default_case"]=true;
   blocks.push_back(std::move(row));
  }
  return J::Object{{"complete",true},{"entry",graph->getEntry().getBlockID()},{"exit",graph->getExit().getBlockID()},
-  {"parameters",std::move(parameters)},{"context_markers_complete",boundMarkers.size()==markers.size()},
+  {"parameters",std::move(parameters)},{"return_type",type(c,f->getReturnType())},
+  {"scalar_variables",pointers.scalarVariables()},{"context_markers_complete",boundMarkers.size()==markers.size()},
   {"blocks",std::move(blocks)}};
 }
 } // namespace ebpfos::contexts

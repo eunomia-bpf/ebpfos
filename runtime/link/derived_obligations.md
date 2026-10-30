@@ -84,9 +84,14 @@ every return for the existing checker. The same MC decoder shares recognition
 of a register-output RFLAGS snapshot with the IR lifter. A snapshot preserves
 IRQ state without granting disable or a saved-state token. GNU output operands
 retain typed stores, and read/write operands retain reads, through the normal
-source memory-obligation path. Their scalar values and assembly memory
-protocols remain unproved. Unsupported assembly stays unresolved.
-Saved flags/restore still needs its own derivation. Missing source-point
+source memory-obligation path. A recognized snapshot supplies its IF-bit
+relation to LLVM KnownBits over copied automatic integers, source helper
+arguments/returns and typed predicates. Clang integer conversions/precision,
+read points and lifetime ends retain the original values through mutation and
+loops. Only proved branch truth removes an edge; unknown values retain paths.
+Integer copies confer no resource ownership. Assembly memory protocols,
+memory-backed flags and unbound scalar-entry relations remain unproved.
+Unsupported assembly stays unresolved. Missing source-point
 evidence stays unresolved. The producer chooses no code tier.
 
 Complete supported summaries supply the existing P7 context certificate
@@ -97,7 +102,7 @@ discovered direct scalar users and their source resource/control protocol.
 The state-contract reader checks every matching emitted private copy after
 LLVM linking or specialization. It does not discharge arbitrary pointer
 aliases or whole-image lifetime.
-IRQ save/restore, reference acquisition and more complex source expressions
+Saved-token ownership, reference acquisition and more complex source expressions
 still need automatic derivation; the existing KVM fixture declares those
 resource facts explicitly while using source-derived entry kinds.
 

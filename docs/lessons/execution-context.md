@@ -369,3 +369,14 @@ and retain all GNU assembly outputs through normal typed store facts, plus
 reads for read/write operands. Do not turn a flags read into IRQ disable or
 a saved-state token. Output values, conditional restoration and assembly
 memory/lifetime proofs remain unresolved; guest evidence is metadata only.
+
+The [saved-flag value-flow controls](../../experiments/formal-f8-saved-flag-flow/analysis.md)
+find that unrelated source branches cannot establish conditional restoration.
+Carry only typed IF-bit facts from the actual snapshot through copied integer
+values and source-call bindings. Retain Clang conversions and value precision;
+capture reads where they occur, so a later mutation cannot rewrite an earlier
+value. Clear declarations and automatic lifetimes, use fresh call analysis
+names, and keep escaped/volatile values unknown. Proved predicate truth can
+remove a source edge; an unknown mask or unbound argument must retain its
+paths. This neither acquires a resource nor proves reference lifetime. The
+source/value/pruning correspondence remains a premise; KVM checks metadata.

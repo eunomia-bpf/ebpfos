@@ -128,8 +128,46 @@ inline bool resourceStorageMayOverlap(const ResourceStorage &a,const ResourceSto
  if(a.bits<=0 || b.bits<=0 || a.offset<0 || b.offset<0)return true;
  return a.offset<=b.offset?b.offset-a.offset<a.bits:a.offset-b.offset<b.bits;
 }
+// Scalar cells describe copied integer values, never caller-owned resources.
+// Scopes distinguish source invocations while analysis composes their graphs.
+inline J::Value scalarExpression(const J::Value &v,const std::string &scope,bool prefix=false) {
+ if(auto *a=v.getAsArray()){J::Array out;for(auto &x:*a)out.push_back(scalarExpression(x,scope,prefix));return out;}
+ auto *o=v.getAsObject();if(!o)return J::Value(v);J::Object out;
+ for(auto &[key,x]:*o)out[key]=scalarExpression(x,scope,prefix);
+ auto root=o->getString("root").value_or("");
+ if(root=="argument" || root=="local" || root=="call_result" || root=="scalar_read" || root=="scalar_return")
+  out["scalar_scope"]=prefix?scope+o->getString("scalar_scope").value_or("").str():scope;
+ if(prefix && root=="scalar_cell")if(auto cell=o->getString("cell"))out["cell"]=scope+cell->str();
+ return std::move(out);
+}
+inline std::string scalarCell(const J::Value &v) {
+ auto *o=v.getAsObject();auto *t=o?o->getObject("type"):nullptr;
+ if(!t || !t->getBoolean("integer").value_or(false))return {};
+ auto scope=o->getString("scalar_scope");if(!scope)return {};
+ auto root=o->getString("root");
+ if(root=="local")if(auto id=o->getInteger("declaration_id"))return scope->str()+"/local:"+std::to_string(*id);
+ if(root=="argument")if(auto id=o->getInteger("index"))return scope->str()+"/arg:"+std::to_string(*id);
+ if(root=="scalar_read")if(auto id=o->getInteger("expression_id"))return scope->str()+"/read:"+std::to_string(*id);
+ if(root=="call_result")if(auto id=o->getInteger("expression_id"))return scope->str()+"/call:"+std::to_string(*id);
+ if(root=="scalar_return")return scope->str()+"/return";
+ return {};
+}
+struct ScalarType {unsigned bits=0;bool sign=false,boolean=false;};
+inline ScalarType scalarType(const J::Object *t) {
+ if(!t || !t->getBoolean("integer").value_or(false))return {};
+ auto bits=t->getInteger("value_bits");if(!bits)bits=t->getInteger("bits");return {bits && *bits>0?unsigned(*bits):0,t->getBoolean("signed").value_or(false),t->getBoolean("boolean").value_or(false)};
+}
+struct ScalarAssignment {
+ unsigned block;size_t action;std::string target;J::Value value;
+};
 struct ResourceSummary {
  unsigned entry=0;
+ std::map<std::string,ScalarType> scalarTypes;
+ std::vector<ScalarAssignment> scalarAssignments;
+ std::map<unsigned,J::Value> predicates;
+ std::map<unsigned,std::vector<std::pair<unsigned,bool>>> conditionEdges;
+ std::vector<std::string> parameters;
+ std::string returned;
  ResourceFlow flow;
  std::vector<ResourceBlock> blocks;
  std::map<std::string,J::Value> expressions;
@@ -177,6 +215,22 @@ class SourceResources {
    std::map<unsigned,unsigned> ids;
    for(auto &b:callee.blocks)if(callee.flow.before.count(b.id))ids[b.id]=nextId++;
    unsigned continuation=nextId++;
+   auto prefix=functions[owner].id+"/call:"+std::to_string(continuation)+"/";
+   auto assign=[&](const std::string &target,J::Value value) {
+    if(!target.empty())s.scalarAssignments.push_back({block.id,block.actions.size(),target,std::move(value)});
+   };
+   for(auto &[cell,type]:callee.scalarTypes) {
+    s.scalarTypes.emplace(prefix+cell,type);assign(prefix+cell,nullptr);
+   }
+   auto *scalarActuals=e.getArray("arguments");
+   if(scalarActuals)for(size_t i=0;i<callee.parameters.size() && i<scalarActuals->size();i++)
+    if(!callee.parameters[i].empty())assign(prefix+callee.parameters[i],scalarExpression((*scalarActuals)[i],functions[owner].id));
+   for(auto &a:callee.scalarAssignments)if(ids.count(a.block))
+    s.scalarAssignments.push_back({ids.at(a.block),a.action,prefix+a.target,scalarExpression(a.value,prefix,true)});
+   for(auto &[id,predicate]:callee.predicates)if(ids.count(id))
+    s.predicates.emplace(ids.at(id),scalarExpression(predicate,prefix,true));
+   for(auto &[id,edges]:callee.conditionEdges)if(ids.count(id))for(auto [next,truth]:edges)
+    s.conditionEdges[ids.at(id)].push_back({ids.at(next),truth});
    auto successors=std::move(block.successors);
    block.successors={ids.at(callee.entry)};s.blocks.push_back(std::move(block));
    for(auto &b:callee.blocks)if(ids.count(b.id)) {
@@ -187,7 +241,24 @@ class SourceResources {
     s.blocks.push_back(std::move(copy));
    }
    block={continuation,{},std::move(successors)};
+   if(auto *result=e.get("result")) {
+    auto expression=scalarExpression(*result,functions[owner].id);auto cell=scalarCell(expression);
+    auto *object=expression.getAsObject();auto type=scalarType(object?object->getObject("type"):nullptr);
+    if(!cell.empty() && type.bits) {
+     s.scalarTypes.emplace(cell,type);
+     J::Value value=nullptr;
+     if(!callee.returned.empty())value=J::Object{{"root","scalar_cell"},{"cell",prefix+callee.returned}};
+     s.scalarAssignments.push_back({block.id,0,cell,std::move(value)});
+    }
+   }
    return;
+  }
+  if(auto *result=e.get("result")) {
+   auto expression=scalarExpression(*result,functions[owner].id);auto cell=scalarCell(expression);
+   auto *o=expression.getAsObject();auto type=scalarType(o?o->getObject("type"):nullptr);
+   if(!cell.empty() && type.bits) {
+    s.scalarTypes.emplace(cell,type);s.scalarAssignments.push_back({block.id,block.actions.size(),cell,nullptr});
+   }
   }
   // Only a source declaration's explicit primitive effect may describe an
   // unavailable body. It is retained as a Native trust premise, not proved.
@@ -278,6 +349,17 @@ public:
   }
   auto bindings=resourceBindings(*cfg);
   s.entry=cfg->getInteger("entry").value_or(-1);
+  if(auto *variables=cfg->getArray("scalar_variables"))for(auto &v:*variables)
+   if(auto *o=v.getAsObject();o && o->getBoolean("trackable").value_or(false))if(auto *value=o->get("value")) {
+    auto expression=scalarExpression(*value,f.id);auto cell=scalarCell(expression);
+    auto *e=expression.getAsObject();auto type=scalarType(e?e->getObject("type"):nullptr);
+    if(!cell.empty() && type.bits)s.scalarTypes.emplace(cell,type);
+   }
+  if(auto *parameters=cfg->getArray("parameters"))for(size_t i=0;i<parameters->size();i++) {
+   auto cell=f.id+"/arg:"+std::to_string(i);s.parameters.push_back(s.scalarTypes.count(cell)?cell:"");
+  }
+  auto returned=scalarType(cfg->getObject("return_type"));
+  if(returned.bits){s.returned=f.id+"/return";s.scalarTypes.emplace(s.returned,returned);}
   unsigned nextId=0;
   for(auto &v:*blocks)if(auto *b=v.getAsObject())if(auto id=b->getInteger("id"))
    if(*id>=0)nextId=std::max(nextId,unsigned(*id)+1);
@@ -302,6 +384,29 @@ public:
    if(auto *events=b->getArray("events"))for(auto &v:*events) {
     auto *e=v.getAsObject();if(!e){block.actions.push_back({ResourceAction::Unknown,{},{}});continue;}
     auto op=e->getString("operation").value_or("");
+    auto assign=[&](const std::string &target,J::Value value) {
+     if(!target.empty() && s.scalarTypes.count(target))
+      s.scalarAssignments.push_back({block.id,block.actions.size(),target,std::move(value)});
+    };
+    if(op=="end_scalar_lifetime")if(auto id=e->getInteger("declaration_id"))
+     assign(f.id+"/local:"+std::to_string(*id),nullptr);
+    if(op=="initialize") {
+     if(auto id=e->getInteger("declaration_id"))
+      assign(f.id+"/local:"+std::to_string(*id),e->get("value")?scalarExpression(*e->get("value"),f.id):J::Value(nullptr));
+    }
+    if(op=="return")assign(s.returned,e->get("value")?scalarExpression(*e->get("value"),f.id):J::Value(nullptr));
+    if(op=="load" && e->get("address") && e->get("result")) {
+     auto result=scalarExpression(*e->get("result"),f.id);auto cell=scalarCell(result);
+     auto *object=result.getAsObject();auto type=scalarType(object?object->getObject("type"):nullptr);
+     if(!cell.empty() && type.bits) {
+      s.scalarTypes.emplace(cell,type);assign(cell,scalarExpression(*e->get("address"),f.id));
+     }
+    }
+    if(op=="store" && e->get("address")) {
+     auto cell=scalarCell(scalarExpression(*e->get("address"),f.id));
+     assign(cell,e->getString("assignment")=="=" && e->get("value")?
+      scalarExpression(*e->get("value"),f.id):J::Value(nullptr));
+    }
     if(op=="call")call(index,*e,s,block,nextId,bindings);
     else if(op=="context") {
      auto effect=e->getString("effect");
@@ -327,6 +432,11 @@ public:
      if(op=="store" && type && type->getBoolean("pointer").value_or(false))
       block.actions.push_back({ResourceAction::Unknown,{},{}});
     }
+   }
+   if(auto *predicate=b->get("condition"))if(auto *edges=b->getArray("condition_edges")) {
+    s.predicates.emplace(block.id,scalarExpression(*predicate,f.id));
+    for(auto &v:*edges)if(auto *edge=v.getAsObject())if(auto next=edge->getInteger("successor"))
+     if(auto truth=edge->getBoolean("truth"))s.conditionEdges[block.id].push_back({unsigned(*next),*truth});
    }
    s.blocks.push_back(std::move(block));
   }
