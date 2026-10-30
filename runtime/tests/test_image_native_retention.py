@@ -119,6 +119,67 @@ int main(int argc, char **argv) {
         subprocess.run([binary,plan,'1'],check=True)
 
 
+def test_trusted_source_context_defers_target_binding_to_publication(tmp_path):
+    library = libbpf()
+    uapi = tmp_path/'uapi/linux';uapi.mkdir(parents=True)
+    subprocess.run(['sh', 'scripts/headers_install.sh', 'include/uapi/linux/bpf_kernel_rule.h',
+                    str(uapi/'bpf_kernel_rule.h')], cwd=ROOT/'kernel', check=True)
+    program = tmp_path/'source.c';obj = tmp_path/'source.o'
+    program.write_text('__attribute__((noinline)) long source(long x){return x+1;}\n'
+                       '__attribute__((section("component/source"))) '
+                       'int load(unsigned long *ctx){return source(ctx[0]);}\n')
+    subprocess.run(['clang-18','-target','bpf','-g','-O2','-c',program,'-o',obj],check=True)
+    source = tmp_path/'check.c'
+    source.write_text(r'''#include <bpf/libbpf.h>
+static int selected_target(struct bpf_program *,int,const char *);
+static int load_attempt(struct bpf_object *);
+#define bpf_program__set_attach_target selected_target
+#define bpf_object__load load_attempt
+#define main image_link_main
+#include "runtime/link/image_link.c"
+#undef main
+#undef bpf_object__load
+#undef bpf_program__set_attach_target
+#include <assert.h>
+static int attached;
+static int selected_target(struct bpf_program *p,int fd,const char *name) {
+ assert(!strcmp(name,"native_source"));++attached;return 0;
+}
+static int load_attempt(struct bpf_object *object) {
+ struct bpf_program *program=bpf_object__find_program_by_name(object,"load");
+ struct bpf_prog_load_opts opts={.sz=sizeof(opts),.expected_attach_type=BPF_TRACE_REPLACE};
+ assert(!prepare_program(program,&opts,(long)&entries[0]));
+ bool unbound=entries[0].tier==BPF_PROG_TIER_TRUSTED;
+ assert(attached==!unbound);
+ assert(opts.attach_btf_id==(unbound?0:14));
+ assert(opts.attach_btf_obj_fd==(unbound?0:31));
+ assert(bpf_program__type(program)==BPF_PROG_TYPE_TRACING);
+ assert(opts.expected_attach_type==BPF_TRACE_REPLACE);
+ return -ECANCELED;
+}
+int main(int argc,char **argv) {
+ assert(argc==2);source_fd=31;
+ for(unsigned mode=0;mode<2;++mode) {
+  attached=0;
+  char log[1]={0};struct object object={.path=argv[1],.log=log};
+  struct entry entry={.object=&object,.program="load",.target="native_source",
+   .target_id=14,.tier=mode?BPF_PROG_TIER_TRUSTED:BPF_PROG_TIER_VERIFIED};
+  entries=&entry;count=1;
+  assert(load_object_attempt(&object)==-ECANCELED);
+  bpf_object__close(object.bpf);
+  for(size_t h=0;h<object.nhandlers;++h)libbpf_unregister_prog_handler(object.handlers[h]);
+  free(object.handlers);
+ }
+}
+''')
+    binary = tmp_path/'check'
+    subprocess.run(['clang-18','-O2','-ffunction-sections','-fdata-sections','-Wl,--gc-sections',
+                    '-I'+str(ROOT),'-I'+str(tmp_path/'uapi'),'-I'+str(WORK/'uapi'),
+                    '-I'+str(ROOT/'kernel/tools/lib'),source,library,'-lelf','-lz','-lzstd',
+                    '-o',binary],check=True)
+    subprocess.run([binary,obj],check=True)
+
+
 @pytest.mark.parametrize('section',['source_method','legacy_adapter'])
 @pytest.mark.parametrize('table_only',[False,True])
 def test_table_load_context_preserves_program_source_identity(tmp_path,section,table_only):

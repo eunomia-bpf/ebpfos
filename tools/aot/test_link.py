@@ -3,6 +3,7 @@ from pathlib import Path
 import csv
 import shlex
 import subprocess
+import struct
 import pytest
 
 from tools.aot.elf import ELF
@@ -12,6 +13,63 @@ from tools.aot.manifest import manifest
 
 def execute(*args):
     return subprocess.check_output(args, text=True)
+
+
+def test_aot_entries_retain_existing_jit_sites_without_padding(tmp_path):
+    source = tmp_path/'native.S'
+    source.write_text('''
+.section .text.first,"ax",@progbits
+.globl first
+.type first,@function
+first: ret
+.size first,.-first
+.section .text.second,"ax",@progbits
+.globl second
+.type second,@function
+second: ret
+.size second,.-second
+.section .text.third,"ax",@progbits
+.globl third
+.type third,@function
+third: ret
+.size third,.-third
+''')
+    native = tmp_path/'native.o'
+    execute('clang-18', '-c', str(source), '-o', str(native))
+    entries = []
+    originals = {}
+    # A1 exports its existing JIT prologue, optionally preceded by ENDBR.
+    # The third body has no site and remains valid linker input.
+    for name, prefix in [('first', '0x0f,0x1f,0x44,0,0'),
+                         ('second', '0xf3,0x0f,0x1e,0xfa,0x0f,0x1f,0x44,0,0'),
+                         ('third', '0x90')]:
+        source.write_text(f'''
+.text
+.globl {name}
+.type {name},@function
+{name}: .byte {prefix}
+ret
+.size {name},.-{name}
+.section .bpf.aot.offsets,"",@progbits
+.long 0
+''')
+        obj = tmp_path/(name+'.o')
+        execute('clang-18', '-c', str(source), '-o', str(obj))
+        emitted = ELF(obj)
+        originals[name] = emitted.sections[next(emitted.functions())[2]].data
+        entries.append(dict(function=name, object=str(obj), tier='trusted'))
+    output = tmp_path/'image.o'
+    link(native, output, tmp_path/'tiers.csv', replacements=entries)
+    image = ELF(output)
+    for _, name, section, offset, size in image.functions():
+        assert image.sections[section].data[offset:offset+size] == originals[name]
+    sites = next(s for s in image.sections if s.name == '.rodata.ebpfos.aot.entries')
+    assert sites.data == struct.pack('<QIIQIII', 0, 0, 6, 0, 4, 10, 2)
+    records = next(s for s in image.sections if s.name == '.rela.rodata.ebpfos.aot.entries')
+    from tools.aot.elf import RELA
+    names = [image.symbol_name(image.symbols[RELA.unpack_from(records.data, at)[1] >> 32])
+             for at in range(0, len(records.data), RELA.size)]
+    assert names == ['first', 'second']
 
 
 def test_identity_relocations_and_init_lifetime(tmp_path):

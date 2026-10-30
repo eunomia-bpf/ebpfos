@@ -9,6 +9,20 @@
 static int hold;
 static atomic_t ready = ATOMIC_INIT(0);
 module_param(hold, int, 0600);
+/* Optional scalar-source observer. It runs off the source call path and
+ * records the original entry bytes plus every byte-valued argument. */
+static unsigned long source_address;
+module_param(source_address, ulong, 0400);
+static ssize_t source_read(struct file *file, char __user *buffer, size_t length, loff_t *offset)
+{
+ struct { u8 entry[16]; int values[256]; } result;
+ int (*source)(unsigned char) = (void *)source_address;
+ if (!source) return -ENOENT;
+ memcpy(result.entry, (void *)source, sizeof(result.entry));
+ for (unsigned int i = 0; i < ARRAY_SIZE(result.values); ++i) result.values[i] = source(i);
+ return simple_read_from_buffer(buffer, length, offset, &result, sizeof(result));
+}
+static const struct proc_ops source_ops = { .proc_read = source_read };
 #define BODY __attribute__((__noinline__,optnone)) __visible
 #ifdef V_ENTRY_FTRACE
 #define ENTRY_A BODY
@@ -111,7 +125,18 @@ static int text_test_set(const char *value, const struct kernel_param *unused)
 static const struct kernel_param_ops text_test_ops = { .set = text_test_set };
 module_param_cb(text_test, &text_test_ops, NULL, 0200);
 #endif
-static int __init start(void) { return proc_create("entry_link_probe", 0400, NULL, &probe_ops) ? 0 : -ENOMEM; }
-static void __exit finish(void) { remove_proc_entry("entry_link_probe", NULL); }
+static int __init start(void)
+{
+ if (!proc_create("entry_link_probe", 0400, NULL, &probe_ops)) return -ENOMEM;
+ if (source_address && !proc_create("entry_link_source", 0400, NULL, &source_ops)) {
+  remove_proc_entry("entry_link_probe", NULL);return -ENOMEM;
+ }
+ return 0;
+}
+static void __exit finish(void)
+{
+ remove_proc_entry("entry_link_probe", NULL);
+ if (source_address) remove_proc_entry("entry_link_source", NULL);
+}
 module_init(start);module_exit(finish);
 MODULE_LICENSE("GPL");

@@ -36,6 +36,13 @@ verifier first and uses the privileged trusted path only after a program-load
 rejection. Accepted programs keep the kernel's verified tier. A failed open,
 relocation or resource allocation aborts preparation. Explicit tiers remain
 available for diagnostics. Native exceptions stay in place. The
+privileged tracing-source retry uses the existing unbound native context for
+its load-only caller. The component's actual callable globals retain their
+source BTF. Every publication checks the actual target ABI and execution
+context through the entry journal or task-view preparation. Normal
+verification still uses the original attachment context, and its rejection
+remains in the receipt.
+The
 compiler's complete component membership, source/ABI checks and dependency
 bindings must already be prepared; this loader does not discover components
 or turn a partial list into a whole-image claim.

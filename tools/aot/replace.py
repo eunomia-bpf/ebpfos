@@ -368,10 +368,18 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
             by_destination.setdefault(section.header[7], section)
     strings = image.sections[image.sections[image.symtab].header[6]]
     strings.data = bytearray(strings.data)
+    entry_sites = []
     for name, native_index, target, prefix, aliases, jit, root in plan:
         root_index, root_section, _, size = root
         old = image.sections[target]
         old.data = old.data[:prefix]+jit.sections[root_section].data
+        # The upstream JIT already emits its trampoline patch instruction.
+        # Retain that site's identity for L1; never insert entry space here.
+        if any(s.name == '.bpf.aot.offsets' for s in jit.sections):
+            code = jit.sections[root_section].data
+            offset = 4 if code.startswith(b'\xf3\x0f\x1e\xfa') else 0
+            if code[offset:offset+5] == b'\x0f\x1f\x44\x00\x00':
+                entry_sites.append((native_index, offset, size))
         old.header[8] = max(old.header[8], jit.sections[root_section].header[8])
         for index, _, _, _ in aliases:
             image.symbols[index][5] = size
@@ -455,6 +463,23 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
                 image.sections[mapped].data = remap_addrsig(jit.sections[number].data, symbol_map)
                 image.sections[mapped].header[6] = image.symtab
     strings.data = bytes(strings.data)
+    if entry_sites:
+        data = b''.join(struct.pack('<QII', 0, offset, size) for _, offset, size in entry_sites)
+        section = image.add_section('.rodata.ebpfos.aot.entries', data+struct.pack('<I', len(entry_sites)),
+                                    flags=2, align=8)
+        image.add_global('ebpfos_aot_entry_sites', section, size=len(data))
+        image.add_global('ebpfos_aot_entry_site_count', section, len(data), size=4)
+        image.add_section('.rela.rodata.ebpfos.aot.entries',
+                          b''.join(RELA.pack(i*16, (symbol << 32)|1, 0)
+                                   for i, (symbol, _, _) in enumerate(entry_sites)),
+                          kind=4, link=image.symtab, info=section, align=8, entsize=RELA.size)
+        # The same exclusion used by native reservations prevents another
+        # patch owner from placing a breakpoint inside the JIT's instruction.
+        blacklist = image.add_section('_kprobe_blacklist', b'\0'*(8*len(entry_sites)), flags=2, align=8)
+        image.add_section('.rela_kprobe_blacklist',
+                          b''.join(RELA.pack(i*8, (symbol << 32)|1, 0)
+                                   for i, (symbol, _, _) in enumerate(entry_sites)),
+                          kind=4, link=image.symtab, info=blacklist, align=8, entsize=RELA.size)
     # ELF requires local symbols before global symbols. Update their consumers.
     local = [i for i, s in enumerate(image.symbols) if s[1] >> 4 == 0]
     order = local+[i for i, s in enumerate(image.symbols) if s[1] >> 4 != 0]

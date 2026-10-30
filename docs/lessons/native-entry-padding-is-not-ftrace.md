@@ -95,3 +95,19 @@ The [October26 V entry-offset F1 run/CSVs](../../experiments/v-linking/f1-no-cf-
 
 
 The October27 [whole-image native preparation/CSVs](../../experiments/u-linking/native-entry-preparation-20261027/analysis.md) confirms that ordinary `.noinstr` C bodies can reserve five bytes while retaining their section and all instrumentation attributes. The generic rule gains 67 reservations (18,212 to 18,279 of 20,965), with zero losses on that image and both frozen name lists. Early-boot sections and unsupported ABIs remain refused. This preparation does not authorize linking or prove execution context; the low-level native-link PoC is reported separately when executed.
+
+## AOT entry instructions and minimal configurations, October 30
+
+The [LIVEAOT PoC](../../experiments/aot/liveaot/analysis.md) repeats the
+distinction between entry publication and function tracing. The supplied
+startup guest loaded source programs but returned EOPNOTSUPP at link creation:
+its configuration could not enable the entry journal without dynamic ftrace.
+The upstream JIT already emitted its entry patch instruction. Retaining that
+instruction's identity and allowing the journal to build without ftrace
+enables L1 without adding padding. Unpadded native entries use the existing
+per-view mapper. A later real transaction also found the cold context checker
+rejecting the native-sequence opcode after privileged loading and JIT success.
+It now recognizes that class under the existing trusted-source assumption;
+pure binding, missing trust, RCU and helper restrictions remain. Native/AOT
+source, BusyBox and virtio replacement/rollback controls pass. The original
+unsupported image and both failed attempts remain in the raw evidence.

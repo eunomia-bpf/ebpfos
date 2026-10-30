@@ -7,6 +7,17 @@ base mapping. Binding copies just the page-table paths to those leaves and
 publishes them in the current mm's kernel half. User mappings, unchanged
 leaves, operations-table addresses and direct-call addresses stay in place.
 
+Automatic rule-selected function versions prepare their entry changes in the
+same task-view graph and compose them with operations-table changes. The
+existing entry encoder supplies a direct jump to the loaded callable. A
+mapping needs no reserved instruction: publication changes the mapping at the
+existing task boundary, preserving ENDBR and every neighboring definition.
+Short private members are supplied by their compiler-discovered holders.
+The graph retains the loaded programs and target modules through rollback
+and retirement. Entry links also build without dynamic ftrace; AOT linking
+retains the upstream JIT's existing patch sites as immutable entry records,
+without adding instruction bytes.
+
 The Native owner in `runtime/tests/ptview_fixture.c` resolves the existing L6
 verified rule through its bpf_link. A generated operations map identifies the
 prepared choice. Its explicit binding ioctl is the prototype's quiet boundary.

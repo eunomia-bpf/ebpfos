@@ -102,7 +102,14 @@ static int prepare_program(struct bpf_program *program,
  }
  object->loading = entry;
  if (entry->automatic) object->log[0] = 0;
- if (entry->target_id && bpf_program__type(program) == BPF_PROG_TYPE_TRACING &&
+ /* Component roots only make the source globals reachable for compilation.
+  * Trusted source needs no tracing attachment ABI for this unused caller.
+  * Publication independently checks every actual target through L1/L6. */
+ if (entry->tier == BPF_PROG_TIER_TRUSTED &&
+     bpf_program__type(program) == BPF_PROG_TYPE_TRACING &&
+     bpf_program__expected_attach_type(program) == BPF_TRACE_REPLACE) {
+  opts->attach_btf_id = 0;opts->attach_btf_obj_fd = 0;
+ } else if (entry->target_id && bpf_program__type(program) == BPF_PROG_TYPE_TRACING &&
      bpf_program__expected_attach_type(program) == BPF_TRACE_REPLACE) {
   opts->attach_btf_id = entry->target_id;
   opts->attach_btf_obj_fd = source_fd;
@@ -381,6 +388,7 @@ static int load_object_attempt(struct object *object)
   }
   if (bpf_program__type(program) == BPF_PROG_TYPE_TRACING &&
       bpf_program__expected_attach_type(program) == BPF_TRACE_REPLACE) {
+   if (entry->tier == BPF_PROG_TIER_TRUSTED) continue;
    const char *target = entry->target;
    if (entry->table_only) {
     const char *section = bpf_program__section_name(program);

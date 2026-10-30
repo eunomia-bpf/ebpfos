@@ -2562,7 +2562,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | prepare_imports.py | [tools/aot/prepare_imports.py](../tools/aot/prepare_imports.py) | Resolve compiled callees absent from the producer's native BTF namespace. |
 | recover_constants.cpp | [tools/aot/recover_constants.cpp](../tools/aot/recover_constants.cpp) | Recover data still named by a census result codec after ordinary LLVM DCE. |
 | reemit.py | [tools/aot/reemit.py](../tools/aot/reemit.py) | Re-emit prepared boot inputs with a repaired upstream BPF backend. |
-| replace.py | [tools/aot/replace.py](../tools/aot/replace.py) | Replace native function extents, preserving shared-section neighbours and branches; share runtime patch ownership with the binder and retain emitted replacement patch records. |
+| replace.py | [tools/aot/replace.py](../tools/aot/replace.py) | Replace native extents and preserve patch ownership; retain original JIT entry sites as immutable metadata without inserting instructions. |
 | rung.py | [tools/aot/rung.py](../tools/aot/rung.py) | Resolve the tiny base and requested AOT fragments through Kbuild without adding unrelated menu defaults. |
 | sections.py | [tools/aot/sections.py](../tools/aot/sections.py) | Read the source section records carried through the LLVM BPF backend. |
 | source_imports.cpp | [tools/aot/source_imports.cpp](../tools/aot/source_imports.cpp) | Resolve absent native imports from the census's already compiled bodies. |
@@ -2952,7 +2952,7 @@ Kbuild selects these objects through Kconfig and Makefile. function_entries.c ow
 | function_entry_calls.h | [kernel/kernel/ebpfos/function_entry_calls.h](../kernel/kernel/ebpfos/function_entry_calls.h) | Shared function entry calls definitions for ebpfos. |
 | function_entry_epoch.h | [kernel/kernel/ebpfos/function_entry_epoch.h](../kernel/kernel/ebpfos/function_entry_epoch.h) | Migration exports have int(unsigned int) native ABI. Verified and trusted eBPF exports use the same cold binding as component entries; the program fd retains their complete JIT graph. Staged native exports remain supported. APPLY saves c... |
 | function_entry_side.h | [kernel/kernel/ebpfos/function_entry_side.h](../kernel/kernel/ebpfos/function_entry_side.h) | A side field is shared state of the original object. A same-layout update cannot silently replace it with a fresh initialized map. All work is cold; programs retain their ordinary direct map-value accesses. |
-| function_entry_slots.h | [kernel/kernel/ebpfos/function_entry_slots.h](../kernel/kernel/ebpfos/function_entry_slots.h) | Optional immutable compiler output. An absent table leaves the existing ftrace path intact. These entries reserve patch space, not a callable ABI. |
+| function_entry_slots.h | [kernel/kernel/ebpfos/function_entry_slots.h](../kernel/kernel/ebpfos/function_entry_slots.h) | Recognize native reservations and original AOT JIT patch instructions for the shared entry journal. |
 | function_layout.h | [kernel/kernel/ebpfos/function_layout.h](../kernel/kernel/ebpfos/function_layout.h) | One BTF layout comparison shared by kernel publication, source ABI planning and named callback load-context selection. |
 | function_lifetime.h | [kernel/kernel/ebpfos/function_lifetime.h](../kernel/kernel/ebpfos/function_lifetime.h) | A grace period alone does not drain sleeping native/BPF frames. Both entry journals and revoked task views use this same reliable stack check. |
 | function_native.h | [kernel/kernel/ebpfos/function_native.h](../kernel/kernel/ebpfos/function_native.h) | Resolve unique Native core and module functions in their owning image for cold entry, Native-version and rule preparation. |
@@ -3030,7 +3030,7 @@ Kbuild selects these objects through Kconfig and Makefile. function_entries.c ow
 | sfence.c | [kernel/kernel/ebpfos/sfence.c](../kernel/kernel/ebpfos/sfence.c) | Single source SFENCE, including ordering of non-temporal stores. |
 | syscall_kfuncs.h | [kernel/kernel/ebpfos/syscall_kfuncs.h](../kernel/kernel/ebpfos/syscall_kfuncs.h) | Existing machine operations and their actual native proof services are frame-independent. Permit their verification in the checked, non-sleepable native-replacement domain too. Unrelated syscall services keep their original policy. The o... |
 | user_access_window.c | [kernel/kernel/ebpfos/user_access_window.c](../kernel/kernel/ebpfos/user_access_window.c) | AC transitions. The reference tracks an owed CLAC, not memory authority. No fields, destructor or transfer API: this object cannot be dereferenced. |
-| views.c | [kernel/kernel/ebpfos/views.c](../kernel/kernel/ebpfos/views.c) | Prepare syscall graphs with explicit Native BTF scopes, resolved identities and separate target-module and replacement-code leases. |
+| views.c | [kernel/kernel/ebpfos/views.c](../kernel/kernel/ebpfos/views.c) | Prepare scoped syscall graphs and unpadded function mappings with checked callable contracts and retained code/module leases. |
 | wrmsr.c | [kernel/kernel/ebpfos/wrmsr.c](../kernel/kernel/ebpfos/wrmsr.c) | One WRMSR, retaining the selected original Linux exception handler. |
 
 </details>
@@ -3226,6 +3226,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | storage_symbols_fixture.c | [runtime/tests/storage_symbols_fixture.c](../runtime/tests/storage_symbols_fixture.c) | Test input for tests: storage symbols fixture. |
 | storage_symbols_program.c | [runtime/tests/storage_symbols_program.c](../runtime/tests/storage_symbols_program.c) | Implement storage symbols program in tests. |
 | test_aot_jit_kvm.py | [runtime/tests/test_aot_jit_kvm.py](../runtime/tests/test_aot_jit_kvm.py) | Drive the image's real verifier/JIT and inspect its relocatable ELF export. |
+| test_aot_live_kvm.py | [runtime/tests/test_aot_live_kvm.py](../runtime/tests/test_aot_live_kvm.py) | Compare native, runtime mapping and AOT replacement/rollback over source outputs, entry bytes and the existing rung workloads. |
 | test_autobind_kvm.py | [runtime/tests/test_autobind_kvm.py](../runtime/tests/test_autobind_kvm.py) | L9: shared real objects, automatic selection, deferred origin and rollback. |
 | test_binding_points.py | [runtime/tests/test_binding_points.py](../runtime/tests/test_binding_points.py) | Binding discovery follows types rather than a list of Linux interfaces. |
 | test_binding_points_kvm.py | [runtime/tests/test_binding_points_kvm.py](../runtime/tests/test_binding_points_kvm.py) | Discover the real guest's binding shapes through its own BTF. |
