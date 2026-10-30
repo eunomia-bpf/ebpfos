@@ -17,7 +17,10 @@ LIT_JOBS ?= 2
 
 .PHONY: test host-test compiler-test kvm-test
 
-test: host-test compiler-test
+# TESTLOCK: the operator requires one full test run at a time.
+test:
+	@mkdir -p /workspaces/.agent-state/locks
+	+@flock --close /workspaces/.agent-state/locks/make-test.lock $(MAKE) host-test compiler-test
 
 host-test:
 	@$(PYTHON) -m pytest

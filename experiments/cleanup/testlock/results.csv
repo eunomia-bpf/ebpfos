@@ -1,0 +1,5 @@
+check,result,evidence
+concurrent full targets serialize,pass,results/cleanup-testlock/lock-check.log
+focused targets bypass the full-suite lock,pass,results/cleanup-testlock/lock-check.log
+underlying test failure reaches make caller,pass,results/cleanup-testlock/lock-check.log
+full suite,pass,results/cleanup-testlock/shared-make-test.log

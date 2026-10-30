@@ -1,0 +1,12 @@
+{
+  "question": "Can full make test runs serialize without locking focused tests?",
+  "operator_approval": "TESTLOCK, 2026-10-30",
+  "lock": "/workspaces/.agent-state/locks/make-test.lock",
+  "implementation": "Makefile:test, flock --close around recursive host-test compiler-test",
+  "focused_controls": "results/cleanup-testlock/lock-check.log",
+  "full_suite": "make test",
+  "kernel": "not applicable: host Make target behavior",
+  "guest": "none: KVM execution and fixtures remain outside this lock",
+  "full_suite_evidence": "results/cleanup-testlock/shared-make-test.log",
+  "full_suite_environment": "PCTX shared run: make -j2 test, verify3 Python venv, pytest -n 4 --dist=loadscope, lit -j2"
+}
