@@ -4,7 +4,7 @@ from pathlib import Path
 from scope_body_records import read,packed,table
 
 
-def sha(data):return hashlib.sha256(data).hexdigest()
+from publication import digest as sha
 
 
 def aggregate(units,ids):

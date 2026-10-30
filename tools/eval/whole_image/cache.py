@@ -215,8 +215,7 @@ def collect(root, *, trees=(), max_bytes=MAX_CACHE_BYTES, legacy_runs=()):
             if activity: activity.close()
 
 
-def content(data):
-    return hashlib.sha256(data).hexdigest()
+from publication import digest as content
 
 
 def key(recipe):

@@ -2666,7 +2666,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | admitted_sources.py | [tools/eval/whole_image/admitted_sources.py](../tools/eval/whole_image/admitted_sources.py) | Keep admitted typed IR as compressed runtime inputs, separate from build units. |
 | benchmark_cache.py | [tools/eval/whole_image/benchmark_cache.py](../tools/eval/whole_image/benchmark_cache.py) | Real KVM cache controls; bounded timing, never a whole-image speed claim. |
 | busybox_coverage.py | [tools/eval/whole_image/busybox_coverage.py](../tools/eval/whole_image/busybox_coverage.py) | Join canonical BusyBox trace names to measured whole-image closure flags. |
-| cache.py | [tools/eval/whole_image/cache.py](../tools/eval/whole_image/cache.py) | Content-addressed experiment outputs, never a runtime/verifier code cache. |
+| cache.py | [tools/eval/whole_image/cache.py](../tools/eval/whole_image/cache.py) | Content-addressed experiment outputs, never a runtime/verifier code cache. Uses publication.digest for byte hashing; its standalone import needs no repository package path. |
 | cache_budget.py | [tools/eval/whole_image/cache_budget.py](../tools/eval/whole_image/cache_budget.py) | Bound offline cache writes after the observed node-scratch eviction. |
 | cache_input_links.py | [tools/eval/whole_image/cache_input_links.py](../tools/eval/whole_image/cache_input_links.py) | Share immutable compression only when the run keeps its own file reference. |
 | call_free_closure.py | [tools/eval/whole_image/call_free_closure.py](../tools/eval/whole_image/call_free_closure.py) | Audit call-free source leaves against their actual admitted ELF and receipt. |
@@ -2730,7 +2730,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | regression_matrix.py | [tools/eval/whole_image/regression_matrix.py](../tools/eval/whole_image/regression_matrix.py) | Cross retained compiler snapshots with the historical and current recipes. Uses rebuild_snapshot.py for compressed JSON writing. |
 | regression_sources.py | [tools/eval/whole_image/regression_sources.py](../tools/eval/whole_image/regression_sources.py) | Retain actual typed inputs for regressions before generated-unit retirement. |
 | report.py | [tools/eval/whole_image/report.py](../tools/eval/whole_image/report.py) | Reports only: join M2 idiom candidates and derive current-batch closures. |
-| restore_unit_inputs.py | [tools/eval/whole_image/restore_unit_inputs.py](../tools/eval/whole_image/restore_unit_inputs.py) | Recover exact archived source units and retain them outside the offline cache. |
+| restore_unit_inputs.py | [tools/eval/whole_image/restore_unit_inputs.py](../tools/eval/whole_image/restore_unit_inputs.py) | Recover exact archived source units and retain them outside the offline cache. Uses publication.digest for byte hashing; its standalone import needs no repository package path. |
 | resume_open_image.py | [tools/eval/whole_image/resume_open_image.py](../tools/eval/whole_image/resume_open_image.py) | Resume a frozen census after a reporting failure, retaining compiled bytes. |
 | retain_link_inputs.py | [tools/eval/whole_image/retain_link_inputs.py](../tools/eval/whole_image/retain_link_inputs.py) | Keep generated compressed phase inputs ahead of legacy source pruning. |
 | retention.py | [tools/eval/whole_image/retention.py](../tools/eval/whole_image/retention.py) | Retain consumed comparison/cache inputs after published raw retirement. |
