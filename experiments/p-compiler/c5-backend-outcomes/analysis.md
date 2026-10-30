@@ -53,7 +53,8 @@ register preservation, interrupt state, patched alternatives and static keys.
 | Guest module load, execution and retirement | Pass; final return statuses are successful | `backend-outcomes-kvm/run/*.rc.gz` |
 | Shared integration fixture repairs | Pass; current export tables, source recipe and pipeline dependency supplied | `backend-outcomes-integration-retry.log` |
 | First full shared run after restart | Fails on stale fixtures and the independent storage-symbol expectation | `../storage-symbols/make-test-post-crash-venv.log` |
-| Own full `make test` after restart | Invoked through the shared test lock; result pending | `make-test-backend-outcomes-recovery2.log` |
+| Own full-suite retry before policy change | Interrupted without a final receipt; no completion credit | `make-test-backend-outcomes-recovery2.log` |
+| Full-suite ownership after policy change | Coordinator runs centrally; lane starts no further full suite | `full-test-policy-stop.json` |
 
 [results.csv](results.csv) records the focused verdicts. The existing C6 CSV
 also receives the shared native/JIT comparison output. One initial module
@@ -61,7 +62,11 @@ unload attempt found a live reference; the existing retirement retry completed
 successfully. The raw output preserves that attempt.
 
 The earlier own queued run lost its process without an exit receipt; its empty
-log supplies no completion evidence. A fresh locked run was started.
+log supplies no completion evidence. A fresh locked run was started, then the
+turn was interrupted before its final receipt. Under the operator's updated
+October 30 policy, lanes run focused unit and KVM controls before committing
+and pushing; the coordinator runs the full suite centrally each hour and sends
+caused regressions to their originating lane. No lane full-suite retry follows.
 
 The first completed full shared run exposed fixture omissions after existing
 producer changes. The AOT collection controls now supply their load-result
@@ -82,13 +87,19 @@ diagnostic paths retain their existing behavior.
 
 The execution evidence is a finite trusted-tier comparison of supported
 inline assembly. It is not a proof of arbitrary assembly, verifier acceptance
-or configured-image gain. MEASURE alone owns whole-image acceptance. Full
-repository validation remains pending.
+or configured-image gain. MEASURE alone owns whole-image acceptance. The
+coordinator owns full repository validation under the updated test policy.
+
+The host controls use the shared working tree, including the pending move of
+the common command boundary to `runtime/link/pipeline.py`. They are not a
+clean committed-state validation of that separate consolidation. The kernel
+execution setup above likewise records its actual prepared image.
 
 ## Conclusion
 
 Unsupported custom operations now use the ordinary backend outcome and retain
 their original diagnostic, so they do not abort compilation of unrelated
 functions. Focused host controls and the rebuilt-producer KVM comparison pass.
-The full shared test result remains an integration requirement; this report
-does not mark the complete C5 or C6 schedule item done.
+Compiler fix `2270e4c36f` and the existing-fixture repairs `eb8b828a06` are
+published on main. This fixes the ordinary backend outcome; it does not mark
+the complete C5 or C6 image integration done.

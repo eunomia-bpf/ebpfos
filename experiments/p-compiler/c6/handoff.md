@@ -21,7 +21,7 @@ is `tools/componentizer/whole_kernel/native_sequence_kvm.py`. The JIT/AOT driver
 is `tools/aot/native_sequence_probe.py`.
 
 Full repository tests and publication are recorded in the [PoC](analysis.md).
-FM alone measures the configured image. Unsupported LLVM integer-ABI forms,
+MEASURE alone measures the configured image. Unsupported LLVM integer-ABI forms,
 JIT relocation/frame forms and the dynamic section allocator's CONFIG_MODULES
 requirement remain actual compiler/JIT limits; no tool screens functions ahead
 of those decisions. Such failures retain the original whole function.
@@ -29,3 +29,16 @@ of those decisions. Such failures retain the original whole function.
 Storage references now belong to STORAGE. After inline-assembly integration,
 COMPILER works remaining actual backend failure classes using MEASURE records;
 no storage changes, coverage run or temporary-agent STOP are part of this lane.
+
+Storage-fault recovery rebuilt the same producer from the intact pinned source
+cache. The fresh native/JIT comparison is `results/asm/backend-outcomes-kvm/`.
+`backend-errors.patch` uses the shared producer's ordinary body-rejection
+outcome for unsupported custom operations; it adds no operation lowering.
+Compiler fix `2270e4c36f` and fixture repairs `eb8b828a06` are published on main.
+The own full-suite retry in
+`results/asm/make-test-backend-outcomes-recovery2.log` was interrupted without a
+final receipt. Under the updated October 30 operator rule, run focused unit and
+KVM controls before committing and pushing; do not run or wait for the full
+suite. The coordinator runs it centrally each hour and routes regressions to
+their originating lane, which fixes them first. Host controls include pending shared pipeline
+consolidation edits, so they are working-tree evidence until those land.

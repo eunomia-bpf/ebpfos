@@ -9,7 +9,7 @@
   "kernel_inputs": "/workspaces/asm-inputs/transport",
   "raw": "results/asm",
   "coverage": "MEASURE alone owns whole-image measurement; COMPILER reports focused mechanism controls.",
-  "status": "Focused compiler/JIT/AOT controls pass. Fresh producer and shared-C KVM rerun pass after storage-fault recovery. First full shared run failed on integration fixtures; focused repairs pass and own full test remains queued. GitHub publication works again.",
+  "status": "Focused compiler/JIT/AOT controls pass. Fresh rebuilt-producer unit and shared-C KVM controls pass after storage-fault recovery. Fixes and PoC published. Coordinator owns central full-suite checks under the updated operator policy; pending pipeline consolidation and whole-image integration remain explicit.",
   "shared_source": "runtime/tests/fixtures/inlineasm_cases.h",
   "unit_environment": {
     "WK_NATIVE_SEQUENCE_CODEGEN": "/workspaces/asm-inputs/build/bpf-codegen"
@@ -39,7 +39,7 @@
     "experiments/p-compiler/c6/results.csv"
   ],
   "make_test": {
-    "status": "Fresh full shared run failed on stale integration fixtures and an independent storage-symbol expectation. Focused fixture repairs pass. Own full test queued; no full pass claimed.",
+    "status": "Historical shared run failed on stale fixtures; focused fixture repairs pass. Own retry was interrupted without final receipt. Operator now assigns full-suite checks to the coordinator; no further lane full-suite run.",
     "raw": "results/asm/make-test-continue.log",
     "command": "PYTEST_ADDOPTS=\"-n 4 --dist=loadscope\" make -j2 test PYTHON=/workspaces/u-inputs/test-venv/bin/python LIT_JOBS=4 LIT=\"env -u PYTEST_ADDOPTS /workspaces/u-inputs/test-venv/bin/python -c 'import multiprocessing; multiprocessing.set_start_method(\"spawn\"); from lit.main import main; main()'\"",
     "earlier_host_retry": "results/asm/shared-host-retry.log",
@@ -82,5 +82,6 @@
   "native_rejection_unit_raw": "results/asm/native-rejection-unit.log",
   "native_rejection_before": "results/asm/native-rejection-before.json",
   "current_libbpf_kvm_raw": "results/asm/current-libbpf-runtime",
-  "publication": "Earlier root and kernel commits are published. Kernel lifecycle companion is an ancestor of the current parent gitlink. Pull --rebase still refuses the shared dirty tree."
+  "publication": "Earlier root and kernel commits are published. Kernel lifecycle companion is an ancestor of the current parent gitlink. Pull --rebase still refuses the shared dirty tree.",
+  "validation_policy": "Focused unit and KVM controls before lane commit and push; coordinator runs full suite centrally each hour and routes caused failures."
 }

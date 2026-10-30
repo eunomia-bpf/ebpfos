@@ -157,9 +157,13 @@ the new shared-C native/JIT run passes in `results/asm/backend-outcomes-kvm/`.
 The [backend-outcome PoC](../c5-backend-outcomes/analysis.md) also records the
 repaired ordinary rejection of unsupported custom operations.
 
-Full repository verification remains pending. The first completed shared run
+The coordinator owns full repository verification under the operator's updated
+October 30 policy: lanes run focused unit and KVM controls, commit and push;
+the coordinator runs the full suite centrally each hour and routes regressions.
+The first completed shared run
 after recovery fails on stale integration fixtures and an independent storage
-expectation. Focused fixture repairs pass; the next full test is queued. GitHub
+expectation. Focused fixture repairs pass. The own full retry was interrupted
+without a final receipt, and no further lane full-suite run follows. GitHub
 pushes work again and the earlier root and kernel commits are published. Pull
 still cannot rebase across the shared dirty checkout; current publication logs
 are `results/asm/backend-outcomes-{pull,push,kernel-push}.log`. The earlier

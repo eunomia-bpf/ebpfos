@@ -6,3 +6,4 @@ utc,test,verdict,observation,raw
 2026-10-30T08:07:55.434483+00:00,native versus trusted JIT,pass,shared C effects match; module loads and retires,results/asm/backend-outcomes-kvm/run/check.stdout.gz
 2026-10-30T08:21:56.585472+00:00,integration fixture repair,pass,"current load tables, source recipe and pipeline dependency supplied; production checks unchanged",results/asm/backend-outcomes-integration-retry.log
 2026-10-30T08:21:56.585472+00:00,first full shared make test,fail,stale integration fixtures and independent storage-symbol expectation; own full run queued,results/storage-symbols/make-test-post-crash-venv.log
+2026-10-30T08:49:35.585858+00:00,full-suite validation policy,central coordinator,Own retry interrupted without final receipt. No new lane full run; focused unit/KVM evidence remains the commit validation.,results/asm/full-test-policy-stop.json

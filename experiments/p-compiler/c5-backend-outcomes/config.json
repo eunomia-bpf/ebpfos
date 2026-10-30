@@ -27,5 +27,7 @@
   "integration_command": "PYTHONPATH=/workspaces/repository/tools/eval/whole_image:/workspaces/repository /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q tools/eval/whole_image/test_cache.py tools/eval/whole_image/test_image.py tools/aot/test_refusal_screens.py tools/aot/test_section_metadata.py",
   "first_full_shared_raw": "results/storage-symbols/make-test-post-crash-venv.log",
   "interrupted_full_test_raw": "results/asm/make-test-backend-outcomes-recovery.log",
-  "interrupted_full_test_status": "No exit receipt and no live process at 08:38; log empty; no completion credit"
+  "interrupted_full_test_status": "No exit receipt and no live process at 08:38; log empty; no completion credit",
+  "validation_policy": "Operator 2026-10-30: lanes run focused unit and KVM controls, commit and push; coordinator runs the full suite centrally each hour and routes regressions to their originating lane.",
+  "full_test_status": "Prior run interrupted without final receipt. No further lane full-suite run under the new policy."
 }
