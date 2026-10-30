@@ -1,4 +1,4 @@
-"""MUL defines CF/OF; observing PF/ZF/SF must keep the MC refusal."""
+"""MUL defines CF/OF; other flag observations retain assembly for the backend."""
 
 import argparse
 
@@ -35,8 +35,13 @@ def main():
             stream.write(result.stdout)
         rows.append(dict(flag=flag, rc=result.returncode, argv=argv,
                          detail=result.stdout.decode()))
-        assert (result.returncode == 0) == (flag in ('c', 'o')), rows[-1]
+        assert result.returncode == 0, rows[-1]
+        emitted = subprocess.check_output(['llvm-dis-18', str(args.out / (flag + '.bc')),
+                                           '-o', '-'], text=True)
         if flag not in ('c', 'o'):
             assert 'architecturally undefined flags' in rows[-1]['detail'], rows[-1]
+            assert 'asm "mull %edx; set' + flag in emitted
+        else:
+            assert 'asm ' not in emitted
     (args.out / 'summary.json').write_text(json.dumps(rows, indent=2) + '\n')
     print('five defined/undefined flag controls pass')

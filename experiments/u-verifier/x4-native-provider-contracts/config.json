@@ -1,0 +1,23 @@
+{
+  "item": "X4",
+  "lane": "VERIFY2",
+  "failure_class": "native_call_contract",
+  "status": "Focused Native provider inference and argument-declaration PoC complete; the broader class remains claimed.",
+  "kernel_commit": "0a49947de593986c2b2c5f97b2558cadd6be2c2b",
+  "kernel_base": "765d0570f91dbc992406fa83b8534f383e6f3583",
+  "paired_source": "Kernel base plus the recorded VERIFY2 Native-interface and transitive-resource patches, then contracts/kernel-edits.json. Concurrent unrelated kernel commits are outside this source pair.",
+  "kernel_image_sha256": "321e001fa5baae77a37a729f03b2f23f8b098ea1066c860671d1c66d4ecd1fba",
+  "preceding_image_sha256": "c7bd86c3f685236520139a087c5dcbab1cdcce16796158b6598b48a81862cb16",
+  "kernel_config_sha256": "ab171e76817091f57faa70a7db7be52097af39e8d0000fab2489ef76cd159de9",
+  "build_directory": "/workspaces/verify2-inputs/kernel-build",
+  "inputs": "/workspaces/verify2-inputs/contracts",
+  "raw": "results/verify2-native-contracts",
+  "compiler": "LLVM/Clang 18; Native retention optimizer plugin and source DWARF/BTF annotations; Native module Kbuild uses LLVM=-18 and the recorded Native BTF encoder.",
+  "rule": "Keep the actual Native declaration for existing argument-tag checks. Infer complete Native input-memory interfaces automatically from fixed scalar reads within original pointees or unobserved inputs; unused pointers carry only arg:address.",
+  "scope": "C/D remain recorded per caller; Native body safety, progress and original context discipline remain mixed-tier assumptions.",
+  "coverage": "MEASURE alone measures and reports coverage under docs/measurement.md. This lane reports focused mechanism checks only.",
+  "full_suite_status": "running; preceding run hit a collection race and a repaired stale refusal assertion",
+  "kvm_receipt": "results/verify2-native-contracts/kvm-stable-exit.json",
+  "unit_log": "results/verify2-native-contracts/unit-stable.log",
+  "full_suite_log": "results/verify2-native-contracts/make-test-fixed.log"
+}

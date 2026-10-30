@@ -3,6 +3,7 @@
 // The initialized address table prevents native IPO from dropping argument
 // slots. It adds no call, body adapter, dispatcher or executed check.
 #include "native_boundary_addresses.h"
+#include "native_memory_contracts.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
@@ -65,10 +66,20 @@ struct NativeRetention : PassInfoMixin<NativeRetention> {
     return count ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
+struct NativeMemoryContracts : PassInfoMixin<NativeMemoryContracts> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    return ebpfos::native_set::inferNativeMemoryContracts(module) ?
+        PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
 }
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION, "ebpfos-native-retention", LLVM_VERSION_STRING,
       [](PassBuilder &builder) {
+        builder.registerOptimizerLastEPCallback(
+            [](ModulePassManager &passes, OptimizationLevel) {
+              passes.addPass(NativeMemoryContracts());
+            });
         builder.registerPipelineStartEPCallback(
             [](ModulePassManager &passes, OptimizationLevel) {
               passes.addPass(NativeRetention());

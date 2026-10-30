@@ -15,6 +15,8 @@ The stopped build, assertion, bad initial header and corrected twelve controls
 remain under `results/u-loop-results-20261026/`. This is a metadata traversal
 repair, not a new verifier rule.
 
+The October30 Native provider inference repeated the typed annotation-array assertion before KVM. It now preserves explicit function and parameter protocols without iterating annotation tuples as DINodes; new scopes and parameter annotations use the shared debug rebasing path. The failed compiler log and final unit/KVM controls remain in `results/verify2-native-contracts/`. No failed compiler run supplies execution evidence.
+
 LLVM debug annotations must be traversed using their actual metadata representation. A typed iterator that assumes another node kind can assert before type recovery reaches BPF codegen.
 
 The [October26 E source-contract emitter/CSVs](../../experiments/u-imports/loop-contracts-20261026/analysis.md) repeats the same assertion on DISubprogram function annotations, before its first inventory completes. Iterate raw MDOperand tuples for both inspection and copying, then rebase retained variables and instruction scopes through the shared debug helper. The final 18 source controls preserve an unrelated function annotation, an argument contract and repeated-pass behavior; the assertion and corrected builds remain under `results/u-loop-contracts-20261026/`. Five emitted fixture objects match the actual KVM-tested objects byte for byte after the final compiler repairs. No annotation supplies a pointer or termination proof.

@@ -1,0 +1,6 @@
+check,verdict,elapsed_seconds,raw
+old kernel bound violation,"unsafe admission observed; load-only, never executed",71.184,results/verify2-native-contracts/declaration-probe-exit.json
+repaired kernel and producer pair,pass,134.222,results/verify2-native-contracts/kvm-stable-exit.json
+production compiler; exclusions; repeat; unchanged Native instructions,pass,1.20,results/verify2-native-contracts/unit-stable.log
+integration expectation leaves assembly to backend,pass,,results/verify2-native-contracts/unsigned-multiply-current.log
+full make test,running; preceding run hit a collection race and a repaired stale refusal assertion,,results/verify2-native-contracts/make-test-fixed.log

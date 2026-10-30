@@ -1,0 +1,105 @@
+"""Compiler-derived provider facts are checked by the real kernel verifier."""
+import csv
+import gzip
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+
+import pytest
+
+from tests.toolchain import ROOT, libbpf
+from tools.kvm_guest import guest
+
+
+@pytest.mark.guest
+def test_native_memory_contracts(request, tmp_path):
+    supplied = os.environ.get('NATIVE_MEMORY_CONTRACT_INPUTS')
+    if not supplied:
+        pytest.skip('set NATIVE_MEMORY_CONTRACT_INPUTS to prepared provider modules')
+    inputs = Path(supplied)
+    image = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')
+    assert image and output
+    output.mkdir(parents=True, exist_ok=True)
+    commands = []
+
+    def run(argv):
+        result = subprocess.run(list(map(str, argv)), capture_output=True, text=True)
+        commands.append(dict(argv=list(map(str, argv)), rc=result.returncode,
+                             stdout=result.stdout, stderr=result.stderr))
+        (output / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+        assert result.returncode == 0, commands[-1]
+
+    library = libbpf()
+    includes = ['-I' + str(library.parent.parent / 'uapi'),
+                '-I' + str(ROOT / 'kernel/tools/lib'), '-I/usr/include/x86_64-linux-gnu']
+    driver = tmp_path / 'driver'
+    run(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/native_call_check.c',
+         library, '-lelf', '-lz', '-lzstd', '-o', driver])
+    files = {'driver': driver}
+    for case in range(22):
+        obj = tmp_path / f'case-{case}.o'
+        run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, f'-DCASE={case}',
+             '-c', ROOT / 'runtime/tests/native_memory_entry.c', '-o', obj])
+        files[obj.name] = obj
+    # Unsafe callers and unsupported provider bodies are always load-only.
+    positive = (*range(4), 18, 19, 20)
+    negative = (*range(4, 18), 21)
+    kernel_baseline = os.environ.get('NATIVE_MEMORY_KERNEL_BASELINE') == '1'
+    for variant in ('before', 'after'):
+        files['provider.ko'] = inputs / (variant + '-provider.ko')
+        launch = '/bin/busybox insmod /provider.ko > /output/module.log 2>&1\necho $? > /output/module.rc\n'
+        for group, cases, flags in [('positive', positive, '--execute'),
+                                    ('negative', negative, ''), ('plain', (0,), '--plain')]:
+            launch += f'/driver {flags} ' + ' '.join(f'/case-{case}.o' for case in cases)
+            launch += f' > /output/{group}.csv 2> /output/{group}.log\necho $? > /output/{group}.rc\n'
+            for index in range(len(cases)):
+                launch += f'mv /output/control-{index}.verifier /output/{group}-{index}.verifier\n'
+                if group == 'positive':
+                    launch += f'mv /output/run-{index}.csv /output/positive-{index}.csv 2>/dev/null\n'
+        memory = subprocess.check_output(['free', '-g'], text=True)
+        (output / (variant + '-memory.txt')).write_text(memory)
+        assert int(memory.splitlines()[1].split()[-1]) >= 6
+        guest(tmp_path / variant, output, image.resolve(), files, launch, variant,
+              memory_mib=2048, timeout_seconds=240, retire_staging=True)
+
+        def read(name):
+            return gzip.decompress((output / variant / (name + '.gz')).read_bytes()).decode()
+
+        def rows(name):
+            return list(csv.DictReader(io.StringIO(read(name))))
+
+        assert read('module.rc').strip() == '0', read('module.log')
+        for group in ('positive', 'negative', 'plain'):
+            assert read(group + '.rc').strip() == '0', read(group + '.log')
+        assert [row['loaded'] for row in rows('positive.csv')] == (
+            ['1'] * len(positive) if variant == 'after' else ['0'] * 4 + ['1', '0', '0'])
+        for group in ('negative', 'plain'):
+            data = rows(group + '.csv')
+            expected = ['0'] * len(data)
+            if kernel_baseline and group == 'negative':
+                expected[-2] = '1'  # Retain the observed load-only counterexample.
+            assert [row['loaded'] for row in data] == expected
+        if variant == 'before':
+            assert 'requires a complete memory contract' in read('positive-0.verifier')
+            continue
+        for index in range(2, 10):
+            assert 'requires a complete memory contract' in read(f'negative-{index}.verifier')
+        assert 'requires a complete memory contract' in read('negative-11.verifier')
+        assert 'requires a complete memory contract' in read('negative-12.verifier')
+        if not kernel_baseline:
+            assert 'scalar' in read('negative-13.verifier')
+        assert 'native prototype cannot transfer a modeled reference' in read('negative-14.verifier')
+        for index, case in enumerate(positive):
+            data = rows(f'positive-{index}.csv')
+            assert len(data) == 256
+            for row in data:
+                value = int(row['input'])
+                expected = (43 if case == 19 else value ^ 0x55 if case == 20 else
+                            [3, 5, 7, 11, 13, 17, 19, 23][value & 7] if case == 18 else
+                            (value * 17 + 3, value ^ 0x55, value + 9, value & 255)[case])
+                assert int(row['result']) == expected & 0xffffffff, (case, row)
+        assert 'relies on verifier option C' in read('positive-0.verifier')
+        assert 'relies on verifier option D' in read('positive-0.verifier')
