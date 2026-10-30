@@ -121,6 +121,14 @@ are elements, while following lists or sets bound their storage. Missing
 special-protocol facts leave acquisition inheritance unresolved. KVM executes
 the inference and metadata application tools, not acquire/release bodies or
 new endpoint verifier admission.
+The [recorded-requirement integration](../../experiments/formal-f8-recorded-reference-requirements/analysis.md)
+closes a later metadata loss: source-context construction must retain existing
+`KF_ACQUIRE` and `KF_RET_NULL` requirements even under sleep-only or RCU-only
+selection. Keep them on the recorded Native boundary; a source alias, caller
+or equal pointer return supplies no ownership. Nullable-only contracts stay
+non-owning. Test the context output as the direct flag-applier input, because
+a subsequent reference-inference pass can otherwise hide an omitted requirement.
+Pending pre-export facts still grant no registration permission.
 
 
 

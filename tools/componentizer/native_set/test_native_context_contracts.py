@@ -25,6 +25,13 @@ __attribute__((noinline)) long source_fault(long x) {might_fault();return x+1;}
 long source_forward(long x) {return source_fault(x);}
 long source_sleep(long x) {might_sleep();return x+3;}
 long source_atomic(long x) {return x^42;}
+struct ref_object { long value; };
+extern struct ref_object *create_reference(long key);
+struct ref_object *native_recorded_reference(long key) { return create_reference(key); }
+struct ref_object *native_recorded_nullable(long key) { return create_reference(key); }
+struct ref_object *source_same_pointer(long key) { return create_reference(key); }
+struct ref_object *native_reference_caller(long key) { return native_recorded_reference(key); }
+
 long native_sleep_copy(long x) {return x+3;}
 long native_rcu_copy(long x) {return x;}
 __attribute__((noinline)) long native_contract_leaf(long x) {return x+7;}
@@ -144,6 +151,21 @@ def main():
     named={x['function']:x for x in known['required_contexts']}
     check('selected existing requirements survive effect selection',named['native_sleep_copy']['require_sleepable'] and named['native_sleep_copy']['require_rcu_protected'] and named['native_sleep_copy']['require_release'])
     check('reference release is not propagated across source aliases',not named['source_sleep']['require_release'] and known['inherited_release']==1)
+    (w/'known-reference.def').write_text('NATIVE_FUNCTION(source_same_pointer, native_recorded_reference, KF_ACQUIRE | KF_RET_NULL)\nNATIVE_FUNCTION(native_recorded_nullable, native_recorded_nullable, KF_RET_NULL)\n')
+    (w/'reference-registration.def').write_text('NATIVE_FUNCTION(native_recorded_reference, native_recorded_reference, 0)\nNATIVE_FUNCTION(source_same_pointer, source_same_pointer, 0)\nNATIVE_FUNCTION(native_reference_caller, native_reference_caller, 0)\nNATIVE_FUNCTION(native_recorded_nullable, native_recorded_nullable, 0)\n')
+    for mode in ['sleep', 'rcu']:
+     output=w/('recorded-reference-'+mode)
+     run([a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',w/'reference-registration.def','-',str(output)+'.def',str(output)+'.json',w/'empty-source.json','--effects='+mode,'--source-catalog='+str(w/'known-reference.def')])
+     recorded=json.loads(Path(str(output)+'.json').read_text())
+     check('recorded acquisition survives '+mode+' selection at its Native boundary',
+           {row['function'] for row in recorded['required_contexts'] if row.get('require_acquire')}=={'native_recorded_reference'} and
+           {row['function'] for row in recorded['required_contexts'] if row.get('require_ret_null')}=={'native_recorded_reference','native_recorded_nullable'})
+     check('retention reports actual registration additions for '+mode,
+           {row['function'] for row in recorded['functions'] if row['add_acquire']}=={'native_recorded_reference'} and
+           {row['function'] for row in recorded['functions'] if row['add_ret_null']}=={'native_recorded_reference','native_recorded_nullable'})
+     run([a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',str(output)+'.def','-',str(output)+'-repeat.def',str(output)+'-repeat.json',w/'empty-source.json','--effects='+mode])
+     repeated=json.loads(Path(str(output)+'-repeat.json').read_text())
+     check('recorded acquisition retention is idempotent for '+mode,not repeated['functions'] and recorded['required_contexts']==repeated['required_contexts'] and Path(str(output)+'.def').read_bytes()==Path(str(output)+'-repeat.def').read_bytes())
     (w/'existing-context.def').write_text('NATIVE_FUNCTION(native_contract_leaf, native_contract_leaf, KF_SLEEPABLE)\nNATIVE_FUNCTION(native_contract_forward, native_contract_forward, 0)\n')
     run([a.tools/'native-context-contracts',w/'native.bc',w/'native.btf',w/'existing-context.def','-',w/'existing-context-out.def',w/'existing-context.json',w/'source.json'])
     existing=json.loads((w/'existing-context.json').read_text())
@@ -155,6 +177,12 @@ def main():
     run(['llvm-extract-18','--func=source_atomic',w/'native.bc','-o',w/'sparse.bc'])
     run(['llc-18','-filetype=obj',w/'sparse.bc','-o',w/'sparse.o'])
     run([a.pahole,'--btf_encode_detached='+str(w/'sparse.btf'),w/'sparse.o'])
+    run([a.tools/'native-context-contracts',w/'native.bc',w/'sparse.btf',w/'reference-registration.def','-',w/'reference-pending.def',w/'reference-pending.json',w/'empty-source.json','--before-export','--effects=sleep','--source-catalog='+str(w/'known-reference.def')])
+    reference_pending=json.loads((w/'reference-pending.json').read_text())
+    check('recorded reference requirements survive before ABI export',
+          {row['function'] for row in reference_pending['required_contexts'] if row['require_acquire']}=={'native_recorded_reference'} and
+          all(not row['registration_permitted'] for row in reference_pending['pending_interfaces']) and
+          all(not row['prototype_ready'] and row['native_btf_id']==0 for row in reference_pending['functions']))
     pending_args=[a.tools/'native-context-contracts',w/'native.bc',w/'sparse.btf',w/'base.def','-',w/'pending.def',w/'pending.json',w/'source.json']
     run(pending_args)
     before=json.loads((w/'pending.json').read_text())

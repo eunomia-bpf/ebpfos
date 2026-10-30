@@ -236,9 +236,18 @@ __asm__(".pushsection .BTF_ids,\"a\"\n"
     check('missing verifier special table supplies no acquired return contract',
           not any(row.get('require_acquire') for row in unavailable['required_contexts']) and
           {row['native_function'] for row in unavailable['witnesses']} == selected_names)
+    (w/'empty-source.json').write_text('[]\n')
+    run([a.tools/'native-context-contracts', w/'native.bc', w/'image.o', w/'inferred.def', '-',
+         w/'context.def', w/'context.json', w/'empty-source.json', '--effects=sleep'])
+    context_rows = json.loads((w/'context.json').read_text())['required_contexts']
+    check('source context phase retains already recorded reference requirements',
+          {row['function'] for row in context_rows if row.get('require_acquire')} == acquired_names and
+          {row['function'] for row in context_rows if row.get('require_ret_null')} == nullable_names and
+          {row['function'] for row in context_rows if row.get('require_release')} == selected_names | {'native_acquire_opposite'})
+    check('context phase preserves every recorded registration flag', (w/'context.def').read_bytes() == (w/'inferred.def').read_bytes())
     before = (w / 'image.o').read_bytes()
     (w/'unapplied.o').write_bytes(before)
-    run([a.tools / 'apply-context-flags', w / 'image.o', w / 'inferred.json', w / 'applied.json'])
+    run([a.tools / 'apply-context-flags', w / 'image.o', w / 'context.json', w / 'applied.json'])
     after = (w / 'image.o').read_bytes()
     applied = json.loads((w / 'applied.json').read_text())
     expected_flags = {name: 64 | native_contexts.get(name, 0) | (2 if name in selected_names else 0)

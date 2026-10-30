@@ -117,7 +117,7 @@ int main(int argc,char **argv) {
  // from its source function. Its selected source duties still apply. This
  // only adds checks: an alias never supplies pointer or lifetime authority.
  std::map<std::string,std::vector<Function *>> sourceFunctions;
- std::set<std::string> sleepBindings,rcuBindings,releaseBindings;
+ std::set<std::string> sleepBindings,rcuBindings,releaseBindings,acquireBindings,nullableBindings;
  auto retainCatalog=[&](const List &catalog) {
   for(auto &row:catalog.directives)
    if(row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_INLINE_FUNCTION" ||
@@ -129,6 +129,8 @@ int main(int argc,char **argv) {
    if(StringRef(row.arguments.back()).contains("KF_SLEEPABLE"))sleepBindings.insert(name);
    if(StringRef(row.arguments.back()).contains("KF_RCU_PROTECTED"))rcuBindings.insert(name);
    if(StringRef(row.arguments.back()).contains("KF_RELEASE"))releaseBindings.insert(name);
+   if(StringRef(row.arguments.back()).contains("KF_ACQUIRE"))acquireBindings.insert(name);
+   if(StringRef(row.arguments.back()).contains("KF_RET_NULL"))nullableBindings.insert(name);
   }
  };
  retainCatalog(registry);
@@ -203,6 +205,13 @@ int main(int argc,char **argv) {
   bool newRcu=(declaredRcu.count(name) || (inferRcu && rcu)) && !existingRcu;
   bool existingRelease=StringRef(row.arguments.back()).contains("KF_RELEASE");
   bool newRelease=releaseBindings.count(name) && !existingRelease;
+  // Recorded reference contracts belong to this exact Native boundary.
+  // Retain them independently of source-effect selection; do not derive
+  // acquisition from source aliases, callers or an absent source body.
+  bool existingAcquire=StringRef(row.arguments.back()).contains("KF_ACQUIRE");
+  bool existingNullable=StringRef(row.arguments.back()).contains("KF_RET_NULL");
+  bool newAcquire=acquireBindings.count(name) && !existingAcquire;
+  bool newNullable=nullableBindings.count(name) && !existingNullable;
   if(newSleep || existing)sleepableNames.insert(name);
   if(!inferSleep && positive && !existing && !declaredSleep.count(name))++deferredSleep;
   if(newSleep) {
@@ -210,12 +219,16 @@ int main(int argc,char **argv) {
   }
   if(newRcu){row.arguments.back()+=" | KF_RCU_PROTECTED";++addedRcu;}
   if(newRelease){row.arguments.back()+=" | KF_RELEASE";++addedRelease;}
-  if(newSleep || newRcu || newRelease)entries.push_back(json::Object{{"function",name},
-      {"add_sleepable",newSleep},{"add_rcu_protected",newRcu},{"add_release",newRelease},
+  if(newAcquire)row.arguments.back()+=" | KF_ACQUIRE";
+  if(newNullable)row.arguments.back()+=" | KF_RET_NULL";
+  if(newSleep || newRcu || newRelease || newAcquire || newNullable)entries.push_back(json::Object{{"function",name},
+      {"add_sleepable",newSleep},{"add_rcu_protected",newRcu},{"add_release",newRelease},{"add_acquire",newAcquire},{"add_ret_null",newNullable},
       {"native_btf_id",ready?ids[0]:0},{"prototype_ready",ready}});
-  if(existing || newSleep || existingRcu || newRcu || existingRelease || newRelease)requiredContexts.push_back(json::Object{{"function",name},
+  if(existing || newSleep || existingRcu || newRcu || existingRelease || newRelease ||
+     existingAcquire || newAcquire || existingNullable || newNullable)requiredContexts.push_back(json::Object{{"function",name},
       {"require_sleepable",existing || newSleep},{"require_rcu_protected",existingRcu || newRcu},
-      {"require_release",existingRelease || newRelease}});
+      {"require_release",existingRelease || newRelease},{"require_acquire",existingAcquire || newAcquire},
+      {"require_ret_null",existingNullable || newNullable}});
   if(sites.count(name))linked.push_back(json::Object{{"function",name},{"static_call_sites",sites[name]},
       {"rcu",rcu?"source_requires_rcu":existingRcu?"existing_rcu_protected":"unproven"},
       {"sleepability",newSleep?"source_may_sleep":existing?"existing_sleepable":positive?"source_candidate_not_applied":"unproven"}});

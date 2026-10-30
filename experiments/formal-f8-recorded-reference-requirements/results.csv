@@ -1,0 +1,6 @@
+check,verdict,seconds,evidence
+baseline-complete-requirements,expected-missing-recorded-reference,,results/verifier-recorded-reference-requirements/before.log
+production-context-build,pass,,results/verifier-recorded-reference-requirements/build-context.log
+static-guest-tool-build,pass,,results/verifier-recorded-reference-requirements/build-static.log
+focused-context-and-reference-units,pass,1.39,results/verifier-recorded-reference-requirements/unit-final.log
+kvm-context-before-application,pass,11.68,results/verifier-recorded-reference-requirements/kvm.log
