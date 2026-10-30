@@ -2964,7 +2964,8 @@
     "owner_descriptors": false,
     "host": ".........                                                                [100%]\n9 passed in 92.08s (0:01:32)",
     "field_regressions": {
-      "status": "running",
+      "status": "passed",
+      "summary": "............................................                             [100%]\n44 passed in 332.52s (0:05:32)",
       "log": "/workspaces/repository/results/v-l5-owner-discovery/fields04.log"
     },
     "initial_host": ".....................                                                    [100%]\n21 passed in 120.51s (0:02:00)",
@@ -2981,9 +2982,23 @@
       "seconds": 1695.3575552860275
     },
     "make_test": {
-      "status": "running",
-      "pid": 3720210,
-      "log": "/var/tmp/ebpfos-v-l5-owner-discovery/make-test04.log"
+      "command": [
+        "make",
+        "-j2",
+        "test",
+        "PYTHON=/workspaces/verify3-inputs/test-venv/bin/python",
+        "LIT_JOBS=4",
+        "LIT=env -u PYTEST_ADDOPTS /workspaces/verify3-inputs/test-venv/bin/python -c 'from lit.main import main; main()'"
+      ],
+      "rc": 0,
+      "seconds": 1489.584023995325,
+      "summaries": [
+        "================ 1881 passed, 47 skipped in 1453.67s (0:24:13) =================",
+        "Testing Time: 1487.99s",
+        "Total Discovered Tests: 562",
+        "Unsupported: 198 (35.23%)",
+        "Passed     : 364 (64.77%)"
+      ]
     },
     "diagnostics": {
       "unaccounted_view": "initial type-level coverage accepted an unnamed direct record access without relocation; negative regression now routes that scope to the owned epoch; no unsafe guest run",
@@ -3048,6 +3063,22 @@
         "seconds": 3137.1685075871646
       },
       "reason": "six libbpf builds saw BPF_BTF_SOURCE undefined during shared UAPI changes; current headers agree and configured helpers pass; old multiply test expected frontend refusal; profile object lacked BTF while concurrent LIT runs shared output; test directories now separate"
+    },
+    "integration_retry": {
+      "previous": {
+        "command": [
+          "make",
+          "-j2",
+          "test",
+          "PYTHON=/workspaces/verify3-inputs/test-venv/bin/python",
+          "LIT_JOBS=4",
+          "LIT=env -u PYTEST_ADDOPTS /workspaces/verify3-inputs/test-venv/bin/python -c 'from lit.main import main; main()'"
+        ],
+        "rc": 2,
+        "seconds": 1557.5479518584907
+      },
+      "focused": ".                                                                        [100%]\n1 passed in 33.86s",
+      "reason": "collected old Native-storage test expected refusal; current production compiler emits an unresolved native symbol relocation and updated focused test passes; V made no storage compiler change"
     }
   }
 }
