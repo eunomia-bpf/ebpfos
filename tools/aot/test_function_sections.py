@@ -56,7 +56,7 @@ def test_lto_splits_explicit_kernel_function_section_families(tmp_path):
     assert placements=={f'f{i}':section+f'.f{i}' for i,section in enumerate(families)}
     for _, _, section, start, _ in image.functions():
         code = image.sections[section].data[start:]
-        assert code.startswith(b'\x0f\x1f\x44\x00\x08')
+        assert not code.startswith(b'\x0f\x1f\x44\x00\x08')
     main=tmp_path/'main.c'
     main.write_text('\n'.join(f'extern unsigned long f{i}(unsigned long);' for i in range(len(families)))+
         '\nint main(void){for(unsigned long x=0;x<4096;x++){'+
@@ -65,7 +65,7 @@ def test_lto_splits_explicit_kernel_function_section_families(tmp_path):
     subprocess.run([tmp_path/'check'],check=True)
 
 
-def test_reservations_include_uninstrumented_weak_and_naked_definitions(tmp_path):
+def test_sections_do_not_pad_uninstrumented_weak_and_naked_definitions(tmp_path):
     plugin = build('../aot/function_sections.cpp', plugin=True)
     source = tmp_path/'entries.c'
     source.write_text('''
@@ -85,7 +85,7 @@ __attribute__((naked)) void naked_entry(void){__asm__("ret");}
             if landing:
                 assert code.startswith(b'\xf3\x0f\x1e\xfa')
                 code = code[4:]
-            assert code.startswith(b'\x0f\x1f\x44\x00\x08')
+            assert not code.startswith(b'\x0f\x1f\x44\x00\x08')
 
 
 def test_lto_renamed_local_functions_get_distinct_init_sections(tmp_path):
@@ -115,7 +115,7 @@ def test_lto_renamed_local_functions_get_distinct_init_sections(tmp_path):
     subprocess.run([tmp_path/'check'], check=True)
 
 
-def test_entry_reservation_preserves_pre_symbol_call_padding(tmp_path):
+def test_section_placement_preserves_original_pre_symbol_call_padding(tmp_path):
     plugin = build('../aot/function_sections.cpp', plugin=True)
     source = tmp_path/'prefix.c'
     source.write_text('long public_entry(long x){return x+1;}')
@@ -125,4 +125,4 @@ def test_entry_reservation_preserves_pre_symbol_call_padding(tmp_path):
     image = ELF(obj)
     _, _, section, start, _ = next(image.functions())
     assert start == 16
-    assert image.sections[section].data[start:].startswith(b'\x0f\x1f\x44\x00\x08')
+    assert not image.sections[section].data[start:].startswith(b'\x0f\x1f\x44\x00\x08')

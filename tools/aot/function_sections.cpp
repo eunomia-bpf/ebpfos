@@ -19,11 +19,6 @@ struct InitSections : PassInfoMixin<InitSections> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
     for (Function &F : M) {
       if (F.isDeclaration()) continue;
-      // Reserve bytes independently of tracing, ABI and section lifetime.
-      // LLVM emits and relaxes the entry instruction; the entry link checks
-      // the resulting code and replacement contract at publication time.
-      // Keep any pre-symbol CFI/call padding unchanged.
-      F.addFnAttr("patchable-function-entry", "5");
       StringRef section = F.getSection();
       for (StringRef family : {".init.text.nofill", ".text", ".init.text", ".ref.text",
               ".exit.text", ".noinstr.text", ".sched.text", ".spinlock.text",
