@@ -95,8 +95,15 @@ transfer, while arithmetic results stay unknown. Only proved branch truth
 removes an edge; unknown values retain paths. Field-store value/result metadata
 remains delegated to F7 ranges, while updates used as control keep their
 operator and operands in the source protocol.
-Integer copies confer no resource ownership. Assembly memory protocols,
-memory-backed flags and unbound scalar-entry relations remain unproved.
+Integer copies confer no resource ownership. A typed pointer-use footprint
+closes direct scalar accesses and forwarding over available source calls.
+Only proved private mutable automatic storage can retain facts through those
+memory parameters; callee setup preserves the caller's aliased object, and
+source writes update its value. Bare pointer arguments receive no private
+memory premise. Opaque/escaping/unknown syntax, incompatible types or domains
+and volatile uses remain unknown. This does not establish memory bounds or
+reference lifetime. Assembly memory protocols, general memory-backed flags
+and unbound scalar-entry relations remain unproved.
 Unsupported assembly stays unresolved. Missing source-point
 evidence stays unresolved. The producer chooses no code tier.
 

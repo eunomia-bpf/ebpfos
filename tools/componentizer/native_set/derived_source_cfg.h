@@ -28,12 +28,14 @@ inline std::string location(ASTContext &c,SourceLocation loc) {
 }
 inline J::Object type(ASTContext &c,QualType t) {
  J::Object out{{"c_type",t.getCanonicalType().getAsString()},
-  {"pointer",t->isPointerType()},{"integer",t->isIntegerType()},{"signed",t->isSignedIntegerType()},{"boolean",t->isBooleanType()}};
+  {"unqualified",t.getCanonicalType().getUnqualifiedType().getAsString()},{"address_space",int64_t(t.getAddressSpace())},
+  {"pointer",t->isPointerType()},{"integer",t->isIntegerType()},{"signed",t->isSignedIntegerType()},{"boolean",t->isBooleanType()},{"volatile",t.isVolatileQualified()},{"const",t.isConstQualified()}};
  if(t->isIntegerType())out["value_bits"]=int64_t(c.getIntWidth(t));
  QualType value=t;unsigned depth=0;while(value->isPointerType()){++depth;value=value->getPointeeType();}
  out["pointer_depth"]=depth;
  if(t->isPointerType()) {
   auto pointee=t->getPointeeType();
+  if(pointee->isIntegerType())out["scalar_pointee"]=type(c,pointee);
   if(!pointee->isIncompleteType() && !pointee->isFunctionType() && !pointee->isVoidType() && !pointee->isVariablyModifiedType())
    out["pointee_bits"]=int64_t(c.getTypeSize(pointee));
  }
@@ -358,7 +360,7 @@ class PointerValues : public SourceWalk {
  std::map<const Stmt *,Point> points;
  std::set<const Stmt *> ambiguous;
  std::map<const VarDecl *,Point> initializers;
- std::set<const VarDecl *> repeated,unsafe,scalars,scalarUnsafe;
+ std::set<const VarDecl *> repeated,unsafe,scalars,scalarUnsafe,scalarAddresses;
  void visitDecl(Decl *d)override {
   if(auto *v=dyn_cast<VarDecl>(d);v && v->getDeclContext()==owner && v->getType()->isIntegerType())scalars.insert(v);
  }
@@ -383,7 +385,10 @@ class PointerValues : public SourceWalk {
     if(isa_and_nonnull<ParenExpr>(parent)){node=parent;continue;}
     if(auto *cast=dyn_cast_or_null<ImplicitCastExpr>(parent))safe=cast->getCastKind()==CK_LValueToRValue;
     if(auto *b=dyn_cast_or_null<BinaryOperator>(parent))safe=b->isAssignmentOp() && b->getLHS()==node;
-    if(auto *u=dyn_cast_or_null<UnaryOperator>(parent))safe=u->isIncrementDecrementOp();
+    if(auto *u=dyn_cast_or_null<UnaryOperator>(parent)) {
+     safe=u->isIncrementDecrementOp();
+     if(u->getOpcode()==UO_AddrOf){scalarAddresses.insert(v);safe=true;}
+    }
     if(isa_and_nonnull<GCCAsmStmt>(parent))safe=true; // explicit output stores are retained
     if(auto *trait=dyn_cast_or_null<UnaryExprOrTypeTraitExpr>(parent))safe=!trait->getTypeOfArgument()->isVariablyModifiedType();
     break;
@@ -448,7 +453,9 @@ public:
      v->getLocation(),v->getType(),VK_LValue);
    bool trackable=!v->hasGlobalStorage() && !v->getType().isVolatileQualified() &&
     !v->hasAttr<AsmLabelAttr>() && !v->hasAttr<CleanupAttr>() && !scalarUnsafe.count(v);
-   variables.push_back(J::Object{{"value",value(context,reference,owner)},{"trackable",trackable}});
+   variables.push_back(J::Object{{"value",value(context,reference,owner)},
+    {"trackable",trackable && !scalarAddresses.count(v)},
+    {"address_trackable",trackable && scalarAddresses.count(v) && !v->getType().isConstQualified()}});
   }
   return variables;
  }

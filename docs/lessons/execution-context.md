@@ -389,3 +389,14 @@ scalar path. Arithmetic values remain unknown. Unused field result metadata
 must not pin values delegated to F7 range checks; a result used by source
 control must retain its operator and operands. Paired projection controls
 cover both cases. Guest checks execute generated metadata, not update bodies.
+
+The [private flag-memory controls](../../experiments/formal-f8-private-flag-memory/analysis.md)
+find a missing relation across source helpers taking an automatic integer's
+address. Stable pointer bits alone do not prove no capture. Close typed
+source access/forwarding footprints and revoke them for opaque, escaping,
+unknown or incompatible uses. Match actual scalar type, precision, storage
+and address domain; equal size is insufficient. Aliased helper arguments
+must name the same caller object, and frame setup must not clear borrowed
+storage. Keep bare pointer memory unknown. An available helper's real store
+replaces the saved value; it is not a read-only promise. Guest checks execute
+metadata, and bounds/reference lifetime remain separate obligations.

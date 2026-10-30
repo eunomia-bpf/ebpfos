@@ -130,14 +130,17 @@ inline bool resourceStorageMayOverlap(const ResourceStorage &a,const ResourceSto
 }
 // Scalar cells describe copied integer values, never caller-owned resources.
 // Scopes distinguish source invocations while analysis composes their graphs.
-inline J::Value scalarExpression(const J::Value &v,const std::string &scope,bool prefix=false) {
- if(auto *a=v.getAsArray()){J::Array out;for(auto &x:*a)out.push_back(scalarExpression(x,scope,prefix));return out;}
+inline J::Value scalarExpression(const J::Value &v,const std::string &scope,bool prefix=false,const std::map<std::string,std::string> *aliases=nullptr) {
+ if(auto *a=v.getAsArray()){J::Array out;for(auto &x:*a)out.push_back(scalarExpression(x,scope,prefix,aliases));return out;}
  auto *o=v.getAsObject();if(!o)return J::Value(v);J::Object out;
- for(auto &[key,x]:*o)out[key]=scalarExpression(x,scope,prefix);
+ for(auto &[key,x]:*o)out[key]=scalarExpression(x,scope,prefix,aliases);
  auto root=o->getString("root").value_or("");
  if(root=="argument" || root=="local" || root=="call_result" || root=="scalar_read" || root=="scalar_update" || root=="scalar_return")
   out["scalar_scope"]=prefix?scope+o->getString("scalar_scope").value_or("").str():scope;
- if(prefix && root=="scalar_cell")if(auto cell=o->getString("cell"))out["cell"]=scope+cell->str();
+ if(prefix && root=="scalar_cell")if(auto cell=o->getString("cell")) {
+  auto found=aliases?aliases->find(cell->str()):std::map<std::string,std::string>::const_iterator{};
+  out["cell"]=aliases && found!=aliases->end()?found->second:scope+cell->str();
+ }
  return std::move(out);
 }
 inline std::string scalarCell(const J::Value &v) {
@@ -153,10 +156,48 @@ inline std::string scalarCell(const J::Value &v) {
  if(root=="scalar_return")return scope->str()+"/return";
  return {};
 }
-struct ScalarType {unsigned bits=0;bool sign=false,boolean=false;};
+struct ScalarType {unsigned bits=0;bool sign=false,boolean=false;unsigned storageBits=0;bool borrowed=false;std::string memoryKind={};unsigned addressSpace=0;};
 inline ScalarType scalarType(const J::Object *t) {
  if(!t || !t->getBoolean("integer").value_or(false))return {};
- auto bits=t->getInteger("value_bits");if(!bits)bits=t->getInteger("bits");return {bits && *bits>0?unsigned(*bits):0,t->getBoolean("signed").value_or(false),t->getBoolean("boolean").value_or(false)};
+ auto bits=t->getInteger("value_bits");if(!bits)bits=t->getInteger("bits");return {bits && *bits>0?unsigned(*bits):0,t->getBoolean("signed").value_or(false),t->getBoolean("boolean").value_or(false),unsigned(t->getInteger("bits").value_or(0)),false,t->getString("unqualified").value_or("").str(),unsigned(t->getInteger("address_space").value_or(0))};
+}
+inline ScalarType pointedScalar(const J::Object *type) {
+ auto *p=type?type->getObject("scalar_pointee"):nullptr;
+ return p && !p->getBoolean("volatile").value_or(false)?scalarType(p):ScalarType{};
+}
+inline bool sameScalarStorage(ScalarType a,ScalarType b) {
+ return a.bits && a.bits==b.bits && a.storageBits && a.storageBits==b.storageBits && a.boolean==b.boolean &&
+  !a.memoryKind.empty() && a.memoryKind==b.memoryKind && a.addressSpace==b.addressSpace;
+}
+inline std::string scalarOrigin(const J::Value &v) {
+ auto *o=v.getAsObject();auto *t=o?o->getObject("type"):nullptr;
+ if(!t || !t->getBoolean("integer").value_or(false))return {};
+ if(o->getString("root")=="local")if(auto id=o->getInteger("declaration_id"))return "local:"+std::to_string(*id);
+ if(o->getString("root")=="argument")if(auto id=o->getInteger("index"))return "value_arg:"+std::to_string(*id);
+ return {};
+}
+inline std::string directPointerOrigin(const J::Value &v) {
+ auto *o=v.getAsObject();auto *t=o?o->getObject("type"):nullptr;if(!t || !t->getBoolean("pointer").value_or(false))return {};
+ if(o->getString("root")=="argument")if(auto id=o->getInteger("index"))return "pointer:"+std::to_string(*id);
+ if(o->getString("root")=="unary" && o->getString("operation")=="&")if(auto *value=o->get("operand"))return scalarOrigin(*value);
+ return {};
+}
+inline std::set<std::string> pointerOrigins(const J::Value &v) {
+ std::set<std::string> found;
+ std::function<void(const J::Value &)> visit=[&](const J::Value &value) {
+  if(auto *a=value.getAsArray()){for(auto &x:*a)visit(x);return;}
+  auto *o=value.getAsObject();if(!o || o->getString("root")=="scalar_read")return;
+  auto origin=directPointerOrigin(value);if(!origin.empty())found.insert(origin);
+  for(auto &[key,x]:*o)if(key!="type")visit(x);
+ };
+ visit(v);return found;
+}
+inline bool opaquePointerValue(const J::Value &v) {
+ if(auto *a=v.getAsArray()){for(auto &x:*a)if(opaquePointerValue(x))return true;return false;}
+ auto *o=v.getAsObject();if(!o || o->getString("root")=="scalar_read")return false;
+ if(o->getString("root")=="unknown" && o->getString("expression") && !o->getString("constant"))return true;
+ for(auto &[key,x]:*o)if(key!="type" && opaquePointerValue(x))return true;
+ return false;
 }
 struct ScalarAssignment {
  unsigned block;size_t action;std::string target;J::Value value;
@@ -168,6 +209,7 @@ struct ResourceSummary {
  std::map<unsigned,J::Value> predicates;
  std::map<unsigned,std::vector<std::pair<unsigned,bool>>> conditionEdges;
  std::vector<std::string> parameters;
+ std::map<unsigned,std::string> memoryParameters;
  std::string returned;
  ResourceFlow flow;
  std::vector<ResourceBlock> blocks;
@@ -183,6 +225,100 @@ class SourceResources {
  std::function<std::vector<size_t>(size_t,const J::Object &)> resolve;
  std::vector<unsigned> status;
  std::vector<ResourceSummary> summaries;
+ std::vector<std::set<unsigned>> memoryPointers;
+ // A source pointer footprint proves only typed direct accesses/forwarding.
+ // Unknown calls, casts, publication and incompatible accesses revoke it.
+ std::set<std::string> memoryEscapes(size_t owner) {
+  std::set<std::string> bad;auto *cfg=functions[owner].source->getObject("derived_cfg");
+  auto *blocks=cfg?cfg->getArray("blocks"):nullptr;if(!blocks)return bad;
+  auto bindings=resourceBindings(*cfg);bool opaque=false;
+  auto forbid=[&](const J::Value &v){auto bound=bindResource(v,nullptr,&bindings);opaque |= opaquePointerValue(bound);auto origins=pointerOrigins(bound);bad.insert(origins.begin(),origins.end());};
+  auto all=[&] {
+   for(auto index:memoryPointers[owner])bad.insert("pointer:"+std::to_string(index));
+   if(auto *variables=cfg->getArray("scalar_variables"))for(auto &v:*variables)if(auto *o=v.getAsObject())
+    if(auto *value=o->get("value")){auto origin=scalarOrigin(*value);if(!origin.empty())bad.insert(origin);}
+  };
+  for(auto &v:*blocks)if(auto *b=v.getAsObject())if(auto *events=b->getArray("events"))for(auto &v:*events)if(auto *e=v.getAsObject()) {
+   auto op=e->getString("operation");
+   if(op=="load" || op=="store")if(auto *address=e->get("address")) {
+    auto *raw=address->getAsObject();auto *rt=raw?raw->getObject("type"):nullptr;
+    bool pointerRead=op=="load" && rt && rt->getBoolean("pointer").value_or(false) &&
+      (raw->getString("root")=="argument" || raw->getString("root")=="local");
+    auto bound=bindResource(*address,nullptr,&bindings);auto *o=bound.getAsObject();bool direct=false;
+    if(o && o->getString("root")=="unary" && o->getString("operation")=="*")if(auto *pointer=o->get("operand")) {
+     auto *p=pointer->getAsObject();auto *type=p?p->getObject("type"):nullptr;
+     direct=!directPointerOrigin(*pointer).empty() && sameScalarStorage(pointedScalar(type),scalarType(o->getObject("type"))) &&
+      !o->getObject("type")->getBoolean("volatile").value_or(false);
+    }
+    if(!pointerRead && !direct) {
+     auto *t=o?o->getObject("type"):nullptr;
+     bool directScalar=o && t && t->getBoolean("integer").value_or(false) &&
+      (o->getString("root")=="local" || o->getString("root")=="argument" || o->getString("root")=="global");
+     if(!directScalar && pointerOrigins(bound).empty())opaque=true;
+     forbid(bound);
+    }
+   }
+   if(op=="store") {
+    if(auto *value=e->get("value"))forbid(*value);
+    if(auto *value=e->get("updated_value"))forbid(*value);
+   }
+   if(op=="initialize")if(auto *value=e->get("value")) {
+    auto *t=e->getObject("type");
+    if(!(t && t->getBoolean("pointer").value_or(false) && e->getBoolean("stable_pointer").value_or(false)))forbid(*value);
+   }
+   if(op=="return")if(auto *value=e->get("value"))forbid(*value);
+   if(op=="call")if(auto *actuals=e->getArray("arguments")) {
+    auto targets=resolve(owner,*e);
+    for(size_t j=0;j<actuals->size();j++) {
+     auto bound=bindResource((*actuals)[j],nullptr,&bindings);opaque |= opaquePointerValue(bound);auto origins=pointerOrigins(bound);if(origins.empty())continue;
+     auto *a=bound.getAsObject();bool safe=false;
+     if(targets.size()==1 && !directPointerOrigin(bound).empty() && memoryPointers[targets[0]].count(j)) {
+      auto *target=functions[targets[0]].source->getObject("derived_cfg");auto *parameters=target?target->getArray("parameters"):nullptr;
+      auto *p=parameters && j<parameters->size()?(*parameters)[j].getAsObject():nullptr;
+      safe=sameScalarStorage(pointedScalar(a?a->getObject("type"):nullptr),pointedScalar(p));
+     }
+     if(!safe)bad.insert(origins.begin(),origins.end());
+    }
+   }
+   if(op=="implicit_cleanup" || (op=="assembly" && !e->getBoolean("context_preserved").value_or(false) && !e->getString("irq_effect")))all();
+  }
+  if(opaque)all();
+  return bad;
+ }
+ void deriveMemoryPointers() {
+  memoryPointers.resize(functions.size());
+  for(size_t i=0;i<functions.size();i++) {
+   auto *cfg=functions[i].source->getObject("derived_cfg");if(!cfg || !cfg->getBoolean("complete").value_or(false))continue;
+   if(auto *parameters=cfg->getArray("parameters"))for(size_t j=0;j<parameters->size();j++)if(auto *p=(*parameters)[j].getAsObject())
+    if(p->getBoolean("stable_pointer").value_or(false) && pointedScalar(p).bits)memoryPointers[i].insert(j);
+  }
+  bool changed=true;
+  while(changed) {
+   changed=false;
+   for(size_t i=0;i<functions.size();i++) {
+    auto bad=memoryEscapes(i);auto before=memoryPointers[i];
+    for(auto index:before)if(bad.count("pointer:"+std::to_string(index))){memoryPointers[i].erase(index);changed=true;}
+   }
+  }
+ }
+ std::string memoryAddress(size_t owner,const J::Value &address,const ResourceBindings &bindings) {
+  auto bound=bindResource(address,nullptr,&bindings);auto direct=scalarCell(scalarExpression(bound,functions[owner].id));
+  if(!direct.empty())return direct;
+  auto *o=bound.getAsObject();
+  if(o && o->getString("root")=="unary" && o->getString("operation")=="*")if(auto *v=o->getObject("operand"))
+   if(v->getString("root")=="argument")if(auto index=v->getInteger("index"))
+    if(*index>=0 && memoryPointers[owner].count(*index) &&
+       sameScalarStorage(pointedScalar(v->getObject("type")),scalarType(o->getObject("type"))))
+     return functions[owner].id+"/memory:"+std::to_string(*index);
+  return {};
+ }
+ std::string pointedCell(size_t owner,const J::Value &pointer,const ResourceBindings &bindings) {
+  auto bound=bindResource(pointer,nullptr,&bindings);auto *o=bound.getAsObject();if(!o)return {};
+  if(o->getString("root")=="unary" && o->getString("operation")=="&")if(auto *value=o->get("operand"))return memoryAddress(owner,*value,bindings);
+  if(o->getString("root")=="argument")if(auto index=o->getInteger("index"))
+   if(*index>=0 && memoryPointers[owner].count(*index))return functions[owner].id+"/memory:"+std::to_string(*index);
+  return {};
+ }
  ResourceAction action(ResourceSummary &s,llvm::StringRef operation,const J::Value &resource,
                        const std::string &unit) {
   auto scoped=scopedResource(resource,unit);auto name=resourceIdentity(scoped,unit);
@@ -220,16 +356,22 @@ class SourceResources {
    auto assign=[&](const std::string &target,J::Value value) {
     if(!target.empty())s.scalarAssignments.push_back({block.id,block.actions.size(),target,std::move(value)});
    };
-   for(auto &[cell,type]:callee.scalarTypes) {
+   std::map<std::string,std::string> aliases;
+   if(auto *args=e.getArray("arguments"))for(auto &[parameter,cell]:callee.memoryParameters)if(parameter<args->size()) {
+    auto target=pointedCell(owner,(*args)[parameter],bindings);auto found=s.scalarTypes.find(target);
+    if(found!=s.scalarTypes.end() && sameScalarStorage(found->second,callee.scalarTypes.at(cell)))aliases[cell]=target;
+   }
+   auto renamed=[&](const std::string &cell){auto a=aliases.find(cell);return a==aliases.end()?prefix+cell:a->second;};
+   for(auto &[cell,type]:callee.scalarTypes)if(!aliases.count(cell)) {
     s.scalarTypes.emplace(prefix+cell,type);assign(prefix+cell,nullptr);
    }
    auto *scalarActuals=e.getArray("arguments");
    if(scalarActuals)for(size_t i=0;i<callee.parameters.size() && i<scalarActuals->size();i++)
     if(!callee.parameters[i].empty())assign(prefix+callee.parameters[i],scalarExpression((*scalarActuals)[i],functions[owner].id));
    for(auto &a:callee.scalarAssignments)if(ids.count(a.block))
-    s.scalarAssignments.push_back({ids.at(a.block),a.action,prefix+a.target,scalarExpression(a.value,prefix,true)});
+    s.scalarAssignments.push_back({ids.at(a.block),a.action,renamed(a.target),scalarExpression(a.value,prefix,true,&aliases)});
    for(auto &[id,predicate]:callee.predicates)if(ids.count(id))
-    s.predicates.emplace(ids.at(id),scalarExpression(predicate,prefix,true));
+    s.predicates.emplace(ids.at(id),scalarExpression(predicate,prefix,true,&aliases));
    for(auto &[id,edges]:callee.conditionEdges)if(ids.count(id))for(auto [next,truth]:edges)
     s.conditionEdges[ids.at(id)].push_back({ids.at(next),truth});
    auto successors=std::move(block.successors);
@@ -276,7 +418,7 @@ class SourceResources {
  }
 public:
  SourceResources(const std::vector<SourceResourceFunction> &f,
-  std::function<std::vector<size_t>(size_t,const J::Object &)> r):functions(f),resolve(std::move(r)),status(f.size()),summaries(f.size()){}
+  std::function<std::vector<size_t>(size_t,const J::Object &)> r):functions(f),resolve(std::move(r)),status(f.size()),summaries(f.size()){deriveMemoryPointers();}
  void deriveInterruptSharing() {
   // Context use is independent of a complete effect summary: an unresolved
   // or recursive Native body can still have a known lock access. Close its
@@ -350,14 +492,21 @@ public:
   }
   auto bindings=resourceBindings(*cfg);
   s.entry=cfg->getInteger("entry").value_or(-1);
+  auto escaped=memoryEscapes(index);
   if(auto *variables=cfg->getArray("scalar_variables"))for(auto &v:*variables)
-   if(auto *o=v.getAsObject();o && o->getBoolean("trackable").value_or(false))if(auto *value=o->get("value")) {
+   if(auto *o=v.getAsObject())if(auto *value=o->get("value"))
+    if(o->getBoolean("trackable").value_or(false) ||
+      (o->getBoolean("address_trackable").value_or(false) && !escaped.count(scalarOrigin(*value)))) {
     auto expression=scalarExpression(*value,f.id);auto cell=scalarCell(expression);
     auto *e=expression.getAsObject();auto type=scalarType(e?e->getObject("type"):nullptr);
     if(!cell.empty() && type.bits)s.scalarTypes.emplace(cell,type);
    }
   if(auto *parameters=cfg->getArray("parameters"))for(size_t i=0;i<parameters->size();i++) {
    auto cell=f.id+"/arg:"+std::to_string(i);s.parameters.push_back(s.scalarTypes.count(cell)?cell:"");
+   if(memoryPointers[index].count(i)) {
+    auto type=pointedScalar((*parameters)[i].getAsObject());type.borrowed=true;
+    auto memory=f.id+"/memory:"+std::to_string(i);s.scalarTypes.emplace(memory,type);s.memoryParameters[i]=memory;
+   }
   }
   auto returned=scalarType(cfg->getObject("return_type"));
   if(returned.bits){s.returned=f.id+"/return";s.scalarTypes.emplace(s.returned,returned);}
@@ -400,11 +549,13 @@ public:
      auto result=scalarExpression(*e->get("result"),f.id);auto cell=scalarCell(result);
      auto *object=result.getAsObject();auto type=scalarType(object?object->getObject("type"):nullptr);
      if(!cell.empty() && type.bits) {
-      s.scalarTypes.emplace(cell,type);assign(cell,scalarExpression(*e->get("address"),f.id));
+      s.scalarTypes.emplace(cell,type);
+      auto memory=memoryAddress(index,*e->get("address"),bindings);
+      assign(cell,s.scalarTypes.count(memory)?J::Value(J::Object{{"root","scalar_cell"},{"cell",memory}}):scalarExpression(*e->get("address"),f.id));
      }
     }
     if(op=="store" && e->get("address")) {
-     auto cell=scalarCell(scalarExpression(*e->get("address"),f.id));
+     auto cell=memoryAddress(index,*e->get("address"),bindings);
      auto *stored=e->getString("assignment")=="="?e->get("value"):e->get("updated_value");
      assign(cell,stored?scalarExpression(*stored,f.id):J::Value(nullptr));
      if(auto *value=e->get("result")) {

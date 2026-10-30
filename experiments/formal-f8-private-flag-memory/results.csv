@@ -1,0 +1,7 @@
+check,verdict,seconds,evidence,scope
+baseline direct memory helper,missing relation reproduced,1.69,results/verifier-f8-private-flag-memory/before.log,Unchanged C checker rejects different returns
+known and unknown pointer diagnostics,scoped outcomes retained,,results/verifier-f8-private-flag-memory/negative-diagnostic.log,Known source zero write changes value; opaque/returned/partial/volatile relations remain unproved
+final source and summary builds,pass,,results/verifier-f8-private-flag-memory/build-source-footprint.log;results/verifier-f8-private-flag-memory/build-effects-footprint.log,Existing shared commands; earlier intermediate builds retained
+focused source/context units,pass,9.77,results/verifier-f8-private-flag-memory/unit-final.log,Private helper/forwarding/nested/alias cases; actual source writes; opaque/returned/generic/type/width/volatile negatives; unbound memory; unchanged LLVM
+existing Lean models,pass,,results/verifier-f8-private-flag-memory/lean.log,Core.ContextTyping and Core.DerivedResources unchanged; no new correspondence theorem
+generated private-memory and existing contracts in KVM,pass,34.18,results/verifier-f8-private-flag-memory/kvm.log,Unchanged C metadata checker; positive and negative memory helper plus existing context controls; no source/BPF/physical IRQ execution

@@ -1211,10 +1211,33 @@ void compound_field(struct flags_record *p) { p->flags &= 512; }
 void arithmetic_field(struct flags_record *p) { p->flags += 1; }
 void increment_field(struct flags_record *p) { p->flags++; }
 void decrement_field(struct flags_record *p) { --p->flags; }
+void write_word(unsigned long *slot) { *slot=snapshot(); asm volatile("cli" ::: "memory"); }
+void read_word_restore(const unsigned long *slot) { if(*slot & 512) asm volatile("sti" ::: "memory"); }
+void forward_word(unsigned long *slot) { unsigned long *alias=slot; write_word(alias); }
+void memory_restore(void) { unsigned long flags; write_word(&flags); read_word_restore(&flags); }
+void memory_forwarded(void) { unsigned long flags; unsigned long *alias=&flags; forward_word(alias); read_word_restore(alias); }
+void memory_nested(void) { unsigned long first; unsigned long second; write_word(&first); write_word(&second); read_word_restore(&second); read_word_restore(&first); }
+void memory_lock_restore(void) { unsigned long flags; write_word(&flags); hold(&flag_guard); drop(&flag_guard); read_word_restore(&flags); }
+extern void opaque_word(unsigned long *slot, struct raw_spinlock *guard) __attribute__((btf_decl_tag("context_require:guard")));
+void memory_opaque(void) { unsigned long flags; write_word(&flags); hold(&flag_guard); opaque_word(&flags,&flag_guard); drop(&flag_guard); read_word_restore(&flags); }
+unsigned long *return_word(unsigned long *p) { return p; }
+void memory_return_escape(void) { unsigned long flags; write_word(&flags); return_word(&flags); read_word_restore(&flags); }
+void partial_word(unsigned *slot) { *slot=0; }
+void memory_partial(void) { unsigned long flags; write_word(&flags); partial_word((unsigned *)&flags); read_word_restore(&flags); }
+void volatile_word(volatile unsigned long *slot) { *slot=snapshot(); asm volatile("cli" ::: "memory"); }
+void memory_volatile(void) { unsigned long flags; volatile_word(&flags); read_word_restore(&flags); }
+void copy_word(unsigned long *dst, const unsigned long *src) { *dst=*src; }
+void memory_same_alias(void) { unsigned long flags; write_word(&flags); copy_word(&flags,&flags); read_word_restore(&flags); }
+void different_word(unsigned long long *slot) { *slot=0; }
+void memory_wrong_type(void) { unsigned long flags; write_word(&flags); different_word(&flags); read_word_restore(&flags); }
+unsigned long *generic_word(unsigned long *p) { return _Generic(p, unsigned long *: p); }
+void memory_generic_escape(void) { unsigned long flags; write_word(&flags); hold(&flag_guard); opaque_word(generic_word(&flags),&flag_guard); drop(&flag_guard); read_word_restore(&flags); }
 int flag_handler(int irq, void *data) { hold(&flag_guard); drop(&flag_guard); return 0; }
 void flag_registration(void) { request_irq(1,flag_handler,0,"flags",0); }
 struct file_operations { void (*a)(void),(*b)(void),(*c)(void),(*d)(void),(*e)(struct flags_record *),(*f)(void),(*g)(void),(*h)(void),(*i)(void),(*j)(void),(*k)(void),(*l)(void),(*m)(void),(*n)(void),(*o)(void),(*p)(void),(*q)(void),(*r)(void),(*s)(void),(*t)(void),(*u)(void),(*v)(void),(*w)(void),(*x)(void),(*y)(void),(*z)(void),(*aa)(void),(*ab)(void); };
 const struct file_operations flag_operations = { task_read, still_enabled, no_irq_grant, protected_read, read_field, conditional_restore, helper_restore, copied_restore, nested_restore, boolean_restore, loop_restore, escaped_restore, wrong_mask, changed_restore, truncated_restore, lexical_loop_restore, integer_conversion_restore, sequenced_restore, masked_compound_restore, or_compound_restore, xor_compound_restore, result_compound_restore, helper_compound_restore, cleared_compound, toggled_compound, narrowed_compound, boolean_compound_restore, precision_compound_restore };
+const struct file_operations memory_flag_operations = { .a=memory_restore, .b=memory_forwarded, .c=memory_nested, .d=memory_lock_restore,
+ .f=memory_opaque, .g=memory_return_escape, .h=memory_partial, .i=memory_volatile, .j=memory_same_alias, .k=memory_wrong_type, .l=memory_generic_escape };
 ''')
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                '-Xclang', 'ebpfos-source-context-effects', '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
@@ -1227,7 +1250,9 @@ const struct file_operations flag_operations = { task_read, still_enabled, no_ir
              'escaped_restore', 'wrong_mask', 'changed_restore', 'truncated_restore',
              'masked_compound_restore', 'or_compound_restore', 'xor_compound_restore', 'result_compound_restore',
              'helper_compound_restore', 'cleared_compound', 'toggled_compound', 'narrowed_compound',
-             'boolean_compound_restore', 'precision_compound_restore']
+             'boolean_compound_restore', 'precision_compound_restore',
+             'memory_restore', 'memory_forwarded', 'memory_nested', 'memory_lock_restore',
+             'memory_opaque', 'memory_return_escape', 'memory_partial', 'memory_volatile', 'memory_same_alias', 'memory_wrong_type', 'memory_generic_escape']
     variants = {name+('-off' if c['functions'][0]['before']['irq_disabled'] else '-on'): c
                 for name in names for c in rows[name]['certificates']}
     rejected = {}
@@ -1238,7 +1263,7 @@ const struct file_operations flag_operations = { task_read, still_enabled, no_ir
             rejected[label] = 'interrupts must be enabled'
         elif label == 'no_irq_grant-on':
             rejected[label] = 'IRQ-shared lock requires disabled interrupts'
-        elif label.startswith(('escaped_restore-', 'wrong_mask-')):
+        elif label.startswith(('wrong_mask-', 'memory_opaque-', 'memory_return_escape-', 'memory_partial-', 'memory_volatile-', 'memory_wrong_type-', 'memory_generic_escape-')):
             rejected[label] = 'return obligations differ'
         elif label.startswith(('changed_restore-', 'truncated_restore-', 'cleared_compound-', 'narrowed_compound-')) or label == 'toggled_compound-on':
             rejected[label] = 'interrupts must be enabled'
@@ -1247,6 +1272,12 @@ const struct file_operations flag_operations = { task_read, still_enabled, no_ir
     for c in rows['restore_value']['certificates']:
         disabled = c['functions'][0]['before']['irq_disabled']
         label = 'unbound_restore'+('-off' if disabled else '-on')
+        variants[label] = c
+        if disabled:
+            rejected[label] = 'return obligations differ'
+    for c in rows['read_word_restore']['certificates']:
+        disabled = c['functions'][0]['before']['irq_disabled']
+        label = 'unbound_word'+('-off' if disabled else '-on')
         variants[label] = c
         if disabled:
             rejected[label] = 'return obligations differ'
@@ -1374,3 +1405,33 @@ def test_compound_store_projection_preserves_control_uses(artifacts):
     # source control remains part of the independently compared protocol.
     assert protocols['field7'] == protocols['field3']
     assert protocols['control7'] != protocols['control3']
+
+
+def test_private_memory_saved_flags_follow_typed_source_helpers(source_irq_flag_reads, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, rows, _, _, _ = source_irq_flag_reads
+    library = tmp_path/'private-memory-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for name in ['memory_restore', 'memory_forwarded', 'memory_nested', 'memory_lock_restore', 'memory_same_alias']:
+        assert rows[name]['complete'] and rows[name]['certificates'], name
+        for c in rows[name]['certificates']:
+            admit(library, c)
+            assert c['functions'][0]['before'] == c['functions'][0]['after'], name
+
+
+def test_known_source_pointer_write_changes_the_saved_value(source_irq_flag_reads, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, rows, _, _, _ = source_irq_flag_reads
+    library = tmp_path/'known-pointer-write.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    # poison() is available source that writes zero without escaping the
+    # pointer. Its established write must replace the earlier saved IF bit.
+    for c in rows['escaped_restore']['certificates']:
+        admit(library, c)
+        assert c['functions'][0]['after']['irq_disabled'] is True

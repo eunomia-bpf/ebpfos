@@ -128,6 +128,9 @@ inline J::Array contextCertificates(const ResourceSummary &s,unsigned entry,cons
     auto point=ordered[i];auto *b=graph.at(point.block);
     for(size_t j=0;j<=b->actions.size();j++) {
      if(auto found=assignments.find({b->id,j});found!=assignments.end())for(auto *a:found->second) {
+      // Bare pointer arguments carry no private-storage or alias premise.
+      // Only a source call bound to proved private storage can retain facts.
+      if(s.scalarTypes.at(a->target).borrowed){point.values.erase(a->target);continue;}
       auto value=scalarBits(a->value,point.values,s.scalarTypes,point.disabled);
       if(!value){point.values.erase(a->target);continue;}
       auto bits=scalarConvert(*value,s.scalarTypes.at(a->target));
