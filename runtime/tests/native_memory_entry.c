@@ -25,6 +25,13 @@ extern unsigned long native_memory_ignored(void *) __ksym;
 extern unsigned long native_memory_unused_global(void *) __ksym;
 extern unsigned long native_memory_mixed(const unsigned long *, void *) __ksym;
 extern unsigned long native_memory_opaque_asm(void *) __ksym;
+extern unsigned long native_memory_nested(const struct native_memory_pair *) __ksym;
+extern unsigned long native_memory_chain_short(const unsigned char *) __ksym;
+extern unsigned long native_memory_chain_past(const struct native_memory_pair *) __ksym;
+extern unsigned long native_memory_chain_opaque(void *) __ksym;
+extern unsigned long native_memory_chain_unknown(const unsigned long *) __ksym;
+extern unsigned long native_memory_weak(const unsigned long *) __ksym;
+extern unsigned long native_memory_chain_weak(const unsigned long *) __ksym;
 unsigned long input;
 SEC("syscall") int entry(void *ctx)
 {
@@ -84,6 +91,26 @@ SEC("syscall") int entry(void *ctx)
  return native_memory_opaque_asm((void *)0);
 #elif CASE == 23
  return native_memory_ignored((void *)0);
+#elif CASE == 24
+ struct native_memory_pair pair = {input, input + 9};
+ return native_memory_nested(&pair);
+#elif CASE == 25
+ return native_memory_nested((void *)&word);
+#elif CASE == 26
+ return native_memory_nested((void *)0);
+#elif CASE == 27
+ return native_memory_chain_short(&byte);
+#elif CASE == 28
+ struct native_memory_pair pair = {input, input + 9};
+ return native_memory_chain_past(&pair);
+#elif CASE == 29
+ return native_memory_chain_opaque((void *)0);
+#elif CASE == 30
+ return native_memory_chain_unknown(&word);
+#elif CASE == 31
+ return native_memory_weak(&word);
+#elif CASE == 32
+ return native_memory_chain_weak(&word);
 #endif
 }
 char LICENSE[] SEC("license") = "GPL";

@@ -2,7 +2,7 @@
   "item": "X4",
   "lane": "VERIFY2",
   "failure_class": "native_call_contract",
-  "status": "Focused Native provider inference and argument-declaration PoC complete; the broader class remains claimed.",
+  "status": "Generic Native-call permission and source-provider interface rule finished. Unsupported provider interfaces remain trusted; MEASURE owns coverage.",
   "kernel_commit": "0a49947de593986c2b2c5f97b2558cadd6be2c2b",
   "kernel_base": "765d0570f91dbc992406fa83b8534f383e6f3583",
   "paired_source": "Kernel base plus the recorded VERIFY2 Native-interface and transitive-resource patches, then contracts/kernel-edits.json. Concurrent unrelated kernel commits are outside this source pair.",
@@ -12,13 +12,13 @@
   "build_directory": "/workspaces/verify2-inputs/kernel-build",
   "inputs": "/workspaces/verify2-inputs/contracts",
   "raw": "results/verify2-native-contracts",
-  "compiler": "LLVM/Clang 18; Native retention optimizer plugin and source DWARF/BTF annotations; Native module Kbuild uses LLVM=-18 and the recorded Native BTF encoder.",
-  "rule": "Keep the actual Native declaration for existing argument-tag checks. Infer complete Native input-memory interfaces automatically from fixed scalar reads within original pointees or unobserved inputs; unused pointers carry only arg:address.",
+  "compiler": "Ubuntu Clang 18.1.3 (1ubuntu1), LLVM 18.1.3; Native retention optimizer plugin and source DWARF/BTF annotations; Native module Kbuild uses LLVM=-18 and the recorded Native BTF encoder.",
+  "rule": "Keep the actual Native declaration for existing argument-tag checks. Infer complete Native input-memory interfaces automatically from fixed scalar reads within original pointees or unobserved inputs, composing exact direct source calls with checked pointer extents; unused pointers carry only arg:address.",
   "scope": "C/D remain recorded per caller; Native body safety, progress and original context discipline remain mixed-tier assumptions.",
   "coverage": "MEASURE alone measures and reports coverage under docs/measurement.md. This lane reports focused mechanism checks only.",
   "previous_full_suite_receipt": "results/verify2-native-contracts/make-test-fixed-exit.json",
-  "full_suite_status": "failed in shared source-analysis compilation and layout integration; raw diagnostics retained",
-  "kvm_receipt": "results/verify2-native-contracts/kvm-closed-exit.json",
-  "unit_log": "results/verify2-native-contracts/unit-closed.log",
-  "full_suite_log": "results/verify2-native-contracts/make-test-opaque.log"
+  "full_suite_status": "pass",
+  "kvm_receipt": "results/verify2-native-contracts/kvm-compose-exact-exit.json",
+  "unit_log": "results/verify2-native-contracts/unit-compose-final.log",
+  "full_suite_log": "results/verify2-native-contracts/make-test-compose-delivery.log"
 }

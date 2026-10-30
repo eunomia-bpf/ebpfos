@@ -53,9 +53,26 @@ N word hidden_register(void *unused) {
  word value; __asm__ volatile("movq (%%rdi), %0" : "=r"(value) : : "memory"); return value;
 }
 N word hidden_frame(void *unused) { return *(const word *)__builtin_frame_address(0); }
+N word forward_word(const word *p) { return read_word(p) + 1; }
+N word forward_record(const struct pair *p) { return forward_word(&p->second) + 1; }
+N word forward_scalar(word x) { return pure(x) + 1; }
+N word forward_short(const unsigned char *p) { return read_word((const word *)p); }
+N word forward_past(const struct pair *p) { return read_word(&p->second + 1); }
+N word forward_null(word x) { return read_word((void *)0) + x; }
+N word forward_unknown(const word *p) { return outgoing(p); }
+N word forward_opaque(void *unused) { return hidden_register(0); }
+N word forward_frame(void *unused) { return hidden_frame(0); }
+N word forward_protocol(word x) { return protocol(x); }
+__attribute__((weak)) N word weak_reader(const word *p) { return *p; }
+N word forward_weak(const word *p) { return weak_reader(p); }
+N word recursive(word x) { return x < 2 ? x : recursive(x - 1) + recursive(x - 2); }
+extern word attributed_unknown(const word *) __attribute__((pure));
+N word attributed_forward(const word *p) { return attributed_unknown(p); }
+N word indirect(word (*reader)(const word *), const word *p) { return reader(p); }
+
 ''')
     before, after, again = (tmp_path / n for n in ('before.ll', 'after.ll', 'again.ll'))
-    run(['clang-18', '-O2', '-g', '-S', '-emit-llvm', source, '-o', before])
+    run(['clang-18', '-O2', '-g', '-fno-delete-null-pointer-checks', '-S', '-emit-llvm', source, '-o', before])
     run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=native-memory-contracts,verify',
          '-S', before, '-o', after])
     run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=native-memory-contracts,verify',
@@ -73,7 +90,8 @@ N word hidden_frame(void *unused) { return *(const word *)__builtin_frame_addres
         return found
 
     expected = {'pure', 'read_word', 'read_record', 'read_array', 'read_byte',
-                'unused_global', 'mixed_unused'}
+                'unused_global', 'mixed_unused', 'forward_word', 'forward_record',
+                'forward_scalar'}
     assert contracts(before) == set()
     assert contracts(after) == expected
     assert contracts(again) == expected
@@ -87,7 +105,7 @@ N word hidden_frame(void *unused) { return *(const word *)__builtin_frame_addres
     selection.write_text('')
     owners.write_text('[]\n')
     emitted = tmp_path / 'production.ll'
-    result = subprocess.run(['clang-18', '-O2', '-g', '-S', '-emit-llvm', str(source),
+    result = subprocess.run(['clang-18', '-O2', '-g', '-fno-delete-null-pointer-checks', '-S', '-emit-llvm', str(source),
                              '-fpass-plugin=' + str(production), '-o', str(emitted)],
                             env={**os.environ, 'EBPFOS_NATIVE_SET': str(selection),
                                  'EBPFOS_NATIVE_OWNERS': str(owners)},

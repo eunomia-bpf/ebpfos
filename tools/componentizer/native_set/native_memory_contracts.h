@@ -79,10 +79,26 @@ inline unsigned inferNativeMemoryContracts(llvm::Module &module) {
       if (!record->getAnnotations().empty()) return static_cast<DIType *>(nullptr);
     return type;
   };
-  unsigned changed = 0;
+  // A summary is derived from a complete definition, never from a declaration
+  // tag. Reverse call edges revisit callers when a callee becomes available;
+  // recursive or opaque closures receive no inferred fact.
+  struct Interface {
+    SmallVector<uint64_t, 8> bounds;
+    SmallVector<bool, 8> unused;
+  };
+  DenseMap<Function *, Interface> summaries;
+  SmallVector<Function *, 64> pending;
+  SmallPtrSet<Function *, 32> queued;
   for (Function &function : module) {
+    pending.push_back(&function);
+    queued.insert(&function);
+  }
+  while (!pending.empty()) {
+    Function &function = *pending.pop_back_val();
+    queued.erase(&function);
+    if (summaries.contains(&function)) continue;
     auto *scope = function.getSubprogram();
-    if (function.isDeclaration() || function.isVarArg() || function.hasPersonalityFn() ||
+    if (!function.hasExactDefinition() || function.isVarArg() || function.hasPersonalityFn() ||
         function.getCallingConv() != CallingConv::C ||
         !scope || !scope->getType() ||
         !(function.getReturnType()->isVoidTy() ||
@@ -91,7 +107,6 @@ inline unsigned inferNativeMemoryContracts(llvm::Module &module) {
       continue;
     auto types = scope->getType()->getTypeArray();
     if (types.size() != function.arg_size() + 1) continue;
-    SmallVector<Metadata *, 4> tags;
     // LLVM annotations contain tuples, not DINodes. Preserve every explicit
     // provider protocol rather than iterating or replacing those annotations.
     bool existing = !scope->getAnnotations().empty();
@@ -141,17 +156,47 @@ inline unsigned inferNativeMemoryContracts(llvm::Module &module) {
       bounds.push_back(size);
     }
     if (!valid) continue;
+    auto withinInput = [&](Value *pointer, uint64_t bytes) {
+      int64_t offset = 0;
+      auto *base = GetPointerBaseWithConstantOffset(pointer, offset, module.getDataLayout());
+      auto *argument = dyn_cast<Argument>(base);
+      return argument && argument->getParent() == &function && offset >= 0 &&
+          uint64_t(offset) <= bounds[argument->getArgNo()] &&
+          bytes <= bounds[argument->getArgNo()] - uint64_t(offset);
+    };
+    auto supportedCall = [&](CallBase &call) {
+      auto *target = call.getCalledFunction();
+      if (!target) return false; // Includes inline assembly and indirect calls.
+      if (target->isIntrinsic()) {
+        if (target->getIntrinsicID() == Intrinsic::lifetime_start ||
+            target->getIntrinsicID() == Intrinsic::lifetime_end) return unusedInputs;
+        return call.doesNotAccessMemory() && !call.getType()->isPointerTy() &&
+            isSafeToSpeculativelyExecute(&call);
+      }
+      auto found = summaries.find(target);
+      if (found == summaries.end() ||
+          !isa<CallInst>(call) || call.hasOperandBundles() ||
+          call.getCallingConv() != CallingConv::C ||
+          call.getFunctionType() != target->getFunctionType()) return false;
+      const auto &callee = found->second;
+      for (unsigned i = 0; i < call.arg_size(); ++i) {
+        // ABI storage attributes can create hidden memory uses independently
+        // of the ordinary scalar/pointer operand and target's parameter type.
+        auto attrs = call.getAttributes().getParamAttrs(i);
+        if (attrs.hasAttribute(Attribute::ByVal) || attrs.hasAttribute(Attribute::StructRet) ||
+            attrs.hasAttribute(Attribute::InAlloca) || attrs.hasAttribute(Attribute::Preallocated) ||
+            attrs.hasAttribute(Attribute::ByRef) || attrs.hasAttribute(Attribute::Nest) ||
+            attrs.hasAttribute(Attribute::InReg) || attrs.hasAttribute(Attribute::SwiftSelf) ||
+            attrs.hasAttribute(Attribute::SwiftError) || attrs.hasAttribute(Attribute::SwiftAsync))
+          return false;
+        if (!callee.unused[i] && call.getArgOperand(i)->getType()->isPointerTy() &&
+            !withinInput(call.getArgOperand(i), callee.bounds[i])) return false;
+      }
+      return true;
+    };
     if (unusedInputs) for (Instruction &instruction : instructions(function)) {
       auto *call = dyn_cast<CallBase>(&instruction);
-      if (!call || isa<DbgInfoIntrinsic>(call)) continue;
-      auto *target = call->getCalledFunction();
-      // Inline assembly and introspection intrinsics can observe incoming
-      // ABI registers or stack arguments without an SSA argument use.
-      if (!target || !target->isIntrinsic() || (target->isIntrinsic() &&
-          target->getIntrinsicID() != Intrinsic::lifetime_start &&
-          target->getIntrinsicID() != Intrinsic::lifetime_end &&
-          (!call->doesNotAccessMemory() || call->getType()->isPointerTy() ||
-           !isSafeToSpeculativelyExecute(call)))) {
+      if (call && !isa<DbgInfoIntrinsic>(call) && !supportedCall(*call)) {
         valid = false; break;
       }
     }
@@ -164,27 +209,32 @@ inline unsigned inferNativeMemoryContracts(llvm::Module &module) {
       if (auto *load = dyn_cast<LoadInst>(&instruction)) {
         if (load->isAtomic() || !load->getType()->isIntegerTy() ||
             load->getType()->getIntegerBitWidth() > 64) { valid = false; break; }
-        int64_t offset = 0;
-        auto *base = GetPointerBaseWithConstantOffset(load->getPointerOperand(), offset,
-                                                     module.getDataLayout());
-        auto *argument = dyn_cast<Argument>(base);
         uint64_t bytes = module.getDataLayout().getTypeStoreSize(load->getType());
-        if (!argument || argument->getParent() != &function || offset < 0 ||
-            uint64_t(offset) > bounds[argument->getArgNo()] ||
-            bytes > bounds[argument->getArgNo()] - uint64_t(offset)) {
-          valid = false; break;
-        }
+        if (!withinInput(load->getPointerOperand(), bytes)) { valid = false; break; }
       } else if (auto *call = dyn_cast<CallBase>(&instruction)) {
-        // Only LLVM intrinsics with no memory or exceptional effect qualify.
-        if (!call->getCalledFunction() || !call->getCalledFunction()->isIntrinsic() ||
-            !call->doesNotAccessMemory() || !isSafeToSpeculativelyExecute(call)) {
-          valid = false; break;
-        }
+        if (!supportedCall(*call)) { valid = false; break; }
       } else if (instruction.mayReadOrWriteMemory() || isa<PtrToIntInst>(instruction) ||
                  isa<IntToPtrInst>(instruction) || isa<AddrSpaceCastInst>(instruction) ||
                  isa<FenceInst>(instruction)) { valid = false; break; }
     }
     if (!valid) continue;
+    Interface summary;
+    summary.bounds = std::move(bounds);
+    for (Argument &argument : function.args()) summary.unused.push_back(argument.use_empty());
+    summaries[&function] = std::move(summary);
+    for (User *user : function.users())
+      if (auto *call = dyn_cast<CallBase>(user))
+        if (call->getCalledFunction() == &function &&
+            !summaries.contains(call->getFunction()) && queued.insert(call->getFunction()).second)
+          pending.push_back(call->getFunction());
+  }
+  unsigned changed = 0;
+  // Emit only after analysis, so one inferred tag cannot become an assumption
+  // while deriving another. Module order makes metadata emission deterministic.
+  for (Function &function : module) {
+    if (!summaries.contains(&function)) continue;
+    auto *scope = function.getSubprogram();
+    SmallVector<Metadata *, 4> tags;
     tags.push_back(MDTuple::get(module.getContext(), {
         MDString::get(module.getContext(), "btf_decl_tag"),
         MDString::get(module.getContext(), "native:memory_contract")}));

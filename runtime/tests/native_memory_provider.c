@@ -43,6 +43,24 @@ __bpf_kfunc unsigned long native_memory_opaque_asm(void *unused)
  asm volatile("movq (%%rdi), %0" : "=r"(value) : : "memory");
  return value;
 }
+/* Source-call composition uses the same definitions, without registrations or
+ * hand-written provider tags. Keep calls visible through Native optimization. */
+__bpf_kfunc unsigned long native_memory_chain(const struct native_memory_pair *p)
+{ return native_memory_word(&p->second) + 1; }
+__bpf_kfunc unsigned long native_memory_nested(const struct native_memory_pair *p)
+{ return native_memory_chain(p) + 1; }
+__bpf_kfunc unsigned long native_memory_chain_short(const unsigned char *p)
+{ return native_memory_word((const unsigned long *)p); }
+__bpf_kfunc unsigned long native_memory_chain_past(const struct native_memory_pair *p)
+{ return native_memory_word(&p->second + 1); }
+__bpf_kfunc unsigned long native_memory_chain_opaque(void *unused)
+{ return native_memory_opaque_asm(NULL); }
+__bpf_kfunc unsigned long native_memory_chain_unknown(const unsigned long *p)
+{ return native_memory_forward(p); }
+__attribute__((weak)) __bpf_kfunc unsigned long native_memory_weak(const unsigned long *p)
+{ return *p; }
+__bpf_kfunc unsigned long native_memory_chain_weak(const unsigned long *p)
+{ return native_memory_weak(p); }
 static int __init native_memory_init(void) { return 0; }
 static void __exit native_memory_exit(void) {}
 module_init(native_memory_init);

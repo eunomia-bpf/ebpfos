@@ -5,3 +5,7 @@ repaired kernel and producer pair,pass,78.634,results/verify2-native-contracts/k
 production compiler; exclusions; repeat; unchanged Native instructions,pass,1.24,results/verify2-native-contracts/unit-closed.log
 integration expectation leaves assembly to backend,pass,,results/verify2-native-contracts/unsigned-multiply-current.log
 full make test,failed in shared source-analysis compilation and layout integration; raw diagnostics retained,,results/verify2-native-contracts/make-test-opaque.log
+exact providers and source-call summaries in KVM,pass,50.639,results/verify2-native-contracts/kvm-compose-exact-exit.json
+production compiler; exact definitions; source calls; unchanged Native instructions,pass,1.35,results/verify2-native-contracts/unit-compose-final.log
+full make test,pass,,results/verify2-native-contracts/make-test-compose-delivery.log
+source-call composition before exact-provider hardening,pass,131.494,results/verify2-native-contracts/kvm-compose-exit.json

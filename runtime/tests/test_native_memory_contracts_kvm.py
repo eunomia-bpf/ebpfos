@@ -39,14 +39,14 @@ def test_native_memory_contracts(request, tmp_path):
     run(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/native_call_check.c',
          library, '-lelf', '-lz', '-lzstd', '-o', driver])
     files = {'driver': driver}
-    for case in range(24):
+    for case in range(33):
         obj = tmp_path / f'case-{case}.o'
         run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, f'-DCASE={case}',
              '-c', ROOT / 'runtime/tests/native_memory_entry.c', '-o', obj])
         files[obj.name] = obj
     # Unsafe callers and unsupported provider bodies are always load-only.
-    positive = (*range(4), 18, 19, 20)
-    negative = (*range(4, 18), 21, 22, 23)
+    positive = (*range(4), 18, 19, 20, 24)
+    negative = (*range(4, 18), 21, 22, 23, *range(25, 33))
     kernel_baseline = os.environ.get('NATIVE_MEMORY_KERNEL_BASELINE') == '1'
     asm_baseline = os.environ.get('NATIVE_MEMORY_ASM_BASELINE') == '1'
     for variant in ('before', 'after'):
@@ -76,7 +76,7 @@ def test_native_memory_contracts(request, tmp_path):
         for group in ('positive', 'negative', 'plain'):
             assert read(group + '.rc').strip() == '0', read(group + '.log')
         assert [row['loaded'] for row in rows('positive.csv')] == (
-            ['1'] * len(positive) if variant == 'after' else ['0'] * 4 + ['1', '0', '0'])
+            ['1'] * len(positive) if variant == 'after' else ['0'] * 4 + ['1', '0', '0', '0'])
         for group in ('negative', 'plain'):
             data = rows(group + '.csv')
             expected = ['0'] * len(data)
@@ -98,12 +98,14 @@ def test_native_memory_contracts(request, tmp_path):
         if not asm_baseline:
             assert 'requires a complete memory contract' in read('negative-15.verifier')
         assert 'requires a complete memory contract' in read('negative-16.verifier')
+        for index in range(19, 25):
+            assert 'requires a complete memory contract' in read(f'negative-{index}.verifier')
         for index, case in enumerate(positive):
             data = rows(f'positive-{index}.csv')
             assert len(data) == 256
             for row in data:
                 value = int(row['input'])
-                expected = (43 if case == 19 else value ^ 0x55 if case == 20 else
+                expected = (value + 11 if case == 24 else 43 if case == 19 else value ^ 0x55 if case == 20 else
                             [3, 5, 7, 11, 13, 17, 19, 23][value & 7] if case == 18 else
                             (value * 17 + 3, value ^ 0x55, value + 9, value & 255)[case])
                 assert int(row['result']) == expected & 0xffffffff, (case, row)
