@@ -1576,3 +1576,42 @@ def test_source_capability_objects_and_addresses_share_identity(source_alias_con
         assert not rows[name]['complete'] and not rows[name]['certificates'], name
     assert any('resource acquired while held' in error for error in rows['global_double']['unresolved'])
     assert 'source resource storage overlaps' in rows['global_partial_overlap']['unresolved']
+
+
+def test_shared_binding_domains_keep_private_bodies_and_recursive_closure(artifacts):
+    """Synthetic entry facts test the shared join, not physical context discovery."""
+    work, _ = artifacts
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+
+    def function(name, calls=(), internal=True):
+        return dict(function=name, internal=internal, derived_cfg=dict(
+            complete=True, entry=0, blocks=[dict(id=0, successors=[], events=[
+                dict(operation='call', callee=target, callee_internal=private)
+                for target, private in calls])]))
+
+    paths = []
+    for unit, rows, root, kind in [
+        ('left', [function('entry', [('helper', True), ('shared', False)]),
+                  function('helper', [('helper', True)]), function('unreached')], 'entry', 'task'),
+        ('right', [function('entry', [('helper', True), ('shared', False)]),
+                   function('helper'), function('shared', internal=False)], 'entry', 'nmi'),
+    ]:
+        path = work / f'domain-{unit}.json'
+        path.write_text(json.dumps(rows))
+        Path(str(path) + '.types.json').write_text(json.dumps(dict(records=[], globals=[],
+            entry_bindings=[dict(function=root, internal=True, kind=kind)])))
+        paths.append(path)
+    output = work / 'domain-shared.json'
+    subprocess.run([tool, '--btf', work / 'types.o', '--output', output,
+                    *[arg for path in paths for arg in ['--source-facts', path]]], check=True)
+    result = json.loads(output.read_text())
+    left, right = str(paths[0]), str(paths[1])
+    by_id = {row['id']: row for row in result['functions']}
+    assert by_id[left + '::helper']['contexts'] == ['task']
+    assert by_id[right + '::helper']['contexts'] == ['nmi']
+    assert by_id[right + '::shared']['contexts'] == ['task', 'nmi']
+    assert by_id[left + '::helper']['callees'] == [left + '::helper']
+    assert by_id[left + '::unreached']['contexts'] == []
+    assert by_id[left + '::entry']['root_context_mask'] == 1
+    assert by_id[right + '::entry']['root_context_mask'] == 8
+    assert not by_id[right + '::shared']['root_context_mask']

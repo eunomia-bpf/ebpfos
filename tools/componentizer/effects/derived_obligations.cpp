@@ -17,6 +17,8 @@
 #include "derived_resource_summary.h"
 #include "derived_context_certificate.h"
 #include "derived_state_protocol.h"
+#define EBPFOS_SOURCE_BINDING_DOMAINS_LIBRARY
+#include "../binding_domains.cpp"
 using namespace llvm;
 static cl::list<std::string> Inputs("source-facts",cl::ZeroOrMore,
  cl::desc("Configured source units; supply all units in the image"));
@@ -29,17 +31,7 @@ static json::Value read(StringRef path) {
  auto parsed=json::parse((*bytes)->getBuffer());if(!parsed)report_fatal_error(Twine(toString(parsed.takeError())));
  return std::move(*parsed);
 }
-static unsigned kind(StringRef name) {
- if(name=="task")return 1;if(name=="softirq")return 2;if(name=="hardirq")return 4;
- if(name=="nmi")return 8;if(name=="boot")return 16;return 0;
-}
-struct Function {
- std::string unit,name,id;
- json::Object source;
- unsigned contexts=0;
- std::set<size_t> callees;
- unsigned roots=0;
-};
+using ebpfos::binding_domains::contextKind;
 static void sourceFields(const json::Value &address,std::set<std::pair<std::string,std::string>> &out) {
  auto *o=address.getAsObject();if(!o)return;
  if(auto record=o->getString("record"))if(auto field=o->getString("field"))out.emplace(record->str(),field->str());
@@ -69,22 +61,15 @@ int main(int argc,char **argv) {
  for(unsigned id=1;id<btf__type_cnt(btf);++id) {
   auto *t=btf__type_by_id(btf,id);if(btf_is_struct(t)||btf_is_union(t))nativeRecords[btf__name_by_offset(btf,t->name_off)].push_back(id);
  }
- std::vector<Function> functions;json::Array types,globals,unresolved,bindings;
- std::map<std::string,std::vector<size_t>> external;
- std::map<std::pair<std::string,std::string>,std::vector<size_t>> local;
+ ebpfos::binding_domains::SourceDomains domains;
+ auto &functions=domains.functions;auto &unresolved=domains.unresolved;
+ json::Array types,globals,bindings;
  for(auto &path:paths) {
   auto data=read(path);auto *rows=data.getAsArray();if(!rows){errs()<<"source unit must be an array\n";return 2;}
   for(auto &value:*rows) {
    auto *row=value.getAsObject();auto name=row?row->getString("function"):std::nullopt;
    if(!row || !name)return 2;
-   size_t index=functions.size();std::string id=path+"::"+name->str();
-   Function f{path,name->str(),id,json::Object(*row),0,{}};
-   if(auto *entries=row->getArray("entry_contexts"))for(auto &e:*entries)
-    if(auto *entry=e.getAsObject())if(auto context=entry->getString("kind"))f.contexts|=kind(*context);
-   f.roots=f.contexts;
-   local[{path,name->str()}].push_back(index);
-   if(!row->getBoolean("internal").value_or(false))external[name->str()].push_back(index);
-   functions.push_back(std::move(f));
+   domains.add(path,*row);
   }
   auto dataTypes=read(path+".types.json");auto *object=dataTypes.getAsObject();if(!object)return 2;
   if(auto *entries=object->getArray("entry_bindings"))for(auto &entry:*entries) {
@@ -99,35 +84,15 @@ int main(int argc,char **argv) {
    json::Object copy(*record);copy["unit"]=path;globals.push_back(std::move(copy));
   }
  }
- for(auto &v:bindings) {
-  auto &b=*v.getAsObject();auto name=b.getString("function").value_or("").str(),unit=b.getString("unit").value_or("").str();
-  auto &targets=b.getBoolean("internal").value_or(false)?local[{unit,name}]:external[name];
-  for(size_t target:targets) {
-   auto context=kind(b.getString("kind").value_or(""));
-   functions[target].contexts|=context;functions[target].roots|=context;
-  }
-  if(targets.empty())unresolved.push_back(json::Object{{"function",name},{"reason","source binding target body unavailable"}});
- }
+ domains.derive(bindings);
  std::map<std::pair<std::string,std::string>,json::Array> users;
  for(auto &f:functions) {
   auto *cfg=f.source.getObject("derived_cfg");auto *blocks=cfg?cfg->getArray("blocks"):nullptr;
   if(!blocks || !cfg->getBoolean("complete").value_or(false)) {
-   unresolved.push_back(json::Object{{"function",f.id},{"reason","source CFG unavailable"}});continue;
+   continue;
   }
   for(auto &b:*blocks)if(auto *block=b.getAsObject())if(auto *events=block->getArray("events"))for(auto &e:*events) {
    auto *event=e.getAsObject();if(!event)return 2;
-   if(event->getString("operation")=="call") {
-    auto callee=event->getString("callee");if(!callee || callee->empty()) {
-     unresolved.push_back(json::Object{{"function",f.id},{"reason","indirect source call"}});continue;
-    }
-    auto here=local.find({f.unit,callee->str()});
-    const std::vector<size_t> *targets=nullptr;
-    if(event->getBoolean("callee_internal").value_or(false)) {
-     if(here!=local.end())targets=&here->second;
-    } else if(auto elsewhere=external.find(callee->str());elsewhere!=external.end())targets=&elsewhere->second;
-    if(targets)f.callees.insert(targets->begin(),targets->end());
-    else unresolved.push_back(json::Object{{"function",f.id},{"callee",callee->str()},{"reason","source body unavailable"}});
-   }
    if(auto *address=event->get("address")) {
     std::set<std::pair<std::string,std::string>> fields;sourceFields(*address,fields);
     for(auto &field:fields)users[field].push_back(json::Object{{"function",f.id},
@@ -135,27 +100,10 @@ int main(int argc,char **argv) {
    }
   }
  }
- // Monotone context propagation terminates in the finite context lattice.
- // A recursive call graph needs no unrolling or function work limit.
- std::deque<size_t> pending;std::vector<bool> queued(functions.size(),false);
- for(size_t i=0;i<functions.size();++i)if(functions[i].contexts){pending.push_back(i);queued[i]=true;}
- while(!pending.empty()) {
-  size_t index=pending.front();pending.pop_front();queued[index]=false;
-  for(size_t target:functions[index].callees) {
-   unsigned next=functions[target].contexts|functions[index].contexts;
-   if(next==functions[target].contexts)continue;
-   functions[target].contexts=next;
-   if(!queued[target]){pending.push_back(target);queued[target]=true;}
-  }
- }
  std::vector<ebpfos::contexts::SourceResourceFunction> resourceFunctions;
  for(auto &f:functions)resourceFunctions.push_back({f.unit,f.id,&f.source,f.contexts});
  ebpfos::contexts::SourceResources resources(resourceFunctions,[&](size_t index,const json::Object &event) {
-  std::vector<size_t> targets;auto name=event.getString("callee");if(!name || name->empty())return targets;
-  if(event.getBoolean("callee_internal").value_or(false)) {
-   auto found=local.find({functions[index].unit,name->str()});if(found!=local.end())targets=found->second;
-  } else {auto found=external.find(name->str());if(found!=external.end())targets=found->second;}
-  return targets;
+  return domains.targets(index,event);
  });
  // Derive before moving source objects into the output: the solver retains
  // references while composing source callees across translation units.
@@ -180,7 +128,7 @@ int main(int argc,char **argv) {
  for(size_t i=0;i<functions.size();++i) {
   auto &f=functions[i];
   json::Array contexts,callees;
-  for(auto name:{"task","softirq","hardirq","nmi","boot"})if(f.contexts&kind(name))contexts.push_back(name);
+  for(auto name:{"task","softirq","hardirq","nmi","boot"})if(f.contexts&contextKind(name))contexts.push_back(name);
   for(auto target:f.callees)callees.push_back(functions[target].id);
   if(!f.contexts)unresolved.push_back(json::Object{{"function",f.id},{"reason","entry context not reached from a source binding"}});
   auto &summary=resources.derive(i);

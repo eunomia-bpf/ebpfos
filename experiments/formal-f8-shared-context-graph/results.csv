@@ -1,0 +1,5 @@
+check,verdict,seconds,evidence
+unit,pass,11.45,results/verifier-review-shared-context-graph/unit.log
+kvm,pass,30.68,results/verifier-review-shared-context-graph/kvm.log
+selected-unit,pass,1.25,results/verifier-review-shared-context-graph/unit-selected.log
+selected-kvm,pass,18.45,results/verifier-review-shared-context-graph/kvm-selected.log

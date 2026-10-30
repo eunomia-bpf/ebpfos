@@ -1,0 +1,11 @@
+{
+  "raw": "results/verifier-review-shared-context-graph",
+  "inputs": "/workspaces/VERIFIER-inputs/build",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "unit": [
+    "runtime/tests/test_derived_source_obligations.py",
+    "runtime/tests/test_context_contract.py"
+  ],
+  "scope": "shared graph consolidation; approved root/context review still open",
+  "kvm": "existing source alias, IRQ flag, IRQ transition, blocking and global-sharing metadata tests"
+}

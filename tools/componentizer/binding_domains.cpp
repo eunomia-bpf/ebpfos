@@ -1,4 +1,101 @@
 // SPDX-License-Identifier: GPL-2.0-only
+// Shared context closure for configured source and LLVM binding discovery.
+#include "llvm/Support/JSON.h"
+#include <deque>
+#include <map>
+#include <set>
+#include <string>
+#include <vector>
+namespace ebpfos::binding_domains {
+using namespace llvm;
+inline unsigned contextKind(StringRef name) {
+ if(name=="task")return 1;if(name=="softirq")return 2;if(name=="hardirq")return 4;
+ if(name=="nmi")return 8;if(name=="boot")return 16;return 0;
+}
+// Both input readers use the same finite closure. The mask interpretation is
+// supplied by their input facts; this algorithm grants no entry context.
+inline void propagate(std::vector<unsigned> &contexts,const std::vector<std::set<size_t>> &edges) {
+ std::deque<size_t> pending;std::vector<bool> queued(contexts.size(),false);
+ for(size_t i=0;i<contexts.size();++i)if(contexts[i]){pending.push_back(i);queued[i]=true;}
+ while(!pending.empty()) {
+  size_t index=pending.front();pending.pop_front();queued[index]=false;
+  for(size_t target:edges[index]) {
+   unsigned next=contexts[target]|contexts[index];
+   if(next==contexts[target])continue;
+   contexts[target]=next;
+   if(!queued[target]){pending.push_back(target);queued[target]=true;}
+  }
+ }
+}
+struct SourceFunction {
+ std::string unit,name,id;
+ json::Object source;
+ unsigned contexts=0;
+ std::set<size_t> callees;
+ unsigned roots=0;
+};
+// Source inputs are the configured pre-inlining facts. Resolution belongs to
+// this binding reader, also when resource composition needs the same target.
+class SourceDomains {
+ std::map<std::string,std::vector<size_t>> external;
+ std::map<std::pair<std::string,std::string>,std::vector<size_t>> local;
+public:
+ std::vector<SourceFunction> functions;
+ json::Array unresolved;
+ void add(StringRef unit,const json::Object &row) {
+  auto name=row.getString("function").value();size_t index=functions.size();
+  SourceFunction f{unit.str(),name.str(),unit.str()+"::"+name.str(),json::Object(row),0,{}};
+  if(auto *entries=row.getArray("entry_contexts"))for(auto &e:*entries)
+   if(auto *entry=e.getAsObject())if(auto kind=entry->getString("kind"))f.contexts|=contextKind(*kind);
+  f.roots=f.contexts;
+  local[{unit.str(),name.str()}].push_back(index);
+  if(!row.getBoolean("internal").value_or(false))external[name.str()].push_back(index);
+  functions.push_back(std::move(f));
+ }
+ std::vector<size_t> targets(StringRef unit,StringRef name,bool internal) const {
+  if(internal) {
+   auto found=local.find({unit.str(),name.str()});return found==local.end()?std::vector<size_t>{}:found->second;
+  }
+  auto found=external.find(name.str());return found==external.end()?std::vector<size_t>{}:found->second;
+ }
+ std::vector<size_t> targets(size_t caller,const json::Object &call) const {
+  return targets(functions[caller].unit,call.getString("callee").value_or(""),call.getBoolean("callee_internal").value_or(false));
+ }
+ void derive(const json::Array &bindings) {
+  for(auto &v:bindings) {
+   auto &b=*v.getAsObject();auto name=b.getString("function").value_or("");
+   auto found=targets(b.getString("unit").value_or(""),name,b.getBoolean("internal").value_or(false));
+   for(size_t target:found) {
+    auto context=contextKind(b.getString("kind").value_or(""));
+    functions[target].contexts|=context;functions[target].roots|=context;
+   }
+   if(found.empty())unresolved.push_back(json::Object{{"function",name.str()},{"reason","source binding target body unavailable"}});
+  }
+  for(size_t i=0;i<functions.size();++i) {
+   auto &f=functions[i];auto *cfg=f.source.getObject("derived_cfg");auto *blocks=cfg?cfg->getArray("blocks"):nullptr;
+   if(!blocks || !cfg->getBoolean("complete").value_or(false)) {
+    unresolved.push_back(json::Object{{"function",f.id},{"reason","source CFG unavailable"}});continue;
+   }
+   for(auto &b:*blocks)if(auto *block=b.getAsObject())if(auto *events=block->getArray("events"))for(auto &e:*events) {
+    auto *event=e.getAsObject();if(!event || event->getString("operation")!="call")continue;
+    auto callee=event->getString("callee");
+    if(!callee || callee->empty()) {
+     unresolved.push_back(json::Object{{"function",f.id},{"reason","indirect source call"}});continue;
+    }
+    auto found=targets(i,*event);
+    if(!found.empty())f.callees.insert(found.begin(),found.end());
+    else unresolved.push_back(json::Object{{"function",f.id},{"callee",callee->str()},{"reason","source body unavailable"}});
+   }
+  }
+  std::vector<unsigned> contexts;std::vector<std::set<size_t>> edges;
+  for(auto &f:functions){contexts.push_back(f.contexts);edges.push_back(f.callees);}
+  propagate(contexts,edges);
+  for(size_t i=0;i<functions.size();++i)functions[i].contexts=contexts[i];
+ }
+};
+} // namespace ebpfos::binding_domains
+
+#ifndef EBPFOS_SOURCE_BINDING_DOMAINS_LIBRARY
 // Read-only entry-context graph. Unknown callbacks remain possible global entries.
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -204,8 +301,18 @@ struct Graph {
   }
   json::Object report() {
     json::Array nodes,links;
+    std::map<std::string,size_t> indices;
+    for(auto &[name,definition]:definitions)indices.emplace(name,indices.size());
+    for(auto &edge:edges) {
+      if(!indices.count(edge.from))indices.emplace(edge.from,indices.size());
+      if(!indices.count(edge.to))indices.emplace(edge.to,indices.size());
+    }
+    std::vector<unsigned> contexts(indices.size());std::vector<std::set<size_t>> closureEdges(indices.size());
+    for(auto &[name,value]:roots)if(indices.count(name))contexts[indices.at(name)]|=value;
+    for(auto &edge:edges)closureEdges[indices.at(edge.from)].insert(indices.at(edge.to));
+    ebpfos::binding_domains::propagate(contexts,closureEdges);
     for(auto &[name,definition]:definitions)nodes.push_back(json::Object{{"function",name},{"definition",definition},
-      {"roots",roots[name]},{"global_root",globalRoots.count(name)!=0},{"address_taken",addressTaken.count(name)!=0},
+      {"roots",roots[name]},{"reachable_contexts",contexts[indices.at(name)]},{"global_root",globalRoots.count(name)!=0},{"address_taken",addressTaken.count(name)!=0},
       {"syscall_target",syscallTargets.count(name)!=0},
       {"indirect_sites",unresolved[name]},{"assembly_sites",assembly[name]}});
     for(auto &edge:edges)links.push_back(json::Object{{"from",edge.from},{"to",edge.to},{"kind",edge.kind},{"binding_cut",edge.cut}});
@@ -221,3 +328,5 @@ int main(int argc,char **argv) {
   if(!module){error.print(argv[0],errs());return 1;}
   Graph graph(*module);graph.scan();outs()<<json::Value(graph.report())<<'\n';
 }
+
+#endif // EBPFOS_SOURCE_BINDING_DOMAINS_LIBRARY
