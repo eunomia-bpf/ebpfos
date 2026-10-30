@@ -1345,6 +1345,21 @@ void escaped_restore(void) { unsigned long flags=saved_off(); poison(&flags); re
 void wrong_mask(void) { unsigned long flags=saved_off(); if(flags & 1024) asm volatile("sti" ::: "memory"); }
 void changed_restore(void) { unsigned long flags=saved_off(); flags=0; restore_value(flags); lockdep_assert_irqs_enabled(); }
 void truncated_restore(void) { unsigned long flags=saved_off(); unsigned char low=flags; if(low & 512) asm volatile("sti" ::: "memory"); lockdep_assert_irqs_enabled(); }
+extern unsigned long unknown_high;
+void unsigned_add_restore(void) { unsigned long flags=saved_off(); flags += 1024UL; restore_value(flags); }
+void unsigned_sub_restore(void) { unsigned long flags=saved_off(); flags -= 1024UL; restore_value(flags); }
+void unsigned_masked_restore(void) { unsigned long flags=saved_off(); flags += unknown_high & ~1023UL; restore_value(flags); }
+unsigned long unsigned_helper(unsigned long flags) { return flags-1024UL; }
+void unsigned_helper_restore(void) { unsigned long flags=saved_off(); restore_value(unsigned_helper(flags+1024UL)); }
+void unsigned_result_restore(void) { unsigned long flags=saved_off(); if((flags+=1024UL) & 512) asm volatile("sti" ::: "memory"); }
+void unsigned_wrap_restore(void) { unsigned _BitInt(10) flags=saved_off(); flags+=(unsigned _BitInt(10))512; flags+=(unsigned _BitInt(10))512; restore_value(flags); }
+void unsigned_memory_helper(unsigned long *p) { *p+=1024UL; }
+void unsigned_memory_restore(void) { unsigned long flags=saved_off(); unsigned_memory_helper(&flags); restore_value(flags); }
+void unsigned_add_toggle(void) { unsigned long flags=saved_off(); flags+=512UL; restore_value(flags); lockdep_assert_irqs_enabled(); }
+void unsigned_sub_toggle(void) { unsigned long flags=saved_off(); flags-=512UL; restore_value(flags); lockdep_assert_irqs_enabled(); }
+void unsigned_carry_unknown(void) { unsigned long flags=saved_off(); flags+=1UL; restore_value(flags); }
+void signed_add_unknown(void) { long flags=(long)saved_off(); flags+=0; restore_value((unsigned long)flags); }
+void unsigned_narrowed(void) { unsigned _BitInt(9) flags=saved_off(); flags+=(unsigned _BitInt(9))0; restore_value(flags); lockdep_assert_irqs_enabled(); }
 void masked_compound_restore(void) { unsigned long flags=saved_off(); flags &= 512; restore_value(flags); }
 void or_compound_restore(void) { unsigned long flags=saved_off(); flags |= 0; restore_value(flags); }
 void xor_compound_restore(void) { unsigned long flags=saved_off(); flags ^= 0; restore_value(flags); }
@@ -1433,6 +1448,7 @@ void flag_registration(void) { request_irq(1,flag_handler,0,"flags",0); }
 struct file_operations { void (*a)(void),(*b)(void),(*c)(void),(*d)(void),(*e)(struct flags_record *),(*f)(void),(*g)(void),(*h)(void),(*i)(void),(*j)(void),(*k)(void),(*l)(void),(*m)(void),(*n)(void),(*o)(void),(*p)(void),(*q)(void),(*r)(void),(*s)(void),(*t)(void),(*u)(void),(*v)(void),(*w)(void),(*x)(void),(*y)(void),(*z)(void),(*aa)(void),(*ab)(void); };
 const struct file_operations cleanup_operations = { .a=cleanup_flags_restore, .b=cleanup_nested_restore, .c=cleanup_lock_restore, .d=cleanup_wrong_order, .f=cleanup_native_release, .g=cleanup_missing_release, .h=cleanup_atomic_sleep, .i=cleanup_unknown, .j=cleanup_return_restore, .k=cleanup_early_caller, .l=cleanup_loop_restore, .m=cleanup_clobber, .n=cleanup_shadow_restore, .o=cleanup_goto_caller, .p=cleanup_changed_return_caller };
 const struct file_operations assignment_operations = { .a=assignment_condition_restore, .b=assignment_chain_restore, .c=assignment_return_restore, .d=assignment_argument_restore, .f=assignment_boolean_restore, .g=assignment_precision_restore, .h=assignment_sequenced_restore, .i=assignment_narrowed, .j=assignment_wrong_mask, .k=assignment_bitfield_restore, .l=assignment_signed_bitfield_restore, .m=assignment_bitfield_narrowed, .n=assignment_memory_restore, .o=assignment_address_escape, .p=assignment_or_restore, .q=assignment_unknown_branch, .r=assignment_hidden_escape };
+const struct file_operations arithmetic_operations = { .a=unsigned_add_restore, .b=unsigned_sub_restore, .c=unsigned_masked_restore, .d=unsigned_helper_restore, .f=unsigned_result_restore, .g=unsigned_wrap_restore, .h=unsigned_memory_restore, .i=unsigned_add_toggle, .j=unsigned_sub_toggle, .k=unsigned_carry_unknown, .l=signed_add_unknown, .m=unsigned_narrowed };
 const struct file_operations flag_operations = { task_read, still_enabled, no_irq_grant, protected_read, read_field, conditional_restore, helper_restore, copied_restore, nested_restore, boolean_restore, loop_restore, escaped_restore, wrong_mask, changed_restore, truncated_restore, lexical_loop_restore, integer_conversion_restore, sequenced_restore, masked_compound_restore, or_compound_restore, xor_compound_restore, result_compound_restore, helper_compound_restore, cleared_compound, toggled_compound, narrowed_compound, boolean_compound_restore, precision_compound_restore };
 const struct file_operations atomic_flag_operations = { .a=atomic_store_restore, .b=atomic_fetch_restore,
  .c=atomic_helper_restore, .d=atomic_exchange_restore, .f=atomic_compare_restore };
@@ -1459,6 +1475,9 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
              'cleanup_native_release', 'cleanup_missing_release', 'cleanup_atomic_sleep', 'cleanup_return_restore', 'cleanup_early_caller', 'cleanup_loop_restore', 'cleanup_clobber', 'cleanup_shadow_restore', 'cleanup_goto_caller', 'cleanup_changed_return_caller',
              'memory_restore', 'memory_forwarded', 'memory_nested', 'memory_lock_restore',
              'memory_opaque', 'memory_return_escape', 'memory_partial', 'memory_volatile', 'memory_same_alias', 'memory_wrong_type', 'memory_generic_escape']
+    names += ['unsigned_add_restore', 'unsigned_sub_restore', 'unsigned_masked_restore', 'unsigned_helper_restore',
+              'unsigned_result_restore', 'unsigned_wrap_restore', 'unsigned_memory_restore', 'unsigned_add_toggle',
+              'unsigned_sub_toggle', 'unsigned_carry_unknown', 'signed_add_unknown', 'unsigned_narrowed']
     variants = {name+('-off' if c['functions'][0]['before']['irq_disabled'] else '-on'): c
                 for name in names for c in rows[name]['certificates']}
     rejected = {}
@@ -1479,6 +1498,10 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
             rejected[label] = 'sleep in atomic context'
         elif label == 'assignment_unknown_branch-on':
             rejected[label] = 'return obligations differ'
+        elif label.startswith(('unsigned_carry_unknown-', 'signed_add_unknown-')):
+            rejected[label] = 'return obligations differ'
+        elif label.startswith('unsigned_narrowed-') or label in ['unsigned_add_toggle-on', 'unsigned_sub_toggle-on']:
+            rejected[label] = 'interrupts must be enabled'
         elif label.startswith(('assignment_hidden_escape-', 'assignment_address_escape-', 'assignment_wrong_mask-', 'wrong_mask-', 'memory_opaque-', 'memory_return_escape-', 'memory_partial-', 'memory_volatile-', 'memory_wrong_type-', 'memory_generic_escape-')):
             rejected[label] = 'return obligations differ'
         elif label.startswith(('assignment_narrowed-', 'assignment_bitfield_narrowed-', 'changed_restore-', 'truncated_restore-', 'cleared_compound-', 'narrowed_compound-')) or label == 'toggled_compound-on':
@@ -1583,6 +1606,63 @@ def test_bitwise_compound_updates_preserve_saved_flag_values(source_irq_flag_rea
         for c in rows[name]['certificates']:
             admit(library, c)
             assert c['functions'][0]['before'] == c['functions'][0]['after'], name
+
+
+def test_unsigned_arithmetic_preserves_defined_flag_bits(source_irq_flag_reads, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, rows, variants, rejected, _ = source_irq_flag_reads
+    library = tmp_path/'unsigned-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for name in ['unsigned_add_restore', 'unsigned_sub_restore', 'unsigned_masked_restore', 'unsigned_helper_restore',
+                 'unsigned_result_restore', 'unsigned_wrap_restore', 'unsigned_memory_restore']:
+        assert rows[name]['complete'] and rows[name]['certificates'], name
+        for c in rows[name]['certificates']:
+            admit(library, c)
+            assert c['functions'][0]['before'] == c['functions'][0]['after'], name
+    for label, c in variants.items():
+        if label.startswith(('unsigned_add_toggle-', 'unsigned_sub_toggle-', 'unsigned_carry_unknown-', 'signed_add_unknown-', 'unsigned_narrowed-')):
+            if label in rejected:
+                with pytest.raises(OSError, match=rejected[label]):
+                    admit(library, c)
+            else:
+                admit(library, c)
+
+
+def test_arithmetic_needs_recorded_unsigned_expression_type(source_irq_flag_reads, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    work, _, _, _, _ = source_irq_flag_reads
+    source = work/'irq-flag-reads.json'
+    facts = json.loads(source.read_text())
+
+    def forget(value):
+        if isinstance(value, list):
+            for element in value:
+                forget(element)
+        elif isinstance(value, dict):
+            if value.get('root') == 'binary' and value.get('operation') in ['+', '-']:
+                value['type'].pop('signed', None)
+            for element in value.values():
+                forget(element)
+
+    forget(facts)
+    unknown, output = work/'arithmetic-untyped.json', work/'arithmetic-untyped.derived.json'
+    unknown.write_text(json.dumps(facts))
+    Path(str(unknown)+'.types.json').write_bytes(Path(str(source)+'.types.json').read_bytes())
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', unknown, '--output', output], check=True)
+    row = next(r for r in json.loads(output.read_text())['functions'] if r['name'] == 'unsigned_add_restore')
+    assert row['resources']['certificates']
+    library = tmp_path/'arithmetic-untyped-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for c in row['resources']['certificates']:
+        with pytest.raises(OSError, match='return obligations differ'):
+            admit(library, c)
 
 
 def test_source_read_modify_writes_retain_input_reads(source_irq_flag_reads):

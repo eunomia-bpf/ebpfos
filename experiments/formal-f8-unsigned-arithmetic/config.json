@@ -1,0 +1,18 @@
+{
+  "raw": "results/verifier-f8-unsigned-arithmetic",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-unsigned-arithmetic-inputs",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "kernel_sha256": "4614ffdc4138fe7da7af76978483884c64fff64c3cd4afa57267bd740d58bc0b",
+  "build_command": "python3 tools/compiler.py effects build-derived-obligations /workspaces/VERIFIER-inputs/build/derived-obligations",
+  "source_observer": "existing retained production source-context.so; unchanged source producer",
+  "unit": [
+    "runtime/tests/test_derived_source_obligations.py",
+    "runtime/tests/test_context_contract.py"
+  ],
+  "guest_test": "runtime/tests/test_context_contract_kvm.py::test_source_irq_flag_reads",
+  "final_build": "build-effects-final.log",
+  "unit_log": "unit.log",
+  "kvm_log": "kvm.log",
+  "scope": "LLVM KnownBits transfer for explicitly unsigned source addition/subtraction; unchanged C metadata checker in KVM"
+}

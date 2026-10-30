@@ -69,6 +69,12 @@ inline std::optional<ScalarBits> scalarBits(const J::Value &v,const ScalarEnviro
    auto a=scalarConvert(*left,type),b=scalarConvert(*right,type);
    return ScalarBits{op=="&"?a&b:op=="|"?a|b:a^b,type.sign};
   }
+  // C unsigned addition/subtraction wraps at the promoted expression width.
+  // Do not infer a signed no-overflow premise from the eventual destination.
+  if(o->getObject("type")->getBoolean("signed")==false && (op=="+" || op=="-")) {
+   auto a=scalarConvert(*left,type),b=scalarConvert(*right,type);
+   return ScalarBits{llvm::KnownBits::computeForAddSub(op=="+",false,a,b),false};
+  }
   if(op=="==" || op=="!=") {
    // C promotes narrow integers before comparison. The result type gives
    // the target's int width; larger operands retain their common width.

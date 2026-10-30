@@ -116,7 +116,11 @@ loops. Compound assignments and increments retain the lvalue input read.
 Integer assignment results, including plain `=`, are captured at their
 stores after destination conversion, including bit-field precision. Compound
 computations retain Clang's promoted types. Supported values share the existing
-KnownBits transfer; arithmetic results stay unknown. Short-circuit `&&` and
+KnownBits transfer. Explicitly unsigned addition/subtraction uses LLVM's
+KnownBits add/subtract transfer at the promoted expression's actual precision,
+with modular wraparound and no signed no-overflow premise. Clang's later
+destination conversion still applies. Unknown carry/borrow paths remain;
+signed or missing-signedness arithmetic and unsupported operators stay unknown. Short-circuit `&&` and
 `||` blocks retain Clang's true/false successor order alongside statement
 conditions. Only proved branch truth removes an edge; unknown values retain
 paths. Field-store value/result metadata

@@ -1,0 +1,6 @@
+check,verdict,seconds,evidence
+baseline,expected-return-mismatch,2.53,results/verifier-f8-unsigned-arithmetic/before.log
+effects-build,pass,,results/verifier-f8-unsigned-arithmetic/build-effects-final.log
+source-context-unit,pass,26.67,results/verifier-f8-unsigned-arithmetic/unit.log
+kvm-metadata,pass,13.02,results/verifier-f8-unsigned-arithmetic/kvm.log
+existing-lean,pass,,results/verifier-f8-unsigned-arithmetic/lean.log

@@ -398,10 +398,19 @@ The [compound-update controls](../../experiments/formal-f8-source-compound-updat
 find a lost saved IF relation after a bitwise compound assignment and a
 missing field input read. Retain the update's read point, Clang computation
 and destination conversions, and its observed result through the existing
-scalar path. Arithmetic values remain unknown. Unused field result metadata
+scalar path. At that stage arithmetic values remained unknown. Unused field result metadata
 must not pin values delegated to F7 range checks; a result used by source
 control must retain its operator and operands. Paired projection controls
 cover both cases. Guest checks execute generated metadata, not update bodies.
+
+The [unsigned arithmetic controls](../../experiments/formal-f8-unsigned-arithmetic/analysis.md)
+use LLVM KnownBits for addition/subtraction only when Clang records an unsigned
+expression type. Apply the promoted computation width before the destination
+conversion, including `_BitInt` precision and modular wraparound. Do not infer
+signed no-overflow from an unsigned destination. Unknown carry/borrow and
+missing signedness retain possible paths; arithmetic does not itself disable
+interrupts or acquire a saved-state token. Guest checks execute metadata, not
+the source arithmetic or IRQ instructions.
 
 The [private flag-memory controls](../../experiments/formal-f8-private-flag-memory/analysis.md)
 find a missing relation across source helpers taking an automatic integer's
