@@ -74,22 +74,15 @@ Later, and not scheduled now:
 
 ## Lanes
 
-Each lane or agent has one current item (coordinator, 2026-10-29). MEASURE alone measures ([measurement.md](measurement.md)).
+One temporary agent per problem, each stopping when its problem is solved (operator, 2026-10-30: "一个问题都拍给一个 agent, 按照问题划分"). No agent waits for another.
 
-| Lane | Item | Current work |
-|---|---|---|
-| P | C5, compiler side | Remove the storage refusal ("live Linux allocation lacks real kernel storage", the largest native cause). References to kernel globals, including file and function statics, per-CPU data and section-placed data, become ordinary relocations against the original symbols, and the linker decides. Then take the next compiler class in experiments/p-compiler/claims.csv. |
-| COMPILE2 | C5, symbols and remaining compiler classes | Make the AOT image export the addresses of every symbol that runtime linking binds to, statics included, and make the loader bind to them. Then take the unimplemented-opcode, unsupported-opcode and builtin-call classes through experiments/p-compiler/claims.csv. |
-| INLINEASM | C6, LLVM backend | Carry each inline asm statement as one native-sequence pseudo-instruction holding its x86 bytes, its operand bindings under the JIT register mapping, its clobbers, its asm goto targets and its patch-site records. Publish the encoding in runtime/link/native-sequence.md first, then land the asm patterns largest first. |
-| ASMJIT | C6, JIT, loader and AOT export | Emit native-sequence pseudo-instructions unchanged in the x86 JIT, save and restore the clobbered scratch registers, and resolve asm goto targets. Emit the alternatives, jump-label and exception-table records at runtime load and in the AOT export. The trusted path accepts these programs as trusted. |
-| U | X4, verifier classes | Work with MEASURE on program_context, the top verifier-side class, and fix it in the verifier if it is a verifier class. Then claim the next class in experiments/u-verifier/claims.csv. One generic, upstreamable rule per class; no separate verifier and no run-time check. |
-| VERIFY2 | X4, verifier classes | Finish your claimed native-call-permission class, then claim the next unclaimed class in experiments/u-verifier/claims.csv. One generic, upstreamable rule per class. |
-| VERIFY3 | X4, verifier classes | Stack-exhaustion bitmap rule finished: focused Clang unit tests, KVM execution/bounds controls and full make test pass; no coverage claim. Pointer provenance class claimed next in experiments/u-verifier/claims.csv. |
-| V | L5, owned-type layout changes | L1/L3/L4 PoC reports are linked. Finish L5 for all owned types without per-type configuration: derive users, populations and lifetime functions from configured whole-image sources, then dynamic added fields, admission and the migration epoch in the CO-RE, side-table, epoch order. |
-| WK | W6, pipeline causes | Fix the pipeline causes in MEASURE's per-definition cause records: extraction, preparation, linking, export and loading. Give every function in the AOT image a reserved patchable entry, so that functions with no patchable site (the unbound-entry cause) become live-replaceable. |
-| FORMAL | F8, execution contexts (P7) | Type each entry by its context: task, softirq, hard interrupt, NMI or boot. Check lock, interrupt, RCU, reference and sleeping obligations statically across calls between eBPF and native code. Prove in Lean that typed calls respect their context. Wire the checker into link admission with V, and test it in KVM on real task, softirq and interrupt paths. |
-| AOTALL | A3, the full AOT image | An AOT image in which at least 80% of the C function definitions run as eBPF from boot, verified or trusted. It boots in KVM and matches native Linux on BusyBox and the evaluation workloads. Link each eBPF body into its original object. Fix link and export classes in the shared tools. |
-| AOTBISECT | A3b, isolating differences | Isolate, by splitting the body set, every function whose eBPF body makes the AOT image differ from native. Classify each one, fix the exporter, linker and calling-convention classes, and hand compiler classes to P or COMPILE2. |
-| AOTINIT | A3c, the boot path | Run every boot and __init function the compiler emits as eBPF from the AOT image: the initcalls, all of .init.text and early setup, in steps. The image boots and matches native, and init text is freed as usual. |
-| NOREFUSE | R1, refusal sites | Review the remaining refusal and check sites in experiments/refusals/inventory.csv. Delete those that are duplicated, stale or without a design reason, or replace them with the real compiler, verifier or JIT decision. |
-| MEASURE | M1, the single measurement | Implement and run docs/measurement.md: python3 -m tools.eval measure and the six numbers. Explain the counting difference between the per-function and component paths, starting with program_context. Hand causes to their owners. Build no mechanism. |
+| Agent | Problem |
+|---|---|
+| STORAGE | References to kernel globals and statics become relocations; the storage refusal is removed; the AOT image exports symbol addresses for runtime binding |
+| SECTION | Every eBPF body and derived stub keeps its IR section through backend, JIT export and link, so the full configuration links |
+| ASM | Inline assembly carried as native bytes into trusted-tier programs, backend and JIT (C6) |
+| PCTX | The component path verifies what per-function verification does (program_context first), then the remaining verifier classes |
+| RUNG1 | Configuration ladder A3d, rung 1 then up: every compiled function runs as eBPF from boot and matches native |
+| CLEANUP | One pipeline replacing the duplicated tools, dead code removed, code map updated, bulky history archived |
+| LNK | Reserved patch entries for every function, automatic late binding L9 with per-view mappings, L5 layout changes, the L8 PCID retest |
+| FM | The single measurement of [measurement.md](measurement.md) for each ladder rung, and F8 execution contexts with derived facts and contract checking |

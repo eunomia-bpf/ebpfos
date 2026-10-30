@@ -1206,3 +1206,10 @@ Recorded 2026-10-30.
 - The rungs run from tinyconfig plus a KVM BusyBox boot up to the full configuration.
 - Each rung is measured and fixed before the next.
 - Measurement reports each rung with its own denominator.
+
+> 你还是保持 5 个 agent 吧 / 算了你还是全部开起来吧, 但是不要等待 / ...不要过多的分工? 代码整理了吗 / (on the five-line proposal) 对, 这样做
+
+Recorded 2026-10-30.
+- The work is split by problem: STORAGE, SECTION, ASM, PCTX, RUNG1 and CLEANUP, each a temporary agent, plus LNK (linking items) and FM (measurement and F8). No agent waits for another.
+- CLEANUP consolidates the duplicated pipelines into one and archives bulky historical data.
+- FM alone measures.
