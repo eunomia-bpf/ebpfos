@@ -7,8 +7,7 @@ def own(row):
     return row.get('own_body_verdict')=='admitted'
 
 
-def complete(row):
-    return row.get('rc')==0 and row.get('load_verification')=='admitted'
+from call_free_closure import complete_loaded as complete
 
 
 def first_stop(row,scope):

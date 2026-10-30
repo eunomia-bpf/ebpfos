@@ -2670,7 +2670,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | cache_budget.py | [tools/eval/whole_image/cache_budget.py](../tools/eval/whole_image/cache_budget.py) | Bound offline cache writes after the observed node-scratch eviction. |
 | cache_input_links.py | [tools/eval/whole_image/cache_input_links.py](../tools/eval/whole_image/cache_input_links.py) | Share immutable compression only when the run keeps its own file reference. |
 | call_free_closure.py | [tools/eval/whole_image/call_free_closure.py](../tools/eval/whole_image/call_free_closure.py) | Audit call-free source leaves against their actual admitted ELF and receipt. |
-| checkpoint_delta.py | [tools/eval/whole_image/checkpoint_delta.py](../tools/eval/whole_image/checkpoint_delta.py) | Compare immutable named prefixes, preserving own and complete-load stops. |
+| checkpoint_delta.py | [tools/eval/whole_image/checkpoint_delta.py](../tools/eval/whole_image/checkpoint_delta.py) | Compare immutable named prefixes, preserving own and complete-load stops. Uses call_free_closure.complete_loaded for the diagnostic complete-load decision. |
 | closed_status.py | [tools/eval/whole_image/closed_status.py](../tools/eval/whole_image/closed_status.py) | Short canonical census headline; counts and cause examples live in CSV. |
 | closure_events.py | [tools/eval/whole_image/closure_events.py](../tools/eval/whole_image/closure_events.py) | Inventory declared exception-entry obligations without inferring reachability. |
 | compile_queue_driver.cpp | [tools/eval/whole_image/compile_queue_driver.cpp](../tools/eval/whole_image/compile_queue_driver.cpp) | Implement compile queue driver in whole image. |
