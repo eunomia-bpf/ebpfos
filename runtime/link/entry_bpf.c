@@ -21,24 +21,17 @@ int rt_native_program_load(int btf_fd, uint32_t function, const char *name)
 int rt_entry_link_create(int btf_fd, const uint32_t *targets,
                         const int *programs, uint32_t count)
 {
- union bpf_attr attr = {};
- attr.link_create.attach_type = BPF_TRACE_ENTRY;
- attr.link_create.target_fd = btf_fd;
- attr.link_create.entry.count = count;
- attr.link_create.entry.target_btf_ids = (uintptr_t)targets;
- attr.link_create.entry.prog_fds = (uintptr_t)programs;
- return command(BPF_LINK_CREATE, &attr);
+ const struct rt_entry_objects objects = {
+  .target_fd = btf_fd, .targets = targets, .programs = programs, .count = count,
+ };
+ return rt_entry_objects_link(&objects);
 }
 int rt_entry_link_update(int link, const int *programs,
                         const int *expected, uint32_t count)
 {
- union bpf_attr attr = {};
- attr.link_update.link_fd = link;
- attr.link_update.flags = expected ? BPF_F_REPLACE : 0;
- attr.link_update.entry.count = count;
- attr.link_update.entry.prog_fds = (uintptr_t)programs;
- attr.link_update.entry.old_prog_fds = (uintptr_t)expected;
- return command(BPF_LINK_UPDATE, &attr);
+ const struct rt_entry_objects objects = {.programs = programs, .count = count};
+ const struct rt_entry_objects old = {.programs = expected, .count = count};
+ return rt_entry_objects_update(link, &objects, expected ? &old : NULL);
 }
 
 int rt_entry_link_create_cgroup(int cgroup_fd, const uint32_t *targets,
@@ -72,6 +65,7 @@ int rt_entry_objects_link(const struct rt_entry_objects *objects)
  union bpf_attr attr = {};
  attr.link_create.attach_type = objects->cgroup ? BPF_CGROUP_ENTRY : BPF_TRACE_ENTRY;
  attr.link_create.target_fd = objects->target_fd;
+ attr.link_create.flags = objects->flags;
  attr.link_create.entry.count = objects->count;
  attr.link_create.entry.target_btf_ids = (uintptr_t)objects->targets;
  attr.link_create.entry.prog_fds = (uintptr_t)objects->programs;
@@ -91,6 +85,8 @@ int rt_entry_objects_update(int link, const struct rt_entry_objects *objects,
  attr.link_update.entry.prog_fds = (uintptr_t)objects->programs;
  attr.link_update.entry.operations_count = objects->operations_count;
  attr.link_update.entry.operations_fds = (uintptr_t)objects->operations;
+ attr.link_update.entry.migration_prog_fd = objects->migration;
+ attr.link_update.entry.reverse_prog_fd = objects->reverse;
  if (expected) {
   attr.link_update.entry.old_prog_fds = (uintptr_t)expected->programs;
   attr.link_update.entry.old_operations_fds = (uintptr_t)expected->operations;
@@ -101,25 +97,18 @@ int rt_entry_objects_update(int link, const struct rt_entry_objects *objects,
 int rt_entry_epoch_link(int btf_fd, const uint32_t *targets,
                         const int *programs, uint32_t count)
 {
- union bpf_attr attr = {};
- attr.link_create.attach_type = BPF_TRACE_ENTRY;
- attr.link_create.flags = BPF_F_ENTRY_EPOCH;
- attr.link_create.target_fd = btf_fd;
- attr.link_create.entry.count = count;
- attr.link_create.entry.target_btf_ids = (uintptr_t)targets;
- attr.link_create.entry.prog_fds = (uintptr_t)programs;
- return command(BPF_LINK_CREATE, &attr);
+ const struct rt_entry_objects objects = {
+  .target_fd = btf_fd, .targets = targets, .programs = programs, .count = count,
+  .flags = BPF_F_ENTRY_EPOCH,
+ };
+ return rt_entry_objects_link(&objects);
 }
 int rt_entry_epoch_update(int link, const int *programs, const int *expected,
                           uint32_t count, int migration, int reverse)
 {
- union bpf_attr attr = {};
- attr.link_update.link_fd = link;
- attr.link_update.flags = expected ? BPF_F_REPLACE : 0;
- attr.link_update.entry.count = count;
- attr.link_update.entry.prog_fds = (uintptr_t)programs;
- attr.link_update.entry.old_prog_fds = (uintptr_t)expected;
- attr.link_update.entry.migration_prog_fd = migration;
- attr.link_update.entry.reverse_prog_fd = reverse;
- return command(BPF_LINK_UPDATE, &attr);
+ const struct rt_entry_objects objects = {
+  .programs = programs, .count = count, .migration = migration, .reverse = reverse,
+ };
+ const struct rt_entry_objects old = {.programs = expected, .count = count};
+ return rt_entry_objects_update(link, &objects, expected ? &old : NULL);
 }

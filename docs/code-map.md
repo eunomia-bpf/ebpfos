@@ -2355,8 +2355,8 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | context_contract.md | [runtime/link/context_contract.md](../runtime/link/context_contract.md) | Documentation: Execution contexts at link admission |
 | context_contract.py | [runtime/link/context_contract.py](../runtime/link/context_contract.py) | Marshal a source context certificate for the C link-admission checker. |
 | derived_obligations.md | [runtime/link/derived_obligations.md](../runtime/link/derived_obligations.md) | Documentation: Derived obligations from configured source |
-| entry_bpf.c | [runtime/link/entry_bpf.c](../runtime/link/entry_bpf.c) | The entry-link API uses the normal BPF command and object namespace. |
-| entry_bpf.h | [runtime/link/entry_bpf.h](../runtime/link/entry_bpf.h) | Kernel UAPI from the same source as the running entry-link implementation. |
+| entry_bpf.c | [runtime/link/entry_bpf.c](../runtime/link/entry_bpf.c) | The entry-link API uses the normal BPF command and object namespace. Uses rt_entry_objects_link/update for program, table and epoch attributes; existing entry APIs preserve their signatures. |
+| entry_bpf.h | [runtime/link/entry_bpf.h](../runtime/link/entry_bpf.h) | Kernel UAPI from the same source as the running entry-link implementation. Uses rt_entry_objects_link/update for program, table and epoch attributes; existing entry APIs preserve their signatures. |
 | entry_bpf.md | [runtime/link/entry_bpf.md](../runtime/link/entry_bpf.md) | Documentation: entry bpf |
 | epoch_capture.h | [runtime/link/epoch_capture.h](../runtime/link/epoch_capture.h) | Descriptors and address arrays are private Native control storage. All populations must enumerate before any data buffer is written. This checks declared virtual spans; allocation validity/lifetime and other mappings of the same memory r... |
 | epoch_population.bpf.c | [runtime/link/epoch_population.bpf.c](../runtime/link/epoch_population.bpf.c) | A generic bounded population callback; field conversion is linked from BTF. |

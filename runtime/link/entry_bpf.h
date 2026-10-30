@@ -20,6 +20,8 @@ struct rt_entry_objects {
  uint32_t count;
  const int *operations;
  uint32_t operations_count;
+ uint32_t flags; /* BPF link-create flags; zero for an ordinary transaction. */
+ int migration, reverse; /* Optional update programs; zero keeps the layout. */
 };
 int rt_entry_objects_link(const struct rt_entry_objects *);
 int rt_entry_objects_update(int link, const struct rt_entry_objects *, const struct rt_entry_objects *expected);
