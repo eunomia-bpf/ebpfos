@@ -207,10 +207,10 @@ the already-landed generic backend rule, not a new compiler/JIT mechanism or
 coverage gain. Deeper frame reads and nonzero-depth return addresses remain
 object-only. PoC and extracts: ../c5-frame-addresses/analysis.md and results.csv.
 
-The October 30 full-source metadata export now reaches an unresolved source
+The earlier October 30 full-source metadata export reached an unresolved source
 data relocation, before verifier/JIT processing of `native_safe_halt`. Raw
 `results/rung1-minimal/full-source-metadata-fixed-kvm/run/export.stderr.gz`
-reports strong extern `x86_clear_cpu_buffers.ds.11130` unresolved. The current
+reports strong extern `x86_clear_cpu_buffers.ds.11130` unresolved. That run's
 prepared `0_9973/load.bc` retains that external `i16` and the original `verw`
 memory operand. `llvm-nm-18` confirms the symbol exists in the original
 `/workspaces/IMAGE-inputs/01-minimal/native.o`, while the export guest
@@ -227,3 +227,13 @@ STORAGE mechanism handoff. Keep the original relocation and do not substitute
 a private constant, infer an ordinal rename, or mark the function native.
 No compiler or JIT change follows from this diagnostic. Configured-image
 acceptance of C6 remains open.
+
+That storage mismatch is historical: IMAGE recaptured native24 source, native
+object and export guest together. MEASURE published the completed configured
+compiler stage in `969b354843`; its [report](../../measure/rungs/01-minimal-matched-source/2026-10-30/stages/compilation/analysis.md) is the authoritative
+compiler-stage result. The frozen compiler includes the published native
+sequence and residual frame-intrinsic rules. No guessed ordinal binding or
+private constant was introduced. This handoff does not establish verifier/JIT
+acceptance, AOT workload completion or native parity; those remain the next
+integration steps. No additional COMPILER measurement or population run was
+performed for this update.

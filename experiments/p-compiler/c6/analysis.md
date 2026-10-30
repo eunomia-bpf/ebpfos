@@ -70,6 +70,15 @@ append to [results.csv](results.csv); JIT/AOT observations append to
 `results/asmjit/`. Positive loads request `BPF_F_TRUSTED_KERNEL` and explicitly
 skip the safety proof. Negative controls use ordinary verification.
 
+MEASURE published the completed matching native24 compiler stage in
+`969b354843`, covering the configured full-LTO and non-LTO source inputs in
+its [compiler-stage report](../../measure/rungs/01-minimal-matched-source/2026-10-30/stages/compilation/analysis.md). Source, original native object and export
+guest now use the same captured cohort. This replaces the earlier mixed
+source8/guest23 setup whose private storage suffixes differed. This lane adds
+no measurement or coverage numbers; the linked report owns those results.
+Verifier/JIT export and a complete matching AOT image remain separate, unfinished
+stages. The focused KVM controls above retain their recorded guest identities.
+
 ## Change
 
 After LLVM register allocation, x86 MC assembles each remaining statement into
@@ -296,6 +305,7 @@ changes the test tool, not the translated function or kernel implementation.
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| Matching configured-source compiler stage | Published by MEASURE; compiler stage only | [MEASURE report](../../measure/rungs/01-minimal-matched-source/2026-10-30/stages/compilation/analysis.md) |
 | Shared exporter and native-sequence ELF/format controls | Focused units pass | `results/asm/shared-export-unit.log` |
 | Wire-format checker using the production exporter, including runtime patching and fault recovery | Native/JIT parity, exports and unload pass | `results/asm/shared-export-runtime-kvm/run/` |
 | Those canonical exports linked as AOT through the existing probe | Native/AOT comparison and module lifecycle pass | `results/asm/shared-export-aot-kvm/run/` |

@@ -193,5 +193,12 @@
   "shared_exporter_negative": "results/asm/shared-export-negative-kvm",
   "shared_exporter_runtime_command": "python3 -m tools.aot.native_sequence_probe --inputs /workspaces/asm-inputs/transport --build /workspaces/asmjit-inputs/build --work /workspaces/asm-inputs/build/transport --image /workspaces/asm-inputs/transport/alignstack.bzImage --output results/asm/shared-export-runtime-kvm --compiler /workspaces/asm-inputs/build/bpf-codegen",
   "shared_exporter_aot_command": "python3 -m tools.aot.native_sequence_probe --aot --inputs /workspaces/asm-inputs/transport --build /workspaces/asmjit-inputs/build --work /workspaces/asm-inputs/build/transport/aot --image /workspaces/asm-inputs/transport/alignstack.bzImage --exported results/asm/shared-export-runtime-kvm --output results/asm/shared-export-aot-kvm",
-  "shared_exporter_limits": "Consolidation only, no new lowering, verifier authority, image-coverage or whole-kernel boot claim. Current shared guest #10 and existing single compiler build reused."
+  "shared_exporter_limits": "Consolidation only, no new lowering, verifier authority, image-coverage or whole-kernel boot claim. Current shared guest #10 and existing single compiler build reused.",
+  "compiler_stage_publication": {
+    "commit": "969b3548439a1bb879eb32286bdfc4ad3839ac4d",
+    "report": "experiments/measure/rungs/01-minimal-matched-source/2026-10-30/stages/compilation/analysis.md",
+    "scope": "Matching native24 configured-source compiler stage published by MEASURE; verifier/JIT export and complete AOT/native workload parity remain unfinished.",
+    "compiler_snapshot": "5c91ab4d1b",
+    "observation": "No new backend failure class in the completed receipt; no COMPILER measurement or coverage count."
+  }
 }
