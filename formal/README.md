@@ -975,3 +975,21 @@ reader and runtime integration are documented in
 Native/trusted bodies, complete writers, initialization, original locks,
 lifetime and the compiler/JIT connection remain explicit premises. The C
 checker is an implementation of the Lean specification, not extracted code.
+
+## Execution context typing
+
+`Core/ContextTyping.lean` checks finite function and CFG certificates for task,
+softirq, hard interrupt, NMI and boot entries. Its state records blocking
+permission, interrupt flags, owned resources and saved interrupt scopes.
+`checked_step` and `checked_execution` preserve the typed call stack without
+checking actions at run time. `checked_calls_respect_context` establishes the
+callee's complete precondition at every reached call. The primitive and Native
+sleep-entry theorems discharge the declared resource and blocking obligations.
+`checked_irq_shared_exclusion` proves local interrupt exclusion for declared
+IRQ-shared locks, including intermediate states within a block.
+`checked_inherited_token_continuity` prevents release and recreation of a token
+promised unchanged across a function, including through local and Native calls.
+The original owner supplies actual entry contexts, source/call coverage and
+resource identities. Opaque Native effects and code-generation correspondence
+remain premises. The [runtime certificate](../runtime/link/context_contract.md)
+uses the same rules; its C implementation is trusted rather than extracted.

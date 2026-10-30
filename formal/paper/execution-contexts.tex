@@ -1,0 +1,47 @@
+\subsection{Typed execution contexts}
+An entry declares task, softirq, hard interrupt, NMI or boot context, its
+interrupt state, and its resource obligations. Blocking permission is separate
+from the context name: early boot cannot sleep, while a declared ready boot
+phase can. Interrupt entries cannot sleep. A spinlock or ordinary RCU read
+scope, or disabled interrupts, also prevents sleeping in task context.
+
+The finite certificate records each function's complete input and output
+state and each source block's input state, resource actions, calls and CFG
+edges. Calls require the callee's input and continue with its output; returns
+and every successor must match their declared states. Saved interrupt scopes
+restore in nesting order. A declared IRQ-shared spinlock requires disabled
+local interrupts throughout ownership; intermediate states are checked too. Reference acquisition needs a live parent token,
+and releases consume owned tokens. A token present at both boundaries must
+remain held throughout the function; release and recreation cannot preserve
+the same inherited ownership or RCU scope. A balanced loop needs no iteration bound.
+A Native body may supply this same certificate. Opaque Native primitives
+supply trusted effect and sleeping declarations.
+
+\begin{theorem}[Context preservation across calls]
+\lean{Replacement.ContextTyping.checked_step} and
+\lean{Replacement.ContextTyping.checked_execution} preserve the annotated
+state and call stack from the finite checker. Consequently,
+\lean{Replacement.ContextTyping.checked_calls_respect_context} establishes
+the complete callee precondition at every reached call, along arbitrary CFG
+paths and at arbitrary call depth.
+\lean{Replacement.ContextTyping.checked_returns_preserve_obligations}
+establishes the declared output state at every reached return.
+\lean{Replacement.ContextTyping.checked_primitive_obligations} establishes the
+resource and sleeping obligations of original actions;
+\lean{Replacement.ContextTyping.checked_native_sleep_entry} establishes the
+entry condition of an opaque sleeping call.
+\lean{Replacement.ContextTyping.checked_irq_shared_exclusion} establishes
+local interrupt exclusion while an IRQ-shared lock is held.
+\lean{Replacement.ContextTyping.checked_inherited_token_continuity} establishes
+the uninterrupted presence of inherited tokens at reached source points.
+\end{theorem}
+
+The semantics executes original actions without testing their permissions;
+the checker proves those permissions before publication. The running methods
+do not consult a contract. Source CFG and call coverage, actual entry contexts,
+resource identity, opaque Native effects and the compiler/JIT connection remain
+explicit premises. An opaque Native effect contract also promises continuity
+of tokens it returns unchanged. The C checker implements this specification without a
+verified extraction. The result does not prove global deadlock freedom or all
+interrupt nesting protocols, and does not automatically remove the source
+assumption of verifier option D.

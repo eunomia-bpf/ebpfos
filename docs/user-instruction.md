@@ -1190,3 +1190,11 @@ These are the 1,764 boot-only functions and the 1,748 init definitions that A2 l
 4. early setup.
 
 At each step, record which functions run as eBPF, which tier each is in, and why any stays native. A function stays native only when the backend or the JIT cannot emit it. Pass compiler classes to P or COMPILE2, inline-assembly classes to INLINEASM and ASMJIT, and link or export classes to AOTALL. Write experiments/aot/a3c/analysis.md and a small CSV. The subject prefix is "AOTINIT: ".
+
+## 2026-10-29 FORMAL F8
+
+> Your task file was reorganized; this replaces all earlier instructions in it. FORMAL: F8, execution contexts (P7).
+>
+> Type each entry by its context: task, softirq, hard interrupt, NMI or boot. Check lock, interrupt, RCU, reference and sleeping obligations statically across calls between eBPF and native code. Prove in Lean that typed calls respect their context. Wire the checker into link admission with V, and test it in KVM on real task, softirq and interrupt paths.
+
+The repository rules remain in AGENTS.md; F8 builds the mechanism and focused controls, while MEASURE alone owns whole-image measurement.

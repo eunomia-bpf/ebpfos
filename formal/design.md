@@ -73,7 +73,7 @@ Verified, trusted and native components coexist.
 
 ## Checkability
 
-Every obligation is checked automatically on real code at link or deploy time. In eBPFOS the verifier and the link-time checks discharge them.
+Every obligation is checked automatically on real code at link or deploy time. In eBPFOS the verifier and the link-time checks discharge them. Execution-context certificates now check declared entry contexts and lock, IRQ, RCU, reference and sleeping obligations over complete supplied CFGs; the Lean call-stack theorem proves typed calls respect those contexts. Actual entry typing, source coverage, resource identities and opaque Native effects remain producer obligations (`Core/ContextTyping.lean`, `runtime/link/context_contract.md`).
 
 ## Instances
 
