@@ -14,5 +14,10 @@
   "guest_test": "runtime/tests/test_binding_points_kvm.py",
   "raw": "results/autobind-l9/discovery-storage-holders-kvm",
   "unit_test": "runtime/tests/test_binding_points.py",
-  "runtime_instruction_changes": "none; discovery reads BTF and IR only"
+  "runtime_instruction_changes": "none; discovery reads BTF and IR only",
+  "holder_reader_binary": "/workspaces/link-inputs/tools/link-units-static",
+  "holder_inputs": "/workspaces/link-inputs/holders",
+  "holder_source": "runtime/tests/minimal_components_source.c with POINTER_HOLDERS",
+  "holder_guest_test": "runtime/tests/test_minimal_components_kvm.py -k callback_holders",
+  "holder_raw": "results/autobind-l9/holder-before-land-kvm"
 }

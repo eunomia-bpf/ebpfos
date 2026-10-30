@@ -3,7 +3,8 @@
 #include <vector>
 
 // The existing reader supplies final native owners and transitive inline
-// copies. Attach private copies without merging their holders; indirect calls
+// copies. Attach private copies without merging their holders. Constant
+// aggregates and global aliases retain address holders; indirect target sets
 // remain open native boundaries.
 static llvm::json::Object minimalComponents(llvm::Module &module,
  const llvm::json::Array &functions, const llvm::json::Array &entries,
@@ -47,13 +48,21 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    if(owner!=id)privateMembers[owner].insert(id);
  std::vector<std::set<unsigned>> incoming(nodes.size());
  for(auto &function:module)if(!function.isDeclaration()) {
-  auto found=index.find(function.getName().str());if(found==index.end())continue;
-  for(auto &instruction:instructions(function))if(auto *call=dyn_cast<CallBase>(&instruction)) {
-   if(call->isInlineAsm())continue;
-   auto *target=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
-   if(!target||target->isDeclaration())continue;
-   auto next=index.find(target->getName().str());if(next==index.end())continue;
-   incoming[next->second].insert(found->second);
+  auto target=index.find(function.getName().str());if(target==index.end())continue;
+  std::vector<const Value *> pending{&function};std::set<const Value *> seen;
+  while(!pending.empty()) {
+   auto *value=pending.back();pending.pop_back();if(!seen.insert(value).second)continue;
+   for(auto *user:value->users()) {
+    if(auto *instruction=dyn_cast<Instruction>(user)) {
+     auto holder=index.find(instruction->getFunction()->getName().str());
+     if(holder!=index.end())incoming[target->second].insert(holder->second);
+    } else if(isa<Constant>(user)) {
+     // Retention metadata does not dispatch through the retained addresses.
+     if(auto *global=dyn_cast<GlobalVariable>(user))
+      if(global->getName()=="llvm.used"||global->getName()=="llvm.compiler.used")continue;
+     pending.push_back(user);
+    }
+   }
   }
  }
  std::set<unsigned> seeds;
@@ -64,8 +73,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    patchable&=available;hasEntry|=available;
   }
   if(nodes[id].body) {
-   auto *function=module.getFunction(nodes[id].name);
-   if(hasEntry||incoming[id].empty()||function->hasAddressTaken()||assemblyReferences.count(nodes[id].name))
+   if(hasEntry||incoming[id].empty()||assemblyReferences.count(nodes[id].name))
     seeds.insert(id);
    if(!patchable&&!nodes[id].boot)
     for(auto caller:incoming[id])if(!nodes[caller].boot)privateMembers[caller].insert(id);

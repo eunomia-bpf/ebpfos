@@ -10,6 +10,27 @@ from runtime.link.component_version import ComponentVersion
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def test_private_callbacks_follow_their_storage_holders(tmp_path):
+    source = ROOT/'runtime/tests/minimal_components_source.c'
+    flags = ['clang-18', '-g', '-O2', '-DPOINTER_HOLDERS']
+    subprocess.run([*flags, '-fno-pie', '-no-pie', source,
+                    '-o', tmp_path/'native'], check=True)
+    subprocess.run([tmp_path/'native'], check=True)
+    subprocess.run([*flags, '-DSOURCE_IR', '-emit-llvm', '-c', source,
+                    '-o', tmp_path/'source.bc'], check=True)
+    catalog = json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc', tmp_path/'native', '--components']))
+    by_root = {c['root_function']: c for c in catalog['components']}
+    assert set(by_root) == {'rt_min_a', 'rt_min_b', 'rt_min_c'}
+    for root in ('rt_min_a', 'rt_min_b'):
+        component = by_root[root]
+        assert set(component['members']) == {root, 'rt_min_bridge', 'rt_min_noinstr'}
+        assert component['entry_points'] == [root]
+        assert component['replaceable']
+        assert component['open_indirect_calls']
+    assert by_root['rt_min_c']['members'] == ['rt_min_c']
+
+
 def test_minimal_partition_and_single_component_object(tmp_path):
     source = ROOT/'runtime/tests/minimal_components_source.c'
     subprocess.run(['clang-18','-g','-O2','-fno-pie','-no-pie',source,

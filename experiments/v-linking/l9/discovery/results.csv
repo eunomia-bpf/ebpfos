@@ -5,3 +5,7 @@ storage-holders-first,host_discovery,failed_borrowed_module_names,results/autobi
 storage-holders-owned,host_discovery,pass,results/autobind-l9/binding-source-storage-holders-retry.log
 storage-holders-guest,guest_discovery,pass,results/autobind-l9/discovery-storage-holders-kvm
 link-repository,repository_host_and_compiler,pass,results/autobind-l9/make-test-link.log
+callback-holders-host,host_discovery,pass,results/autobind-l9/focused-before-land.log
+callback-holders-guest,guest_discovery,pass,results/autobind-l9/holder-before-land-kvm
+current-reader-host,host_discovery,pass,results/autobind-l9/holder-current-unit.log
+current-reader-guest,guest_discovery,pass,results/autobind-l9/holder-current-kvm

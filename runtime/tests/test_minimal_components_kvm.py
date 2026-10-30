@@ -12,6 +12,39 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
+def test_private_callback_holders(request, tmp_path):
+    supplied = os.environ.get('RT_MINIMAL_HOLDERS_INPUTS')
+    if not supplied:
+        pytest.skip('set RT_MINIMAL_HOLDERS_INPUTS to the reader and source/native inputs')
+    inputs = Path(supplied)
+    image = request.config.getoption('--kernel-image')
+    raw = request.config.getoption('--guest-results')
+    assert image and raw
+    files = {name: inputs/name for name in ('reader', 'source.bc', 'native')}
+    guest(tmp_path, raw, image, files,
+          '/native\necho "$?" > /output/native.rc\n'
+          '/reader /source.bc /native --components > /output/components.json 2> /output/reader.stderr\n'
+          'echo "$?" > /output/reader.rc\n', 'holders', memory_mib=2048,
+          extra_qemu_args=('-cpu', 'host,pcid=off,la57=off'),
+          timeout_seconds=180, retire_staging=True, require_tsc=False)
+
+    def read(name):
+        return gzip.decompress((raw/'holders'/(name+'.gz')).read_bytes())
+
+    assert read('native.rc').strip() == b'0'
+    assert read('reader.rc').strip() == b'0', read('reader.stderr')
+    components = json.loads(read('components.json'))['components']
+    by_root = {c['root_function']: c for c in components}
+    assert set(by_root) == {'rt_min_a', 'rt_min_b', 'rt_min_c'}
+    for root in ('rt_min_a', 'rt_min_b'):
+        assert set(by_root[root]['members']) == {root, 'rt_min_bridge', 'rt_min_noinstr'}
+        assert by_root[root]['entry_points'] == [root]
+        assert by_root[root]['replaceable']
+        assert by_root[root]['open_indirect_calls']
+    assert by_root['rt_min_c']['members'] == ['rt_min_c']
+
+
+@pytest.mark.guest
 def test_minimal_components(request, tmp_path):
     supplied = os.environ.get('RT_MINIMAL_COMPONENTS_INPUTS')
     if not supplied:
