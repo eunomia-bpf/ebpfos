@@ -12,9 +12,9 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image', 'dynamic'])
+@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image', 'dynamic', 'bindings'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
@@ -26,9 +26,9 @@ def test_generated_operations(request,tmp_path,mode):
     files={name:inputs/source for name,source in dict(controller='controller',
         **{'fixture.ko':'fixture.ko','first.o':'v_ops_step-330.o','next.o':'v_ops_step-3330.o','other.o':'v_ops_other-330.o'}).items()}
     if mode=='objects':files['bpftool']=inputs/'bpftool'
-    if mode in ('image','dynamic'):
+    if mode in ('image','dynamic','bindings'):
         files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko','image-link':inputs/'image-link'}
-        for directory in (['image','bad-image','conflict-image'] if mode=='image' else ['image']):
+        for directory in (['image','bad-image','conflict-image'] if mode=='image' else ['image','missing-target-image','bad-target-image'] if mode=='bindings' else ['image']):
             for path in (inputs/directory).iterdir():
                 if path.is_file():files[directory+'/'+path.name]=path
 
@@ -53,10 +53,19 @@ for attempt in bad-image conflict-image; do
 done
 echo "$native_rc" > /output/native.rc
 echo "$restored_rc" > /output/restored.rc'''
-    if mode=='dynamic':
-        command = '''/controller --dynamic-lifetime > /output/controller.stdout 2> /output/controller.stderr
+    if mode in ('dynamic','bindings'):
+        command = '''/controller @DYNAMIC@ > /output/controller.stdout 2> /output/controller.stderr
 rc=$?
 echo "$rc" > /output/controller.rc'''
+    if mode=='bindings':
+        command += '''
+for attempt in missing-target-image bad-target-image; do
+ /image-link --module operations_entry_fixture /$attempt/image.tsv -- /bin/busybox touch /output/$attempt-workload > /output/$attempt.stdout 2> /output/$attempt.stderr
+ echo "$?" > /output/$attempt.rc
+ /controller --observe 37 49 $attempt-checks.csv > /output/$attempt-observed.stdout 2> /output/$attempt-observed.stderr
+ echo "$?" > /output/$attempt-observed.rc
+done
+'''
     launch='''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox mkdir -p /sys/fs/bpf /sys/fs/cgroup
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
@@ -75,21 +84,36 @@ done
 echo "$module_rc" > /output/rmmod.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 exit "$module_rc"
-'''.replace('@COMMAND@', command).replace('@MODE@', {'objects':'','table':'--table-entry','mapping':'--mapping-entry','image':'','dynamic':''}[mode])
+'''.replace('@COMMAND@', command).replace('@MODE@', {'objects':'','table':'--table-entry','mapping':'--mapping-entry','image':'','dynamic':'','bindings':''}[mode]).replace('@DYNAMIC@', '--dynamic-bindings' if mode=='bindings' else '--dynamic-lifetime')
     (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch),indent=2)+'\n')
     guest(tmp_path,raw,image,files,launch,'run',memory_mib=2048,timeout_seconds=180,retire_staging=True)
     def read(name):return gzip.decompress((raw/'run'/(name+'.gz')).read_bytes()).decode()
     for name in ['insmod','controller','rmmod']:assert read(name+'.rc').strip()=='0',read(name+'.stderr')
-    if mode=='dynamic':
+    if mode in ('dynamic','bindings'):
         checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
         assert checks and all(c['passed']=='1' for c in checks)
         assert {'selected_dynamic','retained_after_detach','restored_dynamic','holder_has_original_entry'} <= {c['check'] for c in checks}
         log=read('controller.stdout')
-        assert 'loaded\tv_ops_initialize\ttrusted\t' in log
-        assert 'linked\t1\n' in log and 'restored\t1\n' in log
+        target='v_ops_native_initialize' if mode=='bindings' else 'v_ops_initialize'
+        assert 'loaded\t'+target+'\ttrusted\t' in log
+        bound='2' if mode=='bindings' else '1'
+        assert 'linked\t'+bound+'\n' in log and 'restored\t'+bound+'\n' in log
+        if mode=='bindings':
+            assert {'selected_peer','retained_peer_after_detach','restored_peer','peer_has_original_entry'} <= {c['check'] for c in checks}
+            assert len([line for line in log.splitlines() if line.startswith('loaded\t')])==1
+            assert 'retained_peer_after_detach,337,449\n' in log
+            assert 'restored_peer,37,49\n' in log
+            for attempt in ('missing-target-image','bad-target-image'):
+                assert read(attempt+'.rc').strip()!='0'
+                assert 'linked\t' not in read(attempt+'.stdout')
+                assert not (raw/'run'/(attempt+'-workload.gz')).exists()
+                assert read(attempt+'-observed.rc').strip()=='0'
+                rows=list(csv.DictReader(io.StringIO(read(attempt+'-checks.csv'))))
+                assert rows and all(c['passed']=='1' for c in rows)
+            assert 'loaded\t' in read('bad-target-image.stdout')
         assert 'retained_after_detach,337,449\n' in log
         assert 'restored_dynamic,37,49\n' in log
-        assert 'verified rejection\tv_ops_initialize\t' in read('controller.stderr')
+        assert 'verified rejection\t'+target+'\t' in read('controller.stderr')
         return
     if mode=='image':
         for phase in ['native','selected','restored','bad-image','conflict-image']:

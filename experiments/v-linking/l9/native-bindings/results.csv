@@ -1,0 +1,9 @@
+control,result,evidence
+Compiler preserves every native binding and callable table fields,pass,results/autobind-l9/native-bindings-final-unit.log
+Loader shares program policy and rejects contradictory input,pass,results/autobind-l9/native-bindings-final-unit.log
+Source-image and native-retention regression,pass,results/autobind-l9/native-bindings-regression-unit.log
+"Derived renamed holders, retained callbacks and rollback",pass,results/autobind-l9/native-bindings-final-kvm/bindings
+Missing source-name target publishes nothing,pass,results/autobind-l9/native-bindings-final-kvm/bindings
+Incompatible additional target publishes nothing,pass,results/autobind-l9/native-bindings-final-kvm/bindings
+Verified per-view table publication regression,pass,results/autobind-l9/native-bindings-final-kvm/image
+Module release after all controls,pass,results/autobind-l9/native-bindings-final-kvm

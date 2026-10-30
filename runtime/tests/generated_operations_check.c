@@ -20,7 +20,8 @@ static void check(const char *name,int pass) {
  fprintf(checks,"%s,%d\n",name,!!pass);fflush(checks);
  if(!pass){perror(name);exit(1);}
 }
-static int object(void) {int fd=open("/dev/v-operations",O_RDWR);check("open_object",fd>=0);return fd;}
+static int object_with_flags(int flags) {int fd=open("/dev/v-operations",O_RDWR|flags);check("open_object",fd>=0);return fd;}
+static int object(void) {return object_with_flags(0);}
 static void observe(const char *phase,int fd,long expected,long expected_other) {
  long step=ioctl(fd,0x400,0),other=ioctl(fd,0x401,0);
  printf("%s,%ld,%ld\n",phase,step,other);check(phase,step==expected&&other==expected_other);
@@ -60,10 +61,13 @@ int main(int argc,char **argv) {
   check("original_table_address",ioctl(fd,0x402,0)==1);
   close(fd);fclose(checks);return 0;
  }
- if(argc==2&&!strcmp(argv[1],"--dynamic-lifetime")) {
+ if(argc==2&&(!strcmp(argv[1],"--dynamic-lifetime")||!strcmp(argv[1],"--dynamic-bindings"))) {
+  int bindings=!strcmp(argv[1],"--dynamic-bindings");
   int original=object();observe("native",original,37,49);
   check("original_has_no_entry",ioctl(original,0x403,0)==0);
-  check("holder_has_original_entry",ioctl(original,0x404,0)==1);close(original);
+  check("holder_has_original_entry",ioctl(original,0x404,0)==1);
+  if(bindings)check("peer_has_original_entry",ioctl(original,0x405,0)==1);
+  close(original);
   int ready[2],release[2];check("ready_pipe",!pipe(ready));check("release_pipe",!pipe(release));
   pid_t child=fork();check("owner_fork",child>=0);
   if(!child) {
@@ -76,13 +80,23 @@ int main(int argc,char **argv) {
   check("owner_published",read(ready[0],&byte,1)==1);close(ready[0]);
   int retained=object();observe("selected_dynamic",retained,337,449);
   check("object_table_address",ioctl(retained,0x402,0)==1);
+  int peer=-1;
+  if(bindings) {
+   peer=object_with_flags(O_APPEND);observe("selected_peer",peer,337,449);
+   check("peer_table_address",ioctl(peer,0x402,0)==1);
+  }
   check("release_owner",write(release[1],&byte,1)==1);close(release[1]);
   int status;check("owner_exit",waitpid(child,&status,0)==child&&WIFEXITED(status)&&!WEXITSTATUS(status));
   /* The object's original callback fields, not an active text entry, retain
    * these private addresses after the publication owner closes its link. */
   observe("retained_after_detach",retained,337,449);
   int restored=object();observe("restored_dynamic",restored,37,49);
-  close(restored);close(retained);fclose(checks);return 0;
+  close(restored);
+  if(bindings) {
+   observe("retained_peer_after_detach",peer,337,449);close(peer);
+   restored=object_with_flags(O_APPEND);observe("restored_peer",restored,37,49);close(restored);
+  }
+  close(retained);fclose(checks);return 0;
  }
  check("bpffs",!mount("bpf","/sys/fs/bpf","bpf",0,NULL));
  struct rt_component_version *first=version("/first.o","v_ops_step","step"),

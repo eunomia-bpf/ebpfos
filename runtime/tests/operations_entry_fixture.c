@@ -37,6 +37,11 @@ BODY long v_ops_other_v1(long value) { return value + 440; }
 BODY long v_ops_step_v2(long value) { return value + 3330; }
 BODY long v_ops_other_v2(long value) { return value + 4440; }
 #ifdef V_OPS_DYNAMIC_HOLDER
+#ifdef V_OPS_ENTRY_NAMES
+void v_ops_initialize(struct v_operations *out) __asm__("v_ops_native_initialize");
+__attribute__((__noinline__,optnone)) __visible void v_ops_native_initialize_peer(struct v_operations *out)
+{out->step=v_ops_step;out->other=v_ops_other;}
+#endif
 __attribute__((__noinline__,optnone)) __visible void v_ops_initialize(struct v_operations *out)
 {out->step=v_ops_step;out->other=v_ops_other;}
 #endif
@@ -70,7 +75,12 @@ static int fixture_open(struct inode *inode, struct file *file)
  struct object *object = kzalloc(sizeof(*object), GFP_KERNEL);
  if (!object) return -ENOMEM;
 #if defined(V_OPS_DYNAMIC_HOLDER)
- v_ops_initialize(&object->local_methods);object->methods=&object->local_methods;
+#ifdef V_OPS_ENTRY_NAMES
+ if (file->f_flags & O_APPEND) v_ops_native_initialize_peer(&object->local_methods);
+ else
+#endif
+ v_ops_initialize(&object->local_methods);
+ object->methods=&object->local_methods;
 #elif defined(V_OPS_NO_OWNER)
  object->methods = ORIGINAL_METHODS;
 #elif defined(V_OPS_RESERVE)
@@ -111,6 +121,9 @@ static long command(struct file *file, unsigned int number, long tag)
 #ifdef V_OPS_DYNAMIC_HOLDER
  if (number == 0x402) return object->methods == &object->local_methods;
  if (number == 0x404) return !!ebpfos_ptview_entry((unsigned long)v_ops_initialize);
+#ifdef V_OPS_ENTRY_NAMES
+ if (number == 0x405) return !!ebpfos_ptview_entry((unsigned long)v_ops_native_initialize_peer);
+#endif
 #else
  if (number == 0x402) return object->methods == ORIGINAL_METHODS;
 #endif

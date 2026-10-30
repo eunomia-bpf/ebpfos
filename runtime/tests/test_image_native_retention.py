@@ -76,3 +76,40 @@ int main(int argc, char **argv) {
             load = row['copies'][0]['load']
             assert load['tier'] == 'native' and load['native_error'] < 0
             assert load['native_rejection'] == 'unsupported native call'
+
+
+def test_image_targets_share_one_program_loading_policy(tmp_path):
+    libbpf()
+    uapi=tmp_path/'uapi/linux';uapi.mkdir(parents=True)
+    subprocess.run(['sh','scripts/headers_install.sh','include/uapi/linux/bpf_kernel_rule.h',
+                    str(uapi/'bpf_kernel_rule.h')],cwd=ROOT/'kernel',check=True)
+    source=tmp_path/'targets.c'
+    source.write_text(r'''#define main image_link_main
+#include "runtime/link/image_link.c"
+#undef main
+#include <assert.h>
+int main(int argc, char **argv) {
+ assert(argc==3);
+ int rc=read_plan(argv[1]);
+ if (atoi(argv[2])) {assert(rc==-EINVAL);return 0;}
+ assert(!rc && count==3);
+ assert(entries[0].load_index==0 && entries[1].load_index==0);
+ assert(entries[2].load_index==2);
+ assert(!strcmp(entries[0].target,"native_primary"));
+ assert(!strcmp(entries[1].target,"native_peer"));
+ assert(entries[0].object==entries[1].object);
+}
+''')
+    binary=tmp_path/'targets'
+    subprocess.run(['clang-18','-O2','-ffunction-sections','-fdata-sections','-Wl,--gc-sections',
+                    '-I'+str(ROOT),'-I'+str(tmp_path/'uapi'),'-I'+str(WORK/'uapi'),
+                    '-I'+str(ROOT/'kernel/tools/lib'),source,'-o',binary],check=True)
+    first='one.o\troot\tnative_primary\tauto\t-\n'
+    peer='one.o\troot\tnative_peer\tauto\t-\n'
+    other='one.o\tother\tother\tauto\t-\n'
+    plan=tmp_path/'image.tsv';plan.write_text(first+peer+other)
+    subprocess.run([binary,plan,'0'],check=True)
+    for invalid in (peer.replace('auto','trusted'),peer.replace('native_peer','native_primary'),
+                    peer.replace('\t-\n','\tother-frames.tsv\n')):
+        plan.write_text(first+invalid+other)
+        subprocess.run([binary,plan,'1'],check=True)

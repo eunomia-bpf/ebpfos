@@ -15,6 +15,9 @@ CALLBACK long v_ops_other(long value) { return value+440; }
 struct v_operations {long (*step)(long);long (*other)(long);};
 #endif
 #ifdef SOURCE_DYNAMIC_HOLDER
+#ifdef SOURCE_NATIVE_ENTRY_NAMES
+void v_ops_initialize(struct v_operations *out) __asm__("v_ops_native_initialize");
+#endif
 __attribute__((noinline)) void v_ops_initialize(struct v_operations *out) {
  out->step=v_ops_step;out->other=v_ops_other;
 }

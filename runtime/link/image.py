@@ -71,13 +71,30 @@ def _compile_trusted(entries, out, *, driver, codegen, packager=None, environmen
             if component is not None:
                 record.update(component_id=component['id'], members=component['members'])
                 if 'entry_bindings' in component:
-                    record['text_target'] = any(b['function'] == entry['function']
-                                                for b in component['entry_bindings'])
+                    bindings = [b for b in component['entry_bindings']
+                                if b['function'] == entry['function']]
+                    record['text_target'] = bool(bindings)
+                else:
+                    bindings = []
                 record['operations_bindings'] = [b for b in component.get('bindings', [])
                                                   if b['function'] == entry['function']]
+            else:
+                bindings = []
             if scopes:
                 record['scope_records'] = scopes
-            prepared.append(record)
+            if bindings:
+                # One compiled callable may replace several surviving native
+                # definitions. Keep every discovered target in the same link;
+                # the loader shares this object/program's actual load.
+                for binding_index, binding in enumerate(bindings):
+                    alias = {**record, 'target': binding['target']}
+                    # Table fields refer to the callable, independently of
+                    # how many native entries publish it.
+                    if binding_index:
+                        alias['operations_bindings'] = []
+                    prepared.append(alias)
+            else:
+                prepared.append(record)
     return prepared
 
 

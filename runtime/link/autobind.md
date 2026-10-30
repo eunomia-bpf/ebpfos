@@ -25,6 +25,11 @@ executes private callbacks installed by a holder's original stores in the
 trusted tier. Detached source-module leases are separate from the conservatively
 retained callback graph; complete object-based reclamation remains open.
 
+The [native-entry binding PoC](../../experiments/v-linking/l9/native-bindings/analysis.md)
+preserves every discovered native definition in the source-image transaction,
+including renamed entries. Their shared callable loads once; target checks,
+publication and rollback still cover the complete binding set.
+
 The current [mapping experiment](../../experiments/v-linking/l9/mapping/analysis.md)
 remains uncommitted in the kernel. Synchronous real-path selection, composition,
 rollback and release pass KVM. The full acceptance arm fails deferred origin

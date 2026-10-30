@@ -1,0 +1,46 @@
+{
+  "question": "Does source-image publication preserve every automatically derived native entry binding while loading its callable once?",
+  "kernel_commit": "4b2caa5739d07f4437b6d7b9fc5bd540f0de8b12",
+  "tested_kernel_source": "Archived da9bb376 with pending synchronous mapping and committed publication/code lease separation; not current whole-image build",
+  "kernel_image": "/workspaces/link-inputs/dynamic-holders/bzImage",
+  "build": "/workspaces/link-inputs/build",
+  "inputs": "/workspaces/link-inputs/native-bindings",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/wk-inputs/w2-native-encoder/pahole",
+  "fixture": "runtime/tests/operations_entry_fixture.c",
+  "fixture_flags": [
+    "-fno-lto",
+    "-DV_OPS_NO_ENTRY",
+    "-DV_OPS_NO_OWNER",
+    "-DV_OPS_DYNAMIC_HOLDER",
+    "-DV_OPS_ENTRY_NAMES"
+  ],
+  "source": "runtime/tests/generated_operations.bpf.c",
+  "source_flags": [
+    "-O2",
+    "-g",
+    "-DSOURCE_DYNAMIC_HOLDER",
+    "-DSOURCE_DISCOVERY"
+  ],
+  "native_properties": "Stock -pg -mfentry and objtool --mcount. An asm label renames the initializer; llvm-objcopy --redefine-sym creates another native definition preserving source declaration identity. No padding or reservation flags.",
+  "native_targets": [
+    "v_ops_native_initialize",
+    "v_ops_native_initialize_peer"
+  ],
+  "discovery": "/workspaces/link-inputs/tools/link-units-static source.bc native --components",
+  "source_compiler": "compile_components -> trusted_component -> batch_driver -> native_component",
+  "publication": "Existing image.tsv transaction; repeated object/program rows share normal verification, trusted retry and JIT; every target remains in the entry-link transaction",
+  "tier": "Trusted eBPF after preserved argument-contract verifier rejection; no verified claim for dynamic callbacks",
+  "unit_raw": [
+    "results/autobind-l9/native-bindings-regression-unit.log",
+    "results/autobind-l9/native-bindings-final-unit.log"
+  ],
+  "kvm_raw": "results/autobind-l9/native-bindings-final-kvm",
+  "kvm_command": "RT_BINDING_OPERATIONS_INPUTS=/workspaces/link-inputs/native-bindings RT_IMAGE_OPERATIONS_INPUTS=/workspaces/link-inputs/table-release-regression /workspaces/u-inputs/test-venv/bin/python -m pytest runtime/tests/test_generated_operations_kvm.py -k \"bindings or image\" --guest --kernel-image=/workspaces/link-inputs/native-bindings/bzImage --guest-results=results/autobind-l9/native-bindings-final-kvm",
+  "limits": [
+    "Global initializer replacement; not full per-view/deferred-origin acceptance",
+    "Escaped callback graphs remain conservatively retained",
+    "Native property ELF and guest module are focused source fixtures, not whole-image proof"
+  ]
+}

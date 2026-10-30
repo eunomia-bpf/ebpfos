@@ -170,6 +170,13 @@ clang-18 -O2 -g -static -std=gnu11 -Wall -Wextra -Werror \
   LIBBPF_ARCHIVE -lelf -lz -lzstd -lpthread -o image-link
 ```
 
+Discovered `entry_bindings` supply the actual native target names. A source
+entry may have several surviving native definitions. Repeated object/program
+rows in `image.tsv` share one program load and tier decision, while every native
+target remains in the same entry-link transaction. The kernel checks each target
+before publication. `operations.tsv` continues to identify the callable rather
+than its text targets.
+
 Targets default to vmlinux. `--module NAME` selects a module's split BTF for
 module entries. `--cgroup PATH` instead creates a verified cgroup predicate
 and an ordinary rule link. Only the workload child joins that cgroup before exec. The

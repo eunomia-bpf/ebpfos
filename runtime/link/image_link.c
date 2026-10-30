@@ -47,6 +47,7 @@ struct entry {
  uint32_t program_flags, attach_id;
  bool automatic, table_only;
  bool fd_owned;
+ size_t load_index; /* First row for this object/program; targets stay distinct. */
  int verified_error;
  char *rejection, *verification;
  uint32_t target_id;
@@ -205,9 +206,17 @@ static int read_plan(const char *path)
   unsigned tier = !strcmp(field[3], "trusted") ? BPF_PROG_TIER_TRUSTED : BPF_PROG_TIER_VERIFIED;
   bool automatic = !strcmp(field[3], "auto");
   if (strcmp(field[3], "trusted") && strcmp(field[3], "verified") && !automatic) {rc = -EINVAL;break;}
-  for (size_t i = 0; i < count; ++i)
-   if ((!table_only && !entries[i].table_only && !strcmp(entries[i].target, field[2]) && entries[i].target_id == target_id) ||
-       (!strcmp(entries[i].object->path, field[0]) && !strcmp(entries[i].program, field[1]))) rc = -EINVAL;
+  size_t load_index = count;
+  for (size_t i = 0; i < count; ++i) {
+   if (!table_only && !entries[i].table_only && !strcmp(entries[i].target, field[2]) && entries[i].target_id == target_id)
+    rc = -EINVAL;
+   if (!strcmp(entries[i].object->path, field[0]) && !strcmp(entries[i].program, field[1])) {
+    load_index = entries[i].load_index;
+    /* A callable has one loading policy. Each target still receives its
+     * own ABI/context check in the kernel's atomic entry transaction. */
+    if (entries[i].tier != tier || entries[i].automatic != automatic) rc = -EINVAL;
+   }
+  }
   if (rc) break;
   struct object *object;
   for (object = objects; object; object = object->next)
@@ -224,7 +233,8 @@ static int read_plan(const char *path)
   entries = grown;
   entries[count] = (struct entry){.object = object, .program = strdup(field[1]),
                  .target = strdup(field[2]), .tier = tier, .automatic = automatic,
-                 .target_id = target_id, .table_only = table_only, .fd = -1};
+                 .target_id = target_id, .table_only = table_only, .fd = -1,
+                 .load_index = load_index};
   ++count;
   if (!entries[count-1].program || !entries[count-1].target) {rc = -ENOMEM;break;}
  }
@@ -352,7 +362,7 @@ static int load_object_attempt(struct object *object)
  bpf_object__for_each_program(program, object->bpf) bpf_program__set_autoload(program, false);
  for (size_t i = 0; i < count; ++i) {
   struct entry *entry = &entries[i];
-  if (entry->object != object) continue;
+  if (entry->object != object || entry->load_index != i) continue;
   program = bpf_object__find_program_by_name(object->bpf, entry->program);
   if (!program) return -ENOENT;
   bpf_program__set_autoload(program, true);
@@ -392,6 +402,17 @@ static int load_object_attempt(struct object *object)
  for (size_t i = 0; i < count; ++i) {
   struct entry *entry = &entries[i];
   if (entry->object != object) continue;
+  struct entry *loaded = &entries[entry->load_index];
+  entry->tier = loaded->tier;
+  entry->program_type = loaded->program_type;entry->attach_type = loaded->attach_type;
+  entry->program_flags = loaded->program_flags;entry->attach_id = loaded->attach_id;
+  if (entry != loaded) {
+   entry->verified_error = loaded->verified_error;
+   free(entry->rejection);free(entry->verification);
+   entry->rejection = loaded->rejection ? strdup(loaded->rejection) : NULL;
+   entry->verification = loaded->verification ? strdup(loaded->verification) : NULL;
+   if ((loaded->rejection && !entry->rejection) || (loaded->verification && !entry->verification)) return -ENOMEM;
+  }
   entry->fd = bpf_program__fd(bpf_object__find_program_by_name(object->bpf, entry->program));
   struct bpf_prog_info info = {};uint32_t size = sizeof(info);
   if (bpf_prog_get_info_by_fd(entry->fd, &info, &size)) return -errno;
@@ -400,6 +421,7 @@ static int load_object_attempt(struct object *object)
    object->native_error = -EOPNOTSUPP;
    return object->native_error;
   }
+  if (entry->load_index != i) continue;
   printf("loaded\t%s\t%s\t%u\t%u\n", entry->target,
          info.tier == BPF_PROG_TIER_TRUSTED ? "trusted" : "verified", info.id, info.jited_prog_len);
  }

@@ -1,6 +1,7 @@
 """Backend refusal is native; preparation failures are raised pipeline bugs."""
 import json
 import subprocess
+from pathlib import Path
 
 import pytest
 from runtime.link.pipeline import PipelineBug
@@ -294,3 +295,35 @@ def test_source_table_methods_reach_one_image_transaction(tmp_path):
     assert (output/'operations.tsv').read_text().splitlines() == [
         'object-0.o\tcallbacks\tnested.first\t__wk_load_test_0',
         'object-1.o\tcallbacks\tother[1]\t__wk_load_test_0']
+
+
+def test_source_entry_bindings_publish_every_native_definition(tmp_path):
+    source=tmp_path/'source.c'
+    source.write_text('long entry(long x){return x+11;} '
+                      'const struct callbacks {long(*call)(long);} callbacks={entry};')
+    ir=tmp_path/'source.bc'
+    subprocess.run(['clang-18','-target','bpf','-g','-O2','-emit-llvm','-c',source,'-o',ir],check=True)
+    component=dict(id='function:entry',members=['entry'],entry_points=['entry'],
+                   entry_bindings=[dict(function='entry',target=name)
+                                   for name in ('native_primary','native_peer')],
+                   operations_tables=[dict(symbol='callbacks',path='')],
+                   bindings=[dict(table='callbacks',slot='call',function='entry')])
+    output=tmp_path/'image'
+    entries,native=compile_components(Components(dict(components=[component])),ir,output,
+        extractor=build('whole_kernel/trusted_component.cpp'),
+        lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
+        storage=['opt-18','-passes=verify','{input}','-o','{output}'],
+        driver=build('whole_kernel/batch_driver.cpp'),
+        packager=build('component_link/native_component.cpp'))
+    assert not native
+    assert [e['target'] for e in entries]==['native_primary','native_peer']
+    assert all(e['text_target'] for e in entries)
+    assert len({(e['object'],e['program']) for e in entries})==1
+    rows=[line.split('\t') for line in (output/'image.tsv').read_text().splitlines()]
+    assert [r[2] for r in rows]==['native_primary','native_peer']
+    assert rows[0][:2]==rows[1][:2]
+    assert (output/'operations.tsv').read_text().splitlines()==[
+        'object-0.o\tcallbacks\tcall\t__wk_load_test_0']
+    data=Path(entries[0]['object']).read_bytes()
+    assert b'component.target/native_primary\0' in data
+    assert b'component.target/native_peer\0' in data
