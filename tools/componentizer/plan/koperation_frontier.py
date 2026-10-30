@@ -7,11 +7,25 @@ import os
 import pathlib
 import subprocess
 
-from global_preflight import recorded_operations, table_rules
-
 
 KEY = ("kind", "asm_or_intrinsic_b64", "constraints_b64", "signature_b64",
        "side_effect", "call_kind")
+
+
+def table_rules(path):
+    with path.open() as stream:
+        return {(row["kind"], row["asm_or_intrinsic_b64"], row["constraints_b64"],
+                 row["signature_b64"], row["side_effect"], row["call_kind"]):
+                row for row in csv.DictReader(stream, delimiter="\t")}
+
+
+def recorded_operations(path, rules):
+    """Join saved classifier reports by the supplied table's form IDs."""
+    if path is None:
+        return {}
+    with path.open() as stream:
+        rows = {row["form_id"]: row for row in csv.DictReader(stream, delimiter="\t")}
+    return {key: rows[row["id"]] for key, row in rules.items() if row["id"] in rows}
 
 
 def scan(row, plugin, provider_root, out):

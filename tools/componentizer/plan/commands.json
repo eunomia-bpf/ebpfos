@@ -46,10 +46,6 @@
     "kind": "python",
     "source": "dynamic_key_audit.py"
   },
-  "global-preflight": {
-    "kind": "python",
-    "source": "global_preflight.py"
-  },
   "import-callback-target-compare": {
     "kind": "python",
     "source": "import_callback_target_compare.py"

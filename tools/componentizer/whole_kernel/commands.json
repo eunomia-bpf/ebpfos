@@ -52,10 +52,6 @@
     "kind": "python",
     "source": "modules.py"
   },
-  "preflight": {
-    "kind": "python",
-    "source": "preflight.py"
-  },
   "split": {
     "kind": "binary",
     "source": "split"
