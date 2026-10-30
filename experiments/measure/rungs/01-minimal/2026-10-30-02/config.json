@@ -1,0 +1,99 @@
+{
+  "measurement_rung": "01-minimal",
+  "definitions": [
+    "/workspaces/measure-inputs/supplied-rungs/01-minimal/source-inventory/0/functions.tsv",
+    "/workspaces/measure-inputs/supplied-rungs/01-minimal/source-inventory/1/functions.tsv",
+    "/workspaces/measure-inputs/supplied-rungs/01-minimal/source-inventory/2/functions.tsv"
+  ],
+  "census": "/workspaces/rung1-inputs/01-minimal/native-compiled",
+  "native_vmlinux": "/workspaces/rung1-inputs/01-minimal/native.vmlinux",
+  "boot": {
+    "native_image": "/workspaces/rung1-inputs/01-minimal/native.bzImage",
+    "aot_image": "/workspaces/rung1-inputs/01-minimal/aot.bzImage",
+    "cycles": 1,
+    "mode": "aot",
+    "memory_mib": 2048,
+    "timeout_seconds": 180,
+    "extra_qemu_args": [
+      "-device",
+      "virtio-serial-pci",
+      "-chardev",
+      "null,id=rungconsole",
+      "-device",
+      "virtconsole,chardev=rungconsole",
+      "-drive",
+      "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on"
+    ],
+    "workloads": [
+      {
+        "name": "busybox",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-c",
+          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+        ]
+      },
+      {
+        "name": "virtio",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -c /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+        ]
+      }
+    ],
+    "aot_vmlinux": "/workspaces/rung1-inputs/01-minimal/aot.vmlinux",
+    "export_transport": "serial"
+  },
+  "native_source_root": "/workspaces/aotinit-inputs/source",
+  "inventory_source_root": "aotinit-inputs/source",
+  "kernel_identity": "Retained modified Linux 7.1.8 source base ea90a38f04a0c4ba64b53e93e6501d4cf06a4474 plus producer-recorded native catalogue and trusted KOperation descriptor repairs; exact guest identities remain in paired raw KVM outputs. No clean kernel commit is asserted for this snapshot.",
+  "compiler_identity": "Supplied current tools at /workspaces/rung1-inputs/compiler. Actual compilation receipts for the non-LTO startup-module class are /workspaces/rung1-inputs/01-minimal/native-compiled/compilation.json; no full-LTO compiler receipt set has been supplied. No clean whole-image compiler build identity is asserted.",
+  "input_scope": "Configured native and final AOT ELF C definitions joined to every supplied source-module inventory. This AOT image supplies the startup-module class only. Unattempted full-LTO definitions stay in the denominator, missing compiler receipts remain unknown, and this is not a completed all-source rung.",
+  "live_evidence": "No completed live publication/restore receipt for this AOT image has been supplied; live-replaceable remains unknown.",
+  "intake": "Completed source-PIC startup AOT milestone supplied by IMAGE; consume final images and actual class receipts without rebuilding mechanisms. Full source compilation remains in progress.",
+  "export_records": [
+    "/workspaces/rung1-inputs/01-minimal/native-export/functions.csv"
+  ],
+  "raw_load_diagnostics": "results/rung1-minimal/module-source-export/",
+  "completed_milestones": [
+    "A3d-startup-source-PIC"
+  ],
+  "milestone_evidence": "experiments/aot/a3d/rung1/startup-source/analysis.md; IMAGE commit 3022ea4260 records focused unit and paired KVM completion. Parent all-source rung remains open.",
+  "completed_items": [
+    "A1",
+    "A2",
+    "A3d-startup-source-PIC",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "EXTRACT",
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L6",
+    "L7",
+    "L8",
+    "L8b",
+    "TIER",
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5",
+    "X1",
+    "X2",
+    "X3"
+  ]
+}

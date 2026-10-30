@@ -1,8 +1,9 @@
 # Native input preparation
 
 Question: can the measurement command retain each configuration's C inventory
-and ELF denominator before AOT execution is ready, and consume IMAGE's native
-inputs without rebuilding its mechanism?
+and ELF denominator before AOT execution is ready, consume IMAGE's native
+inputs without rebuilding its mechanism, and measure a completed startup
+substep while the full-source rung remains open?
 
 Setup: [config.json](config.json) uses the existing source-image builder with
 one expanded build at `/workspaces/measure-inputs/build`. Configurations start
@@ -84,6 +85,8 @@ command and output remain under `results/measure-full-native-kvm-20261030/`.
 | 09:23 image through existing serial export | BusyBox and virtio stdout/stderr pass in KVM |
 | Recipe channel selection and child environment | Pass in focused unit controls |
 | First startup-class paired AOT attempt | Native completes; AOT has no guest completion after BIOS output |
+| Completed PIC startup-class paired native/AOT attempt | Both boot; BusyBox and virtio stdout/stderr match in real KVM |
+| Completed-substep scheduling with parent rung open | Focused regression passes; unchanged declaration does not repeat the attempt |
 | Supplied native BusyBox and virtio KVM comparison | Pass |
 | Completed full-configuration native BusyBox and virtio KVM comparison | Pass |
 | Focused input, resume and command/CLI unit controls | Pass |
@@ -154,7 +157,7 @@ one pending rung and one supplied rung and confirms that the supplied rung
 uses its own ELF and report directory. Missing measurement recipes print
 `awaiting_inputs`, with no compiler, guest or coverage claim for those rungs.
 The supplied minimal startup-class recipe is now attached and has produced
-its first paired attempt.
+a failed first attempt and a passing PIC startup-class attempt.
 
 Limits: all native builds and ELF inventories finished, but their retained
 `linked-ir.bc` modules supply no C-body rows to the source inventory reader.
@@ -176,8 +179,9 @@ configuration also differs from the preparation configuration; its own native
 ELF supplies its denominator. Non-LTO C startup code remains in that ELF
 denominator; consuming its supplied source inventory does not establish a
 compiler result. Missing compiler receipts remain unknown. The supplied
-startup-class AOT image does not complete its guest boot, and no full source
-compiler receipt set has been supplied for the minimal rung. The native-only
+first startup-class AOT image did not complete its guest boot. The PIC repair
+now passes the paired workloads, but no full source compiler receipt set has
+been supplied for the minimal rung. The native-only
 control establishes no AOT execution, verifier admission,
 live replacement or coverage. The retained v9 pair is a command control, not a
 current ladder result. Full-suite success is not claimed by this lane.
@@ -191,11 +195,40 @@ six-field result and per-definition rows. Unavailable totals remain unknown;
 this is an early-boot cause for IMAGE and supplies no running-image coverage.
 Full source compilation and a completed all-source rung are still pending.
 
+IMAGE then completed its startup PIC repair in commit `3022ea4260`, with
+[focused tests and paired KVM evidence](../../aot/a3d/rung1/startup-source/analysis.md).
+The first invocation after that completion skipped the new input because
+measurement only recognized top-level Done rows, while A3d remained open.
+The existing command now includes a recipe's `completed_milestones` alongside
+those rows. This supplies the existing completion cadence with the actual
+finished substep; it does not require the unfinished parent to be marked done.
+The regression retains the failed receipt and permits one new attempt, then
+skips unchanged completion declarations.
+
+The [second startup attempt](../rungs/01-minimal/2026-10-30-02/analysis.md)
+uses all supplied source-module inventories and actual startup-class compiler
+receipts. Separate real KVM guests boot the native and AOT images; BusyBox and
+virtio stdout and stderr match. The native guest identifies Linux 7.1.8,
+clang/LLD 18.1.3, build #8 at 10:09:27 UTC; AOT identifies the same tool versions,
+build #10 at 10:25:44 UTC. Each uses four CPUs, 2 GiB RAM, the retained BusyBox
+and virtio inputs, and serial result export. The unchanged modified source
+snapshot has the producer-recorded base above; no clean source identity is
+asserted. Commands, kernel identities, image hashes, serial output and result
+archives remain under `results/measure-startup-pic-aot-20261030/01-minimal/`.
+The command's six metrics and per-definition rows describe this startup-class
+image. The running startup bodies are trusted; this supplies no verifier
+safety claim. The compiled total and live-replaceable total remain unknown.
+Native placement is not a compiler-rejection total: other source modules have
+not supplied their complete compiler results. The failed first attempt stays
+unchanged and is not a numerical baseline for a causal compiler gain.
+
 Conclusion: native input intake and each recipe's native ELF inventory and
 denominator are prepared through the existing command. Complete original-source
 capture for the preparation builds remains an IMAGE issue. The matching
 supplied minimal measurement recipe at
 [rungs/01-minimal/config.json](../rungs/01-minimal/config.json) is attached to
 the default command.
-M1 remains open for complete source inputs and a passing paired AOT measurement.
+The startup PIC milestone now passes its paired KVM comparison. M1 remains
+open for complete full-source compiler results and the corresponding supplied
+image measurement, followed by the remaining ladder rungs.
 No compiler, verifier, JIT, link or runtime mechanism is changed.

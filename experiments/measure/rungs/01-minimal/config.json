@@ -53,9 +53,13 @@
   "compiler_identity": "Supplied current tools at /workspaces/rung1-inputs/compiler. Actual compilation receipts for the non-LTO startup-module class are /workspaces/rung1-inputs/01-minimal/native-compiled/compilation.json; no full-LTO compiler receipt set has been supplied. No clean whole-image compiler build identity is asserted.",
   "input_scope": "Configured native and final AOT ELF C definitions joined to every supplied source-module inventory. This AOT image supplies the startup-module class only. Unattempted full-LTO definitions stay in the denominator, missing compiler receipts remain unknown, and this is not a completed all-source rung.",
   "live_evidence": "No completed live publication/restore receipt for this AOT image has been supplied; live-replaceable remains unknown.",
-  "intake": "First supplied startup-class AOT image linked at 09:50; consume final images without rebuilding the mechanism and run matched native/AOT KVM comparisons.",
+  "intake": "Completed source-PIC startup AOT milestone supplied by IMAGE; consume final images and actual class receipts without rebuilding mechanisms. Full source compilation remains in progress.",
   "export_records": [
     "/workspaces/rung1-inputs/01-minimal/native-export/functions.csv"
   ],
-  "raw_load_diagnostics": "results/rung1-minimal/module-source-export/"
+  "raw_load_diagnostics": "results/rung1-minimal/module-source-export/",
+  "completed_milestones": [
+    "A3d-startup-source-PIC"
+  ],
+  "milestone_evidence": "experiments/aot/a3d/rung1/startup-source/analysis.md; IMAGE commit 3022ea4260 records focused unit and paired KVM completion. Parent all-source rung remains open."
 }

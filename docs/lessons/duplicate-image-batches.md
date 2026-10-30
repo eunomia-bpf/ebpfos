@@ -112,6 +112,17 @@ test was cancelled when the operator assigned full-suite runs to the
 coordinator; it supplies no completed full-suite verdict.
 
 
+The completed October 30 startup PIC milestone exposed the opposite cadence
+failure: the measurement command skipped a genuinely new image because it
+recognized only top-level Done rows, while the all-source parent remained
+open. The existing recipe now supplies completed substep names to the same
+cadence. Focused controls retain the first failed receipt, permit one attempt
+for the new completion, and skip the unchanged declaration. The actual next
+native/AOT KVM pair matches BusyBox and virtio stdout/stderr; full-source
+compilation remains pending. The [startup milestone report](../../experiments/measure/rungs/01-minimal/2026-10-30-02/analysis.md)
+retains that scope and the first early-boot failure.
+
+
 2026-10-19 retention recurrence: a following hint reader had moved to the
 published successor in memory while its process arguments still named the
 older raw corpus. The active-input check correctly refused deletion on

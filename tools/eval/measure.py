@@ -639,7 +639,8 @@ def main(argv=None):
             parser.error('rung must be a simple configuration name')
         args.out = args.out/'rungs'/rung
         config = dict(config, measurement_rung=rung)
-    completed = done_items(ROOT/'docs/implementation.md')
+    completed = sorted(set(done_items(ROOT/'docs/implementation.md') +
+                           config.get('completed_milestones', [])))
     date = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     args.out.mkdir(parents=True, exist_ok=True)
     pattern = '????-??-??*/result.json' if args.resume else date+'*/result.json'
@@ -654,7 +655,7 @@ def main(argv=None):
             return measure(saved_config, receipt.parent.with_suffix('.csv'), Path(last['raw']),
                            completed=last['completed_items'], resume=True)
         if not set(completed)-set(last['completed_items']):
-            print('Already measured today; no newly completed schedule item.')
+            print('Already measured today; no newly completed milestone.')
             return 0 if last['status'] == 'passed' else 1
     suffix = '' if not previous else '-'+str(len(previous)+1).zfill(2)
     name = date+suffix

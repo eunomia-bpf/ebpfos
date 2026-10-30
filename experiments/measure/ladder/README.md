@@ -65,7 +65,10 @@ configuration is this ladder; `--ladder` can name a different ladder and
 input directory, or names a recipe through its `measurement` field. Missing
 recipes are printed as `awaiting_inputs`; they do not suppress another rung.
 Actual measurements keep their independent daily
-schedule and six-number reports under experiments/measure/rungs/. A missing
+schedule and six-number reports under experiments/measure/rungs/. A recipe can
+name already completed substeps in `completed_milestones` when its parent
+schedule row remains open. A newly completed substep permits another attempt;
+an unchanged declaration does not. The recipe retains the completion evidence. A missing
 inventory records a failed input stage with unknown values, rather than
 leaving the attempt labelled as running.
 
@@ -102,7 +105,11 @@ source modules remain unknown. The first paired attempt completes native
 workloads, but AOT has no guest completion after BIOS output. Its six-field
 report and per-definition rows are in
 [rungs/01-minimal/2026-10-30](../rungs/01-minimal/2026-10-30/analysis.md).
-This is an IMAGE early-boot cause, not a completed all-source rung.
+That failed attempt remains unchanged. After IMAGE completed the startup PIC
+repair, the [second attempt](../rungs/01-minimal/2026-10-30-02/analysis.md)
+boots both images and matches BusyBox and virtio stdout and stderr. This is a
+startup-class result; the full-source rung remains open. Compiler receipts for
+the other source modules and same-image live-publication evidence are pending.
 The updated native-only KVM control matches BusyBox
 and virtio stdout and stderr after the new module handoff; it establishes
 neither AOT execution nor coverage. Its raw result is in

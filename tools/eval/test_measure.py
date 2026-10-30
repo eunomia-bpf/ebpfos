@@ -461,6 +461,33 @@ class Measurement(unittest.TestCase):
                 self.assertEqual(measure.main(argv), 0)
                 self.assertEqual(run.call_args.args[1].name, date+'-02.csv')
 
+    def test_completed_substep_allows_one_attempt_while_parent_rung_remains_open(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);(p/'docs').mkdir()
+            (p/'docs/implementation.md').write_text('| A3d | **In progress.** | IMAGE |\n')
+            config=p/'config.json';config.write_text('{"measurement_rung":"minimal"}')
+            date=measure.datetime.now(measure.timezone.utc).strftime('%Y-%m-%d')
+            old=p/'out/rungs/minimal'/date;old.mkdir(parents=True)
+            failed=dict(status='failed',completed_items=[],timestamp='1',raw='old-raw')
+            (old/'result.json').write_text(json.dumps(failed))
+            argv=['--config',str(config),'--out',str(p/'out')]
+            def finish(recipe,output,raw,*,completed):
+                destination=output.with_suffix('');destination.mkdir()
+                (destination/'result.json').write_text(json.dumps(dict(status='passed',
+                    completed_items=completed,timestamp='2',raw=str(raw))))
+                return 0
+            with patch.object(measure,'ROOT',p),patch.object(measure,'measure',side_effect=finish) as run:
+                self.assertEqual(measure.main(argv),1)
+                run.assert_not_called()
+                config.write_text(json.dumps(dict(measurement_rung='minimal',
+                    completed_milestones=['startup-pic'])))
+                self.assertEqual(measure.main(argv),0)
+                self.assertEqual(run.call_args.kwargs['completed'],['startup-pic'])
+                self.assertEqual(run.call_args.args[1].name,date+'-02.csv')
+                self.assertEqual(measure.main(argv),0)
+                run.assert_called_once()
+            self.assertEqual(json.loads((old/'result.json').read_text()),failed)
+
     def test_dwarf_resolves_abstract_origins_and_excludes_assembly(self):
         text = '''0x0000000c: DW_TAG_compile_unit
   DW_AT_language (DW_LANG_C11)
