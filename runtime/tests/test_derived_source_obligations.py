@@ -42,7 +42,8 @@ def derive_fixture(arguments, **kwargs):
         for row in facts:
             name = row['function']
             kinds = [fixture_kinds.get(name, 'task')] if name in candidates else []
-            nodes.append(dict(unit=str(path), function=name, context_complete=True, entry_contexts=kinds))
+            nodes.append(dict(unit=str(path), function=name, context_complete=True,
+                              entry_contexts=[dict(kind=kind, sleepable=(kind == 'task')) for kind in kinds]))
     model = Path(arguments[arguments.index('--output') + 1]).with_suffix('.fixture-contexts.json')
     model.write_text(json.dumps(dict(nodes=nodes, scope='explicit fixture assumptions; not physical discovery')))
     return subprocess.run([*arguments, '--binding-domains', model], **kwargs)
@@ -1854,7 +1855,7 @@ void cast_dispatch(void) { ((void (*)(void))fixed.action)(); }
         assert rows[name]['complete'] and rows[name]['certificates'], name
         for certificate in rows[name]['certificates']:
             state = certificate['functions'][0]['before']
-            label = name + '-' + state['kind'] + ('-off' if state['irq_disabled'] else '-on')
+            label = name + '-' + state['kind'] + ('-sleep' if state['sleepable'] else '-nosleep') + ('-off' if state['irq_disabled'] else '-on')
             variants[label] = certificate
             if name == 'enabled_dispatch' and not state['irq_disabled']:
                 rejected[label] = 'interrupts must be disabled'
@@ -1941,3 +1942,80 @@ def test_atomic_field_users_keep_memory_closure_unproved(artifacts, body):
     for label, flags in [('plain', []), ('observed', observe)]:
         subprocess.run(['clang-18', '-O1', '-S', '-emit-llvm', *flags, source, '-o', work/(label+'-atomic-field.ll')], check=True)
     assert (work/'plain-atomic-field.ll').read_bytes() == (work/'observed-atomic-field.ll').read_bytes()
+
+
+@pytest.fixture(scope='module')
+def recorded_entry_sleepability(artifacts, tmp_path_factory):
+    work, _ = artifacts
+    root = tmp_path_factory.mktemp('recorded-sleepability')
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    source, facts = root/'dispatch.c', root/'dispatch.json'
+    source.write_text('#define might_sleep() do {} while(0)\nvoid leaf(void) { might_sleep(); }\nvoid dispatch(void) { leaf(); }\nvoid cycle(int again) { if(again) cycle(0); leaf(); }\nvoid cycle_root(void) { cycle(1); }\n')
+    subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
+                    '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
+                    '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts, source], check=True)
+    profiles = {
+        'kind_only': ['task'],
+        'kind_object': [dict(kind='task')],
+        'records_union': [dict(kind='task', sleepable=True)],
+        'cannot_sleep': [dict(kind='task', sleepable=False)],
+        'can_sleep': [dict(kind='task', sleepable=True)],
+        'correlated': [dict(kind='task', sleepable=True), dict(kind='boot', sleepable=False)],
+        'both': [dict(kind='task', sleepable=True), dict(kind='task', sleepable=False)],
+        'partial': [dict(kind='task', sleepable=True)],
+        'malformed': [dict(kind='task', sleepable='yes')],
+    }
+    results = {}
+    for label, entries in profiles.items():
+        graph, output = root/(label+'.domains.json'), root/(label+'.derived.json')
+        nodes = [dict(unit=str(facts), function=name, context_complete=True, entry_contexts=[])
+                 for name in ['leaf','cycle']]
+        nodes += [dict(unit=str(facts), function=name, context_complete=(label != 'partial'), entry_contexts=entries)
+                  for name in ['dispatch','cycle_root']]
+        if label == 'records_union':
+            nodes += [dict(unit=str(facts), function=name, context_complete=True,
+                           entry_contexts=[dict(kind='task', sleepable=False)]) for name in ['dispatch','cycle_root']]
+        graph.write_text(json.dumps(dict(nodes=nodes)))
+        subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts,
+                        '--binding-domains', graph, '--output', output], check=True)
+        results[label] = {row['name']: row for row in json.loads(output.read_text())['functions']}
+    return root, results
+
+
+def test_task_kind_does_not_grant_sleepability(recorded_entry_sleepability):
+    import ctypes
+    from runtime.link.context_contract import admit
+    root, results = recorded_entry_sleepability
+    expected = {
+        'kind_only': {('task', False), ('task', True)},
+        'kind_object': {('task', False), ('task', True)},
+        'records_union': {('task', False), ('task', True)},
+        'cannot_sleep': {('task', False)},
+        'can_sleep': {('task', True)},
+        'correlated': {('task', True), ('boot', False)},
+        'both': {('task', False), ('task', True)},
+        'partial': {(kind, sleep) for kind in ['task','softirq','hardirq','nmi','boot'] for sleep in [False,True]},
+        'malformed': {(kind, sleep) for kind in ['task','softirq','hardirq','nmi','boot'] for sleep in [False,True]},
+    }
+    library = root/'check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for profile, rows in results.items():
+        for name in ['cycle_root','cycle']:
+            assert {(s['kind'],s['sleepable']) for s in rows[name]['context_states']} == expected[profile]
+            assert not rows[name]['resources']['certificates']  # recursive resource effects remain open
+        assert not rows['leaf']['root_context_states']
+        for name in ['dispatch', 'leaf']:
+            certificates = rows[name]['resources']['certificates']
+            actual = {(c['functions'][0]['before']['kind'], c['functions'][0]['before']['sleepable']) for c in certificates}
+            assert actual == expected[profile], (profile,name,actual)
+            assert {(s['kind'],s['sleepable']) for s in rows[name]['context_states']} == actual
+            for certificate in certificates:
+                state = certificate['functions'][0]['before']
+                if state['kind'] not in ['task','boot'] or not state['sleepable'] or state['irq_disabled']:
+                    with pytest.raises(OSError, match='sleep in atomic context'):
+                        admit(library, certificate)
+                else:
+                    admit(library, certificate)

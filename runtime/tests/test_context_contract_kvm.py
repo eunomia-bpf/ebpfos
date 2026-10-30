@@ -11,7 +11,7 @@ import time
 import pytest
 from tools.kvm_guest import guest
 from tests.toolchain import build
-from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts, source_interrupt_sharing, source_irq_transitions, source_irq_flag_reads, unproved_binding_contexts, immutable_callback_dispatch
+from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts, source_interrupt_sharing, source_irq_transitions, source_irq_flag_reads, unproved_binding_contexts, immutable_callback_dispatch, recorded_entry_sleepability
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -334,9 +334,9 @@ def test_unproved_binding_contexts(request, tmp_path, unproved_binding_contexts)
     for name in ['neutral', 'callback']:
         for certificate in rows[name]['resources']['certificates']:
             state = certificate['functions'][0]['before']
-            label = name + '-' + state['kind'] + ('-off' if state['irq_disabled'] else '-on')
+            label = name + '-' + state['kind'] + ('-sleep' if state['sleepable'] else '-nosleep') + ('-off' if state['irq_disabled'] else '-on')
             variants[label] = certificate
-            if name == 'callback' and (state['kind'] != 'task' or state['irq_disabled']):
+            if name == 'callback' and (state['kind'] not in ['task', 'boot'] or not state['sleepable'] or state['irq_disabled']):
                 rejected[label] = 'sleep in atomic context'
     _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'unproved-binding-contexts')
 
@@ -345,3 +345,18 @@ def test_unproved_binding_contexts(request, tmp_path, unproved_binding_contexts)
 def test_immutable_source_callback_dispatch(request, tmp_path, immutable_callback_dispatch):
     _, _, variants, rejected = immutable_callback_dispatch
     _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'immutable-callback-dispatch')
+
+
+@pytest.mark.guest
+def test_recorded_source_entry_sleepability(request, tmp_path, recorded_entry_sleepability):
+    _, profiles = recorded_entry_sleepability
+    variants, rejected = {}, {}
+    for profile, rows in profiles.items():
+        for name in ['dispatch', 'leaf']:
+            for certificate in rows[name]['resources']['certificates']:
+                state = certificate['functions'][0]['before']
+                label = profile + '-' + name + '-' + state['kind'] + ('-sleep' if state['sleepable'] else '-nosleep') + ('-off' if state['irq_disabled'] else '-on')
+                variants[label] = certificate
+                if state['kind'] not in ['task','boot'] or not state['sleepable'] or state['irq_disabled']:
+                    rejected[label] = 'sleep in atomic context'
+    _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'recorded-entry-sleepability')

@@ -1,0 +1,7 @@
+check,verdict,seconds,evidence
+baseline,expected-failure,1.33,results/verifier-f8-recorded-sleepability/before.log
+baseline-metadata-checker,accepted-inferred-sleepability,,results/verifier-f8-recorded-sleepability/before-checker.log
+source-context-unit,pass,17.23,results/verifier-f8-recorded-sleepability/unit-final.log
+binding-graph-main,pass,,results/verifier-f8-recorded-sleepability/binding-graph.log
+kvm,pass,37.50,results/verifier-f8-recorded-sleepability/kvm-final.log
+lean,pass,,results/verifier-f8-recorded-sleepability/lean.log

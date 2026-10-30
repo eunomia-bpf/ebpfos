@@ -174,3 +174,17 @@ assuming preserved values. Atomic field users remain visible and cannot claim
 complete memory-user closure or a modeled source protocol. This adds no
 executable operation and proves neither atomic ordering nor reference lifetime.
 See [source atomic effects](../../experiments/formal-f8-source-atomic-effects/analysis.md).
+
+Binding-domain `entry_contexts` records can retain an explicit `kind` and
+Boolean `sleepable` permission. A kind-only record or legacy kind string leaves
+sleepability unknown and checks both values. Task context alone grants no
+permission to block. Complete alternatives are unioned as kind/permission pairs
+through the existing source call closure; partial or malformed records retain
+all possibilities. This preserves correlations instead of constructing new
+kind/permission combinations at joins. `context_states` and `root_context_states`
+retain the full source facts; existing kind masks and the generated entry header
+remain kind summaries. Certificate construction preserves each recorded
+permission through calls and checks inferred root ownership per complete state.
+These facts require the existing binding/source correspondence premise; physical
+kernel dispatch-site kind and sleepability discovery remain open. See
+[recorded sleepability](../../experiments/formal-f8-recorded-sleepability/analysis.md).

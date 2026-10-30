@@ -9,9 +9,25 @@
 #include <vector>
 namespace ebpfos::binding_domains {
 using namespace llvm;
+inline constexpr const char *sourceKinds[]={"task","softirq","hardirq","nmi","boot"};
+inline constexpr unsigned sourceKindCount=sizeof(sourceKinds)/sizeof(*sourceKinds);
+inline constexpr unsigned allSourceContextStates=(1U<<(sourceKindCount*2))-1;
 inline unsigned contextKind(StringRef name) {
- if(name=="task")return 1;if(name=="softirq")return 2;if(name=="hardirq")return 4;
- if(name=="nmi")return 8;if(name=="boot")return 16;return 0;
+ for(unsigned k=0;k<sourceKindCount;k++)if(name==sourceKinds[k])return 1U<<k;
+ return 0;
+}
+// A source domain is a product of execution kind and recorded sleepability.
+// Keeping pairs prevents a join from inventing kind/permission combinations.
+inline unsigned sourceContextKinds(unsigned states) {
+ unsigned kinds=0;
+ for(unsigned k=0;k<sourceKindCount;k++)if(states&(3U<<(2*k)))kinds|=1U<<k;
+ return kinds;
+}
+inline json::Array sourceContextStatesJSON(unsigned states) {
+ json::Array result;
+ for(unsigned k=0;k<sourceKindCount;k++)for(unsigned sleep=0;sleep<2;sleep++)
+  if(states&(1U<<(2*k+sleep)))result.push_back(json::Object{{"kind",sourceKinds[k]},{"sleepable",bool(sleep)}});
+ return result;
 }
 // Both input readers use the same finite closure. The mask interpretation is
 // supplied by their input facts; this algorithm grants no entry context.
@@ -33,7 +49,7 @@ struct SourceFunction {
  json::Object source;
  unsigned contexts=0;
  std::set<size_t> callees;
- unsigned roots=0;
+ unsigned roots=0,contextStates=0,rootContextStates=0;
 };
 // Source inputs are the configured pre-inlining facts. Resolution belongs to
 // this binding reader, also when resource composition needs the same target.
@@ -132,7 +148,7 @@ public:
    callbackTables=json::Array(*tables);
   for(auto &entry:entries) {
    auto &point=*entry.getAsObject();auto name=point.getString("name").value_or("");bool found=false;
-   for(auto &f:functions)if(f.name==name){f.contexts=f.roots=31;found=true;}
+   for(auto &f:functions)if(f.name==name){f.contexts=f.roots=31;f.contextStates=f.rootContextStates=allSourceContextStates;found=true;}
    if(!found)unresolved.push_back(json::Object{{"function",name.str()},{"reason","binding entry source body unavailable"}});
   }
   // These are the shared binding-domain reader's facts, never the old source
@@ -153,19 +169,27 @@ public:
    if(found.size()!=1){unknown.insert(found.begin(),found.end());continue;}
    for(size_t target:found) {
     if(!node->getBoolean("context_complete").value_or(false)){unknown.insert(target);continue;}
-    unsigned contexts=0;
+    unsigned states=0;
     auto *kinds=node->getArray("entry_contexts");if(!kinds){unknown.insert(target);continue;}
     bool valid=true;
     for(auto &kind:*kinds) {
-     auto label=kind.getAsString();unsigned value=label?contextKind(*label):0;
-     if(!value){valid=false;break;}contexts|=value;
+     auto *record=kind.getAsObject();auto label=record?record->getString("kind"):kind.getAsString();
+     unsigned value=label?contextKind(*label):0;
+     if(!value){valid=false;break;}
+     // A kind-only fact does not establish permission to sleep.
+     std::optional<bool> sleepable;
+     if(record && record->get("sleepable")) {
+      sleepable=record->getBoolean("sleepable");if(!sleepable){valid=false;break;}
+     }
+     for(unsigned k=0;k<sourceKindCount;k++)if(value&(1U<<k))
+      states|=sleepable?1U<<(2*k+unsigned(*sleepable)):3U<<(2*k);
     }
     if(!valid){unknown.insert(target);continue;}
-    if(narrowed.insert(target).second)functions[target].contexts=functions[target].roots=0;
-    functions[target].contexts|=contexts;functions[target].roots|=contexts;
+    if(narrowed.insert(target).second)functions[target].contextStates=functions[target].rootContextStates=0;
+    functions[target].contextStates|=states;functions[target].rootContextStates|=states;
    }
   }
-  for(size_t target:unknown)functions[target].contexts=functions[target].roots=31;
+  for(size_t target:unknown)functions[target].contextStates=functions[target].rootContextStates=allSourceContextStates;
   for(size_t i=0;i<functions.size();++i) {
    auto &f=functions[i];auto *cfg=f.source.getObject("derived_cfg");auto *blocks=cfg?cfg->getArray("blocks"):nullptr;
    if(!blocks || !cfg->getBoolean("complete").value_or(false)) {
@@ -181,9 +205,12 @@ public:
    }
   }
   std::vector<unsigned> contexts;std::vector<std::set<size_t>> edges;
-  for(auto &f:functions){contexts.push_back(f.contexts);edges.push_back(f.callees);}
+  for(auto &f:functions){contexts.push_back(f.contextStates);edges.push_back(f.callees);}
   propagate(contexts,edges);
-  for(size_t i=0;i<functions.size();++i)functions[i].contexts=contexts[i];
+  for(size_t i=0;i<functions.size();++i) {
+   auto &f=functions[i];f.contextStates=contexts[i];
+   f.contexts=sourceContextKinds(f.contextStates);f.roots=sourceContextKinds(f.rootContextStates);
+  }
  }
 };
 } // namespace ebpfos::binding_domains

@@ -141,9 +141,12 @@ int main(int argc,char **argv) {
   auto resourceFacts=ebpfos::contexts::resourceSummaryJSON(summary);
   auto *sourceCFG=f.source.getObject("derived_cfg");
   resourceFacts["certificates"]=ebpfos::contexts::contextCertificates(summary,
-   sourceCFG?sourceCFG->getInteger("entry").value_or(-1):unsigned(-1),f.id,f.contexts,f.roots);
+   sourceCFG?sourceCFG->getInteger("entry").value_or(-1):unsigned(-1),f.id,f.contextStates,f.rootContextStates);
   derived.push_back(json::Object{{"id",f.id},{"name",f.name},{"contexts",std::move(contexts)},
-   {"context_mask",f.contexts},{"root_context_mask",f.roots},{"callees",std::move(callees)},
+   {"context_mask",f.contexts},{"root_context_mask",f.roots},
+   {"context_states",ebpfos::binding_domains::sourceContextStatesJSON(f.contextStates)},
+   {"root_context_states",ebpfos::binding_domains::sourceContextStatesJSON(f.rootContextStates)},
+   {"callees",std::move(callees)},
    {"resources",std::move(resourceFacts)},{"source",std::move(f.source)}});
  }
  std::set<std::string> sourceRecords;

@@ -469,3 +469,15 @@ draft's broader pointer binding remains separate and uncommitted.
 That draft's `__atomic_store_n(slot,&other)` control produced false balanced
 metadata which the unchanged checker accepted; no such pointer binding was
 committed. Keep unknown atomic effects explicit instead of trusting a missing event.
+
+Execution kind and sleep permission are independent fields of the existing
+C/Lean context state. The source serializer formerly hardcoded task entries
+as sleepable, even when the shared domain fact recorded only a kind. Keep
+kind/permission pairs through the shared closure and emit each recorded state;
+unknown permission retains both alternatives. Preserve pairs when joining
+callers so a sleepable task alternative and a non-sleepable boot alternative
+cannot manufacture another permission. The
+[recorded-sleepability controls](../../experiments/formal-f8-recorded-sleepability/analysis.md)
+check direct/recursive context closure, partial facts and the unchanged C
+checker's sleep rejection in KVM. Controlled fixture permissions remain explicit
+assumptions; they do not establish automatic physical entry discovery.

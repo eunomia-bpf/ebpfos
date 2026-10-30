@@ -1,0 +1,12 @@
+{
+  "raw": "results/verifier-f8-recorded-sleepability",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-sleepability-inputs",
+  "selected_source": "/var/tmp/verifier-sleepability-source",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "kernel_sha256": "4614ffdc4138fe7da7af76978483884c64fff64c3cd4afa57267bd740d58bc0b",
+  "observer": "retained selected observer from c434f9303c; unchanged this step",
+  "scope": "preserve recorded kind/sleepability pairs; physical binding fact discovery remains open",
+  "unit": "unit-final.log",
+  "kvm": "kvm-final.log"
+}

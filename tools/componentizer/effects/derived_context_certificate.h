@@ -92,19 +92,20 @@ inline std::string scalarEnvironmentKey(const ScalarEnvironment &values) {
 }
 // Emit the existing P7 checker's data format. This only derives metadata;
 // actual code loading and the C context checker decide link admission.
-inline J::Array contextCertificates(const ResourceSummary &s,unsigned entry,const std::string &name,unsigned contexts,unsigned roots) {
+inline J::Array contextCertificates(const ResourceSummary &s,unsigned entry,const std::string &name,unsigned stateMask,unsigned rootStates) {
  J::Array result;
  if(!s.flow.complete)return result;
  for(auto &[token,expression]:s.expressions)if(resourceKind(expression)=="unresolved")return result;
- for(unsigned k=0;k<5;k++)if(contexts&(1U<<k)) {
-  const char *kind[]={"task","softirq","hardirq","nmi","boot"};
-  // Source bindings describe the context kind, not arbitrary permission to
-  // block. Boot starts non-sleepable. Both possible IRQ states are checked
-  // for task, softirq and boot entries; hard IRQ and NMI enter IRQ-off.
+ const char *kind[]={"task","softirq","hardirq","nmi","boot"};
+ for(unsigned context=0;context<2*(sizeof(kind)/sizeof(*kind));context++)if(stateMask&(1U<<context)) {
+  unsigned k=context/2;bool sleepable=context%2;
+  // Kind and sleepability are independent recorded facts. Unknown permission
+  // retains both alternatives. Both IRQ states are checked for task, softirq
+  // and boot entries; hard IRQ and NMI enter IRQ-off in this context model.
   for(unsigned irq=(k==2 || k==3);irq<2;irq++) {
    auto state=[&](const std::set<std::string> &tokens,bool disabled) {
     J::Object held;for(auto &t:tokens)held[t]=1;
-    return J::Object{{"kind",kind[k]},{"sleepable",k==0},{"irq_disabled",disabled},{"held",std::move(held)}};
+    return J::Object{{"kind",kind[k]},{"sleepable",sleepable},{"irq_disabled",disabled},{"held",std::move(held)}};
    };
    J::Array declarations,blocks;
    for(auto &[token,expression]:s.expressions) {
@@ -193,8 +194,8 @@ inline J::Array contextCertificates(const ResourceSummary &s,unsigned entry,cons
    // it cannot be assumed at a source root by copying the callee state.
    result.push_back(J::Object{{"resources",std::move(declarations)},
     {"functions",J::Array{J::Object{{"name",name},{"before",J::Object(before)},{"after",J::Object(returned)},{"blocks",std::move(blocks)}}}},
-    {"entries",J::Array{J::Object{{"function",0},{"before",roots&(1U<<k)?state({},bool(irq)):state(s.flow.required,bool(irq))},
-      {"after",roots&(1U<<k)?state({},returnedIRQ):state(exit,returnedIRQ)}}}}});
+    {"entries",J::Array{J::Object{{"function",0},{"before",rootStates&(1U<<context)?state({},bool(irq)):state(s.flow.required,bool(irq))},
+      {"after",rootStates&(1U<<context)?state({},returnedIRQ):state(exit,returnedIRQ)}}}}});
   }
  }
  return result;
