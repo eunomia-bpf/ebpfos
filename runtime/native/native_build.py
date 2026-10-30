@@ -7,21 +7,7 @@ import subprocess
 from pathlib import Path
 
 
-def recipe_commands(recipe):
-    """Parse Kbuild's compiler and objtool commands without executing a shell."""
-    line = recipe.read_text().splitlines()[0].split(':=', 1)[1].replace('$(pound)', '#')
-    lexer = shlex.shlex(line, posix=True, punctuation_chars=';&|')
-    lexer.whitespace_split = True
-    lexer.commenters = ''
-    commands = [[]]
-    for word in lexer:
-        if word == ';':
-            commands.append([])
-        elif word in ('&&', '||', '&', '|'):
-            raise ValueError('unsupported conditional saved build command')
-        else:
-            commands[-1].append(word)
-    return [words for words in commands if words]
+from tools.componentizer.native_set.compile_original_unit import recipe_commands
 
 
 def compiler_command(recipe):

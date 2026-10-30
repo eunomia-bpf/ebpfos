@@ -1260,7 +1260,7 @@ Retain original native symbol, type, argument, source and storage facts across c
 | call_witness.h | [tools/componentizer/native_set/call_witness.h](../tools/componentizer/native_set/call_witness.h) | Shared call witness definitions for native set. |
 | check_storage_ids.cpp | [tools/componentizer/native_set/check_storage_ids.cpp](../tools/componentizer/native_set/check_storage_ids.cpp) | Check the property needed when reusing compiled descriptor/type IDs: every original type stays at its ID. Only allocated VAR storage descriptions may gain the existing zero-offset wrapper; callable contracts remain byte equal. |
 | commands.json | [tools/componentizer/native_set/commands.json](../tools/componentizer/native_set/commands.json) | Register the native set operations of the shared compiler command. |
-| compile_original_unit.py | [tools/componentizer/native_set/compile_original_unit.py](../tools/componentizer/native_set/compile_original_unit.py) | Preserve and import registered native calls in one configured Linux C unit. |
+| compile_original_unit.py | [tools/componentizer/native_set/compile_original_unit.py](../tools/componentizer/native_set/compile_original_unit.py) | Preserve and import registered native calls in one configured Linux C unit. Shares recipe_commands in the configured-source compiler module and relocate_source_command with layout intake; native_build retains the recipe_commands export. |
 | compiler_imports.h | [tools/componentizer/native_set/compiler_imports.h](../tools/componentizer/native_set/compiler_imports.h) | Shared compiler imports definitions for native set. |
 | complete_table_entry_types.cpp | [tools/componentizer/native_set/complete_table_entry_types.cpp](../tools/componentizer/native_set/complete_table_entry_types.cpp) | Retain missing callable types from actual homogeneous function-pointer tables. Optimized wrappers may carry an inlined callee's debug prototype instead. |
 | computed_scalar_vars.h | [tools/componentizer/native_set/computed_scalar_vars.h](../tools/componentizer/native_set/computed_scalar_vars.h) | Shared computed scalar vars definitions for native set. |
@@ -2379,7 +2379,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | kernel_rule.md | [runtime/link/kernel_rule.md](../runtime/link/kernel_rule.md) | Documentation: Late-binding rule objects |
 | layout_callbacks.py | [runtime/link/layout_callbacks.py](../runtime/link/layout_callbacks.py) | Symbolic indirect-call effects, substituted separately at each source call. |
 | layout_flow.py | [runtime/link/layout_flow.py](../runtime/link/layout_flow.py) | Compose nominal source populations and opaque call users, without tier policy. |
-| layout_sources.py | [runtime/link/layout_sources.py](../runtime/link/layout_sources.py) | Read changed-type users from every member of a configured image archive. |
+| layout_sources.py | [runtime/link/layout_sources.py](../runtime/link/layout_sources.py) | Read changed-type users from every member of a configured image archive. Shares recipe_commands in the configured-source compiler module and relocate_source_command with layout intake; native_build retains the recipe_commands export. |
 | layout_update.py | [runtime/link/layout_update.py](../runtime/link/layout_update.py) | Prepare requested layouts in CO-RE, side-field, then owned-epoch order. |
 | layout_users.py | [runtime/link/layout_users.py](../runtime/link/layout_users.py) | Prepare one publication from source layout users and final native units. |
 | link_unit_census.py | [runtime/link/link_unit_census.py](../runtime/link/link_unit_census.py) | Compare source-unit preparation on frozen name cohorts, without claiming execution. |
@@ -2416,7 +2416,7 @@ native_build.py reuses saved Kbuild recipes for changed source. native_image_ver
 
 | Module | Path | Job |
 |---|---|---|
-| native_build.py | [runtime/native/native_build.py](../runtime/native/native_build.py) | Compile changed Linux C entries with their saved Kbuild recipe into a module. |
+| native_build.py | [runtime/native/native_build.py](../runtime/native/native_build.py) | Compile changed Linux C entries with their saved Kbuild recipe into a module. Shares recipe_commands in the configured-source compiler module and relocate_source_command with layout intake; native_build retains the recipe_commands export. |
 | native_entries.py | [runtime/native/native_entries.py](../runtime/native/native_entries.py) | Reserve native entry instructions before Linux's ordinary native link. |
 | native_image_report.py | [runtime/native/native_image_report.py](../runtime/native/native_image_report.py) | Read native image switching evidence, frozen plans and remaining classes. |
 | native_image_versions.py | [runtime/native/native_image_versions.py](../runtime/native/native_image_versions.py) | Build resident same-source native versions with the stock Linux image link. |

@@ -8,7 +8,7 @@ import json
 import subprocess
 
 from runtime.native.native_build import compiler_command, recipe_commands
-from tools.componentizer.native_set.compile_original_unit import configured_source_root
+from tools.componentizer.native_set.compile_original_unit import relocate_source_command
 from runtime.link.layout_users import discover
 from tools.kvm_guest import wait_for_guest_memory
 
@@ -24,42 +24,7 @@ def recipe(build, command, source_tree=None):
     if source_tree is None:
         # Keep the command's spelling: saved debug maps can name a symlink.
         return source, argv
-    previous = configured_source_root(build, saved)
-    source_tree = Path(source_tree).resolve()
-    generated = previous == build and (build/'source').exists() and (build/'source').resolve() != build
-    if generated:
-        # Generated C belongs to the configured output tree, just as its
-        # generated headers do. It is not an input in the relocated tree.
-        previous = (build/'source').resolve()
-    if previous.resolve() == build and source_tree != build:
-        raise ValueError('source relocation requires separate source and generated build trees')
-    if not generated:
-        try:
-            relative = source.relative_to(previous)
-        except ValueError:
-            relative = source.resolve().relative_to(previous.resolve())
-
-    def move(word):
-        # Prefix-map destinations are the image's debug/source identities.
-        for option in ('-fdebug-prefix-map=', '-fmacro-prefix-map=', '-ffile-prefix-map='):
-            if word.startswith(option):
-                left, right = word[len(option):].split('=', 1)
-                return option+move(left)+'='+right
-        for option in ('-I', '-isystem', '-iquote', '-include', '-imacros', ''):
-            value = word[len(option):] if word.startswith(option) else ''
-            if value == str(previous) or value.startswith(str(previous)+'/'):
-                return option+str(source_tree)+value[len(str(previous)):]
-            if value and not value.startswith('-'):
-                path = (build/value).resolve()
-                if path.is_relative_to(previous.resolve()):
-                    return option+str(source_tree/path.relative_to(previous.resolve()))
-        return word
-
-    # Lowest-priority fallback when the saved command has no prefix map. The
-    # plugin, like Clang, applies the last matching saved map first.
-    argv = [argv[0], '-fdebug-prefix-map='+str(source_tree)+'='+str(previous),
-            *[move(word) for word in argv[1:]]]
-    return source if generated else source_tree/relative, argv
+    return relocate_source_command(build, saved, argv, source_tree, preserve_identity=True)
 
 
 def scan_archive(build, archive, types=(), *, plugin, out, source_tree=None):

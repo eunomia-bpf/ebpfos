@@ -13,6 +13,23 @@ import shlex
 import subprocess
 
 
+def recipe_commands(recipe):
+    """Parse Kbuild's compiler and objtool commands without executing a shell."""
+    line = recipe.read_text().splitlines()[0].split(':=', 1)[1].replace('$(pound)', '#')
+    lexer = shlex.shlex(line, posix=True, punctuation_chars=';&|')
+    lexer.whitespace_split = True
+    lexer.commenters = ''
+    commands = [[]]
+    for word in lexer:
+        if word == ';':
+            commands.append([])
+        elif word in ('&&', '||', '&', '|'):
+            raise ValueError('unsupported conditional saved build command')
+        else:
+            commands[-1].append(word)
+    return [words for words in commands if words]
+
+
 def configured_source_root(build, argv):
     """Locate saved source paths without relying on an archived source link."""
     original = Path(argv[-1])
@@ -28,26 +45,60 @@ def configured_source_root(build, argv):
     raise ValueError("cannot locate saved source root for header refresh")
 
 
+def relocate_source_command(build, saved, argv, source_tree, *, preserve_identity=False):
+    """Move source inputs and includes while retaining generated build paths."""
+    source = Path(saved[-1])
+    if not source.is_absolute():
+        source = build/source
+    previous = configured_source_root(build, saved)
+    source_tree = Path(source_tree).resolve()
+    generated = previous == build and (build/'source').exists() and (build/'source').resolve() != build
+    if generated:
+        # Generated C belongs to the configured output tree, just as its
+        # generated headers do. It is not an input in the relocated tree.
+        previous = (build/'source').resolve()
+    if previous.resolve() == build and source_tree != build:
+        raise ValueError('source relocation requires separate source and generated build trees')
+    if not generated:
+        try:
+            relative = source.relative_to(previous)
+        except ValueError:
+            relative = source.resolve().relative_to(previous.resolve())
+
+    def move(word):
+        # Prefix-map destinations are the image's debug/source identities.
+        for option in ('-fdebug-prefix-map=', '-fmacro-prefix-map=', '-ffile-prefix-map='):
+            if word.startswith(option):
+                left, right = word[len(option):].split('=', 1)
+                return option+move(left)+'='+right
+        for option in ('-I', '-isystem', '-iquote', '-include', '-imacros', ''):
+            value = word[len(option):] if word.startswith(option) else ''
+            if value == str(previous) or value.startswith(str(previous)+'/'):
+                return option+str(source_tree)+value[len(str(previous)):]
+            if value and not value.startswith('-'):
+                path = (build/value).resolve()
+                if path.is_relative_to(previous.resolve()):
+                    return option+str(source_tree/path.relative_to(previous.resolve()))
+        return word
+
+    # Layout discovery retains the image's original debug identities. Other
+    # source compilers keep their saved explicit maps without adding a fallback.
+    argv = [move(word) for word in argv]
+    if preserve_identity:
+        argv.insert(1, '-fdebug-prefix-map='+str(source_tree)+'='+str(previous))
+    return source if generated else source_tree/relative, argv
+
+
+
 def configured_command(build, command, *, source_root=None):
-    saved = (build / command).read_text().splitlines()[0]
-    argv = shlex.split(saved.split(":=", 1)[1].replace("$(pound)", "#"))
+    argv = recipe_commands(build / command)[0]
     argv = [argument for argument in argv
             if not argument.startswith(("-Wp,-MMD,", "-Wp,-MD,", "-Wp,-MT,"))]
     if not argv or not Path(argv[0]).name.startswith("clang"):
         raise ValueError("configured source intake requires a Kbuild Clang command")
     if source_root is not None:
-        # Keep generated configuration includes relative to the saved build,
-        # but move source headers and forced includes with the refreshed C TU.
-        # A restored build may omit its source symlink. Kbuild records an
-        # absolute input and a source-relative object path; use that pair to
-        # recover the original root before replacing any include option.
-        previous = str(configured_source_root(build, argv)) + "/"
-        current = str(source_root.resolve()) + "/"
-        source_options = ("-I", "-isystem", "-iquote", "-fmacro-prefix-map=",
-                          "-fdebug-prefix-map=")
-        argv = [argument.replace(previous, current)
-                if argument.startswith(previous) or argument.startswith(source_options)
-                else argument for argument in argv]
+        source, argv = relocate_source_command(build, argv, argv, source_root)
+        argv[-1] = str(source)
     return argv
 
 
