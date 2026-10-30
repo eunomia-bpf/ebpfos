@@ -1,5 +1,17 @@
 # Canonical inputs disappeared from /tmp
 
+The [October 30 MEASURE native preparation](../../experiments/measure/ladder/analysis.md)
+retains working native ELFs and boot images, but their saved full-LTO modules
+produce source-inventory headers without C-body rows. The completed full
+native image passes BusyBox and virtio KVM comparisons. Native ELF definition
+inventories and denominators remain available from concrete C DWARF records;
+complete original-source capture remains an IMAGE issue. The separately
+supplied minimal source module does contain C bodies. Raw decoded captures
+remain in `results/measure-native-source-scope-20261030/`, with the native
+execution record in `results/measure-full-native-kvm-20261030/` and verdicts
+in the [lane CSV](../../experiments/measure/ladder/runs.csv). Missing source
+records supply no compiler or verifier verdict; compilation stays unknown.
+
 The October 29 A2 build captures its pre-objtool native object under
 `/workspaces` for later image links. Its first attempt used a rename from
 `/var/tmp` and failed with `EXDEV`: those paths are different filesystems.
