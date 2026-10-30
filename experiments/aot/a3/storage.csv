@@ -2,3 +2,4 @@ stage,workspace_available,workspace_used_percent,aot_inputs,evidence
 before cleanup,5.1G,99%,about 80G,operator request; initial df
 superseded builds removed,69G,81%,16G,experiments/aot/a3/cleanup.csv
 active preparation retained,82G,77%,one native/AOT variant and its active inputs,results/aotall-a3/disk-after-cleanup.txt
+single build moved under lane inputs,58G,84%,/workspaces/aotall-inputs/build,generated headers disappeared from active /var/tmp build; regenerated under workspace; old path is only a compatibility symlink

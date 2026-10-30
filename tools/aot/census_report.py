@@ -38,7 +38,9 @@ def load_reason(text, error):
         return 'load: native import prototype or layout mismatch'
     if error == '-2' and ('init_stack' in text or 'init_top_pgt' in text):
         return 'load: unavailable boot storage BTF'
-    if 'not found in kernel or module BTFs' in text or 'failed to find BTF for extern' in text:
+    if 'failed to find BTF for extern' in text:
+        return 'load: missing source import BTF'
+    if 'not found in kernel or module BTFs' in text or 'not found in kernel BTF' in text:
         return 'load: missing native import BTF'
     if error == '-95' and 'variable args is unsupported' in text:
         return 'load: variadic native prefix ABI unsupported'

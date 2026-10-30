@@ -8,7 +8,7 @@
   "codegen_origin": "results/wk-20261029T024158Z/compiler/bpf-codegen.gz",
   "producer": "/workspaces/aotall-inputs/drivers-detached-all/image_export",
   "kernel_source": "/workspaces/aotall-inputs/source",
-  "build": "/var/tmp/aotall/build",
+  "build": "/workspaces/aotall-inputs/build",
   "function_pass": "/workspaces/aotall-inputs/compiler/init-sections.so",
   "inputs": "/workspaces/aotall-inputs",
   "raw": "results/aotall-a3",
@@ -20,7 +20,7 @@
   "full_export_memory_mib": 4096,
   "init_raw": "results/aotall-a3/init-boot",
   "active_preparation": "/workspaces/aotall-inputs/native-symbols-resolved",
-  "build_retention": "One native/AOT build variant and its active preparation; delete superseded variants after preserving CSV extracts.",
+  "build_retention": "One expanded build under /workspaces/aotall-inputs/build; /var/tmp/aotall/build is a compatibility symlink. Reuse it and delete superseded builds immediately.",
   "producer_cfg_repair": "results/aotall-a3/cfg-baseline;results/aotall-a3/cfg-repaired;results/aotall-a3/trusted-cfg-class-export",
   "trusted_cfg_exports": "/workspaces/aotall-inputs/export-trusted-cfg/manifest.json",
   "call_clobber_codegen": "/workspaces/compile2-inputs/native-call-clobber-codegen",
@@ -28,5 +28,10 @@
   "measurement": "Coverage belongs to MEASURE and docs/measurement.md; A3 link/load/export tables are diagnostics.",
   "machine_pool_exports": "/workspaces/aotall-inputs/export-machine-pool-class/manifest.json",
   "call_clobber_exports": "/workspaces/aotall-inputs/export-call-clobber/manifest.json",
-  "result_abi_compiler": "/workspaces/aotall-inputs/compiler/census-unit"
+  "result_abi_compiler": "/workspaces/aotall-inputs/compiler/census-unit",
+  "pointer_result_source_profile": "batch_units --native-pointer-results before ABI encoding and optimization; module flag survives extraction and shared ABI passes",
+  "compiled_callee_providers": "/workspaces/aotall-inputs/native-symbols-resolved/providers.json",
+  "generated_callee_class": "results/aotall-a3/generated-closure-preparation",
+  "generated_callee_exports": "/workspaces/aotall-inputs/export-generated-closure/manifest.json",
+  "generated_callee_class_compiler": "/var/tmp/orgt-test-tools/up-aot-census_unit"
 }

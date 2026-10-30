@@ -1,0 +1,39 @@
+function,package,load_error,tier,export_error,reason,raw
+get_tsc_mode,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+genregs_set,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+kernel_wait4,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+__x64_sys_getresuid,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+__x64_sys_getresgid,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+__x64_sys_getcpu,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+__x64_sys_getgroups,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+__x64_sys_setgroups,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+schedule_tail,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+__x64_sys_sched_setattr,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+unwind_user_next_common,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+__x64_sys_stime,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+__x64_sys_settimeofday,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+exit_robust_list,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+trace_get_user,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+bpf_obj_get_next_id,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+bpf_vlog_reset,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+perf_copy_attr,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+pipe_ioctl,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+__getname_maybe_null,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+file_ioctl,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+receive_fd,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+__x64_sys_mount,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+copy_mnt_id_req,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+__x64_sys_utime,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+ioctl_getflags,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+ioctl_setflags,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+tiocsetd,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+n_tty_ioctl,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+tty_mode_ioctl,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+pty_unix98_ioctl,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+pty_set_lock,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+pty_set_pktmode,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+pty_bsd_ioctl,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+vt_do_kbkeycode_ioctl,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+vt_do_kdskled,prepared,0,trusted,0,,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+set_vesa_blanking,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export
+con_set_trans_old,package_failed,,,,callee compiler output unavailable: USER_PTR_MAX capture,results/aotall-a3/generated-closure-preparation;results/aotall-a3/generated-closure-class-export

@@ -19,7 +19,8 @@ from tools.aot.link import read_tiers, write_tiers
 
 
 def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=False, limit=None,
-            reuse_lowered=None, reuse_prepared=None, refresh_symbols=False):
+            reuse_lowered=None, reuse_prepared=None, refresh_symbols=False,
+            providers=None, native_symbols=None, selection=None):
     census, output = Path(census), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     image = ELF(native)
@@ -30,6 +31,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             for path in (census/'rows').glob('*.json.gz')]
     rows.sort(key=lambda row: row['id'])
     selected = [row for row in rows if row['compiled'] and
+                (selection is None or row['function'] in selection) and
                 (not init_only or any(section.startswith('.init.text')
                                      for section in functions.get(row['function'], [])))]
     if limit is not None:
@@ -55,7 +57,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             source.symlink_to((Path(reuse_lowered)/str(index)/'source.bc').resolve())
         else:
             source.write_bytes(gzip.decompress((census/'units'/f'{index}.bc.gz').read_bytes()))
-        commands = [[str(compiler), *(['--refresh-symbols'] if reusable and refresh_symbols else []),
+        commands = [[str(compiler),
+                     *(['--imports', str(providers), str(native_symbols)] if providers else []), *(['--refresh-symbols'] if reusable and refresh_symbols else []),
                      str(source), name, str(load)],
                     [str(codegen), '-mtriple=bpf', '-mcpu=v4', '-stack-size-section',
                      '-filetype=obj', str(load), '-o', str(obj)]]
@@ -110,11 +113,19 @@ def main():
                         help='retain successful emitted inputs and retry every packaging/codegen refusal')
     parser.add_argument('--refresh-symbols', action='store_true',
                         help='repair finite pointer result codecs and retain other prepared objects')
+    parser.add_argument('--providers', type=Path,
+                        help='JSON map of compiled callee names to retained ABI-restored modules')
+    parser.add_argument('--native-symbols', type=Path,
+                        help='native function names; other available compiled callees join the load closure')
+    parser.add_argument('--selection', type=Path,
+                        help='JSON functions list for a focused compiler failure class')
     args = parser.parse_args()
     prepare(args.census, args.native, args.output, args.compiler.resolve(), args.codegen.resolve(),
             jobs=args.jobs, init_only=args.init_only, limit=args.limit,
             reuse_lowered=args.reuse_lowered, reuse_prepared=args.reuse_prepared,
-            refresh_symbols=args.refresh_symbols)
+            refresh_symbols=args.refresh_symbols, providers=args.providers,
+            native_symbols=args.native_symbols,
+            selection=set(json.loads(args.selection.read_text())['functions']) if args.selection else None)
 
 
 if __name__ == '__main__':

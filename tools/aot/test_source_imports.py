@@ -58,7 +58,55 @@ int main(void) {
     text = subprocess.check_output(['llvm-dis-18', tmp_path/'native.bc', '-o', '-'], text=True)
     assert 'declare i64 @helper' in text and 'define i64 @helper' not in text
     native.write_text('')
+    # Several declarations can be resolved by the first imported module.
+    helper.write_text(helper.read_text().replace(
+        'declare i64 @second(i64) section ".ksyms"', second.read_text()))
+    providers.write_text(json.dumps({'helper':str(helper),'second':str(helper)}))
+    subprocess.run([tool, root, tmp_path/'shared-provider.bc', providers, native], check=True)
+    subprocess.run(['clang-18', main, tmp_path/'shared-provider.bc',
+                    '-o', tmp_path/'shared-check'], check=True)
+    subprocess.run([tmp_path/'shared-check'], check=True)
     helper.write_text('define i32 @helper(i32 %x) {ret i32 %x}\n')
-    subprocess.run([tool, root, tmp_path/'incompatible.bc', providers, native], check=True)
-    text = subprocess.check_output(['llvm-dis-18', tmp_path/'incompatible.bc', '-o', '-'], text=True)
-    assert 'declare i64 @helper' in text and 'define i32 @helper' not in text
+    result = subprocess.run([tool, root, tmp_path/'incompatible.bc', providers, native],
+                            capture_output=True, text=True)
+    assert result.returncode and 'AOT pipeline bug: source import ABI differs' in result.stderr
+    assert not (tmp_path/'incompatible.bc').exists()
+
+
+def test_generated_callee_closure_precedes_native_import_spelling(tmp_path):
+    source = tmp_path/'source.c'
+    source.write_text('''
+extern unsigned long generated___helper_(unsigned long);
+unsigned long root(unsigned long n) { return generated___helper_(n)^31; }
+''')
+    helper = tmp_path/'helper.c'
+    helper.write_text('''
+extern unsigned long generated___second_(unsigned long);
+unsigned long generated___helper_(unsigned long n) { return generated___second_(n)+17; }
+''')
+    second = tmp_path/'second.c'
+    second.write_text('unsigned long generated___second_(unsigned long n) { return n*13; }\n')
+    for path in (source, helper, second):
+        subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm',
+                        '-c', path, '-o', path.with_suffix('.bc')], check=True)
+    providers = tmp_path/'providers.json'
+    providers.write_text(json.dumps({'generated___helper_':str(helper.with_suffix('.bc')),
+                                    'generated___second_':str(second.with_suffix('.bc'))}))
+    native = tmp_path/'native.txt'
+    native.write_text('')
+    packaged = tmp_path/'packaged.bc'
+    subprocess.run([build('../aot/census_unit.cpp'), '--imports', providers, native,
+                    source.with_suffix('.bc'), 'root', packaged], check=True)
+    text = subprocess.check_output(['llvm-dis-18', packaged, '-o', '-'], text=True)
+    assert 'define' in text and '@generated___helper_(' in text and '@generated___second_(' in text
+    assert 'declare i64 @generated' not in text
+    main = tmp_path/'main.c'
+    main.write_text('''
+extern unsigned long root(unsigned long);
+int main(void) {
+ for(unsigned long n=0;n<4096;n++)if(root(n)!=((n*13+17)^31))return 1;
+ return 0;
+}
+''')
+    subprocess.run(['clang-18', '-Wno-override-module', main, packaged, '-o', tmp_path/'check'], check=True)
+    subprocess.run([tmp_path/'check'], check=True)

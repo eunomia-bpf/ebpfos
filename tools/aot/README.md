@@ -18,7 +18,10 @@ optimization. Its module flag keeps pointer results in the native ABI through
 the shared finite-result and cursor passes, preserving all pointer and scalar
 observations. Legacy census codecs still need ABI restoration; a lost codec
 view is a pipeline bug requiring source recompilation, never a native tier
-decision. The real verifier and JIT decide the resulting tier and emission.
+decision. `census_unit --imports PROVIDERS_JSON NATIVE_SYMBOLS` closes absent
+native callees with their retained compiled definitions before native import
+spelling. Providers can supply whole dependency groups. The real verifier and
+JIT decide the resulting tier and emission.
 
 Until those objects exist, identity replacement uses the native section's own
 bytes and relocations. These bodies remain **native** in the tier record;

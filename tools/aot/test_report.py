@@ -9,7 +9,9 @@ trusted AOT preflight retry\tcurrent.o\t-2
 libbpf: failed to find BTF for extern 'ordinary_native': -2
 load current.o: -2
 '''
-    assert load_reason(text, '-2') == 'load: missing native import BTF'
+    assert load_reason(text, '-2') == 'load: missing source import BTF'
+    assert load_reason("extern (var ksym) 'init_stack': not found in kernel BTF\n", '-3') == \
+        'load: missing native import BTF'
     assert load_reason('trusted AOT preflight retry\tcurrent.o\t-22\n'
                        'unreachable insn 55\nload current.o: -22\n', '-22') == \
         'load: unreachable instructions'

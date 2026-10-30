@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "../componentizer/native_import_names.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/IRReader/IRReader.h"
+#include "llvm/Linker/Linker.h"
+#include "llvm/Support/JSON.h"
+#include "llvm/Support/SourceMgr.h"
+#include <set>
+
+namespace aot {
+// A generated callee absent from native Linux is supplied by its retained
+// compiler output. Close these dependencies before native import spelling;
+// the verifier and JIT then see the actual bodies and ordinary call ABI.
+inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object &providers,
+                              const std::set<std::string> &native) {
+  using namespace llvm;
+  auto *module = &target;
+  SMDiagnostic diagnostic;
+  std::set<std::string> attempted;
+  bool progress = true;
+  while (progress) {
+    progress = false;
+    SmallVector<std::string, 16> missing;
+    for (Function &function : *module) {
+      if (!function.isDeclaration() || function.isIntrinsic()) continue;
+      auto name = function.getName().str();
+      auto essential = ebpfos::nativeEssentialName(name).str();
+      if (!native.count(name) &&
+          !(function.getSection() == ".ksyms" && native.count(essential)) &&
+          !attempted.count(name))
+        missing.push_back(function.getName().str());
+    }
+    for (auto &name : missing) {
+      attempted.insert(name);
+      // One retained module can supply several pending declarations.
+      // LinkOnlyNeeded may have resolved this one with an earlier callee.
+      auto *declaration = module->getFunction(name);
+      if (declaration && !declaration->isDeclaration()) continue;
+      StringRef essential = name;
+      auto path = providers.getString(essential);
+      if (!path) {
+        essential = ebpfos::nativeEssentialName(name);
+        path = providers.getString(essential);
+      }
+      if (!path) continue;
+      auto source = parseIRFile(*path, diagnostic, module->getContext());
+      if (!source) { diagnostic.print("AOT source imports", errs()); return false; }
+      auto *definition = source->getFunction(essential);
+      if (!definition || definition->isDeclaration() || !declaration ||
+          !declaration->isDeclaration() ||
+          definition->getFunctionType() != declaration->getFunctionType() ||
+          definition->getCallingConv() != declaration->getCallingConv()) {
+        errs() << "AOT pipeline bug: source import ABI differs: " << name << '\n';
+        return false;
+      }
+      SmallVector<Function *, 4> callers;
+      for (Function &function : *source)
+        if (function.getName().starts_with("__wk_load_test")) callers.push_back(&function);
+      for (Function *function : callers) {
+        if (!function->use_empty()) return false;
+        function->eraseFromParent();
+      }
+      if (auto *license = source->getNamedGlobal("__wk_license")) {
+        if (!license->use_empty()) return false;
+        license->eraseFromParent();
+      }
+      if (name != essential) definition->setName(name);
+      if (Linker::linkModules(*module, std::move(source), Linker::Flags::LinkOnlyNeeded))
+        return false;
+      auto *resolved = module->getFunction(name);
+      if (!resolved || resolved->isDeclaration()) return false;
+      errs() << "linked census body: " << name << '\n';
+      progress = true;
+    }
+  }
+  return !verifyModule(target, &errs());
+}
+}

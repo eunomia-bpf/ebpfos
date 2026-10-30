@@ -1,0 +1,5 @@
+class,status,owner,evidence,next
+native pointer result ABI,focused host and KVM pass,AOTALL,results/aotall-a3/native-pointer-control-retry;results/aotall-a3/native-pointer-abi-pass-host.log,keep original pointer returns before encoding and optimization; packaging defects are pipeline errors
+generated callee dependency closure,focused host and KVM pass; recovered compiler class exported,AOTALL,experiments/aot/a3/generated-closure-results.csv,compiled getter-role providers remain unavailable after USER_PTR_MAX capture compiler failures; repair native capture producer and compiler inputs generically
+source BTF native externs,producer build and controls in progress,AOTALL,results/aotall-a3/source-extern-final-baseline,normal user BTF bypass reproduced; only explicit trusted source namespace may resolve these built-in symbols
+full regression suite,retry in progress,AOTALL,results/aotall-a3/make-test-step17.log;results/aotall-a3/make-test-step18.log,step17 hit shared transient libbpf header and objtool edits; step18 retests current checkout

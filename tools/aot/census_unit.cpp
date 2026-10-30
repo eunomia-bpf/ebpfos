@@ -7,19 +7,35 @@
 #include "native_cursor_abi.h"
 #include "native_result_abi.h"
 #include "native_symbol_abi.h"
+#include "source_imports.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/JSON.h"
+#include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Transforms/IPO/GlobalDCE.h"
 #include "llvm/Transforms/IPO/StripSymbols.h"
 #include <set>
+#include <fstream>
 
 using namespace llvm;
 
 int main(int argc, char **argv) {
+  std::optional<json::Value> providers;
+  std::set<std::string> native;
+  if (argc >= 7 && StringRef(argv[1]) == "--imports") {
+    auto input = MemoryBuffer::getFile(argv[2]);
+    if (!input) return 2;
+    auto parsed = json::parse((*input)->getBuffer());
+    if (!parsed || !parsed->getAsObject()) return 2;
+    providers = std::move(*parsed);
+    std::ifstream names(argv[3]);
+    if (!names) return 2;
+    for (std::string name; std::getline(names, name);) native.insert(name);
+    argc -= 3; argv += 3;
+  }
   bool refreshSymbols = argc == 5 && StringRef(argv[1]) == "--refresh-symbols";
   bool capturesOnly = argc == 5 && StringRef(argv[1]) == "--captures";
   bool bindingsOnly = argc == 5 && StringRef(argv[1]) == "--bindings";
@@ -120,6 +136,7 @@ int main(int argc, char **argv) {
       return 1;
     }
   root = module->getFunction(argv[2]);
+  if (providers && !aot::linkSourceImports(*module, *providers->getAsObject(), native)) return 1;
   // The census has already lowered the body. These changes describe its
   // existing native boundaries; no optimization or source rewrite is run.
   for (Function &function : *module) {

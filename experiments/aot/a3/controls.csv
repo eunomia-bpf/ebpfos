@@ -11,3 +11,4 @@ trusted-CFG-census-failure-class,319 roots now load trusted; 318 root bodies and
 native-call-clobber-class,full affected retained class re-emits; real verifier-first load/JIT export receipts retained; unresolved load/export failures remain explicit,1611,results/aotall-a3/call-clobber-class-export;results/aotall-a3/call-clobber-reemit-v2.log
 userspace-vDSO-plugin-isolation,KVM candidate vDSO matches native getcpu on every allowed guest CPU,512,results/aotall-a3/vdso-control
 native-pointer-result-ABI,trusted KVM matches native C after keeping pointer results before optimization,4096,results/aotall-a3/native-pointer-control;results/aotall-a3/native-pointer-control-retry;results/aotall-a3/native-pointer-abi-pass-host.log
+compiled-callee-dependency-closure,trusted KVM from separately extracted root matches native C through production loader,4096,results/aotall-a3/generated-closure-control;results/aotall-a3/generated-closure-host-v2.log
