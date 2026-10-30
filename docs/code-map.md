@@ -658,7 +658,6 @@ Apply generic LLVM lowerings and emit source-derived verifier facts; stage tests
 | global_read_address_cells.h | [tools/componentizer/idioms/global_read_address_cells.h](../tools/componentizer/idioms/global_read_address_cells.h) | Shared global read address cells definitions for idioms. |
 | guarded-integer-roundtrips-fixture.ll | [tools/componentizer/idioms/guarded-integer-roundtrips-fixture.ll](../tools/componentizer/idioms/guarded-integer-roundtrips-fixture.ll) | LLVM IR fixture: guarded-integer-roundtrips-fixture.ll. |
 | guarded_integer_roundtrips.cpp | [tools/componentizer/idioms/guarded_integer_roundtrips.cpp](../tools/componentizer/idioms/guarded_integer_roundtrips.cpp) | Recover scalar identity after narrowing where the source guards prove it. |
-| halving_loop_bounds.h | [tools/componentizer/idioms/halving_loop_bounds.h](../tools/componentizer/idioms/halving_loop_bounds.h) | Expose a proved geometric termination bound without changing source work. |
 | hardware_fences.cpp | [tools/componentizer/idioms/hardware_fences.cpp](../tools/componentizer/idioms/hardware_fences.cpp) | Full x86 source barriers, then verifier-visible BPF full-order exchanges. |
 | identity_only_function_tables.h | [tools/componentizer/idioms/identity_only_function_tables.h](../tools/componentizer/idioms/identity_only_function_tables.h) | Shared identity only function tables definitions for idioms. |
 | image_field_construction.h | [tools/componentizer/idioms/image_field_construction.h](../tools/componentizer/idioms/image_field_construction.h) | Shared image field construction definitions for idioms. |
@@ -1347,7 +1346,6 @@ Retain original native symbol, type, argument, source and storage facts across c
 | native_data.h | [tools/componentizer/native_set/native_data.h](../tools/componentizer/native_set/native_data.h) | Shared native data definitions for native set. |
 | native_entry_bodies.cpp | [tools/componentizer/native_set/native_entry_bodies.cpp](../tools/componentizer/native_set/native_entry_bodies.cpp) | Direct entry-body aliases let a transaction include its resident providers. An alias skips only the existing ENDBR and reserved NOP, never a body operation. |
 | native_entry_convention.h | [tools/componentizer/native_set/native_entry_convention.h](../tools/componentizer/native_set/native_entry_convention.h) | Shared native entry convention definitions for native set. |
-| native_entry_padding.h | [tools/componentizer/native_set/native_entry_padding.h](../tools/componentizer/native_set/native_entry_padding.h) | Shared native entry padding definitions for native set. |
 | native_image_versions.cpp | [tools/componentizer/native_set/native_image_versions.cpp](../tools/componentizer/native_set/native_image_versions.cpp) | Compile resident native versions from source IR, sharing the original data and calling unchanged kernel symbols. No runtime generator or code cache. |
 | native_import_plan.h | [tools/componentizer/native_set/native_import_plan.h](../tools/componentizer/native_set/native_import_plan.h) | Source dependencies for trusted native versions, not shared-state effects. Stop at unchanged native functions: their storage stays in the original image. Traverse helpers that have no native body so normal LLVM inlining can retain them i... |
 | native_imports.cpp | [tools/componentizer/native_set/native_imports.cpp](../tools/componentizer/native_set/native_imports.cpp) | Make selected original C functions callable by ordinary GPL modules. |
@@ -1549,7 +1547,6 @@ Retain original native symbol, type, argument, source and storage facts across c
 | test_native_entry_convention.cpp | [tools/componentizer/native_set/test_native_entry_convention.cpp](../tools/componentizer/native_set/test_native_entry_convention.cpp) | Check native entry convention in native set. |
 | test_native_entry_convention.py | [tools/componentizer/native_set/test_native_entry_convention.py](../tools/componentizer/native_set/test_native_entry_convention.py) | Check closed native call ABI changes, refusals, IPO and complete host state. |
 | test_native_entry_conventions.c | [tools/componentizer/native_set/test_native_entry_conventions.c](../tools/componentizer/native_set/test_native_entry_conventions.c) | Check native entry conventions in native set. |
-| test_native_entry_padding.cpp | [tools/componentizer/native_set/test_native_entry_padding.cpp](../tools/componentizer/native_set/test_native_entry_padding.cpp) | Check native entry padding in native set. |
 | test_native_enum_storage.cpp | [tools/componentizer/native_set/test_native_enum_storage.cpp](../tools/componentizer/native_set/test_native_enum_storage.cpp) | Check native enum storage in native set. |
 | test_native_enum_storage.py | [tools/componentizer/native_set/test_native_enum_storage.py](../tools/componentizer/native_set/test_native_enum_storage.py) | Exact native enum descriptions recover omitted local storage; mismatches refuse. |
 | test_native_memory_contracts.py | [tools/componentizer/native_set/test_native_memory_contracts.py](../tools/componentizer/native_set/test_native_memory_contracts.py) | Native provider facts follow the complete body and preserve machine code. |
@@ -1746,7 +1743,6 @@ Lower architecture operations and assembly through LLVM and retain their machine
 | asm_shared_fixup.S | [tools/componentizer/plan/fixtures/asm_shared_fixup.S](../tools/componentizer/plan/fixtures/asm_shared_fixup.S) | Test input for fixtures: asm shared fixup. |
 | step_entry.c | [tools/componentizer/plan/fixtures/step_entry.c](../tools/componentizer/plan/fixtures/step_entry.c) | Test input for fixtures: step entry. |
 | step_entry.h | [tools/componentizer/plan/fixtures/step_entry.h](../tools/componentizer/plan/fixtures/step_entry.h) | Test input for fixtures: step entry. |
-| global_preflight.py | [tools/componentizer/plan/global_preflight.py](../tools/componentizer/plan/global_preflight.py) | Compare saved preflight tables and report their recorded KOperation metadata. |
 | import_callback_target_compare.py | [tools/componentizer/plan/import_callback_target_compare.py](../tools/componentizer/plan/import_callback_target_compare.py) | Compare direct type targets named by matched callback typedefs. |
 | import_dwarf_compare.py | [tools/componentizer/plan/import_dwarf_compare.py](../tools/componentizer/plan/import_dwarf_compare.py) | Compare consumer and provider C prototypes in same-build object DWARF. |
 | import_layout_compare.py | [tools/componentizer/plan/import_layout_compare.py](../tools/componentizer/plan/import_layout_compare.py) | Compare direct aggregate pointee layouts in same-build object DWARF. |
@@ -1764,9 +1760,6 @@ Lower architecture operations and assembly through LLVM and retain their machine
 | koperation_image_ids.sh | [tools/componentizer/plan/koperation_image_ids.sh](../tools/componentizer/plan/koperation_image_ids.sh) | Sourced by tools/compiler.py; arguments and $0 retain the original recipe. |
 | koperation_result.h | [tools/componentizer/plan/koperation_result.h](../tools/componentizer/plan/koperation_result.h) | Shared koperation result definitions for plan. |
 | koperation_smoke.py | [tools/componentizer/plan/koperation_smoke.py](../tools/componentizer/plan/koperation_smoke.py) | Compile every ready x86 asm form through the IR pass to BPF ELF. |
-| loop_graph_steps.h | [tools/componentizer/plan/loop_graph_steps.h](../tools/componentizer/plan/loop_graph_steps.h) | Natural-loop continuations. Each backedge spends the same per-entry budget; saved LLVM values and a header ordinal describe where component control resumes. Split the original CFG at backedges and resume the original headers. |
-| loop_iterators.h | [tools/componentizer/plan/loop_iterators.h](../tools/componentizer/plan/loop_iterators.h) | Give statically bounded loops the stock numeric-iterator proof boundary. |
-| loop_steps.cpp | [tools/componentizer/plan/loop_steps.cpp](../tools/componentizer/plan/loop_steps.cpp) | Checkpoint scalar retry loops; the L1 entry owns dispatch and the call lease. |
 | mc_bit_update.h | [tools/componentizer/plan/mc_bit_update.h](../tools/componentizer/plan/mc_bit_update.h) | Include after asm_lifter.h. Non-LOCK x86 bit-string updates, decoded by MC. |
 | mc_form_probe.cpp | [tools/componentizer/plan/mc_form_probe.cpp](../tools/componentizer/plan/mc_form_probe.cpp) | Classify inventory forms through the same constraint binder and MC lifter as P. |
 | mc_instruction_stream.h | [tools/componentizer/plan/mc_instruction_stream.h](../tools/componentizer/plan/mc_instruction_stream.h) | Shared mc instruction stream definitions for plan. |
@@ -1870,12 +1863,6 @@ Lower architecture operations and assembly through LLVM and retain their machine
 | test_koperation_frontier.py | [tools/componentizer/plan/test_koperation_frontier.py](../tools/componentizer/plan/test_koperation_frontier.py) | Provider reporting uses real C++ inventories and saved metadata only. |
 | test_koperation_mc.cpp | [tools/componentizer/plan/test_koperation_mc.cpp](../tools/componentizer/plan/test_koperation_mc.cpp) | Check koperation mc in plan. |
 | test_locked_bit_footprint.cpp | [tools/componentizer/plan/test_locked_bit_footprint.cpp](../tools/componentizer/plan/test_locked_bit_footprint.cpp) | Check locked bit footprint in plan. |
-| test_loop_graph_steps.py | [tools/componentizer/plan/test_loop_graph_steps.py](../tools/componentizer/plan/test_loop_graph_steps.py) | Differential tests of multi-header continuation state, not a runtime oracle. |
-| test_loop_iterators.py | [tools/componentizer/plan/test_loop_iterators.py](../tools/componentizer/plan/test_loop_iterators.py) | Compare source loops and C++ numeric-iterator lowering natively. |
-| test_loop_large_iterators.py | [tools/componentizer/plan/test_loop_large_iterators.py](../tools/componentizer/plan/test_loop_large_iterators.py) | Differential for two-level stock iterators across full-span boundaries. |
-| test_loop_nested_iterators.py | [tools/componentizer/plan/test_loop_nested_iterators.py](../tools/componentizer/plan/test_loop_nested_iterators.py) | Compare bounded source inner loops with LLVM numeric-iterator lowering. |
-| test_loop_step_types.cpp | [tools/componentizer/plan/test_loop_step_types.cpp](../tools/componentizer/plan/test_loop_step_types.cpp) | Check loop step types in plan. |
-| test_loop_steps.py | [tools/componentizer/plan/test_loop_steps.py](../tools/componentizer/plan/test_loop_steps.py) | Native differential for resumable scalar and affine pointer loops. |
 | test_mc_probe_debug.py | [tools/componentizer/plan/test_mc_probe_debug.py](../tools/componentizer/plan/test_mc_probe_debug.py) | Check mc probe debug in plan. |
 | test_memcpy_loops.py | [tools/componentizer/plan/test_memcpy_loops.py](../tools/componentizer/plan/test_memcpy_loops.py) | Compare LLVM memcpy loop expansion with native C, including guard bytes. |
 | test_memset_loops.py | [tools/componentizer/plan/test_memset_loops.py](../tools/componentizer/plan/test_memset_loops.py) | Compare native memset with the C++ LLVM loop lowering, including guards. |
@@ -2219,7 +2206,6 @@ Prepare configured source units and compiler inputs; shared image and evaluation
 | native_varargs_fixture.h | [tools/componentizer/whole_kernel/native_varargs_fixture.h](../tools/componentizer/whole_kernel/native_varargs_fixture.h) | Test input for whole kernel: native varargs fixture. |
 | null_results.h | [tools/componentizer/whole_kernel/null_results.h](../tools/componentizer/whole_kernel/null_results.h) | Shared null results definitions for whole kernel. |
 | owned_types.h | [tools/componentizer/whole_kernel/owned_types.h](../tools/componentizer/whole_kernel/owned_types.h) | Shared owned types definitions for whole kernel. |
-| preflight.py | [tools/componentizer/whole_kernel/preflight.py](../tools/componentizer/whole_kernel/preflight.py) | Propagate x86 operations that require lowering through direct calls. |
 | private_parameter_abi.h | [tools/componentizer/whole_kernel/private_parameter_abi.h](../tools/componentizer/whole_kernel/private_parameter_abi.h) | Shared private parameter abi definitions for whole kernel. |
 | prune_unit.cpp | [tools/componentizer/whole_kernel/prune_unit.cpp](../tools/componentizer/whole_kernel/prune_unit.cpp) | Remove compiled definitions that become unreachable after lowering. |
 | readonly_results.h | [tools/componentizer/whole_kernel/readonly_results.h](../tools/componentizer/whole_kernel/readonly_results.h) | Shared readonly results definitions for whole kernel. |
@@ -2551,9 +2537,6 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | constant_names.cpp | [tools/aot/constant_names.cpp](../tools/aot/constant_names.cpp) | Identify constants whose source explicitly permits private copies. |
 | constant_pools.py | [tools/aot/constant_pools.py](../tools/aot/constant_pools.py) | Bind address-insignificant source constants to final-image ELF data pools. |
 | elf.py | [tools/aot/elf.py](../tools/aot/elf.py) | Small ELF64 relocatable editor used by the AOT section linker. Uses tools/aot/elf.py for section decoding and preserves NOBITS filtering. |
-| entries.py | [tools/aot/entries.py](../tools/aot/entries.py) | Publish compiler/JIT entry reservations through the existing kernel table. |
-| entry_ld.py | [tools/aot/entry_ld.py](../tools/aot/entry_ld.py) | Reserve module entries at the relocatable link, before stock objtool. |
-| entry_probe.py | [tools/aot/entry_probe.py](../tools/aot/entry_probe.py) | Prepare a small entry-link module with the AOT reservation producers. |
 | export.py | [tools/aot/export.py](../tools/aot/export.py) | Export a focused source-function batch through the image's verifier and JIT. |
 | frames.py | [tools/aot/frames.py](../tools/aot/frames.py) | Read LLVM's ELF stack-size metadata without starting readelf per unit. |
 | function_sections.cpp | [tools/aot/function_sections.cpp](../tools/aot/function_sections.cpp) | Clang -ffunction-sections does not split explicitly placed kernel bodies. |
@@ -2598,7 +2581,6 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | test_compile_class.py | [tools/aot/test_compile_class.py](../tools/aot/test_compile_class.py) | A fresh configured source set reaches the ordinary compiler without a census. |
 | test_constant_pools.py | [tools/aot/test_constant_pools.py](../tools/aot/test_constant_pools.py) | Constant pools retain layout, pointer relocations and real native link semantics. |
 | test_empty_relocations.py | [tools/aot/test_empty_relocations.py](../tools/aot/test_empty_relocations.py) | Whole-image IBT validation handles valid empty ELF relocation sections. |
-| test_entries.py | [tools/aot/test_entries.py](../tools/aot/test_entries.py) | Entry metadata follows every emitted body, without changing instructions. |
 | test_entry_instruction_formats.py | [tools/aot/test_entry_instruction_formats.py](../tools/aot/test_entry_instruction_formats.py) | The native reader and patch journal agree on both original NOP formats. |
 | test_export.py | [tools/aot/test_export.py](../tools/aot/test_export.py) | Reject the configuration mismatch observed in the first A1 image boot. |
 | test_extable.py | [tools/aot/test_extable.py](../tools/aot/test_extable.py) | BPF exception fixups remain scalars through native objtool and sorting. |
@@ -3070,10 +3052,6 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | call_site_fixture.c | [runtime/tests/call_site_fixture.c](../runtime/tests/call_site_fixture.c) | Test input for tests: call site fixture. |
 | call_site_versions.bpf.c | [runtime/tests/call_site_versions.bpf.c](../runtime/tests/call_site_versions.bpf.c) | Implement call site versions BPF in tests. |
 | capture_epoch_fixture.h | [runtime/tests/capture_epoch_fixture.h](../runtime/tests/capture_epoch_fixture.h) | Test input for tests: capture epoch fixture. |
-| cgroup_composition_check.h | [runtime/tests/cgroup_composition_check.h](../runtime/tests/cgroup_composition_check.h) | Shared setup/check helpers are in operations_composition_check.c. |
-| cgroup_entry_check.c | [runtime/tests/cgroup_entry_check.c](../runtime/tests/cgroup_entry_check.c) | Implement cgroup entry check in tests. |
-| cgroup_entry_fixture.c | [runtime/tests/cgroup_entry_fixture.c](../runtime/tests/cgroup_entry_fixture.c) | Test input for tests: cgroup entry fixture. |
-| cgroup_entry_versions.bpf.c | [runtime/tests/cgroup_entry_versions.bpf.c](../runtime/tests/cgroup_entry_versions.bpf.c) | Scalar register bits confer no access to the native register frame. Load roots supply zero; the native export ignores its incoming bits. |
 | component_cgroup_guest.py | [runtime/tests/component_cgroup_guest.py](../runtime/tests/component_cgroup_guest.py) | Real cgroup component-library and command controls, plus pipe workers. |
 | component_cgroup_versions.bpf.c | [runtime/tests/component_cgroup_versions.bpf.c](../runtime/tests/component_cgroup_versions.bpf.c) | Diagnostic syscall versions; no authority to dereference the register frame. |
 | component_entries.bpf.c | [runtime/tests/component_entries.bpf.c](../runtime/tests/component_entries.bpf.c) | Implement component entries BPF in tests. |
@@ -3114,7 +3092,6 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | entry_link_fixture.c | [runtime/tests/entry_link_fixture.c](../runtime/tests/entry_link_fixture.c) | Test input for tests: entry link fixture. |
 | entry_link_pointer_versions.bpf.c | [runtime/tests/entry_link_pointer_versions.bpf.c](../runtime/tests/entry_link_pointer_versions.bpf.c) | The source body and C pointer ABI match the native fixture. This tier trusts that source; it does not manufacture a verified pointer result. |
 | entry_link_versions.bpf.c | [runtime/tests/entry_link_versions.bpf.c](../runtime/tests/entry_link_versions.bpf.c) | Implement entry link versions BPF in tests. |
-| entry_reservation.bpf.c | [runtime/tests/entry_reservation.bpf.c](../runtime/tests/entry_reservation.bpf.c) | Original fixture bodies exported by the real verifier and x86 JIT. |
 | enum_epoch_check.c | [runtime/tests/enum_epoch_check.c](../runtime/tests/enum_epoch_check.c) | Implement enum epoch check in tests. |
 | enum_epoch_fixture.c | [runtime/tests/enum_epoch_fixture.c](../runtime/tests/enum_epoch_fixture.c) | Test input for tests: enum epoch fixture. |
 | enum_epoch_types.h | [runtime/tests/enum_epoch_types.h](../runtime/tests/enum_epoch_types.h) | Shared enum epoch types definitions for tests. |
@@ -3232,7 +3209,6 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | scalar_context_entry.bpf.c | [runtime/tests/scalar_context_entry.bpf.c](../runtime/tests/scalar_context_entry.bpf.c) | Implement scalar context entry BPF in tests. |
 | scalar_context_fixture.c | [runtime/tests/scalar_context_fixture.c](../runtime/tests/scalar_context_fixture.c) | Test input for tests: scalar context fixture. |
 | scalar_leaf.bpf.c | [runtime/tests/scalar_leaf.bpf.c](../runtime/tests/scalar_leaf.bpf.c) | Whole native-callable leaves, compiled by the ordinary LLVM backend. |
-| scalar_leaf_check.c | [runtime/tests/scalar_leaf_check.c](../runtime/tests/scalar_leaf_check.c) | Implement scalar leaf check in tests. |
 | scalar_leaf_entry.bpf.c | [runtime/tests/scalar_leaf_entry.bpf.c](../runtime/tests/scalar_leaf_entry.bpf.c) | Verification/load anchors; the entry link targets the named subprograms. |
 | side_fields.bpf.c | [runtime/tests/side_fields.bpf.c](../runtime/tests/side_fields.bpf.c) | Implement side fields BPF in tests. |
 | side_fields_check.c | [runtime/tests/side_fields_check.c](../runtime/tests/side_fields_check.c) | Implement side fields check in tests. |
@@ -3256,8 +3232,6 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_btf_shared_base.py | [runtime/tests/test_btf_shared_base.py](../runtime/tests/test_btf_shared_base.py) | Regression for the resolver crash while cloning split BTF with a shared base. |
 | test_busybox_guest.py | [runtime/tests/test_busybox_guest.py](../runtime/tests/test_busybox_guest.py) | BusyBox pipeline and file access in the selected real guest kernel. Uses run_test() in tools/kvm_guest for pytest adaptation and the same guest staging and launch implementation. |
 | test_call_site_kvm.py | [runtime/tests/test_call_site_kvm.py](../runtime/tests/test_call_site_kvm.py) | Direct caller switching of unpadded module entries, in real KVM. |
-| test_cgroup_composition_kvm.py | [runtime/tests/test_cgroup_composition_kvm.py](../runtime/tests/test_cgroup_composition_kvm.py) | Independent components share one cgroup selection in a real KVM guest. |
-| test_cgroup_entry_kvm.py | [runtime/tests/test_cgroup_entry_kvm.py](../runtime/tests/test_cgroup_entry_kvm.py) | Cgroup entry-link transitions in a real KVM guest. |
 | test_compatibility_batch.py | [runtime/tests/test_compatibility_batch.py](../runtime/tests/test_compatibility_batch.py) | Exercise real source containment, complete batches and resident conflicts. |
 | test_component_cgroup_kvm.py | [runtime/tests/test_component_cgroup_kvm.py](../runtime/tests/test_component_cgroup_kvm.py) | The component library and single command select complete cgroup versions. |
 | test_component_entries.py | [runtime/tests/test_component_entries.py](../runtime/tests/test_component_entries.py) | Programs are entries; actual BTF linkage accounts for internal members. |
@@ -3284,7 +3258,6 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_derived_source_obligations.py | [runtime/tests/test_derived_source_obligations.py](../runtime/tests/test_derived_source_obligations.py) | Configured source facts are image inputs, never pre-compiler refusal gates. |
 | test_dynamic_epoch_kvm.py | [runtime/tests/test_dynamic_epoch_kvm.py](../runtime/tests/test_dynamic_epoch_kvm.py) | Dynamic live populations migrate through verified and native callbacks. |
 | test_entry_link_kvm.py | [runtime/tests/test_entry_link_kvm.py](../runtime/tests/test_entry_link_kvm.py) | Real BPF entry-link transactions; consumes source-built inputs in place. |
-| test_entry_reservations_kvm.py | [runtime/tests/test_entry_reservations_kvm.py](../runtime/tests/test_entry_reservations_kvm.py) | Export real JIT bodies, install them ahead of time, then replace them live. |
 | test_enum_epoch_kvm.py | [runtime/tests/test_enum_epoch_kvm.py](../runtime/tests/test_enum_epoch_kvm.py) | BTF enum conversions execute in entry-link epochs, with a separate Native oracle. |
 | test_enum_migration.py | [runtime/tests/test_enum_migration.py](../runtime/tests/test_enum_migration.py) | Declared enum meanings translate by BTF values, with a current-value inverse. |
 | test_epoch_capture.py | [runtime/tests/test_epoch_capture.py](../runtime/tests/test_epoch_capture.py) | Snapshot data buffers must not overwrite live data or another undo log. |
@@ -3964,11 +3937,6 @@ tests/toolchain.py supplies the compiler and libbpf build inputs. LLVM lit uses 
 | tools__componentizer__plan__test_asm_xchg.test | [tests/compiler/cases/tools__componentizer__plan__test_asm_xchg.test](../tests/compiler/cases/tools__componentizer__plan__test_asm_xchg.test) | LLVM lit control: tools componentizer plan test asm xchg. |
 | tools__componentizer__plan__test_call_abi_pack.test | [tests/compiler/cases/tools__componentizer__plan__test_call_abi_pack.test](../tests/compiler/cases/tools__componentizer__plan__test_call_abi_pack.test) | LLVM lit control: tools componentizer plan test call abi pack. |
 | tools__componentizer__plan__test_dead_stackframes.test | [tests/compiler/cases/tools__componentizer__plan__test_dead_stackframes.test](../tests/compiler/cases/tools__componentizer__plan__test_dead_stackframes.test) | LLVM lit control: tools componentizer plan test dead stackframes. |
-| tools__componentizer__plan__test_loop_graph_steps.test | [tests/compiler/cases/tools__componentizer__plan__test_loop_graph_steps.test](../tests/compiler/cases/tools__componentizer__plan__test_loop_graph_steps.test) | LLVM lit control: tools componentizer plan test loop graph steps. |
-| tools__componentizer__plan__test_loop_iterators.test | [tests/compiler/cases/tools__componentizer__plan__test_loop_iterators.test](../tests/compiler/cases/tools__componentizer__plan__test_loop_iterators.test) | LLVM lit control: tools componentizer plan test loop iterators. |
-| tools__componentizer__plan__test_loop_large_iterators.test | [tests/compiler/cases/tools__componentizer__plan__test_loop_large_iterators.test](../tests/compiler/cases/tools__componentizer__plan__test_loop_large_iterators.test) | LLVM lit control: tools componentizer plan test loop large iterators. |
-| tools__componentizer__plan__test_loop_nested_iterators.test | [tests/compiler/cases/tools__componentizer__plan__test_loop_nested_iterators.test](../tests/compiler/cases/tools__componentizer__plan__test_loop_nested_iterators.test) | LLVM lit control: tools componentizer plan test loop nested iterators. |
-| tools__componentizer__plan__test_loop_steps.test | [tests/compiler/cases/tools__componentizer__plan__test_loop_steps.test](../tests/compiler/cases/tools__componentizer__plan__test_loop_steps.test) | LLVM lit control: tools componentizer plan test loop steps. |
 | tools__componentizer__plan__test_memcpy_loops.test | [tests/compiler/cases/tools__componentizer__plan__test_memcpy_loops.test](../tests/compiler/cases/tools__componentizer__plan__test_memcpy_loops.test) | LLVM lit control: tools componentizer plan test memcpy loops. |
 | tools__componentizer__plan__test_memset_loops.test | [tests/compiler/cases/tools__componentizer__plan__test_memset_loops.test](../tests/compiler/cases/tools__componentizer__plan__test_memset_loops.test) | LLVM lit control: tools componentizer plan test memset loops. |
 | tools__componentizer__plan__test_no_native_effect_fallback.test | [tests/compiler/cases/tools__componentizer__plan__test_no_native_effect_fallback.test](../tests/compiler/cases/tools__componentizer__plan__test_no_native_effect_fallback.test) | LLVM lit control: tools componentizer plan test no native effect fallback. |

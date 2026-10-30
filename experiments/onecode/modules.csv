@@ -3091,7 +3091,6 @@ tools/componentizer/plan/test_koperation_data.py,Orchestrate tests of the C++ MC
 tools/componentizer/plan/test_koperation_frontier.py,Provider reporting uses real C++ inventories and saved metadata only.,"Python: write_tsv, encoded, FrontierTest",make test or make kvm-test (guest marker); pytest discovery,
 tools/componentizer/plan/test_koperation_mc.cpp,Check koperation mc in plan.,Command entry main,tools/componentizer/plan/test_koperation_data.py,
 tools/componentizer/plan/test_locked_bit_footprint.cpp,Check locked bit footprint in plan.,Command entry main,No direct static caller found,
-tools/componentizer/plan/test_loop_step_types.cpp,Check loop step types in plan.,Command entry main,No direct static caller found,
 tools/componentizer/plan/test_mc_probe_debug.py,Check mc probe debug in plan.,Python: ProbeDebugTest,make test or make kvm-test (guest marker); pytest discovery,
 tools/componentizer/plan/test_memcpy_loops.py,"Compare LLVM memcpy loop expansion with native C, including guard bytes.","Python: run, main",tests/compiler/cases.json,
 tools/componentizer/plan/test_memset_loops.py,"Compare native memset with the C++ LLVM loop lowering, including guards.","Python: run, main",tests/compiler/cases.json,
