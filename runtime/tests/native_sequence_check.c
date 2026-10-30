@@ -2,7 +2,6 @@
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
 #include <bpf/btf.h>
-#include <linux/bpf_aot.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <stdint.h>
@@ -11,6 +10,7 @@
 #include <string.h>
 #include <sys/ioctl.h>
 #include <unistd.h>
+#include "../aot/export.h"
 
 struct asmjit_request {
 	uint32_t fd, pattern, enabled, reserved;
@@ -97,6 +97,7 @@ int main(int argc, char **argv)
 	unsigned int pattern;
 	int device, failed = 0;
 	int expect_jit_rejection = argc == 3 && !strcmp(argv[2], "--jit-reject");
+	FILE *exports = NULL;
 
 	if (argc != 2 && !expect_jit_rejection)
 		return 2;
@@ -105,6 +106,11 @@ int main(int argc, char **argv)
 	if (device < 0 && !expect_jit_rejection) {
 		perror("open /dev/asmjit");
 		return 2;
+	}
+	if (!expect_jit_rejection) {
+		exports = fopen("/output/exports.csv", "w");
+		if (!exports)
+			return 2;
 	}
 	for (pattern = 0; pattern < 6; pattern++) {
 		char filename[512], log[32768] = {};
@@ -202,38 +208,8 @@ int main(int argc, char **argv)
 				(unsigned long long)request.scratch, match);
 			failed |= !match;
 		}
-		{
-			struct bpf_aot_request export = {};
-			struct bpf_prog_info exported = { .aot_request = (uintptr_t)&export };
-			uint32_t length = sizeof(exported);
-			void *object;
-			FILE *file;
-
-			if (bpf_prog_get_info_by_fd(fd, &exported, &length)) {
-				perror("export size");
-				failed = 1;
-				goto exported_done;
-			}
-			object = calloc(1, exported.aot_size);
-			exported = (struct bpf_prog_info){ .aot_request = (uintptr_t)&export,
-				.aot_size = exported.aot_size, .aot_elf = (uintptr_t)object };
-			length = sizeof(exported);
-			if (!object || bpf_prog_get_info_by_fd(fd, &exported, &length)) {
-				perror("export object");
-				failed = 1;
-				free(object);
-				goto exported_done;
-			}
-			snprintf(filename, sizeof(filename), "/output/pattern%u.o", pattern);
-			file = fopen(filename, "wb");
-			if (!file || fwrite(object, 1, exported.aot_size, file) != exported.aot_size)
-				failed = 1;
-			if (file)
-				fclose(file);
-			free(object);
-			printf("export pattern=%u bytes=%u\n", pattern, exported.aot_size);
-		}
-exported_done:
+		snprintf(filename, sizeof(filename), "pattern%u", pattern);
+		failed |= aot_export_fd(fd, filename, "/output", exports) != 0;
 		close(fd);
 next:
 		btf__free(btf);
@@ -241,6 +217,7 @@ next:
 		free(code);
 	}
 	failed |= check_object(argv[1], device);
+	fclose(exports);
 	close(device);
 	return failed;
 }

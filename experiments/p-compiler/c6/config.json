@@ -184,5 +184,14 @@
   "source_aot_scope": "Direct calls to actually linked AOT symbols, full unsigned-long C returns, complete context memory, callee-saved GPR/IRQ/x87-stack state, normal static-key/alternative/exception handling. Native oracle comes from the original source module. Raw-tracepoint JIT comparisons retain their public 32-bit return scope.",
   "source_aot_limits": "Focused module execution, not a new whole-kernel boot or coverage result. Unknown live side code stays intact and can still produce actual link failures. No arbitrary callee ABI, private-stack, advanced-vector or unmasked-FPU claim.",
   "source_aot_cleanup": "Removed superseded original aot-module build products within the existing compiler build; current AOT module reuses the original LLVM native object. No raw result deleted.",
-  "source_aot_replacement_request": "The complete compiler entry manifest supplies the replacement request; a missing export cannot silently leave an original native body in the AOT path."
+  "source_aot_replacement_request": "The complete compiler entry manifest supplies the replacement request; a missing export cannot silently leave an original native body in the AOT path.",
+  "shared_exporter": "runtime/aot/export.h:aot_export_fd; used by images, inlineasm_codegen_check.c and native_sequence_check.c",
+  "shared_exporter_change": "Remove the copied default JIT-object size/query/write implementation from native_sequence_check.c. Read the canonical indexed raw object filename in the existing native_sequence_probe; retain normalized host AOT object names. No kernel, compiler lowering, runtime path or wire change.",
+  "shared_exporter_unit": "results/asm/shared-export-unit.log",
+  "shared_exporter_runtime": "results/asm/shared-export-runtime-kvm",
+  "shared_exporter_aot": "results/asm/shared-export-aot-kvm",
+  "shared_exporter_negative": "results/asm/shared-export-negative-kvm",
+  "shared_exporter_runtime_command": "python3 -m tools.aot.native_sequence_probe --inputs /workspaces/asm-inputs/transport --build /workspaces/asmjit-inputs/build --work /workspaces/asm-inputs/build/transport --image /workspaces/asm-inputs/transport/alignstack.bzImage --output results/asm/shared-export-runtime-kvm --compiler /workspaces/asm-inputs/build/bpf-codegen",
+  "shared_exporter_aot_command": "python3 -m tools.aot.native_sequence_probe --aot --inputs /workspaces/asm-inputs/transport --build /workspaces/asmjit-inputs/build --work /workspaces/asm-inputs/build/transport/aot --image /workspaces/asm-inputs/transport/alignstack.bzImage --exported results/asm/shared-export-runtime-kvm --output results/asm/shared-export-aot-kvm",
+  "shared_exporter_limits": "Consolidation only, no new lowering, verifier authority, image-coverage or whole-kernel boot claim. Current shared guest #10 and existing single compiler build reused."
 }

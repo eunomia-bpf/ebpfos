@@ -2795,3 +2795,653 @@ utc,test,observation,raw
 2026-10-30T16:11:25.560667+00:00,missing native frame,trusted pattern=0 fd=-524 errno=524 log=trusted kernel tier: safety proof skipped,results/asm/source-aot-manifest-kvm
 2026-10-30T16:11:25.560671+00:00,missing native frame,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/source-aot-manifest-kvm
 2026-10-30T16:11:25.560675+00:00,missing native frame,,results/asm/source-aot-manifest-kvm
+2026-10-30T16:22:56.823563+00:00,native comparison,normal name=accumulator_choice rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823596+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823602+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823607+00:00,native comparison,load name=accumulator_choice fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823611+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823617+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823620+00:00,native comparison,compare name=accumulator_choice input=0 enabled=0 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823625+00:00,native comparison,compare name=accumulator_choice input=1 enabled=0 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823629+00:00,native comparison,compare name=accumulator_choice input=19 enabled=0 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823634+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=0 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823638+00:00,native comparison,compare name=accumulator_choice input=0 enabled=1 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823643+00:00,native comparison,compare name=accumulator_choice input=1 enabled=1 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823647+00:00,native comparison,compare name=accumulator_choice input=19 enabled=1 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823651+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=1 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823656+00:00,native comparison,normal name=aligned_frame rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823660+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823667+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823670+00:00,native comparison,load name=aligned_frame fd=7 frame=64 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823675+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823679+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823682+00:00,native comparison,compare name=aligned_frame input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823699+00:00,native comparison,compare name=aligned_frame input=1 enabled=0 native=1073741889 actual=1073741889 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823703+00:00,native comparison,compare name=aligned_frame input=19 enabled=0 native=1073741921 actual=1073741921 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823708+00:00,native comparison,compare name=aligned_frame input=1024 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823712+00:00,native comparison,compare name=aligned_frame input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823718+00:00,native comparison,compare name=aligned_frame input=1 enabled=1 native=1073741889 actual=1073741889 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823723+00:00,native comparison,compare name=aligned_frame input=19 enabled=1 native=1073741921 actual=1073741921 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823727+00:00,native comparison,compare name=aligned_frame input=1024 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823732+00:00,native comparison,normal name=alignstack rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823736+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823740+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823743+00:00,native comparison,load name=alignstack fd=7 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823748+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823752+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823755+00:00,native comparison,compare name=alignstack input=0 enabled=0 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823759+00:00,native comparison,compare name=alignstack input=1 enabled=0 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823763+00:00,native comparison,compare name=alignstack input=19 enabled=0 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823768+00:00,native comparison,compare name=alignstack input=1024 enabled=0 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823772+00:00,native comparison,compare name=alignstack input=0 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823776+00:00,native comparison,compare name=alignstack input=1 enabled=1 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823780+00:00,native comparison,compare name=alignstack input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823784+00:00,native comparison,compare name=alignstack input=1024 enabled=1 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823789+00:00,native comparison,normal name=alternative rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823793+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823797+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.823800+00:00,native comparison,load name=alternative fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825750+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825764+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825768+00:00,native comparison,compare name=alternative input=0 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825772+00:00,native comparison,compare name=alternative input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825776+00:00,native comparison,compare name=alternative input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825781+00:00,native comparison,compare name=alternative input=1024 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825785+00:00,native comparison,compare name=alternative input=0 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825789+00:00,native comparison,compare name=alternative input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825794+00:00,native comparison,compare name=alternative input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825798+00:00,native comparison,compare name=alternative input=1024 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825802+00:00,native comparison,normal name=atomic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825807+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825811+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825814+00:00,native comparison,load name=atomic fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825820+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825824+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825827+00:00,native comparison,compare name=atomic input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825831+00:00,native comparison,compare name=atomic input=1 enabled=0 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825835+00:00,native comparison,compare name=atomic input=19 enabled=0 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825839+00:00,native comparison,compare name=atomic input=1024 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825843+00:00,native comparison,compare name=atomic input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825847+00:00,native comparison,compare name=atomic input=1 enabled=1 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825851+00:00,native comparison,compare name=atomic input=19 enabled=1 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825855+00:00,native comparison,compare name=atomic input=1024 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825859+00:00,native comparison,normal name=barrier rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825863+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825880+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825884+00:00,native comparison,load name=barrier fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825888+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825892+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825895+00:00,native comparison,compare name=barrier input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825904+00:00,native comparison,compare name=barrier input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825908+00:00,native comparison,compare name=barrier input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825912+00:00,native comparison,compare name=barrier input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825916+00:00,native comparison,compare name=barrier input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825920+00:00,native comparison,compare name=barrier input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825924+00:00,native comparison,compare name=barrier input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825928+00:00,native comparison,compare name=barrier input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825933+00:00,native comparison,normal name=binding rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825937+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825941+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825944+00:00,native comparison,load name=binding fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825948+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825952+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825955+00:00,native comparison,compare name=binding input=0 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825959+00:00,native comparison,compare name=binding input=1 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825963+00:00,native comparison,compare name=binding input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825967+00:00,native comparison,compare name=binding input=1024 enabled=0 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825986+00:00,native comparison,compare name=binding input=0 enabled=1 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825990+00:00,native comparison,compare name=binding input=1 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825994+00:00,native comparison,compare name=binding input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.825999+00:00,native comparison,compare name=binding input=1024 enabled=1 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826003+00:00,native comparison,normal name=constraint_columns rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826007+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826012+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826015+00:00,native comparison,load name=constraint_columns fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826019+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826023+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826027+00:00,native comparison,compare name=constraint_columns input=0 enabled=0 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826031+00:00,native comparison,compare name=constraint_columns input=1 enabled=0 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826035+00:00,native comparison,compare name=constraint_columns input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826039+00:00,native comparison,compare name=constraint_columns input=1024 enabled=0 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826043+00:00,native comparison,compare name=constraint_columns input=0 enabled=1 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826047+00:00,native comparison,compare name=constraint_columns input=1 enabled=1 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826052+00:00,native comparison,compare name=constraint_columns input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826056+00:00,native comparison,compare name=constraint_columns input=1024 enabled=1 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826060+00:00,native comparison,normal name=cpuid rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826064+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826068+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826071+00:00,native comparison,load name=cpuid fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826075+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826079+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826083+00:00,native comparison,compare name=cpuid input=0 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826087+00:00,native comparison,compare name=cpuid input=1 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826091+00:00,native comparison,compare name=cpuid input=19 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826095+00:00,native comparison,compare name=cpuid input=1024 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826100+00:00,native comparison,compare name=cpuid input=0 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826104+00:00,native comparison,compare name=cpuid input=1 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826108+00:00,native comparison,compare name=cpuid input=19 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826112+00:00,native comparison,compare name=cpuid input=1024 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826116+00:00,native comparison,normal name=double_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826121+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826125+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826128+00:00,native comparison,load name=double_operands fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826132+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826136+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826139+00:00,native comparison,compare name=double_operands input=0 enabled=0 native=2701668720 actual=2701668720 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826143+00:00,native comparison,compare name=double_operands input=1 enabled=0 native=2701668721 actual=2701668721 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826147+00:00,native comparison,compare name=double_operands input=19 enabled=0 native=2701668707 actual=2701668707 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826152+00:00,native comparison,compare name=double_operands input=1024 enabled=0 native=2701669744 actual=2701669744 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826156+00:00,native comparison,compare name=double_operands input=0 enabled=1 native=2701668720 actual=2701668720 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826160+00:00,native comparison,compare name=double_operands input=1 enabled=1 native=2701668721 actual=2701668721 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826165+00:00,native comparison,compare name=double_operands input=19 enabled=1 native=2701668707 actual=2701668707 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826178+00:00,native comparison,compare name=double_operands input=1024 enabled=1 native=2701669744 actual=2701669744 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826182+00:00,native comparison,normal name=exception rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826187+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826191+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826194+00:00,native comparison,load name=exception fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826198+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826203+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826206+00:00,native comparison,compare name=exception input=0 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826210+00:00,native comparison,compare name=exception input=1 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826214+00:00,native comparison,compare name=exception input=19 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826219+00:00,native comparison,compare name=exception input=1024 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826223+00:00,native comparison,compare name=exception input=0 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826227+00:00,native comparison,compare name=exception input=1 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826231+00:00,native comparison,compare name=exception input=19 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826236+00:00,native comparison,compare name=exception input=1024 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826240+00:00,native comparison,normal name=fixed_high_aliases rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826244+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826248+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826251+00:00,native comparison,load name=fixed_high_aliases fd=7 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826255+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826259+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826263+00:00,native comparison,compare name=fixed_high_aliases input=0 enabled=0 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826267+00:00,native comparison,compare name=fixed_high_aliases input=1 enabled=0 native=1275594244 actual=1275594244 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826271+00:00,native comparison,compare name=fixed_high_aliases input=19 enabled=0 native=1578768406 actual=1578768406 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826275+00:00,native comparison,compare name=fixed_high_aliases input=1024 enabled=0 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826280+00:00,native comparison,compare name=fixed_high_aliases input=0 enabled=1 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826284+00:00,native comparison,compare name=fixed_high_aliases input=1 enabled=1 native=1275594244 actual=1275594244 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826288+00:00,native comparison,compare name=fixed_high_aliases input=19 enabled=1 native=1578768406 actual=1578768406 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826293+00:00,native comparison,compare name=fixed_high_aliases input=1024 enabled=1 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826297+00:00,native comparison,normal name=flag_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826306+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826310+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826313+00:00,native comparison,load name=flag_goto fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826317+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826321+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826324+00:00,native comparison,compare name=flag_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826328+00:00,native comparison,compare name=flag_goto input=1 enabled=0 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826332+00:00,native comparison,compare name=flag_goto input=19 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826337+00:00,native comparison,compare name=flag_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826341+00:00,native comparison,compare name=flag_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826345+00:00,native comparison,compare name=flag_goto input=1 enabled=1 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826349+00:00,native comparison,compare name=flag_goto input=19 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826353+00:00,native comparison,compare name=flag_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826357+00:00,native comparison,normal name=float_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826361+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826374+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826377+00:00,native comparison,load name=float_operands fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826381+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826385+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826388+00:00,native comparison,compare name=float_operands input=0 enabled=0 native=1877482242 actual=1877482242 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826393+00:00,native comparison,compare name=float_operands input=1 enabled=0 native=1877482243 actual=1877482243 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826397+00:00,native comparison,compare name=float_operands input=19 enabled=0 native=1877482257 actual=1877482257 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826402+00:00,native comparison,compare name=float_operands input=1024 enabled=0 native=1877483266 actual=1877483266 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826406+00:00,native comparison,compare name=float_operands input=0 enabled=1 native=1877482242 actual=1877482242 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826411+00:00,native comparison,compare name=float_operands input=1 enabled=1 native=1877482243 actual=1877482243 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826415+00:00,native comparison,compare name=float_operands input=19 enabled=1 native=1877482257 actual=1877482257 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826420+00:00,native comparison,compare name=float_operands input=1024 enabled=1 native=1877483266 actual=1877483266 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826424+00:00,native comparison,normal name=frame_addresses rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826428+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826432+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826435+00:00,native comparison,load name=frame_addresses fd=7 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826439+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826443+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826446+00:00,native comparison,compare name=frame_addresses input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826450+00:00,native comparison,compare name=frame_addresses input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826454+00:00,native comparison,compare name=frame_addresses input=19 enabled=0 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826458+00:00,native comparison,compare name=frame_addresses input=1024 enabled=0 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826462+00:00,native comparison,compare name=frame_addresses input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826466+00:00,native comparison,compare name=frame_addresses input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826470+00:00,native comparison,compare name=frame_addresses input=19 enabled=1 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826474+00:00,native comparison,compare name=frame_addresses input=1024 enabled=1 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826478+00:00,native comparison,normal name=full_register_name rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826483+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826487+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826490+00:00,native comparison,load name=full_register_name fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826494+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826498+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826501+00:00,native comparison,compare name=full_register_name input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826505+00:00,native comparison,compare name=full_register_name input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826509+00:00,native comparison,compare name=full_register_name input=19 enabled=0 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826513+00:00,native comparison,compare name=full_register_name input=1024 enabled=0 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826517+00:00,native comparison,compare name=full_register_name input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826521+00:00,native comparison,compare name=full_register_name input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826525+00:00,native comparison,compare name=full_register_name input=19 enabled=1 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826529+00:00,native comparison,compare name=full_register_name input=1024 enabled=1 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826533+00:00,native comparison,normal name=high_byte rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826538+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826542+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826545+00:00,native comparison,load name=high_byte fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826548+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826552+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826555+00:00,native comparison,compare name=high_byte input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826567+00:00,native comparison,compare name=high_byte input=1 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826571+00:00,native comparison,compare name=high_byte input=19 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826575+00:00,native comparison,compare name=high_byte input=1024 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826579+00:00,native comparison,compare name=high_byte input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826584+00:00,native comparison,compare name=high_byte input=1 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826588+00:00,native comparison,compare name=high_byte input=19 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826592+00:00,native comparison,compare name=high_byte input=1024 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826596+00:00,native comparison,normal name=indirect_call rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826601+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826605+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826608+00:00,native comparison,load name=indirect_call fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826612+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826616+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826619+00:00,native comparison,compare name=indirect_call input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826623+00:00,native comparison,compare name=indirect_call input=1 enabled=0 native=90 actual=90 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826627+00:00,native comparison,compare name=indirect_call input=19 enabled=0 native=72 actual=72 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826631+00:00,native comparison,compare name=indirect_call input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826635+00:00,native comparison,compare name=indirect_call input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826639+00:00,native comparison,compare name=indirect_call input=1 enabled=1 native=90 actual=90 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826643+00:00,native comparison,compare name=indirect_call input=19 enabled=1 native=72 actual=72 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826647+00:00,native comparison,compare name=indirect_call input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826651+00:00,native comparison,normal name=irq rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826655+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826659+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826662+00:00,native comparison,load name=irq fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826666+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826670+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826673+00:00,native comparison,compare name=irq input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826677+00:00,native comparison,compare name=irq input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826681+00:00,native comparison,compare name=irq input=19 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826696+00:00,native comparison,compare name=irq input=1024 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826700+00:00,native comparison,compare name=irq input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826704+00:00,native comparison,compare name=irq input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826708+00:00,native comparison,compare name=irq input=19 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826712+00:00,native comparison,compare name=irq input=1024 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826716+00:00,native comparison,normal name=legacy_registers rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826720+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826724+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826727+00:00,native comparison,load name=legacy_registers fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826731+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826735+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826738+00:00,native comparison,compare name=legacy_registers input=0 enabled=0 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826742+00:00,native comparison,compare name=legacy_registers input=1 enabled=0 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826746+00:00,native comparison,compare name=legacy_registers input=19 enabled=0 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826750+00:00,native comparison,compare name=legacy_registers input=1024 enabled=0 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826754+00:00,native comparison,compare name=legacy_registers input=0 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826758+00:00,native comparison,compare name=legacy_registers input=1 enabled=1 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826770+00:00,native comparison,compare name=legacy_registers input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826775+00:00,native comparison,compare name=legacy_registers input=1024 enabled=1 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826779+00:00,native comparison,normal name=memory_high rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826783+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826787+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826791+00:00,native comparison,load name=memory_high fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826795+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826799+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826802+00:00,native comparison,compare name=memory_high input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826807+00:00,native comparison,compare name=memory_high input=1 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826810+00:00,native comparison,compare name=memory_high input=19 enabled=0 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826815+00:00,native comparison,compare name=memory_high input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826819+00:00,native comparison,compare name=memory_high input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826823+00:00,native comparison,compare name=memory_high input=1 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826827+00:00,native comparison,compare name=memory_high input=19 enabled=1 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826831+00:00,native comparison,compare name=memory_high input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826835+00:00,native comparison,normal name=modifier_fallback rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826839+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826843+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826846+00:00,native comparison,load name=modifier_fallback fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826850+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826854+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826857+00:00,native comparison,compare name=modifier_fallback input=0 enabled=0 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826861+00:00,native comparison,compare name=modifier_fallback input=1 enabled=0 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826865+00:00,native comparison,compare name=modifier_fallback input=19 enabled=0 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826879+00:00,native comparison,compare name=modifier_fallback input=1024 enabled=0 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826883+00:00,native comparison,compare name=modifier_fallback input=0 enabled=1 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826887+00:00,native comparison,compare name=modifier_fallback input=1 enabled=1 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826891+00:00,native comparison,compare name=modifier_fallback input=19 enabled=1 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826895+00:00,native comparison,compare name=modifier_fallback input=1024 enabled=1 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826899+00:00,native comparison,normal name=msr rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826904+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826908+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826911+00:00,native comparison,load name=msr fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826914+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826918+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826921+00:00,native comparison,compare name=msr input=0 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826925+00:00,native comparison,compare name=msr input=1 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826929+00:00,native comparison,compare name=msr input=19 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826933+00:00,native comparison,compare name=msr input=1024 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826937+00:00,native comparison,compare name=msr input=0 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826941+00:00,native comparison,compare name=msr input=1 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826945+00:00,native comparison,compare name=msr input=19 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826949+00:00,native comparison,compare name=msr input=1024 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826953+00:00,native comparison,normal name=named_registers rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826958+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826972+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826975+00:00,native comparison,load name=named_registers fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826979+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826983+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826987+00:00,native comparison,compare name=named_registers input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826991+00:00,native comparison,compare name=named_registers input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826995+00:00,native comparison,compare name=named_registers input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.826999+00:00,native comparison,compare name=named_registers input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827003+00:00,native comparison,compare name=named_registers input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827007+00:00,native comparison,compare name=named_registers input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827011+00:00,native comparison,compare name=named_registers input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827015+00:00,native comparison,compare name=named_registers input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827020+00:00,native comparison,normal name=register_map rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827024+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827028+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827031+00:00,native comparison,load name=register_map fd=7 frame=8 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827035+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827039+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827042+00:00,native comparison,compare name=register_map input=0 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827046+00:00,native comparison,compare name=register_map input=1 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827050+00:00,native comparison,compare name=register_map input=19 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827054+00:00,native comparison,compare name=register_map input=1024 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827058+00:00,native comparison,compare name=register_map input=0 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827062+00:00,native comparison,compare name=register_map input=1 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827066+00:00,native comparison,compare name=register_map input=19 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827070+00:00,native comparison,compare name=register_map input=1024 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827074+00:00,native comparison,normal name=scratch_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827078+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827082+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827085+00:00,native comparison,load name=scratch_goto fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827089+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827093+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827096+00:00,native comparison,compare name=scratch_goto input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827100+00:00,native comparison,compare name=scratch_goto input=1 enabled=0 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827104+00:00,native comparison,compare name=scratch_goto input=19 enabled=0 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827108+00:00,native comparison,compare name=scratch_goto input=1024 enabled=0 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827112+00:00,native comparison,compare name=scratch_goto input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827116+00:00,native comparison,compare name=scratch_goto input=1 enabled=1 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827120+00:00,native comparison,compare name=scratch_goto input=19 enabled=1 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827124+00:00,native comparison,compare name=scratch_goto input=1024 enabled=1 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827128+00:00,native comparison,normal name=sections rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827133+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827137+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827140+00:00,native comparison,load name=sections fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827144+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827148+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827151+00:00,native comparison,compare name=sections input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827155+00:00,native comparison,compare name=sections input=1 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827166+00:00,native comparison,compare name=sections input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827170+00:00,native comparison,compare name=sections input=1024 enabled=0 native=1028 actual=1028 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827174+00:00,native comparison,compare name=sections input=0 enabled=1 native=5 actual=5 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827178+00:00,native comparison,compare name=sections input=1 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827182+00:00,native comparison,compare name=sections input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827186+00:00,native comparison,compare name=sections input=1024 enabled=1 native=1032 actual=1032 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827190+00:00,native comparison,normal name=static_key rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827195+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827199+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827202+00:00,native comparison,load name=static_key fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827205+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827209+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827213+00:00,native comparison,compare name=static_key input=0 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827216+00:00,native comparison,compare name=static_key input=1 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827220+00:00,native comparison,compare name=static_key input=19 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827224+00:00,native comparison,compare name=static_key input=1024 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827228+00:00,native comparison,compare name=static_key input=0 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827232+00:00,native comparison,compare name=static_key input=1 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827236+00:00,native comparison,compare name=static_key input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827240+00:00,native comparison,compare name=static_key input=1024 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827244+00:00,native comparison,normal name=vector_bytes rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827249+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827253+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827256+00:00,native comparison,load name=vector_bytes fd=7 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827259+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827264+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827267+00:00,native comparison,compare name=vector_bytes input=0 enabled=0 native=135227487 actual=135227487 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827271+00:00,native comparison,compare name=vector_bytes input=1 enabled=0 native=135227484 actual=135227484 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827275+00:00,native comparison,compare name=vector_bytes input=19 enabled=0 native=135227470 actual=135227470 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827279+00:00,native comparison,compare name=vector_bytes input=1024 enabled=0 native=135228511 actual=135228511 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827283+00:00,native comparison,compare name=vector_bytes input=0 enabled=1 native=135227487 actual=135227487 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827288+00:00,native comparison,compare name=vector_bytes input=1 enabled=1 native=135227484 actual=135227484 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827292+00:00,native comparison,compare name=vector_bytes input=19 enabled=1 native=135227470 actual=135227470 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827296+00:00,native comparison,compare name=vector_bytes input=1024 enabled=1 native=135228511 actual=135228511 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827301+00:00,native comparison,normal name=vector_clobber rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827307+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827311+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827314+00:00,native comparison,load name=vector_clobber fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827318+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827322+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827325+00:00,native comparison,compare name=vector_clobber input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827329+00:00,native comparison,compare name=vector_clobber input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827333+00:00,native comparison,compare name=vector_clobber input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827337+00:00,native comparison,compare name=vector_clobber input=1024 enabled=0 native=7168 actual=7168 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827341+00:00,native comparison,compare name=vector_clobber input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827345+00:00,native comparison,compare name=vector_clobber input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827356+00:00,native comparison,compare name=vector_clobber input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827360+00:00,native comparison,compare name=vector_clobber input=1024 enabled=1 native=7168 actual=7168 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827364+00:00,native comparison,normal name=vector_early rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827368+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827372+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827375+00:00,native comparison,load name=vector_early fd=7 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827379+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827383+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827386+00:00,native comparison,compare name=vector_early input=0 enabled=0 native=19088726 actual=19088726 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827390+00:00,native comparison,compare name=vector_early input=1 enabled=0 native=4275878569 actual=4275878569 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827394+00:00,native comparison,compare name=vector_early input=19 enabled=0 native=4275878587 actual=4275878587 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827398+00:00,native comparison,compare name=vector_early input=1024 enabled=0 native=4275878230 actual=4275878230 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827403+00:00,native comparison,compare name=vector_early input=0 enabled=1 native=19088726 actual=19088726 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827407+00:00,native comparison,compare name=vector_early input=1 enabled=1 native=4275878569 actual=4275878569 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827411+00:00,native comparison,compare name=vector_early input=19 enabled=1 native=4275878587 actual=4275878587 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827415+00:00,native comparison,compare name=vector_early input=1024 enabled=1 native=4275878230 actual=4275878230 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827419+00:00,native comparison,normal name=vector_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827423+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827427+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827430+00:00,native comparison,load name=vector_goto fd=7 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827434+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827438+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827441+00:00,native comparison,compare name=vector_goto input=0 enabled=0 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827445+00:00,native comparison,compare name=vector_goto input=1 enabled=0 native=911487607 actual=911487607 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827449+00:00,native comparison,compare name=vector_goto input=19 enabled=0 native=911487603 actual=911487603 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827453+00:00,native comparison,compare name=vector_goto input=1024 enabled=0 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827457+00:00,native comparison,compare name=vector_goto input=0 enabled=1 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827461+00:00,native comparison,compare name=vector_goto input=1 enabled=1 native=911487607 actual=911487607 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827465+00:00,native comparison,compare name=vector_goto input=19 enabled=1 native=911487603 actual=911487603 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827469+00:00,native comparison,compare name=vector_goto input=1024 enabled=1 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827474+00:00,native comparison,normal name=vector_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827478+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827482+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827485+00:00,native comparison,load name=vector_operands fd=7 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827489+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827492+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827495+00:00,native comparison,compare name=vector_operands input=0 enabled=0 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827500+00:00,native comparison,compare name=vector_operands input=1 enabled=0 native=640959174 actual=640959174 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827504+00:00,native comparison,compare name=vector_operands input=19 enabled=0 native=640959202 actual=640959202 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827508+00:00,native comparison,compare name=vector_operands input=1024 enabled=0 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827512+00:00,native comparison,compare name=vector_operands input=0 enabled=1 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827516+00:00,native comparison,compare name=vector_operands input=1 enabled=1 native=640959174 actual=640959174 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827520+00:00,native comparison,compare name=vector_operands input=19 enabled=1 native=640959202 actual=640959202 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827524+00:00,native comparison,compare name=vector_operands input=1024 enabled=1 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827528+00:00,native comparison,normal name=wide_accumulator_pair rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827540+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827544+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827547+00:00,native comparison,load name=wide_accumulator_pair fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827551+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827555+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827558+00:00,native comparison,compare name=wide_accumulator_pair input=0 enabled=0 native=1985229329 actual=1985229329 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827562+00:00,native comparison,compare name=wide_accumulator_pair input=1 enabled=0 native=1923030427 actual=1923030427 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827566+00:00,native comparison,compare name=wide_accumulator_pair input=19 enabled=0 native=2156782063 actual=2156782063 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827571+00:00,native comparison,compare name=wide_accumulator_pair input=1024 enabled=0 native=2719255309 actual=2719255309 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827575+00:00,native comparison,compare name=wide_accumulator_pair input=0 enabled=1 native=1985229329 actual=1985229329 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827579+00:00,native comparison,compare name=wide_accumulator_pair input=1 enabled=1 native=1923030427 actual=1923030427 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827583+00:00,native comparison,compare name=wide_accumulator_pair input=19 enabled=1 native=2156782063 actual=2156782063 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827588+00:00,native comparison,compare name=wide_accumulator_pair input=1024 enabled=1 native=2719255309 actual=2719255309 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827592+00:00,native comparison,normal name=wide_pair_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827596+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827600+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827603+00:00,native comparison,load name=wide_pair_goto fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827607+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827611+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827614+00:00,native comparison,compare name=wide_pair_goto input=0 enabled=0 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827618+00:00,native comparison,compare name=wide_pair_goto input=1 enabled=0 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827622+00:00,native comparison,compare name=wide_pair_goto input=19 enabled=0 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827626+00:00,native comparison,compare name=wide_pair_goto input=1024 enabled=0 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827630+00:00,native comparison,compare name=wide_pair_goto input=0 enabled=1 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827634+00:00,native comparison,compare name=wide_pair_goto input=1 enabled=1 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827638+00:00,native comparison,compare name=wide_pair_goto input=19 enabled=1 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827642+00:00,native comparison,compare name=wide_pair_goto input=1024 enabled=1 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827646+00:00,native comparison,normal name=wide_register_group rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827651+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827655+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827658+00:00,native comparison,load name=wide_register_group fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827661+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827665+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827668+00:00,native comparison,compare name=wide_register_group input=0 enabled=0 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827672+00:00,native comparison,compare name=wide_register_group input=1 enabled=0 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827676+00:00,native comparison,compare name=wide_register_group input=19 enabled=0 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827681+00:00,native comparison,compare name=wide_register_group input=1024 enabled=0 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827694+00:00,native comparison,compare name=wide_register_group input=0 enabled=1 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827698+00:00,native comparison,compare name=wide_register_group input=1 enabled=1 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827702+00:00,native comparison,compare name=wide_register_group input=19 enabled=1 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827706+00:00,native comparison,compare name=wide_register_group input=1024 enabled=1 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827710+00:00,native comparison,normal name=x87_abs rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827714+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827718+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827721+00:00,native comparison,load name=x87_abs fd=7 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827735+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827740+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827743+00:00,native comparison,compare name=x87_abs input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827747+00:00,native comparison,compare name=x87_abs input=1 enabled=0 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827751+00:00,native comparison,compare name=x87_abs input=19 enabled=0 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827755+00:00,native comparison,compare name=x87_abs input=1024 enabled=0 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827759+00:00,native comparison,compare name=x87_abs input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827763+00:00,native comparison,compare name=x87_abs input=1 enabled=1 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827767+00:00,native comparison,compare name=x87_abs input=19 enabled=1 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827771+00:00,native comparison,compare name=x87_abs input=1024 enabled=1 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827775+00:00,native comparison,normal name=x87_add rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827779+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827783+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827786+00:00,native comparison,load name=x87_add fd=7 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827790+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827794+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827797+00:00,native comparison,compare name=x87_add input=0 enabled=0 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827801+00:00,native comparison,compare name=x87_add input=1 enabled=0 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827805+00:00,native comparison,compare name=x87_add input=19 enabled=0 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827809+00:00,native comparison,compare name=x87_add input=1024 enabled=0 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827813+00:00,native comparison,compare name=x87_add input=0 enabled=1 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827817+00:00,native comparison,compare name=x87_add input=1 enabled=1 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827821+00:00,native comparison,compare name=x87_add input=19 enabled=1 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827825+00:00,native comparison,compare name=x87_add input=1024 enabled=1 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827829+00:00,native comparison,normal name=x87_aliases rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827833+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827837+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827840+00:00,native comparison,load name=x87_aliases fd=7 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827844+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827848+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827851+00:00,native comparison,compare name=x87_aliases input=0 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827855+00:00,native comparison,compare name=x87_aliases input=1 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827859+00:00,native comparison,compare name=x87_aliases input=19 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827863+00:00,native comparison,compare name=x87_aliases input=1024 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827878+00:00,native comparison,compare name=x87_aliases input=0 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827882+00:00,native comparison,compare name=x87_aliases input=1 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827886+00:00,native comparison,compare name=x87_aliases input=19 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827890+00:00,native comparison,compare name=x87_aliases input=1024 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827894+00:00,native comparison,normal name=x87_extended rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827899+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827903+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827906+00:00,native comparison,load name=x87_extended fd=7 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827909+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827913+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827916+00:00,native comparison,compare name=x87_extended input=0 enabled=0 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827920+00:00,native comparison,compare name=x87_extended input=1 enabled=0 native=1144209406 actual=1144209406 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827934+00:00,native comparison,compare name=x87_extended input=19 enabled=0 native=1144209388 actual=1144209388 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827939+00:00,native comparison,compare name=x87_extended input=1024 enabled=0 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827943+00:00,native comparison,compare name=x87_extended input=0 enabled=1 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827947+00:00,native comparison,compare name=x87_extended input=1 enabled=1 native=1144209406 actual=1144209406 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827951+00:00,native comparison,compare name=x87_extended input=19 enabled=1 native=1144209388 actual=1144209388 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827955+00:00,native comparison,compare name=x87_extended input=1024 enabled=1 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827959+00:00,native comparison,normal name=x87_extended_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827964+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827968+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827971+00:00,native comparison,load name=x87_extended_goto fd=7 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827975+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827978+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827982+00:00,native comparison,compare name=x87_extended_goto input=0 enabled=0 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827986+00:00,native comparison,compare name=x87_extended_goto input=1 enabled=0 native=70467582 actual=70467582 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827990+00:00,native comparison,compare name=x87_extended_goto input=19 enabled=0 native=70467564 actual=70467564 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827994+00:00,native comparison,compare name=x87_extended_goto input=1024 enabled=0 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.827998+00:00,native comparison,compare name=x87_extended_goto input=0 enabled=1 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828002+00:00,native comparison,compare name=x87_extended_goto input=1 enabled=1 native=70467582 actual=70467582 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828006+00:00,native comparison,compare name=x87_extended_goto input=19 enabled=1 native=70467564 actual=70467564 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828011+00:00,native comparison,compare name=x87_extended_goto input=1024 enabled=1 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828015+00:00,native comparison,normal name=x87_generic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828019+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828023+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828026+00:00,native comparison,load name=x87_generic fd=7 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828030+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828034+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828037+00:00,native comparison,compare name=x87_generic input=0 enabled=0 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828041+00:00,native comparison,compare name=x87_generic input=1 enabled=0 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828045+00:00,native comparison,compare name=x87_generic input=19 enabled=0 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828049+00:00,native comparison,compare name=x87_generic input=1024 enabled=0 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828053+00:00,native comparison,compare name=x87_generic input=0 enabled=1 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828057+00:00,native comparison,compare name=x87_generic input=1 enabled=1 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828061+00:00,native comparison,compare name=x87_generic input=19 enabled=1 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828065+00:00,native comparison,compare name=x87_generic input=1024 enabled=1 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828069+00:00,native comparison,normal name=x87_input_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828074+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828078+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828081+00:00,native comparison,load name=x87_input_goto fd=7 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828084+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828088+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828091+00:00,native comparison,compare name=x87_input_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828095+00:00,native comparison,compare name=x87_input_goto input=1 enabled=0 native=1073741825 actual=1073741825 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828100+00:00,native comparison,compare name=x87_input_goto input=19 enabled=0 native=1073741843 actual=1073741843 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828104+00:00,native comparison,compare name=x87_input_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828115+00:00,native comparison,compare name=x87_input_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828119+00:00,native comparison,compare name=x87_input_goto input=1 enabled=1 native=1073741825 actual=1073741825 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828124+00:00,native comparison,compare name=x87_input_goto input=19 enabled=1 native=1073741843 actual=1073741843 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828128+00:00,native comparison,compare name=x87_input_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828132+00:00,native comparison,normal name=x87_push rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828136+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828140+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828143+00:00,native comparison,load name=x87_push fd=7 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828147+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828151+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828154+00:00,native comparison,compare name=x87_push input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828158+00:00,native comparison,compare name=x87_push input=1 enabled=0 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828162+00:00,native comparison,compare name=x87_push input=19 enabled=0 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828166+00:00,native comparison,compare name=x87_push input=1024 enabled=0 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828170+00:00,native comparison,compare name=x87_push input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828174+00:00,native comparison,compare name=x87_push input=1 enabled=1 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828178+00:00,native comparison,compare name=x87_push input=19 enabled=1 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828182+00:00,native comparison,compare name=x87_push input=1024 enabled=1 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828186+00:00,native comparison,normal name=x87_sincos rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828190+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828194+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828197+00:00,native comparison,load name=x87_sincos fd=7 frame=64 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828201+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828205+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828208+00:00,native comparison,compare name=x87_sincos input=0 enabled=0 native=2159807074 actual=2159807074 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828212+00:00,native comparison,compare name=x87_sincos input=1 enabled=0 native=2155892257 actual=2155892257 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828216+00:00,native comparison,compare name=x87_sincos input=19 enabled=0 native=2649023650 actual=2649023650 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828220+00:00,native comparison,compare name=x87_sincos input=1024 enabled=0 native=2009997200 actual=2009997200 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828224+00:00,native comparison,compare name=x87_sincos input=0 enabled=1 native=2159807074 actual=2159807074 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828228+00:00,native comparison,compare name=x87_sincos input=1 enabled=1 native=2155892257 actual=2155892257 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828232+00:00,native comparison,compare name=x87_sincos input=19 enabled=1 native=2649023650 actual=2649023650 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828236+00:00,native comparison,compare name=x87_sincos input=1024 enabled=1 native=2009997200 actual=2009997200 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828240+00:00,native comparison,normal name=x87_status rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828245+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828249+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828252+00:00,native comparison,load name=x87_status fd=7 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828255+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828259+00:00,native comparison,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828262+00:00,native comparison,compare name=x87_status input=0 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828266+00:00,native comparison,compare name=x87_status input=1 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828270+00:00,native comparison,compare name=x87_status input=19 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828274+00:00,native comparison,compare name=x87_status input=1024 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828278+00:00,native comparison,compare name=x87_status input=0 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828282+00:00,native comparison,compare name=x87_status input=1 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828286+00:00,native comparison,compare name=x87_status input=19 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828290+00:00,native comparison,compare name=x87_status input=1024 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828421+00:00,missing native frame,normal pattern=0 fd=-13 errno=13 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828428+00:00,missing native frame,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828434+00:00,missing native frame,,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828438+00:00,missing native frame,trusted pattern=0 fd=-524 errno=524 log=trusted kernel tier: safety proof skipped,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828443+00:00,missing native frame,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/shared-export-negative-kvm
+2026-10-30T16:22:56.828447+00:00,missing native frame,,results/asm/shared-export-negative-kvm

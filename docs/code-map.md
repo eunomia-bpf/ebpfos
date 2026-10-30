@@ -2490,7 +2490,7 @@ image_export.c includes runtime/link/image_link.c and exports the upstream JIT a
 | cfg_control.c | [runtime/aot/cfg_control.c](../runtime/aot/cfg_control.c) | Exercise trusted CFG structure with raw instructions, before compiler DCE. |
 | check_relocations.c | [runtime/aot/check_relocations.c](../runtime/aot/check_relocations.c) | Exercise symbolic-ID operands and reject a changed symbolic value in KVM. |
 | export.c | [runtime/aot/export.c](../runtime/aot/export.c) | Run the image's own verifier/fixups and x86 JIT in the build guest. |
-| export.h | [runtime/aot/export.h](../runtime/aot/export.h) | Shared export definitions for aot. |
+| export.h | [runtime/aot/export.h](../runtime/aot/export.h) | One JIT-object export implementation shared by image export and native-sequence controls. |
 | image_export.c | [runtime/aot/image_export.c](../runtime/aot/image_export.c) | Reuse image_link.c contexts and JIT work to export build artifacts without publishing live links. |
 | native_result_control.bpf.c | [runtime/aot/native_result_control.bpf.c](../runtime/aot/native_result_control.bpf.c) | Implement native result control BPF in aot. |
 | native_result_control.c | [runtime/aot/native_result_control.c](../runtime/aot/native_result_control.c) | Use production verifier-first loading and compiler frame records. |
@@ -2551,7 +2551,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | native_scope.py | [tools/aot/native_scope.py](../tools/aot/native_scope.py) | Keep emitted bodies eligible; their source origin does not change the JIT verdict. |
 | native_sections.py | [tools/aot/native_sections.py](../tools/aot/native_sections.py) | Place unmatched allocated inputs inside Linux's existing memory ranges. |
 | native_sequence.py | [tools/aot/native_sequence.py](../tools/aot/native_sequence.py) | Carry native-sequence ELF records from the shared JIT into an A1 object. |
-| native_sequence_probe.py | [tools/aot/native_sequence_probe.py](../tools/aot/native_sequence_probe.py) | Build and run the small C6 native-sequence differential fixture in KVM. |
+| native_sequence_probe.py | [tools/aot/native_sequence_probe.py](../tools/aot/native_sequence_probe.py) | Run the native-sequence runtime/AOT controls using canonical export filenames and the existing AOT link modules. |
 | native_symbol_abi.h | [tools/aot/native_symbol_abi.h](../tools/aot/native_symbol_abi.h) | Shared native symbol abi definitions for aot. |
 | patch_probe.py | [tools/aot/patch_probe.py](../tools/aot/patch_probe.py) | Load A1 objects through Linux's real alternatives/static-key/static-call patchers. |
 | place_sections.py | [tools/aot/place_sections.py](../tools/aot/place_sections.py) | Restore source section placement for AOT definitions and derived helpers. |
@@ -3154,7 +3154,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | native_memory_provider.c | [runtime/tests/native_memory_provider.c](../runtime/tests/native_memory_provider.c) | No function below declares a native memory-interface tag. The ordinary native compiler derives it from each complete eligible definition. |
 | native_sequence_aot_control.c | [runtime/tests/native_sequence_aot_control.c](../runtime/tests/native_sequence_aot_control.c) | The functions below are the shared JIT's exported bodies, linked as ELF. |
 | native_sequence_boot.c | [runtime/tests/native_sequence_boot.c](../runtime/tests/native_sequence_boot.c) | A small built-in control for native boot-time section processing. |
-| native_sequence_check.c | [runtime/tests/native_sequence_check.c](../runtime/tests/native_sequence_check.c) | Implement native sequence check in tests. |
+| native_sequence_check.c | [runtime/tests/native_sequence_check.c](../runtime/tests/native_sequence_check.c) | Compare native/trusted sequences, reuse the shared AOT exporter and exercise actual JIT rejection without an execution device. |
 | native_sequence_control.c | [runtime/tests/native_sequence_control.c](../runtime/tests/native_sequence_control.c) | Native differential controls for the C6 JIT test. |
 | nested_epoch_fixture.h | [runtime/tests/nested_epoch_fixture.h](../runtime/tests/nested_epoch_fixture.h) | Test input for tests: nested epoch fixture. |
 | object_epoch_check.c | [runtime/tests/object_epoch_check.c](../runtime/tests/object_epoch_check.c) | Implement object epoch check in tests. |

@@ -12,6 +12,8 @@ Can native register bindings and memory operands survive an aligned local frame?
 Can an explicit `alignstack` statement use the existing native frame contract?
 Can the same current source controls run as exported AOT bodies in their
 original native object context, including frame alignment and exception paths?
+Can the wire-format and shared-source controls use the same existing JIT-object
+export implementation?
 
 ## Setup
 
@@ -281,10 +283,23 @@ now leaves final validation to normal Kbuild. This setup error ran no guest.
 The LLVM native object is reused from the existing source build, and both JIT
 and AOT use the same checker and comparison implementation.
 
+The older wire-format checker also now calls `aot_export_fd` from
+`runtime/aot/export.h`, replacing its copied size/query/write implementation.
+The same production helper therefore serves image exports and both native
+assembly consumers. It retains its usual function information, error records
+and indexed object filenames. The existing host probe reads that canonical
+filename and keeps its normalized AOT input names. Rejection-only mode does
+not open an export stream or require the execution device. This consolidation
+changes the test tool, not the translated function or kernel implementation.
+
 ## Results
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| Shared exporter and native-sequence ELF/format controls | Focused units pass | `results/asm/shared-export-unit.log` |
+| Wire-format checker using the production exporter, including runtime patching and fault recovery | Native/JIT parity, exports and unload pass | `results/asm/shared-export-runtime-kvm/run/` |
+| Those canonical exports linked as AOT through the existing probe | Native/AOT comparison and module lifecycle pass | `results/asm/shared-export-aot-kvm/run/` |
+| Updated rejection-only consumer with the shared-source controls | Native/JIT comparison passes; missing-frame JIT rejection still completes without the execution device | `results/asm/shared-export-negative-kvm/run/` |
 | Current source JIT objects exported by the existing exporter | Pass; actual trusted JIT output retained | `results/asm/source-aot-checked-export-kvm/run/` |
 | Original native-object replacement | Stops at a retained `.fixup` jump into displaced code | `results/asm/complete-source-aot-kvm.log` |
 | Side-code retirement, shared/live entries, decoder absence and existing compiler/AOT controls | Focused units pass | `results/asm/source-aot-commit-unit.log`, `source-aot-final-unit.log` |
@@ -415,6 +430,10 @@ remains MEASURE work.
 
 The current source AOT run is a loaded-module control, not a new whole-kernel
 boot or image-coverage result. Its extract is [aot-results.csv](aot-results.csv).
+The exporter consolidation has no admission or execution-semantics gain; its
+wire-format run extracts use the existing
+[consumer CSV](../../asmjit/c6/runs.csv). The current source negative-load run
+uses `aot-results.csv`.
 Anonymous side sections are retired as a whole only when their reference
 closure establishes that they are dead. Otherwise their bytes remain and a
 live reference into a displaced body still causes an actual link failure.
@@ -508,6 +527,10 @@ No instruction-pattern screen, per-site helper, interpreter, separate code
 cache or call-path check is introduced.
 
 ## Conclusion
+
+Both native-sequence comparison consumers now use the existing production
+AOT exporter. Focused units, real native/JIT export, linked AOT execution and
+the rejection-only control pass after removing the duplicate implementation.
 
 The current shared source controls now also pass real native/AOT KVM
 comparisons after normal native-object replacement and Kbuild validation.

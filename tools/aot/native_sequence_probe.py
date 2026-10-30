@@ -179,7 +179,7 @@ def run(inputs, image, output):
             raise RuntimeError(f'{name}: {value!r}; raw output is in {output}')
     for pattern in range(6):
         raw = output / f'pattern{pattern}.o'
-        raw.write_bytes(gzip.decompress((output / 'run' / f'pattern{pattern}.o.gz').read_bytes()))
+        raw.write_bytes(gzip.decompress((output / 'run' / f'pattern{pattern}-0.o.gz').read_bytes()))
         finish(raw, output / f'pattern{pattern}.finished.o')
 
 

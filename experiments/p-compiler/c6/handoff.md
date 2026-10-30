@@ -184,3 +184,16 @@ ordering regression retained raw. No second retirement module. AOT source
 extracts use aot-results.csv; stack-results.csv is retained below its size cap.
 No full make test, kernel rebuild, image census or coverage claim. IMAGE's
 active full-source packaging remains untouched. PoC: analysis.md/config.json.
+
+The wire-format native_sequence_check.c consumer now also calls the existing
+runtime/aot/export.h:aot_export_fd, removing its copied default export syscall/
+allocation/write implementation. The existing native_sequence_probe reads the
+canonical indexed raw filename and keeps normalized host AOT input names.
+Focused native metadata/format units pass. Native/JIT export and actual linked
+AOT KVM comparisons pass on the same #10 guest in shared-export-runtime-kvm/
+and shared-export-aot-kvm/. The rebuilt rejection-only consumer also passes
+the existing source/missing-frame KVM run in shared-export-negative-kvm/.
+There is no new lowering or image-gain claim. Both assembly consumers and
+image export use one default export implementation; source/ABI-specific
+relocation tests keep their distinct explicit relocation requests. No LLVM target or
+kernel-image rebuild or parallel pipeline. PoC/config and existing CSVs updated.
