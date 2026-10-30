@@ -29,5 +29,21 @@
   "interrupted_full_test_raw": "results/asm/make-test-backend-outcomes-recovery.log",
   "interrupted_full_test_status": "No exit receipt and no live process at 08:38; log empty; no completion credit",
   "validation_policy": "Operator 2026-10-30: lanes run focused unit and KVM controls, commit and push; coordinator runs the full suite centrally each hour and routes regressions to their originating lane.",
-  "full_test_status": "Prior run interrupted without final receipt. No further lane full-suite run under the new policy."
+  "full_test_status": "Prior run interrupted without final receipt. No further lane full-suite run under the new policy.",
+  "version_query_followup": {
+    "question": "Can the existing producer answer its standard version query without an input program?",
+    "baseline": "results/asm/compiler-version-before.log; results/section/record-matching-toolchain.log",
+    "rule": "Standalone --version/-version use LLVM cl::PrintVersionMessage and label the BPF target as modified",
+    "identity": "Ubuntu LLVM version 18.1.3; modified upstream LLVM BPF target; no repository revision claim",
+    "build_raw": "results/asm/compiler-version-build.log",
+    "cli_raw": "results/asm/compiler-version-cli.json",
+    "unit_raw": "results/asm/compiler-version-unit.log",
+    "unit_command": "WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/asm-inputs/build/bpf-codegen /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q tools/componentizer/whole_kernel/test_native_sequences.py tools/componentizer/whole_kernel/test_native_sequence_inputs.py runtime/tests/test_native_sequence_format.py",
+    "kernel_image": "/workspaces/asm-inputs/transport/alignstack.bzImage",
+    "kernel_identity": "Linux 7.1.8+ #10 SMP PREEMPT Fri Oct 30 14:56:54 UTC 2026; existing shared working-tree guest, not clean source snapshot",
+    "kvm_raw": "results/asm/compiler-version-kvm",
+    "kvm_command": "python3 -m tools.componentizer.whole_kernel.native_sequence_kvm --compiler /workspaces/asm-inputs/build/bpf-codegen --kernel-build /workspaces/asmjit-inputs/build --image /workspaces/asm-inputs/transport/alignstack.bzImage --inputs /workspaces/asm-inputs/codegen-kvm --work /workspaces/asm-inputs/build/kvm-control --output results/asm/compiler-version-kvm --csv experiments/p-compiler/c6/driver-results.csv",
+    "kvm_extract": "experiments/p-compiler/c6/driver-results.csv",
+    "scope": "Compiler invocation metadata only; no new lowering or admission claim. Shared working-tree headers were used; not a clean compiler snapshot."
+  }
 }

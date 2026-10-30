@@ -31,6 +31,11 @@ enum CodegenExit { InvocationFailure=2, InputFailure=3, TargetFailure=4,
                    OutputFailure=5, SelectionSetupFailure=6, PrinterSetupFailure=7,
                    BodyEmissionFailure=8 };
 int main(int argc,char **argv) {
+ if(argc==2 && (StringRef(argv[1])=="--version" || StringRef(argv[1])=="-version")) {
+  cl::PrintVersionMessage();
+  outs()<<"Target: bpf (modified upstream LLVM BPF target)\n";
+  return 0;
+ }
  StringRef input,outputPath,cpu="v4",stackLimit="32768";
  bool stackSizes=false;
  for(int i=1;i<argc;++i) {

@@ -2,6 +2,8 @@
 
 Can an unsupported custom BPF operation reject its whole function without
 aborting the caller or losing the original compiler diagnostic?
+Can that same driver answer a standard compiler-version query without an input
+program?
 
 The retained C5 ranking includes `codegen: unimplemented opcode`. A valid
 depth-one `llvm.frameaddress` input still aborted the current modified LLVM
@@ -41,10 +43,26 @@ not a clean build of current kernel HEAD. The existing control checks normal
 tier rejection, actual trusted JIT execution, native return values, memory,
 register preservation, interrupt state, patched alternatives and static keys.
 
+The compiler-identity follow-up starts from SECTION's actual failed
+`bpf-codegen --version` query in
+`results/section/record-matching-toolchain.log`. The existing driver now accepts
+standalone `--version` and `-version`, calls LLVM's own version printer and
+labels its BPF target as modified. It prints `Ubuntu LLVM version 18.1.3` in
+this build. Compilation and invocation-error handling remain on their existing
+paths. The CLI checks, focused backend controls and shared-source native/JIT
+KVM comparison pass after rebuilding the same producer. This follow-up uses
+the existing October 30 guest `#10`, recorded in the C6 setup, and the shared
+working-tree headers; it is not a clean source snapshot. It adds no instruction
+to generated functions and makes no compiler-admission claim.
+
 ## Results
 
 | Control | Result | Raw evidence under `results/asm/` |
 |---|---|---|
+| Before: standard compiler identity query | Unsupported invocation | `compiler-version-before.log`; SECTION toolchain log above |
+| After: both standalone version spellings and existing invalid invocations | Pass; LLVM identity and modified BPF target reported | `compiler-version-cli.json` |
+| Rebuilt producer's focused backend controls | Pass | `compiler-version-unit.log` |
+| Rebuilt producer's native/JIT comparison and missing-frame rejection | Pass | `compiler-version-kvm/run/` |
 | Before: unsupported frame operation | Producer aborts; raw LLVM diagnostic retained | `unsupported-frame-before.json` |
 | After: same operation | Body-emission status with the same diagnostic | `unsupported-frame-after.json` |
 | Real rejection, cleanup and following-function controls | Pass | `backend-outcomes-unit.log` |
@@ -77,6 +95,13 @@ only. Production admission, compiler recipes, measurement semantics and coverage
 remain unchanged. The independent storage-symbol expectation belongs to STORAGE.
 
 ## Limits
+
+The version response identifies LLVM and the modified target; it does not
+identify an exact repository revision or establish that a build is clean.
+Existing ELF build IDs remain separate evidence for the binary used. This CLI
+repair adds no backend operation, verifier permission, runtime check or image
+coverage. Its detailed KVM extract is
+[the existing C6 runner's driver CSV](../c6/driver-results.csv).
 
 This change adds no frame-address or return-address lowering. The existing
 production depth-zero lowering remains in place. The negative controls submit

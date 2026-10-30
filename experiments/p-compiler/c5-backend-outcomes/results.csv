@@ -7,3 +7,7 @@ utc,test,verdict,observation,raw
 2026-10-30T08:21:56.585472+00:00,integration fixture repair,pass,"current load tables, source recipe and pipeline dependency supplied; production checks unchanged",results/asm/backend-outcomes-integration-retry.log
 2026-10-30T08:21:56.585472+00:00,first full shared make test,fail,stale integration fixtures and independent storage-symbol expectation; own full run queued,results/storage-symbols/make-test-post-crash-venv.log
 2026-10-30T08:49:35.585858+00:00,full-suite validation policy,central coordinator,Own retry interrupted without final receipt. No new lane full run; focused unit/KVM evidence remains the commit validation.,results/asm/full-test-policy-stop.json
+2026-10-30T18:41:13.544815+00:00,compiler version query baseline,unsupported invocation,Standard version query was treated as an unsupported argument,results/asm/compiler-version-before.log
+2026-10-30T18:41:13.544815+00:00,compiler version query,pass,Both standalone version spellings report LLVM and modified BPF target; invalid invocations retain their error status,results/asm/compiler-version-cli.json
+2026-10-30T18:41:13.544815+00:00,version followup backend controls,pass,Rebuilt producer retains focused backend and native-sequence behavior,results/asm/compiler-version-unit.log
+2026-10-30T18:41:13.544815+00:00,version followup native JIT,pass,Shared source matches native; normal-tier and missing-frame rejections retained; module retires,results/asm/compiler-version-kvm/run
