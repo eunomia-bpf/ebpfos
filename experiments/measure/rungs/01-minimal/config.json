@@ -5,7 +5,7 @@
     "/workspaces/measure-inputs/supplied-rungs/01-minimal/source-inventory/1/functions.tsv",
     "/workspaces/measure-inputs/supplied-rungs/01-minimal/source-inventory/2/functions.tsv"
   ],
-  "census": "/workspaces/rung1-inputs/01-minimal/compiled",
+  "census": "/workspaces/rung1-inputs/01-minimal/native-compiled",
   "native_vmlinux": "/workspaces/rung1-inputs/01-minimal/native.vmlinux",
   "boot": {
     "native_image": "/workspaces/rung1-inputs/01-minimal/native.bzImage",
@@ -49,9 +49,13 @@
   },
   "native_source_root": "/workspaces/aotinit-inputs/source",
   "inventory_source_root": "aotinit-inputs/source",
-  "kernel_identity": "Supplied modified Linux 7.1.8 source snapshot; IMAGE records base ea90a38f04a0c4ba64b53e93e6501d4cf06a4474. This is not asserted to be a clean kernel commit.",
-  "compiler_identity": "Supplied current compiler tools at /workspaces/rung1-inputs/compiler; production source compilation records at /workspaces/rung1-inputs/01-minimal/compiled/compilation.json.",
-  "input_scope": "Native and final AOT ELF C definitions joined to every supplied source module inventory, including objcopy-namespaced non-LTO C startup inputs. Missing compiler receipts remain unknown.",
+  "kernel_identity": "Retained modified Linux 7.1.8 source base ea90a38f04a0c4ba64b53e93e6501d4cf06a4474 plus producer-recorded native catalogue and trusted KOperation descriptor repairs; exact guest identities remain in paired raw KVM outputs. No clean kernel commit is asserted for this snapshot.",
+  "compiler_identity": "Supplied current tools at /workspaces/rung1-inputs/compiler. Actual compilation receipts for the non-LTO startup-module class are /workspaces/rung1-inputs/01-minimal/native-compiled/compilation.json; no full-LTO compiler receipt set has been supplied. No clean whole-image compiler build identity is asserted.",
+  "input_scope": "Configured native and final AOT ELF C definitions joined to every supplied source-module inventory. This AOT image supplies the startup-module class only. Unattempted full-LTO definitions stay in the denominator, missing compiler receipts remain unknown, and this is not a completed all-source rung.",
   "live_evidence": "No completed live publication/restore receipt for this AOT image has been supplied; live-replaceable remains unknown.",
-  "intake": "Current source-modules.json and native inputs are consumed without rebuilding mechanisms. Run when IMAGE supplies matching completed AOT images and compiler records; not yet attached to the ready-rung command."
+  "intake": "First supplied startup-class AOT image linked at 09:50; consume final images without rebuilding the mechanism and run matched native/AOT KVM comparisons.",
+  "export_records": [
+    "/workspaces/rung1-inputs/01-minimal/native-export/functions.csv"
+  ],
+  "raw_load_diagnostics": "results/rung1-minimal/module-source-export/"
 }

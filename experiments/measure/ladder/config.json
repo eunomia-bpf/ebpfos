@@ -71,7 +71,8 @@
           "olddefconfig"
         ]
       ],
-      "definitions": "/workspaces/measure-inputs/rungs/01-minimal/source-inventory/functions.tsv"
+      "definitions": "/workspaces/measure-inputs/rungs/01-minimal/source-inventory/functions.tsv",
+      "measurement": "experiments/measure/rungs/01-minimal/config.json"
     },
     {
       "name": "02-network",

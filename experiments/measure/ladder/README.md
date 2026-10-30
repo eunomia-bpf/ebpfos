@@ -95,10 +95,15 @@ boot process without changing its parent environment or the kernel. The
 initial RAM-export failure and the passing serial KVM control remain in
 [runs.csv](runs.csv).
 
-The [measurement recipe](../rungs/01-minimal/config.json) is ready for IMAGE's
-AOT output and current compiler records. It is not yet attached to the
-ready-rung command because no AOT image has been supplied. Missing compilation
-receipts remain unknown. The updated native-only KVM control matches BusyBox
+The [measurement recipe](../rungs/01-minimal/config.json) is attached to the
+default ladder after IMAGE supplied its first startup-class AOT image. The
+actual startup compiler receipts are consumed; missing receipts for other
+source modules remain unknown. The first paired attempt completes native
+workloads, but AOT has no guest completion after BIOS output. Its six-field
+report and per-definition rows are in
+[rungs/01-minimal/2026-10-30](../rungs/01-minimal/2026-10-30/analysis.md).
+This is an IMAGE early-boot cause, not a completed all-source rung.
+The updated native-only KVM control matches BusyBox
 and virtio stdout and stderr after the new module handoff; it establishes
 neither AOT execution nor coverage. Its raw result is in
 `results/measure-startup-native-kvm-20261030/`. Current raw input preparation is

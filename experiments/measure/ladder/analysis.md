@@ -83,6 +83,7 @@ command and output remain under `results/measure-full-native-kvm-20261030/`.
 | 09:23 image through default RAM export | Failed: required pagemap interface unavailable; no output equality verdict |
 | 09:23 image through existing serial export | BusyBox and virtio stdout/stderr pass in KVM |
 | Recipe channel selection and child environment | Pass in focused unit controls |
+| First startup-class paired AOT attempt | Native completes; AOT has no guest completion after BIOS output |
 | Supplied native BusyBox and virtio KVM comparison | Pass |
 | Completed full-configuration native BusyBox and virtio KVM comparison | Pass |
 | Focused input, resume and command/CLI unit controls | Pass |
@@ -150,9 +151,10 @@ The plain `python3 -m tools.eval measure` command now selects this ladder,
 instead of the superseded broad-image build recipe. Explicit `--config`
 still consumes a supplied image recipe. The default-command regression uses
 one pending rung and one supplied rung and confirms that the supplied rung
-uses its own ELF and report directory. The real default invocation currently
-prints `awaiting_inputs` for missing measurement recipes; it starts no compiler
-or guest and makes no coverage claim for those rungs.
+uses its own ELF and report directory. Missing measurement recipes print
+`awaiting_inputs`, with no compiler, guest or coverage claim for those rungs.
+The supplied minimal startup-class recipe is now attached and has produced
+its first paired attempt.
 
 Limits: all native builds and ELF inventories finished, but their retained
 `linked-ir.bc` modules supply no C-body rows to the source inventory reader.
@@ -173,16 +175,27 @@ are not reported as distinct completed measurements. IMAGE's supplied minimal
 configuration also differs from the preparation configuration; its own native
 ELF supplies its denominator. Non-LTO C startup code remains in that ELF
 denominator; consuming its supplied source inventory does not establish a
-compiler result. Missing compiler receipts remain unknown. No completed AOT
-image or compiler receipt set has yet been supplied for the matching minimal
-rung. The native-only control establishes no AOT execution, verifier admission,
+compiler result. Missing compiler receipts remain unknown. The supplied
+startup-class AOT image does not complete its guest boot, and no full source
+compiler receipt set has been supplied for the minimal rung. The native-only
+control establishes no AOT execution, verifier admission,
 live replacement or coverage. The retained v9 pair is a command control, not a
 current ladder result. Full-suite success is not claimed by this lane.
+
+The first startup-class AOT image arrived at 09:50 and was measured with the
+same default command, using its actual startup compiler receipts and every
+supplied source-module inventory. The native arm completed BusyBox and virtio.
+The AOT arm returned only BIOS boot text and no guest-completion marker. The
+[first AOT attempt](../rungs/01-minimal/2026-10-30/analysis.md) publishes the
+six-field result and per-definition rows. Unavailable totals remain unknown;
+this is an early-boot cause for IMAGE and supplies no running-image coverage.
+Full source compilation and a completed all-source rung are still pending.
 
 Conclusion: native input intake and each recipe's native ELF inventory and
 denominator are prepared through the existing command. Complete original-source
 capture for the preparation builds remains an IMAGE issue. The matching
-supplied minimal measurement recipe is
-ready at [rungs/01-minimal/config.json](../rungs/01-minimal/config.json).
-M1 remains open for complete source inputs and real paired AOT measurements.
+supplied minimal measurement recipe at
+[rungs/01-minimal/config.json](../rungs/01-minimal/config.json) is attached to
+the default command.
+M1 remains open for complete source inputs and a passing paired AOT measurement.
 No compiler, verifier, JIT, link or runtime mechanism is changed.
