@@ -60,3 +60,13 @@ symbols leaves short branches pointing at displaced instructions. The focused
 SECTION KVM controls exercise those branches and check the retained neighbour's
 native tier. The full refreshed configuration links without a new modpost
 mismatch; its remaining boot failure is recorded separately in the experiment.
+
+The same full image exposed another section-related link error at execution.
+Its old export guest had embedded numeric linker-label addresses in
+`kernel_text_address`; init code in the final image then fell outside those
+old bounds, so Linux skipped static-call updates. Retaining the source
+`.ksyms` identity through the existing source-scalar-symbol loader and JIT
+path emits ordinary ELF relocations. A focused SECTION KVM control moves the
+init section again after export and compares the linked result with native
+code. Matching a numeric immediate to a guest symbol is not a substitute for
+retaining the original source relocation. Full-image boot remains open.

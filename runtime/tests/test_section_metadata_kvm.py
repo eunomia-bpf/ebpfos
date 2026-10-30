@@ -39,14 +39,15 @@ def export_fixture(tmp_path, output, kernel, supplied, native, entries):
     return collect(output/'export', tmp_path/'objects', native, None, None, sections=sections)
 
 
-def execute_pair(tmp_path, output, kernel, native, linked, source):
+def execute_pair(tmp_path, output, kernel, native, linked, source, *, linker_script=None):
     check = tmp_path/'check.c'
     check.write_text(source)
     thunk = tmp_path/'return.S'
     thunk.write_text('.text\n.globl __x86_return_thunk\n__x86_return_thunk: ret\n'
                      '.section .note.GNU-stack,"",@progbits\n')
     for label, obj in [('native', native), ('jit', linked)]:
-        subprocess.run(['clang-18', '-static', check, obj, thunk, '-o', tmp_path/label], check=True)
+        flags = ['-Wl,-T,'+str(linker_script)] if linker_script else []
+        subprocess.run(['clang-18', '-static', *flags, check, obj, thunk, '-o', tmp_path/label], check=True)
     guest(tmp_path/'execution-guest', output/'execution', kernel,
           {label: tmp_path/label for label in ('native', 'jit')},
           '/native > /output/native.stdout\necho $? > /output/native.rc\n'
@@ -55,6 +56,57 @@ def execute_pair(tmp_path, output, kernel, native, linked, source):
     for label in ('native', 'jit'):
         assert read(output/'execution', label+'.rc').strip() == b'0'
     assert read(output/'execution', 'native.stdout') == read(output/'execution', 'jit.stdout')
+
+
+@pytest.mark.guest
+def test_section_boundaries_relocate_after_jit_export(request, tmp_path):
+    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    if not supplied:
+        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER to the source-symbol-aware image_export driver')
+    kernel = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')/'section-boundaries'
+    output.mkdir(parents=True, exist_ok=True)
+    source, obj, native = (tmp_path/name for name in ('source.c', 'source.o', 'native.o'))
+    # Export a real kernel linker-label comparison, then move the section to
+    # an unrelated userspace address. Numeric build-guest bounds cannot pass.
+    body = ('extern const void _sinittext, _einittext;\n'
+            '__attribute__((noinline)) long in_init(unsigned long p){'
+            'return p >= (unsigned long)&_sinittext && p < (unsigned long)&_einittext;}\n')
+    source.write_text(body+
+        '__attribute__((noinline)) long subject(void){return 11;}\n'
+        '__attribute__((section("syscall"))) int entry(void *ctx){'
+        'return in_init((unsigned long)&subject);}\n'
+        'char LICENSE[] __attribute__((section("license"),used))="GPL";\n')
+    # A const-void ksym keeps an address scalar while retaining symbol identity.
+    source.write_text(source.read_text().replace('_sinittext, _einittext;',
+        '_sinittext __attribute__((section(".ksyms"))), '
+        '_einittext __attribute__((section(".ksyms")));'))
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fstack-size-section',
+                    '-c', source, '-o', obj], check=True)
+    source.write_text(body+
+        '__attribute__((section(".init.text"),noinline)) long subject(void){return 11;}\n')
+    subprocess.run(['clang-18', '-O2', '-ffunction-sections', '-c', source, '-o', native], check=True)
+    exports = export_fixture(tmp_path, output, kernel, supplied, native,
+        [dict(object=str(obj), program='entry', target='in_init', tier='auto')])
+    imported = ELF(next(e['object'] for e in exports if e['function'] == 'in_init'))
+    assert {'_sinittext', '_einittext'} <= {
+        imported.symbol_name(s) for s in imported.symbols if s[3] == 0}
+    from tools.aot.x86 import build_decoder
+    from tests.toolchain import ROOT
+    decoder = tmp_path/'decoder.so'
+    build_decoder(ROOT/'kernel', ROOT/'.build/kernel-x86_64', decoder)
+    placed, _ = place(exports, native, {'subject': '.init.text', 'in_init': '.text'},
+                      decoder, tmp_path/'placed')
+    linked = tmp_path/'linked.o'
+    link(native, linked, tmp_path/'tiers.csv', replacements=placed, decoder=decoder)
+    script = tmp_path/'sections.lds'
+    script.write_text('SECTIONS { .init.text : { _sinittext = .; '
+                      '*(.init.text .init.text.*) _einittext = .; } } INSERT AFTER .text;\n')
+    execute_pair(tmp_path, output, kernel, native, linked,
+        '#include <stdio.h>\nextern long subject(void),in_init(unsigned long);\n'
+        'int main(void){if(subject()!=11||!in_init((unsigned long)&subject)||'
+        'in_init((unsigned long)&main))return 1;puts("final section boundaries match native");return 0;}\n',
+        linker_script=script)
 
 
 @pytest.mark.guest

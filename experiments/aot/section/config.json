@@ -170,6 +170,18 @@
       "--kernel-image=/workspaces/SECTION-inputs/native.bzImage",
       "--guest-results=results/section/shared-native-branches-final-kvm",
       "runtime/tests/test_section_metadata_kvm.py"
+    ],
+    "section_boundary_kvm": [
+      "/var/tmp/section-test-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--guest",
+      "--kernel-image=/workspaces/STORAGE-inputs/build/arch/x86/boot/bzImage",
+      "--guest-results=results/section/section-boundary-final-kvm",
+      "runtime/tests/test_section_metadata_kvm.py",
+      "-k",
+      "boundaries"
     ]
   },
   "test_environment": {
@@ -198,5 +210,16 @@
   "refreshed_supplement_inputs": "/workspaces/SECTION-inputs/refresh-supplement/files.json",
   "refreshed_supplement_exports": "/workspaces/SECTION-inputs/refreshed-supplement-exports",
   "refreshed_manifest": "/workspaces/SECTION-inputs/refreshed-manifest-captures.json",
-  "refreshed_placed_manifest": "/workspaces/SECTION-inputs/placed-refreshed/manifest.json"
+  "refreshed_placed_manifest": "/workspaces/SECTION-inputs/placed-refreshed/manifest.json",
+  "section_boundary_control": {
+    "image": "/workspaces/STORAGE-inputs/build/arch/x86/boot/bzImage",
+    "driver": "/workspaces/SECTION-inputs/build/section-export/image_export",
+    "mechanism": "Existing source-scalar-symbol libbpf/verifier/JIT relocation support; the old retained guest embeds numeric bounds. No symbol identity is inferred from numeric values.",
+    "raw": "results/section/section-boundary-final-kvm"
+  },
+  "section_boundary_environment": {
+    "EBPFOS_TEST_TOOLS": "/var/tmp/section-test-tools",
+    "SECTION_SYMBOL_EXPORT_DRIVER": "/workspaces/SECTION-inputs/build/section-export/image_export"
+  },
+  "section_boundary_diagnosis": "Real KVM hardware breakpoints show static-call sites left as initial NOPs because kernel_text_address compares final init code with stale numeric export-guest bounds. Source LLVM retained the symbols. Current source-symbol support fixes the focused relocation control; complete full-image boot remains required."
 }
