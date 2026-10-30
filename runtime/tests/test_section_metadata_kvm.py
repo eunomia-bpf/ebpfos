@@ -109,24 +109,30 @@ int main(void) {
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize("variadic", [False, True])
-def test_trusted_source_keeps_native_context(request, tmp_path, variadic):
+@pytest.mark.parametrize("native_kind", ["absent", "variadic", "wide"])
+def test_trusted_source_keeps_native_context(request, tmp_path, native_kind):
     if not os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER'):
         pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER for the current source-export guest')
     from tests.toolchain import ROOT, build, libbpf
     kernel = request.config.getoption('--kernel-image')
-    output = request.config.getoption('--guest-results')/('trusted-resident-variadic' if variadic else 'trusted-unbound-source')
+    output = request.config.getoption('--guest-results')/('trusted-source-'+native_kind)
     output.mkdir(parents=True, exist_ok=True)
     source, obj, check = (tmp_path/name for name in ('source.c', 'source.o', 'check.c'))
     target, program = 'section_build_only_target', 'root'
-    if variadic:
+    if native_kind != "absent":
         codegen = os.environ.get('WK_NATIVE_CODEGEN')
         if not codegen:
             pytest.skip('set WK_NATIVE_CODEGEN for native variadic source')
-        target, program = '_printk', '__wk_load_test'
-        source.write_text('#include <stdarg.h>\n'
-            '__attribute__((section(".init.text"),noinline)) int _printk(const char *fmt,...){'
-            'va_list ap;va_start(ap,fmt);int value=va_arg(ap,int);va_end(ap);return value;}\n')
+        target, program = ('_printk' if native_kind == 'variadic' else 'bpf_trace_run12'), '__wk_load_test'
+        if native_kind == 'variadic':
+            source.write_text('#include <stdarg.h>\n'
+                '__attribute__((section(".init.text"),noinline)) int _printk(const char *fmt,...){'
+                'va_list ap;va_start(ap,fmt);int value=va_arg(ap,int);va_end(ap);return value;}\n')
+        else:
+            arguments = ','.join('unsigned long a'+str(i) for i in range(1, 13))
+            expression = '+'.join(str(i)+'*a'+str(i) for i in range(1, 13))
+            source.write_text('__attribute__((section(".init.text"),noinline)) '
+                'void bpf_trace_run12(unsigned long *out,'+arguments+'){*out='+expression+';}\n')
         flags = ['clang-18', '-O2', '-g', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387']
         native, bitcode, lowered, load = (tmp_path/name for name in
             ('native.o', 'source.bc', 'lowered.bc', 'load.bc'))
@@ -148,7 +154,7 @@ def test_trusted_source_keeps_native_context(request, tmp_path, variadic):
     check.write_text('#define main image_link_main\n#include '+
         json.dumps(str(ROOT/'runtime/link/image_link.c'))+'\n#undef main\n'+
         '#define ENTRY_NAME '+json.dumps(program)+'\n'+
-        '#define VARIADIC_TARGET '+str(int(variadic))+'\n'+r'''
+        '#define NATIVE_FRAME_TARGET '+str(int(native_kind != 'absent'))+'\n'+r'''
 #include <assert.h>
 int main(int argc,char **argv) {
  assert(argc==2 && !read_plan(argv[1]) && count==1);
@@ -162,7 +168,7 @@ int main(int argc,char **argv) {
  assert(info.tier==BPF_PROG_TIER_TRUSTED && info.jited_prog_len);
  int link=bpf_link_create(entries[0].fd,0,BPF_TRACE_REPLACE,NULL);
  assert(link<0);
- if(VARIADIC_TARGET) assert(errno==EOPNOTSUPP);
+ if(NATIVE_FRAME_TARGET) assert(errno==EOPNOTSUPP);
  puts("trusted source emitted; fixed tracing attachment rejected");
  bpf_object__close(objects->bpf);return 0;
 }
@@ -177,17 +183,25 @@ int main(int argc,char **argv) {
           'run', memory_mib=1024, timeout_seconds=180, retire_staging=True)
     assert gzip.decompress((output/'run/check.rc.gz').read_bytes()).strip() == b'0'
 
-    if variadic:
+    if native_kind != "absent":
         exports = export_fixture(tmp_path, output, kernel,
             os.environ['SECTION_SYMBOL_EXPORT_DRIVER'], native, entries)
         assert any(row['function'] == target and row['section'] == '.init.text.'+target
                    for row in exports)
         linked = tmp_path/'linked.o'
         link(native, linked, tmp_path/'tiers.csv', replacements=exports)
-        execute_pair(tmp_path, output, kernel, native, linked,
-            '#include <stdio.h>\nextern int _printk(const char*,...);\n'
-            'int main(void){if(_printk("x",17)!=17||_printk("x",-31)!=-31)return 1;'
-            'puts("resident variadic export matches native");return 0;}\n')
+        if native_kind == 'variadic':
+            check_source = ('#include <stdio.h>\nextern int _printk(const char*,...);\n'
+                'int main(void){if(_printk("x",17)!=17||_printk("x",-31)!=-31)return 1;'
+                'puts("resident variadic export matches native");return 0;}\n')
+        else:
+            arguments = ','.join('unsigned long' for _ in range(12))
+            values = ','.join(str(i) for i in range(1, 13))
+            expected = sum(i*i for i in range(1, 13))
+            check_source = ('#include <stdio.h>\nextern void bpf_trace_run12(unsigned long*,'+arguments+');\n'
+                'int main(void){unsigned long out=0;bpf_trace_run12(&out,'+values+');'
+                'if(out!='+str(expected)+')return 1;puts("wide native frame export matches native");return 0;}\n')
+        execute_pair(tmp_path, output, kernel, native, linked, check_source)
 
 
 @pytest.mark.guest

@@ -412,5 +412,11 @@
     "context_test": "results/section/trusted-variadic-prefix-context-kvm",
     "frame_test": "results/section/trusted-variadic-prefix-frames-kvm",
     "input_rebinding": "results/section/trusted-variadic-prefix-rebind.log"
+  },
+  "trusted_native_wide": {
+    "guest_build": "results/section/trusted-native-wide-guest-build.log",
+    "before": "results/section/trusted-native-wide-before-kvm",
+    "kvm": "results/section/trusted-native-wide-context-kvm-retry",
+    "mechanism": "Trusted preparation calculates every native stack operand without imposing the tracing model capacity. Stored argument records remain required by ordinary verification; wide trusted entries carry no fixed tracing model and cannot attach through that trampoline."
   }
 }
