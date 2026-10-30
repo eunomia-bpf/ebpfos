@@ -115,6 +115,28 @@ public:
   for(auto *child:s->children())TraverseStmt(child);
  }
 };
+// Bind a macro argument through the typed AST that actually consumed it.
+// Spelling endpoints distinguish expressions inside an enclosing expansion;
+// ambiguous or absent AST evidence remains an unresolved resource.
+inline J::Value sourceArgument(FunctionDecl *owner,SourceRange range) {
+ struct Argument : SourceWalk {
+  FunctionDecl *owner;ASTContext &context;SourceRange range;
+  std::optional<J::Value> expression;bool ambiguous=false;
+  Argument(FunctionDecl *f,SourceRange r):owner(f),context(f->getASTContext()),range(r){}
+  bool visitStmt(Stmt *s)override {
+   auto *e=dyn_cast<Expr>(s);if(!e)return true;auto &sm=context.getSourceManager();
+   if(sm.getSpellingLoc(e->getBeginLoc())!=sm.getSpellingLoc(range.getBegin()) ||
+      sm.getSpellingLoc(e->getEndLoc())!=sm.getSpellingLoc(range.getEnd()))return true;
+   J::Value here(value(context,e,owner));
+   if(expression && *expression!=here)ambiguous=true;
+   else expression=std::move(here);
+   return true;
+  }
+ } argument(owner,range);
+ if(range.isValid())argument.TraverseStmt(owner->getBody());
+ if(!argument.ambiguous && argument.expression)return std::move(*argument.expression);
+ return J::Object{{"root","unknown"},{"reason","source assertion argument unavailable or ambiguous"}};
+}
 class Types : public SourceWalk {
  void visitDecl(Decl *d) override {
   if(auto *r=dyn_cast<RecordDecl>(d))VisitRecordDecl(r);
@@ -367,7 +389,9 @@ public:
  }
 };
 
-struct SourceContextMarker { SourceLocation location; std::string effect; };
+struct SourceContextMarker {
+ SourceLocation location;std::string effect;J::Value resource=nullptr;bool shared=false;
+};
 
 inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers={}) {
  auto &c=f->getASTContext();CFG::BuildOptions options;options.setAllAlwaysAdd();options.AddImplicitDtors=true;
@@ -429,8 +453,12 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
     auto marker=markers[i].location;
     if(!matches(point,marker) ||
        !markerBlocks.count(i) || markerBlocks.at(i)!=block)continue;
-    events.push_back(J::Object{{"operation","context"},{"effect",markers[i].effect},
-     {"source",location(c,marker)},{"offset",int64_t(sm.getFileOffset(sm.getExpansionLoc(marker)))}});
+    J::Object obligation{{"operation","context"},{"effect",markers[i].effect},
+     {"source",location(c,marker)},{"offset",int64_t(sm.getFileOffset(sm.getExpansionLoc(marker)))}};
+    if(markers[i].effect=="requires_resource") {
+     obligation["resource"]=J::Value(markers[i].resource);obligation["shared"]=markers[i].shared;
+    }
+    events.push_back(std::move(obligation));
     boundMarkers.insert(i);
    }
    if(auto *call=dyn_cast<CallExpr>(s)) {

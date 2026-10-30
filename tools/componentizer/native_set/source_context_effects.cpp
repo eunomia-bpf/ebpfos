@@ -21,7 +21,7 @@
 #include <set>
 using namespace clang;
 namespace {
-struct Event {SourceLocation location;std::string macro,effect;};
+struct Event {SourceLocation location;std::string macro,effect;SourceRange argument;bool shared=false;};
 struct MacroScope {std::string name;SourceLocation use,definition;const MacroInfo *info;};
 struct State {std::vector<Event> events;std::vector<MacroScope> macros;std::string output;};
 class Macros:public PPCallbacks {
@@ -37,6 +37,14 @@ public:
     if(token.getLocation().isFileID() && macro && macro->isFunctionLike() &&
         !macro->isVariadic() && !macro->getNumParams())
       state->macros.push_back({name.str(),token.getLocation(),macro->getDefinitionLoc(),macro});
+    if(name=="__assume_ctx_lock" || name=="__assume_shared_ctx_lock") {
+      Event event{token.getLocation(),name.str(),"requires_resource",{},name=="__assume_shared_ctx_lock"};
+      if(arguments && macro && macro->getNumParams()==1) {
+        auto *tokens=arguments->getUnexpArgument(0);auto length=MacroArgs::getArgLength(tokens);
+        if(length)event.argument=SourceRange(tokens[0].getLocation(),tokens[length-1].getLocation());
+      }
+      state->events.push_back(std::move(event));return;
+    }
     if(name=="might_sleep" || name=="might_fault")effect="may_sleep";
     else if(name=="might_sleep_if")effect="conditional_may_sleep";
     else if(name=="lockdep_assert_in_rcu_read_lock" ||
@@ -302,10 +310,12 @@ public:
       auto location=sm.getExpansionLoc(event.location);
       if(location.isInvalid() || sm.getFileID(location)!=sm.getFileID(begin) ||
           sm.getFileOffset(location)<sm.getFileOffset(begin) || sm.getFileOffset(location)>sm.getFileOffset(end))continue;
-      functionMarkers.push_back({event.location,event.effect});
+      auto resource=event.effect=="requires_resource"?ebpfos::contexts::sourceArgument(f,event.argument):llvm::json::Value(nullptr);
+      functionMarkers.push_back({event.location,event.effect,llvm::json::Value(resource),event.shared});
       effects.push_back(llvm::json::Object{{"effect",event.effect},{"macro",event.macro},
           {"file",sm.getFilename(location).str()},{"line",sm.getSpellingLineNumber(location)},
-          {"local_rcu_held",event.effect=="requires_rcu" && locallyProtected(location)}});
+          {"local_rcu_held",event.effect=="requires_rcu" && locallyProtected(location)},
+          {"resource",std::move(resource)},{"shared",event.shared}});
     }
     for(auto &event:markers) {
       auto location=sm.getExpansionLoc(event.location);

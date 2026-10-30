@@ -229,7 +229,9 @@ public:
     if(op=="call")call(index,*e,s,block.actions,bindings);
     else if(op=="context") {
      auto effect=e->getString("effect");
-     block.actions.push_back({effect=="may_sleep"?ResourceAction::Sleep:
+     if(effect=="requires_resource" && e->get("resource"))
+      block.actions.push_back(action(s,"require",bindResource(*e->get("resource"),nullptr,&bindings),f.unit));
+     else block.actions.push_back({effect=="may_sleep"?ResourceAction::Sleep:
        effect=="requires_irqs_disabled"?ResourceAction::RequireIrqsDisabled:
        effect=="requires_irqs_enabled"?ResourceAction::RequireIrqsEnabled:ResourceAction::Unknown,{},{}});
     }
@@ -288,7 +290,7 @@ public:
   // function-level marker cannot establish the held resources at that point.
   if(auto *effects=f.source->getArray("effects"))for(auto &v:*effects)if(auto *e=v.getAsObject()) {
    auto effect=e->getString("effect").value_or("");
-   if(effect=="may_sleep" || effect=="requires_irqs_disabled" || effect=="requires_irqs_enabled") {
+   if(effect=="may_sleep" || effect=="requires_irqs_disabled" || effect=="requires_irqs_enabled" || effect=="requires_resource") {
     if(!cfg->getBoolean("context_markers_complete").value_or(false)) {
      s.flow.complete=false;s.flow.errors.push_back("context obligation has no ordered source point: "+effect.str());
     }

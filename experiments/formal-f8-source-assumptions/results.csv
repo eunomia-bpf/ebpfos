@@ -1,0 +1,7 @@
+check,verdict,seconds,evidence,scope
+old source capability-assumption controls,regression reproduced,1.25,results/verifier-f8-source-assumptions/before.log;results/verifier-f8-source-assumptions/before-checker.log,Function and statement duties absent in both annotation modes; old missing-scope metadata accepted by C checker
+production source and summary builds,pass,,results/verifier-f8-source-assumptions/build-source.log;results/verifier-f8-source-assumptions/build-effects.log,Existing shared compiler commands; single retained build directory
+initial focused source/context units,pass,5.70,results/verifier-f8-source-assumptions/unit.log,Function and direct statement assumptions; typed lock fields and aliases; real header and annotation modes
+initial generated declaration and alias certificates in KVM,pass,33.67,results/verifier-f8-source-assumptions/kvm.log,Actual unchanged C metadata checker
+final focused source/context units with nested arguments,pass,5.96,results/verifier-f8-source-assumptions/unit-nested.log,Nested macro arguments; semantic/BTF deduplication; resource lists; missing scopes; loaded/escaped aliases; unchanged executable LLVM
+final generated declaration and alias certificates in KVM,pass,32.78,results/verifier-f8-source-assumptions/kvm-nested.log,Held scopes accepted; missing scopes refused; no source or BPF body executes

@@ -312,3 +312,14 @@ macro still has CFG points from its own expansion; trace exact expansion
 ancestors instead of merging every token in an enclosing macro. Original
 entry facts and opaque Native effects remain premises. Focused KVM checks
 execute the metadata checker, not source assertions or physical IRQ changes.
+
+The [capability-assumption controls](../../experiments/formal-f8-source-assumptions/analysis.md)
+find that function `assert_capability` annotations and statement assumptions
+could disappear while their summaries remained complete. Retain assertion
+BTF tags in both annotation modes; treat the semantic attribute and its BTF
+copy as one required caller capability, never an acquisition. For statement
+macros, bind the actual typed AST expression by its source argument endpoints
+and keep its original CFG point. This covers nested macro arguments and lock
+fields/aliases without parsing display names. Missing evidence, escaped slots
+and loaded pointers stay unresolved. Focused KVM controls check generated
+metadata; no source function or BPF body executes.

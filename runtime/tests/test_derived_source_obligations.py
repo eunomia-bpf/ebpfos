@@ -453,15 +453,20 @@ def source_shared_contracts(artifacts):
 
 
 @pytest.fixture(scope='module')
+def source_semantic_contracts(artifacts):
+    return _source_declared_contracts(artifacts, shared=True, semantic=True)
+
+
+@pytest.fixture(scope='module')
 def source_multiple_contracts(artifacts):
     return _source_declared_contracts(artifacts, shared=True, multiple=True)
 
 
-def _source_declared_contracts(artifacts, *, shared, multiple=False):
+def _source_declared_contracts(artifacts, *, shared, multiple=False, semantic=False):
     work, _ = artifacts
     plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
     tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    label = ('multi-' if multiple else '') + ('shared' if shared else 'declared')
+    label = ('semantic-' if semantic else '') + ('multi-' if multiple else '') + ('shared' if shared else 'declared')
     source, facts = work/(label+'.c'), work/(label+'.source-facts.json')
     text = r'''
 #include "compiler-context-analysis.h"
@@ -472,6 +477,15 @@ void enter(void) __acquires(RCU);
 void enter(void) { primitive_enter(); }
 void leave(void) __releases(RCU);
 void leave(void) { primitive_exit(); }
+void assumption(void) __assumes_ctx_lock(RCU);
+void assumption(void) {}
+#define nested_assume(lock) __assume_ctx_lock(lock)
+void statement(void) { __assume_ctx_lock(RCU); }
+void nested_statement(void) { nested_assume(RCU); }
+void guarded_assumption(void) { enter(); assumption(); leave(); }
+void missing_assumption(void) { assumption(); }
+void guarded_statement(void) { enter(); statement(); nested_statement(); leave(); }
+void missing_statement(void) { statement(); nested_statement(); }
 void requirement(void) __must_hold(RCU);
 void requirement(void) {}
 void exclusion(void) __must_not_hold(RCU);
@@ -492,24 +506,30 @@ void compound(void) __attribute__((btf_decl_tag("context_require:RCU,(RCU,RCU)")
 void compound(void) {}
 extern void unnamed(const struct __ctx_lock_RCU *) __attribute__((btf_decl_tag("context_acquire:")));
 void empty_contract(void) { unnamed(RCU); }
-struct file_operations { void (*guarded)(void); void (*missing)(void); };
-const struct file_operations operations = { guarded, missing };
+struct file_operations { void (*guarded)(void); void (*missing)(void); void (*ga)(void); void (*ma)(void); void (*gs)(void); void (*ms)(void); };
+const struct file_operations operations = { guarded, missing, guarded_assumption, missing_assumption, guarded_statement, missing_statement };
 '''
     if shared:
         text = text.replace('__acquires(', '__acquires_shared(').replace('__releases(', '__releases_shared(')
         text = text.replace('__must_hold(', '__must_hold_shared(').replace('__cond_acquires(', '__cond_acquires_shared(')
+        text = text.replace('__assumes_ctx_lock(', '__assumes_shared_ctx_lock(').replace('__assume_ctx_lock(', '__assume_shared_ctx_lock(')
     if multiple:
         text = text.replace('token_context_lock(RCU);', 'token_context_lock(RCU);\ntoken_context_lock_instance(RCU, RCU_BH);')
-        for attribute in ['__acquires_shared', '__releases_shared', '__must_hold_shared', '__must_not_hold']:
+        for attribute in ['__acquires_shared', '__releases_shared', '__must_hold_shared', '__must_not_hold', '__assumes_shared_ctx_lock']:
             text = text.replace(attribute+'(RCU)', attribute+'(RCU, RCU_BH)')
+        text = text.replace('__assume_shared_ctx_lock(RCU);', '__assume_shared_ctx_lock(RCU); __assume_shared_ctx_lock(RCU_BH);')
+        text = text.replace('nested_assume(RCU);', 'nested_assume(RCU); nested_assume(RCU_BH);')
         text = text.replace('struct file_operations {',
             'extern void primitive_first(void) __acquires_shared(RCU);\n'
             'void partial(void) { primitive_first(); requirement(); leave(); }\n'
             'struct file_operations {')
-        text = text.replace('void (*missing)(void); };', 'void (*missing)(void); void (*partial)(void); };')
-        text = text.replace('{ guarded, missing };', '{ guarded, missing, partial };')
+        text = text.replace('void (*ms)(void); };', 'void (*ms)(void); void (*partial)(void); };')
+        text = text.replace('missing_statement };', 'missing_statement, partial };')
     source.write_text(text)
     compile_args = ['clang-18', '-I'+str(ROOT/'kernel/include/linux')]
+    if semantic:
+        compile_args += ['-DWARN_CONTEXT_ANALYSIS', '-Dbool=_Bool',
+                         '-D__always_inline=inline __attribute__((always_inline))']
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                '-Xclang', 'ebpfos-source-context-effects',
                '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
@@ -519,7 +539,8 @@ const struct file_operations operations = { guarded, missing };
     rows = {row['name']: row['resources'] for row in json.loads(out.read_text())['functions']}
     variants = {name: next(c for c in rows[name]['certificates']
                            if not c['functions'][0]['before']['irq_disabled'])
-                for name in ['guarded', 'missing', *(['partial'] if multiple else [])] if rows[name]['certificates']}
+                for name in ['guarded', 'missing', 'guarded_assumption', 'missing_assumption',
+                             'guarded_statement', 'missing_statement', *(['partial'] if multiple else [])] if rows[name]['certificates']}
     for name, extra in [('plain', []), ('observed', observe)]:
         subprocess.run([*compile_args, '-O1', '-g', '-emit-llvm', '-c', source,
                         *extra, '-o', work/(name+'-'+label+'.bc')], check=True)
@@ -527,13 +548,16 @@ const struct file_operations operations = { guarded, missing };
     return work, rows, variants
 
 
-@pytest.mark.parametrize('contracts', ['source_declared_contracts', 'source_shared_contracts', 'source_multiple_contracts'])
+@pytest.mark.parametrize('contracts', ['source_declared_contracts', 'source_shared_contracts', 'source_multiple_contracts', 'source_semantic_contracts'])
 def test_source_bodies_preserve_declared_context_contracts(request, contracts, tmp_path):
     import ctypes
     from runtime.link.context_contract import admit
     _, rows, variants = request.getfixturevalue(contracts)
     expected = ['global:RCU', 'global:RCU_BH'] if contracts == 'source_multiple_contracts' else ['global:RCU']
     assert rows['requirement']['required'] == expected
+    for name in ['assumption', 'statement', 'nested_statement']:
+        assert rows[name]['required'] == expected, name
+        assert rows[name]['acquired'] == [] and rows[name]['released'] == [], name
     assert rows['exclusion']['excluded'] == expected
     assert rows['enter']['acquired'] == expected
     assert rows['leave']['released'] == expected
@@ -545,6 +569,11 @@ def test_source_bodies_preserve_declared_context_contracts(request, contracts, t
                     ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
     library = ctypes.CDLL(str(library), use_errno=True)
     admit(library, variants['guarded'])
+    for name in ['guarded_assumption', 'guarded_statement']:
+        admit(library, variants[name])
+    for name in ['missing_assumption', 'missing_statement']:
+        with pytest.raises(OSError, match='original caller context differs'):
+            admit(library, variants[name])
     with pytest.raises(OSError, match='original caller context differs'):
         admit(library, variants['missing'])
     if 'partial' in variants:
@@ -561,7 +590,7 @@ def test_shared_context_metadata_matches_both_annotation_modes(request, contract
     facts = json.loads((work/(label+'.source-facts.json')).read_text())
     def declared(rows, name):
         return next(row for row in rows if row['function'] == name)['derived_cfg']['declared_resources']
-    for name, operation in [('enter', 'acquire'), ('leave', 'release'), ('requirement', 'require')]:
+    for name, operation in [('enter', 'acquire'), ('leave', 'release'), ('requirement', 'require'), ('assumption', 'require')]:
         effects = declared(facts, name)
         assert len(effects) == (1 if name == 'attempt' else arity)
         assert all(effect['operation'] == operation and effect['shared'] for effect in effects)
@@ -583,7 +612,7 @@ def test_shared_context_metadata_matches_both_annotation_modes(request, contract
                     '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', semantic,
                     source], check=True)
     rows = json.loads(semantic.read_text())
-    for name, operation in [('enter', 'acquire'), ('leave', 'release'), ('requirement', 'require'), ('attempt', 'try_acquire')]:
+    for name, operation in [('enter', 'acquire'), ('leave', 'release'), ('requirement', 'require'), ('assumption', 'require'), ('attempt', 'try_acquire')]:
         effects = declared(rows, name)
         assert len(effects) == (1 if name == 'attempt' else arity)
         assert all(effect['operation'] == operation and effect['shared'] for effect in effects)
@@ -698,6 +727,7 @@ def source_alias_contracts(artifacts):
     tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
     source, facts = work/'aliases.c', work/'aliases.source-facts.json'
     source.write_text(r'''
+#include "compiler-context-analysis.h"
 struct raw_spinlock { int value; };
 struct owner { struct raw_spinlock guard, other; };
 extern int condition;
@@ -717,6 +747,13 @@ void round_trip_chain(struct owner *p) { struct raw_spinlock *q=&p->guard; hold_
 void parameter_round_trip(struct raw_spinlock *p) { hold(*&p); drop(&*p); }
 void loaded_pointer(struct raw_spinlock **p) { hold(*p); drop(*p); }
 void round_trip_load(struct raw_spinlock **p) { hold(&*(*p)); drop(*p); }
+void assumed_member(struct owner *p) { __assume_ctx_lock(&p->guard); }
+#define nested_resource(lock) __assume_ctx_lock(lock)
+void assumed_alias(struct owner *p) { struct raw_spinlock *q=&p->guard; nested_resource(q); }
+void guarded_assumed_member(struct owner *p) { hold(&p->guard); assumed_member(p); assumed_alias(p); drop(&p->guard); }
+void missing_assumed_member(struct owner *p) { assumed_member(p); }
+void assumed_escaped(struct owner *p) { struct raw_spinlock *q=&p->guard; redirect(&q,q); __assume_ctx_lock(q); }
+void assumed_loaded(struct raw_spinlock **p) { __assume_ctx_lock(*p); }
 void changed(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(q); q=&p->other; drop(q); }
 void escaped(struct owner *p) { struct raw_spinlock *q=&p->guard; redirect(&q,q); hold(q); drop(q); }
 void round_trip_escape(struct owner *p) { struct raw_spinlock *q=&p->guard; redirect(&*(&q),q); hold(q); drop(q); }
@@ -730,13 +767,14 @@ extern void hold_copy(struct raw_spinlock p) __attribute__((btf_decl_tag("contex
 void copied(struct owner *p) { hold_copy(p->guard); }
 void skipped(struct owner *p) { if(condition)goto use; struct raw_spinlock *q=&p->guard; use: hold(q); drop(q); }
 void shadowed(struct owner *p) { { struct raw_spinlock *q=&p->guard; hold(q); } { struct raw_spinlock *q=&p->other; drop(q); } }
-struct file_operations { void (*a)(struct owner *); void (*b)(struct owner *); void (*c)(struct owner *); void (*d)(struct owner *); void (*s)(struct owner *); void (*slot)(struct raw_spinlock **); void (*round_a)(struct owner *); void (*round_b)(struct owner *); void (*round_c)(struct owner *); void (*parameter)(struct raw_spinlock *); };
-const struct file_operations operations = { aliased, chained, branched, loop_alias, shadowed, pointer_slot, address_of_deref, deref_address, round_trip_chain, parameter_round_trip };
+struct file_operations { void (*a)(struct owner *); void (*b)(struct owner *); void (*c)(struct owner *); void (*d)(struct owner *); void (*s)(struct owner *); void (*slot)(struct raw_spinlock **); void (*round_a)(struct owner *); void (*round_b)(struct owner *); void (*round_c)(struct owner *); void (*parameter)(struct raw_spinlock *); void (*assume_good)(struct owner *); void (*assume_bad)(struct owner *); };
+const struct file_operations operations = { aliased, chained, branched, loop_alias, shadowed, pointer_slot, address_of_deref, deref_address, round_trip_chain, parameter_round_trip, guarded_assumed_member, missing_assumed_member };
 ''')
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                '-Xclang', 'ebpfos-source-context-effects',
                '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
-    subprocess.run(['clang-18', '-fsyntax-only', *observe, source], check=True)
+    compile_args = ['clang-18', '-I'+str(ROOT/'kernel/include/linux')]
+    subprocess.run([*compile_args, '-fsyntax-only', *observe, source], check=True)
     out = work/'aliases.derived.json'
     subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', out], check=True)
     document = json.loads(out.read_text())
@@ -744,7 +782,7 @@ const struct file_operations operations = { aliased, chained, branched, loop_ali
     variants = {row['name']: next(c for c in row['resources']['certificates'] if not c['functions'][0]['before']['irq_disabled'])
                 for row in document['functions'] if row['root_context_mask'] and row['resources']['certificates']}
     for name, extra in [('plain', []), ('observed', observe)]:
-        subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source,
+        subprocess.run([*compile_args, '-O1', '-g', '-emit-llvm', '-c', source,
                         *extra, '-o', work/(name+'-aliases.bc')], check=True)
     subprocess.run(['llvm-diff-18', work/'plain-aliases.bc', work/'observed-aliases.bc'], check=True)
     return work, rows, variants
@@ -756,14 +794,17 @@ def test_source_resource_aliases_require_stable_values(source_alias_contracts, t
     from runtime.link.context_contract import admit
     _, rows, variants = source_alias_contracts
     if accepted:
-        for name in ['aliased', 'chained', 'branched', 'loop_alias', 'address_of_deref', 'deref_address', 'round_trip_chain', 'parameter_round_trip']:
+        for name in ['aliased', 'chained', 'branched', 'loop_alias', 'address_of_deref', 'deref_address', 'round_trip_chain', 'parameter_round_trip', 'guarded_assumed_member']:
             assert rows[name]['complete'] and name in variants, name
             token = 'arg:0' if name == 'parameter_round_trip' else '&(arg:0->guard)'
             assert rows[name]['kinds'] == {token: 'spin'}, name
     else:
-        for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied', 'loaded_pointer', 'round_trip_load', 'round_trip_escape', 'round_trip_changed']:
+        for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied', 'loaded_pointer', 'round_trip_load', 'round_trip_escape', 'round_trip_changed', 'assumed_escaped', 'assumed_loaded']:
             assert not rows[name]['complete'] and not rows[name]['certificates'], name
         return
+    for name in ['assumed_member', 'assumed_alias']:
+        assert rows[name]['required'] == ['&(arg:0->guard)']
+        assert rows[name]['acquired'] == []
     assert not rows['pointer_slot']['certificates']
     assert rows['pointer_slot']['kinds'] == {'arg:0': 'unresolved'}
     assert rows['shadowed']['acquired'] == ['&(arg:0->guard)']
@@ -773,7 +814,7 @@ def test_source_resource_aliases_require_stable_values(source_alias_contracts, t
                     ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
     library = ctypes.CDLL(str(library), use_errno=True)
     for name, variant in variants.items():
-        if name == 'shadowed':
+        if name in ['shadowed', 'missing_assumed_member']:
             with pytest.raises(OSError, match='original caller context differs'):
                 admit(library, variant)
         else:

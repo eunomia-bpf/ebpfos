@@ -11,7 +11,7 @@ import time
 import pytest
 from tools.kvm_guest import guest
 from tests.toolchain import build
-from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_blocking_contracts, source_alias_contracts
+from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -143,13 +143,14 @@ def test_source_sleep_marker_order(request, tmp_path, source_sleep_contracts):
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('contracts', ['source_declared_contracts', 'source_shared_contracts', 'source_multiple_contracts'])
+@pytest.mark.parametrize('contracts', ['source_declared_contracts', 'source_shared_contracts', 'source_multiple_contracts', 'source_semantic_contracts'])
 def test_source_declared_context_contracts(request, tmp_path, contracts):
     _, rows, variants = request.getfixturevalue(contracts)
-    assert set(variants) == ({'guarded', 'missing', 'partial'} if contracts == 'source_multiple_contracts' else {'guarded', 'missing'})
+    assert set(variants) == {'guarded', 'missing', 'guarded_assumption', 'missing_assumption',
+                             'guarded_statement', 'missing_statement'} | ({'partial'} if contracts == 'source_multiple_contracts' else set())
     for name in ['pretend_enter', 'pretend_exit', 'excluded', 'unproved', 'attempt', 'malformed', 'compound', 'empty_contract']:
         assert not rows[name]['complete'] and not rows[name]['certificates'], name
-    rejected = {name: 'original caller context differs' for name in ['missing', 'partial'] if name in variants}
+    rejected = {name: 'original caller context differs' for name in ['missing', 'missing_assumption', 'missing_statement', 'partial'] if name in variants}
     _check_context_certificates_in_guest(request, tmp_path, variants, rejected, contracts)
 
 
@@ -166,13 +167,14 @@ def test_source_call_blocking_states(request, tmp_path, source_blocking_contract
 def test_source_resource_aliases(request, tmp_path, source_alias_contracts):
     _, rows, variants = source_alias_contracts
     assert set(variants) == {'aliased', 'chained', 'branched', 'loop_alias', 'shadowed',
-                             'address_of_deref', 'deref_address', 'round_trip_chain', 'parameter_round_trip'}
+                             'address_of_deref', 'deref_address', 'round_trip_chain', 'parameter_round_trip',
+                             'guarded_assumed_member', 'missing_assumed_member'}
     for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied',
-                 'loaded_pointer', 'round_trip_load', 'round_trip_escape', 'round_trip_changed']:
+                 'loaded_pointer', 'round_trip_load', 'round_trip_escape', 'round_trip_changed', 'assumed_escaped', 'assumed_loaded']:
         assert not rows[name]['complete'] and not rows[name]['certificates'], name
     assert not rows['pointer_slot']['certificates']
     _check_context_certificates_in_guest(request, tmp_path, variants,
-        {'shadowed': 'original caller context differs'}, 'source-aliases')
+        {name: 'original caller context differs' for name in ['shadowed', 'missing_assumed_member']}, 'source-aliases')
 
 
 @pytest.mark.guest

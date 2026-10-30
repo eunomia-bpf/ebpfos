@@ -1,0 +1,34 @@
+{
+  "question": "Retain function and statement capability assumptions as source caller duties without fabricating ownership",
+  "lane": "VERIFIER",
+  "status": "focused source capability-assumption rule validated; complete F8 remains open",
+  "source_modules": [
+    "kernel/include/linux/compiler-context-analysis.h",
+    "tools/componentizer/native_set/derived_source_effects.h",
+    "tools/componentizer/native_set/derived_source_cfg.h",
+    "tools/componentizer/native_set/source_context_effects.cpp",
+    "tools/componentizer/effects/derived_resource_summary.h"
+  ],
+  "source_kernel_commit": "ea859e90807ff2f18e1b7e8799a834734748efe0",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "guest_image": "/workspaces/ptview-inputs/bzImage",
+  "guest_image_sha256": "4614ffdc4138fe7da7af76978483884c64fff64c3cd4afa57267bd740d58bc0b",
+  "guest_version_from_retained_image_record": "Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-bjggn) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Thu Oct 29 17:57:56 UTC 2026",
+  "guest_role": "Retained image predates the header change. Host source compiler uses the changed actual kernel header; guest runs unchanged C checker with generated certificates. No rebuilt-image claim.",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-assumption-inputs",
+  "build_directory": "/workspaces/VERIFIER-inputs/build",
+  "annotation_modes": [
+    "exclusive BTF",
+    "shared BTF",
+    "variadic shared BTF",
+    "semantic shared capability attributes with BTF copies"
+  ],
+  "production_builds": [
+    "results/verifier-f8-source-assumptions/build-source.log",
+    "results/verifier-f8-source-assumptions/build-effects.log"
+  ],
+  "unit": "results/verifier-f8-source-assumptions/unit-nested.log",
+  "KVM": "results/verifier-f8-source-assumptions/kvm-nested.log",
+  "scope": "Actual compiler-context-analysis.h; existing source producer, resource binder and common C link checker. Macro resource arguments bind to typed AST expressions. Unknown/ambiguous bindings stay obligations. Guest executes metadata checker, not source functions or BPF bodies. No verifier change, new formal theorem or coverage claim.",
+  "full_suite": "Coordinator-owned hourly main run; not run by this lane"
+}

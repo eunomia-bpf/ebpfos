@@ -50,7 +50,11 @@ semantic Clang effect when its BTF copy is also present. Resource lists in varia
 retain every direct identifier. Empty or unsupported elements stay unresolved;
 an empty resource name never binds an unnamed parameter. Declared acquisition
 and release effects must follow from that body; a declaration alone cannot
-supply ownership for a body that does nothing. Unknown effects,
+supply ownership for a body that does nothing. Function capability assumptions
+retain assertion tags in both annotation modes and become requirements, never
+acquisitions. Statement assumptions bind their actual typed AST argument at
+the source point, including arguments forwarded through nested macros.
+Missing or ambiguous argument evidence stays unresolved. Unknown effects,
 recursive resource summaries, ambiguous resource aliases and missing bodies
 retain unresolved obligations. Read-only local pointer aliases retain the original resource address when
 Clang proves their initializer dominates every use. Mutation, address escape,

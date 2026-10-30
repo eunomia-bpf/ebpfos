@@ -44,6 +44,8 @@ inline J::Array declaredResources(const FunctionDecl *function) {
   if(auto *a=dyn_cast<AcquireCapabilityAttr>(attr)) {semantic=true;for(auto *e:a->args())add("acquire",a->isShared(),value(c,e,function),"clang capability");}
   if(auto *a=dyn_cast<ReleaseCapabilityAttr>(attr)) {semantic=true;for(auto *e:a->args())add("release",a->isShared(),value(c,e,function),"clang capability");}
   if(auto *a=dyn_cast<RequiresCapabilityAttr>(attr)) {semantic=true;for(auto *e:a->args())add("require",a->isShared(),value(c,e,function),"clang capability");}
+  // A source assumption needs its caller's capability; it cannot acquire it.
+  if(auto *a=dyn_cast<AssertCapabilityAttr>(attr)) {semantic=true;for(auto *e:a->args())add("require",a->isShared(),value(c,e,function),"clang capability assertion");}
   if(auto *a=dyn_cast<LocksExcludedAttr>(attr)) {semantic=true;for(auto *e:a->args())add("exclude",false,value(c,e,function),"clang capability");}
   if(auto *a=dyn_cast<TryAcquireCapabilityAttr>(attr)) {
    semantic=true;
@@ -53,11 +55,12 @@ inline J::Array declaredResources(const FunctionDecl *function) {
  }
  if(!semantic)for(auto *attr:function->specific_attrs<BTFDeclTagAttr>()) {
   auto tag=attr->getBTFDeclTag();
-  for(auto operation:{"acquire","acquire_shared","release","release_shared","require","require_shared","exclude","try_acquire","try_acquire_shared"}) {
+  for(auto operation:{"acquire","acquire_shared","release","release_shared","require","require_shared","assert","assert_shared","exclude","try_acquire","try_acquire_shared"}) {
    std::string prefix="context_"+std::string(operation)+":";
    if(!tag.starts_with(prefix))continue;
    auto expression=tag.drop_front(prefix.size());
    llvm::StringRef normalized=operation;bool shared=normalized.consume_back("_shared");
+   if(normalized=="assert")normalized="require";
    if(normalized=="try_acquire") {
     effects.push_back(J::Object{{"operation","unresolved"},{"shared",shared},{"reason","conditional context tag requires return-path binding"},{"annotation",tag.str()}});
    } else {
