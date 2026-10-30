@@ -155,3 +155,13 @@ utc,stage,pattern,enabled,native,actual,match,status,raw
 2026-10-30T06:24:35.980090+00:00,aot-boot,5,0,1,1,1,rc=0,results/asm/aot-boot-annotations
 2026-10-30T06:24:35.980093+00:00,aot-boot,5,1,2,2,1,rc=0,results/asm/aot-boot-annotations
 2026-10-30T06:24:35.980096+00:00,aot-boot,5,0,3,3,1,rc=0,results/asm/aot-boot-annotations
+2026-10-30T07:05:22.229239+00:00,runtime,0,0,11,11,1,rc=0;unload=0,results/asm/current-libbpf-runtime
+2026-10-30T07:05:22.229297+00:00,runtime,0,1,22,22,1,rc=0;unload=0,results/asm/current-libbpf-runtime
+2026-10-30T07:05:22.229305+00:00,runtime,0,0,11,11,1,rc=0;unload=0,results/asm/current-libbpf-runtime
+2026-10-30T07:05:22.229311+00:00,runtime,1,0,2,2,1,rc=0;unload=0,results/asm/current-libbpf-runtime
+2026-10-30T07:05:22.229316+00:00,runtime,2,0,64,64,1,rc=0;unload=0,results/asm/current-libbpf-runtime
+2026-10-30T07:05:22.229320+00:00,runtime,3,0,0,0,1,rc=0;unload=0,results/asm/current-libbpf-runtime
+2026-10-30T07:05:22.229330+00:00,runtime,4,0,18446744073709551602,4294967282,1,rc=0;unload=0,results/asm/current-libbpf-runtime
+2026-10-30T07:05:22.229338+00:00,runtime,5,0,1,1,1,rc=0;unload=0,results/asm/current-libbpf-runtime
+2026-10-30T07:05:22.229342+00:00,runtime,5,1,2,2,1,rc=0;unload=0,results/asm/current-libbpf-runtime
+2026-10-30T07:05:22.229347+00:00,runtime,5,0,3,3,1,rc=0;unload=0,results/asm/current-libbpf-runtime

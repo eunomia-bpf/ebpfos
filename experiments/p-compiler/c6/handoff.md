@@ -2,9 +2,9 @@
 
 COMPILER owns the combined INLINEASM and ASMJIT work. The current producer is
 `/workspaces/asm-inputs/build/bpf-codegen`; its source input is
-`/workspaces/asm-inputs/compiler-source`. The upstream LLVM patch pipeline
+`/workspaces/asm-inputs/build/native-BPF`. The upstream LLVM patch pipeline
 includes the same native-sequence rule, coordinated operand alternatives and
-high-byte/legacy register classes. Empty architectural-register alternatives
+scalar accumulator, high-byte and legacy register classes. Empty architectural-register alternatives
 are marked before BPF instruction selection.
 
 The version-1 [format](../../../runtime/link/native-sequence.md) is unchanged.

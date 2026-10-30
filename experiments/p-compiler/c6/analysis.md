@@ -44,9 +44,18 @@ flag outputs are captured on every exit. Existing KOperation and BPF-assembly
 producers keep their existing forms; empty compiler barriers need no bytes.
 
 COMPILER adds coordinated constraint-column selection using actual immediate ranges,
-and LLVM register classes for x86 high-byte and legacy registers. Empty asm
+and LLVM register classes for scalar accumulator choices, x86 high-byte and
+legacy registers. Scalar `A` permits RAX or RDX while retaining ties and the
+original width. Empty asm
 with architectural-register alternatives also reaches native preparation.
 There is no function list or instruction-pattern table.
+
+Expected native-assembly rejections now use LLVM normal fatal-error reporting.
+The existing codegen driver retains their full diagnostic and returns its
+body-emission status to the shared emitter. The caller removes partial
+objects and can continue with other functions. Internal crashes and output
+failures retain their distinct outcomes. This repairs the observed SIGABRT
+that the shared pipeline correctly treated as a pipeline error.
 
 The inherited x86 JIT emits the bytes and preserves its scratch registers in
 reserved frame slots. Runtime section handling uses Linux's shared module
@@ -80,7 +89,13 @@ without requiring a symbol table. This rule covers native and compiled inputs.
 | Malformed relocation control | JIT rejects with its explicit RELA diagnostic | Same boot run, `reject.kernel.gz` |
 | Non-allocated annotation regression | Old merger drops `.discard.reachable`; repaired exports retain it through objtool and real KVM AOT loading | `results/asm/nonalloc-before.log`, annotation runs above |
 | Shared host failures from the earlier full test | Focused retry passes against current shared sources | `results/asm/shared-host-retry.log` |
-| Full `make test` | Invoked through the repository test lock; pending, no pass claimed | `results/asm/make-test-annotations.log` |
+| Pinned upstream patch pipeline | Clean configuration and build pass in the existing build directory | `results/asm/fresh-patch-configure.log`, `fresh-patch-build.log` |
+| Scalar accumulator constraint | Old backend rejects valid source; fixed bindings and native comparison pass | `results/asm/accumulator-choice-before.log`, `accumulator-unit.log`, `accumulator-kvm-corrected/run/` |
+| Assembly rejection outcome and next-function emission | Raw rejection retained, body-error status returned, partial output removed and following function emitted | `results/asm/native-rejection-before.json`, `native-rejection-unit.log` |
+| Current producer and complete shared-C comparison | Matches native in KVM | `results/asm/native-rejection-kvm/run/` |
+| Current shared libbpf loader | Runtime control and automatic object loading pass | `results/asm/current-libbpf-runtime/run/` |
+| Affected compiler, saved-metadata CLI and no-padding layout controls | Pass against current shared sources | `results/asm/shared-compiler-retry.log`, `frontier-import-retry.log`, `epoch-no-padding-retry.log` |
+| Full `make test` | Failed on shared libbpf builds and integration regressions; full retry invoked, no pass claimed | `results/asm/make-test-continue.log`, `make-test-repaired.log` |
 
 The retained predecessor boot failure (`results/asmjit/aot-boot-09/`) exposed
 custom NOBITS storage outside the native kernel reservation. The native oracle
@@ -90,7 +105,27 @@ input, bitcode and stripped BTF objects remain in the raw logs and receive no
 execution credit. Earlier full runs retained imports of concurrently removed scheduling code
 or failed shared host tests. The latter failures pass a focused retry against
 current sources. The earlier compiler test log has no complete final result;
-the current full invocation remains pending.
+the completed full invocation failed. It encountered an unused libbpf helper
+after another lane removed its final caller. That helper has since been
+removed in the shared tree; focused compiler retries establish the current
+result separately. It also exposed a dangling import and obsolete test during
+coordinator-approved preflight retirement (CONFORM-028). The saved-table
+readers now live in their existing consumer, with the retired CLI test
+removed; its focused CLI test passes. The native layout-package control now
+checks that no synthetic padding or reservation globals are added, instead
+of invoking the retired reservation CLI. Its focused equivalence tests pass.
+A broader host retry still reports shared storage, measurement recovery and
+removed-entry interface expectations; it is retained in
+`results/asm/shared-host-current-retry.log`. The subsequent no-padding and
+current native-callback retries pass (`epoch-no-padding-retry.log` and
+`current-callback-retry.log`); storage and measurement recovery failures
+remain outside this compiler step. A new full invocation is queued through
+the shared Makefile lock. An earlier queued invocation left no final result.
+
+The initial accumulator pressure control overlapped the operand register with
+a clobber and produced an unusable native result. The corrected shared C
+control uses non-overlapping constraints. Object tests still exercise each
+permitted register. Only the corrected KVM run receives comparison credit.
 
 ## Limits
 
@@ -113,6 +148,10 @@ The generic producer, JIT and AOT route execute the focused inline-assembly
 controls, including built-in boot execution and runtime patching. Compiler commits `9b02ccc74d`, `11802b0fb6` and `644205f471` are on local
 main. Kernel lifecycle/rejection companion `a99cb0d7e57b` is committed locally.
 The parent gitlink remains pinned until that kernel commit can be pushed.
+Additional compiler rule `1ece8a2b12` carries scalar accumulator constraints;
+`b8f9acb0a3` repairs the assembly-rejection outcome. Integration commits
+`4f533ca2b4` and `8664eea9a4` repair the approved preflight/padding retirement
+controls without adding a runtime path.
 Full repository verification remains pending. Pull cannot rebase across the
 shared dirty checkout, and both pushes fail because GitHub credentials are
 unavailable; raw failures are in `results/asm/*pull*.log` and `*push*.log`.

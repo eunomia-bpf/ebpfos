@@ -13,7 +13,7 @@
   "shared_fixture": "runtime/tests/fixtures/memory_move.h",
   "unit_command": "python3 -c \"from tests.compiler.run_case import run; run('tools/componentizer/idioms/test_memory_loops.py', ['--plugin','/workspaces/asm-inputs/build/memory-loops/memory.so'])\"",
   "kvm_command": "WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/asm-inputs/build/bpf-codegen MEMORY_MOVE_PLUGIN=/workspaces/asm-inputs/build/memory-loops/memory.so MEMORY_MOVE_KERNEL_BUILD=/workspaces/asmjit-inputs/build /workspaces/u-inputs/test-venv/bin/python -m pytest -q --guest runtime/tests/test_memory_move_kvm.py --kernel-image=/workspaces/inlineasm-inputs/transport/bzImage --guest-results=results/compiler-memory-move/kvm --basetemp=/workspaces/asm-inputs/build/memory-move-kvm",
-  "make_test": "Invoked before these commits; pending through repository test lock. results/asm/make-test-annotations.log. No full pass claimed.",
+  "make_test": "Completed run failed on shared libbpf/integration regressions (results/asm/make-test-continue.log). Current memory-loop compiler test retry passes (results/asm/shared-compiler-retry.log). Full retry invoked through shared lock (results/asm/make-test-repaired.log); no full pass claimed.",
   "status": "Focused host and real KVM controls pass; full repository validation and publication pending.",
   "coverage": "MEASURE owns configured-image acceptance. No coverage measurement or gain claimed."
 }

@@ -34,7 +34,8 @@ include guard bytes. [config.json](config.json) records commands and inputs;
 | Existing loop regression helper, extended for constants and overlap | Host semantics and final BPF emission pass | `unit.log` |
 | Native versus trusted JIT, constant and dynamic moves | Pass; complete allocation matches | `kvm/run/check.stdout.gz` |
 | Module load, guest execution and unload | Pass | `kvm/run/*.rc.gz` |
-| Full `make test` | Invoked; still pending through the repository test lock | `results/asm/make-test-annotations.log` |
+| Current memory-loop compiler test retry | Pass | `results/asm/shared-compiler-retry.log` |
+| Full `make test` | Shared libbpf/integration failures retained; full retry invoked | `results/asm/make-test-continue.log`, `make-test-repaired.log` |
 
 An initial module setup failed because Linux's `noinline` macro expanded
 inside the fixture attribute spelling. Using the standard underscored
