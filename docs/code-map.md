@@ -2912,7 +2912,7 @@ All consumers can use GuestProcess for process lifetime control or guest() for s
 
 | Module | Path | Job |
 |---|---|---|
-| __init__.py | [tools/kvm_guest/__init__.py](../tools/kvm_guest/__init__.py) | Build guest initramfs, launch QEMU, collect serial and exported files, and adapt pytest through the same guest path. |
+| __init__.py | [tools/kvm_guest/__init__.py](../tools/kvm_guest/__init__.py) | Stage guest inputs in initramfs or a read-only virtio disk, launch QEMU, collect output and share pytest cleanup. |
 | __main__.py | [tools/kvm_guest/__main__.py](../tools/kvm_guest/__main__.py) | Launch a bounded guest: python3 -m tools.kvm_guest. |
 | export.c | [tools/kvm_guest/export.c](../tools/kvm_guest/export.c) | Export the guest output archive through the shared memory transport. |
 | memory.py | [tools/kvm_guest/memory.py](../tools/kvm_guest/memory.py) | Transport guest output through QEMU memory, retain shared serial framing after a RAM export failure, and supervise the existing guest process. |

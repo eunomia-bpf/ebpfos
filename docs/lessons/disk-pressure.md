@@ -1,5 +1,15 @@
 # Shared disk filled with duplicate inputs and raw runs
 
+The [rung-1 source input transport](../../experiments/aot/a3d/rung1/source-inputs/analysis.md)
+finds a separate boot-input limit: QEMU rejects the complete BPF input initrd
+before Linux starts. The shared guest loader now stages AOT inputs on a
+read-only virtio disk and identifies it by serial. The first large extraction
+then reaches tmpfs's default root quota; a ramfs temporary root avoids that
+quota. Focused host and KVM controls preserve input bytes and permissions,
+serial-identified device contents and successful staging cleanup. These launch
+failures supply no compiler or JIT verdict. The complete-source retry remains
+pending, and its inputs still need to fit available guest RAM.
+
 The W2 completion census reached the offline cache budget while compiler
 workers were still producing results. Cache-write failures occupied the
 worker queue and no further completed rows appeared. Cache capacity now

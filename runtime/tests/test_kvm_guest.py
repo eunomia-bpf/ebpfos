@@ -213,3 +213,36 @@ class GuestOutputTransport(unittest.TestCase):
             with patch.dict(os.environ, {'KVM_EXPORT_TRANSPORT': 'compare'}):
                 self.assertEqual(guest_export(archive=archive).count(
                     'echo RT_COMPONENT_RESULTS_BEGIN'), 1)
+
+
+class GuestInputFiles(unittest.TestCase):
+    def test_both_input_forms_preserve_all_file_bytes_and_permissions(self):
+        import tarfile
+        from tools.kvm_guest import stage_inputs
+        with tempfile.TemporaryDirectory(dir='/var/tmp') as tmp:
+            root = Path(tmp)
+            source = root/'source'
+            source.write_bytes(bytes(range(256))*1024)
+            alias = root/'alias'
+            alias.symlink_to(source)
+            files = {'nested/payload with spaces': alias, 'other': source}
+            for block in (False, True):
+                fs = root/str(block)/'fs'
+                fs.mkdir(parents=True)
+                script, args = stage_inputs(fs, files, block=block)
+                if block:
+                    with tarfile.open(fs.parent/'inputs.tar') as archive:
+                        self.assertEqual(set(archive.getnames()), set(files))
+                        for name, path in files.items():
+                            member = archive.getmember(name)
+                            self.assertTrue(member.isfile())
+                            self.assertEqual(member.mode, 0o755)
+                            self.assertEqual(archive.extractfile(member).read(), path.read_bytes())
+                    self.assertFalse((fs/'other').exists())
+                    self.assertIn('ebpfos-inputs', script)
+                    self.assertIn('"read-only": true', args[1])
+                else:
+                    self.assertEqual((script, args), ('', []))
+                    for name, path in files.items():
+                        self.assertEqual((fs/name).read_bytes(), path.read_bytes())
+                        self.assertEqual((fs/name).stat().st_mode & 0o777, 0o755)

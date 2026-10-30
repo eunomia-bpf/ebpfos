@@ -175,7 +175,7 @@ def main():
         with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir='/var/tmp') as temporary:
             guest(Path(temporary), args.run, args.kernel_image, files, launch, 'run',
                   memory_mib=args.memory_mib, timeout_seconds=args.timeout_seconds,
-                  retire_staging=True)
+                  retire_staging=True, block_inputs=True)
         timing['guest_seconds'] = time.monotonic() - before
     before = time.monotonic()
     manifest = collect(args.run, args.output, args.native, args.objtool, args.config,

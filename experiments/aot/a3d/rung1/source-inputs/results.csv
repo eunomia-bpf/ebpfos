@@ -1,0 +1,8 @@
+case,result,raw
+whole_initrd,launch failure before Linux: QEMU initrd size limit,results/rung1-minimal/full-source-aligned-kvm
+host_staging,pass: complete bytes aliases permissions and names in both input forms,results/rung1-minimal/block-inputs-focused-unit.log
+first_disk_probe,payload matches; oracle assertion used an incorrect disk-letter assumption,results/rung1-minimal/block-inputs-kvm
+serial_disk_probe,pass: payload and serial-identified oracle data match; staging retired,results/rung1-minimal/block-inputs-kvm-fixed
+whole_tmpfs,launch reaches Linux extraction then hits root quota,results/rung1-minimal/full-source-block-kvm
+ramfs_disk_probe,pass: ramfs root input bytes oracle disk and cleanup,results/rung1-minimal/block-inputs-ramfs-kvm
+whole_ramfs,in progress: complete source input with no selection,results/rung1-minimal/full-source-ramfs-kvm

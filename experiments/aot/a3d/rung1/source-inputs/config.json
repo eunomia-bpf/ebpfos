@@ -1,0 +1,23 @@
+{
+  "question": "Can the shared KVM launcher deliver all input bytes through a read-only virtio disk and retire its staging?",
+  "kernel_image": "/workspaces/IMAGE-inputs/export-guest/native.bzImage",
+  "kernel_config": "../startup-source/kernel.config",
+  "kernel_source_base": "ea90a38f04a0c4ba64b53e93e6501d4cf06a4474",
+  "kernel_repairs": [
+    "3de8424eaba44ed3d87d0559bbe3b6fc0a51f2b0",
+    "144c4299d070f54707fdc2e19041ca7a67c30684",
+    "d3a60bf5c431110e70ac1366fad6ef91e486ccc9",
+    "e2492c6ad9263bbab050aa865aba4a2597b275c6",
+    "75dc2045cd950d5ceffa1ad4571e42478aa4fcbe"
+  ],
+  "guest": "KVM with static BusyBox; existing virtio block driver and sysfs; temporary ramfs root",
+  "input_recipe": "bytes(range(256))*65536, a filename containing spaces, a separate serial-identified oracle disk",
+  "unit": "results/rung1-minimal/block-inputs-focused-unit.log",
+  "kvm": "results/rung1-minimal/block-inputs-ramfs-kvm",
+  "full_source_files": "/var/tmp/IMAGE/full-closed/export/files.json",
+  "full_source_ram_mib": 12288,
+  "full_source_attempt": "results/rung1-minimal/full-source-ramfs-kvm",
+  "scope": "Input transport; full-source verifier/JIT export and AOT boot remain pending",
+  "native_kernel_setup": "../startup-source/config.json",
+  "source_note": "Retained modified kernel source and shared native section producer; earlier setup records their working-tree context. This is not a clean pinned kernel snapshot."
+}

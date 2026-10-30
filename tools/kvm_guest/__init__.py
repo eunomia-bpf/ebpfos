@@ -154,13 +154,54 @@ fi
         archive, None if transport=='compare' else 'RT_COMPONENT_RESULTS')
 
 
-def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=1800,retire_staging=False,on_serial=None,require_tsc=True,cpus=4):
+def stage_inputs(fs, files, *, block=False):
+    """Stage all files in the rootfs or on a read-only virtio disk."""
+    fs = Path(fs)
+    if not block:
+        for name, source in files.items():
+            (fs/name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, fs/name)
+            (fs/name).chmod(0o755)
+        return '', []
+    archive = fs.parent/'inputs.tar'
+    with tarfile.open(archive, 'w', dereference=True) as output:
+        for name, source in files.items():
+            info = output.gettarinfo(str(source), arcname=name)
+            info.mode = 0o755
+            with Path(source).open('rb') as stream:
+                output.addfile(info, stream)
+    # Locate this disk by its virtio serial; Linux assigns device names.
+    script = r'''rt_input_device=
+for rt_input_block in /sys/class/block/*; do
+ [ -r "$rt_input_block/serial" ] || continue
+ read -r rt_input_serial < "$rt_input_block/serial"
+ if [ "$rt_input_serial" = ebpfos-inputs ]; then
+  rt_input_device=/dev/${rt_input_block##*/}
+  break
+ fi
+done
+if [ -z "$rt_input_device" ]; then
+ echo "guest input disk is unavailable"
+ /bin/busybox poweroff -f
+ exit 1
+fi
+if ! /bin/busybox tar -xf "$rt_input_device" -C /; then
+ echo "guest input archive extraction failed"
+ /bin/busybox poweroff -f
+ exit 1
+fi
+'''
+    drive = {'driver': 'raw', 'node-name': 'ebpfos-inputs', 'read-only': True,
+             'file': {'driver': 'file', 'filename': str(archive), 'read-only': True}}
+    return script, ['-blockdev', json.dumps(drive), '-device',
+                    'virtio-blk-pci,drive=ebpfos-inputs,serial=ebpfos-inputs']
+
+
+def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=1800,retire_staging=False,on_serial=None,require_tsc=True,cpus=4,block_inputs=False):
     fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
     for name in ['bin','dev','proc','sys','output','trace','tmp']:(fs/name).mkdir()
     shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
-    for name,source in files.items():
-        (fs/name).parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(source,fs/name);(fs/name).chmod(0o755)
+    input_script, input_args = stage_inputs(fs, files, block=block_inputs)
     clock_wait = '''
 # TSC calibration may still be completing when PID1 starts.
 attempt=0
@@ -186,7 +227,7 @@ fi
 /bin/busybox mount -t proc proc /proc
 /bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox dmesg -n 1
-'''+clock_wait+'''
+'''+clock_wait+input_script+'''
 /bin/busybox cat /proc/cmdline > /output/cmdline
 /bin/busybox cat /sys/devices/system/clocksource/clocksource0/current_clocksource > /output/clock-before
 '''+controller+'''
@@ -208,8 +249,9 @@ echo RT_COMPONENT_COMPLETE
         stream.write(archive.stdout)
     # Both arms use the same explicit clock contract. Check actual before/after
     # readbacks as well; forcing a clock is not a cross-CPU synchronization proof.
-    args=['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp',str(cpus),'-m',str(memory_mib),'-kernel',str(image),'-initrd',str(initrd),'-append','console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init'+(' '+kernel_args if kernel_args else ''),'-nographic','-no-reboot']
+    args=['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp',str(cpus),'-m',str(memory_mib),'-kernel',str(image),'-initrd',str(initrd),'-append','console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init'+(' rootfstype=ramfs' if block_inputs else '')+(' '+kernel_args if kernel_args else ''),'-nographic','-no-reboot']
     args.extend(map(str,extra_qemu_args))
+    args.extend(input_args)
     packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image_sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode())
     serial=fs.parent/'serial.log'
     with serial.open('wb') as stream:
@@ -255,6 +297,8 @@ echo RT_COMPONENT_COMPLETE
         shutil.rmtree(fs)
         initrd.unlink()
         serial.unlink()
+        if block_inputs:
+            (fs.parent/'inputs.tar').unlink()
 
 
 
