@@ -32,26 +32,19 @@ No new KOperation is written. The same whole-function rule applies to every othe
 
 ## Implemented ABI subset
 
-The INTEGER calling convention preserves six native argument registers, stack
-arguments, by-value records and results in R0 and, when occupied, R3. Logical
-BTF retains the original source types; padding alone does not create a result
-register. The sixth argument uses BPF register 12, mapped directly to x86 R9.
-MEMORY results use the original caller-owned hidden result buffer. Verification
-keeps local, incoming, outgoing and result areas distinct; the complete scalar
-output and each pointer result word are checked at global return.
-
-Pointer record arguments retain their nonnull, span, address-space and access
-contracts. Independently verified globals can return pointer fields backed by
-checked permanent native read-only storage, in registers or a hidden buffer.
-Native kfunc/callx record results get nullable untrusted field types from the
-prototype, with no inferred ownership or stable lifetime. Their probe reads
-record option A; indirect calls also record option C. These weaker fields
-cannot satisfy a permanent read-only global-result contract.
-
-The production LLVM BPF target and native BTF encoder preserve the x86 storage
-layout. Entry links bind these globals directly at native symbols, without an
-executable ABI adapter. Scalar tracing trampolines remain excluded from native
-stack and MEMORY-result layouts. SSE values and unsupported field contracts
-remain whole native functions. The [C4 results](../../experiments/p-compiler/results.csv)
-are focused ABI evidence, not a Linux-source admission count; WK owns the
-milestone whole-image census.
+The October 28 INTEGER record-result rule supports x86-64 C records up to
+16 bytes from compiled globals, native kfuncs and field-typed indirect calls.
+It preserves logical BTF record types and the frontend's existing integer
+results in R0 and, when occupied, R3. Each result word has unknown scalar bits,
+with no pointer capability or inferred field/boolean range. Padding alone does
+not create a return register. Pointer-bearing records and SSE values remain outside the scalar-record rule.
+Integer MEMORY results use a caller-owned hidden result buffer; ordinary global
+verification requires the complete scalar output before returning its address.
+The sixth native argument uses BPF register 12, mapped directly to x86 R9.
+Native stack arguments, integer by-value records and hidden result buffers now
+use ordinary global contracts and the original native stack layout. The existing
+entry link binds these globals directly at native symbols, with the same logical
+BTF value types and no executable ABI adapter. The verifier
+keeps local, incoming, outgoing and result areas distinct. Native kfunc/callx
+boundaries with stack-passed values and pointer-bearing value contracts remain
+C4 work; these focused executions are not a Linux-source admission claim.

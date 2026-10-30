@@ -48,7 +48,7 @@ Each guarantee below is obtained by static checks, with no run-time checks.
 
 An operational semantics with:
 - components, each with its dependencies, provided entry points and owned state;
-- unbound versions, selection rules and cached operation decisions;
+- versions and their binding scopes;
 - link transactions, each with an inverse;
 - logical operations with explicit boundaries;
 - unmediated memory access;
@@ -57,7 +57,7 @@ An operational semantics with:
 ## Proof method
 
 1. **Local two-version obligations.** A version is checked only against the version it runs beside or replaces:
-   - **Shared invariants.** Each version preserves the other's representation invariant on every shared key it writes. This is a two-version rely-guarantee. Source/BTF scalar contracts now check matching layouts, field meanings and entry protocols, with every store inside both peers' intervals; the intervals may differ when the original invariant statically implies each new peer's entry invariant (`Core/StateContract.lean`, `runtime/link/state_contract.md`); separate component fragments naming one object are checked together against its original; complete writers, initial state and original locking/lifetime remain explicit owner obligations.
+   - **Shared invariants.** Each version preserves the other's representation invariant on every shared key it writes. This is a two-version rely-guarantee.
    - **Effects.** On shared keys, the two versions' effects are identical or they commute. Otherwise the effects are confined to keys the version owns.
    - **Backward compatibility.** Every state the new version can write is one the old version accepts, so rollback can resume from it.
    - **Boundaries and retirement.** Switching happens only at operation boundaries. Binding follows objects. Old code is retired only after quiescence.
@@ -73,7 +73,7 @@ Verified, trusted and native components coexist.
 
 ## Checkability
 
-Every obligation is checked automatically on real code at link or deploy time. In eBPFOS the verifier and the link-time checks discharge them. Execution-context certificates now check declared entry contexts and lock, IRQ, RCU, reference and sleeping obligations over complete supplied CFGs; the Lean call-stack theorem proves typed calls respect those contexts. Actual entry typing, source coverage, resource identities and opaque Native effects remain producer obligations (`Core/ContextTyping.lean`, `runtime/link/context_contract.md`).
+Every obligation is checked automatically on real code at link or deploy time. In eBPFOS the verifier and the link-time checks discharge them.
 
 ## Instances
 
@@ -103,7 +103,7 @@ Where the kernel departs from Cordis's assumptions, and how each departure is ha
 1. **No mediating context.** Keys are taken statically: the owned types and the entry points. Effects come from the source effects analysis, and writes are confined to owned types.
 2. **Steps are not atomic.** Each logical operation is made atomic with respect to version changes in three ways:
    - a task changes version only at its syscall boundary;
-   - an object invalidates its cached decision only when no operation is in flight;
+   - an object keeps its binding from creation;
    - old code stays until the stack check retires it.
 3. **Versions entangled on the same objects.** Versions follow objects. For global state and shared helpers, the effects must be identical or commute, or co-running is refused.
 4. **Data effects cannot be reversed.** Objects keep their layout and code until they are freed (draining). Data written into shared objects must satisfy the original's contract.

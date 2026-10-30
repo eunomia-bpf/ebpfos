@@ -25,8 +25,8 @@ version. [Program tiers](staged-plan.md#program-tiers) apply to the members.
 The BPF object packaging and entry link are defined once in
 [linking.md](linking.md).
 
-Users can list components, load an unbound version, select it with a verified
-rule over operation context, update the rule atomically, and migrate its
+Users can list components, load a version, link or unlink it, bind it globally
+or to a cgroup or newly created object, update it atomically, and migrate its
 owned layouts. A transaction covers its entry points and table bindings. A
 new version of a shared member republishes every component holding it in one L1 transaction.
 Its closure must be complete or bound to declared native code; co-running
