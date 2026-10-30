@@ -1,0 +1,37 @@
+{
+  "question": "Do tracing components reach stock verification under their original attach, native arguments and sleepability through individual, clone, bundled and AOT paths?",
+  "raw": "results/verifier-sleepable-load-contexts",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/sleepable-load-context-inputs",
+  "kernel_baseline": {
+    "path": "/workspaces/VERIFIER-inputs/build/bzImage",
+    "sha256": "16cced0fbf283298d7e4c983ad2393cbcbebab1aa83963daccc67e9fc7b383ab",
+    "identity": "Retained VERIFY3 Linux 7.1.8 #5 Oct 30 01:49:41 UTC"
+  },
+  "kernel_candidate": {
+    "path": "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+    "sha256": "21f07d3ece4d768a43c330101c875f8ff504c091a05c1be5dc1bc5f8ad59a036",
+    "config_sha256": "5a69467edc550a36cba3b77488c7b86be084838eb99f37d50fbed1c2bc651109",
+    "identity": "Linux 7.1.8+ #1 Oct 30 23:49:00 UTC",
+    "source_base": "362eeba9dd2771ff23efb4a52736346afb2e5337",
+    "owned_commit": "a8955285e190d194ac0eb66dbd376fbc976d3981",
+    "source_limits": "Shared checkout also had peer linker/verifier edits; retained candidate-source.patch records them. Image is not claimed to be solely the owned commit. Candidate LTO_NONE differs from retained baseline Clang full LTO."
+  },
+  "kernel_build": "make -C kernel O=/workspaces/VERIFIER-inputs/build LLVM=-18 PAHOLE=/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole -j2 bzImage",
+  "python": "/workspaces/verify3-inputs/test-venv/bin/python",
+  "unit": "/workspaces/verify3-inputs/test-venv/bin/python -m pytest -q --noconftest --basetemp=/var/tmp/verifier-sleepable-parity-unit-checked runtime/tests/test_program_context.py",
+  "kvm": "/workspaces/verify3-inputs/test-venv/bin/python -m pytest -q --guest --kernel-image=/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage --guest-results=results/verifier-sleepable-load-contexts/kvm-final --basetemp=/var/tmp/verifier-sleepable-parity-final runtime/tests/test_program_context_kvm.py",
+  "guest": "Existing real KVM guest runner, x86-64, 2048 MiB; raw kernel identity retained by guest runner",
+  "scope": "Individual/component/AOT load and clone contracts; syscall fixture executes. Tracing and replacement bodies never attached or executed; no AOT execution or whole-image parity claim.",
+  "final_evidence": [
+    "kernel-build.log",
+    "kernel-build-incremental.log",
+    "unit-checked.log",
+    "kvm-final.log",
+    "kvm-final/"
+  ],
+  "setup_failures": [
+    "ptview image lacks current AOT request fields; original fixture export failed E2BIG before switching to compatible retained VERIFY3 image.",
+    "System Python lacks pytest in unit-final.log and kvm-candidate.log; final runs use existing test environment."
+  ]
+}

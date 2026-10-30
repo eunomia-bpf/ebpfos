@@ -1,0 +1,12 @@
+check,verdict,seconds,evidence
+original-unit,pass,0.39,results/verifier-sleepable-load-contexts/unit-before.log
+original-kvm-ptview,setup-AOT-API-mismatch-E2BIG,11.17,results/verifier-sleepable-load-contexts/kvm-before.log
+original-kvm-compatible,pass,11.09,results/verifier-sleepable-load-contexts/kvm-before-verify3.log
+extended-kvm-baseline,expected-component-EINVAL-empty-verifier,12.60,results/verifier-sleepable-load-contexts/kvm.log
+paired-stock-component-baseline,stock-pass-component-EINVAL,12.50,results/verifier-sleepable-load-contexts/kvm-before-stock.log
+candidate-kernel-build,pass,,results/verifier-sleepable-load-contexts/kernel-build.log
+candidate-kernel-incremental,pass,,results/verifier-sleepable-load-contexts/kernel-build-incremental.log
+unit-system-python,setup-pytest-unavailable,,results/verifier-sleepable-load-contexts/unit-final.log
+kvm-system-python,setup-pytest-unavailable,,results/verifier-sleepable-load-contexts/kvm-candidate.log
+final-focused-unit,pass,0.42,results/verifier-sleepable-load-contexts/unit-checked.log
+final-focused-kvm,pass,19.88,results/verifier-sleepable-load-contexts/kvm-final.log

@@ -3199,8 +3199,8 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | preserved_snapshot_check.c | [runtime/tests/preserved_snapshot_check.c](../runtime/tests/preserved_snapshot_check.c) | Host diagnostic: the excluded region is inaccessible throughout the epoch. |
 | primitive_readers.bpf.c | [runtime/tests/primitive_readers.bpf.c](../runtime/tests/primitive_readers.bpf.c) | Implement primitive readers BPF in tests. |
 | primitive_readers_check.c | [runtime/tests/primitive_readers_check.c](../runtime/tests/primitive_readers_check.c) | Implement primitive readers check in tests. |
-| program_context.bpf.c | [runtime/tests/program_context.bpf.c](../runtime/tests/program_context.bpf.c) | Declare mixed builtin and native replacement contexts for load controls. |
-| program_context_check.c | [runtime/tests/program_context_check.c](../runtime/tests/program_context_check.c) | Compare individual and bundled load contexts through the production loader and exercise clones. |
+| program_context.bpf.c | [runtime/tests/program_context.bpf.c](../runtime/tests/program_context.bpf.c) | Declare original builtin/native replacement contexts and sleepable-only tracing helper controls. |
+| program_context_check.c | [runtime/tests/program_context_check.c](../runtime/tests/program_context_check.c) | Compare stock, individual and bundled prepared load contracts; exercise clones and missing-sleepability/malformed-metadata controls. |
 | ptview_check.c | [runtime/tests/ptview_check.c](../runtime/tests/ptview_check.c) | Implement ptview check in tests. |
 | ptview_fixture.c | [runtime/tests/ptview_fixture.c](../runtime/tests/ptview_fixture.c) | Test input for tests: ptview fixture. |
 | ptview_fixture.h | [runtime/tests/ptview_fixture.h](../runtime/tests/ptview_fixture.h) | Test input for tests: ptview fixture. |
@@ -3372,8 +3372,8 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_private_layout_users.py | [runtime/tests/test_private_layout_users.py](../runtime/tests/test_private_layout_users.py) | Layout changes publish all private holders without patching the member. |
 | test_private_owned_types.py | [runtime/tests/test_private_owned_types.py](../runtime/tests/test_private_owned_types.py) | A private source allocator keeps its facts in every component object. |
 | test_private_parameter_abi.py | [runtime/tests/test_private_parameter_abi.py](../runtime/tests/test_private_parameter_abi.py) | Extraction preserves IPO's physical arguments and the logical source ABI. |
-| test_program_context.py | [runtime/tests/test_program_context.py](../runtime/tests/test_program_context.py) | Check that callback installation preserves section-defined program contracts. |
-| test_program_context_kvm.py | [runtime/tests/test_program_context_kvm.py](../runtime/tests/test_program_context_kvm.py) | Check matched individual, component and AOT context verdicts in KVM. |
+| test_program_context.py | [runtime/tests/test_program_context.py](../runtime/tests/test_program_context.py) | Check callback installation preserves section-defined contracts, including sleepable tracing. |
+| test_program_context_kvm.py | [runtime/tests/test_program_context_kvm.py](../runtime/tests/test_program_context_kvm.py) | Check matched individual, clone, component and AOT context verdicts with real sleepable-helper and invalid-context rejections in KVM. |
 | test_ptview_kvm.py | [runtime/tests/test_ptview_kvm.py](../runtime/tests/test_ptview_kvm.py) | L8: actual mm mappings, ext4/overlay sharing, inherited work and rollback. |
 | test_readonly_argument_kvm.py | [runtime/tests/test_readonly_argument_kvm.py](../runtime/tests/test_readonly_argument_kvm.py) | Fixed read-only global contracts retain bounds and caller provenance. |
 | test_readonly_chain_kvm.py | [runtime/tests/test_readonly_chain_kvm.py](../runtime/tests/test_readonly_chain_kvm.py) | Preserve checked result lifetimes without promoting borrowed arguments. |

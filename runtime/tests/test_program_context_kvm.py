@@ -32,7 +32,7 @@ def test_program_context(request, tmp_path):
                     '-Wl,--gc-sections', *includes, ROOT/'runtime/aot/image_export.c',
                     library, '-lelf', '-lz', '-lzstd', '-o', exporter], check=True)
     files = {'check': loader, 'image-export': exporter}
-    names = ('task_entry', 'raw_entry', 'typed_entry', 'native_entry')
+    names = ('task_entry', 'raw_entry', 'typed_entry', 'native_entry', 'sleepable_modify', 'sleepable_session')
     for variant in ('good', 'bad'):
         obj = tmp_path/(variant+'.o')
         subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fstack-size-section',
@@ -55,6 +55,17 @@ def test_program_context(request, tmp_path):
             label = variant+'-'+name
             launch += (f'/check single /{variant}.o {name} > /output/{label}.csv 2> /output/{label}.stderr\n'
                        f'mv /output/{name}.verifier /output/{label}.verifier\n')
+        if variant == 'good':
+            for name in ('sleepable_modify', 'sleepable_session'):
+                label = 'stock-'+name
+                launch += (f'/check single /good.o {name} stock > /output/{label}.csv 2> /output/{label}.stderr\n'
+                           f'mv /output/{name}.verifier /output/{label}.verifier\n')
+                label = 'bad-field-'+name
+                launch += (f'/check single /good.o {name} bad-field > /output/{label}.csv 2> /output/{label}.stderr\n'
+                           f'mv /output/{name}.verifier /output/{label}.verifier\n')
+                label = 'no-sleep-'+name
+                launch += (f'/check single /good.o {name} no-sleep > /output/{label}.csv 2> /output/{label}.stderr\n'
+                           f'mv /output/{name}.verifier /output/{label}.verifier\n')
         launch += f'/check bundle /{variant}.tsv > /output/{variant}-bundle.csv 2> /output/{variant}-bundle.stderr\n'
         launch += ''.join(f'mv /output/{name}.verifier /output/{variant}-bundle-{name}.verifier\n' for name in names)
         launch += (f'/image-export /{variant}.tsv /output/{variant}-export '
@@ -82,7 +93,7 @@ def test_program_context(request, tmp_path):
             # Trusted retry adds only its tier flag, retaining the entry context.
             assert int(single[5]) == (int(together[5]) & ~(1 << 11)), (single, together)
             assert single[7] == '1', single
-            invalid = variant == 'bad' and name == 'typed_entry'
+            invalid = variant == 'bad' and name in ('typed_entry', 'sleepable_modify', 'sleepable_session')
             assert (int(single[2]) < 0) == invalid, single
             assert together[2] == '0', together
             assert together[7] == ('1' if invalid else '0'), together
@@ -91,7 +102,23 @@ def test_program_context(request, tmp_path):
             assert exported[target]['load_error'] == '0'
             assert (int(exported[target]['verified_error']) < 0) == invalid
             if invalid:
-                assert 'invalid bpf_context access' in read('bad-bundle-typed_entry.verifier')
+                assert 'invalid bpf_context access' in read('bad-bundle-'+name+'.verifier')
+    for name in ('sleepable_modify', 'sleepable_session'):
+        assert int(bundled[name][5]) & (1 << 4), bundled[name]
+        stock, = [line.split(',') for line in read('stock-'+name+'.csv').splitlines()
+                  if line.startswith('single,')]
+        component, = [line.split(',') for line in read('good-'+name+'.csv').splitlines()
+                      if line.startswith('single,')]
+        assert stock[2]=='0' and stock[3:5]==component[3:5] and stock[6]==component[6], (stock,component)
+        assert int(stock[5])==(int(component[5]) & ~(1 << 10)), (stock,component)
+        rejected, = [line.split(',') for line in read('no-sleep-'+name+'.csv').splitlines()
+                     if line.startswith('single,')]
+        assert int(rejected[2]) < 0 and not (int(rejected[5]) & (1 << 4)), rejected
+        assert 'sleepable helper' in read('no-sleep-'+name+'.verifier')
+        malformed, = [line.split(',') for line in read('bad-field-'+name+'.csv').splitlines()
+                      if line.startswith('single,')]
+        assert int(malformed[2]) == -22, malformed  # Invalid record, not a context-family denial.
+
     # Syscall sleepability must come from libbpf's builtin section callback.
     assert int(bundled['task_entry'][5]) & (1 << 4)
     assert not (int(bundled['native_entry'][5]) & (1 << 4))

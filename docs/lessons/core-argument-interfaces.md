@@ -102,6 +102,17 @@ loader; keep its multi-argument load checks explicit and do not call them
 executed observations. Neither slot preservation nor an attachable name proves
 pointee lifetime, function equivalence or whole-image program-context parity.
 
+The [component sleepability controls](../../experiments/verifier-sleepable-load-contexts/analysis.md)
+expose a separate kernel entry-policy restriction: stock sleepable tracing loads
+passed while identical component loads returned `EINVAL` with empty verifier
+logs. Preserve tracing's original attach and sleepability contracts through the
+ordinary stock checks, including field-metadata eligibility. The existing
+program-context fixture now tests a real sleepable-only helper through clones,
+bundles and AOT export, and retains missing-sleepability, partial-context-read
+and malformed-metadata rejections. These tracing bodies are never attached.
+The older ptview image lacks the current AOT request fields: its export
+`E2BIG` is an image/API setup mismatch, not a context-verifier rejection.
+
 The collection callback also exposed a prepared-image distinction: the older
 frozen epoch image rejected a later `R6` read after the Native prepare call.
 The same BPF objects passed on the newer prepared image after rebuilding the

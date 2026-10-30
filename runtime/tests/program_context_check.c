@@ -7,12 +7,14 @@
 struct observed {
  unsigned type, attach, flags, target;
  unsigned calls;
+ bool no_sleep;
 };
 static int observe(struct bpf_program *program, struct bpf_prog_load_opts *opts, long cookie)
 {
  struct observed *out = (void *)cookie;
+ if (out->no_sleep) opts->prog_flags &= ~BPF_F_SLEEPABLE;
  *out = (struct observed){bpf_program__type(program), opts->expected_attach_type,
-                          opts->prog_flags, opts->attach_btf_id, out->calls + 1};
+                          opts->prog_flags, opts->attach_btf_id, out->calls + 1, out->no_sleep};
  return 0;
 }
 static void write_log(const char *name, const char *log)
@@ -28,7 +30,7 @@ static void execution(int fd, const char *name)
   assert(!bpf_prog_test_run_opts(fd,&opts));assert(opts.retval==42);
  }
 }
-static int single(const char *path, const char *name)
+static int single(const char *path, const char *name, bool no_sleep, bool component, bool bad_field)
 {
  char log[1<<20] = {};
  struct bpf_object *object = bpf_object__open_file(path,NULL);assert(!libbpf_get_error(object));
@@ -39,8 +41,10 @@ static int single(const char *path, const char *name)
   if (keep) selected=program;
  }
  assert(selected);
- struct observed actual = {};
- assert(!bpf_program__set_flags(selected,BPF_F_EBPFOS_COMPONENT));
+ struct observed actual = {.no_sleep=no_sleep};
+ assert(!bpf_program__set_flags(selected,component ? BPF_F_EBPFOS_COMPONENT : 0));
+ struct bpf_ebpfos_field_access invalid_field = {};
+ if (bad_field) assert(!bpf_program__set_ebpfos_field_accesses(selected,&invalid_field,1));
  assert(!bpf_program__set_prepare_load_fn(selected,observe,(long)&actual));
  if (!strcmp(name,"native_entry"))assert(!bpf_program__set_attach_target(selected,0,"nr_running"));
  assert(!bpf_program__set_log_buf(selected,log,sizeof(log)));
@@ -71,7 +75,12 @@ int main(int argc, char **argv)
  assert(argc>=3);setvbuf(stdout,NULL,_IOLBF,0);
  int handler = libbpf_register_prog_handler("component/",BPF_PROG_TYPE_TRACING,BPF_TRACE_REPLACE,NULL);
  assert(handler>=0);
- if (argc==4)return single(argv[2],argv[3]);
+ if (argc==4 || argc==5) {
+  assert(argc==4 || !strcmp(argv[4],"no-sleep") || !strcmp(argv[4],"stock") || !strcmp(argv[4],"bad-field"));
+  return single(argv[2],argv[3],argc==5 && !strcmp(argv[4],"no-sleep"),
+                argc==4 || strcmp(argv[4],"stock"),
+                argc==5 && !strcmp(argv[4],"bad-field"));
+ }
  assert(!strcmp(argv[1],"bundle"));
  /* Do not leave the reference handler shadowing the production handler. */
  assert(!libbpf_unregister_prog_handler(handler));

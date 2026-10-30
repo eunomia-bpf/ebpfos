@@ -39,11 +39,12 @@ int main(int argc, char **argv) {
  assert(!libbpf_get_error(object));
  struct bpf_program *program;
  unsigned types[]={BPF_PROG_TYPE_SYSCALL,BPF_PROG_TYPE_RAW_TRACEPOINT,
+                   BPF_PROG_TYPE_TRACING,BPF_PROG_TYPE_TRACING,
                    BPF_PROG_TYPE_TRACING,BPF_PROG_TYPE_TRACING};
- unsigned attaches[]={0,0,BPF_TRACE_FENTRY,BPF_TRACE_REPLACE};
+ unsigned attaches[]={0,0,BPF_TRACE_FENTRY,BPF_TRACE_REPLACE,BPF_MODIFY_RETURN,BPF_TRACE_FSESSION};
  unsigned i=0;
  bpf_object__for_each_program(program,object) {
-  assert(i<4);
+  assert(i<6);
   assert(bpf_program__type(program)==types[i]);
   assert(bpf_program__expected_attach_type(program)==attaches[i]);
   size_t bytes=bpf_program__insn_cnt(program)*sizeof(struct bpf_insn);
@@ -64,7 +65,7 @@ int main(int argc, char **argv) {
   assert(!memcmp(original,bpf_program__insns(program),bytes));free(original);
   ++i;
  }
- assert(i==4);bpf_object__close(object);
+ assert(i==6);bpf_object__close(object);
  assert(!libbpf_unregister_prog_handler(handler));
 }
 ''')
