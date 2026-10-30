@@ -78,7 +78,7 @@ The standing lanes are IMAGE, COMPILER, VERIFIER, LINK and MEASURE. Temporary ag
 
 | Agent | Problem |
 |---|---|
-| STORAGE | References to kernel globals and statics become relocations; the storage refusal is removed; the AOT image exports symbol addresses for runtime binding |
+| STORAGE | Refusal deletion and generic symbol binding are pushed; current focused unit and KVM runtime/AOT-object controls pass, including anonymous pools. Pushed storage export changes are applied to /workspaces/aotinit-inputs/source. Refresh its native ELF, IR and guest image through the existing build before AOT export; rung-1 AOT kernel boot remains required. Full tests are central under the updated operator rule. Evidence: experiments/p-compiler/storage-symbols/. |
 | SECTION | IR sections survive compiler/BPF/JIT export and linking; full configuration links without a new modpost mismatch. Focused KVM passes; refresh old backend outputs before the full image boot. |
 | COMPILER | Inline assembly integration (C6), then remaining compiler failure classes; storage references belong to STORAGE |
 | VERIFIER | Preserve each function's program type, arguments and sleepability in component loads; then remaining verifier classes and source-derived F8 execution contexts. Focused context, clone and AOT unit/KVM controls and full make test pass; MEASURE's matched parity comparison remains open. |

@@ -1,5 +1,16 @@
 # Canonical inputs disappeared from /tmp
 
+After the October30 workspace volume recovery, STORAGE's uncommitted
+[storage results CSV](../../experiments/p-compiler/storage-symbols/results.csv)
+contained a zero-filled record while its surviving surrounding rows remained
+readable. The damaged bytes are retained under
+`results/storage-symbols/damaged-csv-post-crash.bin`; the lost record supplies
+no experiment outcome. The CSV preserves an explicit damaged-record entry,
+and the anonymous-pool KVM control was rerun into a fresh raw directory.
+Running jobs and empty crash-time logs are not completed results. The
+[storage report](../../experiments/p-compiler/storage-symbols/analysis.md)
+distinguishes the surviving evidence from the interrupted work.
+
 The [October 30 MEASURE native preparation](../../experiments/measure/ladder/analysis.md)
 retains working native ELFs and boot images, but their saved full-LTO modules
 produce source-inventory headers without C-body rows. The completed full

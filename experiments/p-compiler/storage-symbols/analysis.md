@@ -1,0 +1,86 @@
+# Original kernel storage
+
+Can compiled eBPF use the original kernel allocations through ordinary symbol
+references, both when loaded at runtime and when linked back into the native
+object? The focused controls pass. STORAGE remains open until the rung-1 AOT
+kernel boots; the module controls below do not establish that result.
+
+The refusal was removed before the mechanism was landed, in `8db86d52a8`.
+The common storage pass emits external references when a typed native view is
+unavailable. A truly missing symbol reaches the ordinary linker. The common
+native producer retains local ELF symbols for original data, including
+anonymous constants, and preserves native linkage names in debug records.
+Source declaration identity recovers renamed statics. Untyped binding does
+not require equal storage representations or grant a typed memory view.
+
+The existing libbpf loader binds complete ELF names through kallsyms,
+including static data. A separate `storage_global.llvm.743` definition cannot
+compete with the exact public `storage_global` name. Source BTF records retain
+the symbol name through loading; the upstream verifier treats its untyped
+address as a scalar. The existing x86 JIT exports a relocation against that
+name. The final linker resolves it against the original allocation, including
+when that allocation moves. No extra check or helper runs on the reader's
+ordinary call path. The compiler mechanism is pushed in `c502018083`; kernel
+support is pushed in `fc10e2e47`, with exact-name binding in `0980b8f43`.
+
+The setup uses the retained Linux source snapshot based on
+`ea90a38f04a0c4ba64b53e93e6501d4cf06a4474` under
+`/workspaces/STORAGE-inputs/source`, with the storage kernel changes. This is
+not a clean build of current shared kernel HEAD. The single build directory
+is `/workspaces/STORAGE-inputs/build`. Its configuration enables CGROUPS for
+an existing kernel-rule build dependency, EBPFOS, KALLSYMS and KALLSYMS_ALL.
+The kernel records Clang and LLD 18.1.3. The retained modified BPF backend is
+`/workspaces/compile2-inputs/native-word-memory-codegen`.
+[config.json](config.json) records the paths and controls;
+[results.csv](results.csv) records the outcomes. Raw commands, compiler and
+verifier diagnostics, exported ELF objects and guest output remain under
+`results/storage-symbols/`.
+
+The shared fixture header is compiled as native kernel C and eBPF. Its reader
+uses a public global, a renamed file static, a renamed function static,
+per-CPU data, explicitly placed data, a named read-only pool and an anonymous
+string. The native producer preserves the string's original ELF symbol.
+The native driver changes original values between reads, and the runtime
+reader must match native execution. The actual exported JIT body is then
+merged into the original native object, its objtool records are rebuilt,
+and a normal module link moves the data with a preceding data section. A
+separate KVM boot executes that linked body against the native oracle. The
+KVM guests use the host CPU, a BusyBox initramfs, four vCPUs and one GiB of
+memory.
+
+| Control | Result | Evidence under `results/storage-symbols/` |
+|---|---|---|
+| Storage declarations without native type information | BPF emission retains ordinary original-symbol references | `focused-unit.log`, `compiler-final.log` |
+| Renamed statics and unequal untyped representations | Original allocation names recovered without granting a typed view | `focused-unit.log` |
+| Full-LTO original sections and anonymous pools | Native symbols survive; BPF pool names occur in that same native object | `paired-pools-unit.log`, `focused-before-publication.log` |
+| Existing pool regression | Original emitted name and ELF symbol retained; function and data byte comparisons pass | `named-pool-regression-v2.log`, `focused-before-publication.log` |
+| Runtime reader of original allocations, including the anonymous string | Native and trusted eBPF outputs match in KVM | `kvm-before-publication/native-runtime/` |
+| Address-only program | Ordinary verification succeeds; AOT export refers to `storage_global` | `kvm-before-publication/native-runtime/address/` |
+| Reads through untyped addresses | Ordinary verifier rejects the access; trusted execution matches native | `kvm-before-publication/native-runtime/verifier.log.gz` |
+| Missing original storage | The real linker reports an undefined `storage_global` | `kvm-before-publication/missing-native-storage.log.gz` |
+| AOT body linked into its original object with moved data | Module loads and compiled reader matches native in KVM | `kvm-before-publication/aot/`, `kvm-before-publication.log` |
+| Public symbol beside an unrelated LTO-suffixed static | Old lookup falsely reports ambiguity; exact-name lookup passes | `kvm-collision-before/`, `kvm-collision-after-v2/` |
+| Retained rung source integration | Pushed storage export changes applied after its native build finished | `rung-export-patch-apply.log` |
+| Rung-1 AOT kernel boot | Pending; its saved native inputs predate the applied storage export patch | Inputs under `/workspaces/IMAGE-inputs/01-minimal/` |
+
+These finite controls establish the tested storage behavior, not a safety
+proof for trusted reads or whole-image coverage. An untyped address provides
+no pointee type, bounds, lifetime or write authority. A boot of the linked
+module is not a boot of the rung-1 AOT kernel. The retained rung source now
+contains the storage metadata and JIT changes; its native ELF, linked IR and
+guest image must be refreshed through the existing native build before AOT
+export. No separate image pipeline was added.
+
+Workspace interruptions at 07:38 and 08:26 UTC killed running jobs and removed
+node-disk test environments. A zero-filled uncommitted CSV record is retained
+in `damaged-csv-post-crash.bin`; its replacement explicitly records that no
+outcome was recovered. Empty interrupted logs supply no verdict. Completed
+KVM evidence survived, and the current focused unit and KVM controls passed
+again before publication. An earlier full suite exposed the old private-pool
+assertion and shared fixture metadata drift. The storage regression is fixed.
+Under the operator's updated rule, the lane's queued full retry was stopped;
+the coordinator now owns full-suite validation centrally. No full-suite pass
+is claimed here.
+
+The generic storage mechanism and focused execution controls are delivered.
+The remaining task acceptance condition is the rung-1 AOT kernel boot.

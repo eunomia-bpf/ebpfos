@@ -45,8 +45,10 @@ def test_storage_symbols(guest_arguments):
     native.mkdir(exist_ok=True)
     for name in ['storage_symbols_fixture.c', 'storage_symbols_body.h']:
         (native/name).write_bytes((here/name).read_bytes())
+    native_producer = build('../aot/function_sections.cpp', plugin=True)
     (native/'Makefile').write_text('obj-m := storage_symbols_fixture.o\n'
-        'ccflags-y += -ffunction-sections\nCFLAGS_REMOVE_storage_symbols_fixture.o += -pg -mfentry\n')
+        'ccflags-y += -ffunction-sections -fpass-plugin='+str(native_producer)+'\n'
+        'CFLAGS_REMOVE_storage_symbols_fixture.o += -pg -mfentry\n')
     make = ['make', '-s', '-C', args.kernel_source.resolve(),
             'O='+str(args.kernel_build.resolve()), 'LLVM=-18', 'M='+str(native)]
     run('native-module', [*make, 'CONFIG_DEBUG_INFO_BTF_MODULES=', '-j2', 'modules'])
@@ -75,7 +77,7 @@ def test_storage_symbols(guest_arguments):
           {**base_files, 'program.o':work/'program.o', 'frames.tsv':work/'frames.tsv',
            'address.o':work/'address.o', 'address-frames.tsv':work/'address-frames.tsv'},
           'set -e\ninsmod /storage_symbols_fixture.ko\n'
-          '/check native > /output/native.stdout\n'
+          '/check native > /output/native.stdout 2> /output/native.stderr\n'
           '/check /program.o /frames.tsv /output export > /output/runtime.stdout 2> /output/runtime.stderr\n'
           'mkdir /output/address\n/check /address.o /address-frames.tsv /output/address address > /output/address.stdout 2> /output/address.stderr\n'
           'rmmod storage_symbols_fixture\n',
@@ -104,7 +106,7 @@ def test_storage_symbols(guest_arguments):
     imported = ELF(replacement)
     names = {imported.symbol_name(symbol) for symbol in imported.symbols if symbol[3] == 0}
     assert {"storage_global", "storage_file.llvm.741", "storage_section",
-            "storage_read.cache.llvm.742", "storage_cpu", "storage_pool"} <= names
+            "storage_read.cache.llvm.742", "storage_cpu", "storage_pool", ".str"} <= names
     # The whole-image AOT path merges before final objtool. Recreate that
     # same input boundary for a module compiled by ordinary Kbuild.
     (work/'original.o').write_bytes(original)
@@ -134,7 +136,7 @@ def test_storage_symbols(guest_arguments):
     assert storage_offset(new_module) >= storage_offset(old_module)+4096
     guest(work/'guest-aot', out, args.image.resolve(),
           {'check':work/'check', 'storage_symbols_fixture.ko':work/'storage_symbols_fixture.ko'},
-          'set -e\ninsmod /storage_symbols_fixture.ko\n/check aot > /output/aot.stdout\n'
+          'set -e\ninsmod /storage_symbols_fixture.ko\n/check aot > /output/aot.stdout 2> /output/aot.stderr\n'
           'rmmod storage_symbols_fixture\n',
           'aot', memory_mib=1024, timeout_seconds=180, retire_staging=True)
     assert read(out/'aot/launch.rc.gz').strip() == b'0'

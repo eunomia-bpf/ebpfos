@@ -37,7 +37,10 @@ def test_native_named_constant_pools(named_pool):
     ir = subprocess.check_output(['llvm-dis-18', tmp_path / 'prepared.bc', '-o', '-'], text=True)
     assert '@__compiler_merged_0 = internal constant' in ir
     assert 'linkageName: "__compiler_merged_0"' in ir
-    assert 'private unnamed_addr constant' in ir
+    literal = next(line for line in ir.splitlines()
+                   if line.startswith('@') and 'c"unrelated literal\\00"' in line)
+    literal_name = literal.split(' ', 1)[0][1:]
+    assert ' = internal unnamed_addr constant' in literal
     for version in ['pool', 'prepared']:
         subprocess.run(['clang-18', '-c', tmp_path / (version + '.bc'),
             '-o', tmp_path / (version + '.o')], check=True)
@@ -50,6 +53,8 @@ def test_native_named_constant_pools(named_pool):
     after = subprocess.check_output(['llvm-nm-18', '--defined-only', tmp_path / 'prepared.o'], text=True)
     assert '__compiler_merged_0' not in before
     assert ' r __compiler_merged_0' in after
+    assert f' r {literal_name}' not in before
+    assert f' r {literal_name}' in after
 
 
 @pytest.mark.parametrize('features', ['var', 'var,global_var'])

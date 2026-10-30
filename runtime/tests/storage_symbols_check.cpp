@@ -65,7 +65,8 @@ int main(int argc,char **argv)
  for(unsigned long i=0;i<4096;++i) {
   sample value{i,0,0,0};if(ioctl(oracle,1,&value))return 10;
   static const unsigned long pool[]={43,47,53,59};
-  unsigned long expected=(i+17)^(i*3+23)^(i*7+31)^41^(i*11+37)^pool[i&3]^i;
+  unsigned long expected=(i+17)^(i*3+23)^(i*7+31)^41^(i*11+37)^pool[i&3]^
+      (unsigned char)"original storage"[i&7]^i;
   if(value.result!=expected) {
    fprintf(stderr,"native/AOT mismatch input=%lu expected=%lu actual=%lu\n",i,expected,value.result);return 11;
   }

@@ -16,3 +16,27 @@ pools-unit,compiler and LTO,pass; anonymous source pool symbols retained,results
 compiler-final,compiler controls,pass,results/storage-symbols/compiler-final.log
 kvm-pools,KVM runtime and AOT,pass; read-only pool and missing-symbol linker control included,results/storage-symbols/kvm-pools/
 locked-full-rerun,make test,queued under the shared Makefile lock,results/storage-symbols/make-test-refusal-deletion.log
+paired-pools-unit,native/BPF symbols,pass; emitted BPF pool names occur in the same native LTO object,results/storage-symbols/paired-pools-unit.log
+collision-before,runtime linker,fails with false storage_global ambiguity against storage_global.llvm.743,results/storage-symbols/kvm-collision-before/
+collision-after-build,loader build,obsolete length-based helper became unused; removed,results/storage-symbols/kvm-collision-after.log
+collision-after-v2,KVM runtime and AOT,pass; exact public name ignores a separate LTO-suffixed static,results/storage-symbols/kvm-collision-after-v2/
+locked-full-rerun-status,make test,queued invocation ended without running; empty log is not a pass,results/storage-symbols/make-test-refusal-deletion.log
+exact-binding-full-rerun,make test,queued under the required shared lock; no pass claimed,results/storage-symbols/make-test-exact-binding.log
+persistent-full-rerun,make test,previous tool session ended before running; replacement detached and queued,results/storage-symbols/make-test-exact-binding-persistent.log
+crash-damaged-csv,infrastructure,an uncommitted record was zero-filled; no outcome recovered from it,results/storage-symbols/damaged-csv-post-crash.bin
+anonymous-pool-initial,native oracle,fixture expected value omitted the new string read; corrected,results/storage-symbols/kvm-anonymous-pool.log
+workspace-restart,infrastructure,storage fault killed running tests; no result inferred from empty logs,/workspaces/.agent-state/ebpfos-lanes/STORAGE/cont.md
+post-crash-test-setup,test dependencies,node disk lost pytest; declared dependencies restored in a scratch venv,results/storage-symbols/test-dependencies-post-crash.log
+post-crash-full-test,make test,running with declared dependencies restored; no pass claimed,results/storage-symbols/make-test-post-crash-venv.log
+anonymous-pool-post-crash,KVM runtime and AOT,pass; original anonymous .str retained by native producer and linked symbolically,results/storage-symbols/kvm-anonymous-pool-post-crash/
+rung-export-kernel-handoff,patch applicability,existing pushed storage kernel changes apply cleanly to retained rung source; no source changed and no boot credit,results/storage-symbols/rung-export-patch-check.log
+post-crash-full-result,make test,failed on old native-pool assertion and shared fixture metadata drift; raw diagnostics retained,results/storage-symbols/make-test-post-crash-venv.log
+named-pool-regression,compiler fixture,first repair assumed an exact .str spelling; actual original symbol is suffixed; test now derives its spelling,results/storage-symbols/named-pool-regression.log
+named-pool-regression-v2,compiler fixture,pass; original anonymous ELF symbol retained with unchanged function and data bytes,results/storage-symbols/named-pool-regression-v2.log
+post-repair-full-test,make test,queued under required lock after storage test and shared fixture repairs; no pass claimed,results/storage-symbols/make-test-post-repair.log
+restart-0826,infrastructure,second environment restart killed queued full test; completed KVM result records survived,results/storage-symbols/restart-0826.json
+second-restart-full-test,make test,environment restored; queued with common test-tool cache; no verdict yet,results/storage-symbols/make-test-second-restart.log
+rung-export-kernel-integration,retained source,applied pushed storage metadata/JIT changes at an idle build boundary; native inputs need refresh; no boot claimed,results/storage-symbols/rung-export-patch-apply.log
+central-test-policy,validation workflow,stopped only STORAGE full-test process group under updated operator rule; central full tests own future regressions,results/storage-symbols/make-test-second-restart.log
+publication-unit,focused unit tests,pass; native/BPF pool names and original bytes retained,results/storage-symbols/focused-before-publication.log
+publication-kvm,focused runtime and AOT module,"pass; original allocations including anonymous pool, missing linker symbol, verified scalar and trusted reads",results/storage-symbols/kvm-before-publication/

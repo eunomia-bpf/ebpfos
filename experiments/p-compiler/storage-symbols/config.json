@@ -13,13 +13,22 @@
     "The native reader and runtime eBPF reader observe changing original values",
     "A source-symbol address remains an ordinary verified scalar",
     "AOT export retains native data-symbol relocations, resolved in the original object by the normal linker",
-    "The linked eBPF body agrees with native C in a separate KVM boot"
+    "The linked eBPF body agrees with native C in a separate KVM boot",
+    "The same full-LTO native object and BPF object retain identical anonymous-pool names",
+    "An unrelated LTO-suffixed static cannot create a false public-symbol ambiguity",
+    "Runtime and AOT-linked readers use an anonymous string allocation retained by the common native producer"
   ],
   "limits": "Focused mechanism controls; no whole-image coverage measurement or safety proof for trusted storage accesses.",
-  "raw": "results/storage-symbols/ (distinct current successful runs: kvm-current-v6 and kvm-pools)",
+  "raw": "results/storage-symbols/ (successful focused runs: kvm-current-v6, kvm-pools, kvm-collision-after-v2, kvm-anonymous-pool-post-crash)",
   "configuration": "Retained native fixture configuration with CONFIG_CGROUPS=y; the snapshot rule context does not build without it.",
   "kernel_change": "fc10e2e47a675db55efd651e04606f7920844229 (pushed; guest uses the same storage kernel changes on the recorded base snapshot)",
   "compiler_change": "c5020180835f9139df773fc294893f68b54de365 (pushed)",
   "deletion_change": "8db86d52a8 (pushed before the mechanism)",
-  "status": "Focused compiler and real KVM runtime/AOT-object controls pass. Rung-1 AOT boot and the locked full-suite rerun remain open."
+  "status": "Focused unit and KVM runtime/AOT-object controls pass. Source patch integrated into the retained rung source. Refresh its native inputs and prove the rung-1 AOT kernel boot to finish STORAGE.",
+  "kernel_loader_change": "0980b8f43c72a24f41b37e7818006488c6e30b5d (pushed; exact ELF-name binding, no LTO-suffix aliases)",
+  "full_test": "Central coordinator only under the updated operator rule; STORAGE queued retry stopped. No full-suite pass claimed.",
+  "rung_handoff": "Applied the existing pushed storage kernel metadata/JIT patch to retained /workspaces/aotinit-inputs/source after its native build finished, at an idle build boundary. The saved native ELF, linked IR and guest image predate this patch and must be regenerated through the existing native build before source compilation/AOT export.",
+  "rung_export_patch": "/workspaces/STORAGE-inputs/storage-export-kernel.patch (fc10e2e47 mechanism; applied and reverse dry-run confirmed, raw rung-export-patch-apply.log)",
+  "focused_unit": "results/storage-symbols/focused-before-publication.log",
+  "focused_kvm": "results/storage-symbols/kvm-before-publication/ and kvm-before-publication.log"
 }
