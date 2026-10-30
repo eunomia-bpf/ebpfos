@@ -274,11 +274,11 @@ void *code_address = first;
         bindings={b['slot']:b['function'] for b in rows['root']['bindings']}
         assert bindings['[0].embedded[0].calls[0][1]']=='second'
         assert bindings['[1].embedded[1].calls[1][1]']=='first'
-        assert rows['bare']['bindings']==[dict(slot='',function='first')]
-        assert rows['callbacks']['bindings']==[dict(slot='[0]',function='first'),dict(slot='[1]',function='second')]
+        assert rows['bare']['bindings']==[dict(slot='',function='first',bit_offset=0)]
+        assert rows['callbacks']['bindings']==[dict(slot='[0]',function='first',bit_offset=0),dict(slot='[1]',function='second',bit_offset=64)]
         assert {b['slot'] for b in rows['choice']['bindings']}=={'first','second'}
-        assert rows['packed']['bindings']==[dict(slot='call',function='first')]
-        assert rows['atomic_callback']['bindings']==[dict(slot='',function='first')]
+        assert rows['packed']['bindings']==[dict(slot='call',function='first',bit_offset=8)]
+        assert rows['atomic_callback']['bindings']==[dict(slot='',function='first',bit_offset=0)]
         assert rows['code_address']['bindings']==[]
         assert not rows['code_address']['bindings_complete']
         assert not any(n.startswith('llvm.') for n in rows)

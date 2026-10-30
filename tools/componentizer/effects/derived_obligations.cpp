@@ -19,13 +19,15 @@
 #include "derived_state_protocol.h"
 #define EBPFOS_SOURCE_BINDING_DOMAINS_LIBRARY
 #include "../binding_domains.cpp"
+#define EBPFOS_BTF_BINDINGS
+#include "../btf/source_bindings.h"
 using namespace llvm;
 static cl::list<std::string> Inputs("source-facts",cl::ZeroOrMore,
  cl::desc("Configured source units; supply all units in the image"));
 static cl::list<std::string> Roots("source-facts-root",cl::ZeroOrMore,
  cl::desc("Read every .source-facts.json unit below a configured build directory"));
 static cl::opt<std::string> Output("output",cl::Required),BTF("btf",cl::Required),
- Header("entry-header",cl::init(""));
+ Header("entry-header",cl::init("")),Domains("binding-domains",cl::init(""));
 static json::Value read(StringRef path) {
  auto bytes=MemoryBuffer::getFile(path);if(!bytes)report_fatal_error("missing source facts: "+path);
  auto parsed=json::parse((*bytes)->getBuffer());if(!parsed)report_fatal_error(Twine(toString(parsed.takeError())));
@@ -63,7 +65,9 @@ int main(int argc,char **argv) {
  }
  ebpfos::binding_domains::SourceDomains domains;
  auto &functions=domains.functions;auto &unresolved=domains.unresolved;
- json::Array types,globals,bindings;
+ json::Array types,globals;
+ ebpfos::BTFBindings discovery(btf);
+ json::Object bindings{{"records",discovery.records()},{"storage",discovery.storage()}};
  for(auto &path:paths) {
   auto data=read(path);auto *rows=data.getAsArray();if(!rows){errs()<<"source unit must be an array\n";return 2;}
   for(auto &value:*rows) {
@@ -72,9 +76,6 @@ int main(int argc,char **argv) {
    domains.add(path,*row);
   }
   auto dataTypes=read(path+".types.json");auto *object=dataTypes.getAsObject();if(!object)return 2;
-  if(auto *entries=object->getArray("entry_bindings"))for(auto &entry:*entries) {
-   auto *row=entry.getAsObject();if(!row)return 2;json::Object copy(*row);copy["unit"]=path;bindings.push_back(std::move(copy));
-  }
   if(auto *records=object->getArray("records"))for(auto &value:*records) {
    auto *record=value.getAsObject();if(!record)return 2;
    json::Object copy(*record);copy["unit"]=path;types.push_back(std::move(copy));
@@ -84,7 +85,12 @@ int main(int argc,char **argv) {
    json::Object copy(*record);copy["unit"]=path;globals.push_back(std::move(copy));
   }
  }
- domains.derive(bindings);
+ std::map<std::string,json::Array> sourceEntries;
+ for(auto &f:functions)sourceEntries[f.name].push_back(json::Object{{"unit",f.unit},{"id",f.id}});
+ auto entries=ebpfos::SourceBindings::mergeEntries(discovery.entries(),std::move(sourceEntries));
+ auto domainFacts=Domains.empty()?json::Value(nullptr):read(Domains);
+ domains.derive(entries,domainFacts.getAsObject());
+ bindings["entries"]=std::move(entries);
  std::map<std::pair<std::string,std::string>,json::Array> users;
  for(auto &f:functions) {
   auto *cfg=f.source.getObject("derived_cfg");auto *blocks=cfg?cfg->getArray("blocks"):nullptr;
@@ -169,7 +175,7 @@ int main(int argc,char **argv) {
   types.push_back(json::Object{{"name",name},{"btf_id",id},{"status","source definition unavailable"}});
  }
  std::error_code error;raw_fd_ostream out(Output,error);if(error)return 2;
- out<<json::Value(json::Object{{"format",1},{"stage","source-facts"},{"entry_bindings",std::move(bindings)},{"functions",std::move(derived)},
+ out<<json::Value(json::Object{{"format",1},{"stage","source-facts"},{"binding_points",std::move(bindings)},{"functions",std::move(derived)},
   {"types",std::move(types)},{"globals",std::move(globals)},{"unresolved",std::move(unresolved)}})<<'\n';
  if(!Header.empty()) {
   raw_fd_ostream header(Header,error);if(error)return 2;

@@ -17,17 +17,29 @@ context fact only: the compiler barrier stays in executable IR, and no
 cross-CPU ordering or lifetime proof follows. Other assembly stays unresolved. Assembly terminators (`asm goto`) retain
 the same event and obligation as assembly among CFG statements.
 The type companion retains source record layouts and global initializers.
-File-operation slots, timer/softirq registrations, IRQ/NMI registrations,
-threaded IRQ callbacks, syscall tables and initcall sections provide source
-entry contexts. A callback's name does not determine its context. Unknown
-hrtimer modes retain both interrupt possibilities.
+Binding roots come from the existing shared BTF/source inventory: every
+function entry and every discovered callback or operations-pointer shape is
+retained. The shared operations-table reader supplies initialized callback
+paths and their actual bit offsets. Registration, record, field and symbol
+names grant no execution context. The former named source entry hints are
+neither emitted nor consumed.
+
+Without complete binding-domain facts, every supported context kind remains
+possible at a function entry. The unchanged checker must validate every emitted
+variant. `--binding-domains` consumes the shared reader's context facts;
+complete alternatives are unioned, while partial or ambiguously qualified facts
+retain the full context set. The current LLVM reader marks physical kind facts
+incomplete. Automatic narrowing from actual kernel pointer-dispatch sites,
+including their real sleepability, remains open. A `context_complete` fact is
+a producer/correspondence premise, not a new proof of that premise.
 
 `effects build-derived-obligations` builds the image join. Pass every
 configured unit with `--source-facts`, or use `--source-facts-root` to read
 every compiler sidecar below a configured build directory automatically,
 along with the image `--btf` and `--output`. Overlapping roots and explicit
 inputs are joined once in deterministic path order.
-The join resolves calls across units and propagates source contexts through
+The join uses `binding_domains.cpp` for source body resolution and context
+closure; resource composition uses the same resolver. It propagates contexts through
 recursive call graphs without an iteration limit. It associates field users
 with their source types and records matching BTF shapes. These shape matches
 are not a complete representation or lifetime proof. Missing source bodies,
@@ -135,7 +147,9 @@ LLVM linking or specialization. It does not discharge arbitrary pointer
 aliases or whole-image lifetime.
 Saved-token ownership, reference acquisition and more complex source expressions
 still need automatic derivation; the existing KVM fixture declares those
-resource facts explicitly while using source-derived entry kinds.
+resource facts and controlled entry scopes explicitly. Its Native probes check
+those scopes in KVM; the conservative source context mask must contain them.
+These fixture assumptions do not establish automatic physical-kind inference.
 
 `Core/DerivedContext.lean` proves context closure over reachable source calls.
 `Core/DerivedResources.lean` proves the checked graph's resource requirements

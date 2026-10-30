@@ -1,0 +1,16 @@
+{
+  "raw": "results/verifier-review-generic-entry-contexts",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "selected_source": "/var/tmp/verifier-reviewed-entry-source",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "kernel_sha256": "4614ffdc4138fe7da7af76978483884c64fff64c3cd4afa57267bd740d58bc0b",
+  "review_scope": "remove named permissions and duplicate discovery; positive kernel call-site kind/sleepability narrowing still open",
+  "fixtures": "explicit conditional context models; live scopes independently checked by Native probes",
+  "final_unit": "unit-selected-final.log",
+  "final_kvm": "kvm-resume-final.log",
+  "formal": [
+    "Core.ContextTyping",
+    "Core.DerivedContext",
+    "Core.DerivedResources"
+  ]
+}

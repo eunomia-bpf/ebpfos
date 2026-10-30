@@ -9,6 +9,44 @@ from tests.toolchain import build, libbpf
 
 ROOT = Path(__file__).resolve().parents[2]
 
+def derive_fixture(arguments, **kwargs):
+    """Exercise conditional metadata under explicit fixture context assumptions.
+
+    Binding candidates come from the shared LLVM/table reader. These labels
+    describe the test environment; they do not prove kernel dispatch contexts.
+    Production without a complete domain fact retains every execution kind.
+    """
+    paths = set()
+    for index, arg in enumerate(arguments[:-1]):
+        if arg == '--source-facts':
+            paths.add(Path(arguments[index + 1]).resolve())
+        elif arg == '--source-facts-root':
+            paths.update(p.resolve() for p in Path(arguments[index + 1]).rglob('*.source-facts.json'))
+    nodes = []
+    reader = build('binding_domains.cpp')
+    # Explicit assumptions for the controlled interrupt/boot fixtures only.
+    fixture_kinds = dict(soft='softirq', hard='hardirq', nmi='nmi', late_boot='boot',
+        field_irq='hardirq', union_irq='hardirq', bound_irq='hardirq', excluded_irq='hardirq',
+        opaque_irq='hardirq', external_irq='hardirq', local_irq='hardirq', incomplete_irq='hardirq',
+        slot_irq='hardirq', flag_handler='hardirq', handler='hardirq')
+    for path in sorted(paths):
+        facts = json.loads(path.read_text())
+        if not facts:
+            continue
+        source = Path(facts[0]['translation_unit'])
+        ir = path.with_name(path.name + '.fixture-contexts.bc')
+        subprocess.run(['clang-18', '-O0', '-g', '-emit-llvm', '-c',
+                        '-I' + str(ROOT / 'kernel/include/linux'), source, '-o', ir], check=True)
+        graph = json.loads(subprocess.check_output([reader, ir]))
+        candidates = {node['function'] for node in graph['nodes'] if node['address_taken']}
+        for row in facts:
+            name = row['function']
+            kinds = [fixture_kinds.get(name, 'task')] if name in candidates else []
+            nodes.append(dict(unit=str(path), function=name, context_complete=True, entry_contexts=kinds))
+    model = Path(arguments[arguments.index('--output') + 1]).with_suffix('.fixture-contexts.json')
+    model.write_text(json.dumps(dict(nodes=nodes, scope='explicit fixture assumptions; not physical discovery')))
+    return subprocess.run([*arguments, '--binding-domains', model], **kwargs)
+
 SOURCE = r'''
 struct state { unsigned value; unsigned references; };
 struct file_operations { long (*unlocked_ioctl)(struct state *); };
@@ -55,7 +93,7 @@ def artifacts(tmp_path_factory):
     subprocess.run(['clang-18', '-O1', '-g', '-c', work/'first.c', '-o', obj], check=True)
     subprocess.run(['pahole', '-J', obj], check=True)
     out, header = work/'derived.json', work/'entries.h'
-    subprocess.run([tool, '--btf', obj, '--output', out, '--entry-header', header,
+    derive_fixture([tool, '--btf', obj, '--output', out, '--entry-header', header,
                     *[arg for path in paths for arg in ['--source-facts', path]]], check=True)
     for name, extra in [('plain', []), ('observed', ['-Xclang', '-load', '-Xclang', plugin,
             '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects'])]:
@@ -66,7 +104,7 @@ def artifacts(tmp_path_factory):
     return work, json.loads(out.read_text())
 
 
-def test_all_contexts_and_cross_unit_calls_come_from_source_bindings(artifacts):
+def test_recorded_fixture_contexts_use_shared_cross_unit_closure(artifacts):
     _, result = artifacts
     functions = {row['name']: row for row in result['functions']}
     assert functions['task']['contexts'] == ['task']
@@ -109,7 +147,7 @@ def test_build_directory_intake_covers_all_units_once(artifacts):
         Path(str(target)+'.types.json').write_bytes((work/(name+'.json.types.json')).read_bytes())
     tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
     out = work/'directory-derived.json'
-    subprocess.run([tool, '--btf', work/'types.o', '--output', out,
+    derive_fixture([tool, '--btf', work/'types.o', '--output', out,
                     '--source-facts-root', root, '--source-facts-root', root/'first',
                     '--source-facts', root/'first/unit.o.source-facts.json'], check=True)
     result = json.loads(out.read_text())
@@ -166,7 +204,7 @@ const struct file_operations resource_operations = { .run = balanced };
                         src], check=True)
         paths.append(facts)
     out = work/'resource-derived.json'
-    subprocess.run([tool, '--btf', work/'types.o', '--output', out,
+    derive_fixture([tool, '--btf', work/'types.o', '--output', out,
                     *[arg for path in paths for arg in ['--source-facts', path]]], check=True)
     result = json.loads(out.read_text())
     rows = {r['name']: r['resources'] for r in result['functions']}
@@ -233,7 +271,7 @@ def test_f7_takes_all_scalar_source_users_and_derives_its_protocol(artifacts):
         subprocess.run(['clang-18', '-O1', '-g', '-c', source, '-o', obj], check=True)
         subprocess.run(['pahole', '-J', obj], check=True)
         derived = work/(label+'-state.derived.json')
-        subprocess.run([tool, '--btf', obj, '--source-facts', facts, '--output', derived], check=True)
+        derive_fixture([tool, '--btf', obj, '--source-facts', facts, '--output', derived], check=True)
         document = json.loads(derived.read_text())
         record = next(r for r in document['types'] if r['name'] == 'shared')
         assert record['derived_protocol']['memory_users_complete']
@@ -292,7 +330,7 @@ def private_writer_contract(artifacts):
     subprocess.run(['clang-18', '-O1', '-g', '-c', work/'low-private.c', '-o', obj], check=True)
     subprocess.run(['pahole', '-J', obj], check=True)
     derived = work/'private-writers.derived.json'
-    subprocess.run([tool, '--btf', obj, '--output', derived,
+    derive_fixture([tool, '--btf', obj, '--output', derived,
                     *[arg for path in facts for arg in ['--source-facts', path]]], check=True)
     spec, out = work/'private-writers.spec.json', work/'private-writers.contract.json'
     spec.write_text(json.dumps(dict(symbol='copies', object='shared-state', record='shared', fields=[
@@ -370,7 +408,7 @@ const struct file_operations operations = { irq_off, irq_on, irq_off_forward, ir
                     '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts,
                     source], check=True)
     out = work/'sleep.derived.json'
-    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', out], check=True)
+    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', out], check=True)
     rows = json.loads(out.read_text())['functions']
     variants = {row['name']: next(c for c in row['resources']['certificates']
                                   if not c['functions'][0]['before']['irq_disabled'])
@@ -386,7 +424,7 @@ const struct file_operations operations = { irq_off, irq_on, irq_off_forward, ir
     old_facts.write_text(json.dumps(legacy))
     Path(str(old_facts)+'.types.json').write_bytes(Path(str(facts)+'.types.json').read_bytes())
     old_result = work/'sleep-legacy.derived.json'
-    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', old_facts, '--output', old_result], check=True)
+    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', old_facts, '--output', old_result], check=True)
     for name, extra in [('plain', []), ('observed', ['-Xclang', '-load', '-Xclang', plugin,
             '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects'])]:
         subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source,
@@ -534,7 +572,7 @@ const struct file_operations operations = { guarded, missing, guarded_assumption
                '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
     subprocess.run([*compile_args, '-fsyntax-only', *observe, source], check=True)
     out = work/(label+'.derived.json')
-    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', out], check=True)
+    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', out], check=True)
     rows = {row['name']: row['resources'] for row in json.loads(out.read_text())['functions']}
     variants = {name: next(c for c in rows[name]['certificates']
                            if not c['functions'][0]['before']['irq_disabled'])
@@ -680,7 +718,7 @@ const struct file_operations operations = { good, bad, bad_local, good_branch, b
                '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
     subprocess.run(['clang-18', '-fsyntax-only', *observe, source], check=True)
     out = work/'blocking.derived.json'
-    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', out], check=True)
+    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', out], check=True)
     document = json.loads(out.read_text())
     rows = {row['name']: row['resources'] for row in document['functions']}
     roots = {row['name'] for row in document['functions'] if row['root_context_mask']}
@@ -804,7 +842,7 @@ const struct file_operations operations = { aliased, chained, branched, loop_ali
     compile_args = ['clang-18', '-I'+str(ROOT/'kernel/include/linux')]
     subprocess.run([*compile_args, '-fsyntax-only', *observe, source], check=True)
     out = work/'aliases.derived.json'
-    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', out], check=True)
+    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', out], check=True)
     document = json.loads(out.read_text())
     rows = {row['name']: row['resources'] for row in document['functions']}
     variants = {row['name']: next(c for c in row['resources']['certificates'] if not c['functions'][0]['before']['irq_disabled'])
@@ -860,7 +898,7 @@ def test_resource_aliases_need_captured_pointer_stability(source_alias_contracts
     legacy, output = work/'aliases-legacy.json', work/'aliases-legacy.derived.json'
     legacy.write_text(json.dumps(facts))
     Path(str(legacy)+'.types.json').write_bytes(Path(str(source)+'.types.json').read_bytes())
-    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', legacy, '--output', output], check=True)
+    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', legacy, '--output', output], check=True)
     row = next(row for row in json.loads(output.read_text())['functions'] if row['name'] == 'aliased')
     assert not row['resources']['complete'] and not row['resources']['certificates']
 
@@ -1004,7 +1042,7 @@ void register_third(void) { request_irq(8,incomplete_irq,0,"incomplete",0); }
         subprocess.run(['llvm-diff-18', work/f'plain-sharing-{number}.bc',
                         work/f'observed-sharing-{number}.bc'], check=True)
     output = work/'sharing.derived.json'
-    subprocess.run([tool, '--btf', work/'types.o', '--output', output,
+    derive_fixture([tool, '--btf', work/'types.o', '--output', output,
                     *[arg for path in facts for arg in ['--source-facts', path]]], check=True)
     rows = {row['name']: row for row in json.loads(output.read_text())['functions']}
     shared = {'task_shared', 'task_overlap', 'task_bound', 'task_opaque', 'task_incomplete', 'task_first'}
@@ -1106,7 +1144,7 @@ const struct file_operations operations = { good, nested, bad_pulse, bad_sleep, 
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                '-Xclang', 'ebpfos-source-context-effects', '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
     subprocess.run(['clang-18', '-fsyntax-only', *observe, source], check=True)
-    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
+    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
     rows = {r['name']: r['resources'] for r in json.loads(output.read_text())['functions']}
     names = ['good', 'nested', 'bad_pulse', 'bad_sleep', 'good_sleep', 'good_join', 'good_loop', 'bad_assert', 'good_binding', 'bad_return']
     variants = {name+('-off' if c['functions'][0]['before']['irq_disabled'] else '-on'): c
@@ -1155,7 +1193,7 @@ def test_source_irq_decoding_uses_the_configured_target(source_irq_transitions):
                     '-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                     '-Xclang', 'ebpfos-source-context-effects', '-Xclang', '-plugin-arg-ebpfos-source-context-effects',
                     '-Xclang', facts, work/'irq-transitions.c'], check=True)
-    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
+    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
     rows = {r['name']: r['resources'] for r in json.loads(output.read_text())['functions']}
     for name in ['off', 'on', 'good']:
         assert not rows[name]['complete'] and not rows[name]['certificates'], name
@@ -1304,7 +1342,7 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                '-Xclang', 'ebpfos-source-context-effects', '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
     subprocess.run(['clang-18', '-fsyntax-only', *observe, source], check=True)
-    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
+    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
     document = json.loads(output.read_text())
     rows = {r['name']: r['resources'] for r in document['functions']}
     names = ['task_read', 'still_enabled', 'no_irq_grant', 'protected_read', 'read_field', 'conditional_restore',
@@ -1411,7 +1449,7 @@ def test_source_flag_read_facts_require_the_x86_64_target(source_irq_flag_reads)
                     '-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                     '-Xclang', 'ebpfos-source-context-effects', '-Xclang', '-plugin-arg-ebpfos-source-context-effects',
                     '-Xclang', facts, work/'irq-flag-reads.c'], check=True)
-    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
+    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
     row = next(r for r in json.loads(output.read_text())['functions'] if r['name'] == 'snapshot')
     assert not row['resources']['complete'] and not row['resources']['certificates']
 
@@ -1475,7 +1513,7 @@ def test_compound_store_projection_preserves_control_uses(artifacts, operation):
             subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
                             '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
                             '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts, source], check=True)
-            subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
+            derive_fixture([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
             record = next(r for r in json.loads(output.read_text())['types'] if r['name'] == 'rmw_protocol')
             protocol = record['derived_protocol']
             assert protocol['complete'] and protocol['memory_users_complete']
@@ -1589,7 +1627,7 @@ def test_shared_binding_domains_keep_private_bodies_and_recursive_closure(artifa
                 dict(operation='call', callee=target, callee_internal=private)
                 for target, private in calls])]))
 
-    paths = []
+    paths, nodes = [], []
     for unit, rows, root, kind in [
         ('left', [function('entry', [('helper', True), ('shared', False)]),
                   function('helper', [('helper', True)]), function('unreached')], 'entry', 'task'),
@@ -1601,8 +1639,12 @@ def test_shared_binding_domains_keep_private_bodies_and_recursive_closure(artifa
         Path(str(path) + '.types.json').write_text(json.dumps(dict(records=[], globals=[],
             entry_bindings=[dict(function=root, internal=True, kind=kind)])))
         paths.append(path)
+        nodes.extend(dict(unit=str(path), function=row['function'], context_complete=True,
+                          entry_contexts=[kind] if row['function'] == root else []) for row in rows)
+    graph = work / 'domain-shared.bindings.json'
+    graph.write_text(json.dumps(dict(nodes=nodes)))
     output = work / 'domain-shared.json'
-    subprocess.run([tool, '--btf', work / 'types.o', '--output', output,
+    subprocess.run([tool, '--btf', work / 'types.o', '--output', output, '--binding-domains', graph,
                     *[arg for path in paths for arg in ['--source-facts', path]]], check=True)
     result = json.loads(output.read_text())
     left, right = str(paths[0]), str(paths[1])
@@ -1615,3 +1657,116 @@ def test_shared_binding_domains_keep_private_bodies_and_recursive_closure(artifa
     assert by_id[left + '::entry']['root_context_mask'] == 1
     assert by_id[right + '::entry']['root_context_mask'] == 8
     assert not by_id[right + '::shared']['root_context_mask']
+
+
+
+@pytest.fixture(scope="module")
+def unproved_binding_contexts(artifacts, tmp_path_factory):
+    """BTF shapes and familiar names provide no physical entry permission."""
+    tmp_path = tmp_path_factory.mktemp("unproved-bindings")
+    work, _ = artifacts
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    source, facts, obj, output = [tmp_path / name for name in ('unlisted.c', 'unlisted.json', 'unlisted.o', 'unlisted.derived.json')]
+    source.write_text(r'''
+#define might_sleep() do {} while(0)
+void callback(void) { might_sleep(); }
+void neutral(void) {}
+struct never_listed_dispatch { void (*action)(void); };
+const struct never_listed_dispatch novel_table = { neutral };
+struct file_operations { void (*action)(void); };
+const struct file_operations familiar_table = { callback };
+extern void timer_setup(void *, void (*)(void), unsigned);
+extern void unlisted_registration(void (*)(void));
+void connect(void) { timer_setup(0,callback,0); unlisted_registration(neutral); }
+''')
+    subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
+                    '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
+                    '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts, source], check=True)
+    subprocess.run(['clang-18', '-target', 'bpf', '-g', '-O1', '-c', source, '-o', obj], check=True)
+    data = json.loads(facts.read_text())
+    assert all('entry_contexts' not in row for row in data)
+    types = json.loads(Path(str(facts) + '.types.json').read_text())
+    assert 'entry_bindings' not in types
+    # Old producer hints cannot narrow a root after this producer change.
+    for row in data:
+        row['entry_contexts'] = [dict(kind='task')]
+    facts.write_text(json.dumps(data))
+    types['entry_bindings'] = [dict(function='callback', kind='task', internal=False)]
+    Path(str(facts) + '.types.json').write_text(json.dumps(types))
+    subprocess.run([tool, '--btf', obj, '--source-facts', facts, '--output', output], check=True)
+    result = json.loads(output.read_text())
+    rows = {row['name']: row for row in result['functions']}
+    expected = ['task', 'softirq', 'hardirq', 'nmi', 'boot']
+    assert all(rows[name]['contexts'] == expected and rows[name]['root_context_mask'] == 31
+               for name in ['callback', 'neutral', 'connect'])
+    records = {row['name']: row for row in result['binding_points']['records']}
+    assert records['never_listed_dispatch']['slots'][0]['path'] == 'action'
+    assert records['file_operations']['slots'][0]['path'] == 'action'
+    assert any(row['name'] == 'neutral' for row in result['binding_points']['entries'])
+    # A partial domain record is still unknown, even if it names task context.
+    graph = tmp_path / 'partial-domains.json'
+    graph.write_text(json.dumps(dict(nodes=[dict(unit=str(facts), function='callback',
+        context_complete=False, entry_contexts=['task'])])))
+    subprocess.run([tool, '--btf', obj, '--source-facts', facts, '--binding-domains', graph,
+                    '--output', output], check=True)
+    row = next(row for row in json.loads(output.read_text())['functions'] if row['name'] == 'callback')
+    assert row['contexts'] == expected and row['root_context_mask'] == 31
+    graph.write_text(json.dumps(dict(nodes=[
+        dict(unit=str(facts), function='callback', context_complete=True, entry_contexts=['task']),
+        dict(unit=str(facts), function='callback', context_complete=True, entry_contexts=['hardirq'])])))
+    subprocess.run([tool, '--btf', obj, '--source-facts', facts, '--binding-domains', graph,
+                    '--output', output], check=True)
+    row = next(row for row in json.loads(output.read_text())['functions'] if row['name'] == 'callback')
+    assert row['contexts'] == ['task', 'hardirq'] and row['root_context_mask'] == 5
+    partial = json.loads(graph.read_text())
+    partial['nodes'].append(dict(unit=str(facts), function='callback', context_complete=False))
+    graph.write_text(json.dumps(partial))
+    subprocess.run([tool, '--btf', obj, '--source-facts', facts, '--binding-domains', graph,
+                    '--output', output], check=True)
+    row = next(row for row in json.loads(output.read_text())['functions'] if row['name'] == 'callback')
+    assert row['contexts'] == expected and row['root_context_mask'] == 31
+    # Source/debug qualification may match one body, but it cannot choose
+    # among separate configured units compiled from the same source path.
+    graph.write_text(json.dumps(dict(nodes=[dict(source=str(source), function='callback',
+        context_complete=True, entry_contexts=['task'])])))
+    duplicate = tmp_path / 'duplicated-unit.json'
+    duplicate.write_bytes(facts.read_bytes())
+    Path(str(duplicate) + '.types.json').write_bytes(Path(str(facts) + '.types.json').read_bytes())
+    subprocess.run([tool, '--btf', obj, '--source-facts', facts, '--source-facts', duplicate,
+                    '--binding-domains', graph, '--output', output], check=True)
+    callbacks = [row for row in json.loads(output.read_text())['functions'] if row['name'] == 'callback']
+    assert callbacks and all(row['root_context_mask'] == 31 for row in callbacks)
+    return work, rows
+
+
+def test_unproved_generic_binding_points_keep_every_context(unproved_binding_contexts):
+    import ctypes
+    from runtime.link.context_contract import admit
+    work, rows = unproved_binding_contexts
+    library = work / 'unknown-context-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT / 'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for certificate in rows['neutral']['resources']['certificates']:
+        admit(library, certificate)
+    interrupt = next(c for c in rows['callback']['resources']['certificates']
+                     if c['functions'][0]['before']['kind'] == 'hardirq')
+    with pytest.raises(OSError, match='sleep in atomic context'):
+        admit(library, interrupt)
+
+
+def test_memory_buffer_source_unit_remains_discoverable(artifacts, tmp_path):
+    work, _ = artifacts
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    facts, output = tmp_path / 'memory-buffer.json', tmp_path / 'memory-buffer.derived.json'
+    subprocess.run(['clang-18', '-x', 'c', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
+                    '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
+                    '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts, '-'],
+                   input='void source_buffer_entry(void) {}', text=True, check=True)
+    source = json.loads(facts.read_text())
+    assert source[0]['translation_unit']
+    subprocess.run([tool, '--btf', work / 'types.o', '--source-facts', facts, '--output', output], check=True)
+    row = next(row for row in json.loads(output.read_text())['functions'] if row['name'] == 'source_buffer_entry')
+    assert row['root_context_mask'] == 31

@@ -1,5 +1,15 @@
 # A callable prototype did not establish its execution context
 
+The [binding-root review repair](../../experiments/formal-f8-generic-entry-contexts/analysis.md)
+removes the source and LLVM readers' named context guesses. BTF/source discovery
+supplies every entry shape, and the existing table reader supplies initialized
+callback paths. Unknown entry kinds retain all supported possibilities; the
+checker must validate their variants. Explicit fixture scopes test conditional
+metadata, while Native probes separately check the live fixture's physical
+contexts. Neither a callback registration name nor an operations-record name
+establishes physical context or sleepability. Actual kernel dispatch-site kind
+narrowing and source/code-generation correspondence remain open.
+
 A typed call can still be invalid in its actual task, interrupt, NMI or preemption context. Names such as irq and program-type eligibility do not supply that context proof.
 
 ## What happened

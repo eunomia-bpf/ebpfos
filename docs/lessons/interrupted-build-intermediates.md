@@ -1,5 +1,13 @@
 # An interrupted incremental build left unusable kernel products
 
+The [binding-root review](../../experiments/formal-f8-generic-entry-contexts/analysis.md)
+repeated this with a host observer: validation began before the existing build
+finished writing `source-context.so`, and Clang reported `file too short`.
+Those setup failures are retained rather than treated as product verdicts.
+The final selected unit and KVM checks ran only after the production builds
+completed successfully. A launched build does not establish that its output
+is ready for a dependent test.
+
 L6 repeated the preserved-timestamp case when copying an edited source into
 its protected build tree after the preceding build had already compiled that
 file. `copy2` kept a source timestamp older than the old object. KVM reached

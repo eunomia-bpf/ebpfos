@@ -45,9 +45,9 @@ public:
  void add(StringRef unit,const json::Object &row) {
   auto name=row.getString("function").value();size_t index=functions.size();
   SourceFunction f{unit.str(),name.str(),unit.str()+"::"+name.str(),json::Object(row),0,{}};
-  if(auto *entries=row.getArray("entry_contexts"))for(auto &e:*entries)
-   if(auto *entry=e.getAsObject())if(auto kind=entry->getString("kind"))f.contexts|=contextKind(*kind);
-  f.roots=f.contexts;
+  // A function entry is a binding point regardless of its spelling. Without
+  // complete call-site facts no execution kind can be excluded.
+  // The shared entry inventory seeds these after every unit is loaded.
   local[{unit.str(),name.str()}].push_back(index);
   if(!row.getBoolean("internal").value_or(false))external[name.str()].push_back(index);
   functions.push_back(std::move(f));
@@ -61,16 +61,43 @@ public:
  std::vector<size_t> targets(size_t caller,const json::Object &call) const {
   return targets(functions[caller].unit,call.getString("callee").value_or(""),call.getBoolean("callee_internal").value_or(false));
  }
- void derive(const json::Array &bindings) {
-  for(auto &v:bindings) {
-   auto &b=*v.getAsObject();auto name=b.getString("function").value_or("");
-   auto found=targets(b.getString("unit").value_or(""),name,b.getBoolean("internal").value_or(false));
-   for(size_t target:found) {
-    auto context=contextKind(b.getString("kind").value_or(""));
-    functions[target].contexts|=context;functions[target].roots|=context;
-   }
-   if(found.empty())unresolved.push_back(json::Object{{"function",name.str()},{"reason","source binding target body unavailable"}});
+ void derive(const json::Array &entries,const json::Object *graph=nullptr) {
+  for(auto &entry:entries) {
+   auto &point=*entry.getAsObject();auto name=point.getString("name").value_or("");bool found=false;
+   for(auto &f:functions)if(f.name==name){f.contexts=f.roots=31;found=true;}
+   if(!found)unresolved.push_back(json::Object{{"function",name.str()},{"reason","binding entry source body unavailable"}});
   }
+  // These are the shared binding-domain reader's facts, never the old source
+  // producer's named registration hints. A partial fact cannot narrow entry.
+  std::set<size_t> narrowed,unknown;
+  if(graph)if(auto *nodes=graph->getArray("nodes"))for(auto &v:*nodes) {
+   auto *node=v.getAsObject();if(!node)continue;
+   auto unit=node->getString("unit"),name=node->getString("function");
+   if(!name)continue;
+   std::vector<size_t> found;
+   if(unit)found=targets(*unit,*name,true);
+   else if(auto source=node->getString("source"))for(size_t i=0;i<functions.size();++i) {
+    auto &f=functions[i];
+    auto sourceName=node->getString("source_name").value_or(*name);
+    if(f.source.getString("translation_unit")==source &&
+       (f.name==*name || f.source.getString("source_name")==sourceName))found.push_back(i);
+   }
+   if(found.size()!=1){unknown.insert(found.begin(),found.end());continue;}
+   for(size_t target:found) {
+    if(!node->getBoolean("context_complete").value_or(false)){unknown.insert(target);continue;}
+    unsigned contexts=0;
+    auto *kinds=node->getArray("entry_contexts");if(!kinds){unknown.insert(target);continue;}
+    bool valid=true;
+    for(auto &kind:*kinds) {
+     auto label=kind.getAsString();unsigned value=label?contextKind(*label):0;
+     if(!value){valid=false;break;}contexts|=value;
+    }
+    if(!valid){unknown.insert(target);continue;}
+    if(narrowed.insert(target).second)functions[target].contexts=functions[target].roots=0;
+    functions[target].contexts|=contexts;functions[target].roots|=contexts;
+   }
+  }
+  for(size_t target:unknown)functions[target].contexts=functions[target].roots=31;
   for(size_t i=0;i<functions.size();++i) {
    auto &f=functions[i];auto *cfg=f.source.getObject("derived_cfg");auto *blocks=cfg?cfg->getArray("blocks"):nullptr;
    if(!blocks || !cfg->getBoolean("complete").value_or(false)) {
@@ -96,6 +123,8 @@ public:
 } // namespace ebpfos::binding_domains
 
 #ifndef EBPFOS_SOURCE_BINDING_DOMAINS_LIBRARY
+#define EBPFOS_OPERATIONS_TABLES_LIBRARY
+#include "operations_tables.cpp"
 // Read-only entry-context graph. Unknown callbacks remain possible global entries.
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -107,6 +136,7 @@ public:
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
+#include "llvm/Support/Path.h"
 #include <map>
 #include <set>
 #include <string>
@@ -125,38 +155,14 @@ std::string typeName(Type *type) {
     name=pieces.first;
   return name.str();
 }
-const std::map<std::string,std::string> owners{
-  {"file_operations","file.f_op"},{"inode_operations","inode.i_op"},
-  {"dentry_operations","dentry.d_op"},{"super_operations","super_block.s_op"},
-  {"address_space_operations","address_space.a_ops"},
-  {"vm_operations_struct","vm_area_struct.vm_ops"},{"seq_operations","seq_file.op"},
-  {"pipe_buf_operations","pipe_buffer.ops"},{"proto_ops","socket.ops"},
-  {"net_device_ops","net_device.netdev_ops"},{"ethtool_ops","net_device.ethtool_ops"}};
-unsigned recordContext(StringRef name) {
-  if(name=="work_struct" || name=="delayed_work")return Worker;
-  if(name=="timer_list" || name=="hrtimer" || name=="hrtimer_clock_base")return Timer;
-  if(name=="tasklet_struct" || name=="irqaction" || name=="irq_chip" ||
-     name=="softirq_action" || name=="rcu_head")return Interrupt;
-  if(name=="clock_event_device")return Interrupt|Timer;
-  if(owners.count(name.str()) || name.ends_with("_ops") || name.ends_with("_operations"))return Ops;
-  return Other;
-}
-bool dispatcher(StringRef name) {
-  return name=="do_syscall_64" || name=="do_int80_emulation" || name=="do_fast_syscall_32" ||
-         name=="x64_sys_call" || name=="x32_sys_call" || name=="ia32_sys_call";
-}
 std::string signature(FunctionType *type) {
   std::string name;raw_string_ostream out(name);type->print(out);return name;
 }
-std::string slot(Value *pointer) {
+std::string slot(Value *pointer,const DataLayout &layout) {
+  int64_t offset=0;auto *storage=GetPointerBaseWithConstantOffset(pointer,offset,layout);
+  if(auto *global=dyn_cast<GlobalVariable>(storage))if(offset>=0)
+    return "storage:"+global->getName().str()+":"+std::to_string(uint64_t(offset)*8);
   pointer=pointer->stripPointerCasts();
-  Value *base=pointer;
-  while(auto *gep=dyn_cast<GEPOperator>(base))base=gep->getPointerOperand()->stripPointerCasts();
-  if(auto *global=dyn_cast<GlobalVariable>(base)) {
-    auto name=global->getName();
-    if(name=="sys_call_table" || name=="ia32_sys_call_table" || name=="x32_sys_call_table")
-      return "syscall_table:"+name.str();
-  }
   auto *gep=dyn_cast<GEPOperator>(pointer);
   if(!gep)return "";
   Type *type=gep->getSourceElementType();std::string answer;
@@ -189,7 +195,8 @@ Names functions(Value *value) { Names names;std::set<Value *> seen;functions(val
 json::Array strings(const Names &items) { json::Array out;for(auto &s:items)out.push_back(s);return out; }
 struct Graph {
   Module &module;std::map<std::string,unsigned> roots;
-  Names globalRoots,addressTaken,openSlots,syscallTargets;
+  Names globalRoots,addressTaken,openSlots;
+  json::Value tableFacts=nullptr;
   std::map<std::string,Names> pools,types;
   std::vector<Edge> edges;
   json::Array witnesses;
@@ -200,35 +207,29 @@ struct Graph {
     roots[name]|=context;if(global)globalRoots.insert(name);
     witnesses.push_back(json::Object{{"function",name},{"context",context},{"global",global},{"evidence",why}});
   }
-  void reference(Value *value,const std::string &field,const std::string &why,unsigned forced=0) {
+  void reference(Value *value,const std::string &field,const std::string &why) {
     auto names=functions(value);
-    auto record=StringRef(field).split(':').first;
-    unsigned context=forced?forced:recordContext(record);
-    bool owned=owners.count(record.str());
+    unsigned context=Other;
     for(auto &name:names) {
       addressTaken.insert(name);
-      if(forced==Syscall)syscallTargets.insert(name);
       if(!field.empty())pools[field].insert(name);
-      root(name,context,why,(context&(Interrupt|Worker|Timer|Other)) || (context==Ops && !owned));
+      root(name,context,why,true);
     }
-  }
-  void initializer(Constant *value,const std::string &field,const std::string &global,unsigned forced=0) {
-    if(isa<Function>(value->stripPointerCastsAndAliases())) {
-      auto key=forced==Syscall?"syscall_table:"+global:field;
-      reference(value,key,"global:"+global+":"+key,forced);return;
-    }
-    if(auto *aggregate=dyn_cast<ConstantAggregate>(value)) {
-      auto name=typeName(value->getType());
-      for(unsigned i=0;i<aggregate->getNumOperands();++i) {
-        auto next=name.empty()?field:name+":"+std::to_string(i);
-        initializer(cast<Constant>(aggregate->getOperand(i)),next,global,forced);
-      }
-    }else if(isa<ConstantExpr>(value))reference(value,field,"constant:"+global+":"+field,forced);
   }
   void scan() {
-    for(auto &global:module.globals())if(global.hasInitializer()) {
-      auto n=global.getName();unsigned context=(n=="sys_call_table" || n=="ia32_sys_call_table" || n=="x32_sys_call_table")?Syscall:0;
-      initializer(global.getInitializer(),"",n.str(),context);
+    // Initialized callback paths have one implementation in Tables. Neither
+    // eligibility nor the record/global spelling grants an execution kind.
+    tableFacts=Tables(module).run({});
+    for(auto &v:*tableFacts.getAsObject()->getArray("tables")) {
+      auto &table=*v.getAsObject();auto symbol=table.getString("symbol").value();
+      for(auto &method:*table.getArray("methods"))if(auto name=method.getAsString())
+        if(auto *f=module.getFunction(*name))reference(f,"","initialized callback:"+symbol.str());
+      for(auto &binding:*table.getArray("bindings")) {
+        auto &cell=*binding.getAsObject();auto name=cell.getString("function");
+        auto offset=cell.getInteger("bit_offset");
+        if(name && offset)if(auto *f=module.getFunction(*name))
+          reference(f,"storage:"+symbol.str()+":"+std::to_string(*offset),"initialized callback:"+symbol.str());
+      }
     }
     for(auto &alias:module.aliases()) {
       auto *value=alias.getAliaseeObject();
@@ -238,17 +239,13 @@ struct Graph {
     for(auto &function:module) {
       if(function.isIntrinsic())continue;
       auto name=function.getName().str();definitions[name]=function.isDeclaration()?"declaration":"definition";
-      if(dispatcher(name))root(name,Syscall,"syscall entry before task-table selection",true);
-      if(name=="common_interrupt" || name=="__do_softirq" || name=="do_softirq_own_stack" ||
-         StringRef(name).starts_with("sysvec_") ||
-         name=="default_do_nmi" || name=="do_nmi")root(name,Interrupt,"architecture/softirq entry",true);
-      if(name=="kthread" || name=="worker_thread" || name=="process_one_work")root(name,Worker,"kernel thread/workqueue dispatcher",true);
-      if(name=="run_timer_softirq" || name=="hrtimer_interrupt" || name=="hrtimer_run_queues")root(name,Timer,"timer dispatcher",true);
-      if(name=="start_kernel" || name=="secondary_startup_64" || name=="cpu_startup_entry")root(name,Other,"boot/idle entry",true);
+      // Every entry is discovered. Unknown physical entry context is not a
+      // name-based permission to sleep or to exclude an interrupt caller.
+      root(name,Other,"entry context requires source call-site facts",true);
       for(auto &instruction:instructions(function)) {
         if(auto *store=dyn_cast<StoreInst>(&instruction)) {
-          reference(store->getValueOperand(),slot(store->getPointerOperand()),"store:"+name+":"+slot(store->getPointerOperand()));
-          auto field=slot(store->getPointerOperand());
+          reference(store->getValueOperand(),slot(store->getPointerOperand(),module.getDataLayout()),"store:"+name+":"+slot(store->getPointerOperand(),module.getDataLayout()));
+          auto field=slot(store->getPointerOperand(),module.getDataLayout());
           if(!field.empty() && store->getValueOperand()->getType()->isPointerTy() &&
              !isa<ConstantPointerNull>(store->getValueOperand()) && functions(store->getValueOperand()).empty())openSlots.insert(field);
         }
@@ -256,23 +253,13 @@ struct Graph {
         if(call->isInlineAsm()){++assembly[name];continue;}
         auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
         if(callee) {
-          if(!callee->isIntrinsic())edges.push_back({name,callee->getName().str(),"direct",dispatcher(name)&&syscallTargets.count(callee->getName().str())!=0});
-          auto target=callee->getName();
-          for(unsigned i=0;i<call->arg_size();++i) {
-            auto names=functions(call->getArgOperand(i));if(names.empty())continue;
-            unsigned context=0;
-            if((target=="kthread_create_on_node" || target=="kthread_create_on_cpu" || target=="kthread_run")&&i==0)context=Worker;
-            if((target=="request_threaded_irq" || target=="request_any_context_irq")&&(i==1||i==2))context=Interrupt;
-            if(target=="devm_request_threaded_irq"&&(i==2||i==3))context=Interrupt;
-            if(target=="open_softirq"&&i==1)context=Interrupt;
-            if((target=="call_rcu" || target=="call_rcu_hurry" || target=="tasklet_init" || target=="timer_setup" || target=="hrtimer_setup")&&i==1)
-              context=target.starts_with("call_rcu")||target=="tasklet_init"?Interrupt:Timer;
-            reference(call->getArgOperand(i),"","callback-argument:"+name+"->"+target.str()+":"+std::to_string(i),context);
-          }
+          if(!callee->isIntrinsic())edges.push_back({name,callee->getName().str(),"direct",false});
+          for(unsigned i=0;i<call->arg_size();++i)
+            reference(call->getArgOperand(i),"","callback argument:"+name+":"+std::to_string(i));
         }else {
           {
             std::string field;
-            if(auto *load=dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCasts()))field=slot(load->getPointerOperand());
+            if(auto *load=dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCasts()))field=slot(load->getPointerOperand(),module.getDataLayout());
             if(!field.empty())edges.push_back({name,"@slot:"+field,"slot",false});
             // Slot closure is checked after all stores and initializers are scanned.
             else edges.push_back({name,"@type:"+signature(call->getFunctionType()),"type",false});
@@ -292,11 +279,11 @@ struct Graph {
     for(auto &function:module)for(auto &instruction:instructions(function)) {
       auto *call=dyn_cast<CallBase>(&instruction);if(!call || call->isInlineAsm())continue;
       auto *load=dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCasts());if(!load)continue;
-      auto field=slot(load->getPointerOperand());
+      auto field=slot(load->getPointerOperand(),module.getDataLayout());
       if(!field.empty() && (pools[field].empty() || openSlots.count(field)))edges.push_back({"@slot:"+field,"@type:"+signature(call->getFunctionType()),"open-slot",false});
     }
     for(auto &[field,targets]:pools)for(auto &target:targets)
-      edges.push_back({"@slot:"+field,target,"slot-target",owners.count(StringRef(field).split(':').first.str())!=0 || StringRef(field).starts_with("syscall_table:")});
+      edges.push_back({"@slot:"+field,target,"slot-target",false});
     for(auto &[type,targets]:types)for(auto &target:targets)edges.push_back({"@type:"+type,target,"type-target",false});
   }
   json::Object report() {
@@ -311,14 +298,29 @@ struct Graph {
     for(auto &[name,value]:roots)if(indices.count(name))contexts[indices.at(name)]|=value;
     for(auto &edge:edges)closureEdges[indices.at(edge.from)].insert(indices.at(edge.to));
     ebpfos::binding_domains::propagate(contexts,closureEdges);
-    for(auto &[name,definition]:definitions)nodes.push_back(json::Object{{"function",name},{"definition",definition},
+    for(auto &[name,definition]:definitions) {
+     std::string source=module.getSourceFileName(),sourceName=name;
+     if(auto *f=module.getFunction(name))if(auto *debug=f->getSubprogram()) {
+      sourceName=debug->getName().str();
+      if(auto *unit=debug->getUnit())if(auto *file=unit->getFile()) {
+       SmallString<256> path(file->getFilename());
+       if(!sys::path::is_absolute(path)) {
+        path=file->getDirectory();sys::path::append(path,file->getFilename());
+       }
+       source=path.str().str();
+      }
+     }
+     nodes.push_back(json::Object{{"function",name},{"definition",definition},
       {"roots",roots[name]},{"reachable_contexts",contexts[indices.at(name)]},{"global_root",globalRoots.count(name)!=0},{"address_taken",addressTaken.count(name)!=0},
-      {"syscall_target",syscallTargets.count(name)!=0},
+      {"context_complete",false},{"entry_contexts",json::Array{}},
+      {"source",source},{"source_name",sourceName},
       {"indirect_sites",unresolved[name]},{"assembly_sites",assembly[name]}});
+    }
     for(auto &edge:edges)links.push_back(json::Object{{"from",edge.from},{"to",edge.to},{"kind",edge.kind},{"binding_cut",edge.cut}});
-    json::Object owned;for(auto &[table,owner]:owners)owned[table]=owner;
+
     return json::Object{{"nodes",std::move(nodes)},{"edges",std::move(links)},{"root_evidence",std::move(witnesses)},
-      {"object_tables",std::move(owned)},{"scope","LLVM direct calls plus exact field pools and escaped-function signature candidates; not points-to or object-ownership proof"}};
+      {"callback_tables",std::move(tableFacts)},
+      {"object_tables",json::Object{}},{"scope","LLVM direct calls plus exact field pools and escaped-function signature candidates; not points-to or object-ownership proof"}};
   }
 };
 }

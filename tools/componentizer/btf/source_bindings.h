@@ -91,6 +91,21 @@ class SourceBindings {
   }
  }
 public:
+ // Image BTF and configured source readers complete one entry inventory.
+ // This joins discovery records; it grants no context or ownership.
+ static json::Array mergeEntries(json::Array native,std::map<std::string,json::Array> source) {
+  std::map<std::string,json::Array> ids;
+  for(auto &v:native) {
+   auto &row=*v.getAsObject();ids[row.getString("name")->str()]=std::move(*row.getArray("btf_ids"));
+  }
+  std::set<std::string> names;
+  for(auto &p:ids)names.insert(p.first);
+  for(auto &p:source)names.insert(p.first);
+  json::Array out;
+  for(auto &name:names)out.push_back(json::Object{{"name",name},
+   {"btf_ids",std::move(ids[name])},{"source",std::move(source[name])}});
+  return out;
+ }
  static json::Array slots(DIType *type) {
   json::Array out;fields(type, "", 0, {}, {}, out);return out;
  }

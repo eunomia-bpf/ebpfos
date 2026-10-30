@@ -1,0 +1,3 @@
+run,verdict,contexts,seconds,scope
+results/verifier-review-generic-entry-contexts/kvm-selected,passed,task;softirq;hardirq,5.694,loaded eBPF versions; original Native owner and declared Native effects
+results/verifier-review-generic-entry-contexts/kvm-resume-final,passed,task;softirq;hardirq,4.746,loaded eBPF versions; original Native owner and declared Native effects

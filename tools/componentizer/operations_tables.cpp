@@ -378,7 +378,7 @@ public:
     auto paths = ebpfos::SourceBindings::callbackPaths(shapes,offset);
     if (paths.empty()) complete = false;
     for (auto &path : paths)
-     bindings.push_back(json::Object{{"slot",path},{"function",function->getName().str()}});
+     bindings.push_back(json::Object{{"slot",path},{"function",function->getName().str()},{"bit_offset",offset}});
    }
    json::Object row{{"bindings",std::move(bindings)},{"bindings_complete",complete},
     {"symbol", entry.first}, {"type", typeName(table.type)},

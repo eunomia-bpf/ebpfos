@@ -1,5 +1,15 @@
 # Source-derived context and resource contracts
 
+Correction, 2026-10-30 (REVIEW-003/004): the original source entry classifier
+used named registration APIs and record/field conventions. Its successful
+fixture checks did not establish generic physical entry-kind derivation.
+That automatic-kind claim is withdrawn. The [review repair](../formal-f8-generic-entry-contexts/analysis.md)
+removes those guesses and uses the shared binding inventory/table paths and
+context closure. Unknown kinds retain every supported possibility. Controlled
+fixture scopes and Native execution observations remain focused evidence;
+actual kernel dispatch-site narrowing is still open. Historical execution and
+resource-restoration results below are unchanged.
+
 Question: can configured source supply entry contexts, resource summaries and
 supported link-time certificates without per-function lists or added calls?
 
@@ -20,7 +30,7 @@ Linux guest and prepared F8 module/controller. The current source tests build
 the actual producer and join, compile real C inputs, compare their LLVM bodies,
 and pass generated certificates through the existing C checker. Lean checks
 the source-call closure and resource-state theorems. KVM uses the retained
-source-derived entry table with the real task/timer-softirq/hard-hrtimer
+historical named-root entry table with the real task/timer-softirq/hard-hrtimer
 fixture and normal verifier/JIT. Inputs are retained below
 `/workspaces/VERIFIER-inputs/build/f8-inputs`; they are not a fresh build of the
 moving kernel checkout.
@@ -38,7 +48,7 @@ moving kernel checkout.
 | Linked private writer copies contribute their complete write range | Pass |
 | Generated private-writer contracts in KVM | Compatible range accepted; narrower invariant rejected |
 | Lean context and resource-path theorems | Checked |
-| KVM source-derived entry kinds and original context/resource restoration | Pass |
+| Historical fixture entry labels and original context/resource restoration | Execution/restoration pass; generic automatic-kind claim withdrawn |
 | Unsafe reference/RCU consumption and release/reacquire controls in KVM | Rejected after code loading; never executed |
 | Pre-crash complete shared `make test` with the inherited core changes present, before the private-copy repair | Pass |
 

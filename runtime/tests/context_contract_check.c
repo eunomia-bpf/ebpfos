@@ -35,15 +35,16 @@ static struct fixture_contract contracts[4];
 static const char *roots[]={"owner/task","owner/softirq","owner/hardirq"};
 static const char *methods[]={"f8_task","f8_softirq","f8_hardirq"};
 static void check(const char *,long,long);
-static enum rt_context_kind source_context(const char *name)
+static enum rt_context_kind source_context(const char *name,enum rt_context_kind fixture_kind)
 {
  unsigned mask=0;
  for(size_t i=0;i<sizeof(rt_derived_entry_contexts)/sizeof(rt_derived_entry_contexts[0]);i++)
   if(!strcmp(rt_derived_entry_contexts[i].name,name))mask|=rt_derived_entry_contexts[i].contexts;
  check("derived_entry_context_found",mask!=0,1);
- check("derived_entry_context_unique",mask && !(mask&(mask-1)),1);
- for(unsigned kind=0;kind<=RT_CTX_BOOT;kind++)if(mask==(1U<<kind))return kind;
- abort();
+ /* The fixture records its controlled context. Native probes below check
+  * that scope in the actual guest; the source mask may be conservative. */
+ check("derived_entry_context_contains_fixture",!!(mask&(1U<<fixture_kind)),1);
+ return fixture_kind;
 }
 static void prepare_contract(struct fixture_contract *c,unsigned int mode)
 {
@@ -51,7 +52,8 @@ static void prepare_contract(struct fixture_contract *c,unsigned int mode)
  for(unsigned int ctx=0;ctx<3;ctx++) {
   size_t owner=ctx*5,version=owner+1,probe=owner+2,drop=owner+3,enter=owner+4;
   static const char *callbacks[]={"control","soft_fn","hard_fn"};
-  enum rt_context_kind entry_context=source_context(callbacks[ctx]);
+  static const enum rt_context_kind fixture_kinds[]={RT_CTX_TASK,RT_CTX_SOFTIRQ,RT_CTX_HARDIRQ};
+  enum rt_context_kind entry_context=source_context(callbacks[ctx],fixture_kinds[ctx]);
   c->saved[ctx]=FLAGS;
   c->held[ctx][0][OWNER]=1;c->held[ctx][0][MUTEX]=ctx==0;
   for(unsigned int s=1;s<6;s++) {

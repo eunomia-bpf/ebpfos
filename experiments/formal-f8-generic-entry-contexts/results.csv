@@ -1,0 +1,4 @@
+check,verdict,seconds,evidence
+selected-unit,pass,30.09,results/verifier-review-generic-entry-contexts/unit-selected-final.log
+selected-kvm,pass,28.33,results/verifier-review-generic-entry-contexts/kvm-resume-final.log
+lean,pass,,results/verifier-review-generic-entry-contexts/lean.log

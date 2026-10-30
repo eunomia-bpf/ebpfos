@@ -47,26 +47,20 @@ def check():
         fixture = Path(__file__).parents[1]/'fixtures/binding_domains.ll'
         graph = json.loads(subprocess.check_output([sys.argv[1], str(fixture)]))
         extracted = {row['function']: row for row in graph['nodes']}
-        assert extracted['method']['roots'] == 2
-        assert extracted['work_callback']['roots'] == 8 and extracted['work_callback']['global_root']
-        assert extracted['timer_callback']['roots'] == 16 and extracted['timer_callback']['global_root']
-        assert extracted['__x64_sys_test']['roots'] == 1
-        assert extracted['__x64_sys_test']['syscall_target']
-        assert extracted['__x64_sys_unregistered']['roots'] == 0
-        assert not extracted['__x64_sys_unregistered']['syscall_target']
-        assert any(row['from'] == '@slot:file_operations:0' and row['to'] == 'method' and row['binding_cut'] for row in graph['edges'])
-        assert any(row['kind'] == 'open-slot' and row['from'] == '@slot:file_operations:1' for row in graph['edges'])
-        assert any(row['from'] == 'do_syscall_64' and row['to'] == '@slot:syscall_table:sys_call_table' for row in graph['edges'])
-        assert any(row['from'] == '@slot:syscall_table:sys_call_table' and row['to'] == '__x64_sys_test' and row['binding_cut'] for row in graph['edges'])
+        # Entry and callback discovery is generic; these familiar spellings
+        # carry no execution-context or object-ownership proof.
+        assert all(row['roots'] == 32 and row['global_root'] for row in extracted.values())
+        assert all(not row['context_complete'] and not row['entry_contexts'] for row in extracted.values())
+        assert not graph['object_tables']
+        tables = {row['symbol']: row for row in graph['callback_tables']['tables']}
+        assert 'method' in tables['fops']['methods']
+        assert 'work_callback' in tables['work']['methods']
+        assert '__x64_sys_test' in tables['sys_call_table']['methods']
+        assert not any(row['binding_cut'] for row in graph['edges'])
+        assert any(row['kind'] in {'type', 'open-slot'} for row in graph['edges'])
         inventory = [dict(function=name) for name in extracted]
-        recovered = dict(graph, edges=[row for row in graph['edges'] if row['kind'] not in {'type', 'type-target', 'open-slot'}])
-        rows, _ = domains.measure(recovered, inventory)
-        rows = {row['function']: row for row in rows}
-        assert rows['method']['per_process'] == rows['object_helper']['per_process'] == 1
-        assert rows['bypassed']['per_process'] == 0
-        expanded, _ = domains.measure(graph, inventory)
-        assert not next(row['per_process'] for row in expanded if row['function'] == 'method')
-        assert rows['__x64_sys_unregistered']['per_process'] == 0
+        rows, _ = domains.measure(graph, inventory)
+        assert all(not row['per_process'] for row in rows)
     print('binding domain controls passed; no KVM')
 
 

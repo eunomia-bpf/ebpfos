@@ -98,7 +98,6 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
   std::vector<MacroAlias> rcuAliases;
   std::map<const FunctionDecl *,int> rcuEffects;
   ebpfos::native_set::SourceRcuPreservation rcuPreservation;
-  std::unique_ptr<ebpfos::contexts::Entries> contextEntries;
   unsigned macroIndex=0;
   int rcuEffect(const FunctionDecl *callee) {
     auto *definition=callee->getDefinition();if(!definition)return 0;
@@ -329,19 +328,20 @@ public:
     }
     for(auto *tag:f->specific_attrs<BTFDeclTagAttr>())annotations.push_back(tag->getBTFDeclTag().str());
     auto location=sm.getExpansionLoc(f->getLocation());
+    std::string sourceUnit;
+    if(auto file=sm.getFileEntryRefForID(sm.getMainFileID()))sourceUnit=file->getName().str();
+    else sourceUnit=sm.getBufferName(sm.getLocForStartOfFile(sm.getMainFileID())).str();
     functions.push_back(llvm::json::Object{{"function",symbol(f)},{"source_name",f->getNameAsString()},
         {"file",sm.getFilename(location).str()},{"line",sm.getSpellingLineNumber(location)},
+        {"translation_unit",sourceUnit},
         {"source_md5",digest(location)},{"internal",f->getStorageClass()==SC_Static},
         {"forwarding_scope",forwardingScope(f)},
         {"calls",std::move(edges)},{"effects",std::move(effects)},{"annotations",std::move(annotations)},
-        {"rcu_call_sites",std::move(rcu.calls)},{"derived_cfg",ebpfos::contexts::resourceCFG(f,functionMarkers)},
-        {"entry_contexts",contextEntries->forFunction(f)}});
+        {"rcu_call_sites",std::move(rcu.calls)},{"derived_cfg",ebpfos::contexts::resourceCFG(f,functionMarkers)}});
     return true;
   }
   void HandleTranslationUnit(ASTContext &context)override {
     if(state->output.empty())return;
-    contextEntries=std::make_unique<ebpfos::contexts::Entries>(context);
-    contextEntries->collect(context.getTranslationUnitDecl());
     TraverseDecl(context.getTranslationUnitDecl());std::error_code error;
     llvm::raw_fd_ostream out(state->output,error);if(error)llvm::report_fatal_error("cannot write source context effects");
     out<<llvm::json::Value(std::move(functions))<<'\n';
@@ -349,7 +349,7 @@ public:
     llvm::raw_fd_ostream typeOutput(state->output+".types.json",error);
     if(error)llvm::report_fatal_error("cannot write source type facts");
     typeOutput<<llvm::json::Value(llvm::json::Object{{"records",std::move(types.records)},
-        {"globals",std::move(types.globals)}, {"entry_bindings",contextEntries->bindings()}})<<'\n';
+        {"globals",std::move(types.globals)}})<<'\n';
   }
 };
 class Action:public PluginASTAction {

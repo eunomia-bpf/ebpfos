@@ -29,12 +29,7 @@ int main(int argc, char **argv) {
  btf *types = btf__parse(Input.c_str(), nullptr);
  if (libbpf_get_error(types)) { errs() << "binding-points: cannot read BTF\n"; return 1; }
  struct Guard { btf *b; ~Guard() { btf__free(b); } } guard{types};
- std::map<std::string, json::Array> ids;
  ebpfos::BTFBindings discover(types);
- for (auto &entry : discover.entries()) {
-  auto &row = *entry.getAsObject();
-  ids[row.getString("name")->str()] = std::move(*row.getArray("btf_ids"));
- }
  std::map<std::string, json::Array> source;
  LLVMContext context;
  json::Array sourceRecords, sourceStorage;
@@ -68,12 +63,7 @@ int main(int argc, char **argv) {
    }
   }
  }
- std::set<std::string> names;
- for (auto &p : ids) names.insert(p.first);
- for (auto &p : source) names.insert(p.first);
- json::Array entries;
- for (auto &name : names) entries.push_back(json::Object{{"name", name},
-  {"btf_ids", std::move(ids[name])}, {"source", std::move(source[name])}});
+ auto entries=ebpfos::SourceBindings::mergeEntries(discover.entries(),std::move(source));
  json::Object result{{"entries", std::move(entries)}, {"records", discover.records()},
   {"storage", discover.storage()}, {"source_records", std::move(sourceRecords)},
   {"source_storage", std::move(sourceStorage)}};
