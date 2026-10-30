@@ -228,6 +228,15 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
             section_map[number] = image.add_section(section.name, section.data,
                 flags=section.header[2], align=section.header[8], kind=section.header[1],
                 entsize=section.header[9])
+            # NOBITS has memory size without file bytes. Preserve the ELF
+            # extent for every imported section before the writer lays it out.
+            image.sections[section_map[number]].header[5] = section.header[5]
+        for number, destination in section_map.items():
+            header = jit.sections[number].header
+            if header[2] & 0x80:  # SHF_LINK_ORDER
+                image.sections[destination].header[6] = section_map[header[6]]
+            if header[2] & 0x40:  # SHF_INFO_LINK
+                image.sections[destination].header[7] = section_map[header[7]]
         referenced = {info >> 32 for section in jit.sections
                       if section.header[1] == 4 and section.header[7] in section_map
                       for _, info, _ in relocations(section)}

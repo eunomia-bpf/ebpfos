@@ -123,14 +123,26 @@ def test_native_sequence_generic_sections(tmp_path):
     image.add_global('asmjit_test_key', key, size=16)
     image.write(tmp_path / 'raw.o')
     finish(tmp_path / 'raw.o', tmp_path / 'finished.o')
+    # Exercise the production importer, which must retain a section's memory
+    # extent even when its file payload is empty.
+    from tools.aot.replace import replace_functions
+    native = ELF.empty()
+    section = native.add_section('.text.fixture', b'\xc3', flags=6)
+    native.add_global('fixture', section, size=1)
+    native.symbols[-1][1] = 0x12
+    replace_functions(native, {'fixture': tmp_path / 'finished.o'})
+    native.write(tmp_path / 'merged.o')
     subprocess.run(['ld.lld-18', '-e', 'fixture', '-o', tmp_path / 'linked',
-                    tmp_path / 'finished.o'], check=True)
+                    tmp_path / 'merged.o'], check=True)
     linked = ELF(tmp_path / 'linked', relocatable=False)
     state = next(s for s in linked.sections if s.name == '.asmjit.state')
     helper = next(s for s in ELF(tmp_path / 'finished.o').sections
                   if s.name == '.text.asmjit.helper')
     assert state.header[2] & 3 == 3 and state.header[8] == 64
     assert state.header[1] == 8 and state.header[5] == 8
+    ordered = next(s for s in linked.sections if s.name == '.asmjit.opaque')
+    assert ordered.header[2] & 0x80
+    assert linked.sections[ordered.header[6]].name == '.text'
     assert helper.header[2] & 4
     assert any(linked.symbol_name(sym) == 'asmjit_sequence_state' and sym[3]
                for sym in linked.symbols)

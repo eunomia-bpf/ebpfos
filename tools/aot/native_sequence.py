@@ -133,3 +133,4 @@ def merge_native(image):
                 rela.data += RELA.pack(offset, (target << 32) | kind, addend)
     image.sections[text].data = bytes(main)
     note.data = b''
+    note.header[1] = 0  # Consumed export metadata is no longer an ELF payload.

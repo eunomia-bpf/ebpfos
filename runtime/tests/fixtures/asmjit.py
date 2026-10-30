@@ -108,7 +108,7 @@ mfence
 .globl asmjit_sequence_state
 asmjit_sequence_state: .zero 8
 .popsection
-.pushsection .asmjit.opaque,"a"
+.pushsection .asmjit.opaque,"ao",@progbits,.text
 .long asmjit_test_key-.
 .popsection
 ''',
