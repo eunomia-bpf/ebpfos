@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "native_symbol_relocations.h"
+#include "source_static_functions.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -18,6 +19,7 @@ struct KernelGlobalStorage : PassInfoMixin<KernelGlobalStorage> {
     const char *path=std::getenv("EBPFOS_NATIVE_IMAGE");
     if(!path || !*path)path=std::getenv("EBPFOS_TYPE_BTF");
     if(!path)path="";
+    ebpfos::native_set::bindSourceStaticFunctions(module,path);
     auto bindings=ebpfos::native_set::importKernelStorage(module,path,
         [&](ImageTypes &types,Type *value,unsigned id){return x86_effects::matchesStorage(types,value,id);});
     outs()<<json::Value(json::Object{{"native_kernel_storage",true},

@@ -1,0 +1,23 @@
+{
+  "item": "C5 static native function symbols",
+  "ranking": "experiments/p-compiler/c5/class-order.csv: unresolved_symbol",
+  "producer": "One shared retainNativeLinkageNames rule for native-source and AOT full-LTO producers; retain actual ELF spellings in DWARF used by BTF.",
+  "consumer": "Shared compiler rebinds an unresolved declaration through exact source checksum, line and C name, concrete native DWARF and its ELF function address. Ambiguous or absent matches retain the ordinary relocation.",
+  "source": "/workspaces/compile2-inputs/varargs-class/18845/assembly-requirements.bc",
+  "source_function": "cpu_device_create",
+  "source_import": "device_create_release.22633",
+  "inputs": "/workspaces/compile2-inputs/static-functions",
+  "raw": "results/compile2-static-functions",
+  "codegen": "/workspaces/compile2-inputs/native-word-memory-codegen",
+  "original_execution_kernel": "/workspaces/compile2-inputs/static-functions/original-kernel/bzImage",
+  "newer_original_image": "/workspaces/compile2-inputs/aot-image-v9/native.vmlinux",
+  "validation": "Focused compiler controls and paired KVM admission/export; make test required before commit.",
+  "coverage": "MEASURE owns whole-image coverage; a successful load is not a booted running-function claim.",
+  "original_native_image": "/workspaces/compile2-inputs/static-functions/original-kernel/vmlinux",
+  "build": "/workspaces/compile2-inputs/call-clobber-aot-build",
+  "retired_builds": [
+    "/workspaces/compile2-inputs/native-varargs",
+    "/workspaces/compile2-inputs/varargs-kernel"
+  ],
+  "milestone": "Compiler import binding; producer/export integration remains in progress under the same claim."
+}

@@ -1,0 +1,13 @@
+run,arm,record,data
+source-loads,before,load,"{""function"":""cpu_device_create"",""load_error"":""-2"",""verified_error"":""-2"",""historical_loader_tier"":""native"",""outcome"":""unresolved load; no tier admission""}"
+source-loads,before,loader_stdout,
+source-loads,after,load,"{""function"":""cpu_device_create"",""load_error"":""-2"",""verified_error"":""-2"",""historical_loader_tier"":""native"",""outcome"":""unresolved load; no tier admission""}"
+source-loads,after,loader_stdout,
+source-loads-v18,before,load,"{""function"":""cpu_device_create"",""load_error"":""-2"",""verified_error"":""-2"",""historical_loader_tier"":""native"",""outcome"":""unresolved load; no tier admission""}"
+source-loads-v18,before,loader_stdout,
+source-loads-v18,after,load,"{""function"":""cpu_device_create"",""tier"":""trusted"",""load_error"":""0"",""verified_error"":""-95""}"
+source-loads-v18,after,loader_stdout,loaded	cpu_device_create	trusted	6	366
+source-loads-v2,before,load,"{""function"":""cpu_device_create"",""load_error"":""-2"",""verified_error"":""-2"",""historical_loader_tier"":""native"",""outcome"":""unresolved load; no tier admission""}"
+source-loads-v2,before,loader_stdout,
+source-loads-v2,after,load,"{""function"":""cpu_device_create"",""load_error"":""-22"",""verified_error"":""-22"",""historical_loader_tier"":""native"",""outcome"":""unresolved load; no tier admission""}"
+source-loads-v2,after,loader_stdout,

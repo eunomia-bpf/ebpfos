@@ -137,7 +137,7 @@ static int extractComponent(Module *source, const json::Object *component, Strin
     // census does. The shared lowerings and native linker handle the ABI;
     // requiring the old six-scalar C subset here rejected supported calls.
     if (scope && scope->getType()) {
-      auto pending=DISubprogram::getTemporary(context,scope->getScope(),function.getName(),
+      auto pending=DISubprogram::getTemporary(context,scope->getScope(),scope->getName(),
         function.getName(),scope->getFile(),scope->getLine(),scope->getType(),
         scope->getScopeLine(),scope->getContainingType(),scope->getVirtualIndex(),
         scope->getThisAdjustment(),scope->getFlags() & ~DINode::FlagAllCallsDescribed,
