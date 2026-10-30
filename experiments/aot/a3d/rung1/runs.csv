@@ -68,3 +68,4 @@ image-full-source-pools-control,unit,pass: existing pool preparation and native-
 image-full-pooled-startup-control,KVM,pass: final pooled startup source class reaches upstream verifier and JIT export; full-source admission pending,results/rung1-minimal/full-pooled-startup-control-kvm
 image-native-asm-binding,unit,pass: native binding names and addends; source-import controls,results/rung1-minimal/native-asm-binding-focused-unit.log
 image-native-asm-binding,KVM,pass: original failing carried assembly input reaches upstream trusted JIT and AOT export; full rung pending,results/rung1-minimal/native-asm-binding-control-kvm
+image-native-asm-binding-reuse,unit,pass: supplied source result and retained package re-emission,results/rung1-minimal/native-asm-binding-reuse-unit.log

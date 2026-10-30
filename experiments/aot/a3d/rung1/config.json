@@ -55,7 +55,7 @@
   "kernel_source_note": "Retained base and previously recorded published repairs, including trusted source context, source symbol aliases, native argument and record-frame support. Native object and actual source IR were captured together with the shared current producer; this is not a clean pinned kernel snapshot.",
   "trusted_descriptor_kernel_commit": "144c4299d070f54707fdc2e19041ca7a67c30684",
   "pic_aot_jit_kernel_commit": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9",
-  "compiler_note": "Frozen5c91 configured-source attempt, shared native-ABI packaging, constant pools and same-image bindings have completed. Prepared full-source inputs are ready for MEASURE verifier/JIT export through the supplied recipe; full-source link and boot remain open.",
+  "compiler_note": "The frozen configured-source attempt remains unchanged. Native-ABI packages are being re-emitted from retained load.bc with the shared native assembly binding repair; no extraction or source lowering is repeated. Whole-source JIT export/link/boot remain pending.",
   "export_kernel_image": "/workspaces/IMAGE-inputs/01-minimal-matched/native.bzImage",
   "export_kernel_config": "/workspaces/IMAGE-inputs/01-minimal-matched/kernel.config",
   "export_kernel_btf": "/workspaces/IMAGE-inputs/01-minimal-matched/native.vmlinux",
@@ -89,5 +89,14 @@
   "full_export_manifest": "/workspaces/IMAGE-inputs/01-minimal-matched/full-export/manifest.json",
   "source_compilation_archive": "/workspaces/IMAGE-inputs/01-minimal-matched/source-compiled-and-extracted.tar.gz",
   "source_compilation_recovery": "Extract the archive with tar -xzf ARCHIVE -C /var/tmp before reusing evicted node inputs. It preserves IMAGE/matched-compiled and compiler-source-kr_pn52p, including the absolute source.bc targets and backend logs.",
-  "full_prepared_inputs": "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared"
+  "full_prepared_inputs": "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared",
+  "native_asm_binding_repair": {
+    "commit": "9a9ae598322b49e5b3bfd8c23b0496a1f3c8aa31",
+    "codegen": "/workspaces/IMAGE-inputs/native-asm-binding-codegen",
+    "sha256": "986b46b829b06ae04b142a8134d9f282bedc10dfa4660737e81fb3f628d2a7ff",
+    "inputs": "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared-native-bindings",
+    "raw": "results/rung1-minimal/native-asm-binding-full-prepare.log",
+    "status": "Full retained-input backend refresh active; then shared pools and whole-source upstream JIT export. Original native guest/source are unchanged.",
+    "report": "experiments/aot/a3d/rung1/native-asm-bindings/analysis.md"
+  }
 }

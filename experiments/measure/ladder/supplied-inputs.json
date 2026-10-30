@@ -23,20 +23,23 @@
           "--native",
           "/workspaces/IMAGE-inputs/01-minimal-matched/native.o",
           "--output",
-          "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared",
+          "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared-native-bindings",
           "--compiler",
           "/workspaces/rung1-inputs/compiler-matched/census-unit",
           "--codegen",
-          "/workspaces/rung1-inputs/compiler-matched/bpf-codegen",
+          "/workspaces/IMAGE-inputs/native-asm-binding-codegen",
           "--jobs",
-          "2"
+          "2",
+          "--reuse-prepared",
+          "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared",
+          "--reemit-codegen"
         ],
         "pools": [
           "/workspaces/measure-inputs/test-python/bin/python",
           "-m",
           "tools.aot.prepare_image_inputs",
           "--inputs",
-          "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared",
+          "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared-native-bindings",
           "--names-tool",
           "/workspaces/rung1-inputs/compiler-matched/constant-names",
           "--bindings",
@@ -49,15 +52,15 @@
           "-m",
           "tools.aot.export",
           "--files",
-          "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared/export/files.json",
+          "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared-native-bindings/export/files.json",
           "--driver",
           "/workspaces/rung1-inputs/exporter/image_export",
           "--kernel-image",
           "/workspaces/IMAGE-inputs/01-minimal-matched/native.bzImage",
           "--run",
-          "/workspaces/repository/results/measure-supplied-minimal-matched-20261030/01-minimal-full-verification-kvm",
+          "/workspaces/repository/results/measure-supplied-minimal-matched-20261030/01-minimal-native-bindings-verification-kvm",
           "--output",
-          "/workspaces/IMAGE-inputs/01-minimal-matched/full-export",
+          "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-native-bindings",
           "--native",
           "/workspaces/IMAGE-inputs/01-minimal-matched/native.o",
           "--objtool",
@@ -67,7 +70,7 @@
           "--source-config",
           "/workspaces/IMAGE-inputs/01-minimal-matched/kernel.config",
           "--constant-pools",
-          "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared/pools.json",
+          "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared-native-bindings/pools.json",
           "--memory-mib",
           "16384",
           "--timeout-seconds",
@@ -75,7 +78,7 @@
         ]
       },
       "verification_records": [
-        "/workspaces/IMAGE-inputs/01-minimal-matched/full-export/functions.csv"
+        "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-native-bindings/functions.csv"
       ]
     }
   ],

@@ -443,3 +443,11 @@ upstream verifier/JIT export in KVM. The complete prepared inputs remain in the
 workspace; this is input preparation and a focused artifact check, not a claim
 that the full source has passed admission or booted. No source compilation or
 whole-batch verifier run was duplicated by IMAGE.
+
+The subsequent full-source KVM export stopped in the trusted JIT on an
+unresolved compiler address alias inside carried assembly. The generic
+[native binding repair](../native-asm-bindings/analysis.md) passes focused units
+and exports that actual failing input through the original native guest. The
+retained full-source load inputs are now being re-emitted with the fixed
+backend; no source extraction or source lowering is repeated. Whole-rung
+export, link and boot parity remain open.

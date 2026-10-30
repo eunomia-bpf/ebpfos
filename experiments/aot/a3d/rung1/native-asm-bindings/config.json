@@ -3,8 +3,10 @@
   "native_image": "/workspaces/IMAGE-inputs/01-minimal-matched/native.bzImage",
   "native_object": "/workspaces/IMAGE-inputs/01-minimal-matched/native.o",
   "retained_source": "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared",
-  "backend": "/var/tmp/IMAGE/compiler-production/llvm-bpf/bpf-codegen",
+  "backend": "/workspaces/IMAGE-inputs/native-asm-binding-codegen",
   "control": "/var/tmp/IMAGE/native-asm-binding-control",
   "raw": "results/rung1-minimal/native-asm-binding-control-kvm",
-  "scope": "native symbol binding mechanism; full-rung boot remains open"
+  "scope": "native symbol binding mechanism; full-rung boot remains open",
+  "focused_backend": "/var/tmp/IMAGE/compiler-production/llvm-bpf/bpf-codegen",
+  "repair_commit": "9a9ae598322b49e5b3bfd8c23b0496a1f3c8aa31"
 }
