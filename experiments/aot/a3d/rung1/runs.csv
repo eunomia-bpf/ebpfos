@@ -73,3 +73,5 @@ image-pool-temporary-links,unit,pass: repeated pool and unchanged-object prepara
 image-pool-temporary-links,KVM,pass: original failing source class still JITs and exports after temporary-link cleanup,results/rung1-minimal/native-asm-pool-cleanup-kvm
 image-native-binding-full-packages,prepare,pass: all retained load inputs re-emitted with fixed backend; no source extraction/lowering repeated,results/measure-supplied-minimal-matched-20261030/01-minimal-package-status.json
 image-native-binding-full-pools,prepare,pass: complete refreshed constants and same-image bindings; whole-source JIT export active,results/measure-supplied-minimal-matched-20261030/01-minimal-pools-status.json
+image-current-exporter,unit,pass: explicit exporter build order and existing trusted source-context handling,results/rung1-minimal/current-exporter-stage-unit.log
+image-current-exporter,KVM,pass: original rejected source input JITs and exports with rebuilt production loader; full-rung boot pending,results/rung1-minimal/current-exporter-stage-context-kvm

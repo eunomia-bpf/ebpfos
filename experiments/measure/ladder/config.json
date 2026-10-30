@@ -74,6 +74,15 @@
           "--jobs",
           "2"
         ],
+        "exporter": [
+          "/workspaces/measure-inputs/test-python/bin/python",
+          "-m",
+          "tools.aot.build_export",
+          "--kernel-source",
+          "/workspaces/repository/kernel",
+          "--output",
+          "/workspaces/IMAGE-inputs/exporter"
+        ],
         "verification": [
           "/workspaces/measure-inputs/test-python/bin/python",
           "-m",
@@ -176,6 +185,15 @@
           "/workspaces/repository/results/measure-staged-ladder-20261030/02-network-bindings.log",
           "--jobs",
           "2"
+        ],
+        "exporter": [
+          "/workspaces/measure-inputs/test-python/bin/python",
+          "-m",
+          "tools.aot.build_export",
+          "--kernel-source",
+          "/workspaces/repository/kernel",
+          "--output",
+          "/workspaces/IMAGE-inputs/exporter"
         ],
         "verification": [
           "/workspaces/measure-inputs/test-python/bin/python",
@@ -281,6 +299,15 @@
           "--jobs",
           "2"
         ],
+        "exporter": [
+          "/workspaces/measure-inputs/test-python/bin/python",
+          "-m",
+          "tools.aot.build_export",
+          "--kernel-source",
+          "/workspaces/repository/kernel",
+          "--output",
+          "/workspaces/IMAGE-inputs/exporter"
+        ],
         "verification": [
           "/workspaces/measure-inputs/test-python/bin/python",
           "-m",
@@ -384,6 +411,15 @@
           "/workspaces/repository/results/measure-staged-ladder-20261030/04-isolation-bindings.log",
           "--jobs",
           "2"
+        ],
+        "exporter": [
+          "/workspaces/measure-inputs/test-python/bin/python",
+          "-m",
+          "tools.aot.build_export",
+          "--kernel-source",
+          "/workspaces/repository/kernel",
+          "--output",
+          "/workspaces/IMAGE-inputs/exporter"
         ],
         "verification": [
           "/workspaces/measure-inputs/test-python/bin/python",
@@ -489,6 +525,15 @@
           "--jobs",
           "2"
         ],
+        "exporter": [
+          "/workspaces/measure-inputs/test-python/bin/python",
+          "-m",
+          "tools.aot.build_export",
+          "--kernel-source",
+          "/workspaces/repository/kernel",
+          "--output",
+          "/workspaces/IMAGE-inputs/exporter"
+        ],
         "verification": [
           "/workspaces/measure-inputs/test-python/bin/python",
           "-m",
@@ -592,6 +637,15 @@
           "/workspaces/repository/results/measure-staged-ladder-20261030/06-full-bindings.log",
           "--jobs",
           "2"
+        ],
+        "exporter": [
+          "/workspaces/measure-inputs/test-python/bin/python",
+          "-m",
+          "tools.aot.build_export",
+          "--kernel-source",
+          "/workspaces/repository/kernel",
+          "--output",
+          "/workspaces/IMAGE-inputs/exporter"
         ],
         "verification": [
           "/workspaces/measure-inputs/test-python/bin/python",

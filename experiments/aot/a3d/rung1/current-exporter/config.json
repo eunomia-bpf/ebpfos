@@ -1,0 +1,13 @@
+{
+  "native_image": "/workspaces/IMAGE-inputs/01-minimal-matched/native.bzImage",
+  "native_object": "/workspaces/IMAGE-inputs/01-minimal-matched/native.o",
+  "inputs": "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared-native-bindings",
+  "source_context_fix": "cac1aee117ace97d1c97a3cbaa234f78d1bf45d7",
+  "older_driver": "/workspaces/IMAGE-inputs/exporter/image_export-before-context",
+  "tested_driver": "/workspaces/IMAGE-inputs/exporter/image_export-source-context",
+  "tested_driver_sha256": "9b74c368f4dbbbc5273955536dfe36efd382bf8c7008015018db4c616630edde",
+  "build_stage": "results/measure-supplied-minimal-matched-20261030/01-minimal-exporter-command.json",
+  "current_export": "results/measure-supplied-minimal-matched-20261030/01-minimal-current-exporter-verification-kvm",
+  "current_output": "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-current-loader",
+  "scope": "Original native/source inputs; current shared userspace SDK/loader, not a clean SDK snapshot; no original RCU path execution"
+}

@@ -1435,3 +1435,13 @@ images remain under `/workspaces/v-inputs/l5-module-args/`.
 The October29 MMIO verification source archive [record](../../experiments/p-compiler/c5-word-memory/analysis.md) follows live-checkout failures that included a Clang lexer error and segfault while a source file was rewritten. A fixed main-plus-owned-code source archive retains its pinned kernel and prepared include context, including the standard header-export helper and saved refcount command. Compiler tools from different input roots also need separate build caches: EBPFOS_TEST_TOOLS selects that cache, and lit forwards it to its child processes. EBPFOS_TEST_HISTORY supplies the read-only history fixture for the existing historical-commit assertions without attaching the input archive to a Git worktree. The ordinary default is unchanged. Preserve constant pools in export preparation and their data sidecars in the final link; missing these produced retained ENOENT and undefined-pool setup failures. Exclude bulky retired history payloads from the test input and remove a superseded input copy immediately. The raw setup failures remain under results/compile2-word-memory/.
 
 SECTION’s configured AOT boot reached exec but retained futex code used an old task field offset while the current native definition used the new offset. The C source checksum was unchanged. A source-file checksum alone cannot select the refresh class after header or configuration changes. The existing source-ownership reader now exposes physical compiled record layouts; compare those retained layouts with the current native IR and rebuild the affected translation units together. Focused unit and KVM evidence is under `results/section/source-layout-reader-*`. No runtime check or per-function fallback is added; full-image startup remains a separate required check.
+
+Rung 1's complete export repeated the stale-executable case: an exporter built
+before the production loader's source-context repair still supplied a tracing
+target during its trusted retry. Updating source alone had not changed that
+prepared executable. Every ladder recipe now declares the existing exporter
+build before verification. Source-context and stage-order units pass, and the
+actual rejected retained input JITs and exports in KVM with the rebuilt driver.
+The original guest and compiled source inputs are unchanged; no verifier rule
+or native exception was added. The [exporter integration PoC](../../experiments/aot/a3d/rung1/current-exporter/analysis.md)
+keeps the earlier driver and its raw failure. Full-rung boot remains pending.

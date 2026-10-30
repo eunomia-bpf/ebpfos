@@ -223,6 +223,7 @@ class Measurement(unittest.TestCase):
                     commands={}, source_modules=str(p/'modules.json'),
                     inventory_tool='split', census=str(p/'compiled'),
                     post_compile={'package': ['package-existing-results'],
+                                  'exporter': ['build-current-exporter'],
                                   'verification': ['verify-packaged-results']},
                     verification_records=['loads.csv'])])))
             with patch.object(measure, 'ROOT', p), patch.object(measure, 'run_step') as run, \
@@ -233,6 +234,10 @@ class Measurement(unittest.TestCase):
             commands = [call.args[2] for call in run.call_args_list]
             self.assertIn(['package-existing-results'], commands)
             self.assertIn(['verify-packaged-results'], commands)
+            self.assertLess(commands.index(['package-existing-results']),
+                            commands.index(['build-current-exporter']))
+            self.assertLess(commands.index(['build-current-exporter']),
+                            commands.index(['verify-packaged-results']))
             self.assertFalse(any('tools/compiler.py' in argv for argv in commands))
             self.assertEqual(publish.call_args.args[0]['census'], str(p/'compiled'))
             result = json.loads((p/'inputs/minimal/preparation.json').read_text())

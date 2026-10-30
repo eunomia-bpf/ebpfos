@@ -1,0 +1,5 @@
+check,verdict,raw
+whole-export-before,pipeline failure: older loader still binds trusted reachability caller,results/measure-supplied-minimal-matched-20261030/01-minimal-native-bindings-verification-kvm
+stage-unit,pass,results/rung1-minimal/current-exporter-stage-unit.log
+exporter-build,pass,results/measure-supplied-minimal-matched-20261030/01-minimal-exporter-status.json
+KVM-export,pass,results/rung1-minimal/current-exporter-stage-context-kvm

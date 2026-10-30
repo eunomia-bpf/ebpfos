@@ -47,6 +47,15 @@
           "--jobs",
           "2"
         ],
+        "exporter": [
+          "/workspaces/measure-inputs/test-python/bin/python",
+          "-m",
+          "tools.aot.build_export",
+          "--kernel-source",
+          "/workspaces/repository/kernel",
+          "--output",
+          "/workspaces/IMAGE-inputs/exporter"
+        ],
         "verification": [
           "/workspaces/measure-inputs/test-python/bin/python",
           "-m",
@@ -58,9 +67,9 @@
           "--kernel-image",
           "/workspaces/IMAGE-inputs/01-minimal-matched/native.bzImage",
           "--run",
-          "/workspaces/repository/results/measure-supplied-minimal-matched-20261030/01-minimal-native-bindings-verification-kvm",
+          "/workspaces/repository/results/measure-supplied-minimal-matched-20261030/01-minimal-current-exporter-verification-kvm",
           "--output",
-          "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-native-bindings",
+          "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-current-loader",
           "--native",
           "/workspaces/IMAGE-inputs/01-minimal-matched/native.o",
           "--objtool",
@@ -78,7 +87,7 @@
         ]
       },
       "verification_records": [
-        "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-native-bindings/functions.csv"
+        "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-current-loader/functions.csv"
       ]
     }
   ],
