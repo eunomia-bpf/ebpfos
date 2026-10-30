@@ -1,0 +1,13 @@
+phase,arm,verdict,detail,seconds,raw
+load-export,before,trusted-exported,hpet_restart_counter,,results/compile2-word-memory/before-pool-export
+load-export,before,trusted-exported,hpet_clkevt_set_state_periodic,,results/compile2-word-memory/before-pool-export
+load-export,before,trusted-exported,hpet_counting,,results/compile2-word-memory/before-pool-export
+load-export,before,trusted-exported,native_apic_mem_write,,results/compile2-word-memory/before-pool-export
+boot,before,hang,trial-0000 guest incomplete,91.673,results/compile2-word-memory/aot-full-v2-before/trial-0000
+load-export,after,trusted-exported,hpet_restart_counter,,results/compile2-word-memory/after-pool-export
+load-export,after,trusted-exported,hpet_clkevt_set_state_periodic,,results/compile2-word-memory/after-pool-export
+load-export,after,trusted-exported,hpet_counting,,results/compile2-word-memory/after-pool-export
+load-export,after,trusted-exported,native_apic_mem_write,,results/compile2-word-memory/after-pool-export
+boot,after,passed,,25.413,results/compile2-word-memory/aot-full-v2-after/trial-0000
+host-control,after,passed,"12 scalar width controls: CPU v3/v4, volatile/plain, 16/32/64 bits, alignment one",,results/compile2-word-memory/host-tests.log
+make-test,after,passed,Full host and compiler suites on frozen main plus owned changes; see original complete summaries,,results/compile2-word-memory/make-test-frozen.log

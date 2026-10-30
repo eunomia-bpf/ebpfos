@@ -11,7 +11,7 @@ import shlex
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = Path('/var/tmp/orgt-test-tools')
+WORK = Path(os.environ.get('EBPFOS_TEST_TOOLS', '/var/tmp/orgt-test-tools'))
 
 
 @contextmanager

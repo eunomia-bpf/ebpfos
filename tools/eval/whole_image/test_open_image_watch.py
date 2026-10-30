@@ -73,13 +73,15 @@ class Cadence(unittest.TestCase):
   self.assertNotEqual(watch.compiler_entries(compiler),watch.compiler_entries(row('tools/componentizer/native_set/native_pointer_contracts.h',b'changed')))
  def test_actual_receipt_commits_do_not_schedule_a_compiler_epoch(self):
   for revision in ['d67df550d','70d259d82','0ccf95c3bc','bebf25e83b','eeccb81b2d']:
-   import subprocess
-   parent=subprocess.check_output(['git','rev-parse',revision+'^'],cwd=watch.ROOT,text=True).strip()
-   self.assertEqual(watch.compiler_key(parent),watch.compiler_key(revision))
+   self.assertEqual(*self.historical_compiler_keys(revision))
+ def historical_compiler_keys(self,revision):
+  import os,subprocess
+  history=Path(os.environ.get('EBPFOS_TEST_HISTORY',watch.ROOT))
+  with patch.object(watch,'ROOT',history):
+   parent=subprocess.check_output(['git','rev-parse',revision+'^'],cwd=history,text=True).strip()
+   return watch.compiler_key(parent),watch.compiler_key(revision)
  def test_actual_native_storage_rule_still_changes_compiler_key(self):
-  import subprocess
-  revision='6650a97c0';parent=subprocess.check_output(['git','rev-parse',revision+'^'],cwd=watch.ROOT,text=True).strip()
-  self.assertNotEqual(watch.compiler_key(parent),watch.compiler_key(revision))
+  self.assertNotEqual(*self.historical_compiler_keys('6650a97c0'))
  def test_changed_compiler_waits_twelve_hours(self):
   self.assertFalse(watch.refresh_ready(100,43299,43200,'old','new'))
   self.assertTrue(watch.refresh_ready(100,43300,43200,'old','new'))

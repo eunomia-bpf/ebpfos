@@ -24,6 +24,8 @@ assembly = build('plan/x86_ir_pass.cpp', plugin=True)
 loop_steps = build('plan/loop_steps.cpp', plugin=True)
 config.environment['PYTHONPATH'] = str(root) + os.pathsep + str(root / 'tools/eval/whole_image')
 config.environment['TMPDIR'] = '/var/tmp'
+if 'EBPFOS_TEST_TOOLS' in os.environ:
+    config.environment['EBPFOS_TEST_TOOLS'] = os.environ['EBPFOS_TEST_TOOLS']
 for name in ('P_STOS_PLUGIN', 'P_MEMCPY_PLUGIN', 'P_MEMSET_PLUGIN'):
     config.environment[name] = str(assembly)
 config.environment['P_LARGE_LOOP_PLUGIN'] = str(loop_steps)

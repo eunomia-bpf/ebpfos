@@ -1,0 +1,20 @@
+--- a/llvm/lib/Target/BPF/BPFISelLowering.h
++++ b/llvm/lib/Target/BPF/BPFISelLowering.h
+@@ -40,3 +40,17 @@
+   SDValue LowerOperation(SDValue Op, SelectionDAG &DAG) const override;
+
++  // The native x86 ABI supports unaligned scalar word accesses. Keep their
++  // instruction width, including volatile MMIO, without strengthening the
++  // IR's alignment. Ordinary verification still checks the actual access.
++  bool allowsMisalignedMemoryAccesses(
++      EVT VT, unsigned AddrSpace = 0, Align Alignment = Align(1),
++      MachineMemOperand::Flags Flags = MachineMemOperand::MONone,
++      unsigned *Fast = nullptr) const override {
++    bool Allowed = AddrSpace == 0 && !VT.isVector() &&
++                   (VT == MVT::i16 || VT == MVT::i32 || VT == MVT::i64);
++    if (Fast)
++      *Fast = Allowed;
++    return Allowed;
++  }
++
+   // This method returns the name of a target specific DAG node.

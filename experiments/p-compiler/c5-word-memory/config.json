@@ -1,0 +1,169 @@
+{
+  "question": "Do scalar word accesses with alignment one retain their native device width through the upstream BPF backend and JIT?",
+  "class": "MMIO access widths split into byte operations",
+  "ranking": "experiments/p-compiler/claims.csv;experiments/aot/a3b/blockers.csv",
+  "rule": "tools/componentizer/whole_kernel/llvm_bpf/native-word-memory.patch",
+  "compiler_identity": "LLVM BPF 18.1.3, built against Ubuntu LLVM 18.1.3, with repository native ABI patches. This rule declares native x86 scalar 16/32/64-bit unaligned memory operations legal without changing IR alignment.",
+  "before_compiler": "/workspaces/compile2-inputs/native-call-clobber-codegen",
+  "after_compiler": "/workspaces/compile2-inputs/native-word-memory-codegen",
+  "one_backend_build": "/workspaces/compile2-inputs/native-varargs",
+  "source_input": "/workspaces/compile2-inputs/source-image/prepared.bc",
+  "class_inputs": "/workspaces/compile2-inputs/word-memory-class",
+  "kernel_image": "/workspaces/compile2-inputs/aot-image-v9/native.bzImage",
+  "kernel_version": "Linux 7.1.8 #27; retained AOT image-v9 native baseline",
+  "before_exports": "/workspaces/compile2-inputs/word-memory-class/before-pool-exports/manifest.json",
+  "after_exports": "/workspaces/compile2-inputs/word-memory-class/after-pool-exports/manifest.json",
+  "raw": "results/compile2-word-memory",
+  "limits": "Focused mechanism and functional checks only; MEASURE owns whole-image coverage. Verifier rejections load in the trusted tier. Hardware boot comparisons ignore timing fields and do not require TSC. They establish bounded functional agreement, not a proof.",
+  "boot_config": {
+    "manifest": "/workspaces/compile2-inputs/word-memory-class/after-pool-exports/manifest.json",
+    "inputs": "/workspaces/compile2-inputs/call-clobber-aot",
+    "build": "/workspaces/compile2-inputs/call-clobber-aot-build",
+    "scratch": "/var/tmp/ebpfos-compile2/aot-guests",
+    "kernel_source": "/workspaces/aotall-inputs/source",
+    "kernel_config": "/workspaces/compile2-inputs/aot-image-v9/kernel.config",
+    "function_pass": "/workspaces/aotall-inputs/compiler/init-sections.so",
+    "pahole": "/workspaces/v-inputs/l2-bindings/pahole",
+    "native_image": "/workspaces/compile2-inputs/call-clobber-aot/native.bzImage",
+    "jobs": 2,
+    "guests": 1,
+    "timeout_seconds": 90,
+    "workloads": [
+      {
+        "name": "busybox",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-c",
+          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+        ]
+      },
+      {
+        "name": "syscalls",
+        "argv": [
+          "/low-level",
+          "syscall"
+        ],
+        "stable_csv_columns": [
+          0,
+          1,
+          2
+        ],
+        "elapsed_column": 3,
+        "operations": 32769,
+        "unit": "ns/syscall-workload-operation"
+      },
+      {
+        "name": "page-faults",
+        "argv": [
+          "/low-level",
+          "page-fault"
+        ],
+        "stable_csv_columns": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "name": "context-switches",
+        "argv": [
+          "/low-level",
+          "context-switch"
+        ],
+        "stable_csv_columns": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "files": {
+      "low-level": "/workspaces/wk-inputs/w3/low-level"
+    },
+    "owner": "COMPILE2",
+    "export_owner": "AOTALL",
+    "complete_manifest": "/workspaces/aotbisect-inputs/manifest-complete.json",
+    "open_defects": [
+      {
+        "function": "bpf_prog_test_run_syscall",
+        "cause_class": "source definition binding mismatch",
+        "owner": "AOTALL",
+        "reason": "The actual census input is the header fallback returning -524. The winning native implementation has argument checks and USER_PTR_MAX. AOTALL owns compiling the winning definition; this is not a demonstrated compiler miscompile.",
+        "prepared_ir": "/workspaces/aotall-inputs/native-symbols-resolved/8509/source.bc",
+        "census_ir": "results/aotbisect-a3b/diagnostics/canonical-bpf-test-run.ll.gz",
+        "newer_comparison_ir": "results/aotbisect-a3b/diagnostics/original-bpf-test-run.ll.gz"
+      },
+      {
+        "functions_file": "results/aotbisect-a3b/open-imports.json",
+        "cause_class": "JIT export: missing callee relocation",
+        "owner": "AOTALL/P",
+        "reason": "Whole-image link reached unresolved analyze_subprog. The real KVM export records load_error=0, export_errno=2 for that callee; callers with this open defect temporarily stay native.",
+        "evidence": "results/aotbisect-a3b/pass4/trial-0000/build.log;results/aotall-a3/symbol-census-export/batch-003/run/objects/objects.csv.gz"
+      }
+    ],
+    "compiler": "/workspaces/aotall-inputs/compiler-symbol-abi-v2/census-unit",
+    "codegen": "/workspaces/aotall-inputs/compiler/bpf-codegen",
+    "exporter": "/workspaces/aotall-inputs/drivers-detached-all/image_export",
+    "census": "results/wk-20261029T024158Z",
+    "source_config": "/workspaces/wk-inputs/w2-context/kernel.config",
+    "source_sections": "/workspaces/aotbisect-inputs/source-sections.json",
+    "source_sections_ir": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+    "section_exports": "/workspaces/aotall-inputs/export-symbol-census",
+    "source_sections_tool": "/workspaces/aotbisect-inputs/source-sections",
+    "observed_boot_classes": [
+      {
+        "cause_class": "compiler/native calling convention",
+        "owner": "COMPILE2",
+        "function": "mas_alloc_cyclic",
+        "behaviour": "panic: NULL store through the sixth-argument R9 after calls",
+        "raw": "results/aotbisect-a3b/pass9/trial-0002",
+        "status": "open; singleton isolation pending",
+        "llvm_detail": "Census BPF JAL/JALX clobber definitions omit R12, the fixed sixth-argument register mapped to native R9."
+      }
+    ],
+    "frozen_inputs": "/workspaces/aotbisect-inputs/frozen",
+    "input_recovery_raw": "results/aotall-a3/symbol-census-export",
+    "export_scope": "Pinned prior symbol-census exports predate the repaired native-call descriptor lifetime. AOTALL is regenerating the complete cohort; old boot failures are not claims about the repaired exporter.",
+    "source_sections_ir_config": "/workspaces/canonical/20261006-2d3e88d9f/kernel.config",
+    "arg6_reproducer": "results/aotbisect-a3b/diagnostics/arg6-live.ll",
+    "arg6_reproducer_output": "results/aotbisect-a3b/diagnostics/arg6-live-lowered.json",
+    "kernel_args": "panic=1"
+  },
+  "native_oracle": "results/compile2-call-clobber/aot-1/native/result.json",
+  "native_to_trusted_candidates": [
+    "hpet_restart_counter",
+    "hpet_clkevt_set_state_periodic",
+    "hpet_counting",
+    "native_apic_mem_write"
+  ],
+  "coverage": "The focused image installs this complete reported class. Broader coverage awaits MEASURE; no whole-image census was run by COMPILE2.",
+  "host_test_input": {
+    "base": "7dc9a7b7c9a0f289065105e8658b42521da373be",
+    "tree": "ff191cdaf9e0478f26c7916620c3c554addc155a",
+    "kernel": "1b7666c5f37799f3b108c5a7c605bf1d44e77545",
+    "source": "/workspaces/compile2-inputs/word-review",
+    "own_source_paths": [
+      "tools/componentizer/whole_kernel/llvm_bpf/native-word-memory.patch",
+      "tools/componentizer/whole_kernel/test_native_word_memory.py",
+      "tests/toolchain.py",
+      "tools/componentizer/whole_kernel/llvm_bpf/CMakeLists.txt",
+      "tests/compiler/lit.cfg.py",
+      "tools/eval/whole_image/test_open_image_watch.py"
+    ],
+    "compiler": "/workspaces/compile2-inputs/native-word-memory-codegen",
+    "cache": "/var/tmp/ebpfos-compile2/review-tools",
+    "history_repository": "/workspaces/repository",
+    "required_dependency": {
+      "path": "tools/componentizer/migrate/core_fields.cpp",
+      "change": "Pass ownerViews to relocatePointerFields; matches the pending V repair in the shared checkout."
+    }
+  },
+  "outcome": {
+    "native_to_trusted_in_focused_image": 4,
+    "native_to_verified": 0,
+    "after_boot": "passed",
+    "before_boot": "hang",
+    "validation": "Make test passes on frozen main plus owned changes. Exact summaries are retained in results/compile2-word-memory/make-test-frozen.log."
+  }
+}
