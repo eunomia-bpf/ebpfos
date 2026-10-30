@@ -59,6 +59,51 @@ def execute_pair(tmp_path, output, kernel, native, linked, source, *, linker_scr
 
 
 @pytest.mark.guest
+def test_missing_native_target_reaches_verifier(request, tmp_path):
+    from tests.toolchain import ROOT, libbpf
+    kernel = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')/'missing-native-target'
+    output.mkdir(parents=True, exist_ok=True)
+    source, obj, check = (tmp_path/name for name in ('source.c', 'source.o', 'check.c'))
+    source.write_text('__attribute__((noinline)) long member(long x){return x+7;}\n'
+        '__attribute__((section("component/section_build_only_target"))) '
+        'int root(void *ctx){return member(3);}\n'
+        'char LICENSE[] __attribute__((section("license"),used))="GPL";\n')
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-c', source, '-o', obj], check=True)
+    check.write_text(r'''
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include <bpf/libbpf.h>
+int main(void) {
+ static char log[1024*1024];
+ LIBBPF_OPTS(bpf_object_open_opts, opts, .kernel_log_buf=log,
+             .kernel_log_size=sizeof(log), .kernel_log_level=1);
+ int handler=libbpf_register_prog_handler("component/",BPF_PROG_TYPE_TRACING,BPF_TRACE_REPLACE,NULL);
+ assert(handler>=0);
+ struct bpf_object *object=bpf_object__open_file("/source.o",&opts);
+ assert(!libbpf_get_error(object));
+ struct bpf_program *program=bpf_object__find_program_by_name(object,"root");assert(program);
+ assert(!bpf_program__set_flags(program,BPF_F_EBPFOS_COMPONENT));
+ assert(!bpf_program__set_attach_target(program,0,"section_build_only_target"));
+ int rc=bpf_object__load(object);printf("verified load: %d\n%s",rc,log);
+ assert(rc<0 && strstr(log,"Tracing programs must provide btf_id"));
+ assert(bpf_program__type(program)==BPF_PROG_TYPE_TRACING);
+ assert(bpf_program__expected_attach_type(program)==BPF_TRACE_REPLACE);
+ bpf_object__close(object);return 0;
+}
+''')
+    library = libbpf()
+    subprocess.run(['cc', '-O2', '-static', '-I'+str(library.parent.parent/'uapi'),
+                    '-I'+str(ROOT/'kernel/tools/lib'), check, library,
+                    '-lelf', '-lz', '-lzstd', '-o', tmp_path/'check'], check=True)
+    guest(tmp_path/'guest', output, kernel, {'check': tmp_path/'check', 'source.o': obj},
+          '/check > /output/check.stdout 2> /output/check.stderr\necho $? > /output/check.rc\n',
+          'run', memory_mib=1024, timeout_seconds=180, retire_staging=True)
+    assert gzip.decompress((output/'run/check.rc.gz').read_bytes()).strip() == b'0'
+
+
+@pytest.mark.guest
 def test_section_boundaries_relocate_after_jit_export(request, tmp_path):
     supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
     if not supplied:

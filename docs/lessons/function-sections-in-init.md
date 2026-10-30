@@ -91,3 +91,11 @@ text parser reconstruct that order, while retaining the instructions and
 actual metadata in the independent LLVM context. Context metadata and BPF
 output controls pass; the changed-source initializer KVM control now goes
 through this extractor too.
+
+Build-only init code and generated members can also lack a resident native
+BTF target. Rejecting their attach-target lookup in libbpf prevents the
+kernel from deciding the tier. Source replacement programs now retain their
+tracing type and instructions while a missing native target reaches
+`BPF_PROG_LOAD`. Ordinary targets still resolve normally, and the verified
+load still rejects a missing native context. The focused KVM log records
+that real verifier decision; privileged detached emission is a separate step.

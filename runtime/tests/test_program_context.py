@@ -14,8 +14,21 @@ def test_program_context_sections(tmp_path):
     source.write_text(r'''
 #include <assert.h>
 #include <errno.h>
+#include <stdlib.h>
+#include <string.h>
 #include <bpf/bpf.h>
+#include <bpf/btf.h>
 #include <bpf/libbpf.h>
+struct btf *__wrap_btf__load_vmlinux_btf(void)
+{
+ struct btf *types=btf__new_empty();assert(!libbpf_get_error(types));
+ int integer=btf__add_int(types,"int",4,BTF_INT_SIGNED);assert(integer>0);
+ int proto=btf__add_func_proto(types,integer);assert(proto>0);
+ assert(btf__add_func(types,"section_present_native",BTF_FUNC_GLOBAL,proto)>0);
+ return types;
+}
+int __wrap_bpf_btf_get_next_id(__u32 start,__u32 *next)
+{ errno=ENOENT;return -1; }
 static int observe(struct bpf_program *p, struct bpf_prog_load_opts *opts, long cookie)
 { return -ECANCELED; }
 int main(int argc, char **argv) {
@@ -33,12 +46,22 @@ int main(int argc, char **argv) {
   assert(i<4);
   assert(bpf_program__type(program)==types[i]);
   assert(bpf_program__expected_attach_type(program)==attaches[i]);
+  size_t bytes=bpf_program__insn_cnt(program)*sizeof(struct bpf_insn);
+  void *original=malloc(bytes);assert(original);
+  memcpy(original,bpf_program__insns(program),bytes);
+  if (i==3) assert(bpf_program__set_attach_target(program,0,"section_missing_native")<0);
   assert(!bpf_program__set_flags(program,BPF_F_EBPFOS_COMPONENT));
+  if (i==3) {
+   assert(!bpf_program__set_attach_target(program,0,"section_missing_native"));
+   assert(!bpf_program__set_attach_target(program,0,"section_present_native"));
+   assert(!bpf_program__set_attach_target(program,0,"section_missing_native"));
+  }
   assert(!bpf_program__set_prepare_load_fn(program,observe,17));
   assert(bpf_program__type(program)==types[i]);
   assert(bpf_program__expected_attach_type(program)==attaches[i]);
   assert(bpf_program__flags(program)==BPF_F_EBPFOS_COMPONENT);
   assert(!bpf_program__set_prepare_load_fn(program,NULL,0));
+  assert(!memcmp(original,bpf_program__insns(program),bytes));free(original);
   ++i;
  }
  assert(i==4);bpf_object__close(object);
@@ -46,6 +69,7 @@ int main(int argc, char **argv) {
 }
 ''')
     binary = tmp_path/'check'
-    subprocess.run(['cc', '-O2', *includes, source, library, '-lelf', '-lz', '-lzstd',
+    subprocess.run(['cc', '-O2', *includes, source, library,
+                    '-Wl,--wrap=btf__load_vmlinux_btf', '-Wl,--wrap=bpf_btf_get_next_id', '-lelf', '-lz', '-lzstd',
                     '-o', binary], check=True)
     subprocess.run([binary, obj], check=True)

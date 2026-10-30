@@ -232,6 +232,26 @@
       "/workspaces/SECTION-inputs/changed-source-compiled",
       "--jobs",
       "4"
+    ],
+    "native_target_deferral_unit": [
+      "/var/tmp/section-test-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--confcutdir=runtime/tests",
+      "runtime/tests/test_program_context.py"
+    ],
+    "native_target_deferral_kvm": [
+      "/var/tmp/section-test-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--guest",
+      "--kernel-image=/workspaces/SECTION-inputs/export-guest.bzImage",
+      "--guest-results=results/section/native-target-deferral-kvm",
+      "runtime/tests/test_section_metadata_kvm.py",
+      "-k",
+      "missing_native_target"
     ]
   },
   "test_environment": {
@@ -301,5 +321,21 @@
   },
   "symbol_refreshed_manifest": "/workspaces/SECTION-inputs/placed-symbol-refreshed/manifest.json",
   "unit_invocation_correction": "The first direct Python invocation only loaded the unit helper, whose assertions live in main(). It was not a unit pass. The intended helper runner subsequently invoked the assertions successfully; original and corrected raw logs are retained.",
-  "source_context_serialization": "The fresh class exposed LLVM text-parser rejection of opaque asm constants in uselistorder directives. The existing extractor now lets the parser reconstruct use-list order while preserving instructions and real metadata."
+  "source_context_serialization": "The fresh class exposed LLVM text-parser rejection of opaque asm constants in uselistorder directives. The existing extractor now lets the parser reconstruct use-list order while preserving instructions and real metadata.",
+  "changed_source_compilation": "/workspaces/SECTION-inputs/changed-source-compiled/compilation.json",
+  "changed_source_prepared": "/workspaces/SECTION-inputs/changed-source-prepared",
+  "changed_source_prepared_ids": "configured_ prefix gives fresh anonymous data pools a distinct namespace while preserving function names and compiler inputs.",
+  "native_sequence_guest": {
+    "source": "/workspaces/aotall-inputs/source",
+    "image": "/workspaces/SECTION-inputs/export-guest.bzImage",
+    "config": "/workspaces/SECTION-inputs/kernel.config",
+    "existing_kernel_changes": [
+      "7aca3147d52fe1c60503774665e700be62332392",
+      "3370d75a75606ffc206a8a367fe695f4fd14f2e1",
+      "a99cb0d7e"
+    ],
+    "prior_scalar_guest": "/workspaces/SECTION-inputs/export-guest-scalar.bzImage",
+    "port_notes": "Existing UAPI source-symbol macro retained; absent native-sequence fields and verifier include added from the upstream patch. The upstream source_component_calls helper accompanies its libbpf call sites."
+  },
+  "native_target_deletion_kernel_commit": "fc201969eebb4364c4e21846baa10d3bfbaec39a"
 }
