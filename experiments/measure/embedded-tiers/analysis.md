@@ -77,3 +77,25 @@ and retains the independent denominators. This is a host orchestration test,
 not a real kernel-build or KVM claim. Final focused controls are retained in
 results/measure-development/ladder-prepare-controls-current.log. Real native
 rung builds are now in progress through the shared source-image command.
+
+The current rung-input controls also pass for ordered Kconfig commands,
+independent inventories prepared before compiler passes, continued preparation
+after a compiler failure, and interruption recovery. The command consumes the
+shared AOT compiler's `compilation.json` directly; a pipeline failure before
+backend emission leaves compilation unknown. A supplied native/AOT pair can
+be measured without rebuilding it. The ladder option invokes the same
+measurement for each supplied rung recipe, retaining each daily schedule and
+printing missing inputs without a separate readiness report. No queue, wait,
+compiler screen or tier decision is added.
+
+The fresh retained-v9 KVM comparison passes BusyBox, syscall, page-fault and
+context-switch stdout/stderr, followed by the ELF reader. Raw output is in
+`results/measure-command-kvm-20261030-inventory-first-v9/`; current controls and
+the missing-image/early-clock failures are retained in
+[ladder/runs.csv](../ladder/runs.csv). These controls do not establish a
+completed ladder measurement. The first full test session disappeared after
+reporting migration/packaging failures, both of which pass in a fresh process.
+A current full `make test` is running with a durable exit record under
+`results/measure-development/make-test-current-status.json`; no full-suite
+success is claimed before it finishes. Interrupted native preparation is
+resumed separately, and a retry now preserves incomplete stage output.

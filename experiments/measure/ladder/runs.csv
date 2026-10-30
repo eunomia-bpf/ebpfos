@@ -1,0 +1,7 @@
+run,stage,verdict,seconds,raw
+retired-control,KVM comparison,failed: input image missing,0.3467065468430519,results/measure-command-kvm-20261030-inventory-first
+early-clock-control,KVM comparison,failed: tsc-early in timed AOT workload,83.60443102009594,results/measure-command-kvm-20261030-inventory-first-retained
+v9-control,KVM comparison,passed: native/AOT stdout and stderr match; final ELF tiers readable,26.804911672137678,results/measure-command-kvm-20261030-inventory-first-v9
+inventory-first-focused,unit,passed,0.93,results/measure-development/inventory-first-controls.log
+full-suite-failed-tests-fresh,unit,passed in fresh process; original full-suite failures retained,251.94,results/measure-development/full-suite-failure-recheck.log
+initial-sessions-interrupted,preparation and make test,interrupted without exit receipts; no completion claim,,results/measure-development/lost-sessions.json

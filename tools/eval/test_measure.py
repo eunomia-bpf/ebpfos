@@ -4,6 +4,7 @@ import gzip
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -12,16 +13,94 @@ from tools.eval import cli, measure
 
 
 class Measurement(unittest.TestCase):
+    def test_interrupted_stage_retry_preserves_its_original_output_and_command(self):
+        with tempfile.TemporaryDirectory() as directory:
+            raw=Path(directory)
+            (raw/'compile.log').write_text('original partial compiler output\n')
+            (raw/'compile-command.json').write_text('["original-compiler"]\n')
+            (raw/'compile-memory.txt').write_text('original memory record\n')
+            measure.run_step(raw,'compile',[sys.executable,'-c','print("new output")'],resume=True,heavy=False)
+            saved=raw/'compile-interrupted-000'
+            self.assertEqual((saved/'compile.log').read_text(),'original partial compiler output\n')
+            self.assertEqual(json.loads((saved/'compile-command.json').read_text()),['original-compiler'])
+            self.assertEqual((saved/'compile-memory.txt').read_text(),'original memory record\n')
+            self.assertEqual((raw/'compile.log').read_text(),'new output\n')
+            self.assertEqual(json.loads((raw/'compile-status.json').read_text())['returncode'],0)
+
+    def test_ladder_measures_every_available_rung_despite_missing_or_failed_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);rungs=[]
+            for name in ('unbuilt','failed','ready'):
+                target=p/'inputs'/name;target.mkdir(parents=True)
+                if name!='unbuilt':
+                    (target/'measurement.json').write_text('{}')
+                rungs.append(dict(name=name))
+            recipe=p/'ladder.json'
+            recipe.write_text(json.dumps(dict(inputs=str(p/'inputs'),rungs=rungs)))
+            with patch.object(measure,'main',side_effect=[1,0]) as run:
+                self.assertEqual(measure.measure_ladder(recipe,p/'out',raw=p/'raw'),1)
+            self.assertEqual(run.call_count,2)
+            self.assertIn('ready',run.call_args.args[0])
+            self.assertIn(str(p/'raw/ready'),run.call_args.args[0])
+
+    def test_ladder_resume_starts_a_newly_supplied_rung(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);target=p/'inputs/ready';target.mkdir(parents=True)
+            (target/'measurement.json').write_text('{}')
+            recipe=p/'ladder.json'
+            recipe.write_text(json.dumps(dict(inputs=str(p/'inputs'),rungs=[dict(name='ready')])))
+            with patch.object(measure,'main',return_value=0) as run:
+                self.assertEqual(measure.measure_ladder(recipe,p/'out',resume=True),0)
+            self.assertNotIn('--resume',run.call_args.args[0])
+
+    def test_ladder_uses_the_supplied_configuration_commands_in_order(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);work=p/'build';work.mkdir()
+            (work/'.config').write_text('resolved config\n')
+            recipe=p/'ladder.json'
+            recipe.write_text(json.dumps(dict(work=str(work),inputs=str(p/'inputs'),
+                source='source',raw='raw',rungs=[dict(name='minimal',fragment='fragment',
+                configure=[['tinyconfig'],['merge-shared-fragments'],['olddefconfig']],commands={})])))
+            calls=[]
+            def execute(raw,stage,argv,**options):
+                calls.append(argv)
+                if stage.endswith('-dwarf'):
+                    raise RuntimeError('native inputs unavailable')
+            with patch.object(measure,'ROOT',p),patch.object(measure,'run_step',side_effect=execute):
+                self.assertEqual(measure.prepare_ladder(recipe,inventory_only=True),1)
+            self.assertEqual(calls[:3],[['tinyconfig'],['merge-shared-fragments'],['olddefconfig']])
+            self.assertEqual((p/'inputs/minimal/kernel.config').read_text(),'resolved config\n')
+
+    def test_interrupted_rung_preparation_retains_its_active_stage(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);work=p/'build';inputs=p/'inputs'
+            target=inputs/'minimal';target.mkdir(parents=True)
+            (target/'kernel.config').write_text('CONFIG_64BIT=y\n')
+            path=p/'ladder.json'
+            path.write_text(json.dumps(dict(work=str(work),inputs=str(inputs),
+                source='source',raw='raw',rungs=[dict(name='minimal',fragment='fragment',
+                    commands={'native':['native'],'inventory':['inventory']})])))
+            def interrupt(raw,stage,argv,**options):
+                receipt=json.loads((target/'preparation.json').read_text())
+                self.assertEqual(receipt['status'],'building')
+                self.assertEqual(receipt['stage'],'native')
+                self.assertEqual(receipt['raw'],str(p/'results/raw'))
+                raise KeyboardInterrupt
+            with patch.object(measure,'ROOT',p),patch.object(measure,'run_step',side_effect=interrupt):
+                with self.assertRaises(KeyboardInterrupt):
+                    measure.prepare_ladder(path)
+            self.assertEqual(json.loads((target/'preparation.json').read_text())['stage'],'native')
+
     def test_ladder_resolves_all_configs_before_building_each_own_inventory(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory);work=p/'build';inputs=p/'inputs';events=[]
             config=dict(work=str(work),inputs=str(inputs),source='source',raw='raw',rungs=[
-                dict(name=name,fragment='fragment',commands={'native':['native',name]})
+                dict(name=name,fragment='fragment',commands={'native':['native',name], 'compile':['compile',name]})
                 for name in ['minimal','network']])
             path=p/'ladder.json';path.write_text(json.dumps(config))
             def execute(raw,stage,argv,**options):
                 events.append(stage)
-                if stage.endswith('-config'):
+                if '-config-' in stage:
                     work.mkdir(exist_ok=True);(work/'.config').write_text(stage)
                 elif stage.endswith('-native'):
                     target=inputs/stage.removesuffix('-native')
@@ -32,9 +111,39 @@ class Measurement(unittest.TestCase):
                         [dict(id='0',function='small',source='s.c')],
                         [dict(id='0',function='large',source='l.c'),dict(id='1',function='other',source='l.c')]]):
                 self.assertEqual(measure.prepare_ladder(path),0)
-            self.assertEqual(events[:2],['minimal-config','network-config'])
+            self.assertEqual(events[:2],['minimal-config-0','network-config-0'])
+            self.assertEqual(events[-2:],['minimal-compile','network-compile'])
+            self.assertLess(events.index('network-dwarf'),events.index('minimal-compile'))
             self.assertEqual(json.loads((inputs/'minimal/preparation.json').read_text())['definitions'],1)
             self.assertEqual(json.loads((inputs/'network/preparation.json').read_text())['definitions'],2)
+
+    def test_inventory_only_resumes_without_rebuilding_and_keeps_failed_compile_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);target=p/'inputs/minimal';target.mkdir(parents=True)
+            (target/'kernel.config').write_text('CONFIG_64BIT=y\n')
+            (target/'inventory').mkdir()
+            (target/'inventory/functions-0.tsv').write_text('id\tfunction\tsource\n0\tf\tf.c\n')
+            recipe=p/'ladder.json'
+            recipe.write_text(json.dumps(dict(work=str(p/'build'),inputs=str(p/'inputs'),
+                source='source',raw='raw',rungs=[dict(name='minimal',fragment='fragment',
+                commands={'native':['native'],'compile':['compile']})])))
+            receipt=target/'preparation.json'
+            with patch.object(measure,'ROOT',p),patch.object(measure,'run_step') as run, \
+                    patch.object(measure,'image_definitions',return_value=[dict(id='f',function='f',source='f.c')]):
+                self.assertEqual(measure.prepare_ladder(recipe,inventory_only=True),0)
+                self.assertEqual([call.args[1] for call in run.call_args_list],['minimal-native','minimal-dwarf'])
+                self.assertEqual(json.loads(receipt.read_text())['status'],'native_prepared')
+                run.reset_mock()
+                run.side_effect=RuntimeError('backend failed')
+                self.assertEqual(measure.prepare_ladder(recipe),1)
+                self.assertEqual([call.args[1] for call in run.call_args_list],['minimal-compile'])
+                self.assertEqual(json.loads(receipt.read_text())['definitions'],1)
+                self.assertEqual(json.loads(receipt.read_text())['status'],'native_prepared')
+                self.assertTrue((target/'definitions.csv').is_file())
+                run.reset_mock();run.side_effect=None
+                self.assertEqual(measure.prepare_ladder(recipe),0)
+                self.assertEqual([call.args[1] for call in run.call_args_list],['minimal-compile'])
+                self.assertEqual(json.loads(receipt.read_text())['status'],'prepared')
 
     def test_interrupted_input_read_retains_the_attempt_for_resume(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -46,6 +155,22 @@ class Measurement(unittest.TestCase):
             self.assertEqual(receipt['status'],'running')
             self.assertEqual(receipt['raw'],str(p/'raw'))
             self.assertEqual(receipt['completed_items'],['A1'])
+
+    def test_missing_inventory_records_failed_input_instead_of_a_running_attempt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory)
+            config=dict(definitions=str(p/'missing.tsv'),census=str(p/'census'),
+                        native_vmlinux='unbuilt-image',preparation='unbuilt-diagnostics')
+            with patch.object(measure,'run_step') as run:
+                self.assertEqual(measure.measure(config,p/'today.csv',p/'raw'),1)
+                run.assert_not_called()
+            receipt=json.loads((p/'today/result.json').read_text())
+            self.assertEqual(receipt['status'],'failed')
+            self.assertEqual(receipt['stage'],'inputs')
+            self.assertIn('missing.tsv',receipt['error'])
+            rows=list(csv.DictReader((p/'today.csv').open()))
+            self.assertEqual(len(rows),6)
+            self.assertTrue(all(row['value']=='' for row in rows))
 
     def test_original_definitions_exclude_aliases_and_generated_helpers(self):
         definitions = [dict(id='1', function='one'), dict(id='2', function='two')]
@@ -60,6 +185,22 @@ class Measurement(unittest.TestCase):
         self.assertEqual(summary['verified'], 1)
         self.assertEqual(summary['native'], 0)
         self.assertEqual(summary['live_replaceable'], '')
+
+    def test_current_aot_compiler_receipts_distinguish_backend_and_pipeline_failures(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory)
+            (p/'compilation.json').write_text(json.dumps([
+                dict(function='emitted',stage='compiled',error=''),
+                dict(function='backend',stage='codegen',error='LLVM ERROR: Cannot select'),
+                dict(function='unattempted',stage='source',error='missing source input')]))
+            compiled=measure.compiler_rows(p)
+            rows=list(measure.definition_rows([dict(id=name,function=name) for name in compiled],
+                      compiled,[],{}))
+            by_name={row['function']:row for row in rows}
+            self.assertEqual(by_name['emitted']['compiled'],1)
+            self.assertEqual(by_name['backend']['compiled'],0)
+            self.assertEqual(by_name['unattempted']['compiled'],'')
+            self.assertIn('unsupported LLVM opcode',by_name['backend']['compiler_cause'])
 
     def test_missing_image_placement_keeps_running_and_native_totals_unknown(self):
         rows = list(measure.definition_rows([dict(id='0',function='f')],
@@ -147,6 +288,20 @@ class Measurement(unittest.TestCase):
             self.assertEqual(row['compiled'], '1')
             self.assertEqual(row['compiler_cause'], '')
             tiers.assert_called_once_with('aot')
+
+    def test_supplied_rung_image_is_measured_without_rebuilding_its_mechanism(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory)
+            (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')
+            (p/'compilation.json').write_text(json.dumps([dict(function='f',stage='compiled')]))
+            config=dict(definitions=str(p/'definitions.tsv'),census=str(p),
+                        native_vmlinux='native',boot=dict(aot_vmlinux='supplied-aot'))
+            with patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]), \
+                    patch.object(measure,'image_tiers',return_value=[dict(function='f',tier='trusted')]), \
+                    patch.object(measure,'compare_stderr'),patch.object(measure,'run_step') as run:
+                self.assertEqual(measure.measure(config,p/'today.csv',p/'raw'),0)
+            self.assertEqual([call.args[1] for call in run.call_args_list],
+                             ['native-definitions','final-definitions','boot'])
 
     def test_tiers_come_from_the_linked_elf_table(self):
         with tempfile.TemporaryDirectory() as directory:

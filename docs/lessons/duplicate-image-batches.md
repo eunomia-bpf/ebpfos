@@ -85,6 +85,17 @@ evidence. Raw retirement-worker-loss.json.gz retains the observed refusal and
 pre-restart state. Retain an explicit process identity and check actual work,
 rather than assuming a yielded execution session remains a durable worker.
 
+The October30 measurement preparation repeated the lost-session case after
+instruction interruptions: both controller PIDs and their tool sessions were
+gone, with no exit receipts. The first retry overwrote an incomplete native
+stage log; it had no completed result and supplies no compiler or KVM verdict.
+Measurement retries now retain that stage's old log, command and memory record
+before running again. A focused control executes a real host command and
+checks both retained output and the new exit receipt. The native preparation
+and full test run restart with file-backed output, independent process
+sessions and explicit exit records. [Measurement controls](../../experiments/measure/ladder/runs.csv).
+
+
 2026-10-19 retention recurrence: a following hint reader had moved to the
 published successor in memory while its process arguments still named the
 older raw corpus. The active-input check correctly refused deletion on

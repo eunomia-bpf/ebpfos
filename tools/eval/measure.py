@@ -51,9 +51,9 @@ def command(module, options):
 
 def memory_record(raw, stage):
     memory = subprocess.check_output(['free', '-g'], text=True)
-    (raw/(stage+'-memory.txt')).write_text(memory)
     if int(memory.splitlines()[1].split()[-1]) < 6:
         raise RuntimeError('Less than 6 GB available; memory-heavy step was not started')
+    (raw/(stage+'-memory.txt')).write_text(memory)
 
 
 def run_step(raw, stage, argv, *, resume=False, heavy=True):
@@ -63,6 +63,18 @@ def run_step(raw, stage, argv, *, resume=False, heavy=True):
         if status['returncode']:
             raise RuntimeError(f'{stage} exited {status["returncode"]}; see {raw / (stage+".log")}')
         return
+    if resume and (raw/(stage+'.log')).exists():
+        # A killed controller has no exit receipt. Keep its actual output
+        # before retrying, rather than replacing the only raw failure record.
+        index = 0
+        while (raw/f'{stage}-interrupted-{index:03d}').exists():
+            index += 1
+        previous = raw/f'{stage}-interrupted-{index:03d}'
+        previous.mkdir()
+        for suffix in ('.log', '-command.json', '-memory.txt'):
+            path = raw/(stage+suffix)
+            if path.exists():
+                path.rename(previous/path.name)
     if heavy:
         memory_record(raw, stage)
     (raw/(stage+'-command.json')).write_text(json.dumps(argv, indent=2)+'\n')
@@ -85,8 +97,17 @@ def compiler_rows(census):
         from tools.eval.whole_image.report import compiler_cause
     finally:
         sys.path[:] = prior_path
-    rows = {row['function']: row for path in (Path(census)/'rows').glob('*.json.gz')
-            for row in [json.loads(read(path))]}
+    compilation = Path(census)/'compilation.json'
+    if compilation.is_file():
+        # The current AOT source command records the actual backend attempt.
+        # A pipeline failure before that attempt is unknown compilation.
+        rows = {row['function']: dict(row, compiled=(row['stage'] == 'compiled'
+                    if row['stage'] in {'compiled', 'codegen'} else None),
+                    compiler_stage=row['stage'], compiler_message=row.get('error', ''))
+                for row in json.loads(read(compilation))}
+    else:
+        rows = {row['function']: row for path in (Path(census)/'rows').glob('*.json.gz')
+                for row in [json.loads(read(path))]}
     for row in rows.values():
         if not row['compiled']:
             row['measurement_compiler_cause'] = compiler_cause(row, row.get('compiler_message', ''))[0]
@@ -218,7 +239,8 @@ def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=
         name = definition['function']
         source = compiled.get(definition.get('compiler_function', name))
         mismatch = definition.get('source_mismatch', False)
-        emitted = int(source['compiled']) if source is not None and not mismatch else ''
+        emitted = (int(source['compiled']) if source is not None and
+                   source['compiled'] is not None and not mismatch else '')
         # native_entry is an explicit producer mapping, never a guessed alias.
         copies = installed.get(definition.get('native_entry') or name, [])
         tier = (max((r['tier'] for r in copies),
@@ -323,7 +345,7 @@ def compare_diagnostics(spec, output):
     return result
 
 
-def prepare_ladder(path):
+def prepare_ladder(path, *, inventory_only=False):
     """Prepare every configuration through the shared build/compiler tools."""
     spec = json.loads(Path(path).read_text())
     work, inputs = Path(spec['work']), Path(spec['inputs'])
@@ -338,26 +360,35 @@ def prepare_ladder(path):
         if (target/'kernel.config').exists():
             continue
         work.mkdir(parents=True, exist_ok=True)
-        run_step(raw, rung['name']+'-config',
-                 ['make','-C',str(source),'O='+str(work),'LLVM=-18',
-                  'KCONFIG_ALLCONFIG='+str(Path(rung['fragment']).resolve()),
-                  'allnoconfig'],heavy=False)
+        configure = rung.get('configure', [['make','-C',str(source),'O='+str(work),'LLVM=-18',
+                     'KCONFIG_ALLCONFIG='+str(Path(rung['fragment']).resolve()), 'allnoconfig']])
+        for index, argv in enumerate(configure):
+            run_step(raw, rung['name']+'-config-'+str(index), argv, heavy=False)
         shutil.copyfile(work/'.config', target/'kernel.config')
     failed = False
+    # Retain all denominators before running any compiler pass. A large or
+    # failing early compile must not postpone later configurations' inputs.
     for rung in spec['rungs']:
         name = rung['name']
         target = inputs/name
         receipt = target/'preparation.json'
-        if receipt.exists() and json.loads(receipt.read_text())['status'] == 'prepared':
+        if receipt.exists() and json.loads(receipt.read_text())['status'] in {'native_prepared', 'prepared'}:
             continue
         result = dict(status='building',native_image=str(target/'bzImage'),
                       inventory=str(target/'inventory/functions-0.tsv'),raw=str(raw))
+        def record(stage):
+            result['stage'] = stage
+            receipt.write_text(json.dumps(result,indent=2)+'\n')
         try:
             for stage, argv in rung['commands'].items():
                 if stage == 'compile':
                     continue
+                # Preserve the active rung and stage even if the process is
+                # interrupted before a command finishes or writes a status.
+                record(stage)
                 run_step(raw, name+'-'+stage, argv, resume=True)
             dwarf = raw/(name+'-dwarf.log')
+            record('dwarf')
             run_step(raw, name+'-dwarf', [spec.get('dwarfdump','llvm-dwarfdump-18'),
                 '--debug-info','--recurse-depth=1',str(target/'vmlinux')],resume=True)
             inventory = table(target/'inventory/functions-0.tsv','\t')
@@ -365,12 +396,32 @@ def prepare_ladder(path):
             write_tiers(target/'definitions.csv',definitions)
             result.update(status='native_prepared',definitions=len(definitions))
             receipt.write_text(json.dumps(result,indent=2)+'\n')
-            if 'compile' in rung['commands']:
-                run_step(raw,name+'-compile',rung['commands']['compile'],resume=True)
-            result['status'] = 'prepared'
         except (OSError,ValueError,RuntimeError) as error:
             failed = True
             result.update(status='failed',error=str(error))
+            print(str(error),file=sys.stderr,flush=True)
+        receipt.write_text(json.dumps(result,indent=2)+'\n')
+    if inventory_only:
+        return int(failed)
+    for rung in spec['rungs']:
+        receipt = inputs/rung['name']/'preparation.json'
+        result = json.loads(receipt.read_text())
+        if result['status'] == 'prepared':
+            continue
+        if result['status'] != 'native_prepared':
+            failed = True
+            continue
+        try:
+            if 'compile' in rung['commands']:
+                result['stage'] = 'compile'
+                receipt.write_text(json.dumps(result,indent=2)+'\n')
+                run_step(raw,rung['name']+'-compile',rung['commands']['compile'],resume=True)
+            result.update(status='prepared',stage='complete')
+            result.pop('error',None)
+        except (OSError,ValueError,RuntimeError) as error:
+            failed = True
+            # The native inventory remains usable even when compilation fails.
+            result['error'] = str(error)
             print(str(error),file=sys.stderr,flush=True)
         receipt.write_text(json.dumps(result,indent=2)+'\n')
     return int(failed)
@@ -400,6 +451,31 @@ def compile_inputs(path):
     return 0
 
 
+def measure_ladder(path, output, *, raw=None, resume=False):
+    """Measure all supplied rung recipes; unreached rungs do not block others."""
+    spec = json.loads(Path(path).read_text())
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    results = []
+    for rung in spec['rungs']:
+        name = rung['name']
+        recipe = Path(rung.get('measurement', str(Path(spec['inputs'])/name/'measurement.json')))
+        result = dict(rung=name, config=str(recipe), status='awaiting_inputs')
+        if recipe.is_file():
+            argv = ['--config', str(recipe), '--out', str(output), '--rung', name]
+            if raw:
+                argv += ['--raw', str(Path(raw)/name)]
+            if resume and any((output/'rungs'/name).glob('????-??-??*/result.json')):
+                argv += ['--resume']
+            try:
+                result['status'] = 'passed' if main(argv) == 0 else 'failed'
+            except (OSError, ValueError) as failure:
+                result.update(status='failed',error=str(failure))
+        print(name+': '+result['status'], flush=True)
+        results.append(result)
+    return int(any(result['status'] != 'passed' for result in results))
+
+
 def measure(config, output, raw, *, completed=None, resume=False):
     output, raw = Path(output), Path(raw)
     raw.mkdir(parents=True, exist_ok=True)
@@ -414,11 +490,12 @@ def measure(config, output, raw, *, completed=None, resume=False):
     (report/'result.json').write_text(json.dumps(dict(status='running', stage='inputs',
         error='', raw=str(raw), completed_items=completed or [],
         timestamp=datetime.now(timezone.utc).isoformat()), indent=2)+'\n')
-    inventory = table(config['definitions'], '\t')
-    compiled = compiler_rows(config['census'])
-    definition_image = config['native_vmlinux']
-    status, error, stage, tiers, definitions = 'failed', '', 'native-definitions', [], []
+    definition_image = config.get('native_vmlinux', '')
+    status, error, stage, tiers, definitions, compiled = 'failed', '', 'inputs', [], [], {}
     try:
+        inventory = table(config['definitions'], '\t')
+        compiled = compiler_rows(config['census'])
+        stage = 'native-definitions'
         run_step(raw, stage, [config.get('dwarfdump', 'llvm-dwarfdump-18'), '--debug-info',
                              '--recurse-depth=1', config['native_vmlinux']], resume=resume)
         origins = dict(source_root=config.get('native_source_root'),
@@ -428,7 +505,8 @@ def measure(config, output, raw, *, completed=None, resume=False):
         if config.get('export'):
             run_step(raw, stage, command('tools.aot.census_export', config['export']), resume=resume)
         stage = 'link'
-        run_step(raw, stage, command('tools.aot.build', config['link']), resume=resume)
+        if 'link' in config:
+            run_step(raw, stage, command('tools.aot.build', config['link']), resume=resume)
         stage = 'final-definitions'
         run_step(raw, stage, [config.get('dwarfdump', 'llvm-dwarfdump-18'), '--debug-info',
                              '--recurse-depth=1', config['boot']['aot_vmlinux']], resume=resume)
@@ -454,7 +532,10 @@ def measure(config, output, raw, *, completed=None, resume=False):
         # This is a completed publication/restore list for this measured image,
         # not a component catalog's estimate of patchable entries.
         live = {r['function'] for r in table(config['live_replacements'])}
-    rows = list(definition_rows(definitions, compiled, tiers, cause_rows(config),
+    # An unavailable inventory still produces a failed attempt with six
+    # unknown values. Do not read secondary export diagnostics in that case.
+    causes = cause_rows(config) if definitions else {}
+    rows = list(definition_rows(definitions, compiled, tiers, causes,
                                 booted=status == 'passed', live=live))
     timings = [json.loads(path.read_text())['seconds'] for path in raw.glob('*-status.json')
                if 'seconds' in json.loads(path.read_text())]
@@ -501,15 +582,23 @@ def main(argv=None):
     parser.add_argument('--raw', type=Path)
     parser.add_argument('--resume', action='store_true', help='finish reporting the latest attempt; reuse recorded stage outcomes')
     parser.add_argument('--rung', help='configuration ladder rung; keeps reports and daily scheduling separate')
+    parser.add_argument('--ladder', type=Path,
+                        help='measure every available rung recipe, retaining each daily schedule')
     parser.add_argument('--prepare-ladder', type=Path,
                         help='prepare each configured rung through shared build and compiler commands')
+    parser.add_argument('--inventory-only', action='store_true',
+                        help='prepare all ladder inventories and denominators without compiling')
     parser.add_argument('--compile-inputs', type=Path,
                         help='run the shared compile pass on a configured rung source image')
     args = parser.parse_args(argv)
     if args.compile_inputs:
         return compile_inputs(args.compile_inputs)
     if args.prepare_ladder:
-        return prepare_ladder(args.prepare_ladder)
+        return prepare_ladder(args.prepare_ladder, inventory_only=args.inventory_only)
+    if args.inventory_only:
+        parser.error('--inventory-only requires --prepare-ladder')
+    if args.ladder:
+        return measure_ladder(args.ladder, args.out, raw=args.raw, resume=args.resume)
     config = json.loads(args.config.read_text())
     rung = args.rung or config.get('measurement_rung')
     if rung:
