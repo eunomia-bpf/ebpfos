@@ -1,0 +1,53 @@
+{
+  "item": "C6 generic LLVM native-sequence transport",
+  "lane": "INLINEASM",
+  "format": "runtime/link/native-sequence.md",
+  "format_commit": "3c891add44c695e73a16c16de0ec9aa05d8e9c6a",
+  "compiler": "/workspaces/inlineasm-inputs/build/bpf-codegen",
+  "LLVM": "18.1.3 modified upstream BPF target; upstream x86 MC assembler",
+  "build": "/workspaces/inlineasm-inputs/build",
+  "kernel_inputs": "/workspaces/inlineasm-inputs/transport",
+  "raw": "results/inlineasm",
+  "coverage": "Not measured by this lane; MEASURE owns docs/measurement.md.",
+  "status": "generic mechanism implemented; focused unit and KVM checks pass",
+  "shared_source": "runtime/tests/fixtures/inlineasm_cases.h",
+  "unit_environment": {
+    "WK_NATIVE_SEQUENCE_CODEGEN": "/workspaces/inlineasm-inputs/build/bpf-codegen"
+  },
+  "unit_raw": "results/inlineasm/unit-current.log",
+  "kernel_identity": "Linux 7.1.8+ #3 SMP PREEMPT Fri Oct 30 01:25:40 UTC 2026 x86_64; modified ASMJIT guest, not claimed as a clean source snapshot",
+  "kernel_config": "/workspaces/asmjit-inputs/kernel.config",
+  "guest": "KVM, host CPU, 4 vCPUs, 2048 MiB, noapic",
+  "kvm_raw": "results/inlineasm/codegen-kvm-record-only",
+  "kvm_command": [
+    "python3",
+    "-m",
+    "tools.componentizer.whole_kernel.native_sequence_kvm",
+    "--compiler",
+    "/workspaces/inlineasm-inputs/build/bpf-codegen",
+    "--kernel-build",
+    "/workspaces/asmjit-inputs/build",
+    "--image",
+    "/workspaces/inlineasm-inputs/transport/bzImage",
+    "--inputs",
+    "/workspaces/inlineasm-inputs/codegen-kvm",
+    "--work",
+    "/workspaces/inlineasm-inputs/build/kvm-control",
+    "--output",
+    "results/inlineasm/codegen-kvm-record-only",
+    "--csv",
+    "experiments/p-compiler/c6/results.csv"
+  ],
+  "make_test": {
+    "status": "Earlier run stopped without a final result; publication run pending, no complete pass claimed",
+    "raw": "results/inlineasm/make-test-publication.log",
+    "command": [
+      "make",
+      "-k",
+      "-j2",
+      "test",
+      "PYTHON=/var/tmp/ebpfos-inlineasm/parallel-python",
+      "LIT_JOBS=4"
+    ]
+  }
+}

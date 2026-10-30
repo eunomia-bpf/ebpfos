@@ -52,8 +52,10 @@ inline unsigned normalizeNarrowScalarResults(llvm::Module &module) {
    auto *site=dyn_cast<CallInst>(user);
    auto *assembly=site?dyn_cast<InlineAsm>(site->getCalledOperand()):nullptr;
    if(assembly && assembly->getAsmString()==mask && assembly->getConstraintString()=="=r,0" &&
-      site->arg_size()==1 && site->getArgOperand(0)==call && site->getType()==call->getType())
-    normalized=site;
+      site->arg_size()==1 && site->getArgOperand(0)==call && site->getType()==call->getType()) {
+     normalized=site;
+     normalized->addFnAttr(Attribute::get(module.getContext(),"bpf.asm"));
+    }
    else needed=true;
   }
   if(!needed)continue;
@@ -63,6 +65,7 @@ inline unsigned normalizeNarrowScalarResults(llvm::Module &module) {
    auto *signature=FunctionType::get(call->getType(),{call->getType()},false);
    auto *assembly=InlineAsm::get(signature,mask,"=r,0",false);
    normalized=builder.CreateCall(assembly,{call},"call.result.lowbits");
+   normalized->addFnAttr(Attribute::get(module.getContext(),"bpf.asm"));
    call->setTailCallKind(CallInst::TCK_None);
   }
   for(Use &use:make_early_inc_range(call->uses()))

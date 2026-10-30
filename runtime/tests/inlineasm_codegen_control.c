@@ -1,0 +1,82 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/module.h>
+#include <linux/bpf.h>
+#include <linux/filter.h>
+#include <linux/jump_label.h>
+#include <linux/miscdevice.h>
+#include <linux/uaccess.h>
+#include <linux/vmalloc.h>
+#include "fixtures/inlineasm_cases.h"
+
+DEFINE_STATIC_KEY_FALSE(inlineasm_codegen_key);
+EXPORT_SYMBOL_GPL(inlineasm_codegen_key);
+struct inlineasm_request {
+	char name[64];
+	u32 fd, enabled;
+	u64 input, native, actual, memory_match, registers_match, irq_match;
+};
+struct inlineasm_case { const char *name; unsigned long (*function)(void *); };
+#define CASE(name) { #name, inlineasm_case_##name },
+static const struct inlineasm_case cases[] = { INLINEASM_CASE_LIST(CASE) };
+static void *fault_area;
+#undef CASE
+static long check(struct file *file, unsigned int command, unsigned long argument)
+{
+	struct inlineasm_request request;
+	struct inlineasm_input native, compiled;
+	struct bpf_prog *program;
+	unsigned long before, after;
+	register unsigned long rb asm("rbx") = 0x1111222233334444UL;
+	register unsigned long r12 asm("r12") = 0x123456789abcdef0UL;
+	register unsigned long r13 asm("r13") = 0x2222333344445555UL;
+	register unsigned long r14 asm("r14") = 0x3333444455556666UL;
+	register unsigned long r15 asm("r15") = 0x4444555566667777UL;
+	unsigned int index;
+	if (copy_from_user(&request, (void __user *)argument, sizeof(request))) return -EFAULT;
+	request.name[sizeof(request.name)-1] = 0;
+	for (index = 0; index < ARRAY_SIZE(cases); index++)
+		if (!strcmp(request.name, cases[index].name)) break;
+	if (index == ARRAY_SIZE(cases)) return -ENOENT;
+	program = bpf_prog_get_type(request.fd, BPF_PROG_TYPE_RAW_TRACEPOINT);
+	if (IS_ERR(program)) return PTR_ERR(program);
+	if (request.enabled) static_branch_enable(&inlineasm_codegen_key);
+	else static_branch_disable(&inlineasm_codegen_key);
+	native = (struct inlineasm_input){request.input,
+		{(unsigned long)fault_area + PAGE_SIZE, request.input ^ 0x55}, 7};
+	compiled = native;
+	migrate_disable();
+	request.native = (u32)cases[index].function(&native);
+	asm volatile("pushfq; popq %0" : "=r"(before));
+	asm volatile("" : "+r"(rb), "+r"(r12), "+r"(r13), "+r"(r14), "+r"(r15));
+	request.actual = bpf_prog_run(program, &compiled);
+	asm volatile("" : "+r"(rb), "+r"(r12), "+r"(r13), "+r"(r14), "+r"(r15));
+	asm volatile("pushfq; popq %0" : "=r"(after));
+	request.registers_match = rb == 0x1111222233334444UL && r12 == 0x123456789abcdef0UL &&
+		r13 == 0x2222333344445555UL && r14 == 0x3333444455556666UL && r15 == 0x4444555566667777UL;
+	request.irq_match = !((before ^ after) & 512);
+	migrate_enable();
+	request.memory_match = !memcmp(&native, &compiled, sizeof(native));
+	bpf_prog_put(program);
+	return copy_to_user((void __user *)argument, &request, sizeof(request)) ? -EFAULT : 0;
+}
+static const struct file_operations operations = {.owner=THIS_MODULE, .unlocked_ioctl=check};
+static struct miscdevice device = {.minor=MISC_DYNAMIC_MINOR, .name="inlineasm_codegen", .fops=&operations};
+static int __init start(void)
+{
+	int error;
+	fault_area = vmalloc(PAGE_SIZE);
+	if (!fault_area) return -ENOMEM;
+	error = misc_register(&device);
+	if (error) vfree(fault_area);
+	return error;
+}
+static void __exit stop(void)
+{
+	static_branch_disable(&inlineasm_codegen_key);
+	misc_deregister(&device);
+	vfree(fault_area);
+}
+module_init(start);
+module_exit(stop);
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("LLVM inline assembly differential test");

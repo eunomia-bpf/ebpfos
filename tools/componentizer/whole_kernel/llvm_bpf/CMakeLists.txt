@@ -27,7 +27,7 @@ if(NOT LLVM_BPF_SOURCE OR LLVM_BPF_SOURCE STREQUAL "auto")
   file(REMOVE_RECURSE "${LLVM_BPF_SOURCE}")
   file(MAKE_DIRECTORY "${LLVM_BPF_SOURCE}")
   file(COPY "${upstream}/" DESTINATION "${LLVM_BPF_SOURCE}")
-  foreach(name native-abi.patch enum-forward.patch stack-args.patch unreachable-exit.patch bit-counts.patch native-varargs.patch native-call-clobbers.patch native-word-memory.patch)
+  foreach(name native-abi.patch enum-forward.patch stack-args.patch unreachable-exit.patch bit-counts.patch native-varargs.patch native-call-clobbers.patch native-word-memory.patch native-sequences.patch)
     execute_process(COMMAND patch --batch -p5 -i "${CMAKE_CURRENT_SOURCE_DIR}/${name}"
                     WORKING_DIRECTORY "${LLVM_BPF_SOURCE}" RESULT_VARIABLE error)
     if(error)
@@ -62,8 +62,11 @@ foreach(index RANGE 0 10)
 endforeach()
 file(GLOB_RECURSE target_sources "${LLVM_BPF_SOURCE}/*.cpp")
 add_library(LLVMModifiedBPFTarget STATIC ${target_sources} ${generated})
+set_source_files_properties("${LLVM_BPF_SOURCE}/BPFNativeSequence.cpp" PROPERTIES
+                           COMPILE_DEFINITIONS LLVM_BPF_NATIVE_X86)
 llvm_map_components_to_libnames(core_libraries Analysis AsmPrinter CodeGen CodeGenTypes
-  Core GlobalISel IPO IRReader MC MCParser Passes ScalarOpts SelectionDAG Support Target TargetParser TransformUtils)
+  Core GlobalISel IPO IRReader MC MCParser Passes ScalarOpts SelectionDAG Support Target TargetParser TransformUtils
+  X86AsmParser X86Desc X86Info)
 add_executable(bpf-codegen "${PROJECT_ROOT}/tools/componentizer/whole_kernel/bpf_codegen.cpp")
 target_link_libraries(bpf-codegen PRIVATE "-Wl,--start-group"
                       LLVMModifiedBPFTarget ${core_libraries} "-Wl,--end-group")

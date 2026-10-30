@@ -1,0 +1,119 @@
+"""Inspect real backend output at the compiler/JIT boundary; no execution claim."""
+import os
+from pathlib import Path
+import struct
+import subprocess
+
+import pytest
+from tools.aot.elf import ELF
+
+HEADER = struct.Struct('<IIHH7I4H4I')
+
+
+def compile_fixture(tmp_path):
+    codegen = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
+    if not codegen:
+        pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN to the C6 LLVM BPF target')
+    path = tmp_path / 'program.o'
+    subprocess.run([codegen, Path(__file__).with_name('native_sequence_fixture.ll'),
+                    '-o', path], check=True)
+    obj = ELF(path, machine=247)
+    records = next(s.data for s in obj.sections if s.name == '.bpf.native')
+    result, ordinary = {}, {}
+    for _, name, section, start, size in obj.functions():
+        code = list(struct.iter_unpack('<BBhi', obj.sections[section].data[start:start + size]))
+        ordinary[name] = code
+        for slot, (op, regs, off, record) in enumerate(code):
+            if (op, regs) != (0x85, 0x50):
+                continue
+            assert off == 0 and record % 8 == 0
+            header = HEADER.unpack_from(records, record)
+            assert header[0] == 0x3151534e and header[2:4] == (1, 64)
+            assert header[1] % 8 == 0 and header[-4:] == (0, 0, 0, 0)
+            nested = tmp_path / (name + '.o')
+            nested.write_bytes(records[record + header[5]:record + header[5] + header[6]])
+            native = ELF(nested)
+            bindings = [struct.unpack_from('<HBBHH', records, record + header[7] + i * 8)
+                        for i in range(header[8])]
+            targets = [struct.unpack_from('<Ii', records, record + header[9] + i * 8)
+                       for i in range(header[10])]
+            result[name] = dict(header=header, bindings=bindings, targets=targets,
+                                sections={s.name: s for s in native.sections},
+                                object=native, slot=slot, code=code)
+    return result, ordinary
+
+
+def test_backend_native_sequences(tmp_path):
+    rows, ordinary = compile_fixture(tmp_path)
+    assert set(rows) == {'barrier', 'static_key', 'irq_save', 'irq_restore', 'cpuid',
+                         'atomic_add', 'flag_output', 'scratch', 'percpu',
+                         'alternative', 'msr', 'stack_pointer', 'fixed_scratch',
+                         'port_variable', 'port_immediate', 'bit_register',
+                         'atomic_or_byte', 'percpu_flags', 'unoptimized',
+                         'duplicate_fixed_scratch', 'tied_fixed_scratch',
+                         'att_variant', 'intel_variant', 'memory_high',
+                         'scratch_output_goto', 'flag_output_goto'}
+    text = lambda name: rows[name]['sections']['.text'].data
+    for name, capture in [('scratch_output_goto', '4c89d8'),
+                          ('flag_output_goto', '0f92c00fb6c0')]:
+        assert text(name).count(bytes.fromhex(capture)) == 2
+        assert len(rows[name]['targets']) == 1
+        # The source jump reaches a local capture block. Only its outgoing
+        # jump remains relocated to the BPF target, after capturing outputs.
+        assert len(rows[name]['sections']['.rela.text'].data) == 24
+        assert text(name).endswith(bytes.fromhex('e900000000'))
+    assert text('memory_high') == bytes.fromhex('488b4708')
+    assert text('barrier') == bytes.fromhex('0faef0')
+    assert text('unoptimized') == bytes.fromhex('0faef0')
+    for name in ('narrow_callee', 'prepared_narrow_callee'):
+        assert name not in rows
+        assert any(op in (0x54, 0x57) and imm == 255
+                   for op, regs, off, imm in ordinary[name])
+    assert 'existing_bpf_inline' not in rows
+    assert (0xb7, 0, 0, 7) in ordinary['existing_bpf_inline']
+    assert 'existing_bpf_escape' not in rows
+    assert (0xe5, 0, 1, 0) in ordinary['existing_bpf_escape']
+    assert 'existing_bpf_r8' not in rows
+    assert any(op == 0xbf and regs >> 4 == 8
+               for op, regs, off, imm in ordinary['existing_bpf_r8'])
+    assert text('static_key') == bytes.fromhex('0f1f440000')
+    assert text('cpuid') == bytes.fromhex('0fa2')
+    assert text('msr') == bytes.fromhex('0f32')
+    assert text('irq_save') == bytes.fromhex('9c58fa')
+    assert text('irq_restore') == bytes.fromhex('579d')
+    assert text('atomic_add') == bytes.fromhex('f00fc107')
+    assert text('percpu') == bytes.fromhex('658b07')
+    assert text('alternative') == bytes.fromhex('909090')
+    assert text('scratch') == bytes.fromhex('49c7c307000000')
+    assert text('flag_output') == bytes.fromhex('480fbae7010f92c00fb6c0')
+    assert text('stack_pointer') == b''
+    assert text('fixed_scratch') == bytes.fromhex('4989fb49ffc34c89d8')
+    assert text('duplicate_fixed_scratch') == text('fixed_scratch')
+    assert text('tied_fixed_scratch') == bytes.fromhex('4989c349ffc34c89d8')
+    assert text('att_variant') == text('intel_variant') == bytes.fromhex('4889f8')
+    assert text('port_variable') == bytes.fromhex('ec')
+    assert text('port_immediate') == bytes.fromhex('e480')
+    assert bytes.fromhex('0fa3') in text('bit_register')  # Ir chooses a register for 64
+    assert text('atomic_or_byte') == bytes.fromhex('f0800f01')
+    assert text('percpu_flags') == bytes.fromhex('65ff0f0f94c00fb6c0')
+    assert rows['fixed_scratch']['header'][14] == 1 << 11
+    assert rows['cpuid']['header'][11:15] == (0x11, 0x59, 0xf, 0)
+    assert [r[:4] for r in rows['cpuid']['bindings']] == [
+        (0, 0, 32, 39), (1, 6, 32, 34), (2, 4, 32, 39),
+        (3, 3, 32, 34), (4, 0, 32, 5), (5, 4, 32, 5)]
+    assert rows['scratch']['header'][11:15] == (0, 0, 1 << 11, 1 << 11)
+    assert rows['stack_pointer']['header'][12] == 1 << 11
+    key = rows['static_key']
+    assert len(key['targets']) == 1
+    target = key['slot'] + 1 + key['targets'][0][1]
+    assert key['code'][target] == (0xb7, 0, 0, 1)
+    assert len(key['sections']['__jump_table'].data) == 16
+    native = key['object']
+    assert '__bpf_native_goto_0' in {native.symbol_name(s) for s in native.symbols}
+    assert '.rela__jump_table' in key['sections']
+    alt = rows['alternative']['sections']
+    assert len(alt['.altinstructions'].data) == 14
+    assert alt['.altinstr_replacement'].data == bytes.fromhex('0faee8')
+    assert '.rela.altinstructions' in alt
+    assert len(rows['msr']['sections']['__ex_table'].data) == 12
+    assert '.rela__ex_table' in rows['msr']['sections']

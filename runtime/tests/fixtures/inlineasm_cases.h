@@ -1,0 +1,135 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/* The same source is compiled natively and through the LLVM BPF backend. */
+#ifndef INLINEASM_CASES_H
+#define INLINEASM_CASES_H
+struct inlineasm_input {
+	unsigned long value, words[2], counter;
+};
+struct static_key_false;
+extern struct static_key_false inlineasm_codegen_key;
+#define INLINEASM_CASE_LIST(X) \
+	X(binding) X(register_map) X(scratch_goto) X(flag_goto) X(memory_high) X(atomic) \
+	X(barrier) X(irq) X(cpuid) X(msr) X(static_key) X(alternative) X(sections) X(exception)
+#define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(void *context);
+INLINEASM_CASE_LIST(INLINEASM_DECLARE)
+#undef INLINEASM_DECLARE
+#define INLINEASM_FN __attribute__((__noinline__, __used__, __no_instrument_function__)) unsigned long
+
+INLINEASM_FN inlineasm_case_binding(void *context)
+{
+	struct inlineasm_input *input = context;
+	unsigned long result;
+	asm volatile("movq %1,%0; addq $3,%0; movq $1,%%r10; movq $2,%%r11; movq $3,%%r12; "
+		"xorq %%rbx,%%rbx; xorq %%r13,%%r13; xorq %%r14,%%r14; xorq %%r15,%%r15"
+		: "=&a"(result) : "D"(input->value)
+		: "rbx", "r10", "r11", "r12", "r13", "r14", "r15", "cc");
+	return result;
+}
+INLINEASM_FN inlineasm_case_register_map(void *context)
+{
+	unsigned long a, b, c, d, e, g;
+	register unsigned long f asm("r8"), h asm("r13"), i asm("r14"), j asm("r15");
+	asm volatile("movq $1,%0; movq $2,%1; movq $3,%2; movq $4,%3; movq $5,%4; "
+		"movq $6,%5; movq $7,%6; movq $8,%7; movq $9,%8; movq $10,%9"
+		: "=a"(a), "=D"(b), "=S"(c), "=d"(d), "=c"(e), "=r"(f),
+		  "=b"(g), "=r"(h), "=r"(i), "=r"(j));
+	return a + 3*b + 5*c + 7*d + 11*e + 13*f + 17*g + 19*h + 23*i + 29*j;
+}
+INLINEASM_FN inlineasm_case_scratch_goto(void *context)
+{
+	struct inlineasm_input *input = context;
+	register unsigned long result asm("r11") = input->value;
+	asm goto("incq %0; testq $1,%0; jnz %l[odd]"
+		: "+r"(result) : : "cc" : odd);
+	return result ^ 0x20;
+odd:
+	return result ^ 0x40;
+}
+INLINEASM_FN inlineasm_case_flag_goto(void *context)
+{
+	unsigned long value = ((struct inlineasm_input *)context)->value;
+	unsigned char carry;
+	asm goto("btq $0,%1; jc %l[set]" : "=@ccc"(carry) : "r"(value) : "cc" : set);
+	return value + carry;
+set:
+	return (value + carry) ^ 0x40;
+}
+INLINEASM_FN inlineasm_case_memory_high(void *context)
+{
+	struct inlineasm_input *input = context;
+	unsigned long result;
+	asm volatile("movq %H1,%0" : "=r"(result) : "m"(input->words));
+	return result;
+}
+INLINEASM_FN inlineasm_case_atomic(void *context)
+{
+	struct inlineasm_input *input = context;
+	unsigned long delta = input->value & 7;
+	asm volatile("lock xaddq %0,%1" : "+r"(delta), "+m"(input->counter) : : "memory", "cc");
+	return delta ^ input->counter;
+}
+INLINEASM_FN inlineasm_case_barrier(void *context)
+{
+	asm volatile("mfence" : : : "memory");
+	return ((struct inlineasm_input *)context)->value;
+}
+INLINEASM_FN inlineasm_case_irq(void *context)
+{
+	unsigned long flags;
+	asm volatile("pushfq; popq %0; cli; pushq %0; popfq" : "=&r"(flags) : : "memory", "cc");
+	return (flags >> 9) & 1;
+}
+INLINEASM_FN inlineasm_case_cpuid(void *context)
+{
+	unsigned int a, b, c, d;
+	asm volatile("cpuid" : "=a"(a), "=b"(b), "=c"(c), "=d"(d) : "0"(0), "2"(0) : "cc");
+	return (a ^ b ^ c ^ d) & 0x7fffffffU;
+}
+INLINEASM_FN inlineasm_case_msr(void *context)
+{
+	unsigned int low, high;
+	asm volatile("rdmsr" : "=a"(low), "=d"(high) : "c"(0xc0000080U));
+	return low ^ high;
+}
+INLINEASM_FN inlineasm_case_static_key(void *context)
+{
+	asm goto("1: .byte 0x0f,0x1f,0x44,0,0\n"
+		 ".pushsection __jump_table,\"aw\"\n.balign 8\n"
+		 ".long 1b-.,%l[enabled]-.\n.quad %c0-.\n.popsection\n"
+		 : : "i"(&inlineasm_codegen_key) : : enabled);
+	return 11;
+enabled:
+	return 22;
+}
+INLINEASM_FN inlineasm_case_alternative(void *context)
+{
+	unsigned long result;
+	asm volatile("1: movl $1,%%eax\n2:\n"
+		 ".pushsection .altinstr_replacement,\"ax\"\n3: movl $2,%%eax\n4:\n.popsection\n"
+		 ".pushsection .altinstructions,\"a\"\n.long 1b-.,3b-.\n.long 117\n"
+		 ".byte 2b-1b,4b-3b\n.popsection\n" : "=a"(result));
+	return result;
+}
+INLINEASM_FN inlineasm_case_sections(void *context)
+{
+	unsigned long result, value = ((struct inlineasm_input *)context)->value;
+	asm volatile(".pushsection .inlineasm.state,\"aw\",@nobits\n.balign 64\n"
+		 ".globl inlineasm_fixture_state\ninlineasm_fixture_state: .zero 8\n.popsection\n"
+		 ".pushsection .inlineasm.opaque,\"a\"\n.long inlineasm_codegen_key-.\n.popsection\n"
+		 : : : "memory");
+	asm volatile("jmp 3f\n2:\n.pushsection .text.inlineasm.helper,\"ax\"\n.balign 16\n"
+		 "3: mov inlineasm_fixture_state(%%rip),%%rax\ninc %%rax\n"
+		 "mov %%rax,inlineasm_fixture_state(%%rip)\nadd %%rdi,%%rax\njmp 2b\n.popsection\n"
+		 : "=a"(result) : "D"(value) : "memory", "cc");
+	return result;
+}
+INLINEASM_FN inlineasm_case_exception(void *context)
+{
+	unsigned long result, address = ((struct inlineasm_input *)context)->words[0];
+	asm volatile("1: movq (%1),%0\n2:\n.pushsection .fixup,\"ax\"\n"
+		 "3: movq $-14,%0\njmp 2b\n.popsection\n.pushsection __ex_table,\"a\"\n"
+		 ".balign 4\n.long 1b-.,3b-.,1\n.popsection\n"
+		 : "=r"(result) : "r"(address) : "memory");
+	return result & 0xffffffffUL;
+}
+#endif

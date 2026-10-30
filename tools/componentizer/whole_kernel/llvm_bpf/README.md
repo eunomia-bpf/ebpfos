@@ -55,3 +55,28 @@ then preserves incoming values that remain in use after a call, including
 at unknown alignment. The native x86 ABI can execute those word instructions;
 splitting volatile MMIO into byte accesses changes the device operation.
 The original IR alignment and the verifier's access checks remain in force.
+
+`native-sequences.patch` transports remaining source x86 inline assembly through
+LLVM's x86 MC assembler after BPF register allocation. One BPF pseudo-instruction
+references its complete x86 ELF fragment in `.bpf.native`, with operand bindings,
+clobbers, goto targets and all emitted sections and relocations. Fixed scratch
+operands use carrier registers and ordinary moves. Flag and scratch outputs are
+captured on every exit, including taken asm goto edges. Memory operands retain
+their selected displacement, including x86's `H` next-word modifier. Unsupported
+constraints or assembler forms produce the backend's actual diagnostic.
+
+The format is [native-sequence.md](../../../../runtime/link/native-sequence.md).
+The source driver marks x86 assembly with `bpf.native-asm`. Earlier BPF assembly
+keeps its own form, including `bpf.asm` on narrow return-value masks. Empty
+compiler barriers need no native bytes; empty architectural-register reads
+still bind their source register. Native selection also runs with optimization
+disabled. The target links upstream x86 MC libraries and adds no interpreter or
+per-site helper. These programs require the existing trusted tier.
+
+The object checks are in `test_native_sequences.py` and
+`test_native_sequence_inputs.py`. `native_sequence_kvm.py` compiles one shared C
+fixture natively and through this backend, then compares return values, memory,
+callee-saved registers and interrupt state in KVM. It also exercises dynamic
+jump labels, alternatives, exception recovery and arbitrary shared ELF sections.
+Its input adapter preserves every function body and retargets the fixture's
+scalar ABI. This is a focused compiler test; MEASURE owns coverage reporting.

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "bpf_spill_layout.h"
+#include "native_sequence_inputs.h"
 #include "native_scalar_results.h"
 #include "native_context_alignment.h"
 #include "owned_types.h"
@@ -68,6 +69,7 @@ int main(int argc,char **argv) {
  }
  ebpfos::retainNativeContextSlotAlignment(*module);
  ebpfos::normalizeNarrowScalarResults(*module);
+ ebpfos::markNativeSequenceInputs(*module);
  ebpfos::owned_types::emit(*module);
  ebpfos::field_ranges::emit(*module);
  for(Function &function:*module)if(!function.isDeclaration())

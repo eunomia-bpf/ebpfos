@@ -44,11 +44,15 @@ are explicit native stack-ABI operands, reserved from ordinary allocation.
 Register 13 is reserved for verifier argument typing, never an assembly operand.
 Physical masks
 use the x86 encoding order `rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8..r15`.
-The compiler declares mapped clobbers to register allocation. The JIT saves
-and restores clobbered scratch registers (r10/r11/r12) on every exit,
+The compiler declares mapped clobbers to register allocation. The JIT includes
+the read/write masks in its ordinary register-use accounting and function-entry
+preservation of mapped callee-saved registers. The JIT saves and restores
+clobbered scratch registers (r10/r11/r12) on every exit,
 including goto exits; scratch preservation must not change flags or the
 stack address seen by the source bytes (use reserved spill slots when needed). RBP and
 RSP retain the surrounding function's frame and stack on every exit.
+Compiler output adaptation, including flag outputs, finishes on every exit
+before the JIT restores its scratch registers.
 
 A goto target is eight bytes: `u32 ordinal, s32 delta`. The target is the
 BPF instruction at `sequence_instruction_index + 1 + delta`, in the same

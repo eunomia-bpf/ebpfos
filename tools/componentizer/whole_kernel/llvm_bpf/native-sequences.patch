@@ -1,0 +1,649 @@
+--- a/llvm/lib/Target/BPF/BPFAsmPrinter.cpp
++++ b/llvm/lib/Target/BPF/BPFAsmPrinter.cpp
+@@ -12,6 +12,7 @@
+ //===----------------------------------------------------------------------===//
+
+ #include "BPF.h"
++#include "BPFNativeSequence.h"
+ #include "BPFInstrInfo.h"
+ #include "BPFMCInstLower.h"
+ #include "BPFTargetMachine.h"
+@@ -52,6 +53,7 @@
+
+ private:
+   BTFDebug *BTF;
++  uint32_t NativeRecordOffset = 0;
+ };
+ } // namespace
+
+@@ -138,6 +140,10 @@
+ }
+
+ void BPFAsmPrinter::emitInstruction(const MachineInstr *MI) {
++  if (MI->getOpcode() == BPF::NATIVESEQ) {
++    emitBPFNativeSequence(*this, *MI, NativeRecordOffset);
++    return;
++  }
+   BPF_MC::verifyInstructionPredicates(MI->getOpcode(),
+                                       getSubtargetInfo().getFeatureBits());
+
+--- a/llvm/lib/Target/BPF/BPFCheckAndAdjustIR.cpp
++++ b/llvm/lib/Target/BPF/BPFCheckAndAdjustIR.cpp
+@@ -18,6 +18,7 @@
+ //===----------------------------------------------------------------------===//
+
+ #include "BPF.h"
++#include "BPFNativeSequence.h"
+ #include "BPFCORE.h"
+ #include "BPFTargetMachine.h"
+ #include "llvm/Analysis/LoopInfo.h"
+@@ -417,7 +418,8 @@
+ }
+
+ bool BPFCheckAndAdjustIR::adjustIR(Module &M) {
+-  bool Changed = removePassThroughBuiltin(M);
++  bool Changed = prepareBPFNativeInlineAsm(M);
++  Changed = removePassThroughBuiltin(M) || Changed;
+   Changed = removeCompareBuiltin(M) || Changed;
+   Changed = sinkMinMax(M) || Changed;
+   Changed = removeGEPBuiltins(M) || Changed;
+--- a/llvm/lib/Target/BPF/BPFInstrInfo.td
++++ b/llvm/lib/Target/BPF/BPFInstrInfo.td
+@@ -1141,3 +1141,15 @@
+       "#memcpy dst: $dst, src: $src, len: $len, align: $align",
+       [(BPFmemcpy GPR:$dst, GPR:$src, imm:$len, imm:$align)]>;
+ }
++
++// A complete native statement occupies one BPF slot; its record is emitted
++// by AsmPrinter after register allocation. Keep its memory and CFG effects.
++let isPseudo = 1, isCodeGenOnly = 1, hasSideEffects = 1,
++    mayLoad = 1, mayStore = 1, Size = 8 in {
++  def NATIVESEQ : Instruction {
++    let Namespace = "BPF";
++    let OutOperandList = (outs);
++    let InOperandList = (ins variable_ops);
++    let AsmString = "native_sequence";
++  }
++}
+--- a/llvm/lib/Target/BPF/BPFMIChecking.cpp
++++ b/llvm/lib/Target/BPF/BPFMIChecking.cpp
+@@ -15,6 +15,7 @@
+ //===----------------------------------------------------------------------===//
+
+ #include "BPF.h"
++#include "BPFNativeSequence.h"
+ #include "BPFInstrInfo.h"
+ #include "BPFTargetMachine.h"
+ #include "llvm/CodeGen/MachineFunctionPass.h"
+@@ -48,11 +49,12 @@
+
+   // Main entry point for this pass.
+   bool runOnMachineFunction(MachineFunction &MF) override {
++    bool Changed = selectBPFNativeSequences(MF);
+     if (!skipFunction(MF.getFunction())) {
+       initialize(MF);
+-      return processAtomicInsts();
+-    }
+-    return false;
++      Changed |= processAtomicInsts();
++    }
++    return Changed;
+   }
+ };
+
+--- /dev/null
++++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
+@@ -0,0 +1,501 @@
++//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
++// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
++// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
++//===----------------------------------------------------------------------===//
++#include "BPFNativeSequence.h"
++#include "llvm/ADT/StringExtras.h"
++#include "llvm/BinaryFormat/ELF.h"
++#include "BPFInstrInfo.h"
++#include "BPFSubtarget.h"
++#include "llvm/CodeGen/AsmPrinter.h"
++#include "llvm/CodeGen/MachineFunction.h"
++#include "llvm/IR/Constants.h"
++#include "llvm/IR/InlineAsm.h"
++#include "llvm/IR/InstIterator.h"
++#include "llvm/IR/Module.h"
++#include "llvm/MC/MCAsmBackend.h"
++#include "llvm/MC/MCAsmInfo.h"
++#include "llvm/MC/MCCodeEmitter.h"
++#include "llvm/MC/MCContext.h"
++#include "llvm/MC/MCExpr.h"
++#include "llvm/MC/MCObjectFileInfo.h"
++#include "llvm/MC/MCObjectWriter.h"
++#include "llvm/MC/MCParser/MCAsmParser.h"
++#include "llvm/MC/MCParser/MCTargetAsmParser.h"
++#include "llvm/MC/MCSectionELF.h"
++#include "llvm/MC/MCStreamer.h"
++#include "llvm/MC/TargetRegistry.h"
++#include "llvm/Support/JSON.h"
++#include "llvm/Support/SourceMgr.h"
++#include "llvm/Support/TargetSelect.h"
++#include <map>
++using namespace llvm;
++namespace {
++constexpr StringLiteral Prefix = "# BPF_NATIVE_SEQ ";
++[[noreturn]] void fail(const Twine &Message) {
++  report_fatal_error("x86 native sequence: " + Message);
++}
++// Native architectural register numbers, in x86 encoding order.
++int nativeRegister(StringRef Name) {
++  Name.consume_front("{"); Name.consume_back("}");
++  static const char *Names[][5] = {
++    {"rax","eax","ax","al","ah"}, {"rcx","ecx","cx","cl","ch"},
++    {"rdx","edx","dx","dl","dh"}, {"rbx","ebx","bx","bl","bh"},
++    {"rsp","esp","sp","spl",""}, {"rbp","ebp","bp","bpl",""},
++    {"rsi","esi","si","sil",""}, {"rdi","edi","di","dil",""}};
++  for (unsigned I=0;I<8;++I) for (auto Alias:Names[I])
++    if (!Name.empty() && Name==Alias) return I;
++  if (Name.consume_front("r")) {
++    Name.consume_back("d"); Name.consume_back("w"); Name.consume_back("b");
++    unsigned N;
++    if (!Name.getAsInteger(10,N) && N>=8 && N<=15) return N;
++  }
++  return -1;
++}
++int bpfRegister(unsigned Native) {
++  static const int Map[] = {0,4,3,6,11,10,2,1,5,12,-1,-1,-1,7,8,9};
++  return Map[Native];
++}
++unsigned nativeFromBPF(unsigned BPFReg) {
++  static const unsigned Map[] = {0,7,6,2,1,8,3,13,14,15,5,4,9,4,5};
++  if (BPFReg>=std::size(Map)) fail("unmapped BPF register");
++  return Map[BPFReg];
++}
++unsigned regNumber(const MachineOperand &MO, const TargetRegisterInfo &TRI) {
++  if (!MO.isReg()) fail("operand is not a register");
++  StringRef Name = TRI.getName(MO.getReg());
++  if (!Name.consume_front("R") && !Name.consume_front("W"))
++    fail("operand is not an allocated BPF GPR");
++  unsigned N;
++  if (Name.getAsInteger(10,N)) fail("invalid BPF register");
++  return N;
++}
++std::string registerText(unsigned Native, unsigned Width, bool High=false,
++                         bool Intel=false) {
++  static const char *Names[][4] = {
++    {"al","ax","eax","rax"},{"cl","cx","ecx","rcx"},
++    {"dl","dx","edx","rdx"},{"bl","bx","ebx","rbx"},
++    {"spl","sp","esp","rsp"},{"bpl","bp","ebp","rbp"},
++    {"sil","si","esi","rsi"},{"dil","di","edi","rdi"}};
++  std::string Result;
++  if (High) {
++    if (Native>=4) fail("high-byte operand needs an ax/bx/cx/dx constraint");
++    static const char *Names[] = {"ah","ch","dh","bh"};
++    Result=Names[Native];
++  } else if (Native<8) {
++    Result=Names[Native][Width<=8?0:Width<=16?1:Width<=32?2:3];
++  } else {
++    Result="r"+std::to_string(Native);
++    if (Width<=8) Result+='b'; else if (Width<=16) Result+='w';
++    else if (Width<=32) Result+='d';
++  }
++  return Intel?Result:"%"+Result;
++}
++unsigned typeWidth(Type *T) {
++  if (T->isPointerTy()) return 64;
++  if (T->isIntegerTy()) return std::max(8u,T->getIntegerBitWidth());
++  fail("noninteger inline-assembly operand");
++}
++// Serialize original operand widths and effects before SelectionDAG coerces
++// narrow values and turns x86 constraints into target-register constraints.
++bool acceptsImmediate(StringRef Code, Value *Input) {
++  if (!Input || !isa<Constant>(Input)) return false;
++  if (Code=="i" || Code=="X" || Code=="g") return true;
++  auto *Integer=dyn_cast<ConstantInt>(Input);
++  if (!Integer) return Code=="e" || Code=="Z" || Code=="s";
++  if (Integer->getBitWidth()>64) return false;
++  int64_t S=Integer->getSExtValue();uint64_t U=Integer->getZExtValue();
++  if (Code=="n") return true;
++  if (Code=="I") return U<=31;
++  if (Code=="J") return U<=63;
++  if (Code=="K") return isInt<8>(S);
++  if (Code=="L") return U==0xff || U==0xffff;
++  if (Code=="M") return U<=3;
++  if (Code=="N") return U<=255;
++  if (Code=="O") return U<=127;
++  if (Code=="e") return isInt<32>(S);
++  if (Code=="Z") return isUInt<32>(U);
++  return false;
++}
++void prepare(CallBase &Call, InlineAsm &Asm) {
++  auto Constraints=Asm.ParseConstraints();
++  json::Array Widths, Properties, PhysicalOperands;
++  std::string NewConstraints, Suffix;
++  unsigned Argument=0, Output=0, Operand=0, PhysicalClobbers=0, Scratch=0;
++  unsigned Flags=(Asm.hasSideEffects()?1:0) | (Asm.isAlignStack()?8:0);
++  auto append=[&](StringRef C) {
++    if (!NewConstraints.empty()) NewConstraints+=',';
++    NewConstraints+=C;
++  };
++  for (auto &C:Constraints) {
++    if (C.isMultipleAlternative) fail("multiple alternative constraints are not yet represented");
++    if (C.Codes.empty()) fail("empty operand constraint");
++    StringRef Code=C.Codes.front();
++    if (C.Type==InlineAsm::isClobber) {
++      if (Code=="{memory}") {Flags|=2;append("~{memory}");continue;}
++      if (Code=="{flags}" || Code=="{cc}" || Code=="{dirflag}" || Code=="{fpsr}") {
++        Flags|=4; continue;
++      }
++      int N=nativeRegister(Code);
++      if (N<0) fail("unsupported clobber "+Code);
++      PhysicalClobbers|=1u<<N;
++      int Reg=bpfRegister(N);
++      if (Reg<0) {Scratch|=1u<<N;continue;}
++      append("~{r"+std::to_string(Reg)+"}");
++      continue;
++    }
++    if (C.Type==InlineAsm::isLabel) {
++      append("!i"); Widths.push_back(0);Properties.push_back(0);
++      PhysicalOperands.push_back(-1);++Operand;continue;
++    }
++    Type *Ty=nullptr;Value *Input=nullptr;
++    if (C.Type==InlineAsm::isOutput && !C.isIndirect) {
++      Ty=Call.getType()->isStructTy() ? Call.getType()->getStructElementType(Output) : Call.getType();
++      ++Output;
++    } else {
++      if (Argument>=Call.arg_size()) fail("constraint/argument mismatch");
++      Input=Call.getArgOperand(Argument++);Ty=Input->getType();
++    }
++    unsigned Width=C.isIndirect?64:typeWidth(Ty);
++    if (Width>64) fail("operand needs multiple general registers");
++    Widths.push_back(Width);
++    unsigned Property=(C.Type==InlineAsm::isOutput?2:1) | (C.hasMatchingInput()?5:0) | (C.isEarlyClobber?8:0) | (C.isIndirect?16:0);
++    // Select a viable alternative, respecting x86 immediate ranges. This is
++    // essential for constraints such as N{dx}, Ir and er: an out-of-range
++    // constant still has its ordinary register route.
++    if (C.Codes.size()>1) {
++      bool Selected=false;
++      for (StringRef Candidate:C.Codes) if (acceptsImmediate(Candidate,Input)) {
++        Code=Candidate;Selected=true;break;
++      }
++      if (!Selected) for (StringRef Candidate:C.Codes) {
++        if (Candidate.starts_with("{") || Candidate=="r" || Candidate=="q" ||
++            (C.isIndirect && Candidate=="m")) {Code=Candidate;break;}
++      }
++    }
++    std::string Selected;int Physical=-1;
++    if (Code.starts_with("{@cc") && Code.ends_with("}")) {
++      StringRef CC=Code.drop_front(4).drop_back();
++      // Flag outputs use the allocated result register after the statement.
++      std::string N=std::to_string(Operand);
++      Suffix+="\nset"+CC.str()+" ${"+N+":b}\n";
++      if (Asm.getDialect()==InlineAsm::AD_Intel)
++        Suffix+="movzx ${"+N+":k},${"+N+":b}\n";
++      else Suffix+="movzbl ${"+N+":b},${"+N+":k}\n";
++      Selected="r";
++    } else if (Code.starts_with("{") && Code.ends_with("}")) {
++      int N=nativeRegister(Code);
++      if (N<0) fail("unsupported fixed-register operand "+Code);
++      int Reg=bpfRegister(N);Property|=32;
++      if (Reg>=0) Selected="{r"+std::to_string(Reg)+"}";
++      else {
++        // The JIT's scratch registers have no BPF operand number. Allocate
++        // a carrier GPR and include the necessary register moves in the
++        // assembled fragment. The JIT preserves its scratch around it.
++        Physical=N;Scratch|=1u<<N;PhysicalClobbers|=1u<<N;Selected="r";
++      }
++    } else if (Code.size()==1 && StringRef("abcdSD").contains(Code)) {
++      unsigned N=Code=="a"?0:Code=="b"?3:Code=="c"?1:Code=="d"?2:Code=="S"?6:7;
++      Selected="{r"+std::to_string(bpfRegister(N))+"}";Property|=32;
++    } else if (!Code.empty() && isDigit(Code.front())) {
++      Selected=Code.str();Property|=4;
++      unsigned Match;
++      if (Code.getAsInteger(10,Match) || Match>=PhysicalOperands.size()) fail("invalid tied operand");
++      Physical=PhysicalOperands[Match].getAsInteger().value_or(-1);
++    } else if (C.isIndirect) Selected="m";
++    else if (acceptsImmediate(Code,Input)) Selected="i";
++    else if (Code=="r" || Code=="q" || Code=="l" || Code=="g" || Code=="X") Selected="r";
++    else fail("unsupported operand constraint "+Code);
++    // Repeated explicit inputs for one fixed register describe one incoming
++    // hardware value. Carrier setup does not require IR pointer identity.
++    Properties.push_back(Property);PhysicalOperands.push_back(Physical);
++    std::string Constraint=(C.Type==InlineAsm::isOutput?"=":"");
++    if (C.isEarlyClobber) Constraint+='&';
++    if (C.isIndirect) Constraint+='*';
++    append(Constraint+Selected);++Operand;
++  }
++  json::Object Metadata{{"widths",std::move(Widths)}, {"properties",std::move(Properties)},
++      {"physical",std::move(PhysicalOperands)}, {"flags",Flags},
++      {"clobbers",PhysicalClobbers}, {"scratch",Scratch},
++      {"intel",Asm.getDialect()==InlineAsm::AD_Intel}, {"epilogue",Suffix}};
++  std::string Text;raw_string_ostream OS(Text);
++  OS<<Prefix<<json::Value(std::move(Metadata))<<'\n'<<Asm.getAsmString();
++  auto *New=InlineAsm::get(Asm.getFunctionType(),OS.str(),NewConstraints,
++      Asm.hasSideEffects(),Asm.isAlignStack(),Asm.getDialect(),Asm.canThrow());
++  Call.setCalledOperand(New);
++}
++struct Operand {
++  InlineAsm::Flag Flag;
++  unsigned Begin=0, Count=0;
++};
++std::string selectVariant(StringRef Text, bool Intel) {
++  int Current=-1;unsigned Wanted=Intel?1:0;
++  std::string Result;
++  auto Active=[&] {return Current<0 || unsigned(Current)==Wanted;};
++  for (size_t I=0;I<Text.size();) {
++    char C=Text[I++];
++    if (C!='$' || I==Text.size()) {if (Active()) Result+=C;continue;}
++    char Escape=Text[I++];
++    if (Escape=='(') {
++      if (Current>=0) fail("nested inline-assembly variants");
++      Current=0;
++    } else if (Escape=='|') {
++      if (Current<0) Result+='|'; else ++Current;
++    } else if (Escape==')') {
++      if (Current<0) Result+='}'; else Current=-1;
++    } else if (Active()) {Result+='$';Result+=Escape;}
++  }
++  if (Current>=0) fail("unterminated inline-assembly variant");
++  return Result;
++}
++SmallVector<char,256> assemble(StringRef Text) {
++  // Link only the installed upstream x86 MC libraries, not its code generator.
++#ifndef LLVM_BPF_NATIVE_X86
++  fail("this LLVM build does not include the x86 MC assembler");
++#else
++  LLVMInitializeX86TargetInfo(); LLVMInitializeX86TargetMC(); LLVMInitializeX86AsmParser();
++  Triple TT("x86_64-pc-linux-gnu"); MCTargetOptions Options; std::string Error;
++  const Target *T=TargetRegistry::lookupTarget(TT.str(),Error);
++  if (!T) fail(Error);
++  std::unique_ptr<MCRegisterInfo> Registers(T->createMCRegInfo(TT.str()));
++  std::unique_ptr<MCAsmInfo> Assembly(T->createMCAsmInfo(*Registers,TT.str(),Options));
++  std::unique_ptr<MCSubtargetInfo> Subtarget(T->createMCSubtargetInfo(TT.str(),"x86-64",""));
++  std::unique_ptr<MCInstrInfo> Opcodes(T->createMCInstrInfo());
++  SourceMgr Source;
++  Source.AddNewSourceBuffer(MemoryBuffer::getMemBufferCopy(Text,"native-sequence"),SMLoc());
++  MCContext Context(TT,Assembly.get(),Registers.get(),Subtarget.get(),&Source,&Options);
++  std::unique_ptr<MCObjectFileInfo> Object(T->createMCObjectFileInfo(Context,false));
++  Context.setObjectFileInfo(Object.get());
++  SmallVector<char,256> Bytes;raw_svector_ostream Output(Bytes);
++  std::unique_ptr<MCAsmBackend> Backend(T->createMCAsmBackend(*Subtarget,*Registers,Options));
++  auto Writer=Backend->createObjectWriter(Output);
++  std::unique_ptr<MCCodeEmitter> Emitter(T->createMCCodeEmitter(*Opcodes,Context));
++  std::unique_ptr<MCStreamer> Streamer(T->createMCObjectStreamer(TT,Context,
++      std::move(Backend),std::move(Writer),std::move(Emitter),*Subtarget,false,false,false));
++  std::unique_ptr<MCAsmParser> Parser(createMCAsmParser(Source,Context,*Streamer,*Assembly));
++  std::unique_ptr<MCTargetAsmParser> TargetParser(T->createMCAsmParser(*Subtarget,*Parser,*Opcodes,Options));
++  Parser->setTargetParser(*TargetParser);
++  if (Parser->Run(false)) fail("LLVM x86 assembler rejected the expanded statement");
++  return Bytes;
++#endif
++}
++} // namespace
++
++bool llvm::prepareBPFNativeInlineAsm(Module &M) {
++  bool Changed=false;
++  for (Function &F:M) for (Instruction &I:instructions(F)) {
++    auto *Call=dyn_cast<CallBase>(&I);
++    auto *Asm=Call?dyn_cast<InlineAsm>(Call->getCalledOperand()):nullptr;
++    if (!Asm || !Call->hasFnAttr("bpf.native-asm") || StringRef(Asm->getAsmString()).starts_with(Prefix)) continue;
++    if (M.getDataLayout().isBigEndian()) fail("native x86 sequences require little-endian BPF");
++    prepare(*Call,*Asm);Changed=true;
++  }
++  return Changed;
++}
++bool llvm::selectBPFNativeSequences(MachineFunction &MF) {
++  bool Changed=false;
++  const auto &TII=*MF.getSubtarget<BPFSubtarget>().getInstrInfo();
++  for (MachineBasicBlock &MBB:MF) for (MachineInstr &MI:MBB)
++    if (MI.isInlineAsm() && StringRef(MI.getOperand(0).getSymbolName()).starts_with(Prefix))
++      {MI.setDesc(TII.get(BPF::NATIVESEQ));Changed=true;}
++  return Changed;
++}
++
++void llvm::emitBPFNativeSequence(AsmPrinter &AP, const MachineInstr &MI,
++                                 uint32_t &RecordOffset) {
++  StringRef Text=MI.getOperand(0).getSymbolName();
++  auto Line=Text.split('\n');
++  auto Parsed=json::parse(Line.first.drop_front(Prefix.size()));
++  if (!Parsed || !Parsed->getAsObject()) fail("missing operand description");
++  const auto &Meta=*Parsed->getAsObject();
++  auto *Widths=Meta.getArray("widths"), *Properties=Meta.getArray("properties");
++  auto *PhysicalOperands=Meta.getArray("physical");
++  bool Intel=Meta.getBoolean("intel").value_or(false);
++  const auto &TRI=*MI.getMF()->getSubtarget().getRegisterInfo();
++  SmallVector<Operand,8> Operands;
++  for (unsigned I=InlineAsm::MIOp_FirstOperand; I<MI.getNumOperands();) {
++    const auto &MO=MI.getOperand(I);
++    if (!MO.isImm()) break; // implicit registers and location metadata
++    InlineAsm::Flag Flag(MO.getImm());unsigned Count=Flag.getNumOperandRegisters();
++    if (!Count || I+Count>=MI.getNumOperands()) fail("malformed machine operand group");
++    if (!Flag.isClobberKind()) Operands.push_back({Flag,I+1,Count});
++    I+=1+Count;
++  }
++  if (!Widths || !Properties || Widths->size()!=Operands.size() || Properties->size()!=Operands.size())
++    fail("operand description changed during machine lowering");
++  struct Binding {unsigned Operand,Reg,Width,Flags;};
++  SmallVector<Binding,8> Bindings;
++  SmallVector<std::pair<unsigned,const MachineOperand *>,4> Gotos;
++  unsigned Reads=0,Writes=0;
++  auto mask=[&](unsigned Reg,bool Write) {
++    if (Reg>=16) fail("register mask overflow");
++    (Write?Writes:Reads)|=1u<<Reg;
++  };
++  // Collect both explicit operands and implicit mapped clobbers.
++  for (const auto &MO:MI.operands()) if (MO.isReg() && MO.getReg())
++    mask(regNumber(MO,TRI),MO.isDef());
++  StringRef FlagCopies=Meta.getString("epilogue").value_or("");
++  bool CaptureGotos=!FlagCopies.empty();
++  if (PhysicalOperands) for (unsigned N=0;N<Operands.size();++N) {
++    auto Flag=Operands[N].Flag;
++    if ((*PhysicalOperands)[N].getAsInteger().value_or(-1)>=0 &&
++        (Flag.isRegDefKind() || Flag.isRegDefEarlyClobberKind()))
++      CaptureGotos=true;
++  }
++  auto gotoName=[&](unsigned N) {
++    return std::string(CaptureGotos?".Lbpf_native_exit_":"__bpf_native_goto_")+std::to_string(N);
++  };
++  auto expression=[&](const MachineOperand &MO) {
++    std::string Result;raw_string_ostream OS(Result);
++    if (MO.isImm()) OS<<MO.getImm();
++    else if (MO.isGlobal()) {AP.getSymbol(MO.getGlobal())->print(OS,AP.MAI); if (MO.getOffset()) OS<<(MO.getOffset()<0?"":"+")<<MO.getOffset();}
++    else if (MO.isSymbol()) {OS<<MO.getSymbolName(); if (MO.getOffset()) OS<<(MO.getOffset()<0?"":"+")<<MO.getOffset();}
++    else fail("unsupported symbolic assembly operand");
++    return OS.str();
++  };
++  auto label=[&](const MachineOperand &MO) {
++    for (auto &G:Gotos) if (G.second==&MO) return gotoName(G.first);
++    unsigned Number=Gotos.size();Gotos.push_back({Number,&MO});
++    return gotoName(Number);
++  };
++  auto print=[&](unsigned N,StringRef Modifier) -> std::string {
++    if (N>=Operands.size()) fail("template operand number out of range");
++    auto &O=Operands[N];const auto &MO=MI.getOperand(O.Begin);
++    unsigned Width=(*Widths)[N].getAsInteger().value_or(64);
++    if (MO.isMBB() || MO.isBlockAddress()) return label(MO);
++    if (O.Flag.isMemKind()) {
++      if (O.Count<2 || !MO.isReg() || !MI.getOperand(O.Begin+1).isImm()) fail("unsupported assembly address");
++      auto Offset=MI.getOperand(O.Begin+1).getImm();
++      if (Modifier=="H" && !Intel) Offset+=8;
++      else if (!Modifier.empty() &&
++               !(Modifier.size()==1 && StringRef("bhwkq").contains(Modifier)))
++        fail("unsupported memory modifier "+Modifier);
++      auto Base=registerText(nativeFromBPF(regNumber(MO,TRI)),64,false,Intel);
++      if (Intel) return "["+Base+(Offset<0?"":"+")+std::to_string(Offset)+"]";
++      return (Offset?std::to_string(Offset):"")+"("+Base+")";
++    }
++    if (MO.isReg()) {
++      unsigned Reg=regNumber(MO,TRI);
++      int Native=PhysicalOperands?(*PhysicalOperands)[N].getAsInteger().value_or(-1):-1;
++      if (Modifier=="b" || Modifier=="h") Width=8;
++      else if (Modifier=="w") Width=16;
++      else if (Modifier=="k") Width=32;
++      else if (Modifier=="q") Width=64;
++      else if (Modifier=="z") return Width<=8?"b":Width<=16?"w":Width<=32?"l":"q";
++      else if (!Modifier.empty() && Modifier!="a" && Modifier!="V") fail("unsupported register modifier "+Modifier);
++      std::string R=registerText(Native<0?nativeFromBPF(Reg):Native,Width,Modifier=="h",Intel || Modifier=="V");
++      if (Modifier=="a") return Intel?"["+R+"]":"("+R+")";
++      return R;
++    }
++    std::string Value=expression(MO);
++    if (Modifier=="n") {
++      if (!MO.isImm()) fail("negated symbolic operand");
++      return std::to_string(-MO.getImm());
++    }
++    if ((Modifier.empty() || Modifier=="b" || Modifier=="w" || Modifier=="k" || Modifier=="q") && !Intel) return "$"+Value;
++    if (Modifier.empty() || Modifier=="c" || Modifier=="P" || Modifier=="p" || Modifier=="a" || Modifier=="l") return Value;
++    fail("unsupported immediate modifier "+Modifier);
++  };
++  for (unsigned N=0;N<Operands.size();++N) {
++    const auto &O=Operands[N];const auto &MO=MI.getOperand(O.Begin);
++    if (MO.isMBB() || MO.isBlockAddress()) {label(MO);continue;}
++    if (!MO.isReg()) continue;
++    unsigned Flags=(*Properties)[N].getAsInteger().value_or(0);
++    Bindings.push_back({N,regNumber(MO,TRI),unsigned((*Widths)[N].getAsInteger().value_or(64)),Flags});
++  }
++  auto expand=[&](StringRef Template) {
++    std::string Selected=selectVariant(Template,Intel),Body;
++    StringRef Text=Selected;
++    for (size_t I=0;I<Text.size();) {
++      if (Text[I]!='$') {Body+=Text[I++];continue;}
++      ++I;if (I>=Text.size()) fail("unfinished assembly escape");
++      char C=Text[I++];
++      if (C=='$') {Body+='$';continue;}
++      if (C=='{') {
++        size_t End=Text.find('}',I);if (End==StringRef::npos) fail("unfinished operand escape");
++        auto Parts=Text.slice(I,End).split(':');I=End+1;
++        if (Parts.first.empty()) {
++          if (Parts.second=="uid") Body+=std::to_string(RecordOffset);
++          else if (Parts.second=="comment") Body+='#';
++          else if (Parts.second=="private") Body+=".L";
++          else fail("unsupported assembly special escape");
++          continue;
++        }
++        unsigned N;if (Parts.first.getAsInteger(10,N)) fail("invalid operand number");
++        Body+=print(N,Parts.second);continue;
++      }
++      if (isDigit(C)) {
++        size_t Begin=I-1;while (I<Text.size() && isDigit(Text[I]))++I;
++        unsigned N;if (Text.slice(Begin,I).getAsInteger(10,N)) fail("invalid operand number");
++        Body+=print(N,"");continue;
++      }
++      fail("unsupported assembly variant escape");
++    }
++    return Body;
++  };
++  std::string SourceBody=expand(Line.second);
++  std::string Setup,Finish;
++  std::map<unsigned,unsigned> ScratchInputs;
++  if (PhysicalOperands) for (unsigned N=0;N<Operands.size();++N) {
++    int Native=(*PhysicalOperands)[N].getAsInteger().value_or(-1);
++    if (Native<0) continue;
++    const auto &O=Operands[N];const auto &MO=MI.getOperand(O.Begin);
++    unsigned Reg=regNumber(MO,TRI);
++    std::string Carrier=registerText(nativeFromBPF(Reg),64,false,Intel);
++    std::string Fixed=registerText(Native,64,false,Intel);
++    auto Move=[&](StringRef From,StringRef To) {
++      return Intel ? "mov "+To.str()+","+From.str()+"\n" :
++                     "movq "+From.str()+","+To.str()+"\n";
++    };
++    if (O.Flag.isRegUseKind()) {
++      auto [It,Inserted]=ScratchInputs.emplace(Native,Reg);
++      if (Inserted) Setup+=Move(Carrier,Fixed);
++    } else if (O.Flag.isRegDefKind() || O.Flag.isRegDefEarlyClobberKind())
++      Finish+=Move(Fixed,Carrier);
++  }
++  // Keep the dialect directive ahead of operand setup as well as the source.
++  std::string Prologue=".text\n";
++  if (Intel) Prologue+=".intel_syntax noprefix\n";
++  std::string Captures=expand(FlagCopies)+Finish;
++  std::string Body=Prologue+Setup+SourceBody+"\n"+Captures;
++  if (CaptureGotos && !Gotos.empty()) {
++    // callbr results are available on every edge in LLVM 18 too. Capture
++    // flag and scratch outputs before leaving the native fragment, ahead
++    // of the JIT's scratch restore. Patch records may name these local exits.
++    Body+="jmp .Lbpf_native_end\n";
++    for (auto &G:Gotos) {
++      Body+=gotoName(G.first)+":\n"+Captures;
++      Body+="jmp __bpf_native_goto_"+std::to_string(G.first)+"\n";
++    }
++    Body+=".Lbpf_native_end:\n";
++  }
++  auto Native=assemble(Body);
++  unsigned BindingOff=64,TargetOff=BindingOff+Bindings.size()*8;
++  unsigned ElfOff=TargetOff+Gotos.size()*8,Size=alignTo(ElfOff+Native.size(),8);
++  auto &S=*AP.OutStreamer;auto &C=AP.OutContext;
++  auto *Site=C.createTempSymbol("native_seq");S.emitLabel(Site);
++  S.emitIntValue(0x5085,4);S.emitIntValue(RecordOffset,4);
++  S.pushSection();S.switchSection(C.getELFSection(".bpf.native",ELF::SHT_PROGBITS,0));
++  S.emitValueToAlignment(Align(8));
++  S.emitIntValue(0x3151534e,4);S.emitIntValue(Size,4);
++  S.emitIntValue(1,2);S.emitIntValue(64,2);
++  S.emitIntValue(Meta.getInteger("flags").value_or(0),4);
++  for (unsigned V:{ElfOff,unsigned(Native.size()),BindingOff,unsigned(Bindings.size()),TargetOff,unsigned(Gotos.size())}) S.emitIntValue(V,4);
++  S.emitIntValue(Reads,2);S.emitIntValue(Writes,2);
++  unsigned Physical=Meta.getInteger("clobbers").value_or(0);
++  for (unsigned N=0;N<15;++N) if (Writes&(1u<<N)) Physical|=1u<<nativeFromBPF(N);
++  S.emitIntValue(Physical,2);S.emitIntValue(Meta.getInteger("scratch").value_or(0),2);
++  S.emitZeros(16);
++  for (auto &B:Bindings) {
++    S.emitIntValue(B.Operand,2);S.emitIntValue(B.Reg,1);S.emitIntValue(B.Width,1);S.emitIntValue(B.Flags,2);S.emitIntValue(0,2);
++  }
++  for (auto &G:Gotos) {
++    S.emitIntValue(G.first,4);
++    MCSymbol *Target=G.second->isMBB()?G.second->getMBB()->getSymbol():AP.GetBlockAddressSymbol(G.second->getBlockAddress());
++    auto *Delta=MCBinaryExpr::createSub(MCSymbolRefExpr::create(Target,C),MCSymbolRefExpr::create(Site,C),C);
++    auto *Slots=MCBinaryExpr::createDiv(Delta,MCConstantExpr::create(8,C),C);
++    S.emitValue(MCBinaryExpr::createSub(Slots,MCConstantExpr::create(1,C),C),4);
++  }
++  S.emitBytes(StringRef(Native.data(),Native.size()));
++  S.emitZeros(Size-ElfOff-Native.size());S.popSection();RecordOffset+=Size;
++}
+--- /dev/null
++++ b/llvm/lib/Target/BPF/BPFNativeSequence.h
+@@ -0,0 +1,15 @@
++// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
++#ifndef LLVM_LIB_TARGET_BPF_NATIVESEQUENCE_H
++#define LLVM_LIB_TARGET_BPF_NATIVESEQUENCE_H
++#include "llvm/ADT/StringRef.h"
++#include "llvm/CodeGen/MachineInstr.h"
++namespace llvm {
++class AsmPrinter;
++class Module;
++class MachineFunction;
++bool prepareBPFNativeInlineAsm(Module &M);
++bool selectBPFNativeSequences(MachineFunction &MF);
++void emitBPFNativeSequence(AsmPrinter &AP, const MachineInstr &MI,
++                           uint32_t &RecordOffset);
++} // namespace llvm
++#endif
+--- a/llvm/lib/Target/BPF/CMakeLists.txt
++++ b/llvm/lib/Target/BPF/CMakeLists.txt
+@@ -16,6 +16,14 @@
+
+ add_public_tablegen_target(BPFCommonTableGen)
+
++# Native x86 fragments use the upstream MC assembler when that target is
++# available. Ordinary BPF builds retain no mandatory x86 dependency.
++if("X86" IN_LIST LLVM_TARGETS_TO_BUILD)
++  set(bpf_native_x86_components X86AsmParser X86Desc X86Info)
++  set_source_files_properties(BPFNativeSequence.cpp PROPERTIES
++    COMPILE_DEFINITIONS LLVM_BPF_NATIVE_X86)
++endif()
++
+ add_llvm_target(BPFCodeGen
+   GISel/BPFCallLowering.cpp
+   GISel/BPFInstructionSelector.cpp
+@@ -31,6 +39,7 @@
+   BPFISelDAGToDAG.cpp
+   BPFISelLowering.cpp
+   BPFMCInstLower.cpp
++  BPFNativeSequence.cpp
+   BPFPreserveDIType.cpp
+   BPFPreserveStaticOffset.cpp
+   BPFRegisterInfo.cpp
+@@ -43,6 +52,8 @@
+   BTFDebug.cpp
+
+   LINK_COMPONENTS
++  ${bpf_native_x86_components}
++  MCParser
+   Analysis
+   AsmPrinter
+   BPFDesc

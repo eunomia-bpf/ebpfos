@@ -1,0 +1,11 @@
+utc,stage,pattern,enabled,native,actual,match,status,raw
+2026-10-30T02:06:57.384187+00:00,runtime,0,0,11,11,1,rc=0;unload=0,results/inlineasm/transport-kvm
+2026-10-30T02:06:57.384214+00:00,runtime,0,1,22,22,1,rc=0;unload=0,results/inlineasm/transport-kvm
+2026-10-30T02:06:57.384219+00:00,runtime,0,0,11,11,1,rc=0;unload=0,results/inlineasm/transport-kvm
+2026-10-30T02:06:57.384223+00:00,runtime,1,0,2,2,1,rc=0;unload=0,results/inlineasm/transport-kvm
+2026-10-30T02:06:57.384227+00:00,runtime,2,0,64,64,1,rc=0;unload=0,results/inlineasm/transport-kvm
+2026-10-30T02:06:57.384231+00:00,runtime,3,0,0,0,1,rc=0;unload=0,results/inlineasm/transport-kvm
+2026-10-30T02:06:57.384234+00:00,runtime,4,0,18446744073709551602,4294967282,1,rc=0;unload=0,results/inlineasm/transport-kvm
+2026-10-30T02:06:57.384239+00:00,runtime,5,0,1,1,1,rc=0;unload=0,results/inlineasm/transport-kvm
+2026-10-30T02:06:57.384242+00:00,runtime,5,1,2,2,1,rc=0;unload=0,results/inlineasm/transport-kvm
+2026-10-30T02:06:57.384246+00:00,runtime,5,0,3,3,1,rc=0;unload=0,results/inlineasm/transport-kvm

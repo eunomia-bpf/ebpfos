@@ -1,0 +1,171 @@
+target triple = "bpf"
+target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
+@native_sequence_test_key = external global i64
+
+define i64 @barrier(i64 %a) {
+ call void asm sideeffect "mfence", "~{memory},~{dirflag},~{fpsr},~{flags}"()
+ ret i64 %a
+}
+define i64 @static_key() {
+entry:
+ callbr void asm sideeffect "1: .byte 0x0f,0x1f,0x44,0,0\0A.pushsection __jump_table,\22aw\22\0A.balign 8\0A.long 1b - .\0A.long ${1:l} - .\0A.quad ${0:c}\0A.popsection", "i,!i,~{memory}"(ptr @native_sequence_test_key) to label %no [label %yes]
+no:
+ ret i64 0
+yes:
+ ret i64 1
+}
+define i64 @irq_save() {
+ %flags=call i64 asm sideeffect "pushfq;popq $0;cli", "=r,~{memory},~{dirflag},~{fpsr},~{flags}"()
+ ret i64 %flags
+}
+define void @irq_restore(i64 %flags) {
+ call void asm sideeffect "pushq $0;popfq", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(i64 %flags)
+ ret void
+}
+define i64 @cpuid(i32 %leaf,i32 %subleaf) {
+ %v=call {i32,i32,i32,i32} asm sideeffect "cpuid", "={ax},={bx},={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}"(i32 %leaf,i32 %subleaf)
+ %a=extractvalue {i32,i32,i32,i32} %v,0
+ %b=extractvalue {i32,i32,i32,i32} %v,1
+ %c=extractvalue {i32,i32,i32,i32} %v,2
+ %d=extractvalue {i32,i32,i32,i32} %v,3
+ %ab=xor i32 %a,%b
+ %cd=xor i32 %c,%d
+ %abcd=xor i32 %ab,%cd
+ %res=zext i32 %abcd to i64
+ ret i64 %res
+}
+define i32 @atomic_add(ptr %p, i32 %inc) {
+ %v=call i32 asm sideeffect "lock xaddl $0,$1", "=r,=*m,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %p,i32 %inc,ptr elementtype(i32) %p)
+ ret i32 %v
+}
+define i1 @flag_output(i64 %word) {
+ %v=call i8 asm sideeffect "btq $$1,$1", "={@ccc},r,~{dirflag},~{fpsr},~{flags}"(i64 %word)
+ %r=trunc i8 %v to i1
+ ret i1 %r
+}
+define void @scratch() {
+ call void asm sideeffect "movq $$7,%r11", "~{r11},~{dirflag},~{fpsr},~{flags}"()
+ ret void
+}
+define i32 @percpu(ptr %address) {
+ %v=call i32 asm sideeffect "movl %gs:$1,$0", "=r,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %address)
+ ret i32 %v
+}
+define void @alternative() {
+ call void asm sideeffect "1:nop;nop;nop;2:\0A.pushsection .altinstr_replacement,\22ax\22\0A3:lfence;4:\0A.popsection\0A.pushsection .altinstructions,\22a\22\0A.long 1b - .\0A.long 3b - .\0A.long 0\0A.byte 2b - 1b\0A.byte 4b - 3b\0A.popsection", "~{memory},~{dirflag},~{fpsr},~{flags}"()
+ ret void
+}
+define i64 @msr(i32 %index) {
+ %v=call {i32,i32} asm sideeffect "1:rdmsr;2:\0A.pushsection __ex_table,\22a\22\0A.balign 4\0A.long 1b - .\0A.long 2b - .\0A.long (8 $| (0 << 16))\0A.popsection", "={ax},={dx},{cx},~{dirflag},~{fpsr},~{flags}"(i32 %index)
+ %lo=extractvalue {i32,i32} %v,0
+ %hi=extractvalue {i32,i32} %v,1
+ %l=zext i32 %lo to i64
+ %h=zext i32 %hi to i64
+ %shift=shl i64 %h,32
+ %r=or i64 %l,%shift
+ ret i64 %r
+}
+define i64 @stack_pointer() {
+ %v=call i64 asm sideeffect "", "={rsp},~{dirflag},~{fpsr},~{flags}"()
+ ret i64 %v
+}
+define i64 @fixed_scratch(i64 %value) {
+ %v=call i64 asm sideeffect "incq $0", "={r11},{r11},~{flags}"(i64 %value)
+ ret i64 %v
+}
+define i8 @port_variable(i16 %port) {
+ %v=call i8 asm sideeffect "inb $1,$0", "={ax},N{dx},~{memory}"(i16 %port)
+ ret i8 %v
+}
+define i8 @port_immediate() {
+ %v=call i8 asm sideeffect "inb $1,$0", "={ax},N{dx},~{memory}"(i16 128)
+ ret i8 %v
+}
+define i8 @bit_register(i64 %word) {
+ %v=call i8 asm sideeffect "btq $2,$1", "={@ccc},r,Ir,~{flags}"(i64 %word,i64 64)
+ ret i8 %v
+}
+define void @atomic_or_byte(ptr %p) {
+ call void asm sideeffect "lock orb ${1:b},$0", "=*m,iq,*m,~{memory},~{flags}"(ptr elementtype(i8) %p,i8 1,ptr elementtype(i8) %p)
+ ret void
+}
+define i8 @percpu_flags(ptr %p) {
+ %v=call i8 asm sideeffect "decl %gs:$0", "=*m,={@cce},*m,~{memory},~{flags}"(ptr elementtype(i32) %p,ptr elementtype(i32) %p)
+ ret i8 %v
+}
+define i64 @unoptimized(i64 %value) noinline optnone {
+ call void asm sideeffect "mfence", "~{memory}"()
+ ret i64 %value
+}
+declare i8 @native_narrow() section ".ksyms"
+define i64 @narrow_callee() {
+ %v=call i8 @native_narrow()
+ %r=zext i8 %v to i64
+ ret i64 %r
+}
+define i64 @prepared_narrow_callee() {
+ %v=call i8 @native_narrow()
+ %masked=call i8 asm "$0 &= 255", "=r,0"(i8 %v)
+ %r=zext i8 %masked to i64
+ ret i64 %r
+}
+define i64 @existing_bpf_inline() {
+ %v=call i64 asm sideeffect ".byte 183,0,0,0,7,0,0,0", "={r0}"(), !ebpfos.koperation.func !0
+ ret i64 %v
+}
+!0=!{i32 1}
+
+define i64 @duplicate_fixed_scratch(i64 %value) {
+ %v=call i64 asm sideeffect "incq $0", "={r11},{r11},{r11},~{flags}"(i64 %value,i64 %value)
+ ret i64 %v
+}
+define i64 @tied_fixed_scratch(i64 %value) {
+ %v=call i64 asm sideeffect "incq $0", "={r11},0,~{flags}"(i64 %value)
+ ret i64 %v
+}
+define i64 @att_variant(i64 %value) {
+ %v=call i64 asm "mov$(q $1,$0$| $0,$1$)", "=r,r"(i64 %value)
+ ret i64 %v
+}
+define i64 @intel_variant(i64 %value) {
+ %v=call i64 asm inteldialect "mov$(q $1,$0$| $0,$1$)", "=r,r"(i64 %value)
+ ret i64 %v
+}
+
+; Earlier target passes explicitly identify their assembly dialect.
+define i64 @existing_bpf_escape() {
+ call void asm sideeffect ".8byte 229 | (1 << 16)", "~{memory}"() #0
+ ret i64 7
+}
+define i64 @existing_bpf_r8() {
+ %v=call i64 asm "", "={r8}"() #0
+ ret i64 %v
+}
+attributes #0 = { "bpf.asm" }
+
+; The H memory modifier selects the next eight-byte word.
+define i64 @memory_high(ptr %pointer) {
+ %v=call i64 asm "movq ${1:H},$0", "=r,*m"(ptr elementtype([2 x i64]) %pointer)
+ ret i64 %v
+}
+
+; callbr results are live on both edges, including fixed scratch and flags.
+define i64 @scratch_output_goto(i64 %value) {
+ %v=callbr i64 asm sideeffect "incq $0; jmp ${2:l}", "={r11},0,!i,~{flags}"(i64 %value) to label %fall [label %taken]
+fall:
+ %a=add i64 %v,1
+ ret i64 %a
+taken:
+ %b=add i64 %v,2
+ ret i64 %b
+}
+define i64 @flag_output_goto(i32 %value) {
+ %v=callbr i8 asm sideeffect "btl $$0,$1; jmp ${2:l}", "={@ccc},r,!i,~{flags}"(i32 %value) to label %fall [label %taken]
+fall:
+ %a=zext i8 %v to i64
+ ret i64 %a
+taken:
+ %b=zext i8 %v to i64
+ %c=add i64 %b,2
+ ret i64 %c
+}

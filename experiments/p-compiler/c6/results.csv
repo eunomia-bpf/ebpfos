@@ -1,0 +1,690 @@
+utc,test,observation,raw
+2026-10-30T02:21:44.276446+00:00,native comparison,load name=alternative fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276473+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276479+00:00,native comparison,,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276483+00:00,native comparison,compare name=alternative input=0 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276488+00:00,native comparison,compare name=alternative input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276492+00:00,native comparison,compare name=alternative input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276497+00:00,native comparison,compare name=alternative input=1024 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276501+00:00,native comparison,compare name=alternative input=0 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276505+00:00,native comparison,compare name=alternative input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276510+00:00,native comparison,compare name=alternative input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276514+00:00,native comparison,compare name=alternative input=1024 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276519+00:00,native comparison,load name=atomic fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276523+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276527+00:00,native comparison,,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276534+00:00,native comparison,compare name=atomic input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276538+00:00,native comparison,compare name=atomic input=1 enabled=0 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276545+00:00,native comparison,compare name=atomic input=19 enabled=0 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276549+00:00,native comparison,compare name=atomic input=1024 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276553+00:00,native comparison,compare name=atomic input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276557+00:00,native comparison,compare name=atomic input=1 enabled=1 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276562+00:00,native comparison,compare name=atomic input=19 enabled=1 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276566+00:00,native comparison,compare name=atomic input=1024 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276570+00:00,native comparison,load name=barrier fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276574+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276579+00:00,native comparison,,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276582+00:00,native comparison,compare name=barrier input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276586+00:00,native comparison,compare name=barrier input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276591+00:00,native comparison,compare name=barrier input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276595+00:00,native comparison,compare name=barrier input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276600+00:00,native comparison,compare name=barrier input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276604+00:00,native comparison,compare name=barrier input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276608+00:00,native comparison,compare name=barrier input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276612+00:00,native comparison,compare name=barrier input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276617+00:00,native comparison,load name=binding fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276621+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276625+00:00,native comparison,,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276629+00:00,native comparison,compare name=binding input=0 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276633+00:00,native comparison,compare name=binding input=1 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276637+00:00,native comparison,compare name=binding input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276641+00:00,native comparison,compare name=binding input=1024 enabled=0 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276646+00:00,native comparison,compare name=binding input=0 enabled=1 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276650+00:00,native comparison,compare name=binding input=1 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276654+00:00,native comparison,compare name=binding input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276658+00:00,native comparison,compare name=binding input=1024 enabled=1 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276665+00:00,native comparison,load name=cpuid fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276669+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276673+00:00,native comparison,,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276676+00:00,native comparison,compare name=cpuid input=0 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276710+00:00,native comparison,compare name=cpuid input=1 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276715+00:00,native comparison,compare name=cpuid input=19 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276720+00:00,native comparison,compare name=cpuid input=1024 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276724+00:00,native comparison,compare name=cpuid input=0 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276729+00:00,native comparison,compare name=cpuid input=1 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276733+00:00,native comparison,compare name=cpuid input=19 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276738+00:00,native comparison,compare name=cpuid input=1024 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276742+00:00,native comparison,load name=exception fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276747+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276751+00:00,native comparison,,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276754+00:00,native comparison,compare name=exception input=0 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276759+00:00,native comparison,compare name=exception input=1 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276763+00:00,native comparison,compare name=exception input=19 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276768+00:00,native comparison,compare name=exception input=1024 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276772+00:00,native comparison,compare name=exception input=0 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276776+00:00,native comparison,compare name=exception input=1 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276781+00:00,native comparison,compare name=exception input=19 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276785+00:00,native comparison,compare name=exception input=1024 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276790+00:00,native comparison,load name=flag_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276794+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276798+00:00,native comparison,,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276801+00:00,native comparison,compare name=flag_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276805+00:00,native comparison,compare name=flag_goto input=1 enabled=0 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276809+00:00,native comparison,compare name=flag_goto input=19 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276814+00:00,native comparison,compare name=flag_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276820+00:00,native comparison,compare name=flag_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276824+00:00,native comparison,compare name=flag_goto input=1 enabled=1 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276829+00:00,native comparison,compare name=flag_goto input=19 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276833+00:00,native comparison,compare name=flag_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276837+00:00,native comparison,load name=irq fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276841+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276845+00:00,native comparison,,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276849+00:00,native comparison,compare name=irq input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276853+00:00,native comparison,compare name=irq input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276857+00:00,native comparison,compare name=irq input=19 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.276861+00:00,native comparison,compare name=irq input=1024 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.281900+00:00,native comparison,compare name=irq input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.281937+00:00,native comparison,compare name=irq input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.281942+00:00,native comparison,compare name=irq input=19 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.281946+00:00,native comparison,compare name=irq input=1024 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.281950+00:00,native comparison,load name=memory_high fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.281955+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.281960+00:00,native comparison,,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.281964+00:00,native comparison,compare name=memory_high input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.281968+00:00,native comparison,compare name=memory_high input=1 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.281972+00:00,native comparison,compare name=memory_high input=19 enabled=0 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282021+00:00,native comparison,compare name=memory_high input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282026+00:00,native comparison,compare name=memory_high input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282031+00:00,native comparison,compare name=memory_high input=1 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282035+00:00,native comparison,compare name=memory_high input=19 enabled=1 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282039+00:00,native comparison,compare name=memory_high input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282044+00:00,native comparison,load name=msr fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282048+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282052+00:00,native comparison,,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282056+00:00,native comparison,compare name=msr input=0 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282060+00:00,native comparison,compare name=msr input=1 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282065+00:00,native comparison,compare name=msr input=19 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282069+00:00,native comparison,compare name=msr input=1024 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282073+00:00,native comparison,compare name=msr input=0 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282077+00:00,native comparison,compare name=msr input=1 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282082+00:00,native comparison,compare name=msr input=19 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282086+00:00,native comparison,compare name=msr input=1024 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282090+00:00,native comparison,load name=scratch_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282094+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282098+00:00,native comparison,,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282101+00:00,native comparison,compare name=scratch_goto input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282105+00:00,native comparison,compare name=scratch_goto input=1 enabled=0 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282109+00:00,native comparison,compare name=scratch_goto input=19 enabled=0 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282113+00:00,native comparison,compare name=scratch_goto input=1024 enabled=0 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282118+00:00,native comparison,compare name=scratch_goto input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282122+00:00,native comparison,compare name=scratch_goto input=1 enabled=1 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282126+00:00,native comparison,compare name=scratch_goto input=19 enabled=1 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282131+00:00,native comparison,compare name=scratch_goto input=1024 enabled=1 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282135+00:00,native comparison,load name=sections fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282139+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282143+00:00,native comparison,,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282146+00:00,native comparison,compare name=sections input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282150+00:00,native comparison,compare name=sections input=1 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282154+00:00,native comparison,compare name=sections input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282158+00:00,native comparison,compare name=sections input=1024 enabled=0 native=1028 actual=1028 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282163+00:00,native comparison,compare name=sections input=0 enabled=1 native=5 actual=5 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282167+00:00,native comparison,compare name=sections input=1 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282171+00:00,native comparison,compare name=sections input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282175+00:00,native comparison,compare name=sections input=1024 enabled=1 native=1032 actual=1032 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282179+00:00,native comparison,load name=static_key fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282183+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282187+00:00,native comparison,,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282191+00:00,native comparison,compare name=static_key input=0 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282195+00:00,native comparison,compare name=static_key input=1 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282199+00:00,native comparison,compare name=static_key input=19 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282203+00:00,native comparison,compare name=static_key input=1024 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282207+00:00,native comparison,compare name=static_key input=0 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282211+00:00,native comparison,compare name=static_key input=1 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282225+00:00,native comparison,compare name=static_key input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:21:44.282229+00:00,native comparison,compare name=static_key input=1024 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-current
+2026-10-30T02:29:30.909676+00:00,native comparison,load name=alternative fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909708+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909715+00:00,native comparison,,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909719+00:00,native comparison,compare name=alternative input=0 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909723+00:00,native comparison,compare name=alternative input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909728+00:00,native comparison,compare name=alternative input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909732+00:00,native comparison,compare name=alternative input=1024 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909736+00:00,native comparison,compare name=alternative input=0 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909741+00:00,native comparison,compare name=alternative input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909745+00:00,native comparison,compare name=alternative input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909749+00:00,native comparison,compare name=alternative input=1024 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909753+00:00,native comparison,load name=atomic fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909758+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909762+00:00,native comparison,,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909765+00:00,native comparison,compare name=atomic input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909769+00:00,native comparison,compare name=atomic input=1 enabled=0 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909774+00:00,native comparison,compare name=atomic input=19 enabled=0 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909778+00:00,native comparison,compare name=atomic input=1024 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909782+00:00,native comparison,compare name=atomic input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909786+00:00,native comparison,compare name=atomic input=1 enabled=1 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909790+00:00,native comparison,compare name=atomic input=19 enabled=1 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909794+00:00,native comparison,compare name=atomic input=1024 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909802+00:00,native comparison,load name=barrier fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909806+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909811+00:00,native comparison,,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909814+00:00,native comparison,compare name=barrier input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909818+00:00,native comparison,compare name=barrier input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909822+00:00,native comparison,compare name=barrier input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909827+00:00,native comparison,compare name=barrier input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909831+00:00,native comparison,compare name=barrier input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909835+00:00,native comparison,compare name=barrier input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909839+00:00,native comparison,compare name=barrier input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909844+00:00,native comparison,compare name=barrier input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909848+00:00,native comparison,load name=binding fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909852+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909856+00:00,native comparison,,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909859+00:00,native comparison,compare name=binding input=0 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909863+00:00,native comparison,compare name=binding input=1 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909882+00:00,native comparison,compare name=binding input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909886+00:00,native comparison,compare name=binding input=1024 enabled=0 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909891+00:00,native comparison,compare name=binding input=0 enabled=1 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909895+00:00,native comparison,compare name=binding input=1 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909899+00:00,native comparison,compare name=binding input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909903+00:00,native comparison,compare name=binding input=1024 enabled=1 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909907+00:00,native comparison,load name=cpuid fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909911+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.909916+00:00,native comparison,,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914036+00:00,native comparison,compare name=cpuid input=0 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914129+00:00,native comparison,compare name=cpuid input=1 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914137+00:00,native comparison,compare name=cpuid input=19 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914143+00:00,native comparison,compare name=cpuid input=1024 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914148+00:00,native comparison,compare name=cpuid input=0 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914152+00:00,native comparison,compare name=cpuid input=1 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914157+00:00,native comparison,compare name=cpuid input=19 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914162+00:00,native comparison,compare name=cpuid input=1024 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914167+00:00,native comparison,load name=exception fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914172+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914177+00:00,native comparison,,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914181+00:00,native comparison,compare name=exception input=0 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914185+00:00,native comparison,compare name=exception input=1 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914190+00:00,native comparison,compare name=exception input=19 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914200+00:00,native comparison,compare name=exception input=1024 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914205+00:00,native comparison,compare name=exception input=0 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914209+00:00,native comparison,compare name=exception input=1 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914214+00:00,native comparison,compare name=exception input=19 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914218+00:00,native comparison,compare name=exception input=1024 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914222+00:00,native comparison,load name=flag_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914226+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914230+00:00,native comparison,,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914234+00:00,native comparison,compare name=flag_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914238+00:00,native comparison,compare name=flag_goto input=1 enabled=0 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914242+00:00,native comparison,compare name=flag_goto input=19 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914246+00:00,native comparison,compare name=flag_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914250+00:00,native comparison,compare name=flag_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914255+00:00,native comparison,compare name=flag_goto input=1 enabled=1 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914259+00:00,native comparison,compare name=flag_goto input=19 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914263+00:00,native comparison,compare name=flag_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914267+00:00,native comparison,load name=irq fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914272+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914276+00:00,native comparison,,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914280+00:00,native comparison,compare name=irq input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914284+00:00,native comparison,compare name=irq input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914288+00:00,native comparison,compare name=irq input=19 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914292+00:00,native comparison,compare name=irq input=1024 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914296+00:00,native comparison,compare name=irq input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914301+00:00,native comparison,compare name=irq input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914305+00:00,native comparison,compare name=irq input=19 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914309+00:00,native comparison,compare name=irq input=1024 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914314+00:00,native comparison,load name=memory_high fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914318+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914322+00:00,native comparison,,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914325+00:00,native comparison,compare name=memory_high input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914329+00:00,native comparison,compare name=memory_high input=1 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914353+00:00,native comparison,compare name=memory_high input=19 enabled=0 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914358+00:00,native comparison,compare name=memory_high input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914362+00:00,native comparison,compare name=memory_high input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914367+00:00,native comparison,compare name=memory_high input=1 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914371+00:00,native comparison,compare name=memory_high input=19 enabled=1 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914375+00:00,native comparison,compare name=memory_high input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914379+00:00,native comparison,load name=msr fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914398+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914402+00:00,native comparison,,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914405+00:00,native comparison,compare name=msr input=0 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914410+00:00,native comparison,compare name=msr input=1 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914414+00:00,native comparison,compare name=msr input=19 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914418+00:00,native comparison,compare name=msr input=1024 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914422+00:00,native comparison,compare name=msr input=0 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914426+00:00,native comparison,compare name=msr input=1 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914430+00:00,native comparison,compare name=msr input=19 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914434+00:00,native comparison,compare name=msr input=1024 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914438+00:00,native comparison,load name=register_map fd=6 frame=8 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914442+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914446+00:00,native comparison,,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914449+00:00,native comparison,compare name=register_map input=0 enabled=0 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914454+00:00,native comparison,compare name=register_map input=1 enabled=0 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914458+00:00,native comparison,compare name=register_map input=19 enabled=0 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914462+00:00,native comparison,compare name=register_map input=1024 enabled=0 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914466+00:00,native comparison,compare name=register_map input=0 enabled=1 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914470+00:00,native comparison,compare name=register_map input=1 enabled=1 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914474+00:00,native comparison,compare name=register_map input=19 enabled=1 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914479+00:00,native comparison,compare name=register_map input=1024 enabled=1 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914483+00:00,native comparison,load name=scratch_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914487+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914491+00:00,native comparison,,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914494+00:00,native comparison,compare name=scratch_goto input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914498+00:00,native comparison,compare name=scratch_goto input=1 enabled=0 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914502+00:00,native comparison,compare name=scratch_goto input=19 enabled=0 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914506+00:00,native comparison,compare name=scratch_goto input=1024 enabled=0 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914511+00:00,native comparison,compare name=scratch_goto input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914515+00:00,native comparison,compare name=scratch_goto input=1 enabled=1 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914519+00:00,native comparison,compare name=scratch_goto input=19 enabled=1 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914523+00:00,native comparison,compare name=scratch_goto input=1024 enabled=1 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914527+00:00,native comparison,load name=sections fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914531+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914540+00:00,native comparison,,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914543+00:00,native comparison,compare name=sections input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914547+00:00,native comparison,compare name=sections input=1 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914551+00:00,native comparison,compare name=sections input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914555+00:00,native comparison,compare name=sections input=1024 enabled=0 native=1028 actual=1028 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914568+00:00,native comparison,compare name=sections input=0 enabled=1 native=5 actual=5 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914573+00:00,native comparison,compare name=sections input=1 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914577+00:00,native comparison,compare name=sections input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914581+00:00,native comparison,compare name=sections input=1024 enabled=1 native=1032 actual=1032 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914585+00:00,native comparison,load name=static_key fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914589+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914593+00:00,native comparison,,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914596+00:00,native comparison,compare name=static_key input=0 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914600+00:00,native comparison,compare name=static_key input=1 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914604+00:00,native comparison,compare name=static_key input=19 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914609+00:00,native comparison,compare name=static_key input=1024 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914613+00:00,native comparison,compare name=static_key input=0 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914617+00:00,native comparison,compare name=static_key input=1 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914621+00:00,native comparison,compare name=static_key input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:29:30.914625+00:00,native comparison,compare name=static_key input=1024 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-registers
+2026-10-30T02:35:05.784388+00:00,native comparison,normal name=alternative rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.784437+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.784444+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.784447+00:00,native comparison,load name=alternative fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.784452+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.784456+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.784459+00:00,native comparison,compare name=alternative input=0 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.784464+00:00,native comparison,compare name=alternative input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.784468+00:00,native comparison,compare name=alternative input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.784472+00:00,native comparison,compare name=alternative input=1024 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.784478+00:00,native comparison,compare name=alternative input=0 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.784483+00:00,native comparison,compare name=alternative input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.784488+00:00,native comparison,compare name=alternative input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.784492+00:00,native comparison,compare name=alternative input=1024 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785352+00:00,native comparison,normal name=atomic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785365+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785370+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785373+00:00,native comparison,load name=atomic fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785378+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785382+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785385+00:00,native comparison,compare name=atomic input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785389+00:00,native comparison,compare name=atomic input=1 enabled=0 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785394+00:00,native comparison,compare name=atomic input=19 enabled=0 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785398+00:00,native comparison,compare name=atomic input=1024 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785412+00:00,native comparison,compare name=atomic input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785416+00:00,native comparison,compare name=atomic input=1 enabled=1 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785420+00:00,native comparison,compare name=atomic input=19 enabled=1 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785424+00:00,native comparison,compare name=atomic input=1024 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785428+00:00,native comparison,normal name=barrier rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785433+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785437+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785440+00:00,native comparison,load name=barrier fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785444+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785449+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785452+00:00,native comparison,compare name=barrier input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785456+00:00,native comparison,compare name=barrier input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785461+00:00,native comparison,compare name=barrier input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785467+00:00,native comparison,compare name=barrier input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785527+00:00,native comparison,compare name=barrier input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785540+00:00,native comparison,compare name=barrier input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785545+00:00,native comparison,compare name=barrier input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785549+00:00,native comparison,compare name=barrier input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785553+00:00,native comparison,normal name=binding rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785558+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785562+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785567+00:00,native comparison,load name=binding fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785571+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785576+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.785579+00:00,native comparison,compare name=binding input=0 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788067+00:00,native comparison,compare name=binding input=1 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788134+00:00,native comparison,compare name=binding input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788142+00:00,native comparison,compare name=binding input=1024 enabled=0 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788149+00:00,native comparison,compare name=binding input=0 enabled=1 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788154+00:00,native comparison,compare name=binding input=1 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788159+00:00,native comparison,compare name=binding input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788164+00:00,native comparison,compare name=binding input=1024 enabled=1 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788169+00:00,native comparison,normal name=cpuid rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788176+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788181+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788185+00:00,native comparison,load name=cpuid fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788190+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788195+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788214+00:00,native comparison,compare name=cpuid input=0 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788221+00:00,native comparison,compare name=cpuid input=1 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788226+00:00,native comparison,compare name=cpuid input=19 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788230+00:00,native comparison,compare name=cpuid input=1024 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788235+00:00,native comparison,compare name=cpuid input=0 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788239+00:00,native comparison,compare name=cpuid input=1 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788244+00:00,native comparison,compare name=cpuid input=19 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788248+00:00,native comparison,compare name=cpuid input=1024 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788253+00:00,native comparison,normal name=exception rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788257+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788262+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788265+00:00,native comparison,load name=exception fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788270+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788274+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788277+00:00,native comparison,compare name=exception input=0 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788297+00:00,native comparison,compare name=exception input=1 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788309+00:00,native comparison,compare name=exception input=19 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788314+00:00,native comparison,compare name=exception input=1024 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788318+00:00,native comparison,compare name=exception input=0 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788323+00:00,native comparison,compare name=exception input=1 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788328+00:00,native comparison,compare name=exception input=19 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788333+00:00,native comparison,compare name=exception input=1024 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788337+00:00,native comparison,normal name=flag_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788345+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788349+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788353+00:00,native comparison,load name=flag_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788357+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788618+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788624+00:00,native comparison,compare name=flag_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788628+00:00,native comparison,compare name=flag_goto input=1 enabled=0 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788632+00:00,native comparison,compare name=flag_goto input=19 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788637+00:00,native comparison,compare name=flag_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788641+00:00,native comparison,compare name=flag_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788645+00:00,native comparison,compare name=flag_goto input=1 enabled=1 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.788673+00:00,native comparison,compare name=flag_goto input=19 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789237+00:00,native comparison,compare name=flag_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789244+00:00,native comparison,normal name=irq rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789248+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789253+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789256+00:00,native comparison,load name=irq fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789261+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789265+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789268+00:00,native comparison,compare name=irq input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789272+00:00,native comparison,compare name=irq input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789276+00:00,native comparison,compare name=irq input=19 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789280+00:00,native comparison,compare name=irq input=1024 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789284+00:00,native comparison,compare name=irq input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789288+00:00,native comparison,compare name=irq input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789292+00:00,native comparison,compare name=irq input=19 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789296+00:00,native comparison,compare name=irq input=1024 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789300+00:00,native comparison,normal name=memory_high rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789304+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789308+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789311+00:00,native comparison,load name=memory_high fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789315+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789319+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789322+00:00,native comparison,compare name=memory_high input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789326+00:00,native comparison,compare name=memory_high input=1 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789330+00:00,native comparison,compare name=memory_high input=19 enabled=0 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789334+00:00,native comparison,compare name=memory_high input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789338+00:00,native comparison,compare name=memory_high input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789342+00:00,native comparison,compare name=memory_high input=1 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789346+00:00,native comparison,compare name=memory_high input=19 enabled=1 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789350+00:00,native comparison,compare name=memory_high input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789355+00:00,native comparison,normal name=msr rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789359+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789363+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789366+00:00,native comparison,load name=msr fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789370+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789374+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789377+00:00,native comparison,compare name=msr input=0 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789381+00:00,native comparison,compare name=msr input=1 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789385+00:00,native comparison,compare name=msr input=19 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789389+00:00,native comparison,compare name=msr input=1024 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789393+00:00,native comparison,compare name=msr input=0 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789397+00:00,native comparison,compare name=msr input=1 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789412+00:00,native comparison,compare name=msr input=19 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789416+00:00,native comparison,compare name=msr input=1024 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789420+00:00,native comparison,normal name=register_map rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789424+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789428+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789431+00:00,native comparison,load name=register_map fd=6 frame=8 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789435+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789457+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789461+00:00,native comparison,compare name=register_map input=0 enabled=0 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789465+00:00,native comparison,compare name=register_map input=1 enabled=0 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789469+00:00,native comparison,compare name=register_map input=19 enabled=0 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789473+00:00,native comparison,compare name=register_map input=1024 enabled=0 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789478+00:00,native comparison,compare name=register_map input=0 enabled=1 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789482+00:00,native comparison,compare name=register_map input=1 enabled=1 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789486+00:00,native comparison,compare name=register_map input=19 enabled=1 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789490+00:00,native comparison,compare name=register_map input=1024 enabled=1 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789494+00:00,native comparison,normal name=scratch_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789498+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789502+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789505+00:00,native comparison,load name=scratch_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789509+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789513+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789516+00:00,native comparison,compare name=scratch_goto input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789520+00:00,native comparison,compare name=scratch_goto input=1 enabled=0 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789524+00:00,native comparison,compare name=scratch_goto input=19 enabled=0 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789528+00:00,native comparison,compare name=scratch_goto input=1024 enabled=0 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789532+00:00,native comparison,compare name=scratch_goto input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789536+00:00,native comparison,compare name=scratch_goto input=1 enabled=1 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789540+00:00,native comparison,compare name=scratch_goto input=19 enabled=1 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789544+00:00,native comparison,compare name=scratch_goto input=1024 enabled=1 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789548+00:00,native comparison,normal name=sections rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789552+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789556+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789559+00:00,native comparison,load name=sections fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789563+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789567+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789570+00:00,native comparison,compare name=sections input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789574+00:00,native comparison,compare name=sections input=1 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789578+00:00,native comparison,compare name=sections input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789582+00:00,native comparison,compare name=sections input=1024 enabled=0 native=1028 actual=1028 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789586+00:00,native comparison,compare name=sections input=0 enabled=1 native=5 actual=5 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789590+00:00,native comparison,compare name=sections input=1 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789594+00:00,native comparison,compare name=sections input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789598+00:00,native comparison,compare name=sections input=1024 enabled=1 native=1032 actual=1032 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789602+00:00,native comparison,normal name=static_key rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789607+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789611+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789614+00:00,native comparison,load name=static_key fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789618+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789621+00:00,native comparison,,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789625+00:00,native comparison,compare name=static_key input=0 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789629+00:00,native comparison,compare name=static_key input=1 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789632+00:00,native comparison,compare name=static_key input=19 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789636+00:00,native comparison,compare name=static_key input=1024 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789640+00:00,native comparison,compare name=static_key input=0 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789652+00:00,native comparison,compare name=static_key input=1 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789657+00:00,native comparison,compare name=static_key input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:35:05.789661+00:00,native comparison,compare name=static_key input=1024 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-final
+2026-10-30T02:45:20.536986+00:00,native comparison,normal name=alternative rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537046+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537053+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537057+00:00,native comparison,load name=alternative fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537061+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537067+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537070+00:00,native comparison,compare name=alternative input=0 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537075+00:00,native comparison,compare name=alternative input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537079+00:00,native comparison,compare name=alternative input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537084+00:00,native comparison,compare name=alternative input=1024 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537088+00:00,native comparison,compare name=alternative input=0 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537093+00:00,native comparison,compare name=alternative input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537098+00:00,native comparison,compare name=alternative input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537103+00:00,native comparison,compare name=alternative input=1024 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537108+00:00,native comparison,normal name=atomic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537113+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537118+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537121+00:00,native comparison,load name=atomic fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537126+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537130+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537134+00:00,native comparison,compare name=atomic input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537138+00:00,native comparison,compare name=atomic input=1 enabled=0 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537143+00:00,native comparison,compare name=atomic input=19 enabled=0 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537148+00:00,native comparison,compare name=atomic input=1024 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537156+00:00,native comparison,compare name=atomic input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537161+00:00,native comparison,compare name=atomic input=1 enabled=1 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537165+00:00,native comparison,compare name=atomic input=19 enabled=1 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537170+00:00,native comparison,compare name=atomic input=1024 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537174+00:00,native comparison,normal name=barrier rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537179+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537184+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537188+00:00,native comparison,load name=barrier fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537192+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537197+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537201+00:00,native comparison,compare name=barrier input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537206+00:00,native comparison,compare name=barrier input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537211+00:00,native comparison,compare name=barrier input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537215+00:00,native comparison,compare name=barrier input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537220+00:00,native comparison,compare name=barrier input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537224+00:00,native comparison,compare name=barrier input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537229+00:00,native comparison,compare name=barrier input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537234+00:00,native comparison,compare name=barrier input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537238+00:00,native comparison,normal name=binding rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537243+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537247+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537253+00:00,native comparison,load name=binding fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.537258+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.540967+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541010+00:00,native comparison,compare name=binding input=0 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541016+00:00,native comparison,compare name=binding input=1 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541022+00:00,native comparison,compare name=binding input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541037+00:00,native comparison,compare name=binding input=1024 enabled=0 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541042+00:00,native comparison,compare name=binding input=0 enabled=1 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541047+00:00,native comparison,compare name=binding input=1 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541052+00:00,native comparison,compare name=binding input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541056+00:00,native comparison,compare name=binding input=1024 enabled=1 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541061+00:00,native comparison,normal name=cpuid rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541067+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541073+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541077+00:00,native comparison,load name=cpuid fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541082+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541087+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541091+00:00,native comparison,compare name=cpuid input=0 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541096+00:00,native comparison,compare name=cpuid input=1 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541101+00:00,native comparison,compare name=cpuid input=19 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541106+00:00,native comparison,compare name=cpuid input=1024 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541111+00:00,native comparison,compare name=cpuid input=0 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541115+00:00,native comparison,compare name=cpuid input=1 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541127+00:00,native comparison,compare name=cpuid input=19 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541131+00:00,native comparison,compare name=cpuid input=1024 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541136+00:00,native comparison,normal name=exception rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541142+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541147+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541150+00:00,native comparison,load name=exception fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541155+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541159+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541163+00:00,native comparison,compare name=exception input=0 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541167+00:00,native comparison,compare name=exception input=1 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541172+00:00,native comparison,compare name=exception input=19 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541176+00:00,native comparison,compare name=exception input=1024 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541182+00:00,native comparison,compare name=exception input=0 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541187+00:00,native comparison,compare name=exception input=1 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541192+00:00,native comparison,compare name=exception input=19 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541196+00:00,native comparison,compare name=exception input=1024 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541201+00:00,native comparison,normal name=flag_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541205+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541210+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541213+00:00,native comparison,load name=flag_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541218+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541223+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541226+00:00,native comparison,compare name=flag_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541231+00:00,native comparison,compare name=flag_goto input=1 enabled=0 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541235+00:00,native comparison,compare name=flag_goto input=19 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541260+00:00,native comparison,compare name=flag_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541265+00:00,native comparison,compare name=flag_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541270+00:00,native comparison,compare name=flag_goto input=1 enabled=1 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541274+00:00,native comparison,compare name=flag_goto input=19 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541279+00:00,native comparison,compare name=flag_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541284+00:00,native comparison,normal name=irq rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541289+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541294+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541297+00:00,native comparison,load name=irq fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541302+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541306+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541310+00:00,native comparison,compare name=irq input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541314+00:00,native comparison,compare name=irq input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541319+00:00,native comparison,compare name=irq input=19 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541323+00:00,native comparison,compare name=irq input=1024 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541327+00:00,native comparison,compare name=irq input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541332+00:00,native comparison,compare name=irq input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541336+00:00,native comparison,compare name=irq input=19 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541341+00:00,native comparison,compare name=irq input=1024 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541345+00:00,native comparison,normal name=memory_high rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541350+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541354+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541357+00:00,native comparison,load name=memory_high fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541362+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541366+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541370+00:00,native comparison,compare name=memory_high input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541374+00:00,native comparison,compare name=memory_high input=1 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541379+00:00,native comparison,compare name=memory_high input=19 enabled=0 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541383+00:00,native comparison,compare name=memory_high input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541388+00:00,native comparison,compare name=memory_high input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541392+00:00,native comparison,compare name=memory_high input=1 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541397+00:00,native comparison,compare name=memory_high input=19 enabled=1 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541401+00:00,native comparison,compare name=memory_high input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541406+00:00,native comparison,normal name=msr rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541410+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541415+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541418+00:00,native comparison,load name=msr fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541423+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541427+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541430+00:00,native comparison,compare name=msr input=0 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541435+00:00,native comparison,compare name=msr input=1 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541440+00:00,native comparison,compare name=msr input=19 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541444+00:00,native comparison,compare name=msr input=1024 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541448+00:00,native comparison,compare name=msr input=0 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541453+00:00,native comparison,compare name=msr input=1 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541458+00:00,native comparison,compare name=msr input=19 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541462+00:00,native comparison,compare name=msr input=1024 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541478+00:00,native comparison,normal name=register_map rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541483+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541487+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541491+00:00,native comparison,load name=register_map fd=6 frame=8 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541495+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541499+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541502+00:00,native comparison,compare name=register_map input=0 enabled=0 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541507+00:00,native comparison,compare name=register_map input=1 enabled=0 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541512+00:00,native comparison,compare name=register_map input=19 enabled=0 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541516+00:00,native comparison,compare name=register_map input=1024 enabled=0 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541521+00:00,native comparison,compare name=register_map input=0 enabled=1 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541525+00:00,native comparison,compare name=register_map input=1 enabled=1 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541530+00:00,native comparison,compare name=register_map input=19 enabled=1 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541534+00:00,native comparison,compare name=register_map input=1024 enabled=1 native=951 actual=951 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541539+00:00,native comparison,normal name=scratch_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541543+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541548+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541551+00:00,native comparison,load name=scratch_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541555+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541560+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541563+00:00,native comparison,compare name=scratch_goto input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541567+00:00,native comparison,compare name=scratch_goto input=1 enabled=0 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541572+00:00,native comparison,compare name=scratch_goto input=19 enabled=0 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541576+00:00,native comparison,compare name=scratch_goto input=1024 enabled=0 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541581+00:00,native comparison,compare name=scratch_goto input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541585+00:00,native comparison,compare name=scratch_goto input=1 enabled=1 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541590+00:00,native comparison,compare name=scratch_goto input=19 enabled=1 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541594+00:00,native comparison,compare name=scratch_goto input=1024 enabled=1 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541598+00:00,native comparison,normal name=sections rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541603+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541608+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541611+00:00,native comparison,load name=sections fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541615+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541619+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541623+00:00,native comparison,compare name=sections input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541627+00:00,native comparison,compare name=sections input=1 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541631+00:00,native comparison,compare name=sections input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541636+00:00,native comparison,compare name=sections input=1024 enabled=0 native=1028 actual=1028 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541640+00:00,native comparison,compare name=sections input=0 enabled=1 native=5 actual=5 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541645+00:00,native comparison,compare name=sections input=1 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541649+00:00,native comparison,compare name=sections input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541653+00:00,native comparison,compare name=sections input=1024 enabled=1 native=1032 actual=1032 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541658+00:00,native comparison,normal name=static_key rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541663+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541667+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541670+00:00,native comparison,load name=static_key fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541674+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541688+00:00,native comparison,,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541691+00:00,native comparison,compare name=static_key input=0 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541695+00:00,native comparison,compare name=static_key input=1 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541700+00:00,native comparison,compare name=static_key input=19 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541704+00:00,native comparison,compare name=static_key input=1024 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541708+00:00,native comparison,compare name=static_key input=0 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541713+00:00,native comparison,compare name=static_key input=1 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541717+00:00,native comparison,compare name=static_key input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
+2026-10-30T02:45:20.541722+00:00,native comparison,compare name=static_key input=1024 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/inlineasm/codegen-kvm-record-only
