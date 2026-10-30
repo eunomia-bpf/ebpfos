@@ -1,0 +1,70 @@
+{
+  "kernel_source": "/workspaces/aotinit-inputs/source",
+  "work": "/workspaces/rung1-inputs/build",
+  "native_image": "/workspaces/IMAGE-inputs/02-network/native.bzImage",
+  "extra_qemu_args": [
+    "-device",
+    "virtio-serial-pci",
+    "-chardev",
+    "null,id=rungconsole",
+    "-device",
+    "virtconsole,chardev=rungconsole",
+    "-drive",
+    "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on",
+    "-netdev",
+    "user,id=rungnet",
+    "-device",
+    "virtio-net-pci,netdev=rungnet"
+  ],
+  "workloads": [
+    {
+      "name": "busybox",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+      ]
+    },
+    {
+      "name": "virtio",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "test -c /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+      ]
+    },
+    {
+      "name": "network",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "test -r /proc/net/tcp\ntest -r /proc/net/unix\n/bin/busybox readlink /sys/class/net/eth0/device/driver | /bin/busybox grep -q '/virtio_net$'\n/bin/busybox ifconfig lo 127.0.0.1 up\n/bin/busybox mkdir -p /tmp/www\n/bin/busybox echo EBPFOS-TCP > /tmp/www/index.html\n/bin/busybox httpd -f -p 127.0.0.1:18080 -h /tmp/www &\nhttp=$!\n/bin/busybox syslogd -n -O /tmp/messages &\nlog=$!\n/bin/busybox sleep 1\n/bin/busybox wget -q -O /tmp/tcp-response http://127.0.0.1:18080/\n/bin/busybox grep -qx EBPFOS-TCP /tmp/tcp-response\n/bin/busybox logger -t RUNG2 EBPFOS-UNIX\n/bin/busybox sleep 1\n/bin/busybox grep -q EBPFOS-UNIX /tmp/messages\nkill \"$http\" \"$log\"\nwait \"$http\" || :\nwait \"$log\" || :\n/bin/busybox printf 'virtio-net OK\\nTCP OK\\nUNIX OK\\n'\n"
+      ]
+    }
+  ],
+  "rung": "02-network",
+  "owner": "IMAGE",
+  "scope": "Corrected native input control only; full-source rung1 and subsequent AOT rung2 boot comparisons remain open.",
+  "inputs": "/workspaces/IMAGE-inputs/02-network",
+  "fragments": [
+    "configs/busybox-minimal.config",
+    "configs/aot-minimal.config",
+    "configs/aot-network.config"
+  ],
+  "native_object": "/workspaces/IMAGE-inputs/02-network/native.o",
+  "source_ir": "/workspaces/IMAGE-inputs/02-network/linked-ir.bc",
+  "source_modules": "/workspaces/IMAGE-inputs/02-network/source-modules.json",
+  "kernel_config": "/workspaces/IMAGE-inputs/02-network/kernel.config",
+  "pahole": "/workspaces/IMAGE-inputs/pahole",
+  "raw_capture": "results/rung1-minimal/rung2-unix-native-matched-pahole-capture.log",
+  "unit": "results/rung1-minimal/rung2-unix-focused-unit.log",
+  "raw_kvm": "results/rung1-minimal/rung2-unix-kvm",
+  "before_kvm": "results/rung1-minimal/rung2-native-feature-control",
+  "kernel_source_note": "Same retained source tree as the current rung1 native cohort, including its published repairs; not a clean pinned source snapshot.",
+  "compilation_and_verification_owner": "MEASURE",
+  "memory_mib": 2048,
+  "timeout_seconds": 180
+}

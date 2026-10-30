@@ -1,0 +1,9 @@
+case,result,raw
+native BusyBox,pass,results/rung1-minimal/rung2-native-feature-control
+native virtio-net driver,pass,results/rung1-minimal/rung2-native-feature-control
+native TCP,pass,results/rung1-minimal/rung2-native-feature-control
+native Unix socket input,missing: required CONFIG_UNIX disabled,results/rung1-minimal/rung2-native-feature-control
+network fragment unit,pass: real Kconfig resolves required network features without enabling them in minimal,results/rung1-minimal/rung2-unix-focused-unit.log
+corrected native capture,pass: matching native object and optimized IR and non-LTO modules saved,results/rung1-minimal/rung2-unix-native-matched-pahole-capture.log
+corrected native BusyBox and virtio,pass: both output streams match saved rung1 native baseline,results/rung1-minimal/rung2-unix-kvm
+corrected native networking,pass: virtio-net driver and loopback TCP request and Unix socket log delivery,results/rung1-minimal/rung2-unix-kvm
