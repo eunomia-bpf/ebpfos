@@ -1,0 +1,56 @@
+"""A rung uses one Kbuild directory; output tests do not require a timing clock."""
+import gzip
+
+import pytest
+
+from tools.aot import boot, rung
+
+
+def test_minimal_rung_enables_virtio_transport_in_kernel_kconfig(tmp_path):
+    # tinyconfig disables the enclosing menu. Requesting only VIRTIO_PCI
+    # silently loses the transport while the leaf drivers remain enabled.
+    config = rung.configure(rung.ROOT/'kernel', tmp_path/'build',
+                           [rung.ROOT/'configs/busybox-minimal.config',
+                            rung.ROOT/'configs/aot-minimal.config'])
+    resolved = set(config.read_text().splitlines())
+    for name in ('64BIT', 'LTO_CLANG_FULL', 'KALLSYMS', 'KALLSYMS_ALL', 'BINFMT_ELF', 'BLK_DEV_INITRD',
+                 'PRINTK', 'TTY', 'VIRTIO_PCI', 'VIRTIO_CONSOLE', 'VIRTIO_BLK'):
+        assert 'CONFIG_'+name+'=y' in resolved, name
+
+
+def test_rung_configures_tiny_before_ordered_fragments(tmp_path, monkeypatch):
+    commands = []
+    monkeypatch.setattr(rung.subprocess, 'run', lambda argv, **kw: commands.append(argv))
+    source, work = tmp_path/'source', tmp_path/'build'
+    fragments = [tmp_path/'first.config', tmp_path/'second.config']
+    assert rung.configure(source, work, fragments) == work/'.config'
+    assert commands == [
+        ['make', '-C', str(source), 'O='+str(work), 'LLVM=-18', 'tinyconfig'],
+        [str(source/'scripts/kconfig/merge_config.sh'), '-m', '-O', str(work),
+         str(work/'.config'), *map(str, fragments)],
+        ['make', '-C', str(source), 'O='+str(work), 'LLVM=-18', 'olddefconfig']]
+
+
+@pytest.mark.parametrize('timed', [False, True])
+def test_clock_requirement_follows_actual_workload(tmp_path, monkeypatch, timed):
+    clocks = []
+    def guest(work, raw, image, files, launch, label, **options):
+        clocks.append(options['require_tsc'])
+        assert options['extra_qemu_args'] == ['-device', 'virtio-serial-pci']
+        folder = raw/label
+        folder.mkdir()
+        for name, value in {'launch.rc':'0', 'busybox.rc':'0',
+                            'busybox.stdout':'ok,42\n'}.items():
+            (folder/(name+'.gz')).write_bytes(gzip.compress(value.encode()))
+    monkeypatch.setattr(boot, 'guest', guest)
+    # The older shared boot tool also collected tiers; this test concerns
+    # only the independent clock contract during that tool's transition.
+    monkeypatch.setattr(boot, 'image_counts', lambda *args: {}, raising=False)
+    case = dict(name='busybox', argv=['/bin/busybox', 'echo', 'ok,42'])
+    if timed:
+        case.update(elapsed_column=1, stable_csv_columns=[0])
+    boot.run(dict(native_image='native', aot_image='aot', aot_vmlinux='image',
+                  tiers_csv='tiers.csv', cycles=1, mode='jit',
+                  extra_qemu_args=['-device', 'virtio-serial-pci'],
+                  workloads=[case]), tmp_path/'raw', tmp_path/'work')
+    assert clocks == [timed, timed]

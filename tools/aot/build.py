@@ -6,12 +6,32 @@ from pathlib import Path
 import shlex
 import shutil
 import subprocess
-
+import tempfile
 from tools.kvm_guest import wait_for_guest_memory
+
 from tools.aot.btf import required_ids, resolve
 from tools.aot.x86 import build_decoder
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def compile_pass(source, output):
+    """Keep Kbuild's plugin dependency unchanged when its bytes are unchanged."""
+    output = Path(output)
+    flags = shlex.split(subprocess.check_output(
+        ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', 'core', 'passes'], text=True))
+    descriptor, name = tempfile.mkstemp(prefix=output.name+'.', suffix='.so', dir=output.parent)
+    os.close(descriptor)
+    temporary = Path(name)
+    try:
+        subprocess.run(['clang++-18', '-shared', '-fPIC', '-O2', str(source),
+                        *flags, '-o', str(temporary)], check=True)
+        if output.exists() and output.read_bytes() == temporary.read_bytes():
+            return False
+        temporary.replace(output)
+        return True
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def compiler_flags(inputs, plugin, producer, link_only):
@@ -28,7 +48,7 @@ def compiler_flags(inputs, plugin, producer, link_only):
 
 
 def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=False,
-          function_pass=None, pahole=None):
+          function_pass=None, pahole=None, native_ir=None, native_only=False):
     source, work, inputs = (Path(p).resolve() for p in (source, work, inputs))
     work.mkdir(parents=True, exist_ok=True)
     inputs.mkdir(parents=True, exist_ok=True)
@@ -38,12 +58,9 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
     if pahole:
         make.append('PAHOLE='+str(Path(pahole).resolve()))
     if not link_only:
-        flags = shlex.split(subprocess.check_output(
-            ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', 'core', 'passes'], text=True))
-        subprocess.run(['clang++-18', '-shared', '-fPIC', '-O2',
-                        str(ROOT/'tools/aot/function_sections.cpp'), *flags,
-                        '-o', str(producer)], check=True)
-        shutil.copyfile(config, work/'.config')
+        compile_pass(ROOT/'tools/aot/function_sections.cpp', producer)
+        if Path(config).resolve() != work/'.config':
+            shutil.copyfile(config, work/'.config')
         subprocess.run([*make, 'olddefconfig'], check=True)
     if 'CONFIG_X86_KERNEL_IBT=y\n' not in (work/'.config').read_text() and not any(
             line in (work/'.config').read_text() for line in
@@ -56,14 +73,20 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
     if not link_only:
         # Save the relocatable native input before objtool mutates it, while
         # allowing the original native link to continue without replacement.
-        path.write_text(json.dumps(dict(native_object=str(native), capture_native=True,
-                                        lto_pass=str(inputs/'lto-sections.so' if function_pass else plugin)))+'\n')
+        capture = dict(native_object=str(native), capture_native=True,
+                       lto_pass=str(inputs/'lto-sections.so' if function_pass else plugin))
+        if native_ir:
+            capture['native_ir'] = str(Path(native_ir).resolve())
+        path.write_text(json.dumps(capture)+'\n')
         wait_for_guest_memory()
         (work/'vmlinux.o').unlink(missing_ok=True)
         subprocess.run([*make, 'LD='+str(ROOT/'tools/aot/ld.py'),
                         'bzImage', 'vmlinux'], env=env, check=True)
         shutil.copyfile(work/'vmlinux', inputs/'native.vmlinux')
         shutil.copyfile(work/'arch/x86/boot/bzImage', inputs/'native.bzImage')
+        if native_only:
+            shutil.copyfile(work/'.config', inputs/'kernel.config')
+            return dict(native_image=str(inputs/'native.bzImage'))
     legacy = work/'vmlinux.native.o'
     if link_only and not native.exists() and legacy.is_file():
         shutil.copyfile(legacy, native)
@@ -124,10 +147,15 @@ def main():
     parser.add_argument('--function-pass', type=Path,
                         help='reuse the native build\'s pass path and avoid changing its compiler flags')
     parser.add_argument('--pahole', type=Path, help='BTF encoder from the source-image recipe')
+    parser.add_argument('--native-ir', type=Path,
+                        help='retain the full-LTO optimized source used for the native machine code')
+    parser.add_argument('--native-only', action='store_true',
+                        help='capture the native baseline without an identity AOT relink')
     args = parser.parse_args()
     print(json.dumps(build(args.kernel_source, args.work, args.inputs, args.config,
                            jobs=args.jobs, manifest=args.manifest, link_only=args.link_only,
-                           function_pass=args.function_pass, pahole=args.pahole)))
+                           function_pass=args.function_pass, pahole=args.pahole,
+                           native_ir=args.native_ir, native_only=args.native_only)))
 
 
 if __name__ == '__main__':

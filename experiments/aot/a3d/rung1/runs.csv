@@ -1,0 +1,12 @@
+run,phase,verdict,raw
+rung1-focused,unit,pass,results/rung1-minimal/focused-tests.log
+rung1-exporter-retained-sdk,build,fail: libbpf callback unavailable,results/rung1-minimal/exporter-build.log
+rung1-exporter-current-sdk,build,pass,results/rung1-minimal/exporter-current-sdk.log
+rung1-remote,publication,blocked: GitHub credentials unavailable,results/rung1-minimal/remote-access.log
+rung1-current-stages-original,compiler,fail: final stage was unset,results/rung1-minimal/source-layout-1.log
+rung1-current-stages-layouts,compiler,pass: source offsets preserved with reused tools,results/rung1-minimal/source-layouts
+rung1-native-no-symbols,build,cancelled: enable native import resolution,results/rung1-minimal/native-build.log
+rung1-focused-current-source,unit,pass,results/rung1-minimal/focused-current-source-tests.log
+rung1-full-tests-parallel,make test,collection race: tests changed between workers,results/rung1-minimal/make-test-parallel.log
+rung1-intermediate-retention,unit,pass,results/rung1-minimal/focused-retention-tests.log
+image-rung1-native,KVM,pass: BusyBox and virtio controls,results/rung1-minimal/native-control

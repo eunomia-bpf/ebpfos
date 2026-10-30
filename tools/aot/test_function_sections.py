@@ -5,6 +5,41 @@ from tests.toolchain import build
 from tools.aot.elf import ELF
 
 
+def test_lto_producer_retains_original_runtime_capture_cells(tmp_path):
+    import json
+    import os
+    root = Path(__file__).resolve().parents[2]
+    plugin = build('../aot/function_sections.cpp', plugin=True)
+    source = root/'runtime/tests/runtime_constant_fixture.c'
+    initial, output = tmp_path/'source.bc', tmp_path/'native.o'
+    subprocess.run(['clang-18', '-O2', '-g', '-flto', '-DP_RUNTIME_UNIT',
+                    '-I'+str(root/'kernel/arch/x86/include'), '-c', source,
+                    '-o', initial], check=True)
+    recipe = tmp_path/'link.json'
+    optimized = tmp_path/'native-opt.bc'
+    recipe.write_text(json.dumps(dict(native_object=str(tmp_path/'copy.o'), capture_native=True,
+                                     native_ir=str(optimized), lto_pass=str(plugin))))
+    # The real wrapper captures both machine code and the configured source
+    # used by that same link. Use a separate destination for its native copy.
+    subprocess.run([str(root/'tools/aot/ld.py'), '-r', str(initial), '-o', 'vmlinux.o'],
+                   cwd=tmp_path, env={**os.environ, 'AOTLINK_CONFIG':str(recipe)}, check=True)
+    output = tmp_path/'vmlinux.o'
+    image = ELF(output)
+    for name in ('__ebpfos_captured_runtime_ptr_p_runtime_value',
+                 '__ebpfos_captured_runtime_shift_p_runtime_shift'):
+        symbols = [symbol for symbol in image.symbols if image.symbol_name(symbol) == name]
+        assert len(symbols) == 1
+        symbol = symbols[0]
+        assert image.sections[symbol[3]].name == '.data..ro_after_init'
+    # Readers still use their original patch immediates. The original boot
+    # patch loops also initialize the cells; no live mutable source alias.
+    assert any(s.name == 'runtime_ptr_p_runtime_value' for s in image.sections)
+    assert any(s.name == 'runtime_shift_p_runtime_shift' for s in image.sections)
+    text = subprocess.check_output(['llvm-dis-18', optimized, '-o', '-'], text=True)
+    assert '__ebpfos_captured_runtime_ptr_p_runtime_value' in text
+
+
+
 def test_lto_splits_explicit_kernel_function_section_families(tmp_path):
     plugin=build('../aot/function_sections.cpp',plugin=True)
     families=['.text','.init.text','.ref.text','.noinstr.text','.sched.text',

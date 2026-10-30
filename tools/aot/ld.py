@@ -40,6 +40,12 @@ def main():
     native.parent.mkdir(parents=True, exist_ok=True)
     if not config.get('reuse_native'):
         shutil.copyfile(output, native)
+        if config.get('native_ir'):
+            # Capture the optimized source used by this native image.
+            candidates = list(Path('.').glob(output+'.*.opt.bc'))
+            if len(candidates) != 1:
+                raise ValueError('Native LTO did not produce its optimized IR')
+            shutil.copyfile(candidates[0], config['native_ir'])
     if config.get('capture_native'):
         return 0
     entries = json.loads(Path(config['manifest']).read_text()) if config.get('manifest') else None
