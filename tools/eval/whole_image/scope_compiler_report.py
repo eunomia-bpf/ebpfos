@@ -9,10 +9,7 @@ from pathlib import Path
 from report import normalize_cause_label
 
 
-def write(path,rows):
-    with path.open('w')as stream:
-        writer=csv.DictWriter(stream,list(rows[0]),lineterminator='\n')
-        writer.writeheader();writer.writerows(rows)
+from scope_report import table as write
 
 
 def main():

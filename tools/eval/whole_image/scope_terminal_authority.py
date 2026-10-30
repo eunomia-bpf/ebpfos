@@ -19,14 +19,10 @@ from scope_fields import FieldTables
 from verdict_protocol import VerdictProtocols
 
 
-def save(path, value):
-    path.write_text(json.dumps(value, indent=2) + '\n')
+from scope_class_load import save
 
 
-def write(path, rows):
-    with path.open('w') as stream:
-        writer = csv.DictWriter(stream, list(rows[0]), lineterminator='\n')
-        writer.writeheader(); writer.writerows(rows)
+from scope_report import table as write
 
 
 def fields(path, names):
