@@ -82,3 +82,12 @@ for fresh extraction from configured native IR. Missing checksums stay unknown;
 this refresh does not establish complete equivalence of unchanged headers or
 source bodies. The SECTION KVM control executes regenerated initializers with
 the assignments that were absent from the old source.
+
+Fresh extraction of that source class also exposed an LLVM serialization
+problem: textual `uselistorder` records name opaque-pointer assembly constants
+without the function type needed to parse their constraints. These records
+only preserve internal use-list ordering. The existing extractor now lets the
+text parser reconstruct that order, while retaining the instructions and
+actual metadata in the independent LLVM context. Context metadata and BPF
+output controls pass; the changed-source initializer KVM control now goes
+through this extractor too.

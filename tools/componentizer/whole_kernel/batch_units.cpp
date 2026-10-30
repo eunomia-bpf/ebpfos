@@ -89,10 +89,12 @@ static bool writeUnit(Module &unit, raw_ostream &stream) {
   // BitcodeWriter emits every metadata-kind name registered in LLVMContext,
   // including names used only by other image bodies. Reparse the complete
   // selected unit in a fresh context so those registrations cannot invalidate
-  // unchanged per-function inputs. Keep actual metadata and use-list order.
+  // unchanged per-function inputs. Keep actual metadata, but let the parser
+  // reconstruct use-list order: LLVM cannot parse an opaque-pointer asm
+  // constant in a textual uselistorder directive without its function type.
   std::string assembly;
   raw_string_ostream text(assembly);
-  unit.print(text, nullptr, /*ShouldPreserveUseListOrder=*/true);
+  unit.print(text, nullptr, /*ShouldPreserveUseListOrder=*/false);
   text.flush();
   LLVMContext context;
   SMDiagnostic diagnostic;

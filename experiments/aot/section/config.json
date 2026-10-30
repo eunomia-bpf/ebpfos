@@ -185,8 +185,8 @@
     ],
     "source_reader_unit": [
       "python3",
-      "tools/componentizer/whole_kernel/test_source_ownership.py",
-      "/workspaces/SECTION-inputs/source-refresh-compiler/source-reader"
+      "-c",
+      "from tests.compiler.run_case import run; run('tools/componentizer/whole_kernel/test_source_ownership.py', ['/workspaces/SECTION-inputs/source-refresh-compiler/source-reader'])"
     ],
     "source_initializer_kvm": [
       "/var/tmp/section-test-venv/bin/python",
@@ -199,6 +199,39 @@
       "runtime/tests/test_section_metadata_kvm.py",
       "-k",
       "changed_source"
+    ],
+    "unit_context_unit": [
+      "python3",
+      "-c",
+      "from tests.compiler.run_case import run; run('tools/componentizer/whole_kernel/test_unit_context.py', ['--tool', '/workspaces/SECTION-inputs/source-refresh-compiler/units'])"
+    ],
+    "source_initializer_extracted_kvm": [
+      "/var/tmp/section-test-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--guest",
+      "--kernel-image=/workspaces/SECTION-inputs/export-guest.bzImage",
+      "--guest-results=results/section/source-initializer-extracted-kvm",
+      "runtime/tests/test_section_metadata_kvm.py",
+      "-k",
+      "changed_source"
+    ],
+    "changed_source_compile": [
+      "python3",
+      "tools/compiler.py",
+      "whole-kernel",
+      "compile-source",
+      "--source",
+      "/workspaces/SECTION-inputs/changed-source/source.bc",
+      "--compiler",
+      "/workspaces/SECTION-inputs/source-refresh-compiler",
+      "--native",
+      "/workspaces/SECTION-inputs/native.vmlinux",
+      "--output",
+      "/workspaces/SECTION-inputs/changed-source-compiled",
+      "--jobs",
+      "4"
     ]
   },
   "test_environment": {
@@ -266,5 +299,7 @@
     "output": "/workspaces/SECTION-inputs/changed-source",
     "rule": "A different nonempty compiled source-file checksum identifies source drift. Re-extract all configured definitions sharing the changed current source-file checksum, then run the existing compiler. This is a refresh class, not an admission check or a claim that equal checksums prove complete source/header equivalence."
   },
-  "symbol_refreshed_manifest": "/workspaces/SECTION-inputs/placed-symbol-refreshed/manifest.json"
+  "symbol_refreshed_manifest": "/workspaces/SECTION-inputs/placed-symbol-refreshed/manifest.json",
+  "unit_invocation_correction": "The first direct Python invocation only loaded the unit helper, whose assertions live in main(). It was not a unit pass. The intended helper runner subsequently invoked the assertions successfully; original and corrected raw logs are retained.",
+  "source_context_serialization": "The fresh class exposed LLVM text-parser rejection of opaque asm constants in uselistorder directives. The existing extractor now lets the parser reconstruct use-list order while preserving instructions and real metadata."
 }

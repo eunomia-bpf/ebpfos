@@ -126,13 +126,19 @@ def test_changed_source_initializers_jit_link_and_execution(request, tmp_path):
             'init_left(p);init_right(p);return 0;}\n'
             'char LICENSE[] __attribute__((section("license"),used))="GPL";\n')
     source.write_text(body.replace('BODY', ''))
-    old, current, native, obj = (tmp_path/name for name in
-                                ('old.bc', 'current.bc', 'native.o', 'source.o'))
+    old, current, native, obj, bpf = (tmp_path/name for name in
+                                    ('old.bc', 'current.bc', 'native.o', 'source.o', 'source.bc'))
     subprocess.run(['clang-18', '-O2', '-g', '-emit-llvm', '-c', source, '-o', old], check=True)
     source.write_text(body.replace('BODY', 'p->owner=0;'))
     for target, flags in [(current, ['-emit-llvm']), (native, ['-ffunction-sections']),
-                          (obj, ['-target', 'bpf', '-fstack-size-section'])]:
+                          (bpf, ['-target', 'bpf', '-emit-llvm'])]:
         subprocess.run(['clang-18', '-O2', '-g', *flags, '-c', source, '-o', target], check=True)
+    units = tmp_path/'units'
+    subprocess.run([build('whole_kernel/batch_units.cpp'), '--input', bpf, '--out', units,
+                    '--select-function=entry', '--direct-call-closure'], check=True)
+    unit, = units.glob('*.bc')
+    subprocess.run(['llc-18', '-mtriple=bpf', '-stack-size-section', '-filetype=obj',
+                    unit, '-o', obj], check=True)
     records = [json.loads(line) for line in subprocess.check_output(
         [build('whole_kernel/source_ownership.cpp'), old, current], text=True).splitlines()]
     prior = {r['function']: r for r in records if r['input'] == str(old)}
