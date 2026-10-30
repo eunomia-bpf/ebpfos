@@ -1,0 +1,7 @@
+run,phase,result,raw
+takeover-stale-reader,guest_discovery,failed_missing_array_stride_in_old_binary,results/autobind-l9/discovery-takeover-kvm.log
+takeover-current-reader,guest_discovery,pass,results/autobind-l9/discovery-takeover-current-kvm.log
+storage-holders-first,host_discovery,failed_borrowed_module_names,results/autobind-l9/binding-source-storage-holders-direct.log
+storage-holders-owned,host_discovery,pass,results/autobind-l9/binding-source-storage-holders-retry.log
+storage-holders-guest,guest_discovery,pass,results/autobind-l9/discovery-storage-holders-kvm
+link-repository,repository_host_and_compiler,pass,results/autobind-l9/make-test-link.log

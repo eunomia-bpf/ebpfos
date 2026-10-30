@@ -1,0 +1,18 @@
+{
+  "question": "Do generic BTF and source readers retain callback storage, array geometry and every surviving inline holder without creating patch entries?",
+  "lane": "LINK",
+  "scope": "Focused discovery; not L9 completion or coverage measurement",
+  "reader": "tools/componentizer/btf/binding_points.cpp",
+  "compiler": "Clang/LLVM 18.1.3",
+  "kernel_commit": "f49e4002861a9e364005abf5bbb3a8ec94350035",
+  "kernel_image": "/workspaces/ptview-pcid-inputs/bzImage",
+  "kernel_config": "/workspaces/ptview-pcid-inputs/kernel.config",
+  "reader_binary": "/workspaces/link-inputs/tools/binding-points-static",
+  "source_input": "/workspaces/link-inputs/binding-source.bc",
+  "source_recipe": "clang-18 -O2 -g -emit-llvm -c runtime/tests/binding_source.c -o /workspaces/link-inputs/binding-source.bc",
+  "guest_cpu": "host,pcid=off,la57=off",
+  "guest_test": "runtime/tests/test_binding_points_kvm.py",
+  "raw": "results/autobind-l9/discovery-storage-holders-kvm",
+  "unit_test": "runtime/tests/test_binding_points.py",
+  "runtime_instruction_changes": "none; discovery reads BTF and IR only"
+}

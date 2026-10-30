@@ -5,6 +5,7 @@
 #include "llvm/IR/Module.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/DebugInfoMetadata.h"
+#include "llvm/IR/Instructions.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/CommandLine.h"
@@ -14,6 +15,7 @@
 #include <map>
 #include <set>
 #include <string>
+#include <vector>
 using namespace llvm;
 static cl::opt<std::string> Input("btf", cl::Required), Output("out", cl::Required);
 static cl::list<std::string> Sources("source", cl::ZeroOrMore,
@@ -44,7 +46,7 @@ class Bindings {
   if (!id || !seen.insert(id).second) return false;
   if (auto found = tableCache.find(id); found != tableCache.end()) return found->second;
   auto *t = btf__type_by_id(types, id);
-  if (btf_is_array(t)) return table(btf_array(t)->type, seen);
+  if (btf_is_array(t)) return callback(btf_array(t)->type) || table(btf_array(t)->type, seen);
   if (!(btf_is_struct(t) || btf_is_union(t))) return false;
   for (unsigned i = 0; i < btf_vlen(t); ++i) {
    unsigned member = btf_members(t)[i].type;
@@ -96,6 +98,19 @@ public:
   }
   return out;
  }
+ json::Array storage() {
+  json::Array out;
+  for (unsigned id = 1; id < btf__type_cnt(types); ++id) {
+   auto *t = btf__type_by_id(types, id);
+   if (!btf_is_var(t)) continue;
+   json::Array slots;
+   fields(resolve(t->type), t->type, "", 0, {}, {}, slots);
+   if (!slots.empty()) out.push_back(json::Object{{"btf_id", id},
+    {"name", btf__name_by_offset(types, t->name_off)}, {"type_btf_id", t->type},
+    {"slots", std::move(slots)}});
+  }
+  return out;
+ }
 };
 
 // Source debug types complete shapes which the image BTF did not retain.
@@ -139,11 +154,27 @@ class SourceBindings {
   auto *r = dyn_cast<DICompositeType>(type);
   if (!r) return;
   if (r->getTag() == dwarf::DW_TAG_array_type) {
+   std::vector<ConstantInt *> counts;
    for (auto *n : r->getElements()) {
     auto *bound = dyn_cast<DISubrange>(n);
-    auto *count = bound ? bound->getCount().dyn_cast<ConstantInt *>() : nullptr;
-    json::Value elements = count ? json::Value(count->getSExtValue()) : json::Value(nullptr);
-    arrays.push_back(json::Object{{"elements", std::move(elements)}});
+    counts.push_back(bound ? bound->getCount().dyn_cast<ConstantInt *>() : nullptr);
+   }
+   for (unsigned index = 0; index < counts.size(); ++index) {
+    auto *count = counts[index];
+    auto *element = resolve(r->getBaseType());
+    uint64_t stride = element ? element->getSizeInBits() : 0;
+    for (unsigned later = index + 1; later < counts.size(); ++later) {
+     auto *following = counts[later];
+     if (!following || following->isNegative() ||
+         (following->getZExtValue() && stride > UINT64_MAX / following->getZExtValue())) {
+      stride = 0;break;
+     }
+     stride *= following->getZExtValue();
+    }
+    json::Value elements = count && !count->isNegative() ?
+     json::Value(count->getZExtValue()) : json::Value(nullptr);
+    json::Value strideBits = stride ? json::Value(stride) : json::Value(nullptr);
+    arrays.push_back(json::Object{{"elements", std::move(elements)}, {"stride_bits", std::move(strideBits)}});
     path += "[]";
    }
    fields(r->getBaseType(), path, bits, seen, std::move(arrays), out);return;
@@ -165,9 +196,24 @@ public:
    auto *r = dyn_cast<DICompositeType>(type);
    if (!r || r->isForwardDecl() || r->getTag() == dwarf::DW_TAG_array_type) continue;
    json::Array slots;fields(r, "", 0, {}, {}, slots);
-   if (!slots.empty()) out.push_back(json::Object{{"name", r->getName()},
+   if (!slots.empty()) out.push_back(json::Object{{"name", r->getName().str()},
     {"module", module.getModuleIdentifier()}, {"source", module.getSourceFileName()},
     {"slots", std::move(slots)}});
+  }
+  return out;
+ }
+ static json::Array storage(Module &module) {
+  json::Array out;
+  for (auto &global : module.globals()) {
+   SmallVector<DIGlobalVariableExpression *, 1> debug;
+   global.getDebugInfo(debug);
+   for (auto *expression : debug) {
+    auto *variable = expression->getVariable();
+    json::Array slots;fields(variable->getType(), "", 0, {}, {}, slots);
+    if (!slots.empty()) out.push_back(json::Object{{"name", global.getName().str()},
+     {"module", module.getModuleIdentifier()}, {"source", module.getSourceFileName()},
+     {"slots", std::move(slots)}});
+   }
   }
   return out;
  }
@@ -185,15 +231,36 @@ int main(int argc, char **argv) {
  }
  std::map<std::string, json::Array> source;
  LLVMContext context;
- json::Array sourceRecords;
+ json::Array sourceRecords, sourceStorage;
  for (auto &path : Sources) {
   SMDiagnostic diagnostic;
   auto module = parseIRFile(path, diagnostic, context);
   if (!module) { diagnostic.print(argv[0], errs()); return 1; }
   for (auto &record : SourceBindings::records(*module)) sourceRecords.push_back(std::move(record));
-  for (auto &f : *module) if (!f.isDeclaration() && !f.isIntrinsic())
+  for (auto &record : SourceBindings::storage(*module)) sourceStorage.push_back(std::move(record));
+  for (auto &f : *module) if (!f.isDeclaration() && !f.isIntrinsic()) {
    source[f.getName().str()].push_back(json::Object{{"module", path},
-    {"source", module->getSourceFileName()}, {"section", f.getSection()}});
+    {"source", module->getSourceFileName()}, {"section", f.getSection().str()},
+    {"line", f.getSubprogram() ? f.getSubprogram()->getLine() : 0}});
+   // Optimization can remove an inline definition completely. Its scopes
+   // still name every surviving holder, including transitive inline copies.
+   // Keep these as private members, never manufacture a patchable entry.
+   std::set<const DISubprogram *> members;
+   for (auto &block : f) for (auto &instruction : block)
+    for (auto *location = instruction.getDebugLoc().get(); location;
+         location = location->getInlinedAt()) {
+     auto *member = location->getScope()->getSubprogram();
+     if (location->getInlinedAt() && member && member != f.getSubprogram())
+      members.insert(member);
+    }
+   for (auto *member : members) {
+    StringRef name = member->getLinkageName();
+    if (name.empty()) name = member->getName();
+    source[name.str()].push_back(json::Object{{"module", path},
+     {"source", member->getFile() ? member->getFile()->getFilename().str() : module->getSourceFileName()},
+     {"line", member->getLine()}, {"private_in", f.getName().str()}});
+   }
+  }
  }
  std::set<std::string> names;
  for (auto &p : ids) names.insert(p.first);
@@ -203,7 +270,8 @@ int main(int argc, char **argv) {
   {"btf_ids", std::move(ids[name])}, {"source", std::move(source[name])}});
  Bindings discover(types);
  json::Object result{{"entries", std::move(entries)}, {"records", discover.records()},
-  {"source_records", std::move(sourceRecords)}};
+  {"storage", discover.storage()}, {"source_records", std::move(sourceRecords)},
+  {"source_storage", std::move(sourceStorage)}};
  std::error_code error;
  raw_fd_ostream output(Output, error);
  if (error) { errs() << error.message() << '\n'; return 1; }
