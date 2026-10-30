@@ -1,0 +1,10 @@
+{
+  "status": "definitions",
+  "stage": "definitions",
+  "error": "",
+  "raw": "/workspaces/repository/results/measure-staged-ladder-20261030/02-network-measurement",
+  "definition_image": "/workspaces/measure-inputs/staged-rungs/02-network/native.vmlinux",
+  "step_seconds": 3.7838108679279685,
+  "completed_items": [],
+  "timestamp": "2026-10-30T19:50:45.945515+00:00"
+}

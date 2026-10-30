@@ -306,6 +306,18 @@ without an assigned compiler, verifier or execution verdict.
 | Full-source ladder compilation and upstream verification | Active preparation; no completion claim |
 | Live-replaceable | Unknown, awaiting LIVEAOT's completed record contract |
 
+The fresh network capture has also completed its
+[definition stage](../rungs/02-network/build-stages/analysis.md), including
+every supplied full-LTO and non-LTO startup module. Its separate build and
+native ELF remain under `/workspaces/measure-inputs/builds/02-network` and
+`/workspaces/measure-inputs/staged-rungs/02-network`. The existing command
+published the denominator and per-definition rows immediately; later fields
+remain unknown. Native build time was1022.1433822577819seconds, and the report's
+ELF reader took3.7838108679279685seconds. This stage has no new guest execution
+claim. Raw build, inventory and reader results are retained under
+`results/measure-staged-ladder-20261030/`. The worker has moved to the filesystem
+rung's native capture before the all-rung compilation and verification pass.
+
 Staged publication now bypasses the historical once-daily gate: a completed
 stage does not need a new top-level schedule token. The regression preserves
 the preceding failed report while allowing the next stage report; all44
