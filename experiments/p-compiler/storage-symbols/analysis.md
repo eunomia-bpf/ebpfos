@@ -131,6 +131,7 @@ memory.
 | Alias-bearing original storage in KVM | Earlier allocation-only lookup reads wrong values; direct original linkage restores runtime and moved-data AOT native agreement, including verified address controls | `kvm-exceptional-before/`, `kvm-exceptional-after/`, `kvm-exceptional-publication/` |
 | TLS backend decision | Storage succeeds; actual upstream backend attempts emission and aborts on `GlobalTLSAddress`; current production pipeline records its abort as an error | `tls-current-backend/` |
 | Current IMAGE backend with the shared storage pass | Native/runtime, verified addresses and moved-data AOT comparisons pass in KVM using `bpf-codegen.complete` | `kvm-image-current-backend/`, `kvm-image-current-backend.log` |
+| Committed native address backend | Focused original-name cases and runtime/verified-address/moved-data AOT comparisons pass with `bpf-codegen.committed` | `committed-address-backend-storage-unit.log`, `kvm-committed-address-backend/` |
 | Full rung-1 AOT kernel boot | Pending; full configured-source AOT boot not yet established | Inputs under `/workspaces/IMAGE-inputs/01-minimal/` |
 
 These finite controls establish the tested storage behavior, not a safety
@@ -317,3 +318,16 @@ changes. Commands and raw output are in `kvm-image-current-backend/` and
 check; it does not change the separate TLS failure or establish the full
 configured-source rung boot. The active all-source compilation and its frozen
 producer files were left unchanged.
+
+The later IMAGE backend built from `b1fd5b9590` changes native address handling
+across aligned frames. The existing storage fixture passes with this committed
+backend at `/workspaces/IMAGE-inputs/compiler/bpf-codegen.committed`, and the
+focused original-name unit cases pass again. The guest remains the recorded
+startup-AOT image; this does not claim a storage run on the separate export
+guest or a full configured-source boot. Raw commands and output are in
+`kvm-committed-address-backend/`, `kvm-committed-address-backend.log` and
+`committed-address-backend-storage-unit.log`. The older `.complete` backend
+was removed during IMAGE's disk cleanup after its recorded successful run;
+its raw evidence remains. The sole full-source pipeline has now advanced to
+its normal all-terminal code-generation retry with the committed backend.
+Full-image export, link and native/AOT boot comparison remain outstanding.

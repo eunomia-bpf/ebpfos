@@ -136,6 +136,18 @@
     "lit": "results/storage-symbols/exceptional-storage-publication-lit.log",
     "kvm": "results/storage-symbols/kvm-image-current-backend/",
     "result": "Native/runtime reads, verified original addresses, moved-data AOT native comparison and real missing-symbol link control pass",
-    "limits": "Startup-AOT guest and focused storage module; full configured-source rung-1 boot remains open; TLS is not executed"
+    "limits": "Startup-AOT guest and focused storage module; full configured-source rung-1 boot remains open; TLS is not executed",
+    "lifecycle": "Historical successful run; .complete backend removed later by IMAGE disk cleanup, raw results retained."
+  },
+  "committed_address_backend_integration": {
+    "backend": "/workspaces/IMAGE-inputs/compiler/bpf-codegen.committed",
+    "backend_source_commit": "b1fd5b959018956552945c1ae4ed27236ef6ee47",
+    "storage_plugin": "/workspaces/STORAGE-inputs/build/kernel-globals.so",
+    "guest_configuration": "/workspaces/STORAGE-inputs/guest-rung-startup-aot.json",
+    "guest_image": "/workspaces/STORAGE-inputs/rung-startup-aot.bzImage",
+    "unit": "results/storage-symbols/committed-address-backend-storage-unit.log",
+    "kvm": "results/storage-symbols/kvm-committed-address-backend/",
+    "result": "Native/runtime reads, verified original addresses, real missing-symbol link and moved-data AOT native comparison pass",
+    "scope": "Retained startup-AOT guest and original storage fixture; separate export guest and full configured-source rung boot are not claimed"
   }
 }
