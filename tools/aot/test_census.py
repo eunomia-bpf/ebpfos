@@ -151,10 +151,15 @@ def test_source_pic_setting_survives_aot_packaging(tmp_path, pic):
                     '-fPIC' if pic else '-fno-pic', '-emit-llvm', '-c',
                     source, '-o', before], check=True)
     subprocess.run([build('../aot/census_unit.cpp'), before, 'address', after], check=True)
-    text = subprocess.check_output(['llvm-dis-18', after, '-o', '-'], text=True)
+    # Reusing an ABI-restored module also reuses its BTF annotation tuples.
+    # Repackaging must retain the source code model and its existing tag.
+    repeated = tmp_path/'repeated.bc'
+    subprocess.run([build('../aot/census_unit.cpp'), after, 'address', repeated], check=True)
+    text = subprocess.check_output(['llvm-dis-18', repeated, '-o', '-'], text=True)
     assert ('aot:pic' in text) == pic
+    assert text.count('!"aot:pic"') == int(pic)
     obj = tmp_path/'program.o'
-    subprocess.run(['llc-18', '-filetype=obj', after, '-o', obj], check=True)
+    subprocess.run(['llc-18', '-filetype=obj', repeated, '-o', obj], check=True)
     btf = tmp_path/'program.btf'
     subprocess.run(['llvm-objcopy-18', '--dump-section=.BTF='+str(btf), obj], check=True)
     assert (b'aot:pic\0' in btf.read_bytes()) == pic

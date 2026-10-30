@@ -93,5 +93,14 @@
   "raw_native_metadata_units": "results/rung1-minimal/native-metadata-focused-unit.log",
   "raw_native_assembly_call": "results/rung1-minimal/native-metadata-call-address-kvm/native-function-call",
   "raw_minimal_native_address": "results/rung1-minimal/native-metadata-address-minimal-kvm",
-  "raw_native_metadata_oracle": "results/rung1-minimal/native-metadata-export-guest-oracle"
+  "raw_native_metadata_oracle": "results/rung1-minimal/native-metadata-export-guest-oracle",
+  "pic_repackaging": {
+    "producer": "tools/aot/census_unit.cpp retainPositionIndependence raw BTF annotation operands",
+    "before": "results/rung1-minimal/pic-repeat-before-unit.log",
+    "backtrace": "results/rung1-minimal/pic-repeat-before-backtrace.log",
+    "unit": "results/rung1-minimal/pic-repeat-fixed-unit.log",
+    "kvm": "results/rung1-minimal/pic-repeat-call-address-kvm",
+    "whole_before": "results/rung1-minimal/pic-repeat-whole-inputs-before",
+    "whole_fixed": "results/rung1-minimal/pic-repeat-whole-inputs-fixed"
+  }
 }

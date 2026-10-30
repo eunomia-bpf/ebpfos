@@ -59,6 +59,7 @@ the normal verifier rejection and live-attachment requirements.
 | Retained-native relink | Cached frontend inputs stay unused; objtool, BTF, kallsyms and boot-image generation complete; KVM matches native |
 | Parallel retained-link fixture | Boot image depends on the completed kernel; focused unit, real retained link and native/AOT BusyBox and virtio KVM comparison pass |
 | Native assembly declarations and function addresses | Shared physical metadata and symbol aliases pass unit and real upstream JIT export/link/native-value controls on the minimal guest |
+| Repeated PIC packaging | Existing BTF tag survives; focused units, native/JIT KVM calls and addresses, and complete retained-input preparation pass |
 | Committed x87 operand support | Unit controls and native/JIT value, memory, register and stack-state comparisons pass; module unloading remains unavailable |
 | Committed backend build inputs | Existing source capture retains the complete build recipe and aliases; matching backend unit and KVM value comparisons pass |
 | Reused package with source callees | New callees enter the emitted object; upstream JIT export, linking and native/JIT KVM values agree |
@@ -301,3 +302,16 @@ final native/JIT comparison pass. The separate native guest still matches
 the original oracle workloads. The existing census refreshes every retained
 ABI-restored module with its compiled callees intact. Complete-source export
 and all-body boot remain pending; these focused controls do not finish rung 1.
+
+Refreshing the ABI-restored modules also exposed an annotation-reader bug
+in the shared PIC tag carrier. BTF tags are metadata tuples, while LLVM
+array iteration used here required each operand to be a `DINode`. GDB
+identifies this reader and the repeat-packaging unit reproduces its assertion.
+The existing reader now copies raw annotation operands and retains its
+already-present PIC tag. PIC and non-PIC units emit BTF after repeated
+packaging; the existing KVM call/address fixtures now package PIC input
+again before actual upstream JIT export, linking and native comparison.
+Those checks pass. The canonical complete-input retry retains prepared
+objects and retries the failed class automatically; preparation completes.
+The failed set never publishes a partial manifest. This changes metadata
+traversal only and leaves all-body export, final linking and boot pending.

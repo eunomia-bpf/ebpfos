@@ -33,8 +33,12 @@ static void retainPositionIndependence(Module &module) {
   for (Function &function : module) {
     auto *scope = function.getSubprogram();
     if (function.isDeclaration() || !scope) continue;
-    SmallVector<Metadata *, 8> annotations(scope->getAnnotations().begin(),
-                                          scope->getAnnotations().end());
+    SmallVector<Metadata *, 8> annotations;
+    // BTF declaration tags are metadata tuples, not DINodes. Retained load
+    // modules already carry them when their physical ABI is packaged again.
+    if (auto *raw = dyn_cast_or_null<MDTuple>(scope->getRawAnnotations()))
+      for (const MDOperand &annotation : raw->operands())
+        annotations.push_back(annotation.get());
     auto *tag = MDTuple::get(module.getContext(), {
         MDString::get(module.getContext(), "btf_decl_tag"),
         MDString::get(module.getContext(), "aot:pic")});

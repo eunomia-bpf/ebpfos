@@ -73,6 +73,14 @@ and repeat controls are retained under
 `results/rt-scheduler-publication-20261015-02/`. This is a metadata traversal
 repair, with no verifier or source execution claim.
 
+The IMAGE [rung startup PoC](../../experiments/aot/a3d/rung1/startup-source/analysis.md)
+repeats this assertion while repackaging an ABI-restored PIC module. Its source
+code-model reader iterated BTF annotation tuples through `DINodeArray`.
+Reading raw annotation operands preserves the existing `aot:pic` tag through
+repeat packaging. The before unit fails and GDB identifies the typed iterator;
+fixed PIC and non-PIC units, linked native/JIT call and address KVM checks,
+and complete-input preparation pass. Full rung boot remains pending.
+
 The [compiled-provider regression/CSVs](../../experiments/p-asm-files/compiled-dependencies-20261015.md)
 finds another representation distinction: regenerated pointer DI has an explicit
 empty annotation tuple, while its original compiled provider has no tuple.

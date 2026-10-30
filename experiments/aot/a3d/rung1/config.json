@@ -55,7 +55,7 @@
   "kernel_source_note": "Retained source base plus pushed optional catalogue, trusted descriptor and source PIC AOT repairs. Native and startup-only AOT boots match; full configured source compilation is in progress.",
   "trusted_descriptor_kernel_commit": "144c4299d070f54707fdc2e19041ca7a67c30684",
   "pic_aot_jit_kernel_commit": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9",
-  "compiler_note": "Original source compilation, b1fd backend emission and ABI-restored callee closure are complete. Complete KVM export passed resident variadic entry preparation, then exposed a missing input BTF description for native assembly calls. The existing census now refreshes all ABI-restored retained modules using committed9e23ad4b02 metadata emission. Full-source export/link/boot remains open.",
+  "compiler_note": "Original source compilation and b1fd backend emission remain unchanged. All retained ABI-restored callee-closed modules now prepare with shared9e metadata emission plus raw PIC annotation iteration; the before whole-input assertion and fixed complete preparation are retained. Whole-set constant pools and new-guest KOperation IDs are preparing. All-body export/link/boot remains open.",
   "export_kernel_image": "/workspaces/IMAGE-inputs/export-guest/native.bzImage",
   "export_kernel_config": "/workspaces/IMAGE-inputs/export-guest/kernel.config",
   "export_kernel_btf": "/workspaces/IMAGE-inputs/export-guest/native.vmlinux",

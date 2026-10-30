@@ -250,7 +250,7 @@ def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, ex
         source.write_text('extern void callback(void) __asm__("'+target_symbol+'");\n'
             '__attribute__((section(".init.text"),noinline)) unsigned long native_address(void){'
             'callback();return 17;}\n')
-    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fPIC', '-emit-llvm',
                     '-c', source, '-o', original], check=True)
     text = subprocess.check_output(['llvm-dis-18', original, '-o', '-'], text=True)
     assert 'declare ' in text and '@'+target_symbol+'(' in text
@@ -262,7 +262,9 @@ def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, ex
     assert stripped != declaration
     (tmp_path/'address-without-prototype.ll').write_text(text.replace(declaration, stripped))
     subprocess.run(['llvm-as-18', tmp_path/'address-without-prototype.ll', '-o', original], check=True)
-    subprocess.run([build('../aot/census_unit.cpp'), original, 'native_address', load], check=True)
+    retained = tmp_path/'retained.bc'
+    subprocess.run([build('../aot/census_unit.cpp'), original, 'native_address', retained], check=True)
+    subprocess.run([build('../aot/census_unit.cpp'), retained, 'native_address', load], check=True)
     subprocess.run(['llc-18', '-mtriple=bpf', '-stack-size-section', '-filetype=obj',
                     load, '-o', obj], check=True)
     subprocess.run(['clang-18', '-O2', '-g', '-ffunction-sections', '-c', source, '-o', native], check=True)

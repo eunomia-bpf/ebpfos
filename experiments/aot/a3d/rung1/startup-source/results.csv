@@ -69,3 +69,9 @@ native assembly call metadata KVM,pass: upstream trusted JIT export link and nat
 native function address original fixture,setup failure: ftrace_stub absent from minimal guest,results/rung1-minimal/native-metadata-call-address-kvm/native-function-address
 native function address minimal fixture,pass: printk scalar address export link and native values,results/rung1-minimal/native-metadata-address-minimal-kvm
 native metadata guest oracle,pass: native guest BusyBox and virtio match original oracle,results/rung1-minimal/native-metadata-export-guest-oracle
+PIC repeat packaging before,LLVM assertion: typed DINode iterator sees existing BTF tuples,results/rung1-minimal/pic-repeat-before-unit.log
+PIC repeat packaging backtrace,retainPositionIndependence identified as failing reader,results/rung1-minimal/pic-repeat-before-backtrace.log
+PIC repeat packaging fixed units,pass: PIC and non-PIC repetition BTF emission and source-import controls,results/rung1-minimal/pic-repeat-fixed-unit.log
+PIC repeat packaging KVM,pass: trusted upstream export link and native call/address values,results/rung1-minimal/pic-repeat-call-address-kvm
+PIC repeat whole inputs before,pipeline failure retained; no partial input set published,results/rung1-minimal/pic-repeat-whole-inputs-before
+PIC repeat whole inputs fixed,pass: complete preparation using successful packages and generic failed-class retry,results/rung1-minimal/pic-repeat-whole-inputs-fixed
