@@ -84,3 +84,10 @@ matching source capture controls,pass: native local storage names and retained-b
 host enum reader recipe before,compile failure: LLVM SDK disables required C++ exceptions,results/rung1-minimal/host-exceptions-before-unit.log
 host enum reader recipe after,pass: actual BTF enum and invalid-index diagnostic with common host flags,results/rung1-minimal/host-exceptions-final-unit.log
 host enum reader KVM,pass: real shared reader and libraries retain valid lookup and exception diagnostic,results/rung1-minimal/host-exceptions-btf-reader-kvm
+committed matching compiler tools,pass: shared producer recipes and host exception override,results/rung1-minimal/matching-cohort-fixed-compiler-tools.log
+matching configured startup compile,pass: all configured non-LTO modules use current native BTF and committed tools,results/rung1-minimal/matched-startup-source-compile.log
+matching configured startup prepare,pass: shared source packaging constant pools and original target IDs,results/rung1-minimal/matched-startup-prepare.log
+matching configured startup export,pass: actual matching native image runs upstream verifier and trusted JIT export,results/rung1-minimal/matched-startup-export-kvm
+matching configured startup link,pass: normal retained-input Kbuild link,results/rung1-minimal/matched-startup-aot-link.log
+matching configured startup native AOT,pass: BusyBox and virtio outputs agree in separate KVM boots,results/rung1-minimal/matched-startup-native-aot
+old prepared input retirement,closed archive retained before superseded scratch removal; all results preserved,results/rung1-minimal/prepared-before-matching-retirement.json

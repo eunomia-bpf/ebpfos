@@ -62,6 +62,7 @@ the normal verifier rejection and live-attachment requirements.
 | Repeated PIC packaging | Existing BTF tag survives; focused units, native/JIT KVM calls and addresses, and complete retained-input preparation pass |
 | Matching native/source capture | Current native object and optimized/non-LTO IR retained together; native BusyBox and virtio match original oracle |
 | Host C++ diagnostics | Actual BTF enum reader compiles with SDK flags and retains its invalid-index exception on host and KVM |
+| Coherent current startup pipeline | Committed tools compile all configured non-LTO modules; matching-image JIT export, ordinary Kbuild link and native/AOT KVM output agree |
 | Committed x87 operand support | Unit controls and native/JIT value, memory, register and stack-state comparisons pass; module unloading remains unavailable |
 | Committed backend build inputs | Existing source capture retains the complete build recipe and aliases; matching backend unit and KVM value comparisons pass |
 | Reused package with source callees | New callees enter the emitted object; upstream JIT export, linking and native/JIT KVM values agree |
@@ -341,3 +342,15 @@ catches the invalid-index diagnostic. The same executable and its libraries
 pass in KVM. This is host-tool diagnostic evidence, with no verifier rule
 or kernel call-path change. The complete tool build will use the corrected
 recipe before the next source compilation.
+
+The complete committed tool set now builds successfully. Its configured
+non-LTO startup class uses the new capture's source and native BTF, followed
+by the existing packaging and pool preparation. This same captured native
+image runs the upstream verifier/JIT. Export, normal retained-input Kbuild
+linking and separate native/AOT KVM boots complete; BusyBox and virtio output
+agree. The current rung recipe now points to this coherent capture. A fresh
+complete-source compile is active with all configured modules and immutable
+compiler inputs. The earlier closed prepared inputs, including their logs,
+IR and BPF objects, were archived before their scratch trees were retired.
+No raw result was deleted. The remaining limit is unchanged: this startup
+control does not complete the full-source rung.

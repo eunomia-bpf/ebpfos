@@ -110,7 +110,12 @@
     "raw_oracle": "results/rung1-minimal/matching-cohort-native-oracle",
     "raw_source_guest_drift": "results/rung1-minimal/source-guest-name-drift",
     "record_frame_kernel_fix": "d5166a8bea50d2c2382255995e4f2f3fbcefafb8",
-    "scope": "native capture and oracle control; new all-source compile/export/boot pending"
+    "scope": "All configured non-LTO startup C control passes; fresh full-source compilation is active. All-body export/link/boot still pending.",
+    "raw_source_control_compile": "results/rung1-minimal/matched-startup-source-compile.log",
+    "raw_prepare": "results/rung1-minimal/matched-startup-prepare.log",
+    "raw_export": "results/rung1-minimal/matched-startup-export-kvm",
+    "raw_aot_link": "results/rung1-minimal/matched-startup-aot-link.log",
+    "raw_native_aot": "results/rung1-minimal/matched-startup-native-aot"
   },
   "host_exception_recipe": {
     "module": "tools/eval/whole_image/run.py flags",
@@ -118,5 +123,9 @@
     "unit": "results/rung1-minimal/host-exceptions-final-unit.log",
     "kvm": "results/rung1-minimal/host-exceptions-btf-reader-kvm",
     "build_failure": "results/rung1-minimal/matching-cohort-compiler-tools.log"
-  }
+  },
+  "matching_compiler_commit": "5c91ab4d1bb5a99eac8506be9272cc95f6fb0ba3",
+  "matching_compiler_build": "results/rung1-minimal/matching-cohort-fixed-compiler-tools.log",
+  "previous_prepared_archive": "/workspaces/IMAGE-inputs/01-minimal/prepared-before-matching.tar.gz",
+  "previous_prepared_retirement": "results/rung1-minimal/prepared-before-matching-retirement.json"
 }
