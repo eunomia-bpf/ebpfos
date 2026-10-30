@@ -22,7 +22,8 @@ winning-definition mismatch without changing which programs reach the tools.
 `export_records` name actual failure CSVs. `live_replacements`, if supplied,
 is the completed same-image publication/restore list. Without that evidence
 the live-replaceable count stays unknown. The command calls the shared AOT
-export, link and KVM comparison tools and adds no admission decision.
+export, link and KVM comparison tools and adds no admission decision. After
+the paired outputs match, it reads tiers from the final ELF's embedded table.
 
 The dated CSV starts with the six summary records and native causes, followed
 by one `record=function` row per C definition. Numbered CSV parts stay below
@@ -33,6 +34,13 @@ runs again that day only after another schedule item is marked done.
 it uses that attempt's saved config across UTC dates and does not rerun a
 completed or failed guest. Optional saved-result diagnostic
 joins use the `diagnostics` config and do not rerun a compiler or guest.
+
+For A3d, pass `--rung <name> --config <that-rung.json>` (or set
+`measurement_rung` in its config). Each rung has its own reports under
+`experiments/measure/rungs/<name>/`, daily schedule and raw directory.
+Its denominator is read from that configuration's ELF and C source inventory;
+counts are never carried from another rung. Use each rung's native baseline,
+compiler receipts and complete exports as soon as the rung is reached.
 
 `python3 -m tools.eval --help` lists the census subcommands.
 `python3 -m tools.eval baseline --help` lists the six baseline subcommands.

@@ -172,6 +172,25 @@ def image_definitions(image_path, inventory, dwarf_path, *, source_root=None, in
     return [definitions[name] for name in sorted(definitions)]
 
 
+def image_tiers(image_path):
+    """Read placement from the final ELF, independently of external CSVs."""
+    image = ELF(image_path, relocatable=False)
+    bounds = {image.symbol_name(symbol): (image.symbol_sections[index], symbol[4])
+              for index, symbol in enumerate(image.symbols)
+              if image.symbol_name(symbol) in
+              {'__ebpfos_aot_tiers_start', '__ebpfos_aot_tiers_end'}}
+    try:
+        section, begin = bounds['__ebpfos_aot_tiers_start']
+        end_section, end = bounds['__ebpfos_aot_tiers_end']
+    except KeyError as failure:
+        raise ValueError('Final ELF has no embedded AOT tier table') from failure
+    data = image.sections[section]
+    offset = begin-data.header[3]
+    if section != end_section or not 0 <= offset < offset+end-begin <= len(data.data):
+        raise ValueError('Final ELF AOT tier table has invalid bounds')
+    return list(csv.DictReader(io.StringIO(data.data[offset:offset+end-begin].decode())))
+
+
 def cause_rows(config):
     """Read actual preparation/export failures, without predicting admission."""
     causes = {}
@@ -203,11 +222,15 @@ def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=
         tier = (max((r['tier'] for r in copies),
                     key={'verified': 0, 'trusted': 1, 'native': 2}.__getitem__)
                 if copies else 'absent')
+        if booted and tier in ('verified', 'trusted') and not mismatch:
+            # A linked eBPF body is positive compiler evidence, including
+            # classes re-emitted since the retained compiler census.
+            emitted = 1
         cause = ''
         if not booted:
             cause = 'image_not_measured'
         elif not copies:
-            cause = 'missing_image_tier_record'
+            tier, cause = 'unknown', 'missing_image_tier_record'
         elif tier == 'native':
             if mismatch:
                 cause = 'source definition binding mismatch'
@@ -219,7 +242,8 @@ def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=
             cause = 'missing_recorded_diagnostic'
         if booted and mismatch and tier in ('verified', 'trusted'):
             tier, cause = 'unknown', 'source definition binding mismatch'
-        compiler_cause = ('source definition binding mismatch' if mismatch else
+        compiler_cause = ('' if emitted == 1 else
+                          'source definition binding mismatch' if mismatch else
                           'missing_current_compile_receipt' if source is None else
                           source.get('measurement_compiler_cause', 'compiler:'+source.get('compiler_stage', 'unknown'))
                           if not source['compiled'] else '')
@@ -239,7 +263,8 @@ def summary_rows(rows, status):
                            ('verified', 'verified'), ('live_replaceable', 'live_replaceable')]:
         result.append(dict(metric=metric, cause='', value=count(column), status=status))
     native = Counter(r['cause'] for r in rows if r['tier'] == 'native')
-    result.append(dict(metric='native', cause='', value=sum(native.values()) if status == 'passed' else '', status=status))
+    complete = status == 'passed' and all(r['tier'] in ('verified', 'trusted', 'native') for r in rows)
+    result.append(dict(metric='native', cause='', value=sum(native.values()) if complete else '', status=status))
     result.extend(dict(metric='native_by_cause', cause=cause, value=value, status=status)
                   for cause, value in native.most_common())
     return result
@@ -327,14 +352,15 @@ def measure(config, output, raw, *, completed=None, resume=False):
         definitions = image_definitions(definition_image, inventory, raw/'final-definitions.log', **origins)
         stage = 'boot'
         boot = config['boot']
-        # The shared boot tool reconciles final ELF definitions and the image's
-        # read-only tier table, then compares separate real KVM boots.
+        # The shared boot tool compares separate real KVM boots. Counting
+        # belongs here and reads the linked image's embedded placement table.
         boot_path = raw/'boot.json'
         boot_path.write_text(json.dumps(boot, indent=2)+'\n')
         run_step(raw, stage, command('tools.aot.boot', dict(config=boot_path, out=raw/'boot')), resume=resume)
         stage = 'comparison'
         compare_stderr(boot, raw/'boot')
-        tiers = read_tiers(boot['tiers_csv'])
+        stage = 'image-tiers'
+        tiers = image_tiers(definition_image)
         status = 'passed'
     except (OSError, ValueError, RuntimeError) as failure:
         error = str(failure)
@@ -390,8 +416,15 @@ def main(argv=None):
     parser.add_argument('--out', type=Path, default=ROOT/'experiments/measure')
     parser.add_argument('--raw', type=Path)
     parser.add_argument('--resume', action='store_true', help='finish reporting the latest attempt; reuse recorded stage outcomes')
+    parser.add_argument('--rung', help='configuration ladder rung; keeps reports and daily scheduling separate')
     args = parser.parse_args(argv)
     config = json.loads(args.config.read_text())
+    rung = args.rung or config.get('measurement_rung')
+    if rung:
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', rung):
+            parser.error('rung must be a simple configuration name')
+        args.out = args.out/'rungs'/rung
+        config = dict(config, measurement_rung=rung)
     completed = done_items(ROOT/'docs/implementation.md')
     date = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     args.out.mkdir(parents=True, exist_ok=True)
@@ -411,7 +444,7 @@ def main(argv=None):
             return 0 if last['status'] == 'passed' else 1
     suffix = '' if not previous else '-'+str(len(previous)+1).zfill(2)
     name = date+suffix
-    raw = args.raw or ROOT/'results'/('measure-'+name)
+    raw = args.raw or ROOT/'results'/('measure-'+(rung+'-' if rung else '')+name)
     return measure(config, args.out/(name+'.csv'), raw, completed=completed)
 
 

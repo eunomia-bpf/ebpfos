@@ -3,6 +3,7 @@ import csv
 import gzip
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -12,19 +13,26 @@ from tools.eval import cli, measure
 
 class Measurement(unittest.TestCase):
     def test_original_definitions_exclude_aliases_and_generated_helpers(self):
-        definitions = [dict(id='1', function='one'), dict(id='2', function='two'),
-                       dict(id='3', function='gone')]
+        definitions = [dict(id='1', function='one'), dict(id='2', function='two')]
         compiled = {name: dict(compiled=True) for name in ('one', 'two', 'gone')}
         tiers = [dict(function='one', tier='verified'), dict(function='two', tier='trusted'),
                  dict(function='alias', tier='verified'), dict(function='helper', tier='verified')]
         rows = list(measure.definition_rows(definitions, compiled, tiers, {}, booted=True))
         summary = {r['metric']: r['value'] for r in measure.summary_rows(rows, 'passed')}
-        self.assertEqual(summary['definitions'], 3)
-        self.assertEqual(summary['compiled'], 3)
+        self.assertEqual(summary['definitions'], 2)
+        self.assertEqual(summary['compiled'], 2)
         self.assertEqual(summary['running_ebpf_from_boot'], 2)
         self.assertEqual(summary['verified'], 1)
         self.assertEqual(summary['native'], 0)
         self.assertEqual(summary['live_replaceable'], '')
+
+    def test_missing_image_placement_keeps_running_and_native_totals_unknown(self):
+        rows = list(measure.definition_rows([dict(id='0',function='f')],
+                    dict(f=dict(compiled=True)), [], {}, booted=True))
+        self.assertEqual(rows[0]['tier'], 'unknown')
+        summary = {r['metric']:r['value'] for r in measure.summary_rows(rows,'passed')}
+        for name in ('running_ebpf_from_boot','verified','native'):
+            self.assertEqual(summary[name], '')
 
     def test_failed_boot_and_missing_compile_receipt_are_unknown(self):
         rows = list(measure.definition_rows([dict(id='0', function='f')], {},
@@ -87,12 +95,12 @@ class Measurement(unittest.TestCase):
             (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')
             (p/'census/rows').mkdir(parents=True)
             (p/'census/rows/0.json.gz').write_bytes(gzip.compress(json.dumps(
-                dict(function='f', compiled=True)).encode()))
-            (p/'tiers.csv').write_text('function,tier\nf,trusted\n')
+                dict(function='f', compiled=False, compiler_stage='codegen')).encode()))
             config = dict(definitions=str(p/'definitions.tsv'), census=str(p/'census'),
                           export=dict(files='files.json'), link=dict(manifest='manifest.json'),
-                          native_vmlinux='native',boot=dict(tiers_csv=str(p/'tiers.csv'),aot_vmlinux='aot'))
+                          native_vmlinux='native',boot=dict(aot_vmlinux='aot'))
             with patch.object(measure, 'image_definitions',return_value=[dict(id='0',function='f')]), \
+                    patch.object(measure, 'image_tiers',return_value=[dict(function='f',tier='trusted')]) as tiers, \
                     patch.object(measure, 'compare_stderr'), \
                     patch.object(measure, 'run_step') as run:
                 self.assertEqual(measure.measure(config, p/'daily.csv', p/'raw'), 0)
@@ -101,6 +109,24 @@ class Measurement(unittest.TestCase):
             row = next(r for r in csv.DictReader((p/'daily.csv').open()) if r['record']=='function')
             self.assertEqual(row['tier'], 'trusted')
             self.assertEqual(row['verified'], '0')
+            self.assertEqual(row['compiled'], '1')
+            self.assertEqual(row['compiler_cause'], '')
+            tiers.assert_called_once_with('aot')
+
+    def test_tiers_come_from_the_linked_elf_table(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory)
+            text = 'function,tier\nf,verified\ng,trusted\nh,native\n'
+            (p/'image.c').write_text(
+                'const char __ebpfos_aot_tiers_start[] = '+json.dumps(text)+';\n'
+                '__asm__(".globl __ebpfos_aot_tiers_end\\n.set __ebpfos_aot_tiers_end, '
+                '__ebpfos_aot_tiers_start + '+str(len(text))+'");\n'
+                'void f(void) {}\n')
+            subprocess.run(['clang-18', '-nostdlib', '-no-pie', '-Wl,-e,f',
+                            str(p/'image.c'), '-o', str(p/'image')], check=True)
+            self.assertEqual(measure.image_tiers(p/'image'), [
+                dict(function='f',tier='verified'), dict(function='g',tier='trusted'),
+                dict(function='h',tier='native')])
 
     def test_daily_limit_keeps_failed_status_and_new_done_item_triggers_run(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -171,6 +197,30 @@ class Measurement(unittest.TestCase):
                 self.assertEqual(run.call_args.args[0],dict(saved=True))
                 self.assertEqual(run.call_args.args[1],p/'out/2000-01-01.csv')
                 self.assertTrue(run.call_args.kwargs['resume'])
+
+    def test_configuration_rungs_have_separate_reports_and_scheduling(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory)
+            (p/'docs').mkdir()
+            (p/'docs/implementation.md').write_text('')
+            date = measure.datetime.now(measure.timezone.utc).strftime('%Y-%m-%d')
+            prior = p/'out/rungs/minimal'/date
+            prior.mkdir(parents=True)
+            (prior/'result.json').write_text(json.dumps(dict(status='passed',
+                completed_items=[], timestamp='1')))
+            config = p/'config.json'
+            config.write_text('{"native_vmlinux":"network-elf","definitions":"network-c.tsv"}')
+            argv=['--config',str(config),'--out',str(p/'out')]
+            with patch.object(measure,'ROOT',p), patch.object(measure,'measure',return_value=0) as run:
+                self.assertEqual(measure.main(argv+['--rung','minimal']),0)
+                run.assert_not_called()
+                self.assertEqual(measure.main(argv+['--rung','network']),0)
+                recipe,output,raw=run.call_args.args
+                self.assertEqual(recipe['native_vmlinux'],'network-elf')
+                self.assertEqual(recipe['definitions'],'network-c.tsv')
+                self.assertEqual(recipe['measurement_rung'],'network')
+                self.assertEqual(output,p/'out/rungs/network'/(date+'.csv'))
+                self.assertEqual(raw,p/'results'/('measure-network-'+date))
 
 
 if __name__ == '__main__':
