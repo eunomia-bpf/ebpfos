@@ -536,7 +536,10 @@
       "log": "results/section/configured-cohort-source-resume.log",
       "unit": "results/section/configured-resume-unit-final.log",
       "kvm": "results/section/configured-resume-kvm",
-      "checkpoint": "compilation.partial.jsonl records actual outcomes; final compilation.json published atomically after all inputs have been attempted."
+      "checkpoint": "Append each actual outcome when its task completes, retaining original input order in the atomically published final manifest. A slow earlier unit cannot hide completed outcomes.",
+      "ready_unit": "results/section/configured-resume-ready-unit.log",
+      "controller_unit": "results/section/configured-checkpoint-ready-unit.log",
+      "ready_kvm": "results/section/configured-resume-ready-kvm"
     }
   }
 }

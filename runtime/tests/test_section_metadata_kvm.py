@@ -104,7 +104,8 @@ def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path):
     compiled = tmp_path/'compiled'
     rows = compile_source(tmp_path/'current.bc', compiler, native, compiled, jobs=1)
     assert all(row['stage'] == 'compiled' for row in rows)
-    assert [json.loads(line) for line in (compiled/'compilation.partial.jsonl').read_text().splitlines()] == rows
+    checkpoint = [json.loads(line) for line in (compiled/'compilation.partial.jsonl').read_text().splitlines()]
+    assert {row['id']: row for row in checkpoint} == {row['id']: row for row in rows}
     unit = compiled/rows[0]['id']
     extracted = (unit/'source.bc').resolve().parent
     rows = compile_source(tmp_path/'current.bc', compiler, native, compiled,

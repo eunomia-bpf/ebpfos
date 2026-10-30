@@ -4,7 +4,7 @@ This produces compiler inputs for AOT export, without measuring image coverage
 or assigning a tier. The production verifier/JIT loader decides those later.
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import ExitStack
 import csv
 import json
@@ -134,14 +134,18 @@ def compile_source(source, compiler, native, output, jobs=2, reemit_codegen=Fals
         return dict(id=row['id'], function=row['function'], stage=stage,
                     object=str(obj) if obj else '', error=message)
 
-    records = []
+    records = {}
     # Keep actual completed outcomes when a controller is interrupted. The
     # final manifest remains absent until every input has been attempted.
     with (output/'compilation.partial.jsonl').open('w', buffering=1) as checkpoint:
         with ThreadPoolExecutor(max_workers=jobs) as pool:
-            for row in pool.map(one, previous if reemit_codegen else units()):
-                records.append(row)
+            pending = {pool.submit(one, row): index for index, row in enumerate(
+                previous if reemit_codegen else units())}
+            for completed in as_completed(pending):
+                row = completed.result()
+                records[pending[completed]] = row
                 checkpoint.write(json.dumps(row)+'\n')
+    records = [records[index] for index in sorted(records)]
     temporary = output/'compilation.json.new'
     temporary.write_text(json.dumps(records, indent=2)+'\n')
     temporary.replace(output/'compilation.json')

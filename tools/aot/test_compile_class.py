@@ -10,6 +10,50 @@ import sys
 from tests.toolchain import build
 
 
+def test_checkpoint_records_completed_units_while_an_earlier_unit_runs(tmp_path, monkeypatch):
+    """Controller diagnostic: a blocked first job cannot hide a finished job."""
+    from concurrent.futures import ThreadPoolExecutor
+    import threading
+    import time
+    from tools.componentizer.whole_kernel import compile_source as producer
+    root = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(root/'tools/eval/whole_image'))
+    import run as runner
+    units, output = tmp_path/'units', tmp_path/'compiled'
+    units.mkdir()
+    (units/'functions-0.tsv').write_text('id\tfunction\n0\tfirst\n1\tsecond\n')
+    for index in ('0', '1'):
+        (units/(index+'.bc')).write_bytes(b'retained unit fixture')
+    source, native = tmp_path/'source.bc', tmp_path/'native'
+    source.write_bytes(b'source fixture');native.write_bytes(b'native fixture')
+    release = threading.Event()
+    monkeypatch.setattr(producer, 'wait_for_guest_memory', lambda *args: None)
+    monkeypatch.setattr(runner, 'stages', lambda *args: [])
+    def lower(compiler, source, folder, logs, stages):
+        if folder.name == '0':
+            assert release.wait(10), 'test fixture was not released'
+        obj = folder/'program.o'
+        obj.write_bytes(b'controller fixture, not executable code')
+        return 'compiled', '', obj
+    monkeypatch.setattr(runner, 'lower', lower)
+    with ThreadPoolExecutor(max_workers=1) as host:
+        future = host.submit(producer.compile_source, source, tmp_path, native,
+                             output, jobs=2, resume_extracted=units)
+        try:
+            deadline = time.monotonic()+5  # Fixture deadline, never a compiler limit.
+            while time.monotonic() < deadline:
+                checkpoint = output/'compilation.partial.jsonl'
+                if checkpoint.exists() and checkpoint.read_text():
+                    break
+                time.sleep(.01)
+            rows = [json.loads(line) for line in checkpoint.read_text().splitlines()]
+            assert [row['function'] for row in rows] == ['second']
+            assert not (output/'compilation.json').exists()
+        finally:
+            release.set()
+        assert [row['function'] for row in future.result(timeout=10)] == ['first', 'second']
+
+
 def test_current_stages_compile_the_source_set_with_its_own_native_layout(tmp_path, monkeypatch):
     root = Path(__file__).resolve().parents[2]
     sys.path.insert(0, str(root/'tools/eval/whole_image'))
@@ -89,7 +133,10 @@ no:
     assert all(path.is_symlink() and path.resolve().is_relative_to(scratch)
                for path in sources)
     originals = {path.resolve(): path.read_bytes() for path in sources}
-    assert [json.loads(line) for line in (output/'compilation.partial.jsonl').read_text().splitlines()] == rows
+    def checkpoint_rows():
+        return {row['id']: row for row in map(json.loads,
+            (output/'compilation.partial.jsonl').read_text().splitlines())}
+    assert checkpoint_rows() == {row['id']: row for row in rows}
     failed = next(row for row in rows if row['function'] == 'invalid_source')
     assert failed['object'] == ''
     assert (output/failed['id']/'logs/source-control.pipeline-bug.json').is_file()
@@ -135,7 +182,7 @@ no:
     assert {r['function']:r['stage'] for r in resumed} == {r['function']:r['stage'] for r in rows}
     assert lowered.read_bytes() == retained
     assert source_receipt.stat().st_mtime_ns == source_stamp
-    assert [json.loads(line) for line in (output/'compilation.partial.jsonl').read_text().splitlines()] == resumed
+    assert checkpoint_rows() == {row['id']: row for row in resumed}
     extractor.write_text(extractor_text)
     extractor.chmod(0o755)
     subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel',
