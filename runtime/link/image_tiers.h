@@ -79,10 +79,24 @@ static unsigned member_tier(const struct function_member *member)
  return member->entry->tier == BPF_PROG_TIER_TRUSTED ? 1 : 0;
 }
 
-static void entry_receipt(FILE *file, const struct entry *entry)
+static void entry_receipt(FILE *file, const struct entry *entry,
+ const char *mechanism, bool published, bool restored)
 {
  fprintf(file, "{\"target\":");json_string(file, entry->target);
  fprintf(file, ",\"program\":");json_string(file, entry->program);
+ fprintf(file, ",\"program_id\":%u,\"target_btf_id\":%u", entry->program_id, entry->target_id);
+ /* A load verdict alone says nothing about publication. Table-only callables
+  * have no text target; their owner/table bindings need separate evidence.
+  * Record the transaction's actual outcome for every direct target, including
+  * successful restoration after a failed workload. */
+ fputs(",\"publication\":", file);
+ if (entry->table_only) fputs("null", file);
+ else {
+  fputs("{\"mechanism\":", file);json_string(file, mechanism);
+  fprintf(file, ",\"published\":%s,\"restored\":%s}",
+   published && entry->fd >= 0 ? "true" : "false",
+   restored && entry->fd >= 0 ? "true" : "false");
+ }
  fprintf(file, ",\"tier\":");json_string(file, entry->fd < 0 ? entry->object->native_error ? "native" : "pipeline_bug" :
          entry->tier == BPF_PROG_TIER_TRUSTED ? "trusted" : "verified");
  fprintf(file, ",\"context\":{\"program_type\":%u,\"attach_type\":%u,\"flags\":%u,\"attach_btf_id\":%u}",
@@ -96,7 +110,8 @@ static void entry_receipt(FILE *file, const struct entry *entry)
  fputc('}', file);
 }
 
-static int write_tier_result(const char *path, int rc, bool published, bool restored)
+static int write_tier_result(const char *path, int rc, bool published, bool restored,
+ const char *mechanism)
 {
  FILE *file = fopen(path, "we");
  if (!file) return -errno;
@@ -121,7 +136,7 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
   for (size_t j = i; j < end; ++j) {
    if (j != i) fputc(',', file);
    if (function_members[j].entry) {
-    fputs("{\"load\":", file);entry_receipt(file, function_members[j].entry);
+    fputs("{\"load\":", file);entry_receipt(file, function_members[j].entry, mechanism, published, restored);
     fputs(",\"scope_record\":", file);fputs(function_members[j].scope, file);fputc('}', file);
    }
    else {fputs("{\"tier\":\"native\",\"reason\":", file);json_string(file, function_members[j].reason);fputc('}', file);}

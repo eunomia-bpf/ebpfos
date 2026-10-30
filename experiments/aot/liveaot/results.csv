@@ -1,0 +1,7 @@
+case,verdict,raw,limit
+receipt-unit-controls,pass,results/liveaot/runtime-receipts/unit.log,host diagnostics
+runtime-verifier-first-publication-and-rollback,pass,results/liveaot/runtime-receipts/kvm-isolated/success,fixture; not the AOT image
+runtime-workload-failure-and-rollback,pass,results/liveaot/runtime-receipts/kvm-isolated/failed-workload,workload exit remains failure
+runtime-incompatible-publication,pass,results/liveaot/runtime-receipts/kvm-isolated/failed-publication,publication refused; workload did not run
+legacy-socket-fixture,failed-load,results/liveaot/runtime-receipts/kvm.log,old socket-section input rejects under current loader; not a passing transaction
+startup-aot-live-attempt,failed-publication,results/liveaot/startup-attempt/run,actual verifier-first load completes; link returns EOPNOTSUPP; before/after BusyBox outputs match

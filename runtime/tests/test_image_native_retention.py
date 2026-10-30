@@ -56,7 +56,7 @@ int main(int argc, char **argv) {
  assert(!append_member("shared",&set[0],"",NULL));
  assert(!append_member("shared",&set[2],"",NULL));
  qsort(function_members,nfunction_members,sizeof(*function_members),compare_members);
- assert(!write_tier_result(argv[1],0,true,true));
+ assert(!write_tier_result(argv[1],0,true,true,"entry_link"));
  free_function_members();free(failed.native_rejection);
 }
 ''')
@@ -76,6 +76,10 @@ int main(int argc, char **argv) {
             load = row['copies'][0]['load']
             assert load['tier'] == 'native' and load['native_error'] < 0
             assert load['native_rejection'] == 'unsupported native call'
+            assert load['publication'] == dict(mechanism='entry_link', published=False, restored=False)
+        elif row['function'] == 'third':
+            assert row['copies'][0]['load']['publication'] == dict(
+                mechanism='entry_link', published=True, restored=True)
 
 
 def test_image_targets_share_one_program_loading_policy(tmp_path):

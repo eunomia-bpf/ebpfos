@@ -87,3 +87,4 @@ The standing lanes are IMAGE, COMPILER, VERIFIER, LINK and MEASURE. Temporary ag
 | LINK | Automatic late binding from BTF with per-view mappings and holder publication, without added entries; then L5 layout changes from derived users, populations and lifetimes |
 | LAYOUT | L5 owned-type layout changes from derived users, populations and lifetimes |
 | MEASURE | The single measurement of [measurement.md](measurement.md), six numbers per ladder rung; builds no measured mechanism |
+| LIVEAOT | In progress: per-definition publication/rollback receipts pass verifier-first KVM controls. The supplied startup AOT guest loads its source bodies but entry-link create returns EOPNOTSUPP; enabling the existing link/mapping mechanisms without ftrace padding is underway. Inputs: /workspaces/LIVEAOT-inputs/build. |

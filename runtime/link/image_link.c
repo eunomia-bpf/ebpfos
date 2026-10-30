@@ -51,6 +51,7 @@ struct entry {
  int verified_error;
  char *rejection, *verification;
  uint32_t target_id;
+ uint32_t program_id;
  int fd;
  uint32_t *sizes;
 };
@@ -447,6 +448,7 @@ static int load_object_attempt(struct object *object)
   struct bpf_prog_info info = {};uint32_t size = sizeof(info);
   if (bpf_prog_get_info_by_fd(entry->fd, &info, &size)) return -errno;
   if (info.tier != entry->tier) return -EINVAL;
+  entry->program_id = info.id;
   if (!info.jited_prog_len) {
    object->native_error = -EOPNOTSUPP;
    return object->native_error;
@@ -602,6 +604,7 @@ int main(int argc, char **argv)
    rc = -EINVAL;goto done;
   }
   targets[i] = id;
+  entries[i].target_id = id;
  }
  for (size_t i = 0; i < count; ++i) if (entries[i].fd >= 0 && !entries[i].table_only) {
   targets[linked_count] = targets[i];programs[linked_count++] = entries[i].fd;
@@ -651,7 +654,8 @@ done:
   close(link);
  }
  if (result_path) {
-  int report = write_tier_result(result_path, rc, published, restored);
+  int report = write_tier_result(result_path, rc, published, restored,
+                               cgroup ? "kernel_rule" : "entry_link");
   if (report && !rc) rc = report;
  }
  free_function_members();

@@ -13,7 +13,8 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-def test_verifier_first_transaction(request, tmp_path):
+@pytest.mark.parametrize('outcome', ['success', 'failed-workload', 'failed-publication'])
+def test_verifier_first_transaction(request, tmp_path, outcome):
     supplied = os.environ.get('EBPFOS_IMAGE_LINK_INPUTS')
     if not supplied:
         pytest.skip('set EBPFOS_IMAGE_LINK_INPUTS to prepared image-link fixtures')
@@ -39,13 +40,26 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
     (bundle/'native.json').write_text(json.dumps([dict(members=['native_only'], reason='not lowerable')]))
     prepare([dict(object=str(obj), program='load_'+name, target='entry_target_'+name,
                   tier='auto', members=['entry_target_'+name]) for name in ('a', 'b')], bundle)
+    if outcome == 'failed-publication':
+        # Programs still reach the verifier/JIT. The ordinary kernel entry
+        # transaction then diagnoses this actual incompatible target ABI.
+        rows = (bundle/'image.tsv').read_text().splitlines()
+        fields = rows[1].split('\t')
+        fields[2] = 'entry_bad_version'
+        rows[1] = '\t'.join(fields)
+        (bundle/'image.tsv').write_text('\n'.join(rows)+'\n')
     files = {'image-link': Path(os.environ['EBPFOS_TIER_LOADER']), 'fixture.ko': inputs/'fixture.ko'}
     files.update({'image/'+p.name: p for p in bundle.iterdir()})
-    output = request.config.getoption('--guest-results')
+    output = request.config.getoption('--guest-results')/outcome
+    workload = '/bin/busybox cat /proc/entry_link_probe > /output/linked.txt'
+    if outcome == 'failed-workload':
+        workload += '; exit 7'
     launch = '''set -e
 /bin/busybox insmod /fixture.ko
 /bin/busybox cat /proc/entry_link_probe > /output/native.txt
-/image-link --result /output/tiers.json --module entry_link_fixture /image/image.tsv -- /bin/busybox sh -c '/bin/busybox cat /proc/entry_link_probe > /output/linked.txt' > /output/owner.stdout 2> /output/owner.stderr
+set +e
+''' + f"/image-link --result /output/tiers.json --module entry_link_fixture /image/image.tsv -- /bin/busybox sh -c '{workload}' > /output/owner.stdout 2> /output/owner.stderr\n" + '''echo $? > /output/owner.rc
+set -e
 /bin/busybox cat /proc/entry_link_probe > /output/restored.txt
 '''
     guest(tmp_path/'guest', output, request.config.getoption('--kernel-image'), files,
@@ -54,7 +68,19 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
         return gzip.decompress((output/'tiers'/(name+'.gz')).read_bytes()).decode()
     assert read('launch.rc').strip() == '0', read('owner.stderr')
     result = json.loads(read('tiers.json'))
-    assert result['returncode'] == 0
+    if outcome == 'failed-publication':
+        assert read('owner.rc').strip() != '0', read('owner.stderr')
+        assert result['returncode'] != 0
+        assert result['linked_entries'] == result['restored_entries'] == 0
+        assert not (output/'tiers'/'linked.txt.gz').exists()
+        assert read('native.txt') == read('restored.txt') == '8,11,1\n'
+        for function in result['functions']:
+            for copy in function['copies']:
+                if 'load' in copy:
+                    assert copy['load']['publication'] == dict(
+                        mechanism='entry_link', published=False, restored=False)
+        return
+    assert result['returncode'] == (7 if outcome == 'failed-workload' else 0)
     assert result['linked_entries'] == result['restored_entries'] == 2
     assert result['loaded_programs'] == dict(verified=1, trusted=1)
     assert result['function_counts'] == dict(verified=1, trusted=1, native=1)
@@ -65,6 +91,10 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
     assert rejected['verified_error'] < 0 and rejected['rejection']
     assert read('linked.txt') == '308,411,1\n'
     assert read('native.txt') == read('restored.txt') == '8,11,1\n'
+    for name in ('entry_target_a', 'entry_target_b'):
+        load = functions[name]['copies'][0]['load']
+        assert load['program_id'] > 0 and load['target_btf_id'] > 0
+        assert load['publication'] == dict(mechanism='entry_link', published=True, restored=True)
 
 
 @pytest.mark.guest

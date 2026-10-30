@@ -6,6 +6,17 @@ native entries. A load or preparation failure publishes nothing. Workload
 failure still detaches, and its exit status is returned. This uses the shared
 entry-link client and journal, with no new call-path code.
 
+With `--result`, each `functions[].copies[].load` record carries the loaded
+`program_id`, resolved `target_btf_id`, and `publication` outcome. The latter
+names `entry_link` or `kernel_rule` and records `published` and `restored`
+separately from the workload exit status. A failed workload may still have
+both outcomes true; a load or publication failure has neither. Table-only
+callables have a null publication record because their owner/table bindings
+need separate evidence. These are transaction records, not coverage totals.
+MEASURE must join source members and every required holder to the same booted
+AOT image before using them for measurement number 5. A verifier/JIT load
+alone, or publication in a different kernel, does not establish that number.
+
 For an initial image, `image-link --keep-native IMAGE.tsv -- COMMAND` can
 retain an entire component when its final program load is refused. This
 option follows `--result PATH` when a receipt is requested. Independent

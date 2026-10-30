@@ -1,0 +1,14 @@
+{
+  "owner": "LIVEAOT",
+  "build": "/workspaces/LIVEAOT-inputs/build",
+  "kernel_sdk": "kernel",
+  "kernel_sdk_commit": "10101d3fb2881cd5f4dea0fd4252940d2f514925",
+  "runtime_image": "/workspaces/v-inputs/l1/bzImage",
+  "runtime_fixtures": "/workspaces/wk-inputs/w2",
+  "startup_image": "/workspaces/rung1-inputs/01-minimal/aot.bzImage",
+  "startup_plan": "/workspaces/rung1-inputs/01-minimal/native-prepared/image.tsv",
+  "raw": "results/liveaot",
+  "coverage_owner": "MEASURE; no coverage measurement performed",
+  "unit_command": "EBPFOS_TEST_TOOLS=/workspaces/LIVEAOT-inputs/build /workspaces/wk-inputs/w1/venv/bin/python -m pytest --confcutdir=runtime/tests -q runtime/tests/test_image_link.py runtime/tests/test_image_native_retention.py",
+  "kvm_command": "EBPFOS_TEST_TOOLS=/workspaces/LIVEAOT-inputs/build EBPFOS_IMAGE_LINK_INPUTS=/workspaces/LIVEAOT-inputs/fixtures EBPFOS_TIER_LOADER=/workspaces/LIVEAOT-inputs/build/image-link /workspaces/wk-inputs/w1/venv/bin/python -m pytest --guest --kernel-image=/workspaces/v-inputs/l1/bzImage --guest-results=results/liveaot/runtime-receipts/kvm-isolated -q runtime/tests/test_image_tiers_kvm.py::test_verifier_first_transaction"
+}
