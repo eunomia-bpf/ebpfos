@@ -60,6 +60,8 @@ the normal verifier rejection and live-attachment requirements.
 | Parallel retained-link fixture | Boot image depends on the completed kernel; focused unit, real retained link and native/AOT BusyBox and virtio KVM comparison pass |
 | Native assembly declarations and function addresses | Shared physical metadata and symbol aliases pass unit and real upstream JIT export/link/native-value controls on the minimal guest |
 | Repeated PIC packaging | Existing BTF tag survives; focused units, native/JIT KVM calls and addresses, and complete retained-input preparation pass |
+| Matching native/source capture | Current native object and optimized/non-LTO IR retained together; native BusyBox and virtio match original oracle |
+| Host C++ diagnostics | Actual BTF enum reader compiles with SDK flags and retains its invalid-index exception on host and KVM |
 | Committed x87 operand support | Unit controls and native/JIT value, memory, register and stack-state comparisons pass; module unloading remains unavailable |
 | Committed backend build inputs | Existing source capture retains the complete build recipe and aliases; matching backend unit and KVM value comparisons pass |
 | Reused package with source callees | New callees enter the emitted object; upstream JIT export, linking and native/JIT KVM values agree |
@@ -315,3 +317,27 @@ Those checks pass. The canonical complete-input retry retains prepared
 objects and retries the failed class automatically; preparation completes.
 The failed set never publishes a partial manifest. This changes metadata
 traversal only and leaves all-body export, final linking and boot pending.
+
+The refreshed complete-source export next stops on a private native data
+name: the original source image retains `x86_clear_cpu_buffers.ds.11130`,
+while the later build-time guest has `.11131`. Both actual allocations exist.
+This is a cohort mismatch caused by changing the guest kernel after capturing
+the original source, not a backend or JIT refusal. Its failed object, IR and
+raw guest output remain. No suffix guessing, private replacement storage or
+native fallback is used. The existing native capture now retains a fresh
+object, actual optimized IR and every configured non-LTO module together;
+this same native image will supply the verifier/JIT. The first capture was
+stopped deliberately to include published native record-frame support before
+freezing the cohort. The completed capture matches the original native
+BusyBox and virtio oracle. New complete-source compilation and boot remain
+pending, so this does not establish all-body execution.
+
+The shared compiler-tool build also exposed an LLVM SDK flag conflict:
+`llvm-config --cxxflags` disables exceptions, while the BTF enum reader uses
+C++ exceptions for invalid input. The common host flag helper now restores
+that existing project requirement after SDK flags. A real reader compiled
+with the previous recipe fails; with the fix it reads a Clang BTF enum and
+catches the invalid-index diagnostic. The same executable and its libraries
+pass in KVM. This is host-tool diagnostic evidence, with no verifier rule
+or kernel call-path change. The complete tool build will use the corrected
+recipe before the next source compilation.

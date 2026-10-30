@@ -1301,6 +1301,15 @@ October24 [native journal generations/CSV](../../experiments/v-linking/native-ge
 
 October24 WK `/dev/zero` trial recurrence: the source-effect preflight borrowed the earlier TTY image's `.mem.o.cmd`, making an otherwise fresh rerun depend on an unrelated temporary build. Read the recipe from the trial's own newly built image instead. The corrected full rebuild and six-guest rerun are retained in `results/wk-native-zero-suite-20261024-02/`; compare CPU intervals by guest and image, rather than attributing a changed kernel snapshot to the binding. [Trial/CSV](../../experiments/eval/native-zero-process-20261024/analysis.md).
 
+The IMAGE rung tool build repeats the exception-flag failure in the shared
+BTF enum reader. LLVM SDK flags disable C++ exceptions before the host
+linker consumes `btf_model.cpp`. The common host flag helper now restores
+`-fexceptions` after SDK flags for every LLVM-backed tool. The real reader
+unit reproduces the failed compilation before the fix, then validates a
+Clang BTF enum and catches its invalid-index diagnostic. The same reader and
+its shared libraries run in KVM successfully. Raw commands and the native
+cohort setup are retained in the [startup PoC](../../experiments/aot/a3d/rung1/startup-source/analysis.md).
+
 October24 WK whole-image link restart: the small entry-tool kit must retain the common tools/rt.py and tools/kvm_guest.py paths as well as runtime headers. LLVM's -fno-exceptions also overrides entry-point parsing that uses existing C++ exceptions; the batch build explicitly restores -fexceptions. The ordinary KOperation-binding pass must run after image relocation before entry guards require their descriptors. Retain the initial build/old-unit refusals, then use the shared C++ passes and named KVM service; no idiom or verifier rule is changed. [Restart and harness/CSV](../../experiments/wk-whole-kernel/link-census/20261024T054906Z/analysis.md).
 
 The [mixed-width result replay/CSV](../../experiments/p-asm-files/mixed-results-20261024/analysis.md) repeats frozen-image drift: the live native registry references an undeclared assembly prototype, while live task-view code requires task_struct fields missing from the retained headers. Use the image's own registry, matching task-view source and configured pahole; the system encoder cannot accept its saved BTF features. All three host setup failures remain raw and receive no verifier-refusal credit.

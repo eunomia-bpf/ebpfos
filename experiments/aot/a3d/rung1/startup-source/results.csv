@@ -75,3 +75,12 @@ PIC repeat packaging fixed units,pass: PIC and non-PIC repetition BTF emission a
 PIC repeat packaging KVM,pass: trusted upstream export link and native call/address values,results/rung1-minimal/pic-repeat-call-address-kvm
 PIC repeat whole inputs before,pipeline failure retained; no partial input set published,results/rung1-minimal/pic-repeat-whole-inputs-before
 PIC repeat whole inputs fixed,pass: complete preparation using successful packages and generic failed-class retry,results/rung1-minimal/pic-repeat-whole-inputs-fixed
+whole source refreshed metadata KVM,pipeline stops on source/guest private native-data name drift; no native fallback,results/rung1-minimal/full-source-metadata-fixed-kvm
+source guest private name drift,original native symbol suffix differs from later guest; actual failed inputs retained,results/rung1-minimal/source-guest-name-drift
+matching native capture initial,intentionally stopped to include published native record-frame support,results/rung1-minimal/matching-cohort-native-capture-interruption.txt
+matching native and source capture,pass: native object and actual optimized/non-LTO IR retained together,results/rung1-minimal/matching-cohort-native-record-capture.log
+matching native oracle,pass: new native BusyBox and virtio output match original oracle,results/rung1-minimal/matching-cohort-native-oracle
+matching source capture controls,pass: native local storage names and retained-build flags,results/rung1-minimal/matching-cohort-capture-unit.log
+host enum reader recipe before,compile failure: LLVM SDK disables required C++ exceptions,results/rung1-minimal/host-exceptions-before-unit.log
+host enum reader recipe after,pass: actual BTF enum and invalid-index diagnostic with common host flags,results/rung1-minimal/host-exceptions-final-unit.log
+host enum reader KVM,pass: real shared reader and libraries retain valid lookup and exception diagnostic,results/rung1-minimal/host-exceptions-btf-reader-kvm

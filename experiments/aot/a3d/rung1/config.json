@@ -55,7 +55,7 @@
   "kernel_source_note": "Retained source base plus pushed optional catalogue, trusted descriptor and source PIC AOT repairs. Native and startup-only AOT boots match; full configured source compilation is in progress.",
   "trusted_descriptor_kernel_commit": "144c4299d070f54707fdc2e19041ca7a67c30684",
   "pic_aot_jit_kernel_commit": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9",
-  "compiler_note": "Original source compilation and b1fd backend emission remain unchanged. All retained ABI-restored callee-closed modules now prepare with shared9e metadata emission plus raw PIC annotation iteration; the before whole-input assertion and fixed complete preparation are retained. Whole-set constant pools and new-guest KOperation IDs are preparing. All-body export/link/boot remains open.",
+  "compiler_note": "The refreshed complete old-source export stops because a private data LTO suffix differs between original native8 and later tool guest23. This is a source/guest cohort bug, not a function refusal. A fresh native object, optimized full-LTO IR and non-LTO modules have been captured together under01-minimal-matched using the same native image as the next verifier/JIT guest. Its native BusyBox/virtio matches the original oracle. Complete source compilation and all-body export/link/boot for this new cohort remain pending.",
   "export_kernel_image": "/workspaces/IMAGE-inputs/export-guest/native.bzImage",
   "export_kernel_config": "/workspaces/IMAGE-inputs/export-guest/kernel.config",
   "export_kernel_btf": "/workspaces/IMAGE-inputs/export-guest/native.vmlinux",
@@ -66,5 +66,8 @@
   ],
   "terminal_ir_recovery": "Extract both archives under /var/tmp/IMAGE/lowered-cache if node scratch is lost; their existing workspace lowered.bc views refer there. Native source modules and BTF remain unchanged.",
   "source_object_archive": "/workspaces/IMAGE-inputs/01-minimal/source-emitted-objects.tar.gz",
-  "source_object_recovery": "Extract this archive into /var/tmp/IMAGE/backend-objects only if the superseded initial source-emission object views are needed. Current closed inputs retain their actual BPF files."
+  "source_object_recovery": "Extract this archive into /var/tmp/IMAGE/backend-objects only if the superseded initial source-emission object views are needed. Current closed inputs retain their actual BPF files.",
+  "matching_capture_inputs": "/workspaces/IMAGE-inputs/01-minimal-matched",
+  "matching_capture_source_modules": "/workspaces/IMAGE-inputs/01-minimal-matched/source-modules.json",
+  "matching_capture_kernel_record_fix": "d5166a8bea50d2c2382255995e4f2f3fbcefafb8"
 }

@@ -6,6 +6,8 @@ import subprocess
 import tempfile
 from types import SimpleNamespace
 import unittest
+
+import pytest
 from unittest.mock import patch
 
 from cache import Cache
@@ -36,6 +38,58 @@ class AssemblyRecipes(unittest.TestCase):
         for text in ['argv=[]\n', "argv=['-passes=ebpfos-asm-file-batch,verify', '-passes=other,ebpfos-asm-file-batch,verify']\n"]:
             with self.subTest(text=text), self.assertRaisesRegex(ValueError,'unique assembly pass'):
                 self.recipe(text)
+
+
+def prepare_host_enum_reader(work):
+    from tests.toolchain import libbpf
+    root = Path(run.__file__).resolve().parents[3]
+    source, obj = work/'enum.c', work/'enum.o'
+    source.write_text('enum mode { FIRST = 7 }; enum mode value = FIRST;\n')
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-c',
+                    source, '-o', obj], check=True)
+    check, binary = work/'check.cpp', work/'check'
+    check.write_text('''#include "btf_model.h"
+#include <stdexcept>
+int main(int argc, char **argv) {
+ if (argc != 2) return 1;
+ e2::BtfModel model(argv[1]);
+ for (unsigned id = 1; id < model.typeCount(); ++id) {
+  if (!btf_is_enum(model.type(id))) continue;
+  if (model.enumeratorName(id, 0) != "FIRST") return 2;
+  try { model.enumeratorName(id, 1); }
+  catch (const std::runtime_error &) { return 0; }
+  return 3;
+ }
+ return 4;
+}
+''')
+    subprocess.run(['clang++-18', *run.flags('core support'), '-std=c++17',
+                    '-I'+str(root/'tools/componentizer/btf'),
+                    '-I'+str(root/'kernel/tools/lib'), check,
+                    root/'tools/componentizer/btf/btf_model.cpp', libbpf(),
+                    '-lelf', '-lz', '-lzstd', '-o', binary], check=True)
+    return binary, obj
+
+
+class HostCompilerRecipes(unittest.TestCase):
+    def test_btf_enum_reader_keeps_its_exception_diagnostic(self):
+        with tempfile.TemporaryDirectory() as directory:
+            binary, obj = prepare_host_enum_reader(Path(directory))
+            subprocess.run([binary, obj], check=True)
+
+
+@pytest.mark.guest
+def test_host_btf_enum_diagnostic_kvm(request, tmp_path):
+    from tools.componentizer.effects.image import libraries
+    from tools.kvm_guest import guest
+    binary, obj = prepare_host_enum_reader(tmp_path)
+    files = {'check': binary, 'enum.o': obj}
+    files.update({name.lstrip('/'): Path(name) for name in libraries([binary])})
+    output = request.config.getoption('--guest-results')/'host-btf-enum-diagnostic'
+    guest(tmp_path/'guest', output, request.config.getoption('--kernel-image'), files,
+          '/check /enum.o > /output/check.stdout 2> /output/check.stderr\necho $? > /output/check.rc\n',
+          'run', memory_mib=2048, timeout_seconds=180, retire_staging=True)
+    assert gzip.decompress((output/'run/check.rc.gz').read_bytes()).strip() == b'0'
 
 
 class CommittedSources(unittest.TestCase):
