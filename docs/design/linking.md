@@ -41,7 +41,7 @@ A call to a linked function is a direct jump at its entry, the same as before. S
 
 ## Upstream shape
 
-The entry-replacement link type, the cgroup attachment and the generated operations-table objects are generic and privileged. The native program type is a staged exception and is removed once every function has a verified version.
+The entry-replacement link type, the binding-rule link and the generated operations-table objects are generic and privileged. The native program type is a staged exception and is removed once every function has a verified version.
 
 ## Component entry coverage
 

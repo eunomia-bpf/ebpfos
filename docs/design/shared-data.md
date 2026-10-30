@@ -22,7 +22,7 @@ Most versions change no layout: data stays in place and nothing moves. When a ne
 
 Only steps 2 and 3 do any work at run time, and only at link or update time or on an object's first access. Nothing is added to ordinary calls.
 
-## Why objects are accessed in place and not through maps
+## Why objects are not copied into maps
 
 A replaced function must act on the kernel's own objects (`task_struct`, `inode`, `sock`, …). Native code and other components hold pointers to those objects, and the objects embed locks, list links and reference counts.
 - **Maps would copy them.** Copies lose aliasing: two pointers to one inode would lead to two copies. Locks and list links cannot be copied. Every boundary would need copying in and out, and the copying would be wrong and slow. Our earlier representation of Linux globals as private map memory was exactly this failure, and it was the largest failure class until it was removed.
@@ -37,7 +37,7 @@ So access is in place, and the verifier carries the safety:
 - **Locks, allocation and reference counts** go through the native primitives as kfuncs, with acquire and release pairing checked.
 - **Atomics and ordering** keep the source memory model.
 
-Proving pointer origin, nullness, lifetime and write authority is what makes verification hard. This is the research problem; it cannot be avoided without giving up in-place replacement. Maps do not replace kernel objects; side tables hold added fields.
+Proving pointer origin, nullness, lifetime and write authority is what makes verification hard. This is the research problem; it cannot be avoided without giving up in-place replacement. Objects are never copied into maps, but the verifier treats an owned object like a bounded map value ([hybrid object access](#hybrid-object-access)); side tables hold added fields.
 
 ## Hybrid object access
 

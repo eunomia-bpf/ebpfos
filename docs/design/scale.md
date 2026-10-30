@@ -18,6 +18,6 @@ Changed-source and differential-contract results live in
 Whole-image compilation, verification and entry coverage are scale
 constraints. Reuse unchanged compilation units and verdicts, increase work per
 boot, use persistent or parallel guests within the memory rule, and retain
-identical failure records instead of retrying them. Census targets are under
-six hours for a full run and under two hours for an incremental run; STATUS
-states measured performance rather than treating targets as achieved.
+identical failure records instead of retrying them. The measurement command's compile and verify stage targets under six hours for
+the full configuration and under two hours incrementally; MEASURE's report
+states measured time rather than treating targets as achieved.
