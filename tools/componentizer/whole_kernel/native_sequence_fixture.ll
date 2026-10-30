@@ -250,3 +250,41 @@ define i32 @accumulator_choice32(i32 %value) {
  %result=call i32 asm sideeffect "addl $$7,${0:k}", "=A,0,~{dx},~{flags}"(i32 %value)
  ret i32 %result
 }
+
+; Wide A is the fixed low/high pair, even when only one word stays live.
+define i64 @accumulator_pair_low(i64 %left,i64 %right) {
+ %wide=call i128 asm sideeffect "mulq $2", "=A,{ax},r,~{flags}"(i64 %left,i64 %right)
+ %low=trunc i128 %wide to i64
+ ret i64 %low
+}
+define i64 @accumulator_pair_high(i64 %left,i64 %right) {
+ %wide=call i128 asm sideeffect "mulq $2", "=A,{ax},r,~{flags}"(i64 %left,i64 %right)
+ %shift=lshr i128 %wide,64
+ %high=trunc i128 %shift to i64
+ ret i64 %high
+}
+define i64 @accumulator_pair_input(i64 %low,i64 %high) {
+ %a=zext i64 %low to i128
+ %b=zext i64 %high to i128
+ %shift=shl i128 %b,64
+ %value=or i128 %a,%shift
+ %wide=call i128 asm sideeffect "addq $$7,%rax", "=A,0,~{flags}"(i128 %value)
+ %lo=trunc i128 %wide to i64
+ %upper=lshr i128 %wide,64
+ %hi=trunc i128 %upper to i64
+ %scaled=mul i64 %hi,3
+ %result=xor i64 %lo,%scaled
+ ret i64 %result
+}
+define i64 @wide_general_registers(i64 %low,i64 %high) {
+ %a=zext i64 %low to i128
+ %b=zext i64 %high to i128
+ %shift=shl i128 %b,64
+ %value=or i128 %a,%shift
+ %wide=call i128 asm sideeffect "addq $$7,$0", "=r,0,~{flags}"(i128 %value)
+ %lo=trunc i128 %wide to i64
+ %upper=lshr i128 %wide,64
+ %hi=trunc i128 %upper to i64
+ %result=xor i64 %lo,%hi
+ ret i64 %result
+}

@@ -3213,3 +3213,624 @@ utc,test,observation,raw
 2026-10-30T09:32:18.792109+00:00,fixed high-byte native setup control,Excluded: native Clang high-byte/REX encoding failure; no execution evidence,results/asm/fixed-high-fixture-native.log
 2026-10-30T09:32:18.792109+00:00,fixed high-byte combined native control,Excluded: native flag result unset on taken edge; separate flag and goto controls used for the final native comparison,results/asm/fixed-high-native-disasm.log
 2026-10-30T09:32:18.792109+00:00,fixed high-byte final shared C control,"PASS: reused private transfer spills; native return values, complete memory, saved registers, IRQ state and module retirement match",results/asm/fixed-high-kvm-reuse/run/
+2026-10-30T10:04:14.248255+00:00,native comparison,normal name=accumulator_choice rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248284+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248290+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248294+00:00,native comparison,load name=accumulator_choice fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248298+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248302+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248305+00:00,native comparison,compare name=accumulator_choice input=0 enabled=0 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248309+00:00,native comparison,compare name=accumulator_choice input=1 enabled=0 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248313+00:00,native comparison,compare name=accumulator_choice input=19 enabled=0 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248318+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=0 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248322+00:00,native comparison,compare name=accumulator_choice input=0 enabled=1 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248326+00:00,native comparison,compare name=accumulator_choice input=1 enabled=1 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248330+00:00,native comparison,compare name=accumulator_choice input=19 enabled=1 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248334+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=1 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248338+00:00,native comparison,normal name=alternative rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248343+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248347+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248350+00:00,native comparison,load name=alternative fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248354+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248358+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248361+00:00,native comparison,compare name=alternative input=0 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248365+00:00,native comparison,compare name=alternative input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248369+00:00,native comparison,compare name=alternative input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248373+00:00,native comparison,compare name=alternative input=1024 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248377+00:00,native comparison,compare name=alternative input=0 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248381+00:00,native comparison,compare name=alternative input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248385+00:00,native comparison,compare name=alternative input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248389+00:00,native comparison,compare name=alternative input=1024 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248395+00:00,native comparison,normal name=atomic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248400+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248404+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248407+00:00,native comparison,load name=atomic fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248411+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248415+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248418+00:00,native comparison,compare name=atomic input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248422+00:00,native comparison,compare name=atomic input=1 enabled=0 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248427+00:00,native comparison,compare name=atomic input=19 enabled=0 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248430+00:00,native comparison,compare name=atomic input=1024 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248434+00:00,native comparison,compare name=atomic input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248438+00:00,native comparison,compare name=atomic input=1 enabled=1 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248443+00:00,native comparison,compare name=atomic input=19 enabled=1 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248447+00:00,native comparison,compare name=atomic input=1024 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248451+00:00,native comparison,normal name=barrier rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248455+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248459+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248462+00:00,native comparison,load name=barrier fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248466+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248470+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248473+00:00,native comparison,compare name=barrier input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248477+00:00,native comparison,compare name=barrier input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248481+00:00,native comparison,compare name=barrier input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248516+00:00,native comparison,compare name=barrier input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248521+00:00,native comparison,compare name=barrier input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248525+00:00,native comparison,compare name=barrier input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248529+00:00,native comparison,compare name=barrier input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248534+00:00,native comparison,compare name=barrier input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248539+00:00,native comparison,normal name=binding rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248543+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248547+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248550+00:00,native comparison,load name=binding fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248554+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248558+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248561+00:00,native comparison,compare name=binding input=0 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248565+00:00,native comparison,compare name=binding input=1 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248569+00:00,native comparison,compare name=binding input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248573+00:00,native comparison,compare name=binding input=1024 enabled=0 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248577+00:00,native comparison,compare name=binding input=0 enabled=1 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248581+00:00,native comparison,compare name=binding input=1 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248585+00:00,native comparison,compare name=binding input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248588+00:00,native comparison,compare name=binding input=1024 enabled=1 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248592+00:00,native comparison,normal name=constraint_columns rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248597+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248601+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248604+00:00,native comparison,load name=constraint_columns fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248608+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248612+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248615+00:00,native comparison,compare name=constraint_columns input=0 enabled=0 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248620+00:00,native comparison,compare name=constraint_columns input=1 enabled=0 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248624+00:00,native comparison,compare name=constraint_columns input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248628+00:00,native comparison,compare name=constraint_columns input=1024 enabled=0 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248632+00:00,native comparison,compare name=constraint_columns input=0 enabled=1 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248636+00:00,native comparison,compare name=constraint_columns input=1 enabled=1 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248640+00:00,native comparison,compare name=constraint_columns input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248645+00:00,native comparison,compare name=constraint_columns input=1024 enabled=1 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248649+00:00,native comparison,normal name=cpuid rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248653+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248657+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248660+00:00,native comparison,load name=cpuid fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248664+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248668+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248671+00:00,native comparison,compare name=cpuid input=0 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248675+00:00,native comparison,compare name=cpuid input=1 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248679+00:00,native comparison,compare name=cpuid input=19 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248683+00:00,native comparison,compare name=cpuid input=1024 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248688+00:00,native comparison,compare name=cpuid input=0 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248692+00:00,native comparison,compare name=cpuid input=1 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248696+00:00,native comparison,compare name=cpuid input=19 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248700+00:00,native comparison,compare name=cpuid input=1024 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248704+00:00,native comparison,normal name=exception rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248709+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248713+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248730+00:00,native comparison,load name=exception fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248735+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248739+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248742+00:00,native comparison,compare name=exception input=0 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248746+00:00,native comparison,compare name=exception input=1 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248751+00:00,native comparison,compare name=exception input=19 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248756+00:00,native comparison,compare name=exception input=1024 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248761+00:00,native comparison,compare name=exception input=0 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248765+00:00,native comparison,compare name=exception input=1 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248770+00:00,native comparison,compare name=exception input=19 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248775+00:00,native comparison,compare name=exception input=1024 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248780+00:00,native comparison,normal name=fixed_high_aliases rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248784+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248788+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248791+00:00,native comparison,load name=fixed_high_aliases fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248795+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248799+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248802+00:00,native comparison,compare name=fixed_high_aliases input=0 enabled=0 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248806+00:00,native comparison,compare name=fixed_high_aliases input=1 enabled=0 native=1275594244 actual=1275594244 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248811+00:00,native comparison,compare name=fixed_high_aliases input=19 enabled=0 native=1578768406 actual=1578768406 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248815+00:00,native comparison,compare name=fixed_high_aliases input=1024 enabled=0 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248819+00:00,native comparison,compare name=fixed_high_aliases input=0 enabled=1 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248823+00:00,native comparison,compare name=fixed_high_aliases input=1 enabled=1 native=1275594244 actual=1275594244 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248827+00:00,native comparison,compare name=fixed_high_aliases input=19 enabled=1 native=1578768406 actual=1578768406 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248832+00:00,native comparison,compare name=fixed_high_aliases input=1024 enabled=1 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248838+00:00,native comparison,normal name=flag_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248843+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248847+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248850+00:00,native comparison,load name=flag_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248853+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248857+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248860+00:00,native comparison,compare name=flag_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248864+00:00,native comparison,compare name=flag_goto input=1 enabled=0 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248888+00:00,native comparison,compare name=flag_goto input=19 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248893+00:00,native comparison,compare name=flag_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248899+00:00,native comparison,compare name=flag_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248903+00:00,native comparison,compare name=flag_goto input=1 enabled=1 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248907+00:00,native comparison,compare name=flag_goto input=19 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248911+00:00,native comparison,compare name=flag_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248915+00:00,native comparison,normal name=high_byte rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248919+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248924+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248927+00:00,native comparison,load name=high_byte fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248931+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248935+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248938+00:00,native comparison,compare name=high_byte input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248942+00:00,native comparison,compare name=high_byte input=1 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248946+00:00,native comparison,compare name=high_byte input=19 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248950+00:00,native comparison,compare name=high_byte input=1024 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248968+00:00,native comparison,compare name=high_byte input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248973+00:00,native comparison,compare name=high_byte input=1 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248977+00:00,native comparison,compare name=high_byte input=19 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248981+00:00,native comparison,compare name=high_byte input=1024 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248985+00:00,native comparison,normal name=irq rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248989+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248993+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.248996+00:00,native comparison,load name=irq fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249000+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249004+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249007+00:00,native comparison,compare name=irq input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249011+00:00,native comparison,compare name=irq input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249015+00:00,native comparison,compare name=irq input=19 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249019+00:00,native comparison,compare name=irq input=1024 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249023+00:00,native comparison,compare name=irq input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249027+00:00,native comparison,compare name=irq input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249031+00:00,native comparison,compare name=irq input=19 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249036+00:00,native comparison,compare name=irq input=1024 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249040+00:00,native comparison,normal name=legacy_registers rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249044+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249048+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249051+00:00,native comparison,load name=legacy_registers fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249055+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249059+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249062+00:00,native comparison,compare name=legacy_registers input=0 enabled=0 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249066+00:00,native comparison,compare name=legacy_registers input=1 enabled=0 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249070+00:00,native comparison,compare name=legacy_registers input=19 enabled=0 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249074+00:00,native comparison,compare name=legacy_registers input=1024 enabled=0 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249079+00:00,native comparison,compare name=legacy_registers input=0 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249093+00:00,native comparison,compare name=legacy_registers input=1 enabled=1 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249097+00:00,native comparison,compare name=legacy_registers input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249101+00:00,native comparison,compare name=legacy_registers input=1024 enabled=1 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249105+00:00,native comparison,normal name=memory_high rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249109+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249113+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249116+00:00,native comparison,load name=memory_high fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249120+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249124+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249127+00:00,native comparison,compare name=memory_high input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249131+00:00,native comparison,compare name=memory_high input=1 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249135+00:00,native comparison,compare name=memory_high input=19 enabled=0 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249140+00:00,native comparison,compare name=memory_high input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249144+00:00,native comparison,compare name=memory_high input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249148+00:00,native comparison,compare name=memory_high input=1 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249152+00:00,native comparison,compare name=memory_high input=19 enabled=1 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249156+00:00,native comparison,compare name=memory_high input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249160+00:00,native comparison,normal name=msr rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249164+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249168+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249171+00:00,native comparison,load name=msr fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249175+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249188+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249192+00:00,native comparison,compare name=msr input=0 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249196+00:00,native comparison,compare name=msr input=1 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249200+00:00,native comparison,compare name=msr input=19 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249204+00:00,native comparison,compare name=msr input=1024 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249208+00:00,native comparison,compare name=msr input=0 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249212+00:00,native comparison,compare name=msr input=1 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249216+00:00,native comparison,compare name=msr input=19 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249220+00:00,native comparison,compare name=msr input=1024 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249224+00:00,native comparison,normal name=register_map rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249228+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249233+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249236+00:00,native comparison,load name=register_map fd=6 frame=8 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249239+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249243+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249247+00:00,native comparison,compare name=register_map input=0 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249251+00:00,native comparison,compare name=register_map input=1 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249255+00:00,native comparison,compare name=register_map input=19 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249259+00:00,native comparison,compare name=register_map input=1024 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249263+00:00,native comparison,compare name=register_map input=0 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249267+00:00,native comparison,compare name=register_map input=1 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249271+00:00,native comparison,compare name=register_map input=19 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249275+00:00,native comparison,compare name=register_map input=1024 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249279+00:00,native comparison,normal name=scratch_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249284+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249288+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249291+00:00,native comparison,load name=scratch_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249295+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249299+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249302+00:00,native comparison,compare name=scratch_goto input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249306+00:00,native comparison,compare name=scratch_goto input=1 enabled=0 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249310+00:00,native comparison,compare name=scratch_goto input=19 enabled=0 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249314+00:00,native comparison,compare name=scratch_goto input=1024 enabled=0 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249318+00:00,native comparison,compare name=scratch_goto input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249322+00:00,native comparison,compare name=scratch_goto input=1 enabled=1 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249326+00:00,native comparison,compare name=scratch_goto input=19 enabled=1 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249330+00:00,native comparison,compare name=scratch_goto input=1024 enabled=1 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249334+00:00,native comparison,normal name=sections rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249339+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249343+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249346+00:00,native comparison,load name=sections fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249349+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249354+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249357+00:00,native comparison,compare name=sections input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249361+00:00,native comparison,compare name=sections input=1 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249365+00:00,native comparison,compare name=sections input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249369+00:00,native comparison,compare name=sections input=1024 enabled=0 native=1028 actual=1028 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249373+00:00,native comparison,compare name=sections input=0 enabled=1 native=5 actual=5 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249377+00:00,native comparison,compare name=sections input=1 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249384+00:00,native comparison,compare name=sections input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249389+00:00,native comparison,compare name=sections input=1024 enabled=1 native=1032 actual=1032 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249401+00:00,native comparison,normal name=static_key rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249406+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249410+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249413+00:00,native comparison,load name=static_key fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249417+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249421+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249424+00:00,native comparison,compare name=static_key input=0 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249428+00:00,native comparison,compare name=static_key input=1 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249432+00:00,native comparison,compare name=static_key input=19 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249436+00:00,native comparison,compare name=static_key input=1024 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249440+00:00,native comparison,compare name=static_key input=0 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249444+00:00,native comparison,compare name=static_key input=1 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249448+00:00,native comparison,compare name=static_key input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249452+00:00,native comparison,compare name=static_key input=1024 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249456+00:00,native comparison,normal name=wide_accumulator_pair rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249461+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249465+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249468+00:00,native comparison,load name=wide_accumulator_pair fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249472+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249476+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249479+00:00,native comparison,compare name=wide_accumulator_pair input=0 enabled=0 native=1985229329 actual=1985229329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249483+00:00,native comparison,compare name=wide_accumulator_pair input=1 enabled=0 native=1923030427 actual=1923030427 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249487+00:00,native comparison,compare name=wide_accumulator_pair input=19 enabled=0 native=2156782063 actual=2156782063 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249492+00:00,native comparison,compare name=wide_accumulator_pair input=1024 enabled=0 native=2719255309 actual=2719255309 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249496+00:00,native comparison,compare name=wide_accumulator_pair input=0 enabled=1 native=1985229329 actual=1985229329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249503+00:00,native comparison,compare name=wide_accumulator_pair input=1 enabled=1 native=1923030427 actual=1923030427 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249507+00:00,native comparison,compare name=wide_accumulator_pair input=19 enabled=1 native=2156782063 actual=2156782063 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249512+00:00,native comparison,compare name=wide_accumulator_pair input=1024 enabled=1 native=2719255309 actual=2719255309 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249516+00:00,native comparison,normal name=wide_pair_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249520+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249524+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249528+00:00,native comparison,load name=wide_pair_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249531+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249536+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249539+00:00,native comparison,compare name=wide_pair_goto input=0 enabled=0 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249543+00:00,native comparison,compare name=wide_pair_goto input=1 enabled=0 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249547+00:00,native comparison,compare name=wide_pair_goto input=19 enabled=0 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249551+00:00,native comparison,compare name=wide_pair_goto input=1024 enabled=0 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249555+00:00,native comparison,compare name=wide_pair_goto input=0 enabled=1 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249559+00:00,native comparison,compare name=wide_pair_goto input=1 enabled=1 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249564+00:00,native comparison,compare name=wide_pair_goto input=19 enabled=1 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249568+00:00,native comparison,compare name=wide_pair_goto input=1024 enabled=1 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249572+00:00,native comparison,normal name=wide_register_group rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249576+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249580+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249583+00:00,native comparison,load name=wide_register_group fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249587+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249591+00:00,native comparison,,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249594+00:00,native comparison,compare name=wide_register_group input=0 enabled=0 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249607+00:00,native comparison,compare name=wide_register_group input=1 enabled=0 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249612+00:00,native comparison,compare name=wide_register_group input=19 enabled=0 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249616+00:00,native comparison,compare name=wide_register_group input=1024 enabled=0 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249620+00:00,native comparison,compare name=wide_register_group input=0 enabled=1 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249625+00:00,native comparison,compare name=wide_register_group input=1 enabled=1 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249630+00:00,native comparison,compare name=wide_register_group input=19 enabled=1 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:04:14.249635+00:00,native comparison,compare name=wide_register_group input=1024 enabled=1 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-kvm
+2026-10-30T10:19:59.867728+00:00,native comparison,normal name=accumulator_choice rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867757+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867762+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867766+00:00,native comparison,load name=accumulator_choice fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867770+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867774+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867778+00:00,native comparison,compare name=accumulator_choice input=0 enabled=0 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867782+00:00,native comparison,compare name=accumulator_choice input=1 enabled=0 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867786+00:00,native comparison,compare name=accumulator_choice input=19 enabled=0 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867790+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=0 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867794+00:00,native comparison,compare name=accumulator_choice input=0 enabled=1 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867798+00:00,native comparison,compare name=accumulator_choice input=1 enabled=1 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867803+00:00,native comparison,compare name=accumulator_choice input=19 enabled=1 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867807+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=1 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867812+00:00,native comparison,normal name=alternative rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867816+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867820+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867823+00:00,native comparison,load name=alternative fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867827+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867831+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867834+00:00,native comparison,compare name=alternative input=0 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867838+00:00,native comparison,compare name=alternative input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867841+00:00,native comparison,compare name=alternative input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867845+00:00,native comparison,compare name=alternative input=1024 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867849+00:00,native comparison,compare name=alternative input=0 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867853+00:00,native comparison,compare name=alternative input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867857+00:00,native comparison,compare name=alternative input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867861+00:00,native comparison,compare name=alternative input=1024 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867889+00:00,native comparison,normal name=atomic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867894+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867898+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867901+00:00,native comparison,load name=atomic fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867905+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867909+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867912+00:00,native comparison,compare name=atomic input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867916+00:00,native comparison,compare name=atomic input=1 enabled=0 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867920+00:00,native comparison,compare name=atomic input=19 enabled=0 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867926+00:00,native comparison,compare name=atomic input=1024 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867930+00:00,native comparison,compare name=atomic input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867934+00:00,native comparison,compare name=atomic input=1 enabled=1 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867938+00:00,native comparison,compare name=atomic input=19 enabled=1 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867942+00:00,native comparison,compare name=atomic input=1024 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867946+00:00,native comparison,normal name=barrier rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867959+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867963+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867966+00:00,native comparison,load name=barrier fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867970+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867974+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867977+00:00,native comparison,compare name=barrier input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.867981+00:00,native comparison,compare name=barrier input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869427+00:00,native comparison,compare name=barrier input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869437+00:00,native comparison,compare name=barrier input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869441+00:00,native comparison,compare name=barrier input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869445+00:00,native comparison,compare name=barrier input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869449+00:00,native comparison,compare name=barrier input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869453+00:00,native comparison,compare name=barrier input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869457+00:00,native comparison,normal name=binding rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869461+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869465+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869469+00:00,native comparison,load name=binding fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869472+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869476+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869479+00:00,native comparison,compare name=binding input=0 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869483+00:00,native comparison,compare name=binding input=1 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869488+00:00,native comparison,compare name=binding input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869492+00:00,native comparison,compare name=binding input=1024 enabled=0 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869496+00:00,native comparison,compare name=binding input=0 enabled=1 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869500+00:00,native comparison,compare name=binding input=1 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869503+00:00,native comparison,compare name=binding input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869508+00:00,native comparison,compare name=binding input=1024 enabled=1 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869512+00:00,native comparison,normal name=constraint_columns rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869516+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869520+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869523+00:00,native comparison,load name=constraint_columns fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869527+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869531+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869534+00:00,native comparison,compare name=constraint_columns input=0 enabled=0 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869538+00:00,native comparison,compare name=constraint_columns input=1 enabled=0 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869542+00:00,native comparison,compare name=constraint_columns input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869546+00:00,native comparison,compare name=constraint_columns input=1024 enabled=0 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869550+00:00,native comparison,compare name=constraint_columns input=0 enabled=1 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869554+00:00,native comparison,compare name=constraint_columns input=1 enabled=1 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869558+00:00,native comparison,compare name=constraint_columns input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869562+00:00,native comparison,compare name=constraint_columns input=1024 enabled=1 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869566+00:00,native comparison,normal name=cpuid rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869570+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869574+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869577+00:00,native comparison,load name=cpuid fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869580+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869584+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869587+00:00,native comparison,compare name=cpuid input=0 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869591+00:00,native comparison,compare name=cpuid input=1 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869595+00:00,native comparison,compare name=cpuid input=19 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869599+00:00,native comparison,compare name=cpuid input=1024 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869609+00:00,native comparison,compare name=cpuid input=0 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869614+00:00,native comparison,compare name=cpuid input=1 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869618+00:00,native comparison,compare name=cpuid input=19 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869621+00:00,native comparison,compare name=cpuid input=1024 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869637+00:00,native comparison,normal name=exception rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869642+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869646+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869649+00:00,native comparison,load name=exception fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869652+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869656+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869659+00:00,native comparison,compare name=exception input=0 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869663+00:00,native comparison,compare name=exception input=1 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869667+00:00,native comparison,compare name=exception input=19 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869671+00:00,native comparison,compare name=exception input=1024 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869675+00:00,native comparison,compare name=exception input=0 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869679+00:00,native comparison,compare name=exception input=1 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869683+00:00,native comparison,compare name=exception input=19 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869687+00:00,native comparison,compare name=exception input=1024 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869691+00:00,native comparison,normal name=fixed_high_aliases rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869696+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869699+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869702+00:00,native comparison,load name=fixed_high_aliases fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869706+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869710+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869713+00:00,native comparison,compare name=fixed_high_aliases input=0 enabled=0 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869717+00:00,native comparison,compare name=fixed_high_aliases input=1 enabled=0 native=1275594244 actual=1275594244 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869721+00:00,native comparison,compare name=fixed_high_aliases input=19 enabled=0 native=1578768406 actual=1578768406 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869725+00:00,native comparison,compare name=fixed_high_aliases input=1024 enabled=0 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869729+00:00,native comparison,compare name=fixed_high_aliases input=0 enabled=1 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869736+00:00,native comparison,compare name=fixed_high_aliases input=1 enabled=1 native=1275594244 actual=1275594244 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869740+00:00,native comparison,compare name=fixed_high_aliases input=19 enabled=1 native=1578768406 actual=1578768406 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869744+00:00,native comparison,compare name=fixed_high_aliases input=1024 enabled=1 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869748+00:00,native comparison,normal name=flag_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869752+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869756+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869759+00:00,native comparison,load name=flag_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869763+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869767+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869770+00:00,native comparison,compare name=flag_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869773+00:00,native comparison,compare name=flag_goto input=1 enabled=0 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869777+00:00,native comparison,compare name=flag_goto input=19 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869781+00:00,native comparison,compare name=flag_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869785+00:00,native comparison,compare name=flag_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869789+00:00,native comparison,compare name=flag_goto input=1 enabled=1 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869793+00:00,native comparison,compare name=flag_goto input=19 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869797+00:00,native comparison,compare name=flag_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869800+00:00,native comparison,normal name=high_byte rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869805+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869808+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869811+00:00,native comparison,load name=high_byte fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869815+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869819+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869829+00:00,native comparison,compare name=high_byte input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869833+00:00,native comparison,compare name=high_byte input=1 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869837+00:00,native comparison,compare name=high_byte input=19 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869841+00:00,native comparison,compare name=high_byte input=1024 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869845+00:00,native comparison,compare name=high_byte input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869849+00:00,native comparison,compare name=high_byte input=1 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869853+00:00,native comparison,compare name=high_byte input=19 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869856+00:00,native comparison,compare name=high_byte input=1024 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869860+00:00,native comparison,normal name=irq rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869876+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869880+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869883+00:00,native comparison,load name=irq fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869887+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869891+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869894+00:00,native comparison,compare name=irq input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869897+00:00,native comparison,compare name=irq input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869901+00:00,native comparison,compare name=irq input=19 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869905+00:00,native comparison,compare name=irq input=1024 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869909+00:00,native comparison,compare name=irq input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869912+00:00,native comparison,compare name=irq input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869916+00:00,native comparison,compare name=irq input=19 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869920+00:00,native comparison,compare name=irq input=1024 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869924+00:00,native comparison,normal name=legacy_registers rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869928+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869932+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869935+00:00,native comparison,load name=legacy_registers fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869938+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869942+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869945+00:00,native comparison,compare name=legacy_registers input=0 enabled=0 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869958+00:00,native comparison,compare name=legacy_registers input=1 enabled=0 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869962+00:00,native comparison,compare name=legacy_registers input=19 enabled=0 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869966+00:00,native comparison,compare name=legacy_registers input=1024 enabled=0 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869970+00:00,native comparison,compare name=legacy_registers input=0 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869974+00:00,native comparison,compare name=legacy_registers input=1 enabled=1 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869977+00:00,native comparison,compare name=legacy_registers input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869981+00:00,native comparison,compare name=legacy_registers input=1024 enabled=1 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869985+00:00,native comparison,normal name=memory_high rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869990+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869993+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.869996+00:00,native comparison,load name=memory_high fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870000+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870004+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870007+00:00,native comparison,compare name=memory_high input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870011+00:00,native comparison,compare name=memory_high input=1 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870015+00:00,native comparison,compare name=memory_high input=19 enabled=0 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870018+00:00,native comparison,compare name=memory_high input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870022+00:00,native comparison,compare name=memory_high input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870026+00:00,native comparison,compare name=memory_high input=1 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870030+00:00,native comparison,compare name=memory_high input=19 enabled=1 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870044+00:00,native comparison,compare name=memory_high input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870049+00:00,native comparison,normal name=msr rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870053+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870057+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870060+00:00,native comparison,load name=msr fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870063+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870067+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870070+00:00,native comparison,compare name=msr input=0 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870074+00:00,native comparison,compare name=msr input=1 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870078+00:00,native comparison,compare name=msr input=19 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870082+00:00,native comparison,compare name=msr input=1024 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870086+00:00,native comparison,compare name=msr input=0 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870090+00:00,native comparison,compare name=msr input=1 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870093+00:00,native comparison,compare name=msr input=19 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870097+00:00,native comparison,compare name=msr input=1024 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870101+00:00,native comparison,normal name=register_map rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870105+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870109+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870112+00:00,native comparison,load name=register_map fd=6 frame=8 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870116+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870119+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870122+00:00,native comparison,compare name=register_map input=0 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870126+00:00,native comparison,compare name=register_map input=1 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870130+00:00,native comparison,compare name=register_map input=19 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870134+00:00,native comparison,compare name=register_map input=1024 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870138+00:00,native comparison,compare name=register_map input=0 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870142+00:00,native comparison,compare name=register_map input=1 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870146+00:00,native comparison,compare name=register_map input=19 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870150+00:00,native comparison,compare name=register_map input=1024 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870154+00:00,native comparison,normal name=scratch_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870158+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870162+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870165+00:00,native comparison,load name=scratch_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870168+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870172+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870175+00:00,native comparison,compare name=scratch_goto input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870179+00:00,native comparison,compare name=scratch_goto input=1 enabled=0 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870183+00:00,native comparison,compare name=scratch_goto input=19 enabled=0 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870187+00:00,native comparison,compare name=scratch_goto input=1024 enabled=0 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870191+00:00,native comparison,compare name=scratch_goto input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870194+00:00,native comparison,compare name=scratch_goto input=1 enabled=1 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870198+00:00,native comparison,compare name=scratch_goto input=19 enabled=1 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870202+00:00,native comparison,compare name=scratch_goto input=1024 enabled=1 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870206+00:00,native comparison,normal name=sections rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870210+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870214+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870217+00:00,native comparison,load name=sections fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870221+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870225+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870228+00:00,native comparison,compare name=sections input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870238+00:00,native comparison,compare name=sections input=1 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870243+00:00,native comparison,compare name=sections input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870246+00:00,native comparison,compare name=sections input=1024 enabled=0 native=1028 actual=1028 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870251+00:00,native comparison,compare name=sections input=0 enabled=1 native=5 actual=5 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870254+00:00,native comparison,compare name=sections input=1 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870258+00:00,native comparison,compare name=sections input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870262+00:00,native comparison,compare name=sections input=1024 enabled=1 native=1032 actual=1032 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870266+00:00,native comparison,normal name=static_key rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870270+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870274+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870277+00:00,native comparison,load name=static_key fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870281+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870285+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870288+00:00,native comparison,compare name=static_key input=0 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870292+00:00,native comparison,compare name=static_key input=1 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870295+00:00,native comparison,compare name=static_key input=19 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870299+00:00,native comparison,compare name=static_key input=1024 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870303+00:00,native comparison,compare name=static_key input=0 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870307+00:00,native comparison,compare name=static_key input=1 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870311+00:00,native comparison,compare name=static_key input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870315+00:00,native comparison,compare name=static_key input=1024 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870319+00:00,native comparison,normal name=wide_accumulator_pair rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870323+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870327+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870330+00:00,native comparison,load name=wide_accumulator_pair fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870333+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870337+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870340+00:00,native comparison,compare name=wide_accumulator_pair input=0 enabled=0 native=1985229329 actual=1985229329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870344+00:00,native comparison,compare name=wide_accumulator_pair input=1 enabled=0 native=1923030427 actual=1923030427 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870348+00:00,native comparison,compare name=wide_accumulator_pair input=19 enabled=0 native=2156782063 actual=2156782063 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870353+00:00,native comparison,compare name=wide_accumulator_pair input=1024 enabled=0 native=2719255309 actual=2719255309 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870357+00:00,native comparison,compare name=wide_accumulator_pair input=0 enabled=1 native=1985229329 actual=1985229329 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870361+00:00,native comparison,compare name=wide_accumulator_pair input=1 enabled=1 native=1923030427 actual=1923030427 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870365+00:00,native comparison,compare name=wide_accumulator_pair input=19 enabled=1 native=2156782063 actual=2156782063 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870369+00:00,native comparison,compare name=wide_accumulator_pair input=1024 enabled=1 native=2719255309 actual=2719255309 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870373+00:00,native comparison,normal name=wide_pair_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870377+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870381+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870384+00:00,native comparison,load name=wide_pair_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870388+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870392+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870395+00:00,native comparison,compare name=wide_pair_goto input=0 enabled=0 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870399+00:00,native comparison,compare name=wide_pair_goto input=1 enabled=0 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870403+00:00,native comparison,compare name=wide_pair_goto input=19 enabled=0 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870407+00:00,native comparison,compare name=wide_pair_goto input=1024 enabled=0 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870411+00:00,native comparison,compare name=wide_pair_goto input=0 enabled=1 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870414+00:00,native comparison,compare name=wide_pair_goto input=1 enabled=1 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870426+00:00,native comparison,compare name=wide_pair_goto input=19 enabled=1 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870430+00:00,native comparison,compare name=wide_pair_goto input=1024 enabled=1 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870434+00:00,native comparison,normal name=wide_register_group rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870439+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870442+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870446+00:00,native comparison,load name=wide_register_group fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870450+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870455+00:00,native comparison,,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870459+00:00,native comparison,compare name=wide_register_group input=0 enabled=0 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870464+00:00,native comparison,compare name=wide_register_group input=1 enabled=0 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870469+00:00,native comparison,compare name=wide_register_group input=19 enabled=0 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870474+00:00,native comparison,compare name=wide_register_group input=1024 enabled=0 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870479+00:00,native comparison,compare name=wide_register_group input=0 enabled=1 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870484+00:00,native comparison,compare name=wide_register_group input=1 enabled=1 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870488+00:00,native comparison,compare name=wide_register_group input=19 enabled=1 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:19:59.870493+00:00,native comparison,compare name=wide_register_group input=1024 enabled=1 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/wide-pair-patch-kvm
+2026-10-30T10:24:06.426926+00:00,wide accumulator baseline,Native Clang accepts; old producer rejects multi-register operand with ordinary body error,results/asm/wide-pair-before.json
+2026-10-30T10:24:06.426926+00:00,wide accumulator ordering diagnostic,Width-only build reverses word roles for high-only result; fixed class reads RDX as the high word,results/asm/wide-pair-word-order.json
+2026-10-30T10:24:06.426926+00:00,wide integer object controls,PASS: all register parts recorded; accumulator low/high and tied input roles fixed; general groups and scalar alternatives retained,results/asm/wide-pair-patch-unit.log
+2026-10-30T10:24:06.426926+00:00,wide integer final KVM,"PASS: complete shared-C native comparison, wide product words, read/write pair on both goto paths, memory, saved registers, IRQ and retirement",results/asm/wide-pair-patch-kvm/run/
+2026-10-30T10:24:06.426926+00:00,larger native C input probe,Excluded: native compiler rejects the asm input type; no backend gain or execution evidence,results/asm/wide-generic-256-native.json

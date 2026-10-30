@@ -93,7 +93,7 @@
 
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
-@@ -0,0 +1,637 @@
+@@ -0,0 +1,646 @@
 +//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
 +// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -313,12 +313,15 @@
 +      Input=Call.getArgOperand(Argument++);Ty=Input->getType();
 +    }
 +    unsigned Width=C.isIndirect?64:typeWidth(Ty);
-+    if (Width>64) fail("operand needs multiple general registers");
 +    Widths.push_back(Width);
 +    unsigned Property=(C.Type==InlineAsm::isOutput?2:1) | (C.hasMatchingInput()?5:0) | (C.isEarlyClobber?8:0) | (C.isIndirect?16:0);
 +    auto Choice=selectCode(C,Input);
 +    if (!Choice) fail("no viable operand constraint");
 +    Code=*Choice;
++    if (Code=="A" && Width==128) {
++      Property|=32;
++      if (C.Type==InlineAsm::isOutput) FixedOutputs|=(1u<<0)|(1u<<2);
++    }
 +    std::string Selected;int Physical=-1;
 +    if (Code.starts_with("{@cc") && Code.ends_with("}")) {
 +      StringRef CC=Code.drop_front(4).drop_back();
@@ -612,7 +615,13 @@
 +    if (MO.isMBB() || MO.isBlockAddress()) {label(MO);continue;}
 +    if (!MO.isReg()) continue;
 +    unsigned Flags=(*Properties)[N].getAsInteger().value_or(0);
-+    Bindings.push_back({N,regNumber(MO,TRI),unsigned((*Widths)[N].getAsInteger().value_or(64)),Flags});
++    unsigned Width=(*Widths)[N].getAsInteger().value_or(64);
++    unsigned Parts=O.Flag.isMemKind()?1:O.Count;
++    for (unsigned Part=0;Part<Parts;++Part) {
++      unsigned Bits=std::min(Width,64u);
++      Bindings.push_back({N,regNumber(MI.getOperand(O.Begin+Part),TRI),Bits,Flags});
++      Width-=Bits;
++    }
 +  }
 +  auto expand=[&](StringRef Template) {
 +    std::string Selected=selectVariant(Template,Intel),Body;
@@ -810,11 +819,17 @@
      case 'w':
        return C_RegisterClass;
      }
-@@ -267,6 +270,12 @@
+@@ -267,6 +270,18 @@
      switch (Constraint[0]) {
      case 'r': // GENERAL_REGS
        return std::make_pair(0U, &BPF::GPRRegClass);
 +    case 'A':
++      // A wide x86 accumulator value uses RAX:RDX in low-to-high order.
++      // A virtual register class would permit swapping its two words.
++      if (VT == MVT::i128)
++        return std::make_pair(BPF::R0, &BPF::NativeAccumulatorRegClass);
++      if (VT.getSizeInBits() > 128)
++        return std::make_pair(0U, static_cast<const TargetRegisterClass *>(nullptr));
 +      return std::make_pair(0U, &BPF::NativeAccumulatorRegClass);
 +    case 'Q':
 +      return std::make_pair(0U, &BPF::NativeHighByteRegClass);

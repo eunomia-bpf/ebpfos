@@ -10,7 +10,8 @@ extern struct static_key_false inlineasm_codegen_key;
 #define INLINEASM_CASE_LIST(X) \
 	X(binding) X(register_map) X(scratch_goto) X(flag_goto) X(memory_high) X(atomic) \
 	X(barrier) X(irq) X(cpuid) X(msr) X(static_key) X(alternative) X(sections) X(exception) \
-	X(constraint_columns) X(high_byte) X(legacy_registers) X(accumulator_choice) X(fixed_high_aliases)
+	X(constraint_columns) X(high_byte) X(legacy_registers) X(accumulator_choice) X(fixed_high_aliases) \
+	X(wide_accumulator_pair) X(wide_pair_goto) X(wide_register_group)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(void *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -70,6 +71,40 @@ INLINEASM_FN inlineasm_case_memory_high(void *context)
 	unsigned long result;
 	asm volatile("movq %H1,%0" : "=r"(result) : "m"(input->words));
 	return result;
+}
+INLINEASM_FN inlineasm_case_wide_accumulator_pair(void *context)
+{
+	struct inlineasm_input *input = context;
+	unsigned __int128 product;
+	asm volatile("mulq %2" : "=A"(product)
+		: "a"(input->value + 1), "r"(0xfedcba9876543211UL) : "cc");
+	input->words[0] = product;
+	input->words[1] = product >> 64;
+	return input->words[0] ^ input->words[1] * 0x9e3779b9UL;
+}
+INLINEASM_FN inlineasm_case_wide_pair_goto(void *context)
+{
+	struct inlineasm_input *input = context;
+	unsigned __int128 value = (unsigned __int128)(input->value & 1) << 64 | input->words[1];
+	unsigned long tag = 0;
+	asm goto("xchgq %%rax,%%rdx; testq %%rax,%%rax; jnz %l[nonzero]"
+		: "+A"(value) : : "cc" : nonzero);
+	goto capture;
+nonzero:
+	tag = 1UL << 30;
+capture:
+	input->words[0] = value;
+	input->words[1] = value >> 64;
+	return (input->words[0] + 3 * input->words[1]) ^ tag;
+}
+INLINEASM_FN inlineasm_case_wide_register_group(void *context)
+{
+	struct inlineasm_input *input = context;
+	unsigned __int128 value = (unsigned __int128)input->words[1] << 64 | input->value;
+	asm volatile("addq $7,%0" : "+r"(value) : : "cc");
+	input->words[0] = value;
+	input->words[1] = value >> 64;
+	return input->words[0] ^ input->words[1] * 5;
 }
 INLINEASM_FN inlineasm_case_constraint_columns(void *context)
 {

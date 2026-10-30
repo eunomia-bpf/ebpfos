@@ -16,6 +16,15 @@ flag outputs and both goto paths pass the native KVM comparison in
 unusable; its failed run and disassembly remain in the report. No JIT or wire
 format change is needed.
 
+Wide integers use LLVM's legalized register groups, with one binding row per
+word. A 128-bit `A` operand uses the existing class in fixed RAX/RDX order;
+scalar `A` keeps its previous alternatives. This avoids the word-role reversal
+seen when the old width refusal alone was removed. Low-only/high-only unit
+controls and the complete KVM comparison pass in
+`results/asm/wide-pair-patch-kvm/`, including multiplication, read/write pair
+goto paths and general wide registers. The JIT and binary record layout are
+unchanged.
+
 The version-1 [format](../../../runtime/link/native-sequence.md) is unchanged.
 The x86 JIT and AOT exporter use the existing register mapping and shared Linux
 section handling. Final native/AOT links place unmatched allocated sections
@@ -30,7 +39,7 @@ is `tools/componentizer/whole_kernel/native_sequence_kvm.py`. The JIT/AOT driver
 is `tools/aot/native_sequence_probe.py`.
 
 Full repository tests and publication are recorded in the [PoC](analysis.md).
-MEASURE alone measures the configured image. Unsupported LLVM integer-ABI forms,
+MEASURE alone measures the configured image. Unsupported register classes,
 JIT relocation/frame forms and the dynamic section allocator's CONFIG_MODULES
 requirement remain actual compiler/JIT limits; no tool screens functions ahead
 of those decisions. Such failures retain the original whole function.

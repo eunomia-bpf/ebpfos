@@ -60,6 +60,15 @@ flag, scratch or result copies can overwrite another byte in the same register.
 The call's values, metadata, operand bundles and goto successors are retained.
 The JIT and record format are unchanged, with no added helper call or check.
 
+Wide integer operands now use LLVM's ordinary legalized register groups instead
+of the producer's scalar-width refusal. Every register part has a binding row,
+in low-to-high order. A 128-bit x86 `A` operand binds the existing accumulator
+class to RAX followed by RDX; scalar `A` still permits either register. Merely
+removing the old width refusal is insufficient: a diagnostic build can assign
+the words in reverse order, so a high-word-only result reads the low product.
+The fixed pair uses LLVM's existing physical-register constraint machinery;
+there is no runtime word swap, helper or added call.
+
 Expected native-assembly rejections now use LLVM normal fatal-error reporting.
 The existing codegen driver retains their full diagnostic and returns its
 body-emission status to the shared emitter. The caller removes partial
@@ -107,6 +116,10 @@ without requiring a symbol table. This rule covers native and compiled inputs.
 | Explicit high/low alias regression | Old record uses the wrong low-byte ADD; repaired record preserves the native high-byte ADD | `results/asm/fixed-high-code-comparison.json` |
 | High-byte register groups together and high-byte/flag goto exits | Object controls pass; AT&T and Intel bytes agree and both goto exits capture their results | `results/asm/fixed-high-final-unit.log` |
 | Shared C: fixed high/low aliases, flag outputs and both goto paths | Matches native in KVM, including complete memory, saved registers and IRQ state | `results/asm/fixed-high-kvm-reuse/run/` |
+| Native-valid wide accumulator source | Native Clang accepts it; old BPF producer rejects the multi-register operand | `results/asm/wide-pair-before.json` |
+| Width-only diagnostic build versus fixed pair | Diagnostic build reverses word roles for a high-only result; fixed pair reads RDX correctly | `results/asm/wide-pair-word-order.json` |
+| Wide output/input bindings and low-only/high-only results | Pass, including existing scalar accumulator choices | `results/asm/wide-pair-patch-unit.log` |
+| Shared C: wide multiplication, read/write pair with goto and general wide registers | Matches native in KVM; both words in memory, branch paths, saved registers, IRQ state and retirement pass | `results/asm/wide-pair-patch-kvm/run/` |
 | Affected compiler, saved-metadata CLI and no-padding layout controls | Pass against current shared sources | `results/asm/shared-compiler-retry.log`, `frontier-import-retry.log`, `epoch-no-padding-retry.log` |
 | Full `make test` | Failed on shared libbpf builds and integration regressions; full retry invoked, no pass claimed | `results/asm/make-test-continue.log`, `make-test-repaired.log` |
 
@@ -159,7 +172,15 @@ The program bodies are trusted eBPF. MEASURE alone measures the configured image
 this report makes no coverage claim.
 
 The backend still diagnoses operand forms outside its integer register ABI,
-including multi-register values. The JIT can reject unsupported relocations,
+including vector and floating-point register classes. LLVM decides whether it
+can assign a register group; the native accumulator pair has its architectural
+RAX/RDX shape. The focused wide controls use native-accepted 128-bit integers.
+A larger `_BitInt(256)` C probe was rejected by native Clang itself and receives
+no backend gain or execution credit (`wide-generic-256-native.json`). The driver
+compares the raw-tracepoint return value and the complete input object; storing
+both wide result words in that object checks them without return truncation.
+This is not execution evidence for every wide global-function calling convention.
+The JIT can reject unsupported relocations,
 frame contracts or architectures. Runtime section allocation currently needs
 `CONFIG_MODULES`; align-stack statements need a native frame contract. Such
 failures are actual compiler/JIT decisions and retain the whole function.
@@ -180,6 +201,8 @@ The storage-fault recovery rebuilt the producer from its intact pinned cache;
 that shared-C native/JIT run passes in `results/asm/backend-outcomes-kvm/`.
 The subsequent fixed high-byte alias rule passes focused object controls and
 the complete corrected comparison in `results/asm/fixed-high-kvm-reuse/`.
+Wide integer bindings and ordered accumulator pairs pass focused object controls
+and the rebuilt-patch native comparison in `results/asm/wide-pair-patch-kvm/`.
 The [backend-outcome PoC](../c5-backend-outcomes/analysis.md) also records the
 repaired ordinary rejection of unsupported custom operations.
 

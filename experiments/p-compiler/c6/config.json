@@ -9,16 +9,16 @@
   "kernel_inputs": "/workspaces/asm-inputs/transport",
   "raw": "results/asm",
   "coverage": "MEASURE alone owns whole-image measurement; COMPILER reports focused mechanism controls.",
-  "status": "Generic high-byte alias binding, scalar register classes, coordinated operands and existing compiler/JIT/AOT controls pass focused unit and real KVM checks. Corrected complete shared-C comparison passes with the rebuilt producer. Central full-suite checks belong to the coordinator; MEASURE owns whole-image acceptance.",
+  "status": "Integer register groups and fixed accumulator pairs now pass focused low/high-word controls and real KVM native comparisons, alongside prior generic asm bindings and compiler/JIT/AOT controls. Coordinator owns central full-suite checks; MEASURE owns image acceptance.",
   "shared_source": "runtime/tests/fixtures/inlineasm_cases.h",
   "unit_environment": {
     "WK_NATIVE_SEQUENCE_CODEGEN": "/workspaces/asm-inputs/build/bpf-codegen"
   },
-  "unit_raw": "results/asm/fixed-high-final-unit.log",
+  "unit_raw": "results/asm/wide-pair-patch-unit.log",
   "kernel_identity": "Linux 7.1.8+ #3 SMP PREEMPT Fri Oct 30 01:25:40 UTC 2026 x86_64; modified ASMJIT guest, not claimed as a clean source snapshot",
   "kernel_config": "/workspaces/asmjit-inputs/kernel.config",
   "guest": "KVM, host CPU, 4 vCPUs, 2048 MiB, noapic",
-  "kvm_raw": "results/asm/fixed-high-kvm-reuse",
+  "kvm_raw": "results/asm/wide-pair-patch-kvm",
   "kvm_command": [
     "python3",
     "-m",
@@ -34,7 +34,7 @@
     "--work",
     "/workspaces/asm-inputs/build/kvm-control",
     "--output",
-    "results/asm/fixed-high-kvm-reuse",
+    "results/asm/wide-pair-patch-kvm",
     "--csv",
     "experiments/p-compiler/c6/results.csv"
   ],
@@ -92,5 +92,11 @@
     "results/asm/fixed-high-fixture-native.log",
     "results/asm/fixed-high-kvm",
     "results/asm/fixed-high-native-disasm.log"
-  ]
+  ],
+  "wide_integer_rule": "Use LLVM legalized register groups and serialize every part in low-to-high order. Bind 128-bit A to the existing fixed RAX/RDX pair; scalar A alternatives remain unchanged. No runtime shuffle, helper, JIT or record-layout change.",
+  "wide_integer_before": "results/asm/wide-pair-before.json",
+  "wide_integer_word_order": "results/asm/wide-pair-word-order.json",
+  "wide_integer_build_raw": "results/asm/wide-pair-patch-build.log",
+  "wide_integer_scope": "Native-accepted 128-bit C controls: MUL outputs with full-word stores, read/write pair on both goto paths, and general wide register groups. Raw-tracepoint return plus complete context memory compared. No wide global-call ABI or image coverage claim.",
+  "wide_integer_excluded_probe": "results/asm/wide-generic-256-native.json: native Clang rejects the asm input type; no execution credit."
 }

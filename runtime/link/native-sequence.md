@@ -34,7 +34,10 @@ Records are contiguous, padded to eight bytes, and start with this 64-byte heade
 
 An operand binding is eight bytes: `u16 operand, u8 bpf_reg, u8 width,
 u16 flags, u16 reserved`. `operand` is its LLVM inline-asm operand number;
-width is in bits. Flags are input=1, output=2, tied=4, early-clobber=8,
+width is in bits. A legalized multi-register integer has one row per register
+part, ordered from its low word to its high word, repeating the operand number;
+width describes that part. An indirect memory operand binds its address register.
+Flags are input=1, output=2, tied=4, early-clobber=8,
 address=16, fixed-register=32. A tied operand can have both input and output.
 Immediate and symbol operands are already assembled and have no binding row.
 BPF masks use register numbers as bit positions. The mapping is

@@ -97,7 +97,9 @@ def test_backend_native_sequences(tmp_path):
                          'high_byte', 'legacy_registers', 'fixed_high_registers',
                          'fixed_high_flag_goto',
                          'fixed_high_registers_intel',
-                         'accumulator_choice64', 'accumulator_choice32'}
+                         'accumulator_choice64', 'accumulator_choice32',
+                         'accumulator_pair_low', 'accumulator_pair_high',
+                         'accumulator_pair_input', 'wide_general_registers'}
     text = lambda name: rows[name]['sections']['.text'].data
     for name in ('constraint_column_register', 'constraint_column_range'):
         # An invalid immediate in the first column selects the second column
@@ -113,6 +115,18 @@ def test_backend_native_sequences(tmp_path):
     for name, register in [('accumulator_choice64', 3), ('accumulator_choice32', 0)]:
         assert len(rows[name]['bindings']) == 2
         assert all(binding[1] == register for binding in rows[name]['bindings'])
+    for name in ('accumulator_pair_low', 'accumulator_pair_high'):
+        # Returning only the high word must not swap the pair during RA.
+        assert [binding[:4] for binding in rows[name]['bindings'][:2]] == [
+            (0, 0, 64, 34), (0, 3, 64, 34)]
+        assert rows[name]['header'][12:14] == (9, 5)
+    assert [binding[:4] for binding in rows['accumulator_pair_input']['bindings']] == [
+        (0, 0, 64, 39), (0, 3, 64, 39), (1, 0, 64, 5), (1, 3, 64, 5)]
+    group = rows['wide_general_registers']['bindings']
+    assert [binding[0] for binding in group] == [0, 0, 1, 1]
+    assert all(binding[2] == 64 for binding in group)
+    assert group[0][1] == group[2][1] and group[1][1] == group[3][1]
+    assert group[0][1] != group[1][1]
     for name, permitted in [('high_byte', {0, 3, 4, 6}),
                             ('legacy_registers', {0, 1, 2, 3, 4, 6})]:
         assert len(rows[name]['bindings']) == 2
