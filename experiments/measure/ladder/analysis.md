@@ -348,6 +348,15 @@ definition stage with no new guest execution claim. BPF capture now runs in
 its own build directory. The original isolation/BPF resolved configurations
 are identical; this does not establish distinct completed configurations.
 
+The [fresh BPF recipe definition stage](../rungs/05-bpf/build-stages/analysis.md)
+has also completed. Native build time was1097.598743095994seconds; its ELF
+reader took4.578617475926876seconds. The command retained every supplied
+source-module table, the native ELF denominator and per-definition rows.
+Later fields remain unknown, and no new guest execution is claimed. This
+recipe uses the same resolved configuration as isolation, so it supplies no
+claim of a distinct completed configuration. The full native capture is now
+active in the final rung's separate build directory.
+
 IMAGE corrected the shared ladder exporter path in88baf26254 to the actual
 `exporter/image_export` executable. The current controller read its recipe
 before that commit and keeps its original argument; the next normal command
@@ -411,7 +420,7 @@ verifier safety proof. Incomplete whole-source compiler receipts stay unknown.
 
 Conclusion: completed native, compilation, admission, boot and live stages are
 published through the existing command as evidence becomes available. The
-fresh native/source captures are complete through the isolation rung;
+fresh native/source captures are complete through the BPF recipe;
 remaining captures, all-rung compilation/verification and ordered full-source
 boots remain open. Runtime totals await the missing workload-stderr evidence.
 No compiler, verifier, JIT, link or runtime mechanism is changed here.
