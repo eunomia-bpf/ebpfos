@@ -225,7 +225,6 @@ def scoped(revision, parent, raw, build, kernel_build=None):
     runner.ROOT = ROOT
     from cache import Cache
     from compiled_calls import retain
-    from reachability import Reachability
     from report import refresh_preparation_failures, enrich_compiler_failures, cause, complete_functions
     identity = read(parent/'identity.json.gz')
     runner.configure_image(argparse.Namespace(kernel_build=kernel_build or identity['kernel_build']),
@@ -247,10 +246,6 @@ def scoped(revision, parent, raw, build, kernel_build=None):
         if rc: raise RuntimeError(text)
         inventory = list(csv.DictReader((build/'inventory/functions-0.tsv').open(),delimiter='\t'))
         runner.packed(raw/'functions.tsv.gz',(build/'inventory/functions-0.tsv').read_bytes())
-        from native_dependencies import native_rows
-        selected = source_closure({x['function']:x for x in inventory})
-        rows.update({index:row for index,row in native_rows(inventory).items()
-                     if row['function'] in selected})
         for _ in range(len(inventory)+1):
             graph = {x['function']:x for x in inventory}
             needed = source_closure(graph)
@@ -282,15 +277,12 @@ def scoped(revision, parent, raw, build, kernel_build=None):
         configure_names(line.split('\t') for line in names.splitlines())
         from field_metadata import generate as generate_field_metadata
         generate_field_metadata(runner,build,raw,prepared)
-        reach = Reachability(graph); by_name={x['function']:x for x in rows.values()}; load=[]
-        for name,row in by_name.items():
-            if not row['compiled']: continue
-            members, externals, indirect = reach(name)
-            missing=sorted(n for n in members if n not in by_name or not by_name[n]['compiled'])+sorted(externals)
-            if missing or indirect:
-                row.update(verification='dependency not compiled',dependency_status='dependency not compiled',blocking_callees=missing,verifier_class='uncompiled_callee',verifier_message=', '.join(missing) or 'unresolved indirect call')
-            else: load.append(row['id'])
-        # Only closed real-body preparations reach libbpf. No placeholder roots.
+        by_name={x['function']:x for x in rows.values()}
+        # Source edges can disappear during compilation, and an indirect call
+        # can already have a real typed callx implementation. The shared
+        # assembler retains actual compiled providers and unresolved imports;
+        # the compiler and libbpf/kernel decide the resulting object.
+        load=[row['id'] for row in by_name.values() if row['compiled']]
         runner.assemble_all(build,raw,prepared,inventory,rows,2,indices=load)
         refresh_preparation_failures(raw,list(rows.values()))
         ready=[i for i in load if rows[i]['verification']=='ready']

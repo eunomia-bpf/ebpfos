@@ -67,7 +67,7 @@ def retain(runner, build, run, inventory, rows):
         # native body. The compiled-callee census must retain these edges as
         # eBPF obligations, even when a declaration appears in .ksyms.
         joined = join(original, calls, native_calls, allow_native=bool(
-            getattr(runner, 'NATIVE_SET', None) or getattr(runner, 'NATIVE_UNITS', None)))
+            getattr(runner, 'NATIVE_SET', None)))
         output = io.StringIO()
         writer = csv.DictWriter(output, fieldnames=list(original[0]), delimiter='\t',
                                 lineterminator='\n')

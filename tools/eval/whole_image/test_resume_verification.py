@@ -164,10 +164,7 @@ class NativeAuxiliaryRecovery(unittest.TestCase):
             auxiliary = recover_auxiliary(raw, [],
                 [dict(id='7',function='apic_alias',native_entry='__SCT__apic_call_read')],
                 refresh=False)
-        self.assertEqual(len(auxiliary),1)
-        self.assertFalse(auxiliary[0]['compiled'])
-        self.assertFalse(auxiliary[0]['admitted'])
-        self.assertEqual(auxiliary[0]['own_body_verdict'],'native')
+        self.assertEqual(auxiliary, [])
 
 
 class PreparationInputRecovery(unittest.TestCase):

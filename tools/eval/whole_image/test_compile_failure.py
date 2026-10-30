@@ -33,7 +33,7 @@ def lower(build,source,folder,logs):
    time.sleep(.01)
   raise CacheCapacityError('offline cache capacity reached')
  return 'codegen','ordinary unsupported source',None
-with patch('scratch.unit_directory',return_value=work),patch('native_dependencies.native_rows',return_value={}),patch.object(run,'lower',side_effect=lower):
+with patch('scratch.unit_directory',return_value=work),patch.object(run,'lower',side_effect=lower):
  try:
   rows=run.compile_all(root,root/'results',root/'prepared.bc',[{'id':i,'function':'f'+str(i)}for i in range(8)],2,None)
  except CacheCapacityError as error:

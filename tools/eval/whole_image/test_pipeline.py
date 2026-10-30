@@ -32,16 +32,14 @@ class PipelineRecovery(unittest.TestCase):
                  patch.object(run, 'cached_command', side_effect=compile_command):
                 run.build_all(root/'build', root/'raw', jobs=2)
         with patch.object(run, 'FROZEN_STAGES', None), \
-             patch.object(run, 'NATIVE_SET', None), \
-             patch.object(run, 'NATIVE_UNITS', None):
+             patch.object(run, 'NATIVE_SET', None):
             for _, libraries, _ in run.stages(None, None, None):
                 for library in libraries:
                     self.assertIn(library+'.so', built)
 
     def test_native_retry_follows_initializer_retirement(self):
-        # Module cuts provide their own per-function subsets and do not use
-        # NativeUnits. The registered native set still needs the late retry.
-        with patch.object(run,'FROZEN_STAGES',None),patch.object(run,'NATIVE_SET',Path('/set.def')),patch.object(run,'NATIVE_UNITS',None):
+        # The registered native call boundary still needs its late retry.
+        with patch.object(run,'FROZEN_STAGES',None),patch.object(run,'NATIVE_SET',Path('/set.def')):
             stages=run.stages(None,None,None)
         self.assertEqual(stages[-1],('native-reconcile',['types'],'ebpfos-native-reconcile,verify'))
         # Native entry restoration can change a body's public verifier
@@ -49,30 +47,9 @@ class PipelineRecovery(unittest.TestCase):
         # Keep that explicit entry-link operation out of own-body admission.
         self.assertNotIn('native-register-arguments',[s[0] for s in stages])
         self.assertLess([s[0] for s in stages].index('kernel-globals'),len(stages)-1)
-        with patch.object(run,'FROZEN_STAGES',None),patch.object(run,'NATIVE_SET',None),patch.object(run,'NATIVE_UNITS',None):
+        with patch.object(run,'FROZEN_STAGES',None),patch.object(run,'NATIVE_SET',None):
             self.assertNotIn('native-reconcile',[s[0] for s in run.stages(None,None,None)])
 
-    def test_native_graph_observes_late_checked_import(self):
-        from per_function_native import NativeUnits
-        boundary=NativeUnits.__new__(NativeUnits)
-        boundary.names={7:'caller'};boundary.local=SimpleNamespace(graph=None)
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp)
-            def inventory(build,output,directory,log,kind):
-                directory.mkdir(exist_ok=True)
-                callee={'early.bc':'bound','late.bc':'registered'}[output.name]
-                native='' if callee=='bound' else callee
-                (directory/'functions-0.tsv').write_text(
-                    'function\tcallees\tnative_callees\tnative_entry\n'+
-                    f'caller\t{callee}\t{native}\t\n')
-                return 0,''
-            runner=SimpleNamespace(inventory_table=inventory,packed=lambda *args:None)
-            completed=boundary.capture_graph(runner,root,root,root/'7')
-            completed('native-boundary',root/'early.bc')
-            self.assertEqual(boundary.local.graph['callees'],'bound')
-            completed('native-reconcile',root/'late.bc')
-            self.assertEqual(boundary.local.graph['native_callees'],'registered')
-            self.assertEqual(boundary.local.graph['id'],'7')
 
     def test_module_catalog_reconciliation_does_not_replace_strict_unit_imports(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -2691,7 +2691,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | linked_authority.py | [tools/eval/whole_image/linked_authority.py](../tools/eval/whole_image/linked_authority.py) | Declare source writes after linking, scoped to the actual loaded object. |
 | module_readiness.py | [tools/eval/whole_image/module_readiness.py](../tools/eval/whole_image/module_readiness.py) | Read saved KVM verdicts and a read-only canonical LLVM module census. |
 | native_callers.py | [tools/eval/whole_image/native_callers.py](../tools/eval/whole_image/native_callers.py) | Cause-first feedback for original callers of compiler-marked kfunc imports. |
-| native_dependencies.py | [tools/eval/whole_image/native_dependencies.py](../tools/eval/whole_image/native_dependencies.py) | Account for actual compiler-marked native kfunc edges, per caller. |
+| native_dependencies.py | [tools/eval/whole_image/native_dependencies.py](../tools/eval/whole_image/native_dependencies.py) | Track native call boundaries separately from each definition's actual backend result. |
 | object_closure.py | [tools/eval/whole_image/object_closure.py](../tools/eval/whole_image/object_closure.py) | Audit emitted call closures using exact P9 objects and actual kernel receipts. |
 | open_image_frontier.py | [tools/eval/whole_image/open_image_frontier.py](../tools/eval/whole_image/open_image_frontier.py) | Reparse only published open-image batches; do not run a compiler or guest. Uses hub_checks.read for retained compressed JSON artifacts. |
 | open_image_watch.py | [tools/eval/whole_image/open_image_watch.py](../tools/eval/whole_image/open_image_watch.py) | Own the sole image-wide open-boundary census and refresh committed rules. |
@@ -2699,7 +2699,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | prefix_refresh.py | [tools/eval/whole_image/prefix_refresh.py](../tools/eval/whole_image/prefix_refresh.py) | Refresh named deltas and emitted closure using existing P9 artifacts only. |
 | prefix_report.py | [tools/eval/whole_image/prefix_report.py](../tools/eval/whole_image/prefix_report.py) | Derive cause-first clusters and matched closure movement from frozen snapshots. |
 | preparation_results.py | [tools/eval/whole_image/preparation_results.py](../tools/eval/whole_image/preparation_results.py) | Reuse finished offline load preparation without restoring intermediate IR. |
-| prepare_l1_image.py | [tools/eval/whole_image/prepare_l1_image.py](../tools/eval/whole_image/prepare_l1_image.py) | Build a committed generic kernel without the shared checkout's private fixtures. Duplicate candidate: CLEANUP: tools/componentizer/whole_kernel/modules.py:digest (CLEANUP-004; streaming SHA256). |
+| prepare_l1_image.py | [tools/eval/whole_image/prepare_l1_image.py](../tools/eval/whole_image/prepare_l1_image.py) | Build a committed generic kernel; reuse the shared module file digest. |
 | publication.py | [tools/eval/whole_image/publication.py](../tools/eval/whole_image/publication.py) | One durable WK publication phase across all background publishers. |
 | publish_step.py | [tools/eval/whole_image/publish_step.py](../tools/eval/whole_image/publish_step.py) | Publish an explicit verified WK selection through the shared Git workflow. |
 | reachability.py | [tools/eval/whole_image/reachability.py](../tools/eval/whole_image/reachability.py) | Reuse source-graph closures across mutually recursive functions. |
@@ -2715,7 +2715,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | retention.py | [tools/eval/whole_image/retention.py](../tools/eval/whole_image/retention.py) | Retain consumed comparison/cache inputs after published raw retirement. |
 | retire_eval_raw.py | [tools/eval/whole_image/retire_eval_raw.py](../tools/eval/whole_image/retire_eval_raw.py) | Retire one explicitly named inactive WK raw corpus after exact evidence push. |
 | retire_open_intermediates.py | [tools/eval/whole_image/retire_open_intermediates.py](../tools/eval/whole_image/retire_open_intermediates.py) | Remove completed, superseded open-census units after their data is pushed. |
-| run.py | [tools/eval/whole_image/run.py](../tools/eval/whole_image/run.py) | Whole-image compilation and stock-KVM admission; Python only orchestrates. |
+| run.py | [tools/eval/whole_image/run.py](../tools/eval/whole_image/run.py) | Coordinate the shared compiler and cache, attempt source definitions before any native decision, and schedule diagnostic loads. |
 | running_coverage.py | [tools/eval/whole_image/running_coverage.py](../tools/eval/whole_image/running_coverage.py) | Attribute recorded running-image tiers; never decide whether code may load. |
 | runtime_scopes.py | [tools/eval/whole_image/runtime_scopes.py](../tools/eval/whole_image/runtime_scopes.py) | Attribute verifier-used options to named functions in each loaded program. |
 | scheduler_current_gap.py | [tools/eval/whole_image/scheduler_current_gap.py](../tools/eval/whole_image/scheduler_current_gap.py) | Join the complete current scheduler verdict cut to checked historical link names. |
@@ -2760,7 +2760,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | scope_source_arguments.py | [tools/eval/whole_image/scope_source_arguments.py](../tools/eval/whole_image/scope_source_arguments.py) | Inspect A/B before preparation, retaining previously uncompiled originals. |
 | scope_terminal_authority.py | [tools/eval/whole_image/scope_terminal_authority.py](../tools/eval/whole_image/scope_terminal_authority.py) | Compare source-authority collectors on a class of saved terminal units. Uses scope_report.table and scope_class_load.save for shared report output. |
 | scratch.py | [tools/eval/whole_image/scratch.py](../tools/eval/whole_image/scratch.py) | Place regenerable compilation work beside an explicitly relocated cache. |
-| scratch_space.py | [tools/eval/whole_image/scratch_space.py](../tools/eval/whole_image/scratch_space.py) | WK's regenerable node-disk storage; compressed evidence stays durable. |
+| scratch_space.py | [tools/eval/whole_image/scratch_space.py](../tools/eval/whole_image/scratch_space.py) | Place regenerable work on node disk under the authorized lane scratch budget. |
 | seed_cache.py | [tools/eval/whole_image/seed_cache.py](../tools/eval/whole_image/seed_cache.py) | Import complete real KVM records while their measured objects still exist. |
 | single_pass_benchmark.py | [tools/eval/whole_image/single_pass_benchmark.py](../tools/eval/whole_image/single_pass_benchmark.py) | Sequential full-image single-pass replay after the first cache bootstrap. |
 | source_dependency_frontier.py | [tools/eval/whole_image/source_dependency_frontier.py](../tools/eval/whole_image/source_dependency_frontier.py) | Rank original-IR dependencies without changing open-boundary verdicts. |

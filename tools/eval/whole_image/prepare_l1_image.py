@@ -2,29 +2,24 @@
 import argparse
 import csv
 import gzip
-import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import time
 from kernel_comparison import configuration_delta
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from tools.componentizer.whole_kernel.modules import digest
+
 CANONICAL = Path('/workspaces/canonical/20261006-2d3e88d9f')
 
 
 def packed(path, value):
     path.write_bytes(gzip.compress(json.dumps(value, sort_keys=True).encode()))
-
-
-def digest(path):
-    sha = hashlib.sha256()
-    with path.open('rb') as stream:
-        for block in iter(lambda: stream.read(1 << 20), b''):
-            sha.update(block)
-    return sha.hexdigest()
 
 
 def main():

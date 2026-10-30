@@ -100,9 +100,6 @@ def recover_auxiliary(run, rows, inventory, refresh=True):
             if record['function'] in original: continue
             index = int(record['id']); data = raw.read(f'{index}.json.gz')
             if data is None:
-                if record.get('native_entry'):
-                    from native_dependencies import native_rows
-                    auxiliary.update(native_rows([record]))
                 continue
             row = json.loads(gzip.decompress(data))
             row.update(admitted=False, verification='not_loaded' if row['compiled'] else 'not_compiled')

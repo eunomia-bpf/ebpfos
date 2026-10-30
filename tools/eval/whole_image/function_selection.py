@@ -52,7 +52,6 @@ def compile_native_selection(runner,build,raw,prepared,original,inventory,jobs):
             native=set(filter(None,row.get('native_callees','').split(',')))
             needed.update(n for n in row.get('callees','').split(',')if n and n not in native)
     selected=[r for r in inventory if r['function']in needed]
-    runner.NATIVE_UNITS.update_graph(runner,raw,selected,rows)
     path=raw/'selection.json.gz';selection=json.loads(gzip.decompress(path.read_bytes()))
     selection.update(candidate_closure=selection['compiled_closure'],
         compiled_closure=[r['function']for r in selected],outside_prepared_inventory=sorted(missing),

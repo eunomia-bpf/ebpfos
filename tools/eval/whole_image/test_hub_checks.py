@@ -47,16 +47,12 @@ class HubChecks(unittest.TestCase):
         self.assertEqual(hub_checks.source_closure(graph),{root,'hardware','ordinary','real_callee'})
 
     def test_apic_alias_requires_prepared_native_entry_and_no_ebpf_credit(self):
-        from native_dependencies import native_rows
         name='__ebpfos_bound_apic_call_read';target='__SCT__apic_call_read'
         graph={target:dict(id='1',function=target,callees='',native_entry='')}
         self.assertIsNone(hub_checks.native_hub_entry(name,graph))
         graph[target]['native_entry']=target
         self.assertEqual(hub_checks.native_hub_entry(name,graph),target)
         self.assertEqual(hub_checks.source_closure(graph),{target})
-        row=native_rows(graph.values())[1]
-        self.assertFalse(row['compiled']);self.assertFalse(row['admitted'])
-        self.assertEqual(row['own_body_verdict'],'native')
 
     def test_completed_new_scope_retires_old_retry_work_without_changing_history(self):
         with tempfile.TemporaryDirectory() as directory:

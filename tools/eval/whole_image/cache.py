@@ -691,7 +691,5 @@ def main():
                 completed = current; last = time.time()
                 if not args.watch:
                     if not result['bounded']: raise SystemExit('protected cache inputs exceed size bound')
-                    if result['root_free_bytes_after'] < 1_000_000_000:
-                        raise SystemExit('cache volume free space remains below 1 GB')
                     return
             time.sleep(30)

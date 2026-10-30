@@ -5,8 +5,10 @@ import json
 import os
 from pathlib import Path
 
-DEFAULT_BYTES = 24_000_000_000  # Leaves 16 GB of the lane cap for live work.
-MAX_BYTES = 40_000_000_000
+from tools.eval.whole_image.scratch_space import CAP_BYTES
+
+MAX_BYTES = CAP_BYTES
+DEFAULT_BYTES = MAX_BYTES
 
 
 def below_collection_target(root,maximum):

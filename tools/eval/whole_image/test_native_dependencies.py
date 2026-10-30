@@ -1,6 +1,6 @@
 import unittest
 
-from native_dependencies import native_rows, available_compiled_members
+from native_dependencies import available_compiled_members
 from reachability import Reachability
 from report import complete_functions, dependency_rank, cause
 from run import reachable
@@ -67,16 +67,6 @@ class NativeDependencies(unittest.TestCase):
         self.assertEqual([r['callee'] for r in ranked], ['missing'])
         self.assertFalse(row['admitted'])
 
-    def test_native_source_rows_never_claim_compilation_or_admission(self):
-        inventory = [dict(id='7', function='source_alias', native_entry='actual_native'),
-                     dict(id='8', function='ebpf', native_entry='')]
-        rows = native_rows(inventory)
-        self.assertEqual(set(rows), {7})
-        row = rows[7]
-        self.assertFalse(row['compiled'])
-        self.assertFalse(row['admitted'])
-        self.assertEqual(row['own_body_verdict'], 'native')
-        self.assertEqual(cause(row), 'native_entry: original native body; kfunc call boundary')
 
     def test_named_admission_keeps_uncompiled_closure_blockers_ranked(self):
         graph = {
@@ -98,3 +88,10 @@ class NativeDependencies(unittest.TestCase):
         self.assertNotIn('dependency_status',admitted)
         self.assertEqual(admitted['blocking_dependencies'],['missing'])
         self.assertEqual(complete_functions(rows,graph),{'closed'})
+
+
+def test_native_boundary_metadata_does_not_refuse_a_compiled_definition():
+    graph = {'source_alias': dict(id='7', function='source_alias', callees='',
+                                  native_entry='actual_native')}
+    rows = {7: dict(compiled=True, native_entry='actual_native')}
+    assert available_compiled_members('source_alias', graph, rows) == {'source_alias'}

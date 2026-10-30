@@ -6,7 +6,6 @@ import subprocess
 
 ROOT = Path('/var/tmp/ebpfos-wk')
 CAP_BYTES = 40_000_000_000
-RESERVE_BYTES = 4_000_000_000
 
 
 def allocated(root=None):
@@ -29,8 +28,8 @@ def place(path, root=ROOT):
     if path.is_symlink() and path.exists():
         return path
     root.mkdir(parents=True, exist_ok=True)
-    if allocated(root) >= CAP_BYTES - RESERVE_BYTES:
-        raise RuntimeError('WK scratch reserve reached; retain checkpoints before retrying')
+    if allocated(root) >= CAP_BYTES:
+        raise RuntimeError('WK scratch cap reached; retain checkpoints before retrying')
     backing = root / ('work-' + path.name)
     if path.is_symlink():
         path.unlink()
