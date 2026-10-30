@@ -1,0 +1,10 @@
+{
+  "status": "definitions",
+  "stage": "definitions",
+  "error": "",
+  "raw": "/workspaces/repository/results/measure-staged-ladder-20261030/04-isolation-measurement",
+  "definition_image": "/workspaces/measure-inputs/staged-rungs/04-isolation/native.vmlinux",
+  "step_seconds": 4.216413174755871,
+  "completed_items": [],
+  "timestamp": "2026-10-30T20:30:06.753325+00:00"
+}

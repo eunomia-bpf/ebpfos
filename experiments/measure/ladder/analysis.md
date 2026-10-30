@@ -340,6 +340,21 @@ unknown. The retained raw commands, images, archives and comparisons are under
 compilation/verification preparation active separately and live counting
 awaiting LIVEAOT. Older report configs and outcomes are unchanged.
 
+The [fresh isolation definition stage](../rungs/04-isolation/build-stages/analysis.md)
+is complete. Native build time was1140.4394320696592seconds and its ELF reader
+took4.216413174755871seconds. The existing command published the denominator
+and per-definition rows, with later fields unknown. This remains a host
+definition stage with no new guest execution claim. BPF capture now runs in
+its own build directory. The original isolation/BPF resolved configurations
+are identical; this does not establish distinct completed configurations.
+
+IMAGE corrected the shared ladder exporter path in88baf26254 to the actual
+`exporter/image_export` executable. The current controller read its recipe
+before that commit and keeps its original argument; the next normal command
+invocation will consume the corrected recipe and reuse completed stages.
+No worker was stopped or duplicated. Any earlier transport failure stays in
+raw evidence and supplies no compiler/verifier verdict.
+
 ## LIVEAOT transaction records
 
 Question: can the same measurement command consume LIVEAOT's completed
@@ -396,7 +411,7 @@ verifier safety proof. Incomplete whole-source compiler receipts stay unknown.
 
 Conclusion: completed native, compilation, admission, boot and live stages are
 published through the existing command as evidence becomes available. The
-fresh native/source captures are complete through the filesystem rung;
+fresh native/source captures are complete through the isolation rung;
 remaining captures, all-rung compilation/verification and ordered full-source
 boots remain open. Runtime totals await the missing workload-stderr evidence.
 No compiler, verifier, JIT, link or runtime mechanism is changed here.
