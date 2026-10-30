@@ -1,0 +1,41 @@
+{
+  "question": "Do image builds, live replacements and evaluation use one compiler and loader outcome boundary?",
+  "compiler": "LLVM 18, with the selected upstream BPF backend supplied by each recipe",
+  "guest_kernel": "/workspaces/u-inputs/x4-unused-arguments/current/bzImage",
+  "guest_kernel_sha256": "5368d9deccbe0812c23d41d0b445082b0fdfd27f22fe86760aa6124e4a691eb9",
+  "guest_kernel_version": "Linux 7.1.8 #37 SMP PREEMPT_DYNAMIC, 2026-10-30 02:22:35 UTC",
+  "build": "/workspaces/CLEANUP-inputs/build",
+  "fixture": "entry_link_fixture.ko, rebuilt against /workspaces/u-inputs/build",
+  "inputs": "runtime/tests/test_image_tiers_kvm.py compiler-produced LLVM and BPF bodies",
+  "raw": "results/cleanup-pipeline",
+  "measurement": "none; focused mechanism controls only",
+  "historical_cleanup": "proposal only; original files restored; archives aside under /workspaces/cleanup-inputs/deferred",
+  "code_map": "docs/code-map.md; affected module rows only; no design edits",
+  "approved_candidates": [
+    "CONFORM-002",
+    "CONFORM-003",
+    "CONFORM-005",
+    "CONFORM-007",
+    "CONFORM-008",
+    "CONFORM-009",
+    "CONFORM-010",
+    "CONFORM-012",
+    "CONFORM-025",
+    "CONFORM-029",
+    "CONFORM-030",
+    "CONFORM-036",
+    "CLEANUP-001",
+    "CLEANUP-002",
+    "CLEANUP-003",
+    "CLEANUP-004"
+  ],
+  "validation_policy": "focused unit and KVM tests before commit; coordinator owns hourly full make test on main (operator 2026-10-30)",
+  "focused_tests": [
+    "results/cleanup-pipeline/post-crash-core.log",
+    "results/cleanup-pipeline/post-crash-cache.log",
+    "results/cleanup-pipeline/post-crash-producer.log",
+    "results/cleanup-pipeline/policy-final-retry.log",
+    "results/cleanup-pipeline/runtime-final.log"
+  ],
+  "kvm_tests": "results/cleanup-pipeline/kvm-landed-pipeline.log"
+}

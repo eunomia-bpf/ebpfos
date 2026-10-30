@@ -1,0 +1,3 @@
+item,owner,status,paths
+pipeline,CLEANUP,done,"NOREFUSE predecessor pipeline.py and image compilation/error boundaries; AOT census/reemit shared backend; eval command outcomes"
+archive,CLEANUP,deferred,"Historical tracked data under experiments and docs/history; retain cited files; compressed archives and restoration index"
