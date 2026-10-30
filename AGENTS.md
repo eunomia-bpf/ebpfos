@@ -69,7 +69,7 @@ The design is the frozen baseline. Change it only through a dated entry in `docs
   2. Fix each class with one generic compiler rule, or with one generic, upstreamable verifier rule.
   3. Accept a fix only by its whole-image gain.
 - The headline in `docs/design.md` is fixed. Do not redefine it.
-- Before committing, run `make test`. Lanes do not replay frozen lists, and they do not run readbacks or audits of their own. The whole-image census runs when a milestone finishes (operator, 2026-10-28).
+- Before committing, run `make test`. Lanes do not replay frozen lists, and they do not run readbacks or audits of their own. The whole-image census runs when a milestone finishes (operator, 2026-10-28). Only one full `make test` runs at a time: the Makefile takes a shared lock, and other runs wait (operator, 2026-10-30).
 - An experiment directory holds a config, the results CSV and `analysis.md`. Every PoC and every finished schedule item has this PoC report: the question, the setup (kernel, guest, inputs), a results table, the limits and the conclusion (operator, 2026-10-29).
 - Coverage is reported only as the six numbers of [docs/measurement.md](docs/measurement.md), from one command run by the MEASURE agent. Agents that build mechanisms do not measure or report counts, and no task asks them for counts. They report the change and its focused tests. The framework changes only with operator approval (operator, 2026-10-29).
 - Nothing is done one instance at a time. Every mechanism covers all functions, binding points, types and objects automatically, and every failure class gets one generic rule (design constraint in docs/design/staged-plan.md; operator, 2026-10-29). Code goes into the shared tools (`tools/`, `runtime/`).

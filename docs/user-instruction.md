@@ -1225,3 +1225,10 @@ Recorded 2026-10-30.
 - Temporary agents run only when the operator says so, and are not restarted when done.
 - Agents may not edit the design documents.
 - The test and KVM policy awaits the operator's choice.
+
+> 冲突的命令冲突的都清理了吗? / 我写的任务多次和设计冲突 每次派任务是不是都要检查设计文档? / 代码也要清理, 发现不一致的或者违反的立刻开临时 lane 清理掉 / 自动清理, 以 design 为准, 不需要我批准, 你应该发现一个清理一个, 不是让 assistant 自己发现清理, assistant 找到之后你来审批然后清理 / 跑一轮 20 到 30 分钟的全量测试这个必须代码里面有 lock, 只能统一跑 / 继续做下去, 确保能做完
+
+Recorded 2026-10-30.
+- Every running task file was rewritten as one clean task that quotes the governing design text, removing stacked and conflicting instructions. The coordinator checks each dispatched task against the design documents.
+- A temporary lane, CONFORM, finds code that contradicts the design or AGENTS.md. CONFORM and CLEANUP list candidates; the coordinator approves them against the design, without operator approval; then the agent cleans them.
+- Full `make test` runs one at a time under a lock in the Makefile.
