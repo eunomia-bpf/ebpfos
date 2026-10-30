@@ -35,11 +35,7 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
       for(auto *old:source)removed.insert(old);
     }
     global.eraseMetadata(LLVMContext::MD_dbg);
-    if(!unit)unit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,
-        "native symbol relocation",true,"",0);
-    global.addDebugInfo(debug.createGlobalVariableExpression(unit,global.getName(),
-        global.getName(),file,0,debug.createQualifiedType(dwarf::DW_TAG_const_type,nullptr),
-        false,false,debug.createExpression()));
+    describeNativeSymbolAddress(global,debug,unit,file,"native symbol relocation");
     auto linkage=global.hasExternalWeakLinkage()?GlobalValue::ExternalWeakLinkage:
         GlobalValue::ExternalLinkage;
     global.setInitializer(nullptr);global.setLinkage(linkage);

@@ -418,5 +418,19 @@
     "before": "results/section/trusted-native-wide-before-kvm",
     "kvm": "results/section/trusted-native-wide-context-kvm-retry",
     "mechanism": "Trusted preparation calculates every native stack operand without imposing the tracing model capacity. Stored argument records remain required by ordinary verification; wide trusted entries carry no fixed tracing model and cannot attach through that trampoline."
+  },
+  "native_function_addresses": {
+    "guest_build": "results/section/native-function-address-guest-port-build.log",
+    "sdk_build": "results/section/native-function-address-sdk-build.log",
+    "kernel_patch": "/workspaces/SECTION-inputs/native-function-address.patch",
+    "compiler": "/workspaces/SECTION-inputs/source-refresh-compiler/census-unit",
+    "package": "results/section/native-function-address-names-package.log",
+    "binding": "results/section/native-function-address-final-rebind.log",
+    "unit": "results/section/native-function-address-names-unit.log",
+    "kvm": "results/section/native-function-address-final-kvm",
+    "full_export": "results/section/native-function-address-class-export",
+    "full_export_output": "/workspaces/SECTION-inputs/native-function-address-class-exports",
+    "mechanism": "Existing native symbol-address descriptions cover function address operands, preserving direct typed calls and exact native symbol aliases through libbpf, kernel preparation and JIT export. No callable prototype or pointer authority is invented. LLVM rebuilds shared constants during replacement.",
+    "oracle": "Original matching native/source cohort remains unchanged; the guest differs only in preparation/export metadata support."
   }
 }

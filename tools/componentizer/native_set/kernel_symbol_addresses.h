@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_image.h"
+#include "../native_import_names.h"
+#include "llvm/IR/Instructions.h"
 #include "../idioms/source_initializer_witnesses.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
@@ -10,6 +12,58 @@
 #include "llvm/Support/JSON.h"
 
 namespace ebpfos::native_set {
+// The const-void ksym form denotes address bits without any memory extent or
+// callable contract. All native address producers share this description.
+inline void describeNativeSymbolAddress(llvm::GlobalVariable &global,
+    llvm::DIBuilder &debug, llvm::DICompileUnit *&unit, llvm::DIFile *file,
+    llvm::StringRef producer, llvm::StringRef target = {}) {
+  using namespace llvm;
+  if (!global.getParent()->getModuleFlag("Debug Info Version"))
+    global.getParent()->addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+  if (!unit) unit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,producer,true,"",0);
+  SmallVector<Metadata *,1> annotations;
+  if (!target.empty()) annotations.push_back(MDTuple::get(global.getContext(), {
+      MDString::get(global.getContext(),"btf_decl_tag"),
+      MDString::get(global.getContext(),("ksym:name:"+target).str())}));
+  global.addDebugInfo(debug.createGlobalVariableExpression(unit,global.getName(),
+      global.getName(),file,0,debug.createQualifiedType(dwarf::DW_TAG_const_type,nullptr),
+      false,false,debug.createExpression(),nullptr,nullptr,0,
+      debug.getOrCreateArray(annotations)));
+}
+
+// A native function's address does not require a callable BTF prototype.
+// Keep direct calls on their existing typed declaration; move address operands
+// to a scalar symbol relocation, including assembly declarations with no DI.
+inline void importNativeFunctionAddresses(llvm::Module &module) {
+  using namespace llvm;
+  DIBuilder debug(module,true);auto *file=debug.createFile("native-function-addresses","/");
+  DICompileUnit *unit=nullptr;
+  unsigned long long ordinal=0;
+  for (Function &function:module) {
+    if (!function.isDeclaration() || function.isIntrinsic()) continue;
+    SmallVector<Use *,8> addresses;
+    for (Use &use:function.uses()) {
+      auto *call=dyn_cast<CallBase>(use.getUser());
+      if (!call || !call->isCallee(&use)) addresses.push_back(&use);
+    }
+    if (addresses.empty()) continue;
+    std::string name;
+    do { name="__ebpfos_native_address_"+std::to_string(ordinal++); }
+    while (module.getNamedValue(name));
+    auto *global=new GlobalVariable(module,Type::getInt8Ty(module.getContext()),false,
+        function.hasExternalWeakLinkage() ? GlobalValue::ExternalWeakLinkage :
+        GlobalValue::ExternalLinkage,nullptr,"__ebpfos_native_address");
+    global->setSection(".ksyms");global->setAlignment(Align(1));
+    describeNativeSymbolAddress(*global,debug,unit,file,"native function address",
+        ebpfos::nativeImportTarget(function));
+    function.replaceUsesWithIf(global, [](Use &use) {
+      auto *call=dyn_cast<CallBase>(use.getUser());
+      return !call || !call->isCallee(&use);
+    });
+  }
+  debug.finalize();
+}
+
 // A linker label denotes its live native address, not a C allocation.
 // The upstream const-void ksym representation gives the verifier a scalar;
 // it grants no memory extent, pointer permission or callable prototype.
@@ -60,18 +114,15 @@ inline llvm::json::Array importKernelSymbolAddresses(llvm::Module &module,
       return description->getExpression()->getNumElements() ||
           !description->getVariable()->getAnnotations().empty();
     }))continue;
-    if(!unit)unit=debug.createCompileUnit(dwarf::DW_LANG_C11,fileInfo,
-        "live kernel symbol address",true,"",0);
+
     // This is the upstream const-void ksym representation. libbpf resolves
     // the live address through kallsyms, including relocation; no native
     // numeric address or fabricated allocated VAR is embedded in the program.
-    auto *description=debug.createGlobalVariableExpression(unit,global.getName(),
-        global.getName(),fileInfo,0,debug.createQualifiedType(dwarf::DW_TAG_const_type,nullptr),
-        false,false,debug.createExpression());
     auto *replacement=new GlobalVariable(module,global.getValueType(),global.isConstant(),
         GlobalValue::ExternalLinkage,nullptr,"");
     replacement->setSection(".ksyms");replacement->setAlignment(Align(1));
-    replacement->addDebugInfo(description);replacement->takeName(&global);
+    replacement->takeName(&global);
+    describeNativeSymbolAddress(*replacement,debug,unit,fileInfo,"live kernel symbol address");
     for(auto *old:source)removed.insert(old);
     global.replaceAllUsesWith(replacement);global.eraseFromParent();
     rows.push_back(json::Object{{"symbol",replacement->getName().str()},

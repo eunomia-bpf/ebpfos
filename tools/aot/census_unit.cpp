@@ -9,6 +9,7 @@
 #include "native_result_abi.h"
 #include "native_symbol_abi.h"
 #include "source_imports.h"
+#include "../componentizer/native_set/kernel_symbol_addresses.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
@@ -194,6 +195,7 @@ int main(int argc, char **argv) {
       ebpfos::renameNativeImport(function, *name, ebpfos::nativeImportTarget(function));
     }
   }
+  ebpfos::native_set::importNativeFunctionAddresses(*module);
   wk::appendTrustedEntry(*module, *root, ("component/" + root->getName()).str(), "");
   // Native Kbuild already retains boot registrations and their storage. A
   // build-only admission object needs only operands reached from its bodies;

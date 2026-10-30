@@ -350,6 +350,7 @@ One section per trap or learned fact; related records share a topic file. Read a
 - [A named register crashed numeric assembly operand expansion](lessons/provider-retries-stopped-before-stock-load.md) — Numeric suffix conversion aborted inventory before stock loading; the later source repair did not replay the exact failed input.
 - [MC expressions outlived their parser context](lessons/mc-parser-lifetime.md) — Release-mode comparisons missed a real compiler use-after-free.
 - [LLVM JSON objects need explicit ownership when reused](lessons/llvm-json-object-ownership.md) — Copy a stored object before moving it into output; repeated scoped requests retain their observations.
+- [Replacing LLVM constant operands](lessons/llvm-constant-operand-replacement.md) — Let LLVM rebuild shared constants when changing address uses; direct operand edits corrupted whole-source packaging.
 - [Preprocessor callback state must outlive the plugin action](lessons/clang-preprocessor-callback-lifetime.md) — Own capture state across Clang action, consumer and preprocessor callback lifetimes.
 - [Instruction values alone did not preserve machine effects](lessons/machine-flags-and-atomicity.md) — Flags, widths, DF and LOCK semantics require exact lifting; September i32 flags use the same wrapped RMW result and refuse overflow-output substitution.
 - [Memory XCHG is atomic without an explicit LOCK prefix](lessons/memory-xchg-is-atomic-without-lock-prefix.md) — Fenced split accesses returned values impossible for any indivisible exchange order despite valid final memory.

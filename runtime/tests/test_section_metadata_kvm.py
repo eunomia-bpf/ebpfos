@@ -205,6 +205,49 @@ int main(int argc,char **argv) {
 
 
 @pytest.mark.guest
+def test_native_function_addresses_keep_symbol_relocations(request, tmp_path):
+    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    if not supplied:
+        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER to the current image_export driver')
+    from tests.toolchain import build
+    kernel = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')/'native-function-address'
+    output.mkdir(parents=True, exist_ok=True)
+    source, original, load, obj, native = (tmp_path/name for name in
+        ('source.c', 'source.bc', 'load.bc', 'program.o', 'native.o'))
+    source.write_text('extern void callback(unsigned long,unsigned long,void*,void*) __asm__("ftrace_stub");\n'
+        '__attribute__((section(".init.text"),noinline)) unsigned long native_address(void){'
+        'return (unsigned long)&callback;}\n')
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+                    '-c', source, '-o', original], check=True)
+    text = subprocess.check_output(['llvm-dis-18', original, '-o', '-'], text=True)
+    assert 'declare ' in text and '@ftrace_stub(' in text
+    # The failing retained input lost its declaration DI during extraction.
+    # Reproduce that metadata shape while retaining every source instruction.
+    declaration = next(line for line in text.splitlines()
+                       if line.startswith('declare ') and '@ftrace_stub(' in line)
+    stripped = re.sub(r' !dbg ![0-9]+', '', declaration)
+    assert stripped != declaration
+    (tmp_path/'address-without-prototype.ll').write_text(text.replace(declaration, stripped))
+    subprocess.run(['llvm-as-18', tmp_path/'address-without-prototype.ll', '-o', original], check=True)
+    subprocess.run([build('../aot/census_unit.cpp'), original, 'native_address', load], check=True)
+    subprocess.run(['llc-18', '-mtriple=bpf', '-stack-size-section', '-filetype=obj',
+                    load, '-o', obj], check=True)
+    subprocess.run(['clang-18', '-O2', '-g', '-ffunction-sections', '-c', source, '-o', native], check=True)
+    exports = export_fixture(tmp_path, output, kernel, supplied, native,
+        [dict(object=str(obj), program='__wk_load_test', target='native_address', tier='auto')])
+    assert any(row['function'] == 'native_address' and
+               row['section'] == '.init.text.native_address' for row in exports)
+    linked = tmp_path/'linked.o'
+    link(native, linked, tmp_path/'tiers.csv', replacements=exports)
+    execute_pair(tmp_path, output, kernel, native, linked,
+        '#include <stdio.h>\nextern unsigned long native_address(void);\n'
+        'void ftrace_stub(unsigned long a,unsigned long b,void*c,void*d){}\n'
+        'int main(void){if(native_address()!=(unsigned long)&ftrace_stub)return 1;'
+        'puts("native function address remains symbolic");return 0;}\n')
+
+
+@pytest.mark.guest
 def test_section_boundaries_relocate_after_jit_export(request, tmp_path):
     supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
     if not supplied:

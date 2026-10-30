@@ -16,7 +16,7 @@ from tests.toolchain import build
 def test_native_import_debug_name_matches_elf(tmp_path, symbol, target, recorded):
     source = tmp_path/'source.c'
     source.write_text('extern long logical(long) __asm__("'+symbol+'");\n'
-                      'long root(long n){return logical(n)+1;}\n')
+                      'extern void *saved;\nlong root(long n){saved=(void*)&logical;return logical(n)+1;}\n')
     original, packaged, obj = (tmp_path/n for n in ('source.bc', 'load.bc', 'program.o'))
     subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm',
                     '-c', source, '-o', original], check=True)
@@ -35,6 +35,7 @@ def test_native_import_debug_name_matches_elf(tmp_path, symbol, target, recorded
     name = re.search(r'@([\w.]+)\(', declaration).group(1)
     assert f'!DISubprogram(name: "{name}", linkageName: "{name}"' in text
     assert f'!"ksym:name:{target}"' in text
+    assert '@__ebpfos_native_address = external' in text and f'call i64 @{name}(' in text
     subprocess.run(['llc-18', '-mtriple=bpf', '-filetype=obj', packaged, '-o', obj], check=True)
     names = subprocess.check_output([build('../aot/native_functions.c'), obj], text=True).splitlines()
     assert name in names
@@ -145,3 +146,64 @@ int main(void) {
 ''')
     subprocess.run(['clang-18', '-Wno-override-module', main, packaged, '-o', tmp_path/'check'], check=True)
     subprocess.run([tmp_path/'check'], check=True)
+
+
+def test_native_function_address_needs_no_callable_debug_prototype(tmp_path):
+    source, packaged, obj = (tmp_path/n for n in ('source.ll', 'load.bc', 'program.o'))
+    source.write_text('''target triple = "bpf"
+@pointer = external global ptr
+; Deliberately no debug prototype: the operand is an address, not a call.
+declare void @assembly_target(i64, ptr) section ".ksyms"
+@references = constant [2 x ptr] [ptr @assembly_target, ptr @assembly_target]
+define void @root() { store ptr @assembly_target, ptr @pointer
+ret void }
+''')
+    subprocess.run([build('../aot/census_unit.cpp'), source, 'root', packaged], check=True)
+    text = subprocess.check_output(['llvm-dis-18', packaged, '-o', '-'], text=True)
+    assert '@__ebpfos_native_address = external' in text
+    assert '!"ksym:name:assembly_target"' in text
+    assert 'declare void @assembly_target(' not in text
+    subprocess.run(['llc-18', '-mtriple=bpf', '-filetype=obj', packaged, '-o', obj], check=True)
+    symbols = subprocess.check_output(['llvm-nm-18', obj], text=True)
+    assert 'U __ebpfos_native_address' in symbols
+
+
+def test_native_address_aliases_resolve_every_operand(tmp_path):
+    from pathlib import Path
+    from tests.toolchain import libbpf
+    root=Path(__file__).resolve().parents[2]
+    library=libbpf()
+    source=tmp_path/'aliases.c'
+    source.write_text('#include "'+str(root/'kernel/tools/lib/bpf/libbpf.c')+'"\n'+r'''
+#include <assert.h>
+int main(void)
+{
+ struct btf *btf=btf__new_empty();
+ assert(!libbpf_get_error(btf));
+ int type=btf__add_const(btf,0);
+ int first=btf__add_var(btf,"first_address",BTF_VAR_GLOBAL_EXTERN,type);
+ int second=btf__add_var(btf,"second_address",BTF_VAR_GLOBAL_EXTERN,type);
+ int literal=btf__add_var(btf,"literal___native",BTF_VAR_GLOBAL_EXTERN,type);
+ assert(type>0&&first>0&&second>0&&literal>0);
+ struct extern_desc ext[]={
+  {.type=EXT_KSYM,.name="first_address",.essent_name="native_target",.btf_id=first},
+  {.type=EXT_KSYM,.name="second_address",.essent_name="native_target",.btf_id=second},
+  {.type=EXT_KSYM,.name="literal___native",.btf_id=literal},
+ };
+ struct bpf_object object={.btf=btf,.externs=ext,.nr_extern=3};
+ assert(!kallsyms_cb(0x111,'T',"native_target",&object));
+ assert(ext[0].is_set&&ext[1].is_set&&!ext[2].is_set);
+ assert(ext[0].ksym.addr==0x111&&ext[1].ksym.addr==0x111);
+ assert(!kallsyms_cb(0x222,'D',"literal",&object));
+ assert(!ext[2].is_set);
+ assert(!kallsyms_cb(0x333,'D',"literal___native",&object));
+ assert(ext[2].is_set&&ext[2].ksym.addr==0x333);
+ assert(kallsyms_cb(0x444,'T',"native_target",&object)==-EINVAL);
+ btf__free(btf);return 0;
+}
+''')
+    subprocess.run(['clang-18','-D_GNU_SOURCE','-O2',source,
+        '-I'+str(library.parent.parent/'uapi'),'-I'+str(root/'kernel/tools/include'),
+        '-I'+str(root/'kernel/tools/include/uapi'),'-I'+str(root/'kernel/tools/lib'),
+        library,'-lelf','-lz','-lzstd','-o',tmp_path/'aliases'],check=True)
+    subprocess.run([tmp_path/'aliases'],check=True)
