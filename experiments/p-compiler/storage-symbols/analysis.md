@@ -87,6 +87,7 @@ memory.
 | Startup AOT kernel boot | IMAGE native/startup-AOT BusyBox and virtio outputs match in KVM after its upstream PIC address repair | `../rung1-minimal/startup-pic-native-aot-serial/` |
 | Storage reader on the startup AOT kernel | Runtime and moved-data AOT module reads agree with native in KVM using the rung configuration and DWARF 4 | `kvm-rung-startup-aot-publication/`, `kvm-rung-startup-aot-publication.log` |
 | Native-object binding on the startup AOT kernel | Runtime and moved-data AOT module outputs match native with the original `.o` as the storage input | `kvm-original-object-final/`, `kvm-original-object-final.log` |
+| Local data built into the startup AOT kernel | Ordinary verified address load matches that boot's kallsyms value; AOT export retains the original kernel static name | `kvm-core-static-address/native-runtime/kernel-address/`, `kvm-core-static-address.log` |
 | Full rung-1 AOT kernel boot | Pending; full configured-source AOT boot not yet established | Inputs under `/workspaces/IMAGE-inputs/01-minimal/` |
 
 These finite controls establish the tested storage behavior, not a safety
@@ -172,3 +173,15 @@ The common fixture now binds directly against its original native object;
 there is no extra identity-image link. Absolute address queries continue to
 use linked-image coordinates. This change establishes the direct-object
 storage mechanism; the full configured-source rung boot remains open.
+
+The common address fixture also names `calc_load_update`, the file static in
+`kernel/sched/loadavg.c`, inside the startup AOT kernel. The guest reads that
+boot's native address from `/proc/kallsyms`; the existing driver compares it
+with the loaded program's address result. This complements the module-local
+storage controls by exercising a static built into the AOT image. The address
+program passes ordinary verification, and the upstream JIT export preserves
+an undefined relocation against `calc_load_update`. The same generic address
+fixture and driver exercise both module and kernel symbols. The focused unit
+and KVM checks pass. This address observation supplies no permission to read
+or write the kernel static's contents. Full configured-source rung execution
+remains the outstanding acceptance condition.

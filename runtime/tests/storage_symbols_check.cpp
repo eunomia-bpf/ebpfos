@@ -3,6 +3,7 @@
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <fstream>
 #include <map>
@@ -62,6 +63,8 @@ int main(int argc,char **argv)
   if(!object)return 9;
  }
  unsigned long checksum=0;
+ const char *address_text=getenv("EBPFOS_STORAGE_EXPECTED_ADDRESS");
+ unsigned long address=address_text?strtoul(address_text,nullptr,16):0;
  for(unsigned long i=0;i<4096;++i) {
   sample value{i,0,0,0};if(ioctl(oracle,1,&value))return 10;
   static const unsigned long pool[]={43,47,53,59};
@@ -71,12 +74,13 @@ int main(int argc,char **argv)
    fprintf(stderr,"native/AOT mismatch input=%lu expected=%lu actual=%lu\n",i,expected,value.result);return 11;
   }
   if(program) {
+   unsigned long expected_result=address_only?(address_text?address:value.address):value.result;
    unsigned long context[38]{};context[0]=i;context[1]=value.offset;
    bpf_test_run_opts opts{};opts.sz=sizeof(opts);opts.ctx_in=context;opts.ctx_size_in=sizeof(context);
    if(bpf_prog_test_run_opts(bpf_program__fd(program),&opts)||opts.retval||
-      context[22]!=(address_only?value.address:value.result)) {
+      context[22]!=expected_result) {
     fprintf(stderr,"runtime mismatch input=%lu expected=%lu actual=%lu errno=%d\n",
-            i,address_only?value.address:value.result,context[22],errno);return 12;
+            i,expected_result,context[22],errno);return 12;
    }
   }
   checksum^=value.result+i;

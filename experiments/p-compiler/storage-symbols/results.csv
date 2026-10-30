@@ -66,3 +66,5 @@ original-object-name-only,focused unit,failed; plain function-static DWARF has n
 original-object-section-before,focused unit and KVM runtime,failed; copied DWARF 4 expressions lost their debug relocation section,results/storage-symbols/original-object-section-unit.log; results/storage-symbols/kvm-original-object/
 original-object-unit-final,focused unit and storage lit,pass; linked and relocatable native inputs preserve original names and section identity,results/storage-symbols/original-object-final-unit.log; results/storage-symbols/original-object-storage-lit.log
 original-object-kvm-final,KVM runtime and AOT,pass; native object binds original storage directly and moved-data AOT outputs match native,results/storage-symbols/kvm-original-object-final/
+core-static-address-unit,focused unit,pass; original source storage symbols and allocations preserved,results/storage-symbols/core-static-address-unit.log
+core-static-address-kvm,KVM runtime and AOT,pass; built-in kernel static address matches live native export with ordinary verification; original relocation name retained; module comparisons pass,results/storage-symbols/kvm-core-static-address/

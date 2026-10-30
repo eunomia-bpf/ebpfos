@@ -74,34 +74,44 @@ def test_storage_symbols(guest_arguments):
     run('link-ir', ['llvm-link-18', work/'bound.bc', work/'entry.bc', '-o', work/'program.bc'])
     run('codegen', [args.codegen.resolve(), '-stack-size-section', work/'program.bc', '-o', work/'program.o'])
     (work/'frames.tsv').write_text(''.join(f'{name}\t{size}\n' for name,size in frames(work/'program.o').items()))
-    run('address-source', ['clang-18', '-O2', '-g', '-target', 'bpf', *include, '-emit-llvm', '-c',
-                          here/'storage_symbols_address.c', '-o', work/'address.bc'])
-    run('address-codegen', [args.codegen.resolve(), '-stack-size-section', work/'address.bc', '-o', work/'address.o'])
-    (work/'address-frames.tsv').write_text(''.join(f'{name}\t{size}\n' for name,size in frames(work/'address.o').items()))
+    addresses = [('address', 'storage_global', 'native'),
+                 ('kernel-address', 'calc_load_update', 'kallsyms')]
+    address_files, address_commands = {}, []
+    for label, symbol, oracle in addresses:
+        run(label+'-source', ['clang-18', '-O2', '-g', '-target', 'bpf', *include, '-emit-llvm', '-c',
+            '-DSTORAGE_ADDRESS_SYMBOL='+symbol, here/'storage_symbols_address.c', '-o', work/(label+'.bc')])
+        run(label+'-codegen', [args.codegen.resolve(), '-stack-size-section', work/(label+'.bc'), '-o', work/(label+'.o')])
+        (work/(label+'-frames.tsv')).write_text(''.join(f'{name}\t{size}\n' for name,size in frames(work/(label+'.o')).items()))
+        for name in [label+'.o', label+'-frames.tsv']:
+            address_files[name] = work/name
+        expected = '' if oracle == 'native' else (
+            'EBPFOS_STORAGE_EXPECTED_ADDRESS=$(/bin/busybox awk \'$3=="'+symbol+'" {print $1}\' /proc/kallsyms) ')
+        address_commands.append('mkdir /output/'+label+'\n'+expected+
+            '/check /'+label+'.o /'+label+'-frames.tsv /output/'+label+' address > /output/'+label+'.stdout 2> /output/'+label+'.stderr\n')
     run('driver', ['clang++-18', '-O2', '-static', '-I'+str(WORK/'uapi'), *include,
                    here/'storage_symbols_check.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work/'check'])
     base_files = {'check':work/'check', 'storage_symbols_fixture.ko':native/'storage_symbols_fixture.ko'}
     # Each module lives in a separate guest. Guest shutdown also releases it
     # on minimal configurations that do not support module unloading.
     guest(work/'guest-native', out, args.image.resolve(),
-          {**base_files, 'program.o':work/'program.o', 'frames.tsv':work/'frames.tsv',
-           'address.o':work/'address.o', 'address-frames.tsv':work/'address-frames.tsv'},
+          {**base_files, 'program.o':work/'program.o', 'frames.tsv':work/'frames.tsv', **address_files},
           'set -e\ninsmod /storage_symbols_fixture.ko\n'
           '/check native > /output/native.stdout 2> /output/native.stderr\n'
-          '/check /program.o /frames.tsv /output export > /output/runtime.stdout 2> /output/runtime.stderr\n'
-          'mkdir /output/address\n/check /address.o /address-frames.tsv /output/address address > /output/address.stdout 2> /output/address.stderr\n',
+          '/check /program.o /frames.tsv /output export > /output/runtime.stdout 2> /output/runtime.stderr\n'+
+          ''.join(address_commands),
           'native-runtime', memory_mib=1024, timeout_seconds=180, retire_staging=True)
     raw = out/'native-runtime'
     read = lambda path: gzip.decompress(path.read_bytes())
     assert read(raw/'launch.rc.gz').strip() == b'0'
     assert read(raw/'native.stdout.gz') == read(raw/'runtime.stdout.gz')
-    assert read(raw/'native.stdout.gz') == read(raw/'address.stdout.gz')
     assert b'invalid mem access' in read(raw/'verifier.log.gz')
-    address_rows = list(csv.DictReader(io.StringIO(read(raw/'address/objects.csv.gz').decode())))
-    assert all(r['error'] == '0' and r['tier'] == '0' for r in address_rows)
-    address_export = ELF(read(raw/('address/'+address_rows[0]['file']+'.gz')))
-    assert any(address_export.symbol_name(s) == 'storage_global' and s[3] == 0
-               for s in address_export.symbols)
+    for label, symbol, _ in addresses:
+        assert read(raw/'native.stdout.gz') == read(raw/(label+'.stdout.gz'))
+        address_rows = list(csv.DictReader(io.StringIO(read(raw/(label+'/objects.csv.gz')).decode())))
+        assert all(r['error'] == '0' and r['tier'] == '0' for r in address_rows)
+        address_export = ELF(read(raw/(label+'/'+address_rows[0]['file']+'.gz')))
+        assert any(address_export.symbol_name(s) == symbol and s[3] == 0
+                   for s in address_export.symbols)
     objects = list(csv.DictReader(io.StringIO(read(raw/'objects.csv.gz').decode())))
     row = next(r for r in objects if r['function'] == 'storage_read')
     assert row['error'] == '0' and row['tier'] == '1'

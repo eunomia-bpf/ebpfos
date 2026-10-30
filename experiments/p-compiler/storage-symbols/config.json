@@ -58,5 +58,14 @@
     "lit": "results/storage-symbols/original-object-storage-lit.log",
     "kvm": "results/storage-symbols/kvm-original-object-final/",
     "limits": "Runtime and AOT storage module tested on startup-AOT kernel; full configured-source rung boot remains required"
+  },
+  "core_static_address_control": {
+    "symbol": "calc_load_update",
+    "declaration": "kernel/sched/loadavg.c file static",
+    "oracle": "The booted kernel /proc/kallsyms address",
+    "fixture": "The existing storage_symbols_address.c is compiled for each target; the same driver compares the ordinary address result and exports it through the upstream JIT",
+    "unit": "results/storage-symbols/core-static-address-unit.log",
+    "raw": "results/storage-symbols/kvm-core-static-address/",
+    "scope": "Address identity and original-symbol export on startup-AOT kernel; no permission to access the static contents is claimed"
   }
 }
