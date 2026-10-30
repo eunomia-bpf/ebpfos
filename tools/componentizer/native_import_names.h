@@ -19,6 +19,23 @@ inline llvm::StringRef nativeEssentialName(llvm::StringRef name) {
   }
   return name;
 }
+// NativeSet and a prior compiler alias identify literal native symbols.
+// An unmarked user declaration keeps the stock flavor convention.
+inline llvm::StringRef nativeImportTarget(const llvm::Function &function) {
+  using namespace llvm;
+  if (auto *binding=function.getMetadata("ebpfos.native.entry");
+      binding && binding->getNumOperands()==4)
+    if (auto *name=dyn_cast<MDString>(binding->getOperand(1)))return name->getString();
+  if (auto *scope=function.getSubprogram())
+    if (auto *raw=dyn_cast_or_null<MDTuple>(scope->getRawAnnotations()))
+    for (const MDOperand &operand:raw->operands()) {
+      auto *tuple=dyn_cast_or_null<MDTuple>(operand.get());
+      auto *kind=tuple && tuple->getNumOperands()==2 ? dyn_cast<MDString>(tuple->getOperand(0)):nullptr;
+      auto *name=kind && kind->getString()=="btf_decl_tag" ? dyn_cast<MDString>(tuple->getOperand(1)):nullptr;
+      if (name && name->getString().starts_with("ksym:name:"))return name->getString().drop_front(10);
+    }
+  return nativeEssentialName(function.getName());
+}
 // libbpf resolves a kfunc declaration's ___ flavor to its native BTF name.
 // Use that ordinary relocation mechanism when the source image also retains
 // a compiled definition of the same function. Keep every original body and
@@ -33,23 +50,47 @@ inline std::optional<std::string> nativeImportName(llvm::Module &module,
         function->getFunctionType()==type && function->getSection()==".ksyms";
   };
   if (nativeEssentialName(name)==name && available(name))return name.str();
-  if (name.ends_with("_"))return std::nullopt;
-  std::string flavored=(name+"___ebpfos_compiler").str();
-  if (available(flavored))return flavored;
-  return std::nullopt;
+  // This spelling is a compiler temporary, not a capability requirement.
+  // Leave every existing definition and declaration intact and choose a free
+  // flavor; the declaration tag preserves the actual native name exactly.
+  std::string base=(name+"___ebpfos_compiler").str();
+  for (unsigned long long ordinal=0;;++ordinal) {
+    std::string flavored=base+(ordinal ? "."+std::to_string(ordinal) : "");
+    if (!module.getNamedValue(flavored))return flavored;
+  }
 }
 
 // Keep the BTF declaration and any parameter scopes with the ELF symbol.
-inline void renameNativeImport(llvm::Function &function, llvm::StringRef name) {
+inline void renameNativeImport(llvm::Function &function, llvm::StringRef name,
+    llvm::StringRef actual = {}) {
   using namespace llvm;
+  std::string target=(actual.empty() ? function.getName() : actual).str();
   function.setName(name);
   if (auto *scope=function.getSubprogram()) {
+    SmallVector<Metadata *,4> annotations;
+    // A compiler alias must retain the exact native name, including literal
+    // flavor separators and trailing underscores. Unmarked user flavors keep
+    // their ordinary libbpf interpretation.
+    if (auto *raw=dyn_cast_or_null<MDTuple>(scope->getRawAnnotations()))
+    for (const MDOperand &operand:raw->operands()) {
+      auto *annotation=operand.get();
+      auto *tuple=dyn_cast_or_null<MDTuple>(annotation);
+      auto *kind=tuple && tuple->getNumOperands()==2 ?
+          dyn_cast<MDString>(tuple->getOperand(0)):nullptr;
+      auto *value=kind && kind->getString()=="btf_decl_tag" ?
+          dyn_cast<MDString>(tuple->getOperand(1)):nullptr;
+      if (!value || !value->getString().starts_with("ksym:name:"))
+        annotations.push_back(annotation);
+    }
+    annotations.push_back(MDTuple::get(function.getContext(),{
+        MDString::get(function.getContext(),"btf_decl_tag"),
+        MDString::get(function.getContext(),"ksym:name:"+target)}));
     auto *revised=DISubprogram::get(function.getContext(),scope->getScope(),
         name,name,scope->getFile(),scope->getLine(),scope->getType(),
         scope->getScopeLine(),scope->getContainingType(),scope->getVirtualIndex(),
         scope->getThisAdjustment(),scope->getFlags(),scope->getSPFlags(),scope->getUnit(),
         scope->getTemplateParams(),scope->getDeclaration(),nullptr,scope->getThrownTypes(),
-        scope->getAnnotations(),scope->getTargetFuncName());
+        MDTuple::get(function.getContext(),annotations),scope->getTargetFuncName());
     // A declaration with retained parameters needs their lexical scopes rebased.
     if(scope->getRetainedNodes().empty())function.setSubprogram(revised);
     else rebaseDebugSubprogram(function,revised);
@@ -73,9 +114,9 @@ inline bool finalizeNativeImportNames(llvm::Module &module) {
     if(nativeEssentialName(local)==actual)continue;
     if(local!=actual)continue;
     auto imported=nativeImportName(module,actual,function.getFunctionType());
-    if(!imported || module.getNamedValue(*imported))
+    if(!imported)
       report_fatal_error(Twine("native import flavor unavailable for ")+actual);
-    renameNativeImport(function,*imported);
+    renameNativeImport(function,*imported,actual);
     changed=true;
   }
   return changed;

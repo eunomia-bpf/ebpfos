@@ -1555,12 +1555,6 @@
     "required": [
       {
         "options": [
-          "--before"
-        ],
-        "dest": "before"
-      },
-      {
-        "options": [
           "--after"
         ],
         "dest": "after"
@@ -1575,14 +1569,13 @@
     "args": {
       "out": {
         "temporary": "out"
+      },
+      "after": {
+        "source": "component_link/link.cpp"
       }
     },
-    "external": [
-      "retained input: before"
-    ],
-    "unknown": [
-      "after"
-    ]
+    "external": [],
+    "unknown": []
   },
   {
     "path": "tools/componentizer/component_link/test_lazy_input.py",

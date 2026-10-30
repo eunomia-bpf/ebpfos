@@ -642,15 +642,12 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
       for(Function &function:*unit) {
         if(!function.isDeclaration() || function.getSection()!=".ksyms" ||
             !members.count(function.getName().str()))continue;
-        StringRef essential=ebpfos::nativeEssentialName(function.getName());
-        if(essential.ends_with("_")) {
-          errs()<<"cannot namespace ksym import: "<<function.getName()<<'\n';return nullptr;
-        }
+        StringRef essential=ebpfos::nativeImportTarget(function);
         std::string prefix=(essential+"___ebpfos_link_import").str(),name=prefix;
         for(unsigned suffix=0;unit->getNamedValue(name) || members.count(name);)
           name=prefix+std::to_string(++suffix);
         outs()<<"preserve_ksym_import "<<function.getName()<<' '<<name<<'\n';
-        ebpfos::renameNativeImport(function,name);
+        ebpfos::renameNativeImport(function,name,essential);
       }
       unsigned scoped=ebpfos::scopeCompilerFunctions(*unit,symbol,members);
       if(scoped)outs()<<"unit_functions "<<symbol<<' '<<scoped<<'\n';
