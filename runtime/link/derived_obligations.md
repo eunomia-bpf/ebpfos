@@ -41,7 +41,9 @@ primitive declaration effects remain Native trust premises. A visible function
 body retains declared entry requirements and exclusions. Shared acquire/release
 and conditional-acquire annotations survive warning-disabled builds as distinct
 BTF tags. The source reader retains shared mode and avoids duplicating a
-semantic Clang effect when its BTF copy is also present. Declared acquisition
+semantic Clang effect when its BTF copy is also present. Resource lists in variadic tags
+retain every direct identifier. Empty or unsupported elements stay unresolved;
+an empty resource name never binds an unnamed parameter. Declared acquisition
 and release effects must follow from that body; a declaration alone cannot
 supply ownership for a body that does nothing. Unknown effects,
 recursive resource summaries, ambiguous resource aliases and missing bodies

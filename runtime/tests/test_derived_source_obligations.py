@@ -437,11 +437,16 @@ def source_shared_contracts(artifacts):
     return _source_declared_contracts(artifacts, shared=True)
 
 
-def _source_declared_contracts(artifacts, *, shared):
+@pytest.fixture(scope='module')
+def source_multiple_contracts(artifacts):
+    return _source_declared_contracts(artifacts, shared=True, multiple=True)
+
+
+def _source_declared_contracts(artifacts, *, shared, multiple=False):
     work, _ = artifacts
     plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
     tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    label = 'shared' if shared else 'declared'
+    label = ('multi-' if multiple else '') + ('shared' if shared else 'declared')
     source, facts = work/(label+'.c'), work/(label+'.source-facts.json')
     text = r'''
 #include "compiler-context-analysis.h"
@@ -466,12 +471,28 @@ void excluded(void) { enter(); exclusion(); leave(); }
 void unproved(void) { pretend_enter(); requirement(); pretend_exit(); }
 int attempt(void) __cond_acquires(true, RCU);
 int attempt(void) { return 0; }
+void malformed(void) __attribute__((btf_decl_tag("context_require:RCU,")));
+void malformed(void) {}
+void compound(void) __attribute__((btf_decl_tag("context_require:RCU,(RCU,RCU)")));
+void compound(void) {}
+extern void unnamed(const struct __ctx_lock_RCU *) __attribute__((btf_decl_tag("context_acquire:")));
+void empty_contract(void) { unnamed(RCU); }
 struct file_operations { void (*guarded)(void); void (*missing)(void); };
 const struct file_operations operations = { guarded, missing };
 '''
     if shared:
         text = text.replace('__acquires(', '__acquires_shared(').replace('__releases(', '__releases_shared(')
         text = text.replace('__must_hold(', '__must_hold_shared(').replace('__cond_acquires(', '__cond_acquires_shared(')
+    if multiple:
+        text = text.replace('token_context_lock(RCU);', 'token_context_lock(RCU);\ntoken_context_lock_instance(RCU, RCU_BH);')
+        for attribute in ['__acquires_shared', '__releases_shared', '__must_hold_shared', '__must_not_hold']:
+            text = text.replace(attribute+'(RCU)', attribute+'(RCU, RCU_BH)')
+        text = text.replace('struct file_operations {',
+            'extern void primitive_first(void) __acquires_shared(RCU);\n'
+            'void partial(void) { primitive_first(); requirement(); leave(); }\n'
+            'struct file_operations {')
+        text = text.replace('void (*missing)(void); };', 'void (*missing)(void); void (*partial)(void); };')
+        text = text.replace('{ guarded, missing };', '{ guarded, missing, partial };')
     source.write_text(text)
     compile_args = ['clang-18', '-I'+str(ROOT/'kernel/include/linux')]
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
@@ -483,7 +504,7 @@ const struct file_operations operations = { guarded, missing };
     rows = {row['name']: row['resources'] for row in json.loads(out.read_text())['functions']}
     variants = {name: next(c for c in rows[name]['certificates']
                            if not c['functions'][0]['before']['irq_disabled'])
-                for name in ['guarded', 'missing'] if rows[name]['certificates']}
+                for name in ['guarded', 'missing', *(['partial'] if multiple else [])] if rows[name]['certificates']}
     for name, extra in [('plain', []), ('observed', observe)]:
         subprocess.run([*compile_args, '-O1', '-g', '-emit-llvm', '-c', source,
                         *extra, '-o', work/(name+'-'+label+'.bc')], check=True)
@@ -491,17 +512,18 @@ const struct file_operations operations = { guarded, missing };
     return work, rows, variants
 
 
-@pytest.mark.parametrize('contracts', ['source_declared_contracts', 'source_shared_contracts'])
+@pytest.mark.parametrize('contracts', ['source_declared_contracts', 'source_shared_contracts', 'source_multiple_contracts'])
 def test_source_bodies_preserve_declared_context_contracts(request, contracts, tmp_path):
     import ctypes
     from runtime.link.context_contract import admit
     _, rows, variants = request.getfixturevalue(contracts)
-    assert rows['requirement']['required'] == ['global:RCU']
-    assert rows['exclusion']['excluded'] == ['global:RCU']
-    assert rows['enter']['acquired'] == ['global:RCU']
-    assert rows['leave']['released'] == ['global:RCU']
+    expected = ['global:RCU', 'global:RCU_BH'] if contracts == 'source_multiple_contracts' else ['global:RCU']
+    assert rows['requirement']['required'] == expected
+    assert rows['exclusion']['excluded'] == expected
+    assert rows['enter']['acquired'] == expected
+    assert rows['leave']['released'] == expected
     assert rows['guarded']['complete'] and rows['missing']['complete']
-    for name in ['pretend_enter', 'pretend_exit', 'excluded', 'unproved', 'attempt']:
+    for name in ['pretend_enter', 'pretend_exit', 'excluded', 'unproved', 'attempt', 'malformed', 'compound', 'empty_contract']:
         assert not rows[name]['complete'] and not rows[name]['certificates'], name
     library = tmp_path/'declared-check.so'
     subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
@@ -510,27 +532,34 @@ def test_source_bodies_preserve_declared_context_contracts(request, contracts, t
     admit(library, variants['guarded'])
     with pytest.raises(OSError, match='original caller context differs'):
         admit(library, variants['missing'])
+    if 'partial' in variants:
+        with pytest.raises(OSError, match='original caller context differs'):
+            admit(library, variants['partial'])
 
 
-def test_shared_context_metadata_matches_both_annotation_modes(source_shared_contracts):
-    work, _, _ = source_shared_contracts
+@pytest.mark.parametrize('contracts', ['source_shared_contracts', 'source_multiple_contracts'])
+def test_shared_context_metadata_matches_both_annotation_modes(request, contracts):
+    work, _, _ = request.getfixturevalue(contracts)
+    label = 'multi-shared' if contracts == 'source_multiple_contracts' else 'shared'
+    arity = 2 if contracts == 'source_multiple_contracts' else 1
     plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    facts = json.loads((work/'shared.source-facts.json').read_text())
+    facts = json.loads((work/(label+'.source-facts.json')).read_text())
     def declared(rows, name):
         return next(row for row in rows if row['function'] == name)['derived_cfg']['declared_resources']
     for name, operation in [('enter', 'acquire'), ('leave', 'release'), ('requirement', 'require')]:
         effects = declared(facts, name)
-        assert len(effects) == 1 and effects[0]['operation'] == operation and effects[0]['shared']
+        assert len(effects) == (1 if name == 'attempt' else arity)
+        assert all(effect['operation'] == operation and effect['shared'] for effect in effects)
     conditional = declared(facts, 'attempt')
     assert len(conditional) == 1 and conditional[0]['operation'] == 'unresolved' and conditional[0]['shared']
-    source = work/'shared.c'
+    source = work/(label+'.c')
     # Suppress only this header's annotation branch to compare executable
     # graphs with and without retained context tags, using Clang in both arms.
-    bare = work/'shared-no-tags.bc'
+    bare = work/(label+'-no-tags.bc')
     subprocess.run(['clang-18', '-D__CHECKER__', '-I'+str(ROOT/'kernel/include/linux'),
                     '-O1', '-g', '-emit-llvm', '-c', source, '-o', bare], check=True)
-    subprocess.run(['llvm-diff-18', bare, work/'plain-shared.bc'], check=True)
-    semantic = work/'shared-capabilities.json'
+    subprocess.run(['llvm-diff-18', bare, work/('plain-'+label+'.bc')], check=True)
+    semantic = work/(label+'-capabilities.json')
     subprocess.run(['clang-18', '-DWARN_CONTEXT_ANALYSIS', '-Dbool=_Bool',
                     '-D__always_inline=inline __attribute__((always_inline))',
                     '-I'+str(ROOT/'kernel/include/linux'), '-fsyntax-only',
@@ -541,4 +570,5 @@ def test_shared_context_metadata_matches_both_annotation_modes(source_shared_con
     rows = json.loads(semantic.read_text())
     for name, operation in [('enter', 'acquire'), ('leave', 'release'), ('requirement', 'require'), ('attempt', 'try_acquire')]:
         effects = declared(rows, name)
-        assert len(effects) == 1 and effects[0]['operation'] == operation and effects[0]['shared']
+        assert len(effects) == (1 if name == 'attempt' else arity)
+        assert all(effect['operation'] == operation and effect['shared'] for effect in effects)

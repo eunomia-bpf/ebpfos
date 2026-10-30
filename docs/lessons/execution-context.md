@@ -265,7 +265,11 @@ shared acquire/release and conditional-acquire annotations when warnings were
 off. RCU source APIs use the shared forms. Retain distinct shared BTF tags in
 both annotation modes and normalize them in the existing source-effect reader,
 keeping the shared bit. Prefer semantic Clang attributes over their BTF copies
-so one acquisition does not become two. Conditional ownership still needs its
+so one acquisition does not become two. The [resource-list control](../../experiments/formal-f8-context-resource-lists/analysis.md)
+finds that treating a variadic BTF payload as one name loses all listed duties.
+Bind each direct identifier and retain empty or compound elements as unresolved.
+Validate an atom before declaration lookup, so an empty name cannot bind an
+unnamed parameter. A caller holding only one required scope still fails. Conditional ownership still needs its
 return-path proof; a shared annotation grants no exclusive write authority.
 Focused source and KVM certificate controls preserve the missing-scope
 rejection. Executable LLVM graphs match with context tags suppressed; no

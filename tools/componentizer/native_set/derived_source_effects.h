@@ -3,12 +3,18 @@
 #include "derived_source_cfg.h"
 #include <clang/Lex/Lexer.h>
 #include <llvm/ADT/StringExtras.h>
+#include <llvm/ADT/SmallVector.h>
 namespace ebpfos::contexts {
 // Bind source contract expressions to declarations. BTF context tags contain
 // C spelling rather than ASTs when WARN_CONTEXT_ANALYSIS is disabled. Accept
 // the direct identifier form here; complex forms stay explicit, never grants.
 inline J::Object taggedResource(ASTContext &c,const FunctionDecl *function,llvm::StringRef expression) {
  auto text=expression.trim();
+ // Empty list elements and compound spellings must never bind an unnamed
+ // parameter or an unrelated declaration through identifier-table lookup.
+ if(text.empty() || !(llvm::isAlpha(text.front()) || text.front()=='_'))
+  return J::Object{{"root","unknown"},{"expression",text.str()}};
+ for(char ch:text)if(!(llvm::isAlnum(ch) || ch=='_'))return J::Object{{"root","unknown"},{"expression",text.str()}};
  const ValueDecl *declaration=nullptr;
  for(auto *p:function->parameters())if(p->getName()==text)declaration=p;
  if(!declaration) {
@@ -20,9 +26,6 @@ inline J::Object taggedResource(ASTContext &c,const FunctionDecl *function,llvm:
   }
  }
  if(!declaration)return J::Object{{"root","unknown"},{"expression",text.str()}};
- // The spelling must be exactly one C identifier, not a fallback to a
- // declaration whose display text only happens to resemble an expression.
- for(char ch:text)if(!(llvm::isAlnum(ch) || ch=='_'))return J::Object{{"root","unknown"},{"expression",text.str()}};
  auto *reference=DeclRefExpr::Create(c,NestedNameSpecifierLoc(),SourceLocation(),const_cast<ValueDecl *>(declaration),false,
      declaration->getLocation(),declaration->getType(),VK_LValue);
  return value(c,reference,function);
@@ -67,8 +70,14 @@ inline J::Array declaredResources(const FunctionDecl *function) {
    llvm::StringRef normalized=operation;bool shared=normalized.consume_back("_shared");
    if(normalized=="try_acquire") {
     effects.push_back(J::Object{{"operation","unresolved"},{"shared",shared},{"reason","conditional context tag requires return-path binding"},{"annotation",tag.str()}});
-   } else add(normalized,shared,
-       taggedResource(c,function,expression),"source BTF context tag");
+   } else {
+    // The annotation macros are variadic. Every atom contributes a duty;
+    // keep empty/unsupported atoms unresolved rather than dropping them.
+    llvm::SmallVector<llvm::StringRef,4> resources;
+    expression.split(resources,',',-1,true);
+    for(auto resource:resources)add(normalized,shared,
+        taggedResource(c,function,resource),"source BTF context tag");
+   }
   }
  }
  return effects;

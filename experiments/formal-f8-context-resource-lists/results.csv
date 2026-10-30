@@ -1,0 +1,6 @@
+check,verdict,seconds,evidence,scope
+old variadic contract path,regression reproduced,0.56,results/verifier-f8-resource-lists/before.log,Identifier list treated as one unresolved name
+empty-name control after rebuilt producer,pass,0.66,results/verifier-f8-resource-lists/empty-current.log,Empty resource cannot bind unnamed primitive parameter; this was not a before-fix run
+production source plugin build,pass,,results/verifier-f8-resource-lists/build-contexts.log,Existing shared compiler command
+source and context controls,pass,4.48,results/verifier-f8-resource-lists/unit.log,Single and multiple resources; semantic/BTF modes; invalid atoms; unchanged executable LLVM
+generated contracts in KVM,pass,15.94,results/verifier-f8-resource-lists/kvm.log,Actual C checker accepts complete scopes and rejects missing or partially held lists
