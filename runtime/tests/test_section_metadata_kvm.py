@@ -110,6 +110,48 @@ def test_section_boundaries_relocate_after_jit_export(request, tmp_path):
 
 
 @pytest.mark.guest
+def test_changed_source_initializers_jit_link_and_execution(request, tmp_path):
+    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    if not supplied:
+        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER to the current image_export driver')
+    from tests.toolchain import build
+    kernel = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')/'source-initializers'
+    output.mkdir(parents=True, exist_ok=True)
+    source = tmp_path/'source.c'
+    body = ('struct record {unsigned long left,right,owner;};\n'
+            '__attribute__((noinline)) void init_left(struct record *p){p->left=1;BODY}\n'
+            '__attribute__((noinline)) void init_right(struct record *p){p->right=2;BODY}\n'
+            '__attribute__((section("syscall"))) int entry(struct record *p){'
+            'init_left(p);init_right(p);return 0;}\n'
+            'char LICENSE[] __attribute__((section("license"),used))="GPL";\n')
+    source.write_text(body.replace('BODY', ''))
+    old, current, native, obj = (tmp_path/name for name in
+                                ('old.bc', 'current.bc', 'native.o', 'source.o'))
+    subprocess.run(['clang-18', '-O2', '-g', '-emit-llvm', '-c', source, '-o', old], check=True)
+    source.write_text(body.replace('BODY', 'p->owner=0;'))
+    for target, flags in [(current, ['-emit-llvm']), (native, ['-ffunction-sections']),
+                          (obj, ['-target', 'bpf', '-fstack-size-section'])]:
+        subprocess.run(['clang-18', '-O2', '-g', *flags, '-c', source, '-o', target], check=True)
+    records = [json.loads(line) for line in subprocess.check_output(
+        [build('whole_kernel/source_ownership.cpp'), old, current], text=True).splitlines()]
+    prior = {r['function']: r for r in records if r['input'] == str(old)}
+    changed = {r['function'] for r in records if r['input'] == str(current) and
+               r['source_checksum'] != prior[r['function']]['source_checksum']}
+    assert {'init_left', 'init_right'} <= changed
+    exports = export_fixture(tmp_path, output, kernel, supplied, native,
+        [dict(object=str(obj), program='entry', target='entry', tier='auto')])
+    linked = tmp_path/'linked.o'
+    link(native, linked, tmp_path/'tiers.csv', replacements=exports)
+    execute_pair(tmp_path, output, kernel, native, linked,
+        '#include <stdio.h>\nstruct record{unsigned long left,right,owner;};\n'
+        'extern void init_left(struct record*),init_right(struct record*);\n'
+        'int main(void){struct record p={17,19,0xfeedface};init_left(&p);'
+        'if(p.left!=1||p.owner)return 1;p.owner=0xfeedface;init_right(&p);'
+        'if(p.right!=2||p.owner)return 1;puts("current source initializers match native");return 0;}\n')
+
+
+@pytest.mark.guest
 def test_section_metadata_jit_link_and_execution(request, tmp_path):
     supplied = os.environ.get('SECTION_EXPORT_DRIVER')
     if not supplied:

@@ -182,6 +182,23 @@
       "runtime/tests/test_section_metadata_kvm.py",
       "-k",
       "boundaries"
+    ],
+    "source_reader_unit": [
+      "python3",
+      "tools/componentizer/whole_kernel/test_source_ownership.py",
+      "/workspaces/SECTION-inputs/source-refresh-compiler/source-reader"
+    ],
+    "source_initializer_kvm": [
+      "/var/tmp/section-test-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--guest",
+      "--kernel-image=/workspaces/SECTION-inputs/export-guest.bzImage",
+      "--guest-results=results/section/source-initializer-kvm",
+      "runtime/tests/test_section_metadata_kvm.py",
+      "-k",
+      "changed_source"
     ]
   },
   "test_environment": {
@@ -221,5 +238,33 @@
     "EBPFOS_TEST_TOOLS": "/var/tmp/section-test-tools",
     "SECTION_SYMBOL_EXPORT_DRIVER": "/workspaces/SECTION-inputs/build/section-export/image_export"
   },
-  "section_boundary_diagnosis": "Real KVM hardware breakpoints show static-call sites left as initial NOPs because kernel_text_address compares final init code with stale numeric export-guest bounds. Source LLVM retained the symbols. Current source-symbol support fixes the focused relocation control; complete full-image boot remains required."
+  "section_boundary_diagnosis": "Real KVM hardware breakpoints show static-call sites left as initial NOPs because kernel_text_address compares final init code with stale numeric export-guest bounds. Source LLVM retained the symbols. Current source-symbol support fixes the focused relocation control; complete full-image boot remains required.",
+  "matching_export_guest": {
+    "image": "/workspaces/SECTION-inputs/export-guest.bzImage",
+    "native_elf": "/workspaces/SECTION-inputs/export-guest.vmlinux",
+    "source": "/workspaces/aotall-inputs/source",
+    "config": "/workspaces/SECTION-inputs/kernel.config",
+    "repairs": [
+      "Existing STORAGE source-scalar-symbol verifier/JIT support",
+      "Existing IMAGE trusted cross-hook descriptor lookup"
+    ],
+    "native_oracle": "Original native.{o,vmlinux,bzImage} retained unchanged."
+  },
+  "matching_scalar_refresh": {
+    "inputs": "/workspaces/SECTION-inputs/scalar-matching-inputs/files.json",
+    "output": "/workspaces/SECTION-inputs/scalar-matching-batches-exports/manifest.json",
+    "raw": "results/section/scalar-matching-batches-export",
+    "status": "Incomplete class: static native target lookup fails in a batch. Successful exports merge over existing bodies; no original body is removed or kept native by a new rule."
+  },
+  "changed_source_class": {
+    "native_ir": "/workspaces/aotall-inputs/image-v9/native-opt.bc",
+    "retained_inputs": [
+      "/workspaces/SECTION-inputs/reemitted/retained-image/files.json",
+      "/workspaces/SECTION-inputs/refresh-supplement/files.json"
+    ],
+    "reader": "tools/componentizer/whole_kernel/source_ownership.cpp",
+    "output": "/workspaces/SECTION-inputs/changed-source",
+    "rule": "A different nonempty compiled source-file checksum identifies source drift. Re-extract all configured definitions sharing the changed current source-file checksum, then run the existing compiler. This is a refresh class, not an admission check or a claim that equal checksums prove complete source/header equivalence."
+  },
+  "symbol_refreshed_manifest": "/workspaces/SECTION-inputs/placed-symbol-refreshed/manifest.json"
 }

@@ -70,3 +70,15 @@ path emits ordinary ELF relocations. A focused SECTION KVM control moves the
 init section again after export and compares the linked result with native
 code. Matching a numeric immediate to a guest symbol is not a substitute for
 retaining the original source relocation. Full-image boot remains open.
+
+After relocating those bounds, the full image reached initramfs unpacking and
+exposed a retained source-body mismatch. Native IR initialized a newly added
+file-operations field; the older lowered IR did not, despite retaining the same
+structure layout. Re-emitting old lowered input cannot recover a source
+assignment. The existing source reader now reports the source-file checksum
+stored in LLVM debug metadata, including for several inputs in one invocation.
+A changed compiled-file checksum selects the whole changed-source-file class
+for fresh extraction from configured native IR. Missing checksums stay unknown;
+this refresh does not establish complete equivalence of unchanged headers or
+source bodies. The SECTION KVM control executes regenerated initializers with
+the assignments that were absent from the old source.

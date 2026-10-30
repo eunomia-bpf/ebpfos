@@ -16,8 +16,22 @@ def main():
   rows={r['function']:r for r in map(json.loads,subprocess.check_output([str(tool),str(unit)],text=True).splitlines())}
   assert set(rows)=={'owned','unknown'},rows
   assert Path(rows['owned']['unit']).name=='owner.c'and Path(rows['owned']['source']).name=='owner.c',rows
+  expected=hashlib.md5(debug.read_bytes()).hexdigest()
+  assert rows['owned']['source_checksum']==rows['owned']['unit_checksum']==expected,rows
   assert rows['unknown']['unit']==rows['unknown']['source']=='<invalid>',rows
+  assert rows['unknown']['source_checksum']==rows['unknown']['unit_checksum']=='',rows
   assert hashlib.sha256(unit.read_bytes()).digest()==before
+  # The checksum describes the compiled definition, even after its source
+  # path changes. It must not silently read today's file for an older body.
+  debug.write_text('extern int external(int);\nint owned(int n) { return external(n)+1; }\n')
+  subprocess.run(['clang-18','-O0','-g','-emit-llvm','-c',str(debug),'-o',str(root/'fresh.bc')],check=True)
+  fresh=json.loads(subprocess.check_output([str(tool),str(root/'fresh.bc')],text=True))
+  assert fresh['source_checksum']==hashlib.md5(debug.read_bytes()).hexdigest()!=expected
+  old={r['function']:r for r in map(json.loads,subprocess.check_output([str(tool),str(unit)],text=True).splitlines())}
+  assert old['owned']['source_checksum']==expected
+  both=list(map(json.loads,subprocess.check_output([str(tool),str(unit),str(root/'fresh.bc')],text=True).splitlines()))
+  assert {(r['input'],r['function']) for r in both}=={
+   (str(unit),'owned'),(str(unit),'unknown'),(str(root/'fresh.bc'),'owned')},both
   broken=root/'broken.bc';broken.write_bytes(b'not LLVM bitcode')
   refusal=subprocess.run([str(tool),str(broken)],capture_output=True)
   assert refusal.returncode!=0 and not refusal.stdout
