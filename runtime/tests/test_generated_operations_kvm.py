@@ -53,7 +53,10 @@ def test_generated_operations(request,tmp_path,mode):
     assert int(memory.splitlines()[1].split()[-1])>=6
     files={name:inputs/source for name,source in dict(controller='controller',
         **{'fixture.ko':'fixture.ko','first.o':'v_ops_step-330.o','next.o':'v_ops_step-3330.o','other.o':'v_ops_other-330.o'}).items()}
-    if mode=='storage_identity':files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko','profile.o':inputs/'profile.o','lower.img':inputs/'lower.img'}
+    if mode=='storage_identity':
+        files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko',
+               'profile.o':inputs/'profile.o','lower.img':inputs/'lower.img','image-link':inputs/'image-link',
+               'profile-image/object-0.o':inputs/'profile.o','profile-image/object-1.o':inputs/'profile.o'}
     if mode=='objects':files['bpftool']=inputs/'bpftool'
     if mode=='module_rules':files['peer-fixture.ko']=inputs/'peer-fixture.ko'
     if mode in ('image','dynamic','bindings','callbacks','contexts','prototypes','unions','nulls'):
@@ -190,7 +193,13 @@ exit "$module_rc"
         checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
         assert checks and all(c['passed']=='1' for c in checks)
         assert {'profile_verified','one_profile_selected','peer_profiles_native','profile_rollback',
-                'distinct_btf_variables_select_distinct_storage'} <= {c['check'] for c in checks}
+                'distinct_btf_variables_select_distinct_storage','ambiguous_profile_name',
+                'profile_image_publication','profile_image_rollback'} <= {c['check'] for c in checks}
+        image_checks=list(csv.DictReader(io.StringIO(read('profile-image-checks.csv'))))
+        assert image_checks and all(c['passed']=='1' for c in image_checks)
+        assert {'image_profiles_selected','image_peer_profiles_native'} <= {c['check'] for c in image_checks}
+        receipt=json.loads(read('profile-image.json'))
+        assert all(c['load']['tier']=='verified' for f in receipt['functions'] for c in f['copies'])
         return
     if mode=='module_rules':
         assert read('insmod-peer.rc').strip()=='0',read('insmod-peer.stderr')

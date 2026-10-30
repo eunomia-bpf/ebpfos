@@ -54,7 +54,7 @@ static bool operationsMaps(Module &module, const json::Object &component,
     auto *table = value.getAsObject();if (!table) return false;
     auto path = table->getString("path");
     if (!path || !path->empty()) {errs() << "nested operations table needs native BTF support\n";return false;}
-    auto name = text(*table,"symbol");
+    auto name = table->getString("marker").value_or(text(*table,"symbol")).str();
     if (prefixed) {
       auto *existing=module.getNamedGlobal(name);
       if(existing&&existing->getSection()==".maps")continue;

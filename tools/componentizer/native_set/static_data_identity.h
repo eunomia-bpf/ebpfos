@@ -15,7 +15,7 @@ class StaticDataIdentities {
   std::map<std::string,Entry> symbols;
   struct Area { unsigned count=0; uint64_t bytes=0; bool allocated=false; };
   std::map<std::string,Area> areas;
-  struct Interval { std::string name; uint64_t address,bytes,sectionIndex; };
+  struct Interval { std::string name; uint64_t address,bytes,sectionIndex; std::string section; uint64_t offset; };
   std::vector<Interval> intervals;
   std::map<uint64_t,std::vector<std::string>> localAddresses;
   bool valid=false,staticSymbols=false,relocatable=false;
@@ -63,13 +63,25 @@ public:
       entry.allocated=(flags&ELF::SHF_ALLOC) && !(flags&(ELF::SHF_TLS|ELF::SHF_EXECINSTR)) &&
           (kind==ELF::STT_OBJECT || !entry.bytes);
       entry.valid=entry.allocated && kind==ELF::STT_OBJECT && native.getBinding()==ELF::STB_LOCAL;
-      if(entry.allocated && kind==ELF::STT_OBJECT && entry.bytes)intervals.push_back({name->str(),entry.address,entry.bytes,entry.sectionIndex});
+      if(entry.allocated && kind==ELF::STT_OBJECT && entry.bytes)intervals.push_back({name->str(),entry.address,entry.bytes,entry.sectionIndex,entry.section,entry.offset});
     }
     for(auto &[name,entry]:symbols)
       if(entry.valid && entry.count==1 && entry.bytes)localAddresses[entry.address].push_back(name);
     // Object offsets are not absolute addresses. They can establish a named
     // allocation in its section, while address-based queries need a link.
     relocatable=elf->getEType()==ELF::ET_REL;valid=!relocatable;
+  }
+  // Exact resident storage can distinguish same-named local ELF objects.
+  // This grants no typed ksym permission or representation compatibility.
+  std::optional<StaticAllocation> storageAt(llvm::object::SectionedAddress where)const {
+    if(!valid && !relocatable)return {};
+    std::optional<StaticAllocation> result;
+    for(const auto &entry:intervals)
+      if(entry.address==where.Address && (!relocatable || entry.sectionIndex==where.SectionIndex)) {
+        if(result)return {};
+        result=StaticAllocation{entry.name,entry.section,entry.offset,entry.bytes};
+      }
+    return result;
   }
   bool contains(llvm::StringRef name,uint64_t bytes)const {
     auto found=symbols.find(name.str());

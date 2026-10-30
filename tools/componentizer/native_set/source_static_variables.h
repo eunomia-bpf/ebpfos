@@ -303,7 +303,8 @@ public:
     for(auto &[global,name]:targets)global->setName(name);
     return originals;
   }
-  std::optional<std::string> find(llvm::GlobalVariable &global,bool matchExtent=true) {
+  std::optional<std::string> find(llvm::GlobalVariable &global,bool matchExtent=true,
+      std::optional<StaticAllocation> *storage=nullptr) {
     if(matchExtent && (global.getAddressSpace() || global.isThreadLocal() ||
         !global.getValueType()->isSized()))return {};
     auto key=sourceKey(global,!matchExtent);
@@ -337,12 +338,16 @@ public:
     // or split debug locations, aliases, section flags and storage extents
     // cannot suppress this ordinary reference. If the symbol was optimized
     // away, the real linker reports it as missing under its original name.
-    if(!matchExtent) {
+    if(!matchExtent && !storage) {
       auto names=declaration.linkageNames.find(instance->first);
       if(names!=declaration.linkageNames.end() && names->second.size()==1)
         return *names->second.begin();
     }
     if(instance->second.size()!=1 || declaration.unresolved.count(instance->first))return {};
+    if(storage && !matchExtent) {
+      *storage=allocations.storageAt(*instance->second.begin());
+      return *storage ? std::optional<std::string>((*storage)->name):std::nullopt;
+    }
     std::optional<StaticAllocation> object;
     if(matchExtent) {
       auto &layout=global.getParent()->getDataLayout();

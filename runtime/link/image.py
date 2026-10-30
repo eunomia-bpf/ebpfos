@@ -158,6 +158,9 @@ def _prepare(entries, out, *, frame_reader=frames):
             lines.append('\t'.join(fields) + '\n')
             for binding in entry.get('operations_bindings', []):
                 row = [obj, binding['table'], str(binding['slot']), entry['program']]
+                if 'native_section' in binding:
+                    row.extend([binding.get('marker', binding['table']),
+                                binding['native_section'], str(binding['native_offset'])])
                 if any(any(c in field for c in '\t\r\n') for field in row):
                     raise ValueError('invalid table binding manifest field')
                 tables.append('\t'.join(row) + '\n')

@@ -1,0 +1,7 @@
+control,result,evidence
+Automatic same-named Source table locations,pass,results/autobind-l9/storage-manifest-unit-passed.log
+Live BTF section and offset resolution,pass,results/autobind-l9/storage-manifest-unit-passed.log
+Existing untyped storage recovery,pass,results/autobind-l9/storage-manifest-unit-passed.log
+Component table identity selection and rollback,pass; verified diagnostic Source callback,results/autobind-l9/storage-manifest-passed-kvm/storage_identity
+Image table composition peer isolation and rollback,pass; verified diagnostic Source callbacks,results/autobind-l9/storage-manifest-passed-kvm/storage_identity
+Inherited provider composition,pass,results/autobind-l9/storage-manifest-passed-kvm/inherited_table_views

@@ -127,7 +127,8 @@ def test_minimal_partition_and_single_component_object(tmp_path):
     assert not (set(joined['private_members']) & {'rt_min_b','rt_min_c'})
     assert joined['entry_bindings'] == [dict(function=n,target=n) for n in joined['entry_points']]
     assert joined['replaceable'] and not joined['unbound_entries']
-    assert joined['operations_tables'] == [dict(symbol='rt_min_operations',type='rt_min_table',path='')]
+    assert [{k:t[k] for k in ('symbol','type','path')} for t in joined['operations_tables']] == [
+        dict(symbol='rt_min_operations',type='rt_min_table',path='')]
     assert [{k:b[k] for k in ('table','slot','function')} for b in joined['bindings']] == [dict(table='rt_min_operations',slot='first',function='rt_min_a')]
     assert [{k:b[k] for k in ('table','slot','function')} for b in peer['bindings']] == [dict(table='rt_min_operations',slot='second',function='rt_min_b')]
     assert any(name.endswith(':rt_min_inline') for name in joined['source_functions'])
@@ -254,3 +255,58 @@ def test_static_table_bindings_follow_native_source_storage(tmp_path,native_flag
         dict(function='v_ops_'+name,target='v_ops_'+('step' if name=='other' else 'other')
              if methods=='swap' else ('v_ops_native_' if methods else 'v_ops_')+name)
         for name in ('other','step')]
+
+
+@pytest.mark.parametrize('debug_flags', [[], ['-gdwarf-4']])
+def test_same_named_native_tables_keep_their_storage_coordinates(tmp_path, debug_flags):
+    sources=[]
+    for suffix in ('left','right'):
+        source=tmp_path/(suffix+'.c')
+        source.write_text(f'''
+        struct callbacks {{long (*call)(long);}};
+        __attribute__((noinline)) static long {suffix}(long x) {{return x+7;}}
+        static const struct callbacks methods={{{suffix}}};
+        const struct callbacks *{suffix}_holder(void) {{return &methods;}}
+        ''')
+        sources.append(source)
+        subprocess.run(['clang-18','-O1','-g',*debug_flags,'-fno-pie','-c',source,
+                        '-o',tmp_path/(suffix+'.o')],check=True)
+        subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',source,
+                        '-o',tmp_path/(suffix+'.bc')],check=True)
+    subprocess.run(['ld.lld','-e','left_holder',tmp_path/'left.o',tmp_path/'right.o',
+                    '-o',tmp_path/'native'],check=True)
+    subprocess.run(['llvm-link-18',tmp_path/'left.bc',tmp_path/'right.bc',
+                    '-o',tmp_path/'source.bc'],check=True)
+    catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc',tmp_path/'native','--components']))
+    holders=[c for c in catalog['components'] if c['kind']=='operations']
+    tables=[t for c in holders for t in c['operations_tables']]
+    assert {t['symbol'] for t in tables}=={'methods'}
+    assert {t['marker'] for t in tables}=={'methods','methods.1'}
+    assert len({(t['native_section'],t['native_offset']) for t in tables})==len(tables)==2
+    for holder in holders:
+        table,=holder['operations_tables'];binding,=holder['bindings']
+        for key in ('marker','native_section','native_offset'):
+            assert binding[key]==table[key]
+    if not debug_flags:
+        for source in sources:
+            subprocess.run(['clang-18','-target','bpf','-O1','-g','-emit-llvm','-c',source,
+                            '-o',source.with_suffix('.bpf.bc')],check=True)
+        subprocess.run(['llvm-link-18',*[s.with_suffix('.bpf.bc') for s in sources],
+                        '-o',tmp_path/'input.bc'],check=True)
+        from runtime.link.components import Components
+        from runtime.link.image_source import compile_components
+        from tests.toolchain import build
+        entries,native=compile_components(Components(catalog),tmp_path/'input.bc',tmp_path/'image',
+            changed_members=['left','right'],extractor=build('whole_kernel/trusted_component.cpp'),
+            lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
+            storage=['opt-18','-passes=verify','{input}','-o','{output}'],
+            driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'))
+        assert not native
+        by_component={c['id']:c for c in holders}
+        assert {e['component_id'] for e in entries}==set(by_component)
+        for entry in entries:
+            holder=by_component[entry['component_id']]
+            assert entry['operations_bindings']==holder['bindings']
+            with ComponentVersion(holder,entry['object']) as version:
+                assert version.tables()==[dict(name='methods',fd=-1)]

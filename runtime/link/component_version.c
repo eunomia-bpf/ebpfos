@@ -37,7 +37,7 @@ struct member {
 };
 struct table_binding {uint32_t slot;char *field;struct member *member;};
 struct operations_table {
- char *name;struct bpf_map *map;int fd;uint32_t size;
+ char *name, *section;struct bpf_map *map;int fd;uint32_t size;uint64_t offset;
  struct table_binding *bindings;size_t count;
 };
 struct rt_component_version {
@@ -107,7 +107,7 @@ void rt_component_version_close(struct rt_component_version *version)
  for (size_t i = 0; i < version->table_count; ++i) {
   if (!version->skeleton && version->tables[i].fd >= 0) close(version->tables[i].fd);
   for (size_t b = 0; b < version->tables[i].count; ++b) free(version->tables[i].bindings[b].field);
-  free(version->tables[i].name);free(version->tables[i].bindings);
+  free(version->tables[i].name);free(version->tables[i].section);free(version->tables[i].bindings);
  }
  free(version->module);free(version->side_source);
  free(version->directory);free(version->tables);
@@ -687,13 +687,14 @@ int rt_component_program_info(int fd, uint32_t *id, uint32_t *type)
 const char *rt_component_libbpf_version(void) {return libbpf_version_string();}
 const char *rt_component_program_type(uint32_t type) {return libbpf_bpf_prog_type_str(type);}
 
-static int add_table(struct rt_component_version *v, const char *name,
-                     const uint32_t *slots, const char *const *fields,
+static int add_table(struct rt_component_version *v, const char *marker, const char *name,
+                     const char *section, uint64_t offset, const uint32_t *slots, const char *const *fields,
                      const char *const *members, size_t count)
 {
  struct operations_table table = {.fd = -1};int error = -ENOMEM;
- table.name = strdup(name);table.bindings = calloc(count ? count : 1,sizeof(*table.bindings));
- if (!table.name || !table.bindings) goto fail;
+ table.name = strdup(name);table.section = section ? strdup(section) : NULL;table.offset = offset;
+ table.bindings = calloc(count ? count : 1,sizeof(*table.bindings));
+ if (!table.name || (section && !table.section) || !table.bindings) goto fail;
  table.count = count;
  for (size_t i = 0; i < count; ++i) {
   for (size_t j = 0; j < i; ++j)
@@ -705,10 +706,10 @@ static int add_table(struct rt_component_version *v, const char *name,
   if (!table.bindings[i].member || !table.bindings[i].member->entry) {error = -ENOENT;goto fail;}
  }
  if (v->object) {
-  table.map = bpf_object__find_map_by_name(v->object,name);
+  table.map = bpf_object__find_map_by_name(v->object,marker);
   if (!table.map) {
-   char marker[PATH_MAX];snprintf(marker,sizeof(marker),"__ops_%s",name);
-   table.map = bpf_object__find_map_by_name(v->object,marker);
+   char prefixed[PATH_MAX];snprintf(prefixed,sizeof(prefixed),"__ops_%s",marker);
+   table.map = bpf_object__find_map_by_name(v->object,prefixed);
   }
   if (!table.map) {
    struct bpf_map *map;size_t markers = 0;
@@ -727,14 +728,19 @@ static int add_table(struct rt_component_version *v, const char *name,
 fail:
  if (table.fd >= 0) close(table.fd);
  for (size_t i = 0; i < table.count; ++i) free(table.bindings[i].field);
- free(table.name);free(table.bindings);return error;
+ free(table.name);free(table.section);free(table.bindings);return error;
 }
 int rt_component_version_add_table(struct rt_component_version *v, const char *name,
  const uint32_t *slots, const char *const *members, size_t count)
-{ return add_table(v,name,slots,NULL,members,count); }
+{ return add_table(v,name,name,NULL,0,slots,NULL,members,count); }
 int rt_component_version_add_table_fields(struct rt_component_version *v, const char *name,
  const char *const *fields, const char *const *members, size_t count)
-{ return add_table(v,name,NULL,fields,members,count); }
+{ return add_table(v,name,name,NULL,0,NULL,fields,members,count); }
+
+int rt_component_version_add_table_storage(struct rt_component_version *v, const char *marker,
+ const char *name, const char *section, uint64_t offset,
+ const char *const *fields, const char *const *members, size_t count)
+{ return add_table(v,marker,name,section,offset,NULL,fields,members,count); }
 
 static int prepare_tables(struct rt_component_version *v, const char *module)
 {
@@ -762,7 +768,7 @@ static int prepare_tables(struct rt_component_version *v, const char *module)
  for (size_t i = 0; i < v->table_count; ++i) {
   struct operations_table *table = &v->tables[i];
   uint32_t type;
-  error = rt_btf_operations_prepare(btf,source,table->name,table->map,&type,&table->size);
+  error = rt_btf_operations_prepare(btf,source,table->name,table->section,table->offset,table->map,&type,&table->size);
   if (error) goto done;
   table->fd = bpf_map__fd(table->map);
   /* Resolve field positions from the actual Linux BTF, not the marker's size. */

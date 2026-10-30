@@ -77,6 +77,10 @@ def _library(path=None):
     if fields is not None:
         fields.argtypes = [pointer, C.c_char_p, names, names, C.c_size_t]
         fields.restype = C.c_int
+    storage = getattr(lib, 'rt_component_version_add_table_storage', None)
+    if storage is not None:
+        storage.argtypes = [pointer, C.c_char_p, C.c_char_p, C.c_char_p, C.c_uint64, names, names, C.c_size_t]
+        storage.restype = C.c_int
     lib.rt_component_version_bind_objects.argtypes = [pointer, C.c_char_p]
     lib.rt_component_version_bind_objects.restype = C.c_int
     lib.rt_component_version_table_count.argtypes = [pointer]
@@ -423,8 +427,14 @@ class ComponentVersion:
             for table in sorted(component.get('operations_tables', []), key=lambda t: t['symbol']):
                 if table.get('path'):
                     raise OSError(errno.EOPNOTSUPP, 'nested operations tables require native BTF support')
-                bindings = [b for b in component['bindings'] if b['table'] == table['symbol']]
+                bindings = [b for b in component['bindings'] if b.get('marker', b['table']) == table.get('marker', table['symbol'])]
                 bound = (C.c_char_p * len(bindings))(*[b['function'].encode() for b in bindings])
+                if 'native_section' in table:
+                    slots = (C.c_char_p * len(bindings))(*[str(b['slot']).encode() for b in bindings])
+                    _check(self.lib.rt_component_version_add_table_storage(self.handle,
+                        _text(table.get('marker', table['symbol'])), _text(table['symbol']),
+                        _text(table['native_section']), table['native_offset'], slots, bound, len(bindings)))
+                    continue
                 if any(not str(b['slot']).isdigit() for b in bindings):
                     function = getattr(self.lib, 'rt_component_version_add_table_fields', None)
                     if function is None:

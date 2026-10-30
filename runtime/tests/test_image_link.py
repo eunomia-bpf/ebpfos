@@ -64,3 +64,15 @@ def test_table_only_entries_share_their_original_storage_plan(tmp_path):
     # Preparing a later text-only transaction must remove obsolete bindings.
     prepare([dict(object=str(obj),program='first',target='first',tier='verified')],plan.parent)
     assert (plan.parent/'operations.tsv').read_text()==''
+
+
+def test_same_named_table_manifest_retains_each_storage_location(tmp_path):
+    obj=tmp_path/'source.o';obj.touch()
+    bindings=[dict(table='methods',slot='call',function='callback',marker=marker,
+                   native_section='.rodata',native_offset=offset)
+              for marker,offset in [('left',0),('right',32)]]
+    plan=prepare([dict(object=str(obj),program='callback',target='callback',tier='verified',
+                       text_target=False,operations_bindings=bindings)],tmp_path/'image')
+    assert (plan.parent/'operations.tsv').read_text().splitlines()==[
+        'object-0.o\tmethods\tcall\tcallback\tleft\t.rodata\t0',
+        'object-0.o\tmethods\tcall\tcallback\tright\t.rodata\t32']

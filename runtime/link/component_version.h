@@ -46,6 +46,9 @@ int rt_component_version_add_table(struct rt_component_version *, const char *na
                                    const uint32_t *slots, const char *const *members, size_t count);
 int rt_component_version_add_table_fields(struct rt_component_version *, const char *name,
  const char *const *fields, const char *const *members, size_t count);
+int rt_component_version_add_table_storage(struct rt_component_version *, const char *marker,
+ const char *name, const char *section, uint64_t offset,
+ const char *const *fields, const char *const *members, size_t count);
 int rt_component_version_bind_objects(struct rt_component_version *, const char *cgroup);
 size_t rt_component_version_table_count(const struct rt_component_version *);
 const char *rt_component_version_table_name(const struct rt_component_version *, size_t index);

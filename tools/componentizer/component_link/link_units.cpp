@@ -477,7 +477,18 @@ int main(int argc,char **argv) {
   ebpfos::native_set::StaticDataIdentities allocations(argv[2]);
   ebpfos::native_set::SourceStaticVariables storage(argv[2],allocations);
   catalog=minimalComponents(*module,functions,entries,assemblySymbols.references,!assemblySymbols.parseFailed,
-   [&](GlobalVariable &global){return storage.find(global,/*matchExtent=*/false);},viewChanges);
+   [&](GlobalVariable &global)->std::optional<json::Object> {
+    std::optional<ebpfos::native_set::StaticAllocation> object;
+    if(global.hasLocalLinkage()) {
+     storage.find(global,/*matchExtent=*/false,&object);
+     if(!object) {
+      if(auto name=storage.find(global,/*matchExtent=*/false))return json::Object{{"native_symbol",*name}};
+     }
+    } else object=allocations.externalAllocation(global.getName());
+    if(!object)return {};
+    return json::Object{{"native_symbol",object->name},{"native_section",object->section},
+     {"native_offset",int64_t(object->offset)}};
+   },viewChanges);
  }
  json::Object result{{"schema",3},
   {"llvm_definitions",int64_t(roots.size())},

@@ -1,0 +1,26 @@
+{
+  "question": "Preserve same-named Native table storage through automatic Source discovery and existing publishers",
+  "kernel_commit": "d8d7968bbe9e8c99017e3d32d3b8c3278e3d3739",
+  "kernel": "Linux 7.1.8; matched prepared LINK kernel",
+  "inputs": "/workspaces/link-inputs/storage-manifests",
+  "build": "/workspaces/link-inputs/build",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3; existing component packager and libbpf/verifier/JIT",
+  "source": "runtime/tests/scalar_leaf.bpf.c; PROFILE_RESULT=-13; existing field context; no Native pointer inputs",
+  "reader": "tools/componentizer/component_link/link_units.cpp; committed Native entry reader, excluding foreign entry-reservation edits",
+  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-storage /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q runtime/tests/test_btf_method_slots.py runtime/tests/test_image_link.py runtime/tests/test_minimal_components.py tools/componentizer/native_set/test_untyped_static_symbols.py",
+  "unit_log": "results/autobind-l9/storage-manifest-unit-passed.log",
+  "guest_command": "RT_STORAGE_IDENTITY_INPUTS=/workspaces/link-inputs/storage-manifests RT_INITIALIZER_VIEW_INPUTS=/workspaces/link-inputs/storage-manifests/inherited /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py -k 'storage_identity or inherited_table_views' --guest --kernel-image /workspaces/link-inputs/storage-manifests/bzImage --guest-results results/autobind-l9/storage-manifest-passed-kvm",
+  "guest_results": "results/autobind-l9/storage-manifest-passed-kvm",
+  "initial_logs": [
+    "results/autobind-l9/storage-manifest-unit-initial.log",
+    "results/autobind-l9/storage-manifest-unit-final.log",
+    "results/autobind-l9/storage-manifest-unit-diagnostic.log",
+    "results/autobind-l9/storage-manifest-initial-kvm",
+    "results/autobind-l9/storage-manifest-unit-corrected.log",
+    "results/autobind-l9/storage-manifest-final-kvm"
+  ],
+  "build_logs": [
+    "results/autobind-l9/storage-manifest-controller-build.log",
+    "results/autobind-l9/storage-manifest-image-build.log"
+  ]
+}

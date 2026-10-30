@@ -11,7 +11,7 @@
 static llvm::json::Object minimalComponents(llvm::Module &module,
  const llvm::json::Array &functions, const llvm::json::Array &entries,
  const std::set<std::string> &assemblyReferences, bool assemblyComplete,
- const std::function<std::optional<std::string>(llvm::GlobalVariable &)> &nativeStorage,
+ const std::function<std::optional<llvm::json::Object>(llvm::GlobalVariable &)> &nativeStorage,
  const std::set<std::string> &viewChanges = {}) {
  using namespace llvm;
  struct Node { std::string name; bool body=false, boot=false, missing=false;
@@ -81,8 +81,8 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  }
  for(auto &value:tableRows) {
   auto *table=value.getAsObject();auto source=table->getString("symbol")->str();
-  if(auto *global=module.getGlobalVariable(source,true);global&&global->hasLocalLinkage())
-   if(auto name=nativeStorage(*global))(*table)["native_symbol"]=*name;
+  if(auto *global=module.getGlobalVariable(source,true))
+   if(auto storage=nativeStorage(*global))for(auto &field:*storage)(*table)[field.first]=std::move(field.second);
  }
  std::set<unsigned> tableMethods;
  for(auto &value:tableRows)for(auto &binding:*value.getAsObject()->getArray("bindings"))
@@ -218,9 +218,17 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
     if(!table.getBoolean("bindings_complete").value_or(false))continue;
    }
    auto symbol=table.getString("native_symbol").value_or(*table.getString("symbol"));
-   tables.push_back(json::Object{{"symbol",symbol.str()},{"type",table.getString("type")->str()},{"path",""}});
+   json::Object storage{{"symbol",symbol.str()},{"type",table.getString("type")->str()},{"path",""}};
+   if(table.getString("native_section")) {
+    storage["marker"]=table.getString("symbol")->str();
+    storage["native_section"]=table.getString("native_section")->str();
+    storage["native_offset"]=*table.getInteger("native_offset");
+   }
+   tables.push_back(json::Object(storage));
    for(auto &binding:selected) {
     auto row=*binding.getAsObject();row["table"]=symbol.str();
+    for(auto key:{"marker","native_section","native_offset"})
+     if(auto *value=storage.get(key))row[key]=*value;
     auto method=row.getString("function")->str();entryNames.insert(method);
     // A table dispatches to a callable program without requiring an
     // independent native text patch for that method.

@@ -296,3 +296,41 @@ int main(void)
         '-I'+str(ROOT/'kernel/tools/lib'),'-I'+str(library.parent.parent/'uapi'),
         library,'-lelf','-lz','-lzstd','-o',binary],check=True)
     subprocess.run([binary],check=True)
+
+
+def test_storage_variable_uses_section_offsets_and_live_ids(tmp_path):
+    source=tmp_path/'storage.c'
+    source.write_text(r'''
+#include <assert.h>
+#include <bpf/btf.h>
+#include "btf_slots.h"
+int main(void) {
+ struct btf *base=btf__new_empty();assert(!libbpf_get_error(base));
+ int word=btf__add_int(base,"long",8,BTF_INT_SIGNED);
+ int left=btf__add_var(base,"methods",BTF_VAR_STATIC,word);
+ int right=btf__add_var(base,"methods",BTF_VAR_STATIC,word);
+ assert(btf__add_datasec(base,"arbitrary",64)>0);
+ assert(!btf__add_datasec_var_info(base,left,0,8));
+ assert(!btf__add_datasec_var_info(base,right,32,8));
+ assert(rt_btf_storage_variable(base,"methods",NULL,0)==-ENOTUNIQ);
+ assert(rt_btf_storage_variable(base,"methods","arbitrary",0)==left);
+ assert(rt_btf_storage_variable(base,"methods","arbitrary",32)==right);
+ assert(rt_btf_storage_variable(base,"methods","arbitrary",16)==-ENOENT);
+ assert(rt_btf_storage_variable(base,"methods","arbitrary",UINT64_C(1)<<32)==-ENOENT);
+ assert(rt_btf_storage_variable(base,"wrong","arbitrary",0)==-ENOENT);
+ assert(rt_btf_storage_variable(base,"methods","wrong",0)==-ENOENT);
+ struct btf *split=btf__new_empty_split(base);assert(!libbpf_get_error(split));
+ int local=btf__add_var(split,"methods",BTF_VAR_STATIC,word);
+ assert(btf__add_datasec(split,"module_data",32)>0);
+ assert(!btf__add_datasec_var_info(split,local,8,8));
+ assert(rt_btf_storage_variable(split,"methods","module_data",8)==local);
+ assert(rt_btf_storage_variable(split,"methods","arbitrary",32)==right);
+ assert(rt_btf_storage_variable(split,"methods",NULL,0)==-ENOTUNIQ);
+ btf__free(split);btf__free(base);return 0;
+}
+''')
+    library=libbpf();binary=tmp_path/'storage'
+    subprocess.run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,
+        '-I'+str(ROOT/'runtime/link'),'-I'+str(ROOT/'kernel/tools/lib'),
+        '-I'+str(library.parent.parent/'uapi'),library,'-lelf','-lz','-lzstd','-o',binary],check=True)
+    subprocess.run([binary],check=True)

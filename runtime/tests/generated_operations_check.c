@@ -168,6 +168,18 @@ static ssize_t profile_read(const char *name)
  errno=0;ssize_t bytes=read(fd,buffer,sizeof(buffer));int error=errno;close(fd);
  return bytes<0?-error:bytes;
 }
+static const char *profile_storage(const struct btf *btf,unsigned variable,unsigned *offset)
+{
+ for(unsigned id=1;id<btf__type_cnt(btf);++id) {
+  const struct btf_type *section=btf__type_by_id(btf,id);
+  if(!section||!btf_is_datasec(section))continue;
+  const struct btf_var_secinfo *vars=btf_var_secinfos(section);
+  for(unsigned i=0;i<btf_vlen(section);++i)if(vars[i].type==variable) {
+   *offset=vars[i].offset;return btf__name_by_offset(btf,section->name_off);
+  }
+ }
+ return NULL;
+}
 static void storage_identity(void)
 {
  check("profile_tracefs",!mount("tracefs","/sys/kernel/tracing","tracefs",0,NULL));
@@ -189,32 +201,47 @@ static void storage_identity(void)
  profile_event("/sys/kernel/tracing/uprobe_events",event);
  check("native_kprobe_profile",profile_read("kprobe_profile")>0);
  check("native_uprobe_profile",profile_read("uprobe_profile")>0);
+ struct btf *btf=btf__load_vmlinux_btf();check("profile_btf",!libbpf_get_error(btf));
+ unsigned first=btf__find_by_name_kind(btf,"profile_seq_op",BTF_KIND_VAR),first_offset;
+ const char *first_section=profile_storage(btf,first,&first_offset);check("profile_storage",!!first_section);
+ check("ambiguous_profile_name",rt_btf_storage_variable(btf,"profile_seq_op",NULL,0)==-ENOTUNIQ);
  struct rt_component_version *version=NULL;const char *name="probes_profile_seq_show";
  check("profile_version",!rt_component_version_open("/profile.o",&name,1,&name,1,&version));
  check("profile_callable",!rt_component_version_add_target(version,name,NULL));
  const char *field="show";
- check("profile_field_context",!rt_component_version_add_table_fields(version,"profile_seq_op",&field,&name,1));
+ check("profile_field_context",!rt_component_version_add_table_storage(version,"profile_seq_op","profile_seq_op",first_section,first_offset,&field,&name,1));
  check("profile_load",!rt_component_version_load(version,NULL,NULL));
  struct bpf_prog_info info={};unsigned size=sizeof(info);
  check("profile_program_info",!bpf_prog_get_info_by_fd(rt_component_version_program(version,0),&info,&size));
  check("profile_verified",info.tier==BPF_PROG_TIER_VERIFIED);
- struct btf *btf=btf__load_vmlinux_btf();check("profile_btf",!libbpf_get_error(btf));
  check("profile_cgroup",!mount("cgroup2","/sys/fs/cgroup","cgroup2",0,NULL));
  check("profile_group",!mkdir("/sys/fs/cgroup/profiles",0755));
  check("profile_peer_group",!mkdir("/sys/fs/cgroup/profile-peer",0755));
  group("/sys/fs/cgroup/profiles/cgroup.procs");
  int scope=open("/sys/fs/cgroup/profiles",O_RDONLY|O_DIRECTORY);check("profile_scope",scope>=0);
  int saw_kernel=0,saw_user=0;
+ FILE *image=fopen("/profile-image/image.tsv","w"),*tables=fopen("/profile-image/operations.tsv","w");
+ check("profile_manifest_files",image&&tables);
+ FILE *frames=fopen("/profile-image/frames.tsv","w");check("profile_manifest_frames",!!frames);fclose(frames);
+ unsigned object_index=0;
  for(unsigned id=1;id<btf__type_cnt(btf);++id) {
   const struct btf_type *variable=btf__type_by_id(btf,id);
   if(!btf_is_var(variable)||strcmp(btf__name_by_offset(btf,variable->name_off),"profile_seq_op"))continue;
-  unsigned type=btf__resolve_type(btf,variable->type);long long storage=btf__resolve_size(btf,type);
-  int map=rt_operations_map_create(0,type,id,storage,"profile_table");check("profile_map",map>=0);
-  struct rt_btf_method method={.fd=rt_component_version_program(version,0)};
-  check("profile_field",!rt_btf_method_slot(btf,type,"show",&method.offset,NULL));
-  check("profile_bind_method",!rt_btf_operations_populate(map,storage,&method,1));
-  struct bpf_kernel_rule_version selected={.operations_count=1,.operations_fds=(uintptr_t)&map};
-  int link=rt_cgroup_rule_create(scope,&selected,1,NULL,0);check("profile_publish",link>=0);close(map);
+  unsigned offset;const char *section=profile_storage(btf,id,&offset);check("profile_variable_section",!!section);
+  check("profile_live_variable",rt_btf_storage_variable(btf,"profile_seq_op",section,offset)==(int)id);
+  fprintf(image,"object-%u.o\t__wk_load_test_0\tprobes_profile_seq_show\tauto\tframes.tsv\t0\ttable\n",object_index);
+  fprintf(tables,"object-%u.o\tprofile_seq_op\tshow\t__wk_load_test_0\tprofile_seq_op\t%s\t%u\n",object_index++,section,offset);
+  struct rt_component_version *scoped=NULL;
+  check("profile_scoped_version",!rt_component_version_open("/profile.o",&name,1,&name,1,&scoped));
+  check("profile_scoped_callable",!rt_component_version_add_target(scoped,name,NULL));
+  check("profile_scoped_storage",!rt_component_version_add_table_storage(scoped,"profile_seq_op",
+        "profile_seq_op",section,offset,&field,&name,1));
+  check("profile_scoped_load",!rt_component_version_load(scoped,NULL,NULL));
+  uint32_t map_id,source_id,type_id,variable_id;
+  check("profile_map_identity",!rt_component_map_info(rt_component_version_table_fd(scoped,0),
+        &map_id,&source_id,&type_id,&variable_id)&&variable_id==id);
+  int link=rt_component_version_bind_cgroup(scoped,"/sys/fs/cgroup/profiles");check("profile_publish",link>=0);
+  rt_component_version_close(scoped);
   ssize_t kernel=profile_read("kprobe_profile"),user=profile_read("uprobe_profile");
   printf("profile_variable,%u,%zd,%zd\n",id,kernel,user);
   check("one_profile_selected",(kernel==-EACCES&&user>0)||(user==-EACCES&&kernel>0));
@@ -230,6 +257,15 @@ static void storage_identity(void)
   check("profile_rollback",profile_read("kprobe_profile")>0&&profile_read("uprobe_profile")>0);
  }
  check("distinct_btf_variables_select_distinct_storage",saw_kernel&&saw_user);
+ fclose(image);fclose(tables);
+ pid_t publisher=fork();check("profile_image_fork",publisher>=0);
+ if(!publisher) {
+  execl("/image-link","/image-link","--result","/output/profile-image.json","--cgroup",
+        "/sys/fs/cgroup/profiles","/profile-image/image.tsv","--","/controller","--profile-observe",NULL);
+  _exit(127);
+ }
+ int published;check("profile_image_publication",waitpid(publisher,&published,0)==publisher&&WIFEXITED(published)&&!WEXITSTATUS(published));
+ check("profile_image_rollback",profile_read("kprobe_profile")>0&&profile_read("uprobe_profile")>0);
  close(scope);btf__free(btf);rt_component_version_close(version);
  profile_event("/sys/kernel/tracing/kprobe_events","-:l9_kernel\n");
  profile_event("/sys/kernel/tracing/uprobe_events","-:l9_user\n");
@@ -243,11 +279,22 @@ int main(int argc,char **argv) {
  table_only=argc>1;
  int mapping=table_only&&!strcmp(argv[1],"--mapping-entry");
  char checks_path[PATH_MAX];
- snprintf(checks_path,sizeof(checks_path),"/output/%s",argc==5&&!strcmp(argv[1],"--observe")?argv[4]:"checks.csv");
+ snprintf(checks_path,sizeof(checks_path),"/output/%s",argc==5&&!strcmp(argv[1],"--observe")?argv[4]:argc==2&&!strcmp(argv[1],"--profile-observe")?"profile-image-checks.csv":"checks.csv");
  checks=fopen(checks_path,"w");if(!checks)return 1;fputs("check,passed\n",checks);
  FILE *dev=fopen("/sys/class/misc/v-operations/dev","r");unsigned major,minor;
  check("device_metadata",!!dev);check("device_numbers",fscanf(dev,"%u:%u",&major,&minor)==2);fclose(dev);
  check("device",!mknod("/dev/v-operations",S_IFCHR|0600,makedev(major,minor))||errno==EEXIST);
+ if(argc==2&&!strcmp(argv[1],"--profile-observe")) {
+  check("image_profiles_selected",profile_read("kprobe_profile")==-EACCES&&profile_read("uprobe_profile")==-EACCES);
+  pid_t peer=fork();check("image_profile_peer",peer>=0);
+  if(!peer) {
+   group("/sys/fs/cgroup/profile-peer/cgroup.procs");
+   check("image_peer_profiles_native",profile_read("kprobe_profile")>0&&profile_read("uprobe_profile")>0);
+   fclose(checks);_exit(0);
+  }
+  int status;check("image_profile_peer_exit",waitpid(peer,&status,0)==peer&&WIFEXITED(status)&&!WEXITSTATUS(status));
+  fclose(checks);return 0;
+ }
  if(argc==2&&!strcmp(argv[1],"--storage-identity")) {storage_identity();fclose(checks);return 0;}
  if(argc==2&&!strcmp(argv[1],"--module-rules")) {
   const char *modules[]={"operations_entry_fixture","operations_peer_fixture"};

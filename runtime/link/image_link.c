@@ -61,9 +61,9 @@ static size_t count;
 static int source_fd;
 static bool keep_native_components;
 static const struct btf *source_types;
-struct image_method {char *field;struct entry *entry;};
+struct image_method {char *field, *marker;struct entry *entry;};
 struct image_table {
- char *name;int fd;uint32_t type, size;
+ char *name, *section;int fd;uint32_t offset, type, size;
  struct image_method *methods;size_t count;
  struct image_table *next;
 };
@@ -259,26 +259,37 @@ static int read_tables(void)
  char *line = NULL;size_t length = 0;int error = 0;
  while (getline(&line, &length, file) >= 0) {
   line[strcspn(line, "\r\n")] = 0;
-  char *cursor = line, *field[4];
-  for (size_t i = 0; i < 4; ++i) field[i] = strsep(&cursor, "\t");
-  if (cursor || !field[0] || !*field[0] || !field[1] || !*field[1] ||
+  char *cursor = line, *field[7] = {};size_t fields = 0;
+  while (cursor && fields < 7) field[fields++] = strsep(&cursor, "\t");
+  if (cursor || (fields != 4 && fields != 7) || !field[0] || !*field[0] || !field[1] || !*field[1] ||
       !field[2] || !field[3] || !*field[3]) {error = -EINVAL;break;}
   struct entry *entry = NULL;
   for (size_t i = 0; i < count; ++i)
    if (!strcmp(entries[i].object->path, field[0]) && !strcmp(entries[i].program, field[3])) {entry = &entries[i];break;}
   if (!entry) {error = -ENOENT;break;}
+  uint32_t offset = 0;
+  if (fields == 7) {
+   char *end;errno = 0;unsigned long parsed = strtoul(field[6], &end, 10);
+   if (!*field[4] || !*field[5] || !*field[6] || errno || *end || parsed > UINT32_MAX) {error = -EINVAL;break;}
+   offset = parsed;
+  }
   struct image_table *table;
-  for (table = tables; table; table = table->next) if (!strcmp(table->name, field[1])) break;
+  for (table = tables; table; table = table->next)
+   if (!strcmp(table->name, field[1]) && table->offset == offset &&
+       (fields == 4 ? !table->section : table->section && !strcmp(table->section, field[5]))) break;
   if (!table) {
    table = calloc(1, sizeof(*table));if (!table) {error = -ENOMEM;break;}
-   table->name = strdup(field[1]);table->fd = -1;table->next = tables;tables = table;
-   if (!table->name) {error = -ENOMEM;break;}
+   table->name = strdup(field[1]);table->section = fields == 7 ? strdup(field[5]) : NULL;
+   table->offset = offset;table->fd = -1;table->next = tables;tables = table;
+   if (!table->name || (fields == 7 && !table->section)) {error = -ENOMEM;break;}
   }
   struct image_method *methods = reallocarray(table->methods, table->count + 1, sizeof(*methods));
   if (!methods) {error = -ENOMEM;break;}
   table->methods = methods;
   char *name = strdup(field[2]);if (!name) {error = -ENOMEM;break;}
-  table->methods[table->count++] = (struct image_method){name, entry};
+  char *marker = strdup(fields == 7 ? field[4] : field[1]);
+  if (!marker) {free(name);error = -ENOMEM;break;}
+  table->methods[table->count++] = (struct image_method){name, marker, entry};
  }
  if (ferror(file)) error = -EIO;
  free(line);fclose(file);return error;
@@ -288,12 +299,12 @@ static int prepare_image_table(struct object *object, struct bpf_map *map)
  const char *name = bpf_map__name(map);
  if (!strncmp(name, "__ops_", 6)) name += 6;
  for (struct image_table *table = tables; table; table = table->next) {
-  if (strcmp(table->name, name)) continue;
   bool used = false;
-  for (size_t i = 0; i < table->count; ++i) used |= table->methods[i].entry->object == object;
+  for (size_t i = 0; i < table->count; ++i)
+   used |= table->methods[i].entry->object == object && !strcmp(table->methods[i].marker, name);
   if (!used) continue;
   if (table->fd >= 0) return bpf_map__reuse_fd(map, table->fd);
-  int error = rt_btf_operations_prepare(source_types, source_fd, table->name, map, &table->type, &table->size);
+  int error = rt_btf_operations_prepare(source_types, source_fd, table->name, table->section, table->offset, map, &table->type, &table->size);
   if (error) return error;
   table->fd = fcntl(bpf_map__fd(map), F_DUPFD_CLOEXEC, 0);
   return table->fd < 0 ? -errno : 0;
@@ -682,8 +693,8 @@ done:
  for (struct image_table *table = tables, *next; table; table = next) {
   next = table->next;
   if (table->fd >= 0) close(table->fd);
-  for (size_t i = 0; i < table->count; ++i) free(table->methods[i].field);
-  free(table->methods);free(table->name);free(table);
+  for (size_t i = 0; i < table->count; ++i) {free(table->methods[i].field);free(table->methods[i].marker);}
+  free(table->methods);free(table->name);free(table->section);free(table);
  }
  free(operations);free(entries);free(targets);free(programs);
  struct btf *base = module && types && !libbpf_get_error(types) ? (struct btf *)btf__base_btf(types) : NULL;
