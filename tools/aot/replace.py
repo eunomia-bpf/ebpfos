@@ -53,6 +53,27 @@ def remap_addrsig(data, symbols):
     return bytes(output)
 
 
+def runtime_sites(image):
+    """Attribute original or JIT runtime patch operands to their functions."""
+    bodies = {}
+    for _, name, section, offset, size in image.functions():
+        bodies.setdefault(section, []).append((offset, offset+size, name))
+    groups = {}
+    for rel in image.sections:
+        if rel.header[1] != 4:
+            continue
+        group = image.sections[rel.header[7]].name
+        if not group.startswith(('runtime_ptr_', 'runtime_shift_')):
+            continue
+        for _, info, addend in relocations(rel):
+            symbol = info >> 32
+            address = image.symbols[symbol][4]+addend
+            for start, end, name in bodies.get(image.symbol_sections[symbol], ()):
+                if start <= address < end:
+                    groups.setdefault(name, set()).add(group)
+    return groups
+
+
 def remove_native_sites(image, replaced, record_sizes, decoder, consumed_sites=None):
     original = list(zip(image.symbol_sections, (s[4] for s in image.symbols)))
     alternatives = retired_replacements(image, replaced,
@@ -316,8 +337,9 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
         plan.append((name, index, section, prefix, aliases, jit, roots[0]))
         planned.add((section, prefix))
     replaced = {p[2] for p in plan}
-    consumed_sites = {section: (runtime_captures or {}).get(name, ())
-                      for name, _, section, _, _, _, _ in plan}
+    consumed_sites = {section: set((runtime_captures or {}).get(name, ())) |
+                      runtime_sites(jit).get(name, set())
+                      for name, _, section, _, _, jit, _ in plan}
     remove_native_sites(image, replaced, record_sizes or {}, decoder, consumed_sites)
     # Native metadata which names an interior instruction must be regenerated.
     allowed = {'__patchable_function_entries', '.discard.addressable'}

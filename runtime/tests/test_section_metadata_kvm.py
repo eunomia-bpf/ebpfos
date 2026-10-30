@@ -66,6 +66,71 @@ def execute_pair(tmp_path, output, kernel, native, linked, source, *, linker_scr
 
 
 @pytest.mark.guest
+def test_runtime_immediate_keeps_original_boot_patch_table(request, tmp_path):
+    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    if not supplied or not codegen:
+        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER and WK_NATIVE_CODEGEN')
+    from tests.toolchain import build
+    from tools.aot.capture_sites import bind
+    kernel = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')/'runtime-immediate'
+    output.mkdir(parents=True, exist_ok=True)
+    source, native, original, lowered, load, obj = (tmp_path/name for name in
+        ('source.c', 'native.o', 'source.bc', 'lowered.bc', 'load.bc', 'program.o'))
+    source.write_text(r'''
+__attribute__((section(".init.text"),noinline))
+unsigned long section_runtime_word(void) {
+ unsigned long word;
+ asm("mov %1,%0\n1:\n.pushsection runtime_ptr_test_word,\"a\"\n"
+     ".long 1b-%c2-.\n.popsection"
+     : "=r"(word) : "i"(0x123456789abcdefULL), "i"(8));
+ return word;
+}
+''')
+    flags = ['clang-18', '-O2', '-g', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387']
+    subprocess.run([*flags, '-c', source, '-o', native], check=True)
+    subprocess.run([*flags, '-emit-llvm', '-c', source, '-o', original], check=True)
+    subprocess.run(['opt-18', '-load-pass-plugin='+str(build('plan/x86_ir_pass.cpp', plugin=True)),
+                    '-passes=p-x86-lower,default<O2>,verify', original, '-o', lowered], check=True)
+    subprocess.run([build('../aot/census_unit.cpp'), lowered, 'section_runtime_word', load], check=True)
+    subprocess.run([codegen, '-stack-size-section', load, '-o', obj], check=True)
+    entries = export_fixture(tmp_path, output, kernel, supplied, native,
+        [dict(object=str(obj), program='__wk_load_test', target='section_runtime_word', tier='auto')])
+    assert any(row['section'] == '.init.text.section_runtime_word' for row in entries)
+    prepared = tmp_path/'no-capture-cells'
+    prepared.mkdir()
+    (prepared/'preparation.csv').write_text('id,function,status\n')
+    manifest, bound = tmp_path/'exports.json', tmp_path/'bound.json'
+    manifest.write_text(json.dumps(entries))
+    bind(native, prepared, manifest, tmp_path/'unused-compiler', bound)
+    entries = json.loads(bound.read_text())
+    assert any(row.get('runtime_captures') == ['runtime_ptr_test_word'] for row in entries)
+    linked = tmp_path/'linked.o'
+    link(native, linked, tmp_path/'tiers.csv', replacements=entries)
+    execute_pair(tmp_path, output, kernel, native, linked, r'''
+#include <stdint.h>
+#include <stdio.h>
+#include <sys/mman.h>
+#include <unistd.h>
+extern unsigned long section_runtime_word(void);
+extern int32_t __start_runtime_ptr_test_word[], __stop_runtime_ptr_test_word[];
+int main(void) {
+ const uint64_t value=0x3456789abcdef012ULL;
+ const uintptr_t page=(uintptr_t)sysconf(_SC_PAGESIZE);
+ for(int32_t *row=__start_runtime_ptr_test_word;row<__stop_runtime_ptr_test_word;++row) {
+  void *operand=(char *)row+*row;
+  uintptr_t start=(uintptr_t)operand&-page;
+  if(mprotect((void *)start,2*page,PROT_READ|PROT_WRITE|PROT_EXEC))return 1;
+  __builtin_memcpy(operand,&value,sizeof(value));
+ }
+ if(section_runtime_word()!=value)return 2;
+ puts("original boot patch table updates the emitted immediate");return 0;
+}
+''')
+
+
+@pytest.mark.guest
 def test_missing_native_target_reaches_verifier(request, tmp_path):
     from tests.toolchain import ROOT, libbpf
     kernel = request.config.getoption('--kernel-image')

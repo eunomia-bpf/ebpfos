@@ -476,5 +476,25 @@
     "kvm": "results/section/native-record-frame-kvm",
     "mechanism": "Round memory arguments to complete native stack slots. Verify BTF/compiler frame agreement in the ordinary tier; trusted preparation carries compiler physical frames without claiming a proof from logical BTF layouts.",
     "integration": "Rebuild a matching native/source/export cohort after this kernel fix before final full-class export/link/boot."
+  },
+  "record_matching_cohort": {
+    "build": "results/section/record-matching-cohort-build.log",
+    "kernel_commit": "d5166a8bea50d2c2382255995e4f2f3fbcefafb8",
+    "native_image": "/workspaces/SECTION-inputs/native.bzImage",
+    "native_ir": "/workspaces/SECTION-inputs/native-opt.bc",
+    "guest": "/workspaces/SECTION-inputs/export-guest.bzImage",
+    "relationship": "Native oracle, source IR and export guest come from the same build. Guest is an exact native-image copy.",
+    "focused_kvm": "results/section/record-matching-kvm",
+    "export": "results/section/record-matching-source-export",
+    "integration": "results/section/full-link-record-matching.log"
+  },
+  "runtime_records": {
+    "module": "tools/aot/replace.py",
+    "binder": "tools/aot/capture_sites.py",
+    "compiler": "tools/componentizer/plan/runtime_capture.h",
+    "unit": "results/section/runtime-records-unit.log",
+    "kvm": "results/section/runtime-records-kvm",
+    "mechanism": "Bind actual emitted runtime patch records by function extents; retain original boot patch loops for native-tagged groups. No added ordinary-path operation.",
+    "source_compile": "results/section/runtime-records-source-compile.log"
   }
 }

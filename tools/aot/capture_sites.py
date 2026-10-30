@@ -5,21 +5,14 @@ import json
 from pathlib import Path
 import subprocess
 
-from tools.aot.elf import ELF, RELA
+from tools.aot.elf import ELF
+from tools.aot.replace import runtime_sites
 from tools.aot.link import read_tiers
 
 
 def bind(native, prepared, manifest, compiler, output, refusals=None, *, defects=None):
     image = ELF(native)
-    required = {}
-    for rel in image.sections:
-        if rel.header[1] == 4 and image.sections[rel.header[7]].name.startswith(('runtime_ptr_', 'runtime_shift_')):
-            for at in range(0, len(rel.data), RELA.size):
-                _, info, _ = RELA.unpack_from(rel.data, at)
-                required.setdefault(image.symbol_sections[info >> 32], set()).add(
-                    image.sections[rel.header[7]].name)
-    names = {name: required[section] for _, name, section, _, _ in image.functions()
-             if section in required}
+    names = runtime_sites(image)
     units = {row['function']: Path(prepared)/row['id']/'source.bc'
              for row in read_tiers(Path(prepared)/'preparation.csv')}
     entries = json.loads(Path(manifest).read_text())
@@ -35,12 +28,15 @@ def bind(native, prepared, manifest, compiler, output, refusals=None, *, defects
         if name not in names:
             selected.append(entry)
             continue
-        source = units.get(name)
-        if source is None:
-            raise ValueError('runtime capture needs its original lowered census unit: '+name)
-        result = folder/f'{index}.json'
-        subprocess.run([str(compiler), '--captures', str(source), name, str(result)], check=True)
-        entry['runtime_captures'] = json.loads(result.read_text())
+        captures = runtime_sites(ELF(entry['object'])).get(name, set())
+        if names[name] - captures:
+            source = units.get(name)
+            if source is None:
+                raise ValueError('runtime capture needs its original lowered census unit: '+name)
+            result = folder/f'{index}.json'
+            subprocess.run([str(compiler), '--captures', str(source), name, str(result)], check=True)
+            captures.update(json.loads(result.read_text()))
+        entry['runtime_captures'] = sorted(captures)
         missing = names[name] - set(entry['runtime_captures'])
         if missing:
             if not refusals or name not in isolated:

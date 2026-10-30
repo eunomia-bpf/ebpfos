@@ -156,6 +156,62 @@ int main(void) {
     subprocess.run([binary], check=True)
 
 
+@pytest.mark.parametrize('group', ['runtime_ptr_cache', 'runtime_shift_cache'])
+def test_emitted_runtime_records_replace_native_operands(tmp_path, group):
+    import json
+    from tools.aot.capture_sites import bind
+    from tools.aot.replace import runtime_sites
+
+    assembly = '''
+.section .init.text.changed,"ax",@progbits
+.globl changed
+.type changed,@function
+changed: .byte 0x48,0xb8
+.Lchanged: .quad 19
+ret
+.size changed,.-changed
+.section runtime_GROUP,"a",@progbits
+.long .Lchanged-.
+.section .note.GNU-stack,"",@progbits
+'''.replace('runtime_GROUP', group)
+    source, native, jit = (tmp_path/name for name in ('source.S', 'native.o', 'jit.o'))
+    source.write_text(assembly)
+    execute('clang-18', '-c', str(source), '-o', str(native))
+    source.write_text(assembly.replace('.quad 19', '.quad 23'))
+    execute('clang-18', '-c', str(source), '-o', str(jit))
+    assert runtime_sites(ELF(jit)) == {'changed': {group}}
+    prepared = tmp_path/'prepared'
+    prepared.mkdir()
+    (prepared/'preparation.csv').write_text('id,function,status\n')
+    manifest, bound = tmp_path/'manifest.json', tmp_path/'bound.json'
+    manifest.write_text(json.dumps([dict(function='changed', object=str(jit), tier='trusted')]))
+    # A native patch record is sufficient; there is no captured-cell source.
+    bind(native, prepared, manifest, tmp_path/'unused-compiler', bound)
+    entries = json.loads(bound.read_text())
+    assert entries[0]['runtime_captures'] == [group]
+    linked = tmp_path/'linked.o'
+    # The linker also recognizes actual records independently of the binder.
+    entries[0].pop('runtime_captures')
+    link(native, linked, tmp_path/'tiers.csv', replacements=entries)
+    image = ELF(linked)
+    assert sum(len(s.data) for s in image.sections if s.name == group) == 4
+    assert runtime_sites(image) == {'changed': {group}}
+    source = tmp_path/'check.c'
+    source.write_text('''
+#include <stdint.h>
+extern unsigned long changed(void);
+extern int32_t __start_GROUP[], __stop_GROUP[];
+int main(void) {
+    int32_t *row=__start_GROUP;
+    return changed()!=23 || __stop_GROUP-row!=1 ||
+           (char *)row+*row!=(char *)changed+2;
+}
+'''.replace('GROUP', group))
+    binary = tmp_path/'check'
+    execute('clang-18', '-no-pie', str(source), str(linked), '-o', str(binary))
+    subprocess.run([binary], check=True)
+
+
 def test_jit_object_replaces_body_preserving_prefix_calls_and_init(tmp_path):
     source, native = tmp_path/'native.c', tmp_path/'native.o'
     source.write_text('''

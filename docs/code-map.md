@@ -1783,7 +1783,7 @@ Lower architecture operations and assembly through LLVM and retain their machine
 | publication_source_fixture.c | [tools/componentizer/plan/publication_source_fixture.c](../tools/componentizer/plan/publication_source_fixture.c) | Test input for plan: publication source fixture. |
 | rdmsr_data.h | [tools/componentizer/plan/rdmsr_data.h](../tools/componentizer/plan/rdmsr_data.h) | Shared rdmsr data definitions for plan. |
 | register_frontier.py | [tools/componentizer/plan/register_frontier.py](../tools/componentizer/plan/register_frontier.py) | Classify first BPF register-constraint failures from a whole-tree round. |
-| runtime_capture.h | [tools/componentizer/plan/runtime_capture.h](../tools/componentizer/plan/runtime_capture.h) | Shared runtime capture definitions for plan. |
+| runtime_capture.h | [tools/componentizer/plan/runtime_capture.h](../tools/componentizer/plan/runtime_capture.h) | Preserve original native boot patch loops and their capture stores during source lowering. |
 | service_btf_compare.py | [tools/componentizer/plan/service_btf_compare.py](../tools/componentizer/plan/service_btf_compare.py) | Compare proposed L1 service ABIs and static kfunc-set membership in one image. |
 | table_output_slots.cpp | [tools/componentizer/plan/table_output_slots.cpp](../tools/componentizer/plan/table_output_slots.cpp) | Bounded same-TU trace from a caller-output pointer slot to direct load uses. This identifies candidate paths; it does not prove intervening memory effects. |
 | table_parameter_flow.cpp | [tools/componentizer/plan/table_parameter_flow.cpp](../tools/componentizer/plan/table_parameter_flow.cpp) | Bounded, same-build LLVM IR trace from a pointer parameter to direct stores. Only SSA forwarding and direct calls are followed; aliases through memory, indirect calls, PHIs and selects are deliberately outside this analysis. |
@@ -2530,7 +2530,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | btf_ids.c | [tools/aot/btf_ids.c](../tools/aot/btf_ids.c) | Resolve A1's symbolic scalar IDs with the image's ordinary libbpf reader. |
 | build.py | [tools/aot/build.py](../tools/aot/build.py) | Build native and AOT images, retain actual LTO and non-LTO C inputs, and relink retained native objects through final Kbuild stages without rebuilding unused frontend inputs. |
 | build_export.py | [tools/aot/build_export.py](../tools/aot/build_export.py) | Build the A1 guest drivers against the producer kernel's own userspace SDK. |
-| capture_sites.py | [tools/aot/capture_sites.py](../tools/aot/capture_sites.py) | Carry the census compiler's bound runtime captures into its AOT manifest. |
+| capture_sites.py | [tools/aot/capture_sites.py](../tools/aot/capture_sites.py) | Bind runtime patch groups from actual JIT relocation records or compiler capture cells. |
 | census.py | [tools/aot/census.py](../tools/aot/census.py) | Package shared compiler results with the common emitter; supplied source callees rebuild retained packages before export. |
 | census_export.py | [tools/aot/census_export.py](../tools/aot/census_export.py) | Admit and export a census in bounded build guests, then join its manifests. |
 | census_report.py | [tools/aot/census_report.py](../tools/aot/census_report.py) | Rank all AOT census failures by the phase that actually refused a body. |
@@ -2562,7 +2562,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | prepare_imports.py | [tools/aot/prepare_imports.py](../tools/aot/prepare_imports.py) | Resolve compiled callees absent from the producer's native BTF namespace. |
 | recover_constants.cpp | [tools/aot/recover_constants.cpp](../tools/aot/recover_constants.cpp) | Recover data still named by a census result codec after ordinary LLVM DCE. |
 | reemit.py | [tools/aot/reemit.py](../tools/aot/reemit.py) | Re-emit prepared boot inputs with a repaired upstream BPF backend. |
-| replace.py | [tools/aot/replace.py](../tools/aot/replace.py) | Replace native function extents, preserving shared-section neighbours, branches and kernel patch metadata. |
+| replace.py | [tools/aot/replace.py](../tools/aot/replace.py) | Replace native function extents, preserving shared-section neighbours and branches; share runtime patch ownership with the binder and retain emitted replacement patch records. |
 | rung.py | [tools/aot/rung.py](../tools/aot/rung.py) | Resolve the tiny base and requested AOT fragments through Kbuild without adding unrelated menu defaults. |
 | sections.py | [tools/aot/sections.py](../tools/aot/sections.py) | Read the source section records carried through the LLVM BPF backend. |
 | source_imports.cpp | [tools/aot/source_imports.cpp](../tools/aot/source_imports.cpp) | Resolve absent native imports from the census's already compiled bodies. |

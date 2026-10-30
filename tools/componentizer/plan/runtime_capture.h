@@ -207,14 +207,19 @@ inline unsigned lowerInitializers(Module &module,bool native=false) {
       if(auto *cast=dyn_cast_or_null<IntToPtrInst>(stored))stored=cast->getOperand(0);
       bool supplied=previous && previous->getMetadata("ebpfos.runtime.native") &&
           previous->getPointerOperand()==captured && stored==value;
+      bool preserveNative=native || captured->getMetadata("ebpfos.runtime.native");
       IRBuilder<> builder(point);builder.SetCurrentDebugLocation(write->getDebugLoc());
       if(!supplied) {
         auto *store=builder.CreateStore(storage->isPointerTy()?builder.CreateIntToPtr(value,storage):value,captured);
-        if(native)store->setMetadata("ebpfos.runtime.native",MDNode::get(module.getContext(),{}));
+        if(preserveNative)store->setMetadata("ebpfos.runtime.native",MDNode::get(module.getContext(),{}));
       }
-      if(native) {
-        captured->setMetadata("ebpfos.runtime.native",MDNode::get(module.getContext(),{}));
-        captured->setInitializer(Constant::getNullValue(storage));
+      if(preserveNative) {
+        // Native and raw JIT consumers still use patched immediates. Keep
+        // the original Linux loop as well as its existing capture store.
+        if(native) {
+          captured->setMetadata("ebpfos.runtime.native",MDNode::get(module.getContext(),{}));
+          captured->setInitializer(Constant::getNullValue(storage));
+        }
         nativePatches.insert(cursor);nativePatches.insert(test);nativePatches.insert(operands);
         ++count;continue;
       }
@@ -248,8 +253,8 @@ inline unsigned lowerInitializers(Module &module,bool native=false) {
       for (User *user:global->users())
         if (auto *instruction=dyn_cast<Instruction>(user))
           bound &= isa<DbgInfoIntrinsic>(instruction) || instruction->use_empty() ||
-              (native && nativePatches.contains(instruction));
-        else bound &= native && nativePatches.contains(user);
+              ((native || captured.getMetadata("ebpfos.runtime.native")) && nativePatches.contains(instruction));
+        else bound &= (native || captured.getMetadata("ebpfos.runtime.native")) && nativePatches.contains(user);
     }
     captured.setMetadata("ebpfos.runtime.capture",MDNode::get(module.getContext(),
         {name,MDString::get(module.getContext(),bound?"bound":"unbound")}));
