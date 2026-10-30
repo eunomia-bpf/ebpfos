@@ -1,0 +1,8 @@
+control,result,evidence
+Previous kernel after verified Source loading,inherited storage preparation fails; reproduced,results/autobind-l9/inherited-provider-before-kvm
+Module-owned table using Core record type,pass; module provider retained,results/autobind-l9/inherited-provider-final-kvm/inherited_table_views
+Inherited Core table and explicit Core BTF descriptor,pass; Core provider retained,results/autobind-l9/inherited-provider-final-kvm/inherited_table_views
+Composed Core and module data rules with independent group,pass,results/autobind-l9/inherited-provider-final-kvm/inherited_table_views
+Alias protection rollback and stored work/timer callback lifetime,pass,results/autobind-l9/inherited-provider-final-kvm/inherited_table_views
+Existing direct Core syscall-table regression,pass,results/autobind-l9/inherited-provider-final-kvm/syscall_table_views
+Cold provider references and existing BTF field controls,pass,results/autobind-l9/inherited-provider-unit.log

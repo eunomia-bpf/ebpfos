@@ -80,6 +80,47 @@ static struct rt_component_version *prepare_syscalls(const char *path,
  check("initializer_syscall_load",!rt_component_version_load(v,NULL,NULL));
  return v;
 }
+/* Exercise inherited storage through the same raw operations API used by
+ * component maps. Program loading remains in the existing component loader. */
+static int inherited_syscall_table(struct rt_component_version *version,
+ const char *const *fields,size_t count)
+{
+ struct btf *base=btf__load_vmlinux_btf(),*types=NULL;
+ check("inherited_base_btf",!libbpf_get_error(base));
+ int source=rt_btf_source_open("operations_entry_fixture",base,&types);
+ check("inherited_module_btf",source>0);
+ int variable=btf__find_by_name_kind(types,"v_ops_files",BTF_KIND_VAR);
+ check("module_owns_table_variable",variable>0&&(unsigned)variable>=btf__type_cnt(base));
+ int type=btf__resolve_type(types,btf__type_by_id(types,variable)->type);
+ check("module_uses_shared_record",type>0&&(unsigned)type<btf__type_cnt(base));
+ int local=rt_operations_map_create(source,type,variable,btf__resolve_size(types,type),"module_storage");
+ check("module_storage_prepared",local>=0);
+ uint32_t id,provider,record,storage;struct bpf_btf_info btf_info={};uint32_t bytes=sizeof(btf_info);
+ check("module_provider_info",!bpf_btf_get_info_by_fd(source,&btf_info,&bytes));
+ check("module_storage_owner",!rt_component_map_info(local,&id,&provider,&record,&storage)&&
+  provider==btf_info.id&&storage==(unsigned)variable);close(local);
+ variable=btf__find_by_name_kind(types,"sys_call_table",BTF_KIND_VAR);
+ check("inherited_core_variable",variable>0&&(unsigned)variable<btf__type_cnt(base));
+ type=btf__resolve_type(types,btf__type_by_id(types,variable)->type);
+ int map=rt_operations_map_create(source,type,variable,btf__resolve_size(types,type),"inherited_table");
+ check("inherited_storage_prepared",map>=0);
+ uint32_t root_provider;int root_map=rt_component_version_table_fd(version,0);
+ check("core_provider_info",!rt_component_map_info(root_map,&id,&root_provider,&record,&storage));
+ check("inherited_actual_owner",!rt_component_map_info(map,&id,&provider,&record,&storage)&&
+  provider==root_provider&&provider!=btf_info.id&&storage==(unsigned)variable);
+ int core=bpf_btf_get_fd_by_id(root_provider);check("core_provider_fd",core>=0);
+ int direct=rt_operations_map_create(core,type,variable,btf__resolve_size(types,type),"core_storage");
+ check("core_fd_storage_prepared",direct>=0);
+ check("core_fd_storage_owner",!rt_component_map_info(direct,&id,&provider,&record,&storage)&&
+  provider==root_provider&&storage==(unsigned)variable);close(direct);close(core);
+ struct rt_btf_method *methods=calloc(count,sizeof(*methods));check("inherited_methods",!!methods);
+ for(size_t i=0;i<count;++i) {
+  check("inherited_field",!rt_btf_method_slot(types,type,fields[i],&methods[i].offset,NULL));
+  methods[i].fd=rt_component_version_program(version,i);
+ }
+ check("inherited_table_populated",!rt_btf_operations_populate(map,btf__resolve_size(types,type),methods,count));
+ free(methods);close(source);btf__free(types);btf__free(base);return map;
+}
 int main(int argc,char **argv) {
  if(argc==4&&!strcmp(argv[1],"--dynamic-notify")) {
   char byte='x';int ready=atoi(argv[2]),release=atoi(argv[3]);
@@ -287,7 +328,13 @@ int main(int argc,char **argv) {
     struct bpf_prog_info info={};unsigned info_size=sizeof(info);
     check("initializer_syscall_info",!bpf_prog_get_info_by_fd(rt_component_version_program(syscall_version,0),&info,&info_size));
     check("initializer_syscall_verified",info.tier==BPF_PROG_TIER_VERIFIED);
-    syscall_link=rt_component_version_bind_cgroup(syscall_version,"/sys/fs/cgroup/initializer-target");
+    if(getenv("RT_INHERITED_TABLE_PROVIDER")) {
+     int map=inherited_syscall_table(syscall_version,fields,2);
+     struct bpf_kernel_rule_version selected={.operations_count=1,.operations_fds=(uintptr_t)&map};
+     int group=open("/sys/fs/cgroup/initializer-target",O_RDONLY|O_DIRECTORY);
+     check("inherited_group",group>=0);
+     syscall_link=rt_cgroup_rule_create(group,&selected,1,NULL,0);close(group);close(map);
+    } else syscall_link=rt_component_version_bind_cgroup(syscall_version,"/sys/fs/cgroup/initializer-target");
     check("initializer_syscall_bind",syscall_link>=0);
     check("initializer_syscall_selected",syscall(SYS_getpgid,0)==63001);
     if(table_root) {

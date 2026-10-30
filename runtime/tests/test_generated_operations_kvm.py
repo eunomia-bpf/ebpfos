@@ -13,9 +13,9 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
+@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'inherited_table_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
@@ -26,11 +26,12 @@ def test_generated_operations(request,tmp_path,mode):
     if writable:mode='mapping'
     syscall_holder=mode=='syscall_holders'
     caller_view=mode=='caller_views'
-    syscall_table=mode=='syscall_table_views'
-    initializer_view=mode in ('initializer_views','syscall_table_views','caller_views')
+    inherited_provider=mode=='inherited_table_views'
+    syscall_table=mode in ('syscall_table_views','inherited_table_views')
+    initializer_view=mode in ('initializer_views','syscall_table_views','inherited_table_views','caller_views')
     data_mapping=mode=='mapping' or initializer_view or syscall_holder
-    initializer=mode in ('initializers','initializer_views','syscall_table_views','caller_views')
-    deferred=mode in ('deferred','initializers','initializer_views','syscall_table_views','caller_views','syscall_holders')
+    initializer=mode in ('initializers','initializer_views','syscall_table_views','inherited_table_views','caller_views')
+    deferred=mode in ('deferred','initializers','initializer_views','syscall_table_views','inherited_table_views','caller_views','syscall_holders')
     if deferred:
         catalog=json.loads((inputs/'catalog.json').read_text())
         holder=next(c for c in catalog['components'] if c['id']==('function:__x64_sys_getpgid' if syscall_holder else 'operations:v_ops_initializers' if initializer else 'function:v_ops_initialize'))
@@ -141,6 +142,7 @@ done
     if initializer:command='export RT_INITIALIZER_TABLE=1\n'+command
     if initializer_view:command='export RT_INITIALIZER_VIEW=1\n'+command
     if syscall_table:command='export RT_SYSCALL_TABLE_ROOT=1\n'+command
+    if inherited_provider:command='export RT_INHERITED_TABLE_PROVIDER=1\n'+command
     if syscall_holder:command='export RT_SYSCALL_HOLDER=1\n'+command
     if caller_view:command='export RT_CALLER_CHAIN=1\n'+command
     if writable:command='export RT_WRITABLE_BINDING=1\n'+command
@@ -208,6 +210,9 @@ exit "$module_rc"
         assert {'selected_dynamic','retained_after_detach','restored_dynamic','holder_has_original_entry'} <= {c['check'] for c in checks}
         if syscall_holder:assert {'syscall_holder_initialized','syscall_holder_restored','independent_group_syscall_native'} <= {c['check'] for c in checks}
         if caller_view:assert 'patchable_helper_stays_shared' in {c['check'] for c in checks}
+        if inherited_provider:
+            assert {'module_storage_owner','module_uses_shared_record','inherited_actual_owner',
+                    'inherited_table_populated'} <= {c['check'] for c in checks}
         if syscall_table:
             assert {'syscall_table_fields','syscall_data_only','data_function_alias_refused',
                     'mixed_syscall_alias_refused','native_control_slot_retained',
@@ -512,4 +517,85 @@ struct bpf_link;
     binary=tmp_path/'disabled'
     subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror','-Wno-unused-parameter',
                     '-I'+str(tmp_path),source,'-o',binary],check=True)
+    subprocess.run([binary],check=True)
+
+
+def test_operations_storage_uses_variable_provider_not_record_provider(tmp_path):
+    source=(Path(__file__).resolve().parents[2]/'kernel/kernel/ebpfos/operations.c').read_text()
+    start=source.index(' if (attr->map_flags & BPF_F_VTYPE_BTF_OBJ_FD)',
+                       source.index('static struct bpf_map *operations_alloc('))
+    selection=source[start:source.index(' variable = btf_type_by_id(',start)]
+    harness=r'''
+#include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <errno.h>
+typedef unsigned u32;
+#define BPF_F_VTYPE_BTF_OBJ_FD 1
+#define ERR_PTR(error) ((void *)(intptr_t)(error))
+#define ERR_CAST(pointer) ((void *)(pointer))
+#define PTR_ERR(pointer) ((int)(intptr_t)(pointer))
+#define IS_ERR(pointer) ((uintptr_t)(pointer)>(uintptr_t)-4096)
+#define IS_ERR_OR_NULL(pointer) (!(pointer)||IS_ERR(pointer))
+struct module {int references;};
+struct btf {struct btf *base;unsigned count;int references;bool core;struct module *module;};
+struct bpf_map {int unused;};
+union bpf_attr {struct {unsigned map_flags,value_type_btf_obj_fd,map_extra,btf_vmlinux_value_type_id;};};
+static struct module first_module,second_module;
+static struct btf core={.count=10,.references=1,.core=true};
+static struct btf first={.base=&core,.count=20,.references=1,.module=&first_module};
+static struct btf second={.base=&first,.count=30,.references=1,.module=&second_module};
+static struct btf user={.count=40,.references=1};
+static struct btf *selected;
+static struct module *lease;
+static struct bpf_map result;
+static struct btf *bpf_get_btf_vmlinux(void) {return &core;}
+static void btf_get(struct btf *btf) {++btf->references;}
+static void btf_put(struct btf *btf) {assert(btf->references>1);--btf->references;}
+static struct btf *btf_get_by_fd(unsigned fd)
+{
+ struct btf *btf=fd==1?&core:fd==2?&first:fd==3?&second:fd==4?&user:NULL;
+ if(!btf)return ERR_PTR(-EBADF);
+ btf_get(btf);return btf;
+}
+static struct btf *btf_base_btf(struct btf *btf) {return btf->base;}
+static unsigned btf_nr_types(struct btf *btf) {return btf->count;}
+static bool btf_is_vmlinux(struct btf *btf) {return btf->core;}
+static struct module *btf_try_get_module(struct btf *btf)
+{if(btf->module)++btf->module->references;return btf->module;}
+static struct bpf_map *prepare(union bpf_attr *attr)
+{
+ struct btf *btf=bpf_get_btf_vmlinux();struct module *module=NULL;
+'''+selection+r'''
+ selected=btf;lease=module;return &result;
+}
+static void release(void)
+{if(lease){assert(lease->references==1);--lease->references;}btf_put(selected);selected=NULL;lease=NULL;}
+static void expect(unsigned fd,unsigned variable,struct btf *owner,struct module *module)
+{
+ union bpf_attr attr={.map_flags=fd?BPF_F_VTYPE_BTF_OBJ_FD:0,.value_type_btf_obj_fd=fd,
+  .map_extra=variable,.btf_vmlinux_value_type_id=3};
+ assert(prepare(&attr)==&result&&selected==owner&&lease==module);
+ assert(owner->references==2);release();
+ assert(core.references==1&&first.references==1&&second.references==1&&user.references==1);
+ assert(!first_module.references&&!second_module.references);
+}
+int main(void)
+{
+ expect(0,5,&core,NULL);expect(1,5,&core,NULL);
+ expect(2,5,&core,NULL);expect(2,15,&first,&first_module);
+ /* Both module variables use the Core record type. Storage still belongs
+  * to their own provider, even across another split BTF layer. */
+ expect(3,5,&core,NULL);expect(3,15,&first,&first_module);expect(3,25,&second,&second_module);
+ second.module=NULL;expect(3,5,&core,NULL);
+ union bpf_attr attr={.map_flags=BPF_F_VTYPE_BTF_OBJ_FD,.value_type_btf_obj_fd=3,.map_extra=25};
+ assert(PTR_ERR(prepare(&attr))==-ENOENT&&second.references==1);
+ attr.value_type_btf_obj_fd=4;assert(PTR_ERR(prepare(&attr))==-ENOENT&&user.references==1);
+ attr.value_type_btf_obj_fd=9;assert(PTR_ERR(prepare(&attr))==-EBADF);
+ return 0;
+}
+'''
+    path=tmp_path/'operations-provider.c';path.write_text(harness);binary=tmp_path/'operations-provider'
+    subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror',path,'-o',binary],check=True)
     subprocess.run([binary],check=True)

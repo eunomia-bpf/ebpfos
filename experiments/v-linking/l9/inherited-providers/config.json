@@ -1,0 +1,31 @@
+{
+  "question": "Can operations storage inherited through split BTF retain and use its actual Native provider?",
+  "kernel_base": "9796311bb794dd4f41c4d9412153a4af536c0119",
+  "kernel": "Linux 7.1.8; compatible prepared LINK archive with operations variable-provider selection",
+  "kernel_image": "/workspaces/link-inputs/inherited-providers/bzImage",
+  "kernel_config": "/workspaces/link-inputs/inherited-providers/kernel.config",
+  "build": "/workspaces/link-inputs/build",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3; existing Source image pipeline, ordinary verifier and upstream JIT",
+  "inputs": "/workspaces/link-inputs/inherited-providers",
+  "source_inputs": "/workspaces/link-inputs/syscall-tables",
+  "fixture": "runtime/tests/operations_entry_fixture.c",
+  "fixture_flags": [
+    "V_OPS_NO_ENTRY",
+    "V_OPS_NO_OWNER",
+    "V_OPS_DYNAMIC_HOLDER",
+    "V_OPS_DEFERRED_HOLDER",
+    "V_OPS_INITIALIZER_TABLE",
+    "V_OPS_INITIALIZER_DIRECT"
+  ],
+  "guest_cpu": "host,pcid=off,la57=off",
+  "guest_kernel_args": "pti=off mitigations=off",
+  "baseline": "results/autobind-l9/inherited-provider-before-kvm",
+  "final": "results/autobind-l9/inherited-provider-final-kvm",
+  "unit_log": "results/autobind-l9/inherited-provider-unit.log",
+  "build_logs": [
+    "results/autobind-l9/inherited-provider-final-kbuild.log",
+    "results/autobind-l9/inherited-provider-final-module.log"
+  ],
+  "guest_command": "RT_INITIALIZER_VIEW_INPUTS=/workspaces/link-inputs/inherited-providers /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py -k \"inherited_table_views or syscall_table_views\" --guest --kernel-image /workspaces/link-inputs/inherited-providers/bzImage --guest-results results/autobind-l9/inherited-provider-final-kvm",
+  "kernel_commit": "61851c7696d358ce6f6300eb93ba30f83ebd3a43"
+}
