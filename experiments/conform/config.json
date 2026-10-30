@@ -1,0 +1,22 @@
+{
+  "lane": "CONFORM",
+  "question": "Which implementation paths contradict the current design and repository rules, and can approved contradictions be removed without changing Linux behavior?",
+  "review_candidates": "/workspaces/.agent-state/ebpfos-lanes/CONFORM/review/candidates.csv",
+  "review_approvals": "/workspaces/.agent-state/ebpfos-lanes/CONFORM/review/approved.txt",
+  "review_done": "/workspaces/.agent-state/ebpfos-lanes/CONFORM/review/done.csv",
+  "build_directory": "/workspaces/conform-inputs",
+  "raw_results": "results/conform-*",
+  "checks": {
+    "required": "Focused unit and applicable KVM tests precede lane commits; coordinator owns the hourly full make test on main",
+    "focused": "existing controls for each approved change; real KVM for execution claims"
+  },
+  "scope": "Early refusals, entry padding, unrequested limits and superseded semantics. CLEANUP owns pipeline consolidation. ONECODE owns duplicate functionality.",
+  "state": "approved CONFORM cleanup published; rejected guest-wait candidate unchanged; no coverage measurement",
+  "test_python": "/workspaces/conform-inputs/test-venv/bin/python",
+  "kernel_change": "e8aee8e8e3899033ae6b44ba22796cce543f1691",
+  "binding_parent_change": "1ba72ef9ddf6ccaf9e19e2bada85fdf0af7370c8",
+  "executed_kernel_image": "/workspaces/conform-inputs/kernel/arch/x86/boot/bzImage",
+  "executed_kernel_limit": "Prepared Linux 7.1.8+ image includes the relocation edits and shared dirty-tree changes; not a clean build of the final published kernel commit",
+  "binding_execution_tier": "trusted",
+  "full_suite_status": "Earlier interrupted/failed runs retained as diagnostics; own queued run cancelled under the operator rule change; no full-suite pass claimed"
+}
