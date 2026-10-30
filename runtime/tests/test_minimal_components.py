@@ -10,6 +10,43 @@ from runtime.link.component_version import ComponentVersion
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def test_per_view_change_keeps_only_needed_caller_paths(tmp_path):
+    source=tmp_path/'paths.c'
+    source.write_text("""
+    __attribute__((no_instrument_function)) void __fentry__(void) {}
+    __attribute__((noinline)) long changed(long x) {return x+7;}
+    __attribute__((noinline)) long untouched(long x) {return x+80;}
+    __attribute__((noinline)) long middle(long x) {return changed(x)+untouched(x);}
+    __attribute__((noinline)) long left(long x) {return middle(x)+1;}
+    __attribute__((noinline)) long right(long x) {return changed(x)+2;}
+    struct ops {long (*call)(long);};
+    const struct ops left_ops={left},right_ops={right};
+    """)
+    # Stock fentry calls and their compiler records, without entry reservations
+    # or added padding. The linked ELF is only the native discovery input.
+    subprocess.run(['gcc','-O1','-g','-pg','-mfentry','-mrecord-mcount','-fno-pie',
+                    '-c',source,'-o',tmp_path/'native.o'],check=True)
+    subprocess.run(['ld.lld','-e','left',
+                    '--defsym=__start_mcount_loc=__start___mcount_loc',
+                    '--defsym=__stop_mcount_loc=__stop___mcount_loc',
+                    tmp_path/'native.o','-o',tmp_path/'native'],check=True)
+    subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',source,'-o',tmp_path/'source.bc'],check=True)
+    command=[os.environ['RT_LINK_UNITS_READER'],tmp_path/'source.bc',tmp_path/'native','--components']
+    original=json.loads(subprocess.check_output(command))
+    assert {'function:changed','function:middle','function:left','function:right'} <= {
+        c['id'] for c in original['components']}
+    selected=json.loads(subprocess.check_output([*command,'--per-view-change','changed']))
+    assert selected['binding_scope']=='per-view'
+    holders={c['id']:c for c in selected['components']}
+    assert set(holders)=={'operations:left_ops','operations:right_ops'}
+    assert set(holders['operations:left_ops']['members'])=={'changed','middle','left'}
+    assert set(holders['operations:right_ops']['members'])=={'changed','right'}
+    assert holders['operations:left_ops']['imports']==['untouched']
+    for holder in holders.values():
+        assert holder['entry_bindings']==[]
+        assert holder['bindings'] and holder['replaceable']
+
+
 def test_callback_storage_does_not_make_its_readers_private_callers(tmp_path):
     source=tmp_path/'holders.c'
     source.write_text('''
@@ -91,8 +128,8 @@ def test_minimal_partition_and_single_component_object(tmp_path):
     assert joined['entry_bindings'] == [dict(function=n,target=n) for n in joined['entry_points']]
     assert joined['replaceable'] and not joined['unbound_entries']
     assert joined['operations_tables'] == [dict(symbol='rt_min_operations',type='rt_min_table',path='')]
-    assert joined['bindings'] == [dict(table='rt_min_operations',slot='first',function='rt_min_a')]
-    assert peer['bindings'] == [dict(table='rt_min_operations',slot='second',function='rt_min_b')]
+    assert [{k:b[k] for k in ('table','slot','function')} for b in joined['bindings']] == [dict(table='rt_min_operations',slot='first',function='rt_min_a')]
+    assert [{k:b[k] for k in ('table','slot','function')} for b in peer['bindings']] == [dict(table='rt_min_operations',slot='second',function='rt_min_b')]
     assert any(name.endswith(':rt_min_inline') for name in joined['source_functions'])
     assert separate['members'] == separate['entry_points'] == ['rt_min_c']
     assert separate['replaceable']

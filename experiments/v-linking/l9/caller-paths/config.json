@@ -1,0 +1,54 @@
+{
+  "question": "Can changed members reach existing per-view data holders through only the needed private caller paths, including patchable internal functions?",
+  "kernel_commit": "9ae81df0b4958dc69665a284ac9e3f5fbc2f8223",
+  "kernel": "Linux 7.1.8; compatible prepared LINK archive with data-only syscall preparation and alias fixes",
+  "kernel_image": "/workspaces/link-inputs/syscall-tables/bzImage",
+  "kernel_config": "/workspaces/link-inputs/syscall-tables/kernel.config",
+  "build": "/workspaces/link-inputs/build",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3; GCC stock fentry records for the focused discovery unit",
+  "inputs": "/workspaces/link-inputs/caller-chains",
+  "reader": "/workspaces/link-inputs/tools/link-units-view",
+  "source": "runtime/tests/operations_entry_fixture.c",
+  "source_command": "/workspaces/link-inputs/caller-chains/source-command.json",
+  "source_flags": [
+    "V_OPS_NO_ENTRY",
+    "V_OPS_NO_OWNER",
+    "V_OPS_DYNAMIC_HOLDER",
+    "V_OPS_DEFERRED_HOLDER",
+    "V_OPS_INITIALIZER_TABLE",
+    "V_OPS_INITIALIZER_DIRECT",
+    "V_OPS_PATCHABLE_HOLDER"
+  ],
+  "changed_members": [
+    "v_ops_work",
+    "v_ops_timer"
+  ],
+  "discovery_option": "--per-view-change MEMBER; repeated for every changed Source member",
+  "public_api": "Components.discover(..., changed_members=...) uses the same reader and compiler pipeline",
+  "guest_cpu": "host,pcid=off,la57=off",
+  "guest_kernel_args": "pti=off mitigations=off",
+  "guest_command": "RT_INITIALIZER_VIEW_INPUTS=/workspaces/link-inputs/syscall-tables RT_CALLER_VIEW_INPUTS=/workspaces/link-inputs/caller-chains /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py -k \"syscall_table_views or caller_views\" --guest --kernel-image /workspaces/link-inputs/syscall-tables/bzImage --guest-results results/autobind-l9/caller-paths-final-kvm",
+  "unit_logs": [
+    "results/autobind-l9/caller-chain-components-final-unit.log",
+    "results/autobind-l9/caller-paths-source-loader-unit.log",
+    "results/autobind-l9/syscall-table-slot-unit.log",
+    "results/autobind-l9/caller-chain-query-final-unit.log"
+  ],
+  "build_logs": [
+    "results/autobind-l9/syscall-table-final-kbuild.log",
+    "results/autobind-l9/caller-chain-module.log",
+    "results/autobind-l9/caller-chain-source.log",
+    "results/autobind-l9/caller-chain-final-controller-build.log",
+    "results/autobind-l9/syscall-table-control-source.log"
+  ],
+  "baseline": "results/autobind-l9/syscall-table-native-baseline-kvm",
+  "kernel_btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "module_btf_encoder": "/workspaces/link-inputs/build/native-encoder/pahole",
+  "limits": [
+    "Indirect target sets remain open; no general mutable-field rebinding or preinitialized deferred-origin solution.",
+    "The private caller fixture uses ordinary Linux work/timer callbacks through existing stores; its initializer is trusted eBPF after verifier rejection.",
+    "Syscall roots are verified scalar diagnostics with complete Native argument types, not Linux-source syscall admissions.",
+    "Existing paging and single-mm-user prototype restrictions remain; escaped graphs stay conservatively retained.",
+    "No full make test, census, coverage measurement or performance claim."
+  ]
+}

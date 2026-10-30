@@ -63,12 +63,16 @@ struct Native {std::string name,section;uint64_t address,size;};
 #include "../operations_tables.cpp"
 #include "minimal_components.h"
 int main(int argc,char **argv) {
- if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...]\n";return 2;}
+ if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...] [--per-view-change MEMBER ...]\n";return 2;}
  std::vector<std::string> recordPaths;
  std::map<std::string,std::vector<std::string>> recordInputs;
- bool afterInitmem=false,components=false;
+ bool afterInitmem=false,components=false;std::set<std::string> viewChanges;
  for(int index=3;index<argc;++index) {
   if(StringRef(argv[index])=="--components") {components=true;continue;}
+  if(StringRef(argv[index])=="--per-view-change") {
+   if(index+1>=argc){errs()<<"per-view change requires a source member\n";return 2;}
+   components=true;viewChanges.insert(argv[++index]);continue;
+  }
   if(StringRef(argv[index])=="--after-initmem") {afterInitmem=true;continue;}
   if(StringRef(argv[index])!="--inline-input") {recordPaths.emplace_back(argv[index]);continue;}
   if(index+2>=argc){errs()<<"inline input requires a record and its compiler input\n";return 2;}
@@ -473,7 +477,7 @@ int main(int argc,char **argv) {
   ebpfos::native_set::StaticDataIdentities allocations(argv[2]);
   ebpfos::native_set::SourceStaticVariables storage(argv[2],allocations);
   catalog=minimalComponents(*module,functions,entries,assemblySymbols.references,!assemblySymbols.parseFailed,
-   [&](GlobalVariable &global){return storage.find(global,/*matchExtent=*/false);});
+   [&](GlobalVariable &global){return storage.find(global,/*matchExtent=*/false);},viewChanges);
  }
  json::Object result{{"schema",3},
   {"llvm_definitions",int64_t(roots.size())},

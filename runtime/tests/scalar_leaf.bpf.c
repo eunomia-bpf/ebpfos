@@ -14,3 +14,7 @@
 #endif
 __attribute__((__noinline__)) long __x64_sys_getpgid(SCALAR_LEAF_FRAME frame) { return FIRST; }
 __attribute__((__noinline__)) long __x64_sys_getsid(SCALAR_LEAF_FRAME frame) { return SECOND; }
+
+#ifdef CONTROL_ENTRY
+__attribute__((__noinline__)) long __x64_sys_bpf(SCALAR_LEAF_FRAME frame) { return FIRST; }
+#endif

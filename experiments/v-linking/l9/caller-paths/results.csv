@@ -1,0 +1,11 @@
+control,result,evidence
+Global catalog chooses internal helper; per-view catalog chooses actual data holder,pass,results/autobind-l9/caller-chain-source.log
+Distinct holders keep separate needed paths; unrelated callable stays Native import,pass,results/autobind-l9/caller-chain-components-final-unit.log
+Patchable internal helper republished privately without changing Native text mapping,pass; trusted holder,results/autobind-l9/caller-paths-final-kvm/caller_views
+Real work/timer callbacks after detach and loader closure,pass,results/autobind-l9/caller-paths-final-kvm/caller_views
+Earlier syscall data root caches Native targets,failure reproduced,results/autobind-l9/syscall-table-native-baseline-kvm
+Syscall BTF table fields select verified scalar roots,pass,results/autobind-l9/caller-paths-final-kvm/syscall_table_views
+Function and data slot aliases in both orders and one version,rejected before publication,results/autobind-l9/caller-paths-final-kvm/syscall_table_views
+Native bpf control slot through table-field form,retained; publication rejected,results/autobind-l9/caller-paths-final-kvm/syscall_table_views
+Function preparation from active syscall-data view,pass,results/autobind-l9/caller-paths-final-kvm/syscall_table_views
+Cold canonical-slot controls and Source/loader regressions,pass,results/autobind-l9/syscall-table-slot-unit.log

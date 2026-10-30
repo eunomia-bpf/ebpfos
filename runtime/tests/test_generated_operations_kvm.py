@@ -13,9 +13,9 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
+@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'caller_views', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
@@ -24,15 +24,20 @@ def test_generated_operations(request,tmp_path,mode):
     raw.mkdir(parents=True,exist_ok=True)
     writable=mode=='writable_mapping'
     if writable:mode='mapping'
-    initializer_view=mode=='initializer_views'
+    caller_view=mode=='caller_views'
+    syscall_table=mode=='syscall_table_views'
+    initializer_view=mode in ('initializer_views','syscall_table_views','caller_views')
     data_mapping=mode=='mapping' or initializer_view
-    initializer=mode in ('initializers','initializer_views')
-    deferred=mode in ('deferred','initializers','initializer_views')
+    initializer=mode in ('initializers','initializer_views','syscall_table_views','caller_views')
+    deferred=mode in ('deferred','initializers','initializer_views','syscall_table_views','caller_views')
     if deferred:
         catalog=json.loads((inputs/'catalog.json').read_text())
         holder=next(c for c in catalog['components'] if c['id']==('operations:v_ops_initializers' if initializer else 'function:v_ops_initialize'))
         assert {'v_ops_work','v_ops_timer'} <= set(holder['private_members'])
         assert holder['entry_points']==['v_ops_initialize']
+        if caller_view:
+            assert catalog['binding_scope']=='per-view'
+            assert 'v_ops_assign' in holder['private_members']
         if initializer:
             assert holder['entry_bindings']==[]
             assert [{k:b[k] for k in ('table','slot','function')} for b in holder['bindings']]==[
@@ -53,7 +58,10 @@ def test_generated_operations(request,tmp_path,mode):
             for path in (inputs/directory).iterdir():
                 if path.is_file():files[directory+'/'+path.name]=path
 
-    if initializer_view:files['syscall.o']=inputs/'syscall.o'
+    if initializer_view:files['syscall.o']=inputs/('syscall-table.o' if syscall_table else 'syscall.o')
+    if syscall_table:
+        files['function-syscall.o']=inputs/'syscall.o'
+        files['control-syscall.o']=inputs/'control-syscall.o'
     if mode=='nulls':
         for directory in ('unmarked-image','wrong-source-image'):
             for path in (inputs/directory).iterdir():
@@ -131,6 +139,8 @@ done
     if deferred:command='export RT_DEFERRED_HOLDER=1\n'+command
     if initializer:command='export RT_INITIALIZER_TABLE=1\n'+command
     if initializer_view:command='export RT_INITIALIZER_VIEW=1\n'+command
+    if syscall_table:command='export RT_SYSCALL_TABLE_ROOT=1\n'+command
+    if caller_view:command='export RT_CALLER_CHAIN=1\n'+command
     if writable:command='export RT_WRITABLE_BINDING=1\n'+command
     if mode=='module_rules':command='''/bin/busybox insmod /peer-fixture.ko > /output/insmod-peer.stdout 2> /output/insmod-peer.stderr
 echo "$?" > /output/insmod-peer.rc
@@ -194,6 +204,11 @@ exit "$module_rc"
         checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
         assert checks and all(c['passed']=='1' for c in checks)
         assert {'selected_dynamic','retained_after_detach','restored_dynamic','holder_has_original_entry'} <= {c['check'] for c in checks}
+        if caller_view:assert 'patchable_helper_stays_shared' in {c['check'] for c in checks}
+        if syscall_table:
+            assert {'syscall_table_fields','syscall_data_only','data_function_alias_refused',
+                    'mixed_syscall_alias_refused','native_control_slot_retained',
+                    'active_syscall_data_preparation','function_data_alias_refused'} <= {c['check'] for c in checks}
         if initializer_view:
             assert {'independent_group_native','independent_group_exit','native_text_mapping_shared',
                     'initializer_data_mapping_private','restored_text_mapping_shared','restored_data_mapping_shared',
@@ -318,5 +333,56 @@ int main(void)
 }
 '''
     path=tmp_path/'pointer-data.c';path.write_text(harness);binary=tmp_path/'pointer-data'
+    subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror',path,'-o',binary],check=True)
+    subprocess.run([binary],check=True)
+
+
+def test_syscall_data_and_function_roots_share_slot_rules(tmp_path):
+    source=(Path(__file__).resolve().parents[2]/'kernel/kernel/ebpfos/views.c').read_text()
+    bodies=[]
+    for signature in ('static inline int task_view_slot(', 'static int task_view_data_change('):
+        start=source.index(signature);bodies.append(source[start:source.index('\n}\n',start)+3])
+    harness=r'''
+#include <assert.h>
+#include <stdint.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <errno.h>
+typedef unsigned u32;
+typedef long (*sys_call_ptr_t)(const void *);
+#define NR_syscalls 8
+#define __NR_bpf 3
+struct task_view {unsigned long selected[1];};
+static const sys_call_ptr_t sys_call_table[NR_syscalls]={0};
+static bool test_bit(unsigned bit,const unsigned long *mask) {return (*mask>>bit)&1;}
+static bool test_and_set_bit(unsigned bit,unsigned long *mask)
+{bool old=test_bit(bit,mask);*mask|=1UL<<bit;return old;}
+'''+''.join(bodies)+r'''
+int main(void)
+{
+ struct task_view view={0};unsigned long first=(unsigned long)sys_call_table;
+ size_t word=sizeof(*sys_call_table);
+ assert(task_view_data_change(0,NULL,word,&view)==0);
+ assert(task_view_data_change(first+word,NULL,word,&view)==0);
+ view.selected[0]=1UL<<1;
+ assert(task_view_data_change(first+word,NULL,word,&view)==-EBUSY);
+ assert(task_view_data_change(first+word,NULL,word,NULL)==0);
+ assert(task_view_data_change(first+3*word,NULL,word,NULL)==-EBUSY);
+ assert(task_view_data_change(first+3*word-1,NULL,2,NULL)==-EBUSY);
+ assert(task_view_data_change(first+2*word,NULL,word,NULL)==0);
+ assert(task_view_data_change(~0UL-1,NULL,8,NULL)==-EINVAL);
+ sys_call_ptr_t original[NR_syscalls];unsigned long used=0;
+ for(unsigned i=0;i<NR_syscalls;++i)original[i]=(sys_call_ptr_t)(uintptr_t)(i+1);
+ /* The live data table is different. Cold preparation uses the supplied
+  * original snapshot and detects repeats before any entries are changed. */
+ assert(task_view_slot(2,&used,original)==1);
+ assert(task_view_slot(2,&used,original)==-ENOTUNIQ);
+ assert(task_view_slot(4,&used,original)==-EBUSY);
+ assert(task_view_slot(100,&used,original)==-ENOENT);
+ original[6]=original[5];assert(task_view_slot(6,&used,original)==-ENOTUNIQ);
+ return 0;
+}
+'''
+    path=tmp_path/'syscall-slots.c';path.write_text(harness);binary=tmp_path/'syscall-slots'
     subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror',path,'-o',binary],check=True)
     subprocess.run([binary],check=True)

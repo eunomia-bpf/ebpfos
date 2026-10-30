@@ -11,7 +11,8 @@
 static llvm::json::Object minimalComponents(llvm::Module &module,
  const llvm::json::Array &functions, const llvm::json::Array &entries,
  const std::set<std::string> &assemblyReferences, bool assemblyComplete,
- const std::function<std::optional<std::string>(llvm::GlobalVariable &)> &nativeStorage) {
+ const std::function<std::optional<std::string>(llvm::GlobalVariable &)> &nativeStorage,
+ const std::set<std::string> &viewChanges = {}) {
  using namespace llvm;
  struct Node { std::string name; bool body=false, boot=false, missing=false;
   std::set<std::string> copies, definitions; };
@@ -86,6 +87,23 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  std::set<unsigned> tableMethods;
  for(auto &value:tableRows)for(auto &binding:*value.getAsObject()->getArray("bindings"))
   if(auto found=index.find(binding.getAsObject()->getString("function")->str());found!=index.end())tableMethods.insert(found->second);
+ // A per-view update owns only paths leading to changed members. Stop at
+ // data holders, not at an internal function's otherwise patchable entry.
+ // Unchanged callees retain the original cross-boundary call.
+ std::set<unsigned> needed;
+ if(!viewChanges.empty()) {
+  std::vector<std::set<unsigned>> holders=incoming;
+  for(unsigned holder=0;holder<privateMembers.size();++holder)
+   for(auto member:privateMembers[holder])holders[member].insert(holder);
+  std::vector<unsigned> pending;
+  for(auto &name:viewChanges)if(auto found=index.find(name);found!=index.end())pending.push_back(found->second);
+  while(!pending.empty()) {
+   auto member=pending.back();pending.pop_back();if(!needed.insert(member).second)continue;
+   pending.insert(pending.end(),holders[member].begin(),holders[member].end());
+  }
+  for(auto member:needed)for(auto holder:incoming[member])
+   if(needed.count(holder))privateMembers[holder].insert(member);
+ }
  std::vector<bool> patchableFunctions(nodes.size());
  std::set<unsigned> seeds;
  for(unsigned id=0;id<nodes.size();++id) {
@@ -96,7 +114,8 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   }
   patchableFunctions[id]=patchable;
   if(nodes[id].body) {
-   if(hasEntry||(incoming[id].empty()&&!tableMethods.count(id))||assemblyReferences.count(nodes[id].name))
+   if(viewChanges.empty() ? hasEntry||(incoming[id].empty()&&!tableMethods.count(id))||assemblyReferences.count(nodes[id].name) :
+      needed.count(id)&&((incoming[id].empty()&&!tableMethods.count(id))||assemblyReferences.count(nodes[id].name)))
     seeds.insert(id);
    if(!patchable&&!nodes[id].boot)
     for(auto caller:incoming[id])if(!nodes[caller].boot)privateMembers[caller].insert(id);
@@ -125,13 +144,14 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  for(auto &value:tableRows) {
   const auto &table=*value.getAsObject();std::vector<unsigned> methods;
   for(auto &binding:*table.getArray("bindings"))if(auto found=index.find(binding.getAsObject()->getString("function")->str());
-    found!=index.end()&&nodes[found->second].body&&!patchableFunctions[found->second])methods.push_back(found->second);
+    found!=index.end()&&nodes[found->second].body&&
+    (viewChanges.empty()?!patchableFunctions[found->second]:needed.count(found->second)))methods.push_back(found->second);
   if(methods.empty())continue;
   unsigned group=nextGroup++;tableGroups[group]=&table;
   tableEntries[group].insert(methods.begin(),methods.end());attach(group,std::move(methods));
  }
  // Retain disconnected private cycles as explicit native exceptions.
- for(unsigned id=0;id<nodes.size();++id)if(nodes[id].body&&!covered.count(id))attach(id,{id});
+ for(unsigned id=0;id<nodes.size();++id)if(nodes[id].body&&!covered.count(id)&&(viewChanges.empty()||needed.count(id)))attach(id,{id});
  json::Array components,assignments;
  for(auto &[group,ids]:groups) {
   std::set<std::string> members,sourceMembers,entryNames,imports,unbound,nativeHolders;
@@ -237,6 +257,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   components.push_back(std::move(component));
  }
  return json::Object{{"components",std::move(components)},{"component_assignments",std::move(assignments)},
-  {"component_rule","one function with private transitive inline, noinstr and unpatchable members; shared updates republish all holders"},
+  {"binding_scope",viewChanges.empty()?"global":"per-view"},{"changed_members",strings(viewChanges)},
+  {"component_rule",viewChanges.empty()?"one function with private transitive inline, noinstr and unpatchable members; shared updates republish all holders":"private needed caller paths to existing per-view holders; unchanged callees retain their Native boundary"},
   {"indirect_calls","open; no target-set inference"}};
 }

@@ -25,8 +25,8 @@ class Components:
         return cls(json.loads(gzip.decompress(data) if path.suffix == '.gz' else data))
 
     @classmethod
-    def discover(cls, ir, image, *, work, remarks=(), after_initmem=False):
-        """Partition compiler functions using final native entries and inline copies."""
+    def discover(cls, ir, image, *, work, remarks=(), after_initmem=False, changed_members=()):
+        """Derive components, or needed per-view caller paths for changed members."""
         work = Path(work).resolve()
         work.mkdir(parents=True, exist_ok=True)
         tool = work/"link-units"
@@ -34,6 +34,8 @@ class Components:
                         "build-link-units", tool], check=True)
         command = [tool, Path(ir).resolve(), Path(image).resolve(), "--components",
                    *map(str, remarks)]
+        for member in changed_members:
+            command.extend(['--per-view-change',member])
         if after_initmem:
             command.append("--after-initmem")
         return cls(json.loads(subprocess.check_output(command)))
@@ -113,6 +115,8 @@ def main(arguments=None):
     discover.add_argument('--out', type=Path, required=True)
     discover.add_argument('--remarks', type=Path, action='append', default=[])
     discover.add_argument('--after-initmem', action='store_true')
+    discover.add_argument('--per-view-change', action='append', default=[],
+                          help='changed Source member; derive its caller paths to existing binding holders')
     discover.add_argument('--type-btf', type=Path, help='Original native BTF for production ownership analysis')
     sources = commands.add_parser('discover-users', help='Compile layout users from every configured archive member')
     for name in ['build', 'archive', 'plugin', 'work', 'out']:
@@ -189,7 +193,7 @@ def main(arguments=None):
         return
     if args.command == 'discover':
         catalog=Components.discover(args.ir, args.image, work=args.work, remarks=args.remarks,
-                                    after_initmem=args.after_initmem)
+                                    after_initmem=args.after_initmem, changed_members=args.per_view_change)
         if args.type_btf:
             catalog=catalog.with_owned_types(args.ir,args.type_btf,work=args.work/'ownership')
         catalog.write(args.out)

@@ -70,6 +70,16 @@ static struct rt_component_version *prepare_image(const char *path,const char *t
   check("component_load",!rt_component_version_load(v,NULL,"operations_entry_fixture"));
  return v;
 }
+static struct rt_component_version *prepare_syscalls(const char *path,
+ const char *const *names,size_t count,const char *const *fields,int table_only)
+{
+ struct rt_component_version *v=NULL;
+ check("initializer_syscall_open",!rt_component_version_open(path,names,count,names,count,&v));
+ if(table_only)for(size_t i=0;i<count;++i)check("syscall_data_only",!rt_component_version_add_target(v,names[i],NULL));
+ if(fields)check("syscall_table_fields",!rt_component_version_add_table_fields(v,"sys_call_table",fields,names,count));
+ check("initializer_syscall_load",!rt_component_version_load(v,NULL,NULL));
+ return v;
+}
 int main(int argc,char **argv) {
  if(argc==4&&!strcmp(argv[1],"--dynamic-notify")) {
   char byte='x';int ready=atoi(argv[2]),release=atoi(argv[3]);
@@ -254,14 +264,36 @@ int main(int argc,char **argv) {
    check("initializer_peer_group",!mkdir("/sys/fs/cgroup/initializer-peer",0755));
    group("/sys/fs/cgroup/initializer-target/cgroup.procs");
    const char *names[]={"__x64_sys_getpgid","__x64_sys_getsid"};
-   check("initializer_syscall_open",!rt_component_version_open("/syscall.o",names,2,names,2,&syscall_version));
-   check("initializer_syscall_load",!rt_component_version_load(syscall_version,NULL,NULL));
+   char pgid[32],sid[32];snprintf(pgid,sizeof(pgid),"[%d]",SYS_getpgid);snprintf(sid,sizeof(sid),"[%d]",SYS_getsid);
+   const char *fields[]={pgid,sid};int table_root=!!getenv("RT_SYSCALL_TABLE_ROOT");
+   syscall_version=prepare_syscalls("/syscall.o",names,2,table_root?fields:NULL,table_root);
+   if(table_root) {
+    struct rt_component_version *functions=prepare_syscalls("/function-syscall.o",names,2,NULL,0);
+    int owner=rt_component_version_bind_cgroup(functions,"/sys/fs/cgroup/initializer-target");
+    check("function_root_before_data",owner>=0);
+    check("data_function_alias_refused",rt_component_version_bind_cgroup(syscall_version,"/sys/fs/cgroup/initializer-target")==-EBUSY);
+    check("remove_function_root",!rt_component_link_detach(owner));close(owner);rt_component_version_close(functions);
+    struct rt_component_version *mixed=prepare_syscalls("/syscall.o",names,2,fields,0);
+    check("mixed_syscall_alias_refused",rt_component_version_bind_cgroup(mixed,"/sys/fs/cgroup/initializer-target")==-EBUSY);
+    rt_component_version_close(mixed);
+    char control_field[32];snprintf(control_field,sizeof(control_field),"[%d]",SYS_bpf);
+    const char *control_names[]={"__x64_sys_bpf"},*control_fields[]={control_field};
+    struct rt_component_version *control=prepare_syscalls("/control-syscall.o",control_names,1,control_fields,1);
+    check("native_control_slot_retained",rt_component_version_bind_cgroup(control,"/sys/fs/cgroup/initializer-target")==-EBUSY);
+    rt_component_version_close(control);
+   }
    struct bpf_prog_info info={};unsigned info_size=sizeof(info);
    check("initializer_syscall_info",!bpf_prog_get_info_by_fd(rt_component_version_program(syscall_version,0),&info,&info_size));
    check("initializer_syscall_verified",info.tier==BPF_PROG_TIER_VERIFIED);
    syscall_link=rt_component_version_bind_cgroup(syscall_version,"/sys/fs/cgroup/initializer-target");
    check("initializer_syscall_bind",syscall_link>=0);
    check("initializer_syscall_selected",syscall(SYS_getpgid,0)==63001);
+   if(table_root) {
+    struct rt_component_version *functions=prepare_syscalls("/function-syscall.o",names,2,NULL,0);
+    check("active_syscall_data_preparation",1);
+    check("function_data_alias_refused",rt_component_version_bind_cgroup(functions,"/sys/fs/cgroup/initializer-target")==-EBUSY);
+    rt_component_version_close(functions);
+   }
   }
   int ready[2],release[2];check("ready_pipe",!pipe(ready));check("release_pipe",!pipe(release));
   pid_t child=fork();check("owner_fork",child>=0);
@@ -281,6 +313,7 @@ int main(int argc,char **argv) {
   if(view) {
    check("syscall_and_data_selected",syscall(SYS_getpgid,0)==63001);
    check("native_text_mapping_shared",ioctl(retained,0x40d,0)==1);
+   if(getenv("RT_CALLER_CHAIN"))check("patchable_helper_stays_shared",ioctl(retained,0x40f,0)==1);
    check("initializer_data_mapping_private",ioctl(retained,0x40e,0)==1);
    fflush(checks);pid_t peer=fork();check("independent_group_fork",peer>=0);
    if(!peer) {

@@ -87,7 +87,11 @@ __attribute__((__noinline__,optnone)) __visible void v_ops_native_initialize_pee
 #else
 #define INITIALIZER __attribute__((__noinline__,optnone)) __visible
 #endif
+#ifdef V_OPS_PATCHABLE_HOLDER
+__attribute__((__noinline__,optnone)) __visible void v_ops_assign(struct v_operations *out)
+#else
 INITIALIZER void v_ops_initialize(struct v_operations *out)
+#endif
 {
  out->step=v_ops_step;out->other=v_ops_other;
 #ifdef V_OPS_DEFERRED_HOLDER
@@ -95,6 +99,10 @@ INITIALIZER void v_ops_initialize(struct v_operations *out)
  timer_setup(&out->timer, v_ops_timer, 0);
 #endif
 }
+#ifdef V_OPS_PATCHABLE_HOLDER
+INITIALIZER void v_ops_initialize(struct v_operations *out) {v_ops_assign(out);}
+static unsigned long native_assignment;
+#endif
 #ifdef V_OPS_INITIALIZER_TABLE
 struct initializer_operations {void (*initialize)(struct v_operations *);};
 static const struct initializer_operations v_ops_initializers = {.initialize=v_ops_initialize};
@@ -251,6 +259,11 @@ static long command(struct file *file, unsigned int number, long tag)
 #ifdef V_OPS_NO_ENTRY
 #ifdef V_OPS_DYNAMIC_HOLDER
  if (number == 0x402) return object->methods == &object->local_methods;
+#ifdef V_OPS_PATCHABLE_HOLDER
+ if (number == 0x40f) return !!ebpfos_ptview_entry(native_assignment) &&
+  !((ebpfos_ptview_leaf(current->mm,native_assignment) ^
+     ebpfos_ptview_leaf(NULL,native_assignment)) & PTE_PFN_MASK);
+#endif
 #ifdef V_OPS_INITIALIZER_DIRECT
  if (number == 0x40d) return !((ebpfos_ptview_leaf(current->mm, native_initializer) ^
   ebpfos_ptview_leaf(NULL, native_initializer)) & PTE_PFN_MASK);
@@ -303,6 +316,10 @@ module_param_cb(ready, &ready_ops, NULL, 0400);
 static int __init start(void)
 {
 #ifdef V_OPS_INITIALIZER_TABLE
+#ifdef V_OPS_PATCHABLE_HOLDER
+ native_assignment = ebpfos_ptview_symbol("v_ops_assign");
+ if (!native_assignment) return -ENOENT;
+#endif
 #ifdef V_OPS_INITIALIZER_DIRECT
  native_initializer = (unsigned long)READ_ONCE(v_ops_initializers.initialize);
 #endif
