@@ -11,7 +11,7 @@ import time
 import pytest
 from tools.kvm_guest import guest
 from tests.toolchain import build
-from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts
+from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts, source_interrupt_sharing
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -296,3 +296,11 @@ def test_source_assumption_entry_metadata(request, tmp_path, source_entry_contra
     for label, _, _, _, verdict in cases:
         assert gzip.decompress((output/'run'/(label+'.log.gz')).read_bytes()).strip() == (
             'source entry context: '+verdict).encode()
+
+
+@pytest.mark.guest
+def test_source_interrupt_shared_resources(request, tmp_path, source_interrupt_sharing):
+    _, rows, variants, rejected = source_interrupt_sharing
+    assert not rows['bound_irq']['resources']['complete']
+    assert not rows['bound_irq']['resources']['certificates']
+    _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'global-irq-sharing')

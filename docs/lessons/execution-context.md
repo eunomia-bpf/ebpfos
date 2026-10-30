@@ -332,3 +332,13 @@ semantic assertion attribute and the existing cold restrictions on added
 requirements and transfers. The compiler/kernel matcher tests now also read
 actual source-header BPF ELF inputs; the same test code runs in guest userspace.
 This is metadata integration evidence, not kernel publication or BPF execution.
+
+The [global IRQ-sharing controls](../../experiments/formal-f8-global-irq-sharing/analysis.md)
+find that a task function retained an ordinary lock kind while a separate
+interrupt handler used the same global lock. Join known source uses by scoped
+global storage and overlapping ranges, following typed call bindings even
+when resource effects remain incomplete. Keep identical header-local names
+separate across units; unknown extents are not proof of disjointness. A
+visible empty exclusion body proves no use, while an opaque exclusion
+contract alone does not. The existing checker enforces the stronger IRQ-state
+duty; metadata execution does not prove physical IRQ or NMI behavior.

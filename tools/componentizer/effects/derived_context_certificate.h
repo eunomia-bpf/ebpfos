@@ -21,7 +21,7 @@ inline J::Array contextCertificates(const ResourceSummary &s,unsigned entry,cons
    J::Array declarations,blocks;
    for(auto &[token,expression]:s.expressions) {
     auto resource=resourceKind(expression);
-    if(resource=="spin" && contexts&(4U|8U))resource="spin_irq";
+    if(resource=="spin" && s.irqShared.count(token))resource="spin_irq";
     declarations.push_back(J::Object{{"name",token},{"object",token},{"kind",resource.str()}});
    }
    std::vector<const ResourceBlock *> ordered;std::map<unsigned,unsigned> ids;

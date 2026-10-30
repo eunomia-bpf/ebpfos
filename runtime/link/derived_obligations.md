@@ -32,7 +32,13 @@ recursive call graphs without an iteration limit. It associates field users
 with their source types and records matching BTF shapes. These shape matches
 are not a complete representation or lifetime proof. Missing source bodies,
 indirect calls and unreached entry contexts stay explicit in `unresolved`.
-The join emits metadata and never chooses a code tier.
+The join emits metadata and never chooses a code tier. Known hard-IRQ/NMI
+resource use joins across overlapping global storage, not only within one
+function's context set. Typed call bindings close these observations even
+when an effect summary remains recursive or incomplete. File-local objects
+retain their unit scope; unknown extents conservatively overlap within the
+same allocation. Certificates reuse the existing IRQ-shared lock requirement.
+This supplies no ownership or physical interrupt transition.
 
 The `source-facts` stage derives must-held resource states through source CFG
 joins and loops, binds exact direct-call summaries across units, and retains

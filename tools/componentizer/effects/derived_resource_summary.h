@@ -25,6 +25,7 @@ inline llvm::StringRef resourceKind(const J::Value &v) {
 struct SourceResourceFunction {
  std::string unit,id;
  const J::Object *source;
+ unsigned contexts=0;
 };
 // Resource equality is structural. Display types and locations do not make
 // aliases distinct; file-local storage retains its declaration and unit.
@@ -60,6 +61,15 @@ struct ResourceBindings {
  std::map<int64_t,J::Value> locals;
  std::set<int64_t> stableArguments;
 };
+inline ResourceBindings resourceBindings(const J::Object &cfg) {
+ ResourceBindings bindings;
+ if(auto *parameters=cfg.getArray("parameters"))for(size_t i=0;i<parameters->size();i++)if(auto *p=(*parameters)[i].getAsObject())
+  if(p->getBoolean("pointer").value_or(false) && p->getBoolean("stable_pointer").value_or(false))bindings.stableArguments.insert(i);
+ if(auto *blocks=cfg.getArray("blocks"))for(auto &v:*blocks)if(auto *b=v.getAsObject())if(auto *events=b->getArray("events"))for(auto &v:*events)
+  if(auto *e=v.getAsObject();e && e->getString("operation")=="initialize" && e->getBoolean("stable_pointer").value_or(false))
+   if(auto id=e->getInteger("declaration_id"))if(auto *value=e->get("value"))bindings.locals.emplace(*id,J::Value(*value));
+ return bindings;
+}
 // Shared source parameter/local binding. A local ID denotes its Clang
 // declaration, so same-line shadowed names cannot merge resource identities.
 inline J::Value bindResource(const J::Value &v,const J::Array *actuals=nullptr,
@@ -113,12 +123,18 @@ inline ResourceStorage resourceStorage(const J::Value &v,const std::string &unit
  if(auto *t=o->getObject("type"))result.bits=t->getInteger(t->getBoolean("pointer").value_or(false)?"pointee_bits":"bits").value_or(0);
  return result;
 }
+inline bool resourceStorageMayOverlap(const ResourceStorage &a,const ResourceStorage &b) {
+ if(a.root.empty() || a.root!=b.root)return false;
+ if(a.bits<=0 || b.bits<=0 || a.offset<0 || b.offset<0)return true;
+ return a.offset<=b.offset?b.offset-a.offset<a.bits:a.offset-b.offset<b.bits;
+}
 struct ResourceSummary {
  ResourceFlow flow;
  std::vector<ResourceBlock> blocks;
  std::map<std::string,J::Value> expressions;
  // Union of resources held at original sleep or blocking-lock sites.
  std::set<std::string> blockingHeld;
+ std::set<std::string> irqShared;
  // Ordered memory sites share the solver's state immediately before access.
  J::Array accesses;
 };
@@ -192,6 +208,70 @@ class SourceResources {
 public:
  SourceResources(const std::vector<SourceResourceFunction> &f,
   std::function<std::vector<size_t>(size_t,const J::Object &)> r):functions(f),resolve(std::move(r)),status(f.size()),summaries(f.size()){}
+ void deriveInterruptSharing() {
+  // Context use is independent of a complete effect summary: an unresolved
+  // or recursive Native body can still have a known lock access. Close its
+  // typed resource bindings without granting any new ownership fact.
+  std::vector<std::map<std::string,J::Value>> observed(functions.size());
+  auto remember=[&](size_t owner,const J::Value &expression) {
+   auto scoped=scopedResource(expression,functions[owner].unit);
+   auto name=resourceIdentity(scoped,functions[owner].unit);
+   return !name.empty() && observed[owner].emplace(name,std::move(scoped)).second;
+  };
+  for(size_t i=0;i<functions.size();i++) {
+   const auto &summary=derive(i);
+   for(auto &block:summary.blocks)for(auto &a:block.actions)if(a.kind!=ResourceAction::Exclude) {
+    auto found=summary.expressions.find(a.resource);
+    if(found!=summary.expressions.end())remember(i,found->second);
+   }
+  }
+  struct Binding {size_t caller,callee;J::Array actuals;};
+  std::vector<Binding> calls;
+  for(size_t i=0;i<functions.size();i++) {
+   auto *cfg=functions[i].source->getObject("derived_cfg");if(!cfg)continue;
+   auto bindings=resourceBindings(*cfg);
+   if(auto *blocks=cfg->getArray("blocks"))for(auto &v:*blocks)if(auto *b=v.getAsObject())
+    if(auto *events=b->getArray("events"))for(auto &v:*events)if(auto *e=v.getAsObject();e && e->getString("operation")=="call")
+     if(auto *actuals=e->getArray("arguments")) {
+      J::Array bound;for(auto &a:*actuals)bound.push_back(bindResource(a,nullptr,&bindings));
+      auto targets=resolve(i,*e);
+      for(auto target:targets)calls.push_back({i,target,J::Array(bound)});
+      // An opaque primitive can use any resource in its declared contract.
+      // Only a visible body's pure exclusion proves that it does not use it.
+      if(targets.empty())if(auto *effects=e->getArray("resource_effects"))for(auto &v:*effects)
+       if(auto *effect=v.getAsObject())if(auto *resource=effect->get("resource"))
+        remember(i,bindResource(*resource,nullptr,&bindings));
+     }
+  }
+  bool changed=true;
+  while(changed) {
+   changed=false;
+   for(auto &call:calls) {
+    // A recursive edge must not visit entries it inserts in the same scan.
+    std::map<std::string,J::Value> snapshot;
+    const auto *callee=&observed[call.callee];
+    if(call.callee==call.caller){snapshot=*callee;callee=&snapshot;}
+    for(auto &[token,expression]:*callee) {
+     changed |= remember(call.caller,bindResource(expression,call.actuals));
+    }
+   }
+  }
+  std::map<std::string,std::vector<ResourceStorage>> interrupts;
+  for(size_t i=0;i<functions.size();i++)if(functions[i].contexts&(4U|8U))
+   for(auto &[token,expression]:observed[i])if(resourceKind(expression)=="spin") {
+    auto storage=resourceStorage(expression,functions[i].unit);
+    if(llvm::StringRef(storage.root).starts_with("global:"))interrupts[storage.root].push_back(std::move(storage));
+   }
+  for(size_t i=0;i<functions.size();i++)for(auto &[token,expression]:summaries[i].expressions)
+   if(resourceKind(expression)=="spin") {
+    if(functions[i].contexts&(4U|8U)){summaries[i].irqShared.insert(token);continue;}
+    auto storage=resourceStorage(expression,functions[i].unit);
+    auto found=interrupts.find(storage.root);if(found==interrupts.end())continue;
+    for(auto &other:found->second)if(resourceStorageMayOverlap(storage,other)) {
+     summaries[i].irqShared.insert(token);break;
+    }
+   }
+ }
  const ResourceSummary &derive(size_t index) {
   if(status[index]==2)return summaries[index];
   status[index]=1;auto &s=summaries[index];const auto &f=functions[index];
@@ -199,12 +279,7 @@ public:
   if(!blocks || !cfg->getBoolean("complete").value_or(false)) {
    s.flow.complete=false;s.flow.errors.push_back("source CFG unavailable");status[index]=2;return s;
   }
-  ResourceBindings bindings;
-  if(auto *parameters=cfg->getArray("parameters"))for(size_t i=0;i<parameters->size();i++)if(auto *p=(*parameters)[i].getAsObject())
-   if(p->getBoolean("pointer").value_or(false) && p->getBoolean("stable_pointer").value_or(false))bindings.stableArguments.insert(i);
-  for(auto &v:*blocks)if(auto *b=v.getAsObject())if(auto *events=b->getArray("events"))for(auto &v:*events)
-   if(auto *e=v.getAsObject();e && e->getString("operation")=="initialize" && e->getBoolean("stable_pointer").value_or(false))
-    if(auto id=e->getInteger("declaration_id"))if(auto *value=e->get("value"))bindings.locals.emplace(*id,J::Value(*value));
+  auto bindings=resourceBindings(*cfg);
   // A visible body does not erase the source declaration's contract.
   // Preconditions constrain its entry. Acquires/releases must follow from
   // the actual body; copying a promised effect would fabricate ownership.
@@ -267,8 +342,7 @@ public:
   std::vector<ResourceStorage> storage;
   for(auto &[token,expression]:s.expressions) {
    auto here=resourceStorage(expression,f.unit);
-   for(auto &other:storage)if(!here.root.empty() && here.root==other.root && here.bits>0 && other.bits>0 &&
-     here.offset<other.offset+other.bits && other.offset<here.offset+here.bits) {
+   for(auto &other:storage)if(here.bits>0 && other.bits>0 && resourceStorageMayOverlap(here,other)) {
     s.flow.complete=false;s.flow.errors.push_back("source resource storage overlaps");
    }
    storage.push_back(std::move(here));
@@ -332,6 +406,7 @@ inline J::Object resourceSummaryJSON(const ResourceSummary &s) {
  return J::Object{{"complete",s.flow.complete},{"required",tokens(s.flow.required)},{"excluded",tokens(s.flow.excluded)},
   {"acquired",tokens(s.flow.acquired)},{"released",tokens(s.flow.released)},{"invalidated",tokens(s.flow.invalidated)},
   {"may_sleep",s.flow.maySleep},{"requires_irqs_disabled",s.flow.requiresIrqsDisabled},{"requires_irqs_enabled",s.flow.requiresIrqsEnabled},
+  {"irq_shared",tokens(s.irqShared)},
   {"blocking_held",tokens(s.blockingHeld)},{"kinds",std::move(kinds)},{"blocks",std::move(blocks)},{"accesses",std::move(accesses)},{"unresolved",std::move(errors)}};
 }
 } // namespace ebpfos::contexts

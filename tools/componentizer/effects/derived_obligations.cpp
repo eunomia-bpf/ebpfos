@@ -149,7 +149,7 @@ int main(int argc,char **argv) {
   }
  }
  std::vector<ebpfos::contexts::SourceResourceFunction> resourceFunctions;
- for(auto &f:functions)resourceFunctions.push_back({f.unit,f.id,&f.source});
+ for(auto &f:functions)resourceFunctions.push_back({f.unit,f.id,&f.source,f.contexts});
  ebpfos::contexts::SourceResources resources(resourceFunctions,[&](size_t index,const json::Object &event) {
   std::vector<size_t> targets;auto name=event.getString("callee");if(!name || name->empty())return targets;
   if(event.getBoolean("callee_internal").value_or(false)) {
@@ -160,6 +160,7 @@ int main(int argc,char **argv) {
  // Derive before moving source objects into the output: the solver retains
  // references while composing source callees across translation units.
  for(size_t i=0;i<functions.size();++i)resources.derive(i);
+ resources.deriveInterruptSharing();
  std::vector<std::set<size_t>> sourceCallees;for(auto &f:functions)sourceCallees.push_back(f.callees);
  bool memoryUsersComplete=ebpfos::contexts::scalarUsersComplete(resourceFunctions,types,globals);
  std::map<std::string,json::Object> protocols;

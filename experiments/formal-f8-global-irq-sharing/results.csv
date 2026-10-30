@@ -1,0 +1,8 @@
+check,verdict,seconds,evidence,scope
+old function-local sharing control,regression reproduced,0.80,results/verifier-f8-global-irq-sharing/before.log;results/verifier-f8-global-irq-sharing/before-checker.log,Task certificates for known interrupt-shared global storage accepted with IRQs enabled
+intermediate exclusion control,premise corrected,0.78,results/verifier-f8-global-irq-sharing/exclusion.log,An opaque exclusion contract did not establish non-use; final controls separate visible empty body from opaque primitive
+final production summary build,pass,,results/verifier-f8-global-irq-sharing/build-observations.log,Shared compiler command; previous build also retained in build-effects.log
+focused source/context units,pass,12.84,results/verifier-f8-global-irq-sharing/unit.log,Global and union sharing; recursive/incomplete bodies; scoped header statics; unknown extents; Native effects; original source controls
+generated sharing and prior alias/blocking certificates in KVM,pass,15.85,results/verifier-f8-global-irq-sharing/kvm.log,Existing C checker executes; wrong IRQ state refused
+additional helper-field alias unit control,pass,1.04,results/verifier-f8-global-irq-sharing/alias-unit.log,Different address spellings join by global storage span
+final helper-field alias certificate control in KVM,pass,10.26,results/verifier-f8-global-irq-sharing/alias-kvm.log,Final sharing fixture including indirect field binding

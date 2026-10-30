@@ -897,3 +897,122 @@ def test_source_assumptions_use_existing_cold_preconditions(source_entry_contrac
     subprocess.run([checker], check=True)
     for _, native, compiled, function, verdict in cases:
         subprocess.run([checker, work/native, work/compiled, function, verdict], check=True)
+
+
+@pytest.fixture(scope='module')
+def source_interrupt_sharing(artifacts):
+    work, _ = artifacts
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    (work/'sharing.h').write_text(r'''
+struct raw_spinlock { int value; };
+struct lock_pair { struct raw_spinlock first, second; };
+union lock_union { struct raw_spinlock first, second; };
+static struct raw_spinlock same_name;
+void exclude(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_exclude:p")));
+extern void opaque_exclude(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_exclude:p")));
+extern void hold(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_acquire:p")));
+extern void drop(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_release:p")));
+extern int request_irq(unsigned, int (*)(int,void *), unsigned long, const char *, void *);
+extern int condition;
+''')
+    sources = [r'''
+#include "sharing.h"
+struct raw_spinlock shared_guard, private_guard, bound_guard, opaque_guard, incomplete_guard;
+void exclude(struct raw_spinlock *p) {}
+struct lock_pair pair;
+union lock_union overlap;
+void task_shared(void) { hold(&shared_guard); drop(&shared_guard); }
+void task_private(void) { hold(&private_guard); drop(&private_guard); }
+void task_disjoint(void) { hold(&pair.second); drop(&pair.second); }
+void task_first(void) { hold(&pair.first); drop(&pair.first); }
+void task_overlap(void) { hold(&overlap.second); drop(&overlap.second); }
+void task_bound(void) { hold(&bound_guard); drop(&bound_guard); }
+void task_local(void) { hold(&same_name); drop(&same_name); }
+void task_opaque(void) { hold(&opaque_guard); drop(&opaque_guard); }
+void task_incomplete(void) { hold(&incomplete_guard); drop(&incomplete_guard); }
+void recursive_leaf(struct raw_spinlock *p);
+void relay(struct raw_spinlock *p) { recursive_leaf(p); }
+void recursive_leaf(struct raw_spinlock *p) { if(condition) relay(p); hold(p); drop(p); }
+void field_helper(struct lock_pair *p) { struct raw_spinlock *q=&p->first; hold(q); drop(q); }
+int field_irq(int irq, void *data) { field_helper(&pair); return 0; }
+int union_irq(int irq, void *data) { hold(&overlap.first); drop(&overlap.first); return 0; }
+int bound_irq(int irq, void *data) { relay(&bound_guard); return 0; }
+int excluded_irq(int irq, void *data) { exclude(&private_guard); return 0; }
+int opaque_irq(int irq, void *data) { opaque_exclude(&opaque_guard); return 0; }
+void register_first(void) {
+ request_irq(1,field_irq,0,"field",0); request_irq(2,union_irq,0,"union",0);
+ request_irq(3,bound_irq,0,"bound",0); request_irq(6,excluded_irq,0,"excluded",0); request_irq(7,opaque_irq,0,"opaque",0);
+}
+struct file_operations { void (*a)(void),(*b)(void),(*c)(void),(*d)(void),(*e)(void),(*f)(void),(*g)(void),(*h)(void),(*i)(void); };
+const struct file_operations operations = { task_shared, task_private, task_disjoint, task_overlap, task_bound, task_local, task_opaque, task_incomplete, task_first };
+''', r'''
+#include "sharing.h"
+extern struct raw_spinlock shared_guard;
+int external_irq(int irq, void *data) { hold(&shared_guard); drop(&shared_guard); return 0; }
+int local_irq(int irq, void *data) { hold(&same_name); drop(&same_name); return 0; }
+void register_second(void) { request_irq(4,external_irq,0,"external",0); request_irq(5,local_irq,0,"local",0); }
+''', r'''
+struct raw_spinlock;
+extern struct raw_spinlock incomplete_guard;
+extern void hold(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_acquire:p")));
+extern void drop(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_release:p")));
+extern int request_irq(unsigned, int (*)(int,void *), unsigned long, const char *, void *);
+int incomplete_irq(int irq, void *data) { hold(&incomplete_guard); drop(&incomplete_guard); return 0; }
+void register_third(void) { request_irq(8,incomplete_irq,0,"incomplete",0); }
+''']
+    facts = []
+    for number, text in enumerate(sources):
+        source, observed = work/f'sharing-{number}.c', work/f'sharing-{number}.json'
+        source.write_text(text)
+        observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
+                   '-Xclang', 'ebpfos-source-context-effects',
+                   '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', observed]
+        subprocess.run(['clang-18', '-fsyntax-only', *observe, source], check=True)
+        facts.append(observed)
+        for label, flags in [('plain', []), ('observed', observe)]:
+            subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source,
+                            *flags, '-o', work/f'{label}-sharing-{number}.bc'], check=True)
+        subprocess.run(['llvm-diff-18', work/f'plain-sharing-{number}.bc',
+                        work/f'observed-sharing-{number}.bc'], check=True)
+    output = work/'sharing.derived.json'
+    subprocess.run([tool, '--btf', work/'types.o', '--output', output,
+                    *[arg for path in facts for arg in ['--source-facts', path]]], check=True)
+    rows = {row['name']: row for row in json.loads(output.read_text())['functions']}
+    shared = {'task_shared', 'task_overlap', 'task_bound', 'task_opaque', 'task_incomplete', 'task_first'}
+    private = {'task_private', 'task_disjoint', 'task_local'}
+    handlers = {'field_irq', 'union_irq', 'external_irq', 'local_irq', 'excluded_irq', 'opaque_irq', 'incomplete_irq'}
+    variants, rejected = {}, {}
+    for name in shared | private | handlers:
+        row = rows[name]
+        assert row['resources']['complete'] and row['resources']['certificates'], name
+        for cert in row['resources']['certificates']:
+            off = cert['functions'][0]['before']['irq_disabled']
+            label = name+('-off' if off else '-on')
+            variants[label] = cert
+            if name in shared and not off:
+                rejected[label] = 'IRQ-shared lock requires disabled interrupts'
+    return work, rows, variants, rejected
+
+
+def test_interrupt_resource_sharing_follows_global_storage(source_interrupt_sharing, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, rows, variants, rejected = source_interrupt_sharing
+    for name in ['task_shared', 'task_overlap', 'task_bound', 'task_opaque', 'task_incomplete', 'task_first']:
+        cert = variants[name+'-on']
+        assert {resource['kind'] for resource in cert['resources']} == {'spin_irq'}, name
+    for name in ['task_private', 'task_disjoint', 'task_local']:
+        assert {resource['kind'] for resource in variants[name+'-on']['resources']} == {'spin'}, name
+    assert not rows['bound_irq']['resources']['complete']
+    assert not rows['bound_irq']['resources']['certificates']
+    library = tmp_path/'sharing-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for name, cert in variants.items():
+        if name in rejected:
+            with pytest.raises(OSError, match=rejected[name]):
+                admit(library, cert)
+        else:
+            admit(library, cert)
