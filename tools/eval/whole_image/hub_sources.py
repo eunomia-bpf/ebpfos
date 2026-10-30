@@ -14,7 +14,7 @@ import tempfile
 
 PREFIXES = ('tools/componentizer', 'tools/componentizer/btf',
             'tools/eval', 'experiments/wk-whole-kernel', 'experiments/p-asm-files',
-            'tools/kvm_guest', 'tools/kvm_guest.py')
+            'tools/kvm_guest', 'tools/kvm_guest.py', 'runtime/link', 'tools/aot')
 SOURCE_SUFFIXES = {'.c', '.cc', '.cpp', '.h', '.inc', '.def'}
 SOURCE_DATA = frozenset()
 # These are execution/pass inputs, not inputs to compiling the host tools.
@@ -61,7 +61,7 @@ def snapshot(repository, revision='HEAD', store=None):
         name = name.decode()
         path = Path(name)
         if name not in SOURCE_DATA and path.suffix not in SOURCE_SUFFIXES and not (
-                path.suffix == '.py' and (name.startswith(('experiments/', 'tools/eval/')) or
+                path.suffix == '.py' and (name.startswith(('experiments/', 'tools/eval/', 'runtime/link/', 'tools/aot/')) or
                                          name == 'tools/kvm_guest.py' or name.startswith('tools/kvm_guest/'))):
             continue
         if metadata.split()[0] not in (b'100644', b'100755'):

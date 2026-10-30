@@ -169,10 +169,10 @@ class HubChecks(unittest.TestCase):
             self.assertEqual(hub_checks.pushed_events('first'),['second','third'])
 
     def test_rule_pushes_include_shared_headers_but_skip_report_only_pushes(self):
-        paths='docs/report.md\ntools/componentizer/plan/asm_user_window.h\nexperiments/wk-whole-kernel/hubs.json\ntools/eval/whole_image/pipeline.py'
+        paths='docs/report.md\ntools/componentizer/plan/asm_user_window.h\nexperiments/wk-whole-kernel/hubs.json\nruntime/link/pipeline.py'
         with patch.object(hub_checks,'git',return_value=paths):
             self.assertEqual(hub_checks.rule_change('before','after'),[
-                'tools/componentizer/plan/asm_user_window.h','tools/eval/whole_image/pipeline.py'])
+                'tools/componentizer/plan/asm_user_window.h','runtime/link/pipeline.py'])
 
     def test_helper_that_never_starts_is_not_an_admitted_closure_body(self):
         checks=[dict(function='root',verdict='admitted')]

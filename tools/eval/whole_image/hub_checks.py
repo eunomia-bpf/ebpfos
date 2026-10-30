@@ -38,7 +38,7 @@ def rule_change(before, after):
             (p.startswith(('tools/componentizer/', 'tools/componentizer/btf/')) and
              Path(p).suffix in {'.c', '.cpp', '.h', '.inc', '.def'}) or
             p.startswith('tools/kvm_guest/') or
-            p in {'tools/eval/whole_image/run.py', 'tools/eval/whole_image/pipeline.py',
+            p in {'tools/eval/whole_image/run.py', 'runtime/link/pipeline.py',
                   'tools/eval/whole_image/hub_sources.py',
                   'tools/eval/whole_image/hub_checks.py', 'tools/kvm_guest/__init__.py'}]
 

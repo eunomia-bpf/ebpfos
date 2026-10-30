@@ -1,16 +1,109 @@
-"""Resume the actual saved compiler recipe, rather than today's pass wiring."""
+"""Shared compiler command and outcome boundary for images and live versions.
+
+Recipes select LLVM passes and component entries. This module runs their
+commands; packaging failures cannot turn into a native fallback. Loading and
+JIT use image_link.c for both live transactions and AOT exports.
+"""
+from contextlib import contextmanager
+import json
 import gzip
 import io
-import json
-from pathlib import Path
 import shutil
 from datetime import datetime, timezone
 from zipfile import ZipFile, ZIP_STORED
+import os
+from pathlib import Path
+import subprocess
 
 
-def codegen_flags(cpu="v4"):
-    """Standard ISA supported by the L1 x86 JIT; callers freeze the choice."""
-    return ["-mtriple=bpf", "-mcpu="+cpu, "-filetype=obj"]
+class BackendFailure(subprocess.CalledProcessError):
+    """The BPF backend ran and could not emit the function."""
+
+
+class PipelineBug(RuntimeError):
+    """Preparation failed; this is not a decision to keep Linux code native."""
+
+
+@contextmanager
+def stage(directory, name):
+    """Retain the original exception and a machine-readable failure record."""
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    try:
+        yield
+    except (BackendFailure, PipelineBug):
+        raise
+    except Exception as error:
+        record = dict(stage=name, outcome='pipeline_bug', error=type(error).__name__,
+                      diagnostic=str(error))
+        if isinstance(error, subprocess.CalledProcessError):
+            record.update(command=list(map(str, error.cmd)), returncode=error.returncode)
+        receipt = directory/(name+'.pipeline-bug.json')
+        receipt.write_text(json.dumps(record, indent=2)+'\n')
+        raise PipelineBug(f'{name}: pipeline bug; see {receipt}') from error
+
+
+def codegen_flags(cpu='v4'):
+    return ['-mtriple=bpf', '-mcpu='+cpu, '-filetype=obj']
+
+
+def command_result(returncode, command, *, backend=False, success_codes=(0,), output=None):
+    """Apply the same boundary to fresh commands and cached command results."""
+    if returncode in success_codes:
+        return returncode
+    # bpf_codegen.cpp reserves 8 for a body-emission diagnostic. Invocation,
+    # input, target and output failures have separate producer exit codes.
+    # Stock llc's ambiguous status 1 cannot establish a native exception.
+    if backend and returncode == 8:
+        raise BackendFailure(returncode, list(map(str, command)), output=output)
+    raise subprocess.CalledProcessError(returncode, list(map(str, command)), output=output)
+
+
+def emit(directory, source, output, *, codegen, environment=None, name='codegen',
+         flags=None, execute=None):
+    """Emit one packaged LLVM unit using the production BPF backend."""
+    output = Path(output)
+    # Re-emission must not truncate a previous producer through a hard link.
+    output.unlink(missing_ok=True)
+    try:
+        command = [codegen, *(flags if flags is not None else
+                              [*codegen_flags(), '-stack-size-section']), source, '-o', output]
+        if execute is None:
+            return run(directory, name, command, environment=environment, backend=True)
+        # Evaluation supplies its content cache executor. It uses the same
+        # command construction, emission boundary and partial-output cleanup.
+        with stage(directory, name):
+            rc, diagnostic = execute(command)
+            command_result(rc, command, backend=True, output=diagnostic)
+            return rc, diagnostic
+    except Exception:
+        output.unlink(missing_ok=True)
+        raise
+
+
+def run(directory, name, command, *, environment=None, backend=False, success_codes=(0,)):
+    directory = Path(directory)
+    with stage(directory, name):
+        command = list(map(str, command))
+        (directory/(name+'.json')).write_text(json.dumps(command)+'\n')
+        with (directory/(name+'.log')).open('wb') as log:
+            result = subprocess.run(command, env={**os.environ, **(environment or {})},
+                                    stdout=log, stderr=subprocess.STDOUT)
+        return command_result(result.returncode, command, backend=backend,
+                              success_codes=success_codes)
+
+
+def cached_failure(directory, terminal, diagnostic):
+    """Replay an actual backend refusal; raise all other saved stage failures."""
+    with stage(directory, terminal):
+        receipt = json.loads(gzip.decompress(diagnostic).split(b'\n', 1)[0])
+        if not receipt['rc']:
+            raise ValueError('failed outcome contains a successful command')
+        try:
+            command_result(receipt['rc'], receipt.get('argv', [terminal]),
+                           backend=terminal == 'codegen')
+        except BackendFailure:
+            return
 
 
 def optimizer_stages():
@@ -71,7 +164,7 @@ def discard_changed_preparations(run, stages):
     """Keep raw evidence and retry loads prepared with a different pass list."""
     expected = {stage:(plugins,passes) for stage,plugins,passes in stages}
     affected = set()
-    from retention import RawDirectory
+    from tools.eval.whole_image.retention import RawDirectory
     with RawDirectory(run/'link') as raw:
         names = {str(path.relative_to(run/'link')) for stage in expected
                  for path in (run/'link').glob('*/'+stage+'.gz')}

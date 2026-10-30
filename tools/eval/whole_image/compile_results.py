@@ -145,6 +145,10 @@ class CompileResults:
                 target = result/'compile'/str(index)/name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(data)
+            if not row['compiled']:
+                from runtime.link.pipeline import cached_failure
+                terminal = row['compiler_stage']
+                cached_failure(result/'compile'/str(index), terminal, logs[terminal+'.gz'])
             for label, folder, suffix in [('object', 'objects', '.o.gz'),
                                           ('unit', 'units', '.bc.gz')]:
                 if label in outputs:

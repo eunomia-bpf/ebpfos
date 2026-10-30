@@ -23,6 +23,7 @@ import tempfile
 from contextlib import nullcontext
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'tools'))
 from kvm_guest import GuestProcess
 HERE = ROOT / 'experiments/wk-whole-kernel'
@@ -91,7 +92,7 @@ def image_btf():
 
 
 def codegen_flags():
-    from pipeline import codegen_flags as target_flags
+    from runtime.link.pipeline import codegen_flags as target_flags
     return target_flags(BPF_CPU or ("v4" if KERNEL_BUILD else "v3"))
 
 
@@ -232,7 +233,8 @@ def _source_key():
     # Its build recipe already hashes both files; the watcher must see them
     # before that recipe can rebuild and invalidate affected preparations.
     sources += [ROOT/'tools/componentizer/btf'/name for name in ('btf_model.cpp', 'btf_model.h')]
-    sources += [TOOLS/'scope/prepare.py', TOOLS/'scope/argument_preparation.py']
+    sources += [TOOLS/'scope/prepare.py', TOOLS/'scope/argument_preparation.py',
+                ROOT/'runtime/link/pipeline.py']
     for p in sorted(sources):
         h.update(str(p.relative_to(ROOT)).encode()); h.update(p.read_bytes())
     for p in sorted(CODE.glob('*.py')): h.update(p.read_bytes())
@@ -316,6 +318,20 @@ def invoke(argv, log, env=None, timeout=180, input_bytes=None):
 
 
 def cached_command(kind, argv, log, inputs, outputs, env=None, timeout=180, input_bytes=None, dependencies=(), defer_outputs=False):
+    from runtime.link.pipeline import BackendFailure, command_result, stage
+    with stage(Path(log).parent, Path(log).stem):
+        rc, text = _cached_command(kind, argv, log, inputs, outputs, env, timeout,
+                                   input_bytes, dependencies, defer_outputs)
+        if kind.startswith(('lower/', 'link/')):
+            try:
+                command_result(rc, argv, backend=kind.endswith('/codegen'))
+            except BackendFailure:
+                return rc, text
+        return rc, text
+
+
+
+def _cached_command(kind, argv, log, inputs, outputs, env=None, timeout=180, input_bytes=None, dependencies=(), defer_outputs=False):
     """Hash actual pass inputs/binaries, not a whole compiler-source revision."""
     if CACHE is None: return invoke(argv, log, env, timeout, input_bytes)
     from cache import content, key
@@ -652,7 +668,7 @@ def prepare_native_boundaries(build, run, *, source=None, catalog=False, preserv
 
 def stages(build, source, work):
     if FROZEN_STAGES is not None: return FROZEN_STAGES
-    from pipeline import optimizer_stages
+    from runtime.link.pipeline import optimizer_stages
     early = ['loop-counts', 'sections', 'clamp', 'fences']
     object_types = 'ebpfos-btf-object-types' if KERNEL_BUILD else 'ebpfos-btf-types'
     # Diagnose retained undefined control before any transformation can erase
@@ -703,6 +719,19 @@ def final_lowered_unit(work, planned):
     return work/(planned[-1][0]+'.bc')
 
 
+def emit_unit(kind, build, source, output, log, *, defer_outputs=False):
+    from runtime.link.pipeline import BackendFailure, emit
+    def execute(command):
+        return cached_command(kind, command, log, {'unit':source}, {'object':output},
+                              defer_outputs=defer_outputs)
+    try:
+        return emit(Path(log).parent, source, output, codegen=codegen_binary(build),
+                    flags=codegen_flags(), execute=execute)
+    except BackendFailure as error:
+        return error.returncode, error.output
+
+
+
 def lower_stages(build, source, work, logdir, planned, stage_complete=None):
     current = source
     for stage, plugins, passes in planned:
@@ -715,8 +744,8 @@ def lower_stages(build, source, work, logdir, planned, stage_complete=None):
         if stage_complete is not None: stage_complete(stage, output)
         current = output
     output = work/'program.o'
-    rc, text = cached_command('lower/codegen', [codegen_binary(build), *codegen_flags(), current,
-        '-o', output], logdir/'codegen.gz', {'unit':current}, {'object':output}, defer_outputs=True)
+    rc, text = emit_unit('lower/codegen', build, current, output,
+                         logdir/'codegen.gz', defer_outputs=True)
     return ('codegen', text, None) if rc else ('compiled', '', output)
 
 
@@ -1082,9 +1111,8 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
         else:
             if standalone:
                 obj = folder/'program.o'
-                rc, text = cached_command('link/codegen',
-                    [codegen_binary(build), *codegen_flags(), folder/'driver.bc', '-o', obj], logs/'codegen.gz',
-                    {'unit':folder/'driver.bc'}, {'object':obj})
+                rc, text = emit_unit('link/codegen', build, folder/'driver.bc', obj,
+                                     logs/'codegen.gz')
                 stage = 'codegen'
                 if rc: obj = None
             else: stage, text, obj = lower(build, folder/'driver.bc', folder, logs)
@@ -1785,7 +1813,7 @@ def resume_loads(args):
     build = ROOT/'.build/wk-whole-kernel'/run.name.removeprefix('wk-')
     with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
     configure_image(args, identity)
-    from pipeline import recorded_stages, discard_changed_preparations
+    from runtime.link.pipeline import recorded_stages, discard_changed_preparations
     FROZEN_STAGES = recorded_stages(run,identity)
     changed = discard_changed_preparations(run,FROZEN_STAGES)
     identity['lowering_stages'] = FROZEN_STAGES
@@ -1915,7 +1943,7 @@ def resume_verification(args):
     build = ROOT/'.build/wk-whole-kernel'/run.name.removeprefix('wk-')
     with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
     configure_image(args, identity)
-    from pipeline import recorded_stages
+    from runtime.link.pipeline import recorded_stages
     FROZEN_STAGES = recorded_stages(run, identity)
     with gzip.open(run/'functions.tsv.gz', 'rt') as stream: inventory = list(csv.DictReader(stream, delimiter='\t'))
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))

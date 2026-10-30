@@ -1,4 +1,5 @@
 """Terminal preparation reuse retains exact loaded bodies and dependencies."""
+from runtime.link.pipeline import PipelineBug
 import gzip
 import json
 from pathlib import Path
@@ -248,11 +249,13 @@ class TerminalPreparation(unittest.TestCase):
         self.assertTrue(plan.save_failure(legacy, 'driver', self.failure(), self.failed_logs(standalone=False)))
         fresh = self.plan(); ids = fresh.failure_identities('input', 'root', ['root','callee'], False)
         row = dict(self.failure(), verification='pending')
-        self.assertTrue(fresh.restore_failure(ids, 0, self.root/'migrated-failure', row))
+        with self.assertRaises(PipelineBug):
+            fresh.restore_failure(ids, 0, self.root/'migrated-failure', row)
         self.cache.context.update(image='after', libbpf='after')
         changed = self.plan(); row = dict(self.failure(), verification='pending')
-        self.assertTrue(changed.restore_failure(changed.failure_identities('input','root',['root','callee'],False),
-                                               0, self.root/'changed-failure', row))
+        with self.assertRaises(PipelineBug):
+            changed.restore_failure(changed.failure_identities('input','root',['root','callee'],False),
+                                               0, self.root/'changed-failure', row)
         self.assertFalse(row['admitted'])
         self.assertEqual(row['own_body_verdict'], 'not_checked')
         self.assertFalse((self.root/'changed-failure/load-objects').exists())
@@ -288,9 +291,9 @@ class TerminalPreparation(unittest.TestCase):
         self.assertTrue(plan.save_failure(identities, 'driver', row, logs))
         restored = dict(admitted=False, own_body_verdict='not_checked', verification='pending')
         target = self.root/'failed'
-        self.assertTrue(plan.restore_failure(identities, 12, target, restored))
-        self.assertEqual(restored['verifier_message'], row['verifier_message'])
-        self.assertEqual(restored['verification'], 'link_failure')
+        with self.assertRaises(PipelineBug):
+            plan.restore_failure(identities, 12, target, restored)
+        self.assertEqual(restored['verification'], 'pending')
         self.assertEqual(restored['own_body_verdict'], 'not_checked')
         self.assertFalse(restored['admitted'])
         self.assertFalse((target/'load-objects').exists())
@@ -303,7 +306,8 @@ class TerminalPreparation(unittest.TestCase):
         for name in ['pass.so','llc-18']:
             path=self.root/name;path.write_bytes(path.read_bytes()+b'changed unreached tool')
         new=self.plan()
-        self.assertTrue(new.restore_failure(new.failure_identities('input','root',['root','callee'],False),0,self.root/'hit',self.failure()))
+        with self.assertRaises(PipelineBug):
+            new.restore_failure(new.failure_identities('input','root',['root','callee'],False),0,self.root/'hit',self.failure())
         for source,members,route in [('changed body/prototype/storage',['root','callee'],False),
                                       ('input',['root','other'],False),('input',['root','callee'],True)]:
             self.assertFalse(new.restore_failure(new.failure_identities(source,'root',members,route),0,self.root/'miss',self.failure()))
@@ -322,7 +326,8 @@ class TerminalPreparation(unittest.TestCase):
         self.assertTrue(plan.save_failure(ids, 'driver', self.failure(), self.failed_logs()))
         self.cache.context = {'llvm':'fixed library', 'image':'changed image', 'btf':'changed guest BTF'}
         new = self.plan(); row = dict(self.failure(), admitted=False, own_body_verdict='not_checked')
-        self.assertTrue(new.restore_failure(new.failure_identities('input', 'root', [], True), 0, self.root/'hit', row))
+        with self.assertRaises(PipelineBug):
+            new.restore_failure(new.failure_identities('input', 'root', [], True), 0, self.root/'hit', row)
         self.assertFalse(row['admitted'])
         self.assertEqual(row['own_body_verdict'], 'not_checked')
         self.assertFalse((self.root/'hit/load-objects').exists())
@@ -344,7 +349,8 @@ class TerminalPreparation(unittest.TestCase):
         self.assertTrue(plan.save_failure(ids,'source',self.failure(),logs))
         (self.root/'driver').write_bytes(b'changed unreached driver')
         new=self.plan()
-        self.assertTrue(new.restore_failure(new.failure_identities('input','root',['root','callee'],False),0,self.root/'hit',self.failure()))
+        with self.assertRaises(PipelineBug):
+            new.restore_failure(new.failure_identities('input','root',['root','callee'],False),0,self.root/'hit',self.failure())
 
     def test_transient_or_incomplete_preparations_never_become_terminal_failures(self):
         plan=self.plan();ids=plan.failure_identities('input','root',[],True)

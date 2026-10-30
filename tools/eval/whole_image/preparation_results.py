@@ -127,7 +127,7 @@ class PreparationResults:
 
     def restore_failure(self, identities, index, result, row):
         if self.unchanged():
-            for identity in reversed(list(identities.values())):
+            for terminal, identity in reversed(list(identities.items())):
                 saved, legacy = self.receipt(identity)
                 if saved is None:
                     continue
@@ -136,10 +136,14 @@ class PreparationResults:
                     target = result/'link'/str(index)/name
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_bytes(data)
-                row.update(record['failure'], preparation_cached=True,
-                           preparation_cache_key=identity)
+                # Preserve the validated legacy receipt even when replay raises
+                # a pipeline error. A later context must find the migrated key.
                 self.migrate(identity, saved, legacy)
                 self.cache.count('preparation_failure', True)
+                from runtime.link.pipeline import cached_failure
+                cached_failure(result/'link'/str(index), terminal, logs[terminal+'.gz'])
+                row.update(record['failure'], preparation_cached=True,
+                           preparation_cache_key=identity)
                 return True
         self.cache.count('preparation_failure', False)
         return False

@@ -129,7 +129,7 @@ def resume(args):
     wk.ROOT = ROOT; wk.TOOLS = build/'source/tools/componentizer'
     with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
     wk.configure_image(args, identity)
-    from pipeline import recorded_stages
+    from runtime.link.pipeline import recorded_stages
     wk.FROZEN_STAGES = recorded_stages(run, identity)
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
     with gzip.open(run/'functions.tsv.gz', 'rt') as stream:

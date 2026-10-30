@@ -117,7 +117,7 @@ class ResumeVerification(unittest.TestCase):
             args = argparse.Namespace(resume_verification=raw, limit=5, jobs=4,
                                       batch_size=128, watch=False, publish=False)
             with patch.object(run, 'ROOT', root), patch.object(run, 'CACHE', None), \
-                 patch.object(run, 'configure_image'), patch('pipeline.recorded_stages', return_value=[]), \
+                 patch.object(run, 'configure_image'), patch('runtime.link.pipeline.recorded_stages', return_value=[]), \
                  patch.object(run, 'verify_all') as verify, patch('report.publish') as publish:
                 self.assertEqual(run.resume_verification(args), 'frozen')
                 self.assertEqual(verify.call_args.args[2], [4])

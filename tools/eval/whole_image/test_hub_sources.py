@@ -89,6 +89,22 @@ class CommittedSources(unittest.TestCase):
         self.assertEqual((captured.root / 'kernel').readlink(), self.repository / 'kernel')
         self.assertEqual(self.capture(), captured)
 
+    def test_shared_pipeline_imports_the_captured_frame_reader(self):
+        import sys
+        self.write('runtime/link/pipeline.py',
+                   'from tools.aot.frames import VALUE\n')
+        self.write('tools/aot/frames.py', 'VALUE = "captured frames"\n')
+        self.git('add', '--', 'runtime/link/pipeline.py', 'tools/aot/frames.py')
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+                 'commit', '-qm', 'shared pipeline fixture')
+        captured = self.capture()
+        self.write('tools/aot/frames.py', 'VALUE = "live unfinished frames"\n')
+        result = subprocess.check_output([sys.executable, '-c',
+            'import sys; sys.path.insert(0, sys.argv[1]); '
+            'from runtime.link.pipeline import VALUE; print(VALUE)', str(captured.root)],
+            cwd=self.repository, text=True)
+        self.assertEqual(result.strip(), 'captured frames')
+
     def test_two_revisions_keep_their_sources_and_do_not_overwrite_mutated_private_input(self):
         old = self.capture()
         self.write('tools/componentizer/idioms/rule.h', 'new committed rule\n')

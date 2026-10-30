@@ -8,7 +8,7 @@ from unittest.mock import patch
 from cache import Cache
 from compile_results import CompileResults
 import run
-from pipeline import optimizer_stages
+from runtime.link.pipeline import optimizer_stages
 
 
 class OptimizerDependencies(unittest.TestCase):

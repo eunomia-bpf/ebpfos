@@ -2374,7 +2374,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | native_component.py | [runtime/link/native_component.py](../runtime/link/native_component.py) | Build and install staged native members through the component interface. |
 | object_epoch.h | [runtime/link/object_epoch.h](../runtime/link/object_epoch.h) | Native owner metadata, separate from the managed payload. Version IDs name the owner's prepared layout/conversion generations; the link plan retains their BTF hashes. Zero is invalid, including during conversion or after free. Call only ... |
 | object_side.h | [runtime/link/object_side.h](../runtime/link/object_side.h) | Native first-use/lifetime adapter, not an ordinary-call accessor. The owner supplies a live original object, its existing exclusion, drained operations and aliases, and a complete free hook. Cache the returned pointer only after success;... |
-| pipeline.py | [runtime/link/pipeline.py](../runtime/link/pipeline.py) | Run shared compiler commands, distinguish fresh and cached backend refusals from pipeline errors, and recover saved LLVM recipes. |
+| pipeline.py | [runtime/link/pipeline.py](../runtime/link/pipeline.py) | Run shared compiler commands, classify fresh and cached producer results, retain raw failures, and recover saved LLVM recipes. |
 | ptview.md | [runtime/link/ptview.md](../runtime/link/ptview.md) | Documentation: L8 page-table prototype |
 | resource_lock.py | [runtime/link/resource_lock.py](../runtime/link/resource_lock.py) | Protect a shared output directory from concurrent writers and snapshots. |
 | sdk.py | [runtime/link/sdk.py](../runtime/link/sdk.py) | Headers shared by runtime builders using a frozen Linux SDK. |

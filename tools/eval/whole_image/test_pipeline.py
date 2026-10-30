@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
-from pipeline import recorded_stages, discard_changed_preparations
+from runtime.link.pipeline import recorded_stages, discard_changed_preparations
 import run
 
 

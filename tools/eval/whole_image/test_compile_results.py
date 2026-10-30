@@ -1,4 +1,5 @@
 """Terminal reuse must retain real outputs and invalidate relevant passes."""
+from runtime.link.pipeline import PipelineBug
 import gzip
 import json
 from pathlib import Path
@@ -65,7 +66,7 @@ class TerminalCompilation(unittest.TestCase):
     def test_source_control_precedes_native_and_optimizer_passes(self):
         for native in [None,Path('selected-native.def')]:
             with self.subTest(native=native),patch.object(run,'FROZEN_STAGES',None), \
-                 patch.object(run,'NATIVE_SET',native),patch.object(run,'NATIVE_UNITS',None), \
+                 patch.object(run,'NATIVE_SET',native), \
                  patch.object(run,'KERNEL_BUILD',None):
                 stages=run.stages(self.root,None,None)
             self.assertEqual(stages[0],
@@ -90,8 +91,8 @@ class TerminalCompilation(unittest.TestCase):
             self.assertEqual(before.prefixes[0], after.prefixes[0])
             self.assertNotEqual(before.prefixes[1], after.prefixes[1])
             self.assertIsNone(after.restore(failed['input_ir_hash'], 9, 'body', self.root/'restored'))
-            restored = after.restore(early_failure['input_ir_hash'], 10, 'other', self.root/'restored')
-            self.assertEqual(restored['compiler_stage'], 'early')
+            with self.assertRaises(PipelineBug):
+                after.restore(early_failure['input_ir_hash'], 10, 'other', self.root/'restored')
             inline.write_bytes(b'changed actual frame fixture')
             changed = self.plan()
         self.assertFalse(after.stable())
@@ -179,8 +180,8 @@ class TerminalCompilation(unittest.TestCase):
         row = self.row(False)
         self.assertTrue(self.plan().save(row, None, None, self.logs(False)))
         (self.root/'late.so').write_bytes(b'changed unreachable later compiler')
-        actual = self.plan().restore(row['input_ir_hash'], 7, 'body', self.root/'restored')
-        self.assertEqual(actual['compiler_message'], row['compiler_message'])
+        with self.assertRaises(PipelineBug):
+            self.plan().restore(row['input_ir_hash'], 7, 'body', self.root/'restored')
         (self.root/'early.so').write_bytes(b'changed reached compiler')
         self.assertIsNone(self.plan().restore(row['input_ir_hash'], 7, 'body', self.root/'restored'))
 
@@ -393,8 +394,8 @@ class LoweringPrefix(TerminalCompilation):
         row = dict(self.row(False), compiler_stage='types', compiler_message=actual[1])
         logs = {p.name:p.read_bytes() for p in logdir.iterdir()}
         self.assertTrue(plan.save(row, None, None, logs))
-        restored = plan.restore(row['input_ir_hash'], 7, 'body', self.root/'restored')
-        self.assertEqual(restored['compiler_message'], actual[1])
+        with self.assertRaises(PipelineBug):
+            plan.restore(row['input_ir_hash'], 7, 'body', self.root/'restored')
 
     def test_compile_all_resumes_prefix_without_writing_the_original_unit(self):
         self.seed_prefix()
