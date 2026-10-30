@@ -55,7 +55,7 @@
   "kernel_source_note": "Retained base and previously recorded published repairs, including trusted source context, source symbol aliases, native argument and record-frame support. Native object and actual source IR were captured together with the shared current producer; this is not a clean pinned kernel snapshot.",
   "trusted_descriptor_kernel_commit": "144c4299d070f54707fdc2e19041ca7a67c30684",
   "pic_aot_jit_kernel_commit": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9",
-  "compiler_note": "Frozen committed5c91 compiler tools built successfully. Every configured non-LTO startup source compiles, packages, exports through this same captured native image and boots as AOT with native BusyBox/virtio parity. Fresh full configured source compilation is active using all source modules and this native BTF; full-source export/link/boot remains open.",
+  "compiler_note": "Frozen committed5c91 tools; matching native24 configured-source producer finished with outcomes retained in source_compilation. MEASURE consumes that existing result through the supplied-input recipe for packaging and build-time verification. Full-source export/link/boot remain open.",
   "export_kernel_image": "/workspaces/IMAGE-inputs/01-minimal-matched/native.bzImage",
   "export_kernel_config": "/workspaces/IMAGE-inputs/01-minimal-matched/kernel.config",
   "export_kernel_btf": "/workspaces/IMAGE-inputs/01-minimal-matched/native.vmlinux",
@@ -83,5 +83,8 @@
     "prepared_archive": "/workspaces/IMAGE-inputs/01-minimal/prepared-before-matching.tar.gz",
     "prepared_recovery": "Extract the prepared archive into /var/tmp/IMAGE before reusing that closed old-source input set. Original lowered archives remain separately recoverable as described there."
   },
-  "source_compilation": "/var/tmp/IMAGE/matched-compiled"
+  "source_compilation": "/var/tmp/IMAGE/matched-compiled",
+  "build_time_verification_recipe": "experiments/measure/ladder/supplied-inputs.json",
+  "source_binding_file": "/workspaces/IMAGE-inputs/01-minimal-matched/full-bindings.csv",
+  "full_export_manifest": "/workspaces/IMAGE-inputs/01-minimal-matched/full-export/manifest.json"
 }

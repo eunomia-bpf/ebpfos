@@ -211,6 +211,33 @@ class Measurement(unittest.TestCase):
             self.assertIn('transport failure',first['error'])
             self.assertEqual(second['status'],'prepared')
 
+    def test_supplied_compilation_runs_post_stages_without_recompiling(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory)
+            (p/'kernel.config').write_text('CONFIG_64BIT=y\n')
+            (p/'modules.json').write_text(json.dumps(['lto.bc', 'startup.bc']))
+            recipe = p/'ladder.json'
+            recipe.write_text(json.dumps(dict(work=str(p/'work'), inputs=str(p/'inputs'),
+                source='source', raw='raw', staged=True, rungs=[dict(name='minimal',
+                    native_config=str(p/'kernel.config'), native_vmlinux='native',
+                    commands={}, source_modules=str(p/'modules.json'),
+                    inventory_tool='split', census=str(p/'compiled'),
+                    post_compile={'package': ['package-existing-results'],
+                                  'verification': ['verify-packaged-results']},
+                    verification_records=['loads.csv'])])))
+            with patch.object(measure, 'ROOT', p), patch.object(measure, 'run_step') as run, \
+                    patch.object(measure, 'table', return_value=[]), \
+                    patch.object(measure, 'image_definitions', return_value=[dict(id='0', function='f')]), \
+                    patch.object(measure, 'measure') as publish:
+                self.assertEqual(measure.prepare_ladder(recipe), 0)
+            commands = [call.args[2] for call in run.call_args_list]
+            self.assertIn(['package-existing-results'], commands)
+            self.assertIn(['verify-packaged-results'], commands)
+            self.assertFalse(any('tools/compiler.py' in argv for argv in commands))
+            self.assertEqual(publish.call_args.args[0]['census'], str(p/'compiled'))
+            result = json.loads((p/'inputs/minimal/preparation.json').read_text())
+            self.assertEqual(result['status'], 'prepared')
+
     def test_interrupted_rung_preparation_retains_its_active_stage(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory);work=p/'build';inputs=p/'inputs'
