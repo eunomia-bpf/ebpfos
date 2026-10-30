@@ -377,4 +377,6 @@ when a timed workload selects stable stdout columns. Focused controls cover
 mismatches in either stream. Real KVM reruns reject the stderr-only difference
 and accept the ordinary BusyBox and virtio cases plus a matching nonempty
 stderr diagnostic. This repairs the output comparison; it does not establish
-full-source execution. Earlier comparisons checked stdout only.
+full-source execution. Earlier comparisons checked stdout only. The repeated-cycle host fixture now
+provides the same stderr file that a real guest exports; that focused control
+and alternating-order native/AOT KVM boots also pass.

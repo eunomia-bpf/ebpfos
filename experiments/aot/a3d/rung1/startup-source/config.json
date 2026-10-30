@@ -142,6 +142,9 @@
     "negative_kvm": "results/rung1-minimal/output-streams-fixed-negative-kvm",
     "positive_kvm": "results/rung1-minimal/output-streams-fixed-positive-kvm",
     "negative_setup": "Same stdout; each kernel prints its own /proc/version on stderr. Different native and AOT build versions must mismatch.",
-    "scope": "Output comparator only; startup AOT control, not full-source rung completion."
+    "scope": "Output comparator only; startup AOT control, not full-source rung completion.",
+    "cycle_before_unit": "results/rung1-minimal/output-streams-cycle-before-unit.log",
+    "cycle_unit": "results/rung1-minimal/output-streams-cycle-fixed-unit.log",
+    "cycle_kvm": "results/rung1-minimal/output-streams-cycle-kvm"
   }
 }

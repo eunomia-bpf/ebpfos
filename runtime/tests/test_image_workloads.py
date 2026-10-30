@@ -27,6 +27,7 @@ def test_cycles_compare_with_their_own_native_output(monkeypatch, tmp_path):
         out.mkdir()
         for name, data in {'launch.rc': '0', 'sample.rc': '0',
                            'sample.stdout': f'cycle-{cycle}\n',
+                           'sample.stderr': f'cycle-{cycle} diagnostic\n',
                            'measurement.csv': f'wall_ns\n{100 + len(observed)}\n'}.items():
             (out/(name+'.gz')).write_bytes(gzip.compress(data.encode()))
 
