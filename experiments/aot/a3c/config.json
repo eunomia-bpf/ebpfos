@@ -1,0 +1,195 @@
+{
+  "owner": "AOTINIT",
+  "inputs": "/workspaces/aotinit-inputs",
+  "build": "/workspaces/aotinit-inputs/build",
+  "scratch": "/var/tmp/aotinit/guests",
+  "kernel_config": "/workspaces/aotinit-inputs/kernel.config",
+  "kernel_source": "/workspaces/aotall-inputs/source",
+  "function_pass": "/workspaces/aotall-inputs/compiler/init-sections.so",
+  "pahole": "/workspaces/v-inputs/l2-bindings/pahole",
+  "native_image": "/workspaces/aotinit-inputs/native.bzImage",
+  "manifest": "/workspaces/aotinit-inputs/word-placed/manifest-c.json",
+  "jobs": 2,
+  "guests": 1,
+  "timeout_seconds": 180,
+  "workloads": [
+    {
+      "name": "busybox",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+      ]
+    },
+    {
+      "name": "syscalls",
+      "argv": [
+        "/low-level",
+        "syscall"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 32769,
+      "unit": "ns/syscall-workload-operation"
+    },
+    {
+      "name": "page-faults",
+      "argv": [
+        "/low-level",
+        "page-fault"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "context-switches",
+      "argv": [
+        "/low-level",
+        "context-switch"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "getpid-cost-1",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-2",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-3",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-4",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-5",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-6",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    },
+    {
+      "name": "getpid-cost-7",
+      "argv": [
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 1048576,
+      "unit": "ns/getpid-with-user-loop"
+    }
+  ],
+  "files": {
+    "low-level": "/workspaces/wk-inputs/w3/low-level"
+  },
+  "source_preparation": "/workspaces/aotall-inputs/native-symbols-resolved",
+  "source_sections": "/workspaces/aotinit-inputs/source-sections.json",
+  "codegen": "/workspaces/compile2-inputs/native-word-memory-codegen",
+  "codegen_fix": "9a05de1a6963f1c6de71db38368d04cf87656e6d",
+  "recompiled": "/workspaces/aotinit-inputs/recompiled",
+  "exporter": "/workspaces/aotall-inputs/drivers-detached-all/image_export",
+  "export_guest": "/workspaces/aotinit-inputs/native.bzImage",
+  "compiler_results": "/workspaces/aotinit-inputs/compiler-results.json",
+  "census": "results/wk-20261029T024158Z",
+  "status": "blocked: complete regenerated export does not link",
+  "latest_export": "/workspaces/aotinit-inputs/word-export/manifest.json",
+  "latest_export_raw": "results/aotinit-a3c/word-export",
+  "latest_link_raw": "results/aotinit-a3c/early-word/trial-0000",
+  "last_booted_manifest": "/workspaces/aotinit-inputs/placed/manifest-c.json",
+  "last_booted_backend": "/workspaces/compile2-inputs/native-call-clobber-codegen",
+  "last_booted_raw": "results/aotinit-a3c/final-evaluation",
+  "last_booted_image": "/workspaces/aotinit-inputs/aot.bzImage",
+  "last_booted_vmlinux": "/workspaces/aotinit-inputs/aot.vmlinux",
+  "last_booted_tiers": "/workspaces/aotinit-inputs/tiers.csv",
+  "first_c_entry": "__pi_startup_64_setup_gdt_idt",
+  "first_c_status": "no retained compiler input or JIT export",
+  "first_c_scope": "uncompressed kernel entry in arch/x86/kernel/head_64.S; compressed boot wrapper is outside this preparation"
+}

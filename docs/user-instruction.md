@@ -1174,3 +1174,19 @@ Recorded 2026-10-29.
 - Nothing is done one instance at a time; this is now a design constraint and in AGENTS.md.
 - AUTOBIND (L9) makes late binding automatic and complete.
 - The tasks for INLINEASM, ASMJIT, NOREFUSE, V (L5) and FORMAL (F8) are rewritten so that each covers all instances generically.
+
+## 2026-10-29: AOTINIT boot path
+
+You work in /workspaces/repository (eBPFOS). First read AGENTS.md (including the PoC report rule), docs/design.md (Bootstrap), docs/design/staged-plan.md (Constraints), docs/design/compilation.md, docs/design/changes.md, docs/implementation.md (A1 to A3) and experiments/aot/a2/analysis.md. Use plain terms. You are a temporary, high-priority assistant agent working beside AOTALL (A3) and AOTBISECT (A3b). Use their export and link tools. Build in one reused directory, /workspaces/aotinit-inputs, and keep it small. Commit in small steps, each passing make test, and push to origin/main. When done, write the PoC report, mark A3c in docs/implementation.md, touch /workspaces/.agent-state/ebpfos-lanes/AOTINIT/STOP and end with a two-line message.
+
+Your item is A3c: the boot path as eBPF from the first C function. Every boot and __init function that the compiler emits runs from the AOT image as eBPF, verified or trusted:
+- start_kernel, setup_arch and the memory, scheduler and driver initialisation in .init.text;
+- the initcalls.
+
+These are the 1,764 boot-only functions and the 1,748 init definitions that A2 left native. The image boots in KVM and its BusyBox and evaluation outputs match native Linux. Init text is freed after boot as usual. Grow in steps:
+1. the init pilot that already boots;
+2. all initcalls;
+3. all of .init.text;
+4. early setup.
+
+At each step, record which functions run as eBPF, which tier each is in, and why any stays native. A function stays native only when the backend or the JIT cannot emit it. Pass compiler classes to P or COMPILE2, inline-assembly classes to INLINEASM and ASMJIT, and link or export classes to AOTALL. Write experiments/aot/a3c/analysis.md and a small CSV. The subject prefix is "AOTINIT: ".
