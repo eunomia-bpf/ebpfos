@@ -1,0 +1,13 @@
+cohort,batch,verified_roots,trusted_roots,failed_roots,emitted_object_copies,guest_seconds,raw
+recompiled-export,batch-000,21,224,11,249,37.449457679875195,results/aotinit-a3c/recompiled-export/batch-000
+recompiled-export,batch-001,19,214,23,238,40.00598371680826,results/aotinit-a3c/recompiled-export/batch-001
+recompiled-export,batch-002,14,232,10,258,35.80800177715719,results/aotinit-a3c/recompiled-export/batch-002
+recompiled-export,batch-003,11,233,12,257,40.01191205251962,results/aotinit-a3c/recompiled-export/batch-003
+recompiled-export,batch-004,3,139,4,152,31.748568853363395,results/aotinit-a3c/recompiled-export/batch-004
+varargs-boot-export,batch-000,0,0,1,0,15.10103823337704,results/aotinit-a3c/varargs-boot-export/batch-000
+early-export,batch-000,0,12,0,13,24.85451650619507,results/aotinit-a3c/early-export/batch-000
+word-export,batch-000,21,224,11,249,45.98475971631706,results/aotinit-a3c/word-export/batch-000
+word-export,batch-001,19,214,23,239,69.49819171894342,results/aotinit-a3c/word-export/batch-001
+word-export,batch-002,14,233,9,259,72.33320479653776,results/aotinit-a3c/word-export/batch-002
+word-export,batch-003,11,232,13,256,79.18224372249097,results/aotinit-a3c/word-export/batch-003
+word-export,batch-004,3,151,4,164,76.85595312342048,results/aotinit-a3c/word-export/batch-004

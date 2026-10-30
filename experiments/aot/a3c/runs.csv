@@ -1,0 +1,9 @@
+trial,selected,verified,trusted,native,verdict,first_bad_behaviour,phase,phase_seconds,raw
+native,0,,,,passed,,guest,22.399,results/aotinit-a3c/initcalls/native
+trial-0000,99,3,96,23111,passed,,guest,11.06,results/aotinit-a3c/initcalls/trial-0000
+trial-0000,1106,68,1056,22249,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000008",guest,16.186,results/aotinit-a3c/inittext/trial-0000
+trial-0000,1139,,,,link-error,ValueError: AOT manifest repeats an aliased native body: memset_orig,link,13.711,results/aotinit-a3c/inittext-repaired/trial-0000
+trial-0000,1134,68,1066,22239,passed,,guest,12.695,results/aotinit-a3c/inittext-repaired-c/trial-0000
+native,0,,,,passed,,guest,18.77,results/aotinit-a3c/final-evaluation/native
+aot,1134,68,1066,22239,passed,,guest,18.383,results/aotinit-a3c/final-evaluation/aot
+trial-0000,,,,,link-error,ValueError: AOT manifest repeats an aliased native body: memset_orig,link,31.391,results/aotinit-a3c/early-word/trial-0000

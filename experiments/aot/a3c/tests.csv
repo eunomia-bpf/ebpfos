@@ -1,0 +1,7 @@
+attempt,verdict,host_passed,compiler_passed,raw
+serial,interrupted,,,results/aotinit-a3c/make-test-step1.log
+parallel-discovery,collection mismatch,,,results/aotinit-a3c/make-test-step1-parallel.log
+explicit-files,interrupted collection diagnostic,,363,results/aotinit-a3c/make-test-step1-retry.log
+normal-discovery,stale inline-assembly expectations,1881,,results/aotinit-a3c/make-test-final.log
+fresh-discovery,midnight method collection mismatch,,,results/aotinit-a3c/make-test-fresh.log
+directory-groups,passed with actual failed-module retry,all host directories,364,results/aotinit-a3c/make-test-directories.log

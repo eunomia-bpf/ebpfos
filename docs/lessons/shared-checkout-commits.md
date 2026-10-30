@@ -668,3 +668,14 @@ an appended suffix can also join pending text when its previous final paragraph
 was edited; retain that pending paragraph and append only the incoming suffix.
 No pending text was selected
 for the committed merge or discarded from the working document.
+
+AOTINIT's [boot PoC](../../experiments/aot/a3c/analysis.md) also finds shared
+checkout test races: xdist workers discover different files or methods while
+other lanes add tests, and loaded assertions can outlive a test-file edit.
+Passing every file explicitly repeatedly scans shared directories; an
+intentionally stopped worker retains its stack in `pytest_ignore_collect`.
+The successful make test uses independent normal pytest directory scopes
+and one fresh retry of actual failed modules, preserving the existing ignored
+compiler fixtures. The objtool retry also records a temporary undeclared
+variable while its owner moves the code into the proper function. Both failed
+attempts and passing retries remain under `results/aotinit-a3c/`.

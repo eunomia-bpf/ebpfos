@@ -1,0 +1,8 @@
+class,native_definitions_in_last_booted_control,owner
+saved compiler: native storage,499,P
+missing source/export binding,238,AOTALL
+open export/load defect: errno -22,42,AOTALL/COMPILE2
+later emitted body: complete link blocked,15,AOTALL
+open export/load defect: errno -2,11,AOTALL/COMPILE2
+saved compiler: inline assembly,5,INLINEASM/ASMJIT
+open export/load defect: errno -95,1,AOTALL/COMPILE2

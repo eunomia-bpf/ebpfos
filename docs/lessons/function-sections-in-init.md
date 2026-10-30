@@ -33,3 +33,10 @@ helper beside a permanent root is not an executed reference. Ordinary
 modpost must still validate the resulting image. The original mismatches
 remain in `results/aotbisect-a3b/pass6/` through `pass8/`; `pass9/` reaches
 KVM after generic section placement, with separate boot defects still open.
+
+A3c also reaches file-assembly bodies which share an executable section.
+The complete export fails because `link.py` treats a second `.noinstr.text`
+body as an alias: `__pi_memset` starts at `+0x340`, while `memset_orig` starts
+at `+0x360`. Grouped `.init.text` has the same extent problem. The
+[A3c report](../../experiments/aot/a3c/analysis.md) keeps this open linker
+class separate from the earlier booted control which omitted those bodies.
