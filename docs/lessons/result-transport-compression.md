@@ -4,6 +4,16 @@ Large completed verifier logs can dominate a stock guest's serial transfer even 
 
 ## What happened
 
+The [October 30 minimal measurement input](../../experiments/measure/ladder/analysis.md)
+omits `CONFIG_PROC_PAGE_MONITOR`, so its guest has no `/proc/self/pagemap` for
+the shared RAM exporter. The first control records `RAM export open: No such
+file or directory` and returns no result archive. The existing serial channel
+then returns complete BusyBox and virtio outputs matching native. The
+measurement recipe selects that channel for its boot child without changing
+the parent environment or adding kernel features. Both attempts remain in
+the [lane CSV](../../experiments/measure/ladder/runs.csv); this is result
+transport evidence, with no compiled-body or coverage claim.
+
 WK's changed-rule replay spent 691 seconds in stock load batches while compressed saturated logs travelled over the canonical guest's serial console. A prior [UART clock control](uart-clock-transport-control.md) slowed the measured path, so a new control changed compression after loading rather than the image or clock.
 
 On 2026-10-10 [152548ca](https://github.com/eunomia-bpf/ebpfos/commit/152548ca8d054900d17334d55275917d8c0e8692), one stock KVM guest transferred two real saved loader triplets six times, alternating BusyBox gzip and checksummed zstd level 1. The same complete 16,783,360-byte tar became 329,834 versus 154,694 bytes. Transfers took 14.828–14.872 versus 6.761–6.983 seconds; every recovered tar and all six members were byte-identical. This guest performed zero BPF loads or entries. A separate ordinary WK KVM guest admitted the actual named `to_ratio` body through the new transport, with its eight original instructions intact; its entry was never executed. [Analysis and adjacent CSV](../history/wk-runs/wk-20261010T110731Z-result-compression.md) cite `results/wk-20261010T110731Z/result-compression/`, executed scripts and compressed serials.

@@ -38,6 +38,30 @@ therefore reads fresh inventory and DWARF metadata rather than reusing its
 previous successful preparation. An explicit fresh metadata read preserves
 earlier raw output and exit receipts. The matching measurement recipe names
 all tables returned by this preparation.
+
+The next supplied minimal image was built on October 30 at 09:22:53 UTC and
+handed over at 09:23. Its actual guest reports Linux 7.1.8, clang/LLD 18.1.3,
+build #5. The same inventory-only command refreshed all source-module tables
+and its native ELF denominator without building a kernel. Current input
+metadata is under `results/measure-supplied-minimal-0923-20261030/`, with the
+previous intake preserved there.
+
+This minimal configuration omits `CONFIG_PROC_PAGE_MONITOR`. The first KVM
+control reached the shared RAM exporter, which requires `/proc/self/pagemap`;
+serial output records `RAM export open: No such file or directory`, followed
+by a host result-frame parsing failure. No output equality verdict is claimed
+for that attempt. The separate retry uses the shared runner's existing serial
+channel and returns a complete archive; BusyBox and virtio stdout and stderr
+match the retained native baseline. Both attempts remain raw under
+`results/measure-minimal-0923-native-kvm-20261030/` and
+`results/measure-minimal-0923-serial-kvm-20261030/`.
+
+The measurement recipe now selects that existing channel with
+`boot.export_transport`. The existing step runner forwards its environment
+to the shared boot process; the parent environment remains unchanged. A
+focused test executes a real child process to check the selected value, and
+the command integration test checks the recipe forwarding. The shared guest
+runner, kernel configuration and measured mechanisms are unchanged.
 The completed full-configuration native image also boots in KVM with the same
 BusyBox, devices and read-only block input. Its workload stdout and stderr
 match the supplied minimal native baseline. Actual kernel version, launch
@@ -55,6 +79,10 @@ command and output remain under `results/measure-full-native-kvm-20261030/`.
 | Supplied IMAGE minimal inventory and native ELF denominator | Ready, using its own ELF |
 | Updated supplied modules, including non-LTO startup C | Ready, consuming every module in the producer manifest |
 | Updated native image after the module handoff | BusyBox and virtio stdout/stderr pass in KVM |
+| 09:23 minimal native image inventory and denominator | Refreshed |
+| 09:23 image through default RAM export | Failed: required pagemap interface unavailable; no output equality verdict |
+| 09:23 image through existing serial export | BusyBox and virtio stdout/stderr pass in KVM |
+| Recipe channel selection and child environment | Pass in focused unit controls |
 | Supplied native BusyBox and virtio KVM comparison | Pass |
 | Completed full-configuration native BusyBox and virtio KVM comparison | Pass |
 | Focused input, resume and command/CLI unit controls | Pass |

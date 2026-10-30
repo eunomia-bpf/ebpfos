@@ -27,3 +27,7 @@ module-intake,unit,passed: all supplied module tables joined; same-path inputs r
 startup-inputs,native inventory intake,prepared every supplied source module including non-LTO C; native ELF metadata refreshed; no kernel rebuild,,results/measure-development/startup-intake-preparation.log
 startup-native-control,KVM native control,passed: updated supplied native BusyBox and virtio stdout/stderr match baseline; no AOT or coverage claim,2.5843124678358436,results/measure-startup-native-kvm-20261030
 lane-full-test-retired,full test,cancelled under operator policy: coordinator runs the full suite; lane focused unit and KVM tests passed,,results/measure-development/make-test-module-intake-retirement.json
+minimal-0923-intake,native inventory intake,refreshed all supplied source-module inventories and native ELF denominator after changed image; no kernel rebuild,,results/measure-development/minimal-0923-intake.log
+minimal-0923-ram-control,KVM result export,failed: RAM exporter cannot open required pagemap interface in minimal config; no workload equality verdict,2.885980598628521,results/measure-minimal-0923-native-kvm-20261030
+minimal-0923-serial-control,KVM native control,passed: existing serial channel returns matching BusyBox and virtio stdout/stderr; no AOT execution claim,4.248443814925849,results/measure-minimal-0923-serial-kvm-20261030
+minimal-0923-channel-unit,unit,passed: recipe selects existing child transport and preserves parent environment,0.75,results/measure-development/minimal-0923-transport-unit.log

@@ -2,6 +2,7 @@
 import csv
 import gzip
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -13,6 +14,16 @@ from tools.eval import cli, measure
 
 
 class Measurement(unittest.TestCase):
+    def test_explicit_export_environment_reaches_child_without_changing_parent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            raw=Path(directory)
+            before=os.environ.get('KVM_EXPORT_TRANSPORT')
+            measure.run_step(raw,'channel',[sys.executable,'-c',
+                'import os; print(os.environ["KVM_EXPORT_TRANSPORT"])'],heavy=False,
+                env=dict(os.environ,KVM_EXPORT_TRANSPORT='serial'))
+            self.assertEqual((raw/'channel.log').read_text(),'serial\n')
+            self.assertEqual(os.environ.get('KVM_EXPORT_TRANSPORT'),before)
+
     def test_supplied_module_manifest_includes_non_lto_sources_and_refreshes_in_place(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory);inputs=p/'inputs';native=p/'native';native.mkdir()
@@ -383,7 +394,7 @@ class Measurement(unittest.TestCase):
                 dict(function='f', compiled=False, compiler_stage='codegen')).encode()))
             config = dict(definitions=str(p/'definitions.tsv'), census=str(p/'census'),
                           export=dict(files='files.json'), link=dict(manifest='manifest.json'),
-                          native_vmlinux='native',boot=dict(aot_vmlinux='aot'))
+                          native_vmlinux='native',boot=dict(aot_vmlinux='aot',export_transport='serial'))
             with patch.object(measure, 'image_definitions',return_value=[dict(id='0',function='f')]), \
                     patch.object(measure, 'image_tiers',return_value=[dict(function='f',tier='trusted')]) as tiers, \
                     patch.object(measure, 'compare_stderr'), \
@@ -393,6 +404,8 @@ class Measurement(unittest.TestCase):
                              ['tools.aot.census_export', 'tools.aot.build', 'tools.eval'])
             boot_argv = next(c.args[2] for c in run.call_args_list if c.args[1] == 'boot')
             self.assertEqual(boot_argv[:4], [sys.executable, '-m', 'tools.eval', 'image-workloads'])
+            boot_call = next(c for c in run.call_args_list if c.args[1] == 'boot')
+            self.assertEqual(boot_call.kwargs['env']['KVM_EXPORT_TRANSPORT'], 'serial')
             row = next(r for r in csv.DictReader((p/'daily.csv').open()) if r['record']=='function')
             self.assertEqual(row['tier'], 'trusted')
             self.assertEqual(row['verified'], '0')

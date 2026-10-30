@@ -2,7 +2,7 @@
   "source": "/workspaces/aotinit-inputs/source",
   "work": "/workspaces/measure-inputs/build",
   "inputs": "/workspaces/measure-inputs/supplied-rungs",
-  "raw": "measure-supplied-startup-inputs-20261030",
+  "raw": "measure-supplied-minimal-0923-20261030",
   "rungs": [
     {
       "name": "01-minimal",

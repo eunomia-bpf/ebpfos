@@ -44,7 +44,8 @@
         ]
       }
     ],
-    "aot_vmlinux": "/workspaces/rung1-inputs/01-minimal/aot.vmlinux"
+    "aot_vmlinux": "/workspaces/rung1-inputs/01-minimal/aot.vmlinux",
+    "export_transport": "serial"
   },
   "native_source_root": "/workspaces/aotinit-inputs/source",
   "inventory_source_root": "aotinit-inputs/source",

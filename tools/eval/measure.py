@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 import gzip
 import io
 import json
+import os
 import posixpath
 from pathlib import Path
 import re
@@ -58,7 +59,7 @@ def memory_record(raw, stage):
     (raw/(stage+'-memory.txt')).write_text(memory)
 
 
-def run_step(raw, stage, argv, *, resume=False, heavy=True):
+def run_step(raw, stage, argv, *, resume=False, heavy=True, env=None):
     status_path = raw/(stage+'-status.json')
     command_path = raw/(stage+'-command.json')
     same_command = resume and command_path.exists() and json.loads(command_path.read_text()) == argv
@@ -86,7 +87,7 @@ def run_step(raw, stage, argv, *, resume=False, heavy=True):
     before = time.monotonic()
     print(stage+': '+ ' '.join(map(str, argv)), flush=True)
     with (raw/(stage+'.log')).open('w') as log:
-        result = subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+        result = subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, env=env)
     status = dict(returncode=result.returncode, seconds=time.monotonic()-before)
     (raw/(stage+'-status.json')).write_text(json.dumps(status)+'\n')
     if result.returncode:
@@ -545,7 +546,10 @@ def measure(config, output, raw, *, completed=None, resume=False):
         # belongs here and reads the linked image's embedded placement table.
         boot_path = raw/'boot.json'
         boot_path.write_text(json.dumps(boot, indent=2)+'\n')
-        run_step(raw, stage, command('tools.eval', dict(config=boot_path, out=raw/'boot'), 'image-workloads'), resume=resume)
+        boot_env = (dict(os.environ, KVM_EXPORT_TRANSPORT=boot['export_transport'])
+                    if boot.get('export_transport') else None)
+        run_step(raw, stage, command('tools.eval', dict(config=boot_path, out=raw/'boot'), 'image-workloads'),
+                 resume=resume, env=boot_env)
         stage = 'comparison'
         compare_stderr(boot, raw/'boot')
         stage = 'image-tiers'

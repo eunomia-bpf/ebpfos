@@ -88,6 +88,13 @@ inventory row. The definition reader accepts the resulting list of tables.
 The batch compiler's inventory lacks those source paths and is not substituted
 for this input.
 
+The supplied minimal recipe selects the existing serial result channel with
+`boot.export_transport`: its kernel configuration omits the pagemap interface
+used by RAM export. The measurement command forwards this choice to the shared
+boot process without changing its parent environment or the kernel. The
+initial RAM-export failure and the passing serial KVM control remain in
+[runs.csv](runs.csv).
+
 The [measurement recipe](../rungs/01-minimal/config.json) is ready for IMAGE's
 AOT output and current compiler records. It is not yet attached to the
 ready-rung command because no AOT image has been supplied. Missing compilation
