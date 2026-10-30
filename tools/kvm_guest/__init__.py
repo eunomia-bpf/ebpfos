@@ -157,18 +157,14 @@ echo RT_COMPONENT_RESULTS_END
     return prefix+(serial if transport=='compare' else '')+ram_export(archive)
 
 
-def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=1800,retire_staging=False,on_serial=None):
+def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=1800,retire_staging=False,on_serial=None,require_tsc=True):
     fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
     for name in ['bin','dev','proc','sys','output','trace','tmp']:(fs/name).mkdir()
     shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
     for name,source in files.items():
         (fs/name).parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(source,fs/name);(fs/name).chmod(0o755)
-    (fs/'init').write_text('''#!/bin/busybox sh
-/bin/busybox mount -t devtmpfs devtmpfs /dev
-/bin/busybox mount -t proc proc /proc
-/bin/busybox mount -t sysfs sysfs /sys
-/bin/busybox dmesg -n 1
+    clock_wait = '''
 # TSC calibration may still be completing when PID1 starts.
 attempt=0
 while [ "$attempt" -lt 60 ]; do
@@ -178,14 +174,25 @@ while [ "$attempt" -lt 60 ]; do
  /bin/busybox sleep 1
 done
 /bin/busybox echo "$attempt" > /output/clock-wait-seconds
-/bin/busybox cat /proc/cmdline > /output/cmdline
-/bin/busybox cat /sys/devices/system/clocksource/clocksource0/current_clocksource > /output/clock-before
-current=$(/bin/busybox cat /output/clock-before)
+''' if require_tsc else '/bin/busybox echo 0 > /output/clock-wait-seconds\n'
+    controller = isolated_launch(launch)
+    if require_tsc:
+        controller = '''current=$(/bin/busybox cat /output/clock-before)
 if [ "$current" = tsc ]; then
-'''+isolated_launch(launch)+'''
+'''+controller+'''
 else
  /bin/busybox echo "controller skipped: clocksource $current" > /output/clock-not-ready
 fi
+'''
+    (fs/'init').write_text('''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox dmesg -n 1
+'''+clock_wait+'''
+/bin/busybox cat /proc/cmdline > /output/cmdline
+/bin/busybox cat /sys/devices/system/clocksource/clocksource0/current_clocksource > /output/clock-before
+'''+controller+'''
 /bin/busybox cat /sys/devices/system/clocksource/clocksource0/current_clocksource > /output/clock-after
 /bin/busybox dmesg > /output/kernel.log
 /bin/busybox cat /proc/cpuinfo > /output/cpuinfo
@@ -244,7 +251,7 @@ echo RT_COMPONENT_COMPLETE
     kernel=gzip.decompress((out/label/'kernel.log.gz').read_bytes())
     if b'Oops:' in kernel or b'Kernel panic' in kernel:raise RuntimeError(label+' kernel fault')
     clocks=[gzip.decompress((out/label/(name+'.gz')).read_bytes()).strip().decode() for name in ['clock-before','clock-after']]
-    if clocks!=['tsc','tsc']:raise RuntimeError(label+' did not retain TSC: '+str(clocks))
+    if require_tsc and clocks!=['tsc','tsc']:raise RuntimeError(label+' did not retain TSC: '+str(clocks))
     if retire_staging:
         # Raw serial/output receipts and original input files remain in out
         # and files. These are duplicate, rebuildable guest launch inputs.

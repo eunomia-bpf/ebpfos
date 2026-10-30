@@ -1,8 +1,8 @@
-"""Run matching workloads in separate native and entry-linked KVM boots.
+"""Compare workloads in separate native, AOT or entry-linked KVM boots.
 
-This consumes a prepared image transaction. A successful partial transaction
-does not establish whole-kernel execution. Per-operation timings retain the
-workload's own measurement window and include all work inside that window.
+This consumes prepared images or a prepared entry transaction. A successful
+partial transaction does not establish whole-kernel execution. Timings keep
+the workload's own measurement window and include all work in that window.
 """
 import argparse
 import csv
@@ -48,80 +48,100 @@ def run(config, raw, work):
     raw, work = Path(raw).resolve(), Path(work).resolve()
     raw.mkdir(parents=True, exist_ok=True)
     work.mkdir(parents=True, exist_ok=True)
-    bundle = Path(config['bundle']).resolve()
+    aot = 'aot_image' in config
     files = {name: Path(path).resolve() for name, path in config.get('files', {}).items()}
-    transaction_files = {'image-link': Path(config['loader']).resolve()}
-    for path in bundle.iterdir():
-        if path.is_file():
-            transaction_files['image/'+path.name] = path
+    transaction_files = {}
+    if not aot:
+        bundle = Path(config['bundle']).resolve()
+        transaction_files['image-link'] = Path(config['loader']).resolve()
+        transaction_files.update({'image/'+path.name: path for path in bundle.iterdir() if path.is_file()})
     script = work/'workloads.sh'
     script.write_text(workload_script(config['workloads']))
     files['workloads.sh'] = script
     (raw/'config.json').write_text(json.dumps(config, indent=2)+'\n')
-    results = []
-    baselines = config.get('baseline_arms', {})
-    arms = ['native', 'linked', *baselines]
-    cycles = config.get('cycles', 1)
-    for cycle, arm in ((cycle, arm) for cycle in range(cycles)
-                       for arm in arms[cycle % len(arms):] + arms[:cycle % len(arms)]):
-        label = f'c{cycle:02d}-{arm}' if cycles > 1 else arm
-        baseline = baselines.get(arm, {})
-        launch = ['set -e', '/bin/busybox ln -s busybox /bin/sh', *config.get('setup', []),
-                  *baseline.get('setup', [])]
-        command = ['/bin/busybox', 'sh', '/workloads.sh']
-        if arm == 'linked':
-            command = ['/image-link', '--result', '/output/tiers.json',
-                       *(['--keep-native'] if config.get('keep_native') else []),
-                       *(['--module', config['module']] if config.get('module') else []),
-                       '/image/image.tsv', '--', *command]
-        launch += ['set +e', shlex.join(command)+' > /output/owner.stdout 2> /output/owner.stderr',
-                   'status=$?', 'echo "$status" > /output/owner.rc', 'set -e',
-                   *baseline.get('teardown', []), 'exit "$status"']
-        # Native Linux needs only the workload inputs. Staging thousands of
-        # unused BPF objects bloats its initramfs and changes its free memory.
-        arm_files = {**files, **transaction_files} if arm == 'linked' else files
-        guest(work/label, raw, Path(config['kernel_image']), arm_files, '\n'.join(launch)+'\n', label,
-              memory_mib=config.get('memory_mib', 2048), timeout_seconds=config.get('timeout_seconds', 300),
-              retire_staging=True)
-
-        def read(name):
-            return gzip.decompress((raw/label/(name+'.gz')).read_bytes()).decode()
-
-        status = int(read('launch.rc'))
-        if status:
-            raise RuntimeError(f'{label} workload owner failed ({status}); raw output: {raw/label}')
-        for case in config['workloads']:
-            row = dict(cycle=cycle, arm=arm, workload=case['name'], returncode=int(read(case['name']+'.rc')),
-                       nanoseconds='', operations=case.get('operations', ''), ns_per_operation='',
-                       unit=case.get('unit', ''), coverage=config['coverage'])
-            data = read(case['name']+'.stdout')
-            if 'elapsed_column' in case or 'elapsed_field' in case:
-                timing = read(case['timing_csv']) if 'timing_csv' in case else data
-                reader = csv.DictReader if 'elapsed_field' in case else csv.reader
-                records = list(reader(io.StringIO(timing)))
-                if len(records) != 1:
-                    raise ValueError('timed workload must emit one CSV row: ' + case['name'])
-                column = case['elapsed_field'] if 'elapsed_field' in case else case['elapsed_column']
-                row['nanoseconds'] = int(records[0][column])
-                if case.get('operations'):
-                    row['ns_per_operation'] = row['nanoseconds']/case['operations']
-            results.append(row)
-    comparisons = []
+    results, comparisons = [], []
+    baselines = {} if aot else config.get('baseline_arms', {})
+    arms = ['native', 'aot'] if aot else ['native', 'linked', *baselines]
+    cycles = config.get('cycles', 3 if aot else 1)
+    require_tsc = not aot or any('elapsed_column' in case or 'elapsed_field' in case
+                                for case in config['workloads'])
     for cycle in range(cycles):
+        outputs = {}
+        for arm in arms[cycle % len(arms):] + arms[:cycle % len(arms)]:
+            label = f'{cycle:02d}-{arm}' if aot else (f'c{cycle:02d}-{arm}' if cycles > 1 else arm)
+            baseline = baselines.get(arm, {})
+            launch = ['set -e', '/bin/busybox ln -s busybox /bin/sh', *config.get('setup', []),
+                      *baseline.get('setup', [])]
+            command = ['/bin/busybox', 'sh', '/workloads.sh']
+            if arm == 'linked':
+                command = ['/image-link', '--result', '/output/tiers.json',
+                           *(['--keep-native'] if config.get('keep_native') else []),
+                           *(['--module', config['module']] if config.get('module') else []),
+                           '/image/image.tsv', '--', *command]
+            if aot:
+                launch.append(shlex.join(command))
+            else:
+                launch += ['set +e', shlex.join(command)+' > /output/owner.stdout 2> /output/owner.stderr',
+                           'status=$?', 'echo "$status" > /output/owner.rc', 'set -e',
+                           *baseline.get('teardown', []), 'exit "$status"']
+            # Only the linked arm needs the prepared transaction objects.
+            arm_files = {**files, **transaction_files} if arm == 'linked' else files
+            image = config[arm+'_image'] if aot else config['kernel_image']
+            guest(work/label, raw, Path(image), arm_files, '\n'.join(launch)+'\n', label,
+                  memory_mib=config.get('memory_mib', 2048), timeout_seconds=config.get('timeout_seconds', 300),
+                  retire_staging=True, require_tsc=require_tsc,
+                  kernel_args=config.get('kernel_args', ''), extra_qemu_args=config.get('extra_qemu_args', ()))
+
+            def read(name):
+                return gzip.decompress((raw/label/(name+'.gz')).read_bytes()).decode()
+
+            status = int(read('launch.rc'))
+            if status:
+                raise RuntimeError(f'{label}: workload launch failed ({status}); raw output: {raw/label}')
+            outputs[arm] = {}
+            for case in config['workloads']:
+                name = case['name']
+                status = int(read(name+'.rc'))
+                if status:
+                    raise RuntimeError(label+': workload failed: '+name)
+                row = dict(cycle=cycle, arm=arm, workload=name)
+                if aot:
+                    row.update(mode=config['mode'], operations=case.get('operations', ''),
+                               nanoseconds='', ns_per_operation='', unit=case.get('unit', ''))
+                else:
+                    row.update(returncode=status, nanoseconds='', operations=case.get('operations', ''),
+                               ns_per_operation='', unit=case.get('unit', ''), coverage=config['coverage'])
+                data = read(name+'.stdout')
+                outputs[arm][name] = data
+                if 'elapsed_column' in case or 'elapsed_field' in case:
+                    timing = read(case['timing_csv']) if 'timing_csv' in case else data
+                    reader = csv.DictReader if 'elapsed_field' in case else csv.reader
+                    records = list(reader(io.StringIO(timing)))
+                    if len(records) != 1:
+                        raise ValueError('timed workload must emit one CSV row: ' + name)
+                    column = case.get('elapsed_field', case.get('elapsed_column'))
+                    row['nanoseconds'] = int(records[0][column])
+                    if case.get('operations'):
+                        row['ns_per_operation'] = row['nanoseconds']/case['operations']
+                results.append(row)
         for arm in arms[1:]:
             for case in config['workloads']:
-                def output(which):
-                    label = f'c{cycle:02d}-{which}' if cycles > 1 else which
-                    return gzip.decompress((raw/label/(case['name']+'.stdout.gz')).read_bytes()).decode()
-                comparisons.append(dict(cycle=cycle, arm=arm, workload=case['name'],
-                    matched=compare_output(case, output('native'), output(arm)), coverage=config['coverage']))
+                comparison = dict(cycle=cycle)
+                if not aot:
+                    comparison['arm'] = arm
+                comparison.update(workload=case['name'],
+                                  matched=compare_output(case, outputs['native'][case['name']], outputs[arm][case['name']]))
+                if not aot:
+                    comparison['coverage'] = config['coverage']
+                comparisons.append(comparison)
     for name, rows in [('timings.csv', results), ('comparison.csv', comparisons)]:
         with (raw/name).open('w') as stream:
             writer = csv.DictWriter(stream, list(rows[0]), lineterminator='\n')
             writer.writeheader();writer.writerows(rows)
     if not all(r['matched'] for r in comparisons):
-        raise RuntimeError('native and linked workload outputs differ; see comparison.csv')
-    return results, comparisons
+        raise RuntimeError('AOT/native output mismatch; raw results retained' if aot else
+                           'native and linked workload outputs differ; see comparison.csv')
+    return (comparisons, results) if aot else (results, comparisons)
 
 
 def main():

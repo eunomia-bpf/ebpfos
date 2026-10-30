@@ -3,7 +3,7 @@ import gzip
 
 import pytest
 
-from tools.aot import boot
+from tools.eval.whole_image import image_workloads as boot
 
 
 @pytest.mark.parametrize('match', [False, True])

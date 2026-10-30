@@ -3,7 +3,8 @@ import gzip
 
 import pytest
 
-from tools.aot import boot, rung
+from tools.aot import rung
+from tools.eval.whole_image import image_workloads as boot
 
 
 def test_minimal_rung_enables_virtio_transport_in_kernel_kconfig(tmp_path):
