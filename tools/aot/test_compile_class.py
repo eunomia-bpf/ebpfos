@@ -85,3 +85,18 @@ no:
     assert (output/failed['id']/'logs/source-control.pipeline-bug.json').is_file()
     assert (output/'native-image/vmlinux').resolve() == native
     assert (compiler/'vmlinux').read_bytes() == b'old image is not this source layout'
+
+    # A backend-only repair must not replay extraction or source passes. The
+    # earlier source rejection remains visible while all emitted bodies are
+    # rebuilt from their actual retained backend inputs.
+    extractor.unlink()
+    for row in completed:
+        Path(row['object']).unlink()
+    subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel',
+                    'compile-source', '--source', ir, '--compiler', compiler,
+                    '--native', native, '--output', output, '--reemit-codegen'],
+                   cwd=root, check=True, timeout=45)
+    assert json.loads((output/'compilation.json').read_text()) == rows
+    assert all(Path(row['object']).is_file() for row in completed)
+    assert all(list((output/row['id']/'logs').glob('before-*-codegen.gz'))
+               for row in completed)

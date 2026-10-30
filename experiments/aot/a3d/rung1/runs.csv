@@ -44,3 +44,6 @@ image-full-source-session-end,compiler,interrupted without compiler verdict; det
 image-streamed-source-controls,unit,pass: real compilation begins before extraction finishes,results/rung1-minimal/streamed-source-unit-final.log
 image-streamed-startup-export,KVM,pass: source class reaches trusted upstream JIT,results/rung1-minimal/streamed-startup-export
 image-streamed-startup-boot,KVM,pass: AOT BusyBox and virtio outputs match native,results/rung1-minimal/streamed-startup-native-aot
+image-named-register-backend,unit,pass: unsupported target register reads/writes retain diagnostics and return body error,results/rung1-minimal/backend-terminal-refresh-units.log
+image-backend-only-refresh,unit,pass: terminal attempts reemit from retained IR; source failures unchanged,results/rung1-minimal/backend-terminal-refresh-units.log
+image-named-register-regression,KVM,pass: refreshed startup AOT output matches native,results/rung1-minimal/named-register-startup-native-aot

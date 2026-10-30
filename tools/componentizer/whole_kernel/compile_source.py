@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
@@ -18,13 +19,14 @@ from tools.kvm_guest import wait_for_guest_memory
 from runtime.link.pipeline import PipelineBug
 
 
-def compile_source(source, compiler, native, output, jobs=2):
+def compile_source(source, compiler, native, output, jobs=2, reemit_codegen=False):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'eval/whole_image'))
     import run as runner
     sources = [source] if isinstance(source, (str, Path)) else source
     sources = [Path(path).resolve() for path in sources]
     compiler, output = map(lambda p: Path(p).resolve(), (compiler, output))
     output.mkdir(parents=True, exist_ok=True)
+    previous = json.loads((output/'compilation.json').read_text()) if reemit_codegen else None
     (output/'compilation.json').unlink(missing_ok=True)
     runner.CACHE = None
     runner.BPF_CPU = 'v4'
@@ -68,25 +70,42 @@ def compile_source(source, compiler, native, output, jobs=2):
 
     wait_for_guest_memory('AOT source class')
     def one(row):
+        if reemit_codegen and row['stage'] not in ('compiled', 'codegen'):
+            return row  # A backend retry cannot repair an earlier source failure.
         folder = output/row['id']
         folder.mkdir(exist_ok=True)
-        # The extractor and this directory are owned by the same run. Move
-        # its unit instead of keeping another full copy of every definition.
-        row['input'].replace(folder/'source.bc')
         planned = runner.stages(compiler, folder/'source.bc', folder)
+        if reemit_codegen:
+            # Reuse the actual input of every completed backend attempt. This
+            # is the same terminal stage, without replaying source extraction
+            # or earlier LLVM transformations after a backend-only repair.
+            source = folder/'lowered.bc'
+            if not source.exists():
+                runner.final_lowered_unit(folder, planned).replace(source)
+            stamp = str(time.time_ns())
+            for name in ('codegen.gz', 'codegen.pipeline-bug.json'):
+                log = folder/'logs'/name
+                if log.exists():
+                    log.rename(log.with_name('before-'+stamp+'-'+name))
+            planned = []
+        else:
+            # The extractor and this directory are owned by the same run.
+            # Move its unit instead of retaining another complete copy.
+            source = folder/'source.bc'
+            row['input'].replace(source)
         try:
-            stage, message, obj = runner.lower(compiler, folder/'source.bc', folder, folder/'logs', planned)
+            stage, message, obj = runner.lower(compiler, source, folder, folder/'logs', planned)
         except PipelineBug as error:
             # Retain an actual compiler failure without cancelling unrelated
             # definitions or turning this preparation bug into a native tier.
             stage, message, obj = str(error).split(':', 1)[0], str(error), None
-        if obj:
+        if planned and stage in ('compiled', 'codegen'):
             lowered = runner.final_lowered_unit(folder, planned)
             lowered.replace(folder/'lowered.bc')
         # Keep source, the final compiler input, logs and the actual backend
         # object. On failure also retain the input of the failing stage.
         names = [name for name, _, _ in planned]
-        keep = names[-1] if stage == 'codegen' else (
+        keep = names[-1] if stage == 'codegen' and names else (
             names[names.index(stage)-1] if stage in names and names.index(stage) else None)
         for name in names:
             if name != keep:
@@ -95,7 +114,7 @@ def compile_source(source, compiler, native, output, jobs=2):
                     object=str(obj) if obj else '', error=message)
 
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        records = list(pool.map(one, units()))
+        records = list(pool.map(one, previous if reemit_codegen else units()))
     (output/'compilation.json').write_text(json.dumps(records, indent=2)+'\n')
     return records
 
@@ -107,8 +126,10 @@ def main(argv=None):
     parser.add_argument('--source', type=Path, action='append', required=True,
                         help='configured compiler module; repeat for non-LTO C inputs')
     parser.add_argument('--jobs', type=int, default=2)
+    parser.add_argument('--reemit-codegen', action='store_true',
+                        help='rerun every completed backend attempt on its retained lowered input')
     args = parser.parse_args(argv)
-    compile_source(args.source, args.compiler, args.native, args.output, args.jobs)
+    compile_source(args.source, args.compiler, args.native, args.output, args.jobs, args.reemit_codegen)
 
 
 if __name__ == '__main__':

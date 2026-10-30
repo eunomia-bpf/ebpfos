@@ -37,6 +37,8 @@ and comparisons are retained at the locations in results.csv.
 | Source global address relocations | PIC bodies use RIP-relative LEA with PC-relative ELF relocations |
 | Ordinary constants and assembly | Keep their existing instruction encoders and relocations |
 | Native and startup AOT image links | Complete through normal Kbuild |
+| Unsupported named-register intrinsics | Original upstream backend diagnostic is a normal body failure; supported bodies still emit |
+| Backend-only re-emission | Retained terminal IR is reused; source failures and earlier raw diagnostics survive |
 | Separate native and AOT KVM boots | BusyBox and virtio output matches |
 
 The first startup AOT image reset before Linux printed output. An older saved
@@ -55,6 +57,21 @@ The initial comparison attempt used the harness's default RAM result transport,
 which the minimal kernel does not provide. That guest reached userspace but
 could not return its result archive. The existing serial transport completed
 the native and AOT comparison; the failed attempt remains in the raw evidence.
+
+The broader source run exposed an unsupported named-register intrinsic in the
+upstream BPF target. LLVM's generic hook aborted instead of producing the same
+normal body diagnostic as its other unsupported operations. The target now
+reports that existing inability through the producer's emission-failure status,
+keeping the original diagnostic. The focused controls exercise register reads
+and writes and confirm that a following supported body still emits. Unexpected
+internal crashes retain their separate outcome.
+
+The existing source compiler command can re-emit every completed backend
+attempt from its retained IR after a backend-only repair. Earlier source
+failures remain failures, and previous backend logs are retained. The refreshed
+startup objects pass export, image linking and the native/AOT KVM comparison.
+This diagnostic repair does not make unsupported register intrinsics emittable;
+those functions retain their whole native bodies when the backend refuses them.
 
 ## Limits
 

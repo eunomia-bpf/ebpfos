@@ -9,3 +9,26 @@
    case ISD::CTPOP:
      return expandCTPOP(Op.getNode(), DAG);
    case ISD::BR_CC:
+--- a/llvm/lib/Target/BPF/BPFISelLowering.h
++++ b/llvm/lib/Target/BPF/BPFISelLowering.h
+@@ -38,6 +38,20 @@
+ 
+   // Provide custom lowering hooks for some operations.
+   SDValue LowerOperation(SDValue Op, SelectionDAG &DAG) const override;
++
++  // Keep the native x86 named-register intrinsic ABI under the JIT's fixed
++  // mapping. Unsupported names are ordinary body-emission failures.
++  Register getRegisterByName(const char *RegName, LLT,
++                             const MachineFunction &) const override {
++    StringRef Name(RegName);
++    if (Name == "rsp") return BPF::R11;
++    if (Name == "esp") return BPF::W11;
++    if (Name == "rbp") return BPF::R10;
++    if (Name == "ebp") return BPF::W10;
++    if (Name == "r14") return BPF::R8;
++    if (Name == "r15") return BPF::R9;
++    report_fatal_error("Named registers not implemented for this target", false);
++  }
+ 
+   // The native x86 ABI supports unaligned scalar word accesses. Keep their
+   // instruction width, including volatile MMIO, without strengthening the

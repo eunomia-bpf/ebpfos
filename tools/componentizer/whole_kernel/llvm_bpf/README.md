@@ -27,7 +27,8 @@ of the stock BPF target's options.
 
 Apply `backend-errors.patch` after `native-sequences.patch` for an explicit
 source directory; `auto` applies it in that order. It keeps unimplemented custom
-operations as ordinary LLVM emission errors, with their original diagnostic.
+operations and unsupported named-register intrinsics as ordinary LLVM emission
+errors, with their original diagnostic.
 The existing producer reports its body-error status, so a caller can retain the
 complete native function and continue compiling other functions. This changes
 no operation's availability;

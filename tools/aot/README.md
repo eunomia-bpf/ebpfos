@@ -35,6 +35,11 @@ retained lowered inputs through the existing packaging and export path. A
 failure before backend emission stays a pipeline failure; an actual backend
 refusal retains its raw command result.
 
+After a backend-only repair, add `--reemit-codegen` to the source compiler
+command. It retries every completed backend attempt from its retained input,
+keeps earlier source failures, and preserves prior backend logs. Earlier LLVM
+stages and extraction are not repeated.
+
 Packaging also carries the native source module's PIC setting as an `aot:pic`
 function BTF tag. The upstream AOT JIT emits RIP-relative address loads for
 those functions, so early C can access source globals before virtual mappings
