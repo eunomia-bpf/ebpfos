@@ -1213,3 +1213,15 @@ Recorded 2026-10-30.
 - The work is split by problem: STORAGE, SECTION, ASM, PCTX, RUNG1 and CLEANUP, each a temporary agent, plus LNK (linking items) and FM (measurement and F8). No agent waits for another.
 - CLEANUP consolidates the duplicated pipelines into one and archives bulky historical data.
 - FM alone measures.
+
+> 以后还是 5 个 lane 吧, 除非我说临时的, 临时做完是不是不用重新开?
+
+> agent 禁止改设计文档, 设计文档只允许你来改
+
+> 干嘛跑测试? 是不是要限制全量测试和 kvm?
+
+Recorded 2026-10-30.
+- There are five standing lanes: IMAGE, COMPILER, VERIFIER, LINK and MEASURE.
+- Temporary agents run only when the operator says so, and are not restarted when done.
+- Agents may not edit the design documents.
+- The test and KVM policy awaits the operator's choice.
