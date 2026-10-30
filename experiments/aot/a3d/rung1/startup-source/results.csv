@@ -46,3 +46,10 @@ committed_backend_cleanup,unavailable: CONFIG_MODULE_UNLOAD is disabled,results/
 retained_source_provider_before,fail: ordinary reuse and symbol-only refresh omit supplied callee from real backend output,results/rung1-minimal/import-reuse-before-unit.log
 retained_source_provider_unit,pass: supplied definitions trigger full packaging and fresh backend output; previous object remains unchanged,results/rung1-minimal/import-reuse-focused-unit.log
 retained_source_provider_kvm,pass: upstream trusted JIT exports both source bodies; AOT linker and separate native/JIT guest executions agree,results/rung1-minimal/import-reuse-kvm
+constant_pool_labels_before,fail: prepared source sidecar has no export-label map,results/rung1-minimal/pool-labels-before-unit.log
+constant_pool_labels_unit,pass: source constant sidecars enter the prepared export plan and common mapping,results/rung1-minimal/pool-labels-focused-unit.log
+constant_pool_labels_first_kvm,fail: Path-valued file map loses data sidecar; original raw export retained,results/rung1-minimal/pool-labels-kvm
+constant_pool_labels_kvm,pass: upstream trusted JIT export and native/JIT linked constant-table values agree,results/rung1-minimal/pool-labels-kvm-fixed
+aligned_export_native_oracle,pass: native export guest matches retained native BusyBox and virtio output,results/rung1-minimal/aligned-export-guest-oracle
+aligned_export_jit_contract,pass: native/JIT values agree and missing-frame JIT rejection remains; unloading unavailable,results/rung1-minimal/export-align-frame-kvm
+whole_source_launch,blocked before Linux: QEMU rejects complete input initrd size; no compiler or JIT verdict,results/rung1-minimal/full-source-aligned-kvm

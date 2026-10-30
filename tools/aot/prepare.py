@@ -4,6 +4,19 @@ import json
 from pathlib import Path
 
 
+def pool_labels(files, pools):
+    """Bind prepared object sidecars to the production exporter's plan labels."""
+    result = {name: path for name, path in pools.items() if name.startswith('entry-')}
+    objects = {str(Path(name).resolve()): path for name, path in pools.items()
+               if not name.startswith('entry-')}
+    for index, line in enumerate(Path(files['image.tsv']).read_text().splitlines()):
+        obj = line.split('\t', 1)[0]
+        path = objects.get(str(Path(files[obj]).resolve()))
+        if path is not None:
+            result[f'entry-{index}'] = path
+    return result
+
+
 def prepare(source, output):
     source, output = Path(source).resolve(), Path(output).resolve()
     entries = json.loads((source/'entries.json').read_text())
@@ -26,6 +39,9 @@ def prepare(source, output):
     (output/'image.tsv').write_text(''.join(row+'\n' for row in plan))
     files['image.tsv'] = str(output/'image.tsv')
     (output/'files.json').write_text(json.dumps(files, indent=2)+'\n')
+    pools = {str(Path(entry['object']).resolve()): entry['constant_pool']
+             for entry in entries if entry.get('constant_pool')}
+    (output/'pools.json').write_text(json.dumps(pool_labels(files, pools), indent=2)+'\n')
     return len(plan)
 
 

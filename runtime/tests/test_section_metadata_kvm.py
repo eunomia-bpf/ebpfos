@@ -32,7 +32,7 @@ def prepare_inputs(tmp_path, entries):
     return {name: Path(path) for name, path in json.loads((prepared/'export/files.json').read_text()).items()}
 
 
-def export_fixture(tmp_path, output, kernel, supplied, native, entries):
+def export_fixture(tmp_path, output, kernel, supplied, native, entries, *, constant_pools=None):
     files = prepare_inputs(tmp_path, entries)
     sections = load_sections(files)
     files['image_export'] = Path(supplied)
@@ -41,7 +41,9 @@ def export_fixture(tmp_path, output, kernel, supplied, native, entries):
           'echo $? > /output/export.rc\n', 'run', memory_mib=2048,
           timeout_seconds=180, retire_staging=True)
     assert read(output/'export', 'export.rc').strip() == b'0', read(output/'export', 'export.stderr').decode()
-    return collect(output/'export', tmp_path/'objects', native, None, None, sections=sections)
+    from tools.aot.prepare import pool_labels
+    return collect(output/'export', tmp_path/'objects', native, None, None,
+                   constant_pools=pool_labels(files, constant_pools or {}), sections=sections)
 
 
 def execute_pair(tmp_path, output, kernel, native, linked, source, *, linker_script=None):
@@ -460,5 +462,33 @@ extern long root(long);
 int main(void) {
  for(long x=-128;x<=128;x++)if(root(x)!=x*13+7)return 1;
  puts("retained source provider values agree");return 0;
+}
+''')
+
+
+@pytest.mark.guest
+def test_source_constant_pools_reach_the_image_link(request, tmp_path):
+    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    if not supplied:
+        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER for the current source-export guest')
+    from tools.aot.test_constant_pools import prepare_source_constant_pool
+    native, prepared = prepare_source_constant_pool(tmp_path)
+    kernel = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')/'source-constant-pool'
+    output.mkdir(parents=True, exist_ok=True)
+    pools = json.loads((prepared/'pools.json').read_text())
+    entries = json.loads((prepared/'entries.json').read_text())
+    exports = export_fixture(tmp_path, output, kernel, supplied, native, entries,
+                             constant_pools=pools)
+    assert next(entry for entry in exports if entry['function']=='root')['data'] == str(
+        prepared/'7/constants.o')
+    linked = tmp_path/'linked.o'
+    link(native, linked, tmp_path/'tiers.csv', replacements=exports)
+    execute_pair(tmp_path, output, kernel, native, linked, r'''#include <stdio.h>
+extern unsigned long root(unsigned long);
+int main(void) {
+ const unsigned long values[]={5,17,31,63};
+ for(unsigned long n=0;n<256;n++)if(root(n)!=(values[n&3]^(n*13)))return 1;
+ puts("source constant pool values agree");return 0;
 }
 ''')

@@ -135,3 +135,36 @@ int main(void) {
 ''')
     subprocess.run(['clang-18', main, combined, '-o', tmp_path/'check'], check=True)
     subprocess.run([tmp_path/'check'], check=True)
+
+
+
+def prepare_source_constant_pool(folder):
+    import json
+    from tools.aot.census import prepare as package
+    from tools.aot.prepare_image_inputs import prepare as bind
+    source = folder/'constant.c'
+    source.write_text('static const unsigned long values[]={5,17,31,63};\n'
+        '__attribute__((noinline)) unsigned long root(unsigned long n) {'
+        'return values[n&3]^(n*13); }\n')
+    native = folder/'native.o'
+    subprocess.run(['clang-18', '-O2', '-g', '-ffunction-sections', '-c', source,
+                    '-o', native], check=True)
+    census = folder/'census'
+    unit = census/'7'
+    unit.mkdir(parents=True)
+    subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm', '-c',
+                    source, '-o', unit/'lowered.bc'], check=True)
+    (census/'compilation.json').write_text(json.dumps([
+        dict(id='7', function='root', stage='compiled')]))
+    prepared = folder/'constant-inputs'
+    package(census, native, prepared, build('../aot/census_unit.cpp'), '/usr/bin/llc-18', jobs=1)
+    bind(prepared, build('../aot/constant_names.cpp'), {}, jobs=1)
+    return native, prepared
+
+
+def test_prepared_export_keeps_source_constant_sidecars(tmp_path):
+    import json
+    native, prepared = prepare_source_constant_pool(tmp_path)
+    assert json.loads((prepared/'pools.json').read_text())
+    assert json.loads((prepared/'export/pools.json').read_text()) == {
+        'entry-0':str(prepared/'7/constants.o')}

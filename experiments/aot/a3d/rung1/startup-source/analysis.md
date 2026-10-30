@@ -60,6 +60,8 @@ the normal verifier rejection and live-attachment requirements.
 | Committed x87 operand support | Unit controls and native/JIT value, memory, register and stack-state comparisons pass; module unloading remains unavailable |
 | Committed backend build inputs | Existing source capture retains the complete build recipe and aliases; matching backend unit and KVM value comparisons pass |
 | Reused package with source callees | New callees enter the emitted object; upstream JIT export, linking and native/JIT KVM values agree |
+| Constant-pool sidecars | Shared object-to-export-label mapping retains source data through upstream JIT export and linked native/JIT KVM execution |
+| Export guest alignment contract | Matching native/JIT execution succeeds; missing-frame rejection remains; module unloading remains unavailable |
 
 The first startup AOT image reset before Linux printed output. An older saved
 exporter had erased source-symbol relocation identity; rebuilding the current
@@ -217,6 +219,30 @@ Closed terminal IR is also retained in workspace archives before its raw views
 move to node scratch. The native source modules, oracle and image inputs stay
 in place. Superseded compiler objects and link intermediates are retired;
 uncited raw results are preserved.
+
+The whole-source path also exposed a handoff kept inside the older batch caller:
+prepared constant pools use object paths, while exported bodies use plan labels.
+Preparation now writes the matching label map, and both export callers use one
+shared mapping. Host controls create a real source constant pool and check its
+export plan. A first KVM attempt exposed the same map receiving Path values;
+normalizing paths and aliases fixes that form too. The corrected KVM test uses
+the upstream trusted JIT, retains the data sidecar through the image link, and
+runs the native and JIT functions in a separate guest. Their table reads agree.
+The failed unit and first KVM attempt remain in the raw evidence.
+
+The native export guest now includes published kernel repair
+`75dc2045cd950d5ceffa1ad4571e42478aa4fcbe`, which accepts inline-assembly stack
+alignment when the existing native frame contract supplies it. Its native
+BusyBox and virtio output matches the retained oracle. Matching source fixtures
+pass native/JIT values and the missing-frame negative load; unloading remains
+unavailable in this minimal configuration. The source oracle and captured IR
+are unchanged.
+
+All-body packaging and source-callee closure have completed through the existing
+commands. The first complete-source export attempt reached QEMU's initrd-size
+limit before Linux started. It supplies no verifier, JIT or full-rung execution
+result. The launcher must carry the complete source inputs before that test can
+run; its raw failure is retained separately from compiler outcomes.
 
 ## Limits
 

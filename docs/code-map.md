@@ -2555,7 +2555,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | native_symbol_abi.h | [tools/aot/native_symbol_abi.h](../tools/aot/native_symbol_abi.h) | Shared native symbol abi definitions for aot. |
 | patch_probe.py | [tools/aot/patch_probe.py](../tools/aot/patch_probe.py) | Load A1 objects through Linux's real alternatives/static-key/static-call patchers. |
 | place_sections.py | [tools/aot/place_sections.py](../tools/aot/place_sections.py) | Restore source section placement for AOT definitions and derived helpers. |
-| prepare.py | [tools/aot/prepare.py](../tools/aot/prepare.py) | Prepare an AOT export batch from the retained whole-image source inputs. |
+| prepare.py | [tools/aot/prepare.py](../tools/aot/prepare.py) | Prepare source export plans and map constant-pool sidecars to the exporter labels shared by all callers. |
 | prepare_constants.py | [tools/aot/prepare_constants.py](../tools/aot/prepare_constants.py) | Add source constant pools to already emitted census objects. |
 | prepare_image_inputs.py | [tools/aot/prepare_image_inputs.py](../tools/aot/prepare_image_inputs.py) | Prepare pools and target KOperation bindings in one reusable input directory. |
 | prepare_imports.py | [tools/aot/prepare_imports.py](../tools/aot/prepare_imports.py) | Resolve compiled callees absent from the producer's native BTF namespace. |

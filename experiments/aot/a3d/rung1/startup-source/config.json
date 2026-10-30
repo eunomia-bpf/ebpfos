@@ -37,7 +37,8 @@
     "config": "/workspaces/IMAGE-inputs/export-guest/kernel.config",
     "native_btf": "/workspaces/IMAGE-inputs/export-guest/native.vmlinux",
     "kernel_patch": "e2492c6ad9263bbab050aa865aba4a2597b275c6",
-    "note": "Separate native build-time verifier/JIT guest, same configuration. The captured original native oracle/object/source IR stay unchanged. The build uses the current native section producer, including its working-tree runtime-capture update."
+    "note": "Separate native build-time verifier/JIT guest, same configuration. The captured original native oracle/object/source IR stay unchanged. The build uses the current native section producer, including its working-tree runtime-capture update.",
+    "native_frame_patch": "75dc2045cd950d5ceffa1ad4571e42478aa4fcbe"
   },
   "raw_export_guest_source_context": "results/rung1-minimal/export-guest-source-context",
   "raw_retained_link_unit": "results/rung1-minimal/retained-link-unit.log",
@@ -60,5 +61,14 @@
     "kvm": "results/rung1-minimal/import-reuse-kvm",
     "kernel": "/workspaces/IMAGE-inputs/export-guest/native.bzImage",
     "scope": "Canonical packager reuse, upstream trusted JIT export and linked native/JIT execution; not a full rung."
-  }
+  },
+  "constant_pool_labels": {
+    "before_unit": "results/rung1-minimal/pool-labels-before-unit.log",
+    "unit": "results/rung1-minimal/pool-labels-focused-unit.log",
+    "first_kvm": "results/rung1-minimal/pool-labels-kvm",
+    "kvm": "results/rung1-minimal/pool-labels-kvm-fixed"
+  },
+  "raw_export_guest_alignment": "results/rung1-minimal/export-align-frame-kvm",
+  "raw_export_guest_oracle": "results/rung1-minimal/aligned-export-guest-oracle",
+  "raw_whole_source_launch_failure": "results/rung1-minimal/full-source-aligned-kvm"
 }

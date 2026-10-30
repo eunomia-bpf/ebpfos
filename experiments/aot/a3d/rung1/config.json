@@ -55,14 +55,16 @@
   "kernel_source_note": "Retained source base plus pushed optional catalogue, trusted descriptor and source PIC AOT repairs. Native and startup-only AOT boots match; full configured source compilation is in progress.",
   "trusted_descriptor_kernel_commit": "144c4299d070f54707fdc2e19041ca7a67c30684",
   "pic_aot_jit_kernel_commit": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9",
-  "compiler_note": "Full configured source compilation and canonical all-terminal retry with committed b1fd5b9590 backend are finished. Every successful compiled definition is being packaged through the existing AOT path; full-body export/link/boot remains pending. Original native oracle #8 and startup AOT #19 remain the paired controls.",
+  "compiler_note": "Complete source compilation, canonical b1fd backend retry, whole-body packaging and ABI-restored source-callee closure are finished. All pools and target IDs are prepared. Complete input launch hit QEMU initrd size before Linux; full-body verifier/JIT export and AOT boot remain open.",
   "export_kernel_image": "/workspaces/IMAGE-inputs/export-guest/native.bzImage",
   "export_kernel_config": "/workspaces/IMAGE-inputs/export-guest/kernel.config",
   "export_kernel_btf": "/workspaces/IMAGE-inputs/export-guest/native.vmlinux",
-  "export_kernel_note": "Separate same-configuration native verifier/JIT guest with upstream e2492c6ad trusted build-only source emission. Original native oracle, native.o, source modules and active source compiler remain unchanged.",
+  "export_kernel_note": "Separate native build-time verifier/JIT guest with e2492c6ad trusted source context and 75dc2045cd native stack-alignment contract. Same configuration; native BusyBox/virtio match the original oracle. Captured native object/source IR remain unchanged.",
   "terminal_ir_archives": [
     "/workspaces/IMAGE-inputs/01-minimal/lowered-inputs.tar.xz",
     "/workspaces/IMAGE-inputs/01-minimal/lowered-inputs-late.tar.gz"
   ],
-  "terminal_ir_recovery": "Extract both archives under /var/tmp/IMAGE/lowered-cache if node scratch is lost; their existing workspace lowered.bc views refer there. Native source modules and BTF remain unchanged."
+  "terminal_ir_recovery": "Extract both archives under /var/tmp/IMAGE/lowered-cache if node scratch is lost; their existing workspace lowered.bc views refer there. Native source modules and BTF remain unchanged.",
+  "source_object_archive": "/workspaces/IMAGE-inputs/01-minimal/source-emitted-objects.tar.gz",
+  "source_object_recovery": "Extract this archive into /var/tmp/IMAGE/backend-objects only if the superseded initial source-emission object views are needed. Current closed inputs retain their actual BPF files."
 }

@@ -7,6 +7,7 @@ import shutil
 import sys
 
 from tools.aot.elf import ELF
+from tools.aot.prepare import pool_labels
 
 
 def run(args):
@@ -25,16 +26,15 @@ def run(args):
         folder = args.output/label
         folder.mkdir(exist_ok=True)
         lines = plan[start:start + args.batch_size]
-        inputs, batch_pools = {}, {}
+        inputs = {}
         for index, line in enumerate(lines):
             fields = line.split('\t')
-            if files[fields[0]] in pools:
-                batch_pools[f'entry-{index}'] = pools[files[fields[0]]]
             for name in (fields[0], fields[4]):
                 if name != '-':
                     inputs[name] = files[name]
         (folder/'image.tsv').write_text('\n'.join(lines)+'\n')
         inputs['image.tsv'] = str((folder/'image.tsv').resolve())
+        batch_pools = pool_labels(inputs, pools)
         (folder/'files.json').write_text(json.dumps(inputs, indent=2)+'\n')
         command = [sys.executable, '-m', 'tools.aot.export', '--files', str(folder/'files.json'),
                    '--driver', str(args.driver), '--kernel-image', str(args.kernel_image),
