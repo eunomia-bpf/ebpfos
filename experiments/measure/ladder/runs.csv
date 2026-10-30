@@ -31,3 +31,4 @@ minimal-0923-intake,native inventory intake,refreshed all supplied source-module
 minimal-0923-ram-control,KVM result export,failed: RAM exporter cannot open required pagemap interface in minimal config; no workload equality verdict,2.885980598628521,results/measure-minimal-0923-native-kvm-20261030
 minimal-0923-serial-control,KVM native control,passed: existing serial channel returns matching BusyBox and virtio stdout/stderr; no AOT execution claim,4.248443814925849,results/measure-minimal-0923-serial-kvm-20261030
 minimal-0923-channel-unit,unit,passed: recipe selects existing child transport and preserves parent environment,0.75,results/measure-development/minimal-0923-transport-unit.log
+minimal-0943-intake,native inventory intake,refreshed all supplied source-module inventories and native ELF denominator; metadata only; no kernel build or execution claim,19.11642677616328,results/measure-supplied-minimal-0943-20261030
