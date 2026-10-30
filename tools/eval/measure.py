@@ -330,6 +330,11 @@ def measure(config, output, raw, *, completed=None, resume=False):
     snapshot = dict(config, completed_items=completed or [])
     (report/'config.json').write_text(json.dumps(snapshot, indent=2)+'\n')
     (raw/'config.json').write_text(json.dumps(snapshot, indent=2)+'\n')
+    # An interrupted build is still today's attempt. Record it before reading
+    # inputs so resume cannot silently select yesterday's finished report.
+    (report/'result.json').write_text(json.dumps(dict(status='running', stage='inputs',
+        error='', raw=str(raw), completed_items=completed or [],
+        timestamp=datetime.now(timezone.utc).isoformat()), indent=2)+'\n')
     inventory = table(config['definitions'], '\t')
     compiled = compiler_rows(config['census'])
     definition_image = config['native_vmlinux']

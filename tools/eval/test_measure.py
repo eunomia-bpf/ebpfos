@@ -12,6 +12,17 @@ from tools.eval import cli, measure
 
 
 class Measurement(unittest.TestCase):
+    def test_interrupted_input_read_retains_the_attempt_for_resume(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory)
+            with patch.object(measure,'table',side_effect=KeyboardInterrupt):
+                with self.assertRaises(KeyboardInterrupt):
+                    measure.measure(dict(definitions='missing'),p/'today.csv',p/'raw',completed=['A1'])
+            receipt=json.loads((p/'today/result.json').read_text())
+            self.assertEqual(receipt['status'],'running')
+            self.assertEqual(receipt['raw'],str(p/'raw'))
+            self.assertEqual(receipt['completed_items'],['A1'])
+
     def test_original_definitions_exclude_aliases_and_generated_helpers(self):
         definitions = [dict(id='1', function='one'), dict(id='2', function='two')]
         compiled = {name: dict(compiled=True) for name in ('one', 'two', 'gone')}
