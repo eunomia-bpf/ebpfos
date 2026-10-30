@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Per-function compilation units, or complete source closures for diagnostics.
 #include "../native_set/extracted_declarations.h"
+#include "../native_sections.h"
 #include "../component_link/code_dependencies.h"
 #include "../idioms/stock_helper_reads.h"
 #include "llvm/ADT/DenseSet.h"
@@ -108,6 +109,7 @@ int main(int argc, char **argv) {
         // installed, and outside code remains an ordinary unresolved symbol.
         return !isa<Function>(global) || members.contains(global);
       });
+      ebpfos::rememberNativeSections(*module);
       for (Function &function : *module) {
         if (function.isDeclaration()) {
           function.setLinkage(GlobalValue::ExternalLinkage);

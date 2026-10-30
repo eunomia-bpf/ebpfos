@@ -3,6 +3,7 @@
 #include "../componentizer/whole_kernel/trusted_entry.h"
 #include "../componentizer/whole_kernel/btf_function_names.h"
 #include "../componentizer/debug_linkage.h"
+#include "../componentizer/native_sections.h"
 #include "../componentizer/native_import_names.h"
 #include "native_cursor_abi.h"
 #include "native_result_abi.h"
@@ -137,6 +138,13 @@ int main(int argc, char **argv) {
     }
   root = module->getFunction(argv[2]);
   if (providers && !aot::linkSourceImports(*module, *providers->getAsObject(), native)) return 1;
+  // New inputs carry their source attribute through extraction. Older retained
+  // IR can still supply an explicit section before load packaging clears it.
+  for (Function &function : *module)
+    if (!function.isDeclaration() && function.hasSection() && function.getSection() != ".text" &&
+        !function.hasFnAttribute(ebpfos::NativeSection))
+      function.addFnAttr(ebpfos::NativeSection, function.getSection());
+  ebpfos::emitNativeSections(*module);
   // The census has already lowered the body. These changes describe its
   // existing native boundaries; no optimization or source rewrite is run.
   for (Function &function : *module) {

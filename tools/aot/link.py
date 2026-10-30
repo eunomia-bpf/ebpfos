@@ -107,6 +107,14 @@ def link(source, output, record, *, census=None, replacements=None, btf_ids=None
             raise ValueError('AOT manifest has an absent or ambiguous native function: '+name)
         section = next(iter(choices))
         tiers[section] = tier
+    # Placement was recovered before admission repacked functions into BPF
+    # program sections. Apply it to displaced native text as well as new text;
+    # otherwise the merge silently restores the old machine section name.
+    for entry in replacements or []:
+        if entry.get('section'):
+            for _, name, section, _, _ in functions:
+                if name == entry['function']:
+                    image.sections[section].name = entry['section']
     rows = []
     for _, name, section, offset, size in functions:
         if section not in selected:

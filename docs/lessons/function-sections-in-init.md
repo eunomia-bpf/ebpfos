@@ -12,7 +12,8 @@ The first full prepared A2 export also found three compiled bodies sharing
 family in the kernel linker script and modpost's text classification. This
 preserves its existing permission to reference init data; moving those bodies
 to ordinary text would change that meaning. Other grouped native sections
-stay native until their own original classification can be preserved.
+retain their original classification during replacement; grouping does not
+decide a function's tier.
 
 Both readers now accept the same section family. Adding the modpost pattern
 also exhausted its fixed allowlist array, which Clang rejected with an
@@ -40,3 +41,13 @@ body as an alias: `__pi_memset` starts at `+0x340`, while `memset_orig` starts
 at `+0x360`. Grouped `.init.text` has the same extent problem. The
 [A3c report](../../experiments/aot/a3c/analysis.md) keeps this open linker
 class separate from the earlier booted control which omitted those bodies.
+
+The full-configuration SECTION repair retains the LLVM definition's section
+before extraction clears the BPF load section. A function attribute survives
+cloning and ABI changes; non-allocated `.BPF.native_sections` records survive
+the BPF backend, and the AOT collector restores the section before linking.
+Compiler-created helpers inherit their actual source callers' families;
+permanent callers and escaped addresses keep permanent storage. Source IR
+outranks a native ELF placement, and a previous output placement is not source
+metadata. The [SECTION experiment](../../experiments/aot/section/config.json)
+retains the full-link recipe and focused KVM control.

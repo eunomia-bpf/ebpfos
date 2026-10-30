@@ -1,0 +1,17 @@
+case,result,seconds,evidence,detail
+focused-setup,diagnostic failure,,results/section/metadata-first.log,BPF metadata reader initially selected the x86 machine type.
+metadata-cache,diagnostic failure,,results/section/metadata.log,An older shared compiler binary omitted the new metadata records.
+kvm-setup,fixture failure,43.92,results/section/kvm.log,Prepared fixture omitted entries.json; no guest was started.
+kvm-stale-compiler,fixture failure,26.92,results/section/kvm-retry.log,Real JIT export succeeded; assertion found no section records in the stale compiler output.
+metadata-helper-control,diagnostic failure,133.28,results/section/metadata-private.log,"Permanent original fixture needed the retained source attribute, as real extraction provides."
+focused-final,pass,118.42,results/section/focused-private.log,"Extraction, backend records, helper families, source priority, collection and link controls pass."
+kvm-final,pass,123.71,results/section/kvm-private.log,Real KVM JIT export; linked JIT code matches native C in a second KVM guest.
+subsections,pass,117.95,results/section/subsections.log,Explicit subsection spelling survives; existing section/link controls pass.
+source-priority,pass,11.67,results/section/source-priority.log,The original IR overrides an old export placement for every standard lifetime family.
+repository-serial,stopped,,results/section/make-test.log,Stopped the serial run to use parallel execution after shared compiler startup.
+repository-parallel-setup,setup failure,5.93,results/section/make-test-parallel-missing-import.log,CLEANUP removed execution_slots before its last import; rerun after the import removal.
+full-link-old-map,modpost failure,,results/section/full-link.log,Old census IR marks module-lifetime functions init-only; configured native IR instead preserves permanent text. No symbol-specific override.
+refusal-deletion,focused pass,13.44,results/section/refusal-deletion-final-focused.log,Section policy checks and placement-to-native fallback deleted in 9798778456. Full suite previously failed in changed shared tests; rerun queued.
+full-configured-link,pass,,results/section/full-link-configured.log,Complete retained AOT manifest links to bzImage with no modpost mismatch warning.
+full-configured-boot,incomplete,,results/section/full-boot.log,Native BusyBox passes; AOT does not complete. Debug early console reaches CPU/signal initialization with HPET/APIC failures.
+full-configured-boot-debug,incomplete,,results/section/full-boot-debug,Real KVM reaches CPU/FPU initialization before page-fault recursion. Old exports predate already-landed native call-clobber and MMIO width fixes. Entire prepared set is being regenerated.

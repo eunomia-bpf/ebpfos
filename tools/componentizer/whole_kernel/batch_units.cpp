@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Bounded per-function extraction for the whole-image measurement.
 #include "../debug_linkage.h"
+#include "../native_sections.h"
 #include "../native_import_names.h"
 #include "../discarded_result_abi.h"
 #include "../linker_data_aliases.h"
@@ -241,6 +242,7 @@ int main(int argc, char **argv) {
   auto source = lazy ? getLazyIRFileModule(Input, error, context)
                      : parseIRFile(Input, error, context);
   if (!source) { error.print(argv[0], errs()); return 1; }
+  ebpfos::rememberNativeSections(*source);
   if (NativePointerResults) ebpfos::useNativePointerResults(*source);
   ebpfos::resolveLinkerDataAliases(*source, LinkerMap);
   if (Prepare)
@@ -365,6 +367,7 @@ int main(int argc, char **argv) {
     x86_effects::analyzeCpuStorage(*source);
     errs()<<"SOURCE_CALLABLE_REGISTERS functions="
           <<ebpfos::retainSourceCallableRegisters(*source)<<'\n';
+    ebpfos::inheritNativeSections(*source);
     source->setModuleInlineAsm("");
     raw_fd_ostream stream(Out + "/linked.bc", ec);
     if (ec) return 1;

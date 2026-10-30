@@ -60,3 +60,42 @@ def test_source_init_and_direct_caller_lifetime(tmp_path, decoder, escape):
             assert after.sections[new].name.startswith('.init.text.')
         elif entry['function'] == 'helper':
             assert not after.sections[new].name.startswith('.init.text.')
+
+
+@pytest.mark.parametrize('family', ['.init.text', '.exit.text', '.ref.text', '.noinstr.text'])
+def test_source_family_survives_existing_native_definition_and_helper_chain(tmp_path, decoder, family):
+    from tools.aot.link import link
+    def compile(name, body):
+        source, obj = tmp_path/(name+'.c'), tmp_path/(name+'.o')
+        source.write_text(body)
+        subprocess.run(['clang-18', '-O2', '-ffunction-sections',
+                        '-fno-asynchronous-unwind-tables', '-c', source, '-o', obj], check=True)
+        return obj
+    # Model a machine object whose placement differs from its retained source
+    # IR. Both an existing definition and new outlined bodies must be repaired.
+    native = compile('native', 'int root(void) {return 0;} int leaf(void) {return 17;}')
+    definitions = [('root', 'extern int helper(void); int root(void) {return helper();}'),
+                   ('helper', 'extern int helper2(void); int helper(void) {return helper2();}'),
+                   ('helper2', 'extern int leaf(void); int helper2(void) {return leaf();}')]
+    entries = [dict(function=name, object=str(compile(name, body)), tier='trusted',
+                    **({'new': True} if name != 'root' else {})) for name, body in definitions]
+    # An older export can only have its repacked .text section; the retained
+    # original IR still decides the native definition's placement.
+    entries[0]['source_section'] = '.text'
+    placed, decisions = place(entries, native, {'root': family}, decoder, tmp_path/'placed')
+    for entry in placed:
+        assert entry['section'] == family+'.'+entry['function']
+        obj = ELF(entry['object'])
+        _, _, section, _, _ = next(obj.functions())
+        assert obj.sections[section].name == entry['section']
+        assert any(s.name == '.rela'+entry['section'] for s in obj.sections if s.header[1] == 4)
+    linked = tmp_path/'linked.o'
+    link(native, linked, tmp_path/'tiers.csv', replacements=placed)
+    image = ELF(linked)
+    actual = {name:image.sections[section].name for _,name,section,_,_ in image.functions()}
+    for entry in placed:
+        assert actual[entry['function']] == entry['section']
+    check = tmp_path/'check.c'
+    check.write_text('extern int root(void); int main(void) {return root()!=17;}')
+    subprocess.run(['clang-18', '-static', check, linked, '-o', tmp_path/'check'], check=True)
+    subprocess.run([tmp_path/'check'], check=True)

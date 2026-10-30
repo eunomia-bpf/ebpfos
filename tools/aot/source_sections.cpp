@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Recover original section metadata before the BPF admission object repacks it.
 #include "llvm/IR/Function.h"
+#include "../componentizer/native_sections.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/JSON.h"
@@ -16,8 +17,9 @@ int main(int argc, char **argv) {
   llvm::json::Object sections;
   for (llvm::Function &function : *module)
     if (!function.isDeclaration())
-      sections[function.getName()] = function.getSection().empty() ?
-          ".text" : function.getSection();
+      sections[function.getName()] = function.hasFnAttribute(ebpfos::NativeSection) ?
+          function.getFnAttribute(ebpfos::NativeSection).getValueAsString() :
+          function.getSection().empty() ? ".text" : function.getSection();
   std::error_code error;
   llvm::raw_fd_ostream output(argv[2], error);
   if (error) return 1;

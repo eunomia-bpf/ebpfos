@@ -79,7 +79,7 @@ One temporary agent per problem, each stopping when its problem is solved (opera
 | Agent | Problem |
 |---|---|
 | STORAGE | References to kernel globals and statics become relocations; the storage refusal is removed; the AOT image exports symbol addresses for runtime binding |
-| SECTION | Every eBPF body and derived stub keeps its IR section through backend, JIT export and link, so the full configuration links |
+| SECTION | IR sections survive compiler/BPF/JIT export and linking; full configuration links without a new modpost mismatch. Focused KVM passes; refresh old backend outputs before the full image boot. |
 | COMPILER | Inline assembly integration (C6), then remaining compiler failure classes; storage references belong to STORAGE |
 | PCTX | The component path verifies what per-function verification does (program_context first), then the remaining verifier classes |
 | RUNG1 | Configuration ladder A3d, rung 1 then up: every compiled function runs as eBPF from boot and matches native |

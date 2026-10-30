@@ -1,0 +1,100 @@
+{
+  "question": "Do source sections survive LLVM BPF emission, JIT export and the full-configuration AOT link?",
+  "kernel_source": "/workspaces/aotall-inputs/source",
+  "kernel_source_revision": "Retained AOTALL source snapshot without .git; no new source-commit identity is claimed.",
+  "kernel_image": "/workspaces/SECTION-inputs/native.bzImage",
+  "native_object": "/workspaces/SECTION-inputs/native.o",
+  "kernel_config": "/workspaces/SECTION-inputs/kernel.config",
+  "source_sections": "/workspaces/SECTION-inputs/source-sections-final.json",
+  "manifest": "/workspaces/measure-inputs/manifest.json",
+  "placed_manifest": "/workspaces/SECTION-inputs/placed/manifest.json",
+  "build": "/workspaces/SECTION-inputs/build",
+  "export_driver": "/workspaces/aotall-inputs/drivers-detached-all/image_export",
+  "compiler": "Distribution clang-18 and llc-18 (LLVM 18.1.3), source passes built from this checkout",
+  "guest_memory_mib": 2048,
+  "guest_acceleration": "KVM",
+  "raw": "results/section",
+  "coverage": "No measurement or coverage claim; FM owns coverage.",
+  "commands": {
+    "placement": [
+      "python3",
+      "-m",
+      "tools.aot.place_sections",
+      "--manifest",
+      "/workspaces/measure-inputs/manifest.json",
+      "--native",
+      "/workspaces/SECTION-inputs/native.o",
+      "--source-sections",
+      "/workspaces/SECTION-inputs/source-sections-final.json",
+      "--decoder",
+      "/workspaces/measure-inputs/native-insn.so",
+      "--output",
+      "/workspaces/SECTION-inputs/placed"
+    ],
+    "full_link": [
+      "python3",
+      "-m",
+      "tools.aot.build",
+      "--kernel-source",
+      "/workspaces/aotall-inputs/source",
+      "--work",
+      "/workspaces/SECTION-inputs/build",
+      "--inputs",
+      "/workspaces/SECTION-inputs",
+      "--config",
+      "/workspaces/SECTION-inputs/kernel.config",
+      "--manifest",
+      "/workspaces/SECTION-inputs/placed/manifest.json",
+      "--function-pass",
+      "/workspaces/aotall-inputs/compiler/init-sections.so",
+      "--pahole",
+      "/workspaces/v-inputs/l2-bindings/pahole",
+      "--link-only",
+      "--jobs",
+      "2"
+    ],
+    "focused": [
+      "python3",
+      "-m",
+      "pytest",
+      "-q",
+      "--confcutdir=tools/aot",
+      "tools/aot/test_section_metadata.py",
+      "tools/aot/test_census.py",
+      "tools/aot/test_sections.py",
+      "tools/aot/test_export.py"
+    ],
+    "kvm": [
+      "python3",
+      "-m",
+      "pytest",
+      "-q",
+      "--guest",
+      "--kernel-image=/workspaces/SECTION-inputs/native.bzImage",
+      "--guest-results=results/section/kvm-final",
+      "runtime/tests/test_section_metadata_kvm.py"
+    ],
+    "all_tests": [
+      "make",
+      "test",
+      "PYTHON=/var/tmp/section-test-venv/bin/python"
+    ]
+  },
+  "test_environment": {
+    "EBPFOS_TEST_TOOLS": "/var/tmp/section-test-tools",
+    "SECTION_EXPORT_DRIVER": "/workspaces/aotall-inputs/drivers-detached-all/image_export"
+  },
+  "all_tests_environment": {
+    "PYTEST_ADDOPTS": "-n 4"
+  },
+  "test_runner": "pytest 9.2.0 with pytest-xdist 3.8.0 in a temporary environment; repository test selection is unchanged.",
+  "native_ir": [
+    "/workspaces/aotall-inputs/build/vmlinux.o.0.0.preopt.bc",
+    "/workspaces/aotall-inputs/image-v9/native-opt.bc"
+  ],
+  "legacy_ir_sections": "/workspaces/aotbisect-inputs/source-sections.json",
+  "section_map": "Configured native LLVM definitions override the older census section map; that map is retained only for definitions eliminated from native IR.",
+  "boot_config": "/workspaces/SECTION-inputs/boot.json",
+  "refreshed_backend": "/workspaces/compile2-inputs/native-word-memory-codegen",
+  "refreshed_prepared": "/workspaces/SECTION-inputs/reemitted"
+}

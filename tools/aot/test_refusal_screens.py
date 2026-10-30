@@ -81,6 +81,7 @@ def test_collector_retains_bodies_until_the_real_image_link(tmp_path):
     raw = tmp_path/'raw'
     objects = raw/'run/objects'
     objects.mkdir(parents=True)
+    (objects.parent/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
     rows = []
     for ordinal, name in enumerate(('first', 'second')):
         assembly = tmp_path/(name+'.S')
@@ -118,7 +119,14 @@ ret
     plan = tmp_path/'image.tsv'
     plan.write_text('body.o\tp\tfirst\tauto\t-\n')
     files = tmp_path/'files.json'
-    files.write_text(json.dumps({'image.tsv': str(plan), 'body.o': str(body)}))
+    # The export plan consumes BPF compiler input; the collected bodies above
+    # are x86 JIT output. Keep both real ELF architectures in the fixture.
+    bpf_source = tmp_path/'input.bpf.c'
+    bpf_source.write_text('__attribute__((section("syscall"))) int p(void *ctx){return 0;}')
+    bpf_input = tmp_path/'input.bpf.o'
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-c',
+                    bpf_source, '-o', bpf_input], check=True)
+    files.write_text(json.dumps({'image.tsv': str(plan), 'body.o': str(bpf_input)}))
     config = tmp_path/'config'
     config.write_text('')
     joined = tmp_path/'joined'

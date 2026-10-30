@@ -35,6 +35,13 @@ and whole-image LTO. Use it with `-ffunction-sections`; linker families keep
 the original init/exit lifetime and noinstr, scheduler and entry placement.
 The full Kbuild objtool pass retains its section classification and checks.
 
+Extraction retains the native LLVM section in `ebpfos.native.section` before
+the BPF load sections are assigned. Packaging emits non-allocated
+`.BPF.native_sections` records for the BPF backend. The export collector reads
+those records per input program, including derived helpers, and restores each
+native section before linking. `place_sections.py` also supports retained
+older objects using their original source IR and actual helper callers.
+
 `ld.py` wraps the relocatable `vmlinux.o` link, before the kernel's existing
 objtool command. Set `AOTLINK_CONFIG` to a JSON file naming `native_object`,
 `tiers_csv` and `counts_json`, and pass its absolute path as Kbuild's `LD`.

@@ -11,6 +11,7 @@ import time
 
 from tools.aot.elf import ELF
 from tools.aot.jit import finish
+from tools.aot.sections import load_sections
 from tools.kvm_guest import guest, wait_for_guest_memory
 
 
@@ -28,7 +29,7 @@ def source_layout(source_config, image_config):
                          ', '.join(changed[:20]))
 
 
-def collect(raw, output, native, tool, config, sites=None, constant_pools=None):
+def collect(raw, output, native, tool, config, sites=None, constant_pools=None, sections=None):
     output.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader(io.StringIO(gzip.decompress(
         (raw/'run/objects/objects.csv.gz').read_bytes()).decode())))
@@ -77,9 +78,16 @@ def collect(raw, output, native, tool, config, sites=None, constant_pools=None):
             source = output/('raw-'+destination.name)
             source.write_bytes(gzip.decompress((raw/'run/objects'/(row['file']+'.gz')).read_bytes()))
             native_section = image.sections[selected].name if selected is not None else '.text.'+name
+            source_section = (sections or {}).get(row['program'], {}).get(name)
+            if source_section is not None:
+                from tools.aot.place_sections import body_section
+                native_section = body_section(source_section, name)
             finish(source, destination, mapped, section=native_section)
             if not reason:
                 entry = dict(function=name, object=str(destination.resolve()), tier=tier)
+                if source_section is not None:
+                    entry['section'] = native_section
+                    entry['source_section'] = source_section
                 if row['program'] in constant_pools:
                     entry['data'] = constant_pools[row['program']]
                 if choices:
@@ -149,7 +157,8 @@ def main():
     before = time.monotonic()
     manifest = collect(args.run, args.output, args.native, args.objtool, args.config,
                        json.loads(args.sites.read_text()) if args.sites else None,
-                       json.loads(args.constant_pools.read_text()) if args.constant_pools else None)
+                       json.loads(args.constant_pools.read_text()) if args.constant_pools else None,
+                       load_sections(json.loads(args.files.read_text())))
     timing['finish_seconds'] = time.monotonic() - before
     (args.run/'timing.json').write_text(json.dumps(timing, indent=2)+'\n')
     print(json.dumps(dict(objects=len(manifest), manifest=str(args.output/'manifest.json'))))

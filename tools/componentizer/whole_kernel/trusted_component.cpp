@@ -3,6 +3,7 @@
 // keep their original ABI and bind to the native entry, not a per-call adapter.
 #include "../native_set/native_entry_convention.h"
 #include "../debug_linkage.h"
+#include "../native_sections.h"
 #include "../native_import_names.h"
 #include "../component_link/parameter_debug.h"
 #include "../component_link/value_debug.h"
@@ -56,6 +57,7 @@ public:
 };
 
 static int extractComponent(Module *source, const json::Object *component, StringRef outputPath) {
+  ebpfos::rememberNativeSections(*source);
   std::set<std::string> members, entries;
   for (auto key : {"members", "entry_points"}) {
     auto *names = component->getArray(key);if (!names) return 2;

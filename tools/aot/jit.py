@@ -23,6 +23,9 @@ def finish(source, output, sites=(), *, section=None, binding=None):
     if section is not None:
         # Keep the original lifetime and native section classification.
         image.sections[text].name = section
+        for relocation in image.sections:
+            if relocation.header[1] in (4, 9) and relocation.header[7] == text:
+                relocation.name = ('.rela' if relocation.header[1] == 4 else '.rel')+section
     if binding is not None:
         image.symbols[symbol][1] = (binding << 4) | 2
     offsets_section = next(s for s in image.sections if s.name == '.bpf.aot.offsets')

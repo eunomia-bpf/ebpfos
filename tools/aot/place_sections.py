@@ -1,7 +1,7 @@
-"""Restore init/ref lifetime metadata for definitions absent from native text.
+"""Restore source section placement for AOT definitions and derived helpers.
 
 Original C definitions retain their original source sections. New outlined
-helpers inherit init/ref lifetime from actual direct callers. Unreferenced
+helpers inherit section families from actual direct callers. Unreferenced
 compiler helpers have no permanent entry; address-taking or permanent callers
 keep a helper permanent. Export contexts are not runtime references.
 No instruction or call-path adapter is generated.
@@ -16,10 +16,9 @@ from tools.aot.x86 import branch_relocations
 
 
 def lifetime(section):
-    if section.startswith('.init.text'):
-        return 'init'
-    if section.startswith('.ref.text'):
-        return 'ref'
+    for family in ('init', 'exit', 'ref', 'noinstr'):
+        if section == '.'+family+'.text' or section.startswith('.'+family+'.text.'):
+            return family
     return 'permanent'
 
 
@@ -32,13 +31,29 @@ def closure(seeds, graph):
     return result
 
 
+def body_section(original, name):
+    # Split only the standard grouped text sections. Explicit subsections and
+    # custom sections retain their exact IR spelling, including hot/cold or
+    # other placement within a family.
+    families = ('.init.text.nofill', '.init.text', '.exit.text', '.ref.text',
+                '.noinstr.text', '.sched.text', '.spinlock.text', '.cpuidle.text',
+                '.entry.text', '.irqentry.text', '.softirqentry.text', '.text')
+    return original+'.'+name if original in families else original
+
+
 def place(entries, native, source_sections, decoder, output):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     image = ELF(native)
-    known = dict(source_sections)
-    known.update({name: image.sections[section].name for _, name, section, _, _ in image.functions()})
-    helpers = {e['function'] for e in entries if e.get('new') and e['function'] not in known}
+    known = {name: image.sections[section].name
+             for _, name, section, _, _ in image.functions()}
+    # The native ELF is a fallback for assembly and inputs without retained IR.
+    # It cannot override the section on the original LLVM definition.
+    # Fresh exports carry the compiler's section through the BPF object.
+    # The source map and native ELF support retained, older inputs only.
+    known.update({e['function']: e['source_section'] for e in entries if e.get('source_section')})
+    known.update(source_sections)
+    helpers = {e['function'] for e in entries if e['function'] not in known}
     graph, address_taken = {}, set()
     objects = {}
     for entry in entries:
@@ -76,29 +91,44 @@ def place(entries, native, source_sections, decoder, output):
     permanent = closure(permanent, graph)
     init = {name for name in graph if name in known and lifetime(known[name]) == 'init'}
     init = closure(init, graph)-permanent
+    extra = {}
+    for family in ('exit', 'noinstr'):
+        seeds = {name for name in graph if name in known and lifetime(known[name]) == family}
+        extra[family] = closure(seeds, graph)-permanent
     ref = {name for name in graph if name in known and lifetime(known[name]) == 'ref'}
     ref = closure(ref, graph)-permanent
     # A compiler-created helper is not an original Linux entry point. If no
     # permanent caller or escaped address reaches it, boot-only lifetime is
     # sufficient even when it was exported unused beside a permanent root.
-    init |= helpers-permanent-ref
+    init |= helpers-permanent-ref-set().union(*extra.values())
     placed, decisions = [], []
     for index, original in enumerate(entries):
         entry = original.copy()
         name = entry['function']
-        if entry.get('new'):
-            kind = lifetime(known[name]) if name in known else 'ref' if name in ref else 'init' if name in init else 'permanent'
-            if kind in ('init', 'ref'):
-                obj = objects[name]
-                _, _, section, _, _ = next(f for f in obj.functions() if f[1] == name)
-                old = obj.sections[section].name
-                obj.sections[section].name = '.'+kind+'.text.'+name
-                destination = output/f'placed-{index}.o'
-                obj.write(destination)
-                entry['object'] = str(destination.resolve())
-                decisions.append(dict(function=name, old_section=old,
-                    new_section=obj.sections[section].name,
-                    basis='source IR section' if name in known else 'direct-call closure; no permanent reference'))
+        # Every exported body is placed, including a native symbol which was
+        # originally grouped or placed differently by its machine compiler.
+        kind = lifetime(known[name]) if name in known else ('ref' if name in ref else
+            'noinstr' if name in extra['noinstr'] else 'exit' if name in extra['exit'] else
+            'init' if name in init else 'permanent')
+        obj = objects[name]
+        _, _, section, _, _ = next(f for f in obj.functions() if f[1] == name)
+        old = obj.sections[section].name
+        if name in known:
+            target = body_section(known[name], name)
+        else:
+            target = '.'+kind+'.text.'+name if kind != 'permanent' else '.text.'+name
+        entry['section'] = target
+        if target != old:
+            obj.sections[section].name = target
+            for relocation in obj.sections:
+                if relocation.header[1] in (4, 9) and relocation.header[7] == section:
+                    relocation.name = ('.rela' if relocation.header[1] == 4 else '.rel')+target
+            destination = output/f'placed-{index}.o'
+            obj.write(destination)
+            entry['object'] = str(destination.resolve())
+            decisions.append(dict(function=name, old_section=old, new_section=target,
+                basis='source IR section' if name in source_sections else
+                      'native section' if name in known else 'derived helper direct-call closure'))
         placed.append(entry)
     return placed, decisions
 
@@ -109,8 +139,6 @@ def main():
         parser.add_argument('--'+name, type=Path, required=True)
     args = parser.parse_args()
     sections = json.loads(args.source_sections.read_text())
-    native = ELF(args.native)
-    sections.update({name: native.sections[section].name for _, name, section, _, _ in native.functions()})
     entries, decisions = place(json.loads(args.manifest.read_text()), args.native, sections,
         args.decoder, args.output)
     (args.output/'manifest.json').write_text(json.dumps(entries, indent=2)+'\n')

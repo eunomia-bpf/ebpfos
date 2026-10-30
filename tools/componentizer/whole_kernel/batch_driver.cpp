@@ -3,6 +3,7 @@
 // The verifier checks its body independently using the emitted BTF prototype.
 #include "../btf_image.h"
 #include "../program_storage.h"
+#include "../native_sections.h"
 #include "btf_function_names.h"
 #include "trusted_entry.h"
 #include "trusted_field_inputs.h"
@@ -823,6 +824,7 @@ int main(int argc, char **argv) {
       outs() << f.getName() << '\t' << (f.getSubprogram() ? f.getSubprogram()->getName() : f.getName()) << '\n';
     return 0;
   }
+  ebpfos::rememberNativeSections(*m);
   if (!Inspect && ((Entry.empty() && EntryList.empty()) || (!TrustedEntry && Btf.empty()))) { errs() << "entry and btf required\n"; return 1; }
   if (TrustedEntry && (NativeFileInput || NativeEntryContracts || PublishedContracts)) {
     errs() << "trusted entry does not construct verifier test contracts\n";return 1;
@@ -955,6 +957,7 @@ int main(int argc, char **argv) {
       function.setVisibility(GlobalValue::DefaultVisibility);
       ebpfos::normalizeDebugLinkage(function);
     }
+  ebpfos::emitNativeSections(*m);
   if (verifyModule(*m, &errs())) return 1;
   std::error_code ec; raw_fd_ostream out(Out, ec);
   if (ec) return 1;
