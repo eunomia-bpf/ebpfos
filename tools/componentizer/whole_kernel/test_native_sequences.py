@@ -19,12 +19,6 @@ HEADER = struct.Struct('<IIHH7I4H4I')
      'x87 outputs need fixed stack registers'),
     ('', 'i64', '%v = call double asm sideeffect "fld $1", "={st},{st(1)}"(double 1.0)\n ret i64 0',
      'x87 stack inputs and outputs must be contiguous'),
-    ('declare ptr @llvm.frameaddress.p0(i32 immarg)', 'ptr',
-     '%frame = call ptr @llvm.frameaddress.p0(i32 1)\n ret ptr %frame',
-     'unimplemented opcode:'),
-    ('declare ptr @llvm.returnaddress(i32 immarg)', 'ptr',
-     '%address = call ptr @llvm.returnaddress(i32 0)\n ret ptr %address',
-     'unimplemented opcode:'),
     ('declare i64 @llvm.read_register.i64(metadata)\n!0 = !{!"unmapped"}', 'i64',
      '%stack = call i64 @llvm.read_register.i64(metadata !0)\n ret i64 %stack',
      'Named registers not implemented for this target'),
@@ -101,6 +95,31 @@ define i{width} @inline_read() {{
     else:
         assert any(op == move and regs & 15 == register
                    for op, regs, off, imm in functions['write_reg'])
+
+
+@pytest.mark.parametrize('intrinsic', ['frameaddress.p0', 'returnaddress'])
+@pytest.mark.parametrize('depth', [0, 1, 3])
+def test_native_frame_intrinsics(tmp_path, intrinsic, depth):
+    compiler = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
+    if not compiler:
+        pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN to the C6 LLVM BPF target')
+    source, output = tmp_path/'frame.ll', tmp_path/'frame.o'
+    source.write_text(f'''target triple = "bpf"
+target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
+declare ptr @llvm.{intrinsic}(i32 immarg)
+define ptr @snapshot() {{
+ %address = call ptr @llvm.{intrinsic}(i32 {depth})
+ ret ptr %address
+}}
+''')
+    subprocess.run([compiler, source, '-o', output], check=True)
+    image = ELF(output, machine=247)
+    _, _, section, start, size = next(image.functions())
+    code = list(struct.iter_unpack('<BBhi', image.sections[section].data[start:start+size]))
+    # The incoming native frame must stay distinct from an aligned local base.
+    assert any(op in (0xbf, 0x79) and regs >> 4 == 14 for op, regs, _, _ in code)
+    offsets = [offset for op, _, offset, _ in code if op == 0x79]
+    assert offsets == [0] * depth + ([8] if intrinsic == 'returnaddress' else [])
 
 
 def compile_fixture(tmp_path, source=None):

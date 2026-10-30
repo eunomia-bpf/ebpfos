@@ -1,0 +1,651 @@
+utc,test,observation,raw
+2026-10-30T15:32:08.505754+00:00,native comparison,normal name=accumulator_choice rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505782+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505789+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505795+00:00,native comparison,load name=accumulator_choice fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505800+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505805+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505808+00:00,native comparison,compare name=accumulator_choice input=0 enabled=0 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505813+00:00,native comparison,compare name=accumulator_choice input=1 enabled=0 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505818+00:00,native comparison,compare name=accumulator_choice input=19 enabled=0 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505822+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=0 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505827+00:00,native comparison,compare name=accumulator_choice input=0 enabled=1 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505831+00:00,native comparison,compare name=accumulator_choice input=1 enabled=1 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505837+00:00,native comparison,compare name=accumulator_choice input=19 enabled=1 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505841+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=1 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505846+00:00,native comparison,normal name=aligned_frame rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505850+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505855+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505858+00:00,native comparison,load name=aligned_frame fd=6 frame=64 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505878+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505883+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505886+00:00,native comparison,compare name=aligned_frame input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505891+00:00,native comparison,compare name=aligned_frame input=1 enabled=0 native=1073741889 actual=1073741889 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505895+00:00,native comparison,compare name=aligned_frame input=19 enabled=0 native=1073741921 actual=1073741921 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505903+00:00,native comparison,compare name=aligned_frame input=1024 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505907+00:00,native comparison,compare name=aligned_frame input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505912+00:00,native comparison,compare name=aligned_frame input=1 enabled=1 native=1073741889 actual=1073741889 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505916+00:00,native comparison,compare name=aligned_frame input=19 enabled=1 native=1073741921 actual=1073741921 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505921+00:00,native comparison,compare name=aligned_frame input=1024 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505925+00:00,native comparison,normal name=alignstack rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505930+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505945+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505948+00:00,native comparison,load name=alignstack fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505953+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505957+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505960+00:00,native comparison,compare name=alignstack input=0 enabled=0 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505966+00:00,native comparison,compare name=alignstack input=1 enabled=0 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505971+00:00,native comparison,compare name=alignstack input=19 enabled=0 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505975+00:00,native comparison,compare name=alignstack input=1024 enabled=0 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505980+00:00,native comparison,compare name=alignstack input=0 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505984+00:00,native comparison,compare name=alignstack input=1 enabled=1 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505988+00:00,native comparison,compare name=alignstack input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505992+00:00,native comparison,compare name=alignstack input=1024 enabled=1 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.505997+00:00,native comparison,normal name=alternative rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506002+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506006+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506009+00:00,native comparison,load name=alternative fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506014+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506018+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506051+00:00,native comparison,compare name=alternative input=0 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506057+00:00,native comparison,compare name=alternative input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506061+00:00,native comparison,compare name=alternative input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506066+00:00,native comparison,compare name=alternative input=1024 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506070+00:00,native comparison,compare name=alternative input=0 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506075+00:00,native comparison,compare name=alternative input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506079+00:00,native comparison,compare name=alternative input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506084+00:00,native comparison,compare name=alternative input=1024 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506089+00:00,native comparison,normal name=atomic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506094+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506098+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506101+00:00,native comparison,load name=atomic fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506106+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506110+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506113+00:00,native comparison,compare name=atomic input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506117+00:00,native comparison,compare name=atomic input=1 enabled=0 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506122+00:00,native comparison,compare name=atomic input=19 enabled=0 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506126+00:00,native comparison,compare name=atomic input=1024 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506131+00:00,native comparison,compare name=atomic input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506135+00:00,native comparison,compare name=atomic input=1 enabled=1 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506139+00:00,native comparison,compare name=atomic input=19 enabled=1 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506144+00:00,native comparison,compare name=atomic input=1024 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506150+00:00,native comparison,normal name=barrier rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506155+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506159+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506163+00:00,native comparison,load name=barrier fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506167+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506171+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506174+00:00,native comparison,compare name=barrier input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506178+00:00,native comparison,compare name=barrier input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506183+00:00,native comparison,compare name=barrier input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506187+00:00,native comparison,compare name=barrier input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506191+00:00,native comparison,compare name=barrier input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506196+00:00,native comparison,compare name=barrier input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506200+00:00,native comparison,compare name=barrier input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506204+00:00,native comparison,compare name=barrier input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506208+00:00,native comparison,normal name=binding rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506213+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506219+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506222+00:00,native comparison,load name=binding fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506226+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506230+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506234+00:00,native comparison,compare name=binding input=0 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506238+00:00,native comparison,compare name=binding input=1 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506242+00:00,native comparison,compare name=binding input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506246+00:00,native comparison,compare name=binding input=1024 enabled=0 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506250+00:00,native comparison,compare name=binding input=0 enabled=1 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506254+00:00,native comparison,compare name=binding input=1 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506258+00:00,native comparison,compare name=binding input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506272+00:00,native comparison,compare name=binding input=1024 enabled=1 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506277+00:00,native comparison,normal name=constraint_columns rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506281+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506286+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506289+00:00,native comparison,load name=constraint_columns fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506293+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506298+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506301+00:00,native comparison,compare name=constraint_columns input=0 enabled=0 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506306+00:00,native comparison,compare name=constraint_columns input=1 enabled=0 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506310+00:00,native comparison,compare name=constraint_columns input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506314+00:00,native comparison,compare name=constraint_columns input=1024 enabled=0 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506319+00:00,native comparison,compare name=constraint_columns input=0 enabled=1 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506323+00:00,native comparison,compare name=constraint_columns input=1 enabled=1 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506327+00:00,native comparison,compare name=constraint_columns input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506331+00:00,native comparison,compare name=constraint_columns input=1024 enabled=1 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506336+00:00,native comparison,normal name=cpuid rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506340+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506344+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506347+00:00,native comparison,load name=cpuid fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506351+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506356+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506359+00:00,native comparison,compare name=cpuid input=0 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506363+00:00,native comparison,compare name=cpuid input=1 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506367+00:00,native comparison,compare name=cpuid input=19 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506372+00:00,native comparison,compare name=cpuid input=1024 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506376+00:00,native comparison,compare name=cpuid input=0 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506380+00:00,native comparison,compare name=cpuid input=1 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506384+00:00,native comparison,compare name=cpuid input=19 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506392+00:00,native comparison,compare name=cpuid input=1024 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506396+00:00,native comparison,normal name=double_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506401+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506405+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506408+00:00,native comparison,load name=double_operands fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506412+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506416+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506419+00:00,native comparison,compare name=double_operands input=0 enabled=0 native=2701668720 actual=2701668720 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506424+00:00,native comparison,compare name=double_operands input=1 enabled=0 native=2701668721 actual=2701668721 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506428+00:00,native comparison,compare name=double_operands input=19 enabled=0 native=2701668707 actual=2701668707 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506432+00:00,native comparison,compare name=double_operands input=1024 enabled=0 native=2701669744 actual=2701669744 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506437+00:00,native comparison,compare name=double_operands input=0 enabled=1 native=2701668720 actual=2701668720 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506441+00:00,native comparison,compare name=double_operands input=1 enabled=1 native=2701668721 actual=2701668721 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506446+00:00,native comparison,compare name=double_operands input=19 enabled=1 native=2701668707 actual=2701668707 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506450+00:00,native comparison,compare name=double_operands input=1024 enabled=1 native=2701669744 actual=2701669744 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506454+00:00,native comparison,normal name=exception rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506459+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506463+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506466+00:00,native comparison,load name=exception fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506478+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506482+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506485+00:00,native comparison,compare name=exception input=0 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506490+00:00,native comparison,compare name=exception input=1 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506494+00:00,native comparison,compare name=exception input=19 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506498+00:00,native comparison,compare name=exception input=1024 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506503+00:00,native comparison,compare name=exception input=0 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506507+00:00,native comparison,compare name=exception input=1 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506511+00:00,native comparison,compare name=exception input=19 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506516+00:00,native comparison,compare name=exception input=1024 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506520+00:00,native comparison,normal name=fixed_high_aliases rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506525+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506529+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506532+00:00,native comparison,load name=fixed_high_aliases fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506536+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506540+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506543+00:00,native comparison,compare name=fixed_high_aliases input=0 enabled=0 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506548+00:00,native comparison,compare name=fixed_high_aliases input=1 enabled=0 native=1275594244 actual=1275594244 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506552+00:00,native comparison,compare name=fixed_high_aliases input=19 enabled=0 native=1578768406 actual=1578768406 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506557+00:00,native comparison,compare name=fixed_high_aliases input=1024 enabled=0 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506561+00:00,native comparison,compare name=fixed_high_aliases input=0 enabled=1 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506565+00:00,native comparison,compare name=fixed_high_aliases input=1 enabled=1 native=1275594244 actual=1275594244 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506570+00:00,native comparison,compare name=fixed_high_aliases input=19 enabled=1 native=1578768406 actual=1578768406 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506574+00:00,native comparison,compare name=fixed_high_aliases input=1024 enabled=1 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506579+00:00,native comparison,normal name=flag_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506583+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506587+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506590+00:00,native comparison,load name=flag_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506594+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506599+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506602+00:00,native comparison,compare name=flag_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506606+00:00,native comparison,compare name=flag_goto input=1 enabled=0 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506610+00:00,native comparison,compare name=flag_goto input=19 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506614+00:00,native comparison,compare name=flag_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506618+00:00,native comparison,compare name=flag_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506622+00:00,native comparison,compare name=flag_goto input=1 enabled=1 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506627+00:00,native comparison,compare name=flag_goto input=19 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506631+00:00,native comparison,compare name=flag_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506635+00:00,native comparison,normal name=float_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506639+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506644+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506647+00:00,native comparison,load name=float_operands fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506651+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506655+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506658+00:00,native comparison,compare name=float_operands input=0 enabled=0 native=1877482242 actual=1877482242 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506662+00:00,native comparison,compare name=float_operands input=1 enabled=0 native=1877482243 actual=1877482243 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506667+00:00,native comparison,compare name=float_operands input=19 enabled=0 native=1877482257 actual=1877482257 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506679+00:00,native comparison,compare name=float_operands input=1024 enabled=0 native=1877483266 actual=1877483266 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506684+00:00,native comparison,compare name=float_operands input=0 enabled=1 native=1877482242 actual=1877482242 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506688+00:00,native comparison,compare name=float_operands input=1 enabled=1 native=1877482243 actual=1877482243 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506693+00:00,native comparison,compare name=float_operands input=19 enabled=1 native=1877482257 actual=1877482257 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506697+00:00,native comparison,compare name=float_operands input=1024 enabled=1 native=1877483266 actual=1877483266 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506702+00:00,native comparison,normal name=frame_addresses rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506706+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506710+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506714+00:00,native comparison,load name=frame_addresses fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506718+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506722+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506725+00:00,native comparison,compare name=frame_addresses input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506729+00:00,native comparison,compare name=frame_addresses input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506733+00:00,native comparison,compare name=frame_addresses input=19 enabled=0 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506737+00:00,native comparison,compare name=frame_addresses input=1024 enabled=0 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506742+00:00,native comparison,compare name=frame_addresses input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506746+00:00,native comparison,compare name=frame_addresses input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506750+00:00,native comparison,compare name=frame_addresses input=19 enabled=1 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506754+00:00,native comparison,compare name=frame_addresses input=1024 enabled=1 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506759+00:00,native comparison,normal name=full_register_name rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506763+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506767+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506770+00:00,native comparison,load name=full_register_name fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506774+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506779+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506782+00:00,native comparison,compare name=full_register_name input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506786+00:00,native comparison,compare name=full_register_name input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506790+00:00,native comparison,compare name=full_register_name input=19 enabled=0 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506794+00:00,native comparison,compare name=full_register_name input=1024 enabled=0 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506799+00:00,native comparison,compare name=full_register_name input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506803+00:00,native comparison,compare name=full_register_name input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506807+00:00,native comparison,compare name=full_register_name input=19 enabled=1 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506811+00:00,native comparison,compare name=full_register_name input=1024 enabled=1 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506816+00:00,native comparison,normal name=high_byte rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506820+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506824+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506827+00:00,native comparison,load name=high_byte fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506831+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506835+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506839+00:00,native comparison,compare name=high_byte input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506843+00:00,native comparison,compare name=high_byte input=1 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506847+00:00,native comparison,compare name=high_byte input=19 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506851+00:00,native comparison,compare name=high_byte input=1024 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506855+00:00,native comparison,compare name=high_byte input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506859+00:00,native comparison,compare name=high_byte input=1 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506906+00:00,native comparison,compare name=high_byte input=19 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506911+00:00,native comparison,compare name=high_byte input=1024 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506926+00:00,native comparison,normal name=indirect_call rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506940+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506944+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506947+00:00,native comparison,load name=indirect_call fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506951+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506955+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506959+00:00,native comparison,compare name=indirect_call input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506963+00:00,native comparison,compare name=indirect_call input=1 enabled=0 native=90 actual=90 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506967+00:00,native comparison,compare name=indirect_call input=19 enabled=0 native=72 actual=72 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506971+00:00,native comparison,compare name=indirect_call input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506975+00:00,native comparison,compare name=indirect_call input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506980+00:00,native comparison,compare name=indirect_call input=1 enabled=1 native=90 actual=90 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506984+00:00,native comparison,compare name=indirect_call input=19 enabled=1 native=72 actual=72 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506988+00:00,native comparison,compare name=indirect_call input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506992+00:00,native comparison,normal name=irq rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.506997+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507001+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507004+00:00,native comparison,load name=irq fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507008+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507012+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507015+00:00,native comparison,compare name=irq input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507019+00:00,native comparison,compare name=irq input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507023+00:00,native comparison,compare name=irq input=19 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507027+00:00,native comparison,compare name=irq input=1024 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507031+00:00,native comparison,compare name=irq input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507035+00:00,native comparison,compare name=irq input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507039+00:00,native comparison,compare name=irq input=19 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507043+00:00,native comparison,compare name=irq input=1024 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507047+00:00,native comparison,normal name=legacy_registers rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507052+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507056+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507059+00:00,native comparison,load name=legacy_registers fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507063+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507067+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507070+00:00,native comparison,compare name=legacy_registers input=0 enabled=0 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507074+00:00,native comparison,compare name=legacy_registers input=1 enabled=0 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507078+00:00,native comparison,compare name=legacy_registers input=19 enabled=0 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507083+00:00,native comparison,compare name=legacy_registers input=1024 enabled=0 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507087+00:00,native comparison,compare name=legacy_registers input=0 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507091+00:00,native comparison,compare name=legacy_registers input=1 enabled=1 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507095+00:00,native comparison,compare name=legacy_registers input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507099+00:00,native comparison,compare name=legacy_registers input=1024 enabled=1 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507104+00:00,native comparison,normal name=memory_high rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507108+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507112+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507115+00:00,native comparison,load name=memory_high fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507119+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507123+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507126+00:00,native comparison,compare name=memory_high input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507138+00:00,native comparison,compare name=memory_high input=1 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507142+00:00,native comparison,compare name=memory_high input=19 enabled=0 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507146+00:00,native comparison,compare name=memory_high input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507150+00:00,native comparison,compare name=memory_high input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507154+00:00,native comparison,compare name=memory_high input=1 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507158+00:00,native comparison,compare name=memory_high input=19 enabled=1 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507162+00:00,native comparison,compare name=memory_high input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507166+00:00,native comparison,normal name=modifier_fallback rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507171+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507175+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507178+00:00,native comparison,load name=modifier_fallback fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507182+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507186+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507189+00:00,native comparison,compare name=modifier_fallback input=0 enabled=0 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507193+00:00,native comparison,compare name=modifier_fallback input=1 enabled=0 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507197+00:00,native comparison,compare name=modifier_fallback input=19 enabled=0 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507201+00:00,native comparison,compare name=modifier_fallback input=1024 enabled=0 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507205+00:00,native comparison,compare name=modifier_fallback input=0 enabled=1 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507209+00:00,native comparison,compare name=modifier_fallback input=1 enabled=1 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507213+00:00,native comparison,compare name=modifier_fallback input=19 enabled=1 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507217+00:00,native comparison,compare name=modifier_fallback input=1024 enabled=1 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507221+00:00,native comparison,normal name=msr rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507225+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507229+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507232+00:00,native comparison,load name=msr fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507236+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507240+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507243+00:00,native comparison,compare name=msr input=0 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507247+00:00,native comparison,compare name=msr input=1 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507251+00:00,native comparison,compare name=msr input=19 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507255+00:00,native comparison,compare name=msr input=1024 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507259+00:00,native comparison,compare name=msr input=0 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507262+00:00,native comparison,compare name=msr input=1 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507266+00:00,native comparison,compare name=msr input=19 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507270+00:00,native comparison,compare name=msr input=1024 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507274+00:00,native comparison,normal name=named_registers rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507278+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507282+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507285+00:00,native comparison,load name=named_registers fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507289+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507293+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507296+00:00,native comparison,compare name=named_registers input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507300+00:00,native comparison,compare name=named_registers input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507304+00:00,native comparison,compare name=named_registers input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507308+00:00,native comparison,compare name=named_registers input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507312+00:00,native comparison,compare name=named_registers input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507316+00:00,native comparison,compare name=named_registers input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507320+00:00,native comparison,compare name=named_registers input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507332+00:00,native comparison,compare name=named_registers input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507336+00:00,native comparison,normal name=register_map rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507340+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507344+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507348+00:00,native comparison,load name=register_map fd=6 frame=8 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507351+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507355+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507358+00:00,native comparison,compare name=register_map input=0 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507362+00:00,native comparison,compare name=register_map input=1 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507367+00:00,native comparison,compare name=register_map input=19 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507371+00:00,native comparison,compare name=register_map input=1024 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507375+00:00,native comparison,compare name=register_map input=0 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507379+00:00,native comparison,compare name=register_map input=1 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507383+00:00,native comparison,compare name=register_map input=19 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507387+00:00,native comparison,compare name=register_map input=1024 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507391+00:00,native comparison,normal name=scratch_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507395+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507399+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507402+00:00,native comparison,load name=scratch_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507406+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507410+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507413+00:00,native comparison,compare name=scratch_goto input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507417+00:00,native comparison,compare name=scratch_goto input=1 enabled=0 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507421+00:00,native comparison,compare name=scratch_goto input=19 enabled=0 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507425+00:00,native comparison,compare name=scratch_goto input=1024 enabled=0 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507429+00:00,native comparison,compare name=scratch_goto input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507433+00:00,native comparison,compare name=scratch_goto input=1 enabled=1 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507437+00:00,native comparison,compare name=scratch_goto input=19 enabled=1 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507441+00:00,native comparison,compare name=scratch_goto input=1024 enabled=1 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507445+00:00,native comparison,normal name=sections rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507449+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507453+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507456+00:00,native comparison,load name=sections fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507460+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507464+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507467+00:00,native comparison,compare name=sections input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507471+00:00,native comparison,compare name=sections input=1 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507475+00:00,native comparison,compare name=sections input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507479+00:00,native comparison,compare name=sections input=1024 enabled=0 native=1028 actual=1028 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507483+00:00,native comparison,compare name=sections input=0 enabled=1 native=5 actual=5 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507487+00:00,native comparison,compare name=sections input=1 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507490+00:00,native comparison,compare name=sections input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507494+00:00,native comparison,compare name=sections input=1024 enabled=1 native=1032 actual=1032 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507498+00:00,native comparison,normal name=static_key rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507503+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507507+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507510+00:00,native comparison,load name=static_key fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507513+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507517+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507533+00:00,native comparison,compare name=static_key input=0 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507537+00:00,native comparison,compare name=static_key input=1 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507541+00:00,native comparison,compare name=static_key input=19 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507545+00:00,native comparison,compare name=static_key input=1024 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507549+00:00,native comparison,compare name=static_key input=0 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507553+00:00,native comparison,compare name=static_key input=1 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507557+00:00,native comparison,compare name=static_key input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507561+00:00,native comparison,compare name=static_key input=1024 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507565+00:00,native comparison,normal name=vector_bytes rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507569+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507573+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507576+00:00,native comparison,load name=vector_bytes fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507580+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507584+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507587+00:00,native comparison,compare name=vector_bytes input=0 enabled=0 native=135227487 actual=135227487 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507591+00:00,native comparison,compare name=vector_bytes input=1 enabled=0 native=135227484 actual=135227484 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507595+00:00,native comparison,compare name=vector_bytes input=19 enabled=0 native=135227470 actual=135227470 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507599+00:00,native comparison,compare name=vector_bytes input=1024 enabled=0 native=135228511 actual=135228511 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507604+00:00,native comparison,compare name=vector_bytes input=0 enabled=1 native=135227487 actual=135227487 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507608+00:00,native comparison,compare name=vector_bytes input=1 enabled=1 native=135227484 actual=135227484 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507612+00:00,native comparison,compare name=vector_bytes input=19 enabled=1 native=135227470 actual=135227470 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507616+00:00,native comparison,compare name=vector_bytes input=1024 enabled=1 native=135228511 actual=135228511 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507620+00:00,native comparison,normal name=vector_clobber rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507624+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507628+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507631+00:00,native comparison,load name=vector_clobber fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507635+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507639+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507642+00:00,native comparison,compare name=vector_clobber input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507646+00:00,native comparison,compare name=vector_clobber input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507650+00:00,native comparison,compare name=vector_clobber input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507654+00:00,native comparison,compare name=vector_clobber input=1024 enabled=0 native=7168 actual=7168 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507658+00:00,native comparison,compare name=vector_clobber input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507662+00:00,native comparison,compare name=vector_clobber input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507666+00:00,native comparison,compare name=vector_clobber input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507670+00:00,native comparison,compare name=vector_clobber input=1024 enabled=1 native=7168 actual=7168 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507674+00:00,native comparison,normal name=vector_early rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507679+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507682+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507686+00:00,native comparison,load name=vector_early fd=6 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507689+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507693+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507696+00:00,native comparison,compare name=vector_early input=0 enabled=0 native=19088726 actual=19088726 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507701+00:00,native comparison,compare name=vector_early input=1 enabled=0 native=4275878569 actual=4275878569 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507705+00:00,native comparison,compare name=vector_early input=19 enabled=0 native=4275878587 actual=4275878587 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507709+00:00,native comparison,compare name=vector_early input=1024 enabled=0 native=4275878230 actual=4275878230 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507713+00:00,native comparison,compare name=vector_early input=0 enabled=1 native=19088726 actual=19088726 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507724+00:00,native comparison,compare name=vector_early input=1 enabled=1 native=4275878569 actual=4275878569 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507729+00:00,native comparison,compare name=vector_early input=19 enabled=1 native=4275878587 actual=4275878587 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507733+00:00,native comparison,compare name=vector_early input=1024 enabled=1 native=4275878230 actual=4275878230 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507737+00:00,native comparison,normal name=vector_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507741+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507745+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507748+00:00,native comparison,load name=vector_goto fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507752+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507756+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507759+00:00,native comparison,compare name=vector_goto input=0 enabled=0 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507763+00:00,native comparison,compare name=vector_goto input=1 enabled=0 native=911487607 actual=911487607 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507768+00:00,native comparison,compare name=vector_goto input=19 enabled=0 native=911487603 actual=911487603 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507772+00:00,native comparison,compare name=vector_goto input=1024 enabled=0 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507776+00:00,native comparison,compare name=vector_goto input=0 enabled=1 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507780+00:00,native comparison,compare name=vector_goto input=1 enabled=1 native=911487607 actual=911487607 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507784+00:00,native comparison,compare name=vector_goto input=19 enabled=1 native=911487603 actual=911487603 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507788+00:00,native comparison,compare name=vector_goto input=1024 enabled=1 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507792+00:00,native comparison,normal name=vector_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507797+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507800+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507804+00:00,native comparison,load name=vector_operands fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507807+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507811+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507814+00:00,native comparison,compare name=vector_operands input=0 enabled=0 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507818+00:00,native comparison,compare name=vector_operands input=1 enabled=0 native=640959174 actual=640959174 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507823+00:00,native comparison,compare name=vector_operands input=19 enabled=0 native=640959202 actual=640959202 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507827+00:00,native comparison,compare name=vector_operands input=1024 enabled=0 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507831+00:00,native comparison,compare name=vector_operands input=0 enabled=1 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507835+00:00,native comparison,compare name=vector_operands input=1 enabled=1 native=640959174 actual=640959174 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507839+00:00,native comparison,compare name=vector_operands input=19 enabled=1 native=640959202 actual=640959202 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507843+00:00,native comparison,compare name=vector_operands input=1024 enabled=1 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507847+00:00,native comparison,normal name=wide_accumulator_pair rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507852+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507856+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507859+00:00,native comparison,load name=wide_accumulator_pair fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507880+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507884+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507887+00:00,native comparison,compare name=wide_accumulator_pair input=0 enabled=0 native=1985229329 actual=1985229329 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507892+00:00,native comparison,compare name=wide_accumulator_pair input=1 enabled=0 native=1923030427 actual=1923030427 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507896+00:00,native comparison,compare name=wide_accumulator_pair input=19 enabled=0 native=2156782063 actual=2156782063 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507900+00:00,native comparison,compare name=wide_accumulator_pair input=1024 enabled=0 native=2719255309 actual=2719255309 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507904+00:00,native comparison,compare name=wide_accumulator_pair input=0 enabled=1 native=1985229329 actual=1985229329 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507912+00:00,native comparison,compare name=wide_accumulator_pair input=1 enabled=1 native=1923030427 actual=1923030427 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507916+00:00,native comparison,compare name=wide_accumulator_pair input=19 enabled=1 native=2156782063 actual=2156782063 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507920+00:00,native comparison,compare name=wide_accumulator_pair input=1024 enabled=1 native=2719255309 actual=2719255309 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507943+00:00,native comparison,normal name=wide_pair_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507948+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507952+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507955+00:00,native comparison,load name=wide_pair_goto fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507959+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507963+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507966+00:00,native comparison,compare name=wide_pair_goto input=0 enabled=0 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507970+00:00,native comparison,compare name=wide_pair_goto input=1 enabled=0 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507974+00:00,native comparison,compare name=wide_pair_goto input=19 enabled=0 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507978+00:00,native comparison,compare name=wide_pair_goto input=1024 enabled=0 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507982+00:00,native comparison,compare name=wide_pair_goto input=0 enabled=1 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507986+00:00,native comparison,compare name=wide_pair_goto input=1 enabled=1 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507990+00:00,native comparison,compare name=wide_pair_goto input=19 enabled=1 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507994+00:00,native comparison,compare name=wide_pair_goto input=1024 enabled=1 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.507998+00:00,native comparison,normal name=wide_register_group rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508003+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508007+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508010+00:00,native comparison,load name=wide_register_group fd=6 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508014+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508018+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508021+00:00,native comparison,compare name=wide_register_group input=0 enabled=0 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508025+00:00,native comparison,compare name=wide_register_group input=1 enabled=0 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508029+00:00,native comparison,compare name=wide_register_group input=19 enabled=0 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508033+00:00,native comparison,compare name=wide_register_group input=1024 enabled=0 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508037+00:00,native comparison,compare name=wide_register_group input=0 enabled=1 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508041+00:00,native comparison,compare name=wide_register_group input=1 enabled=1 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508045+00:00,native comparison,compare name=wide_register_group input=19 enabled=1 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508049+00:00,native comparison,compare name=wide_register_group input=1024 enabled=1 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508053+00:00,native comparison,normal name=x87_abs rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508058+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508062+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508065+00:00,native comparison,load name=x87_abs fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508068+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508072+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508075+00:00,native comparison,compare name=x87_abs input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508079+00:00,native comparison,compare name=x87_abs input=1 enabled=0 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508083+00:00,native comparison,compare name=x87_abs input=19 enabled=0 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508087+00:00,native comparison,compare name=x87_abs input=1024 enabled=0 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508092+00:00,native comparison,compare name=x87_abs input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508095+00:00,native comparison,compare name=x87_abs input=1 enabled=1 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508099+00:00,native comparison,compare name=x87_abs input=19 enabled=1 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508104+00:00,native comparison,compare name=x87_abs input=1024 enabled=1 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508108+00:00,native comparison,normal name=x87_add rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508112+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508116+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508119+00:00,native comparison,load name=x87_add fd=6 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508123+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508127+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508137+00:00,native comparison,compare name=x87_add input=0 enabled=0 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508142+00:00,native comparison,compare name=x87_add input=1 enabled=0 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508146+00:00,native comparison,compare name=x87_add input=19 enabled=0 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508150+00:00,native comparison,compare name=x87_add input=1024 enabled=0 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508154+00:00,native comparison,compare name=x87_add input=0 enabled=1 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508158+00:00,native comparison,compare name=x87_add input=1 enabled=1 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508162+00:00,native comparison,compare name=x87_add input=19 enabled=1 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508166+00:00,native comparison,compare name=x87_add input=1024 enabled=1 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508170+00:00,native comparison,normal name=x87_aliases rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508175+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508179+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508182+00:00,native comparison,load name=x87_aliases fd=6 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508186+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508189+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508193+00:00,native comparison,compare name=x87_aliases input=0 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508197+00:00,native comparison,compare name=x87_aliases input=1 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508201+00:00,native comparison,compare name=x87_aliases input=19 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508205+00:00,native comparison,compare name=x87_aliases input=1024 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508209+00:00,native comparison,compare name=x87_aliases input=0 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508213+00:00,native comparison,compare name=x87_aliases input=1 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508217+00:00,native comparison,compare name=x87_aliases input=19 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508221+00:00,native comparison,compare name=x87_aliases input=1024 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508225+00:00,native comparison,normal name=x87_extended rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508230+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508234+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508237+00:00,native comparison,load name=x87_extended fd=6 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508240+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508245+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508248+00:00,native comparison,compare name=x87_extended input=0 enabled=0 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508254+00:00,native comparison,compare name=x87_extended input=1 enabled=0 native=1144209406 actual=1144209406 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508258+00:00,native comparison,compare name=x87_extended input=19 enabled=0 native=1144209388 actual=1144209388 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508262+00:00,native comparison,compare name=x87_extended input=1024 enabled=0 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508267+00:00,native comparison,compare name=x87_extended input=0 enabled=1 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508271+00:00,native comparison,compare name=x87_extended input=1 enabled=1 native=1144209406 actual=1144209406 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508275+00:00,native comparison,compare name=x87_extended input=19 enabled=1 native=1144209388 actual=1144209388 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508281+00:00,native comparison,compare name=x87_extended input=1024 enabled=1 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508286+00:00,native comparison,normal name=x87_extended_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508290+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508295+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508298+00:00,native comparison,load name=x87_extended_goto fd=6 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508303+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508308+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508311+00:00,native comparison,compare name=x87_extended_goto input=0 enabled=0 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508315+00:00,native comparison,compare name=x87_extended_goto input=1 enabled=0 native=70467582 actual=70467582 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508319+00:00,native comparison,compare name=x87_extended_goto input=19 enabled=0 native=70467564 actual=70467564 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508323+00:00,native comparison,compare name=x87_extended_goto input=1024 enabled=0 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508335+00:00,native comparison,compare name=x87_extended_goto input=0 enabled=1 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508339+00:00,native comparison,compare name=x87_extended_goto input=1 enabled=1 native=70467582 actual=70467582 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508344+00:00,native comparison,compare name=x87_extended_goto input=19 enabled=1 native=70467564 actual=70467564 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508348+00:00,native comparison,compare name=x87_extended_goto input=1024 enabled=1 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508352+00:00,native comparison,normal name=x87_generic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508356+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508360+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508363+00:00,native comparison,load name=x87_generic fd=6 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508367+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508371+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508374+00:00,native comparison,compare name=x87_generic input=0 enabled=0 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508379+00:00,native comparison,compare name=x87_generic input=1 enabled=0 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508383+00:00,native comparison,compare name=x87_generic input=19 enabled=0 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508387+00:00,native comparison,compare name=x87_generic input=1024 enabled=0 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508391+00:00,native comparison,compare name=x87_generic input=0 enabled=1 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508395+00:00,native comparison,compare name=x87_generic input=1 enabled=1 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508399+00:00,native comparison,compare name=x87_generic input=19 enabled=1 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508403+00:00,native comparison,compare name=x87_generic input=1024 enabled=1 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508408+00:00,native comparison,normal name=x87_input_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508412+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508416+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508419+00:00,native comparison,load name=x87_input_goto fd=6 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508423+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508427+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508430+00:00,native comparison,compare name=x87_input_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508434+00:00,native comparison,compare name=x87_input_goto input=1 enabled=0 native=1073741825 actual=1073741825 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508438+00:00,native comparison,compare name=x87_input_goto input=19 enabled=0 native=1073741843 actual=1073741843 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508442+00:00,native comparison,compare name=x87_input_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508446+00:00,native comparison,compare name=x87_input_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508450+00:00,native comparison,compare name=x87_input_goto input=1 enabled=1 native=1073741825 actual=1073741825 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508454+00:00,native comparison,compare name=x87_input_goto input=19 enabled=1 native=1073741843 actual=1073741843 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508459+00:00,native comparison,compare name=x87_input_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508463+00:00,native comparison,normal name=x87_push rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508467+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508471+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508474+00:00,native comparison,load name=x87_push fd=6 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508478+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508482+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508485+00:00,native comparison,compare name=x87_push input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508489+00:00,native comparison,compare name=x87_push input=1 enabled=0 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508493+00:00,native comparison,compare name=x87_push input=19 enabled=0 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508497+00:00,native comparison,compare name=x87_push input=1024 enabled=0 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508501+00:00,native comparison,compare name=x87_push input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508505+00:00,native comparison,compare name=x87_push input=1 enabled=1 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508509+00:00,native comparison,compare name=x87_push input=19 enabled=1 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508513+00:00,native comparison,compare name=x87_push input=1024 enabled=1 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508525+00:00,native comparison,normal name=x87_sincos rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508530+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508534+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508537+00:00,native comparison,load name=x87_sincos fd=6 frame=64 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508541+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508545+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508548+00:00,native comparison,compare name=x87_sincos input=0 enabled=0 native=2159807074 actual=2159807074 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508552+00:00,native comparison,compare name=x87_sincos input=1 enabled=0 native=2155892257 actual=2155892257 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508556+00:00,native comparison,compare name=x87_sincos input=19 enabled=0 native=2649023650 actual=2649023650 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508560+00:00,native comparison,compare name=x87_sincos input=1024 enabled=0 native=2009997200 actual=2009997200 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508564+00:00,native comparison,compare name=x87_sincos input=0 enabled=1 native=2159807074 actual=2159807074 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508569+00:00,native comparison,compare name=x87_sincos input=1 enabled=1 native=2155892257 actual=2155892257 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508573+00:00,native comparison,compare name=x87_sincos input=19 enabled=1 native=2649023650 actual=2649023650 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508577+00:00,native comparison,compare name=x87_sincos input=1024 enabled=1 native=2009997200 actual=2009997200 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508581+00:00,native comparison,normal name=x87_status rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508585+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508589+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508592+00:00,native comparison,load name=x87_status fd=6 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508596+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508600+00:00,native comparison,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508603+00:00,native comparison,compare name=x87_status input=0 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508607+00:00,native comparison,compare name=x87_status input=1 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508611+00:00,native comparison,compare name=x87_status input=19 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508615+00:00,native comparison,compare name=x87_status input=1024 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508619+00:00,native comparison,compare name=x87_status input=0 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508623+00:00,native comparison,compare name=x87_status input=1 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508627+00:00,native comparison,compare name=x87_status input=19 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508631+00:00,native comparison,compare name=x87_status input=1024 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508717+00:00,missing native frame,normal pattern=0 fd=-13 errno=13 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508723+00:00,missing native frame,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508728+00:00,missing native frame,,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508731+00:00,missing native frame,trusted pattern=0 fd=-524 errno=524 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508735+00:00,missing native frame,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
+2026-10-30T15:32:08.508739+00:00,missing native frame,,results/asm/frame-intrinsics-kvm

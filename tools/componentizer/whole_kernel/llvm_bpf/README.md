@@ -33,6 +33,11 @@ register names use the existing JIT register mapping, including the 32-bit
 stack and frame aliases.
 Native RBP/EBP uses the existing incoming-frame register alias, separate from
 the local-frame register that the JIT can remap for stack alignment.
+Residual `llvm.frameaddress` and `llvm.returnaddress` intrinsics use that same
+incoming frame. Constant depths walk the original x86 frame chain, and return
+addresses load its return slot. Nonzero depths retain the source requirement
+for a valid frame chain. The existing source pass still selects a matching
+frame KOperation first; no new operation descriptor or runtime helper is added.
 The existing producer reports its body-error status, so a caller can retain the
 complete native function and continue compiling other functions;
 unexpected crashes and input or output failures keep their separate outcomes.

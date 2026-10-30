@@ -16,7 +16,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(vector_operands) X(vector_early) X(vector_goto) X(float_operands) X(double_operands) X(vector_bytes) \
 	X(x87_abs) X(x87_add) X(x87_generic) X(x87_push) X(x87_sincos) X(x87_status) \
 	X(x87_aliases) X(x87_extended) X(x87_extended_goto) X(indirect_call) X(modifier_fallback) \
-	X(full_register_name) X(x87_input_goto) X(aligned_frame) X(alignstack)
+	X(full_register_name) X(x87_input_goto) X(aligned_frame) X(alignstack) X(frame_addresses)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(void *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -281,6 +281,22 @@ INLINEASM_FN inlineasm_case_named_registers(void *context)
 	input->words[0] = (sp ^ asm_sp) | (fp ^ asm_fp);
 	input->words[1] = (esp ^ asm_esp) | (ebp ^ asm_ebp);
 	return input->value ^ input->words[0] ^ input->words[1];
+}
+
+INLINEASM_FN inlineasm_case_frame_addresses(void *context)
+{
+	struct inlineasm_input *input = context;
+	unsigned long frame, address;
+	unsigned long local __attribute__((aligned(32))) = input->value;
+	asm volatile("movq %%rbp,%0; movq 8(%%rbp),%1; incq %2"
+		: "=&r"(frame), "=&r"(address), "+m"(local));
+	/* Compare each intrinsic with its native machine observation inside the
+	 * same invocation: the two oracles have different physical frames.
+	 */
+	input->words[0] = frame ^ (unsigned long)__builtin_frame_address(0);
+	input->words[1] = address ^ (unsigned long)__builtin_return_address(0);
+	input->counter = local;
+	return local ^ input->words[0] ^ input->words[1];
 }
 
 INLINEASM_FN inlineasm_case_binding(void *context)

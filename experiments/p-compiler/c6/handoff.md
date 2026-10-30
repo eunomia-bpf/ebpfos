@@ -151,3 +151,14 @@ ASMJIT build reused. No runtime check, per-statement stack adjustment, hidden
 storage or verifier rule. New rows use stack-results.csv. The test runner
 reuses the existing raw consumer for rejection and the same retarget helper
 for build and unit controls; there is no parallel producer.
+
+The completed IMAGE source run now supplies a residual frame-intrinsic class:
+frameaddress/returnaddress remain when no matching source-image KOperation is
+bound. The upstream BPF backend emits these from the existing incoming-frame
+alias, including native frame-chain depths and return-slot loads. The source
+KOperation rule remains first. Focused units and a shared native/JIT KVM control
+with a 32-byte aligned local pass in results/asm/frame-intrinsics-kvm/. The
+[PoC](../c5-frame-addresses/analysis.md) records execution at depth zero and
+object-only nonzero-depth checks. No new helper, check, verifier capability or
+coverage claim. This is a backend-only rule for a future normal image emission;
+do not restart or mutate IMAGE's current prepared inputs or compiler aliases.

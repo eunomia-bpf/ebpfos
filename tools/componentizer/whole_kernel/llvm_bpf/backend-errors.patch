@@ -1,6 +1,6 @@
 --- a/llvm/lib/Target/BPF/BPFISelLowering.cpp
 +++ b/llvm/lib/Target/BPF/BPFISelLowering.cpp
-@@ -314,7 +314,7 @@
+@@ -323,9 +323,35 @@
  SDValue BPFTargetLowering::LowerOperation(SDValue Op, SelectionDAG &DAG) const {
    switch (Op.getOpcode()) {
    default:
@@ -8,11 +8,39 @@
 +    report_fatal_error("unimplemented opcode: " + Twine(Op.getOpcode()), false);
    case ISD::CTPOP:
      return expandCTPOP(Op.getNode(), DAG);
++  case ISD::FRAMEADDR:
++  case ISD::RETURNADDR: {
++    // R14 is the incoming native frame, even when aligned locals use a
++    // different base. Observe the invocation's frame rather than its BPF
++    // local workspace. Nonzero depths have the same valid-chain precondition
++    // as the source x86 intrinsic.
++    MachineFrameInfo &MFI = DAG.getMachineFunction().getFrameInfo();
++    MFI.setFrameAddressIsTaken(true);
++    bool ReturnAddress = Op.getOpcode() == ISD::RETURNADDR;
++    if (ReturnAddress)
++      MFI.setReturnAddressIsTaken(true);
++    SDLoc DL(Op);
++    EVT VT = Op.getValueType();
++    SDValue Chain = DAG.getEntryNode();
++    SDValue Frame = DAG.getCopyFromReg(Chain, DL, BPF::R14, VT);
++    unsigned Depth = Op.getConstantOperandVal(0);
++    while (Depth--) {
++      Frame = DAG.getLoad(VT, DL, Chain, Frame, MachinePointerInfo());
++      Chain = Frame.getValue(1);
++    }
++    if (!ReturnAddress)
++      return Frame;
++    SDValue Slot = DAG.getNode(ISD::ADD, DL, VT, Frame,
++                              DAG.getConstant(8, DL, VT));
++    return DAG.getLoad(VT, DL, Chain, Slot, MachinePointerInfo());
++  }
    case ISD::BR_CC:
+     return LowerBR_CC(Op, DAG);
+   case ISD::VASTART:
 --- a/llvm/lib/Target/BPF/BPFISelLowering.h
 +++ b/llvm/lib/Target/BPF/BPFISelLowering.h
 @@ -38,6 +38,20 @@
- 
+
    // Provide custom lowering hooks for some operations.
    SDValue LowerOperation(SDValue Op, SelectionDAG &DAG) const override;
 +
@@ -29,6 +57,6 @@
 +    if (Name == "r15") return BPF::R9;
 +    report_fatal_error("Named registers not implemented for this target", false);
 +  }
- 
+
    // The native x86 ABI supports unaligned scalar word accesses. Keep their
    // instruction width, including volatile MMIO, without strengthening the
