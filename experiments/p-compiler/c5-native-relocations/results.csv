@@ -5,3 +5,7 @@ weak native external binding,pass,results/p-c5/native-relocations-controls/nativ
 make test,pass,results/p-c5/native-relocations-controls/make-test-native-relocations-v5.log.gz,full suite with normal fixtures and current backend
 normal native-address verification,expected rejection,results/p-c5/native-relocations-guest-current-backend/flexible-native,scalar address has no inferred memory capability
 trusted native-address execution,pass,results/p-c5/native-relocations-guest-current-backend/flexible-native,KVM; compiled reader matches native C on the same Linux allocation
+optional native type graph,pass,results/p-c5/optional-storage-types-controls/unit-final.log.gz,"globals, file/function statics, per-CPU and custom sections emit original-symbol relocations without typed capabilities"
+no native description at compile time,pass,results/p-c5/optional-storage-types-guest,KVM trusted execution matches native C; ordinary untyped-address verification still rejects
+preceding image parser refusal,expected failure,results/p-c5/optional-storage-types-controls/before.log.gz,same source body; old plugin stops before emission
+full current regression suite,running,/var/tmp/ebpfos-p/c5/optional-storage-types/make-test-fixed-v3.log,fixed main plus owned source changes; no full pass claimed yet

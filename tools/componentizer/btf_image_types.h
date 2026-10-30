@@ -36,10 +36,16 @@ public:
   std::vector<unsigned> pointers;
   std::map<unsigned,std::vector<unsigned>> recordPointers;
   DenseMap<DIType *,unsigned> enclosingIds;
-  ImageTypes(const char *path, const DataLayout &dl) : image(path), layout(dl) {
-    if (!image.data) report_fatal_error(Twine(image.error));
-    if (btf__pointer_size(image.data) != layout.getPointerSize(0))
-      report_fatal_error("BTF and LLVM pointer storage sizes differ");
+  ImageTypes(const char *path, const DataLayout &dl, bool required=true) : image(path), layout(dl) {
+    if (!image.data) {
+      if(required)report_fatal_error(Twine(image.error));
+      return;
+    }
+    if (btf__pointer_size(image.data) != layout.getPointerSize(0)) {
+      image.error="BTF and LLVM pointer storage sizes differ";
+      if(required)report_fatal_error(Twine(image.error));
+      return;
+    }
     for (unsigned id=1; id<btf__type_cnt(image.data); ++id) {
       auto *type=image.type(id);
       if (btf_is_decl_tag(type)) {
@@ -59,6 +65,7 @@ public:
     for (unsigned id:pointers)
       recordPointers[image.strip(image.type(id)->type)].push_back(id);
   }
+  bool valid() const { return image.data && image.error.empty(); }
   // Synchronization annotations describe the unchanged source context, not
   // an argument's pointer role. Preserve them while independently deriving
   // checked memory preconditions. Unknown/value/parameter tags still refuse.

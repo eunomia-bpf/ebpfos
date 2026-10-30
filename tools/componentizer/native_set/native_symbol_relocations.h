@@ -94,4 +94,28 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
     }
   return rows;
 }
+
+// Type descriptions are optional input to storage binding. An unavailable
+// graph cannot turn a valid LLVM reference into a native-only function.
+// Keep ELF/DWARF symbol recovery even when that image has no usable BTF.
+template<class StorageMatches>
+inline llvm::json::Array importKernelStorage(llvm::Module &module,const char *imagePath,
+    StorageMatches storageMatches,bool nativeFallback=true) {
+  llvm::json::Array rows;
+  bool typed=false;
+  std::string unavailable="native image not supplied";
+  if(imagePath && *imagePath) {
+    ebpfos::ImageTypes types(imagePath,module.getDataLayout(),/*required=*/false);
+    if(types.valid()) {
+      typed=true;
+      rows=importTypedKernelGlobals(module,types,imagePath,
+          [&](llvm::Type *value,unsigned id){return storageMatches(types,value,id);});
+    } else unavailable=types.image.error;
+  }
+  if(!typed)rows.push_back(llvm::json::Object{
+      {"status","native type information unavailable"},{"reason",unavailable}});
+  if(nativeFallback || !typed)
+    for(auto &row:importNativeSymbolRelocations(module,imagePath))rows.push_back(std::move(row));
+  return rows;
+}
 } // namespace ebpfos::native_set

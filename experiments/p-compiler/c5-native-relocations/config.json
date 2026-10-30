@@ -10,5 +10,52 @@
   "backend": "/workspaces/compile2-inputs/native-word-memory-codegen",
   "raw": "results/p-c5/native-relocations-guest-current-backend",
   "controls": "results/p-c5/native-relocations-controls",
-  "measurement": "No mechanism-lane coverage measurement. MEASURE owns coverage."
+  "measurement": "No mechanism-lane coverage measurement. MEASURE owns coverage.",
+  "optional_type_graph": {
+    "status": "Implemented; focused unit and KVM controls pass. Full fixed-source make test running; no full-suite pass claimed for this extension.",
+    "rule": "No native image, unreadable BTF, an ELF without BTF or an incompatible pointer storage size cannot prevent ordinary symbol-relocation emission. Typed descriptions require a usable graph; their absence grants no typed memory contract. ELF/DWARF local-symbol recovery remains available independently of BTF. The production pass and diagnostic driver share this rule.",
+    "unit": "tools/componentizer/native_set/test_optional_storage_types.py",
+    "raw": "results/p-c5/optional-storage-types-guest",
+    "controls": "results/p-c5/optional-storage-types-controls",
+    "before": "Retained preceding production plugin rejects the same real source input at native BTF parsing; before-command.json and before.log.gz retain the diagnostic.",
+    "kvm": "Actual init_top_pgt read matches native C after compiling without a native image description. Normal scalar-address verification rejects, then trusted execution passes. No static safety proof or source-layout repair is claimed.",
+    "full_test_input": {
+      "base": "d590eeb8d8d8348a8a8f2b1659b22b892e7c2a33",
+      "kernel": "ea90a38f04a0c4ba64b53e93e6501d4cf06a4474",
+      "source": "/workspaces/ebpfos-p-inputs/review",
+      "archived_paths": [
+        ".gitignore",
+        ".gitmodules",
+        "AGENTS.md",
+        "Makefile",
+        "README.md",
+        "configs",
+        "conftest.py",
+        "pytest.ini",
+        "requirements-test.txt",
+        "formal",
+        "runtime",
+        "scripts",
+        "tests",
+        "tools",
+        "experiments",
+        "docs/*.md"
+      ],
+      "owned_source_paths": [
+        "tools/componentizer/btf_image_types.h",
+        "tools/componentizer/native_set/native_symbol_relocations.h",
+        "tools/componentizer/native_set/typed_kernel_globals.cpp",
+        "tools/componentizer/native_set/test_optional_storage_types.py",
+        "tools/componentizer/native_set/test_flexible_native_guest.py",
+        "tools/componentizer/native_set/kernel_global_storage_pass.cpp"
+      ],
+      "history_repository": "/workspaces/repository",
+      "build": "/workspaces/ebpfos-p-inputs/build",
+      "test_tools": "/workspaces/ebpfos-p-inputs/build/test-tools"
+    },
+    "full_test": "/var/tmp/ebpfos-p/c5/optional-storage-types/make-test-fixed-v3.log",
+    "setup_failure": "The fresh source archive lacked generated scripts/unifdef. Built that host tool from its archived kernel C source into the single selected build directory; initial setup failure retained.",
+    "coverage": "No whole-image measurement or coverage counts.",
+    "interrupted_test": "The preceding fixed-source attempt ended without a completion record and its process is absent. Its empty log is retained; no termination cause is asserted."
+  }
 }

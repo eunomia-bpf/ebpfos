@@ -17,13 +17,9 @@ struct KernelGlobalStorage : PassInfoMixin<KernelGlobalStorage> {
     // other compiler passes can keep using the detached type input.
     const char *path=std::getenv("EBPFOS_NATIVE_IMAGE");
     if(!path || !*path)path=std::getenv("EBPFOS_TYPE_BTF");
-    if(!path)report_fatal_error("kernel storage requires matching-image BTF");
-    ImageTypes types(path,module.getDataLayout());
-    if(!types.image.data)report_fatal_error(Twine(types.image.error));
-    auto bindings=ebpfos::native_set::importTypedKernelGlobals(module,types,path,
-        [&](Type *value,unsigned id){return x86_effects::matchesStorage(types,value,id);});
-    for(auto &row:ebpfos::native_set::importNativeSymbolRelocations(module,path))
-      bindings.push_back(std::move(row));
+    if(!path)path="";
+    auto bindings=ebpfos::native_set::importKernelStorage(module,path,
+        [&](ImageTypes &types,Type *value,unsigned id){return x86_effects::matchesStorage(types,value,id);});
     outs()<<json::Value(json::Object{{"native_kernel_storage",true},
         {"bindings",std::move(bindings)}})<<'\n';
     outs().flush();

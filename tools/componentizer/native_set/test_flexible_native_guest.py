@@ -24,6 +24,8 @@ def test_flexible_native(guest_arguments):
     parser.add_argument('--symbol', default='init_mm')
     parser.add_argument('--array', action='store_true')
     parser.add_argument('--native-relocation', action='store_true')
+    parser.add_argument('--storage-image', type=Path,
+                        help='native storage description input; may be absent or lack BTF')
     args = parser.parse_args(guest_arguments)
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
@@ -79,7 +81,7 @@ def test_flexible_native(guest_arguments):
         assert any(row.get('symbol') == args.symbol and row['status'] == 'native symbol relocation'
             for row in before_rows)
     result = json.loads(run('storage', [*command, '-o', work / 'bound.bc'],
-        env={**os.environ, 'EBPFOS_NATIVE_IMAGE': str(args.vmlinux.resolve())}).stdout)
+        env={**os.environ, 'EBPFOS_NATIVE_IMAGE': str((args.storage_image or args.vmlinux).resolve())}).stdout)
     assert any(row.get('symbol') == args.symbol and row['status'] == ('native symbol relocation' if args.native_relocation else 'typed kernel symbol')
         for row in result['bindings'])
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-fshort-wchar', '-I/usr/include/x86_64-linux-gnu', '-I' + str(ROOT / 'kernel/tools/lib')]

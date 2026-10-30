@@ -15,7 +15,7 @@
   "scope": "Focused compiler mechanism evidence only; no whole-image measurement or coverage claim. AOTALL owns rebuilding/exporting the affected native-source class; the original failing boot has not been repaired by this lane.",
   "raw": "results/p-c5/native-source-guest-v5",
   "controls": "results/p-c5/native-source-controls",
-  "make_test": "The earlier full make test caught the initial missing FileSystem include (now fixed; named-pool controls rerun and pass) and concurrent shared source-layout/provider-contract failures. Its compiler phase was stopped after host failure. A full current-candidate make test is running at /var/tmp/ebpfos-p/c5/record-extent/make-test-candidate.log. No candidate-wide suite pass claimed.",
+  "make_test": "Earlier shared-tree and fixed-source attempts ended without completion records and are recorded as interrupted, with no pass claim or asserted cause. The fixed-source full suite is running at /var/tmp/ebpfos-p/c5/optional-storage-types/make-test-fixed-v3.log.",
   "failures": {
     "guest-v1": "Host fixture compile failed because a Linux attribute macro expanded inside an attribute spelling. Fixed the fixture.",
     "guest-v2": "Host entry link failed because the BPF fixture omitted native short wchar. Fixed the fixture command.",
