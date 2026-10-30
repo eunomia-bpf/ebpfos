@@ -1262,3 +1262,11 @@ Recorded 2026-10-30.
 > 建议改成: 提交前只跑改动相关的单元测试和 KVM 测试; 全量测试统一跑, 每小时在 main 上跑一轮, 谁的提交弄坏了就交给谁修。按你说的.
 
 Recorded 2026-10-30. In AGENTS.md, lanes now run focused unit and KVM tests before committing. The coordinator runs the full `make test` on `main` once an hour under the existing lock and sends each failure to the lane whose commit caused it.
+
+> 运行时路径 也可以做, (proposals 1-4: staged measurement, parallel ladder compile and verify, live replacement on the AOT image, builds on g485) 去开临时 agent, 去做
+
+Recorded 2026-10-30.
+- docs/measurement.md now reports each number as soon as its stage finishes, and reports the runtime path beside the AOT path.
+- The A3d ladder compiles and verifies every rung now.
+- Temporary agent LIVEAOT makes live replacement work in the AOT image.
+- Temporary agent BUILDFARM moves heavy builds to g485.
