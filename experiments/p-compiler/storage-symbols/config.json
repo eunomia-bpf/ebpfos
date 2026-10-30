@@ -67,5 +67,13 @@
     "unit": "results/storage-symbols/core-static-address-unit.log",
     "raw": "results/storage-symbols/kvm-core-static-address/",
     "scope": "Address identity and original-symbol export on startup-AOT kernel; no permission to access the static contents is claimed"
+  },
+  "translation_unit_matching": {
+    "mechanism": "Group native debug declaration instances by original C file; select that file when present, preserving missing and optimized-out evidence",
+    "fixture_source": "/workspaces/STORAGE-inputs/build/native/storage_symbols_fixture.c is the primary C source for both native and BPF frontends",
+    "unit": "results/storage-symbols/header-unit-after.log",
+    "lit": "results/storage-symbols/header-storage-lit.log",
+    "kvm": "results/storage-symbols/kvm-header-units/",
+    "limit": "Separate header-instance full-LTO fixture is checked by host operand comparison; KVM runs the stated original-storage module fixture"
   }
 }

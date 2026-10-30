@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-only
+#ifdef __KERNEL__
 #include <linux/module.h>
 #include <linux/miscdevice.h>
 #include <linux/fs.h>
 #include <linux/uaccess.h>
 #include <linux/percpu.h>
+#endif
 #include "storage_symbols_body.h"
+#ifdef __KERNEL__
 struct sample { unsigned long input, offset, result, address; };
 static long observe(struct file *file, unsigned int command, unsigned long argument)
 {
@@ -28,3 +31,4 @@ static int __init start(void) { return misc_register(&device); }
 static void __exit stop(void) { misc_deregister(&device); }
 module_init(start);module_exit(stop);MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("Original-storage differential control");
+#endif

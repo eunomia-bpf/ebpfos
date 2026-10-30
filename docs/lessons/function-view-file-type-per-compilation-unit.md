@@ -27,3 +27,14 @@ The tradeoff is an out-of-line call during creation and lookup. Object policy
 calls retain the existing bound operations slot; this introduces no lookup or
 reference operation on their hot path. Same-file tests are insufficient for
 an interface intended to connect independently compiled runtime components.
+
+The STORAGE [original-symbol PoC](../../experiments/p-compiler/storage-symbols/analysis.md)
+repeated this identity error in debug matching: header statics with different
+native allocations shared one declaration key. Native locations are now kept
+per original C file. The matching file selects its allocation, and a missing
+or optimized-out instance retains its own unresolved evidence. A full-LTO host
+control compares each file's native and BPF symbol operands; the existing
+storage fixture also compiles its same primary C source in both frontends and
+passes real runtime/AOT KVM comparisons. Raw failed and corrected controls:
+`results/storage-symbols/header-unit-{before,after}.log`,
+`header-storage-lit.log` and `kvm-header-units/`.

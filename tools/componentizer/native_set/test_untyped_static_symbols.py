@@ -100,3 +100,33 @@ int main(void){return read_first()!=17 || read_second()!=29;}
     run('llc-18', '-march=bpf', '-filetype=obj', output, '-o', tmp_path/'program.o')
     relocs = run('llvm-readelf-18', '-r', tmp_path/'program.o', text=True)
     assert 'original.llvm.91' in relocs and 'original.llvm.92' in relocs
+
+
+@pytest.mark.parametrize('dwarf', [4, 5])
+def test_header_statics_follow_their_translation_unit(tmp_path, dwarf):
+    def run(*args, **kwargs):
+        return subprocess.check_output(list(map(str, args)), **kwargs)
+    (tmp_path/'shared.h').write_text('static volatile unsigned long shared = INITIAL;\n')
+    objects = []
+    for name, value in [('first', 17), ('second', 29)]:
+        source = tmp_path/(name+'.c')
+        source.write_text('#define INITIAL '+str(value)+'\n#include "shared.h"\n'
+            'unsigned long read_'+name+'(void){return shared;}\n')
+        obj = tmp_path/(name+'.o')
+        run('clang-18', '-O1', '-g', '-gdwarf-'+str(dwarf), '-flto', '-c', source, '-o', obj)
+        objects.append(obj)
+    producer = build('../aot/function_sections.cpp', plugin=True)
+    image = tmp_path/'native.o'
+    run('ld.lld-18', '-r', '--save-temps', '--load-pass-plugin='+str(producer), *objects, '-o', image)
+    original, = tmp_path.glob('native.o.*.opt.bc')
+    plugin = build('native_set/kernel_global_storage_pass.cpp', plugin=True)
+    for name in ['first', 'second']:
+        text = run('clang-18', '-O1', '-g', '-target', 'bpf', '-S', '-emit-llvm',
+                   tmp_path/(name+'.c'), '-o', '-', text=True)
+        text = re.sub(r'@shared(?=[^a-zA-Z0-9_.$]|$)', '@compiler.static.314', text)
+        source = tmp_path/(name+'.ll')
+        source.write_text(text)
+        output = tmp_path/(name+'.bc')
+        run('opt-18', '-load-pass-plugin='+str(plugin), '-passes=ebpfos-native-kernel-globals,verify',
+            source, '-o', output, env={**os.environ, 'EBPFOS_NATIVE_IMAGE':str(image)})
+        run('llvm-diff-18', original, output, 'read_'+name)

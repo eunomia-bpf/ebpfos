@@ -68,3 +68,6 @@ original-object-unit-final,focused unit and storage lit,pass; linked and relocat
 original-object-kvm-final,KVM runtime and AOT,pass; native object binds original storage directly and moved-data AOT outputs match native,results/storage-symbols/kvm-original-object-final/
 core-static-address-unit,focused unit,pass; original source storage symbols and allocations preserved,results/storage-symbols/core-static-address-unit.log
 core-static-address-kvm,KVM runtime and AOT,pass; built-in kernel static address matches live native export with ordinary verification; original relocation name retained; module comparisons pass,results/storage-symbols/kvm-core-static-address/
+header-instances-before,focused unit,failed; header declaration joins separate C-file allocations as ambiguous,results/storage-symbols/header-unit-before.log
+header-instances-after,focused unit and storage lit,pass; original C file selects its native header allocation; missing-instance controls retained,results/storage-symbols/header-unit-after.log; results/storage-symbols/header-storage-lit.log
+header-source-kvm,KVM runtime and AOT,pass; matching primary native/BPF C file selects original statics; module and built-in address controls pass,results/storage-symbols/kvm-header-units/

@@ -5,7 +5,9 @@ references, both when loaded at runtime and when linked back into the native
 object? The focused controls pass. STORAGE remains open until the rung-1 AOT
 kernel boots; the module controls below do not establish that result.
 
-The refusal was removed before the mechanism was landed, in `8db86d52a8`.
+Predecessor `53a77345a6` removed the allocation refusal and introduced the
+untyped fallback. The remaining IR refusals in the storage pass were removed
+separately in `8db86d52a8`, before the name and export mechanism below.
 The common storage pass emits external references when a typed native view is
 unavailable. A truly missing symbol reaches the ordinary linker. The common
 native producer retains local ELF symbols for original data, including
@@ -74,6 +76,7 @@ memory.
 | Central storage regressions | Individual lit cases pass with ordinary references carrying no typed field permission; function comparison projects recovered names for typed and untyped references | `central-fresh_storage-fixed.log`, `central-retained_storage-fixed.log`, `central-source_static_variables-fixed.log` |
 | Native DWARF 4 without file checksums | Ordinary references recover file and function static names through their recorded source paths; different paths remain unresolved | `dwarf4-publication-unit.log` |
 | Original relocatable native object | Renamed file/function statics and equal offsets in different sections recover original symbols directly from native debug relocations | `original-object-final-unit.log` |
+| Header statics in separate C files | Each retained header instance selects its original C file and matches the native body's symbol operands; missing-instance controls remain unresolved | `header-unit-before.log`, `header-unit-after.log`, `header-storage-lit.log` |
 | Existing pool regression | Original emitted name and ELF symbol retained; function and data byte comparisons pass | `named-pool-regression-v2.log`, `focused-before-publication.log` |
 | Runtime reader of original allocations, including the anonymous string | Native and trusted eBPF outputs match in KVM | `kvm-static-cycle-final/native-runtime/` |
 | Address-only program | Ordinary verification succeeds; AOT export refers to `storage_global` | `kvm-static-cycle-final/native-runtime/address/` |
@@ -185,3 +188,25 @@ fixture and driver exercise both module and kernel symbols. The focused unit
 and KVM checks pass. This address observation supplies no permission to read
 or write the kernel static's contents. Full configured-source rung execution
 remains the outstanding acceptance condition.
+
+A shared header declaration can describe independently allocated statics in
+different C files. The new full-LTO unit control retains distinct initial
+values in those files and renames the BPF globals. It initially failed because
+the old declaration key joined their native addresses as one ambiguous set.
+The shared matcher now groups each declaration's locations and unresolved
+instances by the original C file in native debug data. When that file is known,
+its own allocation is selected; its missing or optimized-out instance cannot
+select another file's copy. Duplicate input declarations still require
+separate C files to denote separate instances. The existing uniquely described
+case retains its matching behavior.
+
+The KVM fixture now compiles its same primary C source in both frontends;
+kernel-only driver declarations are guarded around the shared reader. This
+exercises selection of the known native C file at runtime. The header-instance
+unit comparisons, existing storage lit controls, native/runtime comparisons,
+verified core-static address and moved-data AOT module checks pass. Header
+instance operand comparisons are host unit evidence; the KVM fixture still
+uses its stated module input, rather than claiming execution of the separate
+full-LTO unit fixture. Raw results are in `header-unit-{before,after}.log`,
+`header-storage-lit.log` and `kvm-header-units/`. The full configured-source
+rung boot remains open.

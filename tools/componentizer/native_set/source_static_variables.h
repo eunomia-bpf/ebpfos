@@ -31,9 +31,23 @@ public:
 private:
   const char *path;
   const StaticDataIdentities &allocations;
-  std::map<Key,std::set<llvm::object::SectionedAddress>> addresses;
-  std::set<Key> unresolved;
+  struct Declaration {
+    std::map<std::string,std::set<llvm::object::SectionedAddress>> instances;
+    std::set<std::string> unresolved;
+  };
+  std::map<Key,Declaration> addresses;
+  std::set<std::string> nativeUnits;
   bool loaded=false;
+  static std::optional<std::string> filePath(llvm::StringRef name,llvm::StringRef directory) {
+    using namespace llvm;
+    if(name.empty())return {};
+    SmallString<256> path(name);
+    if(!sys::path::is_absolute(path)) {
+      path=directory;sys::path::append(path,name);
+    }
+    if(!sys::path::is_absolute(path))return {};
+    sys::path::remove_dots(path,true);return "path:"+path.str().str();
+  }
   static std::optional<std::string> sourceFile(llvm::DIFile *file,bool pathIdentity) {
     using namespace llvm;
     if(!file || file->getFilename().empty())return {};
@@ -42,12 +56,7 @@ private:
       if(!checksum || checksum->Kind!=DIFile::CSK_MD5)return {};
       return checksum->Value.str();
     }
-    SmallString<256> path(file->getFilename());
-    if(!sys::path::is_absolute(path)) {
-      path=file->getDirectory();sys::path::append(path,file->getFilename());
-    }
-    if(!sys::path::is_absolute(path))return {};
-    sys::path::remove_dots(path,true);return "path:"+path.str().str();
+    return filePath(file->getFilename(),file->getDirectory());
   }
   static std::optional<std::string> nativeFile(llvm::DWARFDie die,
       const llvm::DWARFDebugLine::LineTable *line,uint64_t index,bool pathIdentity) {
@@ -58,8 +67,24 @@ private:
     const char *directory=die.getDwarfUnit()->getCompilationDir();
     if(!line->getFileNameByIndex(index,directory?directory:"",
         DILineInfoSpecifier::FileLineInfoKind::AbsoluteFilePath,name))return {};
-    SmallString<256> path(name);if(!sys::path::is_absolute(path))return {};
-    sys::path::remove_dots(path,true);return "path:"+path.str().str();
+    return filePath(name,{});
+  }
+  static std::string sourceUnit(llvm::GlobalVariable &global) {
+    using namespace llvm;
+    SmallVector<DIGlobalVariableExpression *,2> descriptions;
+    ebpfos::sourceGlobalDebug(global,descriptions);
+    std::optional<std::string> result;
+    for(auto *description:descriptions) {
+      auto *variable=description->getVariable();
+      if(variable->getName().empty() && variable->getLinkageName().empty())continue;
+      auto *scope=variable->getScope();auto *unit=dyn_cast_or_null<DICompileUnit>(scope);
+      if(auto *local=dyn_cast_or_null<DILocalScope>(scope))
+        if(auto *function=local->getSubprogram())unit=function->getUnit();
+      auto identity=unit?sourceFile(unit->getFile(),true):std::nullopt;
+      if(!identity || (result && *result!=*identity))return {};
+      result=std::move(identity);
+    }
+    return result.value_or("");
   }
 public:
   static std::optional<Key> sourceKey(llvm::GlobalVariable &global,bool valueExpression=false,
@@ -153,6 +178,10 @@ private:
     for(auto &global:module.globals())for(bool pathIdentity:{false,true})
       if(auto key=sourceKey(global,false,pathIdentity))requested.insert(*key);
     for(auto &unit:context->compile_units()) {
+      const char *name=unit->getUnitDIE(false).getName(DINameKind::ShortName);
+      const char *directory=unit->getCompilationDir();
+      auto unitIdentity=filePath(name?name:"",directory?directory:"").value_or("");
+      nativeUnits.insert(unitIdentity);
       auto *line=context->getLineTableForUnit(unit.get());
       if(!line)continue;
       bool pathIdentity=!line->Prologue.ContentTypes.HasMD5;
@@ -167,6 +196,8 @@ private:
             // Header statics can have this same declaration key in distinct
             // translation units. An optimized-out or encoded instance must
             // not disappear and leave another unit's allocation as a match.
+            auto &declaration=addresses[*key];
+            auto &instance=declaration.instances[unitIdentity];
             bool exact=false;
             auto locations=die.getLocations(dwarf::DW_AT_location);
             if(!locations)consumeError(locations.takeError());
@@ -201,10 +232,10 @@ private:
               auto failure=cursor.takeError();
               if(failure)consumeError(std::move(failure));
               else if(address && cursor.tell()==bytes.size()) {
-                addresses[*key].insert(*address);exact=true;
+                instance.insert(*address);exact=true;
               }
             }
-            if(!exact)unresolved.insert(*key);
+            if(!exact)declaration.unresolved.insert(unitIdentity);
         }
         for(auto child:die.children())visit(child,depth+1);
       };
@@ -279,22 +310,35 @@ public:
     // storage proof, and never bypasses a native checksum that is present.
     if(!matchExtent && (!key || !addresses.count(*key)))key=pathKey;
     if(!key)return {};
+    auto unit=sourceUnit(global);
     for(auto &other:global.getParent()->globals())
-      if(&other!=&global && (sourceKey(other)==key || sourceKey(other,false,true)==key))return {};
-    if(unresolved.count(*key))return {};
+      if(&other!=&global && (sourceKey(other)==key || sourceKey(other,false,true)==key)) {
+        auto otherUnit=sourceUnit(other);
+        if(unit.empty() || otherUnit.empty() || unit==otherUnit)return {};
+      }
     auto found=addresses.find(*key);
-    if(found==addresses.end() || found->second.size()!=1)return {};
+    if(found==addresses.end())return {};
+    // A header declaration creates one object in each translation unit.
+    // Prefer that original C file when it is present in native debug data;
+    // its missing/optimized-out object cannot select another file's copy.
+    auto &declaration=found->second;
+    auto instance=declaration.instances.find(unit);
+    if(instance==declaration.instances.end()) {
+      if((!unit.empty() && nativeUnits.count(unit)) || declaration.instances.size()!=1)return {};
+      instance=declaration.instances.begin();
+    }
+    if(instance->second.size()!=1 || declaration.unresolved.count(instance->first))return {};
     std::optional<StaticAllocation> object;
     if(matchExtent) {
       auto &layout=global.getParent()->getDataLayout();
       auto bytes=layout.getTypeAllocSize(global.getValueType());
       if(bytes.isScalable())return {};
-      object=allocations.allocationAt(*found->second.begin(),bytes.getFixedValue());
+      object=allocations.allocationAt(*instance->second.begin(),bytes.getFixedValue());
     } else {
       // An untyped relocation needs the declaration's address, not a proof
       // that LLVM and native storage have the same representation. The
       // linker resolves it; no type, extent or lifetime is granted here.
-      object=allocations.allocationAt(*found->second.begin());
+      object=allocations.allocationAt(*instance->second.begin());
     }
     return object ? std::optional<std::string>(object->name):std::nullopt;
   }

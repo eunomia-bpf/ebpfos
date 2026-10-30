@@ -56,7 +56,7 @@ def test_storage_symbols(guest_arguments):
     # Recover static linkage directly from this translation unit's native
     # object. Its section offsets are not final runtime addresses.
     run('source', ['clang-18', '-O1', '-g', '-target', 'bpf', '-emit-llvm', '-c',
-                   '-x', 'c', native/'storage_symbols_body.h', '-o', work/'source.bc'])
+                   '-x', 'c', native/'storage_symbols_fixture.c', '-o', work/'source.bc'])
     source_ir = run('source-ir', ['llvm-dis-18', work/'source.bc', '-o', '-']).decode()
     first, second = '@storage_file.llvm.741', '@storage_read.cache.llvm.742'
     assert first in source_ir and second in source_ir
