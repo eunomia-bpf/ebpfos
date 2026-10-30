@@ -1,0 +1,8 @@
+check,verdict,seconds,evidence,scope
+baseline source flags read,gap reproduced,0.70,results/verifier-f8-source-flag-reads/before.log,Plain flags read unresolved
+baseline source assembly output,gap reproduced,0.65,results/verifier-f8-source-flag-reads/outputs-before.log,Output store to field missing from source facts
+production source/summary/lifter builds,pass,,results/verifier-f8-source-flag-reads/build-source.log;results/verifier-f8-source-flag-reads/build-effects.log;results/verifier-f8-source-flag-reads/build-lifter.log,Existing shared tools and build commands
+focused source/context units,pass,8.48,results/verifier-f8-source-flag-reads/unit-final.log,RFLAGS preserves IRQ state without grant; assembly output users; wrong targets/shapes; unproved restore rejected; unchanged LLVM
+actual IR IRQ-region entry,pass,,results/verifier-f8-source-flag-reads/ir-regions.log,Explicit main invocation; previous source-IRQ direct invocation did not execute tests
+existing Lean models,pass,,results/verifier-f8-source-flag-reads/lean.log,Core.ContextTyping and Core.DerivedResources unchanged; no new theorem
+generated flags-read and prior contracts in KVM,pass,25.87,results/verifier-f8-source-flag-reads/kvm.log,Unchanged C metadata checker; source/BPF bodies and privileged instructions do not execute

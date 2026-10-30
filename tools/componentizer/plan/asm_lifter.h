@@ -356,6 +356,25 @@ static bool parse(StringRef text, SmallVectorImpl<MCInst> &instructions,
   return true;
 }
 
+// The same decoded RFLAGS read serves source effects and IR KOperations.
+// The observer may additionally bind an existing stock instruction recipe.
+inline bool flagsSnapshot(StringRef assembly,ParsedInstructionObserver inspect={}) {
+  BoundOperand output{"%r11", "R11", nullptr};
+  std::string expanded;
+  if (!expand(assembly, {output}, expanded)) return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registers;
+  std::unique_ptr<MCInstrInfo> opcodes;
+  return parse(expanded, instructions, registers, opcodes, inspect, true) &&
+      instructions.size() == 2 &&
+      opcodes->getName(instructions[0].getOpcode()) == "PUSHF64" &&
+      !instructions[0].getFlags() && !instructions[0].getNumOperands() &&
+      opcodes->getName(instructions[1].getOpcode()) == "POP64r" &&
+      !instructions[1].getFlags() && instructions[1].getNumOperands() == 1 &&
+      instructions[1].getOperand(0).isReg() &&
+      StringRef(registers->getName(instructions[1].getOperand(0).getReg())) == "R11";
+}
+
 // Shared source/IR recognition of a single operand-free IRQ-state instruction.
 // MC decides the opcode and rejects data, prefixes and extra instructions.
 inline std::optional<bool> irqState(StringRef assembly) {

@@ -1146,3 +1146,115 @@ def test_source_irq_decoding_uses_the_configured_target(source_irq_transitions):
     rows = {r['name']: r['resources'] for r in json.loads(output.read_text())['functions']}
     for name in ['off', 'on', 'good']:
         assert not rows[name]['complete'] and not rows[name]['certificates'], name
+
+
+@pytest.fixture(scope='module')
+def source_irq_flag_reads(artifacts):
+    work, _ = artifacts
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    source, facts, output = (work/name for name in ['irq-flag-reads.c', 'irq-flag-reads.json', 'irq-flag-reads.derived.json'])
+    source.write_text(r'''
+struct raw_spinlock { int value; };
+struct flags_record { unsigned long flags; };
+struct raw_spinlock flag_guard;
+extern void hold(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_acquire:p")));
+extern void drop(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_release:p")));
+extern int request_irq(unsigned, int (*)(int,void *), unsigned long, const char *, void *);
+#define might_sleep() do { asm volatile("" ::: "memory"); } while(0)
+#define lockdep_assert_irqs_enabled() do { asm volatile("" ::: "memory"); } while(0)
+unsigned long snapshot(void) {
+ unsigned long flags;
+ asm volatile("# original flags read\n\tpushfq; popq %0" : "=r"(flags) :: "memory");
+ return flags;
+}
+void task_read(void) { snapshot(); might_sleep(); }
+void still_enabled(void) { snapshot(); lockdep_assert_irqs_enabled(); }
+void no_irq_grant(void) { snapshot(); hold(&flag_guard); drop(&flag_guard); }
+void protected_read(void) { asm volatile("cli" ::: "memory"); snapshot(); hold(&flag_guard); drop(&flag_guard); asm volatile("sti" ::: "memory"); }
+void read_field(struct flags_record *p) { asm volatile("pushf; pop %0" : "=r"(p->flags) :: "memory"); }
+void read_write_field(struct flags_record *p) { asm volatile("" : "+r"(p->flags)); }
+void pointer_output(unsigned long **p) { asm volatile("pushfq; popq %0" : "=r"(*p) :: "memory"); }
+void narrow_output(void) { unsigned flags; asm volatile("pushfq; popq %0" : "=r"(flags) :: "memory"); }
+void extra_instruction(void) { unsigned long flags; asm volatile("pushfq; popq %0; cli" : "=r"(flags) :: "memory"); }
+void data_output(void) { unsigned long flags; asm volatile("pushfq; popq %0; .byte 0xfa" : "=r"(flags) :: "memory"); }
+void conditional_restore(void) { unsigned long flags=snapshot(); asm volatile("cli" ::: "memory"); if(flags & 512) asm volatile("sti" ::: "memory"); }
+int flag_handler(int irq, void *data) { hold(&flag_guard); drop(&flag_guard); return 0; }
+void flag_registration(void) { request_irq(1,flag_handler,0,"flags",0); }
+struct file_operations { void (*a)(void),(*b)(void),(*c)(void),(*d)(void),(*e)(struct flags_record *),(*f)(void); };
+const struct file_operations flag_operations = { task_read, still_enabled, no_irq_grant, protected_read, read_field, conditional_restore };
+''')
+    observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
+               '-Xclang', 'ebpfos-source-context-effects', '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
+    subprocess.run(['clang-18', '-fsyntax-only', *observe, source], check=True)
+    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
+    document = json.loads(output.read_text())
+    rows = {r['name']: r['resources'] for r in document['functions']}
+    names = ['task_read', 'still_enabled', 'no_irq_grant', 'protected_read', 'read_field', 'conditional_restore']
+    variants = {name+('-off' if c['functions'][0]['before']['irq_disabled'] else '-on'): c
+                for name in names for c in rows[name]['certificates']}
+    rejected = {}
+    for label in variants:
+        if label == 'task_read-off':
+            rejected[label] = 'sleep in atomic context'
+        elif label == 'still_enabled-off':
+            rejected[label] = 'interrupts must be enabled'
+        elif label == 'no_irq_grant-on':
+            rejected[label] = 'IRQ-shared lock requires disabled interrupts'
+        elif label.startswith('conditional_restore-'):
+            rejected[label] = 'return obligations differ'
+    for label, flags in [('plain', []), ('observed', observe)]:
+        subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source,
+                        *flags, '-o', work/(label+'-irq-flag-reads.bc')], check=True)
+    subprocess.run(['llvm-diff-18', work/'plain-irq-flag-reads.bc', work/'observed-irq-flag-reads.bc'], check=True)
+    return work, rows, variants, rejected, document
+
+
+def test_source_flag_reads_preserve_irq_without_granting_permissions(source_irq_flag_reads, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, rows, variants, rejected, _ = source_irq_flag_reads
+    for name in ['snapshot', 'task_read', 'still_enabled', 'no_irq_grant', 'protected_read', 'read_field', 'conditional_restore']:
+        assert rows[name]['complete'] and rows[name]['certificates'], name
+    for name in ['pointer_output', 'narrow_output', 'extra_instruction', 'data_output', 'read_write_field']:
+        assert not rows[name]['complete'] and not rows[name]['certificates'], name
+    library = tmp_path/'flag-read-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
+                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for label, data in variants.items():
+        if label in rejected:
+            with pytest.raises(OSError, match=rejected[label]):
+                admit(library, data)
+        else:
+            admit(library, data)
+
+
+def test_source_assembly_outputs_remain_memory_obligations(source_irq_flag_reads):
+    _, rows, _, _, document = source_irq_flag_reads
+    writer = next(r for r in document['functions'] if r['name'] == 'read_field')
+    stores = [s for s in writer['source']['derived_cfg']['blocks'] for s in s['events']
+              if s['operation'] == 'store']
+    assert any(s['address'].get('field') == 'flags' for s in stores)
+    assert any(s['event']['address'].get('field') == 'flags' for s in rows['read_field']['accesses'])
+    record = next(r for r in document['types'] if r['name'] == 'flags_record')
+    users = next(f for f in record['fields'] if f['name'] == 'flags')['source_users']
+    assert any(u['function'] == writer['id'] and u['operation'] == 'store' for u in users)
+    read_write = next(r for r in document['functions'] if r['name'] == 'read_write_field')
+    assert {u['operation'] for u in users if u['function'] == read_write['id']} == {'load', 'store'}
+    assert not record['derived_protocol']['complete']
+    assert not record['derived_protocol']['memory_users_complete']
+
+
+def test_source_flag_read_facts_require_the_x86_64_target(source_irq_flag_reads):
+    work, _, _, _, _ = source_irq_flag_reads
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    facts, output = work/'non-x86-flag-reads.json', work/'non-x86-flag-reads.derived.json'
+    subprocess.run(['clang-18', '--target=aarch64-linux-gnu', '-fsyntax-only',
+                    '-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
+                    '-Xclang', 'ebpfos-source-context-effects', '-Xclang', '-plugin-arg-ebpfos-source-context-effects',
+                    '-Xclang', facts, work/'irq-flag-reads.c'], check=True)
+    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
+    row = next(r for r in json.loads(output.read_text())['functions'] if r['name'] == 'snapshot')
+    assert not row['resources']['complete'] and not row['resources']['certificates']

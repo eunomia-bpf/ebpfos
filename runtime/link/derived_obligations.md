@@ -80,7 +80,12 @@ IRQ-enabled and IRQ-disabled source assertions retain ordered CFG points and
 propagate through direct calls. The source reader shares the lowering pass's
 MC decoder for single operand-free volatile x86 CLI/STI effects. Certificates
 follow reachable source-block/IRQ-state pairs through joins and loops, retaining
-every return for the existing checker. Unsupported assembly stays unresolved.
+every return for the existing checker. The same MC decoder shares recognition
+of a register-output RFLAGS snapshot with the IR lifter. A snapshot preserves
+IRQ state without granting disable or a saved-state token. GNU output operands
+retain typed stores, and read/write operands retain reads, through the normal
+source memory-obligation path. Their scalar values and assembly memory
+protocols remain unproved. Unsupported assembly stays unresolved.
 Saved flags/restore still needs its own derivation. Missing source-point
 evidence stays unresolved. The producer chooses no code tier.
 

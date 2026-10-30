@@ -368,13 +368,6 @@ static bool matchPushfPopKoperation(CallBase *call, InlineAsm *assembly) {
     }
   }
   if (!output) return false;
-  asm_lifter::BoundOperand bound{"%r11", "R11", nullptr};
-  std::string expanded;
-  if (!asm_lifter::expand(assembly->getAsmString(), {bound}, expanded))
-    return false;
-  SmallVector<MCInst> instructions;
-  std::unique_ptr<MCRegisterInfo> registers;
-  std::unique_ptr<MCInstrInfo> opcodes;
   const koperation_data::OpcodeRecipe *recipe = nullptr;
   unsigned position = 0;
   auto inspect = [&](const MCInst &instruction, const MCInstrInfo &info,
@@ -387,17 +380,8 @@ static bool matchPushfPopKoperation(CallBase *call, InlineAsm *assembly) {
     if (!binding) { consumeError(binding.takeError()); return; }
     recipe = *binding;
   };
-  if (!asm_lifter::parse(expanded, instructions, registers, opcodes, inspect) ||
-      instructions.size() != 2 ||
-      !recipe || StringRef(recipe->id) != "PUSHF64" ||
-      opcodes->getName(instructions[1].getOpcode()) != "POP64r" ||
-      instructions[0].getFlags() || instructions[0].getNumOperands() != 0 ||
-      instructions[1].getFlags() || instructions[1].getNumOperands() != 1 ||
-      !instructions[1].getOperand(0).isReg() ||
-      StringRef(registers->getName(instructions[1].getOperand(0).getReg())) !=
-          "R11")
-    return false;
-  return true;
+  return asm_lifter::flagsSnapshot(assembly->getAsmString(), inspect) &&
+         recipe && StringRef(recipe->id) == "PUSHF64";
 }
 
 static bool liftPushfPopKoperation(CallBase *call, InlineAsm *assembly,

@@ -1,0 +1,35 @@
+{
+  "question": "Derive IRQ-preserving source RFLAGS reads while retaining real assembly output writes",
+  "lane": "VERIFIER",
+  "status": "focused RFLAGS-read/output-fact rule validated; saved-flag value flow/restore and complete F8 remain open",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "kernel": "Linux 7.1.8 retained ptview image",
+  "guest_image": "/workspaces/ptview-inputs/bzImage",
+  "guest_image_sha256": "4614ffdc4138fe7da7af76978483884c64fff64c3cd4afa57267bd740d58bc0b",
+  "guest_role": "Unchanged C metadata checker on generated certificates; source/BPF bodies and privileged IRQ instructions do not execute",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-source-flag-reads-inputs",
+  "build_directory": "/workspaces/VERIFIER-inputs/build",
+  "source_modules": [
+    "tools/componentizer/plan/asm_lifter.h",
+    "tools/componentizer/plan/x86_ir_pass.cpp",
+    "tools/componentizer/native_set/derived_source_cfg.h",
+    "tools/componentizer/effects/derived_resource_summary.h"
+  ],
+  "builds": [
+    "results/verifier-f8-source-flag-reads/build-source.log",
+    "results/verifier-f8-source-flag-reads/build-effects.log",
+    "results/verifier-f8-source-flag-reads/build-lifter.log"
+  ],
+  "unit": "results/verifier-f8-source-flag-reads/unit-final.log",
+  "KVM": "results/verifier-f8-source-flag-reads/kvm.log",
+  "IR_regions": "results/verifier-f8-source-flag-reads/ir-regions.log",
+  "IR_regions_entry": "Import tools/componentizer/plan/test_asm_irq_regions.py with importlib.util and call its main(); P_IRQ_PLUGIN uses the existing built plan lifter",
+  "IR_diagnostic_limit": "hidden-bytes-before.log did not reproduce a legacy dropped-byte IR fault; it is not claimed as such",
+  "lean": "results/verifier-f8-source-flag-reads/lean.log",
+  "lean_targets": [
+    "Core.ContextTyping",
+    "Core.DerivedResources"
+  ],
+  "scope": "Shared MC flags-snapshot decoder; actual source output stores/read-write reads; existing resource and memory-obligation paths and unchanged C metadata checker",
+  "full_suite": "Coordinator-owned hourly main run; not run by this lane"
+}

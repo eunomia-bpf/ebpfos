@@ -154,6 +154,8 @@ def main():
         negatives = [
             BODY.replace('ret i64 %next','ret i64 %flags'), # exported flags
             BODY.replace('and i64 %flags, 512','and i64 %flags, 1024'),
+            # Data bytes are executable effects, not a flags-only snapshot.
+            BODY.replace('pushf ; pop $0','pushf ; pop $0; .byte 0xfa'),
             BODY.replace('"cli"','"cli; nop"'),
             BODY.replace('"sti"','"sti; nop"'),
             BODY.replace('"cli"','".pushsection __ex_table\\0Acli\\0A.popsection"'),
@@ -181,4 +183,4 @@ def main():
                 env={**env, **({'P_X86_KOP_PUSHF64_BTF_ID':'128'}
                     if text is negatives[-1] else {})})
             assert '@bpf_local_irq_save' not in (work/'negative-out.ll').read_text()
-        print('IRQ_REGIONS_PASS forms=8 model=800000 exclusions=12; privileged native execution not claimed')
+        print('IRQ_REGIONS_PASS; privileged native execution not claimed')

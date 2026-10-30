@@ -11,7 +11,7 @@ import time
 import pytest
 from tools.kvm_guest import guest
 from tests.toolchain import build
-from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts, source_interrupt_sharing, source_irq_transitions
+from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts, source_interrupt_sharing, source_irq_transitions, source_irq_flag_reads
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -313,3 +313,10 @@ def test_source_irq_transitions(request, tmp_path, source_irq_transitions):
     _, rows, variants, rejected = source_irq_transitions
     assert rows['nested']['complete'] and variants
     _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'source-irq-transitions')
+
+
+@pytest.mark.guest
+def test_source_irq_flag_reads(request, tmp_path, source_irq_flag_reads):
+    _, rows, variants, rejected, _ = source_irq_flag_reads
+    assert rows['snapshot']['complete'] and variants
+    _check_context_certificates_in_guest(request, tmp_path, variants, rejected, 'source-irq-flag-reads')

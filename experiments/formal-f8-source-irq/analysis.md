@@ -14,7 +14,7 @@ plugin, summary tool and lowering pass, plus the retained Linux 7.1.8 KVM
 image. The fixture supplies source-visible IRQ instruction leaves and normal
 helper bodies, typed Native lock contracts, a global lock shared with an IRQ
 handler, source sleep/assertion macros and task entry bindings. The existing
-source/context and IR-region controls run alongside it. Native primitive
+source/context controls run alongside it. The intended IR-region run is corrected below. Native primitive
 resource effects remain explicit trust premises.
 
 The source reader reuses the lowering pass's MC decoder. A single operand-free
@@ -53,11 +53,11 @@ lifetime use the existing checker rules at all intermediate points.
 | Non-x86 configured source target | No x86 IRQ effect inferred |
 | Existing source, blocking, lifetime, lock and IRQ-duty controls | Pass |
 | Ordinary and observed executable LLVM | Unchanged |
-| Existing IR IRQ-region lowering controls | Pass |
+| Existing IR IRQ-region lowering controls | Earlier direct invocation did not run main; actual entry passes in the [flags-read run](../formal-f8-source-flag-reads/analysis.md) |
 | Existing Lean context/resource targets | Check successfully |
 | Generated certificates in real KVM | Pass |
 
-[Results](results.csv) records the final checks and raw paths. Exact source
+[Results](results.csv) records the focused checks and raw paths. Correction: the recorded direct IRQ-region script invocation returned without calling main and supplies no test evidence. The flags-read run explicitly calls the real entry and records its passing controls. Unit/KVM evidence below is unaffected. Exact source
 graphs expose earlier intermediate states, so the unchanged checker can now
 reject inherited lifetime loss during block validation and a blocking mutex
 at its acquisition. Existing negative controls retain rejection with those

@@ -361,3 +361,11 @@ loops. Retain each intermediate and return state for the unchanged checker.
 Executable functions and calls stay intact. Source/MC/code-generation
 correspondence remains a premise; KVM executes metadata checks, not privileged
 IRQ instructions. Saved-state restoration remains open.
+
+The [source flags-read controls](../../experiments/formal-f8-source-flag-reads/analysis.md)
+find a plain RFLAGS read unresolved and its output field store absent from
+source facts. Reuse the existing MC snapshot decoder, keep IRQ state unchanged,
+and retain all GNU assembly outputs through normal typed store facts, plus
+reads for read/write operands. Do not turn a flags read into IRQ disable or
+a saved-state token. Output values, conditional restoration and assembly
+memory/lifetime proofs remain unresolved; guest evidence is metadata only.

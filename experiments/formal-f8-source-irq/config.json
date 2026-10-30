@@ -32,5 +32,6 @@
     "Core.DerivedResources"
   ],
   "scope": "Existing MC decoder shared between source and IR; action-graph composition is analysis metadata only; source-block/IRQ-state reachability uses unchanged C checker operations",
-  "full_suite": "Coordinator-owned hourly main run; not run by this lane"
+  "full_suite": "Coordinator-owned hourly main run; not run by this lane",
+  "IR_regions_correction": "The earlier direct script invocation did not call main. Actual main is executed in results/verifier-f8-source-flag-reads/ir-regions.log; see experiments/formal-f8-source-flag-reads/analysis.md"
 }

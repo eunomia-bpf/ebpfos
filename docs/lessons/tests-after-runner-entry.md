@@ -29,3 +29,11 @@ An AST check is cheap and distinguishes code from comments; a targeted test of t
 ## Notice it early
 
 Check the collected count/names and demonstrate that deleting the live refusal fails the test. Use the normal command as well as imported test discovery.
+
+The [source flags-read run](../../experiments/formal-f8-source-flag-reads/analysis.md)
+corrects another entry mistake: directly running the IRQ-region helper returned
+success without invoking its defined main function. The earlier source-IRQ
+report's IR row supplied no test evidence. Invoke the compiler runner's actual
+entry; the corrected run calls main and records its pass marker and negative
+controls. The original empty log remains, and the affected report/CSV/config
+state the correction. Unit and KVM checks were separate and remain valid.

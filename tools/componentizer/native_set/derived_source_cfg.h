@@ -282,7 +282,8 @@ public:
  }
 };
 
-inline J::Object assemblyEvent(ASTContext &c,const AsmStmt *assembly) {
+inline J::Array assemblyEvents(ASTContext &c,const AsmStmt *assembly,const FunctionDecl *owner) {
+ J::Array events;
  J::Object event;
  event["operation"]="assembly";
  // An empty operand-free compiler barrier emits no instruction and has
@@ -304,12 +305,36 @@ inline J::Object assemblyEvent(ASTContext &c,const AsmStmt *assembly) {
    irqShape &= gnu->getClobber(i)=="memory" || gnu->getClobber(i)=="cc";
   if(irqShape)if(auto state=asm_lifter::irqState(gnu->generateAsmString(c)))
    event["irq_effect"]=*state?"disable_irq":"enable_irq";
+  bool snapshot=gnu->isVolatile() && !gnu->getNumInputs() && gnu->getNumOutputs()==1 &&
+   !gnu->isAsmGoto() && c.getTargetInfo().getTriple().getArch()==llvm::Triple::x86_64;
+  for(unsigned i=0;i<gnu->getNumClobbers();i++)
+   snapshot &= gnu->getClobber(i)=="memory" || gnu->getClobber(i)=="cc";
+  if(snapshot) {
+   auto constraint=gnu->getOutputConstraint(0);auto t=gnu->getOutputExpr(0)->getType();
+   snapshot=(constraint=="=r" || constraint=="=q" || constraint=="=er") &&
+     t->isIntegerType() && c.getTypeSize(t)==64 && asm_lifter::flagsSnapshot(gnu->generateAsmString(c));
+  }
+  // Snapshotting RFLAGS does not disable IRQs or acquire a saved-state token.
+  // Its output is still a real source write, recorded below for F7.
+  if(snapshot) {preserved=true;event["irq_effect"]="read_flags";}
   event["template"]=gnu->getAsmString()->getString().str();
   event["clobbers"]=std::move(clobbers);event["context_preserved"]=preserved;
  }
  event["source"]=location(c,assembly->getBeginLoc());
  event["offset"]=int64_t(c.getSourceManager().getFileOffset(c.getSourceManager().getExpansionLoc(assembly->getBeginLoc())));
- return event;
+ // GNU output operands are lvalue writes even when the CFG has no ordinary
+ // assignment for them. Keep read/write operands' input use as well.
+ if(auto *gnu=dyn_cast<GCCAsmStmt>(assembly))for(unsigned i=0;i<gnu->getNumOutputs();i++)
+  if(gnu->getOutputConstraint(i).starts_with("+"))
+   events.push_back(J::Object{{"operation","load"},{"address",value(c,gnu->getOutputExpr(i),owner)},
+    {"source",location(c,assembly->getBeginLoc())},{"offset",*event.getInteger("offset")}});
+ events.push_back(std::move(event));
+ if(auto *gnu=dyn_cast<GCCAsmStmt>(assembly))for(unsigned i=0;i<gnu->getNumOutputs();i++)
+  events.push_back(J::Object{{"operation","store"},{"address",value(c,gnu->getOutputExpr(i),owner)},
+   {"value",J::Object{{"root","unknown"},{"reason","source assembly output"},{"type",type(c,gnu->getOutputExpr(i)->getType())}}},
+   {"assignment","="},{"source",location(c,assembly->getBeginLoc())},
+   {"offset",int64_t(c.getSourceManager().getFileOffset(c.getSourceManager().getExpansionLoc(assembly->getBeginLoc())))}});
+ return events;
 }
 
 // Local pointer substitution requires stable bits and a dominating initializer.
@@ -490,7 +515,10 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
     event["operation"]="load";event["address"]=value(c,cast->getSubExpr(),f);
    } else if(auto *u=dyn_cast<UnaryOperator>(s);u && u->isIncrementDecrementOp()) {
     event["operation"]="store";event["address"]=value(c,u->getSubExpr(),f);event["assignment"]=UnaryOperator::getOpcodeStr(u->getOpcode()).str();
-   } else if(auto *assembly=dyn_cast<AsmStmt>(s)) {event=assemblyEvent(c,assembly);}
+   } else if(auto *assembly=dyn_cast<AsmStmt>(s)) {
+    for(auto &assemblyEvent:assemblyEvents(c,assembly,f))events.push_back(std::move(assemblyEvent));
+    continue;
+   }
    else if(auto *ret=dyn_cast<ReturnStmt>(s)) {
     event["operation"]="return";if(ret->getRetValue())event["value"]=value(c,ret->getRetValue(),f);
    } else continue;
@@ -501,7 +529,7 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
   // Clang places asm goto in the terminator, not in the CFG elements.
   // It needs the same effect obligation as assembly in an ordinary block.
   if(auto *assembly=dyn_cast_or_null<AsmStmt>(block->getTerminatorStmt());assembly && !containsTerminator)
-   events.push_back(assemblyEvent(c,assembly));
+   for(auto &assemblyEvent:assemblyEvents(c,assembly,f))events.push_back(std::move(assemblyEvent));
   J::Object row{{"id",block->getBlockID()},{"events",std::move(events)},{"successors",std::move(successors)}};
   if(auto *condition=dyn_cast_or_null<Expr>(block->getTerminatorCondition()))row["condition"]=value(c,condition,f);
   if(auto *terminator=block->getTerminatorStmt())row["terminator"]=terminator->getStmtClassName();

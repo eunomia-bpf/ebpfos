@@ -312,6 +312,9 @@ public:
        effect=="requires_irqs_disabled"?ResourceAction::RequireIrqsDisabled:
        effect=="requires_irqs_enabled"?ResourceAction::RequireIrqsEnabled:ResourceAction::Unknown,{},{}});
     }
+    else if(op=="assembly" && e->getString("irq_effect")=="read_flags") {
+     // MC proved an IRQ-preserving snapshot; its output stores remain events.
+    }
     else if(op=="assembly" && e->getString("irq_effect")) {
      auto irq=e->getString("irq_effect");
      block.actions.push_back({irq=="disable_irq"?ResourceAction::DisableIrqs:

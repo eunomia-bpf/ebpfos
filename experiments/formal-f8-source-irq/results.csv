@@ -3,6 +3,6 @@ baseline source IRQ control,gap reproduced,0.65,results/verifier-f8-source-irq/b
 production source and summary builds,pass,,results/verifier-f8-source-irq/build-source-final.log;results/verifier-f8-source-irq/build-effects-final.log,Existing shared build commands
 source and context units,pass,8.42,results/verifier-f8-source-irq/unit-final-target.log,Calls; source IRQ transitions; transient violations; loop/join closure; unsupported assembly and wrong target; unchanged LLVM
 resource flow unit,pass,,results/verifier-f8-source-irq/resource-flow.log,Existing ownership; pointwise exclusions; joins; loops and lifetime controls
-IR lifter build and IRQ regions,pass,,results/verifier-f8-source-irq/build-lifter.log;results/verifier-f8-source-irq/ir-regions.log,Shared MC helper preserves existing IR lowering controls; host diagnostics
+IR lifter build and IRQ regions,build pass; earlier test entry not executed,,results/verifier-f8-source-irq/build-lifter.log;results/verifier-f8-source-irq/ir-regions.log;results/verifier-f8-source-flag-reads/ir-regions.log,Earlier direct script invocation did not call main; corrected actual main passes in flags-read run
 existing Lean models,pass,,results/verifier-f8-source-irq/lean.log,Core.ContextTyping and Core.DerivedResources; no new theorem
 generated source IRQ and prior contracts in KVM,pass,33.66,results/verifier-f8-source-irq/kvm.log,Unchanged C metadata checker; source/BPF bodies and physical IRQ instructions do not execute
