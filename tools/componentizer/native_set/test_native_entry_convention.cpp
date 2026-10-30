@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "native_entry_convention.h"
-#include "native_entry_padding.h"
 #include <llvm/Bitcode/BitcodeWriter.h>
 #include <llvm/IR/IRBuilder.h>
 #include <llvm/IR/Verifier.h>
@@ -94,9 +93,7 @@ int main(int argc, char **argv) {
     assert(function->getAttributes() == attrs && function->getSubprogram() == scope &&
            function->getInstructionCount() == instructions);
     assert(!plan.plan(*function)); ++controls;
-    assert(ebpfos::native_set::reserveNativeEntryPadding(*function).empty());
   }
-  assert(ebpfos::native_set::publishNativeEntryReservations(*module, selected));
   assert(!verifyModule(*module, &errs())); write(argv[3]);
   outs() << json::Value(json::Object{{"controls", controls}, {"definitions", selected.size()},
       {"calls", calls}, {"instructions_added", 0}, {"kernel_execution", false}}) << '\n';

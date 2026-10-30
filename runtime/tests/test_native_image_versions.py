@@ -100,10 +100,10 @@ class ImageVersions(unittest.TestCase):
             (root/'roots').write_text('f\ng\nalias\nunreserved\nlabels\n')
             run(tool, root/'reserved.bc', root/'roots', root/'versions.bc', root/'functions.tsv', root/'report.json')
             report = json.loads((root/'report.json').read_text())
-            self.assertEqual(report['versioned'], 2)
+            self.assertEqual(report['versioned'], 3)
             rows = {row['function']:row for row in report['functions']}
             self.assertEqual(rows['alias']['status'], 'source_definition_absent')
-            self.assertEqual(rows['unreserved']['status'], 'source_entry_not_reserved')
+            self.assertEqual(rows['unreserved']['status'], 'compiled_ir')
             self.assertEqual(rows['labels']['status'], 'source_block_address')
             ir = run('llvm-dis-18', root/'versions.bc', '-o', '-').stdout.decode()
             self.assertEqual(sum(line.startswith('@state =') for line in ir.splitlines()), 1)

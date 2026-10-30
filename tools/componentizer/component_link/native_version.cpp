@@ -23,7 +23,7 @@
 using namespace llvm;
 // Linux x86-64 C and fastcc share the integer/void return convention when
 // the complete source signature has no parameters. This is the same case
-// admitted by native_entry_padding.h, without retagging native callers.
+// retained by native_entry_convention.h, without retagging native callers.
 static bool privateNoArgumentEntry(const Function &function) {
  Triple target(function.getParent()->getTargetTriple());
  auto *scope=function.getSubprogram();auto *signature=scope?scope->getType():nullptr;
@@ -60,15 +60,7 @@ static bool preparedSourceABI(const Function &source,Module *native,StringRef na
  if(!native)return false;
  auto *original=native->getFunction(name.empty()?source.getName():name);
  if(!nativeSourceCABI(source,original))return false;
- auto padding=original->getFnAttribute("patchable-function-entry");
- if(!padding.isStringAttribute()||padding.getValueAsString()!="5")return false;
- // A replaceable entry still requires its actual reservation. Imports only
- // call original exported addresses and do not patch those entries.
- auto *table=native->getGlobalVariable("ebpfos_native_entry_functions");
- auto *storage=table&&table->hasInitializer()?dyn_cast<GlobalVariable>(table->getInitializer()->stripPointerCasts()):nullptr;
- auto *array=storage&&storage->isConstant()&&storage->hasInitializer()?dyn_cast<ConstantArray>(storage->getInitializer()):nullptr;
- if(array)for(auto &value:array->operands())if(value->stripPointerCasts()==original)return true;
- return false;
+ return true;
 }
 int main(int argc,char **argv) {
  if(argc<7||argc>9){errs()<<"native-version prepare|extract|prepare-part|extract-part INPUT ROOTS PREFIX OUTPUT REPORT [PREPARED_NATIVE_IR [IMPORTS_JSON]]\n";return 2;}

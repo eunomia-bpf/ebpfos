@@ -22,14 +22,27 @@ class EntryBodies(unittest.TestCase):
             r=Path(directory)
             def run(*command):return subprocess.run(list(map(str,command)),check=True,capture_output=True)
             (r/'source.c').write_text('volatile long shared=7;'
-                '__attribute__(('+('noinline,nocf_check'if no_landing_pad else'noinline')+')) long entry(long x,long y,long z,long w,long a,long b,long c)'
+                '__attribute__(('+('noinline,nocf_check,patchable_function_entry(5)'if no_landing_pad else'noinline,patchable_function_entry(5)')+')) long entry(long x,long y,long z,long w,long a,long b,long c)'
                 '{return shared+x+2*y+3*z+4*w+5*a+6*b+7*c;}')
             (r/'roots').write_text('entry\n')
             run('clang-18','-O2','-g','-fcf-protection=branch','-emit-llvm','-c',
                 r/'source.c','-o',r/'source.bc')
             run(reserve,r/'source.bc',r/'roots',r/'reserved.bc')
             run(versions,r/'reserved.bc',r/'roots',r/'versions.bc',r/'manifest',r/'versions.json')
-            run('clang-18','-O2','-g','-c',r/'versions.bc','-o',r/'aggregate.o')
+            run('clang-18','-O2','-g','-c',r/'versions.bc','-o',r/'versions.o')
+            # A retained historical image can contain real reserved sites.
+            # Build that explicit input for the consumer; production source
+            # preparation no longer manufactures any padding or table.
+            _, first, second = (r/'manifest').read_text().split()
+            prototypes = ''.join('long '+name+'(long,long,long,long,long,long,long);' for name in ['entry',first,second])
+            (r/'existing-sites.c').write_text(prototypes+
+                'static const void *const sites[]={entry,'+first+','+second+'};'
+                'static const unsigned char offsets[]={'+','.join(['0' if no_landing_pad else '4']*3)+'};'
+                'const void *const *const ebpfos_native_entry_functions=sites;'
+                'const unsigned char *const ebpfos_native_entry_offsets=offsets;'
+                'const unsigned ebpfos_native_entry_function_count=3;')
+            run('clang-18','-fno-pic','-fno-pie','-c',r/'existing-sites.c','-o',r/'existing-sites.o')
+            run('ld.lld-18','-r',r/'versions.o',r/'existing-sites.o','-o',r/'aggregate.o')
             (r/'main.c').write_text('int main(void){return 0;}')
             run('clang-18','-g','-no-pie',r/'aggregate.o',r/'main.c','-o',r/'image')
             run(pahole,'-J','--btf_features=var,global_var',r/'image')

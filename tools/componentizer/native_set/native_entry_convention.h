@@ -7,10 +7,33 @@
 #include <llvm/TargetParser/Triple.h>
 
 namespace ebpfos::native_set {
+inline unsigned nativeEntryLandingPadBytes(const llvm::Function &function) {
+  auto *branch=llvm::mdconst::dyn_extract_or_null<llvm::ConstantInt>(
+    function.getParent()->getModuleFlag("cf-protection-branch"));
+  return branch&&!branch->isZero()&&!function.hasFnAttribute(llvm::Attribute::NoCfCheck)?4:0;
+}
+// On Linux x86-64 a zero-argument fastcc integer/void function uses the same
+// return register and stack call/return convention as C. There are no argument
+// registers to remap. Retain fastcc on the body and all its native callers;
+// the normal entry importer still checks the complete actual image prototype.
+// Physical arity alone is insufficient: optimization may have dropped source
+// parameters, so require the retained complete source signature too.
+inline bool nativeEntryRegisterConvention(const llvm::Function &function) {
+  using namespace llvm;
+  if(function.getCallingConv()==CallingConv::C)return true;
+  auto *scope=function.getSubprogram();
+  auto *type=function.getReturnType();
+  return function.getCallingConv()==CallingConv::Fast &&
+    Triple(function.getParent()->getTargetTriple()).getArch()==Triple::x86_64 &&
+    Triple(function.getParent()->getTargetTriple()).isOSLinux() &&
+    function.arg_empty() && !function.isVarArg() && scope && scope->getType() &&
+    scope->getType()->getTypeArray().size()==1 &&
+    (type->isVoidTy() || (type->isIntegerTy() && type->getIntegerBitWidth()<=64));
+}
 // Rewrite a closed native definition and all its calls together. This is an
 // ABI change in the native compilation, not permission to call fastcc as C.
-// Keeping its address in the subsequent reservation table prevents IPO from
-// specializing the public entry again.
+// Keeping its source address observable prevents IPO from specializing the
+// public entry again.
 struct NativeEntryConvention {
   llvm::Function *function = nullptr;
   llvm::SmallVector<llvm::CallBase *, 8> calls;

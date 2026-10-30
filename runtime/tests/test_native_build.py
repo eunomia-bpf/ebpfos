@@ -1495,15 +1495,23 @@ class NativeSource(unittest.TestCase):
         self.assertEqual(self.run_command('clang-18',self.root/'main.c',self.root/'final.ll','-o',self.root/'check').returncode,0)
         self.assertEqual(self.run_command(self.root/'check').returncode,0)
 
-    def test_static_constant_callback_cannot_change_its_result(self):
+    def test_static_constant_callback_with_source_abi_can_change_its_result(self):
         source='struct ops{int(*method)(int*);};static int entry(int*unused){return 7;}struct ops methods={entry};'
         q,_=self.extract(source.replace('return 7;','return 8;'),native=self.callback_image(source))
-        self.assertNotEqual(q.returncode,0)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['private_native_source_abis'],1)
+        (self.root/'main.c').write_text('int version_0(int*);int main(void){return version_0((void*)0)!=8;}')
+        self.assertEqual(self.run_command('clang-18',self.root/'main.c',self.root/'final.ll','-o',self.root/'check').returncode,0)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
 
-    def test_static_constant_callback_cannot_start_reading_arguments(self):
+    def test_static_constant_callback_with_source_abi_can_read_arguments(self):
         source='struct ops{int(*method)(int*);};static int entry(int*unused){return 7;}struct ops methods={entry};'
         q,_=self.extract(source.replace('return 7;','return *unused;'),native=self.callback_image(source))
-        self.assertNotEqual(q.returncode,0)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['private_native_source_abis'],1)
+        (self.root/'main.c').write_text('int version_0(int*);int main(void){int value=83;return version_0(&value)!=value;}')
+        self.assertEqual(self.run_command('clang-18',self.root/'main.c',self.root/'final.ll','-o',self.root/'check').returncode,0)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
 
     def table_callback(self):
         source='struct ops{int(*method)(int*,int);};static int entry(int *a,int b){return *a*17+b;}const struct ops methods={entry};'
@@ -1530,27 +1538,31 @@ class NativeSource(unittest.TestCase):
         self.assertEqual(q.returncode,0,q.stderr)
         self.assertEqual(self.run_command(self.root/'check').returncode,0)
 
-    def test_immutable_table_export_cannot_name_another_allocation(self):
+    def test_source_abi_does_not_depend_on_a_table_export(self):
         source='struct ops{int(*method)(int*,int);};static int entry(int *a,int b){return *a*17+b;}static const struct ops methods={entry};const struct ops *expose(void){return &methods;}'
         wrong=source.replace('methods','different')+'extern typeof(different) __ebpfos_native_import_methods __attribute__((alias("different")));'
         q,_=self.extract(source,native=self.callback_image(wrong))
-        self.assertNotEqual(q.returncode,0)
-        self.assertIn(b'external, fixed C ABI',q.stderr)
+        self.assertEqual(q.returncode,0,q.stderr)
+        report=json.loads((self.root/'prepare.json').read_text())
+        self.assertEqual(report['private_native_source_abis'],1)
+        self.assertEqual(report['private_native_table_entries'],0)
 
     def test_table_callback_without_native_image_is_refused(self):
         source,_=self.table_callback()
         q,_=self.extract(source)
         self.assertNotEqual(q.returncode,0)
 
-    def test_mutable_table_supplies_no_nonconstant_source_abi(self):
+    def test_mutable_table_keeps_the_actual_source_abi(self):
         source,_=self.table_callback();source=source.replace('const struct ops methods','struct ops methods')
         q,_=self.extract(source,native=self.callback_image(source))
-        self.assertNotEqual(q.returncode,0)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['private_native_source_abis'],1)
 
-    def test_changed_table_field_supplies_no_source_abi(self):
+    def test_changed_table_field_keeps_the_actual_source_abi(self):
         source,native=self.table_callback()
         q,_=self.extract(source.replace('methods={entry}','different={entry}'),native=native)
-        self.assertNotEqual(q.returncode,0)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['private_native_source_abis'],1)
 
     def test_table_callback_fastcc_is_not_called_as_c(self):
         source,native=self.table_callback()
@@ -1598,12 +1610,11 @@ class NativeSource(unittest.TestCase):
         self.assertEqual(q.returncode,0,q.stderr)
         self.assertEqual(self.run_command(self.root/'check').returncode,0)
 
-    def test_static_native_abi_requires_the_actual_reservation(self):
+    def test_static_native_abi_does_not_require_entry_padding(self):
         source='static __attribute__((used,noinline)) int entry(int a,int b){return a*17+b;}'
         self.native_reference(source)
         q,_=self.extract(source,native=self.root/'original.bc')
-        self.assertNotEqual(q.returncode,0)
-        self.assertIn(b'external, fixed C ABI',q.stderr)
+        self.assertEqual(q.returncode,0,q.stderr)
 
     def test_static_native_formal_bindings_can_follow_stack_allocations(self):
         source='static __attribute__((used,noinline)) int entry(int a,int b){volatile int slot[2];slot[0]=a;slot[1]=b;return slot[0]*17+slot[1];}'

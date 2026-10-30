@@ -2,7 +2,7 @@
 // Compile a closed native epoch from its actual old/new C frontend inputs.
 #include "epoch_equivalence.h"
 #include "nominal_population.h"
-#include "../native_set/native_entry_padding.h"
+#include "../native_set/native_entry_convention.h"
 #include "../native_set/native_data.h"
 #include "../component_link/unit_types.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -81,59 +81,11 @@ std::optional<json::Object> getter(Function &function,const json::Object &popula
  }
  return {};
 }
-void reserve(Module &module,const char *names,json::Object &receipt) {
- std::ifstream input(names);std::string name;std::set<Function *> added;
- std::vector<Function *> functions;
- auto *table=module.getGlobalVariable("ebpfos_native_entry_functions");
- auto *count=module.getGlobalVariable("ebpfos_native_entry_function_count");
- if(!table||!count||!table->hasInitializer()||!count->hasInitializer())throw std::runtime_error("existing reservation table required");
- auto *storage=dyn_cast<GlobalVariable>(table->getInitializer()->stripPointerCasts());
- auto *array=storage&&storage->hasInitializer()?dyn_cast<ConstantArray>(storage->getInitializer()):nullptr;
- auto *number=dyn_cast<ConstantInt>(count->getInitializer());
- if(!table->isConstant()||!count->isConstant()||!storage||!storage->isConstant()||!array||!number||number->getZExtValue()!=array->getNumOperands())throw std::runtime_error("invalid existing reservation table");
- for(auto &operand:array->operands()) {
-  auto *function=dyn_cast<Function>(operand->stripPointerCasts());
-  if(!function||!added.insert(function).second)throw std::runtime_error("ambiguous existing reservation");functions.push_back(function);
- }
- unsigned before=functions.size();std::vector<Function *> fresh;
- while(input>>name) {
-  auto *function=module.getFunction(name);
-  if(!function||!added.insert(function).second)throw std::runtime_error("missing or duplicate epoch entry: "+name);
-  auto reason=ebpfos::native_set::reserveNativeEntryPadding(*function);
-  if(!reason.empty())throw std::runtime_error("epoch reservation refused: "+name+":"+reason);
-  functions.push_back(function);fresh.push_back(function);
- }
- if(!input.eof()||fresh.empty())throw std::runtime_error("empty epoch reservations");
- SmallVector<Constant *,64> addresses,offsets,blacklist;
- for(auto *function:functions) {
-  auto padding=function->getFnAttribute("patchable-function-entry");
-  if(!padding.isStringAttribute()||padding.getValueAsString()!="5")throw std::runtime_error("existing entry lost its padding");
-  addresses.push_back(function);offsets.push_back(ConstantInt::get(Type::getInt8Ty(module.getContext()),ebpfos::native_set::nativeEntryLandingPadBytes(*function)));
- }
- auto *entries=new GlobalVariable(module,ArrayType::get(PointerType::getUnqual(module.getContext()),addresses.size()),true,
-  GlobalValue::PrivateLinkage,ConstantArray::get(ArrayType::get(PointerType::getUnqual(module.getContext()),addresses.size()),addresses),"__ebpfos_epoch_entry_storage");
- table->setInitializer(entries);count->setInitializer(ConstantInt::get(count->getValueType(),addresses.size()));
- auto *offsetType=ArrayType::get(Type::getInt8Ty(module.getContext()),offsets.size());
- auto *offsetStorage=new GlobalVariable(module,offsetType,true,GlobalValue::PrivateLinkage,ConstantArray::get(offsetType,offsets),"__ebpfos_epoch_entry_offsets");
- auto *offsetTable=module.getGlobalVariable("ebpfos_native_entry_offsets");
- if(offsetTable&&(!offsetTable->isConstant()||offsetTable->getValueType()!=PointerType::getUnqual(module.getContext())))throw std::runtime_error("invalid reservation offsets");
- if(!offsetTable)offsetTable=new GlobalVariable(module,PointerType::getUnqual(module.getContext()),true,GlobalValue::ExternalLinkage,nullptr,"ebpfos_native_entry_offsets");
- offsetTable->setLinkage(GlobalValue::ExternalLinkage);offsetTable->setInitializer(offsetStorage);
- for(auto *function:fresh)blacklist.push_back(function);
- auto *blacklistType=ArrayType::get(PointerType::getUnqual(module.getContext()),blacklist.size());
- auto *blocked=new GlobalVariable(module,blacklistType,false,GlobalValue::PrivateLinkage,ConstantArray::get(blacklistType,blacklist),"__ebpfos_epoch_kprobe_blacklist");
- blocked->setSection("_kprobe_blacklist");blocked->setAlignment(Align(8));appendToCompilerUsed(module,{table,count,offsetTable,blocked});
- receipt["previous_reservations"]=before;receipt["added_reservations"]=fresh.size();receipt["reservations"]=functions.size();
-}
+
 }
 int main(int argc,char **argv)try {
  LLVMContext context;SMDiagnostic diagnostic;
- if(argc==6&&StringRef(argv[1])=="--reserve") {
-  auto module=parseIRFile(argv[2],diagnostic,context);if(!module)throw std::runtime_error("native input unavailable");
-  json::Object result;reserve(*module,argv[3],result);write(*module,argv[4]);report(argv[5],std::move(result));return 0;
- }
- if(argc!=9){errs()<<"native-epoch OLD_SOURCE.bc OLD_RECORDS.json NEW_SOURCE.bc NEW_RECORDS.json OUTPUT.bc MANIFEST.tsv ROOTS.txt REPORT.json\n"
-  "native-epoch --reserve INPUT.bc ROOTS.txt OUTPUT.bc REPORT.json\n";return 2;}
+ if(argc!=9){errs()<<"native-epoch OLD_SOURCE.bc OLD_RECORDS.json NEW_SOURCE.bc NEW_RECORDS.json OUTPUT.bc MANIFEST.tsv ROOTS.txt REPORT.json\n";return 2;}
  auto old=parseIRFile(argv[1],diagnostic,context),next=parseIRFile(argv[3],diagnostic,context);
  if(!old||!next)throw std::runtime_error("source inputs unavailable");
  auto oldRecords=readJSON(argv[2]),newRecords=readJSON(argv[4]);

@@ -7,7 +7,7 @@ import gzip
 import json
 from unittest.mock import patch
 from pathlib import Path
-from runtime.native.native_entries import aggregate_members, source_member, reserve_archive, reservation_sources
+from runtime.native.native_entries import aggregate_members, source_member, reservation_sources
 
 
 class EntryArchives(unittest.TestCase):
@@ -37,7 +37,7 @@ class EntryArchives(unittest.TestCase):
                     if variant!='original':
                         self.assertNotEqual(result.returncode,0);self.assertEqual(row['status'],'native_calling_convention');continue
                     self.assertEqual(result.returncode,0);self.assertTrue(row['closed_calling_convention_restored']);self.assertEqual(row['native_calls_retagged'],1)
-                    (root/'main.c').write_text('int entry(int,_Bool);extern void **ebpfos_native_entry_functions;int main(void){int(*f)(int,_Bool)=ebpfos_native_entry_functions[0];return entry(9,0)!=2||entry(9,1)!=12||f(9,0)!=2||f(9,1)!=12;}')
+                    (root/'main.c').write_text('int entry(int,_Bool);int main(void){return entry(9,0)!=2||entry(9,1)!=12;}')
                     run('clang-18',root/'reserved.bc',root/'main.c','-o',root/'check');run(root/'check')
 
     def test_entry_reservation_compares_a_self_callback(self):
@@ -49,7 +49,7 @@ class EntryArchives(unittest.TestCase):
             def run(*args):return subprocess.run(list(map(str,args)),capture_output=True,check=True)
             run('clang-18','-O2','-g','-fcf-protection=branch','-emit-llvm','-c',root/'source.c','-o',root/'source.bc')
             run(tool,root/'source.bc',root/'functions',root/'reserved.bc')
-            (root/'main.c').write_text('int entry(int);int walk(int(*f)(int),int x){return f(x);}extern void **ebpfos_native_entry_functions;int main(void){int(*f)(int)=ebpfos_native_entry_functions[0];return f!=entry||f(3)!=7;}')
+            (root/'main.c').write_text('int entry(int);int walk(int(*f)(int),int x){return f(x);}int main(void){return entry(3)!=7;}')
             run('clang-18',root/'reserved.bc',root/'main.c','-o',root/'check');run(root/'check')
 
     def test_source_pin_retains_weak_alias_without_selecting_its_fallback(self):
@@ -66,7 +66,8 @@ class EntryArchives(unittest.TestCase):
             self.assertIn('@entry = weak',ir)
             body=next(line for line in ir.splitlines() if line.startswith('define internal'))
             self.assertNotIn('fastcc',body);self.assertEqual(body.count('i32 noundef'),2)
-            # Taking the address must not authorize the weak alias as a version.
+            # Source address preparation leaves the weak alias for the native linker.
+            # It cannot claim a callable binding before that link resolves it.
             refused=subprocess.run([str(tool),str(root/'optimized.bc'),str(root/'functions'),str(root/'reserved.bc')],capture_output=True)
             self.assertNotEqual(refused.returncode,0)
             (root/'main.c').write_text('int entry(int,int),original(int);int main(void){return entry(3,7)!=10||original(3)!=10;}')
@@ -115,7 +116,7 @@ class EntryArchives(unittest.TestCase):
             line=next(line for line in ir.splitlines() if line.startswith('define internal'))
             self.assertNotIn('fastcc',line);self.assertIn('i32 noundef %1',line)
             run(tool,root/'optimized.bc',root/'functions',root/'reserved.bc')
-            (root/'main.c').write_text('extern void **ebpfos_native_entry_functions;int first(int);int main(void){int(*f)(int,int)=ebpfos_native_entry_functions[0];return first(3)!=4||f(3,7)!=10;}')
+            (root/'main.c').write_text('int first(int);int main(void){return first(3)!=4;}')
             run('clang-18',root/'reserved.bc',root/'main.c','-o',root/'check');run(root/'check')
 
     def test_source_entry_pin_does_not_externalize_equal_static_names(self):
@@ -164,8 +165,8 @@ class EntryArchives(unittest.TestCase):
             run('opt-18','-passes=default<O2>',root/'prepared.bc','-o',root/'optimized.bc')
             ir=run('llvm-dis-18',root/'optimized.bc','-o','-').stdout.decode();self.assertIn('@public_alias =',ir)
             receipt=json.loads(run(tool,root/'optimized.bc',root/'functions',root/'reserved.bc').stdout)
-            self.assertEqual(receipt['reserved'],1);self.assertEqual(receipt['functions'][0]['status'],'reserved')
-            (root/'main.c').write_text('extern void **ebpfos_native_entry_functions;int public_alias(int,int),first(int);int main(void){int(*f)(int,int)=ebpfos_native_entry_functions[0];return f!=public_alias||f(3,7)!=10||first(3)!=4;}')
+            self.assertEqual(receipt['prepared'],1);self.assertEqual(receipt['functions'][0]['status'],'prepared')
+            (root/'main.c').write_text('int public_alias(int,int),first(int);int main(void){return public_alias(3,7)!=10||first(3)!=4;}')
             run('clang-18',root/'reserved.bc',root/'main.c','-o',root/'check');run(root/'check')
 
     def test_source_entry_pin_preserves_an_explicit_calling_convention(self):
@@ -220,64 +221,3 @@ class EntryArchives(unittest.TestCase):
     def test_kbuild_source_member(self):
         self.assertEqual(str(source_member({'source_command':'kernel/sched/.fair.o.cmd'})),
                          'kernel/sched/fair.o')
-
-    def test_native_archive_keeps_both_tu_local_initcall_ordinals(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            base, out = root/'base', root/'out'
-            base.mkdir(); out.mkdir()
-            def command(label, argv):
-                return subprocess.check_output(list(map(str, argv)), stderr=subprocess.PIPE)
-            members = []
-            for name, result in [('a', 1), ('b', 2), ('c', 3)]:
-                source = base/(name+'.c')
-                marker = (f'__attribute__((used,section(".initcall6.init..kmod_{name}__0_3_init_{name}"))) '
-                          f'static const char __initcall__kmod_{name}__0_3_init_{name}6 = 0;') if name != 'c' else ''
-                source.write_text(f'int entry_{name}(void) {{ return {result}; }}\n'+marker)
-                obj = base/(name+'.o')
-                command('compile', ['clang-18', '-O1', '-g', '-fcf-protection=branch',
-                    '-emit-llvm', '-c', source, '-o', obj])
-                members.append(obj)
-            replacement = base/'new-a.o'
-            source = base/'a.c'
-            source.write_text(source.read_text().replace('return 1;', 'return 12;'))
-            command('recompile', ['clang-18', '-O1', '-g', '-fcf-protection=branch',
-                '-emit-llvm', '-c', source, '-o', replacement])
-            archive = base/'vmlinux.a'
-            command('archive', ['llvm-ar-18', 'cDPrST', archive, *members])
-            repository = Path(__file__).resolve().parents[2]
-            native, order, remaining = reserve_archive(rows=[
-                dict(function='entry_a', source_command='.a.o.cmd'),
-                dict(function='entry_b', source_command='.b.o.cmd')], base=base,
-                archive=archive, replacements=[str(base/'a.o')+'='+str(replacement)],
-                work=root/'entries', out=out,
-                helper=repository/'tools/componentizer/native_set', run=command)
-            self.assertEqual(remaining, [])
-            def initcalls(path):
-                return subprocess.check_output(['perl',
-                    repository/'kernel/scripts/generate_initcall_order.pl', path.relative_to(root)], text=True, cwd=root,
-                    env=dict(os.environ, NM='llvm-nm-18', objtree=str(root), PARALLELISM='1'))
-            self.assertEqual(initcalls(order).count('.initcall6.init..'), 2)
-            # The merged input really does lose one equal counter if used as
-            # the ordering source. This is why the separate archive matters.
-            self.assertEqual(initcalls(native).count('.initcall6.init..'), 1)
-            driver = root/'driver.c'
-            driver.write_text('int entry_a(void),entry_b(void),entry_c(void);'
-                'int main(void){return entry_a()+entry_b()+entry_c()!=17;}')
-            command('link', ['clang-18', '-fuse-ld=lld', '-flto', driver, '-Wl,--whole-archive', native,
-                            '-Wl,--no-whole-archive', '-o', root/'check'])
-            command('execute-host', [root/'check'])
-            # Reusing the reservation directory with a larger TU set must not
-            # retain its formerly separate member alongside the aggregate.
-            native, order, _ = reserve_archive(rows=[
-                dict(function='entry_'+name, source_command='.'+name+'.o.cmd')
-                for name in ('a', 'b', 'c')], base=base, archive=archive,
-                replacements=[str(base/'a.o')+'='+str(replacement)],
-                work=root/'entries', out=out,
-                helper=repository/'tools/componentizer/native_set', run=command)
-            self.assertEqual(subprocess.check_output(
-                ['llvm-ar-18', 't', native], text=True).splitlines(),
-                [str(root/'entries/reserved.bc')])
-            command('relink', ['clang-18', '-fuse-ld=lld', '-flto', driver,
-                '-Wl,--whole-archive', native, '-Wl,--no-whole-archive', '-o', root/'check'])
-            command('execute-host-resumed', [root/'check'])

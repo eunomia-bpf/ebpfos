@@ -32,7 +32,7 @@ word bridge_recursive(struct object *a,unsigned n){return fixture_recursive(a,n)
     report=json.loads(run('controls',[args.test_tool.resolve(),out/'fixture.bc',out/'before.bc',out/'unit-after.bc']))
     (out/'members').write_text('fixture_six\nfixture_pointers\nfixture_recursive\n')
     reservation=json.loads(run('reserve',[args.reservation_tool.resolve(),out/'before.bc',out/'members',out/'after.bc']))
-    assert reservation['native_calling_conventions_restored']==3 and reservation['reserved']==3,reservation
+    assert reservation['native_calling_conventions_restored']==3 and reservation['prepared']==3,reservation
     original=run('before-ir',['llvm-dis-18',out/'before.bc','-o','-']).decode()
     protected='\n'.join(line.replace(' !dbg ', ' section ".init.text" !dbg ',1)
         if line.startswith('define ')and'@fixture_pointers('in line else line
@@ -41,9 +41,9 @@ word bridge_recursive(struct object *a,unsigned n){return fixture_recursive(a,n)
     run('protected-assemble',['llvm-as-18',out/'protected.ll','-o',out/'protected.bc'])
     rollback=json.loads(run('protected-reserve',[args.reservation_tool.resolve(),out/'protected.bc',out/'members',out/'protected-after.bc']))
     refusal=next(row for row in rollback['functions']if row['function']=='fixture_pointers')
-    assert refusal['status']=='native_entry_context' and not refusal['closed_calling_convention_restored'],refusal
+    assert refusal['status']=='prepared' and refusal['closed_calling_convention_restored'],refusal
     protected_ir=run('protected-ir',['llvm-dis-18',out/'protected-after.bc','-o','-']).decode()
-    assert all('fastcc'in line for line in protected_ir.splitlines()
+    assert all('fastcc'not in line for line in protected_ir.splitlines()
                if '@fixture_pointers('in line and (line.startswith('define ')or'call 'in line))
     report['controls']+=1
     (out/'driver.c').write_text('''
@@ -63,8 +63,7 @@ int main(void){for(word i=0;i<257;i++)for(int d=-16;d<=16;d++)for(unsigned alias
     before=run('before-run',[out/'before']);after=run('after-run',[out/'after'])
     assert before==after;report['host_state_pairs']=len(before.splitlines())
     run('ipo',['opt-18','-passes=default<O2>,verify',out/'after.bc','-o',out/'ipo.bc'])
-    # The initialized public reservation table prevents future argument/CC
-    # specialization. The repeat pass cannot publish a second table.
+    # Retained source addresses prevent future argument/CC specialization.
     ir=run('ipo-ir',['llvm-dis-18',out/'ipo.bc','-o','-']).decode()
     definitions=[line for line in ir.splitlines()if line.startswith('define ')and'@fixture_'in line]
     assert len(definitions)==3 and all('fastcc'not in line for line in definitions),definitions
