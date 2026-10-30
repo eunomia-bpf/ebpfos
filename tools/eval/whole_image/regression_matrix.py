@@ -29,9 +29,7 @@ def read(path):
     return json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
 
 
-def packed(path,value):
-    path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_bytes(gzip.compress(json.dumps(value).encode()))
+from tools.eval.whole_image.rebuild_snapshot import packed
 
 
 def execute(argv,out,label,state):
