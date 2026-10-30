@@ -2533,7 +2533,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | census.py | [tools/aot/census.py](../tools/aot/census.py) | Package shared compiler results with the common emitter and prepare complete AOT export plans. |
 | census_export.py | [tools/aot/census_export.py](../tools/aot/census_export.py) | Admit and export a census in bounded build guests, then join its manifests. |
 | census_report.py | [tools/aot/census_report.py](../tools/aot/census_report.py) | Rank all AOT census failures by the phase that actually refused a body. |
-| census_unit.cpp | [tools/aot/census_unit.cpp](../tools/aot/census_unit.cpp) | Prepare an already lowered census unit for build-time admission and export. |
+| census_unit.cpp | [tools/aot/census_unit.cpp](../tools/aot/census_unit.cpp) | Restore native ABI and source sections for export; keep callable BTF import names aligned with ELF symbols and their actual native targets. |
 | constant_names.cpp | [tools/aot/constant_names.cpp](../tools/aot/constant_names.cpp) | Identify constants whose source explicitly permits private copies. |
 | constant_pools.py | [tools/aot/constant_pools.py](../tools/aot/constant_pools.py) | Bind address-insignificant source constants to final-image ELF data pools. |
 | elf.py | [tools/aot/elf.py](../tools/aot/elf.py) | Small ELF64 relocatable editor used by the AOT section linker. Uses tools/aot/elf.py for section decoding and preserves NOBITS filtering. |

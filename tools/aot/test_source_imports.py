@@ -1,8 +1,43 @@
 """Missing native imports use their compiled census bodies and original calls."""
 import json
+import re
 import subprocess
 
+import pytest
+
 from tests.toolchain import build
+
+
+@pytest.mark.parametrize('symbol,target,recorded', [
+    ('native.123', 'native.123', False),
+    ('native___flavor', 'native', False),
+    ('native___literal___compiler', 'native___literal', True),
+])
+def test_native_import_debug_name_matches_elf(tmp_path, symbol, target, recorded):
+    source = tmp_path/'source.c'
+    source.write_text('extern long logical(long) __asm__("'+symbol+'");\n'
+                      'long root(long n){return logical(n)+1;}\n')
+    original, packaged, obj = (tmp_path/n for n in ('source.bc', 'load.bc', 'program.o'))
+    subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm',
+                    '-c', source, '-o', original], check=True)
+    if recorded:
+        text = subprocess.check_output(['llvm-dis-18', original, '-o', '-'], text=True)
+        index = max(map(int, re.findall(r'^!(\d+) =', text, re.M)))+1
+        declaration = next(l for l in text.splitlines() if l.startswith('declare ') and '@'+symbol+'(' in l)
+        text = text.replace(declaration, declaration.replace('declare ',
+            f'declare !ebpfos.native.entry !{index} ', 1))
+        text += f'\n!{index} = !{{!"logical", !"{target}", i32 0, i32 0}}\n'
+        annotated = tmp_path/'source.ll'; annotated.write_text(text)
+        subprocess.run(['llvm-as-18', annotated, '-o', original], check=True)
+    subprocess.run([build('../aot/census_unit.cpp'), original, 'root', packaged], check=True)
+    text = subprocess.check_output(['llvm-dis-18', packaged, '-o', '-'], text=True)
+    declaration = next(l for l in text.splitlines() if l.startswith('declare ') and 'section ".ksyms"' in l)
+    name = re.search(r'@([\w.]+)\(', declaration).group(1)
+    assert f'!DISubprogram(name: "{name}", linkageName: "{name}"' in text
+    assert f'!"ksym:name:{target}"' in text
+    subprocess.run(['llc-18', '-mtriple=bpf', '-filetype=obj', packaged, '-o', obj], check=True)
+    names = subprocess.check_output([build('../aot/native_functions.c'), obj], text=True).splitlines()
+    assert name in names
 
 
 def test_missing_native_callees_link_their_actual_census_definitions(tmp_path):

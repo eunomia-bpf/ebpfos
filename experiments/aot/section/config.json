@@ -385,5 +385,20 @@
     "raw": "results/section/native-source-cohort-build.log",
     "rule": "Native oracle, export guest and optimized source IR come from the same configured Kbuild producer, including existing original-symbol retention. No storage copying or refusal bypass."
   },
-  "current_storage_plugin": "/workspaces/STORAGE-inputs/build/kernel-globals.so"
+  "current_storage_plugin": "/workspaces/STORAGE-inputs/build/kernel-globals.so",
+  "export_guest_metadata_delta": {
+    "image": "/workspaces/SECTION-inputs/export-guest.bzImage",
+    "native_elf": "/workspaces/SECTION-inputs/export-guest.vmlinux",
+    "existing_kernel_commit": "62307d9cd22c3e7b1998f4ab7f6af5bb329c27a8",
+    "meaning": "Existing trusted variadic incoming-frame layout rule ported to the retained source snapshot for the export guest. Native oracle and saved source IR remain the matching #260 cohort.",
+    "build": "results/section/trusted-variadic-frames-guest-build.log",
+    "kvm": "results/section/trusted-variadic-frames-restart-kvm"
+  },
+  "storage_cleanup": {
+    "operator": "2026-10-30 disk pressure",
+    "input_archive": "/workspaces/SECTION-inputs/retained-source-inputs.tar.xz",
+    "source_logs_archive": "results/section/superseded-reemit-build-logs.tar.xz",
+    "preserved": "Current native objects/images, source class, JIT manifest objects, constant sidecars and runtime-capture source inputs.",
+    "retired": "Superseded reemitted object/LLVM batches, interrupted preparation, old AOT and export-guest images. Raw result directories retained."
+  }
 }

@@ -217,11 +217,11 @@ def test_changed_source_initializers_jit_link_and_execution(request, tmp_path):
     output.mkdir(parents=True, exist_ok=True)
     source = tmp_path/'source.c'
     body = ('struct record {unsigned long left,right,owner;};\n'
-            'extern unsigned long _copy_from_user(void *,const void *,unsigned long) __attribute__((section(".ksyms")));\n'
+            'extern unsigned long copy_bytes(void *,const void *,unsigned long) __asm__("_copy_from_user") __attribute__((section(".ksyms")));\n'
             '__attribute__((noinline)) void init_left(struct record *p){p->left=1;BODY}\n'
             '__attribute__((noinline)) void init_right(struct record *p){p->right=2;BODY}\n'
             '__attribute__((section("syscall"))) int entry(struct record *p){'
-            'init_left(p);init_right(p);return (int)_copy_from_user(p,p,0);}\n'
+            'init_left(p);init_right(p);return (int)copy_bytes(p,p,0);}\n'
             'char LICENSE[] __attribute__((section("license"),used))="GPL";\n')
     source.write_text(body.replace('BODY', ''))
     old, current, native, obj, bpf = (tmp_path/name for name in
@@ -346,3 +346,27 @@ def test_retained_mixed_lifetime_helper_jit_link_and_execution(request, tmp_path
         'native_jump(0)!=18||native_loop(2)!=18||native_loop(1)!=31||'
         'native_jecxz(0x100000000L)!=24||native_jecxz(1)!=31)return 1;'
         'puts("shared helper matches native");return 0;}\n')
+
+
+@pytest.mark.guest
+def test_reused_source_package_closes_callees_before_jit(request, tmp_path):
+    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    if not supplied:
+        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER for the current source-export guest')
+    from tools.aot.test_census import prepare_retained_source_provider
+    native, previous, prepared = prepare_retained_source_provider(tmp_path)
+    kernel = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')/'retained-source-providers'
+    output.mkdir(parents=True, exist_ok=True)
+    entries = json.loads((prepared/'entries.json').read_text())
+    exports = export_fixture(tmp_path, output, kernel, supplied, native, entries)
+    assert {'root', 'helper'} <= {entry['function'] for entry in exports}
+    linked = tmp_path/'linked.o'
+    link(native, linked, tmp_path/'tiers.csv', replacements=exports)
+    execute_pair(tmp_path, output, kernel, native, linked, r'''#include <stdio.h>
+extern long root(long);
+int main(void) {
+ for(long x=-128;x<=128;x++)if(root(x)!=x*13+7)return 1;
+ puts("retained source provider values agree");return 0;
+}
+''')

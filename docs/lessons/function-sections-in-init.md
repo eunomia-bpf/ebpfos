@@ -123,3 +123,14 @@ export guest and optimized source IR together through the existing native
 build, then refresh source inputs against that matching image. Keep real
 unresolved symbols raised; the source refresh does not justify storage copies
 or silently retaining the old body.
+
+A qualified native LLVM symbol can retain an unqualified C debug name.
+The BPF backend then emits a BTF extern under the C name while ELF refers to
+the qualified symbol, so libbpf cannot match them. The existing census
+packager now normalizes every native import description, even when its LLVM
+name did not change. The shared native-import helper retains the actual
+native target separately, including ordinary flavors and recorded literal
+names. Focused unit and real KVM controls cover that mismatch. The retained
+export guest also needs the already-landed trusted variadic incoming-frame
+rule; prototype distillation alone does not describe a variadic body's named
+incoming stack area.

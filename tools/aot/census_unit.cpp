@@ -187,7 +187,11 @@ int main(int argc, char **argv) {
       function.setVisibility(GlobalValue::DefaultVisibility);
       auto name = ebpfos::nativeImportName(*module, function.getName(), function.getFunctionType());
       if (!name) { errs() << "unavailable native import: " << function.getName() << '\n'; return 1; }
-      if (*name != function.getName()) ebpfos::renameNativeImport(function, *name);
+      // Native LTO may give a declaration a qualified LLVM symbol while its
+      // source debug name stays unqualified. BTF externs must use the ELF
+      // spelling even when no LLVM rename was needed. Keep the independently
+      // recorded native target, including ordinary user flavor semantics.
+      ebpfos::renameNativeImport(function, *name, ebpfos::nativeImportTarget(function));
     }
   }
   wk::appendTrustedEntry(*module, *root, ("component/" + root->getName()).str(), "");
