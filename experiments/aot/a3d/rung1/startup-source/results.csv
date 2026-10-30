@@ -10,3 +10,5 @@ streamed_startup_boot,pass: native/AOT BusyBox and virtio outputs match,results/
 unsupported_named_register,pass: backend body diagnostic; following supported body emits,results/rung1-minimal/backend-terminal-refresh-units.log
 terminal_backend_refresh,pass: source passes not replayed; previous diagnostics retained,results/rung1-minimal/backend-terminal-refresh-units.log
 refreshed_backend_boot,pass: native/AOT BusyBox and virtio output matches,results/rung1-minimal/named-register-startup-native-aot
+local_type_and_global_controls,pass: separate local layouts and shared global behavior survive extraction,results/rung1-minimal/shared-live-debug-unit-controls.log
+shared_debug_startup_boot,pass: native/AOT BusyBox and virtio output matches,results/rung1-minimal/shared-live-debug-startup-native-aot

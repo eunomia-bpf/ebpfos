@@ -47,3 +47,7 @@ image-streamed-startup-boot,KVM,pass: AOT BusyBox and virtio outputs match nativ
 image-named-register-backend,unit,pass: unsupported target register reads/writes retain diagnostics and return body error,results/rung1-minimal/backend-terminal-refresh-units.log
 image-backend-only-refresh,unit,pass: terminal attempts reemit from retained IR; source failures unchanged,results/rung1-minimal/backend-terminal-refresh-units.log
 image-named-register-regression,KVM,pass: refreshed startup AOT output matches native,results/rung1-minimal/named-register-startup-native-aot
+image-debug-type-sharing,unit,pass: local record layouts and shared globals retain source behavior,results/rung1-minimal/shared-live-debug-unit-controls.log
+image-debug-type-sharing-export,KVM,pass: source startup class exports through upstream JIT,results/rung1-minimal/shared-live-debug-startup-export
+image-debug-type-sharing-boot,KVM,pass: AOT BusyBox and virtio output matches native,results/rung1-minimal/shared-live-debug-startup-native-aot
+image-replace-debug-copying-run,compiler,interrupted deliberately to use immutable debug type sharing; not an OOM or compiler verdict,results/rung1-minimal/source-context-replacement.json

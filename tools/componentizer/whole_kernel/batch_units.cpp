@@ -429,6 +429,10 @@ int main(int argc, char **argv) {
       for (MDNode *node : flags->operands()) unit->getOrInsertNamedMetadata("llvm.module.flags")->addOperand(node);
     if (auto *count = source->getNamedMetadata("ebpfos.cpu.instances"))
       for (MDNode *node : count->operands()) unit->getOrInsertNamedMetadata("ebpfos.cpu.instances")->addOperand(node);
+    // Both modules use this context. Keep immutable source types and compile
+    // units shared, while CloneFunctionInto remaps function scopes and values.
+    // Cloning the entire type graph for every root retains those copies in
+    // LLVMContext even after the extracted module has been destroyed.
     // Match recursive direct-call extraction while using the same source-aware
     // materializer as individual units. Function values passed as callbacks
     // remain declarations, with their actual source prototypes intact. They
@@ -462,7 +466,7 @@ int main(int argc, char **argv) {
     for (Function *body : bodies) {
       SmallVector<ReturnInst *, 8> returns;
       CloneFunctionInto(cast<Function>(mapping[body]), body, mapping,
-          CloneFunctionChangeType::DifferentModule, returns, "", nullptr, nullptr, &references);
+          CloneFunctionChangeType::GlobalChanges, returns, "", nullptr, nullptr, &references);
     }
     auto *copy = cast<Function>(mapping[&root]);
     for (size_t n = 0; n < references.globals.size(); ++n) {
@@ -533,6 +537,10 @@ int main(int argc, char **argv) {
           MapMetadata(fact,mapping,RF_None,nullptr,&references));
       }
     }
+    DebugInfoFinder descriptions;
+    descriptions.processModule(*unit);
+    for (DICompileUnit *description : descriptions.compile_units())
+      unit->getOrInsertNamedMetadata("llvm.dbg.cu")->addOperand(description);
     StripDeadDebugInfoPass().run(*unit, analyses);
     if (verifyModule(*unit, &errs())) return 1;
     raw_fd_ostream stream(Out + "/" + std::to_string(index) + ".bc", ec);

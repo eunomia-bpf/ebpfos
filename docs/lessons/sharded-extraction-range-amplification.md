@@ -54,3 +54,13 @@ refusal or an OOM result. The evaluation scheduler now releases the context
 after each 256-component group, preserving each component whole and retaining
 completed groups for explicit same-run recovery. The catalog, source-image
 compiler and one-object-per-component packaging remain unchanged.
+
+The [October 30 startup source controls](../../experiments/aot/a3d/rung1/startup-source/analysis.md)
+address debug graph copying directly in the shared unit extractor. Its outputs
+use the source LLVMContext, so immutable types and compile units can be shared
+while function scopes and values are remapped. Attach only the live compile
+units in the output. This avoids retaining a full cloned type graph for each
+root. Same-spelled local record layouts, shared globals and the real startup
+AOT KVM comparison pass. The earlier broad extraction was interrupted before
+completion, not rejected by LLVM or killed by an observed OOM. These controls
+establish source behavior for the tested class, not a whole-image memory bound.

@@ -38,6 +38,7 @@ and comparisons are retained at the locations in results.csv.
 | Ordinary constants and assembly | Keep their existing instruction encoders and relocations |
 | Native and startup AOT image links | Complete through normal Kbuild |
 | Unsupported named-register intrinsics | Original upstream backend diagnostic is a normal body failure; supported bodies still emit |
+| Debug type sharing | Local type layouts and shared-global behavior retain their source meaning |
 | Backend-only re-emission | Retained terminal IR is reused; source failures and earlier raw diagnostics survive |
 | Separate native and AOT KVM boots | BusyBox and virtio output matches |
 
@@ -72,6 +73,16 @@ failures remain failures, and previous backend logs are retained. The refreshed
 startup objects pass export, image linking and the native/AOT KVM comparison.
 This diagnostic repair does not make unsupported register intrinsics emittable;
 those functions retain their whole native bodies when the backend refuses them.
+
+The broad source extraction also retained a fresh copy of its debug type graph
+for each root in the same LLVMContext. Destroying an output module did not
+release those context-owned copies. The extractor now shares unchanged source
+types and compile units, remaps function scopes and values, and attaches the
+live compile units found in the output. Controls retain different function-local
+record layouts with the same spelling and compare shared-global behavior with
+native C. The startup KVM comparison still passes. The earlier broad run was
+interrupted deliberately to use this repair; its raw diagnostics are retained.
+This is not an OOM observation or a bound on future extraction memory.
 
 ## Limits
 

@@ -1,5 +1,6 @@
 """A fresh configured source set reaches the ordinary compiler without a census."""
 import json
+import csv
 import os
 import re
 from pathlib import Path
@@ -100,3 +101,55 @@ no:
     assert all(Path(row['object']).is_file() for row in completed)
     assert all(list((output/row['id']/'logs').glob('before-*-codegen.gz'))
                for row in completed)
+
+
+def test_extracted_local_types_and_shared_globals_keep_source_meaning(tmp_path):
+    source = tmp_path/'types.c'
+    source.write_text('''
+struct shared { long bias; } shared_state = {17};
+long first(long x) {
+    struct local { long value; } item = {x};
+    asm volatile("" : "+m"(item));
+    return item.value + shared_state.bias;
+}
+long second(long x) {
+    struct local { long pad[3]; long value; } item = {{x,x+1,x+2}, x*3};
+    asm volatile("" : "+m"(item));
+    return item.value + item.pad[2] + shared_state.bias;
+}
+''')
+    ir, units = tmp_path/'source.bc', tmp_path/'units'
+    subprocess.run(['clang-18', '-O1', '-g', '-gdwarf-4', '-emit-llvm', '-c',
+                    source, '-o', ir], check=True)
+    subprocess.run([build('whole_kernel/batch_units.cpp'), '--input', ir,
+                    '--out', units], check=True)
+    with (units/'functions-0.tsv').open() as stream:
+        rows = list(csv.DictReader(stream, delimiter='\t'))
+    objects = []
+    for row in rows:
+        unit = units/(row['id']+'.bc')
+        text = subprocess.check_output(['llvm-dis-18', unit, '-o', '-'], text=True)
+        sizes = re.findall(r'DICompositeType\(tag: DW_TAG_structure_type, name: "local"[^\n]*?size: (\d+)', text)
+        assert sizes == ['64' if row['function'] == 'first' else '256']
+        obj = tmp_path/(row['function']+'.o')
+        subprocess.run(['clang-18', '-c', unit, '-o', obj], check=True)
+        objects.append(obj)
+    native = tmp_path/'native.o'
+    subprocess.run(['clang-18', '-O1', '-g', '-c', source, '-o', native,
+                    '-Dfirst=native_first', '-Dsecond=native_second',
+                    '-Dshared_state=native_shared_state'], check=True)
+    main = tmp_path/'main.c'
+    main.write_text('''
+extern struct shared { long bias; } shared_state, native_shared_state;
+long first(long), second(long), native_first(long), native_second(long);
+int main(void) {
+    for (long x=-50; x<50; ++x) {
+        shared_state.bias = native_shared_state.bias = x*7;
+        if (first(x)!=native_first(x) || second(x)!=native_second(x)) return 1;
+    }
+    return 0;
+}
+''')
+    executable = tmp_path/'compare'
+    subprocess.run(['clang-18', main, native, *objects, '-o', executable], check=True)
+    subprocess.run([executable], check=True)
