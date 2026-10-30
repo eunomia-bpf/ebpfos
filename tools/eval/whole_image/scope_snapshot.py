@@ -15,9 +15,7 @@ from scope_failures import rank, writer_coverage
 from verifier_diagnostics import classify
 
 
-def records(path):
-    with gzip.open(path, 'rt') as stream:
-        return [json.loads(line) for line in stream]
+from scope_interval import rows as records
 
 
 def write(path, rows, fields=None):

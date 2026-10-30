@@ -13,14 +13,10 @@ from pathlib import Path
 from scope_failures import recipe_policy, writer_coverage, write
 
 
-def json_gz(path):
-    with gzip.open(path, 'rt') as stream:
-        return json.load(stream)
+from scope_interval import read as json_gz
 
 
-def rows_gz(path):
-    with gzip.open(path, 'rt') as stream:
-        return [json.loads(line) for line in stream]
+from scope_interval import rows as rows_gz
 
 
 def failure_class(row):

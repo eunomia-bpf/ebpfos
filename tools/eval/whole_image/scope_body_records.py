@@ -5,8 +5,7 @@ from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
 
 
-def read(path):
-    with gzip.open(path,'rt') as stream:return json.load(stream)
+from scope_interval import read
 
 
 def packed(path,data):
