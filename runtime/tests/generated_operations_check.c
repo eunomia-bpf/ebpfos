@@ -2,6 +2,7 @@
 #include "../link/component_version.h"
 #include "../link/cgroup_rule.h"
 #include "../link/btf_slots.h"
+#include "../link/entry_bpf.h"
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <errno.h>
@@ -15,6 +16,7 @@
 #include <sys/wait.h>
 #include <sys/stat.h>
 #include <sys/sysmacros.h>
+#include <sys/syscall.h>
 #include <unistd.h>
 static int table_only;
 static FILE *checks;
@@ -29,12 +31,12 @@ static void observe(const char *phase,int fd,long expected,long expected_other) 
  printf("%s,%ld,%ld\n",phase,step,other);check(phase,step==expected&&other==expected_other);
  if(getenv("RT_NULL_METHODS"))check("null_method_storage",ioctl(fd,0x406,0)==(expected==337?3:0));
 }
-static struct rt_component_version *version(const char *path,const char *member,const char *field) {
+static struct rt_component_version *version(const char *path,const char *member,const char *field,const char *module) {
  struct rt_component_version *v=NULL;const char *names[]={member},*fields[]={field};
  check("open_version",!rt_component_version_open(path,names,1,names,1,&v));
- if(table_only)check("table_only_entry",!rt_component_version_add_target(v,member,NULL));
- check("generated_table_field",!rt_component_version_add_table_fields(v,"v_ops_callbacks",fields,names,1));
- check("load_version",!rt_component_version_load(v,NULL,"operations_entry_fixture"));return v;
+ if(field&&table_only)check("table_only_entry",!rt_component_version_add_target(v,member,NULL));
+ if(field)check("generated_table_field",!rt_component_version_add_table_fields(v,"v_ops_callbacks",fields,names,1));
+ check("load_version",!rt_component_version_load(v,NULL,module?module:"operations_entry_fixture"));return v;
 }
 static void group(const char *path) {
  char value[32];snprintf(value,sizeof(value),"%d",getpid());
@@ -82,6 +84,89 @@ int main(int argc,char **argv) {
  FILE *dev=fopen("/sys/class/misc/v-operations/dev","r");unsigned major,minor;
  check("device_metadata",!!dev);check("device_numbers",fscanf(dev,"%u:%u",&major,&minor)==2);fclose(dev);
  check("device",!mknod("/dev/v-operations",S_IFCHR|0600,makedev(major,minor))||errno==EEXIST);
+ if(argc==2&&!strcmp(argv[1],"--module-rules")) {
+  const char *modules[]={"operations_entry_fixture","operations_peer_fixture"};
+  const char *members[]={"v_ops_step","v_ops_other"},*paths[]={"/first.o","/other.o"};
+  struct rt_component_version *versions[2];
+  uint32_t ids[2][2],programs[2];int links[2],groups[2],sources[2],roots[3];
+  const char *syscalls[]={"__x64_sys_getpgid","__x64_sys_getpriority","__x64_sys_getsid"};
+  struct bpf_kernel_rule_function targets[2][3],root_targets[3];
+  struct btf *base=btf__load_vmlinux_btf();check("module_base_btf",!libbpf_get_error(base));
+  for(unsigned i=0;i<3;++i) {
+   int id=btf__find_by_name_kind(base,syscalls[i],BTF_KIND_FUNC);check("native_syscall_id",id>0);
+   roots[i]=rt_native_program_load(0,id,"original_root");check("unchanged_native_root",roots[i]>=0);
+   root_targets[i]=(struct bpf_kernel_rule_function){.btf_id=id,.prog_fd=roots[i]};
+  }
+  for(unsigned i=0;i<2;++i) {
+   versions[i]=version(paths[i],members[i],NULL,modules[0]);
+   programs[i]=rt_component_version_program(versions[i],0);
+   struct bpf_prog_info info={};unsigned size=sizeof(info);
+   check("module_program_info",!bpf_prog_get_info_by_fd(programs[i],&info,&size));
+   check("module_program_verified",info.tier==BPF_PROG_TIER_VERIFIED);
+  }
+  for(unsigned m=0;m<2;++m) {
+   struct btf *native=NULL;
+   sources[m]=rt_btf_source_open(modules[m],base,&native);
+   check("module_native_btf",sources[m]>0&&native);
+   for(unsigned i=0;i<2;++i) {
+    int id=btf__find_by_name_kind(native,members[i],BTF_KIND_FUNC);
+    check("module_function_id",id>0);ids[m][i]=id;
+    targets[m][i]=(struct bpf_kernel_rule_function){.btf_obj_fd=sources[m],.btf_id=id,.prog_fd=programs[i]};
+   }
+   int bad_id=btf__find_by_name_kind(native,"v_ops_bad",BTF_KIND_FUNC);
+   check("module_bad_function_id",bad_id>0);btf__free(native);
+   groups[m]=open(m?"/sys/fs/cgroup/peer-module":"/sys/fs/cgroup/first-module",O_RDONLY|O_DIRECTORY);
+   check("module_group",groups[m]>=0);
+   struct bpf_kernel_rule_version legacy={.function_count=2,
+    .function_btf_ids=(uintptr_t)ids[m],.function_prog_fds=(uintptr_t)programs};
+   errno=0;int unscoped=rt_cgroup_rule_create(groups[m],&legacy,1,NULL,0);
+   check("legacy_does_not_guess_module",unscoped<0&&errno==EINVAL);
+   uint32_t root_id=root_targets[m].btf_id,root_fd=roots[m];
+   struct bpf_kernel_rule_version original_root={.function_count=1,
+    .function_btf_ids=(uintptr_t)&root_id,.function_prog_fds=(uintptr_t)&root_fd};
+   int legacy_link=rt_cgroup_rule_create(groups[m],&original_root,1,NULL,0);
+   check("legacy_vmlinux_root",legacy_link>=0);
+   check("legacy_root_detach",!bpf_link_detach(legacy_link));close(legacy_link);
+   struct bpf_kernel_rule_function bad={.btf_obj_fd=sources[m],.btf_id=bad_id,.prog_fd=programs[0]};
+   struct bpf_kernel_rule_version rejected={.function_count=1,
+    .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,.function_btf_ids=(uintptr_t)&bad};
+   errno=0;int refused=rt_cgroup_rule_create(groups[m],&rejected,1,NULL,0);
+   check("module_wrong_export_rejected",refused<0&&errno==EPROTOTYPE);
+   targets[m][2]=root_targets[m];
+   struct bpf_kernel_rule_version set={.function_count=3,
+    .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,.function_btf_ids=(uintptr_t)targets[m]};
+   links[m]=rt_cgroup_rule_create(groups[m],&set,1,NULL,0);
+   check(m?"independent_module_rule":"first_module_rule",links[m]>=0);
+  }
+  btf__free(base);
+  check("colliding_module_btf_ordinals",ids[0][0]==ids[1][0]&&ids[0][1]==ids[1][1]);
+  check("same_programs_reused",targets[0][0].prog_fd==targets[1][0].prog_fd&&
+        targets[0][1].prog_fd==targets[1][1].prog_fd);
+  struct bpf_kernel_rule_version duplicate={.function_count=3,
+   .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,.function_btf_ids=(uintptr_t)targets[0]};
+  errno=0;int conflict=rt_cgroup_rule_create(groups[1],&duplicate,1,NULL,0);
+  check("same_native_address_conflicts",conflict<0&&errno==EBUSY);
+  for(unsigned m=0;m<2;++m) {
+   check("module_rule_detach",!bpf_link_detach(links[m]));close(links[m]);
+  }
+  struct bpf_kernel_rule_function mixed[]={targets[0][0],targets[1][1],root_targets[2]};
+  struct bpf_kernel_rule_version combined={.function_count=3,
+   .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,.function_btf_ids=(uintptr_t)mixed};
+  int mixed_link=rt_cgroup_rule_create(groups[0],&combined,1,NULL,0);
+  check("mixed_scopes_in_one_set",mixed_link>=0);
+  for(unsigned i=0;i<2;++i)rt_component_version_close(versions[i]);
+  for(unsigned i=0;i<3;++i)close(roots[i]);
+  for(unsigned m=0;m<2;++m) {
+   close(sources[m]);errno=0;
+   check("source_module_retained",syscall(SYS_delete_module,modules[m],O_NONBLOCK)==-1&&errno==EWOULDBLOCK);
+   close(groups[m]);
+  }
+  check("mixed_rule_detach",!bpf_link_detach(mixed_link));close(mixed_link);
+  /* Neither empty cgroup is entered: this control checks cold module scope
+   * and leases, without selecting the experimental Native entry pages. */
+  int native=object();observe("unselected_native",native,37,49);close(native);
+  fclose(checks);return 0;
+ }
  if((argc==10||argc==11)&&!strcmp(argv[1],"--component-image")) {
   const char *members[]={argv[5],argv[7]},*fields[]={argv[4],argv[6]};
   struct rt_component_version *v=NULL;
@@ -213,8 +298,8 @@ int main(int argc,char **argv) {
   close(retained);fclose(checks);return 0;
  }
  check("bpffs",!mount("bpf","/sys/fs/bpf","bpf",0,NULL));
- struct rt_component_version *first=version("/first.o","v_ops_step","step"),
-  *next=version("/next.o","v_ops_step","step"),*other=version("/other.o","v_ops_other","other");
+ struct rt_component_version *first=version("/first.o","v_ops_step","step",NULL),
+  *next=version("/next.o","v_ops_step","step",NULL),*other=version("/other.o","v_ops_other","other",NULL);
  struct rt_component_version *bad=NULL;const char *names[]={"v_ops_step"},*absent[]={"absent"};
  check("open_bad_field",!rt_component_version_open("/first.o",names,1,names,1,&bad));
  check("name_recorded",!rt_component_version_add_table_fields(bad,"v_ops_callbacks",absent,names,1));

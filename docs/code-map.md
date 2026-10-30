@@ -2353,7 +2353,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | image.md | [runtime/link/image.md](../runtime/link/image.md) | Documentation: Loading an eBPF image transaction |
 | image.py | [runtime/link/image.py](../runtime/link/image.py) | Package compiler outputs and prepare text-entry and table-field plans using the common emitter and ELF frame reader. |
 | image_contracts.py | [runtime/link/image_contracts.py](../runtime/link/image_contracts.py) | Run shared compiler contract passes before component entry packaging. |
-| image_link.c | [runtime/link/image_link.c](../runtime/link/image_link.c) | Load source-context objects through verification, trusted retry and the upstream JIT; publish text entries and shared table fields in one transaction; supply the AOT export loader. |
+| image_link.c | [runtime/link/image_link.c](../runtime/link/image_link.c) | Load source objects through verification, trusted retry and the upstream JIT; publish scoped Native targets and table fields in one transaction; supply the AOT export loader. |
 | image_native.py | [runtime/link/image_native.py](../runtime/link/image_native.py) | List every native source member and its reason in a prepared image. |
 | image_rebuild.py | [runtime/link/image_rebuild.py](../runtime/link/image_rebuild.py) | Recompile a source failure class and prepare the complete image transaction. |
 | image_source.py | [runtime/link/image_source.py](../runtime/link/image_source.py) | Compile source components through the shared compiler and prepare their image transaction. |
@@ -2946,7 +2946,7 @@ Kbuild selects these objects through Kconfig and Makefile. function_entries.c ow
 | fault_rep.c | [kernel/kernel/ebpfos/fault_rep.c](../kernel/kernel/ebpfos/fault_rep.c) | Single REP MOVS opcodes, retaining Linux's element progress on faults. |
 | fault_stores.c | [kernel/kernel/ebpfos/fault_stores.c](../kernel/kernel/ebpfos/fault_stores.c) | One MOV/MOVNTI store; retain Linux's original exception handler. |
 | function_arguments.h | [kernel/kernel/ebpfos/function_arguments.h](../kernel/kernel/ebpfos/function_arguments.h) | Bare native calls do not pass through the BPF call checker. Any additional argument requirement of the verified export must already belong to the native interface. This is cold metadata matching, not another verifier. |
-| function_binding.h | [kernel/kernel/ebpfos/function_binding.h](../kernel/kernel/ebpfos/function_binding.h) | Shared function binding definitions for ebpfos. |
+| function_binding.h | [kernel/kernel/ebpfos/function_binding.h](../kernel/kernel/ebpfos/function_binding.h) | Own prepared replacement graphs and Native publication sources separately, retaining their resolved target identity. |
 | function_context_requirements.h | [kernel/kernel/ebpfos/function_context_requirements.h](../kernel/kernel/ebpfos/function_context_requirements.h) | A register-compatible entry is not necessarily context-compatible. Retain the native interface's declared requirements and transfers at every cold binding, including name-resolved later generations and record transports. A replacement ma... |
 | function_contract.h | [kernel/kernel/ebpfos/function_contract.h](../kernel/kernel/ebpfos/function_contract.h) | Check callable identity, native ABI, verification, argument and execution-context contracts; share storage layout comparison through function_layout.h. |
 | function_entries.c | [kernel/kernel/ebpfos/function_entries.c](../kernel/kernel/ebpfos/function_entries.c) | Publish and restore entry replacements; separate drained publication-source leases from conservatively retained callback graphs. |
@@ -2956,7 +2956,7 @@ Kbuild selects these objects through Kconfig and Makefile. function_entries.c ow
 | function_entry_slots.h | [kernel/kernel/ebpfos/function_entry_slots.h](../kernel/kernel/ebpfos/function_entry_slots.h) | Optional immutable compiler output. An absent table leaves the existing ftrace path intact. These entries reserve patch space, not a callable ABI. |
 | function_layout.h | [kernel/kernel/ebpfos/function_layout.h](../kernel/kernel/ebpfos/function_layout.h) | One BTF layout comparison shared by kernel publication, source ABI planning and named callback load-context selection. |
 | function_lifetime.h | [kernel/kernel/ebpfos/function_lifetime.h](../kernel/kernel/ebpfos/function_lifetime.h) | A grace period alone does not drain sleeping native/BPF frames. Both entry journals and revoked task views use this same reliable stack check. |
-| function_native.h | [kernel/kernel/ebpfos/function_native.h](../kernel/kernel/ebpfos/function_native.h) | Module BTF may label C globals STATIC. Require a unique global ELF FUNC in ordinary module text; init/exit text cannot outlive preparation. |
+| function_native.h | [kernel/kernel/ebpfos/function_native.h](../kernel/kernel/ebpfos/function_native.h) | Resolve unique Native core and module functions in their owning image for cold entry, Native-version and rule preparation. |
 | function_native_context.h | [kernel/kernel/ebpfos/function_native_context.h](../kernel/kernel/ebpfos/function_native_context.h) | Shared function native context definitions for ebpfos. |
 | function_register_prefix.h | [kernel/kernel/ebpfos/function_register_prefix.h](../kernel/kernel/ebpfos/function_register_prefix.h) | Cold register ABI matching. The omitted suffix creates no BPF inputs; surviving argument requirements and native-context checks remain separate. |
 | function_scalar_record_abi.h | [kernel/kernel/ebpfos/function_scalar_record_abi.h](../kernel/kernel/ebpfos/function_scalar_record_abi.h) | x86-64 INTEGER input records occupying complete argument-register words. This is cold ABI matching, not a verifier or a pointer capability rule. |
@@ -3031,7 +3031,7 @@ Kbuild selects these objects through Kconfig and Makefile. function_entries.c ow
 | sfence.c | [kernel/kernel/ebpfos/sfence.c](../kernel/kernel/ebpfos/sfence.c) | Single source SFENCE, including ordering of non-temporal stores. |
 | syscall_kfuncs.h | [kernel/kernel/ebpfos/syscall_kfuncs.h](../kernel/kernel/ebpfos/syscall_kfuncs.h) | Existing machine operations and their actual native proof services are frame-independent. Permit their verification in the checked, non-sleepable native-replacement domain too. Unrelated syscall services keep their original policy. The o... |
 | user_access_window.c | [kernel/kernel/ebpfos/user_access_window.c](../kernel/kernel/ebpfos/user_access_window.c) | AC transitions. The reference tracks an owed CLAC, not memory authority. No fields, destructor or transfer API: this object cannot be dereferenced. |
-| views.c | [kernel/kernel/ebpfos/views.c](../kernel/kernel/ebpfos/views.c) | Resolve and cache selected versions in per-view kernel mappings. |
+| views.c | [kernel/kernel/ebpfos/views.c](../kernel/kernel/ebpfos/views.c) | Prepare syscall graphs with explicit Native BTF scopes, resolved identities and separate target-module and replacement-code leases. |
 | wrmsr.c | [kernel/kernel/ebpfos/wrmsr.c](../kernel/kernel/ebpfos/wrmsr.c) | One WRMSR, retaining the selected original Linux exception handler. |
 
 </details>

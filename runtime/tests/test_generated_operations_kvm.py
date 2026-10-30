@@ -13,9 +13,9 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image', 'dynamic', 'deferred', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
+@pytest.mark.parametrize('mode', ['objects', 'table', 'mapping', 'image', 'dynamic', 'deferred', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
@@ -36,6 +36,7 @@ def test_generated_operations(request,tmp_path,mode):
     files={name:inputs/source for name,source in dict(controller='controller',
         **{'fixture.ko':'fixture.ko','first.o':'v_ops_step-330.o','next.o':'v_ops_step-3330.o','other.o':'v_ops_other-330.o'}).items()}
     if mode=='objects':files['bpftool']=inputs/'bpftool'
+    if mode=='module_rules':files['peer-fixture.ko']=inputs/'peer-fixture.ko'
     if mode in ('image','dynamic','bindings','callbacks','contexts','prototypes','unions','nulls'):
         files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko','image-link':inputs/'image-link'}
         for directory in (['image','bad-image','conflict-image'] if mode in ('image','callbacks','contexts','prototypes','unions','nulls') else ['image','missing-target-image','bad-target-image'] if mode=='bindings' else ['image']):
@@ -117,6 +118,11 @@ done
         command='export RT_NULL_METHODS=1\n'+command
     if preparation:command='export RT_PREPARE_ACTIVE_VIEW=1\n'+command
     if deferred:command='export RT_DEFERRED_HOLDER=1\n'+command
+    if mode=='module_rules':command='''/bin/busybox insmod /peer-fixture.ko > /output/insmod-peer.stdout 2> /output/insmod-peer.stderr
+echo "$?" > /output/insmod-peer.rc
+/bin/busybox mount -t cgroup2 none /sys/fs/cgroup
+/bin/busybox mkdir /sys/fs/cgroup/first-module /sys/fs/cgroup/peer-module
+'''+command
     launch='''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox mkdir -p /sys/fs/bpf /sys/fs/cgroup
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
@@ -124,22 +130,35 @@ rc=$?
 echo "$rc" > /output/insmod.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 @COMMAND@
+for module in @MODULES@; do
 attempt=0
 while :; do
- /bin/busybox rmmod operations_entry_fixture >> /output/rmmod.stdout 2>> /output/rmmod.stderr
+ /bin/busybox rmmod "$module" >> /output/rmmod.stdout 2>> /output/rmmod.stderr
  module_rc=$?
  if [ "$module_rc" = 0 ] || [ "$attempt" -ge 100 ]; then break; fi
  attempt=$((attempt+1))
  /bin/busybox sleep 0.1
 done
+if [ "$module_rc" != 0 ]; then break; fi
+done
 echo "$module_rc" > /output/rmmod.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 exit "$module_rc"
-'''.replace('@COMMAND@', command).replace('@MODE@', {'objects':'','table':'--table-entry','mapping':'--mapping-entry','image':'','dynamic':'','bindings':'','callbacks':'','contexts':'','prototypes':'','unions':'','nulls':''}[mode]).replace('@DYNAMIC@', '--dynamic-bindings' if mode=='bindings' else '--dynamic-lifetime')
+'''.replace('@COMMAND@', command).replace('@MODULES@','operations_entry_fixture operations_peer_fixture' if mode=='module_rules' else 'operations_entry_fixture').replace('@MODE@', {'objects':'','table':'--table-entry','mapping':'--mapping-entry','image':'','dynamic':'','module_rules':'--module-rules','bindings':'','callbacks':'','contexts':'','prototypes':'','unions':'','nulls':''}[mode]).replace('@DYNAMIC@', '--dynamic-bindings' if mode=='bindings' else '--dynamic-lifetime')
     (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch),indent=2)+'\n')
     guest(tmp_path,raw,image,files,launch,'run',memory_mib=2048,timeout_seconds=180,retire_staging=True)
     def read(name):return gzip.decompress((raw/'run'/(name+'.gz')).read_bytes()).decode()
     for name in ['insmod','controller','rmmod']:assert read(name+'.rc').strip()=='0',read(name+'.stderr')
+    if mode=='module_rules':
+        assert read('insmod-peer.rc').strip()=='0',read('insmod-peer.stderr')
+        checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
+        assert checks and all(c['passed']=='1' for c in checks)
+        assert {'first_module_rule','independent_module_rule','colliding_module_btf_ordinals',
+                'same_native_address_conflicts','source_module_retained','module_rule_detach',
+                'same_programs_reused','module_wrong_export_rejected','mixed_scopes_in_one_set','mixed_rule_detach',
+                'legacy_does_not_guess_module','legacy_vmlinux_root','legacy_root_detach',
+                'unselected_native'} <= {c['check'] for c in checks}
+        return
     if mode in ('contexts','prototypes','unions','nulls'):
         expected=json.loads((inputs/'contexts.json').read_text())
         for phase in ('image','name-image','id-image'):

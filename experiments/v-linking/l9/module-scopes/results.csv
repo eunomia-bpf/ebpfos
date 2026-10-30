@@ -1,0 +1,12 @@
+control,result,evidence
+Earlier module function preparation,reproduced failure after verified loading,results/autobind-l9/module-rule-source-baseline-kvm
+Same loaded verified programs used in distinct modules,pass,results/autobind-l9/module-rule-final-kvm
+Colliding module BTF ordinals remain distinct,pass,results/autobind-l9/module-rule-final-kvm
+Mixed Native BTF scopes in one prepared set,pass,results/autobind-l9/module-rule-final-kvm
+Legacy vmlinux arrays retained; module scope never guessed,pass,results/autobind-l9/module-rule-final-kvm
+Wrong exports and overlapping Native addresses,rejected,results/autobind-l9/module-rule-final-kvm
+Target modules retained after program owners and BTF FDs close,pass,results/autobind-l9/module-rule-final-kvm
+Detach and module release,pass,results/autobind-l9/module-rule-final-kvm
+Global private work/timer holder execution and rollback,pass; trusted eBPF,results/autobind-l9/module-rule-core-holder-kvm
+Unique core identity and ambiguous-symbol controls,pass,results/autobind-l9/module-rule-native-core-unit.log
+Component BTF and image interfaces,pass,results/autobind-l9/module-rule-final-unit.log

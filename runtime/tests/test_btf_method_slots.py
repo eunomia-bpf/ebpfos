@@ -7,6 +7,65 @@ from tests.toolchain import libbpf
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def test_native_function_lookup_uses_its_owning_image(tmp_path):
+    header=(ROOT/'kernel/kernel/ebpfos/function_native.h').read_text()
+    start=header.index('struct ebpfos_core_symbol')
+    end=header.index('static unsigned long ebpfos_native_function(',start)
+    lookup=header[start:header.index('\n}\n',end)+3]
+    source=tmp_path/'native.c'
+    source.write_text(r'''#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+#include <assert.h>
+#include <string.h>
+typedef unsigned u32;
+#define btf_type_by_id btf__type_by_id
+#define btf_type_is_func btf_is_func
+#define btf_name_by_offset btf__name_by_offset
+#define btf_nr_types btf__type_cnt
+struct module { unsigned long address; };
+static struct btf *base;
+static struct btf *bpf_get_btf_vmlinux(void) { return base; }
+static int duplicate;
+static int core_kernel_text(unsigned long address) { return address==0x1000||address==0x1001; }
+static int kallsyms_on_each_match_symbol(int (*visit)(void *,unsigned long),const char *name,void *data)
+{
+ if (strcmp(name,"shared")) return 0;
+ int result=visit(data,0x1000);
+ if (!result&&duplicate) result=visit(data,duplicate==1?0x1001:0x1000);
+ return result;
+}
+static unsigned long ebpfos_module_function(struct module *module,const char *name)
+{ return !strcmp(name,"shared") ? module->address : 0; }
+'''+lookup+r'''
+int main(void) {
+ base=btf__new_empty();assert(!libbpf_get_error(base));
+ int word=btf__add_int(base,"long",8,BTF_INT_SIGNED);
+ int proto=btf__add_func_proto(base,word);
+ int core=btf__add_func(base,"shared",BTF_FUNC_GLOBAL,proto);
+ struct btf *first=btf__new_empty_split(base),*second=btf__new_empty_split(base);
+ assert(!libbpf_get_error(first)&&!libbpf_get_error(second));
+ int a=btf__add_func(first,"shared",BTF_FUNC_GLOBAL,proto);
+ int b=btf__add_func(second,"shared",BTF_FUNC_GLOBAL,proto);
+ struct module x={0x9000},y={0xa000};
+ assert(a>0&&a==b&&(unsigned)a>=btf_nr_types(base));
+ assert(ebpfos_native_function(first,a,&x)==0x9000);
+ assert(ebpfos_native_function(second,b,&y)==0xa000);
+ assert(ebpfos_native_function(base,core,NULL)==0x1000);
+ duplicate=1;assert(!ebpfos_native_function(base,core,NULL));
+ duplicate=2;assert(ebpfos_native_function(base,core,NULL)==0x1000);
+ assert(!ebpfos_native_function(first,core,&x));
+ assert(!ebpfos_native_function(first,word,&x));
+ assert(!ebpfos_native_function(first,0,&x));
+ btf__free(first);btf__free(second);btf__free(base);return 0;
+}
+''')
+    library=libbpf();binary=tmp_path/'native'
+    subprocess.run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,
+        '-I'+str(ROOT/'kernel/tools/lib'),'-I'+str(library.parent.parent/'uapi'),
+        library,'-lelf','-lz','-lzstd','-o',binary],check=True)
+    subprocess.run([binary],check=True)
+
+
 def test_nested_method_paths(tmp_path):
     types = tmp_path / 'types.h'
     types.write_text('''

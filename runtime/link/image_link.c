@@ -518,25 +518,12 @@ static int load_object(struct object *object)
 static int source_btf(const char *module, struct btf **types)
 {
  struct btf *base = btf__load_vmlinux_btf();
- if (libbpf_get_error(base)) return libbpf_get_error(base);
- if (!module) {*types = base;return 0;}
- uint32_t id = 0;int found = -ENOENT;
- while (!bpf_btf_get_next_id(id, &id)) {
-  int fd = bpf_btf_get_fd_by_id(id);
-  char name[256] = {};struct bpf_btf_info info = {.name = (uintptr_t)name, .name_len = sizeof(name)};
-  uint32_t size = sizeof(info);
-  if (fd < 0) continue;
-  if (!bpf_btf_get_info_by_fd(fd, &info, &size) && !strcmp(name, module)) {
-   *types = btf__load_from_kernel_by_id_split(id, base);
-   if (libbpf_get_error(*types)) {found = libbpf_get_error(*types);*types = NULL;close(fd);}
-   else found = fd;
-   break;
-  }
-  close(fd);
- }
- if (found < 0) btf__free(base);
- /* A split BTF borrows base; keep it alive until cleanup in main. */
- return found;
+ int error = libbpf_get_error(base);
+ if (error) return error;
+ int fd = rt_btf_source_open(module,base,types);
+ if (fd < 0) btf__free(base);
+ else if (!*types) *types = base;
+ return fd;
 }
 
 #include "image_tiers.h"
@@ -621,10 +608,15 @@ int main(int argc, char **argv)
  }
  rc = populate_image_tables(&operations, &operations_count);if (rc) goto done;
  if (cgroup) {
+  struct bpf_kernel_rule_function *functions = calloc(linked_count ? linked_count : 1,sizeof(*functions));
+  if (!functions) {rc = -ENOMEM;goto done;}
+  for (size_t i = 0; i < linked_count; ++i)
+   functions[i] = (struct bpf_kernel_rule_function){.btf_obj_fd=btf_fd,.btf_id=targets[i],.prog_fd=programs[i]};
   struct bpf_kernel_rule_version version = {.function_count=linked_count,
-   .function_btf_ids=(uintptr_t)targets,.function_prog_fds=(uintptr_t)programs,
+   .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,.function_btf_ids=(uintptr_t)functions,
    .operations_count=operations_count,.operations_fds=(uintptr_t)operations};
   link = rt_cgroup_rule_create(cgroup_fd, &version, 1, NULL, 0);
+  free(functions);
  } else {
   struct rt_entry_objects objects = {.target_fd=btf_fd,.targets=targets,.programs=programs,
    .count=linked_count,.operations=operations,.operations_count=operations_count};

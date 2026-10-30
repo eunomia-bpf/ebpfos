@@ -246,7 +246,10 @@ static const struct file_operations v_ops_files = {
  .owner=THIS_MODULE,.open=fixture_open,.release=fixture_release,
  .llseek=v_ops_seek,.unlocked_ioctl=v_ops_ioctl,
 };
-static struct miscdevice device = {.minor=MISC_DYNAMIC_MINOR,.name="v-operations",.fops=&v_ops_files};
+#ifndef V_OPS_DEVICE
+#define V_OPS_DEVICE "v-operations"
+#endif
+static struct miscdevice device = {.minor=MISC_DYNAMIC_MINOR,.name=V_OPS_DEVICE,.fops=&v_ops_files};
 static int ready_get(char *buffer, const struct kernel_param *unused)
 { return scnprintf(buffer, PAGE_SIZE, "%d\n", atomic_read(&ready)); }
 static const struct kernel_param_ops ready_ops = {.get=ready_get};
