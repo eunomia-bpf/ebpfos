@@ -51,3 +51,4 @@ image-debug-type-sharing,unit,pass: local record layouts and shared globals reta
 image-debug-type-sharing-export,KVM,pass: source startup class exports through upstream JIT,results/rung1-minimal/shared-live-debug-startup-export
 image-debug-type-sharing-boot,KVM,pass: AOT BusyBox and virtio output matches native,results/rung1-minimal/shared-live-debug-startup-native-aot
 image-replace-debug-copying-run,compiler,interrupted deliberately to use immutable debug type sharing; not an OOM or compiler verdict,results/rung1-minimal/source-context-replacement.json
+image-integrated-mapped-register-controls,unit,pass: committed register mapping and source extraction controls,results/rung1-minimal/integrated-register-focused-units.log

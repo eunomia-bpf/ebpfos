@@ -42,7 +42,7 @@
   ],
   "exporter_sdk": "/workspaces/repository/kernel",
   "exporter_sdk_note": "Current production loader requires the per-program libbpf prepare callback; this is a userspace SDK dependency. The guest is built from the retained source tree.",
-  "compiler": "/workspaces/rung1-inputs/compiler",
+  "compiler": "/workspaces/IMAGE-inputs/compiler-next",
   "source_ir": "/workspaces/rung1-inputs/01-minimal/linked-ir.bc",
   "source_kernel_commit": "ea90a38f04a0c4ba64b53e93e6501d4cf06a4474",
   "coverage_owner": "MEASURE; this recipe records only mechanism and workload results",
@@ -54,5 +54,6 @@
   "native_catalogue_kernel_commit": "3de8424eaba44ed3d87d0559bbe3b6fc0a51f2b0",
   "kernel_source_note": "Retained source base plus pushed optional catalogue, trusted descriptor and source PIC AOT repairs. Native and startup-only AOT boots match; full configured source compilation is in progress.",
   "trusted_descriptor_kernel_commit": "144c4299d070f54707fdc2e19041ca7a67c30684",
-  "pic_aot_jit_kernel_commit": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9"
+  "pic_aot_jit_kernel_commit": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9",
+  "compiler_note": "Current complete-source invocation uses frozen shared-type extractor units.next and the upstream BPF backend with the committed native-register mapping (507069290e). Earlier focused startup evidence names its actual producer commands separately. The current AOT image is still the startup-only control."
 }
