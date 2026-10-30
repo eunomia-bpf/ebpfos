@@ -1,0 +1,48 @@
+{
+  "question": "Can approved duplicate implementations share their existing module while preserving caller behavior?",
+  "inventory_roots": [
+    "tools/",
+    "runtime/",
+    "kernel/kernel/ebpfos/",
+    "tests/"
+  ],
+  "root_entry_points": [
+    "Makefile",
+    "conftest.py",
+    "pytest.ini"
+  ],
+  "input": "Current shared main checkout, including uncommitted source files; rg --files respects ignore rules",
+  "module": "A source/header/script, command registry, build or test input, fixture, or adjacent documentation file",
+  "columns": [
+    "path",
+    "job",
+    "interface",
+    "callers",
+    "duplicates"
+  ],
+  "callers": "Static imports, quoted relative source paths, C includes and compiler/evaluation registries; external experiment/script references included where resolved. Dynamic references may be unresolved.",
+  "code_map": "docs/code-map.md",
+  "review": "/workspaces/.agent-state/ebpfos-lanes/ONECODE/review",
+  "reserved_path": "General compile, package, verifier, JIT and image-link consolidation stays with CLEANUP. Specifically approved entry-transaction and saved-command helper merges are listed in analysis.md. Shared includes are reuse.",
+  "build": "/workspaces/onecode-inputs/build",
+  "raw": "results/onecode-20261030/",
+  "kernel": {
+    "guest_helpers_and_workloads": "/workspaces/VERIFIER-inputs/build/bzImage; Linux 7.1.8, #5 SMP PREEMPT Fri Oct 30 01:49:41 UTC 2026",
+    "entry": "/workspaces/onecode-inputs/build/entry/bzImage; Linux 7.1.8+, #5 SMP PREEMPT Tue Oct 27 20:53:32 UTC 2026",
+    "epoch": "/workspaces/onecode-inputs/build/epoch/bzImage; Linux 7.1.8, #13 SMP PREEMPT Wed Oct 28 00:20:43 UTC 2026",
+    "mixed": "/workspaces/onecode-inputs/build/mixed/bzImage; Linux 7.1.8, #14 SMP PREEMPT Wed Oct 28 01:13:47 UTC 2026"
+  },
+  "guest": "Real x86-64 KVM through tools.kvm_guest, static BusyBox and prepared matching module fixtures; memory checked before launch",
+  "compiler": "clang/LLVM 18.1.3; cc for static C controllers; raw guest version files record the actual kernel compiler and link tool",
+  "inputs": {
+    "workload": "/workspaces/onecode-inputs/build/workload.json",
+    "entry": "/workspaces/v-inputs/entry-link-20261027",
+    "epoch": "/workspaces/v-inputs/owned-epoch-20261028",
+    "mixed": "/workspaces/v-inputs/mixed-entry-20261028",
+    "controllers": "Rebuilt against runtime/link/entry_bpf.c in the single build directory before the completed transaction guests"
+  },
+  "workload_control": "Both native and AOT role names use the same existing native kernel; only workload orchestration and output comparison are exercised.",
+  "restart": "Storage fault killed the in-progress full make test at 07:38 UTC. Completed raw guest exports survived. Restart guest tests and make test were launched separately; incomplete full run is not a pass.",
+  "full_test": "Completed shared post-restart make test from results/storage-symbols/make-test-post-crash-venv.log, retained under ONECODE raw outputs; failed outside consolidation changes. ONECODE queued duplicate request was cancelled before acquiring the lock.",
+  "compiler_tests": "make compiler-test PYTHON=/var/tmp/onecode-test-env/bin/python; launched separately because host failures stopped the shared full command; interrupted, no exit receipt, no completed-target result claimed."
+}

@@ -1,0 +1,26 @@
+utc,check,verdict,evidence
+2026-10-30T08:21:52.899456+00:00,Inventory and code map,pass,results/onecode-20261030/inventory-final-check.log
+2026-10-30T06:46:58.292152+00:00,Workload runner host behavior,pass,results/onecode-20261030/workload-unit.log
+2026-10-30T06:48:17.542716+00:00,Workload runner real KVM control,pass,results/onecode-20261030/workload-kvm/comparison.csv
+2026-10-30T06:56:59.906436+00:00,Shared guest host behavior,pass,results/onecode-20261030/guest-unit.log
+2026-10-30T06:54:58.252892+00:00,Shared guest real KVM behavior,pass,results/onecode-20261030/guest-kvm.log
+2026-10-30T06:53:51.099498+00:00,Shared helper host behavior,pass,results/onecode-20261030/helper-unit.log
+2026-10-30T06:57:23.138924+00:00,Saved source commands initial global bootstrap,failed; unrelated native-entry header move,results/onecode-20261030/recipe-unit.log
+2026-10-30T07:04:47.911360+00:00,Saved source command CLI initial import,failed; repaired by compiler-side decoder ownership,results/onecode-20261030/source-command.log
+2026-10-30T07:05:12.626888+00:00,Saved source command CLI after repair,pass,results/onecode-20261030/source-command-fixed.log
+2026-10-30T07:05:42.017517+00:00,Saved source command behavior after repair,pass,results/onecode-20261030/recipe-focused-fixed.log
+2026-10-30T07:02:32.401470+00:00,Publication safe-path initial import,failed; repaired by keeping publication.digest canonical,results/onecode-20261030/shared-library-unit.log
+2026-10-30T07:04:06.193469+00:00,Publication imports after repair,pass,results/onecode-20261030/artifact-import-unit.log
+2026-10-30T07:02:14.392087+00:00,Shared ELF section reader,pass,results/onecode-20261030/section-reader.log
+2026-10-30T06:58:10.512921+00:00,Entry transaction real KVM,pass,results/onecode-20261030/entry-kvm.log
+2026-10-30T06:59:32.656655+00:00,Owned epoch real KVM,pass,results/onecode-20261030/epoch-kvm.log
+2026-10-30T06:59:29.778594+00:00,Mixed entries real KVM,pass,results/onecode-20261030/mixed-kvm.log
+2026-10-30T07:37:04.235214+00:00,Full make test before storage fault,interrupted; not a pass,results/onecode-20261030/make-test.log
+2026-10-30T08:04:17.223538+00:00,Shared guest real KVM after restart,pass,results/onecode-20261030/restart-guest-kvm.log
+2026-10-30T08:06:53.252913+00:00,Boot diagnosis shared memory import after restart,pass,results/onecode-20261030/restart-bisect-unit.log
+2026-10-30T08:08:26.259928+00:00,Shared helper behavior after restart,pass,results/onecode-20261030/restart-helper-unit.log
+2026-10-30T08:18:25.426941+00:00,Post-restart shared full make test,failed; constant-pool and image/export preparation tests; host failure prevented compiler tests,results/onecode-20261030/make-test-shared-restart.log
+2026-10-30T08:02:16.298929+00:00,ONECODE queued full-test request,cancelled before lock acquisition after retaining completed shared run; not a separate test result,results/onecode-20261030/make-test-restart-process.json
+2026-10-30T08:16:01.135804+00:00,Shared helper source imports,pass; corrected diagnostic compares source definitions across bare and qualified module names,results/onecode-20261030/shared-imports.log
+2026-10-30T08:21:52.899456+00:00,Final inventory and code map,pass; complete interfaces/callers and retained duplicate exceptions,results/onecode-20261030/inventory-final-check.log
+2026-10-30T08:23:17.342294+00:00,Additional compiler target,interrupted; no exit receipt or completed-target result claimed,results/onecode-20261030/compiler-test-restart.log
