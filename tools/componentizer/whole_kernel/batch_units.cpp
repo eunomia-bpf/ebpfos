@@ -65,6 +65,8 @@ static cl::list<std::string> SelectFunctions("select-function", cl::CommaSeparat
     cl::desc("Extract only these function names from this input module"));
 static cl::opt<bool> Inventory("inventory", cl::init(false));
 static cl::opt<bool> Prepare("prepare", cl::init(false));
+static cl::opt<bool> NativePointerResults("native-pointer-results", cl::init(false),
+    cl::desc("Keep native pointer returns and all their uses before optimization for AOT"));
 static cl::opt<bool> DirectCallClosure("direct-call-closure", cl::init(false),
     cl::desc("Retain available direct callees and source contracts on remaining declarations"));
 static cl::opt<std::string> NativeSymbols("native-symbols", cl::init(""),
@@ -239,6 +241,7 @@ int main(int argc, char **argv) {
   auto source = lazy ? getLazyIRFileModule(Input, error, context)
                      : parseIRFile(Input, error, context);
   if (!source) { error.print(argv[0], errs()); return 1; }
+  if (NativePointerResults) ebpfos::useNativePointerResults(*source);
   ebpfos::resolveLinkerDataAliases(*source, LinkerMap);
   if (Prepare)
     errs()<<"OWNED_TYPES types="<<ebpfos::owned_types::analyze(*source)<<'\n';

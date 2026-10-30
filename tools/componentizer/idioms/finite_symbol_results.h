@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../debug_linkage.h"
+#include "../abi/native_pointer_results.h"
 #include "../component_link/parameter_debug.h"
 #include "finite_result_globals.h"
 #include "finite_data_addresses.h"
@@ -142,6 +143,7 @@ inline llvm::Function *restoreSingleSymbolResult(llvm::Function &old,bool compil
 // never convert the selector to an address or infer a pointee from its bits.
 inline unsigned lowerFiniteSymbolResults(llvm::Module &module,bool compiledArguments=false) {
   using namespace llvm;
+  if (nativePointerResults(module)) return 0;
   const auto &layout=module.getDataLayout();
   if(layout.getPointerSizeInBits(0)!=64 || layout.isNonIntegralAddressSpace(0))return 0;
   SmallVector<Function *,16> functions;

@@ -200,7 +200,8 @@ inline bool restoreSymbolResult(llvm::Function &old) {
   }
   for (CallInst *call : calls) {
     // Recognize the compiler's complete pointer decoder, retaining every
-    // caller use of that pointer. Unsupported scalar uses refuse packaging.
+    // caller use of that pointer. Legacy codecs which lost that view are
+    // pipeline defects; they must be recompiled with native pointer results.
     SmallVector<SelectInst *, 8> views;
     SmallVector<User *, 16> pending(call->users());
     SmallPtrSet<User *, 16> visited;

@@ -81,6 +81,13 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
     records = [record for record, _ in results]
     entries = [entry for _, entry in results if entry]
     write_tiers(output/'preparation.csv', records)
+    packaging_bugs = [record for record in records if record['status'] == 'package_failed']
+    if packaging_bugs:
+        # Preserve every diagnostic, but never publish a partial body set as
+        # if packaging failures were backend/JIT decisions to remain native.
+        for name in ('entries.json', 'manifest.json'):
+            (output/name).unlink(missing_ok=True)
+        raise RuntimeError('AOT packaging pipeline bug; see '+str(output/'preparation.csv'))
     (output/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
     prepare_image(entries, output, frame_reader=frames)
     prepare_export(output, output/'export')

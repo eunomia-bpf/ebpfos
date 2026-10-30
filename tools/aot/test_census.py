@@ -1,9 +1,36 @@
 """AOT packaging keeps boot bodies and their native call operands intact."""
 import subprocess
 import json
+import csv
+import gzip
+
+import pytest
 
 from tests.toolchain import build
 from tools.aot.frames import frames
+from tools.aot.census import prepare
+
+
+def test_packaging_bug_retains_diagnostics_without_publishing_partial_image(tmp_path):
+    census, output = tmp_path/'census', tmp_path/'prepared'
+    (census/'rows').mkdir(parents=True)
+    (census/'units').mkdir()
+    (census/'rows/0.json.gz').write_bytes(gzip.compress(json.dumps(
+        dict(id=0, function='boot', compiled=True)).encode()))
+    (census/'units/0.bc.gz').write_bytes(gzip.compress(b'retained compiler output'))
+    native = tmp_path/'native.c'
+    native.write_text('int boot(void) { return 17; }\n')
+    subprocess.run(['clang-18', '-c', native, '-o', tmp_path/'native.o'], check=True)
+    compiler = tmp_path/'broken-packager'
+    compiler.write_text('#!/bin/sh\necho "unrestored native finite pointer result ABI"\nexit 1\n')
+    compiler.chmod(0o755)
+    output.mkdir()
+    (output/'entries.json').write_text('[]\n')
+    with pytest.raises(RuntimeError, match='AOT packaging pipeline bug'):
+        prepare(census, tmp_path/'native.o', output, compiler, tmp_path/'unused-codegen')
+    assert not (output/'entries.json').exists()
+    assert list(csv.DictReader((output/'preparation.csv').open()))[0]['status'] == 'package_failed'
+    assert 'unrestored native finite pointer result ABI' in (output/'0/package.log').read_text()
 
 
 def test_boot_body_and_native_call_survive_packaging(tmp_path):

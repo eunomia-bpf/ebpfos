@@ -10,7 +10,7 @@ from tools.aot.capture_sites import bind
 from tools.aot.link import link
 
 
-def test_missing_capture_keeps_whole_function_and_other_replacement_runs(tmp_path):
+def test_only_recorded_bisection_defect_can_omit_a_body(tmp_path):
     native = tmp_path/'native.c'
     native.write_text('int first(void){return 17;} int second(void){return 19;}\n'
         'asm(".pushsection runtime_ptr_USER_PTR_MAX,\\"a\\"\\n.long first-.\\n.popsection");\n')
@@ -39,7 +39,13 @@ def test_missing_capture_keeps_whole_function_and_other_replacement_runs(tmp_pat
     with pytest.raises(ValueError, match='no bound source capture: first'):
         bind(tmp_path/'native.o', prepared, manifest, compiler, selected)
     refusals = tmp_path/'refusals.csv'
-    bind(tmp_path/'native.o', prepared, manifest, compiler, selected, refusals)
+    with pytest.raises(ValueError, match='AOT pipeline bug:.*first'):
+        bind(tmp_path/'native.o', prepared, manifest, compiler, selected, refusals)
+    defects = tmp_path/'bisection.json'
+    defects.write_text(json.dumps(dict(open_defects=[dict(function='first',
+        cause_class='source definition binding mismatch',
+        reason='source fallback lacks the observed native runtime patch')])) )
+    bind(tmp_path/'native.o', prepared, manifest, compiler, selected, refusals, defects=defects)
     assert [r['function'] for r in csv.DictReader(refusals.open())] == ['first']
     entries = json.loads(selected.read_text())
     assert [e['function'] for e in entries] == ['second']
@@ -49,3 +55,7 @@ def test_missing_capture_keeps_whole_function_and_other_replacement_runs(tmp_pat
                     'int main(void){return first()!=17 || second()!=19;}\n')
     subprocess.run(['clang-18', main, tmp_path/'image.o', '-o', tmp_path/'check'], check=True)
     subprocess.run([tmp_path/'check'], check=True)
+    # Removing a repaired defect also removes permission to omit the body.
+    defects.write_text(json.dumps(dict(open_defects=[])))
+    with pytest.raises(ValueError, match='AOT pipeline bug:.*first'):
+        bind(tmp_path/'native.o', prepared, manifest, compiler, selected, refusals, defects=defects)

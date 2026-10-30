@@ -2,6 +2,7 @@
 #pragma once
 #include "writable_byte_arguments.h"
 #include "../debug_linkage.h"
+#include "../abi/native_pointer_results.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/DIBuilder.h"
 
@@ -15,6 +16,7 @@ namespace ebpfos {
 // range is assumed for an independently verified callee's scalar result.
 inline unsigned lowerCursorResultOffsets(llvm::Module &module) {
   using namespace llvm;
+  if (nativePointerResults(module)) return 0;
   const auto &layout=module.getDataLayout();
   if(layout.getPointerSizeInBits(0)!=64 || layout.getIndexSizeInBits(0)!=64 ||
       layout.isNonIntegralAddressSpace(0))return 0;

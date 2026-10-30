@@ -9,7 +9,7 @@ from tools.aot.elf import ELF, RELA
 from tools.aot.link import read_tiers
 
 
-def bind(native, prepared, manifest, compiler, output, refusals=None):
+def bind(native, prepared, manifest, compiler, output, refusals=None, *, defects=None):
     image = ELF(native)
     required = {}
     for rel in image.sections:
@@ -25,6 +25,10 @@ def bind(native, prepared, manifest, compiler, output, refusals=None):
     entries = json.loads(Path(manifest).read_text())
     folder = Path(output).parent/'runtime-captures'
     folder.mkdir(exist_ok=True)
+    # A growth image can isolate an observed defect. An output filename is
+    # never permission to turn an unexpected packaging bug into native code.
+    open_defects = json.loads(Path(defects).read_text())['open_defects'] if defects else []
+    isolated = {row['function']: row for row in open_defects if 'function' in row}
     selected, refused = [], []
     for index, entry in enumerate(entries):
         name = entry['function']
@@ -39,8 +43,8 @@ def bind(native, prepared, manifest, compiler, output, refusals=None):
         entry['runtime_captures'] = json.loads(result.read_text())
         missing = names[name] - set(entry['runtime_captures'])
         if missing:
-            if not refusals:
-                raise ValueError('Native runtime patch has no bound source capture: '+name)
+            if not refusals or name not in isolated:
+                raise ValueError('AOT pipeline bug: native runtime patch has no bound source capture: '+name)
             refused.append(dict(function=name, reason='native runtime patch absent from bound source',
                                 required=';'.join(sorted(names[name])),
                                 bound=';'.join(entry['runtime_captures'])))
@@ -58,9 +62,12 @@ def main():
     for name in ('native', 'prepared', 'manifest', 'compiler', 'output'):
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--refusals', type=Path,
-                        help='grow an intermediate image with whole-function native refusals recorded here')
+                        help='write omissions for an intermediate bisection image')
+    parser.add_argument('--defects', type=Path,
+                        help='bisection config recording the open defects isolated by this image')
     args = parser.parse_args()
-    bind(args.native, args.prepared, args.manifest, args.compiler.resolve(), args.output, args.refusals)
+    bind(args.native, args.prepared, args.manifest, args.compiler.resolve(), args.output,
+         args.refusals, defects=args.defects)
 
 
 if __name__ == '__main__':

@@ -13,6 +13,13 @@ not be frozen to addresses in the verification guest. JIT output must also
 carry its patch-site and unwind records. A section with another native body
 cannot be discarded on behalf of just one function.
 
+Prepare AOT source with `batch_units --native-pointer-results` before
+optimization. Its module flag keeps pointer results in the native ABI through
+the shared finite-result and cursor passes, preserving all pointer and scalar
+observations. Legacy census codecs still need ABI restoration; a lost codec
+view is a pipeline bug requiring source recompilation, never a native tier
+decision. The real verifier and JIT decide the resulting tier and emission.
+
 Until those objects exist, identity replacement uses the native section's own
 bytes and relocations. These bodies remain **native** in the tier record;
 successful offline verification of a different BPF body never upgrades an

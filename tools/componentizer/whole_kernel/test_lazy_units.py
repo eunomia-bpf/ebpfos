@@ -50,6 +50,7 @@ word data_root(word n) { return data_alias[n & 1]; }
                  ('shard', 'source.bc', ['--shard=1', '--shards=2', '--start=1', '--count=4']),
                  ('inventory', 'source.bc', ['--inventory']),
                  ('prepare', 'source.bc', ['--prepare']),
+                 ('native pointer ABI', 'source.bc', ['--native-pointer-results', '--select=0,4']),
                  ('closure', 'source.bc', ['--select-function=root,recursive', '--direct-call-closure']),
                  ('aliases', 'aliases.bc', ['--select=5,6']),
                  ('data aliases', 'data.bc', ['--select=0,5']),
@@ -67,6 +68,9 @@ word data_root(word n) { return data_alias[n & 1]; }
                 outputs.append((measured.stdout, files))
                 for p in dest.glob('*.bc'):
                     subprocess.run(['opt-18', '-passes=verify', p, '-disable-output'], check=True)
+                    if label == 'native pointer ABI':
+                        ir = subprocess.check_output(['llvm-dis-18', p, '-o', '-'], text=True)
+                        assert 'ebpfos.native.pointer-results' in ir
             assert outputs[0] == outputs[1] == outputs[2], label
             assert outputs[0][1], label
             print(label, 'PASS')

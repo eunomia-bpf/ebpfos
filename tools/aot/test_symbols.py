@@ -3,6 +3,72 @@ import subprocess
 from tests.toolchain import build
 
 
+def test_native_pointer_profile_preserves_arbitrary_observations_after_optimization(tmp_path):
+    source = tmp_path/'source.c'
+    source.write_text('''
+#include <stdint.h>
+const unsigned long words[8]={17,23,31,47,61,73,89,97};
+__attribute__((noinline)) const void *choose(unsigned n,const void *p) {
+ switch(n&3) { case 0:return 0; case 1:return p; case 2:return words+1; default:return words+7; }
+}
+__attribute__((noinline)) char *cursor(char *p,unsigned n) { return p+(n&7); }
+unsigned long observe(unsigned n,const void *p) {
+ const void *r=choose(n,p);
+ uintptr_t bits=(uintptr_t)r;
+ unsigned long value=((bits>>3)^(bits*17))+((r==p)?7:11);
+ switch(bits&15) { case 0:value+=19;break;case 8:value^=31;break;default:value*=3; }
+ return value+(r ? *(const unsigned long *)r : 0);
+}
+unsigned long cursor_observe(unsigned n,char *p) {
+ char *r=cursor(p,n);return (unsigned long)(r-p)^((uintptr_t)r&15);
+}
+''')
+    before, encoded, profile, optimized, native = [tmp_path/(name+'.bc')
+        for name in ('before', 'encoded', 'profile', 'optimized', 'native')]
+    subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source, '-o', before], check=True)
+    driver = build('../aot/test_symbol_driver.cpp')
+    subprocess.run([driver, before, encoded], check=True)
+    assert 'ebpfos.symbol.results' in subprocess.check_output(
+        ['llvm-dis-18', encoded, '-o', '-'], text=True)
+    subprocess.run([driver, before, profile, '--native-pointer-results'], check=True)
+    abi = build('abi/abi_debug_pass.cpp', plugin=True)
+    subprocess.run(['opt-18', '-load-pass-plugin='+str(abi),
+                    '-passes=ebpfos-abi-debug,default<O2>,ebpfos-abi-debug',
+                    profile, '-o', optimized], check=True)
+    subprocess.run([build('../aot/census_unit.cpp'), optimized, 'observe', native], check=True)
+    text = subprocess.check_output(['llvm-dis-18', native, '-o', '-'], text=True)
+    assert 'ebpfos.native.pointer-results' in text
+    assert 'ebpfos.symbol.results' not in text and 'ebpfos.cursor.result' not in text
+    assert 'define' in text and 'ptr @choose(' in text and 'ptr @cursor(' in text
+    # Both copies observe the same real objects, including NULL argument
+    # aliases. Compare complete results with independently compiled native C.
+    oracle = tmp_path/'oracle.c'
+    oracle.write_text(source.read_text().replace(
+        'const unsigned long words[8]={17,23,31,47,61,73,89,97};',
+        'extern const unsigned long words[8];'))
+    subprocess.run(['clang-18', '-O2', '-c', oracle, '-Dchoose=oracle_choose',
+                    '-Dcursor=oracle_cursor', '-Dobserve=oracle_observe',
+                    '-Dcursor_observe=oracle_cursor_observe', '-o', tmp_path/'oracle.o'], check=True)
+    main = tmp_path/'main.c'
+    main.write_text('''
+extern const unsigned long words[8];
+extern unsigned long observe(unsigned,const void *),oracle_observe(unsigned,const void *);
+extern unsigned long cursor_observe(unsigned,char *),oracle_cursor_observe(unsigned,char *);
+int main(void) {
+ unsigned long value=0x123456789abcdef0UL; char bytes[32]={0};
+ for(unsigned n=0;n<4096;n++) {
+  if(observe(n,0)!=oracle_observe(n,0) || observe(n,&value)!=oracle_observe(n,&value))return 1;
+  if(observe(n,words+1)!=oracle_observe(n,words+1))return 2;
+  if(cursor_observe(n,bytes)!=oracle_cursor_observe(n,bytes))return 3;
+ }
+ return 0;
+}
+''')
+    subprocess.run(['clang-18', '-Wno-override-module', main, native,
+                    tmp_path/'oracle.o', '-o', tmp_path/'check'], check=True)
+    subprocess.run([tmp_path/'check'], check=True)
+
+
 def test_recorded_argument_null_and_data_results_restore_native_calls(tmp_path):
     source = tmp_path/'source.c'
     source.write_text('''
