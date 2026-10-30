@@ -90,10 +90,11 @@ inline assembly. It is not a proof of arbitrary assembly, verifier acceptance
 or configured-image gain. MEASURE alone owns whole-image acceptance. The
 coordinator owns full repository validation under the updated test policy.
 
-The host controls use the shared working tree, including the pending move of
-the common command boundary to `runtime/link/pipeline.py`. They are not a
-clean committed-state validation of that separate consolidation. The kernel
-execution setup above likewise records its actual prepared image.
+The host controls used the shared working tree during command-boundary
+consolidation. That common module move to `runtime/link/pipeline.py` has since
+landed as `08f70a567c`. The controls remain finite working-tree evidence,
+rather than a clean snapshot validation of the whole image. The kernel
+execution setup above records its actual prepared image.
 
 ## Conclusion
 

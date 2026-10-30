@@ -40,5 +40,6 @@ The own full-suite retry in
 final receipt. Under the updated October 30 operator rule, run focused unit and
 KVM controls before committing and pushing; do not run or wait for the full
 suite. The coordinator runs it centrally each hour and routes regressions to
-their originating lane, which fixes them first. Host controls include pending shared pipeline
-consolidation edits, so they are working-tree evidence until those land.
+their originating lane, which fixes them first. Host controls ran during shared
+pipeline consolidation; that common command module has since landed as
+`08f70a567c`. Whole-image acceptance still belongs to MEASURE.
