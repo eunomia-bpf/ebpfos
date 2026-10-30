@@ -197,3 +197,12 @@ There is no new lowering or image-gain claim. Both assembly consumers and
 image export use one default export implementation; source/ABI-specific
 relocation tests keep their distinct explicit relocation requests. No LLVM target or
 kernel-image rebuild or parallel pipeline. PoC/config and existing CSVs updated.
+
+The existing frame-address source control now also compares frameaddress(1)
+with the saved slot at the current RBP. It never dereferences that saved value,
+so it does not assume arbitrary callers have usable frame chains. Current
+focused units and native/JIT export plus direct native/AOT KVM comparisons pass
+in frame-chain-export-kvm/ and frame-chain-aot-kvm/. This is test evidence for
+the already-landed generic backend rule, not a new compiler/JIT mechanism or
+coverage gain. Deeper frame reads and nonzero-depth return addresses remain
+object-only. PoC and extracts: ../c5-frame-addresses/analysis.md and results.csv.

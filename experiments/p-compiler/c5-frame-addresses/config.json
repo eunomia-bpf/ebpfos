@@ -19,7 +19,12 @@
   "unit": "results/asm/frame-intrinsics-unit.log",
   "kvm": "results/asm/frame-intrinsics-kvm/run/",
   "tier": "Trusted execution checked by actual loaded program info and nonempty JIT output",
-  "execution_scope": "Depth zero, physical native frame observations, 32-byte aligned local, complete context memory and caller state",
-  "limits": "Nonzero depths object-only and require valid source frame chains; no new verifier capability, private-stack proof, AOT execution or whole-image acceptance claim",
-  "build_cleanup": "One existing compiler build under /workspaces/asm-inputs; no superseded build directory or raw result removed"
+  "execution_scope": "Depth-zero frame/return addresses and frameaddress(1) saved-slot observation; 32-byte aligned local, complete context memory and caller state. Native/JIT and direct native/AOT comparison.",
+  "limits": "Deeper frame reads and nonzero-depth return addresses object-only; no arbitrary caller frame chain, pointer authority, private-stack proof, whole-kernel boot or coverage claim. Follow-up changes only the existing shared source control.",
+  "build_cleanup": "One existing compiler build under /workspaces/asm-inputs; no superseded build directory or raw result removed",
+  "followup_unit": "results/asm/frame-chain-unit.log",
+  "followup_jit": "results/asm/frame-chain-export-kvm",
+  "followup_aot": "results/asm/frame-chain-aot-kvm",
+  "followup_jit_command": "python3 -m tools.componentizer.whole_kernel.native_sequence_kvm --compiler /workspaces/asm-inputs/build/bpf-codegen --kernel-build /workspaces/asmjit-inputs/build --image /workspaces/asm-inputs/transport/alignstack.bzImage --inputs /workspaces/asm-inputs/codegen-kvm --work /workspaces/asm-inputs/build/kvm-control --output results/asm/frame-chain-export-kvm --csv experiments/p-compiler/c5-frame-addresses/results.csv",
+  "followup_aot_command": "python3 -m tools.componentizer.whole_kernel.native_sequence_kvm --compiler /workspaces/asm-inputs/build/bpf-codegen --kernel-build /workspaces/asmjit-inputs/build --image /workspaces/asm-inputs/transport/alignstack.bzImage --inputs /workspaces/asm-inputs/codegen-kvm --work /workspaces/asm-inputs/build/aot-module --output results/asm/frame-chain-aot-kvm --csv experiments/p-compiler/c5-frame-addresses/results.csv --exported results/asm/frame-chain-export-kvm"
 }

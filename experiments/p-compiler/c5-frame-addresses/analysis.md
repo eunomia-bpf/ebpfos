@@ -5,6 +5,8 @@
 Can the existing BPF backend emit source frame and return-address intrinsics
 when the source image has no matching frame KOperation, while keeping the
 native frame distinct from an aligned local workspace?
+Does the first saved-frame read also agree with native code without requiring
+the test to dereference an arbitrary caller's frame?
 
 ## Setup
 
@@ -25,9 +27,21 @@ The shared source control is
 [`inlineasm_case_frame_addresses`](../../../runtime/tests/fixtures/inlineasm_cases.h).
 It compares the intrinsics with direct x86 RBP/return-slot observations within
 each invocation, updates an aligned local and writes its observations to the
-context. Native and JIT physical addresses are compared within their respective
+context. The follow-up also compares `frameaddress(1)` with a direct read of
+the saved frame slot at RBP. This reads this invocation's own frame; it never
+dereferences the value stored there. The existing backend rule already emits
+this first chain step, so the follow-up changes only the shared control.
+Native and JIT physical addresses are compared within their respective
 invocations, not across separate stacks. The existing source builder, actual
 compiler BTF loader and native/JIT checker run unchanged.
+
+The same compiled source is also exported by the existing AOT helper and
+installed in its original native object context with `finish` and
+`replace_functions`. Normal Kbuild validates and links the AOT test module.
+The existing controller compares direct calls to those actual linked bodies
+with the original native oracle, including full C return values and context
+memory. The complete source manifest supplies the replacement request; this
+comparison does not earn credit from a native body left in the AOT path.
 
 KVM uses Linux `7.1.8+ #10 SMP PREEMPT`, built October 30 at 14:56:54 UTC,
 from `/workspaces/asm-inputs/transport/alignstack.bzImage`, with the existing
@@ -40,6 +54,9 @@ frame tag, requests the privileged trusted tier and checks actual JIT emission.
 
 | Check | Result | Raw output |
 |---|---|---|
+| Existing frame-depth, native-sequence and format unit controls | Pass with the extended source control | `results/asm/frame-chain-unit.log` |
+| First saved-frame read with aligned locals, actual compiler BTF and trusted JIT | Native/JIT parity, full context memory and caller state pass | `results/asm/frame-chain-export-kvm/run/` |
+| Same source linked as AOT through the existing export/replacement path | Native/AOT parity, full C returns, context memory and module lifecycle pass | `results/asm/frame-chain-aot-kvm/run/` |
 | Focused intrinsic controls with the prior backend | Ordinary compiler rejection, reproduced | `results/asm/frame-intrinsics-before-unit.log` |
 | Normal patch configure and backend build | Pass | `results/asm/frame-intrinsics-configure.log`, `frame-intrinsics-patch-build.log` |
 | Intrinsic depth and incoming-frame object controls, existing backend and native-format units | Pass | `results/asm/frame-intrinsics-unit.log` |
@@ -59,11 +76,14 @@ this result.
 
 ## Limits
 
-Execution covers depth zero. Nonzero constant depths receive object checks;
-their source precondition is a valid x86 frame chain, which this ORC guest does
-not establish for arbitrary callers. No pointer authority, new verifier rule,
-private-stack configuration or new AOT execution claim follows. Source asm
-remains trusted. The full source functions named above are feedback, not newly
+Execution covers depth-zero frame/return addresses and the first saved-frame
+read in both JIT and AOT. Deeper frame reads and nonzero-depth return addresses
+receive object checks only. This ORC guest does not establish arbitrary caller
+frame chains. Observing a saved pointer's bits does not establish that the
+pointer is valid to dereference. No pointer authority, new verifier rule,
+private-stack configuration, whole-kernel AOT boot or coverage gain follows.
+The follow-up changes no compiler or JIT implementation. Source asm remains
+trusted. The full source functions named above are feedback, not newly
 executed Linux workloads. MEASURE owns whole-image acceptance and coverage.
 
 ## Conclusion
@@ -71,3 +91,5 @@ executed Linux workloads. MEASURE owns whole-image acceptance and coverage.
 The backend now emits the residual frame-intrinsic class with the existing
 native frame mapping. Focused units and real native/JIT KVM comparisons pass,
 including a local frame whose alignment differs from the incoming frame.
+The first saved-frame step now also matches native in JIT and AOT execution,
+without adding a caller-chain validity assumption to the test.

@@ -649,3 +649,1027 @@ utc,test,observation,raw
 2026-10-30T15:32:08.508731+00:00,missing native frame,trusted pattern=0 fd=-524 errno=524 log=trusted kernel tier: safety proof skipped,results/asm/frame-intrinsics-kvm
 2026-10-30T15:32:08.508735+00:00,missing native frame,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-intrinsics-kvm
 2026-10-30T15:32:08.508739+00:00,missing native frame,,results/asm/frame-intrinsics-kvm
+2026-10-30T16:34:09.037628+00:00,native comparison,normal name=accumulator_choice rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037660+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037666+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037671+00:00,native comparison,load name=accumulator_choice fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037675+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037680+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037683+00:00,native comparison,compare name=accumulator_choice input=0 enabled=0 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037688+00:00,native comparison,compare name=accumulator_choice input=1 enabled=0 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037692+00:00,native comparison,compare name=accumulator_choice input=19 enabled=0 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037696+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=0 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037701+00:00,native comparison,compare name=accumulator_choice input=0 enabled=1 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037706+00:00,native comparison,compare name=accumulator_choice input=1 enabled=1 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037710+00:00,native comparison,compare name=accumulator_choice input=19 enabled=1 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037717+00:00,native comparison,compare name=accumulator_choice input=1024 enabled=1 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037721+00:00,native comparison,normal name=aligned_frame rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037726+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037730+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037733+00:00,native comparison,load name=aligned_frame fd=7 frame=64 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037737+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037742+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037745+00:00,native comparison,compare name=aligned_frame input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037749+00:00,native comparison,compare name=aligned_frame input=1 enabled=0 native=1073741889 actual=1073741889 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037754+00:00,native comparison,compare name=aligned_frame input=19 enabled=0 native=1073741921 actual=1073741921 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037758+00:00,native comparison,compare name=aligned_frame input=1024 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037763+00:00,native comparison,compare name=aligned_frame input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037767+00:00,native comparison,compare name=aligned_frame input=1 enabled=1 native=1073741889 actual=1073741889 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037774+00:00,native comparison,compare name=aligned_frame input=19 enabled=1 native=1073741921 actual=1073741921 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037778+00:00,native comparison,compare name=aligned_frame input=1024 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037782+00:00,native comparison,normal name=alignstack rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037787+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037791+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037794+00:00,native comparison,load name=alignstack fd=7 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037799+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037816+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037820+00:00,native comparison,compare name=alignstack input=0 enabled=0 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037824+00:00,native comparison,compare name=alignstack input=1 enabled=0 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037828+00:00,native comparison,compare name=alignstack input=19 enabled=0 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037833+00:00,native comparison,compare name=alignstack input=1024 enabled=0 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037837+00:00,native comparison,compare name=alignstack input=0 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037843+00:00,native comparison,compare name=alignstack input=1 enabled=1 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037848+00:00,native comparison,compare name=alignstack input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037852+00:00,native comparison,compare name=alignstack input=1024 enabled=1 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037857+00:00,native comparison,normal name=alternative rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037861+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037879+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037883+00:00,native comparison,load name=alternative fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.037887+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038787+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038799+00:00,native comparison,compare name=alternative input=0 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038818+00:00,native comparison,compare name=alternative input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038824+00:00,native comparison,compare name=alternative input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038831+00:00,native comparison,compare name=alternative input=1024 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038837+00:00,native comparison,compare name=alternative input=0 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038844+00:00,native comparison,compare name=alternative input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038849+00:00,native comparison,compare name=alternative input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038855+00:00,native comparison,compare name=alternative input=1024 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038859+00:00,native comparison,normal name=atomic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038864+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038885+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038888+00:00,native comparison,load name=atomic fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038892+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038896+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038899+00:00,native comparison,compare name=atomic input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038903+00:00,native comparison,compare name=atomic input=1 enabled=0 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038907+00:00,native comparison,compare name=atomic input=19 enabled=0 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038911+00:00,native comparison,compare name=atomic input=1024 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038915+00:00,native comparison,compare name=atomic input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038919+00:00,native comparison,compare name=atomic input=1 enabled=1 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038923+00:00,native comparison,compare name=atomic input=19 enabled=1 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038927+00:00,native comparison,compare name=atomic input=1024 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038931+00:00,native comparison,normal name=barrier rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038935+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038939+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038942+00:00,native comparison,load name=barrier fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038946+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038950+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038953+00:00,native comparison,compare name=barrier input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038957+00:00,native comparison,compare name=barrier input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038961+00:00,native comparison,compare name=barrier input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038965+00:00,native comparison,compare name=barrier input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038969+00:00,native comparison,compare name=barrier input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038973+00:00,native comparison,compare name=barrier input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038977+00:00,native comparison,compare name=barrier input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038981+00:00,native comparison,compare name=barrier input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038985+00:00,native comparison,normal name=binding rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038989+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038993+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.038996+00:00,native comparison,load name=binding fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039000+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039004+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039007+00:00,native comparison,compare name=binding input=0 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039011+00:00,native comparison,compare name=binding input=1 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039015+00:00,native comparison,compare name=binding input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039025+00:00,native comparison,compare name=binding input=1024 enabled=0 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039029+00:00,native comparison,compare name=binding input=0 enabled=1 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039033+00:00,native comparison,compare name=binding input=1 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039055+00:00,native comparison,compare name=binding input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039059+00:00,native comparison,compare name=binding input=1024 enabled=1 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039063+00:00,native comparison,normal name=constraint_columns rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039068+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039072+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039075+00:00,native comparison,load name=constraint_columns fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039080+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039084+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039087+00:00,native comparison,compare name=constraint_columns input=0 enabled=0 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039092+00:00,native comparison,compare name=constraint_columns input=1 enabled=0 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039096+00:00,native comparison,compare name=constraint_columns input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039100+00:00,native comparison,compare name=constraint_columns input=1024 enabled=0 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039104+00:00,native comparison,compare name=constraint_columns input=0 enabled=1 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039108+00:00,native comparison,compare name=constraint_columns input=1 enabled=1 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039112+00:00,native comparison,compare name=constraint_columns input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039116+00:00,native comparison,compare name=constraint_columns input=1024 enabled=1 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039120+00:00,native comparison,normal name=cpuid rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039124+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039130+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039134+00:00,native comparison,load name=cpuid fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039139+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039145+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039149+00:00,native comparison,compare name=cpuid input=0 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039154+00:00,native comparison,compare name=cpuid input=1 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039160+00:00,native comparison,compare name=cpuid input=19 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039165+00:00,native comparison,compare name=cpuid input=1024 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039171+00:00,native comparison,compare name=cpuid input=0 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039177+00:00,native comparison,compare name=cpuid input=1 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039182+00:00,native comparison,compare name=cpuid input=19 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039188+00:00,native comparison,compare name=cpuid input=1024 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039193+00:00,native comparison,normal name=double_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039199+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039205+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039209+00:00,native comparison,load name=double_operands fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039214+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039220+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039223+00:00,native comparison,compare name=double_operands input=0 enabled=0 native=2701668720 actual=2701668720 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039229+00:00,native comparison,compare name=double_operands input=1 enabled=0 native=2701668721 actual=2701668721 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039235+00:00,native comparison,compare name=double_operands input=19 enabled=0 native=2701668707 actual=2701668707 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039241+00:00,native comparison,compare name=double_operands input=1024 enabled=0 native=2701669744 actual=2701669744 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039247+00:00,native comparison,compare name=double_operands input=0 enabled=1 native=2701668720 actual=2701668720 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039253+00:00,native comparison,compare name=double_operands input=1 enabled=1 native=2701668721 actual=2701668721 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039257+00:00,native comparison,compare name=double_operands input=19 enabled=1 native=2701668707 actual=2701668707 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039262+00:00,native comparison,compare name=double_operands input=1024 enabled=1 native=2701669744 actual=2701669744 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039266+00:00,native comparison,normal name=exception rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039270+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039290+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039293+00:00,native comparison,load name=exception fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039297+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039302+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039305+00:00,native comparison,compare name=exception input=0 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039309+00:00,native comparison,compare name=exception input=1 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039314+00:00,native comparison,compare name=exception input=19 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039318+00:00,native comparison,compare name=exception input=1024 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039322+00:00,native comparison,compare name=exception input=0 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039327+00:00,native comparison,compare name=exception input=1 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039331+00:00,native comparison,compare name=exception input=19 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039335+00:00,native comparison,compare name=exception input=1024 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039340+00:00,native comparison,normal name=fixed_high_aliases rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039344+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039348+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039351+00:00,native comparison,load name=fixed_high_aliases fd=7 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039355+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039360+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039363+00:00,native comparison,compare name=fixed_high_aliases input=0 enabled=0 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039367+00:00,native comparison,compare name=fixed_high_aliases input=1 enabled=0 native=1275594244 actual=1275594244 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039371+00:00,native comparison,compare name=fixed_high_aliases input=19 enabled=0 native=1578768406 actual=1578768406 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039376+00:00,native comparison,compare name=fixed_high_aliases input=1024 enabled=0 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039380+00:00,native comparison,compare name=fixed_high_aliases input=0 enabled=1 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039384+00:00,native comparison,compare name=fixed_high_aliases input=1 enabled=1 native=1275594244 actual=1275594244 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039389+00:00,native comparison,compare name=fixed_high_aliases input=19 enabled=1 native=1578768406 actual=1578768406 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039393+00:00,native comparison,compare name=fixed_high_aliases input=1024 enabled=1 native=185009411 actual=185009411 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039397+00:00,native comparison,normal name=flag_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039402+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039406+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039409+00:00,native comparison,load name=flag_goto fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039413+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039417+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039420+00:00,native comparison,compare name=flag_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039424+00:00,native comparison,compare name=flag_goto input=1 enabled=0 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039428+00:00,native comparison,compare name=flag_goto input=19 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039432+00:00,native comparison,compare name=flag_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039437+00:00,native comparison,compare name=flag_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039441+00:00,native comparison,compare name=flag_goto input=1 enabled=1 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039445+00:00,native comparison,compare name=flag_goto input=19 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039449+00:00,native comparison,compare name=flag_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039453+00:00,native comparison,normal name=float_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039457+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039462+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039465+00:00,native comparison,load name=float_operands fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039469+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039473+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039476+00:00,native comparison,compare name=float_operands input=0 enabled=0 native=1877482242 actual=1877482242 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039491+00:00,native comparison,compare name=float_operands input=1 enabled=0 native=1877482243 actual=1877482243 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039497+00:00,native comparison,compare name=float_operands input=19 enabled=0 native=1877482257 actual=1877482257 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039503+00:00,native comparison,compare name=float_operands input=1024 enabled=0 native=1877483266 actual=1877483266 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039509+00:00,native comparison,compare name=float_operands input=0 enabled=1 native=1877482242 actual=1877482242 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039515+00:00,native comparison,compare name=float_operands input=1 enabled=1 native=1877482243 actual=1877482243 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039521+00:00,native comparison,compare name=float_operands input=19 enabled=1 native=1877482257 actual=1877482257 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039527+00:00,native comparison,compare name=float_operands input=1024 enabled=1 native=1877483266 actual=1877483266 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039533+00:00,native comparison,normal name=frame_addresses rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039539+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039545+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039549+00:00,native comparison,load name=frame_addresses fd=7 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039555+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039561+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039566+00:00,native comparison,compare name=frame_addresses input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039571+00:00,native comparison,compare name=frame_addresses input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039577+00:00,native comparison,compare name=frame_addresses input=19 enabled=0 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039581+00:00,native comparison,compare name=frame_addresses input=1024 enabled=0 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039585+00:00,native comparison,compare name=frame_addresses input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039589+00:00,native comparison,compare name=frame_addresses input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039593+00:00,native comparison,compare name=frame_addresses input=19 enabled=1 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039597+00:00,native comparison,compare name=frame_addresses input=1024 enabled=1 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039602+00:00,native comparison,normal name=full_register_name rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039606+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039610+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039613+00:00,native comparison,load name=full_register_name fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039617+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039621+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039624+00:00,native comparison,compare name=full_register_name input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039628+00:00,native comparison,compare name=full_register_name input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039632+00:00,native comparison,compare name=full_register_name input=19 enabled=0 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039637+00:00,native comparison,compare name=full_register_name input=1024 enabled=0 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039641+00:00,native comparison,compare name=full_register_name input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039645+00:00,native comparison,compare name=full_register_name input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039649+00:00,native comparison,compare name=full_register_name input=19 enabled=1 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039653+00:00,native comparison,compare name=full_register_name input=1024 enabled=1 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039657+00:00,native comparison,normal name=high_byte rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039662+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039666+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039669+00:00,native comparison,load name=high_byte fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039673+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039677+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039680+00:00,native comparison,compare name=high_byte input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039684+00:00,native comparison,compare name=high_byte input=1 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039688+00:00,native comparison,compare name=high_byte input=19 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039692+00:00,native comparison,compare name=high_byte input=1024 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039696+00:00,native comparison,compare name=high_byte input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039700+00:00,native comparison,compare name=high_byte input=1 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039717+00:00,native comparison,compare name=high_byte input=19 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039722+00:00,native comparison,compare name=high_byte input=1024 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039726+00:00,native comparison,normal name=indirect_call rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039730+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039734+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039737+00:00,native comparison,load name=indirect_call fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039742+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039746+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039749+00:00,native comparison,compare name=indirect_call input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039753+00:00,native comparison,compare name=indirect_call input=1 enabled=0 native=90 actual=90 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039757+00:00,native comparison,compare name=indirect_call input=19 enabled=0 native=72 actual=72 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039761+00:00,native comparison,compare name=indirect_call input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039765+00:00,native comparison,compare name=indirect_call input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039769+00:00,native comparison,compare name=indirect_call input=1 enabled=1 native=90 actual=90 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039774+00:00,native comparison,compare name=indirect_call input=19 enabled=1 native=72 actual=72 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039778+00:00,native comparison,compare name=indirect_call input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039782+00:00,native comparison,normal name=irq rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039786+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039790+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039793+00:00,native comparison,load name=irq fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039797+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039814+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039818+00:00,native comparison,compare name=irq input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039822+00:00,native comparison,compare name=irq input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039826+00:00,native comparison,compare name=irq input=19 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039830+00:00,native comparison,compare name=irq input=1024 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039834+00:00,native comparison,compare name=irq input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039838+00:00,native comparison,compare name=irq input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039841+00:00,native comparison,compare name=irq input=19 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039845+00:00,native comparison,compare name=irq input=1024 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039849+00:00,native comparison,normal name=legacy_registers rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039854+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039858+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039861+00:00,native comparison,load name=legacy_registers fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039865+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039885+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039889+00:00,native comparison,compare name=legacy_registers input=0 enabled=0 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039895+00:00,native comparison,compare name=legacy_registers input=1 enabled=0 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039900+00:00,native comparison,compare name=legacy_registers input=19 enabled=0 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039906+00:00,native comparison,compare name=legacy_registers input=1024 enabled=0 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039912+00:00,native comparison,compare name=legacy_registers input=0 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039918+00:00,native comparison,compare name=legacy_registers input=1 enabled=1 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039924+00:00,native comparison,compare name=legacy_registers input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039930+00:00,native comparison,compare name=legacy_registers input=1024 enabled=1 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039936+00:00,native comparison,normal name=memory_high rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039942+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039947+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039950+00:00,native comparison,load name=memory_high fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039971+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039975+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039979+00:00,native comparison,compare name=memory_high input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039983+00:00,native comparison,compare name=memory_high input=1 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039987+00:00,native comparison,compare name=memory_high input=19 enabled=0 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039991+00:00,native comparison,compare name=memory_high input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039995+00:00,native comparison,compare name=memory_high input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.039999+00:00,native comparison,compare name=memory_high input=1 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040004+00:00,native comparison,compare name=memory_high input=19 enabled=1 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040008+00:00,native comparison,compare name=memory_high input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040012+00:00,native comparison,normal name=modifier_fallback rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040016+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040020+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040024+00:00,native comparison,load name=modifier_fallback fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040028+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040032+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040035+00:00,native comparison,compare name=modifier_fallback input=0 enabled=0 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040039+00:00,native comparison,compare name=modifier_fallback input=1 enabled=0 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040043+00:00,native comparison,compare name=modifier_fallback input=19 enabled=0 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040047+00:00,native comparison,compare name=modifier_fallback input=1024 enabled=0 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040051+00:00,native comparison,compare name=modifier_fallback input=0 enabled=1 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040055+00:00,native comparison,compare name=modifier_fallback input=1 enabled=1 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040060+00:00,native comparison,compare name=modifier_fallback input=19 enabled=1 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040064+00:00,native comparison,compare name=modifier_fallback input=1024 enabled=1 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040068+00:00,native comparison,normal name=msr rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040072+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040076+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040079+00:00,native comparison,load name=msr fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040083+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040087+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040090+00:00,native comparison,compare name=msr input=0 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040094+00:00,native comparison,compare name=msr input=1 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040098+00:00,native comparison,compare name=msr input=19 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040103+00:00,native comparison,compare name=msr input=1024 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040107+00:00,native comparison,compare name=msr input=0 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040111+00:00,native comparison,compare name=msr input=1 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040115+00:00,native comparison,compare name=msr input=19 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040119+00:00,native comparison,compare name=msr input=1024 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040123+00:00,native comparison,normal name=named_registers rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040127+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040131+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040134+00:00,native comparison,load name=named_registers fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040138+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040142+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040146+00:00,native comparison,compare name=named_registers input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040150+00:00,native comparison,compare name=named_registers input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040154+00:00,native comparison,compare name=named_registers input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040158+00:00,native comparison,compare name=named_registers input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040171+00:00,native comparison,compare name=named_registers input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040175+00:00,native comparison,compare name=named_registers input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040179+00:00,native comparison,compare name=named_registers input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040184+00:00,native comparison,compare name=named_registers input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040188+00:00,native comparison,normal name=register_map rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040193+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040199+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040203+00:00,native comparison,load name=register_map fd=7 frame=8 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040209+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040215+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040219+00:00,native comparison,compare name=register_map input=0 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040224+00:00,native comparison,compare name=register_map input=1 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040230+00:00,native comparison,compare name=register_map input=19 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040235+00:00,native comparison,compare name=register_map input=1024 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040241+00:00,native comparison,compare name=register_map input=0 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040246+00:00,native comparison,compare name=register_map input=1 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040252+00:00,native comparison,compare name=register_map input=19 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040258+00:00,native comparison,compare name=register_map input=1024 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040263+00:00,native comparison,normal name=scratch_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040269+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040275+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040279+00:00,native comparison,load name=scratch_goto fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040285+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040290+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040295+00:00,native comparison,compare name=scratch_goto input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040301+00:00,native comparison,compare name=scratch_goto input=1 enabled=0 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040307+00:00,native comparison,compare name=scratch_goto input=19 enabled=0 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040312+00:00,native comparison,compare name=scratch_goto input=1024 enabled=0 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040317+00:00,native comparison,compare name=scratch_goto input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040321+00:00,native comparison,compare name=scratch_goto input=1 enabled=1 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040326+00:00,native comparison,compare name=scratch_goto input=19 enabled=1 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040330+00:00,native comparison,compare name=scratch_goto input=1024 enabled=1 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040334+00:00,native comparison,normal name=sections rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040338+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040342+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040346+00:00,native comparison,load name=sections fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040349+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040354+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040357+00:00,native comparison,compare name=sections input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040361+00:00,native comparison,compare name=sections input=1 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040365+00:00,native comparison,compare name=sections input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040369+00:00,native comparison,compare name=sections input=1024 enabled=0 native=1028 actual=1028 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040373+00:00,native comparison,compare name=sections input=0 enabled=1 native=5 actual=5 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040377+00:00,native comparison,compare name=sections input=1 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040381+00:00,native comparison,compare name=sections input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040385+00:00,native comparison,compare name=sections input=1024 enabled=1 native=1032 actual=1032 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040389+00:00,native comparison,normal name=static_key rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040408+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040413+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040416+00:00,native comparison,load name=static_key fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040420+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040424+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040427+00:00,native comparison,compare name=static_key input=0 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040431+00:00,native comparison,compare name=static_key input=1 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040435+00:00,native comparison,compare name=static_key input=19 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040439+00:00,native comparison,compare name=static_key input=1024 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040444+00:00,native comparison,compare name=static_key input=0 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040448+00:00,native comparison,compare name=static_key input=1 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040452+00:00,native comparison,compare name=static_key input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040456+00:00,native comparison,compare name=static_key input=1024 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040460+00:00,native comparison,normal name=vector_bytes rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040464+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040468+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040471+00:00,native comparison,load name=vector_bytes fd=7 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040475+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040479+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040482+00:00,native comparison,compare name=vector_bytes input=0 enabled=0 native=135227487 actual=135227487 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040487+00:00,native comparison,compare name=vector_bytes input=1 enabled=0 native=135227484 actual=135227484 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040491+00:00,native comparison,compare name=vector_bytes input=19 enabled=0 native=135227470 actual=135227470 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040495+00:00,native comparison,compare name=vector_bytes input=1024 enabled=0 native=135228511 actual=135228511 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040500+00:00,native comparison,compare name=vector_bytes input=0 enabled=1 native=135227487 actual=135227487 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040504+00:00,native comparison,compare name=vector_bytes input=1 enabled=1 native=135227484 actual=135227484 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040508+00:00,native comparison,compare name=vector_bytes input=19 enabled=1 native=135227470 actual=135227470 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040512+00:00,native comparison,compare name=vector_bytes input=1024 enabled=1 native=135228511 actual=135228511 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040517+00:00,native comparison,normal name=vector_clobber rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040521+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040525+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040528+00:00,native comparison,load name=vector_clobber fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040532+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040536+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040539+00:00,native comparison,compare name=vector_clobber input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040544+00:00,native comparison,compare name=vector_clobber input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040548+00:00,native comparison,compare name=vector_clobber input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040552+00:00,native comparison,compare name=vector_clobber input=1024 enabled=0 native=7168 actual=7168 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040556+00:00,native comparison,compare name=vector_clobber input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040560+00:00,native comparison,compare name=vector_clobber input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040564+00:00,native comparison,compare name=vector_clobber input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040568+00:00,native comparison,compare name=vector_clobber input=1024 enabled=1 native=7168 actual=7168 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040572+00:00,native comparison,normal name=vector_early rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040577+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040581+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040584+00:00,native comparison,load name=vector_early fd=7 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040588+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040593+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040597+00:00,native comparison,compare name=vector_early input=0 enabled=0 native=19088726 actual=19088726 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040615+00:00,native comparison,compare name=vector_early input=1 enabled=0 native=4275878569 actual=4275878569 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040622+00:00,native comparison,compare name=vector_early input=19 enabled=0 native=4275878587 actual=4275878587 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040628+00:00,native comparison,compare name=vector_early input=1024 enabled=0 native=4275878230 actual=4275878230 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040633+00:00,native comparison,compare name=vector_early input=0 enabled=1 native=19088726 actual=19088726 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040639+00:00,native comparison,compare name=vector_early input=1 enabled=1 native=4275878569 actual=4275878569 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040645+00:00,native comparison,compare name=vector_early input=19 enabled=1 native=4275878587 actual=4275878587 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040651+00:00,native comparison,compare name=vector_early input=1024 enabled=1 native=4275878230 actual=4275878230 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040657+00:00,native comparison,normal name=vector_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040664+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040669+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040674+00:00,native comparison,load name=vector_goto fd=7 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040679+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040685+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040689+00:00,native comparison,compare name=vector_goto input=0 enabled=0 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040694+00:00,native comparison,compare name=vector_goto input=1 enabled=0 native=911487607 actual=911487607 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040700+00:00,native comparison,compare name=vector_goto input=19 enabled=0 native=911487603 actual=911487603 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040706+00:00,native comparison,compare name=vector_goto input=1024 enabled=0 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040712+00:00,native comparison,compare name=vector_goto input=0 enabled=1 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040718+00:00,native comparison,compare name=vector_goto input=1 enabled=1 native=911487607 actual=911487607 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040724+00:00,native comparison,compare name=vector_goto input=19 enabled=1 native=911487603 actual=911487603 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040728+00:00,native comparison,compare name=vector_goto input=1024 enabled=1 native=1985229431 actual=1985229431 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040733+00:00,native comparison,normal name=vector_operands rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040737+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040742+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040746+00:00,native comparison,load name=vector_operands fd=7 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040751+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040755+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040758+00:00,native comparison,compare name=vector_operands input=0 enabled=0 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040763+00:00,native comparison,compare name=vector_operands input=1 enabled=0 native=640959174 actual=640959174 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040769+00:00,native comparison,compare name=vector_operands input=19 enabled=0 native=640959202 actual=640959202 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040773+00:00,native comparison,compare name=vector_operands input=1024 enabled=0 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040778+00:00,native comparison,compare name=vector_operands input=0 enabled=1 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040782+00:00,native comparison,compare name=vector_operands input=1 enabled=1 native=640959174 actual=640959174 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040786+00:00,native comparison,compare name=vector_operands input=19 enabled=1 native=640959202 actual=640959202 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040791+00:00,native comparison,compare name=vector_operands input=1024 enabled=1 native=640959172 actual=640959172 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040795+00:00,native comparison,normal name=wide_accumulator_pair rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040799+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040823+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040826+00:00,native comparison,load name=wide_accumulator_pair fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040830+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040834+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040837+00:00,native comparison,compare name=wide_accumulator_pair input=0 enabled=0 native=1985229329 actual=1985229329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040847+00:00,native comparison,compare name=wide_accumulator_pair input=1 enabled=0 native=1923030427 actual=1923030427 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040852+00:00,native comparison,compare name=wide_accumulator_pair input=19 enabled=0 native=2156782063 actual=2156782063 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040856+00:00,native comparison,compare name=wide_accumulator_pair input=1024 enabled=0 native=2719255309 actual=2719255309 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040891+00:00,native comparison,compare name=wide_accumulator_pair input=0 enabled=1 native=1985229329 actual=1985229329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040896+00:00,native comparison,compare name=wide_accumulator_pair input=1 enabled=1 native=1923030427 actual=1923030427 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040900+00:00,native comparison,compare name=wide_accumulator_pair input=19 enabled=1 native=2156782063 actual=2156782063 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040905+00:00,native comparison,compare name=wide_accumulator_pair input=1024 enabled=1 native=2719255309 actual=2719255309 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040909+00:00,native comparison,normal name=wide_pair_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040913+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040917+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040921+00:00,native comparison,load name=wide_pair_goto fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040925+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040929+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040932+00:00,native comparison,compare name=wide_pair_goto input=0 enabled=0 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040936+00:00,native comparison,compare name=wide_pair_goto input=1 enabled=0 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040940+00:00,native comparison,compare name=wide_pair_goto input=19 enabled=0 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040944+00:00,native comparison,compare name=wide_pair_goto input=1024 enabled=0 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040949+00:00,native comparison,compare name=wide_pair_goto input=0 enabled=1 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040953+00:00,native comparison,compare name=wide_pair_goto input=1 enabled=1 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.040957+00:00,native comparison,compare name=wide_pair_goto input=19 enabled=1 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041022+00:00,native comparison,compare name=wide_pair_goto input=1024 enabled=1 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041029+00:00,native comparison,normal name=wide_register_group rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041035+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041040+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041045+00:00,native comparison,load name=wide_register_group fd=7 frame=0 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041050+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041056+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041060+00:00,native comparison,compare name=wide_register_group input=0 enabled=0 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041066+00:00,native comparison,compare name=wide_register_group input=1 enabled=0 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041072+00:00,native comparison,compare name=wide_register_group input=19 enabled=0 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041077+00:00,native comparison,compare name=wide_register_group input=1024 enabled=0 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041083+00:00,native comparison,compare name=wide_register_group input=0 enabled=1 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041087+00:00,native comparison,compare name=wide_register_group input=1 enabled=1 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041091+00:00,native comparison,compare name=wide_register_group input=19 enabled=1 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041096+00:00,native comparison,compare name=wide_register_group input=1024 enabled=1 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041100+00:00,native comparison,normal name=x87_abs rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041104+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041108+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041111+00:00,native comparison,load name=x87_abs fd=7 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041115+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041119+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041122+00:00,native comparison,compare name=x87_abs input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041127+00:00,native comparison,compare name=x87_abs input=1 enabled=0 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041131+00:00,native comparison,compare name=x87_abs input=19 enabled=0 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041135+00:00,native comparison,compare name=x87_abs input=1024 enabled=0 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041139+00:00,native comparison,compare name=x87_abs input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041143+00:00,native comparison,compare name=x87_abs input=1 enabled=1 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041147+00:00,native comparison,compare name=x87_abs input=19 enabled=1 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041151+00:00,native comparison,compare name=x87_abs input=1024 enabled=1 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041177+00:00,native comparison,normal name=x87_add rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041181+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041186+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041189+00:00,native comparison,load name=x87_add fd=7 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041193+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041197+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041200+00:00,native comparison,compare name=x87_add input=0 enabled=0 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041204+00:00,native comparison,compare name=x87_add input=1 enabled=0 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041208+00:00,native comparison,compare name=x87_add input=19 enabled=0 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041213+00:00,native comparison,compare name=x87_add input=1024 enabled=0 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041217+00:00,native comparison,compare name=x87_add input=0 enabled=1 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041221+00:00,native comparison,compare name=x87_add input=1 enabled=1 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041225+00:00,native comparison,compare name=x87_add input=19 enabled=1 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041229+00:00,native comparison,compare name=x87_add input=1024 enabled=1 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041234+00:00,native comparison,normal name=x87_aliases rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041238+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041242+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041245+00:00,native comparison,load name=x87_aliases fd=7 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041249+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041253+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041256+00:00,native comparison,compare name=x87_aliases input=0 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041261+00:00,native comparison,compare name=x87_aliases input=1 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041265+00:00,native comparison,compare name=x87_aliases input=19 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041269+00:00,native comparison,compare name=x87_aliases input=1024 enabled=0 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041273+00:00,native comparison,compare name=x87_aliases input=0 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041277+00:00,native comparison,compare name=x87_aliases input=1 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041282+00:00,native comparison,compare name=x87_aliases input=19 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041286+00:00,native comparison,compare name=x87_aliases input=1024 enabled=1 native=336405187 actual=336405187 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041290+00:00,native comparison,normal name=x87_extended rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041295+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041299+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041302+00:00,native comparison,load name=x87_extended fd=7 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041306+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041310+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041313+00:00,native comparison,compare name=x87_extended input=0 enabled=0 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041317+00:00,native comparison,compare name=x87_extended input=1 enabled=0 native=1144209406 actual=1144209406 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041321+00:00,native comparison,compare name=x87_extended input=19 enabled=0 native=1144209388 actual=1144209388 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041326+00:00,native comparison,compare name=x87_extended input=1024 enabled=0 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041330+00:00,native comparison,compare name=x87_extended input=0 enabled=1 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041334+00:00,native comparison,compare name=x87_extended input=1 enabled=1 native=1144209406 actual=1144209406 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041339+00:00,native comparison,compare name=x87_extended input=19 enabled=1 native=1144209388 actual=1144209388 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041345+00:00,native comparison,compare name=x87_extended input=1024 enabled=1 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041350+00:00,native comparison,normal name=x87_extended_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041356+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041362+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041366+00:00,native comparison,load name=x87_extended_goto fd=7 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041385+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041390+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041394+00:00,native comparison,compare name=x87_extended_goto input=0 enabled=0 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041398+00:00,native comparison,compare name=x87_extended_goto input=1 enabled=0 native=70467582 actual=70467582 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041403+00:00,native comparison,compare name=x87_extended_goto input=19 enabled=0 native=70467564 actual=70467564 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041409+00:00,native comparison,compare name=x87_extended_goto input=1024 enabled=0 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041414+00:00,native comparison,compare name=x87_extended_goto input=0 enabled=1 native=1144209407 actual=1144209407 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041420+00:00,native comparison,compare name=x87_extended_goto input=1 enabled=1 native=70467582 actual=70467582 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041426+00:00,native comparison,compare name=x87_extended_goto input=19 enabled=1 native=70467564 actual=70467564 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041432+00:00,native comparison,compare name=x87_extended_goto input=1024 enabled=1 native=1144208383 actual=1144208383 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041439+00:00,native comparison,normal name=x87_generic rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041445+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041449+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041452+00:00,native comparison,load name=x87_generic fd=7 frame=48 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041456+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041460+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041463+00:00,native comparison,compare name=x87_generic input=0 enabled=0 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041467+00:00,native comparison,compare name=x87_generic input=1 enabled=0 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041472+00:00,native comparison,compare name=x87_generic input=19 enabled=0 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041476+00:00,native comparison,compare name=x87_generic input=1024 enabled=0 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041480+00:00,native comparison,compare name=x87_generic input=0 enabled=1 native=1163395072 actual=1163395072 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041484+00:00,native comparison,compare name=x87_generic input=1 enabled=1 native=1161822208 actual=1161822208 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041488+00:00,native comparison,compare name=x87_generic input=19 enabled=1 native=1156579328 actual=1156579328 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041493+00:00,native comparison,compare name=x87_generic input=1024 enabled=1 native=626524160 actual=626524160 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041497+00:00,native comparison,normal name=x87_input_goto rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041501+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041505+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041508+00:00,native comparison,load name=x87_input_goto fd=7 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041512+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041516+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041519+00:00,native comparison,compare name=x87_input_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041523+00:00,native comparison,compare name=x87_input_goto input=1 enabled=0 native=1073741825 actual=1073741825 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041528+00:00,native comparison,compare name=x87_input_goto input=19 enabled=0 native=1073741843 actual=1073741843 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041532+00:00,native comparison,compare name=x87_input_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041536+00:00,native comparison,compare name=x87_input_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041540+00:00,native comparison,compare name=x87_input_goto input=1 enabled=1 native=1073741825 actual=1073741825 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041544+00:00,native comparison,compare name=x87_input_goto input=19 enabled=1 native=1073741843 actual=1073741843 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041549+00:00,native comparison,compare name=x87_input_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041553+00:00,native comparison,normal name=x87_push rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041557+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041561+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041564+00:00,native comparison,load name=x87_push fd=7 frame=32 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041568+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041572+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041575+00:00,native comparison,compare name=x87_push input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041579+00:00,native comparison,compare name=x87_push input=1 enabled=0 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041594+00:00,native comparison,compare name=x87_push input=19 enabled=0 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041599+00:00,native comparison,compare name=x87_push input=1024 enabled=0 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041603+00:00,native comparison,compare name=x87_push input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041607+00:00,native comparison,compare name=x87_push input=1 enabled=1 native=1048576 actual=1048576 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041611+00:00,native comparison,compare name=x87_push input=19 enabled=1 native=19922944 actual=19922944 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041615+00:00,native comparison,compare name=x87_push input=1024 enabled=1 native=1073741824 actual=1073741824 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041620+00:00,native comparison,normal name=x87_sincos rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041624+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041628+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041631+00:00,native comparison,load name=x87_sincos fd=7 frame=64 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041635+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041639+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041642+00:00,native comparison,compare name=x87_sincos input=0 enabled=0 native=2159807074 actual=2159807074 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041646+00:00,native comparison,compare name=x87_sincos input=1 enabled=0 native=2155892257 actual=2155892257 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041650+00:00,native comparison,compare name=x87_sincos input=19 enabled=0 native=2649023650 actual=2649023650 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041655+00:00,native comparison,compare name=x87_sincos input=1024 enabled=0 native=2009997200 actual=2009997200 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041661+00:00,native comparison,compare name=x87_sincos input=0 enabled=1 native=2159807074 actual=2159807074 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041666+00:00,native comparison,compare name=x87_sincos input=1 enabled=1 native=2155892257 actual=2155892257 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041672+00:00,native comparison,compare name=x87_sincos input=19 enabled=1 native=2649023650 actual=2649023650 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041678+00:00,native comparison,compare name=x87_sincos input=1024 enabled=1 native=2009997200 actual=2009997200 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041684+00:00,native comparison,normal name=x87_status rejected=1 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041689+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041695+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041699+00:00,native comparison,load name=x87_status fd=7 frame=16 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041704+00:00,native comparison,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041710+00:00,native comparison,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041714+00:00,native comparison,compare name=x87_status input=0 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041720+00:00,native comparison,compare name=x87_status input=1 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041726+00:00,native comparison,compare name=x87_status input=19 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041731+00:00,native comparison,compare name=x87_status input=1024 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041737+00:00,native comparison,compare name=x87_status input=0 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041742+00:00,native comparison,compare name=x87_status input=1 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041748+00:00,native comparison,compare name=x87_status input=19 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041754+00:00,native comparison,compare name=x87_status input=1024 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041898+00:00,missing native frame,normal pattern=0 fd=-13 errno=13 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041907+00:00,missing native frame,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041911+00:00,missing native frame,,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041914+00:00,missing native frame,trusted pattern=0 fd=-524 errno=524 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041918+00:00,missing native frame,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-export-kvm
+2026-10-30T16:34:09.041922+00:00,missing native frame,,results/asm/frame-chain-export-kvm
+2026-10-30T16:35:32.458825+00:00,native AOT comparison,compare name=accumulator_choice input=0 enabled=0 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458853+00:00,native AOT comparison,compare name=accumulator_choice input=1 enabled=0 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458859+00:00,native AOT comparison,compare name=accumulator_choice input=19 enabled=0 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458877+00:00,native AOT comparison,compare name=accumulator_choice input=1024 enabled=0 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458883+00:00,native AOT comparison,compare name=accumulator_choice input=0 enabled=1 native=12 actual=12 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458887+00:00,native AOT comparison,compare name=accumulator_choice input=1 enabled=1 native=14 actual=14 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458891+00:00,native AOT comparison,compare name=accumulator_choice input=19 enabled=1 native=50 actual=50 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458895+00:00,native AOT comparison,compare name=accumulator_choice input=1024 enabled=1 native=2060 actual=2060 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458899+00:00,native AOT comparison,compare name=aligned_frame input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458906+00:00,native AOT comparison,compare name=aligned_frame input=1 enabled=0 native=1073741889 actual=1073741889 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458910+00:00,native AOT comparison,compare name=aligned_frame input=19 enabled=0 native=1073741921 actual=1073741921 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458915+00:00,native AOT comparison,compare name=aligned_frame input=1024 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458919+00:00,native AOT comparison,compare name=aligned_frame input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458923+00:00,native AOT comparison,compare name=aligned_frame input=1 enabled=1 native=1073741889 actual=1073741889 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458928+00:00,native AOT comparison,compare name=aligned_frame input=19 enabled=1 native=1073741921 actual=1073741921 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458932+00:00,native AOT comparison,compare name=aligned_frame input=1024 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458936+00:00,native AOT comparison,compare name=alignstack input=0 enabled=0 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458940+00:00,native AOT comparison,compare name=alignstack input=1 enabled=0 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458945+00:00,native AOT comparison,compare name=alignstack input=19 enabled=0 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458949+00:00,native AOT comparison,compare name=alignstack input=1024 enabled=0 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458953+00:00,native AOT comparison,compare name=alignstack input=0 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458957+00:00,native AOT comparison,compare name=alignstack input=1 enabled=1 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458962+00:00,native AOT comparison,compare name=alignstack input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458966+00:00,native AOT comparison,compare name=alignstack input=1024 enabled=1 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458970+00:00,native AOT comparison,compare name=alternative input=0 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458975+00:00,native AOT comparison,compare name=alternative input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458979+00:00,native AOT comparison,compare name=alternative input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458983+00:00,native AOT comparison,compare name=alternative input=1024 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458988+00:00,native AOT comparison,compare name=alternative input=0 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458992+00:00,native AOT comparison,compare name=alternative input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.458996+00:00,native AOT comparison,compare name=alternative input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459000+00:00,native AOT comparison,compare name=alternative input=1024 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459004+00:00,native AOT comparison,compare name=atomic input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459009+00:00,native AOT comparison,compare name=atomic input=1 enabled=0 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459013+00:00,native AOT comparison,compare name=atomic input=19 enabled=0 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459017+00:00,native AOT comparison,compare name=atomic input=1024 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459021+00:00,native AOT comparison,compare name=atomic input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459025+00:00,native AOT comparison,compare name=atomic input=1 enabled=1 native=15 actual=15 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459029+00:00,native AOT comparison,compare name=atomic input=19 enabled=1 native=13 actual=13 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459034+00:00,native AOT comparison,compare name=atomic input=1024 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459038+00:00,native AOT comparison,compare name=barrier input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459042+00:00,native AOT comparison,compare name=barrier input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459046+00:00,native AOT comparison,compare name=barrier input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459050+00:00,native AOT comparison,compare name=barrier input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459083+00:00,native AOT comparison,compare name=barrier input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459088+00:00,native AOT comparison,compare name=barrier input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459092+00:00,native AOT comparison,compare name=barrier input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459096+00:00,native AOT comparison,compare name=barrier input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459101+00:00,native AOT comparison,compare name=binding input=0 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459105+00:00,native AOT comparison,compare name=binding input=1 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459109+00:00,native AOT comparison,compare name=binding input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459113+00:00,native AOT comparison,compare name=binding input=1024 enabled=0 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459117+00:00,native AOT comparison,compare name=binding input=0 enabled=1 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459121+00:00,native AOT comparison,compare name=binding input=1 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459125+00:00,native AOT comparison,compare name=binding input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459129+00:00,native AOT comparison,compare name=binding input=1024 enabled=1 native=1027 actual=1027 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459133+00:00,native AOT comparison,compare name=constraint_columns input=0 enabled=0 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459137+00:00,native AOT comparison,compare name=constraint_columns input=1 enabled=0 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459142+00:00,native AOT comparison,compare name=constraint_columns input=19 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459146+00:00,native AOT comparison,compare name=constraint_columns input=1024 enabled=0 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459150+00:00,native AOT comparison,compare name=constraint_columns input=0 enabled=1 native=17 actual=17 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459154+00:00,native AOT comparison,compare name=constraint_columns input=1 enabled=1 native=16 actual=16 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459158+00:00,native AOT comparison,compare name=constraint_columns input=19 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459162+00:00,native AOT comparison,compare name=constraint_columns input=1024 enabled=1 native=1041 actual=1041 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459166+00:00,native AOT comparison,compare name=cpuid input=0 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459170+00:00,native AOT comparison,compare name=cpuid input=1 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459175+00:00,native AOT comparison,compare name=cpuid input=19 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459179+00:00,native AOT comparison,compare name=cpuid input=1024 enabled=0 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459183+00:00,native AOT comparison,compare name=cpuid input=0 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459187+00:00,native AOT comparison,compare name=cpuid input=1 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459191+00:00,native AOT comparison,compare name=cpuid input=19 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459195+00:00,native AOT comparison,compare name=cpuid input=1024 enabled=1 native=1162697303 actual=1162697303 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459199+00:00,native AOT comparison,compare name=double_operands input=0 enabled=0 native=9305748189443797360 actual=9305748189443797360 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459204+00:00,native AOT comparison,compare name=double_operands input=1 enabled=0 native=9305748189443797361 actual=9305748189443797361 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459208+00:00,native AOT comparison,compare name=double_operands input=19 enabled=0 native=9305748189443797347 actual=9305748189443797347 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459213+00:00,native AOT comparison,compare name=double_operands input=1024 enabled=0 native=9305748189443798384 actual=9305748189443798384 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459218+00:00,native AOT comparison,compare name=double_operands input=0 enabled=1 native=9305748189443797360 actual=9305748189443797360 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459222+00:00,native AOT comparison,compare name=double_operands input=1 enabled=1 native=9305748189443797361 actual=9305748189443797361 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459227+00:00,native AOT comparison,compare name=double_operands input=19 enabled=1 native=9305748189443797347 actual=9305748189443797347 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459231+00:00,native AOT comparison,compare name=double_operands input=1024 enabled=1 native=9305748189443798384 actual=9305748189443798384 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459236+00:00,native AOT comparison,compare name=exception input=0 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459240+00:00,native AOT comparison,compare name=exception input=1 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459244+00:00,native AOT comparison,compare name=exception input=19 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459249+00:00,native AOT comparison,compare name=exception input=1024 enabled=0 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459253+00:00,native AOT comparison,compare name=exception input=0 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459257+00:00,native AOT comparison,compare name=exception input=1 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459270+00:00,native AOT comparison,compare name=exception input=19 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459274+00:00,native AOT comparison,compare name=exception input=1024 enabled=1 native=4294967282 actual=4294967282 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459279+00:00,native AOT comparison,compare name=fixed_high_aliases input=0 enabled=0 native=7319504925689091 actual=7319504925689091 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459284+00:00,native AOT comparison,compare name=fixed_high_aliases input=1 enabled=0 native=79657479814252036 actual=79657479814252036 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459290+00:00,native AOT comparison,compare name=fixed_high_aliases input=19 enabled=0 native=84724107007629334 actual=84724107007629334 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459294+00:00,native AOT comparison,compare name=fixed_high_aliases input=1024 enabled=0 native=7319504925689091 actual=7319504925689091 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459299+00:00,native AOT comparison,compare name=fixed_high_aliases input=0 enabled=1 native=7319504925689091 actual=7319504925689091 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459303+00:00,native AOT comparison,compare name=fixed_high_aliases input=1 enabled=1 native=79657479814252036 actual=79657479814252036 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459308+00:00,native AOT comparison,compare name=fixed_high_aliases input=19 enabled=1 native=84724107007629334 actual=84724107007629334 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459312+00:00,native AOT comparison,compare name=fixed_high_aliases input=1024 enabled=1 native=7319504925689091 actual=7319504925689091 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459316+00:00,native AOT comparison,compare name=flag_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459320+00:00,native AOT comparison,compare name=flag_goto input=1 enabled=0 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459324+00:00,native AOT comparison,compare name=flag_goto input=19 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459328+00:00,native AOT comparison,compare name=flag_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459332+00:00,native AOT comparison,compare name=flag_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459336+00:00,native AOT comparison,compare name=flag_goto input=1 enabled=1 native=66 actual=66 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459340+00:00,native AOT comparison,compare name=flag_goto input=19 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459344+00:00,native AOT comparison,compare name=flag_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459348+00:00,native AOT comparison,compare name=float_operands input=0 enabled=0 native=1877482242 actual=1877482242 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459352+00:00,native AOT comparison,compare name=float_operands input=1 enabled=0 native=1877482243 actual=1877482243 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459357+00:00,native AOT comparison,compare name=float_operands input=19 enabled=0 native=1877482257 actual=1877482257 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459361+00:00,native AOT comparison,compare name=float_operands input=1024 enabled=0 native=1877483266 actual=1877483266 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459365+00:00,native AOT comparison,compare name=float_operands input=0 enabled=1 native=1877482242 actual=1877482242 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459369+00:00,native AOT comparison,compare name=float_operands input=1 enabled=1 native=1877482243 actual=1877482243 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459373+00:00,native AOT comparison,compare name=float_operands input=19 enabled=1 native=1877482257 actual=1877482257 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459378+00:00,native AOT comparison,compare name=float_operands input=1024 enabled=1 native=1877483266 actual=1877483266 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459382+00:00,native AOT comparison,compare name=frame_addresses input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459386+00:00,native AOT comparison,compare name=frame_addresses input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459390+00:00,native AOT comparison,compare name=frame_addresses input=19 enabled=0 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459394+00:00,native AOT comparison,compare name=frame_addresses input=1024 enabled=0 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459398+00:00,native AOT comparison,compare name=frame_addresses input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459402+00:00,native AOT comparison,compare name=frame_addresses input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459406+00:00,native AOT comparison,compare name=frame_addresses input=19 enabled=1 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459410+00:00,native AOT comparison,compare name=frame_addresses input=1024 enabled=1 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459415+00:00,native AOT comparison,compare name=full_register_name input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459419+00:00,native AOT comparison,compare name=full_register_name input=1 enabled=0 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459423+00:00,native AOT comparison,compare name=full_register_name input=19 enabled=0 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459427+00:00,native AOT comparison,compare name=full_register_name input=1024 enabled=0 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459431+00:00,native AOT comparison,compare name=full_register_name input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459435+00:00,native AOT comparison,compare name=full_register_name input=1 enabled=1 native=2 actual=2 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459439+00:00,native AOT comparison,compare name=full_register_name input=19 enabled=1 native=20 actual=20 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459443+00:00,native AOT comparison,compare name=full_register_name input=1024 enabled=1 native=1025 actual=1025 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459455+00:00,native AOT comparison,compare name=high_byte input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459459+00:00,native AOT comparison,compare name=high_byte input=1 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459463+00:00,native AOT comparison,compare name=high_byte input=19 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459467+00:00,native AOT comparison,compare name=high_byte input=1024 enabled=0 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459471+00:00,native AOT comparison,compare name=high_byte input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459475+00:00,native AOT comparison,compare name=high_byte input=1 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459479+00:00,native AOT comparison,compare name=high_byte input=19 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459483+00:00,native AOT comparison,compare name=high_byte input=1024 enabled=1 native=4 actual=4 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459487+00:00,native AOT comparison,compare name=indirect_call input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459492+00:00,native AOT comparison,compare name=indirect_call input=1 enabled=0 native=90 actual=90 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459496+00:00,native AOT comparison,compare name=indirect_call input=19 enabled=0 native=72 actual=72 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459500+00:00,native AOT comparison,compare name=indirect_call input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459504+00:00,native AOT comparison,compare name=indirect_call input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459508+00:00,native AOT comparison,compare name=indirect_call input=1 enabled=1 native=90 actual=90 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459512+00:00,native AOT comparison,compare name=indirect_call input=19 enabled=1 native=72 actual=72 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459516+00:00,native AOT comparison,compare name=indirect_call input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459520+00:00,native AOT comparison,compare name=irq input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459524+00:00,native AOT comparison,compare name=irq input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459528+00:00,native AOT comparison,compare name=irq input=19 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459532+00:00,native AOT comparison,compare name=irq input=1024 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459536+00:00,native AOT comparison,compare name=irq input=0 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459539+00:00,native AOT comparison,compare name=irq input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459543+00:00,native AOT comparison,compare name=irq input=19 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459547+00:00,native AOT comparison,compare name=irq input=1024 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459551+00:00,native AOT comparison,compare name=legacy_registers input=0 enabled=0 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459555+00:00,native AOT comparison,compare name=legacy_registers input=1 enabled=0 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459559+00:00,native AOT comparison,compare name=legacy_registers input=19 enabled=0 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459563+00:00,native AOT comparison,compare name=legacy_registers input=1024 enabled=0 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459567+00:00,native AOT comparison,compare name=legacy_registers input=0 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459571+00:00,native AOT comparison,compare name=legacy_registers input=1 enabled=1 native=8 actual=8 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459575+00:00,native AOT comparison,compare name=legacy_registers input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459580+00:00,native AOT comparison,compare name=legacy_registers input=1024 enabled=1 native=1031 actual=1031 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459584+00:00,native AOT comparison,compare name=memory_high input=0 enabled=0 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459588+00:00,native AOT comparison,compare name=memory_high input=1 enabled=0 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459592+00:00,native AOT comparison,compare name=memory_high input=19 enabled=0 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459596+00:00,native AOT comparison,compare name=memory_high input=1024 enabled=0 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459600+00:00,native AOT comparison,compare name=memory_high input=0 enabled=1 native=85 actual=85 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459604+00:00,native AOT comparison,compare name=memory_high input=1 enabled=1 native=84 actual=84 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459608+00:00,native AOT comparison,compare name=memory_high input=19 enabled=1 native=70 actual=70 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459612+00:00,native AOT comparison,compare name=memory_high input=1024 enabled=1 native=1109 actual=1109 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459616+00:00,native AOT comparison,compare name=modifier_fallback input=0 enabled=0 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459620+00:00,native AOT comparison,compare name=modifier_fallback input=1 enabled=0 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459624+00:00,native AOT comparison,compare name=modifier_fallback input=19 enabled=0 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459628+00:00,native AOT comparison,compare name=modifier_fallback input=1024 enabled=0 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459632+00:00,native AOT comparison,compare name=modifier_fallback input=0 enabled=1 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459644+00:00,native AOT comparison,compare name=modifier_fallback input=1 enabled=1 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459648+00:00,native AOT comparison,compare name=modifier_fallback input=19 enabled=1 native=92 actual=92 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459652+00:00,native AOT comparison,compare name=modifier_fallback input=1024 enabled=1 native=82 actual=82 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459656+00:00,native AOT comparison,compare name=msr input=0 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459660+00:00,native AOT comparison,compare name=msr input=1 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459664+00:00,native AOT comparison,compare name=msr input=19 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459669+00:00,native AOT comparison,compare name=msr input=1024 enabled=0 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459673+00:00,native AOT comparison,compare name=msr input=0 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459677+00:00,native AOT comparison,compare name=msr input=1 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459681+00:00,native AOT comparison,compare name=msr input=19 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459685+00:00,native AOT comparison,compare name=msr input=1024 enabled=1 native=3329 actual=3329 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459689+00:00,native AOT comparison,compare name=named_registers input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459693+00:00,native AOT comparison,compare name=named_registers input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459697+00:00,native AOT comparison,compare name=named_registers input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459702+00:00,native AOT comparison,compare name=named_registers input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459706+00:00,native AOT comparison,compare name=named_registers input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459710+00:00,native AOT comparison,compare name=named_registers input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459714+00:00,native AOT comparison,compare name=named_registers input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459718+00:00,native AOT comparison,compare name=named_registers input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459722+00:00,native AOT comparison,compare name=register_map input=0 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459726+00:00,native AOT comparison,compare name=register_map input=1 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459730+00:00,native AOT comparison,compare name=register_map input=19 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459734+00:00,native AOT comparison,compare name=register_map input=1024 enabled=0 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459738+00:00,native AOT comparison,compare name=register_map input=0 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459742+00:00,native AOT comparison,compare name=register_map input=1 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459746+00:00,native AOT comparison,compare name=register_map input=19 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459750+00:00,native AOT comparison,compare name=register_map input=1024 enabled=1 native=1292 actual=1292 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459754+00:00,native AOT comparison,compare name=scratch_goto input=0 enabled=0 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459758+00:00,native AOT comparison,compare name=scratch_goto input=1 enabled=0 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459762+00:00,native AOT comparison,compare name=scratch_goto input=19 enabled=0 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459766+00:00,native AOT comparison,compare name=scratch_goto input=1024 enabled=0 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459770+00:00,native AOT comparison,compare name=scratch_goto input=0 enabled=1 native=65 actual=65 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459774+00:00,native AOT comparison,compare name=scratch_goto input=1 enabled=1 native=34 actual=34 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459779+00:00,native AOT comparison,compare name=scratch_goto input=19 enabled=1 native=52 actual=52 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459783+00:00,native AOT comparison,compare name=scratch_goto input=1024 enabled=1 native=1089 actual=1089 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459787+00:00,native AOT comparison,compare name=sections input=0 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459791+00:00,native AOT comparison,compare name=sections input=1 enabled=0 native=3 actual=3 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459795+00:00,native AOT comparison,compare name=sections input=19 enabled=0 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459799+00:00,native AOT comparison,compare name=sections input=1024 enabled=0 native=1028 actual=1028 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459803+00:00,native AOT comparison,compare name=sections input=0 enabled=1 native=5 actual=5 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459807+00:00,native AOT comparison,compare name=sections input=1 enabled=1 native=7 actual=7 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459811+00:00,native AOT comparison,compare name=sections input=19 enabled=1 native=26 actual=26 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459823+00:00,native AOT comparison,compare name=sections input=1024 enabled=1 native=1032 actual=1032 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459827+00:00,native AOT comparison,compare name=static_key input=0 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459841+00:00,native AOT comparison,compare name=static_key input=1 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459846+00:00,native AOT comparison,compare name=static_key input=19 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459850+00:00,native AOT comparison,compare name=static_key input=1024 enabled=0 native=11 actual=11 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459854+00:00,native AOT comparison,compare name=static_key input=0 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459858+00:00,native AOT comparison,compare name=static_key input=1 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459873+00:00,native AOT comparison,compare name=static_key input=19 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459877+00:00,native AOT comparison,compare name=static_key input=1024 enabled=1 native=22 actual=22 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459881+00:00,native AOT comparison,compare name=vector_bytes input=0 enabled=0 native=1660070177901865055 actual=1660070177901865055 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459886+00:00,native AOT comparison,compare name=vector_bytes input=1 enabled=0 native=1660070177901865052 actual=1660070177901865052 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459890+00:00,native AOT comparison,compare name=vector_bytes input=19 enabled=0 native=1660070177901865038 actual=1660070177901865038 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459895+00:00,native AOT comparison,compare name=vector_bytes input=1024 enabled=0 native=1660070177901866079 actual=1660070177901866079 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459899+00:00,native AOT comparison,compare name=vector_bytes input=0 enabled=1 native=1660070177901865055 actual=1660070177901865055 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459904+00:00,native AOT comparison,compare name=vector_bytes input=1 enabled=1 native=1660070177901865052 actual=1660070177901865052 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459908+00:00,native AOT comparison,compare name=vector_bytes input=19 enabled=1 native=1660070177901865038 actual=1660070177901865038 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459912+00:00,native AOT comparison,compare name=vector_bytes input=1024 enabled=1 native=1660070177901866079 actual=1660070177901866079 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459917+00:00,native AOT comparison,compare name=vector_clobber input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459921+00:00,native AOT comparison,compare name=vector_clobber input=1 enabled=0 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459925+00:00,native AOT comparison,compare name=vector_clobber input=19 enabled=0 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459929+00:00,native AOT comparison,compare name=vector_clobber input=1024 enabled=0 native=7168 actual=7168 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459933+00:00,native AOT comparison,compare name=vector_clobber input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459937+00:00,native AOT comparison,compare name=vector_clobber input=1 enabled=1 native=1 actual=1 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459941+00:00,native AOT comparison,compare name=vector_clobber input=19 enabled=1 native=19 actual=19 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459945+00:00,native AOT comparison,compare name=vector_clobber input=1024 enabled=1 native=7168 actual=7168 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459949+00:00,native AOT comparison,compare name=vector_early input=0 enabled=0 native=10759404134657639766 actual=10759404134657639766 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459953+00:00,native AOT comparison,compare name=vector_early input=1 enabled=0 native=10759404130324495017 actual=10759404130324495017 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459958+00:00,native AOT comparison,compare name=vector_early input=19 enabled=0 native=10759405092397169339 actual=10759405092397169339 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459962+00:00,native AOT comparison,compare name=vector_early input=1024 enabled=0 native=10759412935007451478 actual=10759412935007451478 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459967+00:00,native AOT comparison,compare name=vector_early input=0 enabled=1 native=10759404134657639766 actual=10759404134657639766 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459971+00:00,native AOT comparison,compare name=vector_early input=1 enabled=1 native=10759404130324495017 actual=10759404130324495017 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459975+00:00,native AOT comparison,compare name=vector_early input=19 enabled=1 native=10759405092397169339 actual=10759405092397169339 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459983+00:00,native AOT comparison,compare name=vector_early input=1024 enabled=1 native=10759412935007451478 actual=10759412935007451478 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459988+00:00,native AOT comparison,compare name=vector_goto input=0 enabled=0 native=18364758544493064823 actual=18364758544493064823 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459992+00:00,native AOT comparison,compare name=vector_goto input=1 enabled=0 native=18364758543419322999 actual=18364758543419322999 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.459996+00:00,native AOT comparison,compare name=vector_goto input=19 enabled=0 native=18364758543419322995 actual=18364758543419322995 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460001+00:00,native AOT comparison,compare name=vector_goto input=1024 enabled=0 native=18364758544493064823 actual=18364758544493064823 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460005+00:00,native AOT comparison,compare name=vector_goto input=0 enabled=1 native=18364758544493064823 actual=18364758544493064823 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460010+00:00,native AOT comparison,compare name=vector_goto input=1 enabled=1 native=18364758543419322999 actual=18364758543419322999 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460014+00:00,native AOT comparison,compare name=vector_goto input=19 enabled=1 native=18364758543419322995 actual=18364758543419322995 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460018+00:00,native AOT comparison,compare name=vector_goto input=1024 enabled=1 native=18364758544493064823 actual=18364758544493064823 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460023+00:00,native AOT comparison,compare name=vector_operands input=0 enabled=0 native=17220791736116462276 actual=17220791736116462276 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460039+00:00,native AOT comparison,compare name=vector_operands input=1 enabled=0 native=17220791736116462278 actual=17220791736116462278 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460044+00:00,native AOT comparison,compare name=vector_operands input=19 enabled=0 native=17220791736116462306 actual=17220791736116462306 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460048+00:00,native AOT comparison,compare name=vector_operands input=1024 enabled=0 native=17220791736116462276 actual=17220791736116462276 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460053+00:00,native AOT comparison,compare name=vector_operands input=0 enabled=1 native=17220791736116462276 actual=17220791736116462276 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460057+00:00,native AOT comparison,compare name=vector_operands input=1 enabled=1 native=17220791736116462278 actual=17220791736116462278 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460062+00:00,native AOT comparison,compare name=vector_operands input=19 enabled=1 native=17220791736116462306 actual=17220791736116462306 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460066+00:00,native AOT comparison,compare name=vector_operands input=1024 enabled=1 native=17220791736116462276 actual=17220791736116462276 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460070+00:00,native AOT comparison,compare name=wide_accumulator_pair input=0 enabled=0 native=18364758544493064721 actual=18364758544493064721 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460075+00:00,native AOT comparison,compare name=wide_accumulator_pair input=1 enabled=0 native=18282773013229149595 actual=18282773013229149595 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460080+00:00,native AOT comparison,compare name=wide_accumulator_pair input=19 enabled=0 native=16807033460421943791 actual=16807033460421943791 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460085+00:00,native AOT comparison,compare name=wide_accumulator_pair input=1024 enabled=0 native=8198554664784136973 actual=8198554664784136973 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460089+00:00,native AOT comparison,compare name=wide_accumulator_pair input=0 enabled=1 native=18364758544493064721 actual=18364758544493064721 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460094+00:00,native AOT comparison,compare name=wide_accumulator_pair input=1 enabled=1 native=18282773013229149595 actual=18282773013229149595 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460098+00:00,native AOT comparison,compare name=wide_accumulator_pair input=19 enabled=1 native=16807033460421943791 actual=16807033460421943791 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460102+00:00,native AOT comparison,compare name=wide_accumulator_pair input=1024 enabled=1 native=8198554664784136973 actual=8198554664784136973 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460107+00:00,native AOT comparison,compare name=wide_pair_goto input=0 enabled=0 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460111+00:00,native AOT comparison,compare name=wide_pair_goto input=1 enabled=0 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460115+00:00,native AOT comparison,compare name=wide_pair_goto input=19 enabled=0 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460119+00:00,native AOT comparison,compare name=wide_pair_goto input=1024 enabled=0 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460124+00:00,native AOT comparison,compare name=wide_pair_goto input=0 enabled=1 native=255 actual=255 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460128+00:00,native AOT comparison,compare name=wide_pair_goto input=1 enabled=1 native=1073742077 actual=1073742077 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460132+00:00,native AOT comparison,compare name=wide_pair_goto input=19 enabled=1 native=1073742035 actual=1073742035 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460136+00:00,native AOT comparison,compare name=wide_pair_goto input=1024 enabled=1 native=3327 actual=3327 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460140+00:00,native AOT comparison,compare name=wide_register_group input=0 enabled=0 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460144+00:00,native AOT comparison,compare name=wide_register_group input=1 enabled=0 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460148+00:00,native AOT comparison,compare name=wide_register_group input=19 enabled=0 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460152+00:00,native AOT comparison,compare name=wide_register_group input=1024 enabled=0 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460157+00:00,native AOT comparison,compare name=wide_register_group input=0 enabled=1 native=430 actual=430 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460161+00:00,native AOT comparison,compare name=wide_register_group input=1 enabled=1 native=428 actual=428 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460165+00:00,native AOT comparison,compare name=wide_register_group input=19 enabled=1 native=324 actual=324 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460169+00:00,native AOT comparison,compare name=wide_register_group input=1024 enabled=1 native=4526 actual=4526 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460173+00:00,native AOT comparison,compare name=x87_abs input=0 enabled=0 native=4607182418800017408 actual=4607182418800017408 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460177+00:00,native AOT comparison,compare name=x87_abs input=1 enabled=0 native=4607182418801065984 actual=4607182418801065984 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460182+00:00,native AOT comparison,compare name=x87_abs input=19 enabled=0 native=4607182418819940352 actual=4607182418819940352 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460186+00:00,native AOT comparison,compare name=x87_abs input=1024 enabled=0 native=4607182419873759232 actual=4607182419873759232 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460190+00:00,native AOT comparison,compare name=x87_abs input=0 enabled=1 native=4607182418800017408 actual=4607182418800017408 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460195+00:00,native AOT comparison,compare name=x87_abs input=1 enabled=1 native=4607182418801065984 actual=4607182418801065984 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460199+00:00,native AOT comparison,compare name=x87_abs input=19 enabled=1 native=4607182418819940352 actual=4607182418819940352 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460203+00:00,native AOT comparison,compare name=x87_abs input=1024 enabled=1 native=4607182419873759232 actual=4607182419873759232 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460215+00:00,native AOT comparison,compare name=x87_add input=0 enabled=0 native=4613937819404468224 actual=4613937819404468224 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460220+00:00,native AOT comparison,compare name=x87_add input=1 enabled=0 native=4613937819402895360 actual=4613937819402895360 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460224+00:00,native AOT comparison,compare name=x87_add input=19 enabled=0 native=4613937819397652480 actual=4613937819397652480 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460229+00:00,native AOT comparison,compare name=x87_add input=1024 enabled=0 native=4613937818867597312 actual=4613937818867597312 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460233+00:00,native AOT comparison,compare name=x87_add input=0 enabled=1 native=4613937819404468224 actual=4613937819404468224 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460237+00:00,native AOT comparison,compare name=x87_add input=1 enabled=1 native=4613937819402895360 actual=4613937819402895360 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460242+00:00,native AOT comparison,compare name=x87_add input=19 enabled=1 native=4613937819397652480 actual=4613937819397652480 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460246+00:00,native AOT comparison,compare name=x87_add input=1024 enabled=1 native=4613937818867597312 actual=4613937818867597312 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460251+00:00,native AOT comparison,compare name=x87_aliases input=0 enabled=0 native=4614256655474696899 actual=4614256655474696899 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460255+00:00,native AOT comparison,compare name=x87_aliases input=1 enabled=0 native=4614256655474696899 actual=4614256655474696899 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460260+00:00,native AOT comparison,compare name=x87_aliases input=19 enabled=0 native=4614256655474696899 actual=4614256655474696899 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460264+00:00,native AOT comparison,compare name=x87_aliases input=1024 enabled=0 native=4614256655474696899 actual=4614256655474696899 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460268+00:00,native AOT comparison,compare name=x87_aliases input=0 enabled=1 native=4614256655474696899 actual=4614256655474696899 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460273+00:00,native AOT comparison,compare name=x87_aliases input=1 enabled=1 native=4614256655474696899 actual=4614256655474696899 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460277+00:00,native AOT comparison,compare name=x87_aliases input=19 enabled=1 native=4614256655474696899 actual=4614256655474696899 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460281+00:00,native AOT comparison,compare name=x87_aliases input=1024 enabled=1 native=4614256655474696899 actual=4614256655474696899 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460286+00:00,native AOT comparison,compare name=x87_extended input=0 enabled=0 native=610068790934454271 actual=610068790934454271 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460290+00:00,native AOT comparison,compare name=x87_extended input=1 enabled=0 native=610068790934454270 actual=610068790934454270 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460294+00:00,native AOT comparison,compare name=x87_extended input=19 enabled=0 native=610068790934454252 actual=610068790934454252 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460299+00:00,native AOT comparison,compare name=x87_extended input=1024 enabled=0 native=610068790934453247 actual=610068790934453247 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460303+00:00,native AOT comparison,compare name=x87_extended input=0 enabled=1 native=610068790934454271 actual=610068790934454271 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460307+00:00,native AOT comparison,compare name=x87_extended input=1 enabled=1 native=610068790934454270 actual=610068790934454270 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460312+00:00,native AOT comparison,compare name=x87_extended input=19 enabled=1 native=610068790934454252 actual=610068790934454252 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460316+00:00,native AOT comparison,compare name=x87_extended input=1024 enabled=1 native=610068790934453247 actual=610068790934453247 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460320+00:00,native AOT comparison,compare name=x87_extended_goto input=0 enabled=0 native=610068790934454271 actual=610068790934454271 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460325+00:00,native AOT comparison,compare name=x87_extended_goto input=1 enabled=0 native=610068789860712446 actual=610068789860712446 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460329+00:00,native AOT comparison,compare name=x87_extended_goto input=19 enabled=0 native=610068789860712428 actual=610068789860712428 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460334+00:00,native AOT comparison,compare name=x87_extended_goto input=1024 enabled=0 native=610068790934453247 actual=610068790934453247 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460338+00:00,native AOT comparison,compare name=x87_extended_goto input=0 enabled=1 native=610068790934454271 actual=610068790934454271 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460343+00:00,native AOT comparison,compare name=x87_extended_goto input=1 enabled=1 native=610068789860712446 actual=610068789860712446 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460347+00:00,native AOT comparison,compare name=x87_extended_goto input=19 enabled=1 native=610068789860712428 actual=610068789860712428 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460351+00:00,native AOT comparison,compare name=x87_extended_goto input=1024 enabled=1 native=610068790934453247 actual=610068790934453247 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460356+00:00,native AOT comparison,compare name=x87_generic input=0 enabled=0 native=4613937819404468224 actual=4613937819404468224 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460360+00:00,native AOT comparison,compare name=x87_generic input=1 enabled=0 native=4613937819402895360 actual=4613937819402895360 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460367+00:00,native AOT comparison,compare name=x87_generic input=19 enabled=0 native=4613937819397652480 actual=4613937819397652480 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460371+00:00,native AOT comparison,compare name=x87_generic input=1024 enabled=0 native=4613937818867597312 actual=4613937818867597312 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460376+00:00,native AOT comparison,compare name=x87_generic input=0 enabled=1 native=4613937819404468224 actual=4613937819404468224 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460380+00:00,native AOT comparison,compare name=x87_generic input=1 enabled=1 native=4613937819402895360 actual=4613937819402895360 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460392+00:00,native AOT comparison,compare name=x87_generic input=19 enabled=1 native=4613937819397652480 actual=4613937819397652480 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460396+00:00,native AOT comparison,compare name=x87_generic input=1024 enabled=1 native=4613937818867597312 actual=4613937818867597312 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460401+00:00,native AOT comparison,compare name=x87_input_goto input=0 enabled=0 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460405+00:00,native AOT comparison,compare name=x87_input_goto input=1 enabled=0 native=1073741825 actual=1073741825 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460410+00:00,native AOT comparison,compare name=x87_input_goto input=19 enabled=0 native=1073741843 actual=1073741843 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460414+00:00,native AOT comparison,compare name=x87_input_goto input=1024 enabled=0 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460418+00:00,native AOT comparison,compare name=x87_input_goto input=0 enabled=1 native=0 actual=0 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460422+00:00,native AOT comparison,compare name=x87_input_goto input=1 enabled=1 native=1073741825 actual=1073741825 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460427+00:00,native AOT comparison,compare name=x87_input_goto input=19 enabled=1 native=1073741843 actual=1073741843 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460431+00:00,native AOT comparison,compare name=x87_input_goto input=1024 enabled=1 native=1024 actual=1024 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460435+00:00,native AOT comparison,compare name=x87_push input=0 enabled=0 native=4607182418800017408 actual=4607182418800017408 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460439+00:00,native AOT comparison,compare name=x87_push input=1 enabled=0 native=4607182418801065984 actual=4607182418801065984 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460444+00:00,native AOT comparison,compare name=x87_push input=19 enabled=0 native=4607182418819940352 actual=4607182418819940352 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460448+00:00,native AOT comparison,compare name=x87_push input=1024 enabled=0 native=4607182419873759232 actual=4607182419873759232 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460452+00:00,native AOT comparison,compare name=x87_push input=0 enabled=1 native=4607182418800017408 actual=4607182418800017408 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460457+00:00,native AOT comparison,compare name=x87_push input=1 enabled=1 native=4607182418801065984 actual=4607182418801065984 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460461+00:00,native AOT comparison,compare name=x87_push input=19 enabled=1 native=4607182418819940352 actual=4607182418819940352 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460465+00:00,native AOT comparison,compare name=x87_push input=1024 enabled=1 native=4607182419873759232 actual=4607182419873759232 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460470+00:00,native AOT comparison,compare name=x87_sincos input=0 enabled=0 native=3280377921407586 actual=3280377921407586 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460474+00:00,native AOT comparison,compare name=x87_sincos input=1 enabled=0 native=3280377917492769 actual=3280377917492769 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460478+00:00,native AOT comparison,compare name=x87_sincos input=19 enabled=0 native=3280378410624162 actual=3280378410624162 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460482+00:00,native AOT comparison,compare name=x87_sincos input=1024 enabled=0 native=3280339116892048 actual=3280339116892048 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460487+00:00,native AOT comparison,compare name=x87_sincos input=0 enabled=1 native=3280377921407586 actual=3280377921407586 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460491+00:00,native AOT comparison,compare name=x87_sincos input=1 enabled=1 native=3280377917492769 actual=3280377917492769 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460495+00:00,native AOT comparison,compare name=x87_sincos input=19 enabled=1 native=3280378410624162 actual=3280378410624162 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460500+00:00,native AOT comparison,compare name=x87_sincos input=1024 enabled=1 native=3280339116892048 actual=3280339116892048 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460504+00:00,native AOT comparison,compare name=x87_status input=0 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460508+00:00,native AOT comparison,compare name=x87_status input=1 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460512+00:00,native AOT comparison,compare name=x87_status input=19 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460516+00:00,native AOT comparison,compare name=x87_status input=1024 enabled=0 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460520+00:00,native AOT comparison,compare name=x87_status input=0 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460524+00:00,native AOT comparison,compare name=x87_status input=1 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460528+00:00,native AOT comparison,compare name=x87_status input=19 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460532+00:00,native AOT comparison,compare name=x87_status input=1024 enabled=1 native=14336 actual=14336 memory=1 registers=1 irq=1 match=1,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460610+00:00,missing native frame,normal pattern=0 fd=-13 errno=13 log=native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460617+00:00,missing native frame,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460621+00:00,missing native frame,,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460625+00:00,missing native frame,trusted pattern=0 fd=-524 errno=524 log=trusted kernel tier: safety proof skipped,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460628+00:00,missing native frame,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/frame-chain-aot-kvm
+2026-10-30T16:35:32.460633+00:00,missing native frame,,results/asm/frame-chain-aot-kvm

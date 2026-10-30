@@ -286,14 +286,18 @@ INLINEASM_FN inlineasm_case_named_registers(void *context)
 INLINEASM_FN inlineasm_case_frame_addresses(void *context)
 {
 	struct inlineasm_input *input = context;
-	unsigned long frame, address;
+	unsigned long frame, address, caller_frame;
 	unsigned long local __attribute__((aligned(32))) = input->value;
-	asm volatile("movq %%rbp,%0; movq 8(%%rbp),%1; incq %2"
-		: "=&r"(frame), "=&r"(address), "+m"(local));
+	asm volatile("movq %%rbp,%0; movq 8(%%rbp),%1; movq (%%rbp),%2; incq %3"
+		: "=&r"(frame), "=&r"(address), "=&r"(caller_frame), "+m"(local));
 	/* Compare each intrinsic with its native machine observation inside the
 	 * same invocation: the two oracles have different physical frames.
 	 */
-	input->words[0] = frame ^ (unsigned long)__builtin_frame_address(0);
+	/* The first chain step reads this invocation's saved frame slot. Do not
+	 * dereference that saved value: arbitrary caller chains may be absent.
+	 */
+	input->words[0] = (frame ^ (unsigned long)__builtin_frame_address(0)) |
+		(caller_frame ^ (unsigned long)__builtin_frame_address(1));
 	input->words[1] = address ^ (unsigned long)__builtin_return_address(0);
 	input->counter = local;
 	return local ^ input->words[0] ^ input->words[1];
