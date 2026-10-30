@@ -1,0 +1,30 @@
+{
+  "lane": "VERIFIER",
+  "item": "X4",
+  "failure_class": "verifier_log_full",
+  "source": "experiments/u-verifier/x4-primitive-readers/failure-ranking.csv",
+  "retained_diagnostic": "The sequence of 32769 jumps is too complex.",
+  "rule": "Raise the upstream generic pending verifier worklist limit from 32768 to 65536; ordinary and asynchronous callback pushes share the same limit. All path, memory, reference and loop checks remain.",
+  "kernel_base": "765d0570f91dbc992406fa83b8534f383e6f3583",
+  "paired_source": "Retained VERIFY2 provider-declaration and transitive-resource image source, plus only the pending-jump limit change. Not the moving shared kernel HEAD.",
+  "compiler": "Ubuntu Clang 18.1.3 (1ubuntu1), LLVM 18.1.3; same native kernel toolchain as preceding VERIFY2 image.",
+  "build_directory": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build",
+  "baseline_image_sha256": "321e001fa5baae77a37a729f03b2f23f8b098ea1066c860671d1c66d4ecd1fba",
+  "focused_tests": [
+    "runtime/tests/test_state_budget_driver.py",
+    "runtime/tests/test_state_budget_kvm.py"
+  ],
+  "coverage": "No whole-image measurements. MEASURE owns coverage under docs/measurement.md.",
+  "status": "generic mechanism validated; MEASURE whole-image acceptance and post-restart full retry pending",
+  "kernel_change_commit": "483063ed65f681e848a073c83378ddec6c31eb41",
+  "retained_predecessor_build": "/workspaces/verify2-inputs/kernel-build",
+  "candidate_image_sha256": "6d15caa0239457982960938f041bf6d2c795c5506d9393202ac964300654d967",
+  "validation": {
+    "driver_unit": "results/verify2-jump-budget/verifier-unit.log and .exit: pass",
+    "paired_KVM": "results/verify2-jump-budget/verifier-recovery-kvm.log and .exit: pass",
+    "previous_KVM": "results/verify2-jump-budget/kvm-exit.json rc0; original smaller and extended controls",
+    "full_suite": "Predecessor make-test-exit.json rc2 remains a failure. Later unchanged-rule full shared run results/pctx-program-context/make-test.log and .exit passes. Post-restart full retry is pending."
+  },
+  "crash_recovery": "Candidate image and source edits survived the 07:38 UTC restart. Fresh driver unit and extended paired KVM were rerun before integrating this rule; no interrupted job is treated as passing."
+}

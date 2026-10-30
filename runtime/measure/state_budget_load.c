@@ -9,8 +9,13 @@
 
 int main(int argc, char **argv)
 {
-	int baseline = argc == 2 && !strcmp(argv[1], "--baseline");
-	int invalid = argc == 2 && !strcmp(argv[1], "--invalid");
+	int baseline = argc == 2 && (!strcmp(argv[1], "--baseline") ||
+		!strcmp(argv[1], "--extended-baseline") ||
+		!strcmp(argv[1], "--extended-overflow"));
+	int overflow = argc == 2 && !strcmp(argv[1], "--extended-overflow");
+	int extended = argc == 2 && !strncmp(argv[1], "--extended", 10);
+	int invalid = argc == 2 && (!strcmp(argv[1], "--invalid") ||
+		!strcmp(argv[1], "--extended-invalid"));
 	struct bpf_insn insns[] = {
 		{ .code = BPF_ALU64 | BPF_MOV | BPF_K, .dst_reg = BPF_REG_6 },
 		{ .code = BPF_JMP | BPF_CALL, .imm = BPF_FUNC_get_prandom_u32 },
@@ -29,6 +34,9 @@ int main(int argc, char **argv)
 	struct bpf_test_run_opts run = { .sz = sizeof(run) };
 	int fd, error, run_error = -1;
 	FILE *output;
+
+	if (extended)
+		insns[4].imm = overflow ? 70000 : 40000;
 
 	/* The bad access is on the deepest deferred exit, after the former
 	 * budget would have stopped exploration. Never execute this program.
@@ -51,7 +59,8 @@ int main(int argc, char **argv)
 	printf("loaded,error,run_error,return_value\n%d,%d,%d,%u\n",
 		fd >= 0, error, run_error, run.retval);
 	if (baseline)
-		return fd < 0 && error == E2BIG && strstr(log, "16385 jumps") ? 0 : 3;
+		return fd < 0 && error == E2BIG && strstr(log, overflow ? "65537 jumps" :
+			extended ? "32769 jumps" : "16385 jumps") ? 0 : 3;
 	if (invalid)
 		return fd < 0 && error == EACCES && strstr(log, "invalid read from stack") ? 0 : 3;
 	return fd >= 0 && !run_error && run.retval == 7 ? 0 : 3;

@@ -1,0 +1,9 @@
+run,check,verdict,loaded,error,run_error,return_value,elapsed_seconds,evidence
+recovery-KVM,old work budget,pass,0,7,-1,0,,results/verify2-jump-budget/verifier-recovery-kvm/state-budget-extended/baseline
+recovery-KVM,finite loop executes,pass,1,0,0,7,,results/verify2-jump-budget/verifier-recovery-kvm/state-budget-extended/candidate
+recovery-KVM,deferred invalid stack read,pass,0,13,-1,0,,results/verify2-jump-budget/verifier-recovery-kvm/state-budget-extended/invalid
+recovery-KVM,new work budget,pass,0,7,-1,0,,results/verify2-jump-budget/verifier-recovery-kvm/state-budget-extended/overflow
+recovery-KVM,paired extended KVM,pass,,,,,57.05,results/verify2-jump-budget/verifier-recovery-kvm.log
+recovery-unit,driver construction and guard,pass,,,,,0.42,results/verify2-jump-budget/verifier-unit.log
+predecessor-full,make test,failed,,,,,,results/verify2-jump-budget/make-test-exit.json
+later-shared-full,make test,pass,,,,,,results/pctx-program-context/make-test.log

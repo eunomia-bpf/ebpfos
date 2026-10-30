@@ -2480,7 +2480,7 @@ These modules collect or read test observations: body-entry evidence, traces, ke
 | scalar_result.bpf.c | [runtime/measure/scalar_result.bpf.c](../runtime/measure/scalar_result.bpf.c) | Implement scalar result BPF in measure. |
 | scalar_result_body.h | [runtime/measure/scalar_result_body.h](../runtime/measure/scalar_result_body.h) | Shared scalar result body definitions for measure. |
 | scalar_result_native.c | [runtime/measure/scalar_result_native.c](../runtime/measure/scalar_result_native.c) | Implement scalar result native in measure. |
-| state_budget_load.c | [runtime/measure/state_budget_load.c](../runtime/measure/state_budget_load.c) | A finite loop keeps one unexplored exit for each iteration. |
+| state_budget_load.c | [runtime/measure/state_budget_load.c](../runtime/measure/state_budget_load.c) | Exercise existing verifier worklist budgets with valid finite loops and load-only unsafe/overflow controls. |
 | type_authority.bpf.c | [runtime/measure/type_authority.bpf.c](../runtime/measure/type_authority.bpf.c) | These task-field writers are load-only tests, never attached or executed. |
 | type_authority_load.cpp | [runtime/measure/type_authority_load.cpp](../runtime/measure/type_authority_load.cpp) | Exercise type authority with the original exact-field certificate unchanged. |
 | typed_result.bpf.c | [runtime/measure/typed_result.bpf.c](../runtime/measure/typed_result.bpf.c) | Implement typed result BPF in measure. |
@@ -3417,8 +3417,8 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_side_fields_kvm.py | [runtime/tests/test_side_fields_kvm.py](../runtime/tests/test_side_fields_kvm.py) | Static side fields preserve native aliases and state across a real update. |
 | test_source_names.py | [runtime/tests/test_source_names.py](../runtime/tests/test_source_names.py) | Host controls for name selection, not Linux execution evidence. |
 | test_source_population.py | [runtime/tests/test_source_population.py](../runtime/tests/test_source_population.py) | Nominal C identity must survive equal LLVM shapes and hidden record uses. |
-| test_state_budget_driver.py | [runtime/tests/test_state_budget_driver.py](../runtime/tests/test_state_budget_driver.py) | The focused budget driver keeps unsafe programs load-only. |
-| test_state_budget_kvm.py | [runtime/tests/test_state_budget_kvm.py](../runtime/tests/test_state_budget_kvm.py) | Keep safety checking when the pending verifier-state budget grows. |
+| test_state_budget_driver.py | [runtime/tests/test_state_budget_driver.py](../runtime/tests/test_state_budget_driver.py) | Check budget-driver construction and ensure unsafe inputs never reach execution. |
+| test_state_budget_kvm.py | [runtime/tests/test_state_budget_kvm.py](../runtime/tests/test_state_budget_kvm.py) | Compare preceding and candidate verifier worklist budgets on identical BPF instructions in KVM. |
 | test_state_contract.py | [runtime/tests/test_state_contract.py](../runtime/tests/test_state_contract.py) | F7: derive stores from real IR/BTF and check peer admission before effects. |
 | test_state_contract_kvm.py | [runtime/tests/test_state_contract_kvm.py](../runtime/tests/test_state_contract_kvm.py) | F7 admission: real shared ext4 inode and sock across L6, L7 and L8. |
 | test_static_population.py | [runtime/tests/test_static_population.py](../runtime/tests/test_static_population.py) | Population candidates must keep object escapes and nominal types explicit. |

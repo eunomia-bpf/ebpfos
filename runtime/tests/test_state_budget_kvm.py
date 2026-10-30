@@ -16,12 +16,13 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.guest
-def test_state_budget(request, tmp_path):
+@pytest.mark.parametrize("extended", [False, True])
+def test_state_budget(request, tmp_path, extended):
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
     if image is None or output is None:
         pytest.fail('provide --kernel-image and --guest-results')
-    output = output / 'state-budget'
+    output = output / ('state-budget-extended' if extended else 'state-budget')
     output.mkdir(parents=True, exist_ok=True)
     library = libbpf()
     loader = tmp_path / 'loader'
@@ -34,10 +35,17 @@ def test_state_budget(request, tmp_path):
     (output / 'build.json').write_text(json.dumps(dict(argv=command,
         rc=built.returncode, stdout=built.stdout, stderr=built.stderr), indent=2))
     built.check_returncode()
-    baseline = os.environ.get('BPF_STATE_BASELINE_IMAGE')
+    baseline = os.environ.get('BPF_STATE_EXTENDED_BASELINE_IMAGE' if extended else 'BPF_STATE_BASELINE_IMAGE')
     arms = [('baseline', Path(baseline), '--baseline')] if baseline else []
     arms.extend([('candidate', image, ''), ('invalid', image, '--invalid')])
+    if extended:
+        arms.append(('overflow', image, '--overflow'))
     for name, kernel, argument in arms:
+        if extended:
+            argument = '--extended' + ('-' + argument.removeprefix('--') if argument else '')
+        memory = subprocess.check_output(['free', '-g'], text=True)
+        (output / (name + '-memory.txt')).write_text(memory)
+        assert int(memory.splitlines()[1].split()[-1]) >= 6
         launch = f'/loader {argument} > /output/results.csv 2> /output/loader.log\necho $? > /output/result\n'
         guest(tmp_path / name, output, kernel.resolve(), {'loader': loader},
               launch, name, memory_mib=2048, timeout_seconds=240, retire_staging=True)
