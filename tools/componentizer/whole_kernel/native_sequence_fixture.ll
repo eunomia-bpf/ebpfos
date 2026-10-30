@@ -199,3 +199,12 @@ taken:
  %c=add i64 %b,2
  ret i64 %c
 }
+
+define i64 @accumulator_choice64(i64 %value) {
+ %result=call i64 asm sideeffect "addq $$5,$0", "=A,0,~{ax},~{flags}"(i64 %value)
+ ret i64 %result
+}
+define i32 @accumulator_choice32(i32 %value) {
+ %result=call i32 asm sideeffect "addl $$7,${0:k}", "=A,0,~{dx},~{flags}"(i32 %value)
+ ret i32 %result
+}

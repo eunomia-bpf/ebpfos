@@ -228,7 +228,7 @@
 +    if (acceptsImmediate(Code,Input)) return Code.str();
 +  for (StringRef Code:C.Codes)
 +    if (Code.starts_with("{") || (!Code.empty() && isDigit(Code.front())) ||
-+        (Code.size()==1 && StringRef("rqQRlgXabcdSD").contains(Code)))
++        (Code.size()==1 && StringRef("rqQRAlgXabcdSD").contains(Code)))
 +      return Code.str();
 +  return std::nullopt;
 +}
@@ -337,7 +337,7 @@
 +      Physical=PhysicalOperands[Match].getAsInteger().value_or(-1);
 +    } else if (C.isIndirect) Selected="m";
 +    else if (acceptsImmediate(Code,Input)) Selected="i";
-+    else if (Code=="Q" || Code=="R") Selected=Code.str();
++    else if (Code=="Q" || Code=="R" || Code=="A") Selected=Code.str();
 +    else if (Code=="r" || Code=="q" || Code=="l" || Code=="g" || Code=="X") Selected="r";
 +    else fail("unsupported operand constraint "+Code);
 +    // Repeated explicit inputs for one fixed register describe one incoming
@@ -688,32 +688,37 @@
    BPFDesc
 --- a/llvm/lib/Target/BPF/BPFRegisterInfo.td
 +++ b/llvm/lib/Target/BPF/BPFRegisterInfo.td
-@@ -53,3 +53,10 @@
+@@ -53,3 +53,12 @@
    R11, // Stack Ptr
    R10  // Frame Ptr
  )>;
 +
 +// x86 inline assembly register restrictions, under the fixed JIT mapping.
 +// Q can name AH/CH/DH/BH; R admits the legacy registers, without R8--R15.
++// Scalar A operands can use either RAX or RDX on x86-64.
++def NativeAccumulator : RegisterClass<"BPF", [i64], 64, (add R0, R3)>;
 +def NativeHighByte : RegisterClass<"BPF", [i64], 64,
 +  (add R0, R4, R3, R6)>;
 +def NativeLegacy : RegisterClass<"BPF", [i64], 64,
 +  (add R0, R4, R3, R6, R1, R2)>;
 --- a/llvm/lib/Target/BPF/BPFISelLowering.cpp
 +++ b/llvm/lib/Target/BPF/BPFISelLowering.cpp
-@@ -250,6 +250,8 @@
+@@ -250,6 +250,9 @@
      switch (Constraint[0]) {
      default:
        break;
++    case 'A':
 +    case 'Q':
 +    case 'R':
      case 'w':
        return C_RegisterClass;
      }
-@@ -267,6 +269,10 @@
+@@ -267,6 +270,12 @@
      switch (Constraint[0]) {
      case 'r': // GENERAL_REGS
        return std::make_pair(0U, &BPF::GPRRegClass);
++    case 'A':
++      return std::make_pair(0U, &BPF::NativeAccumulatorRegClass);
 +    case 'Q':
 +      return std::make_pair(0U, &BPF::NativeHighByteRegClass);
 +    case 'R':

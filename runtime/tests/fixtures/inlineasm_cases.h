@@ -10,7 +10,7 @@ extern struct static_key_false inlineasm_codegen_key;
 #define INLINEASM_CASE_LIST(X) \
 	X(binding) X(register_map) X(scratch_goto) X(flag_goto) X(memory_high) X(atomic) \
 	X(barrier) X(irq) X(cpuid) X(msr) X(static_key) X(alternative) X(sections) X(exception) \
-	X(constraint_columns) X(high_byte) X(legacy_registers)
+	X(constraint_columns) X(high_byte) X(legacy_registers) X(accumulator_choice)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(void *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -54,6 +54,15 @@ INLINEASM_FN inlineasm_case_flag_goto(void *context)
 	return value + carry;
 set:
 	return (value + carry) ^ 0x40;
+}
+INLINEASM_FN inlineasm_case_accumulator_choice(void *context)
+{
+	unsigned long value = ((struct inlineasm_input *)context)->value;
+	unsigned int small = value;
+	/* Scalar A operands occupy one accumulator register, not a pair. */
+	asm volatile("addq $5,%0" : "+A"(value) : : "cc");
+	asm volatile("addl $7,%k0" : "+A"(small) : : "cc");
+	return value + small;
 }
 INLINEASM_FN inlineasm_case_memory_high(void *context)
 {

@@ -56,7 +56,8 @@ def test_backend_native_sequences(tmp_path):
                          'constraint_column_register', 'constraint_column_literal',
                          'constraint_column_range', 'constraint_column_tied',
                          'constraint_column_empty',
-                         'high_byte', 'legacy_registers'}
+                         'high_byte', 'legacy_registers',
+                         'accumulator_choice64', 'accumulator_choice32'}
     text = lambda name: rows[name]['sections']['.text'].data
     for name in ('constraint_column_register', 'constraint_column_range'):
         # An invalid immediate in the first column selects the second column
@@ -69,6 +70,9 @@ def test_backend_native_sequences(tmp_path):
     assert rows['constraint_column_tied']['bindings'][1][1] == 0
     assert text('constraint_column_empty') == b''
     assert [binding[1] for binding in rows['constraint_column_empty']['bindings']] == [0, 0]
+    for name, register in [('accumulator_choice64', 3), ('accumulator_choice32', 0)]:
+        assert len(rows[name]['bindings']) == 2
+        assert all(binding[1] == register for binding in rows[name]['bindings'])
     for name, permitted in [('high_byte', {0, 3, 4, 6}),
                             ('legacy_registers', {0, 1, 2, 3, 4, 6})]:
         assert len(rows[name]['bindings']) == 2
