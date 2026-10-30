@@ -237,3 +237,17 @@ private constant was introduced. This handoff does not establish verifier/JIT
 acceptance, AOT workload completion or native parity; those remain the next
 integration steps. No additional COMPILER measurement or population run was
 performed for this update.
+
+IMAGE9a9ae59832 fixes the next actual native-sequence JIT class: an assembly
+operand printed a compiler function-address alias instead of the existing
+native binding. The upstream emitter now reuses native_import_names.h for
+functions and address imports, retaining symbol addends. COMPILER rebuilt the
+normal pinned patch pipeline; tagged/untagged symbol units and existing shared
+source native/JIT export plus direct native/AOT KVM comparisons pass. Raw
+results/asm/native-symbol-integration-{unit.log,kvm,aot-kvm}; extract
+driver-results.csv. The same established #10 guest is used; shared compiler
+headers are not a clean snapshot. Tagged aliases/addends have object coverage;
+this integration does not execute the original interrupt path. IMAGE's primary
+PoC records its real JIT emission/export. Current full-image inputs must use
+this shared fix before full export; no alternate name mapper or runtime check.
+Full AOT/native workload acceptance remains open.

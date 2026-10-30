@@ -200,5 +200,24 @@
     "scope": "Matching native24 configured-source compiler stage published by MEASURE; verifier/JIT export and complete AOT/native workload parity remain unfinished.",
     "compiler_snapshot": "5c91ab4d1b",
     "observation": "No new backend failure class in the completed receipt; no COMPILER measurement or coverage count."
+  },
+  "native_symbol_binding_integration": {
+    "fix_commit": "9a9ae59832",
+    "primary_poc": "experiments/aot/a3d/rung1/native-asm-bindings/analysis.md",
+    "rule": "Native assembly uses the existing shared native-import binding reader for functions/address imports, preserving relocation addends.",
+    "build_command": "cmake -S tools/componentizer/whole_kernel/llvm_bpf -B /workspaces/asm-inputs/build -DLLVM_BPF_SOURCE=auto && cmake --build /workspaces/asm-inputs/build --target bpf-codegen -j2",
+    "build_raw": [
+      "results/asm/native-symbol-integration-configure.log",
+      "results/asm/native-symbol-integration-build.log"
+    ],
+    "unit_raw": "results/asm/native-symbol-integration-unit.log",
+    "unit_command": "WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/asm-inputs/build/bpf-codegen /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q tools/componentizer/whole_kernel/test_native_sequences.py tools/componentizer/whole_kernel/test_native_sequence_inputs.py runtime/tests/test_native_sequence_format.py",
+    "runtime_raw": "results/asm/native-symbol-integration-kvm",
+    "aot_raw": "results/asm/native-symbol-integration-aot-kvm",
+    "runtime_command": "python3 -m tools.componentizer.whole_kernel.native_sequence_kvm --compiler /workspaces/asm-inputs/build/bpf-codegen --kernel-build /workspaces/asmjit-inputs/build --image /workspaces/asm-inputs/transport/alignstack.bzImage --inputs /workspaces/asm-inputs/codegen-kvm --work /workspaces/asm-inputs/build/kvm-control --output results/asm/native-symbol-integration-kvm --csv experiments/p-compiler/c6/driver-results.csv",
+    "aot_command": "python3 -m tools.componentizer.whole_kernel.native_sequence_kvm --compiler /workspaces/asm-inputs/build/bpf-codegen --kernel-build /workspaces/asmjit-inputs/build --image /workspaces/asm-inputs/transport/alignstack.bzImage --inputs /workspaces/asm-inputs/codegen-kvm --work /workspaces/asm-inputs/build/aot-module --exported results/asm/native-symbol-integration-kvm --output results/asm/native-symbol-integration-aot-kvm --csv experiments/p-compiler/c6/driver-results.csv",
+    "kernel_identity": "Existing Linux 7.1.8+ #10 SMP PREEMPT Fri Oct 30 14:56:54 UTC 2026; shared working-tree prepared guest, not a clean snapshot.",
+    "compiler_scope": "Pinned LLVM 18 BPF target rebuilt through current shared headers and normal patch pipeline; not a clean compiler snapshot.",
+    "limits": "Tagged aliases/addends have object controls; execution is the existing shared source family, not the original interrupt path. Full configured-image acceptance remains open."
   }
 }

@@ -14,6 +14,8 @@ Can the same current source controls run as exported AOT bodies in their
 original native object context, including frame alignment and exception paths?
 Can the wire-format and shared-source controls use the same existing JIT-object
 export implementation?
+Do symbolic assembly operands retain the native binding and relocation addend
+when the LLVM value is a compiler import alias?
 
 ## Setup
 
@@ -301,10 +303,30 @@ filename and keeps its normalized AOT input names. Rejection-only mode does
 not open an export stream or require the execution device. This consolidation
 changes the test tool, not the translated function or kernel implementation.
 
+The producer also incorporates IMAGE's published `9a9ae59832` repair for
+symbolic assembly operands. The native emitter now uses the existing shared
+native-import name reader for functions and address imports. It retains the
+original native name and relocation addend instead of emitting the compiler's
+alias. The [original failure and focused repair PoC](../../aot/a3d/rung1/native-asm-bindings/analysis.md)
+records actual trusted-JIT rejection of an unresolved alias, followed by JIT
+emission/export after repair. No second symbol-binding implementation is added.
+
+COMPILER rebuilt the producer through the normal pinned-LLVM patch pipeline in
+the same build directory. Tagged function/address and untagged symbol units
+pass with zero, positive and negative relocation addends. The existing shared
+source then passes both native/JIT export and direct native/AOT KVM comparison
+on the recorded guest `#10`. These rebuilds use current shared compiler
+headers; they are not a clean compiler snapshot. Observations append to
+[driver-results.csv](driver-results.csv). The native/JIT and AOT module load,
+execution, missing-frame rejection and retirement statuses are successful.
+
 ## Results
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| Native symbol-binding units after normal producer rebuild | Pass; native target names and signed addends retained | `native-symbol-integration-unit.log` |
+| Shared source native/JIT export after symbol-binding integration | Pass; existing rejection controls retained | `native-symbol-integration-kvm/run/` |
+| Shared source native/AOT after symbol-binding integration | Pass; linked bodies execute and modules retire | `native-symbol-integration-aot-kvm/run/` |
 | Matching configured-source compiler stage | Published by MEASURE; compiler stage only | [MEASURE report](../../measure/rungs/01-minimal-matched-source/2026-10-30/stages/compilation/analysis.md) |
 | Shared exporter and native-sequence ELF/format controls | Focused units pass | `results/asm/shared-export-unit.log` |
 | Wire-format checker using the production exporter, including runtime patching and fault recovery | Native/JIT parity, exports and unload pass | `results/asm/shared-export-runtime-kvm/run/` |
@@ -421,6 +443,16 @@ native control also hit Clang's high-byte/REX encoding error, retained in
 `fixed-high-fixture-native.log`; it supplies no execution evidence.
 
 ## Limits
+
+The symbol-binding integration's executed controls are the existing shared
+C/LLVM source cases. Tagged compiler aliases and their addends are inspected
+in emitted ELF objects; this integration does not execute the original failing
+interrupt path. IMAGE's focused control establishes that input's JIT emission
+and export, as stated in its linked PoC. Neither control establishes a complete
+configured-image boot. The prepared module build warns that aggregate
+`Module.symvers` is missing; the existing runner supplies retained
+`vmlinux.symvers` explicitly, and the actual KVM module loads and retirement
+succeed. No modpost bypass flag was added.
 
 Compiler BTF loading retains the frame contract. The aligned-local metadata
 unit checks the emitted contract; the aligned-frame KVM row additionally
