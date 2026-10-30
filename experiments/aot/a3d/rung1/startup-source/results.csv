@@ -56,3 +56,10 @@ whole_source_launch,blocked before Linux: QEMU rejects complete input initrd siz
 resident native prefix before,existing variadic source fails trusted entry preparation,results/rung1-minimal/native-prefix-before-kvm
 resident native prefix after,variadic and wide trusted JIT export link and native execution match; live attachment rejected,results/rung1-minimal/native-prefix-after-kvm
 resident native prefix units,pass binding and export focused controls,results/rung1-minimal/native-prefix-focused-unit.log
+native argument planner oracle,pass: new native export guest matches original BusyBox and virtio outputs,results/rung1-minimal/native-prefix-export-guest-oracle
+central retained-link fixture race,central failure: concurrent target recipes copy to vmlinux; requested isolated rerun passes,results/rung1-minimal/central-retained-link-original-failure.log
+central retained-link isolated before,pass on requested rerun; intermittent race not reproduced in this attempt,results/rung1-minimal/central-retained-link-before.log
+central retained-link fixture graph,pass: focused build-flag controls retain poisoned unused archive and frontend checks,results/rung1-minimal/central-retained-link-fixed-unit.log
+central retained-link requested fixed,pass: exact requested focused test,results/rung1-minimal/central-retained-link-requested-fixed.log
+central retained-link real Kbuild,pass: normal retained-input image relink,results/rung1-minimal/central-retained-link-kbuild.log
+central retained-link native AOT KVM,pass: retained startup AOT BusyBox and virtio outputs match native,results/rung1-minimal/central-retained-link-native-aot

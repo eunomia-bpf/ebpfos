@@ -52,6 +52,8 @@ def test_retained_native_link_does_not_rebuild_its_unused_archives(tmp_path, mon
     # of them is an error: the retained native.o supplies the final link.
     (work/'.vmlinux.o.cmd').write_text('savedcmd_vmlinux.o := ld -r -o vmlinux.o '
         '--whole-archive vmlinux.a --no-whole-archive '+str(work/'support.a')+' direct.o\n')
+    # Kbuild makes the boot image depend on vmlinux. Independent recipes for
+    # both goals would copy to vmlinux concurrently under the real -j build.
     (source/'Makefile').write_text('''
 # Like Kbuild, re-exec once to establish --no-print-directory. GNU Make
 # deliberately does not inherit -o into that recursive invocation.
@@ -73,9 +75,10 @@ vmlinux.a support.a direct.o: FORCE
 	@false
 vmlinux.o: vmlinux.a support.a direct.o
 	$(LD) -r -o vmlinux.o vmlinux.a support.a direct.o
-bzImage vmlinux: vmlinux.o linker.lds
-	@mkdir -p "$(O)/arch/x86/boot"
+vmlinux: vmlinux.o linker.lds
 	@cp vmlinux.o "$(O)/vmlinux"
+bzImage: vmlinux
+	@mkdir -p "$(O)/arch/x86/boot"
 	@echo boot > "$(O)/arch/x86/boot/bzImage"
 endif
 ''')

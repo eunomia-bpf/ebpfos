@@ -750,3 +750,11 @@ Entering the prepared output directory with `--no-print-directory` avoids
 that re-exec. A recursive Make control with failing unused prerequisites and
 the actual startup-image KVM comparison pass; the initial rebuild log remains
 in the [startup PoC](../../experiments/aot/a3d/rung1/startup-source/analysis.md).
+
+The central run `20261030T1637Z` exposed a race in that Make fixture: separate
+`bzImage` and `vmlinux` goal recipes both copied to `vmlinux` under parallel
+make. The isolated before-fix rerun passed, but the central `cp: File exists`
+failure remains raw. The fixture now follows Kbuild's `bzImage: vmlinux`
+dependency and keeps its failing unused frontend and archive prerequisites.
+The focused unit rerun and retained-image Kbuild link pass; the startup PoC
+records the paired KVM result.

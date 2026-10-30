@@ -57,6 +57,7 @@ the normal verifier rejection and live-attachment requirements.
 | Existing RAM transport | Pagemap-enabled KVM control returns the exact binary payload through QEMU memory |
 | Build-only source context | Normal verifier rejects the missing target; trusted JIT emits in the native context; live attachment still needs a target |
 | Retained-native relink | Cached frontend inputs stay unused; objtool, BTF, kallsyms and boot-image generation complete; KVM matches native |
+| Parallel retained-link fixture | Boot image depends on the completed kernel; focused unit, real retained link and native/AOT BusyBox and virtio KVM comparison pass |
 | Committed x87 operand support | Unit controls and native/JIT value, memory, register and stack-state comparisons pass; module unloading remains unavailable |
 | Committed backend build inputs | Existing source capture retains the complete build recipe and aliases; matching backend unit and KVM value comparisons pass |
 | Reused package with source callees | New callees enter the emitted object; upstream JIT export, linking and native/JIT KVM values agree |
@@ -273,3 +274,15 @@ normal verification rejects, trusted JIT emission and ELF export succeed,
 linked execution agrees with native, and live tracing attachment remains
 rejected. No memory-contract rule was relaxed. The complete-source export
 and all-body boot remain pending; these controls do not complete rung 1.
+
+The central test run `20261030T1637Z` also exposed an intermittent race in
+the retained-link Make fixture. It gave `bzImage` and `vmlinux` independent
+recipes that both copied to `vmlinux`; parallel make could fail with
+`cp: ... File exists`. The requested isolated rerun passed, so it did not
+reproduce the failure on that attempt. The fixture now follows Kbuild: the
+boot image depends on the completed `vmlinux` target. Its poisoned frontend
+and archive rules still reject any unused native rebuild. This changes the
+fixture graph, not the production linker. Focused build-flag controls pass.
+The real retained-input Kbuild relink also completed after the fixture fix.
+Separate native and startup-only AOT KVM boots match BusyBox and virtio
+output. This remains the startup control, not the all-body rung image.

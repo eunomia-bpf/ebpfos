@@ -70,5 +70,19 @@
   },
   "raw_export_guest_alignment": "results/rung1-minimal/export-align-frame-kvm",
   "raw_export_guest_oracle": "results/rung1-minimal/aligned-export-guest-oracle",
-  "raw_whole_source_launch_failure": "results/rung1-minimal/full-source-aligned-kvm"
+  "raw_whole_source_launch_failure": "results/rung1-minimal/full-source-aligned-kvm",
+  "native_argument_planner_kernel_commits": [
+    "8c8e290d4a33d7103fa54475b7c9cd88d751be7e",
+    "fd57345474332e14549de3dd2b5accd8ccaa8132"
+  ],
+  "raw_native_argument_planner": "results/rung1-minimal/native-prefix-after-kvm",
+  "raw_native_argument_planner_units": "results/rung1-minimal/native-prefix-focused-unit.log",
+  "raw_native_argument_planner_oracle": "results/rung1-minimal/native-prefix-export-guest-oracle",
+  "retained_link_fixture_fix": {
+    "central_failure": "/workspaces/.agent-state/full-test/20261030T1637Z.log",
+    "unit": "results/rung1-minimal/central-retained-link-requested-fixed.log",
+    "kbuild": "results/rung1-minimal/central-retained-link-kbuild.log",
+    "kvm": "results/rung1-minimal/central-retained-link-native-aot",
+    "change": "Fixture bzImage depends on vmlinux, matching Kbuild; no production linker change."
+  }
 }
