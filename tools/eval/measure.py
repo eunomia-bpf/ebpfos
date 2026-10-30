@@ -56,14 +56,15 @@ def memory_record(raw, stage):
         raise RuntimeError('Less than 6 GB available; memory-heavy step was not started')
 
 
-def run_step(raw, stage, argv, *, resume=False):
+def run_step(raw, stage, argv, *, resume=False, heavy=True):
     status_path = raw/(stage+'-status.json')
     if resume and status_path.exists():
         status = json.loads(status_path.read_text())
         if status['returncode']:
             raise RuntimeError(f'{stage} exited {status["returncode"]}; see {raw / (stage+".log")}')
         return
-    memory_record(raw, stage)
+    if heavy:
+        memory_record(raw, stage)
     (raw/(stage+'-command.json')).write_text(json.dumps(argv, indent=2)+'\n')
     before = time.monotonic()
     print(stage+': '+ ' '.join(map(str, argv)), flush=True)
@@ -340,7 +341,7 @@ def prepare_ladder(path):
         run_step(raw, rung['name']+'-config',
                  ['make','-C',str(source),'O='+str(work),'LLVM=-18',
                   'KCONFIG_ALLCONFIG='+str(Path(rung['fragment']).resolve()),
-                  'allnoconfig'])
+                  'allnoconfig'],heavy=False)
         shutil.copyfile(work/'.config', target/'kernel.config')
     failed = False
     for rung in spec['rungs']:
