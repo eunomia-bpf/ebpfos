@@ -109,38 +109,61 @@ int main(void) {
 
 
 @pytest.mark.guest
-def test_trusted_unbound_source_keeps_native_context(request, tmp_path):
+@pytest.mark.parametrize("variadic", [False, True])
+def test_trusted_source_keeps_native_context(request, tmp_path, variadic):
     if not os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER'):
         pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER for the current source-export guest')
-    from tests.toolchain import ROOT, libbpf
+    from tests.toolchain import ROOT, build, libbpf
     kernel = request.config.getoption('--kernel-image')
-    output = request.config.getoption('--guest-results')/'trusted-unbound-source'
+    output = request.config.getoption('--guest-results')/('trusted-resident-variadic' if variadic else 'trusted-unbound-source')
     output.mkdir(parents=True, exist_ok=True)
     source, obj, check = (tmp_path/name for name in ('source.c', 'source.o', 'check.c'))
-    source.write_text('__attribute__((noinline)) long member(long x){return x+7;}\n'
-        '__attribute__((section("component/section_build_only_target"))) '
-        'int root(void *ctx){return member(3);}\n'
-        'char LICENSE[] __attribute__((section("license"),used))="GPL";\n')
-    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fstack-size-section',
-                    '-c', source, '-o', obj], check=True)
-    files = prepare_inputs(tmp_path,
-        [dict(object=str(obj), program='root', target='section_build_only_target', tier='auto')])
+    target, program = 'section_build_only_target', 'root'
+    if variadic:
+        codegen = os.environ.get('WK_NATIVE_CODEGEN')
+        if not codegen:
+            pytest.skip('set WK_NATIVE_CODEGEN for native variadic source')
+        target, program = '_printk', '__wk_load_test'
+        source.write_text('#include <stdarg.h>\n'
+            '__attribute__((section(".init.text"),noinline)) int _printk(const char *fmt,...){'
+            'va_list ap;va_start(ap,fmt);int value=va_arg(ap,int);va_end(ap);return value;}\n')
+        flags = ['clang-18', '-O2', '-g', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387']
+        native, bitcode, lowered, load = (tmp_path/name for name in
+            ('native.o', 'source.bc', 'lowered.bc', 'load.bc'))
+        subprocess.run([*flags, '-c', source, '-o', native], check=True)
+        subprocess.run([*flags, '-emit-llvm', '-c', source, '-o', bitcode], check=True)
+        subprocess.run(['opt-18', '-load-pass-plugin='+str(build('plan/x86_ir_pass.cpp', plugin=True)),
+                        '-passes=p-x86-lower,default<O2>,verify', bitcode, '-o', lowered], check=True)
+        subprocess.run([build('../aot/census_unit.cpp'), lowered, target, load], check=True)
+        subprocess.run([codegen, '-stack-size-section', load, '-o', obj], check=True)
+    else:
+        source.write_text('__attribute__((noinline)) long member(long x){return x+7;}\n'
+            '__attribute__((section("component/section_build_only_target"))) '
+            'int root(void *ctx){return member(3); }\n'
+            'char LICENSE[] __attribute__((section("license"),used))="GPL";\n')
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fstack-size-section',
+                        '-c', source, '-o', obj], check=True)
+    entries = [dict(object=str(obj), program=program, target=target, tier='auto')]
+    files = prepare_inputs(tmp_path, entries)
     check.write_text('#define main image_link_main\n#include '+
-        json.dumps(str(ROOT/'runtime/link/image_link.c'))+'\n#undef main\n'+r'''
+        json.dumps(str(ROOT/'runtime/link/image_link.c'))+'\n#undef main\n'+
+        '#define ENTRY_NAME '+json.dumps(program)+'\n'+
+        '#define VARIADIC_TARGET '+str(int(variadic))+'\n'+r'''
 #include <assert.h>
 int main(int argc,char **argv) {
  assert(argc==2 && !read_plan(argv[1]) && count==1);
  assert(!load_object(objects));
  assert(entries[0].verified_error<0 && entries[0].tier==BPF_PROG_TIER_TRUSTED);
- struct bpf_program *p=bpf_object__find_program_by_name(objects->bpf,"root");assert(p);
+ struct bpf_program *p=bpf_object__find_program_by_name(objects->bpf,ENTRY_NAME);assert(p);
  assert(bpf_program__type(p)==BPF_PROG_TYPE_TRACING);
  assert(bpf_program__expected_attach_type(p)==BPF_TRACE_REPLACE);
  struct bpf_prog_info info={};__u32 size=sizeof(info);
  assert(!bpf_prog_get_info_by_fd(entries[0].fd,&info,&size));
  assert(info.tier==BPF_PROG_TIER_TRUSTED && info.jited_prog_len);
- struct bpf_link *link=bpf_program__attach_trace(p);
- assert(libbpf_get_error(link)<0);
- puts("trusted source emitted; a live target is still required");
+ int link=bpf_link_create(entries[0].fd,0,BPF_TRACE_REPLACE,NULL);
+ assert(link<0);
+ if(VARIADIC_TARGET) assert(errno==EOPNOTSUPP);
+ puts("trusted source emitted; fixed tracing attachment rejected");
  bpf_object__close(objects->bpf);return 0;
 }
 ''')
@@ -153,6 +176,18 @@ int main(int argc,char **argv) {
           '/check /image.tsv > /output/check.stdout 2> /output/check.stderr\necho $? > /output/check.rc\n',
           'run', memory_mib=1024, timeout_seconds=180, retire_staging=True)
     assert gzip.decompress((output/'run/check.rc.gz').read_bytes()).strip() == b'0'
+
+    if variadic:
+        exports = export_fixture(tmp_path, output, kernel,
+            os.environ['SECTION_SYMBOL_EXPORT_DRIVER'], native, entries)
+        assert any(row['function'] == target and row['section'] == '.init.text.'+target
+                   for row in exports)
+        linked = tmp_path/'linked.o'
+        link(native, linked, tmp_path/'tiers.csv', replacements=exports)
+        execute_pair(tmp_path, output, kernel, native, linked,
+            '#include <stdio.h>\nextern int _printk(const char*,...);\n'
+            'int main(void){if(_printk("x",17)!=17||_printk("x",-31)!=-31)return 1;'
+            'puts("resident variadic export matches native");return 0;}\n')
 
 
 @pytest.mark.guest

@@ -3387,7 +3387,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_retained_pointer_loads.py | [runtime/tests/test_retained_pointer_loads.py](../runtime/tests/test_retained_pointer_loads.py) | Pointer loads keep their original provenance across field relocation. |
 | test_scalar_context_kvm.py | [runtime/tests/test_scalar_context_kvm.py](../runtime/tests/test_scalar_context_kvm.py) | Native scalar context assumptions keep one checked object and its bounds. |
 | test_scalar_result_kvm.py | [runtime/tests/test_scalar_result_kvm.py](../runtime/tests/test_scalar_result_kvm.py) | Complete scalar result objects retain native bounds, lifetime and layout. |
-| test_section_metadata_kvm.py | [runtime/tests/test_section_metadata_kvm.py](../runtime/tests/test_section_metadata_kvm.py) | Export sectioned source bodies with the real kernel JIT, link and execute. |
+| test_section_metadata_kvm.py | [runtime/tests/test_section_metadata_kvm.py](../runtime/tests/test_section_metadata_kvm.py) | Export native section metadata through the real JIT and final link; compare execution and retain trusted native entry context, including variadic entries and tracing attachment rejection. |
 | test_side_fields.py | [runtime/tests/test_side_fields.py](../runtime/tests/test_side_fields.py) | Added fields keep native aliases and the original atomic memory operations. |
 | test_side_fields_kvm.py | [runtime/tests/test_side_fields_kvm.py](../runtime/tests/test_side_fields_kvm.py) | Static side fields preserve native aliases and state across a real update. |
 | test_source_names.py | [runtime/tests/test_source_names.py](../runtime/tests/test_source_names.py) | Host controls for name selection, not Linux execution evidence. |

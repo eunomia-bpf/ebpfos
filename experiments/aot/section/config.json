@@ -400,5 +400,17 @@
     "source_logs_archive": "results/section/superseded-reemit-build-logs.tar.xz",
     "preserved": "Current native objects/images, source class, JIT manifest objects, constant sidecars and runtime-capture source inputs.",
     "retired": "Superseded reemitted object/LLVM batches, interrupted preparation, old AOT and export-guest images. Raw result directories retained."
+  },
+  "trusted_variadic_prefix": {
+    "kernel_patch": "/workspaces/SECTION-inputs/trusted-variadic-prefix.patch",
+    "guest_build": "results/section/trusted-variadic-prefix-guest-build-retry.log",
+    "guest_image": "/workspaces/SECTION-inputs/export-guest.bzImage",
+    "native_oracle": "/workspaces/SECTION-inputs/native.bzImage",
+    "native_ir": "/workspaces/SECTION-inputs/native-opt.bc",
+    "difference": "Export guest uses the shared trusted x86 variadic fixed-prefix ABI planner for incoming frames, native calls and entry metadata; ordinary verification remains strict. The native oracle/source cohort is unchanged.",
+    "before_control": "results/section/trusted-variadic-context-before-kvm",
+    "context_test": "results/section/trusted-variadic-prefix-context-kvm",
+    "frame_test": "results/section/trusted-variadic-prefix-frames-kvm",
+    "input_rebinding": "results/section/trusted-variadic-prefix-rebind.log"
   }
 }
