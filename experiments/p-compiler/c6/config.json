@@ -9,16 +9,16 @@
   "kernel_inputs": "/workspaces/asm-inputs/transport",
   "raw": "results/asm",
   "coverage": "MEASURE alone owns whole-image measurement; COMPILER reports focused mechanism controls.",
-  "status": "Integer register groups and fixed accumulator pairs now pass focused low/high-word controls and real KVM native comparisons, alongside prior generic asm bindings and compiler/JIT/AOT controls. Coordinator owns central full-suite checks; MEASURE owns image acceptance.",
+  "status": "Native non-GPR clobbers, named stack/frame registers, integer groups and fixed accumulator pairs pass focused object and real KVM native comparisons. Compiler/JIT/AOT controls remain; coordinator owns full-suite checks and MEASURE owns image acceptance.",
   "shared_source": "runtime/tests/fixtures/inlineasm_cases.h",
   "unit_environment": {
     "WK_NATIVE_SEQUENCE_CODEGEN": "/workspaces/asm-inputs/build/bpf-codegen"
   },
-  "unit_raw": "results/asm/wide-pair-patch-unit.log",
+  "unit_raw": "results/asm/non-gpr-clobber-patch-unit.log",
   "kernel_identity": "Linux 7.1.8+ #3 SMP PREEMPT Fri Oct 30 01:25:40 UTC 2026 x86_64; modified ASMJIT guest, not claimed as a clean source snapshot",
   "kernel_config": "/workspaces/asmjit-inputs/kernel.config",
   "guest": "KVM, host CPU, 4 vCPUs, 2048 MiB, noapic",
-  "kvm_raw": "results/asm/wide-pair-patch-kvm",
+  "kvm_raw": "results/asm/non-gpr-clobber-patch-kvm",
   "kvm_command": [
     "python3",
     "-m",
@@ -34,7 +34,7 @@
     "--work",
     "/workspaces/asm-inputs/build/kvm-control",
     "--output",
-    "results/asm/wide-pair-patch-kvm",
+    "results/asm/non-gpr-clobber-patch-kvm",
     "--csv",
     "experiments/p-compiler/c6/results.csv"
   ],
@@ -102,5 +102,12 @@
   "named_register_rule": "Native x86 named-register intrinsics use the existing BPF/JIT mapping; unsupported names retain ordinary compiler rejection.",
   "named_register_unit_raw": "results/asm/named-register-unit-retry.log",
   "named_register_kvm_raw": "results/asm/named-register-kvm-corrected",
-  "named_register_report": "experiments/p-compiler/c5-named-registers/analysis.md"
+  "named_register_report": "experiments/p-compiler/c5-named-registers/analysis.md",
+  "non_gpr_clobber_rule": "Validate native non-GPR clobbers through the existing x86 MC register parser. Keep GPR effects under their existing allocation mapping, including aliases. Mark empty architectural clobbers without promoting ordinary compiler barriers. No production context helper or synthetic SIMD save.",
+  "non_gpr_clobber_before": "results/asm/non-gpr-clobber-before.json",
+  "non_gpr_clobber_native": "results/asm/non-gpr-clobber-native-final.json",
+  "non_gpr_clobber_build": "results/asm/non-gpr-clobber-patch-build.log",
+  "non_gpr_clobber_unit": "results/asm/non-gpr-clobber-patch-unit.log",
+  "non_gpr_clobber_kvm": "results/asm/non-gpr-clobber-patch-kvm",
+  "non_gpr_clobber_test_context": "Native and trusted JIT run inside Linux kernel_fpu_begin/end in the test harness. Baseline SSE executes; other non-GPR families receive object checks only. Vector/floating-point SSA operands remain a backend limit."
 }

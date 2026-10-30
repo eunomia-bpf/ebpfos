@@ -7,6 +7,7 @@
 #include <linux/uaccess.h>
 #include <linux/vmalloc.h>
 #include <linux/objtool.h>
+#include <asm/fpu/api.h>
 #include "fixtures/inlineasm_cases.h"
 
 /* The source control deliberately writes SP and BP back through register
@@ -51,12 +52,17 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 		{(unsigned long)fault_area + PAGE_SIZE, request.input ^ 0x55}, 7};
 	compiled = native;
 	migrate_disable();
+	/* Test context for the original source's vector operations, shared by
+	 * the native oracle and JIT invocation. This is not a program adapter.
+	 */
+	kernel_fpu_begin();
 	request.native = (u32)cases[index].function(&native);
 	asm volatile("pushfq; popq %0" : "=r"(before));
 	asm volatile("" : "+r"(rb), "+r"(r12), "+r"(r13), "+r"(r14), "+r"(r15));
 	request.actual = bpf_prog_run(program, &compiled);
 	asm volatile("" : "+r"(rb), "+r"(r12), "+r"(r13), "+r"(r14), "+r"(r15));
 	asm volatile("pushfq; popq %0" : "=r"(after));
+	kernel_fpu_end();
 	request.registers_match = rb == 0x1111222233334444UL && r12 == 0x123456789abcdef0UL &&
 		r13 == 0x2222333344445555UL && r14 == 0x3333444455556666UL && r15 == 0x4444555566667777UL;
 	request.irq_match = !((before ^ after) & 512);

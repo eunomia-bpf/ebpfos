@@ -21,11 +21,14 @@ inline void markNativeSequenceInputs(llvm::Module &module) {
     // An empty statement can still read an architectural register, notably
     // Linux's current stack pointer. Empty compiler barriers need no bytes.
     for (const auto &constraint : assembly->ParseConstraints()) {
-      if (constraint.Type == InlineAsm::isClobber) continue;
       auto architectural = [&](const InlineAsm::ConstraintCodeVector &codes) {
         for (StringRef code : codes) {
           if (!code.starts_with("{") || !code.ends_with("}")) continue;
           StringRef name = code.drop_front().drop_back();
+          if (constraint.Type == InlineAsm::isClobber &&
+              (name == "memory" || name == "flags" || name == "cc" ||
+               name == "dirflag" || name == "fpsr"))
+            continue;
           unsigned number;
           StringRef numeric = name;
           if (numeric.consume_front("r") && !numeric.getAsInteger(10, number) && number < 8)

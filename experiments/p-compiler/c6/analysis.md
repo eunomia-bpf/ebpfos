@@ -75,6 +75,19 @@ relations, low-word reads and full-width self writes pass the shared KVM
 comparison. The [named-register PoC](../c5-named-registers/analysis.md) records
 the native source scope, corrected objtool test annotation and remaining limits.
 
+Non-GPR clobber declarations now go to the same upstream x86 MC register parser
+that assembles the statement. The BPF backend has no values allocated in those
+registers, so it retains the source bytes without manufacturing a BPF register
+binding or a save operation. General-register aliases still produce their
+ordinary allocation effects, including mixed-case aliases. Empty statements
+with architectural clobbers take this path; ordinary empty compiler barriers
+stay ordinary BPF. Unknown native register names remain real compiler failures.
+
+The shared C vector control loads a full-width integer, performs packed
+arithmetic in XMM0 and stores both words. The native oracle and JIT invocation
+run inside Linux's FPU context helpers in the test harness. Those helpers are
+test setup; no helper is added to a compiled program or its production caller.
+
 Expected native-assembly rejections now use LLVM normal fatal-error reporting.
 The existing codegen driver retains their full diagnostic and returns its
 body-emission status to the shared emitter. The caller removes partial
@@ -101,6 +114,8 @@ without requiring a symbol table. This rule covers native and compiled inputs.
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| Non-GPR native clobbers, Intel/AT&T bytes, mixed-case GPR effects and empty barrier classification | Pass | `results/asm/non-gpr-clobber-patch-unit.log` |
+| Packed native vector arithmetic and full-width memory stores, with source FPU context supplied by the test harness | Match; saved registers, IRQ and unload pass | `results/asm/non-gpr-clobber-patch-kvm/run/` |
 | Native named stack/frame registers, assembly relations and full-width self writes | Match; memory, saved registers, IRQ and unload pass | `results/asm/named-register-kvm-corrected/run/` |
 | Old backend and coordinated constraints | Actual backend rejection reproduced | `results/asm/before-constraints.log` |
 | Old empty-register-alternative input | Actual register-allocation failure reproduced | `results/asm/empty-columns-before.log` |
@@ -173,13 +188,31 @@ native control also hit Clang's high-byte/REX encoding error, retained in
 
 ## Limits
 
+The old backend rejects a native-accepted XMM clobber; the retained empty
+clobber probe emits ordinary BPF without a native record
+(`non-gpr-clobber-before.json`). Native C vector/MMX and contiguous x87 clobber
+groups are accepted with the kernel's disabled-floating-point compiler flags
+(`non-gpr-clobber-native-groups.json`). Earlier probes containing segment
+clobbers, a non-contiguous x87 group or the C spelling `st(0)` fail in native
+Clang and receive no gain or execution credit. The first parser integration
+also mistook MC's implicit end-of-statement token for trailing input; the
+corrected parser consumes it before testing for the end of the register name.
+Its failed unit and diagnostic logs remain under `non-gpr-clobber-unit.log`
+and `non-gpr-clobber-debug.log`. The saved patch rebuild, focused object checks
+and final real KVM comparison pass.
+
 These are bounded fixture comparisons against native C, not a proof of arbitrary
 assembly, concurrent ordering, whole-function closures or whole-image coverage.
 The program bodies are trusted eBPF. MEASURE alone measures the configured image;
 this report makes no coverage claim.
 
-The backend still diagnoses operand forms outside its integer register ABI,
-including vector and floating-point register classes. LLVM decides whether it
+The backend still diagnoses SSA operands outside its integer register ABI,
+including values requiring vector and floating-point register classes.
+Non-GPR clobber declarations need no such values and now use native MC.
+Only baseline SSE instructions execute in the focused vector control; the
+other native clobber families receive object checks, not instruction execution
+credit. The source's FPU context discipline remains required, as in native
+Linux; the compiler adds no context helper. LLVM decides whether it
 can assign a register group; the native accumulator pair has its architectural
 RAX/RDX shape. The focused wide controls use native-accepted 128-bit integers.
 A larger `_BitInt(256)` C probe was rejected by native Clang itself and receives
@@ -210,6 +243,8 @@ The subsequent fixed high-byte alias rule passes focused object controls and
 the complete corrected comparison in `results/asm/fixed-high-kvm-reuse/`.
 Wide integer bindings and ordered accumulator pairs pass focused object controls
 and the rebuilt-patch native comparison in `results/asm/wide-pair-patch-kvm/`.
+Native non-GPR clobbers pass the saved patch rebuild and object controls plus
+the real vector/memory comparison in `results/asm/non-gpr-clobber-patch-kvm/`.
 The [backend-outcome PoC](../c5-backend-outcomes/analysis.md) also records the
 repaired ordinary rejection of unsupported custom operations.
 

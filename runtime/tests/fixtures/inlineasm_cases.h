@@ -11,7 +11,7 @@ extern struct static_key_false inlineasm_codegen_key;
 	X(binding) X(register_map) X(scratch_goto) X(flag_goto) X(memory_high) X(atomic) \
 	X(barrier) X(irq) X(cpuid) X(msr) X(static_key) X(alternative) X(sections) X(exception) \
 	X(constraint_columns) X(high_byte) X(legacy_registers) X(accumulator_choice) X(fixed_high_aliases) \
-	X(wide_accumulator_pair) X(wide_pair_goto) X(wide_register_group) X(named_registers)
+	X(wide_accumulator_pair) X(wide_pair_goto) X(wide_register_group) X(named_registers) X(vector_clobber)
 #define INLINEASM_DECLARE(name) unsigned long inlineasm_case_##name(void *context);
 INLINEASM_CASE_LIST(INLINEASM_DECLARE)
 #undef INLINEASM_DECLARE
@@ -21,6 +21,17 @@ register unsigned long inlineasm_native_sp asm("rsp");
 register unsigned long inlineasm_native_fp asm("rbp");
 register unsigned int inlineasm_native_esp asm("esp");
 register unsigned int inlineasm_native_ebp asm("ebp");
+
+INLINEASM_FN inlineasm_case_vector_clobber(void *context)
+{
+	struct inlineasm_input *input = context;
+	unsigned long value = input->value ^ 0xfedcba9876543211UL;
+	asm volatile("movq %1,%%xmm0; punpcklqdq %%xmm0,%%xmm0; "
+		"paddq %%xmm0,%%xmm0; movdqu %%xmm0,%0"
+		: "=m"(input->words) : "r"(value) : "xmm0");
+	asm volatile("" : : : "xmm0");
+	return input->words[0] ^ (input->words[1] + input->value);
+}
 
 INLINEASM_FN inlineasm_case_named_registers(void *context)
 {

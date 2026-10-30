@@ -75,6 +75,12 @@ captured on every exit, including taken asm goto edges. Memory operands retain
 their selected displacement, including x86's `H` next-word modifier. Unsupported
 constraints or assembler forms produce the backend's actual diagnostic.
 
+Native non-GPR clobber names use that same x86 MC register parser. BPF has no
+values allocated in those registers, so their bytes need no GPR binding or
+synthetic save. Empty architectural clobbers also take the native route;
+ordinary empty compiler barriers retain their existing form. Source FPU and
+machine-state context obligations remain the same as in native code.
+
 Coordinated constraint alternatives select one column for the whole statement,
 using the actual immediate ranges and register or memory operands. The scalar `A`, `Q` and
 `R` constraints use LLVM register classes for the mapped accumulator choices,

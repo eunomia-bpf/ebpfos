@@ -93,7 +93,7 @@
 
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
-@@ -0,0 +1,646 @@
+@@ -0,0 +1,670 @@
 +//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
 +// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -138,6 +138,7 @@
 +// Native architectural register numbers, in x86 encoding order.
 +int nativeRegister(StringRef Name) {
 +  Name.consume_front("{"); Name.consume_back("}");
++  std::string Lower=Name.lower();Name=Lower;
 +  static const char *Names[][5] = {
 +    {"rax","eax","ax","al","ah"}, {"rcx","ecx","cx","cl","ch"},
 +    {"rdx","edx","dx","dl","dh"}, {"rbx","ebx","bx","bl","bh"},
@@ -153,7 +154,8 @@
 +  return -1;
 +}
 +bool highByteRegister(StringRef Name) {
-+  return Name=="{ah}" || Name=="{bh}" || Name=="{ch}" || Name=="{dh}";
++  return Name.equals_insensitive("{ah}") || Name.equals_insensitive("{bh}") ||
++         Name.equals_insensitive("{ch}") || Name.equals_insensitive("{dh}");
 +}
 +int bpfRegister(unsigned Native) {
 +  static const int Map[] = {0,4,3,6,11,10,2,1,5,12,-1,-1,-1,7,8,9};
@@ -271,7 +273,7 @@
 +             std::array<AllocaInst *,4> &HighStorage) {
 +  auto Constraints=Asm.ParseConstraints();
 +  selectAlternatives(Constraints,Call);
-+  json::Array Widths, Properties, PhysicalOperands;
++  json::Array Widths, Properties, PhysicalOperands, NativeClobbers;
 +  std::string NewConstraints, Clobbers, Suffix;
 +  unsigned Argument=0, Output=0, Operand=0, PhysicalClobbers=0, Scratch=0;
 +  unsigned HighRegisters=0, FixedOutputs=0;
@@ -293,7 +295,12 @@
 +        Flags|=4; continue;
 +      }
 +      int N=nativeRegister(Code);
-+      if (N<0) fail("unsupported clobber "+Code);
++      if (N<0) {
++        // BPF has no live vector, x87 or segment-register values to spill.
++        // Let the x86 MC register parser decide whether this is a native
++        // register, using the same assembler context as the statement.
++        NativeClobbers.push_back(Code.str());continue;
++      }
 +      PhysicalClobbers|=1u<<N;
 +      int Reg=bpfRegister(N);
 +      if (Reg<0) {Scratch|=1u<<N;continue;}
@@ -401,6 +408,7 @@
 +      {"physical",std::move(PhysicalOperands)}, {"flags",Flags},
 +      {"high_slots",std::move(HighSlots)},
 +      {"clobbers",PhysicalClobbers}, {"scratch",Scratch},
++      {"native_clobbers",std::move(NativeClobbers)},
 +      {"intel",Asm.getDialect()==InlineAsm::AD_Intel}, {"epilogue",Suffix}};
 +  std::string Text;raw_string_ostream OS(Text);
 +  OS<<Prefix<<json::Value(std::move(Metadata))<<'\n'<<Asm.getAsmString();
@@ -454,7 +462,7 @@
 +  if (Current>=0) fail("unterminated inline-assembly variant");
 +  return Result;
 +}
-+SmallVector<char,256> assemble(StringRef Text) {
++SmallVector<char,256> assemble(StringRef Text, const json::Array &Clobbers) {
 +  // Link only the installed upstream x86 MC libraries, not its code generator.
 +#ifndef LLVM_BPF_NATIVE_X86
 +  fail("this LLVM build does not include the x86 MC assembler");
@@ -478,6 +486,22 @@
 +  std::unique_ptr<MCCodeEmitter> Emitter(T->createMCCodeEmitter(*Opcodes,Context));
 +  std::unique_ptr<MCStreamer> Streamer(T->createMCObjectStreamer(TT,Context,
 +      std::move(Backend),std::move(Writer),std::move(Emitter),*Subtarget,false,false,false));
++  for (const auto &Clobber:Clobbers) {
++    auto Code=Clobber.getAsString();
++    if (!Code || !Code->starts_with("{") || !Code->ends_with("}"))
++      fail("invalid native clobber description");
++    SourceMgr RegisterSource;
++    RegisterSource.AddNewSourceBuffer(MemoryBuffer::getMemBufferCopy(
++        "%"+Code->drop_front().drop_back().str(),"native-clobber"),SMLoc());
++    std::unique_ptr<MCAsmParser> Check(createMCAsmParser(RegisterSource,Context,*Streamer,*Assembly));
++    std::unique_ptr<MCTargetAsmParser> RegisterParser(T->createMCAsmParser(*Subtarget,*Check,*Opcodes,Options));
++    Check->setTargetParser(*RegisterParser);Check->Lex();
++    MCRegister Reg;SMLoc Start,End;
++    auto Status=RegisterParser->tryParseRegister(Reg,Start,End);
++    if (Check->getTok().is(AsmToken::EndOfStatement)) Check->Lex();
++    if (!Status.isSuccess() || !Check->getTok().is(AsmToken::Eof))
++      fail("unsupported clobber "+*Code);
++  }
 +  std::unique_ptr<MCAsmParser> Parser(createMCAsmParser(Source,Context,*Streamer,*Assembly));
 +  std::unique_ptr<MCTargetAsmParser> TargetParser(T->createMCAsmParser(*Subtarget,*Parser,*Opcodes,Options));
 +  Parser->setTargetParser(*TargetParser);
@@ -710,7 +734,7 @@
 +    }
 +    Body+=".Lbpf_native_end:\n";
 +  }
-+  auto Native=assemble(Body);
++  auto Native=assemble(Body,*Meta.getArray("native_clobbers"));
 +  unsigned BindingOff=64,TargetOff=BindingOff+Bindings.size()*8;
 +  unsigned ElfOff=TargetOff+Gotos.size()*8,Size=alignTo(ElfOff+Native.size(),8);
 +  auto &S=*AP.OutStreamer;auto &C=AP.OutContext;

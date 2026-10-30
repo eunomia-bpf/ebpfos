@@ -13,6 +13,8 @@ HEADER = struct.Struct('<IIHH7I4H4I')
 @pytest.mark.parametrize('declarations, result_type, body, expected', [
     ('', 'i64', 'call void asm sideeffect ".error \\22intentional native assembler rejection\\22", ""()\n ret i64 0',
      'intentional native assembler rejection'),
+    ('', 'i64', 'call void asm sideeffect "nop", "~{not_a_native_register}"()\n ret i64 0',
+     'unsupported clobber {not_a_native_register}'),
     ('declare ptr @llvm.frameaddress.p0(i32 immarg)', 'ptr',
      '%frame = call ptr @llvm.frameaddress.p0(i32 1)\n ret ptr %frame',
      'unimplemented opcode:'),
@@ -146,8 +148,17 @@ def test_backend_native_sequences(tmp_path):
                          'fixed_high_registers_intel',
                          'accumulator_choice64', 'accumulator_choice32',
                          'accumulator_pair_low', 'accumulator_pair_high',
-                         'accumulator_pair_input', 'wide_general_registers'}
+                         'accumulator_pair_input', 'wide_general_registers',
+                         'native_non_gpr_clobbers', 'native_non_gpr_clobbers_intel',
+                         'empty_native_clobbers'}
     text = lambda name: rows[name]['sections']['.text'].data
+    assert text('native_non_gpr_clobbers') == bytes.fromhex('660fefc0')
+    assert text('native_non_gpr_clobbers_intel') == text('native_non_gpr_clobbers')
+    assert rows['native_non_gpr_clobbers']['header'][11:15] == (0, 0, 0, 0)
+    assert text('empty_native_clobbers') == b''
+    assert rows['empty_native_clobbers']['header'][11:15] == (0, 1, 1, 0)
+    assert 'empty_compiler_barrier' not in rows
+    assert ordinary['empty_compiler_barrier'] == [(0xb7, 0, 0, 42), (0x95, 0, 0, 0)]
     for name in ('constraint_column_register', 'constraint_column_range'):
         # An invalid immediate in the first column selects the second column
         # for the output too: x86 DX is BPF R3, not the first column's AX/R0.

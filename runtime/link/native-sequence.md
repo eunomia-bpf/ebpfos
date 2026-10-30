@@ -57,6 +57,11 @@ RSP retain the surrounding function's frame and stack on every exit.
 Compiler output adaptation, including flag outputs, finishes on every exit
 before the JIT restores its scratch registers.
 
+Native non-GPR clobbers are checked by the same x86 MC register parser as the
+statement. They have no GPR mask bits: the BPF compiler has no values allocated
+in those registers. Their source bytes remain unchanged, and their execution
+uses the original source's FPU and machine-state context discipline.
+
 A goto target is eight bytes: `u32 ordinal, s32 delta`. The target is the
 BPF instruction at `sequence_instruction_index + 1 + delta`, in the same
 BPF code section. The embedded ELF refers to it as the undefined symbol

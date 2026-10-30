@@ -288,3 +288,20 @@ define i64 @wide_general_registers(i64 %low,i64 %high) {
  %result=xor i64 %lo,%hi
  ret i64 %result
 }
+
+define void @native_non_gpr_clobbers() {
+ call void asm sideeffect "pxor %xmm0,%xmm0", "~{xmm0},~{ymm1},~{zmm2},~{k1},~{mm0},~{st},~{st(1)}"()
+ ret void
+}
+define void @native_non_gpr_clobbers_intel() {
+ call void asm sideeffect inteldialect "pxor xmm0,xmm0", "~{xmm0},~{st},~{st(1)}"()
+ ret void
+}
+define void @empty_native_clobbers() {
+ call void asm sideeffect "", "~{xmm0},~{AX}"()
+ ret void
+}
+define i64 @empty_compiler_barrier() {
+ call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"()
+ ret i64 42
+}

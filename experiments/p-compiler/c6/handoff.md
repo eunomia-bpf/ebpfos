@@ -50,6 +50,13 @@ the corrected shared-C KVM run in `results/asm/named-register-kvm-corrected/`.
 The [named-register PoC](../c5-named-registers/analysis.md) records the native
 test's nonstandard-stack annotation and IR-only reserved-register limits.
 
+Non-GPR native clobbers now use the existing x86 MC register parser, including
+empty architectural-clobber statements; ordinary empty compiler barriers remain
+BPF. The saved patch rebuild, object controls and real packed-vector/full-memory
+comparison pass in `results/asm/non-gpr-clobber-patch-kvm/`. The test harness
+supplies Linux's FPU context for both oracles; no production helper is inserted.
+Vector/floating-point SSA operands remain a separate actual backend limit.
+
 Storage references now belong to STORAGE. After inline-assembly integration,
 COMPILER works remaining actual backend failure classes using MEASURE records;
 no storage changes, coverage run or temporary-agent STOP are part of this lane.
