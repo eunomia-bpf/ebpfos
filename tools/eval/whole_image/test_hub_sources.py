@@ -105,6 +105,63 @@ class CommittedSources(unittest.TestCase):
             cwd=self.repository, text=True)
         self.assertEqual(result.strip(), 'captured frames')
 
+    def test_expanded_package_leaves_an_earlier_capture_in_use(self):
+        old = self.root/'snapshots'/self.first
+        old.mkdir(parents=True)
+        (old/'running-input').write_text('still in use\n')
+        captured = self.capture()
+        self.assertNotEqual(captured.root, old)
+        self.assertEqual((old/'running-input').read_text(), 'still in use\n')
+        self.assertTrue((captured.root/'tools/componentizer/idioms/rule.h').is_file())
+
+    def test_committed_source_alias_keeps_its_owner_and_relative_layout(self):
+        owner = self.write('tools/componentizer/fields/owner.cpp', 'committed owner\n')
+        alias = self.repository/'tools/componentizer/idioms/alias.cpp'
+        alias.symlink_to('../fields/owner.cpp')
+        self.git('add', '--', 'tools')
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+                 'commit', '-qm', 'compiler source alias')
+        captured = self.capture()
+        owner.write_text('unfinished live owner\n')
+        frozen = captured.root/'tools/componentizer/idioms/alias.cpp'
+        self.assertTrue(frozen.is_symlink())
+        self.assertEqual(frozen.readlink(), Path('../fields/owner.cpp'))
+        self.assertEqual(frozen.read_text(), 'committed owner\n')
+        self.assertEqual(self.capture(), captured)
+
+    def test_native_backend_build_keeps_committed_driver_recipes_and_patch_inputs(self):
+        import sys
+        project = Path(__file__).resolve().parents[3]
+        for name in ('tools/compiler.py', 'tools/componentizer/driver.py'):
+            self.write(name, (project/name).read_text())
+        area = 'tools/componentizer/whole_kernel/'
+        self.write(area+'commands.json', json.dumps({'build-native-backend':
+            {'kind': 'shell', 'shell': 'sh', 'source': 'build-native-backend.sh'}}))
+        self.write(area+'build-native-backend.sh', '''compiler_command() {
+cmake -S "$(dirname "$0")/llvm_bpf" -B "$1"
+cmake --build "$1"
+}
+''')
+        self.write(area+'llvm_bpf/CMakeLists.txt', '''cmake_minimum_required(VERSION 3.20)
+project(FrozenBackend NONE)
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/upstream-files.txt" sources)
+foreach(source IN LISTS sources)
+ add_custom_target(compiler ALL COMMAND "${CMAKE_COMMAND}" -E copy
+  "${CMAKE_CURRENT_SOURCE_DIR}/${source}" "${CMAKE_BINARY_DIR}/compiler-output")
+endforeach()
+''')
+        self.write(area+'llvm_bpf/upstream-files.txt', 'native-sequences.patch\n')
+        self.write(area+'llvm_bpf/native-sequences.patch', 'committed backend rule\n')
+        self.git('add', '--', 'tools')
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+                 'commit', '-qm', 'native backend recipe')
+        captured = self.capture()
+        self.write(area+'llvm_bpf/native-sequences.patch', 'unfinished live backend rule\n')
+        output = self.root/'native-backend'
+        subprocess.run([sys.executable, captured.root/'tools/compiler.py',
+                        'whole-kernel', 'build-native-backend', output], check=True)
+        self.assertEqual((output/'compiler-output').read_text(), 'committed backend rule\n')
+
     def test_two_revisions_keep_their_sources_and_do_not_overwrite_mutated_private_input(self):
         old = self.capture()
         self.write('tools/componentizer/idioms/rule.h', 'new committed rule\n')

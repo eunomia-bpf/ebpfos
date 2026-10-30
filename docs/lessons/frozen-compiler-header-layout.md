@@ -2,6 +2,18 @@
 
 The [RT operations-table execution and CSVs](../../experiments/rt-linking/component-tables-execution-20261028/analysis.md) repeat stale SDK object reuse: copying libbpf source with preserved timestamps leaves a newer cached object unchanged, and the native descriptor load returns EINVAL. A fresh output directory passes the same 72 KVM checks; component-library builds now force the upstream libbpf rebuild. The private module SDK also must match the image release exactly: an unwanted LOCALVERSION plus suffix caused an initial vermagic refusal. Both failures remain raw.
 
+IMAGE's [rung-1 startup integration](../../experiments/aot/a3d/rung1/startup-source/analysis.md)
+repeats the partial capture trap at the native backend recipe. Capturing C++
+without its CLI, command manifest, shell recipe, CMake inputs and patches cannot
+rebuild a coherent upstream target while the live compiler changes. The shared
+source capture now retains those committed inputs and matching fixtures, with
+relative aliases pointing to their captured owners. Expanded captures use a
+new cache directory so earlier consumers keep their inputs. Retire CMake's old
+configure metadata when switching its source directory; retain downloaded LLVM
+sources. Focused host controls and the matching native/JIT KVM value comparisons
+pass. The minimal guest still cannot unload modules; that cleanup limit remains
+explicit in the report.
+
 The [P callx experiment and CSVs](../../experiments/p-callx-20261027/analysis.md) repeats the mixed-source trap in a kernel build: copying the current verifier into the older frozen image source introduces a helper absent from that image's headers. Restore the frozen file and apply only the measured callx patch; do not copy unrelated current source into the export. The same build and fixture modules require the image's pahole 1.31, not the host's 1.25. The mixed-header and pahole failures remain raw and precede the corrected KVM runs.
 
 The [RT native component-object run and CSVs](../../experiments/rt-linking/component-native-20261027/analysis.md) use a native-only snapshot to exclude the separately pending operations-map changes. Copying the command and pipeline without the same-pin tools/kvm_guest package makes the CLI-list host control fail to import; the other twelve controls pass. Retaining the complete guest Python package restores all thirteen. Both runtime source modules are built against the matching old image's committed headers, vmlinux BTF, Module.symvers and recorded pahole rather than the concurrently rebuilt shared output. The setup failure stays raw and is separate from the source checker's actual entry-attribute refusal.

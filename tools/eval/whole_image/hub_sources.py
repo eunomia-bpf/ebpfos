@@ -12,11 +12,11 @@ import subprocess
 import tempfile
 
 
-PREFIXES = ('tools/componentizer', 'tools/componentizer/btf',
+PREFIXES = ('tools/compiler.py', 'tools/componentizer', 'tools/componentizer/btf',
             'tools/eval', 'experiments/wk-whole-kernel', 'experiments/p-asm-files',
-            'tools/kvm_guest', 'tools/kvm_guest.py', 'runtime/link', 'tools/aot')
+            'tools/kvm_guest', 'tools/kvm_guest.py', 'runtime/link', 'runtime/tests', 'tools/aot')
 SOURCE_SUFFIXES = {'.c', '.cc', '.cpp', '.h', '.inc', '.def'}
-SOURCE_DATA = frozenset()
+SOURCE_DATA = frozenset({'tools/compiler.py'})
 # These are execution/pass inputs, not inputs to compiling the host tools.
 # Compiler/shared LLVM, libbpf, argv, source/header and library bytes remain.
 HOST_BUILD_UNCONSUMED = frozenset({'image', 'btf', 'ir', 'source_btf',
@@ -51,6 +51,9 @@ def snapshot(repository, revision='HEAD', store=None):
                     str(revision) + '^{commit}').decode().strip()
     store = Path(store) if store is not None else repository / '.build/wk-hub-source'
     store.mkdir(parents=True, exist_ok=True)
+    # Leave earlier, smaller source captures intact for active consumers.
+    store = store / 'compiler-package-v2'
+    store.mkdir(parents=True, exist_ok=True)
     target = store / revision
     entries = []
     tree = _git(repository, 'ls-tree', '-rz', revision, '--', *PREFIXES)
@@ -60,14 +63,24 @@ def snapshot(repository, revision='HEAD', store=None):
         metadata, name = record.split(b'\t', 1)
         name = name.decode()
         path = Path(name)
-        if name not in SOURCE_DATA and path.suffix not in SOURCE_SUFFIXES and not (
-                path.suffix == '.py' and (name.startswith(('experiments/', 'tools/eval/', 'runtime/link/', 'tools/aot/')) or
-                                         name == 'tools/kvm_guest.py' or name.startswith('tools/kvm_guest/'))):
+        compiler_area = name.startswith('tools/componentizer/')
+        # The upstream target builder is part of the compiler. Its dispatcher,
+        # command manifests, shell recipe and patches must share the captured
+        # source revision instead of borrowing unfinished live build inputs.
+        recipe = compiler_area and (metadata.split()[0] == b'120000' or
+            path.suffix in {'.sh', '.patch', '.cmake', '.ll'} or
+            path.name in {'commands.json', 'CMakeLists.txt', 'upstream-files.txt'})
+        python_input = path.suffix == '.py' and (compiler_area or name.startswith(
+            ('experiments/', 'tools/eval/', 'runtime/link/', 'runtime/tests/',
+             'tools/aot/', 'tools/kvm_guest/')) or name == 'tools/kvm_guest.py')
+        fixture = name.startswith('runtime/tests/') and path.suffix == '.ll'
+        if not (name in SOURCE_DATA or path.suffix in SOURCE_SUFFIXES or
+                recipe or python_input or fixture):
             continue
-        if metadata.split()[0] not in (b'100644', b'100755'):
-            raise ValueError('compiler snapshot requires regular committed sources: ' + name)
+        if metadata.split()[0] not in (b'100644', b'100755', b'120000'):
+            raise ValueError('unsupported committed compiler source kind: ' + name)
         mode, _, blob = metadata.split()
-        entries.append((name, int(mode, 8) & 0o777, blob))
+        entries.append((name, int(mode, 8), blob))
     if not entries:
         raise ValueError('commit contains no compiler source inputs')
     # Read the Git blobs directly: archive export-subst/export-ignore attributes
@@ -75,6 +88,12 @@ def snapshot(repository, revision='HEAD', store=None):
     blobs = _git(repository, 'cat-file', '--batch',
                  input_bytes=b''.join(blob + b'\n' for _, _, blob in entries))
     names = [name for name, _, _ in entries]
+    def same_input(current, expected):
+        if current.is_symlink() != expected.is_symlink():
+            return False
+        if expected.is_symlink():
+            return current.readlink() == expected.readlink()
+        return current.is_file() and current.read_bytes() == expected.read_bytes()
     with tempfile.TemporaryDirectory(prefix='.capture-', dir=store) as temporary:
         private = Path(temporary)
         offset = 0
@@ -87,15 +106,20 @@ def snapshot(repository, revision='HEAD', store=None):
             size = int(size)
             path = private / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(blobs[offset:offset + size])
-            path.chmod(mode)
+            data = blobs[offset:offset + size]
+            if mode == 0o120000:
+                # Preserve the source alias and its relative include layout;
+                # do not follow the live worktree or duplicate its owner.
+                path.symlink_to(data.decode())
+            else:
+                path.write_bytes(data)
+                path.chmod(mode & 0o777)
             offset += size + 1
         if target.exists():
             # Do not replace a snapshot another controller may be consuming.
             for name in names:
                 current = target / name
-                if current.is_symlink() or not current.is_file() or (
-                        current.read_bytes() != (private / name).read_bytes()):
+                if not same_input(current, private / name):
                     raise ValueError('existing compiler snapshot differs: ' + str(current))
         else:
             try:
@@ -106,8 +130,7 @@ def snapshot(repository, revision='HEAD', store=None):
                     raise
                 for name in names:
                     current = target / name
-                    if current.is_symlink() or not current.is_file() or (
-                            current.read_bytes() != (private / name).read_bytes()):
+                    if not same_input(current, private / name):
                         raise ValueError('concurrent compiler snapshot differs: ' + str(current))
     kernel = target / 'kernel'
     expected = repository / 'kernel'

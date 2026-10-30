@@ -58,6 +58,7 @@ the normal verifier rejection and live-attachment requirements.
 | Build-only source context | Normal verifier rejects the missing target; trusted JIT emits in the native context; live attachment still needs a target |
 | Retained-native relink | Cached frontend inputs stay unused; objtool, BTF, kallsyms and boot-image generation complete; KVM matches native |
 | Committed x87 operand support | Unit controls and native/JIT value, memory, register and stack-state comparisons pass; module unloading remains unavailable |
+| Committed backend build inputs | Existing source capture retains the complete build recipe and aliases; matching backend unit and KVM value comparisons pass |
 
 The first startup AOT image reset before Linux printed output. An older saved
 exporter had erased source-symbol relocation identity; rebuilding the current
@@ -182,6 +183,20 @@ the output retains the original ELF function. The initial real attempt
 exposed Kbuild's recursive Make behavior and was stopped with its log kept.
 The corrected relink runs the normal final stages without recompiling the
 unused kernel C objects. Its startup AOT image still matches native in KVM.
+
+The shared committed-source capture also includes the native backend's CLI,
+command manifests, shell and CMake recipes, patches and matching execution
+fixtures. Relative source aliases retain their original layout and refer to
+captured owners, without reading unfinished live files. An expanded cache
+location leaves earlier captures intact. Host controls exercise the captured
+CLI through a real CMake build after the live patch changes, and preserve a
+relative alias after its live owner changes. The actual backend is rebuilt
+from commit `b1fd5b959018956552945c1ae4ed27236ef6ee47` with the existing upstream
+LLVM recipe. Its matching unit fixtures pass. The same revision's C fixture
+runs in the minimal native guest: module insertion and the upstream JIT checker
+succeed, including aligned frames, while value, memory, register and interrupt
+observations agree with native. Module removal remains unavailable, so the
+harness records that cleanup failure and supplies no lifecycle claim.
 
 ## Limits
 

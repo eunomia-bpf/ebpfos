@@ -38,3 +38,8 @@ retained_link_before,fail: GNU Make control visits unused native archives,result
 retained_link_unit,pass: real recursive Make retains original ELF without unused archives objects or frontend work,results/rung1-minimal/retained-link-unit.log
 retained_link_initial,interrupted: Kbuild re-exec dropped non-inherited options and rebuilt unused objects,results/rung1-minimal/retained-link-startup-initial.log
 retained_link_boot,pass: normal final Kbuild stages complete and native/AOT BusyBox and virtio outputs match,results/rung1-minimal/retained-link-native-aot
+committed_backend_package,pass: captured CLI and real CMake recipe ignore live patch changes; aliases retain captured owners,results/rung1-minimal/committed-backend-package-unit.log
+committed_backend_build,pass: canonical upstream LLVM recipe from committed b1fd5b9590 inputs,results/rung1-minimal/committed-backend-build-frozen.log
+committed_backend_unit,pass: matching committed native-sequence unit fixtures,results/rung1-minimal/committed-backend-native-units.log
+committed_backend_kvm,pass: insertion and JIT checker agree with native values memory registers IRQ and aligned frames,results/rung1-minimal/committed-backend-minimal-kvm
+committed_backend_cleanup,unavailable: CONFIG_MODULE_UNLOAD is disabled,results/rung1-minimal/committed-backend-minimal-kvm/run/unload.stderr.gz

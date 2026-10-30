@@ -2683,7 +2683,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | hint_triage.py | [tools/eval/whole_image/hint_triage.py](../tools/eval/whole_image/hint_triage.py) | Classify saved open-census stops; never assert facts or issue verifier loads. |
 | hub_board.py | [tools/eval/whole_image/hub_board.py](../tools/eval/whole_image/hub_board.py) | Keep scoped hub measurements beside, and distinct from, full-run totals. |
 | hub_checks.py | [tools/eval/whole_image/hub_checks.py](../tools/eval/whole_image/hub_checks.py) | Scoped, pushed-rule hub feedback; the separate full watcher stays running. |
-| hub_sources.py | [tools/eval/whole_image/hub_sources.py](../tools/eval/whole_image/hub_sources.py) | Build scoped compiler tools from committed sources using existing P9 recipes. |
+| hub_sources.py | [tools/eval/whole_image/hub_sources.py](../tools/eval/whole_image/hub_sources.py) | Capture committed compiler sources, native backend recipes, aliases and matching fixtures; build with the existing recipes. |
 | image_tiers.py | [tools/eval/whole_image/image_tiers.py](../tools/eval/whole_image/image_tiers.py) | Prepare a verifier-first image transaction in bounded component batches. |
 | image_workloads.py | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) | Run native, AOT, entry-linked and baseline workload arms through one per-cycle comparison and timing loop. |
 | kernel_comparison.py | [tools/eval/whole_image/kernel_comparison.py](../tools/eval/whole_image/kernel_comparison.py) | Join audited stock/L1 measurements without reusing image-local bindings. |
