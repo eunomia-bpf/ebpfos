@@ -180,6 +180,97 @@ static const char *profile_storage(const struct btf *btf,unsigned variable,unsig
  }
  return NULL;
 }
+static void section_observe(int fd,long left,long right)
+{
+ check("section_left",ioctl(fd,0x410,0)==left);
+ check("section_right",ioctl(fd,0x411,0)==right);
+}
+static void section_storage(void)
+{
+ int original=object();section_observe(original,37,37);
+ check("section_no_patchable_entry",ioctl(original,0x403,0)==0);
+ struct rt_component_version *v=version("/first.o","v_ops_step",NULL,"operations_entry_fixture");
+ int program=rt_component_version_program(v,0);
+ struct bpf_prog_info info={};unsigned length=sizeof(info);
+ check("section_program_info",!bpf_prog_get_info_by_fd(program,&info,&length));
+ check("section_program_verified",info.tier==BPF_PROG_TIER_VERIFIED);
+ struct btf *base=btf__load_vmlinux_btf(),*types=NULL;
+ check("section_base_btf",!libbpf_get_error(base));
+ int source=rt_btf_source_open("operations_entry_fixture",base,&types);
+ check("section_module_btf",source>0&&types);
+ check("section_cgroups",!mount("cgroup2","/sys/fs/cgroup","cgroup2",0,NULL));
+ check("section_group",!mkdir("/sys/fs/cgroup/sections",0755));
+ check("section_peer_group",!mkdir("/sys/fs/cgroup/section-peer",0755));
+ group("/sys/fs/cgroup/sections/cgroup.procs");
+ int scope=open("/sys/fs/cgroup/sections",O_RDONLY|O_DIRECTORY);check("section_scope",scope>=0);
+ int left_seen=0,right_seen=0;
+ struct section_choice {int fd;bool left;};
+ struct section_choice *choices=NULL;size_t choice_count=0;
+ for(unsigned id=1;id<btf__type_cnt(types);++id) {
+  const struct btf_type *section=btf__type_by_id(types,id);
+  if(!btf_is_datasec(section)||strcmp(btf__name_by_offset(types,section->name_off),".binding_methods"))continue;
+  const struct btf_var_secinfo *vars=btf_var_secinfos(section);
+  for(unsigned i=0;i<btf_vlen(section);++i) {
+   const struct btf_type *var=btf__type_by_id(types,vars[i].type);
+   check("section_only_duplicate_names",btf_is_var(var)&&!strcmp(btf__name_by_offset(types,var->name_off),"methods"));
+   unsigned type=btf__resolve_type(types,var->type);long long bytes=btf__resolve_size(types,type);
+   int map=rt_operations_map_create(source,type,vars[i].type,bytes,"section_table");
+   check("section_without_symbol_anchor",map>=0);
+   struct rt_btf_method method={.fd=program};
+   check("section_method",!rt_btf_method_slot(types,type,"step",&method.offset,NULL));
+   check("section_populate",!rt_btf_operations_populate(map,bytes,&method,1));
+   struct bpf_kernel_rule_version selected={.operations_count=1,.operations_fds=(uintptr_t)&map};
+   int link=rt_cgroup_rule_create(scope,&selected,1,NULL,0);check("section_publication",link>=0);
+   long left=ioctl(original,0x410,0),right=ioctl(original,0x411,0);
+   check("section_independent_storage",(left==337&&right==37)||(left==37&&right==337));
+   left_seen|=left==337;right_seen|=right==337;
+   struct section_choice *grown=reallocarray(choices,choice_count+1,sizeof(*choices));
+   check("section_choices",!!grown);choices=grown;
+   choices[choice_count++]=(struct section_choice){map,left==337};
+   pid_t peer=fork();check("section_peer",peer>=0);
+   if(!peer) {
+    group("/sys/fs/cgroup/section-peer/cgroup.procs");section_observe(original,37,37);
+    fclose(checks);_exit(0);
+   }
+   int status;check("section_peer_exit",waitpid(peer,&status,0)==peer&&WIFEXITED(status)&&!WEXITSTATUS(status));
+   check("section_detach",!bpf_link_detach(link));close(link);section_observe(original,37,37);
+  }
+ }
+ check("section_distinct_variables",left_seen&&right_seen);
+ int left_map=-1,right_map=-1;
+ for(size_t i=0;i<choice_count;++i) {
+  if(choices[i].left)left_map=choices[i].fd;else right_map=choices[i].fd;
+ }
+ int peer_scope=open("/sys/fs/cgroup/section-peer",O_RDONLY|O_DIRECTORY);check("section_peer_scope",peer_scope>=0);
+ struct bpf_kernel_rule_version left_rule={.operations_count=1,.operations_fds=(uintptr_t)&left_map};
+ struct bpf_kernel_rule_version right_rule={.operations_count=1,.operations_fds=(uintptr_t)&right_map};
+ int left_link=rt_cgroup_rule_create(scope,&left_rule,1,NULL,0);
+ int right_link=rt_cgroup_rule_create(peer_scope,&right_rule,1,NULL,0);
+ check("section_simultaneous_rules",left_link>=0&&right_link>=0);section_observe(original,337,37);
+ for(unsigned phase=0;phase<2;++phase) {
+  pid_t peer=fork();check("section_other_rule_peer",peer>=0);
+  if(!peer) {
+   group("/sys/fs/cgroup/section-peer/cgroup.procs");section_observe(original,37,337);
+   fclose(checks);_exit(0);
+  }
+  int status;check("section_other_rule_survives",waitpid(peer,&status,0)==peer&&WIFEXITED(status)&&!WEXITSTATUS(status));
+  if(!phase) {
+   check("section_independent_detach",!bpf_link_detach(left_link));close(left_link);
+   section_observe(original,37,37);
+  }
+ }
+ check("section_peer_detach",!bpf_link_detach(right_link));close(right_link);close(peer_scope);
+ for(size_t i=0;i<choice_count;++i)close(choices[i].fd);free(choices);
+ pid_t publisher=fork();check("section_image_fork",publisher>=0);
+ if(!publisher) {
+  execl("/image-link","/image-link","--result","/output/section-image.json","--module","operations_entry_fixture",
+        "--cgroup","/sys/fs/cgroup/sections","/image/image.tsv","--","/controller","--section-observe",NULL);
+  _exit(127);
+ }
+ int status;check("section_image_publication",waitpid(publisher,&status,0)==publisher&&WIFEXITED(status)&&!WEXITSTATUS(status));
+ check("section_image_rollback",ioctl(original,0x410,0)==37&&ioctl(original,0x411,0)==37);
+ close(scope);close(source);btf__free(types);btf__free(base);rt_component_version_close(v);close(original);
+}
 static void storage_identity(void)
 {
  check("profile_tracefs",!mount("tracefs","/sys/kernel/tracing","tracefs",0,NULL));
@@ -279,7 +370,7 @@ int main(int argc,char **argv) {
  table_only=argc>1;
  int mapping=table_only&&!strcmp(argv[1],"--mapping-entry");
  char checks_path[PATH_MAX];
- snprintf(checks_path,sizeof(checks_path),"/output/%s",argc==5&&!strcmp(argv[1],"--observe")?argv[4]:argc==2&&!strcmp(argv[1],"--profile-observe")?"profile-image-checks.csv":"checks.csv");
+ snprintf(checks_path,sizeof(checks_path),"/output/%s",argc==5&&!strcmp(argv[1],"--observe")?argv[4]:argc==2&&!strcmp(argv[1],"--profile-observe")?"profile-image-checks.csv":argc==2&&!strcmp(argv[1],"--section-observe")?"section-image-checks.csv":"checks.csv");
  checks=fopen(checks_path,"w");if(!checks)return 1;fputs("check,passed\n",checks);
  FILE *dev=fopen("/sys/class/misc/v-operations/dev","r");unsigned major,minor;
  check("device_metadata",!!dev);check("device_numbers",fscanf(dev,"%u:%u",&major,&minor)==2);fclose(dev);
@@ -295,6 +386,10 @@ int main(int argc,char **argv) {
   int status;check("image_profile_peer_exit",waitpid(peer,&status,0)==peer&&WIFEXITED(status)&&!WEXITSTATUS(status));
   fclose(checks);return 0;
  }
+ if(argc==2&&!strcmp(argv[1],"--section-observe")) {
+  int fd=object();section_observe(fd,337,337);close(fd);fclose(checks);return 0;
+ }
+ if(argc==2&&!strcmp(argv[1],"--section-storage")) {section_storage();fclose(checks);return 0;}
  if(argc==2&&!strcmp(argv[1],"--storage-identity")) {storage_identity();fclose(checks);return 0;}
  if(argc==2&&!strcmp(argv[1],"--module-rules")) {
   const char *modules[]={"operations_entry_fixture","operations_peer_fixture"};

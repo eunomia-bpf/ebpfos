@@ -269,9 +269,16 @@ BODY loff_t v_ops_seek_v1(struct file *file, loff_t offset, int whence)
  return offset + 110;
 }
 BODY loff_t v_ops_seek_v2(struct file *file, loff_t offset, int whence) { return offset + 1110; }
+#ifdef V_OPS_STORAGE_SECTION
+extern long v_storage_left(long value),v_storage_right(long value);
+#endif
 static long command(struct file *file, unsigned int number, long tag)
 {
  struct object *object = file->private_data;
+#ifdef V_OPS_STORAGE_SECTION
+ if (number == 0x410) return v_storage_left(7);
+ if (number == 0x411) return v_storage_right(7);
+#endif
 #ifdef V_OPS_DEFERRED_HOLDER
  if (number == 0x40b) return (long)object->local_methods.work.work.func;
  if (number == 0x40c) return (long)object->local_methods.timer.function;

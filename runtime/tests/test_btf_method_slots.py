@@ -227,6 +227,9 @@ def test_native_variable_offsets_preserve_duplicate_storage_names(tmp_path):
     operations=(ROOT/'kernel/kernel/ebpfos/operations.c').read_text()
     start=operations.index('static bool operations_storage_range(')
     storage=operations[start:operations.index('static int operations_alloc_check(',start)]
+    sysfs=(ROOT/'kernel/kernel/module/sysfs.c').read_text()
+    section_start=sysfs.index('unsigned long module_section_address(')
+    section=sysfs[section_start:sysfs.index('\n}\n',section_start)+3]
     source=tmp_path/'storage.c'
     source.write_text(r'''
 #include <bpf/btf.h>
@@ -235,8 +238,26 @@ def test_native_variable_offsets_preserve_duplicate_storage_names(tmp_path):
 #include <stdbool.h>
 #include <stdint.h>
 #include <string.h>
+#include <elf.h>
 typedef unsigned u32;
-struct module {};
+#define CONFIG_MODULES 1
+#define ELF_ST_TYPE ELF64_ST_TYPE
+typedef Elf64_Sym Elf_Sym;
+struct mod_kallsyms {unsigned num_symtab;Elf_Sym *symtab;char *strtab;};
+struct attribute {const char *name;};
+struct bin_attribute {struct attribute attr;void *private;};
+struct attribute_group {const struct bin_attribute *const *bin_attrs;};
+struct module_sect_attrs {struct attribute_group grp;};
+enum mod_mem_type {MOD_TEXT,MOD_DATA,MOD_RODATA,MOD_RO_AFTER_INIT};
+struct module {struct module_sect_attrs *sect_attrs;struct mod_kallsyms *kallsyms;
+ struct {void *base;unsigned long size;} mem[4];};
+static bool within_module_mem_type(unsigned long address,struct module *module,enum mod_mem_type type)
+{return address>=(unsigned long)module->mem[type].base &&
+ address-(unsigned long)module->mem[type].base<module->mem[type].size;}
+#define rcu_read_lock() ((void)0)
+#define rcu_read_unlock() ((void)0)
+#define rcu_dereference(value) (value)
+#define kallsyms_symbol_value(symbol) ((symbol)->st_value)
 #define btf_nr_types btf__type_cnt
 #define btf_type_by_id btf__type_by_id
 #define btf_type_is_var btf_is_var
@@ -264,7 +285,7 @@ static int kallsyms_lookup_size_offset(unsigned long address,unsigned long *byte
  *offset=0;*bytes=address==0x1010?4:16;
  return address==0x1010||address==0x1020||address==0x1080||address==0x1200;
 }
-'''+lookup+storage+r'''
+'''+section+lookup+storage+r'''
 int main(void)
 {
  struct btf *btf=btf__new_empty();assert(!libbpf_get_error(btf));
@@ -288,6 +309,23 @@ int main(void)
  assert(operations_storage(btf,legacy,NULL,16)==0x1200);
  assert(!operations_storage(btf,missing,NULL,16));
  anchor_available=0;assert(!operations_storage(btf,first,NULL,16));
+ struct bin_attribute actual={{".arbitrary.native.section"},(void *)0x7000};
+ const struct bin_attribute *attributes[]={&actual,NULL};
+ struct module_sect_attrs sections={.grp={.bin_attrs=attributes}};
+ char names[]="\0same\0";
+ Elf_Sym native[]={ {.st_name=1,.st_info=STT_OBJECT,.st_value=0x7020,.st_size=16},
+                    {.st_name=1,.st_info=STT_OBJECT,.st_value=0x7080,.st_size=16} };
+ struct mod_kallsyms symbols={2,native,names};
+ struct module module={.sect_attrs=&sections,.kallsyms=&symbols,
+                       .mem={[MOD_RODATA]={.base=(void *)0x7000,.size=256}}};
+ assert(module_section_address(&module,".arbitrary.native.section")==0x7000);
+ assert(!module_section_address(&module,"missing"));
+ assert(!operations_storage_symbol(&module,"same",16));
+ assert(operations_storage(btf,first,&module,16)==0x7020);
+ assert(operations_storage(btf,second,&module,16)==0x7080);
+ assert(!operations_storage(btf,first,&module,17));
+ module.mem[MOD_RODATA].size=128;assert(!operations_storage(btf,second,&module,16));
+ module.sect_attrs=NULL;assert(!operations_storage(btf,first,&module,16));
  btf__free(btf);return 0;
 }
 ''')

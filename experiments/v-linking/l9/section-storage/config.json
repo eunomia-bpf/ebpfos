@@ -1,0 +1,46 @@
+{
+  "question": "Bind automatically discovered same-named module variables without a unique symbol anchor",
+  "kernel_base": "d8428df7919fce39dae5f30692fe12826a23a4d4",
+  "kernel": "Linux 7.1.8 compatible prepared LINK archive plus owned module section lookup changes",
+  "inputs": "/workspaces/link-inputs/section-storage",
+  "build": "/workspaces/link-inputs/build",
+  "kernel_image": "/workspaces/link-inputs/section-storage/bzImage",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3; patched upstream pahole v1.31; normal BTF normalizer, libbpf, verifier and JIT",
+  "fixture": [
+    "runtime/tests/operations_entry_fixture.c",
+    "runtime/tests/operations_storage_fixture.h",
+    "runtime/tests/operations_storage_left.c",
+    "runtime/tests/operations_storage_right.c"
+  ],
+  "fixture_flags": [
+    "V_OPS_NO_ENTRY",
+    "V_OPS_NO_OWNER",
+    "V_OPS_DYNAMIC_HOLDER",
+    "V_OPS_DEFERRED_HOLDER",
+    "V_OPS_INITIALIZER_TABLE",
+    "V_OPS_INITIALIZER_DIRECT",
+    "V_OPS_STORAGE_SECTION"
+  ],
+  "source": "runtime/tests/generated_operations.bpf.c plus the same storage fixture units; v_ops_step diagnostic scalar change",
+  "discovery": "Existing link_units reader with --components --per-view-change v_ops_step; Native ELF linked from the module for discovery; no entry padding added",
+  "compilation": "Existing compile_components with Source extraction, opt verification, shared driver and packager; changed_members=[v_ops_step]",
+  "baseline": "results/autobind-l9/section-storage-before-kvm",
+  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-storage RT_STATIC_STORAGE_ENCODER=/workspaces/link-inputs/build/native-encoder/pahole /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q runtime/tests/test_btf_method_slots.py runtime/tests/test_image_link.py runtime/tests/test_minimal_components.py tools/componentizer/native_set/test_static_storage_encoding.py",
+  "unit_log": "results/autobind-l9/section-storage-passed-unit.log",
+  "guest_command": "RT_SECTION_STORAGE_INPUTS=/workspaces/link-inputs/section-storage RT_STORAGE_IDENTITY_INPUTS=/workspaces/link-inputs/section-storage RT_INITIALIZER_VIEW_INPUTS=/workspaces/link-inputs/section-storage/inherited /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py -k 'section_storage or storage_identity or inherited_table_views' --guest --kernel-image /workspaces/link-inputs/section-storage/bzImage --guest-results results/autobind-l9/section-storage-final-kvm",
+  "final_entry_control": "results/autobind-l9/section-storage-entry-kvm",
+  "build_logs": [
+    "results/autobind-l9/section-storage-final-kbuild.log",
+    "results/autobind-l9/section-storage-corrected-encoder.log",
+    "results/autobind-l9/section-storage-corrected-encoded-module.log",
+    "results/autobind-l9/section-storage-entry-controller.log",
+    "results/autobind-l9/section-storage-source.log",
+    "results/autobind-l9/section-storage-patch-apply.log"
+  ],
+  "initial_logs": [
+    "results/autobind-l9/section-storage-baseline-kvm",
+    "results/autobind-l9/section-storage-module.log",
+    "results/autobind-l9/section-storage-final-unit.log"
+  ],
+  "kernel_commit": "362eeba9dd2771ff23efb4a52736346afb2e5337"
+}

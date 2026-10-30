@@ -1,0 +1,8 @@
+control,result,evidence
+Old kernel with complete Native storage metadata,verified Source callback; map creation ENOENT reproduced,results/autobind-l9/section-storage-before-kvm
+Loaded module section resolution bounds and fallback,pass,results/autobind-l9/section-storage-passed-unit.log
+Relocatable storage ignores debug addresses,pass; allocated bytes unchanged,results/autobind-l9/section-storage-passed-unit.log
+Automatic Source holder discovery and packaging,pass,results/autobind-l9/section-storage-source.log
+Independent and simultaneous cgroup choices,pass; verified Source callback,results/autobind-l9/section-storage-final-kvm/section_storage
+Image publication rollback and unpatchable callback,pass; verified Source copies,results/autobind-l9/section-storage-entry-kvm
+Core storage and inherited provider regressions,pass,results/autobind-l9/section-storage-final-kvm

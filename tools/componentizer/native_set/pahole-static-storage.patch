@@ -1,6 +1,17 @@
 --- a/btf_encoder.c
 +++ b/btf_encoder.c
-@@ -2364,6 +2364,54 @@
+@@ -2317,6 +2317,10 @@
+ {
+ 	/* Start at index 1 to ignore initial SHT_NULL section */
+ 	for (size_t i = 1; i < encoder->seccnt; i++) {
++		/* Debug sections can overlap ET_REL address ranges. Only an
++		 * included loaded section can own a variable. */
++		if (!encoder->secinfo[i].include)
++			continue;
+ 		/* Variables are only present in PROGBITS or NOBITS (.bss) */
+ 		if (!(encoder->secinfo[i].type == SHT_PROGBITS ||
+ 		     encoder->secinfo[i].type == SHT_NOBITS))
+@@ -2377,6 +2381,54 @@
  	return false;
  }
  
@@ -55,7 +66,7 @@
  static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
  {
  	struct cu *cu = encoder->cu;
-@@ -2386,6 +2434,7 @@
+@@ -2399,6 +2451,7 @@
  		size_t shndx, size;
  		uint64_t addr;
  		int id;
@@ -63,7 +74,7 @@
  
  		/* Skip incomplete (non-defining) declarations */
  		if (var->declaration && !var->spec)
-@@ -2407,7 +2456,14 @@
+@@ -2420,7 +2473,14 @@
  		 * Some variables are GLOBAL but not top_level:
  		 *   e.g. function static variables
  		 */
@@ -79,7 +90,7 @@
  			continue;
  
  		/* addr has to be recorded before we follow spec */
-@@ -2438,8 +2494,9 @@
+@@ -2451,8 +2511,9 @@
  		 * Ensure the variable really is in this section by checking
  		 * the ELF symtab.
  		 */
@@ -91,7 +102,7 @@
  		/* Check for invalid BTF names */
  		if (!btf_name_valid(name)) {
  			dump_invalid_symbol("Found invalid variable name when encoding btf",
-@@ -2472,6 +2529,13 @@
+@@ -2485,6 +2546,13 @@
  				fprintf(stderr, "Ignoring variable '%s' - its offset %zu doesn't fit in a u32\n",
  					name, addr);
  			continue;
@@ -105,3 +116,13 @@
  		}
  
  		type = var->ip.tag.type + encoder->type_id_off;
+@@ -2620,7 +2688,8 @@
+ 			encoder->secinfo[shndx].name = secname;
+ 			encoder->secinfo[shndx].type = shdr.sh_type;
+ 
+-			if (encoder->encode_vars & BTF_VAR_GLOBAL)
++			if ((encoder->encode_vars & BTF_VAR_GLOBAL) &&
++			    (shdr.sh_flags & SHF_ALLOC))
+ 				encoder->secinfo[shndx].include = true;
+ 
+ 			if (strcmp(secname, PERCPU_SECTION) == 0) {

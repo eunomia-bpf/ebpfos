@@ -145,3 +145,37 @@ int main(void){return top_level+scalar(1)+record(2)+array(3)+pointer(4)+tiny(5)+
                   top_level_unchanged=True, allocated_bytes_unchanged=True)
     (work/'summary.json').write_text(json.dumps(result, indent=2))
     print(json.dumps(result))
+
+
+def test_relocatable_storage_ignores_debug_section_addresses(tmp_path):
+    """A later loaded section must not bind into an earlier debug section."""
+    import os
+    import pytest
+    from tests.toolchain import build
+    encoder=os.environ.get('RT_STATIC_STORAGE_ENCODER')
+    if not encoder:
+        pytest.skip('set RT_STATIC_STORAGE_ENCODER to the patched upstream pahole')
+    first=tmp_path/'first.c';second=tmp_path/'second.c'
+    first.write_text('long callback(long x){return x+1;}\n')
+    second.write_text('''extern long callback(long);
+struct callbacks {long (*call)(long);};
+static const struct callbacks methods __attribute__((used,section(".binding_methods")))={callback};
+long use(long x){return (*(long (*const volatile *)(long))&methods.call)(x);}
+''')
+    for source in (first,second):
+        subprocess.run(['clang-18','-O1','-g','-fno-pie','-c',source,
+                        '-o',source.with_suffix('.o')],check=True)
+    image=tmp_path/'native.o'
+    subprocess.run(['ld.lld','-r',first.with_suffix('.o'),second.with_suffix('.o'),'-o',image],check=True)
+    _,before=sections(image.read_bytes())
+    names=list(before)
+    assert names.index('.debug_info')<names.index('.binding_methods')
+    subprocess.run([encoder,'-J','-j1','--btf_features=var,global_var',image],check=True)
+    reader=build('native_set/test_static_storage_vars.cpp')
+    rows=[line.split('\t') for line in subprocess.check_output([reader,image],text=True).splitlines()]
+    method,=[row for row in rows if row[0]=='methods']
+    assert method[2:5]==['.binding_methods','0','8']
+    _,after=sections(image.read_bytes())
+    for name,(header,data) in before.items():
+        if header[2]&2 and header[1]!=8:
+            assert after[name][1]==data
