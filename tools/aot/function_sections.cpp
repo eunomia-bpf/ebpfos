@@ -4,10 +4,17 @@
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
+#include "../componentizer/native_linkage_metadata.h"
 
 using namespace llvm;
 
 namespace {
+struct NativeLinkageNames : PassInfoMixin<NativeLinkageNames> {
+  PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
+    return ebpfos::retainNativeLinkageNames(M) ?
+        PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
 struct InitSections : PassInfoMixin<InitSections> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
     for (Function &F : M) {
@@ -44,9 +51,14 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
           [](PassBuilder &PB) {
             PB.registerFullLinkTimeOptimizationLastEPCallback(
                 [](ModulePassManager &MPM, OptimizationLevel) { MPM.addPass(InitSections()); });
+            PB.registerFullLinkTimeOptimizationLastEPCallback(
+                [](ModulePassManager &MPM, OptimizationLevel) {
+                  MPM.addPass(NativeLinkageNames());
+                });
             PB.registerOptimizerLastEPCallback(
                 [](ModulePassManager &MPM, OptimizationLevel) {
                   MPM.addPass(InitSections());
+                  MPM.addPass(NativeLinkageNames());
                 });
           }};
 }

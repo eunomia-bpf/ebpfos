@@ -15,8 +15,7 @@ int main(int argc,char **argv) {
   // Keep the historical flag as a driver-compatible request for production
   // binding, not a pre-verifier refusal based on missing type descriptions.
   auto rows=ebpfos::native_set::importKernelStorage(*module,argv[2],
-      [&](ImageTypes &types,Type *value,unsigned id){return x86_effects::matchesStorage(types,value,id);},
-      /*nativeFallback=*/argc==5);
+      [&](ImageTypes &types,Type *value,unsigned id){return x86_effects::matchesStorage(types,value,id);});
   std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 5;
   WriteBitcodeToFile(*module,output);outs()<<json::Value(std::move(rows))<<'\n';
 }

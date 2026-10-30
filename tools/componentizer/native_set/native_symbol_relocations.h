@@ -22,7 +22,7 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
   json::Array rows;
   auto privateStorage=[](GlobalVariable &global) {
     return global.getSection()==".maps" || global.getSection()=="license" ||
-        global.getName().starts_with("llvm.") || anonymousKernelConstant(global) ||
+        global.getName().starts_with("llvm.") ||
         ebpfos::isProgramStorage(global) || ebpfos::isBPFFieldRelocation(global) ||
         ebpfos::isSideStorage(global);
   };
@@ -63,7 +63,7 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
     if(!uses.live.contains(&global) && !uses.opaque)continue;
     std::string original=global.getName().str();
     if(global.hasLocalLinkage())
-      if(auto native=statics.find(global);native && !module.getNamedValue(*native))
+      if(auto native=statics.find(global,/*matchExtent=*/false);native && !module.getNamedValue(*native))
         global.setName(*native);
     declaration(global);
     if(global.getName()!=original)rows.back().getAsObject()->insert({"source_symbol",original});
@@ -100,7 +100,7 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
 // Keep ELF/DWARF symbol recovery even when that image has no usable BTF.
 template<class StorageMatches>
 inline llvm::json::Array importKernelStorage(llvm::Module &module,const char *imagePath,
-    StorageMatches storageMatches,bool nativeFallback=true) {
+    StorageMatches storageMatches) {
   llvm::json::Array rows;
   bool typed=false;
   std::string unavailable="native image not supplied";
@@ -114,8 +114,7 @@ inline llvm::json::Array importKernelStorage(llvm::Module &module,const char *im
   }
   if(!typed)rows.push_back(llvm::json::Object{
       {"status","native type information unavailable"},{"reason",unavailable}});
-  if(nativeFallback || !typed)
-    for(auto &row:importNativeSymbolRelocations(module,imagePath))rows.push_back(std::move(row));
+  for(auto &row:importNativeSymbolRelocations(module,imagePath))rows.push_back(std::move(row));
   return rows;
 }
 } // namespace ebpfos::native_set

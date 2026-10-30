@@ -172,19 +172,27 @@ public:
     });
   }
   SourceStaticVariables(const char *image,const StaticDataIdentities &objects):path(image),allocations(objects) {}
-  std::optional<std::string> find(llvm::GlobalVariable &global) {
-    if(global.getAddressSpace() || global.isThreadLocal() ||
-        !global.getValueType()->isSized())return {};
+  std::optional<std::string> find(llvm::GlobalVariable &global,bool matchExtent=true) {
+    if(matchExtent && (global.getAddressSpace() || global.isThreadLocal() ||
+        !global.getValueType()->isSized()))return {};
     auto key=sourceKey(global);if(!key)return {};
     for(auto &other:global.getParent()->globals())
       if(&other!=&global && sourceKey(other)==key)return {};
     if(!loaded)load(*global.getParent());
     auto found=addresses.find(*key);
     if(found==addresses.end() || found->second.size()!=1 || unresolved.count(*key))return {};
-    auto &layout=global.getParent()->getDataLayout();
-    auto bytes=layout.getTypeAllocSize(global.getValueType());
-    if(bytes.isScalable())return {};
-    auto object=allocations.allocationAt(*found->second.begin(),bytes.getFixedValue());
+    std::optional<StaticAllocation> object;
+    if(matchExtent) {
+      auto &layout=global.getParent()->getDataLayout();
+      auto bytes=layout.getTypeAllocSize(global.getValueType());
+      if(bytes.isScalable())return {};
+      object=allocations.allocationAt(*found->second.begin(),bytes.getFixedValue());
+    } else {
+      // An untyped relocation needs the declaration's address, not a proof
+      // that LLVM and native storage have the same representation. The
+      // linker resolves it; no type, extent or lifetime is granted here.
+      object=allocations.allocationAt(*found->second.begin());
+    }
     return object ? std::optional<std::string>(object->name):std::nullopt;
   }
 };
