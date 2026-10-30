@@ -109,6 +109,20 @@ The [October17 native reference-contract family/CSVs](../../experiments/p-asm-fi
 
 The [October30 checked release-chain extension](../../experiments/formal-f8-native-release-chains/analysis.md) applies that same proof at every forwarding edge, preserving the original stock release witness. A valid prefix can establish a Native contract while an inner changed argument or reserved argument-name mismatch stops further inheritance. Same-type pointers and counters still supply no reference domain. Focused host controls and real KVM execution of the inference compiler pass, including repeat application; toy release bodies do not execute and new endpoint verifier admission remains unproved. This does not close general reference acquisition or lifetime derivation.
 
+The [acquired-return extension](../../experiments/formal-f8-native-acquire-forwarding/analysis.md)
+uses the same exact forwarding edge: an acquired pointer must be returned
+directly, with identical logical/physical prototypes, argument contracts and
+LLVM return attributes. Preserve nullable results and already recorded context
+requirements. A struct pointee or counter still establishes no reference domain.
+Read the matched image's existing verifier-special kfunc table before applying
+ordinary acquire semantics; allocator/graph protocols are not described by
+flags alone. Linux BTF_ID_LIST symbols can have zero ELF size: per-ID labels
+are elements, while following lists or sets bound their storage. Missing
+special-protocol facts leave acquisition inheritance unresolved. KVM executes
+the inference and metadata application tools, not acquire/release bodies or
+new endpoint verifier admission.
+
+
 
 The [matched release-context controls](../../experiments/formal-f8-native-release-contexts/analysis.md)
 allow that existing release proof when the stock wrapper also requires sleepable

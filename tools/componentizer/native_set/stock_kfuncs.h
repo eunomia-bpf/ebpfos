@@ -3,9 +3,47 @@
 #include "llvm/Object/ELFObjectFile.h"
 #include "llvm/Support/Endian.h"
 #include <map>
+#include <optional>
+#include <set>
 namespace ebpfos::native_set {
 using namespace llvm;
 using namespace llvm::object;
+// Read the verifier's existing special-protocol identities, not a copied
+// function-name classifier. BTF_ID_LIST labels in Linux have zero ELF size;
+// generated per-ID labels are elements, while the next owner bounds the list.
+inline std::optional<std::set<unsigned>> specialKfuncIds(ObjectFile &object)
+{
+ std::optional<SymbolRef> list;
+ for (auto symbol : object.symbols()) {
+  auto name=symbol.getName();if (!name) {consumeError(name.takeError());return {};}
+  if (*name!="special_kfunc_list") continue;
+  if (list) return {};
+  list=symbol;
+ }
+ if (!list) return {};
+ auto address=list->getAddress();auto section=list->getSection();
+ if (!address || !section || *section==object.section_end()) return {};
+ auto bytes=(**section).getContents();auto name=(**section).getName();
+ if (!bytes || !name || *name!=".BTF_ids" || *address<(**section).getAddress()) return {};
+ uint64_t within=*address-(**section).getAddress(),size=ELFSymbolRef(*list).getSize();
+ if (within>bytes->size()) return {};
+ if (!size) {
+  size=bytes->size()-within;
+  for (auto symbol : object.symbols()) {
+   auto nextName=symbol.getName();auto nextAddress=symbol.getAddress();auto nextSection=symbol.getSection();
+   if (!nextName || !nextAddress || !nextSection) return {};
+   bool element=nextName->starts_with("__BTF_ID__") &&
+       !nextName->starts_with("__BTF_ID__set__") && !nextName->starts_with("__BTF_ID__set8__");
+   if (element || nextName->starts_with(".L") ||
+       *nextSection!=*section || *nextAddress<=*address) continue;
+   size=std::min(size,*nextAddress-*address);
+  }
+ }
+ if (!size || size%4 || size>bytes->size()-within) return {};
+ std::set<unsigned> ids;const auto *p=reinterpret_cast<const uint8_t *>(bytes->data()+within);
+ for (uint64_t i=0;i<size;i+=4) if (unsigned id=support::endian::read32le(p+i)) ids.insert(id);
+ return ids;
+}
 inline std::map<unsigned,unsigned> registeredKfuncFlags(ObjectFile &object)
 {
  std::map<unsigned,unsigned> result;

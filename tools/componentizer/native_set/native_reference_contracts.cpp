@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Inherit an existing stock release contract only through an exact forwarding
+// Inherit existing stock reference contracts only through an exact forwarding
 // body and the image's complete logical prototype. A pointee type alone does
 // not identify the reference-count domain.
 #include "declarations.h"
@@ -18,11 +18,13 @@
 using namespace llvm;
 using namespace llvm::object;
 namespace {
-constexpr unsigned Release = 1u << 1, Sleepable = 1u << 5, RcuProtected = 1u << 11;
-Function *forwardedRelease(Function &function)
+constexpr unsigned Acquire = 1u, Release = 1u << 1, RetNull = 1u << 2,
+ Sleepable = 1u << 5, RcuProtected = 1u << 11;
+Function *forwardedReference(Function &function,bool acquire)
 {
  if (function.isDeclaration() || function.isVarArg() || function.isInterposable() ||
-     function.size() != 1 || !function.getReturnType()->isVoidTy() ||
+     function.size() != 1 ||
+     (acquire ? !function.getReturnType()->isPointerTy() : !function.getReturnType()->isVoidTy()) ||
      function.getCallingConv() != CallingConv::C) return nullptr;
  CallInst *call = nullptr;ReturnInst *ret = nullptr;
  for (auto &instruction : function.getEntryBlock()) {
@@ -32,11 +34,14 @@ Function *forwardedRelease(Function &function)
   else return nullptr;
  }
  auto *callee = call ? call->getCalledFunction() : nullptr;
- if (!ret || ret->getReturnValue() || !callee || callee == &function ||
+ if (!ret || (acquire ? ret->getReturnValue() != call : ret->getReturnValue() != nullptr) ||
+     !callee || callee == &function ||
      callee->isDeclaration() || callee->isInterposable() || call->hasOperandBundles() ||
      call->isMustTailCall() || call->getFunctionType() != function.getFunctionType() ||
      call->getCallingConv() != CallingConv::C || callee->getCallingConv() != CallingConv::C ||
      call->arg_size() != function.arg_size()) return nullptr;
+ if (acquire && (function.getAttributes().getRetAttrs() != callee->getAttributes().getRetAttrs() ||
+                 function.getAttributes().getRetAttrs() != call->getAttributes().getRetAttrs())) return nullptr;
  for (unsigned i = 0; i < call->arg_size(); ++i)
   if (call->getArgOperand(i) != function.getArg(i) ||
       function.getAttributes().getParamAttrs(i) != callee->getAttributes().getParamAttrs(i) ||
@@ -64,11 +69,12 @@ int main(int argc,char **argv)
  if (!file) {logAllUnhandledErrors(file.takeError(),errs());return 3;}
  auto &object = *file->getBinary();
  if (!object.isELF() || !object.isLittleEndian() || object.getBytesInAddress() != 8) return 3;
+ auto special=ebpfos::native_set::specialKfuncIds(object);
  auto flags = ebpfos::native_set::registeredKfuncFlags(object);auto registry = ebpfos::native_set::read(argv[3],false);
  auto input = MemoryBuffer::getFile(argv[4]);if (!input) return 3;
  auto parsed = json::parse((*input)->getBuffer());auto *report = parsed ? parsed->getAsObject() : nullptr;
  auto *existing = report ? report->getArray("required_contexts") : nullptr;if (!existing) return 3;
- json::Array requirements = *existing, witnesses, refused;std::set<std::string> selected;
+ json::Array requirements = *existing, witnesses, refused;std::set<std::string> selectedRelease;
  auto require = [&](StringRef name,StringRef key) {
   for (auto &value : requirements) if (auto *o = value.getAsObject();o && o->getString("function") == name) {
    (*o)[key] = true;return;
@@ -82,14 +88,34 @@ int main(int argc,char **argv)
   if (bits.contains("KF_SLEEPABLE")) require(name,"require_sleepable");
   if (bits.contains("KF_RCU_PROTECTED")) require(name,"require_rcu_protected");
   if (bits.contains("KF_RELEASE")) require(name,"require_release");
+  if (bits.contains("KF_ACQUIRE")) require(name,"require_acquire");
+  if (bits.contains("KF_RET_NULL")) require(name,"require_ret_null");
  }
  for (auto [id,bits] : flags) {
-  if (!(bits & Release)) continue;
+  if (!(bits & (Acquire | Release))) continue;
+  bool acquire=bits & Acquire;
   auto *root = image.type(id);if (!root || !btf_is_func(root)) return 3;
   auto name = image.name(id);
-  if (bits & ~(Release | Sleepable | RcuProtected)) {
+  if ((bits & (Acquire | Release)) == (Acquire | Release) ||
+      (bits & ~((acquire ? Acquire | RetNull : Release) | Sleepable | RcuProtected))) {
    refused.push_back(json::Object{{"stock_function",name},{"reason","additional stock effects require separate modeling"}});
    continue;
+  }
+  if (acquire && (!special || special->count(id))) {
+   refused.push_back(json::Object{{"stock_function",name},{"reason","verifier special return protocol unavailable or unmodeled"}});
+   continue;
+  }
+  // Ordinary acquired kfunc results carry a concrete struct BTF identity.
+  // Opaque allocator/special result protocols need their separate model;
+  // a stock flag alone cannot transfer those symbol-specific semantics.
+  if (acquire) {
+   auto *prototype=image.type(root->type);
+   auto *returned=prototype && btf_is_func_proto(prototype)?image.type(image.strip(prototype->type)):nullptr;
+   auto *pointee=returned && btf_is_ptr(returned)?image.type(image.strip(returned->type)):nullptr;
+   if (!pointee || !btf_is_struct(pointee)) {
+    refused.push_back(json::Object{{"stock_function",name},{"reason","acquired return lacks ordinary struct pointer contract"}});
+    continue;
+   }
   }
   // Every accepted body has one successor. Follow that relation without a
   // depth bound, retaining the original stock contract as the domain witness.
@@ -97,7 +123,7 @@ int main(int argc,char **argv)
   while (visited.insert(sourceId).second) {
    auto *type=image.type(sourceId);auto sourceName=image.name(sourceId);
    auto *source=module->getFunction(sourceName);
-   auto *target=source ? forwardedRelease(*source) : nullptr;
+   auto *target=source ? forwardedReference(*source,acquire) : nullptr;
    std::string reason;unsigned targetId=0;
    if (!target) {
     // A reached implementation need not itself be a forwarding body. Its
@@ -120,6 +146,7 @@ int main(int argc,char **argv)
        reason="source argument-name contracts differ";
      }
      targetId=ids[0];
+     if (acquire && special->count(targetId)) reason="verifier special target protocol unmodeled";
     }
    }
    if (reason.empty()) {
@@ -128,7 +155,9 @@ int main(int argc,char **argv)
     // while following another forwarding edge. The complete requirements
     // above reapply these existing declaration flags to retained images.
     StringRef native=registry.entries.at(target->getName().str()).arguments.back();
-    if (((bits & Sleepable) && !native.contains("KF_SLEEPABLE")) ||
+    if ((acquire && native.contains("KF_RELEASE")) || (!acquire && native.contains("KF_ACQUIRE")))
+     reason="Native reference effect conflicts with stock contract";
+    else if (((bits & Sleepable) && !native.contains("KF_SLEEPABLE")) ||
         ((bits & RcuProtected) && !native.contains("KF_RCU_PROTECTED")))
      reason="additional stock contexts absent from Native contract";
    }
@@ -137,14 +166,23 @@ int main(int argc,char **argv)
     break;
    }
    auto targetName=target->getName().str();auto &row=registry.entries.at(targetName);
-   bool added=!StringRef(row.arguments.back()).contains("KF_RELEASE");
-   if (selected.insert(targetName).second) {
-    if (added) row.arguments.back()+=" | KF_RELEASE";
+   bool addedRelease=!acquire && !StringRef(row.arguments.back()).contains("KF_RELEASE");
+   bool addedAcquire=acquire && !StringRef(row.arguments.back()).contains("KF_ACQUIRE");
+   bool addedNullable=acquire && (bits & RetNull) && !StringRef(row.arguments.back()).contains("KF_RET_NULL");
+   if (acquire) {
+    if (addedAcquire) row.arguments.back()+=" | KF_ACQUIRE";
+    if (addedNullable) row.arguments.back()+=" | KF_RET_NULL";
+    require(targetName,"require_acquire");
+    if (bits & RetNull) require(targetName,"require_ret_null");
+   } else {
+    selectedRelease.insert(targetName);
+    if (addedRelease) row.arguments.back()+=" | KF_RELEASE";
     require(targetName,"require_release");
    }
    witnesses.push_back(json::Object{{"stock_function",name},{"native_function",targetName},
      {"stock_btf_id",id},{"native_btf_id",targetId},{"stock_flags",bits},
-     {"forwarder",sourceName},{"forwarder_btf_id",sourceId},{"added_release",added},
+     {"forwarder",sourceName},{"forwarder_btf_id",sourceId},{"added_release",addedRelease},
+     {"added_acquire",addedAcquire},{"added_ret_null",addedNullable},
      {"source_line",source->getSubprogram() ? source->getSubprogram()->getLine() : 0}});
    sourceId=targetId;
   }
@@ -163,7 +201,7 @@ int main(int argc,char **argv)
  definition.close();if (!definition) return 4;
  std::error_code ec;raw_fd_ostream out(argv[6],ec);if (ec) return 4;
  out << json::Value(json::Object{{"required_contexts",std::move(requirements)},
-   {"release_boundaries",unsigned(selected.size())},{"witnesses",std::move(witnesses)},
+   {"release_boundaries",unsigned(selectedRelease.size())},{"witnesses",std::move(witnesses)},
    {"unmodeled",std::move(refused)}}) << '\n';
- outs() << "release_boundaries=" << selected.size() << '\n';
+ outs() << "reference contracts written\n";
 }

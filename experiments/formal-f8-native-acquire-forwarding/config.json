@@ -1,0 +1,24 @@
+{
+  "question": "Can exact stock pointer-return forwarding retain acquire/nullability contracts and existing contexts without deriving ownership from a type or counter?",
+  "raw": "results/verifier-native-acquire-forwarding",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-acquire-forward-inputs",
+  "kernel": "/workspaces/ptview-inputs/bzImage",
+  "kernel_sha256": "4614ffdc4138fe7da7af76978483884c64fff64c3cd4afa57267bd740d58bc0b",
+  "sources": [
+    "tools/componentizer/native_set/native_reference_contracts.cpp",
+    "tools/componentizer/native_set/apply_context_flags.cpp",
+    "tools/componentizer/native_set/stock_kfuncs.h"
+  ],
+  "compiler": "LLVM/Clang 18; production C++ sources statically linked in place for guest packaging",
+  "btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "unit_entry": "tests.compiler.run_case.run:tools/componentizer/native_set/test_native_reference_contracts.py",
+  "kvm": "runtime/tests/test_native_memory_contracts_kvm.py::test_native_reference_contract_inference",
+  "final_evidence": [
+    "build-static-tables.log",
+    "unit-tables.log",
+    "kvm-final.log",
+    "kvm-final/"
+  ],
+  "scope": "Inference and registration-metadata application/repeat in KVM; no acquire/release body execution or new endpoint verifier admission"
+}

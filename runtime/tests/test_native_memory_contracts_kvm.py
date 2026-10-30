@@ -126,11 +126,17 @@ def test_native_reference_contract_inference(request, tmp_path):
     assert image and output
     output.mkdir(parents=True, exist_ok=True)
     expected = set(json.loads((inputs / 'expected-releases.json').read_text()))
+    acquired = set(json.loads((inputs / 'expected-acquires.json').read_text()))
+    nullable = set(json.loads((inputs / 'expected-nullable.json').read_text()))
     expected_contexts = json.loads((inputs / 'expected-contexts.json').read_text())
     files = {name: inputs / name for name in ('native.bc', 'image.o', 'base.def', 'contexts.json')}
+    files['image.o'] = inputs / 'unapplied.o'
     files['infer'] = Path(tool)
+    files['apply'] = Path(tool).with_name('apply-context-flags')
     launch = '/infer /native.bc /image.o /base.def /contexts.json /output/inferred.def /output/inferred.json > /output/infer.log 2>&1\necho $? > /output/infer.rc\n'
+    launch += '/apply /image.o /output/inferred.json /output/applied.json > /output/apply.log 2>&1\necho $? > /output/apply.rc\n/bin/busybox cp /image.o /output/applied.o\n'
     launch += '/infer /native.bc /image.o /output/inferred.def /output/inferred.json /output/repeat.def /output/repeat.json > /output/repeat.log 2>&1\necho $? > /output/repeat.rc\n'
+    launch += '/apply /image.o /output/repeat.json /output/repeated-applied.json > /output/repeated-apply.log 2>&1\necho $? > /output/repeated-apply.rc\n/bin/busybox cmp /image.o /output/applied.o > /output/compare.log 2>&1\necho $? > /output/compare.rc\n'
     memory = subprocess.check_output(['free', '-g'], text=True)
     (output / 'memory.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1]) >= 6
@@ -140,12 +146,16 @@ def test_native_reference_contract_inference(request, tmp_path):
     def read(name):
         return gzip.decompress((output / 'inference' / (name + '.gz')).read_bytes()).decode()
 
-    for label in ('infer', 'repeat'):
+    for label in ('infer', 'repeat', 'apply', 'repeated-apply', 'compare'):
         assert read(label + '.rc').strip() == '0', read(label + '.log')
+    expected_flags = {row['function']: row['after_flags'] for row in json.loads((inputs/'applied.json').read_text())['functions']}
+    assert {row['function']: row['after_flags'] for row in json.loads(read('applied.json'))['functions']} == expected_flags
+    assert all(row['before_flags'] == row['after_flags'] for row in json.loads(read('repeated-applied.json'))['functions'])
     report = json.loads(read('inferred.json'))
     repeat = json.loads(read('repeat.json'))
-    assert {row['native_function'] for row in report['witnesses']} == expected
     assert {row['function'] for row in report['required_contexts'] if row.get('require_release')} == expected
+    assert {row['function'] for row in report['required_contexts'] if row.get('require_acquire')} == acquired
+    assert {row['function'] for row in report['required_contexts'] if row.get('require_ret_null')} == nullable
     contexts = {row['function']: {key: row.get(key) for key in ['require_sleepable', 'require_rcu_protected']
                                   if row.get(key)} for row in report['required_contexts']}
     assert all(contexts.get(name) == contract for name, contract in expected_contexts.items())
@@ -155,9 +165,13 @@ def test_native_reference_contract_inference(request, tmp_path):
     definition = read('inferred.def')
     assert {line.split('(', 1)[1].split(',', 1)[0] for line in definition.splitlines()
             if line.startswith('NATIVE_FUNCTION(') and 'KF_RELEASE' in line} == expected
+    for flag, names in [('KF_ACQUIRE', acquired), ('KF_RET_NULL', nullable)]:
+        assert {line.split('(', 1)[1].split(',', 1)[0] for line in definition.splitlines()
+                if line.startswith('NATIVE_FUNCTION(') and flag in line} == names
     assert read('repeat.def') == definition
     assert repeat['required_contexts'] == report['required_contexts']
-    assert all(not row['added_release'] for row in repeat['witnesses'])
+    assert all(not row[key] for row in repeat['witnesses']
+               for key in ['added_release', 'added_acquire', 'added_ret_null'])
     assert {(row['stock_function'], row['native_function'], row['forwarder'])
             for row in repeat['witnesses']} == {
                 (row['stock_function'], row['native_function'], row['forwarder'])

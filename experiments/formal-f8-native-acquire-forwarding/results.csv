@@ -1,0 +1,6 @@
+check,verdict,seconds,evidence
+baseline-acquire,expected-missing-contract,,results/verifier-native-acquire-forwarding/before.log
+intermediate-special-control,expected-incorrect-inheritance,,results/verifier-native-acquire-forwarding/special-before.log
+final-static-tools-build,pass,,results/verifier-native-acquire-forwarding/build-static-tables.log
+reference-contract-unit,pass,0.40,results/verifier-native-acquire-forwarding/unit-tables.log
+kvm-inference-and-flags,pass,10.33,results/verifier-native-acquire-forwarding/kvm-final.log
