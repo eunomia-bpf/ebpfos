@@ -1,0 +1,23 @@
+{
+  "question": "Distinguish missing compiler results from an explicitly empty completed result, without blocking genuine backend refusals.",
+  "modules": [
+    "tools/aot/census.py",
+    "tools/aot/link.py",
+    "tools/aot/reemit.py"
+  ],
+  "source_job": "/var/tmp/IMAGE/matched-compiled",
+  "native_inputs": "/workspaces/IMAGE-inputs/01-minimal-matched",
+  "fixture_inputs": "/workspaces/IMAGE-inputs/01-minimal-empty-control",
+  "work": "/workspaces/IMAGE-inputs/build",
+  "kernel_source": "/workspaces/aotinit-inputs/source",
+  "native_image": "/workspaces/IMAGE-inputs/01-minimal-matched/native.bzImage",
+  "control_image": "/workspaces/IMAGE-inputs/01-minimal-empty-control/aot.bzImage",
+  "before": "results/rung1-minimal/incomplete-source-before.log",
+  "before_unit": "results/rung1-minimal/empty-input-before-unit.log",
+  "unit": "results/rung1-minimal/empty-input-final-unit.log",
+  "nonempty_unit": "results/rung1-minimal/empty-input-nonempty-unit.log",
+  "prepare": "results/rung1-minimal/empty-input-fixed-prepare.log",
+  "link": "results/rung1-minimal/empty-input-identity-link.log",
+  "kvm": "results/rung1-minimal/empty-input-native-kvm",
+  "scope": "Packaging metadata and native identity control only; backend-refusal unit receipts are synthetic. No full-source or eBPF execution claim."
+}

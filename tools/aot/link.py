@@ -15,21 +15,22 @@ def identity(source, output, record, *, census=None):
     return link(source, output, record, census=census)
 
 
-def tier_table(rows):
+def tier_table(rows, *, fieldnames=None):
     table = io.StringIO()
-    writer = csv.DictWriter(table, list(rows[0]), lineterminator='\n')
+    writer = csv.DictWriter(table, fieldnames if fieldnames is not None else
+                            (list(rows[0]) if rows else []), lineterminator='\n')
     writer.writeheader(); writer.writerows(rows)
     return table.getvalue()
 
 
-def write_tiers(path, rows):
+def write_tiers(path, rows, *, fieldnames=None):
     path = Path(path)
     for old in path.parent.glob(path.stem+'-[0-9][0-9][0-9]'+path.suffix):
         old.unlink()
-    header = tier_table([rows[0]]).splitlines(keepends=True)[0]
+    header = tier_table(rows[:1], fieldnames=fieldnames).splitlines(keepends=True)[0]
     chunks, current, size = [], [header], len(header.encode())
     for row in rows:
-        line = tier_table([row])[len(header):]
+        line = tier_table([row], fieldnames=fieldnames)[len(header):]
         length = len(line.encode())
         if size+length > 1_000_000:
             chunks.append(''.join(current))

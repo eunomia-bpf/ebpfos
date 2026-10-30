@@ -324,3 +324,50 @@ def test_retained_package_closes_new_source_providers(tmp_path, refresh_symbols)
     assert 'helper' in names(output/'7/program.o')
     assert not (output/'7/load.bc').is_symlink()
     assert not (output/'7/program.o').is_symlink()
+
+
+@pytest.mark.parametrize('input_state', ['missing', 'source-empty', 'legacy-empty', 'backend-refused'])
+def test_absent_results_differ_from_completed_empty_inputs(tmp_path, input_state):
+    source = tmp_path/'native.c'
+    source.write_text('int boot(void) { return 17; }\n')
+    native = tmp_path/'native.o'
+    subprocess.run(['clang-18', '-c', source, '-o', native], check=True)
+    compiled, output = tmp_path/'compiled', tmp_path/'prepared'
+    compiled.mkdir()
+    if input_state in ('source-empty', 'backend-refused'):
+        rows = []
+        if input_state == 'backend-refused':
+            rows = [dict(id='7', function='boot', stage='codegen')]
+            logs = compiled/'7/logs'
+            logs.mkdir(parents=True)
+            (logs/'codegen.gz').write_bytes(gzip.compress(
+                b'{"rc":8,"argv":["bpf-codegen"]}\nbody emission failed'))
+        (compiled/'compilation.json').write_text(json.dumps(rows))
+    elif input_state == 'legacy-empty':
+        (compiled/'rows').mkdir()
+    if input_state == 'missing':
+        with pytest.raises(FileNotFoundError):
+            prepare(compiled, native, output, tmp_path/'unused', tmp_path/'unused')
+        assert not (output/'entries.json').exists()
+        assert not (output/'export/files.json').exists()
+    else:
+        prepare(compiled, native, output, tmp_path/'unused', tmp_path/'unused')
+        assert json.loads((output/'entries.json').read_text()) == []
+        assert (output/'image.tsv').read_text() == ''
+        assert list(csv.DictReader((output/'preparation.csv').open())) == []
+        assert (output/'preparation.csv').read_text().splitlines()[0] == 'id,function,native_sections,status,error'
+        assert (output/'export/files.json').is_file()
+
+
+@pytest.mark.parametrize('fieldnames', [None, ['id', 'status']])
+def test_empty_result_retires_previous_table_chunks(tmp_path, fieldnames):
+    from tools.aot.link import read_tiers, write_tiers
+    path = tmp_path/'results.csv'
+    rows = [dict(id='first', status='x'*600000), dict(id='second', status='y'*600000)]
+    write_tiers(path, rows, fieldnames=fieldnames)
+    assert list(tmp_path.glob('results-*.csv'))
+    write_tiers(path, [], fieldnames=fieldnames)
+    assert not list(tmp_path.glob('results-*.csv'))
+    assert read_tiers(path) == []
+    if fieldnames:
+        assert path.read_text() == 'id,status\n'

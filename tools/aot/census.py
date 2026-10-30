@@ -14,7 +14,7 @@ from runtime.link.image import prepare as prepare_image
 from tools.aot.elf import ELF
 from tools.aot.frames import frames
 from tools.aot.prepare import prepare as prepare_export
-from tools.aot.reemit import pin
+from tools.aot.reemit import PREPARATION_FIELDS, pin
 from tools.aot.link import read_tiers, write_tiers
 
 
@@ -48,7 +48,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         rows = [dict(row, compiled=row['stage'] == 'compiled') for row in rows]
     else:
         rows = [json.loads(gzip.decompress(path.read_bytes()))
-                for path in (census/'rows').glob('*.json.gz')]
+                for path in (census/'rows').iterdir() if path.name.endswith('.json.gz')]
     rows.sort(key=lambda row: row['id'])
     selected = [row for row in rows if row['compiled'] and
                 (selection is None or row['function'] in selection) and
@@ -117,7 +117,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         results = list(pool.map(package, selected))
     records = [record for record, _ in results]
     entries = [entry for _, entry in results if entry]
-    write_tiers(output/'preparation.csv', records)
+    write_tiers(output/'preparation.csv', records, fieldnames=PREPARATION_FIELDS)
     packaging_bugs = [record for record in records if record['status'] in ('package_failed', 'pipeline_bug')]
     if packaging_bugs:
         # Preserve every diagnostic, but never publish a partial body set as

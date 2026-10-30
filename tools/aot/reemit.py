@@ -17,6 +17,9 @@ from tools.aot.boot_scope import scopes
 from tools.aot.link import write_tiers
 
 
+PREPARATION_FIELDS = ('id', 'function', 'native_sections', 'status', 'error')
+
+
 def pin(source, destination):
     source = Path(source).resolve()
     try:
@@ -71,10 +74,7 @@ def reemit(prepared, native, source_sections, codegen, output, jobs=2, selection
         native_sections=sections.get(r['function'], ''),
         status='prepared' if r['rc'] == 0 else 'codegen_failed', error=r['rc'])
         for r, _ in results]
-    if records:
-        write_tiers(output/'preparation.csv', records)
-    else:
-        (output/'preparation.csv').write_text('id,function,native_sections,status,error\n')
+    write_tiers(output/'preparation.csv', records, fieldnames=PREPARATION_FIELDS)
     return results
 
 

@@ -1,0 +1,8 @@
+case,result,raw
+active source before,failed with unrelated IndexError while result input absent,results/rung1-minimal/incomplete-source-before.log
+empty boundaries before,failed: missing and explicitly empty states both crash,results/rung1-minimal/empty-input-before-unit.log
+empty boundary units,pass: missing result error and declared empty source or legacy and backend-refusal receipts handled,results/rung1-minimal/empty-input-final-unit.log
+nonempty packaging,pass: real compiler and BPF object preparation unaffected,results/rung1-minimal/empty-input-nonempty-unit.log
+actual active source after,expected FileNotFoundError without empty export publication,results/rung1-minimal/empty-input-fixed-prepare.log
+empty identity link,pass: normal retained-input Kbuild link,results/rung1-minimal/empty-input-identity-link.log
+empty identity native KVM,pass: BusyBox and virtio both streams match native; no eBPF execution claim,results/rung1-minimal/empty-input-native-kvm

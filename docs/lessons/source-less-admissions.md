@@ -24,6 +24,15 @@ The October 4–5 section comparison shows why aggregate admission could improve
 
 The recovered October 4 [isolated V controls](../history/data/v-type-proof-20261004.tar.gz.load-outcomes.csv) independently retain the empty-object distinction. `alloc_vfsmnt` (13562) returns loader result zero with no PROGRAM pass record; `anon_vma_chain_alloc` (12158) has an actual `f_probe_entry` PASS. The [analysis](../history/data/v-type-proof-20261004.tar.gz.md) keeps both isolated controls separate from the failed typed-entry/per-CPU pilot. A zero return alone supplies neither a program count nor evidence of the source body executing. Raw: `results/v-type-proof-20261004/{alloc-vfsmnt-isolated,anon-vma-isolated}/`. The U feedback [paired returns](../history/data/u-register-feedback-20261004.tar.gz.load-outcomes.csv) likewise include one empty-program loader success in each arm; the report's 208 legacy successes must not be promoted to 208 verified Linux bodies.
 
+The [AOT empty-input control](../../experiments/aot/a3d/rung1/empty-inputs/analysis.md)
+also distinguishes a missing source result from an explicitly empty completed
+result. Both previously reached an unrelated CSV first-row IndexError. The
+shared writer now handles declared empty tables, while an absent source input
+raises its normal file error. The resulting empty-plan image passes native
+BusyBox/virtio KVM comparison; that is native identity behavior and supplies no
+compiled-source execution evidence. Synthetic backend-refusal unit receipts
+are kept separate from actual backend or verifier decisions.
+
 ## Root cause
 
 Inference: function names, debug ranges or successful wrappers were treated as sufficient evidence despite specialization or removed executable work.
