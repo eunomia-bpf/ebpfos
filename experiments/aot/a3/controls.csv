@@ -9,3 +9,4 @@ anonymous-machine-pool-BTF,all original export-95 roots and the CFG follow-on ex
 trusted-CFG-structural-controls,10/10 decisions per kernel; repaired trusted unreachable bodies execute; malformed jumps remain rejected,20,results/aotall-a3/cfg-baseline;results/aotall-a3/cfg-repaired
 trusted-CFG-census-failure-class,319 roots now load trusted; 318 root bodies and 24 helpers export; 1 export error 95 remains,319,results/aotall-a3/trusted-cfg-class-export
 native-call-clobber-class,full affected retained class re-emits; real verifier-first load/JIT export receipts retained; unresolved load/export failures remain explicit,1611,results/aotall-a3/call-clobber-class-export;results/aotall-a3/call-clobber-reemit-v2.log
+userspace-vDSO-plugin-isolation,KVM candidate vDSO matches native getcpu on every allowed guest CPU,512,results/aotall-a3/vdso-control

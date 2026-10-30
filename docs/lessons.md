@@ -1,5 +1,7 @@
 # Lessons
 
+- [Kernel LLVM passes in the vDSO](lessons/kernel-plugins-in-vdso.md) — Filter kernel pass plugins from userspace vDSO compilation; inherited entry instrumentation caused dynamic relocations.
+
 - [Kernel BTF resolution caches](lessons/kernel-btf-resolution-caches.md) — Qualified native members need modifier and size resolution that does not require user-BTF caches.
 
 - [Lean indexed state projections](lessons/lean-indexed-state-projections.md) and [natural aliases](lessons/lean-natural-aliases.md) — Formal: lift indexed steps over plain states and prove address arithmetic over plain Nat helpers.
