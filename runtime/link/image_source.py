@@ -21,7 +21,7 @@ def compilation_entries(component):
 
 
 def compile_components(catalog, source, out, *, extractor, lowering, storage,
-                       driver, packager, codegen='llc-18', environment=None,
+                       driver, packager, codegen='bpf-codegen', environment=None,
                        target_resolver=None, image_btf=None, native_image=None,
                        jobs=1, changed_members=None):
     """Use V's component membership and packager, P's lowering and native data binding.
@@ -29,6 +29,8 @@ def compile_components(catalog, source, out, *, extractor, lowering, storage,
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
     {output} path placeholders. Every command and raw compiler refusal is kept.
     No failed group contributes entries to the publication transaction.
+    ``codegen`` defaults to the shared modified LLVM BPF backend. Its frame
+    records preserve the C calling convention at direct function entries.
     ``jobs`` bounds independent compiler processes; results keep catalog order.
     ``native_image`` supplies the matching ELF and its BTF to storage binding,
     including local allocations and source declarations absent in detached BTF.

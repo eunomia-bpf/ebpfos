@@ -1,4 +1,8 @@
-"""Backend refusal is native; preparation failures are raised pipeline bugs."""
+"""Host packaging diagnostics explicitly select stock LLVM.
+
+Real C-entry execution uses the production backend in the KVM function check;
+backend refusal is native, while preparation failures are pipeline bugs.
+"""
 import json
 import subprocess
 from pathlib import Path
@@ -28,7 +32,7 @@ def test_source_holder_keeps_native_callback_address_import(tmp_path, direct_cal
         extractor=build('whole_kernel/trusted_component.cpp'),
         lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
         storage=['opt-18','-passes=verify','{input}','-o','{output}'],
-        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'))
+        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'), codegen='llc-18')
     assert not native
     types=btf_types(Path(entries[0]['object']))
     address=next(t for t in types.values() if t['kind']==14 and t['name'].startswith('__ebpfos_native_address'))
@@ -62,7 +66,7 @@ def test_source_aliases_bind_to_private_members_only(tmp_path):
         extractor=build('whole_kernel/trusted_component.cpp'),
         lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
         storage=['opt-18','-passes=verify','{input}','-o','{output}'],
-        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'))
+        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'), codegen='llc-18')
     assert not native
     from tools.componentizer.tests.test_abi_frame_types import btf_types
     types=btf_types(Path(entries[0]['object']))
@@ -91,7 +95,7 @@ def test_source_components_transaction(tmp_path):
         lowering=['opt-18', '-load-pass-plugin='+str(lower), '-passes=p-x86-lower,verify', '{input}', '-o', '{output}'],
         storage=['opt-18', '-passes=verify', '{input}', '-o', '{output}'],
         driver=build('whole_kernel/batch_driver.cpp'),
-        packager=build('component_link/native_component.cpp'), jobs=2)
+        packager=build('component_link/native_component.cpp'), codegen='llc-18', jobs=2)
     assert [e['target'] for e in entries] == ['native', 'entry', 'holder']
     assert len({e['object'] for e in entries}) == 3
     assert not native
@@ -148,7 +152,7 @@ def test_shared_member_republishes_all_private_holders(tmp_path):
                    lowering=['opt-18', '-load-pass-plugin='+str(lower), '-passes=p-x86-lower,verify', '{input}', '-o', '{output}'],
                    storage=['opt-18', '-passes=verify', '{input}', '-o', '{output}'],
                    driver=build('whole_kernel/batch_driver.cpp'),
-                   packager=build('component_link/native_component.cpp'), jobs=2)
+                   packager=build('component_link/native_component.cpp'), codegen='llc-18', jobs=2)
     output = tmp_path/'update'
     entries, native = compile_components(Components(dict(components=components)), ir, output,
                                          changed_members=['shared', 'inline_identity'], **options)
@@ -349,7 +353,7 @@ def test_source_table_methods_reach_one_image_transaction(tmp_path):
         lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
         storage=['opt-18','-passes=verify','{input}','-o','{output}'],
         driver=build('whole_kernel/batch_driver.cpp'),
-        packager=build('component_link/native_component.cpp'))
+        packager=build('component_link/native_component.cpp'), codegen='llc-18')
     assert not native
     assert all(not e['text_target'] for e in entries)
     assert [e['operations_bindings'] for e in entries] == [c['bindings'] for c in components]
@@ -376,7 +380,7 @@ def test_source_entry_bindings_publish_every_native_definition(tmp_path):
         lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
         storage=['opt-18','-passes=verify','{input}','-o','{output}'],
         driver=build('whole_kernel/batch_driver.cpp'),
-        packager=build('component_link/native_component.cpp'))
+        packager=build('component_link/native_component.cpp'), codegen='llc-18')
     assert not native
     assert [e['target'] for e in entries]==['native_primary','native_peer']
     assert all(e['text_target'] for e in entries)
@@ -405,7 +409,7 @@ def test_table_callables_keep_native_identity_without_text_bindings(tmp_path):
         extractor=build('whole_kernel/trusted_component.cpp'),
         lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
         storage=['opt-18','-passes=verify','{input}','-o','{output}'],
-        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'))
+        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'), codegen='llc-18')
     assert not native and len(entries)==1
     entry=entries[0]
     assert entry['target']=='method' and entry['text_target'] is False
@@ -418,7 +422,7 @@ def test_table_callables_keep_native_identity_without_text_bindings(tmp_path):
         extractor=build('whole_kernel/trusted_component.cpp'),
         lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
         storage=['opt-18','-passes=verify','{input}','-o','{output}'],
-        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'))
+        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'), codegen='llc-18')
     _,original=sections(Path(before[0]['object']).read_bytes())
     _,aliased=sections(Path(entry['object']).read_bytes())
     assert {n:d for n,(h,d) in original.items() if h[2]&4}=={
@@ -439,7 +443,7 @@ def test_each_load_root_keeps_its_exact_source_callable(tmp_path,renamed):
         extractor=build('whole_kernel/trusted_component.cpp'),
         lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
         storage=['opt-18','-passes=verify','{input}','-o','{output}'],
-        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'))
+        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'), codegen='llc-18')
     assert not native and {e['target'] for e in entries}==set(names)
     check=tmp_path/'check.c'
     check.write_text(r'''#include <bpf/btf.h>

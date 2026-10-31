@@ -2375,7 +2375,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | image_link.c | [runtime/link/image_link.c](../runtime/link/image_link.c) | Load source objects through verification, trusted retry and the upstream JIT with common libbpf program contexts; publish scoped Native targets and table fields in one transaction; supply the AOT export loader. |
 | image_native.py | [runtime/link/image_native.py](../runtime/link/image_native.py) | List every native source member and its reason in a prepared image. |
 | image_rebuild.py | [runtime/link/image_rebuild.py](../runtime/link/image_rebuild.py) | Recompile a source failure class and prepare the complete image transaction. |
-| image_source.py | [runtime/link/image_source.py](../runtime/link/image_source.py) | Compile source components through the shared compiler and prepare their image transaction. |
+| image_source.py | [runtime/link/image_source.py](../runtime/link/image_source.py) | Compile source components with the shared modified LLVM BPF backend by default, preserving direct C entry frames, and prepare their image transaction. |
 | image_tiers.h | [runtime/link/image_tiers.h](../runtime/link/image_tiers.h) | Transaction receipts. No code here runs on a kernel call path. |
 | imports.py | [runtime/link/imports.py](../runtime/link/imports.py) | Select checked native declarations from scoped objects and load refusals. |
 | inline_inputs.py | [runtime/link/inline_inputs.py](../runtime/link/inline_inputs.py) | Recover inliner input modules from retained successful optimizer commands. |

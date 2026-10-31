@@ -1382,3 +1382,15 @@ promoted multiplication before conversion to a word sum. The retained diagnostic
 and final [bitfield ABI check](../../experiments/verifier-call-boundary/analysis.md#typed-integer-bitfield-records-2026-10-31)
 distinguish this fixture error from native ABI transport. Raw:
 `results/verifier-bitfield-abi/`.
+
+2026-10-31: a direct Source program entry needs the production backend's native
+frame BTF records even for an ordinary scalar prototype. Stock LLVM can emit
+the object successfully while the kernel still treats its entry register as a
+tracing context; a trusted retry cannot repair the publication prototype. The
+[direct-entry PoC](../../experiments/v-linking/l9/direct-entry/analysis.md)
+compares stock and modified upstream LLVM on the same mapping guest. Default
+Source compilation now selects the existing `bpf-codegen`; host-only packaging
+diagnostics choose stock LLVM explicitly. Keep the actual source function as
+the entry and use a matching guest/module build, rather than reintroducing a
+context adapter or manufacturing frame metadata. Raw failure and successful
+publication/rollback receipts remain in `results/autobind-l9/direct-entry/`.

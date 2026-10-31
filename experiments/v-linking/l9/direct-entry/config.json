@@ -1,0 +1,18 @@
+{
+  "question": "Does the Source component compiler default preserve the real C entry ABI through verification, publication and rollback without a load-only adapter?",
+  "kernel": "Linux 7.1.8+ #5 SMP PREEMPT, 2026-10-31 19:49:20 UTC; AOTDEMO component-aot-fixed.bzImage",
+  "kernel_image": "/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage",
+  "kernel_build": "/workspaces/AOTDEMO-inputs/build",
+  "module_build_command": "results/autobind-l9/direct-entry/view-module-command.json",
+  "inputs": "/workspaces/link-inputs/direct-entry",
+  "negative_inputs": "/workspaces/link-inputs/direct-entry-stock",
+  "source": "/workspaces/link-inputs/projected-results/source.bc",
+  "catalog": "function:v_ops_step, with its v_ops_constant_result private result copy",
+  "compiler": "modified upstream LLVM BPF target, LLVM 18.1.3; /workspaces/link-inputs/tools/bpf-codegen",
+  "compile_config": "results/autobind-l9/direct-entry/default-compile-config.json",
+  "compile_invocation": "runtime.link.image_source.compile_components; codegen omitted; configured PATH contains the existing modified bpf-codegen",
+  "negative_compiler": "llc-18, explicitly supplied; same driver, packager, source, module, loader and guest",
+  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-indirect-results RT_NATIVE_OBJTOOL=/workspaces/link-inputs/build/tools/objtool/objtool flock --close /workspaces/.agent-state/locks/make-test.lock /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q runtime/tests/test_image_source.py runtime/tests/test_native_storage_image.py runtime/tests/test_minimal_components.py::test_dynamic_callback_stores_keep_the_private_holder_closure runtime/tests/test_minimal_components.py::test_same_named_native_tables_keep_their_storage_coordinates",
+  "kvm_commands": "results/autobind-l9/direct-entry/kvm-commands.json",
+  "raw": "results/autobind-l9/direct-entry"
+}

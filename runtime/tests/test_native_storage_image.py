@@ -33,7 +33,7 @@ def test_native_storage_image(tmp_path):
             'native_set/kernel_global_storage_pass.cpp', plugin=True)),
             '-passes=ebpfos-native-kernel-globals,verify', '{input}', '-o', '{output}'],
         driver=build('whole_kernel/batch_driver.cpp'),
-        packager=build('component_link/native_component.cpp'),
+        packager=build('component_link/native_component.cpp'), codegen='llc-18',
         environment={'EBPFOS_TYPE_BTF': str(types), 'EBPFOS_NATIVE_IMAGE': ''})
     entries, refused = compile_components(catalog, ir, tmp_path / 'detached', **options)
     assert not refused and len(entries) == 1

@@ -1,0 +1,5 @@
+check,verdict,seconds,evidence
+Source packaging and native-storage host controls,pass,49.60,results/autobind-l9/direct-entry/unit.log
+stock LLVM direct-entry KVM,publication rejected,8.54,results/autobind-l9/direct-entry/stock-kvm.log
+explicit modified backend direct-entry KVM,pass,9.68,results/autobind-l9/direct-entry/view-kernel-kvm.log
+default modified backend direct-entry KVM,pass,9.16,results/autobind-l9/direct-entry/default-kvm.log

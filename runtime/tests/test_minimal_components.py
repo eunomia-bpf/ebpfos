@@ -521,7 +521,7 @@ def test_dynamic_callback_stores_keep_the_private_holder_closure(tmp_path):
         changed_members=['v_ops_step'],extractor=build('whole_kernel/trusted_component.cpp'),
         lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
         storage=['opt-18','-passes=verify','{input}','-o','{output}'],
-        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'))
+        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'), codegen='llc-18')
     assert [e['target'] for e in entries]==['v_ops_initialize'] and not native
 
 
@@ -602,7 +602,7 @@ def test_same_named_native_tables_keep_their_storage_coordinates(tmp_path, debug
             changed_members=['left','right'],extractor=build('whole_kernel/trusted_component.cpp'),
             lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
             storage=['opt-18','-passes=verify','{input}','-o','{output}'],
-            driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'))
+            driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'), codegen='llc-18')
         assert not native
         by_component={c['id']:c for c in holders}
         assert {e['component_id'] for e in entries}==set(by_component)
