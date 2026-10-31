@@ -17,11 +17,23 @@ The guest uses the matching native32 Linux 7.1.8 capture and the separately froz
 | Check | Result | Raw output |
 | --- | --- | --- |
 | Focused boot-helper unit | Pass; functional tests retain their clock contract | `results/rung1-minimal/virtio-console-focused-unit.log` |
-| Native console write | Host receives the exact expected payload | `results/rung1-minimal/virtio-console-pytest-kvm/aot/native-hvc.bytes` |
-| Focused AOT console write | Host receives the same exact payload | `results/rung1-minimal/virtio-console-pytest-kvm/aot/aot-hvc.bytes` |
+| Native console write | Host receives the exact expected payload | `results/rung1-minimal/virtio-console-files-after-kvm/aot/native-hvc.bytes` |
+| Focused AOT console write | Host receives the same exact payload | `results/rung1-minimal/virtio-console-files-after-kvm/aot/aot-hvc.bytes` |
 | BusyBox and virtio block output | Stdout and stderr match native | `results/rung1-minimal/virtio-console-pytest-kvm.log` |
 
 The initial direct run also passes, with its comparison extract in `results/rung1-minimal/virtio-console-data-kvm/comparison.csv`. The reusable pytest regression then passes with independently retained raw boots.
+
+A configuration-input control exposed a test harness omission: the new test
+initially staged only its workload script and omitted configured files and
+setup commands. The actual native boot failed with
+`cmp: /console-oracle: No such file or directory`; this was a harness failure,
+not a kernel or compiler rejection. The test now forwards the configured
+files, setup and kernel arguments to the existing guest launcher. The
+committed oracle fixture is copied by the setup command and checked by a
+workload in both boots. The corrected KVM test passes with the exact console
+payload and matching workload streams. The initial missing-file failure
+remains under `results/rung1-minimal/virtio-console-files-before-kvm`; the
+corrected run is `virtio-console-files-after-kvm`.
 
 ## Limits
 

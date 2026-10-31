@@ -20,16 +20,19 @@ def test_virtio_console_bytes_match_native_and_aot(tmp_path, guest_arguments):
     raw.mkdir(parents=True,exist_ok=True)
     (raw/'config.json').write_text(json.dumps(config,indent=2)+'\n')
     script=tmp_path/'workloads.sh';script.write_text(boot.workload_script(config['workloads']))
+    files={name:Path(path).resolve() for name,path in config.get('files',{}).items()}
+    files['workloads.sh']=script
+    launch='\n'.join(['set -e','/bin/busybox ln -s busybox /bin/sh',
+                      *config.get('setup',[]),'/bin/busybox sh /workloads.sh'])+'\n'
     outputs={}
     for arm in ['native','aot']:
         console=raw/(arm+'-hvc.bytes');args=list(config['extra_qemu_args'])
         index=next(i for i,arg in enumerate(args) if arg=='null,id=rungconsole')
         args[index]='file,id=rungconsole,path='+str(console)
-        boot.guest(tmp_path/arm,raw,Path(config[arm+'_image']),{'workloads.sh':script},
-                   'set -e\n/bin/busybox ln -s busybox /bin/sh\n/bin/busybox sh /workloads.sh\n',
+        boot.guest(tmp_path/arm,raw,Path(config[arm+'_image']),files,launch,
                    arm,memory_mib=config.get('memory_mib',2048),extra_qemu_args=args,
                    timeout_seconds=config.get('timeout_seconds',180),
-                   retire_staging=True,require_tsc=False)
+                   retire_staging=True,require_tsc=False,kernel_args=config.get('kernel_args',''))
         def read(name):
             return gzip.decompress((raw/arm/(name+'.gz')).read_bytes()).decode()
         assert read('launch.rc').strip()=='0',arm

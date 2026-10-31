@@ -31,6 +31,15 @@
         "-ec",
         "test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
       ]
+    },
+    {
+      "name": "console-fixture",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/bin/busybox cmp /console-oracle /tmp/console-setup; /bin/busybox cat /tmp/console-setup"
+      ]
     }
   ],
   "memory_mib": 2048,
@@ -38,9 +47,17 @@
   "owner": "IMAGE",
   "expected_console_bytes": "EBPFOS-VIRTIO-CONSOLE",
   "test": "tools/aot/test_rung.py::test_virtio_console_bytes_match_native_and_aot",
-  "raw_unit": "results/rung1-minimal/virtio-console-focused-unit.log",
-  "raw_kvm": "results/rung1-minimal/virtio-console-pytest-kvm",
+  "raw_unit": "results/rung1-minimal/virtio-console-files-unit.log",
+  "raw_kvm": "results/rung1-minimal/virtio-console-files-after-kvm",
   "raw_initial": "results/rung1-minimal/virtio-console-data-kvm",
   "kernel_note": "Linux7.1.8 retained-source matching native32 capture; focused AOT early PIC class and earlier dispatcher companions, not a clean pinned tree or a complete configured AOT image.",
-  "host_capture": "The test changes the declared rungconsole null backend into a separate QEMU file backend for each arm. Raw command receipts preserve actual arguments."
+  "host_capture": "The test changes the declared rungconsole null backend into a separate QEMU file backend for each arm. Raw command receipts preserve actual arguments.",
+  "files": {
+    "console-oracle": "/workspaces/repository/experiments/aot/a3d/rung1/virtio-console/oracle.txt"
+  },
+  "setup": [
+    "/bin/busybox cp /console-oracle /tmp/console-setup"
+  ],
+  "raw_initial_pytest": "results/rung1-minimal/virtio-console-pytest-kvm",
+  "raw_files_before": "results/rung1-minimal/virtio-console-files-before-kvm"
 }

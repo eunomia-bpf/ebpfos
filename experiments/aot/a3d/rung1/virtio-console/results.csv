@@ -4,3 +4,6 @@ native console host bytes,pass: exact expected payload,results/rung1-minimal/vir
 AOT console host bytes,pass: exact expected payload,results/rung1-minimal/virtio-console-pytest-kvm/aot/aot-hvc.bytes
 native AOT BusyBox and block streams,pass: both streams agree,results/rung1-minimal/virtio-console-pytest-kvm.log
 initial direct control,pass: host bytes and both streams agree,results/rung1-minimal/virtio-console-data-kvm/comparison.csv
+configured files before forwarding,failed: harness omitted fixture and setup; no kernel verdict,results/rung1-minimal/virtio-console-files-before-kvm
+configured files and setup after forwarding,pass: staged and copied oracle plus console and workload output,results/rung1-minimal/virtio-console-files-after-kvm
+focused functional unit after forwarding,pass,results/rung1-minimal/virtio-console-files-unit.log
