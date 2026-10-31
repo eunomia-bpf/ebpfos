@@ -627,6 +627,10 @@
     "source_retirement": "results/section/dynamic-callee-source-retirement.log",
     "package": "results/section/dynamic-callee-source-package.log",
     "prepared_scratch": "/var/tmp/section-dynamic-callee-prepared",
-    "historical_archive_location": "Canonical results path links to /var/tmp/section-retired-cohort/cohort-before-dynamic-callees.tar.gz; retained intact after workspace disk pressure."
+    "historical_archive_location": "Canonical results path links to /var/tmp/section-retired-cohort/cohort-before-dynamic-callees.tar.gz; retained intact after workspace disk pressure.",
+    "package_result": "Complete. Actual preparation status prepared only; constant pools and current guest bindings completed.",
+    "compiler_diagnostics": "results/section/dynamic-callee-compiler-diagnostics.tar.gz",
+    "compiler_diagnostics_retirement": "results/section/dynamic-callee-compiler-diagnostics-retained.log",
+    "export": "results/section/dynamic-callee-source-export"
   }
 }
