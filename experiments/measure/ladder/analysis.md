@@ -397,8 +397,18 @@ IMAGE corrected the shared ladder exporter path in88baf26254 to the actual
 `exporter/image_export` executable. The current controller read its recipe
 before that commit and keeps its original argument; the next normal command
 invocation will consume the corrected recipe and reuse completed stages.
-No worker was stopped or duplicated. Any earlier transport failure stays in
-raw evidence and supplies no compiler/verifier verdict.
+No worker was stopped or duplicated. On October 31 at 03:09 UTC, the
+original controller's minimal export failed during host input staging with
+`IsADirectoryError` on `/workspaces/rung1-inputs/exporter`, before QEMU.
+The completed package and pool receipts remain successful. The failed export
+receipt records exit1 after149.71985702496022seconds under
+`results/measure-staged-ladder-20261030/01-minimal-verification-{command,status}.json`
+and `01-minimal-verification.log`. This is the retained cached-argument
+failure, not a compiler, upstream-verifier or JIT verdict. No admission totals
+are inferred; the published compilation snapshot remains intact. The same
+controller continued into network source compilation. The corrected on-disk
+recipe applies only to a later normal invocation, which must also use the
+completed generic backend handoff for all retained inputs before verification.
 
 ## Completed native24 source compilation
 
