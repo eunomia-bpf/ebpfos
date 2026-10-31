@@ -21,7 +21,15 @@ inline void bindCpuPointerProducer(Module &module,GlobalVariable &global,
  // Bind only the actual symbol and the identical native return type.
  if (global.getName()=="current_task" && global.getValueType()->isPointerTy()) {
    auto functions=types.image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_current_task");
-   if (functions.size()==1 && !types.functionSignatureTags.count(functions[0])) {
+   bool contracts=false;
+   if(functions.size()==1)
+     for(auto [flag,index,name]:types.image.storageDeclTags[functions[0]])
+       contracts |= flag || index!=-1 ||
+           (name!="bpf_kfunc" && name!="bpf_kop_payload_id:0");
+   // The payload codec describes this instruction's ID encoding, not a
+   // parameter or result contract. This producer emits the ID at bit zero;
+   // other codecs and actual callable contracts remain unmatched.
+   if (functions.size()==1 && !contracts) {
      auto *signature=types.image.type(types.image.type(functions[0])->type);
      if (signature && btf_is_func_proto(signature) && !btf_vlen(signature) &&
          types.image.strip(signature->type,false)==types.image.strip(type,false)) {

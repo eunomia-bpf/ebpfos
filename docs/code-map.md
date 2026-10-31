@@ -698,7 +698,7 @@ Apply generic LLVM lowerings and emit source-derived verifier facts; stage tests
 | integer_result_abi.h | [tools/componentizer/idioms/integer_result_abi.h](../tools/componentizer/idioms/integer_result_abi.h) | Shared integer result abi definitions for idioms. |
 | joined_writer_arguments.h | [tools/componentizer/idioms/joined_writer_arguments.h](../tools/componentizer/idioms/joined_writer_arguments.h) | Shared joined writer arguments definitions for idioms. |
 | joined_writer_offsets.h | [tools/componentizer/idioms/joined_writer_offsets.h](../tools/componentizer/idioms/joined_writer_offsets.h) | Shared joined writer offsets definitions for idioms. |
-| koperation_bindings.cpp | [tools/componentizer/idioms/koperation_bindings.cpp](../tools/componentizer/idioms/koperation_bindings.cpp) | Resolve instruction descriptors, never native Linux function imports. |
+| koperation_bindings.cpp | [tools/componentizer/idioms/koperation_bindings.cpp](../tools/componentizer/idioms/koperation_bindings.cpp) | Resolve instruction descriptors and Source complete-getter bindings through the shared body proof; never select Native imports by spelling. |
 | koperation_descriptors.h | [tools/componentizer/idioms/koperation_descriptors.h](../tools/componentizer/idioms/koperation_descriptors.h) | Shared koperation descriptors definitions for idioms. |
 | linker-storage-fixture.c | [tools/componentizer/idioms/linker-storage-fixture.c](../tools/componentizer/idioms/linker-storage-fixture.c) | Test input for idioms: linker storage fixture. |
 | linker-storage-fixture.lds | [tools/componentizer/idioms/linker-storage-fixture.lds](../tools/componentizer/idioms/linker-storage-fixture.lds) | Test input for idioms: linker storage fixture. |
@@ -742,7 +742,7 @@ Apply generic LLVM lowerings and emit source-derived verifier facts; stage tests
 | percpu_selection.h | [tools/componentizer/idioms/percpu_selection.h](../tools/componentizer/idioms/percpu_selection.h) | Shared percpu selection definitions for idioms. |
 | percpu_sources.h | [tools/componentizer/idioms/percpu_sources.h](../tools/componentizer/idioms/percpu_sources.h) | Shared percpu sources definitions for idioms. |
 | percpu_store_footprint.h | [tools/componentizer/idioms/percpu_store_footprint.h](../tools/componentizer/idioms/percpu_store_footprint.h) | Shared percpu store footprint definitions for idioms. |
-| percpu_symbol_types.h | [tools/componentizer/idioms/percpu_symbol_types.h](../tools/componentizer/idioms/percpu_symbol_types.h) | Shared percpu symbol types definitions for idioms. |
+| percpu_symbol_types.h | [tools/componentizer/idioms/percpu_symbol_types.h](../tools/componentizer/idioms/percpu_symbol_types.h) | Bind actual per-CPU symbol/layout and typed-producer facts; distinguish instruction payload encoding from callable contracts. |
 | periodic_read_loops.h | [tools/componentizer/idioms/periodic_read_loops.h](../tools/componentizer/idioms/periodic_read_loops.h) | Shared periodic read loops definitions for idioms. |
 | pointer-argument-bits-fixture.ll | [tools/componentizer/idioms/pointer-argument-bits-fixture.ll](../tools/componentizer/idioms/pointer-argument-bits-fixture.ll) | LLVM IR fixture: pointer-argument-bits-fixture.ll. |
 | pointer-argument-chain-fixture.ll | [tools/componentizer/idioms/pointer-argument-chain-fixture.ll](../tools/componentizer/idioms/pointer-argument-chain-fixture.ll) | LLVM IR fixture: pointer-argument-chain-fixture.ll. |
@@ -1284,7 +1284,7 @@ Retain original native symbol, type, argument, source and storage facts across c
 | configured_source.h | [tools/componentizer/native_set/configured_source.h](../tools/componentizer/native_set/configured_source.h) | Test input for native set: configured source. |
 | constant_formal_calls.h | [tools/componentizer/native_set/constant_formal_calls.h](../tools/componentizer/native_set/constant_formal_calls.h) | Shared constant formal calls definitions for native set. |
 | constant_local_initializers.h | [tools/componentizer/native_set/constant_local_initializers.h](../tools/componentizer/native_set/constant_local_initializers.h) | Shared constant local initializers definitions for native set. |
-| cpu_pointer_reads.h | [tools/componentizer/native_set/cpu_pointer_reads.h](../tools/componentizer/native_set/cpu_pointer_reads.h) | Shared cpu pointer reads definitions for native set. |
+| cpu_pointer_reads.h | [tools/componentizer/native_set/cpu_pointer_reads.h](../tools/componentizer/native_set/cpu_pointer_reads.h) | Shared complete CPU-getter body/layout proof for Native imports and Source holders; canonicalize only temporary Source bodies, retaining their actual instructions. |
 | cpu_storage_calls.h | [tools/componentizer/native_set/cpu_storage_calls.h](../tools/componentizer/native_set/cpu_storage_calls.h) | Shared cpu storage calls definitions for native set. |
 | data_descriptions.h | [tools/componentizer/native_set/data_descriptions.h](../tools/componentizer/native_set/data_descriptions.h) | Shared data descriptions definitions for native set. |
 | debug_scalar_arguments.h | [tools/componentizer/native_set/debug_scalar_arguments.h](../tools/componentizer/native_set/debug_scalar_arguments.h) | Shared debug scalar arguments definitions for native set. |
@@ -3291,7 +3291,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_field_range_compiler_kvm.py | [runtime/tests/test_field_range_compiler_kvm.py](../runtime/tests/test_field_range_compiler_kvm.py) | Check whole-source range emission before adding its verifier consumer. |
 | test_field_range_kvm.py | [runtime/tests/test_field_range_kvm.py](../runtime/tests/test_field_range_kvm.py) | Check range reads and preservation at scalar, nested and opaque writes. |
 | test_field_range_native_kvm.py | [runtime/tests/test_field_range_native_kvm.py](../runtime/tests/test_field_range_native_kvm.py) | Use a production-emitted field fact on an actual native module object. |
-| test_generated_operations_kvm.py | [runtime/tests/test_generated_operations_kvm.py](../runtime/tests/test_generated_operations_kvm.py) | Exercise scoped rules, private holders and Native returned-code lifetime; check actual tiers and results without claiming queue-origin inheritance. |
+| test_generated_operations_kvm.py | [runtime/tests/test_generated_operations_kvm.py](../runtime/tests/test_generated_operations_kvm.py) | Exercise scoped rules, private and complete shared-member holders, and Native returned-code lifetime; retain actual verifier/trusted verdicts and rollback without claiming queue-origin inheritance. |
 | test_global_scalar_layout.py | [runtime/tests/test_global_scalar_layout.py](../runtime/tests/test_global_scalar_layout.py) | Native byte stores cannot erase record field or pointer obligations. |
 | test_global_writes_kvm.py | [runtime/tests/test_global_writes_kvm.py](../runtime/tests/test_global_writes_kvm.py) | Verified source stores retain native storage, bounds and function authority. |
 | test_guest_consumers.py | [runtime/tests/test_guest_consumers.py](../runtime/tests/test_guest_consumers.py) | Exercise consumer completion after a guest exits before the first poll. |

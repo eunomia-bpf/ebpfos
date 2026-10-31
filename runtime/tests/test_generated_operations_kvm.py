@@ -75,6 +75,7 @@ def test_generated_operations(request,tmp_path,mode):
             assert holder['id']=='operations:v_ops_callbacks' and holder['entry_bindings']==[]
         mode='image'
     constant_results=mode=='constant_results'
+    full_result_holders=False
     if constant_results:
         catalog=json.loads((inputs/'catalog.json').read_text())
         entry=next(e for e in catalog['entries'] if e['symbol']=='v_ops_constant_result')
@@ -84,6 +85,12 @@ def test_generated_operations(request,tmp_path,mode):
         holder=next(c for c in catalog['components'] if c['id']=='function:v_ops_step')
         assert set(holder['members'])=={'v_ops_constant_result','v_ops_step'}
         assert holder['entry_bindings']==[dict(function='v_ops_step',target='v_ops_step')]
+        prepared=json.loads((inputs/'image'/'catalog.json').read_text())['components']
+        full_result_holders=any(c['id']!='function:v_ops_step' for c in prepared)
+        if full_result_holders:
+            expected={c['id'] for c in catalog['components'] if
+                'v_ops_constant_result' in c['members']+c.get('source_functions',[])}
+            assert {c['id'] for c in prepared}==expected
         mode='image'
     selected_values=inputs/'selected-values.json'
     selected_step,selected_other=(map(int,json.loads(selected_values.read_text()))
@@ -318,9 +325,15 @@ exit "$module_rc"
         for phase in ['native','restored']:assert read(phase+'.rc').strip()=='0'
         assert f'observed,{selected_step},{selected_other}\n' in read('controller.stdout')
         receipt=json.loads(read('constant-result-image.json'))
-        assert {'v_ops_constant_result','v_ops_step'}=={r['function'] for r in receipt['functions']}
-        assert all(r['tier']=='verified' and all(c['load']['publication']['published'] and
-                   c['load']['publication']['restored'] for c in r['copies']) for r in receipt['functions'])
+        expected={m for c in prepared for m in c['members']}
+        assert expected=={r['function'] for r in receipt['functions']}
+        for row in receipt['functions']:
+            assert row['tier'] in (('verified','trusted') if full_result_holders else ('verified',))
+            for copy in row['copies']:
+                load=copy['load']
+                assert load['publication']['published'] and load['publication']['restored']
+                if load['tier']=='trusted':
+                    assert load['verified_error']<0 and load['rejection']
         return
     if mode in ('linux_work','linux_work_view'):
         for phase in (('native','selected','restored','peer') if mode=='linux_work_view' else ('native','selected','restored')):

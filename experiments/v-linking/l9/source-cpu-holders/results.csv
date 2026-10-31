@@ -1,0 +1,7 @@
+check,verdict,seconds,evidence
+original-complete-holder-emission,backend-refused,,results/autobind-l9/holder-pipeline/source-prepare.log
+complete-getter-source-and-codec-controls,pass,,results/autobind-l9/holder-pipeline/final-source-getters-unit.log
+shared-descriptor-controls,pass,0.33,results/autobind-l9/holder-pipeline/descriptor-bindings-unit.log
+complete-raw-Source-holder-preparation,emitted,,results/autobind-l9/holder-pipeline/prepared.json
+complete-holder-KVM,selected-and-restored,10.37,results/autobind-l9/holder-pipeline/kvm.log
+focused-direct-return-KVM,verified-and-restored,9.02,results/autobind-l9/holder-pipeline/direct-regression-kvm.log

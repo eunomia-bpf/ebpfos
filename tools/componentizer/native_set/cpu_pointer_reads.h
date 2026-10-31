@@ -6,6 +6,7 @@
 #include "../idioms/percpu_symbol_types.h"
 #include "../idioms/percpu_effects.h"
 #include "../plan/asm_lifter.h"
+#include "native_constant_entry.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/Path.h"
 #include "llvm/Support/SourceMgr.h"
@@ -50,6 +51,26 @@ inline unsigned nativeCpuPointerRead(llvm::Function &body,ImageTypes &types) {
  auto *tag=slot.getMetadata("ebpfos.percpu.pointer-producer");
  auto *id=tag && tag->getNumOperands()==1 ? mdconst::dyn_extract<ConstantInt>(tag->getOperand(0)):nullptr;
  return id && id->getType()->isIntegerTy(32) ? id->getZExtValue():0;
+}
+
+// A Source holder can contain the same complete getter instead of importing
+// it. Clang need not describe an extern used only as an assembly immediate;
+// the getter's actual return description supplies the same checked layout.
+// Analyze a temporary canonical body; retain every Source instruction and
+// let the ordinary assembly lowering consume the existing producer binding.
+inline void bindSourceCpuPointerReads(llvm::Module &module,const char *image) {
+ using namespace llvm;
+ SmallVector<Function *,8> getters;
+ for(auto &function:module)
+  if(!function.isDeclaration() && function.arg_empty() &&
+     function.getReturnType()->isPointerTy())getters.push_back(&function);
+ if(getters.empty())return;
+ ImageTypes types(image,module.getDataLayout());
+ for(auto *function:getters) {
+  inspectSimplifiedNativeBody(*function,[&](Function &body) {
+   return nativeCpuPointerRead(body,types)!=0;
+  });
+ }
 }
 
 // The existing producer has its own checked pointer/lifetime contract. A

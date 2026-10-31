@@ -9,6 +9,7 @@
 #include "percpu_local_bits.h"
 #include "percpu_local_bits_data.h"
 #include "frame_addresses.h"
+#include "../native_set/cpu_pointer_reads.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include <cstdlib>
@@ -178,6 +179,7 @@ struct Bind : PassInfoMixin<Bind> {
       return PreservedAnalyses::none();
     }
     x86_effects::bindCpuSymbols(module,path,/*pointerSlots=*/true);
+    ebpfos::native_set::bindSourceCpuPointerReads(module,path);
     selectCpuObjects(module);
     x86_effects::lowerGsLocalArithmetic(module);
     x86_effects::lowerLocalBits(module);
