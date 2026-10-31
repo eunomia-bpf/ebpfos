@@ -21,8 +21,14 @@ for source, direct callers, callx, driver and module compilation. The existing
 function check passes with post-collection live-fixture byte reads forbidden
 in the host diagnostic, including variadic MEMORY arguments and results.
 This closes the late-read race; it is not a whole-checkout/SDK snapshot and
-cannot repair an already collected older process. The actual KVM receipt and
-limits are in `results/verifier-variadic-record/` and the
+cannot repair an already collected older process. TEST's later
+`results/test-20261031T224034Z/` faithfully captures a subsequent provider-body
+draft, whose Native-symbol contract control rejects. Capture alone does not
+select the published step. The exact requested committed-fixture rerun passes
+in 50.25 seconds; TEST retains that real execution at
+`results/test-20261031T224507Z/`, without a second guest. Failed captured inputs
+remain saved; no committed semantic regression is established. The original
+capture-repair KVM receipt and limits are in `results/verifier-variadic-record/` and the
 [call-boundary analysis](../../experiments/verifier-call-boundary/analysis.md#variadic-records-and-one-collected-fixture-2026-10-31).
 
 The [shared binding-header repair](../../experiments/formal-f8-shared-header-dependency/analysis.md)

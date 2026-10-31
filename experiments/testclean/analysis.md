@@ -45,7 +45,7 @@ This is not a claim that an unmodified upstream backend produced its output.
 | Requested function | Result | Evidence and owner of failure |
 |---|---|---|
 | Compile per rung | **Fail to complete**, latest TEST attempt interrupted | IMAGE supplied production compile-to-load recipes in `976cfd69e1`. The TEST attempt lost its process without an exit receipt; actual exit and cause are unknown. IMAGE already has the matching minimal-rung compilation active. No compiler rejection or completed rung is established. |
-| Verification | **Pass**, source-protocol and committed Native call-boundary controls | The source control rejects the untagged program and verifies/runs the tagged program. The current #46 source check passes; the latest packed call-boundary check also passes normally verified entry/caller/callx execution and rejection controls. `results/test-20261031T222222Z/` and `results/test-20261031T222546Z/`. |
+| Verification | **Pass**, coherent committed ABI rerun and source control | PCTX's requested committed-fixture run passes the existing Native-symbol, mixed-call and variadic controls. The earlier failing build captured a later provider draft and remains retained; no committed semantic regression is established. The primary source-verification check also passes. `results/test-20261031T224507Z/`. |
 | AOT boot per rung | **Fail to complete**, all six rung cases | The native arms ran; each requested AOT image is absent. The failures retain the exact missing paths. IMAGE owns the missing rung AOT artifacts. LIVEAOT and SECTION images are not substituted for these rungs. |
 | Full-configuration AOT link and boot | **Pass**, fresh packaged image | Initial relinking failed on retired constant-pool inputs. IMAGE `3847324c8c` supplies durable recovered inputs. The stricter TEST check now runs the production builder and boots its fresh build #282 against native #280, with matching BusyBox output. `results/test-20261031T184149Z/aot/full-configuration/`. |
 | Runtime path | **Pass**, scoped continuing workload and supplied holder graph | The same worker stays inside the selected scope and sees original, published and restored entries while every result matches. `results/test-20261031T223554Z/live/runtime-view/`. The complete supplied holder graph separately passes publication and restoration at `results/test-20261031T212020Z/holders/`. |
@@ -509,3 +509,60 @@ require coordinator approval; the 269-test proposal is unchanged.
 **Conclusion.** The selected component now stays under a continuing workload
 that demonstrably sees publication and rollback on both image paths. The old
 foreground-only scope evidence is preserved with its narrower meaning.
+
+
+The next pushed changes are VERIFIER's captured ABI fixture (`cec98530ff`)
+and LINK's private inline holder support (`2c6dc20a11`). Follow-up
+`20261031T224034Z`, baseline `fe0986aacd`, passes the Source/table-publication
+host controls (19 cases, 10.08 seconds) and variadic MEMORY layout lit control
+(0.20 seconds). The complete direct Source holder transaction also passes on
+the matching AOT image (20.67 seconds) and supplied native image (19.31
+seconds). Every prepared member/caller/program pair matches its actual
+receipt, including table-only callables; all copies publish/restore, version
+outputs match, original addresses/bytes remain, and unload succeeds. Actual
+normal verifier rejections and trusted allocations/ioctl paths remain visible.
+This covers the supplied holder graph, with real configured Linux inline
+allocation helpers; it is not full allocator or whole-kernel conversion.
+
+The separate ABI run fails after module insertion in 50.40 seconds. Module
+status is zero; driver status is 13. Its `compiled_mixed_callx` control normally
+rejects with -13 instead of loading and reaching the expected link refusal.
+The actual verifier reason is `callx Native symbol requires its ordinary
+Native function contract`. Existing `symbol_call` and `symbol_choice` entries
+also normally reject with that reason and execute in the trusted tier, which
+would fail their required verified-tier assertion. New variadic MEMORY
+argument/result outputs pass with the expected verified entries/direct
+callers and trusted field-call routes. No assertion is weakened.
+
+The collected fixture is retained coherently. Comparing its actual bytes
+with published `cec98530ff` finds one later module edit: `native_symbol_echo`
+uses a volatile local rather than the committed expression return. All other
+captured C/header/Makefile inputs match that step. The matching patch, exact
+fixture, driver, objects and module are saved under
+`results/test-20261031T224034Z/failed-abi-inputs/`. This does not establish an
+isolated committed regression or failure of collection-time capture. PCTX
+received the errors and exact locked `test-coherent-fixture-rerun` command and
+was resumed. The latest verification row remains failed pending that real
+coherent rerun. The successful LINK native/AOT controls remain separate.
+
+IMAGE's long production source command now has terminal status zero at
+`results/test-image-function-rerun/aot/compile-01-minimal/0-status.json`.
+Its next preparation command is active. Compiled-body loading has not run to
+completion; the requested compile-to-load function remains incomplete.
+
+
+PCTX completes the requested committed-fixture rerun at 22:45:07 UTC with
+exit zero in 50.25 seconds. Later provider work is kept separate. The original
+`compiled_mixed_callx` normally loads and then reaches its required link
+refusal; the Native symbol entries again normally verify. Existing output,
+context, sleepability, missing-target and negative controls pass. The new
+variadic MEMORY entry/direct-caller paths verify; unproved field-call tails
+retain their trusted tier. TEST retains that actual assigned execution at
+`results/test-20261031T224507Z/`, including a central log and terminal status,
+without another guest replay.
+
+The earlier failing captured fixture and producer context remain saved.
+Collection-time capture closes later byte reads; it does not select a
+published source/tool step from a changing checkout. No committed semantic
+regression is established. The verification function row returns to pass for
+these controls, while compile-to-load and missing rung images stay incomplete.
