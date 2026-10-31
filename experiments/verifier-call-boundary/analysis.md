@@ -1363,6 +1363,79 @@ the original Native boundary and matching calls. Value refinement cannot turn
 unproved physical bits into initialized input. The single call-boundary task
 continues with the remaining type and provider contracts.
 
+## Bounded 32-bit scalar inputs, 2026-10-31
+
+Question: can an explicit scalar maximum on a real C int initialize its
+unproved upper native word, and must a matching caller initialize stack-slot
+padding or constrain bits outside that C value?
+
+Setup: the existing ABI guest uses Linux 7.1.8+ #35, image SHA256
+`6a287e94ce299d20c8b505d1d638863208246a2c855ebdd9bdf60383a47e6446`,
+and unchanged upstream BPF codegen SHA256
+`694eae806a6c157e7a1a9ad0825390ca7cc9dfcb1b24e2ad71f5276f457bda87`.
+Kernel commit `ffe3016aee4211ac2a84f990ee80087b9de4cc53` was pushed before the parent gitlink.
+The configured v1.31 Native BTF producer remains in use. Reusable source,
+BTF/LLVM, module, compiler outputs and loaders are under
+`/workspaces/VERIFIER-inputs/build/bounded32-inputs`; raw output is under
+`results/verifier-bounded32`. The baseline image is retained in `before/bzImage`
+with SHA256 `668937fcad10659729191bc4536238c433712597f409cd0c39b077e1554f834d`.
+
+The existing global argument checker now uses the shared BTF input-width
+reader for bounded arguments as well as plain arguments. A 32-bit maximum
+checks the unsigned low-word range, matching the existing Native kfunc rule;
+64-bit and non-native global checks keep their full-width behavior. Entry
+bounds still refine the abstract value, but they no longer grant initialized
+upper physical register bits. Incoming bounded stack words retain unavailable
+padding. Caller stack loads inspect the declared word while retaining the
+full ABI slot allocation requirement. Out-of-range and unknown values still
+fail, and a bounded 32-bit value cannot feed a 64-bit formal without actual
+normalization. Even a zero maximum does not authorize an upper-word read.
+No new classifier, runtime operation, wrapper, check, gate or budget is added.
+
+| Check | Result | Raw evidence |
+| --- | --- | --- |
+| Baseline actual load-only KVM | admits upper-word and padding reads, including a zero-bound read; rejects valid unrelated upper bits and a low-word-only stack argument | `before/bounded32-baseline/controls.csv.gz` |
+| Final kernel build | pass | `build-kernel-final.log` |
+| Focused actual verifier helpers and entry-context host checks | pass | `unit-final.log` |
+| Matched Native C, component and callx execution | pass, normal entry loads verified | `kvm-matched.log`, `matched/native-entry-stack/results.csv.gz` |
+| Bound, width, padding and existing ABI controls | pass | `matched/native-entry-stack/controls.csv.gz` |
+
+These extend the existing synthetic ABI controls and actual source functions;
+no new host test item is added. The existing KVM function check is now marked
+and listed in `docs/testing.md`. Its prepared inputs are recorded in the
+experiment config. Source functions mix signed/unsigned inputs in registers
+and on the stack; their actual declarations, Native definitions and compiled
+entries carry matching 32-bit maximum contracts. The original C int forwarder
+still reaches its ordinary Native consumer directly, including the existing
+native invocation with unrelated upper RDI bits. The contract is checked on
+the actual C value; it is not a promise about unused machine bits.
+
+The first final-image guest (`kvm.log`, `final`) completed execution and passed
+the new synthetic controls, but its assertion correctly rejected trusted
+entries: source definitions carried the new maxima while the Native module's
+definitions omitted them. Declaration attributes had not supplied those
+parameter facts to the Native definition. Matching the actual definitions
+repaired the fixture; `kvm-matched.log` is the authoritative final execution.
+The earlier fallback is not credited as verified execution. All raw logs are
+retained. The deliberately distinct Native fallback bodies remain a fallback
+detector, not a same-source differential oracle.
+
+Limits: exactly 32-bit named values share the existing input permission;
+subword and non-byte-width contracts are unchanged. The synthetic bound-31
+and zero-bound bodies are load-only controls, and unsafe controls never
+execute. Executed source contracts use the full unsigned 32-bit bound;
+smaller-bound enforcement is established by the load controls. This does not
+infer native caller preconditions, source bounds, pointer ownership/lifetime,
+anonymous non-scalar tails or missing field-provider facts. LLVM and JIT code
+are unchanged. No new formal theorem, whole-image gain, coverage, ranking,
+performance, full test, measurement, readback, audit or F8 claim is made.
+
+Conclusion: explicit scalar bounds now constrain the C-width value without
+inventing physical initialization. Bounded and plain 32-bit arguments use the
+same entry and matching-call permissions; broader call-boundary contracts
+remain open.
+
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

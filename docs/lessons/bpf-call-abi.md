@@ -41,6 +41,13 @@ and enums, and share it across independent entries, caller checks and stack
 operands. Value-range propagation is not a machine write: preserve the
 destination's native initialization permission when synchronizing linked
 registers or spills, even when the known value came from a normalized register.
+Explicit scalar maxima must use that same C-width input rule. A bounded or
+even constant low-word value does not initialize upper machine bits or slot
+padding; check the low-word range without demanding those unavailable bits.
+Match the actual source and Native definitions' argument contracts: parameter
+attributes on a separate declaration alone may not reach the Native BTF
+producer. The bounded32 guest retains the initial trusted fallback and the
+corrected normal verified entry, caller and callx execution.
 The named32 experiment retains an intermediate-image counterexample for both
 ordinary and delta-linked aliases, and a final native invocation with unrelated
 upper argument bits. Keep control log names distinct from real program names;

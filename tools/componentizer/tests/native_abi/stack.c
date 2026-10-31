@@ -64,10 +64,10 @@ __attribute__((noinline)) word compiled_va_narrow_stack(word a,word b,word c,wor
  va_end(args);return a*3+b*5+c*7+d*11+e*13+f*17+g*19+h*23+(word)(long)i*29+(word)j*31+k*37;
 }
 extern word native_word32_echo(int) __ksym;
-__attribute__((noinline)) word compiled_named32(int a,unsigned b,int c,unsigned d,int e,unsigned f,int g,unsigned h) {
+__attribute__((noinline)) word compiled_named32(int a,unsigned b __attribute__((btf_decl_tag("arg:max:4294967295"))),int c,unsigned d,int e,unsigned f,int g,unsigned h __attribute__((btf_decl_tag("arg:max:4294967295")))) {
  return (word)(long)a*3+(word)b*5+(word)(long)c*7+(word)d*11+(word)(long)e*13+(word)f*17+(word)(long)g*19+(word)h*23;
 }
-__attribute__((noinline)) word compiled_named32_forward(int x) {return native_word32_echo(x);}
+__attribute__((noinline)) word compiled_named32_forward(int x __attribute__((btf_decl_tag("arg:max:4294967295")))) {return native_word32_echo(x);}
 __attribute__((noinline)) word compiled_va_gp(word x,...) {
  va_list args;va_start(args,x);
  word a=va_arg(args,word),b=va_arg(args,word),c=va_arg(args,word);

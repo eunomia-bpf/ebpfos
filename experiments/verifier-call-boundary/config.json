@@ -327,5 +327,35 @@
     "permission": "plain named BTF int32/enum32 low words; value refinement preserves physical permissions",
     "open": "stronger explicit bounds, subword/non-byte input contracts, anonymous non-scalars and field provider evidence",
     "kernel_commit": "5a37cd9e0126afe2e97d6b9f68c786994dbe134f"
+  },
+  "bounded_word32": {
+    "kernel_release": "Linux 7.1.8+ #35",
+    "kernel_image_sha256": "6a287e94ce299d20c8b505d1d638863208246a2c855ebdd9bdf60383a47e6446",
+    "codegen_sha256": "694eae806a6c157e7a1a9ad0825390ca7cc9dfcb1b24e2ad71f5276f457bda87",
+    "raw": "results/verifier-bounded32",
+    "inputs": "/workspaces/VERIFIER-inputs/build/bounded32-inputs",
+    "baseline": "before/bounded32-baseline/controls.csv.gz",
+    "build": "build-kernel-final.log",
+    "unit": "unit-final.log",
+    "kvm": "kvm-matched.log",
+    "intermediate": "kvm.log: mismatched Native/source maximum declarations; trusted execution is not final evidence",
+    "permission": "explicit bounds use the C value width; register upper bits and stack padding remain unavailable",
+    "open": "subword/non-byte inputs, anonymous non-scalars, field provider and pointer-result contracts",
+    "guest_case": {
+      "tools/componentizer/tests/native_abi": [
+        "--work",
+        "/workspaces/VERIFIER-inputs/build/bounded32-inputs/matched",
+        "--image",
+        "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+        "--kernel-build",
+        "/workspaces/VERIFIER-inputs/build",
+        "--codegen",
+        "/workspaces/VERIFIER-inputs/build/bpf-codegen",
+        "--pahole",
+        "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+        "--direct-entry"
+      ]
+    },
+    "kernel_commit": "ffe3016aee4211ac2a84f990ee80087b9de4cc53"
   }
 }

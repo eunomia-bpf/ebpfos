@@ -108,3 +108,9 @@ named_word32_kernel_build,pass,results/verifier-named32/build-kernel-linked-fina
 named_word32_units,pass,results/verifier-named32/unit-linked.log
 named_word32_execution,pass,results/verifier-named32/kvm-linked.log
 named_word32_controls,pass,results/verifier-named32/linked/native-entry-stack/controls.csv.gz
+bounded_word32_baseline,counterexample,results/verifier-bounded32/before/bounded32-baseline/controls.csv.gz
+bounded_word32_kernel_build,pass,results/verifier-bounded32/build-kernel-final.log
+bounded_word32_units,pass,results/verifier-bounded32/unit-final.log
+bounded_word32_fixture_contracts,mismatch_corrected,results/verifier-bounded32/kvm.log
+bounded_word32_execution,pass,results/verifier-bounded32/kvm-matched.log
+bounded_word32_controls,pass,results/verifier-bounded32/matched/native-entry-stack/controls.csv.gz

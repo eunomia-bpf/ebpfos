@@ -12,6 +12,7 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
+@pytest.mark.function_check
 def test_stack_link(guest_arguments):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['work', 'out', 'image', 'kernel-build', 'codegen']:

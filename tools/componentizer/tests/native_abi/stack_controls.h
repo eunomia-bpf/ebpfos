@@ -391,5 +391,63 @@ static unsigned stack_controls(const char *directory,bool native_entries=false)
   std::fprintf(csv,"%s,%d,%u,%u\n",names[variant],rc,expected,passed);
   errors+=!passed;if(fd>=0)close(fd);btf__free(types);
  }
+ if(native_entries)for(unsigned variant=0;variant<14;variant++) {
+  const char *names[]={"bounded32_entry_low","bounded32_entry_wide","bounded32_stack_low",
+   "bounded32_stack_padding","bounded32_forward","bounded32_unknown_bound",
+   "bounded32_caller_upper_bits","bounded32_caller_exceeds","bounded32_stack_call",
+   "bounded32_stack_exceeds","bounded32_stack_wide","bounded32_zero_wide",
+   "bounded64_entry_wide","bounded32_widen"};
+  bool stack_entry=variant==2||variant==3||variant==10,stack_call=variant==8||variant==9;
+  bool call=(variant>=4&&variant<=9)||variant==13,constant=variant>=6&&variant<=9;
+  bool expected=variant==0||variant==2||variant==4||variant==6||variant==8||variant==12;
+  btf *types=btf__new_empty();if(libbpf_get_error(types))return 1;
+  int word=btf__add_int(types,"unsigned long",8,0),low=btf__add_int(types,"unsigned int",4,0);
+  int proto=btf__add_func_proto(types,word);
+  if(stack_entry)for(unsigned i=0;i<6;i++)btf__add_func_param(types,"prefix",word);
+  if(!constant)btf__add_func_param(types,"value",variant==12?word:low);
+  int root=btf__add_func(types,"bounded_root",BTF_FUNC_GLOBAL,proto),target=0;
+  btf__add_decl_tag(types,stack_entry?"bpf:stack-args:8:0:0:8":stack_call?
+   "bpf:stack-args:0:8:0:8":"bpf:stack-args:0:0:0:8",root,-1);
+  if(!constant&&variant!=5)btf__add_decl_tag(types,variant==11?"arg:max:0":"arg:max:31",root,stack_entry?6:0);
+  if(call) {
+   int tp=btf__add_func_proto(types,word);
+   if(stack_call)for(unsigned i=0;i<6;i++)btf__add_func_param(types,"prefix",word);
+   btf__add_func_param(types,"value",variant==13?word:low);
+   target=btf__add_func(types,"bounded_target",BTF_FUNC_GLOBAL,tp);
+   btf__add_decl_tag(types,"arg:max:31",target,stack_call?6:0);
+   btf__add_decl_tag(types,stack_call?"bpf:stack-args:8:0:0:8":"bpf:stack-args:0:0:0:8",target,-1);
+  }
+  if(btf__load_into_kernel(types)){btf__free(types);return 1;}
+  std::vector<bpf_insn> code;
+  unsigned target_start=0;
+  if(call) {
+   if(stack_call) {
+    for(unsigned i=0;i<6;i++)code.push_back(stack_insn(0xb7,i==5?12:1+i,0,0,0));
+    code.push_back(stack_insn(0x62,11,0,0,variant==8?7:32));
+   } else if(constant) {
+    code.push_back(stack_insn(0x18,1,0,0,variant==6?7:32));
+    code.push_back(stack_insn(0,0,0,0,0x12345678));
+   }
+   code.insert(code.end(),{stack_insn(0x85,0,1,0,1),stack_insn(0x95)});
+   target_start=code.size();
+   code.push_back(stack_call?stack_insn(0x61,0,14,16):stack_insn(0xbc,0,1));
+  } else if(stack_entry)code.push_back(stack_insn(variant==2?0x61:0x79,0,14,16));
+  else code.push_back(stack_insn(variant==0?0xbc:0xbf,0,1));
+  code.push_back(stack_insn(0x95));
+  bpf_func_info info[2]{};info[0].type_id=root;info[1].type_id=target;info[1].insn_off=target_start;
+  std::vector<char> log(1<<20);bpf_prog_load_opts options{};options.sz=sizeof(options);
+  options.prog_flags=BPF_F_EBPFOS_COMPONENT;options.expected_attach_type=BPF_TRACE_REPLACE;
+  options.prog_btf_fd=btf__fd(types);options.func_info=info;options.func_info_cnt=call?2:1;
+  options.func_info_rec_size=sizeof(info[0]);options.log_buf=log.data();options.log_size=log.size();options.log_level=2;
+  int fd=bpf_prog_load(BPF_PROG_TYPE_TRACING,"bounded_contract","GPL",code.data(),code.size(),&options);
+  int rc=fd<0?fd:0;bool passed=(fd>=0)==expected&&!std::strstr(log.data(),"verifier bug");
+  if(variant==1||variant==11||variant==13)passed=passed&&std::strstr(log.data(),"native input has only its low 32 bits initialized");
+  if(variant==3||variant==10)passed=passed&&std::strstr(log.data(),"invalid read from stack");
+  if(variant==5||variant==7||variant==9)passed=passed&&std::strstr(log.data(),"scalar exceeds declared global maximum");
+  FILE *file=std::fopen((std::string(directory)+"/"+names[variant]+".verifier").c_str(),"w");
+  if(!file)return 1;std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
+  std::fprintf(csv,"%s,%d,%u,%u\n",names[variant],rc,expected,passed);
+  errors+=!passed;if(fd>=0)close(fd);btf__free(types);
+ }
  std::fclose(csv);return errors;
 }

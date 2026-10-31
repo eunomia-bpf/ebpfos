@@ -61,8 +61,8 @@ EXPORT_SYMBOL_GPL(compiled_va_narrow);
 EXPORT_SYMBOL_GPL(compiled_va_narrow_stack);
 noinline __used word native_word32_echo(int x) {return (word)(long)x*3+7;}
 EXPORT_SYMBOL_GPL(native_word32_echo);
-noinline __used word compiled_named32(int a,unsigned b,int c,unsigned d,int e,unsigned f,int g,unsigned h) {return 0;}
-noinline __used word compiled_named32_forward(int x) {return 0;}
+noinline __used word compiled_named32(int a,unsigned b __attribute__((btf_decl_tag("arg:max:4294967295"))),int c,unsigned d,int e,unsigned f,int g,unsigned h __attribute__((btf_decl_tag("arg:max:4294967295")))) {return 0;}
+noinline __used word compiled_named32_forward(int x __attribute__((btf_decl_tag("arg:max:4294967295")))) {return 0;}
 EXPORT_SYMBOL_GPL(compiled_named32);
 EXPORT_SYMBOL_GPL(compiled_named32_forward);
 noinline __used word compiled_va_gp(word x,...) {
