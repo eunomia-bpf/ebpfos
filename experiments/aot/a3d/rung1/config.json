@@ -133,5 +133,11 @@
     "export_failure": "results/measure-supplied-minimal-matched-20261030/01-minimal-dynamic-callee-verification-kvm",
     "compilation_receipt": "/workspaces/IMAGE-inputs/01-minimal-matched/source-compilation.json"
   },
-  "retired_old_node_inputs": "Closed old compiler/extraction scratch retired after preserving the complete archive and receipt. Recover old source.bc targets by extracting its archive into /var/tmp. Current matching capture remains in workspace; no raw results removed."
+  "retired_old_node_inputs": "Closed old compiler/extraction scratch retired after preserving the complete archive and receipt. Recover old source.bc targets by extracting its archive into /var/tmp. Current matching capture remains in workspace; no raw results removed.",
+  "focused_dispatcher_control": {
+    "report": "experiments/aot/a3d/rung1/native-jump-tables/analysis.md",
+    "inputs": "/workspaces/IMAGE-inputs/01-minimal-dynamic-control",
+    "raw": "results/rung1-minimal/native-jump-table-aot-kvm",
+    "scope": "Focused selected source bodies only; full configured AOT image still pending"
+  }
 }

@@ -1,0 +1,6 @@
+check,verdict,raw
+native-table-link-before,failed: live reference to displaced instruction from anonymous syscall switch table,results/rung1-minimal/dynamic-matched-aot-control-build.log
+private-table-unit,"pass: preserve named storage, surviving readers, retained sections and non-table payloads",results/rung1-minimal/native-jump-table-unit.log
+focused-link-and-patch-units,pass,results/rung1-minimal/native-jump-table-focused-unit.log
+actual-source-AOT-link,pass,results/rung1-minimal/native-jump-table-aot-build.log
+actual-source-AOT-KVM,pass: BusyBox and virtio stdout/stderr match native,results/rung1-minimal/native-jump-table-aot-kvm

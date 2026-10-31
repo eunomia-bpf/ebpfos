@@ -1,0 +1,12 @@
+{
+  "native": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.o",
+  "native_image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+  "aot_inputs": "/workspaces/IMAGE-inputs/01-minimal-dynamic-control",
+  "aot_image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-control/aot.bzImage",
+  "manifest": "/var/tmp/IMAGE/dynamic-matched-control/export/manifest.json",
+  "work": "/workspaces/IMAGE-inputs/build",
+  "kernel_source": "/workspaces/aotinit-inputs/source",
+  "workload_config": "results/rung1-minimal/native-jump-table-aot-config.json",
+  "kvm": "results/rung1-minimal/native-jump-table-aot-kvm",
+  "scope": "Focused actual-source AOT control; complete configured compilation/export and full rung1 boot remain pending"
+}

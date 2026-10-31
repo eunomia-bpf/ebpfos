@@ -15,6 +15,87 @@ def execute(*args):
     return subprocess.check_output(args, text=True)
 
 
+@pytest.mark.parametrize('reader', ['displaced', 'all-displaced', 'native-code',
+                                   'native-data', 'named-object', 'retained-section', 'gap'])
+def test_displaced_code_retires_only_its_private_jump_tables(tmp_path, reader):
+    source = tmp_path/'native.S'
+    table_flags = 'aR' if reader == 'retained-section' else 'a'
+    named = '.globl table\n.type table,@object\ntable:\n' if reader == 'named-object' else ''
+    gap = '.long 0\n' if reader == 'gap' else ''
+    source.write_text('''
+.section .text.subject,"ax",@progbits
+.globl subject
+.type subject,@function
+subject:
+cmp $1,%edi
+ja .Lfallback
+movslq %edi,%rax
+jmp *.Ltable(,%rax,8)
+.Lfirst: mov $7,%eax
+ret
+.Lsecond: mov $11,%eax
+ret
+.Lfallback: mov $-1,%eax
+ret
+.size subject,.-subject
+''' + f'.section .rodata.table,"{table_flags}",@progbits\n' + named +
+        '.Ltable:\n.quad .Lfirst\n' + gap + '.quad .Lsecond\n')
+    if reader == 'named-object':
+        with source.open('a') as stream:
+            stream.write('.size table,.-table\n')
+    if reader in ('native-code', 'all-displaced'):
+        with source.open('a') as stream:
+            stream.write('''
+.section .text.reader,"ax",@progbits
+.globl reader
+.type reader,@function
+reader: movabs $.Ltable,%rax
+ret
+.size reader,.-reader
+''')
+    if reader == 'native-data':
+        with source.open('a') as stream:
+            stream.write('''
+.section .data.holder,"aw",@progbits
+.globl holder
+.type holder,@object
+holder: .quad .Ltable
+.size holder,.-holder
+''')
+    with source.open('a') as stream:
+        stream.write('.section .note.GNU-stack,"",@progbits\n')
+    native = tmp_path/'native.o'
+    execute('clang-18', '-c', str(source), '-o', str(native))
+    entries = []
+    for name in ['subject', *(['reader'] if reader == 'all-displaced' else [])]:
+        source.write_text(f'''
+.text
+.globl {name}
+.type {name},@function
+{name}: mov $99,%eax
+ret
+.size {name},.-{name}
+.section .note.GNU-stack,"",@progbits
+''')
+        obj = tmp_path/(name+'.o')
+        execute('clang-18', '-c', str(source), '-o', str(obj))
+        entries.append(dict(function=name, object=str(obj), tier='trusted'))
+    output = tmp_path/'image.o'
+    if reader not in ('displaced', 'all-displaced'):
+        with pytest.raises(ValueError, match='Live native reference to a replaced instruction'):
+            link(native, output, tmp_path/'tiers.csv', replacements=entries)
+        return
+    link(native, output, tmp_path/'tiers.csv', replacements=entries)
+    image = ELF(output)
+    assert next(s for s in image.sections if s.name == '.rodata.table').data == b''
+    assert next(s for s in image.sections if s.name == '.rela.rodata.table').data == b''
+    main = tmp_path/'main.c'
+    main.write_text('extern int subject(int);\n'
+                    'int main(void) {return subject(0) == 99 && subject(1) == 99 ? 0 : 1;}\n')
+    execute('clang-18', '-no-pie', str(main), str(output), '-o', str(tmp_path/'run'))
+    subprocess.run([tmp_path/'run'], check=True)
+
+
 def test_aot_entries_retain_existing_jit_sites_without_padding(tmp_path):
     source = tmp_path/'native.S'
     source.write_text('''

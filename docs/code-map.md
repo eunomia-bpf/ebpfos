@@ -2562,7 +2562,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | prepare_imports.py | [tools/aot/prepare_imports.py](../tools/aot/prepare_imports.py) | Resolve compiled callees absent from the producer's native BTF namespace. |
 | recover_constants.cpp | [tools/aot/recover_constants.cpp](../tools/aot/recover_constants.cpp) | Recover data still named by a census result codec after ordinary LLVM DCE. |
 | reemit.py | [tools/aot/reemit.py](../tools/aot/reemit.py) | Re-emit prepared boot inputs with a repaired upstream BPF backend. |
-| replace.py | [tools/aot/replace.py](../tools/aot/replace.py) | Replace native extents and preserve patch ownership; retain original JIT entry sites as immutable metadata without inserting instructions. |
+| replace.py | [tools/aot/replace.py](../tools/aot/replace.py) | Replace native extents, preserve patch ownership and retire anonymous jump tables read only by displaced code; retain JIT entry metadata without inserting instructions. |
 | rung.py | [tools/aot/rung.py](../tools/aot/rung.py) | Resolve the tiny base and requested AOT fragments through Kbuild without adding unrelated menu defaults. |
 | sections.py | [tools/aot/sections.py](../tools/aot/sections.py) | Read the source section records carried through the LLVM BPF backend. |
 | source_imports.cpp | [tools/aot/source_imports.cpp](../tools/aot/source_imports.cpp) | Resolve absent native imports from the census's already compiled bodies. |
@@ -2587,7 +2587,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | test_extable.py | [tools/aot/test_extable.py](../tools/aot/test_extable.py) | BPF exception fixups remain scalars through native objtool and sorting. |
 | test_function_sections.py | [tools/aot/test_function_sections.py](../tools/aot/test_function_sections.py) | Upstream LTO gives each special kernel function its own original section. |
 | test_jit.py | [tools/aot/test_jit.py](../tools/aot/test_jit.py) | Native ELF/objtool controls for the JIT object's patch-record interface. |
-| test_link.py | [tools/aot/test_link.py](../tools/aot/test_link.py) | The identity link must retain local calls, data references and init tables. |
+| test_link.py | [tools/aot/test_link.py](../tools/aot/test_link.py) | Check native replacement, patch ownership and private jump-table retirement while preserving live readers and named storage. |
 | test_native_scope.py | [tools/aot/test_native_scope.py](../tools/aot/test_native_scope.py) | Assembly origin cannot undo successful emission; actual ELF bodies still link. |
 | test_native_sections.py | [tools/aot/test_native_sections.py](../tools/aot/test_native_sections.py) | A real ELF link keeps unknown assembly storage within native boot ranges. |
 | test_native_sequence.py | [tools/aot/test_native_sequence.py](../tools/aot/test_native_sequence.py) | ELF-link diagnostics for C6 metadata; execution is checked separately in KVM. |

@@ -308,6 +308,49 @@ def separate_function_sections(image, selected, decoder=None):
         group.data = struct.pack('<'+'I'*len(words), *words)
 
 
+def remove_native_jump_tables(image, replaced):
+    """Retire anonymous code-address tables read only by displaced code.
+
+    LLVM's machine jump tables have only section symbols, unlike source
+    objects. Every byte is a code-address relocation. Keep named storage and
+    any table referenced by surviving allocated code or data; those references
+    still need the ordinary interior-instruction check below.
+    """
+    defined = {section for symbol, section in zip(image.symbols, image.symbol_sections)
+               if symbol[1] & 15 != 3}
+    tables, readers = {}, {}
+    for rel in image.sections:
+        if rel.header[1] != 4:
+            continue
+        source = rel.header[7]
+        records = relocations(rel)
+        tables.setdefault(source, []).extend(records)
+        if image.sections[source].header[2] & 2:
+            for _, info, _ in records:
+                readers.setdefault(image.symbol_sections[info >> 32], set()).add(source)
+    retired = set()
+    for index, records in tables.items():
+        section = image.sections[index]
+        if (index in defined or section.header[1] != 1 or
+                section.header[2] & 7 != 2 or not section.data or
+                section.header[2] & (0x400 | 0x200000) or  # TLS or GNU_RETAIN
+                not readers.get(index) or not readers[index] <= replaced):
+            continue
+        end = 0
+        for offset, info, _ in sorted(records):
+            width = {1: 8, 2: 4, 10: 4, 11: 4, 24: 8}.get(info & 0xffffffff)
+            if offset != end or width is None or image.symbol_sections[info >> 32] not in replaced:
+                break
+            end += width
+        else:
+            if end == len(section.data):
+                section.data = b''
+                retired.add(index)
+    for rel in image.sections:
+        if rel.header[1] == 4 and rel.header[7] in retired:
+            rel.data = b''
+
+
 def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtime_captures=None):
     """entries: native symbol name -> JIT object path; returns replaced names.
 
@@ -341,6 +384,7 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
                       runtime_sites(jit).get(name, set())
                       for name, _, section, _, _, jit, _ in plan}
     remove_native_sites(image, replaced, record_sizes or {}, decoder, consumed_sites)
+    remove_native_jump_tables(image, replaced)
     # Native metadata which names an interior instruction must be regenerated.
     allowed = {'__patchable_function_entries', '.discard.addressable'}
     starts = {p[2]: p[3] for p in plan}

@@ -134,3 +134,13 @@ names. Focused unit and real KVM controls cover that mismatch. The retained
 export guest also needs the already-landed trusted variadic incoming-frame
 rule; prototype distillation alone does not describe a variadic body's named
 incoming stack area.
+
+The rung 1 focused source dispatcher then exposes a native machine jump table
+whose only reader is the displaced body. Its code-address relocations become
+stale after replacement. The existing ELF replacement module now retires
+anonymous read-only tables whose address entries and allocated readers all
+belong to displaced code. Named objects, explicit retention, surviving readers
+and non-address payloads remain intact. Focused units and the actual source
+dispatcher native/AOT KVM comparison pass on both output streams; the complete
+configured image remains pending. The [private-table PoC](../../experiments/aot/a3d/rung1/native-jump-tables/analysis.md)
+retains the original link failure and compiled execution control.
