@@ -47,11 +47,22 @@ test -n "$address"
 /bin/busybox insmod /fixture.ko source_address=0x$address
 /bin/busybox cat /proc/entry_link_source > /output/before.bin
 /bin/busybox sh -c 'echo EBPFOS; /bin/busybox printf "3\\n1\\n2\\n" | /bin/busybox sort -n' > /output/before.txt
+'''
+    if view:
+        launch += '''/bin/busybox mkdir -p /sys/fs/cgroup
+/bin/busybox mount -t cgroup2 cgroup2 /sys/fs/cgroup
+/bin/busybox mkdir /sys/fs/cgroup/canary
+'''
+    launch += '''
 echo before > /output/phase
 (
+'''
+    if view:
+        launch += ' echo 0 > /sys/fs/cgroup/canary/cgroup.procs\n'
+    launch += '''
  while [ ! -f /output/stop ]; do
   phase=$(/bin/busybox cat /output/phase)
-  /bin/busybox cat /proc/entry_link_source >> /output/worker.bin || exit 1
+  /bin/busybox cat /proc/entry_link_source >> /output/worker-$phase.bin || exit 1
   /bin/busybox touch /output/seen-$phase
  done
 ) &
@@ -59,11 +70,6 @@ worker=$!
 while [ ! -f /output/seen-before ]; do /bin/busybox usleep 1000; done
 '''
     launch += '/bin/busybox sh -ec '+shlex.quote(virtio)+' > /output/before-virtio.txt\n'
-    if view:
-        launch += '''/bin/busybox mkdir -p /sys/fs/cgroup
-/bin/busybox mount -t cgroup2 cgroup2 /sys/fs/cgroup
-/bin/busybox mkdir /sys/fs/cgroup/canary
-'''
     workload = ('echo during > /output/phase; '
                 'while [ ! -f /output/seen-during ]; do /bin/busybox usleep 1000; done; '
                 '/bin/busybox cat /proc/entry_link_source > /output/during.bin; '
@@ -98,17 +104,22 @@ wait "$worker"
 
     assert read('launch.rc').strip() == b'0', read('owner.err') if mode != 'native' else b''
     expected = [int(chr(i), 16) if chr(i) in '0123456789abcdefABCDEF' else -1 for i in range(256)]
-    worker = read('worker.bin')
     size = 16 + 256 * 4
-    assert worker and len(worker) % size == 0
-    for offset in range(0, len(worker), size):
-        assert list(struct.unpack('<256i', worker[offset+16:offset+size])) == expected
+    before, during = read('before.bin')[:16], read('during.bin')[:16]
+    worker_entries = {}
+    for path in (output/'run').glob('worker-*.bin.gz'):
+        worker = gzip.decompress(path.read_bytes())
+        assert worker and len(worker) % size == 0
+        for offset in range(0, len(worker), size):
+            assert list(struct.unpack('<256i', worker[offset+16:offset+size])) == expected
+        worker_entries[path.name] = {worker[offset:offset+16] for offset in range(0, len(worker), size)}
     for phase in ('before', 'during', 'after'):
+        assert (during if phase == 'during' else before) in worker_entries['worker-'+phase+'.bin.gz'], (
+            mode, phase, 'continuing worker did not observe this version')
         assert list(struct.unpack('<256i', read(phase+'.bin')[16:])) == expected
         assert read(phase+'.txt') == b'EBPFOS\n1\n2\n3\n'
     assert read('before.bin') == read('after.bin')
     assert read('before-virtio.txt') == read('during-virtio.txt') == read('after-virtio.txt')
-    before, during = read('before.bin')[:16], read('during.bin')[:16]
     if mode == 'native':
         assert before == during
     else:

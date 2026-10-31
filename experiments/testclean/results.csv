@@ -113,3 +113,10 @@ test-20261031T222731Z,refined KEEP exact pytest item collection,205 collected,8.
 test-20261031T222731Z,refined KEEP lit discovery,64 listed,,results/test-20261031T222731Z/run.log,269 proposed host tests in total; coordinator approval still absent
 test-20261031T222839Z,current file-assembly native-boundary focused host controls,6 passed,0.99,results/test-20261031T222839Z/host.xml,Published COMPILER 1df5d15d52; unnecessary unprojected copies removed
 test-20261031T222839Z,production-batch C callable view with original assembly native KVM,pass,24.02,results/test-20261031T222839Z/kvm.xml,Original entry real JIT errno 95 remains native; trusted compiled C caller/view and native assembly match output
+testclean-live-continuous,old runtime-view and AOT-view background worker scope,TEST evidence gap; selected entry never observed,,results/test-20261031T223554Z/previous-worker-scope.json,Introduced in TESTCLEAN 4481122551; foreground saw replacement but continuing worker stayed outside selected cgroup
+test-20261031T223325Z,scoped continuing-worker initial focused KVM run,4 passed,34.87,results/test-20261031T223325Z/kvm.xml,Existing four modes; no new test items
+test-20261031T223554Z,continuing worker in selected scope native,pass,5.210,results/test-20261031T223554Z/kvm.xml,Worker observes original replacement and restoration; every captured result matches
+test-20261031T223554Z,continuing worker in selected scope runtime-view,pass,5.645,results/test-20261031T223554Z/kvm.xml,Worker observes original replacement and restoration; every captured result matches
+test-20261031T223554Z,continuing worker in selected scope aot-entry,pass,5.645,results/test-20261031T223554Z/kvm.xml,Worker observes original replacement and restoration; every captured result matches
+test-20261031T223554Z,continuing worker in selected scope aot-view,pass,5.650,results/test-20261031T223554Z/kvm.xml,Worker observes original replacement and restoration; every captured result matches
+test-20261031T223554Z,final scoped worker all-record validation KVM run,4 passed,34.69,results/test-20261031T223554Z/kvm.xml,Real native and AOT inputs; shared lock; no full suite

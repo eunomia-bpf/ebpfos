@@ -48,8 +48,8 @@ This is not a claim that an unmodified upstream backend produced its output.
 | Verification | **Pass**, source-protocol and committed Native call-boundary controls | The source control rejects the untagged program and verifies/runs the tagged program. The current #46 source check passes; the latest packed call-boundary check also passes normally verified entry/caller/callx execution and rejection controls. `results/test-20261031T222222Z/` and `results/test-20261031T222546Z/`. |
 | AOT boot per rung | **Fail to complete**, all six rung cases | The native arms ran; each requested AOT image is absent. The failures retain the exact missing paths. IMAGE owns the missing rung AOT artifacts. LIVEAOT and SECTION images are not substituted for these rungs. |
 | Full-configuration AOT link and boot | **Pass**, fresh packaged image | Initial relinking failed on retired constant-pool inputs. IMAGE `3847324c8c` supplies durable recovered inputs. The stricter TEST check now runs the production builder and boots its fresh build #282 against native #280, with matching BusyBox output. `results/test-20261031T184149Z/aot/full-configuration/`. |
-| Runtime path | **Pass**, supplied complete holder graph and earlier LIVEAOT workload | Latest LINK input publishes every selected copy of a changed member and restores it, with expected version output and original addresses/bytes. `results/test-20261031T212020Z/holders/`. Earlier LIVEAOT runtime-view also matches source-probe, BusyBox and virtio output and restores each recorded entry. |
-| Live replacement and rollback | **Pass**, bounded prepared source set in runtime and AOT images | The strengthened test keeps a source-probe worker active across the before/during/after phases, checks every returned value, and checks restored entry bytes. All four focused modes pass after this change. `results/testclean-live-continuous/`. |
+| Runtime path | **Pass**, scoped continuing workload and supplied holder graph | The same worker stays inside the selected scope and sees original, published and restored entries while every result matches. `results/test-20261031T223554Z/live/runtime-view/`. The complete supplied holder graph separately passes publication and restoration at `results/test-20261031T212020Z/holders/`. |
+| Live replacement and rollback | **Pass**, continuing worker sees the selected version and rollback | The worker joins the selected cgroup in view modes; per-phase entry bytes prove it sees original, replacement and restored entries. Every recorded result and BusyBox/virtio output matches on the native and AOT paths. `results/test-20261031T223554Z/live/`. |
 | Per-scope versions | **Pass**, original AOT workload component and verified changed version | The stronger test requires original `ovl_fsync` in linked AOT entry records. On the final component-AOT image, two containers share lower-file pages, select independent versions, keep reading through switches/rollback, and retire BPF programs, links and maps. `results/test-20261031T200702Z/scope-aot/`. |
 | Performance baseline | **Pass**, times recorded without a threshold | The identical syscall workload runs on SECTION's retained native/AOT pair with matching functional output. `aot/performance/timings.csv`. |
 
@@ -459,3 +459,53 @@ uses the current native-boundary result as its compiler supplement. All
 runs in this follow-up have central terminal status zero. The active rung
 source compile, missing rung AOT images and unapproved host cleanup remain
 open, so these component passes do not establish completion of the full goal.
+
+
+**Question.** Does the continuing live-replacement worker actually execute in
+the selected scope, through publication and rollback?
+
+**Setup.** TESTCLEAN `4481122551` started that worker before the selected cgroup
+existed. The short foreground command joined the canary, but its continuing
+worker stayed in the original scope. Saved real KVM entry bytes confirm the
+gap in both runtime-view and AOT-view: the foreground saw the published
+entry, while the background worker never did. The global AOT-entry worker
+already saw the publication. This was a TEST evidence gap, introduced by that
+test change; no product regression is established.
+
+The existing function check now creates the cgroup first and moves the worker
+into it before the first observation. The same process continues through all
+phases. Worker records are retained by phase, every recorded result is checked,
+and each phase must contain that phase's actual foreground entry bytes. Thus
+the worker must observe the published entry and the restored entry, as well as
+matching output. No unit or KVM item, runner or production mechanism is added.
+
+The run uses the existing prepared LIVEAOT native #5 and AOT #6 images,
+fixture, resident Linux-source bodies and image-link command under
+`/workspaces/LIVEAOT-inputs`, four vCPUs and 2048 MiB per guest. Existing
+BusyBox/virtio comparisons and every transaction-copy restoration assertion
+remain. Initial scoped checks pass in 34.87 seconds; the final run also
+validates every worker record file, including any captured during a phase
+transition, and passes in 34.69 seconds. Both run through `make kvm-test`
+with the existing `function_check` marker and shared lock.
+
+| Final mode | Result | Continuing worker observation |
+|---|---|---|
+| Native oracle | Pass | Original entry and matching output throughout |
+| Runtime view | Pass | Original, selected replacement, restored entry |
+| AOT global entry | Pass | Original, selected replacement, restored entry |
+| AOT view | Pass | Original, selected replacement, restored entry |
+
+Raw older-scope findings, tested source, serial logs, worker records, entry
+bytes and JUnit results are retained under `results/test-20261031T223554Z/`;
+the first strengthened run is `results/test-20261031T223325Z/`. Central exit
+status is zero for each. Docs and the function table now describe the stronger
+scope check.
+
+**Limits.** These are the retained prepared Linux-source components and image
+interfaces. This is not full-source completion of a rung or a stress/lifetime
+proof for every workload. Unit-test deletion and its after-cleanup timing still
+require coordinator approval; the 269-test proposal is unchanged.
+
+**Conclusion.** The selected component now stays under a continuing workload
+that demonstrably sees publication and rollback on both image paths. The old
+foreground-only scope evidence is preserved with its narrower meaning.
