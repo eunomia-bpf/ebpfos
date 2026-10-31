@@ -87,3 +87,10 @@ and corrected raw archives are retained; matching output did not validate the
 initial alias. Review the storage/access types before crediting a native oracle.
 
 The [October18 iterator control](../../experiments/u-imports/null-iterator-exits-20261018/analysis.md) repeats the source-type error in C++: casting a request field to an unrelated `object *` yields 1,024 native mismatches. Constructing an actual `object` fixes the oracle without relaxing compiler alias rules. The corrected source-guarded loop has 2,048 matching separate native/compiled KVM records. A different generated-terminal control verifies but cannot execute through test-run (EPERM); its admission does not supply failure-path execution evidence. All attempts remain in raw receipts.
+
+The October31 [volatile-transfer PoC](../../experiments/p-compiler/c5-volatile-memory/analysis.md)
+retains matching cast-backed aggregate trials as diagnostics. Its corrected
+fixture declares the source and destination aggregates as actual input fields,
+initializes the complete allocation including padding, and repeats the native
+versus trusted-JIT KVM comparison successfully. Only that corrected run supplies
+the C aggregate execution result.

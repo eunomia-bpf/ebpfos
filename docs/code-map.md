@@ -697,7 +697,7 @@ Apply generic LLVM lowerings and emit source-derived verifier facts; stage tests
 | local_suffix_sets.h | [tools/componentizer/idioms/local_suffix_sets.h](../tools/componentizer/idioms/local_suffix_sets.h) | Shared local suffix sets definitions for idioms. |
 | locked_bits_footprint.h | [tools/componentizer/idioms/locked_bits_footprint.h](../tools/componentizer/idioms/locked_bits_footprint.h) | Shared locked bits footprint definitions for idioms. |
 | loop_backedge_exit.h | [tools/componentizer/idioms/loop_backedge_exit.h](../tools/componentizer/idioms/loop_backedge_exit.h) | Shared loop backedge exit definitions for idioms. |
-| memory_loops.cpp | [tools/componentizer/idioms/memory_loops.cpp](../tools/componentizer/idioms/memory_loops.cpp) | Keep unsupported memory transfers as visible loops, without a native libcall. |
+| memory_loops.cpp | [tools/componentizer/idioms/memory_loops.cpp](../tools/componentizer/idioms/memory_loops.cpp) | Lower unsupported constant/dynamic memory intrinsics through LLVM loops, retaining overlap and volatile access flags. |
 | multidigit_induction.h | [tools/componentizer/idioms/multidigit_induction.h](../tools/componentizer/idioms/multidigit_induction.h) | Shared multidigit induction definitions for idioms. |
 | mutable_address_copies.h | [tools/componentizer/idioms/mutable_address_copies.h](../tools/componentizer/idioms/mutable_address_copies.h) | Shared mutable address copies definitions for idioms. |
 | narrow_atomic_bits.h | [tools/componentizer/idioms/narrow_atomic_bits.h](../tools/componentizer/idioms/narrow_atomic_bits.h) | Shared narrow atomic bits definitions for idioms. |
@@ -929,7 +929,7 @@ Apply generic LLVM lowerings and emit source-derived verifier facts; stage tests
 | test_lowered_bit_authority.py | [tools/componentizer/idioms/test_lowered_bit_authority.py](../tools/componentizer/idioms/test_lowered_bit_authority.py) | Replay a lowered bit writer; destination rows supply no pointer-value facts. |
 | test_memory_call_arguments.py | [tools/componentizer/idioms/test_memory_call_arguments.py](../tools/componentizer/idioms/test_memory_call_arguments.py) | Memory-call ABI placement retains source effects, interfaces and open edges. |
 | test_memory_intrinsic_arguments.cpp | [tools/componentizer/idioms/test_memory_intrinsic_arguments.cpp](../tools/componentizer/idioms/test_memory_intrinsic_arguments.cpp) | Check memory intrinsic arguments in idioms. |
-| test_memory_loops.py | [tools/componentizer/idioms/test_memory_loops.py](../tools/componentizer/idioms/test_memory_loops.py) | Host diagnostics for visible LLVM memory loops; no admission claim. |
+| test_memory_loops.py | [tools/componentizer/idioms/test_memory_loops.py](../tools/componentizer/idioms/test_memory_loops.py) | Check memory-loop byte semantics, overlap, zero lengths, volatility and unchanged neighboring accesses. |
 | test_minimum_distance.py | [tools/componentizer/idioms/test_minimum_distance.py](../tools/componentizer/idioms/test_minimum_distance.py) | Host controls for bounds of an unsigned minimum distance in a closed graph. |
 | test_mixed_subtraction_loops.py | [tools/componentizer/idioms/test_mixed_subtraction_loops.py](../tools/componentizer/idioms/test_mixed_subtraction_loops.py) | Subtraction summaries preserve each accumulator's original arithmetic width. |
 | test_mutable_address_copies.cpp | [tools/componentizer/idioms/test_mutable_address_copies.cpp](../tools/componentizer/idioms/test_mutable_address_copies.cpp) | Check mutable address copies in idioms. |
@@ -3111,7 +3111,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | inlineasm_alignstack.ll | [runtime/tests/fixtures/inlineasm_alignstack.ll](../runtime/tests/fixtures/inlineasm_alignstack.ll) | Shared LLVM alignment-request body compiled natively and by the BPF backend. |
 | inlineasm_cases.h | [runtime/tests/fixtures/inlineasm_cases.h](../runtime/tests/fixtures/inlineasm_cases.h) | Test input for fixtures: inlineasm cases. |
 | inlineasm_retarget.cpp | [runtime/tests/fixtures/inlineasm_retarget.cpp](../runtime/tests/fixtures/inlineasm_retarget.cpp) | Test input for fixtures: inlineasm retarget. |
-| memory_move.h | [runtime/tests/fixtures/memory_move.h](../runtime/tests/fixtures/memory_move.h) | Test input for fixtures: memory move. |
+| memory_move.h | [runtime/tests/fixtures/memory_move.h](../runtime/tests/fixtures/memory_move.h) | Shared native/BPF memory-transfer fixture, including volatile C aggregate copying. |
 | native-sequence-v1.bpf.elf | [runtime/tests/fixtures/native-sequence-v1.bpf.elf](../runtime/tests/fixtures/native-sequence-v1.bpf.elf) | Test input for fixtures: native sequence v1 BPF. |
 | native_sequence_object.py | [runtime/tests/fixtures/native_sequence_object.py](../runtime/tests/fixtures/native_sequence_object.py) | Reproduce the small C6 wire-format fixture; no product code generation. |
 | native_sequence_x86.s | [runtime/tests/fixtures/native_sequence_x86.s](../runtime/tests/fixtures/native_sequence_x86.s) | Test input for fixtures: native sequence x86. |
@@ -3140,7 +3140,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | layout_population_source.h | [runtime/tests/layout_population_source.h](../runtime/tests/layout_population_source.h) | Test input for tests: layout population source. |
 | liveness_depth_check.c | [runtime/tests/liveness_depth_check.c](../runtime/tests/liveness_depth_check.c) | Follow one ancestor stack pointer through the maximum static call depth. |
 | liveness_masks_check.c | [runtime/tests/liveness_masks_check.c](../runtime/tests/liveness_masks_check.c) | Focused verifier tests: deep ancestor reads and reused liveness instances. |
-| memory_move_check.c | [runtime/tests/memory_move_check.c](../runtime/tests/memory_move_check.c) | Implement memory move check in tests. |
+| memory_move_check.c | [runtime/tests/memory_move_check.c](../runtime/tests/memory_move_check.c) | Compare trusted JIT and native memory-transfer results and complete buffers in the existing KVM control. |
 | memory_move_control.c | [runtime/tests/memory_move_control.c](../runtime/tests/memory_move_control.c) | Implement memory move control in tests. |
 | minimal_components.bpf.c | [runtime/tests/minimal_components.bpf.c](../runtime/tests/minimal_components.bpf.c) | Implement minimal components BPF in tests. |
 | minimal_components_check.c | [runtime/tests/minimal_components_check.c](../runtime/tests/minimal_components_check.c) | Implement minimal components check in tests. |

@@ -14,7 +14,8 @@ def main():
     with tempfile.TemporaryDirectory(prefix='memory-loops-') as directory:
         build = Path(directory)
         # Dynamic and large constant copies/clears become loops. Small
-        # constants and volatile operations stay unchanged.
+        # constants stay unchanged. Expanded volatile operations retain their
+        # volatile memory accesses.
         cases = (
             ('set64', 'memset', 'i64', '%n', '%byte', False, 1, True),
             ('set32', 'memset', 'i32', '%n', '%byte', False, 1, True),
@@ -24,22 +25,22 @@ def main():
             ('set_inline_ceiling', 'memset', 'i64', '1024', '%byte', False, 8, False),
             ('set_large', 'memset', 'i64', '1025', '%byte', False, 1, True),
             ('set_large32', 'memset', 'i32', '4096', '0', False, 8, True),
-            ('set_large_volatile', 'memset', 'i64', '4096', '%byte', True, 1, False),
-            ('set_volatile', 'memset', 'i64', '%n', '%byte', True, 1, False),
+            ('set_large_volatile', 'memset', 'i64', '4096', '%byte', True, 1, True),
+            ('set_volatile', 'memset', 'i64', '%n', '%byte', True, 1, True),
             ('copy64', 'memcpy', 'i64', '%n', None, False, 1, True),
             ('copy_constant', 'memcpy', 'i64', '17', None, False, 1, False),
             ('copy_inline_ceiling', 'memcpy', 'i64', '1024', None, False, 8, False),
             ('copy_large', 'memcpy', 'i64', '1025', None, False, 1, True),
-            ('copy_large_volatile', 'memcpy', 'i64', '4096', None, True, 1, False),
-            ('copy_volatile', 'memcpy', 'i64', '%n', None, True, 1, False),
+            ('copy_large_volatile', 'memcpy', 'i64', '4096', None, True, 1, True),
+            ('copy_volatile', 'memcpy', 'i64', '%n', None, True, 1, True),
             ('move64', 'memmove', 'i64', '%n', None, False, 1, True),
             ('move32', 'memmove', 'i32', '%n', None, False, 1, True),
             ('move_constant', 'memmove', 'i64', '17', None, False, 1, False),
             ('move_inline_ceiling', 'memmove', 'i64', '1024', None, False, 8, False),
             ('move_large', 'memmove', 'i64', '1025', None, False, 1, True),
             ('move_large32', 'memmove', 'i32', '4096', None, False, 8, True),
-            ('move_large_volatile', 'memmove', 'i64', '4096', None, True, 1, False),
-            ('move_volatile', 'memmove', 'i64', '%n', None, True, 1, False),
+            ('move_large_volatile', 'memmove', 'i64', '4096', None, True, 1, True),
+            ('move_volatile', 'memmove', 'i64', '%n', None, True, 1, True),
         )
         for name, kind, width, length, fill, volatile, align, changed in cases:
             intrinsic = 'llvm.' + kind + ('.p0.' if fill is not None else '.p0.p0.') + width
@@ -62,12 +63,39 @@ def main():
             else:
                 ir = subprocess.check_output(['llvm-dis-18', after, '-o', '-'], text=True)
                 assert 'call void @' + intrinsic not in ir, (name, ir)
-                assert 'phi ' + width in ir and 'store i8 ' in ir, (name, ir)
+                store = 'store ' + ('volatile ' if volatile else '') + 'i8 '
+                assert 'phi ' + width in ir and store in ir, (name, ir)
+                if volatile and fill is None:
+                    assert 'load volatile i8' in ir, (name, ir)
+                if volatile:
+                    for line in ir.splitlines():
+                        if ' = load ' in line:
+                            assert ' = load volatile ' in line, (name, line)
+                        if line.lstrip().startswith('store '):
+                            assert line.lstrip().startswith('store volatile '), (name, line)
                 if fill is not None:
-                    assert 'store i8 ' + fill + ',' in ir, (name, ir)
+                    assert store + fill + ',' in ir, (name, ir)
                 counter = 'dynamic_' if length == '%n' else 'constant_'
                 assert counter + kind + '=1' in result.stderr
             print(name + ' PASS', flush=True)
+
+        source = build / 'volatile_neighbors.ll'
+        source.write_text('''
+declare void @llvm.memmove.p0.p0.i64(ptr,ptr,i64,i1 immarg)
+define void @test(ptr %p,ptr %q,i64 %n) {
+  %kept = load i8, ptr %p
+  call void @llvm.memmove.p0.p0.i64(ptr %p,ptr %q,i64 %n,i1 true)
+  store i8 %kept, ptr %q
+  ret void
+}
+''')
+        output = build / 'volatile_neighbors.bc'
+        subprocess.run(['opt-18', '-load-pass-plugin=' + str(plugin),
+            '-passes=ebpfos-memory-loops,verify', source, '-o', output], check=True)
+        ir = subprocess.check_output(['llvm-dis-18', output, '-o', '-'], text=True)
+        assert '%kept = load i8, ptr %p' in ir and 'store i8 %kept, ptr %q' in ir, ir
+        assert 'load volatile i8' in ir and 'store volatile i8' in ir, ir
+        print('volatile_move_preserves_neighbors PASS', flush=True)
 
         # Check all byte fills, zero-to-64 lengths and unaligned destinations.
         # Original intrinsic and lowered loop run separately as host diagnostics.
@@ -86,6 +114,18 @@ define void @copy_bytes(ptr %p,ptr %q,i64 %n) {
 }
 define void @move_bytes(ptr %p,ptr %q,i64 %n) {
   call void @llvm.memmove.p0.p0.i64(ptr align 1 %p,ptr align 1 %q,i64 %n,i1 false)
+  ret void
+}
+define void @set_volatile(ptr %p,i8 %byte,i64 %n) {
+  call void @llvm.memset.p0.i64(ptr align 1 %p,i8 %byte,i64 %n,i1 true)
+  ret void
+}
+define void @copy_volatile(ptr %p,ptr %q,i64 %n) {
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %p,ptr align 1 %q,i64 %n,i1 true)
+  ret void
+}
+define void @move_volatile(ptr %p,ptr %q,i64 %n) {
+  call void @llvm.memmove.p0.p0.i64(ptr align 1 %p,ptr align 1 %q,i64 %n,i1 true)
   ret void
 }
 define void @move_large(ptr %p,ptr %q) {
@@ -107,32 +147,40 @@ define void @copy_large(ptr %p,ptr %q) {
 extern void set_bytes(unsigned char *,unsigned char,unsigned long);
 extern void copy_bytes(unsigned char *,unsigned char *,unsigned long);
 extern void move_bytes(unsigned char *,unsigned char *,unsigned long);
+extern void set_volatile(unsigned char *,unsigned char,unsigned long);
+extern void copy_volatile(unsigned char *,unsigned char *,unsigned long);
+extern void move_volatile(unsigned char *,unsigned char *,unsigned long);
 extern void move_large(unsigned char *,unsigned char *);
 extern void set_large(unsigned char *,unsigned char);
 extern void copy_large(unsigned char *,unsigned char *);
 int main(void) {
   unsigned char dst[80],src[80];
+  for(unsigned int mode=0;mode<2;++mode) {
+  void (*set)(unsigned char *,unsigned char,unsigned long)=mode?set_volatile:set_bytes;
+  void (*copy)(unsigned char *,unsigned char *,unsigned long)=mode?copy_volatile:copy_bytes;
+  void (*move)(unsigned char *,unsigned char *,unsigned long)=mode?move_volatile:move_bytes;
   for(unsigned int n=0;n<=64;++n) {
     for(unsigned int byte=0;byte<256;++byte) {
       for(unsigned int i=0;i<80;++i)dst[i]=(i*37+11)&255;
-      set_bytes(dst+3,byte,n);
+      set(dst+3,byte,n);
       for(unsigned int i=0;i<80;++i)
         if(dst[i]!=(i>=3 && i<3+n ? byte : (i*37+11)&255))return 1;
     }
     for(unsigned int i=0;i<80;++i){dst[i]=0xa5;src[i]=(i*53+7)&255;}
-    copy_bytes(dst+3,src+5,n);
+    copy(dst+3,src+5,n);
     for(unsigned int i=0;i<80;++i)
       if(dst[i]!=(i>=3 && i<3+n ? src[i+2] : 0xa5) || src[i]!=((i*53+7)&255))return 1;
-    move_bytes(dst+3,src+5,n);
+    move(dst+3,src+5,n);
     for(unsigned int i=0;i<80;++i)
       if(dst[i]!=(i>=3 && i<3+n ? src[i+2] : 0xa5) || src[i]!=((i*53+7)&255))return 1;
     for(unsigned int d=0;d<16;++d)for(unsigned int s=0;s<16;++s) {
       unsigned char before[80];
       for(unsigned int i=0;i<80;++i)before[i]=dst[i]=(i*37+11)&255;
-      move_bytes(dst+d,dst+s,n);
+      move(dst+d,dst+s,n);
       for(unsigned int i=0;i<80;++i)
         if(dst[i]!=(i>=d && i<d+n ? before[s+i-d] : before[i]))return 1;
     }
+  }
   }
   unsigned char large_dst[1100],large_src[1100];
   for(unsigned int byte=0;byte<256;++byte) {

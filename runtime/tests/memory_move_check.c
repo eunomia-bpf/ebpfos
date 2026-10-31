@@ -52,7 +52,7 @@ int main(int argc, char **argv)
 	if (device < 0) return 2;
 	const unsigned int offsets[] = {0, 1, 7, 8, 31, 64};
 	const unsigned int lengths[] = {0, 1, 7, 8, 1023, 1024, 1025, 4096};
-	for (unsigned int kind = 0; kind < 3; kind++) {
+	for (unsigned int kind = 0; kind < 4; kind++) {
 		for (unsigned int d = 0; d < sizeof(offsets)/sizeof(*offsets); d++)
 		for (unsigned int s = 0; s < sizeof(offsets)/sizeof(*offsets); s++)
 		for (unsigned int n = 0; n < (kind == 2 ? sizeof(lengths)/sizeof(*lengths) : 1); n++) {

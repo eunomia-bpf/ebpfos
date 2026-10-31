@@ -1,0 +1,8 @@
+check,result,seconds,raw,limit
+original volatile C backend,rejected,,results/asm/volatile-memory-before-retargeted.log,Ordinary backend emission failure for unsupported memcpy.
+initial LLVM memmove expansion,failed,,results/asm/volatile-memory-adapter-unit.log,LLVM18 utility omitted volatile flags; corrected only on generated accesses.
+final memory-loop adapter controls,pass,,results/asm/volatile-memory-final-adapter-unit.log,Host semantics and IR properties; no verifier proof.
+initial aggregate-copy KVM,diagnostic match,23.93,results/asm/volatile-memory-kvm,Cast-backed aggregate oracle; no final source-correctness credit.
+corrected pass with initial aggregate oracle,diagnostic match,14.94,results/asm/volatile-memory-final-kvm,Cast-backed aggregate oracle; no final source-correctness credit.
+initial direct helper invocation,not executed,,results/asm/volatile-memory-final-unit.log,No main invocation; no unit credit.
+declared aggregate native/trusted-JIT KVM,pass,17.00,results/asm/volatile-memory-declared-objects-kvm,Actual declared C objects; initialized complete allocations match; module/check/unload successful.

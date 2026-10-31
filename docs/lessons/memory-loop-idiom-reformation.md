@@ -25,3 +25,17 @@ Inspect final IR after the complete optimization order. Include overlapping, dis
 ## Related lessons
 
 [Optimizer effect attributes](optimizer-attributes-effects.md), [bounded I/O continuation](loop-caps-short-io.md), [target selection before a pass](target-triple-before-specific-pass.md).
+
+## Volatile memory transfers
+
+The current LLVM18 BPF producer still rejected a large volatile C aggregate
+assignment as an unsupported `memcpy` libcall. The existing loop pass had
+excluded volatile intrinsics. LLVM's memcpy/memset utilities retain volatile
+accesses, but its LLVM18 overlap-aware memmove utility emitted ordinary loads
+and stores. The shared pass now expands volatile transfers and restores the
+flag only on the memmove utility's newly generated accesses. Existing memory
+operations beside the intrinsic retain their original flags. The corrected
+[focused PoC](../../experiments/p-compiler/c5-volatile-memory/analysis.md)
+retains the original backend refusal and flag-loss failure, object/host
+controls, and actual native/trusted-JIT KVM comparison. This supplies no general
+MMIO protocol, atomicity or verifier proof.

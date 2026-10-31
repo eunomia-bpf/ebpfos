@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Keep unsupported memory transfers as visible loops, without a native libcall.
 #include "local_suffix_sets.h"
+#include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -34,19 +35,20 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
     for (Function &function : module)
       for (Instruction &instruction : instructions(function)) {
         if (auto *copy = dyn_cast<MemCpyInst>(&instruction))
-          if (!copy->isVolatile() && needsLoop(copy->getLength()))
+          if (needsLoop(copy->getLength()))
             copies.push_back(copy);
         if (auto *set = dyn_cast<MemSetInst>(&instruction))
-          if (!set->isVolatile() && needsLoop(set->getLength()))
+          if (needsLoop(set->getLength()))
             sets.push_back(set);
         if (auto *move = dyn_cast<MemMoveInst>(&instruction))
-          if (!move->isVolatile() && needsLoop(move->getLength()) &&
+          if (needsLoop(move->getLength()) &&
               move->getSourceAddressSpace() == 0 &&
               move->getDestAddressSpace() == 0)
             moves.push_back(move);
       }
     // The baseline TTI chooses scalar byte transfers. Do not use the source
     // x86 TTI, which could introduce vectors unsupported by the BPF target.
+    // LLVM's memcpy/memset expansion retains volatile memory accesses.
     TargetTransformInfo tti(module.getDataLayout());
     unsigned constantCopies = 0, constantSets = 0;
     for (MemCpyInst *copy : copies) {
@@ -63,7 +65,19 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
     for (MemMoveInst *move : moves) {
       // LLVM's overlap-aware expansion chooses a forward or backward copy;
       // using the memcpy expansion here would corrupt overlapping ranges.
+      SmallPtrSet<Instruction *, 32> existingMemory;
+      if (move->isVolatile())
+        for (Instruction &instruction : instructions(*move->getFunction()))
+          if (isa<LoadInst, StoreInst>(instruction)) existingMemory.insert(&instruction);
       if (!expandMemMoveAsLoop(move, tti)) continue;
+      // LLVM 18's memmove utility omits these flags. Restore them only on
+      // the accesses it generated, preserving neighboring source operations.
+      if (move->isVolatile())
+        for (Instruction &instruction : instructions(*move->getFunction())) {
+          if (existingMemory.contains(&instruction)) continue;
+          if (auto *load = dyn_cast<LoadInst>(&instruction)) load->setVolatile(true);
+          if (auto *store = dyn_cast<StoreInst>(&instruction)) store->setVolatile(true);
+        }
       constantMoves += isa<ConstantInt>(move->getLength());
       move->eraseFromParent();
       ++expandedMoves;

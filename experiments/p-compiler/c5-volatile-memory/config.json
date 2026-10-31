@@ -1,0 +1,22 @@
+{
+  "question": "Can the existing generic memory-loop rule lower volatile transfers without unsupported BPF libcalls, losing volatile flags or changing neighboring accesses?",
+  "ranking": "Existing C5 built-in-function backend-error class in experiments/p-compiler/c5/class-order.csv; no new population or coverage run.",
+  "compiler": "/workspaces/asm-inputs/build/bpf-codegen",
+  "compiler_identity": "Existing modified upstream LLVM18.1.3 BPF producer, shared prepared build; not a clean compiler snapshot.",
+  "plugin": "/workspaces/asm-inputs/build/volatile-memory/memory.so",
+  "plugin_used_by_tests": "/var/tmp/orgt-test-tools/content/idioms-memory_loops/9037f614490981c9da045f2a201cdaabd1d908863cb9adca92abfdb460a9c90e/idioms-memory_loops.so",
+  "plugin_build": "tests.toolchain.build('idioms/memory_loops.cpp', plugin=True); tools.aot.reemit.pin into the existing lane build",
+  "kernel_image": "/workspaces/asm-inputs/transport/alignstack.bzImage",
+  "kernel_build": "/workspaces/asmjit-inputs/build",
+  "kernel_identity": "Linux7.1.8+ #10 SMP PREEMPT Fri Oct30 14:56:54 UTC2026; retained shared predecessor image/SDK, not current kernel HEAD.",
+  "guest": "Real KVM, host CPU, 2048 MiB, BusyBox initramfs, noapic; existing memory_move control.",
+  "source_fixture": "runtime/tests/fixtures/memory_move.h",
+  "reproducer": "/workspaces/asm-inputs/build/volatile-memory/source.c",
+  "before": "results/asm/volatile-memory-before-retargeted.log",
+  "unit_command": "python3 -c \"from tests.compiler.run_case import run; run('tools/componentizer/idioms/test_memory_loops.py', ['--plugin','/workspaces/asm-inputs/build/volatile-memory/memory.so'])\"",
+  "unit_raw": "results/asm/volatile-memory-final-adapter-unit.log",
+  "kvm_command": "WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/asm-inputs/build/bpf-codegen MEMORY_MOVE_PLUGIN=/var/tmp/orgt-test-tools/content/idioms-memory_loops/9037f614490981c9da045f2a201cdaabd1d908863cb9adca92abfdb460a9c90e/idioms-memory_loops.so MEMORY_MOVE_KERNEL_BUILD=/workspaces/asmjit-inputs/build /workspaces/u-inputs/test-venv/bin/python -m pytest -q --guest runtime/tests/test_memory_move_kvm.py --kernel-image=/workspaces/asm-inputs/transport/alignstack.bzImage --guest-results=results/asm/volatile-memory-declared-objects-kvm --basetemp=/workspaces/asm-inputs/build/volatile-memory-kvm",
+  "kvm_raw": "results/asm/volatile-memory-declared-objects-kvm",
+  "limits": "KVM executes volatile C aggregate memcpy in ordinary RAM and the existing nonvolatile memmove controls. Volatile memset/memmove have host and IR property controls, not dedicated KVM/MMIO proof. No full-suite, configured-image, coverage or generic verifier claim.",
+  "initial_oracle_limit": "Earlier matching aggregate trials used casts into a byte array; retained only as diagnostics. Final fixture declares actual aggregate fields and initializes the complete allocation."
+}

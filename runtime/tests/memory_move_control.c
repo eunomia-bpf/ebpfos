@@ -20,7 +20,8 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 	unsigned int i;
 	if (copy_from_user(&request, (void __user *)argument, sizeof(request)))
 		return -EFAULT;
-	length = request.kind == 0 ? 1025 : request.kind == 1 ? 4096 : request.length;
+	length = request.kind == 0 || request.kind == 3 ? 1025 :
+		 request.kind == 1 ? 4096 : request.length;
 	if (request.source > 64 || request.destination > 64 || length > 4096)
 		return -EINVAL;
 	program = bpf_prog_get_type(request.fd, BPF_PROG_TYPE_RAW_TRACEPOINT);
@@ -31,11 +32,16 @@ static long check(struct file *file, unsigned int command, unsigned long argumen
 		kfree(native); kfree(compiled); bpf_prog_put(program);
 		return -ENOMEM;
 	}
+	memset(native, 0xa5, sizeof(*native));
 	native->source = request.source;
 	native->destination = request.destination;
 	native->length = request.length;
 	native->kind = request.kind;
 	for (i = 0; i < sizeof(native->bytes); i++) native->bytes[i] = i * 53 + 17;
+	for (i = 0; i < sizeof(native->volatile_source.bytes); i++) {
+		native->volatile_source.bytes[i] = i * 53 + request.source;
+		native->volatile_destination.bytes[i] = i * 37 + request.destination;
+	}
 	memcpy(compiled, native, sizeof(*native));
 	expected = memory_move_case(native);
 	migrate_disable();
