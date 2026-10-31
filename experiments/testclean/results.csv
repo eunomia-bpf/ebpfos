@@ -60,3 +60,11 @@ test-20261031T183547Z,Native constant-result holders with producer objtool,9 pas
 test-20261031T183548Z,Native constant-result caller republication KVM,pass,8.29,/workspaces/.agent-state/full-test/20261031T183548Z.log,
 test-20261031T184149Z,runtime.tests.test_image_canary_kvm::test_per_scope_versions_on_aot_image,pass,12.517,results/test-20261031T184149Z/junit.xml,
 test-20261031T184149Z,tools.aot.test_rung::test_full_configuration_aot_boot,pass,134.767,results/test-20261031T184149Z/junit.xml,
+test-20261031T185015Z,minimal configuration production compile/load/boot,infrastructure interruption; actual exit unknown,,/workspaces/.agent-state/full-test/20261031T185015Z.log,TEST
+test-20261031T190451Z,current verifier host/rung/export checks,1 failed; 28 passed,75.40,/workspaces/.agent-state/full-test/20261031T190451Z.log,TEST draft: mandatory image_inputs field
+test-20261031T190451Z,runtime.tests.test_default_scope_compiler_kvm::test_default_scope_compiler,pass,5.089,results/test-20261031T190451Z/junit.xml,
+test-20261031T190451Z,tools.componentizer.tests.native_abi.test_stack_link_guest::test_stack_link,pass,29.369,results/test-20261031T190451Z/junit.xml,
+test-20261031T191139Z,recipe regression; AOT export; Native table encoding,27 passed,66.46,/workspaces/.agent-state/full-test/20261031T191139Z.log,
+test-20261031T191139Z,verified module table storage and caller republication KVM,pass,8.90,results/test-20261031T191139Z/junit.xml,
+test-20261031T191558Z,typed native result and argument ABI KVM,pass,23.876,results/test-20261031T191558Z/junit.xml,
+test-20261031T191949Z,full-suite launch,127 before Make: missing /usr/bin/time,,/workspaces/.agent-state/full-test/20261031T191949Z.log,TEST launch setup

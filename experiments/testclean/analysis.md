@@ -93,12 +93,17 @@ No missing input is described as a verifier or compiler rejection.
 replacement, concurrent AOT container versions, fresh full-configuration
 link/boot and a native/AOT timing baseline pass within the stated scope.
 Per-rung compile/load and boot checks remain incomplete. IMAGE supplied their
-production recipes in `976cfd69e1`; TEST's first minimal-rung attempt is now
-running those commands. The unit cleanup and its after-time remain unfinished
+production recipes in `976cfd69e1`. TEST's minimal-rung attempt lost its process
+without an exit receipt; no cause or compiler rejection is established. Its
+assigned infrastructure status is 125, with actual exit status unknown.
+IMAGE's matching production compilation was already active, so TEST did not
+start another copy. The unit cleanup and its after-time remain unfinished
 until coordinator approval and central validation. The proposed keep set
 remains 270 tests: two redundant nonzero-return-code variants were replaced
 by the new named-word-width and native-input-permission controls, which pass
-their focused host and KVM checks.
+their focused host and KVM checks. A redundant ordinary section-name variant
+was also replaced by the regression check that requires a recipe to consume
+its newly produced outputs.
 
 Standing TEST reran the function checks at HEAD `a8fa35d5ac` with shared drafts
 present. The same missing-input failures remain, and a newly added AOTDEMO
@@ -129,3 +134,15 @@ diagnostics do not replace KVM function evidence. The later strict AOT run in
 `results/test-20261031T184149Z/` passes both newly packaged full-configuration
 boot and concurrent AOT container versions. A broad suite is due for the
 cross-module changes; TEST's serial function jobs currently have priority.
+
+The subsequent typed native-result ABI KVM check passes after `b6027a51d5`.
+The verified module-storage KVM check for LINK `5f404ef4ea` also passes.
+TEST's first output-directory setup made `image_inputs` mandatory and broke
+the generic recipe fixture. The setup is now optional; the focused recipe,
+export and encoder host checks pass. Image-building recipes use TEST-owned
+outputs and the one TEST Kbuild directory, while taking their matched native
+objects from the producer. The full host/lit suite is running under the
+Makefile lock in `20261031T192121Z.log`; it has no completed result yet.
+An earlier launch at `20261031T191949Z` exited 127 before Make because the
+external `/usr/bin/time` program is absent. The running retry uses Bash's
+builtin timing. Both launch records remain in the central log directory.

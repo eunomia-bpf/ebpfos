@@ -3,6 +3,7 @@ import gzip
 import argparse
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -35,6 +36,15 @@ def test_rung_source_compiles_and_loads(tmp_path, guest_arguments, level):
     raw = output / ('compile-'+case['name'])
     raw.mkdir(parents=True, exist_ok=True)
     raw = raw.resolve()
+    if recipe.get('image_inputs'):
+        image_inputs = Path(recipe['image_inputs'])
+        image_inputs.mkdir(parents=True, exist_ok=True)
+        native_inputs = Path(recipe['native_inputs'])
+        for name in ('native.o', 'native.vmlinux'):
+            shutil.copy2(native_inputs/name, image_inputs/name)
+        flags = native_inputs/'native-kcflags.txt'
+        if flags.is_file():
+            shutil.copy2(flags, image_inputs/flags.name)
     work = tmp_path/'build'
     work.mkdir()
     for index, command in enumerate(recipe['commands']):
@@ -51,6 +61,8 @@ def test_rung_aot_boot_matches_native(tmp_path, guest_arguments, level):
     config, output = function_inputs(guest_arguments)
     case = config['rungs'][str(level)]
     recipe = json.loads(Path(case['config']).read_text())
+    if case.get('aot_image'):
+        recipe['aot_image'] = case['aot_image']
     recipe.setdefault('aot_image', str(Path(recipe['inputs'])/'aot.bzImage'))
     # Let the guest runner report missing images and real boot/workload errors.
     boot.run({**recipe, 'mode': 'jit', 'cycles': 1},

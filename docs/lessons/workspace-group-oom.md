@@ -20,6 +20,17 @@ The October27 U [budget-loader controls/CSV](../../experiments/u-verifier/budget
 
 The [scan-heavy SQLite continuation](../../experiments/eval/sqlite-scan-heavy-agent-20261019/analysis.md) repeats owner loss during an actual primary trial. All four recorded driver/runtime/QEMU PIDs disappear, without an exit receipt or exported workload tables. [Interruption evidence](../../experiments/eval/sqlite-scan-heavy-agent-20261019/owner-interruption.csv) retains unchanged cumulative OOM kills28/group kills0; neither these counters nor the partial boot serial identifies a cause. The incomplete first copy receives no price or verifier credit and is never repeated. Only the two untouched predeclared copies proceed, under detached file-backed owners, with the entire lost-attempt/recovery prefix charged before their timing. The common reader counts the interrupted boot separately; eleven packed-output table parts reproduce with zero new compiler/KVM calls. Missing completion is a measurement failure, not a negative application result or an observed OOM kill.
 
+The standing TEST [function-check report](../../experiments/testclean/analysis.md)
+records another owner loss: the `20261031T185015Z` minimal-rung attempt left a
+command receipt and an empty stage log, but no matching TEST process or saved
+exit status remained. Its actual signal and cause are unknown; infrastructure
+status 125 was assigned explicitly, without calling it a compiler rejection
+or an OOM kill. Inspection also found IMAGE's matching source compilation
+already active, so TEST did not launch another copy. Later focused runs used
+detached, file-backed owners observed at PPID 1 with their own session and
+process group, and completed their exit receipts. Raw interruption records
+remain under `results/test-20261031T185015Z/`.
+
 A memory-heavy LLVM or guest process can destroy every lane’s session if the Workspace cgroup is configured to kill the entire group on OOM.
 
 ## What happened

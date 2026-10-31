@@ -75,7 +75,7 @@
             "--run",
             "{raw}/verification-kvm",
             "--output",
-            "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/full-export",
+            "/workspaces/TEST-inputs/rungs/01-minimal/full-export",
             "--native",
             "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.o",
             "--objtool",
@@ -96,13 +96,13 @@
             "--kernel-source",
             "/workspaces/aotinit-inputs/source",
             "--work",
-            "/workspaces/IMAGE-inputs/build",
+            "/workspaces/TEST-inputs/build",
             "--inputs",
-            "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched",
+            "/workspaces/TEST-inputs/rungs/01-minimal",
             "--config",
             "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/kernel.config",
             "--manifest",
-            "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/full-export/manifest.json",
+            "/workspaces/TEST-inputs/rungs/01-minimal/full-export/manifest.json",
             "--link-only",
             "--function-pass",
             "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
@@ -111,8 +111,11 @@
             "--jobs",
             "2"
           ]
-        ]
-      }
+        ],
+        "native_inputs": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched",
+        "image_inputs": "/workspaces/TEST-inputs/rungs/01-minimal"
+      },
+      "aot_image": "/workspaces/TEST-inputs/rungs/01-minimal/aot.bzImage"
     },
     "2": {
       "name": "02-network",
@@ -189,7 +192,7 @@
             "--run",
             "{raw}/verification-kvm",
             "--output",
-            "/workspaces/IMAGE-inputs/02-network-dynamic-matched/full-export",
+            "/workspaces/TEST-inputs/rungs/02-network/full-export",
             "--native",
             "/workspaces/IMAGE-inputs/02-network-dynamic-matched/native.o",
             "--objtool",
@@ -210,13 +213,13 @@
             "--kernel-source",
             "/workspaces/aotinit-inputs/source",
             "--work",
-            "/workspaces/IMAGE-inputs/build",
+            "/workspaces/TEST-inputs/build",
             "--inputs",
-            "/workspaces/IMAGE-inputs/02-network-dynamic-matched",
+            "/workspaces/TEST-inputs/rungs/02-network",
             "--config",
             "/workspaces/IMAGE-inputs/02-network-dynamic-matched/kernel.config",
             "--manifest",
-            "/workspaces/IMAGE-inputs/02-network-dynamic-matched/full-export/manifest.json",
+            "/workspaces/TEST-inputs/rungs/02-network/full-export/manifest.json",
             "--link-only",
             "--function-pass",
             "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
@@ -225,8 +228,11 @@
             "--jobs",
             "2"
           ]
-        ]
-      }
+        ],
+        "native_inputs": "/workspaces/IMAGE-inputs/02-network-dynamic-matched",
+        "image_inputs": "/workspaces/TEST-inputs/rungs/02-network"
+      },
+      "aot_image": "/workspaces/TEST-inputs/rungs/02-network/aot.bzImage"
     },
     "3": {
       "name": "03-filesystems",
@@ -303,7 +309,7 @@
             "--run",
             "{raw}/verification-kvm",
             "--output",
-            "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/full-export",
+            "/workspaces/TEST-inputs/rungs/03-filesystems/full-export",
             "--native",
             "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/native.o",
             "--objtool",
@@ -324,13 +330,13 @@
             "--kernel-source",
             "/workspaces/aotinit-inputs/source",
             "--work",
-            "/workspaces/IMAGE-inputs/build",
+            "/workspaces/TEST-inputs/build",
             "--inputs",
-            "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched",
+            "/workspaces/TEST-inputs/rungs/03-filesystems",
             "--config",
             "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/kernel.config",
             "--manifest",
-            "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/full-export/manifest.json",
+            "/workspaces/TEST-inputs/rungs/03-filesystems/full-export/manifest.json",
             "--link-only",
             "--function-pass",
             "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
@@ -339,8 +345,11 @@
             "--jobs",
             "2"
           ]
-        ]
-      }
+        ],
+        "native_inputs": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched",
+        "image_inputs": "/workspaces/TEST-inputs/rungs/03-filesystems"
+      },
+      "aot_image": "/workspaces/TEST-inputs/rungs/03-filesystems/aot.bzImage"
     },
     "4": {
       "name": "04-isolation",
@@ -417,7 +426,7 @@
             "--run",
             "{raw}/verification-kvm",
             "--output",
-            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/full-export",
+            "/workspaces/TEST-inputs/rungs/04-isolation/full-export",
             "--native",
             "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.o",
             "--objtool",
@@ -438,13 +447,13 @@
             "--kernel-source",
             "/workspaces/aotinit-inputs/source",
             "--work",
-            "/workspaces/IMAGE-inputs/build",
+            "/workspaces/TEST-inputs/build",
             "--inputs",
-            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched",
+            "/workspaces/TEST-inputs/rungs/04-isolation",
             "--config",
             "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/kernel.config",
             "--manifest",
-            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/full-export/manifest.json",
+            "/workspaces/TEST-inputs/rungs/04-isolation/full-export/manifest.json",
             "--link-only",
             "--function-pass",
             "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
@@ -453,8 +462,11 @@
             "--jobs",
             "2"
           ]
-        ]
-      }
+        ],
+        "native_inputs": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched",
+        "image_inputs": "/workspaces/TEST-inputs/rungs/04-isolation"
+      },
+      "aot_image": "/workspaces/TEST-inputs/rungs/04-isolation/aot.bzImage"
     },
     "5": {
       "name": "05-bpf",
@@ -531,7 +543,7 @@
             "--run",
             "{raw}/verification-kvm",
             "--output",
-            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/full-export",
+            "/workspaces/TEST-inputs/rungs/05-bpf/full-export",
             "--native",
             "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.o",
             "--objtool",
@@ -552,13 +564,13 @@
             "--kernel-source",
             "/workspaces/aotinit-inputs/source",
             "--work",
-            "/workspaces/IMAGE-inputs/build",
+            "/workspaces/TEST-inputs/build",
             "--inputs",
-            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched",
+            "/workspaces/TEST-inputs/rungs/05-bpf",
             "--config",
             "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/kernel.config",
             "--manifest",
-            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/full-export/manifest.json",
+            "/workspaces/TEST-inputs/rungs/05-bpf/full-export/manifest.json",
             "--link-only",
             "--function-pass",
             "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
@@ -567,8 +579,11 @@
             "--jobs",
             "2"
           ]
-        ]
-      }
+        ],
+        "native_inputs": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched",
+        "image_inputs": "/workspaces/TEST-inputs/rungs/05-bpf"
+      },
+      "aot_image": "/workspaces/TEST-inputs/rungs/05-bpf/aot.bzImage"
     },
     "6": {
       "name": "06-full",
@@ -645,7 +660,7 @@
             "--run",
             "{raw}/verification-kvm",
             "--output",
-            "/workspaces/measure-inputs/staged-rungs/06-full/full-export",
+            "/workspaces/TEST-inputs/rungs/06-full/full-export",
             "--native",
             "/workspaces/measure-inputs/staged-rungs/06-full/native.o",
             "--objtool",
@@ -666,13 +681,13 @@
             "--kernel-source",
             "/workspaces/aotinit-inputs/source",
             "--work",
-            "/workspaces/IMAGE-inputs/build",
+            "/workspaces/TEST-inputs/build",
             "--inputs",
-            "/workspaces/measure-inputs/staged-rungs/06-full",
+            "/workspaces/TEST-inputs/rungs/06-full",
             "--config",
             "/workspaces/measure-inputs/staged-rungs/06-full/kernel.config",
             "--manifest",
-            "/workspaces/measure-inputs/staged-rungs/06-full/full-export/manifest.json",
+            "/workspaces/TEST-inputs/rungs/06-full/full-export/manifest.json",
             "--link-only",
             "--function-pass",
             "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
@@ -681,8 +696,11 @@
             "--jobs",
             "2"
           ]
-        ]
-      }
+        ],
+        "native_inputs": "/workspaces/measure-inputs/staged-rungs/06-full",
+        "image_inputs": "/workspaces/TEST-inputs/rungs/06-full"
+      },
+      "aot_image": "/workspaces/TEST-inputs/rungs/06-full/aot.bzImage"
     }
   },
   "full_configuration": {
