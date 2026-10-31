@@ -1,6 +1,6 @@
 --- a/btf_encoder.c
 +++ b/btf_encoder.c
-@@ -2317,6 +2317,10 @@
+@@ -2347,6 +2347,10 @@
  {
  	/* Start at index 1 to ignore initial SHT_NULL section */
  	for (size_t i = 1; i < encoder->seccnt; i++) {
@@ -11,20 +11,22 @@
  		/* Variables are only present in PROGBITS or NOBITS (.bss) */
  		if (!(encoder->secinfo[i].type == SHT_PROGBITS ||
  		     encoder->secinfo[i].type == SHT_NOBITS))
-@@ -2377,6 +2381,54 @@
+@@ -2407,6 +2411,78 @@
  	return false;
  }
  
 +/* A C static has a lexical name, while its addressable ELF symbol can
 + * contain the enclosing function and an LTO suffix. Select the real symbol by
-+ * its native address, section and full DWARF extent, never by suffix stripping.
++ * its native address, section and DWARF extent or declared linker name,
++ * never by suffix stripping.
 + * Aliased allocations cannot be published through a name-based VAR binding.
 + */
 +static const char *btf_encoder__static_storage_name(struct btf_encoder *encoder,
 +                                                   size_t shndx, uint64_t addr,
-+                                                   size_t size)
++                                                   size_t size, const char *declared_name)
 +{
-+	uint32_t core_id, sym_sec_idx;
++	uint32_t core_id, sym_sec_idx, selected = 0;
++	uint64_t allocation_size = 0, offset;
 +	GElf_Sym sym;
 +	const char *name = NULL;
 +	GElf_Shdr area;
@@ -37,6 +39,8 @@
 +	    !size || addr < area.sh_addr || addr - area.sh_addr > area.sh_size ||
 +	    size > area.sh_size - (addr - area.sh_addr))
 +		return NULL;
++
++	offset = addr - area.sh_addr;
 +
 +	/* DWFL relocates ET_REL sections, but their ELF symbols still contain
 +	 * section-relative values. Compare in that same coordinate system. */
@@ -53,20 +57,40 @@
 +		if (sym.st_value <= addr ? addr - sym.st_value >= sym.st_size :
 +		    sym.st_value - addr >= size)
 +			continue;
++		const char *candidate = elf_sym__name(&sym, encoder->symtab);
++
 +		if (name || sym.st_value != addr ||
-+		    GELF_ST_BIND(sym.st_info) != STB_LOCAL || sym.st_size != size)
++		    GELF_ST_BIND(sym.st_info) != STB_LOCAL || !candidate || !*candidate ||
++		    sym.st_size < size || sym.st_size > area.sh_size - offset)
 +			return NULL;
-+		name = elf_sym__name(&sym, encoder->symtab);
-+		if (!name || !*name)
++		/* A declared linker name can identify a larger allocation, whose
++		 * nominal prefix is all that DWARF describes. Keep only that
++		 * prefix here; the existing storage normalizer checks the complete
++		 * allocation and any flexible tail. Never guess its name by size. */
++		if (sym.st_size != size && (!declared_name || strcmp(candidate, declared_name)))
 +			return NULL;
++		name = candidate;
++		selected = core_id;
++		allocation_size = sym.st_size;
 +	}
++	/* A tail alias may precede its base symbol in the symbol table and lie
++	 * beyond the nominal prefix. Check the complete selected object. */
++	if (name && allocation_size != size)
++		elf_symtab__for_each_symbol_index(encoder->symtab, core_id, sym, sym_sec_idx) {
++			if (core_id == selected || sym_sec_idx != shndx ||
++			    elf_sym__type(&sym) != STT_OBJECT || !sym.st_size)
++				continue;
++			if (sym.st_value <= addr ? addr - sym.st_value < sym.st_size :
++			    sym.st_value - addr < allocation_size)
++				return NULL;
++		}
 +	return name;
 +}
 +
  static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
  {
  	struct cu *cu = encoder->cu;
-@@ -2399,6 +2451,7 @@
+@@ -2429,6 +2505,7 @@
  		size_t shndx, size;
  		uint64_t addr;
  		int id;
@@ -74,7 +98,7 @@
  
  		/* Skip incomplete (non-defining) declarations */
  		if (var->declaration && !var->spec)
-@@ -2420,7 +2473,14 @@
+@@ -2450,7 +2527,14 @@
  		 * Some variables are GLOBAL but not top_level:
  		 *   e.g. function static variables
  		 */
@@ -90,7 +114,7 @@
  			continue;
  
  		/* addr has to be recorded before we follow spec */
-@@ -2451,8 +2511,9 @@
+@@ -2485,8 +2569,9 @@
  		 * Ensure the variable really is in this section by checking
  		 * the ELF symtab.
  		 */
@@ -102,7 +126,7 @@
  		/* Check for invalid BTF names */
  		if (!btf_name_valid(name)) {
  			dump_invalid_symbol("Found invalid variable name when encoding btf",
-@@ -2485,6 +2546,13 @@
+@@ -2519,6 +2604,13 @@
  				fprintf(stderr, "Ignoring variable '%s' - its offset %zu doesn't fit in a u32\n",
  					name, addr);
  			continue;
@@ -110,13 +134,13 @@
 +
 +		if (local) {
 +			name = btf_encoder__static_storage_name(encoder, shndx,
-+				addr + encoder->secinfo[shndx].addr, size);
++				addr + encoder->secinfo[shndx].addr, size, name);
 +			if (!name || !btf_name_valid(name))
 +				continue;
  		}
  
  		type = var->ip.tag.type + encoder->type_id_off;
-@@ -2620,7 +2688,8 @@
+@@ -2654,7 +2746,8 @@
  			encoder->secinfo[shndx].name = secname;
  			encoder->secinfo[shndx].type = shdr.sh_type;
  

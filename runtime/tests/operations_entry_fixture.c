@@ -158,7 +158,7 @@ struct callback_holder {
 #endif
  ];
 };
-TABLE_CONST struct callback_holder v_ops_callbacks TABLE_NAME = {
+static TABLE_CONST struct callback_holder v_ops_callbacks TABLE_NAME = {
  .tag=11,.methods={ORIGINAL_PAIR,ORIGINAL_PAIR}
 };
 #define ORIGINAL_METHODS (&v_ops_callbacks.methods[1])

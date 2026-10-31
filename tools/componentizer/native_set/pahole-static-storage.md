@@ -23,11 +23,16 @@ Ordinary `prepare_global_vars.cpp`, storage views, native contract
 preparation and BTF ID resolution still run before loading the image.
 
 The encoder selects a local ELF object by its native DWARF address, section
-and exact extent. It publishes that object's actual ELF name, including any
+and exact extent. When the actual symbol is larger, its declared linker name
+can retain the nominal C prefix; the complete symbol must still fit its
+section and have no overlapping object, including aliases in the tail. The
+existing storage normalizer then checks the whole allocation and completes a
+supported flexible tail, or omits that description. The encoder does not
+resize the C type or infer an unknown linker name from a larger extent. It publishes that object's actual ELF name, including any
 function prefix or LTO suffix. It accepts only a single address location;
 computed values, split storage, TLS, executable/nonallocated sections,
-interior aliases, exact aliases and incompatible extents receive no allocated
-VAR description from this encoder. These are typed-description limits, not
+interior aliases, exact aliases and smaller or unidentified larger extents
+receive no allocated VAR description from this encoder. These are typed-description limits, not
 function or component refusals. The shared source importer still emits ordinary
 relocations against original native symbols; missing symbols reach the linker.
 For relocatable

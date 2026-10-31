@@ -1,0 +1,12 @@
+control,result,evidence
+Old static flexible encoder,Native declarations absent,results/autobind-l9/static-flexible/before-unit.log
+Static and global storage and linkage controls,pass,results/autobind-l9/static-flexible/final-identity-unit.log
+Exact and tail object aliases,declarations omitted,results/autobind-l9/static-flexible/final-identity-unit.log
+Stale static linker name,declaration omitted,results/autobind-l9/static-flexible/final-identity-unit.log
+Fixed and partial-stride allocation descriptions,existing normalizer exclusions retained,results/autobind-l9/static-flexible/final-identity-unit.log
+Combined patch source,matches built encoder inputs,results/autobind-l9/static-flexible/combined-patches.log
+Actual static Native holder,retained,results/autobind-l9/static-flexible/native-bindings.json
+Shared Source preparation,emitted,results/autobind-l9/static-flexible/preparation.log
+Static holder selected callback,verified; pass,results/autobind-l9/static-flexible/image-kvm/image/run/controller.stdout.gz
+Other method original address and rollback,pass,results/autobind-l9/static-flexible/image-kvm/image/run/restored-checks.csv.gz
+Invalid and conflicting publication,no workload; Native retained,results/autobind-l9/static-flexible/image-kvm/image/run

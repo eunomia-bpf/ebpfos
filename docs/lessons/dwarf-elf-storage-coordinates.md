@@ -43,3 +43,14 @@ remain separate. A stale explicit name is omitted when only a differently named
 symbol remains at the same address. Focused controls preserve allocated bytes,
 and the renamed holder publishes verified eBPF in KVM with rollback. No address-
 based rename, hand-written BTF declaration or owner adoption repairs the input.
+
+The [static flexible-holder continuation](../../experiments/v-linking/l9/static-flexible/analysis.md)
+finds that exact C-size matching in that local lookup discards a named larger
+initializer before the complete-allocation check runs. The encoder now retains
+only its nominal prefix when the declared linker identity and actual base/section
+agree and the whole object fits without overlap. The existing normalizer then
+checks the complete allocation and flexible stride. A tail alias can precede its
+base and lie beyond the nominal prefix; the local lookup checks that full range
+before keeping its name. Stale identities stay absent instead of being inferred
+from address/size. Focused unit and static-holder KVM controls pass with unchanged
+allocated machine bytes and no owner interface or added call-path instruction.
