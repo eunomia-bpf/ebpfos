@@ -9,6 +9,8 @@ import os
 import re
 import shlex
 import subprocess
+import shutil
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = Path(os.environ.get('EBPFOS_TEST_TOOLS', '/var/tmp/orgt-test-tools'))
@@ -70,16 +72,10 @@ def build(relative, *, plugin=False, companions=(), defines=()):
     name = str(Path(relative).with_suffix('')).replace('../', 'up/').replace('/', '-')
     if companions or defines:
         name += '-' + hashlib.sha256(json.dumps([companions, defines]).encode()).hexdigest()[:10]
-    binary = WORK / (name + ('.so' if plugin else ''))
-    dependencies = Path(str(binary) + '.d')
-    recipe = Path(str(binary) + '.command.json')
     others = [ROOT / 'tools/componentizer' / name for name in companions]
-    inputs = [source, *others, library]
-    inputs += list(local_inputs)
-    for other in others:inputs += list(project_dependencies(other.resolve()))
-    if dependencies.exists():
-        inputs += [Path(p) for p in shlex.split(
-            dependencies.read_text().replace('\\\n', ' ').split(':', 1)[1])]
+    inputs = [source, *others, library, *local_inputs]
+    for other in others:
+        inputs += list(project_dependencies(other.resolve()))
     flags = shlex.split(subprocess.check_output(
         ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', '--system-libs'], text=True))
     extra = ['-shared', '-fPIC'] if plugin else []
@@ -89,21 +85,87 @@ def build(relative, *, plugin=False, companions=(), defines=()):
         extra += ['/usr/lib/llvm-18/lib/libclang.so.1']
     if any(p.name == 'libdw.h' for p in inputs) or relative == 'native_set/append_static_vars.cpp':
         extra += ['-ldw']
-    command = ['clang++-18', *flags, '-O0', '-std=c++17', '-fexceptions',
+    compiler = Path(shutil.which('clang++-18'))
+    options = [*flags, '-O0', '-std=c++17', '-fexceptions',
                '-I' + str(ROOT / 'kernel/tools/lib'), '-I' + str(WORK / 'uapi'),
-               '-MMD', '-MF', str(dependencies), str(source),
-               *map(str, others), *('-D' + name for name in defines),
-               *extra, str(library), '-lelf', '-lz', '-lzstd', '-o', str(binary)]
-    if (not binary.exists() or not recipe.exists() or json.loads(recipe.read_text()) != command
-            or any(not p.exists() or p.stat().st_mtime > binary.stat().st_mtime for p in inputs)):
-        temporary = binary.with_name(binary.name + '.' + str(os.getpid()))
-        actual = [*command[:-1], str(temporary)]
-        temporary_dependencies = Path(str(dependencies) + '.' + str(os.getpid()))
-        actual[actual.index('-MF') + 1] = str(temporary_dependencies)
-        subprocess.run(actual, check=True)
-        os.replace(temporary, binary)
-        os.replace(temporary_dependencies, dependencies)
-        temporary_recipe = Path(str(recipe) + '.' + str(os.getpid()))
-        temporary_recipe.write_text(json.dumps(command) + '\n')
-        os.replace(temporary_recipe, recipe)
+               *('-D' + name for name in defines), *extra]
+    # Preserve the bytes that will actually be linked, even when libbpf is
+    # rebuilt by another caller after this preparation.
+    with locked('libbpf'):
+        archive = library.read_bytes()
+    libraries = {arg: Path(arg).read_bytes()
+                 for arg in extra if Path(arg).is_file()}
+    configuration = json.dumps([str(compiler), options, list(map(str, [source, *others])),
+        {key: os.environ.get(key) for key in ('CPATH', 'CPLUS_INCLUDE_PATH',
+         'C_INCLUDE_PATH', 'LIBRARY_PATH', 'SOURCE_DATE_EPOCH')}], sort_keys=True).encode()
+    identity = hashlib.sha256(configuration + Path(__file__).read_bytes() + compiler.read_bytes() + archive)
+    for path, data in sorted(libraries.items()):
+        identity.update(path.encode()); identity.update(data)
+    configuration_key = identity.hexdigest()
+    directory = WORK / 'content' / name
+    directory.mkdir(parents=True, exist_ok=True)
+    recipe = directory / ('inputs-' + configuration_key + '.json')
+
+    def input_key(paths):
+        digest = hashlib.sha256(configuration_key.encode())
+        for path in sorted(set(map(str, paths))):
+            digest.update(path.encode()); digest.update(Path(path).read_bytes())
+        return digest.hexdigest()
+
+    if recipe.exists():
+        previous = json.loads(recipe.read_text())
+        try:
+            unchanged = input_key(previous['dependencies']) == previous['input_key']
+        except FileNotFoundError:
+            unchanged = False
+        if unchanged and Path(previous['binary']).is_file():
+            return Path(previous['binary'])
+
+    # Preprocess once on a cache miss and compile those captured bytes. Hashing
+    # a live header then compiling it later would retain the original race.
+    with tempfile.TemporaryDirectory(prefix='prepare-', dir=directory) as temporary:
+        work = Path(temporary)
+        captured, dependencies = [], set()
+        for path in [source, *others]:
+            declared = subprocess.check_output(
+                [str(compiler), *options, '-M', str(path)], text=True)
+            dependencies.update(shlex.split(declared.replace('\\\n', ' ').split(':', 1)[1]))
+        before = input_key(dependencies)
+        for index, path in enumerate([source, *others]):
+            preprocessed, depfile = work / f'{index}.ii', work / f'{index}.d'
+            subprocess.run([str(compiler), *options, '-E', '-MD', '-MF', str(depfile),
+                            str(path), '-o', str(preprocessed)], check=True)
+            captured.append(preprocessed.read_bytes())
+            dependencies.update(shlex.split(
+                depfile.read_text().replace('\\\n', ' ').split(':', 1)[1]))
+        digest = hashlib.sha256(configuration_key.encode())
+        for data in captured:
+            digest.update(len(data).to_bytes(8, 'little')); digest.update(data)
+        target = directory / digest.hexdigest()
+        binary = target / (Path(name).name + ('.so' if plugin else ''))
+        if not binary.exists():
+            snapshot = work / 'libbpf.a'; snapshot.write_bytes(archive)
+            # Explicit shared libraries are also captured rather than read a
+            # second time from a mutable path at link time.
+            actual_options = list(options)
+            for index, (path, data) in enumerate(libraries.items()):
+                copied = work / (str(index) + '-' + Path(path).name)
+                copied.write_bytes(data)
+                actual_options = [str(copied) if arg == path else arg for arg in actual_options]
+            temporary_binary = work / binary.name
+            command = [str(compiler), *actual_options,
+                       *map(str, (work / f'{index}.ii' for index in range(len(captured)))),
+                       str(snapshot), '-lelf', '-lz', '-lzstd', '-o', str(temporary_binary)]
+            subprocess.run(command, check=True)
+            target.mkdir(exist_ok=True)
+            os.replace(temporary_binary, binary)
+        # If the live tree changed during preparation/build, this binary
+        # still names its captured input exactly. Discover fresh dependencies
+        # next time rather than associating it with the later live contents.
+        if before == input_key(dependencies):
+            record = dict(binary=str(binary), dependencies=sorted(dependencies),
+                          input_key=before)
+            temporary_recipe = work / 'inputs.json'
+            temporary_recipe.write_text(json.dumps(record) + '\n')
+            os.replace(temporary_recipe, recipe)
     return binary

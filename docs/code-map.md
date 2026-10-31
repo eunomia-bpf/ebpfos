@@ -4250,7 +4250,8 @@ These shared toolchain.py controls and inputs exercise the existing compiler/run
 
 | Module | Path | Job |
 |---|---|---|
-| toolchain.py | [tests/toolchain.py](../tests/toolchain.py) | Build compiler test tools and libbpf once from current sources, tracking local dependencies. |
+| toolchain.py | [tests/toolchain.py](../tests/toolchain.py) | Build shared compiler test helpers at immutable paths keyed by captured preprocessor input, compiler, options and library contents; reuse unchanged inputs. |
+| test_toolchain.py | [tests/test_toolchain.py](../tests/test_toolchain.py) | Exercise nested-header edits with unchanged timestamps, edits during compilation, options, prior-helper retention and independent KVM execution. |
 
 </details>
 

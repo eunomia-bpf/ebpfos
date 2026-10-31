@@ -1,0 +1,5 @@
+check,result,evidence,scope
+content-key regression controls,2 passed; guest case deselected,results/audit-003/cache-tests-final.log,Real host compiler: nested header with preserved timestamps; options; input edit after preprocessing; old helper retention
+helper generations in KVM,1 passed; host cases deselected,results/audit-003/kvm-tests-final.log,"Original, changed and original helper return expected independent results"
+requested five AOT files,44 passed; 2 failed,results/audit-003/requested-tests.log,Remaining no-debug void/i64 native declaration cases fail because the object lacks .BTF
+remaining failure with freshly keyed helpers,reproduced exit 2: missing .BTF,results/audit-003/native-reader-reproduction.log,Host diagnostic; test introduced by 9e23ad4b02
