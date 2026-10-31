@@ -36,3 +36,8 @@ entry_context_task_view_harness,pass,results/verifier-entry-context-harness/gene
 entry_context_unused_arg_harness,pass,results/verifier-entry-context-harness/unused-isolated.log
 entry_context_native_sequence_harness,pass,results/verifier-entry-context-harness/native-isolated.log
 entry_context_harness_kvm,pass,results/verifier-entry-context-harness/kvm-final.log
+split_integer_stack_compiler,pass,results/verifier-stack-layout/unit-compiler-final.log
+split_integer_stack_native_component_callx,pass,results/verifier-stack-layout/kvm-final.log
+split_integer_shadowed_register,reject_as_expected,results/verifier-stack-layout/final/native-entry-stack/entry_int128_spill_untyped_r9.verifier.gz
+split_integer_wrong_frame,reject_as_expected,results/verifier-stack-layout/final/native-entry-stack/entry_int128_spill_wrong_frame.verifier.gz
+natural_record_layout,unresolved_trusted_execution_matches,results/verifier-stack-layout/final/native-entry-stack/pair_stack.verifier.gz

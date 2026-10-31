@@ -43,7 +43,7 @@ def test_stack_link(guest_arguments):
         registry.write_text('NATIVE_FUNCTION(native_sleep_value, native_sleep_value, KF_SLEEPABLE)\n')
         direct = compile_trusted([dict(ir=str(work/'bpf.bc'), function=name, target=name, tier='auto')
             for name in ['compiled7', 'compiled10', 'compiled_byval', 'compiled_rollback',
-                         'compiled_sret', 'compiled_pairarg', 'compiled_packed', 'compiled_pair', 'compiled_void', 'compiled_alignment', 'compiled_pointer', 'compiled_va_unused', 'compiled_va_gp', 'compiled_va_stack', 'compiled_empty_argument', 'compiled_empty_result', 'compiled_int128', '__x64_sys_getpgid']], work/'component',
+                         'compiled_sret', 'compiled_pairarg', 'compiled_packed', 'compiled_pair', 'compiled_void', 'compiled_alignment', 'compiled_pointer', 'compiled_va_unused', 'compiled_va_gp', 'compiled_va_stack', 'compiled_empty_argument', 'compiled_empty_result', 'compiled_int128', 'compiled_pair_stack', 'compiled_int128_stack', 'compiled_aligned_stack', 'compiled_int128_rollback', '__x64_sys_getpgid']], work/'component',
             driver=build('whole_kernel/batch_driver.cpp'), codegen=args.codegen.resolve(),
             environment={'EBPFOS_NATIVE_SET':str(registry)})
         (work/'program.o').write_bytes(Path(direct[0]['object']).read_bytes())
@@ -104,14 +104,15 @@ def test_stack_link(guest_arguments):
     assert gzip.decompress((data / 'rc.gz').read_bytes()).strip() == b'0'
     rows = list(csv.DictReader(io.StringIO(gzip.decompress((data / 'results.csv.gz').read_bytes()).decode())))
     assert {row['program'] for row in rows} == {'scalar7', 'scalar10', 'byval24',
-        'byval_rollback', 'result24', 'pairarg16', 'result9', 'result16', 'result_void', 'alignment', 'result_pointer', *(['variadic_unused', 'variadic_gp', 'variadic_stack', 'empty_argument', 'empty_result', 'int128_result'] if args.direct_entry else [])}
+        'byval_rollback', 'result24', 'pairarg16', 'result9', 'result16', 'result_void', 'alignment', 'result_pointer', *(['variadic_unused', 'variadic_gp', 'variadic_stack', 'empty_argument', 'empty_result', 'int128_result', 'pair_stack', 'int128_stack', 'aligned_stack', 'int128_rollback'] if args.direct_entry else [])}
     assert all(row['passed'] == '1' for row in rows)
     if args.direct_entry:
         for row in rows:
             live_tail = row['program'] in ('variadic_gp', 'variadic_stack')
-            assert row['entry_tier'] == ('trusted' if live_tail else 'verified')
-            assert (int(row['normal_load_rc']) != 0) == live_tail
-            if row['program'] in ('empty_argument', 'empty_result', 'int128_result'):
+            unproved_layout = row['program'] == 'pair_stack'
+            assert row['entry_tier'] == ('trusted' if live_tail or unproved_layout else 'verified')
+            assert (int(row['normal_load_rc']) != 0) == (live_tail or unproved_layout)
+            if row['program'] in ('empty_argument', 'empty_result', 'int128_result', 'int128_stack', 'aligned_stack', 'int128_rollback'):
                 assert row['caller_tier'] == row['callx_tier'] == 'verified'
 
     if args.direct_entry:

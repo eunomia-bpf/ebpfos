@@ -2,6 +2,17 @@
 
 
 
+
+A split 128-bit integer must keep the original native compiler's stack
+alignment and register-slot convention. The pinned LLVM 18 x86 rules shadow
+the sixth slot on a spill; a GCC-like candidate disagreed with the real Clang
+native caller's following scalar. Reuse those calling-convention table rules
+in the existing BPF target and the recorded native compiler convention in the
+existing kernel planner. The [call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+retains that failed candidate, actual native/component/callx success and
+shadow-register/frame rejection controls. The separate natural-record BTF
+alignment mismatch still rejects normally and remains explicit.
+
 Native 128-bit integers carry two scalar argument/result words, just as the
 native ABI plan records. Imported and callx result typing must use that plan
 rather than assuming every C integer fits R0. Keep high-word initialization

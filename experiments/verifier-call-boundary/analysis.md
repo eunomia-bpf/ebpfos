@@ -402,11 +402,82 @@ production BPF backend, with inputs under
 | `test_native_entry_context_keeps_trust_and_helper_restrictions` alone | Pass | `native-isolated.log` |
 | Actual native/component/callx ABI execution and task-entry/escaping-callback restrictions | Real KVM pass | `kvm-final.log`, `final/native-entry-stack/` |
 
+The original commands with root setup also completed successfully; their raw
+outputs are `generated-final.log`, `unused-final.log` and `native-final.log`.
+
 The extracted host checks are diagnostics of the actual kernel functions,
 not independent kernel execution. The KVM companion exercises the actual
 kernel and compiled bodies. No verifier rule, helper permission, context
 restriction, tier, compiler or runtime call path changes. This repairs the
 central regression and keeps the original call-boundary task open.
+
+
+## Split integer stack placement
+
+Can a split native 128-bit integer keep its original alignment and argument
+slots after register exhaustion, including a following scalar? The existing
+BPF convention assigned its legalized words separately, admitting a wrong
+native execution after trusted fallback.
+
+The existing fixture now places a scalar stack argument before a 128-bit
+value, and also places a 128-bit value after a prefix leaving only the sixth
+register available. It includes naturally aligned and explicitly aligned
+record controls. Every active compiled body is called from native C, a
+separate compiled import and typed callx, with native fallback checked before
+publication and after removal. Inputs are
+`/workspaces/VERIFIER-inputs/build/stack-layout-inputs`; raw output is
+`results/verifier-stack-layout/`.
+
+The final image is Linux 7.1.8+ #18 at the canonical build path, SHA256
+`5d528215eeda2beaa7a8f441284c427629e6cc2fe47e61e400ec42e7f568f3a9`.
+Its native compiler is Ubuntu Clang 18.1.3. The modified upstream LLVM BPF
+backend was rebuilt through the existing production command and replaced in
+place; its SHA256 is
+`e0b5fed1bb20ecf16628d5600b9fd23b0b98ec537dedebbe239ee848ef301465`.
+The earlier backend is retained as `bpf-codegen-before` under the same inputs.
+The image also includes contemporaneous peer kernel edits; those are not part
+of this change.
+
+The existing BPF calling-convention table now uses the pinned native
+[LLVM 18 x86 split-argument rules](https://github.com/llvm/llvm-project/blob/llvmorg-18.1.3/llvm/lib/Target/X86/X86CallingConv.td):
+a split integer does not start in the last argument register, and its first
+stack word retains 16-byte alignment. The 32-bit register view shadows the
+same physical slots. The existing kernel ABI planner follows the original
+legacy-Clang scalar-128 convention for the native compiler: when that scalar
+spills, the sixth register is shadowed and a following scalar also uses the
+stack. Record-by-value arguments retain their frontend convention. Normal
+argument initialization, bounds, scalar/pointer checks and entry/return proofs
+remain required. There is no new classifier, adapter, operation, runtime
+check, executable wrapper or per-function product selection.
+
+A first candidate used GCC-like register reuse after the spill. It fixed the
+fully spilled case but disagreed with the actual native Clang caller for the
+following scalar; `first/` and `kvm-first.log` retain that failure. Native
+Clang and GCC assembly diagnostics and pinned LLVM 18/19/20 tables are retained
+under `native-conventions/` in the inputs. The final rule uses the actual
+original compiler convention. This is not a cross-compiler ABI proof.
+
+| Check | Result | Raw evidence under `results/verifier-stack-layout/` |
+| --- | --- | --- |
+| Spilled integer after an earlier stack argument | Baseline native execution differs; final execution matches | `before/native-entry-stack/results.csv.gz`, `final/native-entry-stack/results.csv.gz` |
+| Actual emitted incoming frame contract | Earlier backend fails the new assertion; final compiler passes | `unit-before.log`, `unit-compiler-final.log` |
+| Following scalar after a partial-register spill | First candidate differs; final native/component/callx execution matches with verified entry and callers | `first/native-entry-stack/results.csv.gz`, `kvm-final.log` |
+| Shadowed-register read and mismatched incoming area | Reject | `final/native-entry-stack/controls.csv.gz` |
+| Stack-bound following argument at a global call | Accept | `final/native-entry-stack/controls.csv.gz` |
+| Explicitly aligned record and earlier ABI/context controls | Real KVM pass | `kvm-final.log`, `final/native-entry-stack/` |
+
+The baseline unit assertion stops at its first mismatch; it does not establish
+all later unit failures. Invalid raw-register controls are load-only and never
+execute. The original native compiler's convention remains a correspondence
+premise; GCC and newer-Clang objects are not covered by this KVM proof.
+
+The naturally aligned record after an earlier spilled scalar still exposes a
+separate BTF layout gap: the source uses alignment 8 while the current BTF
+planner expects 16 for that size. Its normal load continues to reject and its
+matching execution retains the trusted tier, including its two caller routes.
+The fixture records that limit explicitly; no checker rule is weakened to
+make it verified. Preserving exact record alignment in the existing BTF
+producer/consumer path remains the next call-boundary work.
 
 ## Limits
 

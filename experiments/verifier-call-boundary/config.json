@@ -115,6 +115,25 @@
     "pytest_options": [
       "-q",
       "--confcutdir=runtime/tests"
+    ],
+    "root_setup_logs": [
+      "generated-final.log",
+      "unused-final.log",
+      "native-final.log"
     ]
+  },
+  "split_integer_stack": {
+    "raw": "results/verifier-stack-layout",
+    "inputs": "/workspaces/VERIFIER-inputs/build/stack-layout-inputs",
+    "image_release": "Linux 7.1.8+ #18",
+    "image_sha256": "5d528215eeda2beaa7a8f441284c427629e6cc2fe47e61e400ec42e7f568f3a9",
+    "backend_sha256": "e0b5fed1bb20ecf16628d5600b9fd23b0b98ec537dedebbe239ee848ef301465",
+    "native_compiler": "Ubuntu Clang 18.1.3",
+    "unit": "unit-compiler-final.log",
+    "kvm": "kvm-final.log",
+    "first_candidate": "kvm-first.log; native following-scalar mismatch",
+    "open_record_layout": "natural record alignment after earlier stack scalar retains real normal rejection and matching trusted execution",
+    "scope": "original native compiler convention; no cross-compiler ABI proof",
+    "kernel_commit": "d20c2205f5adf450295e1dc27a967c4ca21a3ba4"
   }
 }

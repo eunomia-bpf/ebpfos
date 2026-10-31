@@ -53,10 +53,18 @@ EXPORT_SYMBOL_GPL(compiled_empty_argument);
 EXPORT_SYMBOL_GPL(compiled_empty_result);
 noinline __used abi_u128 compiled_int128(abi_u128 a,abi_u128 b) {return 0;}
 EXPORT_SYMBOL_GPL(compiled_int128);
+noinline __used word compiled_pair_stack(word a,word b,word c,word d,word e,word f,word g,struct abi_pair v) {return 0;}
+noinline __used word compiled_int128_stack(word a,word b,word c,word d,word e,word f,word g,abi_u128 v) {return 0;}
+noinline __used word compiled_aligned_stack(word a,word b,word c,word d,word e,word f,word g,struct abi_aligned_pair v) {return 0;}
+EXPORT_SYMBOL_GPL(compiled_pair_stack);
+EXPORT_SYMBOL_GPL(compiled_int128_stack);
+EXPORT_SYMBOL_GPL(compiled_aligned_stack);
+noinline __used word compiled_int128_rollback(word a,word b,word c,word d,word e,abi_u128 v,word z) {return 0;}
+EXPORT_SYMBOL_GPL(compiled_int128_rollback);
 static const struct stack_operations stack_operations={
  compiled7,compiled10,compiled_byval,compiled_rollback,compiled_sret,
  compiled_pairarg,compiled_packed,compiled_pair,compiled_void,compiled_alignment,compiled_pointer,
- compiled_va_unused,compiled_va_gp,compiled_va_stack,compiled_empty_argument,compiled_empty_result,compiled_int128
+ compiled_va_unused,compiled_va_gp,compiled_va_stack,compiled_empty_argument,compiled_empty_result,compiled_int128,compiled_pair_stack,compiled_int128_stack,compiled_aligned_stack,compiled_int128_rollback
 };
 noinline __used const struct stack_operations *stack_operations_get(void) {return &stack_operations;}
 EXPORT_SYMBOL_GPL(stack_operations_get);
@@ -66,7 +74,8 @@ static unsigned long volatile native_targets[] = {
  (unsigned long)compiled_pairarg,(unsigned long)compiled_packed,
  (unsigned long)compiled_pair,(unsigned long)compiled_void,(unsigned long)compiled_alignment,(unsigned long)compiled_pointer,
  (unsigned long)compiled_va_unused,(unsigned long)compiled_va_gp,(unsigned long)compiled_va_stack,
- (unsigned long)compiled_empty_argument,(unsigned long)compiled_empty_result,(unsigned long)compiled_int128
+ (unsigned long)compiled_empty_argument,(unsigned long)compiled_empty_result,(unsigned long)compiled_int128,
+ (unsigned long)compiled_pair_stack,(unsigned long)compiled_int128_stack,(unsigned long)compiled_aligned_stack,(unsigned long)compiled_int128_rollback
 };
 static long stack_ioctl(struct file *file, unsigned int command, unsigned long address)
 {
@@ -167,6 +176,22 @@ static long stack_ioctl(struct file *file, unsigned int command, unsigned long a
   abi_u128 a=((abi_u128)(x+1)<<64)|x,b=((abi_u128)(x+3)<<64)|(x+2),value=fn(a,b);
   request.result=(word)value;request.result2=value>>64;break;
  }
+ case 17: {
+  word (*fn)(word,word,word,word,word,word,word,struct abi_pair)=(void *)entry;
+  request.result=fn(x,x+1,x+2,x+3,x+4,x+5,x+6,(struct abi_pair){x+7,x+8});break;
+ }
+ case 18: {
+  word (*fn)(word,word,word,word,word,word,word,abi_u128)=(void *)entry;
+  request.result=fn(x,x+1,x+2,x+3,x+4,x+5,x+6,((abi_u128)(x+8)<<64)|(x+7));break;
+ }
+ case 19: {
+  word (*fn)(word,word,word,word,word,word,word,struct abi_aligned_pair)=(void *)entry;
+  request.result=fn(x,x+1,x+2,x+3,x+4,x+5,x+6,(struct abi_aligned_pair){x+7,x+8});break;
+ }
+ case 20: {
+  word (*fn)(word,word,word,word,word,abi_u128,word)=(void *)entry;
+  request.result=fn(x,x+1,x+2,x+3,x+4,((abi_u128)(x+6)<<64)|(x+5),x+7);break;
+ }
  }
  error = copy_to_user((void __user *)address, &request, sizeof(request)) ? -EFAULT : 0;
 out:
@@ -192,6 +217,10 @@ BTF_ID_FLAGS(func,compiled_va_stack)
 BTF_ID_FLAGS(func,compiled_empty_argument)
 BTF_ID_FLAGS(func,compiled_empty_result)
 BTF_ID_FLAGS(func,compiled_int128)
+BTF_ID_FLAGS(func,compiled_pair_stack)
+BTF_ID_FLAGS(func,compiled_int128_stack)
+BTF_ID_FLAGS(func,compiled_aligned_stack)
+BTF_ID_FLAGS(func,compiled_int128_rollback)
 BTF_ID_FLAGS(func,native_stack_alignment)
 BTF_ID_FLAGS(func,native_sleep_value,KF_SLEEPABLE)
 BTF_ID_FLAGS(func,stack_operations_get)

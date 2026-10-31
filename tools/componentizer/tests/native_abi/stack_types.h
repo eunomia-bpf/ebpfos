@@ -4,6 +4,7 @@
 #include "types.h"
 typedef unsigned __int128 abi_u128;
 struct abi_empty {};
+struct abi_aligned_pair {word lo,hi;} __attribute__((aligned(16)));
 struct abi_wide { word a, b, c; };
 struct __attribute__((packed)) abi_packed { unsigned char tag; word value; };
 /* Result lies in the component context output region. */
@@ -27,6 +28,10 @@ word compiled_va_stack(word,word,word,word,word,word,word,word,...);
 word compiled_empty_argument(struct abi_empty,word);
 struct abi_empty compiled_empty_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word);
 abi_u128 compiled_int128(abi_u128,abi_u128);
+word compiled_pair_stack(word,word,word,word,word,word,word,struct abi_pair);
+word compiled_int128_stack(word,word,word,word,word,word,word,abi_u128);
+word compiled_aligned_stack(word,word,word,word,word,word,word,struct abi_aligned_pair);
+word compiled_int128_rollback(word,word,word,word,word,abi_u128,word);
 struct stack_operations {
  __typeof__(compiled7) *seven;
  __typeof__(compiled10) *ten;
@@ -45,6 +50,10 @@ struct stack_operations {
  __typeof__(compiled_empty_argument) *empty_argument;
  __typeof__(compiled_empty_result) *empty_result;
  __typeof__(compiled_int128) *int128;
+ __typeof__(compiled_pair_stack) *pair_stack;
+ __typeof__(compiled_int128_stack) *int128_stack;
+ __typeof__(compiled_aligned_stack) *aligned_stack;
+ __typeof__(compiled_int128_rollback) *int128_rollback;
 };
 const struct stack_operations *stack_operations_get(void);
 #define STACK_REQUEST_BASE 0x50530000U

@@ -51,10 +51,12 @@ def test_native_varargs_backend(tmp_path, native):
         from tests.toolchain import ROOT, WORK, libbpf
         compiled = compile_trusted([dict(ir=str(lowered), function=name,
             target=name, tier='auto') for name in ['native_va_sum', 'native_va_six',
-            'native_va_eight', 'native_va_unused', 'native_va_mixed', 'native_empty_argument', 'native_empty_result', 'native_int128']], tmp_path/'entries',
+            'native_va_eight', 'native_va_unused', 'native_va_mixed', 'native_empty_argument', 'native_empty_result', 'native_int128', 'native_int128_stack', 'native_int128_rollback']], tmp_path/'entries',
             driver=build('whole_kernel/batch_driver.cpp'), codegen=codegen)
         check = tmp_path/'prototype.c'
         check.write_text('''#include <assert.h>
+#include <stdio.h>
+#include <stdbool.h>
 #include <string.h>
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
@@ -87,6 +89,21 @@ int main(int argc,char **argv) {
  for(unsigned i=0;i<2;i++) {
   wt=btf__type_by_id(btf,btf_params(wp)[i].type);
   assert(btf_kind(wt)==BTF_KIND_INT&&wt->size==16);
+ }
+ const char *stack_names[]={"native_int128_stack","native_int128_rollback"};
+ unsigned incoming[]={32,24};
+ for(unsigned i=0;i<2;i++) {
+  int fn=btf__find_by_name_kind(btf,stack_names[i],BTF_KIND_FUNC);assert(fn>0);
+  bool found=false;
+  for(unsigned j=1;j<btf__type_cnt(btf);j++) {
+   const struct btf_type *tag=btf__type_by_id(btf,j);
+   if(btf_kind(tag)!=BTF_KIND_DECL_TAG||tag->type!=fn)continue;
+   unsigned bytes;
+   if(sscanf(btf__name_by_offset(btf,tag->name_off),"bpf:stack-args:%u:",&bytes)==1) {
+    assert(bytes==incoming[i]);found=true;
+   }
+  }
+  assert(found);
  }
  btf__free(btf);return 0;
 }

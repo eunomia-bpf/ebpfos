@@ -54,3 +54,10 @@ __attribute__((noinline)) unsigned long native_empty_argument(struct native_empt
 __attribute__((noinline)) struct native_empty native_empty_result(unsigned long *out,unsigned long x) {*out=x*7+11;return (struct native_empty){};}
 
 __attribute__((noinline)) unsigned __int128 native_int128(unsigned __int128 a,unsigned __int128 b) {return a^(b<<7)^(b>>61);}
+
+__attribute__((noinline)) unsigned long native_int128_stack(unsigned long a,unsigned long b,unsigned long c,
+ unsigned long d,unsigned long e,unsigned long f,unsigned long g,unsigned __int128 v)
+{return a+b+c+d+e+f+g+(unsigned long)v+(unsigned long)(v>>64);}
+__attribute__((noinline)) unsigned long native_int128_rollback(unsigned long a,unsigned long b,unsigned long c,
+ unsigned long d,unsigned long e,unsigned __int128 v,unsigned long z)
+{return a+b+c+d+e+(unsigned long)v+(unsigned long)(v>>64)+z;}

@@ -1,10 +1,13 @@
 diff --git a/llvm/lib/Target/BPF/BPFCallingConv.td b/llvm/lib/Target/BPF/BPFCallingConv.td
 --- a/llvm/lib/Target/BPF/BPFCallingConv.td
 +++ b/llvm/lib/Target/BPF/BPFCallingConv.td
-@@ -16,4 +16,5 @@
+@@ -16,4 +16,8 @@
  // BPF 64-bit C Calling convention.
  def CC_BPF64 : CallingConv<[
 +  CCIfByVal<CCPassByVal<8, 8>>,
++  // Match the pinned native x86 ABI: a split i128 never starts in R9.
++  CCIfType<[i64], CCIfSplit<CCAssignToReg<[R1, R2, R3, R4, R5]>>>,
++  CCIfType<[i64], CCIfSplit<CCAssignToStackWithShadow<8, 16, [R12]>>>,
    // Promote i8/i16/i32 args to i64
    CCIfType<[ i8, i16, i32 ], CCPromoteToType<i64>>,
 @@ -22,5 +23,5 @@
@@ -14,10 +17,14 @@ diff --git a/llvm/lib/Target/BPF/BPFCallingConv.td b/llvm/lib/Target/BPF/BPFCall
 +  // Native stack arguments follow the six integer registers.
    CCAssignToStack<8, 8>
  ]>;
-@@ -34,4 +35,5 @@
+@@ -34,4 +38,9 @@
  // Calling convention when -mattr=+alu32 enabled
  def CC_BPF32 : CallingConv<[
 +  CCIfByVal<CCPassByVal<8, 8>>,
++  // The 32-bit subregister view shadows the same native argument slots.
++  CCIfType<[i64], CCIfSplit<CCAssignToRegWithShadow<[R1, R2, R3, R4, R5],
++                                                 [W1, W2, W3, W4, W5]>>>,
++  CCIfType<[i64], CCIfSplit<CCAssignToStackWithShadow<8, 16, [R12, W12]>>>,
    // Promote i8/i16/i32 args to i64
    CCIfType<[i32], CCAssignToRegWithShadow<[W1, W2, W3, W4, W5, W12],
 @@ -42,5 +44,5 @@
