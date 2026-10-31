@@ -86,6 +86,41 @@ __attribute__((noinline)) unsigned long percpu(void) {
         run(label+'-text', ['llvm-objcopy-18', '--dump-section',
                            '.text='+str(work/(label+'.text')), work/(label+'.o')])
     assert (work/'forms-lowered.text').read_bytes() == (work/'forms-split-lowered.text').read_bytes()
+    # Compare independently lowered/backend-compiled units too. Local BPF
+    # calls use layout-relative offsets, so compare their called instruction
+    # bodies and clear only that placement displacement in the diagnostic.
+    from tools.aot.elf import ELF
+    import struct
+    whole = ELF(work/'forms-lowered.o', machine=247)
+    def body(image, name):
+        _, _, section, start, size = next(row for row in image.functions() if row[1] == name)
+        text = image.sections[section].data
+        def instructions(begin, end):
+            result = []
+            for offset in range(begin, end, 8):
+                instruction = text[offset:offset+8]
+                if instruction[0] == 0x85 and instruction[1] >> 4 == 1:
+                    target = offset+8+8*struct.unpack_from('<i', instruction, 4)[0]
+                    # This fixture's generated private assembly helper has a
+                    # straight body; its first exit marks the function end.
+                    stop = target
+                    while stop < len(text) and text[stop] != 0x95:
+                        stop += 8
+                    assert stop < len(text)
+                    callee = instructions(target, stop+8)
+                    result.append((instruction[:4]+b'\0'*4, callee))
+                else:
+                    result.append(instruction)
+            return result
+        return instructions(start, start+size)
+    for row in forms_rows:
+        name = row['function']
+        lowered = work/(name+'-unit.bc')
+        obj = work/(name+'-unit.o')
+        run(name+'-unit-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
+            '-passes=p-x86-lower,verify', forms/(row['id']+'.bc'), '-o', lowered])
+        run(name+'-unit-codegen', [args.codegen.resolve(), '-mcpu=v4', lowered, '-o', obj])
+        assert body(whole, name) == body(ELF(obj, machine=247), name), name
     if args.before:
         previous = run('before', [args.before.resolve(), work / 'lowered.bc', '-o', work / 'before.o'], failed=True)
         assert previous.returncode != 0 and any(message in previous.stderr for message in

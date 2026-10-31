@@ -6,3 +6,4 @@ run,check,result,seconds,raw
 20261031,split-asm-static-percpu-and-native-kvm,pass,7.65,results/units-20261031/guest-forms
 20261031,aot-verdict-cold-warm-kvm,pass,6.47,results/units-20261031/aot-cache-kvm-syscall
 20261031,durable-source-after-scratch-removal,pass,10.60,results/units-20261031/durable-input-tests.log
+20261031,independent-asm-static-percpu-and-native-kvm,pass,10.80,results/units-20261031/guest-independent
