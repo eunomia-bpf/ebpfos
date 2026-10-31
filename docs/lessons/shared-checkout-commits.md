@@ -1,5 +1,15 @@
 # Concurrent Git operations needed explicit-path commits and retries
 
+The [October31 draft-merge repair](../../experiments/p-compiler/publication-draft-merges/analysis.md)
+finds that the publication helper also refused disjoint incoming and pending
+changes in the same file. The existing integration function now uses Git's
+three-way merge separately for staged and unstaged trees, then updates the
+checkout and installs the preserved index. Both merges finish before working
+files change; real conflicts still leave HEAD, index and drafts untouched.
+Existing host controls and the same controls with real Git in KVM pass. The
+actual role-table conflict still needed an explicit resolution retaining
+incoming roles and pending removals; the helper does not guess that intent.
+
 The [October31 AUDIT-011 repair](../../experiments/audit/audit-011/analysis.md) identifies a later lane merge that moved HEAD and replaced its index but deliberately left working files unchanged. Coordinator commits created with a private index did not touch the checkout; the later lane integration left clean rule/design files at old versions. The existing publication path now refreshes clean files with Git's worktree-aware tree update while preserving staged and unstaged drafts. Fast-forward, divergent-history and real dirty-overlap controls pass on the host and with actual Git in KVM. Existing dirty files remain with their owners; the repair does not guess which old draft is stale.
 
 P C4 repeats the shared-file trap: kernel commit `c2fe0b523` includes pending

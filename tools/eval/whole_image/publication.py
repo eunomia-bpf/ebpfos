@@ -102,9 +102,9 @@ def integrate_remote(root, revision='origin/main'):
     """Integrate fetched commits through Git's worktree-aware tree update.
 
     A copied index preserves staged changes and its cached file information.
-    read-tree -m -u updates clean files and leaves unrelated drafts intact;
-    overlapping dirty files receive Git's normal refusal instead of losing
-    data or becoming silently stale after a ref-only merge.
+    Git merges incoming changes with the staged and unstaged trees separately.
+    read-tree -m -u refreshes the checkout before installing the merged index;
+    conflicting drafts receive Git's normal refusal without moving either.
     """
     from tools.eval.whole_image.owned_rows import _git
     root = Path(root)
@@ -140,7 +140,32 @@ def integrate_remote(root, revision='origin/main'):
         shutil.copy2(gitdir / 'index', temporary)
         if _git(root, 'rev-parse', 'HEAD').decode().strip() != head:
             raise RuntimeError('HEAD changed during upstream integration; retry from its new state')
-        _git(root, 'read-tree', '-m', '-u', head, tree, index=temporary)
+        staged = _git(root, 'write-tree', index=temporary).decode().strip()
+        dirty = _git(root, 'diff-files', '--no-renames', '--name-only', '-z',
+                     '--ignore-submodules=dirty', index=temporary).split(b'\0')
+        dirty = [path.decode() for path in dirty if path]
+        if dirty:
+            _git(root, 'add', '--', *dirty, index=temporary)
+        working = _git(root, 'write-tree', index=temporary).decode().strip()
+        if staged != _git(root, 'rev-parse', head+'^{tree}').decode().strip() or dirty:
+            # Unreferenced commits give Git the exact bases for both layers.
+            # Their trees never enter the published commit: drafts remain
+            # staged/unstaged relative to the incoming history as before.
+            staged_commit = _git(root, 'commit-tree', staged, '-p', head,
+                                 data=b'COMPILER: staged merge input\n').decode().strip()
+            staged_tree = _git(root, 'merge-tree', '--write-tree', commit,
+                               staged_commit).decode().splitlines()[0]
+            staged_merge = _git(root, 'commit-tree', staged_tree, '-p', staged_commit,
+                                '-p', commit, data=b'COMPILER: staged merge result\n').decode().strip()
+            working_commit = _git(root, 'commit-tree', working, '-p', staged_commit,
+                                  data=b'COMPILER: unstaged merge input\n').decode().strip()
+            working_tree = _git(root, 'merge-tree', '--write-tree', staged_merge,
+                                working_commit).decode().splitlines()[0]
+            # Both merges must succeed before any working file changes.
+            _git(root, 'read-tree', '-m', '-u', working, working_tree, index=temporary)
+            _git(root, 'read-tree', '-m', working_tree, staged_tree, index=temporary)
+        else:
+            _git(root, 'read-tree', '-m', '-u', head, tree, index=temporary)
         _git(root, 'update-ref', '-m', 'integrate upstream with worktree refresh', 'HEAD', commit, head)
         os.replace(temporary, gitdir / 'index')
         temporary = None

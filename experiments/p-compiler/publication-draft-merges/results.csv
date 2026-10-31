@@ -1,0 +1,7 @@
+control,result,raw,scope
+old same-file integration,expected failure,results/asm/publication-draft-merge-before-retry.log,Recorded old helper rejects non-conflicting same-file staged/unstaged/incoming changes.
+host integration controls,pass,results/asm/publication-draft-merge-unit.log,Same-file layers and clean-file refresh preserved; divergent history retained; real staged and unstaged conflicts refuse without changing state.
+real Git integration in KVM,pass,results/asm/publication-draft-merge-kvm-retry,Same integration class executes with real Git and Python3.12 in actual KVM; no eBPF execution claim.
+actual role-table conflict,refused then resolved,results/asm/module-extraction-isolation-role-resolution.log,Preserve incoming TEST/AOTDEMO roles and pending UNITS/AUDIT removals; other drafts uncommitted.
+initial baseline Python,setup failure,results/asm/publication-draft-merge-before.log,System Python lacks pytest; no integration controls executed.
+initial guest Python,setup failure,results/asm/publication-draft-merge-kvm.log,Wrong Python executable; guest boots but no Git controls execute.

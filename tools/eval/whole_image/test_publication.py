@@ -115,16 +115,30 @@ class UpstreamIntegration(unittest.TestCase):
         return commit
 
     def test_refresh_clean_files_preserve_staged_and_unstaged_drafts(self):
-        remote=self.upstream('initial','coordinator version')
+        base='upstream line\n'+'context\n'*12+'staged line\n'+'context\n'*12+'unstaged line\n'
+        self.write('shared.md',base);self.command('add','--','shared.md')
+        self.command('commit','-m','COMPILER: shared document fixture')
+        self.command('push','origin','main')
+        self.upstream('initial','coordinator version')
+        remote=self.upstream('shared.md',base.replace('upstream line','new upstream line'))
+        staged=base.replace('staged line\n','local staged line\n',1)
+        self.write('shared.md',staged);self.command('add','--','shared.md')
+        self.write('shared.md',staged.replace('unstaged line','local unstaged line'))
         self.write('pending','staged version');self.command('add','--','pending')
         self.write('pending','unstaged draft')
-        before=self.command('diff','--cached','--binary')
+        before=self.command('diff','--cached','--binary','--','pending')
         commit=publication.integrate_remote(self.root)
         self.assertEqual(commit,remote)
         self.assertEqual((self.root/'initial').read_text(),'coordinator version')
         self.assertEqual((self.root/'pending').read_text(),'unstaged draft')
         self.assertEqual(self.command('show',':pending'),b'staged version')
-        self.assertEqual(self.command('diff','--cached','--binary'),before)
+        self.assertEqual(self.command('diff','--cached','--binary','--','pending'),before)
+        self.assertEqual(self.command('show',':shared.md').decode(),
+                         staged.replace('upstream line','new upstream line'))
+        self.assertEqual((self.root/'shared.md').read_text(),
+                         staged.replace('upstream line','new upstream line').replace('unstaged line','local unstaged line'))
+        self.assertEqual(self.command('show','HEAD:shared.md').decode(),
+                         base.replace('upstream line','new upstream line'))
         self.assertEqual(self.command('rev-parse','HEAD').decode().strip(),remote)
 
     def test_diverged_main_refreshes_clean_files_and_retains_local_commit(self):
@@ -145,6 +159,12 @@ class UpstreamIntegration(unittest.TestCase):
         remote=self.upstream('initial','upstream change')
         old=self.command('rev-parse','HEAD')
         self.write('initial','foreign draft')
+        before=self.command('ls-files','--stage')
+        with self.assertRaises(RuntimeError):publication.integrate_remote(self.root)
+        self.assertEqual(self.command('rev-parse','HEAD'),old)
+        self.assertEqual(self.command('ls-files','--stage'),before)
+        self.assertEqual((self.root/'initial').read_text(),'foreign draft')
+        self.command('add','--','initial')
         before=self.command('ls-files','--stage')
         with self.assertRaises(RuntimeError):publication.integrate_remote(self.root)
         self.assertEqual(self.command('rev-parse','HEAD'),old)

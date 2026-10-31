@@ -1,0 +1,34 @@
+{
+  "question": "Can the existing publication helper merge non-conflicting incoming, staged and unstaged edits to one file without publishing drafts or weakening real conflict refusal?",
+  "motivation": "Publication of tested COMPILER2979174d95 was blocked repeatedly by same-file foreign drafts. The earlier helper refused disjoint edits as well as genuine content conflicts.",
+  "implementation": "tools/eval/whole_image/publication.py:integrate_remote; existing tests extended in test_publication.py:UpstreamIntegration, without adding a test method.",
+  "unit_command": "/workspaces/u-inputs/test-venv/bin/python -m pytest -q tools/eval/whole_image/test_publication.py::UpstreamIntegration",
+  "baseline_revision": "0079bbe44a",
+  "baseline_command": "/workspaces/u-inputs/test-venv/bin/python - <<'PY'\nimport subprocess,sys\nsys.path.insert(0,'tools/eval/whole_image')\nimport publication,pytest\nsource=subprocess.check_output(['git','show','0079bbe44a:tools/eval/whole_image/publication.py'])\nexec(compile(source,publication.__file__,'exec'),publication.__dict__)\nraise SystemExit(pytest.main(['-q','tools/eval/whole_image/test_publication.py::UpstreamIntegration']))\nPY",
+  "guest_setup": {
+    "files": {
+      "python-runtime.tar.gz": "/workspaces/v-inputs/component-epoch-20261028/python-runtime.tar.gz",
+      "repo/tools/eval/whole_image/publication.py": "/workspaces/repository/tools/eval/whole_image/publication.py",
+      "repo/tools/eval/whole_image/owned_rows.py": "/workspaces/repository/tools/eval/whole_image/owned_rows.py",
+      "repo/tools/eval/whole_image/test_publication.py": "/workspaces/repository/tools/eval/whole_image/test_publication.py",
+      "usr/bin/git": "/usr/bin/git",
+      "usr/bin/git-upload-pack": "/usr/bin/git-upload-pack",
+      "usr/bin/git-receive-pack": "/usr/bin/git-receive-pack",
+      "lib/x86_64-linux-gnu/libpcre2-8.so.0": "/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+      "lib/x86_64-linux-gnu/libz.so.1": "/lib/x86_64-linux-gnu/libz.so.1",
+      "lib/x86_64-linux-gnu/libc.so.6": "/lib/x86_64-linux-gnu/libc.so.6",
+      "lib64/ld-linux-x86-64.so.2": "/lib64/ld-linux-x86-64.so.2"
+    },
+    "launch": "/bin/busybox tar -xzf /python-runtime.tar.gz -C /\n/bin/busybox ln -s /bin/busybox /bin/sh\nexport PATH=/usr/bin:/bin\nexport HOME=/tmp\nexport GIT_CONFIG_NOSYSTEM=1\nexport PYTHONPATH=/repo:/repo/tools/eval/whole_image\ncd /repo\n/usr/bin/python3.12 -m unittest -v test_publication.UpstreamIntegration > /output/tests.log 2>&1\necho $? > /output/rc\n",
+    "kernel": "/workspaces/asm-inputs/transport/alignstack.bzImage",
+    "memory_mib": 2048,
+    "cpus": 4
+  },
+  "kvm_invocation": "tools.kvm_guest.guest(work/guest-retry, results/asm/publication-draft-merge-kvm-retry, kernel, files, launch, integration, memory_mib=2048, cpus=4), using the guest_setup fields verbatim.",
+  "kernel_identity": "Linux7.1.8+ #10 SMP PREEMPT Fri Oct30 14:56:54 UTC2026; retained /workspaces/asm-inputs/transport/alignstack.bzImage; prepared predecessor image, not current kernel HEAD.",
+  "tools": "Host Git and libraries, retained Python3.12 runtime; source files copied from shared checkout. Real Git operations execute in fresh guest-local fixture repositories; no clone or second checkout of this repository.",
+  "raw": "results/asm/publication-draft-merge-*; results/asm/module-extraction-isolation-role-resolution.log",
+  "actual_conflict_resolution": "The role table had incoming TEST/AOTDEMO additions adjacent to pending UNITS/AUDIT removals. Added only exact incoming role rows to the working draft, staged only the incoming committed document delta, and retried the existing integration helper. Removed only that temporary incoming-resolution staged delta afterward; all original foreign drafts remain uncommitted. No stash, reset, branch, worktree or ref/index-only integration.",
+  "initial_setup_failures": "Baseline diagnostic initially used Python without pytest installed; corrected venv invocation reproduces old-helper failure. First KVM launch named python3.11 but retained archive contains python3.12; no Git tests executed in that attempt. Corrected KVM run passes. All raw logs retained.",
+  "limits": "KVM validates the real Git procedure, not a compiler/JIT/kernel functionality change. True conflicts still require explicit resolution. This does not identify whether an existing dirty draft was intentional or stale, prove crash atomicity across filesystem failures, or protect against writers ignoring the shared index lock."
+}
