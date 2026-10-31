@@ -138,6 +138,13 @@
     "report": "experiments/aot/a3d/rung1/native-jump-tables/analysis.md",
     "inputs": "/workspaces/IMAGE-inputs/01-minimal-dynamic-control",
     "raw": "results/rung1-minimal/native-jump-table-aot-kvm",
-    "scope": "Focused selected source bodies only; full configured AOT image still pending"
+    "scope": "Focused selected source bodies only; full configured AOT image still pending",
+    "image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-control/dispatcher-aot.bzImage"
+  },
+  "early_pic_control": {
+    "image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-control/early-pic-aot.bzImage",
+    "manifest": "/var/tmp/IMAGE/early-pic-control/compound-manifest.json",
+    "raw": "results/rung1-minimal/early-pic-aot-kvm",
+    "scope": "All captured non-LTO early PIC C modules plus focused dispatcher; first C entry runs compiled code, not a complete rung1 image"
   }
 }

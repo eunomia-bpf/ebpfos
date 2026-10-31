@@ -109,3 +109,8 @@ retained minimal after full network KVM,pass: both BusyBox and virtio output str
 ladder exporter argument before,host staging failed: directory supplied where executable file required; no guest launched,results/rung1-minimal/driver-path-before-kvm.log
 ladder exporter argument focused unit,pass: existing export controls,results/rung1-minimal/driver-path-focused-unit.log
 ladder exporter argument corrected KVM,pass: matching startup source upstream verifier and JIT export,results/rung1-minimal/driver-path-fixed-kvm
+dynamic matched PIC unit,pass: source PIC and original boot/call metadata survive packaging,results/rung1-minimal/early-pic-focused-unit.log
+dynamic matched PIC compile,pass: every captured non-LTO early PIC source module,results/rung1-minimal/early-pic-compile.log
+dynamic matched PIC JIT export,pass: actual matching-image verifier and trusted JIT export,results/rung1-minimal/early-pic-export-kvm
+dynamic matched PIC compound AOT link,pass: normal Kbuild with early C and dispatcher,results/rung1-minimal/early-pic-aot-build.log
+dynamic matched PIC native AOT KVM,pass: first C and dispatcher in compiled form; BusyBox and virtio stdout/stderr match,results/rung1-minimal/early-pic-aot-kvm

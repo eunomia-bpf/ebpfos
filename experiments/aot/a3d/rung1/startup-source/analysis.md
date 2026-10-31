@@ -72,6 +72,7 @@ the normal verifier rejection and live-attachment requirements.
 | Constant-pool sidecars | Shared object-to-export-label mapping retains source data through upstream JIT export and linked native/JIT KVM execution |
 | Export guest alignment contract | Matching native/JIT execution succeeds; missing-frame rejection remains; module unloading remains unavailable |
 | Resident native argument planning | Variadic and wide source entries reach the trusted JIT, export and link; native/JIT execution matches and live attachment stays rejected |
+| Matching dynamic-callee capture, first C and dispatcher | All captured non-LTO PIC modules compile, JIT/export and boot with the compiled syscall dispatcher; BusyBox and virtio stdout/stderr match native |
 
 The first startup AOT image reset before Linux printed output. An older saved
 exporter had erased source-symbol relocation identity; rebuilding the current
@@ -450,5 +451,20 @@ unresolved compiler address alias inside carried assembly. The generic
 and exports that actual failing input through the original native guest. All
 retained full-source load inputs have been re-emitted with the fixed backend,
 and their constant pools and bindings are complete. No source extraction or
-source lowering was repeated. Whole-source upstream JIT export is active on
-the original guest; full-rung link and boot parity remain open.
+source lowering was repeated. That attempt later exposed an older loader and fixed native-callee storage.
+The published repairs are integrated in the newer matching native/source capture
+described in the [integration PoC](../dynamic-callees/analysis.md); full-rung
+link and boot parity remain open.
+
+The current matching native/source capture also passes the complete captured
+non-LTO early PIC module class through the existing compiler, packaging and
+upstream JIT export. Its compound control includes the compiled syscall
+dispatcher, using the [native jump-table retirement](../native-jump-tables/analysis.md)
+rule. The assembly entry calls the compiled `__pi_startup_64_setup_gdt_idt`
+first; compiled `__pi___startup_64` and `__pi_startup_64_load_idt` retain their
+source sections and address semantics. Separate native/AOT KVM boots match
+BusyBox and virtio on both output streams. The tested compound image is frozen
+as `01-minimal-dynamic-control/early-pic-aot.bzImage`; the earlier dispatcher-only
+image is retained separately. This establishes the focused early-boot and
+syscall paths, not the complete configured image. Full source compilation and
+build-time verification remain with MEASURE through the updated supplied recipe.

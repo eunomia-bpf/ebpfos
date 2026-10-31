@@ -174,10 +174,22 @@
     "stage": "results/measure-supplied-minimal-matched-20261030/01-minimal-package-status.json",
     "unit": "results/rung1-minimal/full-source-package-focused-unit.log",
     "kvm": "results/rung1-minimal/full-packaged-startup-control-fixed-kvm",
-    "scope": "All retained inputs re-emitted with the native binding fix; packages and pools/bindings complete. Whole-source JIT export active. Full-rung boot remains open.",
+    "scope": "Prior capture package/pool stage complete; its whole export later failed on private symbol drift with a separate guest. New matching native/source32 capture supersedes that route; full configured image remains pending.",
     "pool_stage": "results/measure-supplied-minimal-matched-20261030/01-minimal-pools-status.json",
     "pool_unit": "results/rung1-minimal/full-source-pools-focused-unit.log",
     "pool_kvm": "results/rung1-minimal/full-pooled-startup-control-kvm",
     "binding_repair_report": "experiments/aot/a3d/rung1/native-asm-bindings/analysis.md"
+  },
+  "dynamic_matched_early_pic": {
+    "native_inputs": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched",
+    "compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched",
+    "compile_command": "results/rung1-minimal/early-pic-compile-command.json",
+    "export_raw": "results/rung1-minimal/early-pic-export-kvm",
+    "manifest": "/var/tmp/IMAGE/early-pic-control/compound-manifest.json",
+    "image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-control/early-pic-aot.bzImage",
+    "build": "results/rung1-minimal/early-pic-aot-build.log",
+    "unit": "results/rung1-minimal/early-pic-focused-unit.log",
+    "kvm": "results/rung1-minimal/early-pic-aot-kvm",
+    "scope": "All non-LTO early PIC source modules and focused dispatcher from matching native/source32. Complete configured source compilation/export still belongs to MEASURE."
   }
 }
