@@ -684,7 +684,7 @@
     "published_preparation_modules": "results/section/published-image-input-modules.json",
     "published_preparation_sources": "results/section/published-image-input-modules.tar.gz"
   },
-  "current_status": "Section and BTF mechanisms are pushed; a focused cross-export helper-placement gap is repaired and passes real KVM. The matching source compile remains active; the existing downstream sequence will prepare with the rebuilt packager, export, link and boot that cohort.",
+  "current_status": "Matching configured source compilation completed successfully. The existing AOT packager is running with the derived-helper metadata fix; full matching KVM export/link/paired boot remain pending.",
   "compiler_binding_integration": {
     "published_change": "71a2b57d61e3277ec075f3725ddf8c68047359c1",
     "compiler_snapshot": "Existing /workspaces/asm-inputs/build/bpf-codegen, copied into the existing SECTION compiler directory. Shared build, no clean commit identity claimed.",
@@ -783,7 +783,14 @@
       "status": "Real KVM export completed without transport errors. Original unsupported native register entries retain their actual JIT verdict."
     },
     "image_copy_retirement": "results/section/matched-image-copy-retirement.log",
-    "completed_source_copy_retirement": "results/section/completed-source-copy-retirement.json"
+    "completed_source_copy_retirement": "results/section/completed-source-copy-retirement.json",
+    "compile_result": "Completed successfully; actual terminal compiler class compiled.",
+    "compiled": "/var/tmp/section-matched-compile/compilation.json",
+    "compile_metrics": "/var/tmp/section-matched-compile/compilation-metrics.json",
+    "prepared": "/var/tmp/section-matched-prepared",
+    "preparation_log": "results/section/matched-source-prepare.log",
+    "completed_object_copy_retirement": "results/section/completed-object-copy-retirement.json",
+    "extractor_diagnostics": "results/section/matched-source-extractor-diagnostics.tar.gz"
   },
   "derived_helper_sections": {
     "cause": "Per-load helper inheritance was collected as original source placement, bypassing the final caller join when another load supplies a permanent caller.",
