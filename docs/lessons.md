@@ -1207,6 +1207,8 @@ One section per trap or learned fact; related records share a topic file. Read a
 
 ## Infrastructure
 
+- [BusyBox shell tool selection](lessons/busybox-shell-tool-selection.md) — Staging GNU readlink and PATH alone did not satisfy Linux config merging under BusyBox; the focused guest also needed the intended GNU shell.
+
 - [Empty BPF info arrays](lessons/zero-length-bpf-info-tail.md) — A zero count still carried a nonzero appended pointer and older kernels returned E2BIG; preserve the zero-tail contract.
 
 - [A syscall observer already owned the tracing child](lessons/nested-ptrace-observation.md) — Explicit TRACEME releases the task from the outer observer; detached syscalls receive no observation credit.

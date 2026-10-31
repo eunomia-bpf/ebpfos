@@ -12,14 +12,15 @@ Each area has a short description followed by its module table. Tables are colla
 
 ## Shared commands and checks
 
-The root Makefile runs pytest and LLVM lit; conftest.py supplies common test discovery and build inputs. The compiler, runtime and evaluation commands below each dispatch to their existing libraries.
+The root Makefile runs pytest and LLVM lit; conftest.py supplies common test discovery and build inputs. Build commands use `make LANE=<lane>` for `/workspaces/<lane>-inputs/build`; IMAGE is the default producer. `BUILD_ROOT`, `KERNEL_OUT`, `KERNEL_IMAGE`, `LIBBPF_OUT` and `BPFTOOL_OUT` accept supplied paths. Both kernel recipes reuse an existing configuration; only a fresh output initializes the base configuration. Consumers can use the producer's `KERNEL_IMAGE` directly for guest tests. The compiler, runtime and evaluation commands below each dispatch to their existing libraries.
 
 <details>
 <summary>Modules</summary>
 
 | Module | Path | Job |
 |---|---|---|
-| Makefile | [Makefile](../Makefile) | Build the project and run its shared checks. |
+| Makefile | [Makefile](../Makefile) | Route builds through a lane input directory and run shared checks. |
+| test_build_scripts.py | [tests/test_build_scripts.py](../tests/test_build_scripts.py) | Exercise build output routing and configuration reuse with GNU make and Linux's merge script, including KVM shell controls. |
 | conftest.py | [conftest.py](../conftest.py) | Shared discovery and options for host and real guest tests. |
 | pytest.ini | [pytest.ini](../pytest.ini) | Configure pytest discovery, import mode and real-guest test markers. |
 | compiler.py | [tools/compiler.py](../tools/compiler.py) | Expose the single compiler command and delegate to the area registry. |

@@ -3,11 +3,14 @@ SHELL := /bin/sh
 
 ROOT := $(CURDIR)
 KERNEL := $(ROOT)/kernel
-KERNEL_OUT := $(ROOT)/.build/kernel-x86_64
+LANE ?= IMAGE
+BUILD_ROOT ?= /workspaces/$(LANE)-inputs/build
+KERNEL_OUT ?= $(BUILD_ROOT)
 KERNEL_IMAGE ?= $(KERNEL_OUT)/arch/x86/boot/bzImage
-INITRAMFS := $(ROOT)/.build/initramfs.cpio.gz
-BPFTOOL := $(KERNEL)/tools/bpf/bpftool/bpftool
-LIBBPF_OUT := $(ROOT)/.build/libbpf
+INITRAMFS ?= $(BUILD_ROOT)/initramfs.cpio.gz
+BPFTOOL_OUT ?= $(BUILD_ROOT)/bpftool
+BPFTOOL ?= $(BPFTOOL_OUT)/bpftool
+LIBBPF_OUT ?= $(BUILD_ROOT)/libbpf
 JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
@@ -47,16 +50,17 @@ kernel-image: check-submodule
 	@KERNEL_OUT="$(KERNEL_OUT)" ./scripts/build-kernel-image.sh "$(KERNEL)" "$(JOBS)"
 
 bpftool: check-submodule
-	@$(MAKE) -C "$(KERNEL)/tools/bpf/bpftool" -j"$(JOBS)"
+	@mkdir -p "$(BPFTOOL_OUT)"
+	@$(MAKE) -C "$(KERNEL)/tools/bpf/bpftool" OUTPUT="$(BPFTOOL_OUT)/" -j"$(JOBS)"
 
 libbpf: check-submodule
 	@mkdir -p "$(LIBBPF_OUT)"
 	@$(MAKE) -C "$(KERNEL)/tools/lib/bpf" OUTPUT="$(LIBBPF_OUT)/" -j"$(JOBS)"
 
-# Minimal kernel (tinyconfig + configs/busybox-minimal.config) that boots a
-# static BusyBox in a 4-vCPU KVM guest and runs `echo EBPFOS | cat; cat /hello`.
+# Fresh outputs start at tinyconfig + configs/busybox-minimal.config.
+# Existing outputs retain their supplied configuration and incremental build.
 busybox-kernel: check-submodule
-	@KERNEL_OUT="$(ROOT)/.build/kernel-busybox-min" ./scripts/build-busybox-kernel.sh "$(KERNEL)" "$(JOBS)"
+	@KERNEL_OUT="$(KERNEL_OUT)" ./scripts/build-busybox-kernel.sh "$(KERNEL)" "$(JOBS)"
 
 # The general Lean project also builds independently of this repository.
 LAKE ?= $(if $(wildcard /workspaces/elan/bin/lake),/workspaces/elan/bin/lake,lake)

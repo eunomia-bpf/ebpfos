@@ -1,0 +1,4 @@
+check,result,evidence,limit
+host output/configuration controls,3 passed,results/audit-005/unit.log,"Synthetic Kbuild targets, actual GNU make and Linux merge_config.sh"
+initial guest controls,failed: BusyBox readlink has no -m,results/audit-005/kvm.log; results/audit-005/kvm-retry.log; results/audit-005/kvm-final.log,Guest dependency setup errors retained
+GNU-shell KVM controls,1 passed,results/audit-005/kvm-gnu-shell.log,Real changed scripts in KVM; no new kernel compiled
