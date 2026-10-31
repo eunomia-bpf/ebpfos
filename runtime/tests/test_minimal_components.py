@@ -16,59 +16,65 @@ ROOT = Path(__file__).resolve().parents[2]
 def test_native_constant_results_republish_their_callers(tmp_path,shared_header,result,via_bridge):
     objtool=os.environ.get('RT_NATIVE_OBJTOOL')
     if not objtool:pytest.skip('set RT_NATIVE_OBJTOOL to the configured Linux objtool')
-    factory = ('typedef long (*method)(long);\n'
-               'static __attribute__((noinline,optnone)) long original(long x) {return x+7;}\n'
-               'static __attribute__((noinline,optnone)) long selected(long x) {return x+307;}\n'
-               '__attribute__((noinline,optnone)) FACTORY method factory(void) {return original;}\n'
-               if result=='pointer' else
-               '__attribute__((noinline,optnone)) FACTORY long factory(void) {return 7;}\n')
-    units=[];objects=[];records=[]
-    header=tmp_path/'factory.h';header.write_text(factory)
-    for name in (['left','right'] if shared_header else ['left']):
-        source=tmp_path/(name+'.c')
-        header.write_text(factory)
-        bridge=('static __attribute__((noinline,optnone)) '+
-                ('method' if result=='pointer' else 'long')+
-                ' bridge(void) {return factory();}\n') if via_bridge else ''
-        source.write_text(('#define FACTORY static\n#include "factory.h"\n' if shared_header else
-                           factory.replace('FACTORY',''))+bridge+
-                          'static long saved;\n__attribute__((noinline)) long '+name+
-                          '(long x) {saved=(long)'+('bridge()' if via_bridge else 'factory()')+';return '+
-                          ('((method)saved)(x);}' if result=='pointer' else 'saved+x;}')+'\n')
-        native=tmp_path/(name+'.o');original=tmp_path/(name+'-original.bc')
-        record=tmp_path/(name+'.yaml');record.write_text('')
-        # Preserve the Native compiler input before optimization; the Native
-        # caller keeps a call but embeds the old result even with optnone.
-        subprocess.run(['clang-18','-O2','-g','-fno-pie','-emit-llvm','-Xclang',
-                        '-disable-llvm-passes','-c',source,'-o',original],check=True)
-        subprocess.run(['clang-18','-O2','-g','-fno-pie','-pg','-mfentry',
-                        '-c',source,'-o',native],check=True)
-        subprocess.run([objtool,'--mcount',native],check=True)
-        body=source.read_text()
-        replacement=factory.replace('return original;','return selected;').replace('return 7;','return 307;')
-        if shared_header:header.write_text(replacement)
-        else:source.write_text(body.replace('return original;','return selected;').replace('return 7;','return 307;'))
-        unit=tmp_path/(name+'.bc')
-        subprocess.run(['clang-18','-O2','-g','-emit-llvm','-Xclang','-disable-llvm-passes',
-                        '-c',source,'-o',unit],check=True)
-        units.append(unit);objects.append(native);records.extend([record,'--inline-input',record,original])
-    stub=tmp_path/'entry.c';stub.write_text('void __fentry__(void) {}\n')
-    subprocess.run(['clang-18','-c',stub,'-o',tmp_path/'entry.o'],check=True)
-    subprocess.run(['ld.lld','-e','left',*objects,tmp_path/'entry.o','-o',tmp_path/'native'],check=True)
-    subprocess.run(['llvm-link-18',*units,'-o',tmp_path/'source.bc'],check=True)
-    catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
-        tmp_path/'source.bc',tmp_path/'native','--components',*records]))
-    components={row['id']:row for row in catalog['components']}
-    factories=[row for row in catalog['functions'] if row['source_name']=='factory']
-    for name in (['left','right'] if shared_header else ['left']):
-        row=next(row for row in factories if any(Path(d['unit']).name==name+'.c'
-                 for d in row['native_definition_sources']))
-        assert name in row['native_copies']
-        assert ({'left','right'}-{name}).isdisjoint(row['native_copies'])
-        assert row['function'] in components['function:'+name]['members']
-        assert components['function:'+name]['entry_bindings']==[dict(function=name,target=name)]
-    if not shared_header:
-        assert components['function:factory']['entry_bindings']==[dict(function='factory',target='factory')]
+    base=tmp_path
+    cases=(result,'argument') if result=='scalar' else (result,)
+    for behavior in cases:
+        tmp_path=base/behavior;tmp_path.mkdir()
+        factory = ('typedef long (*method)(long);\n'
+                   'static __attribute__((noinline,optnone)) long original(long x) {return x+7;}\n'
+                   'static __attribute__((noinline,optnone)) long selected(long x) {return x+307;}\n'
+                   '__attribute__((noinline,optnone)) FACTORY method factory(void) {return original;}\n'
+                   if behavior=='pointer' else
+                   '__attribute__((noinline,optnone)) FACTORY long factory(void) {return 7;}\n' if behavior=='scalar' else
+                   '__attribute__((noinline)) FACTORY long factory(long value) {return value;}\n')
+        units=[];objects=[];records=[]
+        header=tmp_path/'factory.h';header.write_text(factory)
+        for name in (['left','right'] if shared_header else ['left']):
+            source=tmp_path/(name+'.c')
+            header.write_text(factory)
+            bridge=('static __attribute__((noinline,optnone)) '+
+                    ('method' if behavior=='pointer' else 'long')+
+                    (' bridge(long value) {return factory(value);}\n' if behavior=='argument' else
+                     ' bridge(void) {return factory();}\n')) if via_bridge else ''
+            source.write_text(('#define FACTORY static\n#include "factory.h"\n' if shared_header else
+                               factory.replace('FACTORY',''))+bridge+
+                              'static long saved;\n__attribute__((noinline)) long '+name+
+                              '(long x) {saved=(long)'+(('bridge(x)' if via_bridge else 'factory(x)') if behavior=='argument' else ('bridge()' if via_bridge else 'factory()'))+';return '+
+                              ('((method)saved)(x);}' if behavior=='pointer' else 'saved+x;}')+'\n')
+            native=tmp_path/(name+'.o');original=tmp_path/(name+'-original.bc')
+            record=tmp_path/(name+'.yaml');record.write_text('')
+            # Retain the input before Native optimization discards the behavior
+            # or the whole call without inlining the callee.
+            subprocess.run(['clang-18','-O2','-g','-fno-pie','-emit-llvm','-Xclang',
+                            '-disable-llvm-passes','-c',source,'-o',original],check=True)
+            subprocess.run(['clang-18','-O2','-g','-fno-pie','-pg','-mfentry',
+                            '-c',source,'-o',native],check=True)
+            subprocess.run([objtool,'--mcount',native],check=True)
+            body=source.read_text()
+            replacement=factory.replace('return original;','return selected;').replace('return 7;','return 307;').replace('return value;','return value+300;')
+            if shared_header:header.write_text(replacement)
+            else:source.write_text(body.replace('return original;','return selected;').replace('return 7;','return 307;').replace('return value;','return value+300;'))
+            unit=tmp_path/(name+'.bc')
+            subprocess.run(['clang-18','-O2','-g','-emit-llvm','-Xclang','-disable-llvm-passes',
+                            '-c',source,'-o',unit],check=True)
+            units.append(unit);objects.append(native);records.extend([record,'--inline-input',record,original])
+        stub=tmp_path/'entry.c';stub.write_text('void __fentry__(void) {}\n')
+        subprocess.run(['clang-18','-c',stub,'-o',tmp_path/'entry.o'],check=True)
+        subprocess.run(['ld.lld','-e','left',*objects,tmp_path/'entry.o','-o',tmp_path/'native'],check=True)
+        subprocess.run(['llvm-link-18',*units,'-o',tmp_path/'source.bc'],check=True)
+        catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+            tmp_path/'source.bc',tmp_path/'native','--components',*records]))
+        components={row['id']:row for row in catalog['components']}
+        factories=[row for row in catalog['functions'] if row['source_name']=='factory']
+        for name in (['left','right'] if shared_header else ['left']):
+            row=next(row for row in factories if any(Path(d['unit']).name==name+'.c'
+                     for d in row['native_definition_sources']+row['native_copy_sources']))
+            assert name in row['native_copies']
+            assert ({'left','right'}-{name}).isdisjoint(row['native_copies'])
+            assert row['function'] in components['function:'+name]['members']
+            assert components['function:'+name]['entry_bindings']==[dict(function=name,target=name)]
+        if not shared_header:
+            assert components['function:factory']['entry_bindings']==[dict(function='factory',target='factory')]
 
 
 def test_erased_constant_body_keeps_its_native_result_holder(tmp_path):

@@ -324,12 +324,12 @@ int main(int argc,char **argv) {
   if(known(result))namedDeclarations[argument.Val.str()].insert(result);
   return result;
  };
- // Original compiler inputs also retain calls whose result the optimizer
- // copied into their callers. Keep their configured units: equal header
+ // Original compiler inputs retain calls whose result the optimizer can
+ // replace with a constant or an argument in their callers. Keep their configured units: equal header
  // declarations can denote different private bodies in different C units.
  using Origin=std::pair<Source,std::string>;
  std::map<Origin,std::set<Origin>> inputInto;
- std::set<Origin> fixedResults;
+ std::set<Origin> copiedResults;
  std::map<std::string,std::set<Origin>> inputOrigins;
  std::map<Source,std::set<Source>> inlinedInto;
  std::set<Source> recordNodes;
@@ -342,7 +342,9 @@ int main(int argc,char **argv) {
    LLVMContext inputContext;SMDiagnostic inputDiagnostic;
    auto inputModule=parseIRFile(input,inputDiagnostic,inputContext);
    if(!inputModule){inputDiagnostic.print(argv[0],errs());return 1;}
+   std::set<const Function *> knownResults;
    for(auto &function:*inputModule)if(!function.isDeclaration()) {
+    if(ebpfos::native_set::copiedNativeResult(function))knownResults.insert(&function);
     Source declaration=source(function.getSubprogram());
     if(known(declaration)) {
      inputDeclarations[function.getName().str()].insert(declaration);
@@ -365,8 +367,7 @@ int main(int argc,char **argv) {
      Origin child{source(callee->getSubprogram()),sourceUnitPath(callee->getSubprogram())};
      if(!known(child.first)||child.second.empty())continue;
      inputInto[child].insert(parent);
-     auto *ret=callee->hasExactDefinition()?ebpfos::native_set::constantNativeBody(*callee):nullptr;
-     if(ret&&ret->getReturnValue())fixedResults.insert(child);
+     if(knownResults.count(callee))copiedResults.insert(child);
     }
    }
    ++inputModules;
@@ -464,7 +465,7 @@ int main(int argc,char **argv) {
    if(i!=inlinedInto.end())pending.insert(pending.end(),i->second.begin(),i->second.end());
   }
  }
- // Walk caller and inline ownership transitively for fixed-result copies. A
+ // Walk caller and inline ownership transitively for substituted return values. A
  // call can survive while its result does not; DWARF then has no inline DIE.
  // Include ancestors conservatively: propagation can pass through a caller
  // whose original body did not itself return a constant. Only the actual
@@ -472,7 +473,7 @@ int main(int argc,char **argv) {
  // inlining edges carry copies into another unit without matching names.
  std::map<Origin,std::set<Owner>> resultCopies;
  std::map<Source,std::set<Origin>> resultOrigins;
- for(auto &key:fixedResults) {
+ for(auto &key:copiedResults) {
   resultOrigins[key.first].insert(key);copies.try_emplace(key.first);
   std::set<Origin> visited;std::vector<Origin> pending{key};
   while(!pending.empty()) {

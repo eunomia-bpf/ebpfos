@@ -1,0 +1,4 @@
+check,verdict,seconds,evidence
+old-reader-returned-argument,missing-caller,0.63,results/autobind-l9/projected-results/before-unit.log
+known-result-holder-and-minimal-units,pass,34.05,results/autobind-l9/projected-results/final-unit.log
+returned-argument-table-and-function-KVM,verified-and-restored,8.62,results/autobind-l9/projected-results/kvm.log

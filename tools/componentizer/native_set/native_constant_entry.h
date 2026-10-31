@@ -21,6 +21,42 @@ inline const llvm::ReturnInst *constantNativeBody(const llvm::Function &function
  }
  return result;
 }
+// Analyze a temporary body through the same upstream local simplification
+// used for Native ABI comparison. Never change the supplied compiler input.
+template<class Inspect>
+inline bool inspectSimplifiedNativeBody(llvm::Function &source,Inspect inspect) {
+ using namespace llvm;
+ ValueToValueMapTy map;auto *copy=CloneFunction(&source,map);
+ if (!copy->getParent()) source.getParent()->getFunctionList().push_back(copy);
+ bool result=false;
+ {
+  LoopAnalysisManager loops;FunctionAnalysisManager functions;CGSCCAnalysisManager calls;ModuleAnalysisManager modules;
+  PassBuilder builder;builder.registerModuleAnalyses(modules);builder.registerCGSCCAnalyses(calls);
+  builder.registerFunctionAnalyses(functions);builder.registerLoopAnalyses(loops);
+  builder.crossRegisterProxies(loops,functions,calls,modules);FunctionPassManager passes;
+  if (auto error=builder.parsePassPipeline(passes,"sroa,mem2reg,instcombine,simplifycfg,dce")) consumeError(std::move(error));
+  else {passes.run(*copy,functions);result=inspect(*copy);}
+ }
+ copy->eraseFromParent();return result;
+}
+// LLVM can replace a call result with a constant or an incoming argument,
+// even when the call was never inlined or has disappeared completely.
+inline bool copiedNativeResult(llvm::Function &function) {
+ using namespace llvm;
+ if(function.isDeclaration()||!function.hasExactDefinition()||function.getReturnType()->isVoidTy())return false;
+ auto known=[](const Function &body) {
+  const Value *value=nullptr;bool returned=false;
+  for(auto &block:body)if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator())) {
+   auto *candidate=ret->getReturnValue();
+   if(!candidate||(!isa<Constant>(candidate)&&!isa<Argument>(candidate))||
+      isa<UndefValue>(candidate)||isa<PoisonValue>(candidate))return false;
+   if(returned&&value!=candidate)return false;
+   returned=true;value=candidate;
+  }
+  return returned;
+ };
+ return known(function)||inspectSimplifiedNativeBody(function,known);
+}
 inline bool constantSignature(llvm::Function &function) {
  using namespace llvm;
  auto *scope=function.getSubprogram();auto *signature=scope?scope->getType():nullptr;
@@ -53,24 +89,11 @@ inline bool constantNativeEntry(llvm::Function &source,llvm::Module *image,llvm:
   for (auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::StructRet,Attribute::InAlloca,
        Attribute::Preallocated,Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError,Attribute::SwiftAsync})
    if (arg.hasAttribute(kind)) return false;
- ValueToValueMapTy map;auto *copy=CloneFunction(&source,map);
- if (!copy->getParent()) source.getParent()->getFunctionList().push_back(copy);
- bool equal=false;
- {
-  LoopAnalysisManager loops;FunctionAnalysisManager functions;CGSCCAnalysisManager calls;ModuleAnalysisManager modules;
-  PassBuilder builder;builder.registerModuleAnalyses(modules);builder.registerCGSCCAnalyses(calls);
-  builder.registerFunctionAnalyses(functions);builder.registerLoopAnalyses(loops);
-  builder.crossRegisterProxies(loops,functions,calls,modules);FunctionPassManager passes;
-  if (auto error=builder.parsePassPipeline(passes,"sroa,mem2reg,instcombine,simplifycfg,dce")) consumeError(std::move(error));
-  else {
-   passes.run(*copy,functions);
-   if (auto *candidate=constantNativeBody(*copy)) {
-    auto *a=dyn_cast_or_null<ConstantInt>(ret->getReturnValue());
-    auto *b=dyn_cast_or_null<ConstantInt>(candidate->getReturnValue());
-    equal=(!ret->getReturnValue()&&!candidate->getReturnValue())||(a&&b&&a->getValue()==b->getValue());
-   }
-  }
- }
- copy->eraseFromParent();return equal;
+ return inspectSimplifiedNativeBody(source,[&](const Function &copy) {
+  auto *candidate=constantNativeBody(copy);if(!candidate)return false;
+  auto *a=dyn_cast_or_null<ConstantInt>(ret->getReturnValue());
+  auto *b=dyn_cast_or_null<ConstantInt>(candidate->getReturnValue());
+  return (!ret->getReturnValue()&&!candidate->getReturnValue())||(a&&b&&a->getValue()==b->getValue());
+ });
 }
 }
