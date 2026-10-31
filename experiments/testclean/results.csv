@@ -84,3 +84,11 @@ test-20261031T202656Z,aligned native frame transfer checks,4 passed,2.05,results
 test-20261031T202822Z,requested ABI rerun executed by PCTX after backend repair,pass,41.64,results/test-20261031T202822Z/run.log,Complete native calling-convention producer restored
 test-20261031T203542Z,proposed keep pytest collection,fail; retired mocked-rung node,,results/test-20261031T203542Z/run.log,TEST proposal stale after IMAGE 976cfd69e1 replaced old mocked case
 test-20261031T203715Z,corrected keep pytest and lit collection,pass; 205 pytest plus 64 lit; no tests executed,,results/test-20261031T203715Z/run.log,
+test-20261031T204058Z,post-repair full make test before cleanup,fail; Make exit 2; pytest 2 failed; lit no failures,1635.77,results/test-20261031T204058Z/full-suite.log,LINK stale callback model; PCTX cached old NO_CLASS stub
+test-20261031T205055Z,fresh scalar and NO_CLASS helper controls,6 passed,4.23,results/test-20261031T205055Z/host.xml,
+test-20261031T205055Z,NO_CLASS and INTEGER-union native ABI KVM,pass,45.17,results/test-20261031T205055Z/abi.xml,
+test-20261031T205317Z,callback code ownership host model after cold-lookup update,pass,3.49,results/test-20261031T205317Z/junit.xml,
+test-20261031T210540Z,current default-stage and production source controls,12 passed; 4 subtests passed,8.90,results/test-20261031T210540Z/host.xml,
+test-20261031T210540Z,fresh shared assembly native versus trusted JIT KVM,pass; load compare rejection-control unload status 0,,results/test-20261031T210540Z/native-sequence/run,Bounded fixture; no per-rung completion claim
+test-20261031T212020Z,Source CPU getter and descriptor binding host controls,pass,,results/test-20261031T212020Z/run.log,
+test-20261031T212020Z,complete supplied Source holder graph publication and restoration KVM,pass,19.30,results/test-20261031T212020Z/kvm.xml,Retained matching #62 guest; honest verified and trusted tiers

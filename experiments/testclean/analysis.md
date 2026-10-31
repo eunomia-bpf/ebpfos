@@ -47,7 +47,7 @@ This is not a claim that an unmodified upstream backend produced its output.
 | Verification | **Pass**, finite source-protocol control | Real upstream verifier rejects the untagged control, accepts the production-lowered tagged program, and its execution matches the native producer/waiter result. `default-scope-compiler/run/`. |
 | AOT boot per rung | **Fail to complete**, all six rung cases | The native arms ran; each requested AOT image is absent. The failures retain the exact missing paths. IMAGE owns the missing rung AOT artifacts. LIVEAOT and SECTION images are not substituted for these rungs. |
 | Full-configuration AOT link and boot | **Pass**, fresh packaged image | Initial relinking failed on retired constant-pool inputs. IMAGE `3847324c8c` supplies durable recovered inputs. The stricter TEST check now runs the production builder and boots its fresh build #282 against native #280, with matching BusyBox output. `results/test-20261031T184149Z/aot/full-configuration/`. |
-| Runtime path | **Pass**, bounded prepared source set | LIVEAOT's runtime-view publication matches source-probe, BusyBox and virtio output. Every recorded transaction copy reports publication and restoration; entry bytes restore. `runtime-view/run/`. |
+| Runtime path | **Pass**, supplied complete holder graph and earlier LIVEAOT workload | Latest LINK input publishes every selected copy of a changed member and restores it, with expected version output and original addresses/bytes. `results/test-20261031T212020Z/holders/`. Earlier LIVEAOT runtime-view also matches source-probe, BusyBox and virtio output and restores each recorded entry. |
 | Live replacement and rollback | **Pass**, bounded prepared source set in runtime and AOT images | The strengthened test keeps a source-probe worker active across the before/during/after phases, checks every returned value, and checks restored entry bytes. All four focused modes pass after this change. `results/testclean-live-continuous/`. |
 | Per-scope versions | **Pass**, original AOT workload component and verified changed version | The stronger test requires original `ovl_fsync` in linked AOT entry records. On the final component-AOT image, two containers share lower-file pages, select independent versions, keep reading through switches/rollback, and retire BPF programs, links and maps. `results/test-20261031T200702Z/scope-aot/`. |
 | Performance baseline | **Pass**, times recorded without a threshold | The identical syscall workload runs on SECTION's retained native/AOT pair with matching functional output. `aot/performance/timings.csv`. |
@@ -71,6 +71,7 @@ threshold, confidence interval or general speed claim.
 | Saved central run before cleanup, October 31 09:38 UTC | 2,419 selected | 557 discovered | 2,976 | About 42 minutes, ending 10:20 UTC; log has minute-resolution start/end. Run failed with three pytest failures. |
 | Current pre-deletion collection | 2,466 selected | 557 existing cases | 3,023 | No full run by TESTCLEAN. Collection itself took 29.61 seconds. |
 | Standing TEST pre-cleanup run, October 31 19:21 UTC | 2,464 selected | 557 discovered | 3,021 | 2,546.83 seconds (42 minutes 26.83 seconds); Make exit 2, nine pytest failures; no lit failures. |
+| Post-repair pre-cleanup run, October 31 20:40 UTC | 2,468 selected | 557 discovered | 3,025 | 1,635.77 seconds (27 minutes 15.77 seconds); Make exit 2, two pytest failures; no lit failures. |
 | Proposed keep set | 205 | 64 | 269 | Pending deletion and the central full run; no speedup claimed. |
 | After cleanup | Pending approval | Pending approval | Pending approval | Not run. |
 
@@ -236,3 +237,71 @@ an achieved suite reduction. The collected map, current TODO row and review
 candidate now consistently name 269 proposed host tests. The failed
 collection and corrected rerun are both retained under their timestamped
 `results/test-*` directories and in the central log/exit-status directory.
+
+The post-repair full suite `20261031T204058Z` finishes with Make exit 2
+in 1,635.77 seconds. Its pytest phase has two failures, 2,357 passes and
+109 skips; lit has 360 passes, 197 unsupported cases and no failures.
+The two captured host errors are the callback model missing the shared
+cold-entry lookup/ftrace field after AOTDEMO `69d81c4f1`, and an old-collected
+NO_CLASS helper stub with obsolete argument counts against the new kernel
+checked-entry signature. LINK and VERIFIER receive the exact compiler errors
+and rerun commands; generated failing C is retained under
+`results/test-20261031T204058Z/host-failures/`. Fresh ABI, callback and current
+compiler-pipeline controls are queued behind this run.
+
+This full run is before cleanup. Its registered host total is 3,025, while
+the approved-removal step is still absent. The earlier full run has different
+source and cache state; its longer wall time is not a measured cleanup
+speedup. The after-cleanup count and wall time remain pending approval.
+
+The fresh NO_CLASS/INTEGER-union follow-up `20261031T205055Z` passes:
+six current helper tests in 4.23 seconds and the existing marked native-ABI
+KVM check in 45.17 seconds. The updated callback-ownership host model also
+passes in 3.49 seconds (`20261031T205317Z`). These fresh runs clear both full-
+suite host failures; the full run itself remains a failed historical result.
+The actual tested checkout baseline is `e3ddc3fd2e53` with shared drafts,
+not an isolated commit. The compiler default-stage and finite assembly
+comparison follow-up remains queued under the same lock.
+
+The COMPILER `0329f796ef` follow-up `20261031T210540Z` passes current
+pipeline/cache controls and the actual production source-command control:
+12 pytest items and four subtests in 8.90 seconds. The existing shared native-
+sequence runner then rebuilds the C/LLVM fixture, emits fresh BPF/native
+records, and compares actual trusted JIT execution with the original C in
+KVM. Module load, complete-context/caller comparisons, missing-frame
+rejection control and unload all return successful statuses. Raw evidence
+is `results/test-20261031T210540Z/native-sequence/`. TEST uses its own input
+and module directories and the existing producer/runner; no new pipeline or
+report tool is added. The retained modified LLVM 18.1.3 producer and matching
+predecessor guest remain this finite fixture's inputs, not a clean current-
+kernel whole-rung claim. The actual run baseline is `e3ddc3fd2e53` with
+shared drafts. This focused pass does not clear the incomplete rung compile
+and boot checks.
+
+All focused follow-ups to this full run now pass. The full-suite exit 2,
+two old host-model errors and their failed generated inputs remain in the
+record. IMAGE's complete source compile is still active; no completed rung
+result is inferred from its running processes. The current 269-test keep
+proposal remains unapproved, so no unit deletion or after-cleanup timing
+is claimed.
+
+LINK has committed the tested callback model as `4ad27a87c7`; the focused
+passing receipt predates that publication and remains at its actual
+`e3ddc3fd2e53` checkout baseline with the model draft present. No duplicate
+check is run merely to change that recorded commit label.
+
+LINK `e1e2ae1b86` then passes fresh Source-getter and descriptor-binding
+host controls and the existing marked `constant_results` KVM test in
+19.30 seconds (`20261031T212020Z`). The complete unoptimized configured
+Source input requests every discovered holder of its changed member. The
+receipt matches the requested graph and reports publication and restoration
+for every copy, with expected version outputs and unchanged original
+addresses/bytes. Actual verifier rejections and trusted verdicts remain
+visible; this is not presented as all-verified execution.
+
+The matching guest is the retained Linux 7.1.8 #62 component interface. This
+stronger supplied-graph control supplements the earlier LIVEAOT runtime
+workload and updates the runtime function row; it does not establish all
+Linux definitions or replace the still-incomplete rung compile/boot checks.
+No new test tool or parallel implementation is added. The standing agent
+continues to watch main; keep-set deletion still requires approval.
