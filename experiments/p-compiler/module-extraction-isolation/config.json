@@ -1,0 +1,30 @@
+{
+  "question": "Can independent source modules still compile after an extractor exits unsuccessfully while retaining the original error and an incomplete source set?",
+  "implementation": "tools/componentizer/whole_kernel/compile_source.py: existing streaming units generator defers its first CalledProcessError until all independent source modules have been attempted. Failed splits never enter the complete-split cache.",
+  "motivation": "MEASURE reported linked-IR extractor SIGKILLs in experiments/measure/ladder/analysis.md. This separately reproduced driver isolation defect is not an OOM diagnosis or interrupted-rung recovery.",
+  "baseline_revision": "35327a11f43128d438323d9c09a199e0e2023c53",
+  "baseline_command": "/workspaces/u-inputs/test-venv/bin/python - <<'PY'\nimport subprocess, pytest\nfrom tools.componentizer.whole_kernel import compile_source as producer\nsource = subprocess.check_output(['git','show','35327a11f4:tools/componentizer/whole_kernel/compile_source.py'])\nexec(compile(source, producer.__file__, 'exec'), producer.__dict__)\nraise SystemExit(pytest.main(['-q','--noconftest','tools/aot/test_compile_class.py::test_failed_extraction_keeps_later_modules_and_original_failure']))\nPY",
+  "unit_command": "/workspaces/u-inputs/test-venv/bin/python -m pytest -q --noconftest tools/aot/test_compile_class.py::test_failed_extraction_keeps_later_modules_and_original_failure tools/aot/test_compile_class.py::test_checkpoint_records_completed_units_while_an_earlier_unit_runs",
+  "unit_scope": "Controlled executable reader emits a completed row before exit7 or child SIGKILL; later modules and first error retained; only successful complete split reused on retry. Mock lowering is a controller diagnostic, not generated-code execution.",
+  "kvm_command": "/workspaces/u-inputs/test-venv/bin/python -m pytest -q --guest --guest-config /workspaces/asm-inputs/build/module-extraction-isolation/guest.json tools/eval/whole_image/test_compile_queue_guest.py",
+  "guest_config": {
+    "tools/eval/whole_image": [
+      "--work",
+      "/workspaces/asm-inputs/build/module-extraction-isolation/kvm",
+      "--out",
+      "/workspaces/repository/results/asm/module-extraction-isolation-kvm",
+      "--image",
+      "/workspaces/asm-inputs/transport/alignstack.bzImage",
+      "--codegen",
+      "/workspaces/asm-inputs/build/bpf-codegen"
+    ]
+  },
+  "kvm_scope": "Real LLVM extractor input errors bracket the valid existing compile_queue_fixture.c module. Existing source driver and workers use a fixture-sized real opt/backend recipe. Completed ordinary BPF programs load and execute against deterministic arithmetic expectations in the existing guest driver. Original queue mode also passes.",
+  "producer": "Current shared-source extractor and x86 IR plugin, modified upstream LLVM18.1.3 BPF backend /workspaces/asm-inputs/build/bpf-codegen. No clean source revision claimed.",
+  "kernel": "/workspaces/asm-inputs/transport/alignstack.bzImage",
+  "kernel_identity": "Linux7.1.8+ #10 SMP PREEMPT Fri Oct30 14:56:54 UTC2026, Ubuntu clang/LLD18.1.3; prepared predecessor image, not current kernel HEAD.",
+  "guest": "Real KVM, host CPU,4vCPU,1024MiB; existing BusyBox initramfs.",
+  "raw": "results/asm/module-extraction-isolation-*",
+  "initial_attempts": "--guest deselected the host-only tests; normal host setup then failed compiling unrelated shared link_units.cpp (compilationUnit name shadowing). The focused --noconftest invocation avoids unrelated global setup, uses normal pytest tmp_path/monkeypatch fixtures, and passes. All initial logs retained.",
+  "limits": "No memory-pressure test, SIGKILL/OOM attribution, interrupted-rung retry, population replay, coverage result, complete-image result or successful final manifest for incomplete source input. Parent/controller exceptions and cancellations remain outside this child-exit deferral."
+}

@@ -12,6 +12,61 @@ import pytest
 from tests.toolchain import build
 
 
+@pytest.mark.parametrize('failure_code', [7, -9])
+def test_failed_extraction_keeps_later_modules_and_original_failure(tmp_path, monkeypatch, failure_code):
+    """An extractor exit is incomplete input, not a native body verdict."""
+    from tools.componentizer.whole_kernel import compile_source as producer
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'eval/whole_image'))
+    import run as runner
+
+    compiler = tmp_path/'compiler';compiler.mkdir()
+    reader = compiler/'units'
+    reader.write_text(f'''#!{sys.executable}
+from pathlib import Path
+import os, signal, sys
+source = Path(sys.argv[sys.argv.index('--input')+1])
+out = Path(sys.argv[sys.argv.index('--out')+1]);out.mkdir(parents=True)
+with (Path({str(tmp_path/'attempts')!r})).open('a') as stream:
+    stream.write(source.name+'\\n')
+with (out/'functions-0.tsv').open('w') as stream:
+    stream.write('id\\tfunction\\n0\\t'+source.stem+'\\n');stream.flush()
+    (out/'0.bc').write_bytes(source.read_bytes())
+    print('0', flush=True)
+if source.stem.startswith('failed'):
+    print('original extraction failure: '+source.name, file=sys.stderr, flush=True)
+    if {failure_code} < 0: os.kill(os.getpid(), -{failure_code})
+    raise SystemExit({failure_code})
+''')
+    reader.chmod(0o755)
+    sources = [tmp_path/(name+'.bc') for name in ('failed-first', 'independent', 'failed-last')]
+    for source in sources:source.write_bytes(b'controller test input, not executable IR')
+    native = tmp_path/'native';native.write_bytes(b'controller native input')
+    monkeypatch.setattr(producer, 'wait_for_guest_memory', lambda *args: None)
+    monkeypatch.setattr(runner, 'stages', lambda *args: [])
+    def lower(compiler, source, folder, logs, stages):
+        obj = folder/'program.o';obj.write_bytes(b'controller result, not executable code')
+        return 'compiled', '', obj
+    monkeypatch.setattr(runner, 'lower', lower)
+    output = tmp_path/'compiled'
+    for attempt in range(2):
+        with pytest.raises(subprocess.CalledProcessError) as failure:
+            producer.compile_source(sources, compiler, native, output,
+                                    jobs=2, cache=tmp_path/'cache')
+        assert failure.value.returncode == failure_code
+        assert failure.value.cmd[failure.value.cmd.index('--input')+1] == str(sources[0])
+        rows = [json.loads(line) for line in (output/'compilation.partial.jsonl').read_text().splitlines()]
+        assert {row['id'] for row in rows} == {'0_0', '1_0', '2_0'}
+        assert {row['function'] for row in rows} == {p.stem for p in sources}
+        assert not (output/'compilation.json').exists()
+        assert json.loads((output/'compilation-metrics.json').read_text())['complete'] is False
+        assert 'original extraction failure: failed-first.bc' in (output/'extract-0.log').read_text()
+        assert 'original extraction failure: failed-last.bc' in (output/'extract-2.log').read_text()
+    # Only the successfully completed independent split is reusable. Both
+    # interrupted splits must run again, even though they emitted a unit.
+    assert (tmp_path/'attempts').read_text().splitlines() == [
+        'failed-first.bc', 'independent.bc', 'failed-last.bc', 'failed-first.bc', 'failed-last.bc']
+
+
 @pytest.mark.parametrize('multiple_modules', [False, True])
 def test_checkpoint_records_completed_units_while_an_earlier_unit_runs(tmp_path, monkeypatch, multiple_modules):
     """Controller diagnostic: a blocked first job cannot hide a finished job."""

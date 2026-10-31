@@ -1,0 +1,8 @@
+control,result,raw,scope
+old driver isolation,expected failure,results/asm/module-extraction-isolation-before.log,Old code loaded in-process from recorded revision; later module outputs absent.
+child exit and SIGKILL isolation/cache,pass,results/asm/module-extraction-isolation-unit-focused.log,Host controller diagnostic with fake lowering; original error and incomplete final status retained.
+completed checkpoint regression,pass,results/asm/module-extraction-isolation-unit-focused.log,Earlier running unit does not hide completed independent unit.
+later source module BPF execution,pass,results/asm/module-extraction-isolation-kvm/source-failure,Actual LLVM input errors before and after valid C module; normal BPF verification and deterministic arithmetic checks pass in real KVM.
+original queue BPF execution,pass,results/asm/module-extraction-isolation-kvm/queue,Existing queue mode passes normal BPF verification and deterministic arithmetic checks in real KVM.
+initial host selection,no execution,results/asm/module-extraction-isolation-unit.log,--guest deselected host-only tests.
+normal host global setup,setup failure,results/asm/module-extraction-isolation-unit-retry.log,Unrelated shared link_units.cpp compilation error before selected tests; focused --noconftest retry passes.

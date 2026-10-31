@@ -80,6 +80,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
         # Read cached units without starting another whole-image extractor.
         # A cache miss streams scratch units into durable worker inputs.
         extracted_root = None
+        extraction_failure = None
         for index, source in enumerate(sources):
             source_hash = cache.file(source)
             reader_hash = cache.file(compiler/'units')
@@ -146,12 +147,20 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                     yield row
                 code = process.wait()
                 if code:
-                    raise subprocess.CalledProcessError(code, command)
+                    # One failed module must not prevent independent source
+                    # modules from reaching the compiler. Keep the original
+                    # failure and partial rows; never publish a complete split
+                    # or successful final manifest for this source set.
+                    if extraction_failure is None:
+                        extraction_failure = subprocess.CalledProcessError(code, command)
+                    continue
             # Publish only a complete split made from these actual inputs.
             # A failed/interrupted extractor cannot stand in for later units.
             if cache.file(source) == source_hash and cache.file(compiler/'units') == reader_hash:
                 cache.put(identity, dict(kind='source-function-units', rows=snapshot,
                           units=unit_hashes, origin=str(output)), {})
+        if extraction_failure is not None:
+            raise extraction_failure
 
     wait_for_guest_memory('AOT source class')
     def one(row):
