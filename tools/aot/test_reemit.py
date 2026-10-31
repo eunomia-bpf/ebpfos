@@ -105,3 +105,21 @@ def test_boot_reemit_owns_outputs_and_survives_producer_retirement(tmp_path):
     assert not (output/'17/compiled.o').exists()
     shutil.rmtree(prepared)
     assert (output/'17/load.bc').read_text() == ir
+
+
+def test_cross_filesystem_pin_retains_a_runnable_tool_after_producer_retirement(tmp_path, monkeypatch):
+    import errno
+    import shutil
+    from tools.aot import reemit
+    producer = tmp_path/'producer'
+    producer.mkdir()
+    tool = producer/'tool'
+    tool.write_text('#!/bin/sh\nprintf "retained tool runs\\n"\n')
+    tool.chmod(0o755)
+    output = tmp_path/'retained-tool'
+    def cross_device(*args):
+        raise OSError(errno.EXDEV, 'different filesystems')
+    monkeypatch.setattr(reemit.os, 'link', cross_device)
+    reemit.pin(tool, output)
+    shutil.rmtree(producer)
+    assert subprocess.check_output([output]) == b'retained tool runs\n'

@@ -37,6 +37,17 @@ the minimal rung's saved BTF stopped before boot because it lacks the fixture's
 The compiler guest is a separate prepared Linux image, not a replacement for
 the minimal rung oracle.
 
+The next integration attempt exposed a defect in retaining the compiler itself:
+`reemit.pin` fell back from a cross-filesystem hard link to a byte-only copy.
+The backend at its workspace path therefore lacked execute permission. The
+earlier binding execution used the node build path and did not catch this
+handoff defect. The shared fallback now preserves file metadata as well as
+bytes. A focused unit forces the cross-device path, removes the producer and
+executes the retained tool. The existing binding KVM test also passes with
+the repaired workspace backend itself. Its bytes are unchanged; the repair
+record retains the earlier and corrected modes. This was a host input failure,
+not a compiler, verifier or native-tier decision.
+
 ## Results
 
 | Check | Result | Raw output |
@@ -52,6 +63,9 @@ the minimal rung oracle.
 | Target-binding backend from committed source | Build and binding unit pass | `results/rung1-minimal/koperation-producer-build.log`, `koperation-producer-unit.log` |
 | Minimal saved BTF fixture prerequisite | Stops before boot: fixture operation absent; no execution claim | `results/rung1-minimal/koperation-producer-kvm.log` |
 | Composite producer target binding in KVM | Trusted JIT export, native-object replacement and native/AOT scalar results pass | `results/rung1-minimal/koperation-producer-compatible-kvm` |
+| Workspace compiler before copy repair | Cannot execute retained backend; cross-device unit reproduces permission failure | `results/rung1-minimal/pool-producer-before-unit.log`, `pinned-tool-before-unit.log` |
+| Shared retained-input copy unit | Pass; copied executable survives producer retirement | `results/rung1-minimal/pinned-tool-unit.log` |
+| Repaired workspace compiler in KVM | Actual workspace backend emits BPF and native/AOT linked results agree | `results/rung1-minimal/pinned-tool-kvm` |
 
 The refreshed producer also passes a real kernel startup control. Every
 captured non-LTO early PIC source module is compiled, packaged and JIT-exported

@@ -15,3 +15,6 @@ target-binding backend build,pass: upstream target built from committed 71a,resu
 target-binding unit,pass: IDs and payload codecs bound before BPF emission,results/rung1-minimal/koperation-producer-unit.log
 minimal BTF fixture prerequisite,stopped before boot: operation absent; no execution claim,results/rung1-minimal/koperation-producer-kvm.log
 composite producer binding KVM,pass: trusted JIT export and linked native/AOT scalar results,results/rung1-minimal/koperation-producer-compatible-kvm
+cross-device tool pin before,failed: retained executable lost execute permission,results/rung1-minimal/pinned-tool-before-unit.log
+cross-device tool pin after,pass: retained tool executes after producer retirement,results/rung1-minimal/pinned-tool-unit.log
+retained workspace backend KVM,pass: actual workspace backend and linked native/AOT fixture,results/rung1-minimal/pinned-tool-kvm

@@ -23,6 +23,15 @@ execution record in `results/measure-full-native-kvm-20261030/` and verdicts
 in the [lane CSV](../../experiments/measure/ladder/runs.csv). Missing source
 records supply no compiler or verifier verdict; compilation stays unknown.
 
+The October 31 [IMAGE compiler handoff](../../experiments/aot/a3d/rung1/compiler-snapshot/analysis.md)
+repeats the cross-filesystem trap with an executable: a byte-only fallback
+copy preserves its hash but loses execute permission. Candidate tests used
+the node build and missed the broken workspace copy. The existing shared
+pin helper now preserves metadata on its copy path; its forced-cross-device
+unit executes the copy after producer retirement, and the real KVM regression
+uses the retained workspace backend. Missing execute permission is a host
+preparation failure, not a native-function verdict.
+
 The October 29 A2 build captures its pre-objtool native object under
 `/workspaces` for later image links. Its first attempt used a rename from
 `/var/tmp` and failed with `EXDEV`: those paths are different filesystems.

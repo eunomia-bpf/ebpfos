@@ -25,7 +25,7 @@ def pin(source, destination):
     try:
         os.link(source, destination)
     except OSError:
-        shutil.copyfile(source, destination)
+        shutil.copy2(source, destination)
 
 
 def reemit(prepared, native, source_sections, codegen, output, jobs=2, selection=None):
