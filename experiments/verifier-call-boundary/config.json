@@ -479,5 +479,33 @@
       ]
     },
     "kernel_commit": "c85cbab5fc14cac8bc9a515f1ee8dea784974a94"
+  },
+  "record_arguments": {
+    "kernel_release": "Linux 7.1.8+ #43",
+    "kernel_image_sha256": "945fcbc65e600cd88985d24c9e837399824135fad52307e80c0a7934973dc429",
+    "codegen_sha256": "088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857",
+    "raw": "results/verifier-record-arguments",
+    "inputs": "/workspaces/VERIFIER-inputs/build/record-arguments-inputs",
+    "baseline": "before-final/record-arguments-baseline/controls.csv.gz",
+    "unit": "unit-current.log",
+    "outgoing_before": "unit-outgoing-before.log",
+    "kernel_build": "build-kernel-final.log",
+    "codegen_build": [
+      "build-codegen-current.log",
+      "build-codegen-resumed.log"
+    ],
+    "kvm": "kvm-requested.log",
+    "guest_raw": "results/test-record-abi-rerun/native_abi/native-entry-stack",
+    "central_regression": "TEST 20261031T202213Z; stale explicitly supplied LLVM target omitted committed split-int128 convention; repaired by full current pinned patch set",
+    "intermediate": [
+      "kvm.log: default encoder omitted Native VARs and record11 outgoing store is unaligned",
+      "kvm-final.log: new records pass but stale source producer regresses int128"
+    ],
+    "permission": "existing record word initializer/checker uses complete object extent for register values and stack padding",
+    "backend": "existing target DAG combine identifies outgoing stack storage and splits nonvolatile unaligned frame copies; unknown/volatile word accesses unchanged",
+    "limits": "not internal padding or field-definedness; non-byte scalars, anonymous non-scalars and provider/pointer context contracts remain open",
+    "pahole": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+    "requested_guest_config": "/workspaces/TEST-inputs/verifier-guest-cases.json",
+    "kernel_commit": "c546466bd997616815d5b6588791d4c9dd4be6ef"
   }
 }

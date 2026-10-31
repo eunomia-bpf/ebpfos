@@ -1318,3 +1318,19 @@ retains the baseline counterexamples, an intermediate trusted-consumer result,
 and final normally verified Native/component/callx execution. This does not
 prove internal record padding or field-definedness. Raw:
 `results/verifier-record-results/`.
+
+2026-10-31: the same complete-object extent applies to record input registers
+and incoming stack slots; the last slot's padding is not initialized input.
+Use the existing record-word checker for matching calls and preserve pointer
+word contracts. Outgoing by-value copies also have stack pseudo-source values:
+the existing nonvolatile frame-memory lowering must recognize them so an
+11-byte copy cannot recombine into a misaligned store at offset 15. Native
+volatile/unknown word accesses keep their width. The [record-argument PoC](../../experiments/verifier-call-boundary/analysis.md#record-argument-extents-and-outgoing-copies-2026-10-31)
+retains baseline controls and the real Native/component/callx execution.
+Its producer rebuild also caught a stale explicitly supplied target missing
+committed int128 rules. Recreate production sources from the complete pinned
+patch set; a new binary built from old patched sources can regress unchanged
+calling conventions. Use the retained native encoder when rebuilding this
+image, since omitted VAR records invalidate existing permanent-data evidence.
+The final requested locked function check and focused host checks pass. Raw:
+`results/verifier-record-arguments/`, `results/test-record-abi-rerun/native_abi/`.

@@ -36,6 +36,11 @@ struct abi_record4 compiled_record4(word);
 struct abi_record11 compiled_record11(word);
 struct abi_record12 compiled_record12(word);
 
+word compiled_record_arg3(struct abi_record3);
+word compiled_record_arg4(struct abi_record4);
+word compiled_record_arg11(word,word,word,word,word,word,word,struct abi_record11);
+word compiled_record_arg12(word,word,word,word,word,word,word,struct abi_record12);
+
 signed char compiled_s8_result(int);
 unsigned char compiled_u8_result(int);
 short compiled_s16_result(int);
@@ -92,6 +97,10 @@ struct stack_operations {
  __typeof__(compiled_record11) *record11;
  __typeof__(compiled_record12) *record12;
 
+ __typeof__(compiled_record_arg3) *record_arg3;
+ __typeof__(compiled_record_arg4) *record_arg4;
+ __typeof__(compiled_record_arg11) *record_arg11;
+ __typeof__(compiled_record_arg12) *record_arg12;
 
 };
 const struct stack_operations *stack_operations_get(void);

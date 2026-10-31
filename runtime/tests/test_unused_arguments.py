@@ -210,6 +210,10 @@ int main(void) {
   insn.imm--;assert(__check_reg_arg(&env,regs,2,SRC_OP,0)==-EACCES);
   insn.imm=-1;assert(!native_input_normalizes(&insn,2,bits));
   insn.imm=64;assert(!native_input_normalizes(&insn,2,bits));
+  regs[2].native_input_bits=24;insn=(struct bpf_insn){.code=BPF_ALU64|BPF_MOV|BPF_X,.src_reg=2};
+  assert(!__check_reg_arg(&env,regs,2,SRC_OP,3));
+  assert(__check_reg_arg(&env,regs,2,SRC_OP,4)==-EACCES);
+  regs[2].native_input_bits=bits;
   insn=(struct bpf_insn){.code=BPF_ALU|BPF_RSH|BPF_K,.dst_reg=2,.imm=bits-1};
   assert(native_input_transport_bits(&insn,2,bits)==1);
   assert(!__check_reg_arg(&env,regs,2,SRC_OP,0));

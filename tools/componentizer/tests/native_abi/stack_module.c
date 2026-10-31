@@ -79,6 +79,30 @@ noinline __used int native_int_result(int x) {
 EXPORT_SYMBOL_GPL(native_int_result);
 noinline __used int compiled_int_result(int x) {return 0;}
 EXPORT_SYMBOL_GPL(compiled_int_result);
+noinline __used word native_record_consume3(struct abi_record3 value) {
+ word sum=0;for(unsigned i=0;i<3;i++)sum+=(word)value.bytes[i]*(i*2+3);return sum;
+}
+EXPORT_SYMBOL_GPL(native_record_consume3);
+noinline __used word compiled_record_arg3(struct abi_record3 value) {return 0;}
+EXPORT_SYMBOL_GPL(compiled_record_arg3);
+noinline __used word native_record_consume4(struct abi_record4 value) {
+ word sum=0;for(unsigned i=0;i<4;i++)sum+=(word)value.bytes[i]*(i*2+3);return sum;
+}
+EXPORT_SYMBOL_GPL(native_record_consume4);
+noinline __used word compiled_record_arg4(struct abi_record4 value) {return 0;}
+EXPORT_SYMBOL_GPL(compiled_record_arg4);
+noinline __used word native_record_consume11(struct abi_record11 value) {
+ word sum=0;for(unsigned i=0;i<11;i++)sum+=(word)value.bytes[i]*(i*2+3);return sum;
+}
+EXPORT_SYMBOL_GPL(native_record_consume11);
+noinline __used word compiled_record_arg11(word a,word b,word c,word d,word e,word f,word g,struct abi_record11 value) {return 0;}
+EXPORT_SYMBOL_GPL(compiled_record_arg11);
+noinline __used word native_record_consume12(struct abi_record12 value) {
+ word sum=0;for(unsigned i=0;i<12;i++)sum+=(word)value.bytes[i]*(i*2+3);return sum;
+}
+EXPORT_SYMBOL_GPL(native_record_consume12);
+noinline __used word compiled_record_arg12(word a,word b,word c,word d,word e,word f,word g,struct abi_record12 value) {return 0;}
+EXPORT_SYMBOL_GPL(compiled_record_arg12);
 noinline __used __attribute__((naked)) struct abi_record3 native_record3(word x) {asm volatile("movabsq $0x123456789a000000, %rax\n\tmovl %edi, %ecx\n\tandl $0xffffff, %ecx\n\torq %rcx, %rax\n\tret");}
 EXPORT_SYMBOL_GPL(native_record3);
 noinline __used struct abi_record3 compiled_record3(word x) {return (struct abi_record3){};}
@@ -168,7 +192,7 @@ EXPORT_SYMBOL_GPL(compiled_int128_rollback);
 static const struct stack_operations stack_operations={
  compiled7,compiled10,compiled_byval,compiled_rollback,compiled_sret,
  compiled_pairarg,compiled_packed,compiled_pair,compiled_void,compiled_alignment,compiled_pointer,
- compiled_va_unused,compiled_va_gp,compiled_va_stack,compiled_va_narrow,compiled_va_narrow_stack,compiled_empty_argument,compiled_empty_result,compiled_int128,compiled_pair_stack,compiled_int128_stack,compiled_aligned_stack,compiled_int128_rollback,compiled_named32,compiled_named32_forward,compiled_subword,compiled_int_result,compiled_s8_result,compiled_u8_result,compiled_s16_result,compiled_u16_result,compiled_bool_result,compiled_record3,compiled_record4,compiled_record11,compiled_record12
+ compiled_va_unused,compiled_va_gp,compiled_va_stack,compiled_va_narrow,compiled_va_narrow_stack,compiled_empty_argument,compiled_empty_result,compiled_int128,compiled_pair_stack,compiled_int128_stack,compiled_aligned_stack,compiled_int128_rollback,compiled_named32,compiled_named32_forward,compiled_subword,compiled_int_result,compiled_s8_result,compiled_u8_result,compiled_s16_result,compiled_u16_result,compiled_bool_result,compiled_record3,compiled_record4,compiled_record11,compiled_record12,compiled_record_arg3,compiled_record_arg4,compiled_record_arg11,compiled_record_arg12
 };
 noinline __used const struct stack_operations *stack_operations_get(void) {return &stack_operations;}
 EXPORT_SYMBOL_GPL(stack_operations_get);
@@ -181,7 +205,7 @@ static unsigned long volatile native_targets[] = {
  (unsigned long)compiled_empty_argument,(unsigned long)compiled_empty_result,(unsigned long)compiled_int128,
  (unsigned long)compiled_pair_stack,(unsigned long)compiled_int128_stack,(unsigned long)compiled_aligned_stack,(unsigned long)compiled_int128_rollback,
  (unsigned long)compiled_va_narrow,(unsigned long)compiled_va_narrow_stack,
- (unsigned long)compiled_named32,(unsigned long)compiled_named32_forward,(unsigned long)compiled_subword,(unsigned long)compiled_int_result,(unsigned long)compiled_s8_result,(unsigned long)compiled_u8_result,(unsigned long)compiled_s16_result,(unsigned long)compiled_u16_result,(unsigned long)compiled_bool_result,(unsigned long)compiled_record3,(unsigned long)compiled_record4,(unsigned long)compiled_record11,(unsigned long)compiled_record12
+ (unsigned long)compiled_named32,(unsigned long)compiled_named32_forward,(unsigned long)compiled_subword,(unsigned long)compiled_int_result,(unsigned long)compiled_s8_result,(unsigned long)compiled_u8_result,(unsigned long)compiled_s16_result,(unsigned long)compiled_u16_result,(unsigned long)compiled_bool_result,(unsigned long)compiled_record3,(unsigned long)compiled_record4,(unsigned long)compiled_record11,(unsigned long)compiled_record12,(unsigned long)compiled_record_arg3,(unsigned long)compiled_record_arg4,(unsigned long)compiled_record_arg11,(unsigned long)compiled_record_arg12
 };
 static long stack_ioctl(struct file *file, unsigned int command, unsigned long address)
 {
@@ -340,6 +364,28 @@ static long stack_ioctl(struct file *file, unsigned int command, unsigned long a
    : [target] "r"(native_bool_result) : "rcx","rdx","rsi","r8","r9","r10","r11","memory","cc");
   request.result3=raw>>8;break;
  }
+ case 36: {
+  struct abi_record3 value={};for(unsigned i=0;i<3;i++)value.bytes[i]=(unsigned char)((i<8?x:x+1)>>((i%8)*8));
+  word argument=0xdeadbeefab000000UL|(x&0xffffffUL),raw;
+  asm volatile("call *%[target]" : "=a"(raw),"+D"(argument)
+   : [target] "r"(entry) : "rcx","rdx","rsi","r8","r9","r10","r11","memory","cc");
+  request.result=raw;break;
+ }
+ case 37: {
+  struct abi_record4 value={};for(unsigned i=0;i<4;i++)value.bytes[i]=(unsigned char)((i<8?x:x+1)>>((i%8)*8));
+  word argument=0xdeadbeef00000000UL|(x&0xffffffffUL),raw;
+  asm volatile("call *%[target]" : "=a"(raw),"+D"(argument)
+   : [target] "r"(entry) : "rcx","rdx","rsi","r8","r9","r10","r11","memory","cc");
+  request.result=raw;break;
+ }
+ case 38: {
+  struct abi_record11 value={};for(unsigned i=0;i<11;i++)value.bytes[i]=(unsigned char)((i<8?x:x+1)>>((i%8)*8));
+  word (*fn)(word,word,word,word,word,word,word,struct abi_record11)=(void *)entry;request.result=fn(x,x+1,x+2,x+3,x+4,x+5,x+6,value);break;
+ }
+ case 39: {
+  struct abi_record12 value={};for(unsigned i=0;i<12;i++)value.bytes[i]=(unsigned char)((i<8?x:x+1)>>((i%8)*8));
+  word (*fn)(word,word,word,word,word,word,word,struct abi_record12)=(void *)entry;request.result=fn(x,x+1,x+2,x+3,x+4,x+5,x+6,value);break;
+ }
  case 32: {
   struct abi_record3 (*fn)(word)=(void *)entry;struct abi_record3 value=fn(x);
   request.result=0;for(unsigned i=0;i<3;i++)request.result+=(word)value.bytes[i]*(i*2+3);
@@ -420,6 +466,14 @@ BTF_ID_FLAGS(func,compiled_named32_forward)
 BTF_ID_FLAGS(func,compiled_subword)
 BTF_ID_FLAGS(func,compiled_int_result)
 BTF_ID_FLAGS(func,native_int_result)
+BTF_ID_FLAGS(func,compiled_record_arg3)
+BTF_ID_FLAGS(func,native_record_consume3)
+BTF_ID_FLAGS(func,compiled_record_arg4)
+BTF_ID_FLAGS(func,native_record_consume4)
+BTF_ID_FLAGS(func,compiled_record_arg11)
+BTF_ID_FLAGS(func,native_record_consume11)
+BTF_ID_FLAGS(func,compiled_record_arg12)
+BTF_ID_FLAGS(func,native_record_consume12)
 BTF_ID_FLAGS(func,compiled_record3)
 BTF_ID_FLAGS(func,native_record3)
 BTF_ID_FLAGS(func,compiled_record4)

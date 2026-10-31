@@ -40,7 +40,7 @@
 
    // Set unsupported atomic operations as Custom so
    // we can emit better error messages than fatal error
-@@ -318,6 +321,33 @@
+@@ -318,6 +321,34 @@
    // We'll still produce a fatal error downstream, but this diagnostic is more
    // user-friendly.
    fail(DL, DAG, Msg);
@@ -68,6 +68,7 @@
 +  const auto *Arg = dyn_cast_or_null<Argument>(Base);
 +  if (isa_and_nonnull<AllocaInst>(Base) ||
 +      isa_and_nonnull<FixedStackPseudoSourceValue>(MMO->getPseudoValue()) ||
++      (MMO->getPseudoValue() && MMO->getPseudoValue()->isStack()) ||
 +      (Arg && (Arg->hasByValAttr() || Arg->hasStructRetAttr())))
 +    MMO->setFlags(MachineMemOperand::MOTargetFlag1);
 +  return SDValue();

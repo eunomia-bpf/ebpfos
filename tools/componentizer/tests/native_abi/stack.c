@@ -23,6 +23,10 @@ extern struct abi_record4 compiled_record4(word) __ksym;
 extern struct abi_record11 compiled_record11(word) __ksym;
 extern struct abi_record12 compiled_record12(word) __ksym;
 
+extern word compiled_record_arg3(struct abi_record3) __ksym;
+extern word compiled_record_arg4(struct abi_record4) __ksym;
+extern word compiled_record_arg11(word,word,word,word,word,word,word,struct abi_record11) __ksym;
+extern word compiled_record_arg12(word,word,word,word,word,word,word,struct abi_record12) __ksym;
 extern signed char compiled_s8_result(int) __ksym;
 extern unsigned char compiled_u8_result(int) __ksym;
 extern short compiled_s16_result(int) __ksym;
@@ -81,6 +85,26 @@ __attribute__((noinline)) word compiled_named32(int a,unsigned b __attribute__((
  return (word)(long)a*3+(word)b*5+(word)(long)c*7+(word)d*11+(word)(long)e*13+(word)f*17+(word)(long)g*19+(word)h*23;
 }
 __attribute__((noinline)) word compiled_named32_forward(int x __attribute__((btf_decl_tag("arg:max:4294967295")))) {return native_word32_echo(x);}
+extern word native_record_consume3(struct abi_record3) __ksym;
+__attribute__((noinline)) word compiled_record_arg3(struct abi_record3 value) {
+ word sum=0;for(unsigned i=0;i<3;i++)sum+=(word)value.bytes[i]*(i*2+3);
+ return sum+native_record_consume3(value);
+}
+extern word native_record_consume4(struct abi_record4) __ksym;
+__attribute__((noinline)) word compiled_record_arg4(struct abi_record4 value) {
+ word sum=0;for(unsigned i=0;i<4;i++)sum+=(word)value.bytes[i]*(i*2+3);
+ return sum+native_record_consume4(value);
+}
+extern word native_record_consume11(struct abi_record11) __ksym;
+__attribute__((noinline)) word compiled_record_arg11(word a,word b,word c,word d,word e,word f,word g,struct abi_record11 value) {
+ word sum=0;for(unsigned i=0;i<11;i++)sum+=(word)value.bytes[i]*(i*2+3);
+ return sum+native_record_consume11(value)+a*3+b*5+c*7+d*11+e*13+f*17+g*19;
+}
+extern word native_record_consume12(struct abi_record12) __ksym;
+__attribute__((noinline)) word compiled_record_arg12(word a,word b,word c,word d,word e,word f,word g,struct abi_record12 value) {
+ word sum=0;for(unsigned i=0;i<12;i++)sum+=(word)value.bytes[i]*(i*2+3);
+ return sum+native_record_consume12(value)+a*3+b*5+c*7+d*11+e*13+f*17+g*19;
+}
 extern struct abi_record3 native_record3(word) __ksym;
 __attribute__((noinline)) struct abi_record3 compiled_record3(word x) {return native_record3(x);}
 extern struct abi_record4 native_record4(word) __ksym;
@@ -174,6 +198,10 @@ extern const struct stack_operations *stack_operations_get(void) __ksym;
 #define compiled_named32_forward(...) STACK_CALL(named32_forward,__VA_ARGS__)
 #define compiled_subword(...) STACK_CALL(subword,__VA_ARGS__)
 #define compiled_int_result(...) STACK_CALL(int_result,__VA_ARGS__)
+#define compiled_record_arg3(...) STACK_CALL(record_arg3,__VA_ARGS__)
+#define compiled_record_arg4(...) STACK_CALL(record_arg4,__VA_ARGS__)
+#define compiled_record_arg11(...) STACK_CALL(record_arg11,__VA_ARGS__)
+#define compiled_record_arg12(...) STACK_CALL(record_arg12,__VA_ARGS__)
 #define compiled_record3(...) STACK_CALL(record3,__VA_ARGS__)
 #define compiled_record4(...) STACK_CALL(record4,__VA_ARGS__)
 #define compiled_record11(...) STACK_CALL(record11,__VA_ARGS__)
@@ -335,6 +363,26 @@ SEC(P_STACK_SECTION) int u16_result(void *ctx) {
 SEC(P_STACK_SECTION) int bool_result(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);
  return fixture_result(state,(word)(long)compiled_bool_result((int)x));
+}
+SEC(P_STACK_SECTION) int record_arg3(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ struct abi_record3 value={};for(unsigned i=0;i<3;i++)value.bytes[i]=(unsigned char)((i<8?x:x+1)>>((i%8)*8));
+ return fixture_result(state,compiled_record_arg3(value));
+}
+SEC(P_STACK_SECTION) int record_arg4(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ struct abi_record4 value={};for(unsigned i=0;i<4;i++)value.bytes[i]=(unsigned char)((i<8?x:x+1)>>((i%8)*8));
+ return fixture_result(state,compiled_record_arg4(value));
+}
+SEC(P_STACK_SECTION) int record_arg11(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ struct abi_record11 value={};for(unsigned i=0;i<11;i++)value.bytes[i]=(unsigned char)((i<8?x:x+1)>>((i%8)*8));
+ return fixture_result(state,compiled_record_arg11(x,x+1,x+2,x+3,x+4,x+5,x+6,value));
+}
+SEC(P_STACK_SECTION) int record_arg12(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ struct abi_record12 value={};for(unsigned i=0;i<12;i++)value.bytes[i]=(unsigned char)((i<8?x:x+1)>>((i%8)*8));
+ return fixture_result(state,compiled_record_arg12(x,x+1,x+2,x+3,x+4,x+5,x+6,value));
 }
 SEC(P_STACK_SECTION) int record3(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state),sum=0;

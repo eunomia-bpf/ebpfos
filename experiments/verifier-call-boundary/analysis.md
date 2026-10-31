@@ -1752,6 +1752,107 @@ be promoted to an observable wider value by a copy or extraction shift. The
 single call-boundary task remains open.
 
 
+## Record argument extents and outgoing copies, 2026-10-31
+
+Kernel implementation: `c546466bd997616815d5b6588791d4c9dd4be6ef` (pushed before the parent gitlink).
+
+Question: can ordinary C record arguments retain their complete-object byte
+extent in registers and stack slots, without granting their unused tail bytes,
+and still execute directly from Native code, components and typed callx?
+
+Setup: extend the existing Native ABI fixture and existing host test items.
+Reusable inputs are under
+`/workspaces/VERIFIER-inputs/build/record-arguments-inputs`. Raw diagnostics are
+under `results/verifier-record-arguments`; the final requested function check
+is `results/test-record-abi-rerun/native_abi/native-entry-stack/`. The final
+Linux 7.1.8+ #43 image has SHA256
+`945fcbc65e600cd88985d24c9e837399824135fad52307e80c0a7934973dc429`;
+the repaired producer has SHA256
+`088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857`.
+The retained baseline image under `before/bzImage` is the preceding #41 image,
+SHA256 `af49c461e0a807fecf8996c99ba1a4faa15a1a9fa43225a3b2d02d06900b2f02`.
+
+Independent record entries now reuse the existing record-word initializer for
+scalar as well as pointer-bearing records. Each scalar word keeps only the
+bytes within the complete object; the final incoming stack slot marks the
+remainder as unavailable native padding. Register placement still follows the
+shared INTEGER/NO_CLASS mask. Pointer words retain their previous typed checks;
+MEMORY classification and hidden result buffers are unchanged. This does not
+classify ABI placement from size alone or grant pointer capability to bytes.
+
+Global and Native/kfunc/callback record calls share the existing record-word
+checker at the same byte extent. Scalar register records reuse that checker
+instead of a second word loop; scalar memory records retain their exact byte
+initialization/type check. The verifier's conceptual stack-word reader accepts
+the actual object-byte extent, without issuing a synthetic wide BPF load.
+
+The real 11-byte outgoing argument exposed a separate backend issue: its
+nonvolatile copy used a four-byte store at offset 15. The existing upstream
+`native-word-memory.patch` now recognizes ordinary outgoing stack pseudo
+storage alongside fixed/byval/sret frame storage. Its existing target MMO flag
+makes LLVM split these unaligned frame accesses and prevents their recombine.
+Unknown memory and volatile/atomic accesses retain their native word behavior.
+The verifier's alignment, bounds and initialization checks remain unchanged.
+
+| Check | Result | Raw evidence |
+| --- | --- | --- |
+| Baseline record argument load-only controls | admits wider register, stack and spill-padding reads | `results/verifier-record-arguments/before-final/record-arguments-baseline/controls.csv.gz` |
+| Original producer outgoing-copy unit | reproduces unaligned store at offset 15 | `results/verifier-record-arguments/unit-outgoing-before.log` |
+| Final kernel build with native encoder | pass | `results/verifier-record-arguments/build-kernel-final.log` |
+| Current pinned upstream backend patch set | builds successfully | `results/verifier-record-arguments/build-codegen-current.log`, `build-codegen-resumed.log` |
+| Final frame/MMIO and actual read-width host checks | pass | `results/verifier-record-arguments/unit-current.log` |
+| Operator-requested locked function check | pass, guest rc 0 | `results/verifier-record-arguments/kvm-requested.log` |
+| Native C/component/callx execution and load-only controls | pass; record argument and existing int128 routes normally verified | `results/test-record-abi-rerun/native_abi/native-entry-stack/results.csv.gz`, `controls.csv.gz` |
+
+The fixture consumes record sizes 3 and 4 in registers and sizes 11 and 12 after
+stack arguments. Each compiled function reads its typed bytes and forwards the
+same record to an ordinary Native C consumer; Native, component and field-callx
+callers check the expected weighted result. Test-only native invocations retain
+unrelated upper argument-register bits. Existing scalar, pointer, record result,
+MEMORY/NO_CLASS, int128, variadic, sleepability and context controls remain in the
+same guest. Unsafe synthetic wide/padding controls are load-only and never
+execute. Zero native fallbacks detect publication; they are not same-source
+native differential oracles. No new host or KVM test item is introduced.
+
+Intermediate evidence is retained. `kvm.log` executes the new record cases but
+its 11-byte consumers remain trusted at the unaligned outgoing store. That run
+also rejected the unchanged permanent-pointer control because my kernel build
+used the default encoder and omitted native BTF VAR records. Rebuilding with
+the retained native encoder restores those records; no pointer rule is relaxed.
+An initial encoder-only make did not relink, so `build-kernel-final.log` follows
+an actual object rebuild and is the final kernel evidence.
+
+`kvm-final.log` then passes the new records but exposes a producer integration
+regression: the explicitly supplied retained LLVM source directory lacked the
+already committed split-int128 calling-convention rules. Its producer hash
+`77f25eb0ad1b8fca172b90c7295905dd05adc2263957b8d902cfe61a497430b3`
+mismatches incoming areas and gives wrong trusted int128 results. TEST's
+20261031T202213Z run independently reproduces it; that is not a failure of the
+committed record-result rule. The production build with source `auto` recreates
+the target from the pinned upstream files and the complete current patch set,
+including the original int128 rules. A turn interruption killed that build;
+`build-codegen-resumed.log` records its completion. The requested exact locked
+`make kvm-test` function selection then passes, including int128 stack and
+rollback entry, direct caller and field-callx verification and execution.
+No per-function workaround or verifier relaxation is used.
+
+Limits: only bytes beyond the complete record's extent become unavailable;
+internal padding and general field-definedness retain their prior policy.
+Sparse NO_CLASS register placement is reused, not newly proved by these dense
+source fixtures. Pointer ownership/lifetime, non-byte scalar contracts,
+anonymous non-scalar tails and broader provider/context facts remain open.
+LLVM, Native BTF prototypes and actual Native bodies remain correspondence
+premises. JIT and loader code are unchanged in this step. No runtime adapter,
+check, parallel implementation, new gate/limit, whole-image claim, coverage,
+ranking, performance measurement, full test, readback, audit, formal theorem
+or F8 progress is claimed.
+
+Conclusion: record input permissions and typed call requirements now agree on
+the C object extent, and generic outgoing-copy lowering preserves the verifier's
+alignment rules. The reported current-producer int128 regression is repaired;
+the broader single call-boundary task remains open.
+
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

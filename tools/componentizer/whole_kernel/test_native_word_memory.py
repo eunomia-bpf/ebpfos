@@ -63,6 +63,16 @@ target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
   {instruction}
 }}
 ''')
+    if storage == 'byval' and not volatile:
+        with source.open('a') as stream:
+            stream.write("""
+declare i64 @consume(i64, i64, i64, i64, i64, i64, i64, ptr byval([11 x i8]) align 1)
+define i64 @outgoing(ptr byval([11 x i8]) align 1 %address) {
+  %value = call i64 @consume(i64 1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7,
+                            ptr byval([11 x i8]) align 1 %address)
+  ret i64 %value
+}
+""")
     subprocess.run([codegen, source, '-o', obj], check=True)
     image = ELF(obj, machine=247)
     for _, name, section, offset, size in image.functions():
@@ -78,3 +88,17 @@ target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
         break
     else:
         pytest.fail('missing frame transfer')
+    if storage == 'byval' and not volatile:
+        for _, name, section, offset, size in image.functions():
+            if name != 'outgoing':
+                continue
+            code = image.sections[section].data[offset:offset+size]
+            stores = [(op, delta) for op, regs, delta, _ in struct.iter_unpack('<BBhi', code)
+                      if op & 7 in (2, 3) and regs & 15 == 11]
+            assert stores
+            for op, delta in stores:
+                width = {0: 4, 8: 2, 16: 1, 24: 8}[op & 24]
+                assert delta % width == 0, (op, delta, width)
+            break
+        else:
+            pytest.fail('missing outgoing record transfer')

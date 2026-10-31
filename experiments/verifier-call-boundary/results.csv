@@ -137,3 +137,13 @@ record_results_units,pass,results/verifier-record-results/unit-handoff.log
 record_results_initial_consumers,trusted,results/verifier-record-results/kvm-first.log
 record_results_execution,pass,results/verifier-record-results/kvm-checked.log
 record_results_controls,pass,results/verifier-record-results/checked/native-entry-stack/controls.csv.gz
+record_arguments_baseline,counterexample,results/verifier-record-arguments/before-final/record-arguments-baseline/controls.csv.gz
+record_arguments_outgoing_before,counterexample,results/verifier-record-arguments/unit-outgoing-before.log
+record_arguments_kernel_build,pass,results/verifier-record-arguments/build-kernel-final.log
+record_arguments_codegen_build,pass,results/verifier-record-arguments/build-codegen-resumed.log
+record_arguments_intermediate_encoder_copy,corrected,results/verifier-record-arguments/kvm.log
+record_arguments_intermediate_int128,regression_repaired,results/verifier-record-arguments/kvm-final.log
+record_arguments_units,pass,results/verifier-record-arguments/unit-current.log
+record_arguments_requested_kvm,pass,results/verifier-record-arguments/kvm-requested.log
+record_arguments_execution,pass,results/test-record-abi-rerun/native_abi/native-entry-stack/results.csv.gz
+record_arguments_controls,pass,results/test-record-abi-rerun/native_abi/native-entry-stack/controls.csv.gz
