@@ -13,6 +13,11 @@
 #include <asm/ptrace.h>
 #endif
 #include <linux/ebpfos_operations.h>
+#ifdef V_OPS_SHARED_TEXT_TEST
+#include <linux/ftrace.h>
+#include <linux/kprobes.h>
+#include <linux/ebpfos_ptview.h>
+#endif
 #ifdef V_OPS_DEFERRED_HOLDER
 #include <linux/workqueue.h>
 #include <linux/completion.h>
@@ -395,8 +400,63 @@ static int ready_get(char *buffer, const struct kernel_param *unused)
 { return scnprintf(buffer, PAGE_SIZE, "%d\n", atomic_read(&ready)); }
 static const struct kernel_param_ops ready_ops = {.get=ready_get};
 module_param_cb(ready, &ready_ops, NULL, 0400);
+#ifdef V_OPS_SHARED_TEXT_TEST
+static int shared_text_check(void)
+{
+ __typeof__(&ftrace_text_reserve) reserve = (void *)ebpfos_ptview_symbol("ftrace_text_reserve");
+ __typeof__(&ftrace_text_release) release = (void *)ebpfos_ptview_symbol("ftrace_text_release");
+ const char *names[] = {"work_on_cpu_key", "work_for_cpu_fn"};
+ struct ftrace_text_reservation *a = NULL, *b = NULL, *writer;
+ unsigned long ips[ARRAY_SIZE(names)];
+ u8 before[ARRAY_SIZE(names)][MCOUNT_INSN_SIZE], after[MCOUNT_INSN_SIZE];
+ unsigned int i;
+ int error = -ENOENT;
+ if (!reserve || !release) return error;
+ for (i = 0; i < ARRAY_SIZE(names); ++i) {
+  unsigned long address = ebpfos_ptview_symbol(names[i]);
+  ips[i] = address ? ebpfos_ptview_entry(address) : 0;
+  if (!ips[i]) return -ENOENT;
+  error = ebpfos_ptview_read_native(before[i], (void *)ips[i], sizeof(before[i]));
+  if (error) return error;
+ }
+ a = reserve(ips, ARRAY_SIZE(ips), true);
+ if (IS_ERR(a)) return PTR_ERR(a);
+ b = reserve(ips + 1, ARRAY_SIZE(ips) - 1, true);
+ if (IS_ERR(b)) {error = PTR_ERR(b);b = NULL;goto out;}
+ writer = reserve(ips, ARRAY_SIZE(ips), false);
+ if (!IS_ERR(writer)) {release(writer);error = -EUCLEAN;goto out;}
+ if (PTR_ERR(writer) != -EBUSY) {error = PTR_ERR(writer);goto out;}
+ release(a);a = NULL;
+ writer = reserve(ips, ARRAY_SIZE(ips), false);
+ if (!IS_ERR(writer)) {release(writer);error = -EUCLEAN;goto out;}
+ if (PTR_ERR(writer) != -EBUSY) {error = PTR_ERR(writer);goto out;}
+ {
+  struct kprobe probe = {.addr = (void *)ips[1]};
+  error = register_kprobe(&probe);
+  if (!error) {unregister_kprobe(&probe);error = -EUCLEAN;goto out;}
+  if (error != -EBUSY) goto out;
+ }
+ release(b);b = NULL;
+ writer = reserve(ips, ARRAY_SIZE(ips), false);
+ if (IS_ERR(writer)) {error = PTR_ERR(writer);goto out;}
+ release(writer);
+ for (i = 0; i < ARRAY_SIZE(ips); ++i) {
+  error = ebpfos_ptview_read_native(after, (void *)ips[i], sizeof(after));
+  if (error) goto out;
+  if (memcmp(before[i], after, sizeof(after))) {error = -EUCLEAN;goto out;}
+ }
+ error = 0;
+out:
+ release(b);release(a);return error;
+}
+#endif
 static int __init start(void)
 {
+#ifdef V_OPS_SHARED_TEXT_TEST
+ int error = shared_text_check();
+ if (error) {pr_err("shared text ownership failed: %d\n", error);return error;}
+ pr_info("shared text ownership passed\n");
+#endif
 #ifdef V_OPS_INITIALIZER_TABLE
 #ifdef V_OPS_PATCHABLE_HOLDER
  native_assignment = ebpfos_ptview_symbol("v_ops_assign");

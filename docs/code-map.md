@@ -2925,7 +2925,7 @@ All consumers can use GuestProcess for process lifetime control or guest() for s
 
 ## Kernel eBPFOS support
 
-Kbuild selects these objects through Kconfig and Makefile. function_entries.c owns entry publication, generations and retirement; views, rules, operations and deferred bindings resolve version choices; native interfaces and existing KOperations supply the staged machine boundary. Header files share contracts between these pieces. Generated KOperation headers are compiler outputs, not independent generators. The upstream verifier, x86 JIT and libbpf live in their normal kernel trees outside this inventory.
+Kbuild selects these objects through Kconfig and Makefile. function_entries.c owns entry publication, generations and retirement; views, rules, operations and deferred bindings resolve version choices; native interfaces and existing KOperations supply the staged machine boundary. Header files share contracts between these pieces. Generated KOperation headers are compiler outputs, not independent generators. The upstream verifier, x86 JIT and libbpf live in their normal kernel trees outside this inventory. Cold text ownership stays in [ftrace.c](../kernel/kernel/trace/ftrace.c) and [kprobes.c](../kernel/kernel/kprobes.c), with shared readers and exclusive writers declared by [ftrace.h](../kernel/include/linux/ftrace.h) and [kprobes.h](../kernel/include/linux/kprobes.h); it installs no invocation handler.
 
 <details>
 <summary>Modules</summary>
@@ -3170,7 +3170,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | object_side_fixture.c | [runtime/tests/object_side_fixture.c](../runtime/tests/object_side_fixture.c) | Test input for tests: object side fixture. |
 | operations_composition_check.c | [runtime/tests/operations_composition_check.c](../runtime/tests/operations_composition_check.c) | Implement operations composition check in tests. |
 | operations_entry_check.c | [runtime/tests/operations_entry_check.c](../runtime/tests/operations_entry_check.c) | Implement operations entry check in tests. |
-| operations_entry_fixture.c | [runtime/tests/operations_entry_fixture.c](../runtime/tests/operations_entry_fixture.c) | Source-built callback-holder controls, including integer unions, static flexible arrays and backed zero-length views; not Linux-source admissions. |
+| operations_entry_fixture.c | [runtime/tests/operations_entry_fixture.c](../runtime/tests/operations_entry_fixture.c) | Source-built callback-holder and cold shared-text ownership controls, including integer unions and flexible/zero-length views; not Linux-source admissions. |
 | operations_storage_fixture.h | [runtime/tests/operations_storage_fixture.h](../runtime/tests/operations_storage_fixture.h) | Shared callback-storage input with identical local ELF names in separate source units. |
 | operations_storage_left.c | [runtime/tests/operations_storage_left.c](../runtime/tests/operations_storage_left.c) | Instantiate the left storage fixture through the shared header. |
 | operations_storage_right.c | [runtime/tests/operations_storage_right.c](../runtime/tests/operations_storage_right.c) | Instantiate the right storage fixture through the shared header. |
@@ -3265,7 +3265,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_default_scope_compiler_kvm.py | [runtime/tests/test_default_scope_compiler_kvm.py](../runtime/tests/test_default_scope_compiler_kvm.py) | The production compiler selects E; native and BPF wait for the same producer. |
 | test_derived_source_obligations.py | [runtime/tests/test_derived_source_obligations.py](../runtime/tests/test_derived_source_obligations.py) | Check source graph, resource and scalar-user derivation, including renamed private writer copies. |
 | test_dynamic_epoch_kvm.py | [runtime/tests/test_dynamic_epoch_kvm.py](../runtime/tests/test_dynamic_epoch_kvm.py) | Dynamic live populations migrate through verified and native callbacks. |
-| test_entry_link_kvm.py | [runtime/tests/test_entry_link_kvm.py](../runtime/tests/test_entry_link_kvm.py) | Real BPF entry-link transactions; consumes source-built inputs in place. |
+| test_entry_link_kvm.py | [runtime/tests/test_entry_link_kvm.py](../runtime/tests/test_entry_link_kvm.py) | Real BPF entry-link transactions and focused tests of the existing cold shared/exclusive text-ownership implementation. |
 | test_enum_epoch_kvm.py | [runtime/tests/test_enum_epoch_kvm.py](../runtime/tests/test_enum_epoch_kvm.py) | BTF enum conversions execute in entry-link epochs, with a separate Native oracle. |
 | test_enum_migration.py | [runtime/tests/test_enum_migration.py](../runtime/tests/test_enum_migration.py) | Declared enum meanings translate by BTF values, with a current-value inverse. |
 | test_epoch_capture.py | [runtime/tests/test_epoch_capture.py](../runtime/tests/test_epoch_capture.py) | Snapshot data buffers must not overwrite live data or another undo log. |

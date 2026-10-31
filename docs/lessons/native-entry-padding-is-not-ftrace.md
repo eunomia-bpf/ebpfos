@@ -119,3 +119,13 @@ the ordinary mcount recording step restores the actual patchable entries
 without adding padding. Export-registration data is also not an executable
 caller; the MC reader now keeps those records separate from real instruction
 and stored-callback references. See the [Linux work holder PoC](../../experiments/v-linking/l9/linux-work-holders/analysis.md).
+
+The [October 31 shared-text ownership continuation](../../experiments/v-linking/l9/shared-text/analysis.md)
+separates retaining an original ftrace instruction from changing it. Independent
+preparations can share read ownership, while a journal which patches text still
+needs exclusive ownership. Releasing a reader must preserve ftrace disabling and
+kprobe exclusion until the last reader leaves. The existing ownership modules
+now carry that distinction; focused unit and real KVM controls exercise
+overlapping readers and original-byte preservation without adding patch space.
+This protects the requested instruction ranges, not every mutable byte of a
+copied code page, and does not establish queue-origin inheritance.

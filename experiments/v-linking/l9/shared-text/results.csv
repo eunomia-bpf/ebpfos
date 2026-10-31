@@ -1,0 +1,9 @@
+control,result,evidence
+Initial helper placement,compile failure; corrected,results/autobind-l9/shared-text/kernel-targeted-build.log
+Mixed shared readers and exclusive writers,pass,results/autobind-l9/shared-text/final-unit.log
+Partial preparation failure and existing tracing/probes,pass,results/autobind-l9/shared-text/final-unit.log
+Real cold ownership and last-reader release,pass,results/autobind-l9/shared-text/image-kvm/image/run/kernel.log.gz
+Original ftrace instruction bytes,unchanged,results/autobind-l9/shared-text/image-kvm/image/run/kernel.log.gz
+Scalar callback image and rollback,verified; pass,results/autobind-l9/shared-text/image-kvm/image/run/controller.stdout.gz
+Invalid and conflicting table publication,no workload; Native retained,results/autobind-l9/shared-text/image-kvm/image/run
+Legacy exclusive entry journal,trusted constructor; publish and restore pass,results/autobind-l9/shared-text/legacy-entry-kvm/dynamic/run/controller.stdout.gz
