@@ -5,8 +5,8 @@
   "kernel_image": "/workspaces/SECTION-inputs/native.bzImage",
   "native_object": "/workspaces/SECTION-inputs/native.o",
   "kernel_config": "/workspaces/SECTION-inputs/kernel.config",
-  "source_sections": "/workspaces/SECTION-inputs/source-sections-final.json",
-  "manifest": "/workspaces/SECTION-inputs/assembly-refreshed-manifest.json",
+  "source_sections": "/workspaces/SECTION-inputs/matched-source-sections.json",
+  "manifest": "/workspaces/SECTION-inputs/matched-complete-manifest.json",
   "placed_manifest": "/workspaces/SECTION-inputs/placed/manifest.json",
   "build": "/workspaces/SECTION-inputs/build",
   "export_driver": "/workspaces/SECTION-inputs/build/section-export/image_export",
@@ -280,17 +280,18 @@
   },
   "test_environment": {
     "EBPFOS_TEST_TOOLS": "/var/tmp/section-test-tools",
-    "SECTION_EXPORT_DRIVER": "/workspaces/aotall-inputs/drivers-detached-all/image_export"
+    "SECTION_EXPORT_DRIVER": "/workspaces/SECTION-inputs/build/section-export/image_export",
+    "SECTION_SOURCE_COMPILER": "/workspaces/SECTION-inputs/source-refresh-compiler/census-unit"
   },
   "test_runner": "pytest 9.2.0 with pytest-xdist 3.8.0 in a temporary environment; repository test selection is unchanged.",
   "native_ir": [
-    "/workspaces/SECTION-inputs/native-opt.bc",
-    "/workspaces/SECTION-inputs/native-units/arch/x86/boot/startup/gdt_idt.pi.bc",
-    "/workspaces/SECTION-inputs/native-units/arch/x86/boot/startup/map_kernel.pi.bc"
+    "/workspaces/SECTION-inputs/matched-native-opt.bc",
+    "/workspaces/SECTION-inputs/matched-native-units/arch/x86/boot/startup/gdt_idt.pi.bc",
+    "/workspaces/SECTION-inputs/matched-native-units/arch/x86/boot/startup/map_kernel.pi.bc"
   ],
   "legacy_ir_sections": "/workspaces/aotbisect-inputs/source-sections.json",
-  "section_map": "Configured native LLVM definitions override the older census section map; that map is retained only for definitions eliminated from native IR.",
-  "boot_config": "/workspaces/SECTION-inputs/boot.json",
+  "section_map": "Original matching configured LLVM definitions are authoritative; derived helper records permit the final actual-caller section join.",
+  "boot_config": "/workspaces/SECTION-inputs/boot-refreshed.json",
   "refreshed_backend": "/workspaces/compile2-inputs/native-word-memory-codegen",
   "refreshed_prepared": "/workspaces/SECTION-inputs/reemitted",
   "refreshed_backend_identity": "LLVM BPF 18.1.3 with native ABI, native call-clobber and scalar unaligned word-memory patches; see experiments/p-compiler/c5-word-memory/config.json.",
@@ -684,7 +685,7 @@
     "published_preparation_modules": "results/section/published-image-input-modules.json",
     "published_preparation_sources": "results/section/published-image-input-modules.tar.gz"
   },
-  "current_status": "Matching source compilation and AOT packaging completed successfully. Published compiler/pool preparation is active. Full KVM export, matching full link and paired boot remain pending; the existing guest memory check must permit the next launch.",
+  "current_status": "Complete: matching full configured native/AOT link has no new modpost section mismatch; real paired KVM boots and BusyBox outputs match. Final PoC report: experiments/aot/section/analysis.md.",
   "compiler_binding_integration": {
     "published_change": "71a2b57d61e3277ec075f3725ddf8c68047359c1",
     "compiler_snapshot": "Existing /workspaces/asm-inputs/build/bpf-codegen, copied into the existing SECTION compiler directory. Shared build, no clean commit identity claimed.",
@@ -795,7 +796,17 @@
     "compiler_cache_diagnostics": "results/section/completed-compiler-cache-diagnostics.tar.gz",
     "compiler_cache_status": "Completed source-stage cache and old unlowered/backend-object scratch retired. Current lowered inputs, compiler logs, fresh AOT load/program inputs, original LLVM and all raw KVM results remain retained.",
     "package_result": "Completed successfully; actual terminal packaging class prepared.",
-    "bindings_log": "results/section/matched-source-bindings.log"
+    "bindings_log": "results/section/matched-source-bindings.log",
+    "pool_result": "Completed; final export plan and pools published.",
+    "export_result": "Completed successfully without transport failures.",
+    "export_log": "results/section/matched-source-export.log",
+    "export_raw": "results/section/matched-source-export",
+    "export_manifest": "/workspaces/SECTION-inputs/matched-source-exports/manifest.json",
+    "final_link": "results/section/full-link-matched.log",
+    "final_boot": "results/section/full-boot-matched",
+    "native_build": "#280",
+    "aot_build": "#281",
+    "report": "experiments/aot/section/analysis.md"
   },
   "derived_helper_sections": {
     "cause": "Per-load helper inheritance was collected as original source placement, bypassing the final caller join when another load supplies a permanent caller.",
@@ -810,5 +821,16 @@
     "private_packager_command": "results/section/derived-helper-census-command.json",
     "private_packager_build": "results/section/derived-helper-census-build-final.log",
     "limits": "The focused guest exports separately packaged init/ref callers and their helper, then links and executes both callers against native. Matching full configured export/link/boot remain pending."
+  },
+  "aot_image": "/workspaces/SECTION-inputs/aot.bzImage",
+  "final_validation": {
+    "section_mismatch": "No modpost section mismatch in matching native or AOT link logs.",
+    "native_image": "/workspaces/SECTION-inputs/native.bzImage",
+    "aot_image": "/workspaces/SECTION-inputs/aot.bzImage",
+    "comparison": "results/section/full-boot-matched/comparison.csv",
+    "result": "BusyBox stdout matches, stderr empty, launch/workload statuses successful in both real KVM arms.",
+    "guest_cpus": 4,
+    "guest_memory_mib": 2048,
+    "limits": "Finite workload, mixed verified/trusted/native tiers, no coverage measurement; native/AOT objtool advisories retained."
   }
 }
