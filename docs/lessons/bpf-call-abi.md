@@ -167,6 +167,12 @@ void arguments and keep it out of fixed tracing adapters. The
 [call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
 records actual before/after KVM rejection controls and native/component/callx
 execution; unsafe register-read bodies never execute.
+The 2026-10-31 empty-union recurrence was in the compiler matcher: libbpf's
+`btf_is_struct` excludes unions, whereas the kernel's `btf_type_is_struct`
+includes them. Keep empty unions in the same NO_CLASS argument/result path,
+with their original logical prototype and no invented register. The existing
+[empty-union check](../../experiments/verifier-call-boundary/analysis.md#empty-union-argument-and-result-abi-2026-10-31)
+retains the compiler counterexample and native/component/callx evidence.
 
 Central run `20261031T0538Z` exposes the same declaration drift in extracted
 kernel-function harnesses. Include the actual native ABI predicate through

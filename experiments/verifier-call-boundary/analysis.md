@@ -2113,6 +2113,81 @@ component and callx execution passes for register and stack placements; the
 single call-boundary task remains open.
 
 
+## Empty union argument and result ABI (2026-10-31)
+
+Question: does a GNU C empty union retain its original logical C/BTF type
+without consuming a native argument slot or a return register?
+
+Setup: the existing native ABI function fixture now includes an empty union
+argument followed by a scalar, an empty union result with an observable
+ordinary output pointer, and an empty union between a stack scalar prefix and
+a final scalar. The checked function bodies perform ordinary arithmetic and
+output stores. Native, direct component and field-callx callers invoke their
+original C prototypes; zero native fallback bodies detect publication and
+restoration, not same-source equivalence. The image and complete producer are
+unchanged from the preceding typed-bitfield check: Linux 7.1.8+ #45, kernel
+`487cf901627410e0d97d22757706765b2d09b62e`, image SHA256
+`04c6ecc67f6d6c1c54f2df3f9cfc30ed06f3c93a8ea9e6c49ca815539b7bd44b`,
+producer SHA256
+`088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857`.
+The retained Native BTF encoder is used for the fixture module. Inputs remain
+under `/workspaces/VERIFIER-inputs/build/empty-union-inputs` and raw output is
+under `results/verifier-empty-union`.
+
+The shared compiler word matcher now recognizes a genuinely empty union as
+having no occupied word. The existing value matcher ignores that logical
+argument just as it already ignores empty structs, and the record-result
+matcher accepts its physical void result. The zero-byte union must have no
+members and no unknown type/declaration contracts. Extra physical argument
+words and invented scalar results still fail. Nonempty unions use their
+existing INTEGER proof. The kernel ABI classifier already treats structures
+and unions alike; its entry/call/return rules and the JIT need no change here.
+The original empty union remains in logical BTF; no signature adapter or
+runtime instruction is added.
+
+| Check | Result | Evidence relative to `results/verifier-empty-union` |
+| --- | --- | --- |
+| Valid baseline control | rejects the first empty-union result assertion after empty-struct controls | `unit-before-valid.log` |
+| Final existing compiler control | pass, including extra-word, scalar-result and unknown-contract negatives | `unit-final.log` |
+| First guest fixture | stops before the new cases because the target array omitted their entries | `kvm.log`, `checked/native-entry-stack/rc.gz` |
+| Final Native/component/callx function check | pass; empty-union entry and callers normally verified, correct outputs | `kvm-final.log`, `matched/native-entry-stack/results.csv.gz` |
+| Existing ABI and context guest controls | pass | `matched/native-entry-stack/controls.csv.gz` and context outputs |
+
+The initial `unit-before.log` used an unsuitable negative attribute test and
+stopped in the empty-struct control, before the union assertion. It is not the
+valid baseline counterexample. `unit-before-valid.log` replaces that test
+with an extra physical argument word and reaches the original empty-union
+refusal. Neither baseline executes every newly added negative. `unit.log`
+precedes the final unknown-contract assertion; `unit-final.log` includes it.
+No new host or KVM test item is added. The first guest stops with driver return
+7 before reaching any new empty-union row: the fixture target array lacked
+the newly listed roots. The corrected target array now has a compile-time
+length assertion against the roots. Only the final guest can establish the
+new execution claims.
+
+The field-callx variadic investigation made no product change. A field load
+retains only a FUNC_PROTO, while the actual provider FUNC owns its proved
+anonymous-tail contract. A caller-side type annotation cannot supply that
+missing provider proof. The existing normal rejection and trusted execution
+remain explicit; no tail permission or provider identity is invented from
+matching prototypes.
+
+Limits: this step covers GNU C zero-byte unions, their ordinary typed
+arguments/results and focused execution routes. It does not add C++ object
+ABI, nonempty SSE/x87 or pointer-union rules, general padding/field-definedness,
+non-byte scalar precision, pointer ownership/lifetime, variadic field-provider
+contracts or full native caller-context derivation. Existing original-source,
+BTF and Native body correspondence remain premises. No kernel/verifier/JIT
+check is relaxed, no new pipeline/module/check/wrapper/gate/budget is added,
+and no full suite, measurement, ranking, coverage, census, audit, readback,
+formal theorem or F8 progress is claimed.
+
+Conclusion: the compiler preserves the empty union's logical prototype and
+its existing native NO_CLASS placement. Focused Native/component/callx execution
+passes with normal entry and caller verification. The single call-boundary
+task remains open.
+
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

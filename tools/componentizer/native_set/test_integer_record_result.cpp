@@ -122,5 +122,32 @@ int main() {
     if(expected)assert(occupied[0].bits==(mode==8?40:32)&&!occupied[0].pointer&&!occupied[1].bits);
     btf__free(types);
   }
+  // Empty C aggregates carry logical type identity but no physical word.
+  for(unsigned kind=0;kind<2;kind++) {
+    auto *types=btf__new_empty();
+    int word=btf__add_int(types,"word",8,0);
+    int empty=kind?btf__add_union(types,"empty",0):btf__add_struct(types,"empty",0);
+    assert(ebpfos::native_set::nativeRecordResult(types,llvm::Type::getVoidTy(context),empty));
+    assert(!ebpfos::native_set::nativeRecordResult(types,llvm::Type::getInt64Ty(context),empty));
+    int proto=btf__add_func_proto(types,empty);
+    assert(!btf__add_func_param(types,"ignored",empty));
+    assert(!btf__add_func_param(types,"value",word));
+    llvm::Module module("empty aggregate ABI",context);
+    auto *function=llvm::Function::Create(llvm::FunctionType::get(llvm::Type::getVoidTy(context),
+        {llvm::Type::getInt64Ty(context)},false),llvm::GlobalValue::ExternalLinkage,"empty",module);
+    auto scalar=[&](llvm::Type *type,unsigned id){return id==unsigned(word)&&type->isIntegerTy(64);};
+    auto storage=[](llvm::Type *,unsigned){return false;};
+    assert(ebpfos::native_set::nativeValueABI(*function,types,btf__type_by_id(types,proto),scalar,storage));
+    auto *extra=llvm::Function::Create(llvm::FunctionType::get(llvm::Type::getVoidTy(context),
+        {llvm::Type::getInt64Ty(context),llvm::Type::getInt64Ty(context)},false),
+        llvm::GlobalValue::ExternalLinkage,"extra",module);
+    assert(!ebpfos::native_set::nativeValueABI(*extra,types,btf__type_by_id(types,proto),scalar,storage));
+    if(kind) {
+      assert(btf__add_decl_tag(types,"record:protected",empty,-1)>0);
+      assert(!ebpfos::native_set::nativeRecordResult(types,llvm::Type::getVoidTy(context),empty));
+      assert(!ebpfos::native_set::nativeValueABI(*function,types,btf__type_by_id(types,proto),scalar,storage));
+    }
+    btf__free(types);
+  }
   std::puts("integer_record_result_controls_pass");
 }

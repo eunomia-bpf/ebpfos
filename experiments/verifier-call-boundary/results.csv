@@ -166,3 +166,8 @@ integer_bitfields_intermediate_observation,corrected,results/verifier-bitfield-a
 integer_bitfields_observation_diagnostic,reproduced,results/verifier-bitfield-abi/oracle-kernel-flags.log
 integer_bitfields_execution,pass,results/verifier-bitfield-abi/kvm-checked.log
 integer_bitfields_controls,pass,results/verifier-bitfield-abi/checked/native-entry-stack/controls.csv.gz
+empty_unions_baseline,counterexample,results/verifier-empty-union/unit-before-valid.log
+empty_unions_units,pass,results/verifier-empty-union/unit-final.log
+empty_unions_intermediate_fixture,corrected,results/verifier-empty-union/kvm.log
+empty_unions_execution,pass,results/verifier-empty-union/kvm-final.log
+empty_unions_controls,pass,results/verifier-empty-union/matched/native-entry-stack/controls.csv.gz

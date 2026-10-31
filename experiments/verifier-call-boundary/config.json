@@ -565,5 +565,20 @@
     "implementation": "existing recursive INTEGER proof and word projection use declared bitfield intervals; typed logical records only, reduced-scalar bridge unchanged",
     "limits": "packed nesting host-only; no mixed pointer/bitfield or field-definedness expansion",
     "pahole": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole"
+  },
+  "empty_unions": {
+    "kernel_commit": "487cf901627410e0d97d22757706765b2d09b62e",
+    "kernel_release": "Linux 7.1.8+ #45",
+    "kernel_image_sha256": "04c6ecc67f6d6c1c54f2df3f9cfc30ed06f3c93a8ea9e6c49ca815539b7bd44b",
+    "codegen_sha256": "088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857",
+    "raw": "results/verifier-empty-union",
+    "inputs": "/workspaces/VERIFIER-inputs/build/empty-union-inputs",
+    "baseline": "unit-before-valid.log; first empty-union result assertion only",
+    "unit": "unit-final.log",
+    "kvm": "pass: kvm-final.log",
+    "implementation": "empty-union words and arguments share existing empty-record NO_CLASS ABI; logical empty-union result accepts physical void",
+    "limits": "no provider inference for variadic field callx; no nonempty union rule expansion",
+    "pahole": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+    "intermediate": "kvm.log: fixture target list omitted new rows, guest driver rc7 before new cases"
   }
 }

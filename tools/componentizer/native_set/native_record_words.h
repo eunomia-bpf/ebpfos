@@ -28,6 +28,9 @@ inline bool nativeRecordWords(const btf *bt,unsigned id,unsigned offset,
    if(!nativeRecordWords(bt,a->type,offset+i*size*8,words,depth+1))return false;
   return true;
  }
+ // GNU C empty unions, like empty structs, occupy no native word.
+ if(btf_is_union(t) && !t->size)
+  return !btf_vlen(t) && !component_link::scalarRecordTypeTags(bt,id);
  bool bitfields=false;
  if(btf_is_struct(t))for(unsigned i=0;i<btf_vlen(t);i++)
   bitfields|=btf_member_bitfield_size(t,i)!=0;
@@ -60,7 +63,7 @@ inline bool nativeWordMatches(llvm::Type *type,const NativeWord &word) {
 }
 inline bool nativeRecordResult(const btf *bt,llvm::Type *physical,unsigned id) {
  auto *t=component_link::scalarRecordType(bt,id);
- if(!t || (!btf_is_struct(t) && !(btf_is_int(t) && t->size==16)) || t->size>16)return false;
+ if(!t || (!btf_is_struct(t) && !(btf_is_union(t) && !t->size) && !(btf_is_int(t) && t->size==16)) || t->size>16)return false;
  std::array<NativeWord,2> fields{};if(!nativeRecordWords(bt,id,0,fields))return false;
  std::vector<NativeWord> used;for(auto &w:fields)if(w.bits)used.push_back(w);
  if(used.empty())return physical->isVoidTy();

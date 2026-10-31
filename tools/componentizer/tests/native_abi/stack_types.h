@@ -4,6 +4,7 @@
 #include "types.h"
 typedef unsigned __int128 abi_u128;
 struct abi_empty {};
+union abi_empty_union {};
 struct abi_record3 {unsigned char bytes[3];};
 struct abi_record4 {unsigned char bytes[4];};
 struct abi_record11 {unsigned char bytes[11];};
@@ -73,6 +74,9 @@ word compiled_named32_forward(int x __attribute__((btf_decl_tag("arg:max:4294967
 word compiled_va_narrow(word,...);
 word compiled_va_narrow_stack(word,word,word,word,word,word,word,word,...);
 word compiled_va_stack(word,word,word,word,word,word,word,word,...);
+word compiled_empty_union_argument(union abi_empty_union,word);
+union abi_empty_union compiled_empty_union_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word);
+word compiled_empty_union_stack(word,word,word,word,word,word,word,union abi_empty_union,word);
 word compiled_empty_argument(struct abi_empty,word);
 struct abi_empty compiled_empty_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word);
 abi_u128 compiled_int128(abi_u128,abi_u128);
@@ -97,6 +101,9 @@ struct stack_operations {
  __typeof__(compiled_va_stack) *va_stack;
  __typeof__(compiled_va_narrow) *va_narrow;
  __typeof__(compiled_va_narrow_stack) *va_narrow_stack;
+ __typeof__(compiled_empty_union_argument) *empty_union_argument;
+ __typeof__(compiled_empty_union_result) *empty_union_result;
+ __typeof__(compiled_empty_union_stack) *empty_union_stack;
  __typeof__(compiled_empty_argument) *empty_argument;
  __typeof__(compiled_empty_result) *empty_result;
  __typeof__(compiled_int128) *int128;

@@ -54,6 +54,9 @@ extern word compiled_pair_stack(word,word,word,word,word,word,word,struct abi_pa
 extern word compiled_int128_stack(word,word,word,word,word,word,word,abi_u128) __ksym;
 extern word compiled_aligned_stack(word,word,word,word,word,word,word,struct abi_aligned_pair) __ksym;
 extern abi_u128 compiled_int128(abi_u128,abi_u128) __ksym;
+extern word compiled_empty_union_argument(union abi_empty_union,word) __ksym;
+extern union abi_empty_union compiled_empty_union_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word) __ksym;
+extern word compiled_empty_union_stack(word,word,word,word,word,word,word,union abi_empty_union,word) __ksym;
 extern word compiled_empty_argument(struct abi_empty,word) __ksym;
 extern struct abi_empty compiled_empty_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word) __ksym;
 extern word compiled7(word,word,word,word,word,word,word) __ksym;
@@ -77,6 +80,11 @@ __attribute__((noinline)) word compiled_int128_stack(word a,word b,word c,word d
 __attribute__((noinline)) word compiled_aligned_stack(word a,word b,word c,word d,word e,word f,word g,struct abi_aligned_pair v)
 {return a*3+b*5+c*7+d*11+e*13+f*17+g*19+v.lo*23+v.hi*29;}
 __attribute__((noinline)) abi_u128 compiled_int128(abi_u128 a,abi_u128 b) {return a^(b<<7)^(b>>61);}
+__attribute__((noinline)) word compiled_empty_union_argument(union abi_empty_union empty,word x) {return x*7+11;}
+__attribute__((noinline)) union abi_empty_union compiled_empty_union_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word x)
+{*out=x*7+11;return (union abi_empty_union){};}
+__attribute__((noinline)) word compiled_empty_union_stack(word a,word b,word c,word d,word e,word f,word g,union abi_empty_union empty,word last)
+{return a*3+b*5+c*7+d*11+e*13+f*17+g*19+last*23;}
 __attribute__((noinline)) word compiled_empty_argument(struct abi_empty empty,word x) {return x*7+11;}
 __attribute__((noinline)) struct abi_empty compiled_empty_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word x)
 {*out=x*7+11;return (struct abi_empty){};}
@@ -229,6 +237,9 @@ extern const struct stack_operations *stack_operations_get(void) __ksym;
 #define compiled_int128_stack(...) STACK_CALL(int128_stack,__VA_ARGS__)
 #define compiled_aligned_stack(...) STACK_CALL(aligned_stack,__VA_ARGS__)
 #define compiled_int128(...) STACK_CALL(int128,__VA_ARGS__)
+#define compiled_empty_union_argument(...) STACK_CALL(empty_union_argument,__VA_ARGS__)
+#define compiled_empty_union_result(...) STACK_CALL(empty_union_result,__VA_ARGS__)
+#define compiled_empty_union_stack(...) STACK_CALL(empty_union_stack,__VA_ARGS__)
 #define compiled_empty_argument(...) STACK_CALL(empty_argument,__VA_ARGS__)
 #define compiled_empty_result(...) STACK_CALL(empty_result,__VA_ARGS__)
 #define compiled7(...) STACK_CALL(seven,__VA_ARGS__)
@@ -545,6 +556,18 @@ SEC(P_STACK_SECTION) int variadic_gp(void *ctx) {
 SEC(P_STACK_SECTION) int variadic_stack(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);
  return fixture_result(state,compiled_va_stack(x,x+1,x+2,x+3,x+4,x+5,x+6,x+7,x+8,x+9,x+10));
+}
+SEC(P_STACK_SECTION) int empty_union_argument(void *ctx) {
+ struct fixture_context *state=ctx;
+ return fixture_result(state,compiled_empty_union_argument((union abi_empty_union){},fixture_input(state)));
+}
+SEC(P_STACK_SECTION) int empty_union_result(void *ctx) {
+ struct fixture_context *state=ctx;word value=0;
+ compiled_empty_union_result(&value,fixture_input(state));return fixture_result(state,value);
+}
+SEC(P_STACK_SECTION) int empty_union_stack(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ return fixture_result(state,compiled_empty_union_stack(x,x+1,x+2,x+3,x+4,x+5,x+6,(union abi_empty_union){},x+7));
 }
 SEC(P_STACK_SECTION) int empty_argument(void *ctx) {
  struct fixture_context *state=ctx;

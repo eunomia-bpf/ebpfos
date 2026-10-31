@@ -30,7 +30,7 @@ inline bool nativeValueABI(llvm::Function &function, const btf *types,
     unsigned id = btf_params(prototype)[logical].type;
     auto *type = component_link::scalarRecordType(types, id);
     if (!type)return false;
-    if(btf_is_struct(type) && !type->size) {
+    if((btf_is_struct(type) || btf_is_union(type)) && !type->size) {
       std::array<NativeWord,2> occupied{};
       if(!nativeRecordWords(types,id,0,occupied) || occupied[0].bits || occupied[1].bits)return false;
       continue;
