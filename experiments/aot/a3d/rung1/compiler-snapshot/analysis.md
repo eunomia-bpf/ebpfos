@@ -2,7 +2,7 @@
 
 ## Question
 
-Can the shared compiler snapshot retain its build assets, repair older incomplete caches and supply the published source repairs to the matching ladder inputs?
+Can the shared compiler snapshot retain its build assets, repair older incomplete caches and supply published source repairs and target-image KOperation binding to the ladder inputs?
 
 ## Setup
 
@@ -16,6 +16,27 @@ The rebuilt producer uses the installed LLVM SDK and the pinned upstream LLVM BP
 
 The existing source KVM tests use the saved matching native32 Linux 7.1.8 image, the production image exporter and the rebuilt compiler. The guest's retained source includes the dynamic native-callee storage repair and earlier recorded changes; it is not a clean pinned kernel tree. The optional-global and optional-function-address guards compile, pass through the actual upstream verifier/JIT and export, link into their native objects, and execute with matching native results. The IRQ fixture retains its original instructions and exports in its original init section.
 
+The later published compiler change `71a2b57d61` moves target-image
+KOperation binding into LLVM before BPF instruction selection. The earlier
+frozen backend fails the existing binding unit with
+`unsupported codegen argument: --koperation-bindings=...`. This is a producer
+interface mismatch, not a native-function exception. IMAGE builds the existing
+upstream target from that committed snapshot and retains it in the separate
+`compiler-20261031-koperations` profile. All frontend modules, AOT helpers and
+libbpf remain the tested `75a1683bcb` artifacts. The composite identity is
+explicit in `config.json`; the earlier profile is unchanged.
+
+The focused binding unit checks target BTF IDs and declared payload fields,
+keeps an ordinary scalar literal unchanged and retains malformed-codec
+failure. The production preparation API uses the new backend to regenerate
+BPF from retained LLVM. The execution control obtains BTF from the existing
+compiler test guest, then runs its upstream JIT/export and replaces the native
+fixture body before comparing native and AOT results. An initial attempt with
+the minimal rung's saved BTF stopped before boot because it lacks the fixture's
+`tzcnt64` operation. That result is retained and carries no execution credit.
+The compiler guest is a separate prepared Linux image, not a replacement for
+the minimal rung oracle.
+
 ## Results
 
 | Check | Result | Raw output |
@@ -27,6 +48,10 @@ The existing source KVM tests use the saved matching native32 Linux 7.1.8 image,
 | Optional native import guards in KVM | Actual source/JIT export, link and native/JIT execution pass | `results/rung1-minimal/source-snapshot-focused-kvm/weak-global`, `weak-function` |
 | Original IRQ instructions in KVM | Actual source/JIT export passes and retains the init section | `results/rung1-minimal/source-snapshot-focused-kvm/native-irq-region` |
 | Refreshed early PIC source and actual AOT boot | Shared compile/package/JIT export, normal Kbuild and both output streams pass | `results/rung1-minimal/refreshed-startup-aot-kvm` |
+| Earlier backend with published target-binding API | Host unit fails on unsupported backend argument | `results/rung1-minimal/koperation-producer-before-unit.log` |
+| Target-binding backend from committed source | Build and binding unit pass | `results/rung1-minimal/koperation-producer-build.log`, `koperation-producer-unit.log` |
+| Minimal saved BTF fixture prerequisite | Stops before boot: fixture operation absent; no execution claim | `results/rung1-minimal/koperation-producer-kvm.log` |
+| Composite producer target binding in KVM | Trusted JIT export, native-object replacement and native/AOT scalar results pass | `results/rung1-minimal/koperation-producer-compatible-kvm` |
 
 The refreshed producer also passes a real kernel startup control. Every
 captured non-LTO early PIC source module is compiled, packaged and JIT-exported
@@ -40,10 +65,10 @@ source image remains pending.
 
 ## Limits
 
-The KVM controls cover the observed source classes. Optional-function coverage is limited to its absent-address guard. The privileged IRQ fixture is emitted and exported but is not executed in userspace. Trusted-tier output has no verifier safety proof.
+The KVM controls cover the observed source classes. Optional-function coverage is limited to its absent-address guard. The privileged IRQ fixture is emitted and exported but is not executed in userspace. Trusted-tier output has no verifier safety proof. The operation-binding execution control is trusted: ordinary verification returns `-22`, followed by successful privileged JIT export. It checks a fixed scalar operation and unchanged literal; other payload layouts have object-level controls. It does not establish a complete minimal-rung boot.
 
-The supplied future rung recipes now name this frozen producer; older control receipts retain their original compiler. No completed source compilation or measurement result is reassigned. Complete source compilation and build-time verification remain with MEASURE. The complete matching rung 1 export, AOT link and native/AOT boot comparison are still pending; these focused controls do not finish the rung.
+The supplied future rung recipes now name the composite producer with the new binding-capable backend; older control receipts retain their original compiler. The tested preparation API comes from committed `71a2b57d61`; later uncommitted constant-pool compiler changes are outside this result and require their own producer integration. No completed source compilation or measurement result is reassigned. Complete source compilation and build-time verification remain with MEASURE. The complete matching rung 1 export, AOT link and native/AOT boot comparison are still pending; these focused controls do not finish the rung.
 
 ## Conclusion
 
-The shared snapshot retains the compiler's build assets and can repair an older incomplete cache without replacing retained source. The resulting producer builds and passes focused source/JIT KVM controls. The supplied ladder inputs can use the already published repairs through the existing pipeline.
+The shared snapshot retains the compiler's build assets and can repair an older incomplete cache without replacing retained source. The resulting producer builds and passes focused source/JIT KVM controls. The supplied ladder inputs can use the already published repairs through the existing pipeline. Target-image KOperation binding is now available in the frozen backend and passes native/AOT KVM execution without a Python instruction editor.

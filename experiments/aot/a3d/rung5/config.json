@@ -82,7 +82,7 @@
   "source_ir": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/linked-ir.bc",
   "source_modules": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/source-modules.json",
   "kernel_config": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/kernel.config",
-  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031",
+  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-koperations",
   "census": "/var/tmp/IMAGE/isolation-dynamic-matched-compiled",
   "source_recipe": "experiments/measure/ladder/supplied-inputs.json",
   "scope": "Native BPF functional control reuses the matching isolation capture because its resolved configuration already enables BPF; no separate compilation, image, or AOT5 claim.",

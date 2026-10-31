@@ -10,3 +10,8 @@ original IRQ source KVM,pass: original instructions and init section exported,re
 refreshed early PIC source JIT export,pass: complete captured non-LTO source class,results/rung1-minimal/refreshed-startup-export-kvm
 refreshed startup retained-object link,pass: normal Kbuild with matching native32 input,results/rung1-minimal/refreshed-startup-persistent-build-status.json
 refreshed startup native AOT boot,pass: BusyBox and virtio match on both streams,results/rung1-minimal/refreshed-startup-aot-kvm/comparison.csv
+old backend target binding,failed: unsupported backend argument; no function verdict,results/rung1-minimal/koperation-producer-before-unit.log
+target-binding backend build,pass: upstream target built from committed 71a,results/rung1-minimal/koperation-producer-build.log
+target-binding unit,pass: IDs and payload codecs bound before BPF emission,results/rung1-minimal/koperation-producer-unit.log
+minimal BTF fixture prerequisite,stopped before boot: operation absent; no execution claim,results/rung1-minimal/koperation-producer-kvm.log
+composite producer binding KVM,pass: trusted JIT export and linked native/AOT scalar results,results/rung1-minimal/koperation-producer-compatible-kvm

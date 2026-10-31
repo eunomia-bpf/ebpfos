@@ -31,5 +31,29 @@
     "kvm": "results/rung1-minimal/refreshed-startup-aot-kvm",
     "boot_status": "results/rung1-minimal/refreshed-startup-persistent-boot-status.json",
     "scope": "Complete captured non-LTO early PIC source class refreshed with the new producer; earlier same-native32 dispatcher companions retain their original producer. Focused control only, not complete configured AOT image."
+  },
+  "binding_refresh": {
+    "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-koperations",
+    "frontend_source_revision": "75a1683bcb4655f59545630919b5336064022bdb",
+    "aot_helpers_source_revision": "75a1683bcb4655f59545630919b5336064022bdb",
+    "backend_source_revision": "71a2b57d61e3277ec075f3725ddf8c68047359c1",
+    "backend_sha256": "a6c281156d6e76851797d9508977af63b1470a0517c8d792a095be328d0dd399",
+    "backend_build": "results/rung1-minimal/koperation-producer-build.log",
+    "build_inputs": "results/rung1-minimal/koperation-producer-build-inputs.json",
+    "old_producer_unit": "results/rung1-minimal/koperation-producer-before-unit.log",
+    "unit": "results/rung1-minimal/koperation-producer-unit.log",
+    "minimal_btf_control": "results/rung1-minimal/koperation-producer-kvm.log",
+    "minimal_btf_control_note": "Stopped before QEMU: saved native32 BTF does not expose the tzcnt64 fixture operation. No guest execution or function refusal is claimed.",
+    "guest_image": "/workspaces/asm-inputs/transport/alignstack.bzImage",
+    "guest_identity": "Existing compiler Linux 7.1.8+ #10 retained prepared guest, not the minimal rung oracle.",
+    "raw_kvm": "results/rung1-minimal/koperation-producer-compatible-kvm",
+    "kvm_log": "results/rung1-minimal/koperation-producer-compatible-kvm.log",
+    "kvm_status": "results/rung1-minimal/koperation-producer-compatible-kvm-status.json",
+    "scope": "Backend compatibility integration for target KOperation binding. Existing frontends and AOT helpers remain frozen from 75a; older profiles and startup images are unchanged. Complete configured source compilation and verification remain with MEASURE.",
+    "verdict": "pass: target BTF binding, trusted JIT export and native/AOT fixture execution",
+    "verified_error": -22,
+    "tier": "trusted",
+    "test": "tools/aot/test_bind_koperations.py::test_rebound_operation_exports_and_executes",
+    "test_source_note": "Committed 71a tools imported from the frozen source snapshot, with existing pytest/guest harness and frozen 75a census helper; not concurrent draft constant-pool changes."
   }
 }
