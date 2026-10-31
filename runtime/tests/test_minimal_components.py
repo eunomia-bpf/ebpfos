@@ -160,8 +160,13 @@ def test_minimal_partition_and_single_component_object(tmp_path):
     assert joined['replaceable'] and not joined['unbound_entries']
     assert [{k:t[k] for k in ('symbol','type','path')} for t in joined['operations_tables']] == [
         dict(symbol='rt_min_operations',type='rt_min_table',path='')]
-    assert [{k:b[k] for k in ('table','slot','function')} for b in joined['bindings']] == [dict(table='rt_min_operations',slot='first',function='rt_min_a')]
-    assert [{k:b[k] for k in ('table','slot','function')} for b in peer['bindings']] == [dict(table='rt_min_operations',slot='second',function='rt_min_b')]
+    # Binding metadata is extensible; retain the concrete field coordinates
+    # alongside the source method and table identities.
+    binding_fields = ('table', 'slot', 'function', 'bit_offset')
+    assert [{k:b[k] for k in binding_fields} for b in joined['bindings']] == [
+        dict(table='rt_min_operations',slot='first',function='rt_min_a',bit_offset=0)]
+    assert [{k:b[k] for k in binding_fields} for b in peer['bindings']] == [
+        dict(table='rt_min_operations',slot='second',function='rt_min_b',bit_offset=64)]
     assert any(name.endswith(':rt_min_inline') for name in joined['source_functions'])
     assert separate['members'] == separate['entry_points'] == ['rt_min_c']
     assert separate['replaceable']

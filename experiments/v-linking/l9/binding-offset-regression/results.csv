@@ -1,0 +1,4 @@
+control,result,evidence
+Operator single-test command,pass,results/autobind-l9/central-binding-offset/reported-unit.log
+Retained scoped-reader unit,pass,results/autobind-l9/central-binding-offset/focused-unit.log
+Source dispatch namespace peer and rollback,pass; trusted tier,results/autobind-l9/central-binding-offset/dispatch-kvm/source_dispatch
