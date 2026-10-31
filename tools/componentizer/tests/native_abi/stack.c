@@ -15,6 +15,8 @@ long __x64_sys_getpgid(const struct pt_regs *regs)
 #ifdef P_STACK_IMPORTS
 extern word compiled_va_unused(word,...) __ksym;
 extern word compiled_va_gp(word,...) __ksym;
+extern word compiled_named32(int,unsigned,int,unsigned,int,unsigned,int,unsigned) __ksym;
+extern word compiled_named32_forward(int) __ksym;
 extern word compiled_va_narrow(word,...) __ksym;
 extern word compiled_va_narrow_stack(word,word,word,word,word,word,word,word,...) __ksym;
 extern word compiled_va_stack(word,word,word,word,word,word,word,word,...) __ksym;
@@ -61,6 +63,11 @@ __attribute__((noinline)) word compiled_va_narrow_stack(word a,word b,word c,wor
  int i=va_arg(args,int);unsigned j=va_arg(args,unsigned);word k=va_arg(args,word);
  va_end(args);return a*3+b*5+c*7+d*11+e*13+f*17+g*19+h*23+(word)(long)i*29+(word)j*31+k*37;
 }
+extern word native_word32_echo(int) __ksym;
+__attribute__((noinline)) word compiled_named32(int a,unsigned b,int c,unsigned d,int e,unsigned f,int g,unsigned h) {
+ return (word)(long)a*3+(word)b*5+(word)(long)c*7+(word)d*11+(word)(long)e*13+(word)f*17+(word)(long)g*19+(word)h*23;
+}
+__attribute__((noinline)) word compiled_named32_forward(int x) {return native_word32_echo(x);}
 __attribute__((noinline)) word compiled_va_gp(word x,...) {
  va_list args;va_start(args,x);
  word a=va_arg(args,word),b=va_arg(args,word),c=va_arg(args,word);
@@ -128,6 +135,8 @@ extern const struct stack_operations *stack_operations_get(void) __ksym;
 #define compiled_pointer(...) STACK_CALL(pointer,__VA_ARGS__)
 #define compiled_va_unused(...) STACK_CALL(va_unused,__VA_ARGS__)
 #define compiled_va_gp(...) STACK_CALL(va_gp,__VA_ARGS__)
+#define compiled_named32(...) STACK_CALL(named32,__VA_ARGS__)
+#define compiled_named32_forward(...) STACK_CALL(named32_forward,__VA_ARGS__)
 #define compiled_va_stack(...) STACK_CALL(va_stack,__VA_ARGS__)
 #define compiled_va_narrow(...) STACK_CALL(va_narrow,__VA_ARGS__)
 #define compiled_va_narrow_stack(...) STACK_CALL(va_narrow_stack,__VA_ARGS__)
@@ -250,6 +259,14 @@ SEC(P_STACK_SECTION) int variadic_narrow(void *ctx) {
 SEC(P_STACK_SECTION) int variadic_narrow_stack(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);
  return fixture_result(state,compiled_va_narrow_stack(x,x+1,x+2,x+3,x+4,x+5,x+6,x+7,(int)(x^0x80000000UL),(unsigned)(x+0x80000009UL),x+10));
+}
+SEC(P_STACK_SECTION) int named32(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ return fixture_result(state,compiled_named32((int)(x^0x80000000UL),(unsigned)(x+0x80000001UL),-(int)x-2,(unsigned)(x+3),(int)(x+4),(unsigned)(x+5),-(int)x-6,(unsigned)(x+0x80000007UL)));
+}
+SEC(P_STACK_SECTION) int named32_forward(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ return fixture_result(state,compiled_named32_forward((int)(x^0x80000000UL)));
 }
 SEC(P_STACK_SECTION) int variadic_gp(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);

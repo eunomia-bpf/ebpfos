@@ -35,6 +35,18 @@ The call-boundary report retains source/CFG controls and the real KVM cold
 contract counterexample. Synthetic cold-check bodies must preserve valid BTF
 line offsets, and their publication is not source-body execution evidence.
 
+Plain named 32-bit scalar parameters need the same low-word permission as
+variadic inputs. Derive that width from the actual BTF type, including aliases
+and enums, and share it across independent entries, caller checks and stack
+operands. Value-range propagation is not a machine write: preserve the
+destination's native initialization permission when synchronizing linked
+registers or spills, even when the known value came from a normalized register.
+The named32 experiment retains an intermediate-image counterexample for both
+ordinary and delta-linked aliases, and a final native invocation with unrelated
+upper argument bits. Keep control log names distinct from real program names;
+the first named32 guest's forwarding log was overwritten by a same-named
+load-only control before this was corrected and rerun.
+
 An actual Native function address and a callback field have different
 provider evidence. Retain the actual kernel BTF FUNC ID through registers and
 spills, resolve the address in that BTF's owning resident image with the shared

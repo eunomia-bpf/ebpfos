@@ -1265,6 +1265,104 @@ native entries and direct component boundaries while keeping unproved bits
 unavailable. Broader anonymous types and provider contracts remain within the
 same call-boundary task.
 
+
+## Named 32-bit scalar input permissions, 2026-10-31
+
+Question: does a function's real C/BTF 32-bit parameter authorize reads of the
+upper native register word or its stack-slot padding, and can the defined low
+word forward directly to another matching callee?
+
+Setup: the existing production ABI fixture uses Linux 7.1.8+ #33, image SHA256
+`668937fcad10659729191bc4536238c433712597f409cd0c39b077e1554f834d`.
+The upstream BPF target is unchanged, SHA256
+`694eae806a6c157e7a1a9ad0825390ca7cc9dfcb1b24e2ad71f5276f457bda87`.
+Reusable inputs are under `/workspaces/VERIFIER-inputs/build/named32-inputs`;
+raw output is under `results/verifier-named32`. The #31 pre-change image is
+retained in `before`, and the unpublished #32 intermediate is retained in
+`before-linked`. The production Native BTF encoder remains v1.31/configured 131. Kernel commit
+`5a37cd9e0126afe2e97d6b9f68c786994dbe134f` was pushed before the parent gitlink.
+The matching Clang18 development headers were absent from the node;
+`clang-sdk.log` records restoration of the existing build dependency. That
+failure stopped host preparation, not guest execution.
+
+The existing verifier module now derives a named scalar's input width from its
+actual BTF type. Exactly 32-bit integers and four-byte enums, including qualified
+aliases, supply their low word. Pointers, records, smaller/bit-precise and wider
+scalars retain their previous handling. Global caller checks, ordinary Native
+and kfunc checks, callback prototypes and stack count operands use the same
+width reader. Independent entries carry the existing low-word-only permission;
+stack arguments mark their upper slot bytes unavailable. Existing explicit
+full-register maximum contracts retain their current stronger handling. No new
+argument role, runtime wrapper, operation, gate or limit is introduced.
+
+The low-word abstract value is represented with its actual numeric width, while
+the physical permission still rejects a full-width read until normalization.
+This allows normal 32-bit value identity through compiler operations and caller
+bindings. A discovered linked-value defect required a companion correction:
+synchronizing bounds copied the known register's initialization permission.
+It now preserves the destination's permission, for ordinary and delta-linked
+registers and spills. Updating a constraint is not an executed write.
+
+| Check | Result | Raw evidence |
+| --- | --- | --- |
+| Old #31 load-only controls | admits unproved full-word/padding reads and widening under a named 32-bit prototype | `baseline-valid/named32-baseline/controls.csv.gz` |
+| Unpublished #32 linked-value controls | admits the alias and delta-alias padding reads | `linked-before/named32-baseline/controls.csv.gz` |
+| Final kernel build | pass | `build-kernel-linked-final.log` |
+| BTF-width, actual register-read/linked-value helper and entry-context units | pass | `unit-linked.log` |
+| Final Native C, component and callx execution plus normal verification | pass | `kvm-linked.log`, `linked/native-entry-stack/results.csv.gz` |
+| Final input, padding, widening, linked-value and earlier ABI controls | pass | `linked/native-entry-stack/controls.csv.gz` |
+
+The baseline and intermediate controls load synthetic bodies through the
+existing control producer. Unsafe controls never execute; their admissions are
+not claimed as an executed leak. The final controls accept low-word moves,
+explicit extension, matching forwarding and actual normalization, while rejecting
+wide reads, padding, widening to a 64-bit callee and linked-value observations.
+Raw diagnostic checks ensure these reject for their intended reason.
+
+The actual source bodies mix signed/unsigned 32-bit arguments in registers and
+beyond the register argument area, returning weighted values. A separate source
+body forwards its int argument to an ordinary Native C int consumer. The test's
+native invocation deliberately supplies unrelated upper RDI bits. The source
+entry, direct component caller and callx route all verify and return the expected
+values. The forwarding source's BPF body begins with the Native call itself;
+there is no adapter or inserted normalization move. The resident Native fallback
+is deliberately a distinct zero result, so unchanged fallback execution cannot
+satisfy the compiled-result check. This is publication/ABI evidence, not a claim
+that the deliberately different fallback is a same-source differential oracle.
+
+LLVM and JIT code are unchanged: their existing 32-bit operations and native
+entry transport supply the tested behavior. The verifier now uses the same
+actual parameter width. Earlier record, pointer, void, split-integer, variadic,
+sleepability and context controls remain passing in the same guest.
+
+Intermediate diagnostics remain: the first kernel build used an unavailable
+local BTF identifier and was corrected before testing. The temporary baseline
+harness initially omitted the shared libbpf load-options header and did not
+start a guest. An empty launcher produced no evidence in `kvm.log`; the explicit
+`kvm-real.log` invocation then stopped on missing Clang AST headers. After SDK
+restoration, `kvm-sdk.log` passed, but a synthetic control overwrote the real
+forwarding entry's verifier-log filename. The control was renamed and
+`kvm-final.log` passed with distinct logs. The later linked-value counterexample
+was then reproduced on #32 and repaired before the final #33 run. These earlier
+passes do not replace `kvm-linked.log` as final evidence.
+
+Limits: this step covers plain exactly 32-bit named scalar contracts. It does not
+change explicit maximum-contract encoding, infer subword canonical ranges,
+prove non-byte-width inputs, or supply anonymous pointer/record/dynamic-tail
+contracts. Native memory closure, field-specific provider evidence, general
+ownership/lifetime and broader caller-context premises remain open. The host
+linked-value test runs the actual copy/refinement functions with inert numeric
+helpers; it establishes the permission-copy property only. Actual full verifier
+state and ABI evidence comes from KVM. No formal correspondence theorem,
+whole-image gain, coverage, ranking or performance claim is made. No full test,
+measurement, readback, audit or F8 work was run. One build directory and all raw
+results remain.
+
+Conclusion: plain named 32-bit inputs now retain exactly their declared word at
+the original Native boundary and matching calls. Value refinement cannot turn
+unproved physical bits into initialized input. The single call-boundary task
+continues with the remaining type and provider contracts.
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

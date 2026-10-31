@@ -24,6 +24,8 @@ struct abi_pair compiled_pair(word);
 void compiled_void(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word);
 word compiled_va_unused(word,...);
 word compiled_va_gp(word,...);
+word compiled_named32(int,unsigned,int,unsigned,int,unsigned,int,unsigned);
+word compiled_named32_forward(int);
 word compiled_va_narrow(word,...);
 word compiled_va_narrow_stack(word,word,word,word,word,word,word,word,...);
 word compiled_va_stack(word,word,word,word,word,word,word,word,...);
@@ -58,6 +60,8 @@ struct stack_operations {
  __typeof__(compiled_int128_stack) *int128_stack;
  __typeof__(compiled_aligned_stack) *aligned_stack;
  __typeof__(compiled_int128_rollback) *int128_rollback;
+ __typeof__(compiled_named32) *named32;
+ __typeof__(compiled_named32_forward) *named32_forward;
 };
 const struct stack_operations *stack_operations_get(void);
 #define STACK_REQUEST_BASE 0x50530000U

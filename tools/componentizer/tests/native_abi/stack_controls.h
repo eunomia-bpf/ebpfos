@@ -344,5 +344,52 @@ static unsigned stack_controls(const char *directory,bool native_entries=false)
   std::fprintf(csv,"%s,%d,%u,%u\n",names[variant],rc,expected,passed);
   errors+=!passed;if(fd>=0)close(fd);btf__free(types);
  }
+ if(native_entries)for(unsigned variant=0;variant<13;variant++) {
+  const char *names[]={"named32_entry_low","named32_entry_wide","named32_entry_signed",
+   "named32_entry_stack_low","named32_entry_stack_padding","named32_entry_spill_low",
+   "named32_entry_spill_padding","named32_control_forward","named32_control_widen","named32_control_normalized",
+   "named32_linked_padding","named32_linked_delta_padding","named32_compare_padding"};
+  bool stacked=variant==3||variant==4,forward=variant>=7&&variant<10;
+  bool expected=variant!=1&&variant!=4&&variant!=6&&variant!=8&&variant<10;
+  btf *types=btf__new_empty();if(libbpf_get_error(types))return 1;
+  int word=btf__add_int(types,"unsigned long",8,0),low=btf__add_int(types,"int",4,BTF_INT_SIGNED);
+  int proto=btf__add_func_proto(types,word);
+  if(stacked)for(unsigned i=0;i<6;i++)btf__add_func_param(types,"first",word);
+  btf__add_func_param(types,"value",low);
+  int root=btf__add_func(types,"named32_root",BTF_FUNC_GLOBAL,proto),target=0;
+  btf__add_decl_tag(types,stacked?"bpf:stack-args:8:0:0:8":variant==5||variant==6?"bpf:stack-args:0:0:8:8":"bpf:stack-args:0:0:0:8",root,-1);
+  if(forward) {
+   int target_proto=btf__add_func_proto(types,word);btf__add_func_param(types,"value",variant==7?low:word);
+   target=btf__add_func(types,"named32_target",BTF_FUNC_GLOBAL,target_proto);
+   btf__add_decl_tag(types,"bpf:stack-args:0:0:0:8",target,-1);
+  }
+  if(btf__load_into_kernel(types)){btf__free(types);return 1;}
+  std::vector<bpf_insn> code;
+  if(forward) {
+   if(variant==9)code.push_back(stack_insn(0xbc,1,1));
+   code.insert(code.end(),{stack_insn(0x85,0,1,0,1),stack_insn(0x95),stack_insn(variant==7?0xbc:0xbf,0,1)});
+  } else if(variant>=10) {
+   code.push_back(variant==12?stack_insn(0xb4,2,0,0,7):stack_insn(0xbc,2,1));
+   if(variant==11)code.push_back(stack_insn(0x04,2,0,0,1));
+   code.insert(code.end(),{variant==12?stack_insn(0x5e,1,2,2):stack_insn(0x56,2,0,2,variant==11?1:0),
+    stack_insn(0xbf,0,1),stack_insn(0x95),stack_insn(0xb7,0)});
+  } else if(stacked)code.push_back(stack_insn(variant==3?0x61:0x79,0,14,16));
+  else if(variant==5||variant==6)code={stack_insn(0x63,10,1,-8),stack_insn(variant==5?0x61:0x79,0,10,-8)};
+  else code.push_back(stack_insn(variant==0?0xbc:0xbf,0,1,variant==2?32:0));
+  code.push_back(stack_insn(0x95));
+  bpf_func_info info[2]{};info[0].type_id=root;info[1].type_id=target;info[1].insn_off=variant==9?3:2;
+  std::vector<char> log(1<<20);bpf_prog_load_opts options{};options.sz=sizeof(options);
+  options.prog_flags=BPF_F_EBPFOS_COMPONENT;options.expected_attach_type=BPF_TRACE_REPLACE;
+  options.prog_btf_fd=btf__fd(types);options.func_info=info;options.func_info_cnt=forward?2:1;
+  options.func_info_rec_size=sizeof(info[0]);options.log_buf=log.data();options.log_size=log.size();options.log_level=2;
+  int fd=bpf_prog_load(BPF_PROG_TYPE_TRACING,"named32_contract","GPL",code.data(),code.size(),&options);
+  int rc=fd<0?fd:0;bool passed=(fd>=0)==expected&&!std::strstr(log.data(),"verifier bug");
+  if(variant==1||variant==8||variant>=10)passed=passed&&std::strstr(log.data(),"native input has only its low 32 bits initialized");
+  if(variant==4||variant==6)passed=passed&&std::strstr(log.data(),"invalid read from stack");
+  FILE *file=std::fopen((std::string(directory)+"/"+names[variant]+".verifier").c_str(),"w");
+  if(!file)return 1;std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
+  std::fprintf(csv,"%s,%d,%u,%u\n",names[variant],rc,expected,passed);
+  errors+=!passed;if(fd>=0)close(fd);btf__free(types);
+ }
  std::fclose(csv);return errors;
 }

@@ -102,3 +102,9 @@ narrow_scalar_tail_unit,pass,results/verifier-narrow-tail/unit-calls.log
 narrow_scalar_tail_execution,pass,results/verifier-narrow-tail/kvm-calls.log
 narrow_scalar_tail_negative_controls,pass,results/verifier-narrow-tail/calls/native-entry-stack/controls.csv.gz
 narrow_scalar_tail_cold_contracts,pass,results/verifier-narrow-tail/calls/native-entry-stack/unused-tail.csv.gz
+named_word32_old_admission,reproduced,results/verifier-named32/baseline-valid/named32-baseline/controls.csv.gz
+named_word32_linked_intermediate,reproduced,results/verifier-named32/linked-before/named32-baseline/controls.csv.gz
+named_word32_kernel_build,pass,results/verifier-named32/build-kernel-linked-final.log
+named_word32_units,pass,results/verifier-named32/unit-linked.log
+named_word32_execution,pass,results/verifier-named32/kvm-linked.log
+named_word32_controls,pass,results/verifier-named32/linked/native-entry-stack/controls.csv.gz

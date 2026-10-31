@@ -59,6 +59,12 @@ noinline __used word compiled_va_narrow_stack(word a,word b,word c,word d,word e
 }
 EXPORT_SYMBOL_GPL(compiled_va_narrow);
 EXPORT_SYMBOL_GPL(compiled_va_narrow_stack);
+noinline __used word native_word32_echo(int x) {return (word)(long)x*3+7;}
+EXPORT_SYMBOL_GPL(native_word32_echo);
+noinline __used word compiled_named32(int a,unsigned b,int c,unsigned d,int e,unsigned f,int g,unsigned h) {return 0;}
+noinline __used word compiled_named32_forward(int x) {return 0;}
+EXPORT_SYMBOL_GPL(compiled_named32);
+EXPORT_SYMBOL_GPL(compiled_named32_forward);
 noinline __used word compiled_va_gp(word x,...) {
  va_list ap;va_start(ap,x);
  volatile word seen=va_arg(ap,word);seen=va_arg(ap,word);seen=va_arg(ap,word);
@@ -90,7 +96,7 @@ EXPORT_SYMBOL_GPL(compiled_int128_rollback);
 static const struct stack_operations stack_operations={
  compiled7,compiled10,compiled_byval,compiled_rollback,compiled_sret,
  compiled_pairarg,compiled_packed,compiled_pair,compiled_void,compiled_alignment,compiled_pointer,
- compiled_va_unused,compiled_va_gp,compiled_va_stack,compiled_va_narrow,compiled_va_narrow_stack,compiled_empty_argument,compiled_empty_result,compiled_int128,compiled_pair_stack,compiled_int128_stack,compiled_aligned_stack,compiled_int128_rollback
+ compiled_va_unused,compiled_va_gp,compiled_va_stack,compiled_va_narrow,compiled_va_narrow_stack,compiled_empty_argument,compiled_empty_result,compiled_int128,compiled_pair_stack,compiled_int128_stack,compiled_aligned_stack,compiled_int128_rollback,compiled_named32,compiled_named32_forward
 };
 noinline __used const struct stack_operations *stack_operations_get(void) {return &stack_operations;}
 EXPORT_SYMBOL_GPL(stack_operations_get);
@@ -102,7 +108,8 @@ static unsigned long volatile native_targets[] = {
  (unsigned long)compiled_va_unused,(unsigned long)compiled_va_gp,(unsigned long)compiled_va_stack,
  (unsigned long)compiled_empty_argument,(unsigned long)compiled_empty_result,(unsigned long)compiled_int128,
  (unsigned long)compiled_pair_stack,(unsigned long)compiled_int128_stack,(unsigned long)compiled_aligned_stack,(unsigned long)compiled_int128_rollback,
- (unsigned long)compiled_va_narrow,(unsigned long)compiled_va_narrow_stack
+ (unsigned long)compiled_va_narrow,(unsigned long)compiled_va_narrow_stack,
+ (unsigned long)compiled_named32,(unsigned long)compiled_named32_forward
 };
 static long stack_ioctl(struct file *file, unsigned int command, unsigned long address)
 {
@@ -222,6 +229,18 @@ static long stack_ioctl(struct file *file, unsigned int command, unsigned long a
   word (*fn)(word,word,word,word,word,word,word,word,...)=(void *)entry;
   request.result=fn(x,x+1,x+2,x+3,x+4,x+5,x+6,x+7,(int)(x^0x80000000UL),(unsigned)(x+0x80000009UL),x+10);break;
  }
+ case 23: {
+  word (*fn)(int,unsigned,int,unsigned,int,unsigned,int,unsigned)=(void *)entry;
+  request.result=fn((int)(x^0x80000000UL),(unsigned)(x+0x80000001UL),-(int)x-2,(unsigned)(x+3),(int)(x+4),(unsigned)(x+5),-(int)x-6,(unsigned)(x+0x80000007UL));break;
+ }
+ case 24: {
+  /* Test-only native invocation: upper RDI bits are intentionally unrelated
+   * to the int argument. The source C ABI supplies only its low word. */
+  word argument=0xfedcba9800000000UL | (unsigned)(x^0x80000000UL),result;
+  asm volatile("call *%[target]" : "=a"(result),"+D"(argument)
+   : [target] "r"(entry) : "rcx","rdx","rsi","r8","r9","r10","r11","memory","cc");
+  request.result=result;break;
+ }
  case 20: {
   word (*fn)(word,word,word,word,word,abi_u128,word)=(void *)entry;
   request.result=fn(x,x+1,x+2,x+3,x+4,((abi_u128)(x+6)<<64)|(x+5),x+7);break;
@@ -247,6 +266,9 @@ BTF_ID_FLAGS(func,compiled_alignment)
 BTF_ID_FLAGS(func,compiled_pointer)
 /* This ordinary Native global deliberately has no registered kfunc protocol. */
 BTF_ID_FLAGS(func,compiled_va_gp)
+BTF_ID_FLAGS(func,native_word32_echo)
+BTF_ID_FLAGS(func,compiled_named32)
+BTF_ID_FLAGS(func,compiled_named32_forward)
 BTF_ID_FLAGS(func,compiled_va_narrow)
 BTF_ID_FLAGS(func,compiled_va_narrow_stack)
 BTF_ID_FLAGS(func,compiled_va_stack)
