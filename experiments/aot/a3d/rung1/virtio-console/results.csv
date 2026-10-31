@@ -1,0 +1,6 @@
+check,verdict,raw
+functional boot clock unit,pass,results/rung1-minimal/virtio-console-focused-unit.log
+native console host bytes,pass: exact expected payload,results/rung1-minimal/virtio-console-pytest-kvm/aot/native-hvc.bytes
+AOT console host bytes,pass: exact expected payload,results/rung1-minimal/virtio-console-pytest-kvm/aot/aot-hvc.bytes
+native AOT BusyBox and block streams,pass: both streams agree,results/rung1-minimal/virtio-console-pytest-kvm.log
+initial direct control,pass: host bytes and both streams agree,results/rung1-minimal/virtio-console-data-kvm/comparison.csv

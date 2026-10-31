@@ -1,10 +1,47 @@
 """A rung uses one Kbuild directory; output tests do not require a timing clock."""
 import gzip
+import argparse
+import json
+from pathlib import Path
 
 import pytest
 
 from tools.aot import rung
 from tools.eval.whole_image import image_workloads as boot
+
+
+@pytest.mark.guest
+def test_virtio_console_bytes_match_native_and_aot(tmp_path, guest_arguments):
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--config',type=Path,required=True)
+    parser.add_argument('--out',type=Path,required=True)
+    options=parser.parse_args(guest_arguments)
+    config=json.loads(options.config.read_text());raw=options.out.resolve()
+    raw.mkdir(parents=True,exist_ok=True)
+    (raw/'config.json').write_text(json.dumps(config,indent=2)+'\n')
+    script=tmp_path/'workloads.sh';script.write_text(boot.workload_script(config['workloads']))
+    outputs={}
+    for arm in ['native','aot']:
+        console=raw/(arm+'-hvc.bytes');args=list(config['extra_qemu_args'])
+        index=next(i for i,arg in enumerate(args) if arg=='null,id=rungconsole')
+        args[index]='file,id=rungconsole,path='+str(console)
+        boot.guest(tmp_path/arm,raw,Path(config[arm+'_image']),{'workloads.sh':script},
+                   'set -e\n/bin/busybox ln -s busybox /bin/sh\n/bin/busybox sh /workloads.sh\n',
+                   arm,memory_mib=config.get('memory_mib',2048),extra_qemu_args=args,
+                   timeout_seconds=config.get('timeout_seconds',180),
+                   retire_staging=True,require_tsc=False)
+        def read(name):
+            return gzip.decompress((raw/arm/(name+'.gz')).read_bytes()).decode()
+        assert read('launch.rc').strip()=='0',arm
+        outputs[arm]={}
+        for case in config['workloads']:
+            name=case['name'];assert read(name+'.rc').strip()=='0',(arm,name)
+            outputs[arm][name]=(read(name+'.stdout'),read(name+'.stderr'))
+        assert console.read_bytes()==b'EBPFOS-VIRTIO-CONSOLE',arm
+    for case in config['workloads']:
+        name=case['name'];native,aot=outputs['native'][name],outputs['aot'][name]
+        assert boot.compare_output(case,native[0],aot[0]),name
+        assert native[1]==aot[1],name
 
 
 @pytest.mark.parametrize('level', [1, 2, 3, 4])

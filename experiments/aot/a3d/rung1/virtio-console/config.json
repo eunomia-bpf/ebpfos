@@ -1,0 +1,46 @@
+{
+  "native_image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+  "aot_image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-control/refreshed-startup-aot.bzImage",
+  "mode": "focused-startup-console-control",
+  "scope": "Actual virtio console bytes and block/BusyBox output on matching native32 and focused early-PIC/dispatcher AOT, not full configured image.",
+  "extra_qemu_args": [
+    "-device",
+    "virtio-serial-pci",
+    "-chardev",
+    "null,id=rungconsole",
+    "-device",
+    "virtconsole,chardev=rungconsole",
+    "-drive",
+    "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on"
+  ],
+  "workloads": [
+    {
+      "name": "busybox",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+      ]
+    },
+    {
+      "name": "virtio",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+      ]
+    }
+  ],
+  "memory_mib": 2048,
+  "timeout_seconds": 180,
+  "owner": "IMAGE",
+  "expected_console_bytes": "EBPFOS-VIRTIO-CONSOLE",
+  "test": "tools/aot/test_rung.py::test_virtio_console_bytes_match_native_and_aot",
+  "raw_unit": "results/rung1-minimal/virtio-console-focused-unit.log",
+  "raw_kvm": "results/rung1-minimal/virtio-console-pytest-kvm",
+  "raw_initial": "results/rung1-minimal/virtio-console-data-kvm",
+  "kernel_note": "Linux7.1.8 retained-source matching native32 capture; focused AOT early PIC class and earlier dispatcher companions, not a clean pinned tree or a complete configured AOT image.",
+  "host_capture": "The test changes the declared rungconsole null backend into a separate QEMU file backend for each arm. Raw command receipts preserve actual arguments."
+}
