@@ -9,3 +9,4 @@ published test workspace retirement,retired,results/asm/compiler-publication-wor
 TEST stale-expectation handoff,reconciled,/workspaces/.agent-state/full-test/20261031T182613Z.log,Supplied baseline attribution identifies old refusal expectation; no unsafe merge reproduced.
 requested focused publication suite,pass,results/asm/publication-dirty-divergence-reconciliation-unit.log,Existing case replaced; production code unchanged; no new unit item.
 reconciled divergence and genuine conflicts in KVM,pass,results/asm/publication-dirty-divergence-reconciliation-kvm,Real Git publication preserves both histories and local draft layers; true staged/unstaged conflicts still refuse.
+published reconciliation staging retirement,retired,results/asm/publication-reconciliation-workspace-retirement.json,"Generated guest staging only; setup, canonical inputs and all raw retained; no new execution claim."

@@ -111,3 +111,9 @@ retired. Recorded commands recreate them; producers, configuration, canonical
 inputs and all raw results remain. The receipt is
 `results/asm/compiler-publication-workspace-retirement.json`. This changes no
 code or execution verdict and needs no additional guest run.
+
+After the reconciliation report and verdicts were pushed in `50732f6b29`, its
+completed generated guest staging was also retired. The setup JSON and all raw
+results remain; the existing guest recipe regenerates staging. The receipt is
+`results/asm/publication-reconciliation-workspace-retirement.json`. No code or
+execution verdict changed.

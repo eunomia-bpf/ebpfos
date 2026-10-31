@@ -69,6 +69,7 @@
       "cpus": 4
     },
     "kvm_raw": "results/asm/publication-dirty-divergence-reconciliation-kvm",
-    "scope": "Existing test replaced, no new unit item or production behavior. Real Git in KVM checks publication of both histories, preserved draft layers, drafts excluded from remote, receipt completion, and existing genuine conflict refusal. No compiler/JIT/kernel functionality claim."
+    "scope": "Existing test replaced, no new unit item or production behavior. Real Git in KVM checks publication of both histories, preserved draft layers, drafts excluded from remote, receipt completion, and existing genuine conflict refusal. No compiler/JIT/kernel functionality claim.",
+    "artifact_retirement": "After50732f6b29 published the report/extract, generated reconciliation guest staging was retired. Reconciliation setup JSON, original kernel/runtime/Git inputs and all raw remain. Receipt: results/asm/publication-reconciliation-workspace-retirement.json."
   }
 }
