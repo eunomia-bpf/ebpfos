@@ -91,6 +91,7 @@ def compile_source(source, compiler, native, output, jobs=2, reemit_codegen=Fals
     wait_for_guest_memory('AOT source class')
     def one(row):
         if reemit_codegen and row['stage'] not in ('compiled', 'codegen'):
+            checkpoint.write((json.dumps(row)+'\n').encode())
             return row  # A backend retry cannot repair an earlier source failure.
         folder = output/row['id']
         folder.mkdir(exist_ok=True)
@@ -131,20 +132,23 @@ def compile_source(source, compiler, native, output, jobs=2, reemit_codegen=Fals
         for name in names:
             if name != keep:
                 (folder/(name+'.bc')).unlink(missing_ok=True)
-        return dict(id=row['id'], function=row['function'], stage=stage,
-                    object=str(obj) if obj else '', error=message)
+        result = dict(id=row['id'], function=row['function'], stage=stage,
+                      object=str(obj) if obj else '', error=message)
+        # One raw write keeps each completed record intact while the input
+        # iterator is still extracting later units. No shared text buffer.
+        checkpoint.write((json.dumps(result)+'\n').encode())
+        return result
 
     records = {}
     # Keep actual completed outcomes when a controller is interrupted. The
     # final manifest remains absent until every input has been attempted.
-    with (output/'compilation.partial.jsonl').open('w', buffering=1) as checkpoint:
+    with (output/'compilation.partial.jsonl').open('wb', buffering=0) as checkpoint:
         with ThreadPoolExecutor(max_workers=jobs) as pool:
             pending = {pool.submit(one, row): index for index, row in enumerate(
                 previous if reemit_codegen else units())}
             for completed in as_completed(pending):
                 row = completed.result()
                 records[pending[completed]] = row
-                checkpoint.write(json.dumps(row)+'\n')
     records = [records[index] for index in sorted(records)]
     temporary = output/'compilation.json.new'
     temporary.write_text(json.dumps(records, indent=2)+'\n')

@@ -76,11 +76,11 @@ def test_current_stages_compile_the_source_set_with_its_own_native_layout(tmp_pa
     extractor.write_text(f'''#!{sys.executable} -I
 import pathlib, subprocess, sys, time
 subprocess.run([{str(reader)!r}, *sys.argv[1:]], check=True)
-compiled = pathlib.Path({str(tmp_path/'compiled/0/program.o')!r})
+compiled = pathlib.Path({str(tmp_path/'compiled/compilation.partial.jsonl')!r})
 deadline = time.monotonic()+30
-while not compiled.exists():
+while not compiled.exists() or not compiled.stat().st_size:
     if time.monotonic() > deadline:
-        raise SystemExit('compiler did not consume a completed extraction')
+        raise SystemExit('compiler did not checkpoint a completed extraction')
     time.sleep(0.01)
 ''')
     extractor.chmod(0o755)

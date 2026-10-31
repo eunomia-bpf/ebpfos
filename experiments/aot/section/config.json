@@ -539,7 +539,15 @@
       "checkpoint": "Append each actual outcome when its task completes, retaining original input order in the atomically published final manifest. A slow earlier unit cannot hide completed outcomes.",
       "ready_unit": "results/section/configured-resume-ready-unit.log",
       "controller_unit": "results/section/configured-checkpoint-ready-unit.log",
-      "ready_kvm": "results/section/configured-resume-ready-kvm"
+      "ready_kvm": "results/section/configured-resume-ready-kvm",
+      "streaming_checkpoint": {
+        "cause": "The controller consumed the full streaming input iterator before handling completed futures, leaving completed units unrecorded during extraction.",
+        "mechanism": "The existing completed worker writes one unbuffered JSON record before returning. Final manifest still preserves input order and is published only after all attempts finish.",
+        "before": "results/section/streamed-checkpoint-before-unit.log",
+        "unit": "results/section/streamed-checkpoint-unit.log",
+        "kvm": "results/section/streamed-checkpoint-kvm",
+        "active_run": "The already-running full producer keeps its loaded implementation and unchanged compiler/input snapshot."
+      }
     },
     "compile_result": "Complete: final actual outcome class compiled. No coverage claim.",
     "compile_outcomes": "results/section/configured-cohort-compile-outcomes.log",
