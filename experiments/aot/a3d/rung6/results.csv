@@ -1,0 +1,5 @@
+check,verdict,raw
+shared controller host unit,pass: reused unchanged controller,results/rung5-bpf/focused-unit-preserved.log
+current full native BusyBox and virtio,pass: native device and output checks,results/rung6-full/native-paired-kvm
+current full native BPF,pass: actual map/program/JIT and verifier failure checks,results/rung6-full/native-paired-kvm
+current full separate native outputs,pass: both streams match,results/rung6-full/native-paired-kvm/comparison.csv
