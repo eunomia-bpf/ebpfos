@@ -1307,3 +1307,7 @@ Operator, 2026-10-31 (workspace disk pressure):
 > 算了别用 contributor local large 了先
 
 Recorded 2026-10-31. The REVIEW contributor lane on local-large is stopped. TRIAGE stays on local-small.
+
+> 让 REVIEW 换成 local-small 接着跑
+
+Recorded 2026-10-31. REVIEW resumed on local-small from its last reviewed commit.
