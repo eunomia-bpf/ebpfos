@@ -732,5 +732,17 @@
       "results/section/retained-source-inputs.tar.xz.evidence.tar.gz"
     ],
     "scope": "Superseded compiler/input archives and finished exporter link intermediates only; current native oracle, exporter guest, canonical IR/prepared inputs, source diagnostics and raw KVM outputs retained."
+  },
+  "no_source_debug_definition": {
+    "cause": "Describing only native externs leaves no described emitted definition; LLVM emits no BTF section.",
+    "module": "tools/aot/census_unit.cpp",
+    "mechanism": "Reuse component_link::describePrivateSubprogram for every definition lacking source DI, then normalize its original linkage. Original physical prototype and instructions remain unchanged.",
+    "central_triage": "/workspaces/.agent-state/full-test/20261031T0538Z.triage.md",
+    "before": "results/section/central-source-imports-regression-before.log",
+    "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tools/aot/test_source_imports.py",
+    "unit": "results/section/central-source-imports-regression-unit.log",
+    "kvm": "results/section/no-source-di-kvm-layout",
+    "fixture_input_failure": "results/section/no-source-di-kvm.log",
+    "kvm_scope": "IR without source DI produces real BTF and an init-section JIT body calling native __sw_hweight64; linked execution matches the original native implementation. Physical records grant no recovered C pointee contract."
   }
 }

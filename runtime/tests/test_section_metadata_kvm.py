@@ -738,6 +738,43 @@ int main(void) {
 
 
 @pytest.mark.guest
+def test_no_source_debug_info_exports_btf_and_calls_native(request, tmp_path):
+    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    compiler = os.environ.get('SECTION_CENSUS_COMPILER')
+    if not supplied or not codegen or not compiler:
+        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER, WK_NATIVE_CODEGEN and SECTION_CENSUS_COMPILER')
+    source, load, obj = (tmp_path/n for n in ('source.ll', 'load.bc', 'program.o'))
+    source.write_text('target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\n'
+        'target triple = "bpf"\n'
+        'declare i64 @__sw_hweight64(i64) section ".ksyms"\n'
+        'define i64 @root(i64 %x) section ".init.text" {\n'
+        ' %n = call i64 @__sw_hweight64(i64 %x)\n ret i64 %n\n}\n')
+    subprocess.run([compiler, source, 'root', load], check=True)
+    subprocess.run([codegen, '-stack-size-section', '-filetype=obj', load, '-o', obj], check=True)
+    assert any(section.name == '.BTF' for section in ELF(obj, machine=247).sections)
+    native_c, native = tmp_path/'native.c', tmp_path/'native.o'
+    native_c.write_text('__attribute__((noinline)) unsigned long __sw_hweight64(unsigned long x){\n'
+        ' unsigned long n=0;while(x){n+=x&1;x>>=1;}return n;}\n'
+        '__attribute__((section(".init.text"),noinline)) unsigned long root(unsigned long x){'
+        'return __sw_hweight64(x);}\n')
+    subprocess.run(['clang-18', '-O2', '-ffunction-sections', '-c', native_c, '-o', native], check=True)
+    output = request.config.getoption('--guest-results')/'no-source-debug-info'
+    output.mkdir(parents=True, exist_ok=True)
+    kernel = request.config.getoption('--kernel-image')
+    exports = export_fixture(tmp_path, output, kernel, supplied, native,
+        [dict(object=str(obj), program='__wk_load_test', target='root', tier='auto')])
+    assert next(entry for entry in exports if entry['function'] == 'root')['section'] == '.init.text.root'
+    linked = tmp_path/'linked.o'
+    link(native, linked, tmp_path/'tiers.csv', replacements=exports)
+    execute_pair(tmp_path, output, kernel, native, linked,
+        '#include <stdio.h>\nextern unsigned long root(unsigned long);\n'
+        'int main(void){unsigned long x=0x123456789abcdefUL;for(int i=0;i<1024;i++){'
+        'x^=x<<13;x^=x>>7;x^=x<<17;if(root(x)!=(unsigned long)__builtin_popcountl(x))return 1;}'
+        'puts("LLVM physical BTF and native call agree without source debug info");return 0;}\n')
+
+
+@pytest.mark.guest
 def test_guest_constant_import_executes_original_initializer(request, tmp_path):
     supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
     codegen = os.environ.get('WK_NATIVE_CODEGEN')

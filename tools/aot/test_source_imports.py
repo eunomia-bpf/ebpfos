@@ -283,6 +283,7 @@ def test_native_direct_declaration_reaches_backend_without_source_di(tmp_path, p
     subprocess.run([build('../aot/census_unit.cpp'), source, 'root', load], check=True)
     text = subprocess.check_output(['llvm-dis-18', load, '-o', '-'], text=True)
     assert '!DISubprogram(name: "native_assembly", linkageName: "native_assembly"' in text
+    assert '!DISubprogram(name: "root", linkageName: "root"' in text
     assert '!"ksym:name:native_assembly"' in text
     result = subprocess.run(['llc-18', '-mtriple=bpf', '-filetype=obj', load, '-o', obj], capture_output=True)
     if prototype.startswith('{'):
@@ -291,6 +292,7 @@ def test_native_direct_declaration_reaches_backend_without_source_di(tmp_path, p
         result.check_returncode()
         names = subprocess.check_output([build('../aot/native_functions.c'), obj], text=True).splitlines()
         assert 'native_assembly' in names
+        assert 'root' in names
 
 
 @pytest.mark.parametrize('kind', ['address', 'typed', 'function'])

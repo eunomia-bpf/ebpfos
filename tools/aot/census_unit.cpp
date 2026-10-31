@@ -253,6 +253,9 @@ int main(int argc, char **argv) {
       function.setSection(".text");
       function.setVisibility(GlobalValue::DefaultVisibility);
       if (&function == root) function.setLinkage(GlobalValue::ExternalLinkage);
+      // BTF emission needs a described definition as well as its externs.
+      // Reuse the physical ABI writer when no source debug record exists.
+      component_link::describePrivateSubprogram(function);
       ebpfos::normalizeDebugLinkage(function);
     } else {
       function.setSection(".ksyms");
