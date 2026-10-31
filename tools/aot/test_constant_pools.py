@@ -217,15 +217,12 @@ def test_prepared_export_keeps_source_constant_sidecars(tmp_path):
     assert json.loads((prepared/'export/pools.json').read_text()) == {
         'entry-0':str(prepared/'6/constants.o'),
         'entry-1':str(prepared/'7/constants.o')}
-    files = json.loads((prepared/'export/files.json').read_text())
-    lines = Path(files['image.tsv']).read_text().splitlines()
-    subset = tmp_path/'subset.tsv'
-    subset.write_text(lines[1]+'\n')
-    selected = {**files, 'image.tsv':str(subset)}
-    for pools in [json.loads((prepared/'export/pools.json').read_text()),
-                  json.loads((prepared/'pools.json').read_text())]:
-        assert pool_labels(selected, pools, source_files=files) == {
-            'entry-0':str(prepared/'7/constants.o')}
+    pools = json.loads((prepared/'export/pools.json').read_text())
+    # A subset uses the caller's known positions, without reading the plan.
+    assert pool_labels(pools, [1]) == {'entry-0':str(prepared/'7/constants.o')}
+    assert pool_labels(pools) == pools
+    assert pool_labels(pools, [1, 0, 2]) == {
+        'entry-0':str(prepared/'7/constants.o'), 'entry-1':str(prepared/'6/constants.o')}
 
 
 def test_distinct_constant_allocations_have_distinct_btf_sections(tmp_path):

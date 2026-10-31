@@ -14,7 +14,6 @@ import time
 from tools.aot.elf import ELF
 from tools.aot.jit import finish
 from tools.aot.sections import load_sections
-from tools.aot.prepare import pool_labels
 from tools.kvm_guest import guest, wait_for_guest_memory
 
 
@@ -329,8 +328,7 @@ def main():
     before = time.monotonic()
     manifest = collect(args.run, args.output, args.native, args.objtool, args.config,
                        json.loads(args.sites.read_text()) if args.sites else None,
-                       pool_labels(json.loads(args.files.read_text()),
-                           json.loads(args.constant_pools.read_text())) if args.constant_pools else None,
+                       json.loads(args.constant_pools.read_text()) if args.constant_pools else None,
                        load_sections(json.loads(args.files.read_text())),
                        load_sections(json.loads(args.files.read_text()), '.BPF.derived_sections'))
     timing['finish_seconds'] = time.monotonic() - before

@@ -4,23 +4,12 @@ import json
 from pathlib import Path
 
 
-def pool_labels(files, pools, *, source_files=None):
-    """Bind sidecars by object identity, then assign the destination plan labels."""
-    source_files = source_files if source_files is not None else files
-    objects = {str(Path(name).resolve()): path for name, path in pools.items()
-               if not name.startswith('entry-')}
-    for index, line in enumerate(Path(source_files['image.tsv']).read_text().splitlines()):
-        path = pools.get(f'entry-{index}')
-        if path is not None:
-            obj = line.split('\t', 1)[0]
-            objects[str(Path(source_files[obj]).resolve())] = path
-    result = {}
-    for index, line in enumerate(Path(files['image.tsv']).read_text().splitlines()):
-        obj = line.split('\t', 1)[0]
-        path = objects.get(str(Path(files[obj]).resolve()))
-        if path is not None:
-            result[f'entry-{index}'] = path
-    return result
+def pool_labels(pools, indices=None):
+    """Keep prepared labels, rebasing only an explicit selection of positions."""
+    if indices is None:
+        return dict(pools)
+    return {f'entry-{local}': pools[f'entry-{source}']
+            for local, source in enumerate(indices) if f'entry-{source}' in pools}
 
 
 def prepare(source, output):
@@ -30,8 +19,8 @@ def prepare(source, output):
     if len(rows) != len(entries):
         raise ValueError('Prepared source entries and load plan differ')
     output.mkdir(parents=True, exist_ok=True)
-    files, plan = {}, []
-    for entry, row in zip(entries, rows):
+    files, plan, pools = {}, [], {}
+    for index, (entry, row) in enumerate(zip(entries, rows)):
         obj, program, function, _, frames, *binding = row
         if (program, function) != (entry['program'], entry['target']):
             raise ValueError('Prepared source entry differs from its load plan')
@@ -42,12 +31,12 @@ def prepare(source, output):
             files[name] = path
         # The production loader tries verification before its trusted path.
         plan.append('\t'.join((obj, program, function, 'auto', frames, *binding)))
+        if entry.get('constant_pool'):
+            pools[f'entry-{index}'] = entry['constant_pool']
     (output/'image.tsv').write_text(''.join(row+'\n' for row in plan))
     files['image.tsv'] = str(output/'image.tsv')
     (output/'files.json').write_text(json.dumps(files, indent=2)+'\n')
-    pools = {str(Path(entry['object']).resolve()): entry['constant_pool']
-             for entry in entries if entry.get('constant_pool')}
-    (output/'pools.json').write_text(json.dumps(pool_labels(files, pools), indent=2)+'\n')
+    (output/'pools.json').write_text(json.dumps(pools, indent=2)+'\n')
     return len(plan)
 
 

@@ -1,0 +1,7 @@
+{
+  "id": "REVIEW-033",
+  "unit": "tools/aot/test_constant_pools.py::test_prepared_export_keeps_source_constant_sidecars",
+  "codegen": "/workspaces/asm-inputs/build/bpf-codegen",
+  "kernel": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+  "raw": ["results/review-033", "results/review-shared"]
+}
