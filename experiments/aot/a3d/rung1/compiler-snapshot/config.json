@@ -155,5 +155,21 @@
     "matched_control_status": "results/rung1-minimal/network-package-interface-repair/matched-kvm-status.json",
     "matched_guest": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
     "scope": "Existing source-results packaging unit with actual frozen helper and native-entry CLI, matching scalar native fixture rebuilt from its final source; actual JIT/export/link/native-AOT execution. No full-network execution, configured source rerun, static-verification or coverage claim."
+  },
+  "derived_helper_refresh": {
+    "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-derived",
+    "packager_source_revision": "7dd6d9f2445f20509f6205971a9b2fe98d8898ba",
+    "packager_sha256": "a950b16de07af90bc57e0004bdeffc5c8fb7d1ec92ec452cfaf540f8dd4a19e4",
+    "previous_compiler": "/workspaces/IMAGE-inputs/compiler-20261031-volatile",
+    "build_inputs": "results/rung1-minimal/derived-helper-producer-inputs.json",
+    "binary": "results/rung1-minimal/derived-helper-producer-binary.json",
+    "build": "results/rung1-minimal/derived-helper-producer-build.log",
+    "unit_before": "results/rung1-minimal/derived-helper-producer-before-unit.log",
+    "unit": "results/rung1-minimal/derived-helper-producer-unit.log",
+    "kvm": "results/rung1-minimal/derived-helper-producer-kvm",
+    "kvm_log": "results/rung1-minimal/derived-helper-producer-kvm.log",
+    "guest_image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+    "driver": "/workspaces/IMAGE-inputs/exporter-pools/image_export",
+    "scope": "Only census-unit rebuilt. New derived helper records reach shared export collector and final placement join; original source sections remain. Other frontends/backend and earlier images keep their original producer. Real focused trusted JIT/export/link/native-AOT fixture passes; no complete source population, full-rung boot, retroactive metadata repair or coverage claim."
   }
 }

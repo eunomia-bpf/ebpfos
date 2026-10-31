@@ -157,6 +157,24 @@ unit credit; the explicit test environment passes. An initial local package
 invocation passed a missing source argument and is retained separately from
 the corrected actual-input result.
 
+The published SECTION fix `7dd6d9f244` distinguishes compiler-derived helper
+placement from an original LLVM definition's section. The frozen census helper
+predates its `.BPF.derived_sections` record. The old workspace helper reproduces
+that omission in the existing compiler unit. A separate frozen profile rebuilds
+only the shared census packager from that committed revision, retaining the
+same library and all other frontend/backend binaries. Its metadata and caller-
+join repackaging unit passes. Existing shared collection and placement code
+consume those records; no separate placement implementation is introduced.
+
+The actual new workspace helper then passes the existing mixed-lifetime KVM
+control in the matching minimal guest. Init and ref callers are independently
+packaged and exported, and their common derived helper joins to `.text` before
+linking. The linked callers and retained native branches execute with matching
+native results. The control uses the retained production exporter and remains
+trusted execution, not a static safety proof. No configured source compilation
+or image is rebuilt. Old frontend outputs and historical receipts retain their
+own metadata; this integration supplies no retroactive repair claim for them.
+
 ## Results
 
 | Check | Result | Raw output |
@@ -194,6 +212,9 @@ the corrected actual-input result.
 | Refreshed terminal helper | Retained failing input packages/emits; existing source-results and reuse units pass | `results/rung1-minimal/network-package-interface-repair/package.log`, `codegen.log`, `unit-fixed.log`, `resume-unit.log` |
 | Original older network guest | Verified and trusted load both fail `EINVAL`; export remains unresolved | `results/rung1-minimal/network-package-interface-repair/kvm` |
 | Matching minimal guest interface control | Actual frozen helper, JIT/export/link and native/AOT scalar execution pass | `results/rung1-minimal/network-package-interface-repair/matched-kvm` |
+| Previous frozen helper metadata | Existing compiler unit reproduces missing derived record | `results/rung1-minimal/derived-helper-producer-before-unit.log` |
+| Refreshed frozen helper metadata | Original/derived sections and repackaged caller join pass | `results/rung1-minimal/derived-helper-producer-unit.log` |
+| Refreshed helper in matching-minimal KVM | Shared helper joins to permanent text; linked native/AOT execution passes | `results/rung1-minimal/derived-helper-producer-kvm`, `derived-helper-producer-kvm.log` |
 
 The refreshed producer also passes a real kernel startup control. Every
 captured non-LTO early PIC source module is compiled, packaged and JIT-exported

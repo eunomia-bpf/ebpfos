@@ -1489,3 +1489,12 @@ keeps the old usage failure, the passing actual-input package/emission and
 the later trusted-load `EINVAL` in the original older network guest separate.
 The matching minimal guest passes the real helper/JIT/link execution control;
 that cannot establish compatibility with the older guest.
+
+The following SECTION derived-helper repair also changes the frozen census
+interface: the current collector needs `.BPF.derived_sections` to distinguish
+inherited helper placement from an original LLVM section. The previous frozen
+helper omits that record even while packaging succeeds. Rebuild the shared
+helper from the published fix, preserving other producer identities and old
+receipts. The [same integration report](../../experiments/aot/a3d/rung1/compiler-snapshot/analysis.md)
+keeps the missing-record unit failure, corrected repackaging and real KVM
+caller-join execution separate from complete configured-image proof.
