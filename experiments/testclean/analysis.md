@@ -389,3 +389,23 @@ it does not establish JIT emission of the original register convention or
 complete any source-rung check. Raw export verdicts and both executions are
 retained under `results/test-20261031T221854Z/register-entry/`. No new unit
 item, test tool, coverage report or full-suite run was added.
+
+
+The primary source-verification function check passes on the current VERIFIER
+#46 image in 43.28 seconds (`20261031T222222Z`, actual start 22:23:13 UTC
+after acquiring the shared lock). The image SHA-256 is
+`8189aeaefb9f6149862d0ef9c652296a5b6ab4da12144d878d493f4ac66b43be`.
+Current production source extraction, default scope selection, lowering and
+code generation produce the tested bodies. The untagged program fails normal
+verification; the tagged program normally verifies and runs, returning 7,
+matching the native producer/waiter workload. The runtime verifier record
+also retains the required protocol-loop scope on the actual compiled member.
+The saved build commands name the modified upstream backend actually used.
+
+Raw commands, verifier logs and output remain under
+`results/test-20261031T222222Z/source-verification/`; the central terminal
+status is zero. The function table now records this primary check alongside
+the earlier coherent ABI controls. It retains eight current function rows
+without repeated historical summaries. This does not complete the active
+rung source build or the missing rung AOT images. No full suite was replayed,
+and no unit deletion is authorized yet.
