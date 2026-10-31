@@ -27,7 +27,20 @@ struct pair { word first, second; };
 struct node { struct node *next; };
 extern word unknown(const word *);
 extern const word *hidden;
+extern word *published;
+word read_word(const word *);
 N word pure(word x) { return x * 17 + 3; }
+N word local_scalar(word x) {volatile word value=x*3+7;return value;}
+N word local_array(word x) {volatile word values[2]={x,x+1};return values[0]*3+values[1]*5;}
+N word local_forward(const word *p) {volatile word value=read_word(p);return value+1;}
+N word local_variable(word x) {volatile word values[2]={x,x+1};return values[x&1];}
+N __attribute__((optnone)) word local_past(word x) {volatile word values[2]={x,x+1};return values[2];}
+N word local_escape(word x) {word value=x;return unknown(&value);}
+N word local_publish(word x) {word value=x;published=&value;return x;}
+N word local_address(word x) {word value=x;return (word)&value+x;}
+N word local_pointer(word x) {const word *volatile value=hidden;return *value+x;}
+N word local_write_input(word *p,word x) {volatile word value=x;*p=value;return x;}
+
 N word variadic_unused(word x,...) {return x+9;}
 N word variadic_pointer(const word *p,...) {return *p;}
 N word variadic_forward(word x,...) {return variadic_unused(x,x+1);}
@@ -100,7 +113,7 @@ N word indirect(word (*reader)(const word *), const word *p) { return reader(p);
         return found
 
     expected = {'pure', 'read_word', 'read_record', 'read_array', 'read_byte',
-                'unused_global', 'mixed_unused', 'forward_word', 'forward_record',
+                'local_scalar', 'local_array', 'local_forward', 'unused_global', 'mixed_unused', 'forward_word', 'forward_record',
                 'forward_scalar','variadic_unused','variadic_pointer','variadic_forward','variadic_helper'}
     assert contracts(before) == set()
     assert contracts(after) == expected

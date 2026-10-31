@@ -1414,3 +1414,18 @@ existing ABI handles both; keep their native C/component/callx observations
 in the shared function check. Field-loaded variadic callx still lacks the
 provider tail proof and remains trusted. The [variadic record check](../../experiments/verifier-call-boundary/analysis.md#variadic-records-and-one-collected-fixture-2026-10-31)
 retains that distinction and repairs the fixture's late live-source reads.
+
+2026-10-31: private scalar storage is part of a Native provider's own frame,
+not an additional caller-memory interface. The existing footprint proof now
+checks static allocation extent, nonescape and every scalar load/store, while
+retaining caller-write and opaque-access restrictions. LLVM capture tracking
+conservatively captures volatile address uses; reuse its traversal and check
+those accesses in the same footprint rather than treating a volatile private
+cell as a publication. Negative C controls must retain the bad instruction:
+Clang folded one out-of-range access into a poison return, so its final
+`optnone` control checks an actual bad load. The [private Native provider
+PoC](../../experiments/verifier-call-boundary/analysis.md#native-providers-with-private-scalar-storage-2026-10-31)
+retains the assigned coherent fixture rerun, metadata/machine equality controls
+and normally verified Native/component/callx execution. A pending provider
+fixture captured before its contract producer repair is not a regression of
+the published fixture-capture change.

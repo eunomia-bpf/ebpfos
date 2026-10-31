@@ -199,3 +199,12 @@ collected_fixture_terminal_status,pass,results/verifier-variadic-record/kvm-fina
 collected_fixture_wall_seconds,37.89392946753651,results/verifier-variadic-record/kvm-final.seconds
 variadic_record_routes,pass_with_field_callx_trusted,results/verifier-variadic-record/final/native-entry-stack/results.csv.gz
 variadic_record_controls,pass,results/verifier-variadic-record/final/native-entry-stack/controls.csv.gz
+assigned_collected_fixture_function_check,pass,results/test-coherent-fixture-rerun/native_abi/native-entry-stack/rc.gz
+assigned_collected_fixture_terminal_status,pass,results/verifier-private-native/assigned-coherent-rerun.rc
+private_native_provider_baseline,missing_contract,results/verifier-private-native/unit-before-valid.log
+private_native_provider_unit,pass,results/verifier-private-native/unit-final.log
+private_native_provider_execution,pass,results/verifier-private-native/kvm-final.log
+private_native_provider_terminal_status,pass,results/verifier-private-native/kvm-final.rc
+private_native_provider_wall_seconds,38.79407458007336,results/verifier-private-native/kvm-final.seconds
+private_native_provider_publication_negatives,pass,results/verifier-private-native/matched/native-entry-stack/callx-context.csv.gz
+private_native_provider_existing_controls,pass,results/verifier-private-native/matched/native-entry-stack/controls.csv.gz

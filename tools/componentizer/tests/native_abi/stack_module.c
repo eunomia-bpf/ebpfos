@@ -68,7 +68,7 @@ EXPORT_SYMBOL_GPL(compiled_packed_input_stack);
 noinline __used word native_word32_echo(int x) {return (word)(long)x*3+7;}
 EXPORT_SYMBOL_GPL(native_word32_echo);
 /* Ordinary Native providers, without registered kfunc effect protocols. */
-noinline __used word native_symbol_echo(int x) {return (word)(long)x*3+7;}
+noinline __used word native_symbol_echo(int x) {volatile word value=(word)(long)x*3+7;return value;}
 EXPORT_SYMBOL_GPL(native_symbol_echo);
 noinline __used word native_symbol_other(int x) {return (word)(long)x*5+13;}
 EXPORT_SYMBOL_GPL(native_symbol_other);

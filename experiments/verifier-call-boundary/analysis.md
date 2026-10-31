@@ -2468,6 +2468,119 @@ collected fixture through its build stages, while preserving every negative
 and trusted-tier distinction. The call-boundary task remains open.
 
 
+## Native providers with private scalar storage (2026-10-31)
+
+Question: can an ordinary typed Native provider retain its memory-interface
+contract when an observed scalar input passes through private automatic
+storage, including a volatile cell, without granting caller writes or allowing
+that storage to escape?
+
+The existing `inferNativeMemoryContracts` accepted bounded scalar reads from
+input objects but rejected the scalar provider's ordinary private stores and
+loads. The existing shared Native footprint proof now recognizes static,
+address-space-zero allocas of a checked finite extent. It uses LLVM's capture
+traversal, cached per allocation, and constant-offset bounds for every accepted
+access. Scalar loads remain bounded to inputs or private allocations; scalar
+stores are accepted only within private allocations. Known source-call summaries
+can read those same bounded private cells. Lifetime intrinsics may describe
+those cells; they grant no caller-memory permission or lifetime theorem.
+
+LLVM conservatively reports volatile load/store address operands as captured.
+The proof's capture callback treats only those non-atomic address uses as
+accesses; the existing complete instruction walk still checks their actual
+scalar width and bounds. Stored pointer values, publication, address conversion,
+unknown calls and unproved uses remain captures or fail the footprint. Dynamic
+indices, out-of-range accesses, pointer loads, atomics and caller writes retain
+their rejection. Explicit provider protocols and the existing recursive/opaque
+closure restrictions remain unchanged. No copied capture interpreter or second
+Native classifier is introduced: the existing LLVM traversal and existing body
+proof share the work. Missing facts still withhold metadata rather than stop
+compilation.
+
+The existing host test is extended with private scalar/array and readonly-input
+forwarding cases, plus escape, publication, address-conversion, pointer-slot,
+unknown-index, actual out-of-range and caller-write controls. The latter's
+`optnone` attribute retains its unsafe load as a proof control; it is never
+executed. The same test checks inference idempotence, the production Native
+retention path without a selected-function list, unchanged allocated Native
+instructions, and the existing no-debug/BPF-target restrictions.
+
+For real execution, the existing ABI fixture's ordinary unregistered
+`native_symbol_echo` now returns through its original volatile local. No new
+program row or provider registration replaces that body. Existing compiled
+symbol callers reach it directly or through an actual loaded function address,
+and native C/independent component/callx callers invoke their published compiled
+entries. Existing tier, mixed-target and field-only negative assertions remain.
+
+Setup: Linux 7.1.8+ #46, kernel
+`8b0fcfaa62f59d34c2bf885edf1981defd8d1b92`, unchanged image SHA256
+`8189aeaefb9f6149862d0ef9c652296a5b6ab4da12144d878d493f4ac66b43be`;
+unchanged complete BPF producer SHA256
+`088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857`;
+declared Native encoder `/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole`,
+SHA256 `a2814176d205806b5797d0af9569d57ecf0f808b43d20444d3ff0ca7bcbc1bc4`.
+Final Native memory-contract plugin SHA256
+`34398c7fcd79b2ae714cf7635d3a4759d7f10206aaaecf25dd13d59bc71243b0`;
+Native retention plugin SHA256
+`ee2966355478cb03051ac249e5b7887efc9b110b54c73a49ae867bffbef27232`.
+Inputs and final unit IR/objects are retained under
+`/workspaces/VERIFIER-inputs/build/private-native-inputs`; raw output is under
+`results/verifier-private-native`. The earlier foreign linker-script draft
+remains in the tested shared image and is not part of this commit.
+
+| Check | Result | Raw evidence relative to `results/verifier-private-native` |
+| --- | --- | --- |
+| Existing proof before repair, corrected focused fixture | misses private scalar/array/forwarding contracts | `unit-before-valid.log` |
+| Complete host and production retention control | pass, with negative cases and unchanged Native instruction checks | `unit-final.log` |
+| Assigned published-step rerun with later provider draft separated | requested command exit 0 | `assigned-coherent-rerun.log`, `assigned-coherent-rerun.rc` |
+| Final actual KVM function check with volatile-local provider | exit 0, 38.79s including preparation | `kvm-final.log`, `kvm-final.rc`, `kvm-final.seconds` |
+| Existing symbol entries and Native/component/callx callers | normal load/link, verified tiers and correct results | `matched/native-entry-stack/results.csv.gz` |
+| Mixed and field-only publication negatives | normal load, publication rejects with -95 | `matched/native-entry-stack/callx-context.csv.gz` |
+| Existing ABI/context/argument/result controls | pass with assertions unchanged | `matched/native-entry-stack/controls.csv.gz` and context outputs |
+
+TEST run `20261031T224034Z` captured this step's volatile-local provider draft
+before its producer repair was ready. Its Native body lacked the memory contract;
+`symbol_call`/`symbol_choice` fell to trusted handling and the mixed publication
+control rejected at load instead of its intended link obligation. That actual
+failure remains in `results/test-20261031T224034Z/`; it is not attributed to the
+published fixture-capture change. To clear the assigned committed step, this
+lane saved all its later provider/header/unit edits outside the checkout,
+restored their exact baseline bytes, and ran the requested locked
+`make kvm-test` with `RUN_ID=test-coherent-fixture-rerun`, matching #46 image/SDK
+and the declared C4 encoder. Its terminal status is retained separately and its
+real guest is `results/test-coherent-fixture-rerun/native_abi/native-entry-stack`.
+Only after completion were the provider drafts restored. The final new-provider
+run then passes the original normal-tier and publication assertions.
+
+Intermediate diagnostics are not final evidence. `unit-before.log` included an
+incorrect expectation for an optimized unused-input address-valued scalar;
+the corrected fixture keeps its scalar input observed, without granting pointer
+authority. `unit-first.log` and `capture-diagnostic.log` show LLVM's conservative
+volatile-address capture. `unit-capture.log` exposed a negative fixture whose
+C undefined access had already been folded to a poison return, leaving no bad
+load to test; `optnone` now preserves the actual out-of-range instruction.
+The earlier poison return is not reported as a memory-proof safety failure.
+A separate Native-only host int128 variadic-rollback diagnostic failed and is
+retained as `native-vararg128-diagnostic.log`; no tail contract was added from
+it and no KVM execution or general Native compiler conclusion is claimed.
+
+Limits: this is a provider footprint fact, not a proof of the Native body's
+full functional behavior, implicit execution context, object lifetime or C/IR
+correspondence. The existing C/D and Native-code premises remain explicit.
+Caller pointer extent/type/ownership checks and resource state checks are
+unchanged. Pointer publications, opaque calls, memory intrinsics, variable or
+unsupported private accesses and live variadic-list reads do not acquire this
+fact. Registered kfunc and field-only variadic callx obligations are unchanged.
+No kernel/JIT/verifier rule, scope option, budget, runtime instruction, adapter,
+ordinary call, new host test item, full suite, coverage, measurement, ranking,
+census, readback, audit, formal theorem or F8 change is introduced.
+
+Conclusion: a proved bounded private scalar cell no longer discards the
+ordinary Native provider's call-boundary contract. Actual Native/component/callx
+execution verifies normally again, while the original publication and unsafe
+footprint controls remain enforced. The single call-boundary task continues.
+
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

@@ -653,5 +653,36 @@
     "fixture_repair": "capture C/header/Makefile bytes at collection, use them throughout source/caller/callx/driver/module build",
     "diagnostic": "existing final function check forbids Path.read_bytes on live fixture inputs after collection",
     "limits": "entry and direct callers normally verified; field variadic callx retains trusted tier; no production ABI/rule change"
+  },
+  "private_native_provider_storage": {
+    "raw": "results/verifier-private-native",
+    "inputs": "/workspaces/VERIFIER-inputs/build/private-native-inputs",
+    "kernel_commit": "8b0fcfaa62f59d34c2bf885edf1981defd8d1b92",
+    "kernel_release": "Linux 7.1.8+ #46",
+    "kernel_image_sha256": "8189aeaefb9f6149862d0ef9c652296a5b6ab4da12144d878d493f4ac66b43be",
+    "codegen_sha256": "088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857",
+    "pahole": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+    "pahole_sha256": "a2814176d205806b5797d0af9569d57ecf0f808b43d20444d3ff0ca7bcbc1bc4",
+    "memory_contract_plugin_sha256": "34398c7fcd79b2ae714cf7635d3a4759d7f10206aaaecf25dd13d59bc71243b0",
+    "native_retention_plugin_sha256": "ee2966355478cb03051ac249e5b7887efc9b110b54c73a49ae867bffbef27232",
+    "baseline": "unit-before-valid.log; TEST results/test-20261031T224034Z captured the pending provider draft",
+    "unit": "pass: unit-final.log",
+    "kvm": "pass: kvm-final.log, kvm-final.rc; matched/native-entry-stack",
+    "kvm_wall_seconds": 38.79407458007336,
+    "mechanism": "existing Native footprint extends LLVM capture traversal with separately checked bounded private scalar loads/stores; no Native instruction changes",
+    "limits": "no pointer publication, caller writes, opaque/variable/atomic access, live vararg or new context permission",
+    "assigned_coherent_rerun": {
+      "run": "test-coherent-fixture-rerun",
+      "terminal_status": 0,
+      "log": "results/verifier-private-native/assigned-coherent-rerun.log",
+      "rc": "results/verifier-private-native/assigned-coherent-rerun.rc",
+      "guest": "results/test-coherent-fixture-rerun/native_abi/native-entry-stack"
+    },
+    "intermediate": [
+      "unit-before.log: optimized unused-input fixture expectation corrected",
+      "unit-first.log: ordinary LLVM capture marks volatile addresses",
+      "unit-capture.log: C UB control folded to poison, actual bad load retained with optnone in final",
+      "native-vararg128-diagnostic.log: Native host-only failed diagnostic, no contract derived"
+    ]
   }
 }

@@ -2,6 +2,7 @@
 #pragma once
 #include "../debug_linkage.h"
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/Analysis/CaptureTracking.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/Module.h"
 
@@ -60,8 +61,9 @@ inline void describeUnusedNativeAddresses(llvm::Function &function) {
   }
 }
 // A provider, rather than its caller, describes the complete native memory
-// interface. Observed inputs permit only bounded scalar reads; unobserved
-// inputs follow the zero-input case, excluding opaque machine/frame reads.
+// interface. Observed inputs permit bounded scalar reads and private local
+// stores; unobserved inputs follow the zero-input case, excluding opaque
+// machine/frame reads.
 // Missing facts withhold this annotation; they never prevent compilation.
 inline unsigned inferNativeMemoryContracts(llvm::Module &module,bool variadicOnly=false) {
   using namespace llvm;
@@ -157,20 +159,61 @@ inline unsigned inferNativeMemoryContracts(llvm::Module &module,bool variadicOnl
       bounds.push_back(size);
     }
     if (!valid) continue;
+    // LLVM's capture traversal also treats a volatile address operand as
+    // captured. Here its actual load/store is separately checked below:
+    // accessing a private cell does not publish that cell's address.
+    struct PrivateCapture : CaptureTracker {
+      bool escaped = false;
+      void tooManyUses() override { escaped = true; }
+      bool captured(const Use *use) override {
+        if (auto *load = dyn_cast<LoadInst>(use->getUser()))
+          if (load->isVolatile() && !load->isAtomic() &&
+              use->getOperandNo() == LoadInst::getPointerOperandIndex()) return false;
+        if (auto *store = dyn_cast<StoreInst>(use->getUser()))
+          if (store->isVolatile() && !store->isAtomic() &&
+              use->getOperandNo() == StoreInst::getPointerOperandIndex()) return false;
+        escaped = true;
+        return true;
+      }
+    };
+    SmallDenseMap<const AllocaInst *, bool, 8> privateObjects;
+    auto withinPrivate = [&](Value *pointer, uint64_t bytes) {
+      int64_t offset = 0;
+      auto *base = GetPointerBaseWithConstantOffset(pointer, offset, module.getDataLayout());
+      auto *allocation = dyn_cast<AllocaInst>(base);
+      if (!allocation || allocation->getFunction() != &function ||
+          !allocation->isStaticAlloca() || allocation->getAddressSpace() || offset < 0) return false;
+      auto [entry, inserted] = privateObjects.try_emplace(allocation, false);
+      if (inserted) {
+        PrivateCapture capture;
+        PointerMayBeCaptured(allocation, &capture);
+        entry->second = !capture.escaped;
+      }
+      if (!entry->second) return false;
+      auto *count = dyn_cast<ConstantInt>(allocation->getArraySize());
+      auto size = module.getDataLayout().getTypeAllocSize(allocation->getAllocatedType());
+      if (!count || count->getValue().getActiveBits() > 64 || size.isScalable() ||
+          (size.getFixedValue() && count->getZExtValue() > UINT64_MAX / size.getFixedValue()))
+        return false;
+      uint64_t extent = size.getFixedValue() * count->getZExtValue();
+      return uint64_t(offset) <= extent && bytes <= extent - uint64_t(offset);
+    };
     auto withinInput = [&](Value *pointer, uint64_t bytes) {
       int64_t offset = 0;
       auto *base = GetPointerBaseWithConstantOffset(pointer, offset, module.getDataLayout());
       auto *argument = dyn_cast<Argument>(base);
-      return argument && argument->getParent() == &function && offset >= 0 &&
-          uint64_t(offset) <= bounds[argument->getArgNo()] &&
-          bytes <= bounds[argument->getArgNo()] - uint64_t(offset);
+      return withinPrivate(pointer, bytes) ||
+          (argument && argument->getParent() == &function && offset >= 0 &&
+           uint64_t(offset) <= bounds[argument->getArgNo()] &&
+           bytes <= bounds[argument->getArgNo()] - uint64_t(offset));
     };
     auto supportedCall = [&](CallBase &call) {
       auto *target = call.getCalledFunction();
       if (!target) return false; // Includes inline assembly and indirect calls.
       if (target->isIntrinsic()) {
         if (target->getIntrinsicID() == Intrinsic::lifetime_start ||
-            target->getIntrinsicID() == Intrinsic::lifetime_end) return unusedInputs;
+            target->getIntrinsicID() == Intrinsic::lifetime_end)
+          return unusedInputs || withinPrivate(call.getArgOperand(1), 0);
         return call.doesNotAccessMemory() && !call.getType()->isPointerTy() &&
             isSafeToSpeculativelyExecute(&call);
       }
@@ -219,6 +262,13 @@ inline unsigned inferNativeMemoryContracts(llvm::Module &module,bool variadicOnl
             load->getType()->getIntegerBitWidth() > 64) { valid = false; break; }
         uint64_t bytes = module.getDataLayout().getTypeStoreSize(load->getType());
         if (!withinInput(load->getPointerOperand(), bytes)) { valid = false; break; }
+      } else if (auto *store = dyn_cast<StoreInst>(&instruction)) {
+        auto *type = store->getValueOperand()->getType();
+        if (store->isAtomic() || !type->isIntegerTy() ||
+            type->getIntegerBitWidth() > 64 ||
+            !withinPrivate(store->getPointerOperand(), module.getDataLayout().getTypeStoreSize(type))) {
+          valid = false; break;
+        }
       } else if (auto *call = dyn_cast<CallBase>(&instruction)) {
         if (!supportedCall(*call)) { valid = false; break; }
       } else if (instruction.mayReadOrWriteMemory() || isa<PtrToIntInst>(instruction) ||
