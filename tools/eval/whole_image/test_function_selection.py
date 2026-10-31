@@ -22,12 +22,16 @@ class Selection(unittest.TestCase):
         files['tools/componentizer/snapshot-reader.c'] = (
             '#include "../../kernel/include/linux/btf_context.h"\n'
             '#include "../../kernel/include/linux/future-shared.h"\n'
+            '#include "../../kernel/kernel/subsystem/future-shared.h"\n'
+            '#include "../../kernel/arch/example/shared.inc"\n'
             'int main(void){const char tag[]="context_require:task";'
             'return btf_context_decode(tag,sizeof(tag)-1).operation!='
-            'BTF_CONTEXT_REQUIRE || FUTURE_SHARED!=1;}\n').encode()
+            'BTF_CONTEXT_REQUIRE || FUTURE_SHARED!=1 || INTERNAL_SHARED!=2 || ARCH_SHARED!=3;}\n').encode()
         kernel_files={'include/linux/btf_context.h':
             (root/'kernel/include/linux/btf_context.h').read_bytes(),
-            'include/linux/future-shared.h':b'enum { FUTURE_SHARED=1 };\n'}
+            'include/linux/future-shared.h':b'enum { FUTURE_SHARED=1 };\n',
+            'kernel/subsystem/future-shared.h':b'enum { INTERNAL_SHARED=2 };\n',
+            'arch/example/shared.inc':b'enum { ARCH_SHARED=3 };\n'}
         def archive(table,names):
             output=io.BytesIO()
             with tarfile.open(fileobj=output,mode='w') as tar:
@@ -41,7 +45,10 @@ class Selection(unittest.TestCase):
             if argv[1]=='ls-tree':return '\n'.join(files)+'\n'
             if argv[1]=='rev-parse':return 'b'*40+'\n'
             if argv[1]=='archive':return archive(files,argv[3:])
-            if argv[1]=='-C' and argv[3]=='ls-tree':return '\n'.join(kernel_files)+'\n'
+            if argv[1]=='-C' and argv[3]=='ls-tree':
+                prefixes=argv[argv.index('--')+1:] if '--' in argv else []
+                return '\n'.join(name for name in kernel_files if not prefixes or
+                    any(name==prefix or name.startswith(prefix+'/') for prefix in prefixes))+'\n'
             if argv[1]=='-C' and argv[3]=='archive':return archive(kernel_files,argv[5:])
             raise AssertionError(argv)
         for cached in [False,True]:
@@ -55,20 +62,27 @@ class Selection(unittest.TestCase):
                     driver=destination/'tools/componentizer/driver.py'
                     driver.write_bytes(driver.read_bytes()+b'\n# Retained snapshot patch.\n')
                 header=destination/'kernel/include/linux/btf_context.h'
+                internal=destination/'kernel/kernel/subsystem/future-shared.h'
                 if cached:
                     header.parent.mkdir(parents=True)
                     header.write_bytes(kernel_files['include/linux/btf_context.h']+b'\n/* retained kernel patch */\n')
+                    internal.parent.mkdir(parents=True)
+                    internal.write_bytes(kernel_files['kernel/subsystem/future-shared.h']+
+                                         b'\n/* retained subsystem patch */\n')
                 with patch.object(snapshot.subprocess,'check_output',side_effect=git):
                     snapshot.source_tree('a'*40,destination)
                     # Tools are now complete; only a kernel header is missing.
                     future=destination/'kernel/include/linux/future-shared.h'
                     if future.exists():future.unlink()
+                    architecture=destination/'kernel/arch/example/shared.inc'
+                    if architecture.exists():architecture.unlink()
                     snapshot.source_tree('a'*40,destination)
                 executable=destination/'reader'
                 subprocess.run(['cc',destination/'tools/componentizer/snapshot-reader.c',
                                 '-o',executable],check=True)
                 subprocess.run([executable],check=True)
                 if cached:self.assertTrue(header.read_bytes().endswith(b'/* retained kernel patch */\n'))
+                if cached:self.assertTrue(internal.read_bytes().endswith(b'/* retained subsystem patch */\n'))
                 result=subprocess.run([sys.executable,destination/'tools/compiler.py',
                     'whole-kernel','build-native-backend'],capture_output=True,text=True)
                 self.assertEqual(result.returncode,2,result.stderr)

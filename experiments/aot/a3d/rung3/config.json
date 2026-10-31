@@ -66,7 +66,7 @@
   "source_ir": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/linked-ir.bc",
   "source_modules": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/source-modules.json",
   "kernel_config": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/kernel.config",
-  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-derived",
+  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
   "census": "/var/tmp/IMAGE/filesystems-dynamic-matched-compiled",
   "source_recipe": "experiments/measure/ladder/supplied-inputs.json",
   "scope": "Native input control only; full source compilation and build-time verification belong to MEASURE, AOT boot comparisons remain ordered from rung1.",

@@ -1480,6 +1480,11 @@ build before any function decision. The existing snapshot helper now retains
 the committed kernel include tree and repairs missing files in both source
 trees. A fresh/completed-cache C-reader unit preserves retained header patches;
 the repaired frozen pass then builds and passes real KVM memory comparisons.
+The later alias-extractor integration finds the same trap in a subsystem's
+internal function-layout header: an include-directory prefix is still too
+narrow. Retain tracked kernel headers wherever they live, together with the
+SDK trees. Fresh/cached subsystem and architecture controls, the actual frozen
+build and real KVM split-product comparison pass; cached patches survive.
 
 The October31 staged network handoff also retains a positional-only census
 binary after the current packager starts passing `--native-entry`. Refresh

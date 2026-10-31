@@ -48,3 +48,10 @@ matching minimal interface KVM,pass: frozen helper packaging JIT/export/link/nat
 old derived-helper record,failed: old frozen census omits derived helper metadata,results/rung1-minimal/derived-helper-producer-before-unit.log
 new derived-helper record,pass: actual frozen census metadata and repackage join,results/rung1-minimal/derived-helper-producer-unit.log
 new derived-helper KVM,pass: mixed caller helper placement JIT/export/link/native-AOT execution,results/rung1-minimal/derived-helper-producer-kvm
+internal header snapshot before,failed: source reader shared header outside captured SDK,results/rung1-minimal/lazy-extractor-producer-build.log
+internal header snapshot repair,pass: fresh/completed-cache C readers and actual dependency scan,results/rung1-minimal/lazy-extractor-snapshot-unit.log;results/rung1-minimal/lazy-extractor-dependencies-status.json
+frozen extractor build,pass: committed extractor built with durable prior SDK library,results/rung1-minimal/lazy-extractor-producer-build-durable.log
+frozen extractor unit,pass: eager/lazy/default alias products and contracts,results/rung1-minimal/lazy-extractor-producer-unit.log
+extractor KVM fixture before,failed before guest: source-only SDK lacks generated helper declarations,results/rung1-minimal/lazy-extractor-producer-kvm.log
+frozen extractor KVM,pass: ordinary verification and split-product/native comparison,results/rung1-minimal/lazy-extractor-producer-sdk-kvm
+unused native frontend retirement,pass: 0.237 GiB uniquely allocated blocks released; evidence retained,results/rung1-minimal/unused-native-frontend-retirement.json

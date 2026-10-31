@@ -175,6 +175,47 @@ trusted execution, not a static safety proof. No configured source compilation
 or image is rebuilt. Old frontend outputs and historical receipts retain their
 own metadata; this integration supplies no retroactive repair claim for them.
 
+The published callable-alias extractor fix `b0eea25978` is integrated in a
+separate frozen profile by rebuilding only `units`. The source reader maps
+callable aliases in each selected unit instead of loading unrelated bodies
+before replacing aliases across the whole module. The existing extraction
+unit passes with the actual workspace binary: eager, lazy and default modes
+produce identical selected products and retain source contracts. The unit's
+synthetic resource comparison supplies no full-rung memory bound or explanation
+for MEASURE's extractor SIGKILLs. Other frontend, packager and backend binaries
+remain unchanged; no active producer or configured source population is rerun.
+
+That build first exposes another shared-header location: the source reader
+includes the kernel's internal function-layout header outside `include/`.
+The existing snapshot helper now retains tracked kernel headers throughout
+the repository, plus the complete include and tools SDK trees. The old helper
+fails the extended fresh/completed-cache C-reader controls for subsystem and
+architecture headers; the repair passes while preserving cached patches.
+The actual completed source snapshot is repaired, its dependency scan passes,
+and the extractor builds from the committed source. A resource-guard refusal
+and an expired scratch library remain separate failed attempts. The final
+build uses the same SDK archive retained in the durable prior profile.
+
+The actual frozen extractor, unchanged assembly pass and backend then pass the
+existing split-product KVM control on the retained Linux 7.1.8+ compiler guest
+(#10, October 30). An alias-bearing module is split and reconstructed; ordinary
+BPF verification and native scalar comparisons pass. Host controls also compare
+independent source/assembly/static/per-CPU instruction forms; the synthetic
+per-CPU address is not executed. The initial invocation points its wrapper
+compiler at a source-only SDK and lacks generated `bpf_helper_defs.h`, stopping
+before a guest. The passing invocation uses the existing prepared SDK for that
+wrapper and the durable frozen library. This is finite compiler/guest evidence,
+not full configured extraction, whole-rung boot or general alias equivalence.
+
+Operator storage cleanup also retires unused native frontend objects from the
+sole retained-native Kbuild. That link consumes its saved `native.o`, bypassing
+these frontend archives through the existing builder. The operation releases
+0.237 GiB of uniquely allocated blocks while keeping SDK/tools, generated
+headers, arch boot inputs, init, command receipts, cited historical archives
+and every raw result. Concurrent shared-volume writers prevent attribution
+of the filesystem-wide free-space change. The exact removed paths and block
+accounting remain in the retirement receipt.
+
 ## Results
 
 | Check | Result | Raw output |
@@ -215,6 +256,11 @@ own metadata; this integration supplies no retroactive repair claim for them.
 | Previous frozen helper metadata | Existing compiler unit reproduces missing derived record | `results/rung1-minimal/derived-helper-producer-before-unit.log` |
 | Refreshed frozen helper metadata | Original/derived sections and repackaged caller join pass | `results/rung1-minimal/derived-helper-producer-unit.log` |
 | Refreshed helper in matching-minimal KVM | Shared helper joins to permanent text; linked native/AOT execution passes | `results/rung1-minimal/derived-helper-producer-kvm`, `derived-helper-producer-kvm.log` |
+| Kernel headers outside include/SDK | Old snapshot fails real build and C-reader controls; generic repair passes | `results/rung1-minimal/lazy-extractor-producer-build.log`, `lazy-extractor-snapshot-before-unit.log`, `lazy-extractor-snapshot-unit.log` |
+| Repaired actual extractor snapshot | Dependency scan and frozen helper build pass | `results/rung1-minimal/lazy-extractor-dependencies-status.json`, `lazy-extractor-producer-build-durable.log` |
+| Frozen lazy alias extractor | Existing mode/contract/product controls pass | `results/rung1-minimal/lazy-extractor-producer-unit.log` |
+| Frozen extractor KVM integration | Ordinary verification and reconstructed split-product/native comparison pass | `results/rung1-minimal/lazy-extractor-producer-sdk-kvm`, `lazy-extractor-producer-sdk-kvm.log` |
+| Superseded native frontend outputs | Retired; 0.237 GiB uniquely allocated blocks released, evidence retained | `results/rung1-minimal/unused-native-frontend-retirement.json` |
 
 The refreshed producer also passes a real kernel startup control. Every
 captured non-LTO early PIC source module is compiled, packaged and JIT-exported

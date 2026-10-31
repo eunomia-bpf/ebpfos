@@ -56,11 +56,15 @@ def source_tree(revision, destination):
              Path(name).suffix in {'.h','.c','.cpp','.py','.def','.inc','.sh'}]
     kernel = subprocess.check_output(['git', 'rev-parse', revision + ':kernel'], text=True).strip()
     kernel_git = ['git', '-C', str(ROOT / 'kernel')]
-    # Shared compiler readers include ordinary kernel headers as well as the
-    # tools SDK. Both repositories belong to this retained source snapshot.
+    # Shared compiler readers include headers in subsystem and architecture
+    # directories too. Retain headers throughout the kernel and the complete
+    # include/tools SDK trees, without assuming where a shared header lives.
     kernel_names = subprocess.check_output([*kernel_git, 'ls-tree', '-r', '--name-only',
-        kernel, '--', 'include', 'tools/include', 'tools/lib/bpf', 'tools/arch'],
+        kernel],
         text=True).splitlines()
+    kernel_names = [name for name in kernel_names if
+        name.startswith(('include/', 'tools/include/', 'tools/lib/bpf/', 'tools/arch/')) or
+        Path(name).suffix in {'.h', '.inc', '.def'}]
     destination.mkdir(parents=True, exist_ok=True)
     for command, commit, target, assets in [
             (['git'], revision, destination, names),

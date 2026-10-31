@@ -171,5 +171,46 @@
     "guest_image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
     "driver": "/workspaces/IMAGE-inputs/exporter-pools/image_export",
     "scope": "Only census-unit rebuilt. New derived helper records reach shared export collector and final placement join; original source sections remain. Other frontends/backend and earlier images keep their original producer. Real focused trusted JIT/export/link/native-AOT fixture passes; no complete source population, full-rung boot, retroactive metadata repair or coverage claim."
+  },
+  "lazy_extractor_refresh": {
+    "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
+    "extractor_source_revision": "b0eea25978ba1b88f7706674e6c8fbdcebb12757",
+    "extractor_sha256": "f1f8afc188a106d47d04b8d2516c4ae951fef2466a86506aa2adcb8823ad06b4",
+    "previous_compiler": "/workspaces/IMAGE-inputs/compiler-20261031-derived",
+    "packager_source_revision": "7dd6d9f2445f20509f6205971a9b2fe98d8898ba",
+    "backend_source_revision": "c3866fa6f078d3d03b67b5f604171c5ede4e029e",
+    "memory_source_revision": "359006ef581c7b3e5d0928d85000e9d1e5d6a12e",
+    "other_frontend_source_revision": "75a1683bcb4655f59545630919b5336064022bdb",
+    "build_inputs": "results/rung1-minimal/lazy-extractor-producer-inputs.json",
+    "binary": "results/rung1-minimal/lazy-extractor-producer-binary.json",
+    "build_before": "results/rung1-minimal/lazy-extractor-producer-build.log",
+    "memory_guard": "results/rung1-minimal/lazy-extractor-producer-build-fixed.log",
+    "retired_library_attempt": "results/rung1-minimal/lazy-extractor-producer-build-ready.log",
+    "build": "results/rung1-minimal/lazy-extractor-producer-build-durable.log",
+    "snapshot_unit_before": "results/rung1-minimal/lazy-extractor-snapshot-before-unit.log",
+    "snapshot_unit": "results/rung1-minimal/lazy-extractor-snapshot-unit.log",
+    "snapshot_repair": "results/rung1-minimal/lazy-extractor-snapshot-repair.log",
+    "dependency_scan": "results/rung1-minimal/lazy-extractor-dependencies-status.json",
+    "unit": "results/rung1-minimal/lazy-extractor-producer-unit.log",
+    "kvm_before": "results/rung1-minimal/lazy-extractor-producer-kvm.log",
+    "kvm": "results/rung1-minimal/lazy-extractor-producer-sdk-kvm",
+    "kvm_status": "results/rung1-minimal/lazy-extractor-producer-sdk-kvm-status.json",
+    "kvm_inputs": "results/rung1-minimal/lazy-extractor-producer-sdk-kvm-inputs.json",
+    "guest_image": "/workspaces/asm-inputs/transport/alignstack.bzImage",
+    "scope": "Only units rebuilt. Existing focused test compares eager/lazy/default extraction within the new producer, including callable aliases; finite ordinary BPF/native KVM comparison executes split bit-count bodies. Host controls retain source/assembly/static/per-CPU forms; synthetic per-CPU address not executed. No full-rung memory guarantee, SIGKILL/OOM attribution, configured source population, image rebuild or coverage. Active measurement and historical receipts unchanged."
+  },
+  "unused_native_frontend_retirement": {
+    "receipt": "results/rung1-minimal/unused-native-frontend-retirement.json",
+    "allocated_bytes_released": 253956096,
+    "preserved": [
+      "all results/ raw output",
+      "closed archives cited by committed analyses",
+      "matching native.o/images/LLVM",
+      "arch boot objects",
+      "generated headers",
+      "SDK/tool binaries",
+      "command and diagnostic receipts"
+    ],
+    "scope": "Only old frontend .o/.a/.bc below unused source directories in the sole retained-native Kbuild were removed. Keep SDK/tools, generated headers, arch boot inputs, init and receipts. Shared-volume free-space delta is not attributed to this lane."
   }
 }
