@@ -1331,3 +1331,7 @@ Recorded 2026-10-31.
 - TESTCLEAN proposes the keep set; the coordinator approves it; TESTCLEAN then deletes the rest.
 - The hourly report starts with the function table.
 
+> 测试 agent 重点要做实际上的功能测试, 不是 unit test
+
+Recorded 2026-10-31. TESTCLEAN's main job is one real KVM function check per needed function, with the results reported as pass or fail. The daily central run includes these checks. The unit-test cap is its second job.
+
