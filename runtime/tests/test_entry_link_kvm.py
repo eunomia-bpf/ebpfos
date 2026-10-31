@@ -85,6 +85,59 @@ if [ "$controller_rc" != 0 ]; then exit "$controller_rc"; fi
         targets=2, kvm_runs=1, trusted=trusted, complete=True), indent=2) + '\n')
 
 
+def test_module_function_lookup_keeps_weak_definitions(tmp_path):
+    """Weak public definitions retain their ABI; ambiguous/private targets do not."""
+    root = Path(__file__).resolve().parents[2]
+    source = (root/'kernel/kernel/ebpfos/function_native.h').read_text()
+    start = source.index('static inline unsigned long ebpfos_module_function(')
+    implementation = source[start:source.index('\n}', start)+3]
+    harness = r'''
+#include <assert.h>
+#include <elf.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <string.h>
+#define CONFIG_MODULES 1
+#define CONFIG_KALLSYMS 1
+#define ELF_ST_BIND ELF64_ST_BIND
+#define ELF_ST_TYPE ELF64_ST_TYPE
+#define rcu_read_lock() ((void)0)
+#define rcu_read_unlock() ((void)0)
+#define rcu_dereference(value) (value)
+#define MOD_TEXT 0
+typedef Elf64_Sym Elf_Sym;
+struct mod_kallsyms {unsigned num_symtab;Elf_Sym *symtab;const char *strtab;};
+struct module {struct mod_kallsyms *kallsyms;};
+static unsigned long kallsyms_symbol_value(const Elf_Sym *symbol) {return symbol->st_value;}
+static bool within_module_mem_type(unsigned long ip,struct module *module,int kind)
+{(void)module;(void)kind;return ip>=0x1000&&ip<0x2000;}
+''' + implementation + r'''
+int main(void)
+{
+ Elf_Sym symbols[2]={{.st_name=1,.st_info=ELF64_ST_INFO(STB_GLOBAL,STT_FUNC),.st_shndx=1,.st_value=0x1010}};
+ struct mod_kallsyms names={1,symbols,"\0method\0"};struct module module={&names};
+ assert(ebpfos_module_function(&module,"method")==0x1010);
+ symbols[0].st_info=ELF64_ST_INFO(STB_LOCAL,STT_FUNC);
+ assert(!ebpfos_module_function(&module,"method"));
+ symbols[0].st_info=ELF64_ST_INFO(STB_WEAK,STT_FUNC);
+ assert(ebpfos_module_function(&module,"method")==0x1010);
+ symbols[1]=symbols[0];symbols[1].st_value=0x1100;names.num_symtab=2;
+ assert(!ebpfos_module_function(&module,"method"));names.num_symtab=1;
+ symbols[0].st_shndx=SHN_UNDEF;assert(!ebpfos_module_function(&module,"method"));symbols[0].st_shndx=1;
+ symbols[0].st_info=ELF64_ST_INFO(STB_LOCAL,STT_OBJECT);assert(!ebpfos_module_function(&module,"method"));
+ symbols[0].st_info=ELF64_ST_INFO(STB_LOCAL,STT_FUNC);symbols[0].st_value=0x2010;
+ assert(!ebpfos_module_function(&module,"method"));
+ assert(!ebpfos_module_function(&module,"absent"));
+ return 0;
+}
+'''
+    path = tmp_path/'module-function.c'
+    path.write_text(harness)
+    subprocess.run(['clang-18','-O2','-Wall','-Wextra','-Werror',path,
+                    '-o',tmp_path/'module-function'],check=True)
+    subprocess.run([tmp_path/'module-function'],check=True)
+
+
 def test_view_text_updates(tmp_path):
     """Exercise the actual mirror loop across page edges and selected regions."""
     root = Path(__file__).resolve().parents[2]

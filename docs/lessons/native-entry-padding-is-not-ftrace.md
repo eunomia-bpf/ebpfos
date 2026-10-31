@@ -157,3 +157,15 @@ A reused staged Native alternative and an observer assuming every callback had
 no entry were test-input errors; matched compiler-produced eBPF alternatives
 and the real stock-entry control pass. A saved syscall controller also needed
 its current deferred-result diagnostics before its assertions could pass.
+
+The [weak-definition continuation](../../experiments/v-linking/l9/weak-entries/analysis.md)
+shows why ELF binding and callable ABI must be separated carefully. A resident
+weak definition retains the public ABI; rejecting it solely because it is not
+STB_GLOBAL refused already verified code. The existing lookup now accepts weak
+definitions with the same uniqueness, residency and type checks. Private
+definitions require more information: the retained host diagnostic has source
+parameters `unused` and `value` in BTF, while optimized LLVM IR removes the
+unused parameter and changes the calling convention. The machine function
+consumes the surviving value in the first argument register. Blanket acceptance
+of private symbols would not supply that ABI information and was not landed.
+Use actual Native ABI facts or private-holder replacement when extending it.

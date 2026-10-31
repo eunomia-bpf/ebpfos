@@ -78,7 +78,12 @@ long v_ops_other(long value) __asm__("v_ops_native_other");
 #define ORIGINAL_STEP 30
 #define ORIGINAL_OTHER 40
 #endif
-BODY long v_ops_step(long value) { return value + ORIGINAL_STEP; }
+#ifdef V_OPS_WEAK_STEP
+#define STEP_BODY __attribute__((__weak__)) BODY
+#else
+#define STEP_BODY BODY
+#endif
+STEP_BODY long v_ops_step(long value) { return value + ORIGINAL_STEP; }
 BODY long v_ops_other(long value) { return value + ORIGINAL_OTHER; }
 BODY long v_ops_step_v1(long value) { return value + 330; }
 BODY long v_ops_other_v1(long value) { return value + 440; }

@@ -1,0 +1,6 @@
+control,result,evidence
+Actual lookup and task-view release,pass,results/autobind-l9/weak-entries/unit.log
+Native weak definition,confirmed,results/autobind-l9/weak-entries/native-symbol.log
+Before weak entry publication,verified programs; Native lookup ENOENT,results/autobind-l9/weak-entries/before-kvm.log
+After weak entry publication,verified; policy update and rollback pass,results/autobind-l9/weak-entries/kvm.log
+Private optimized argument ABI,source BTF differs from optimized native signature; host diagnostic,results/autobind-l9/private-entries/native-abi-btf.log

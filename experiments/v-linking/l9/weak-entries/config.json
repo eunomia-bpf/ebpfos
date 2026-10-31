@@ -1,0 +1,53 @@
+{
+  "question": "Can public-ABI weak module definitions bind after normal verification without changing entry space or invocation work?",
+  "kernel_commit": "e1935a257f55456f42cc46f26ed988ccad7e095d",
+  "kernel_identity": "Linux 7.1.8 #60; Ubuntu Clang/LLD 18.1.3",
+  "kernel_image": "/workspaces/link-inputs/weak-entries/bzImage",
+  "kernel_elf": "/workspaces/link-inputs/weak-entries/vmlinux",
+  "kernel_config": "/workspaces/link-inputs/weak-entries/kernel.config",
+  "kernel_scope": "Retained prepared source plus tested changes; not a clean-current-HEAD kernel build",
+  "build": "/workspaces/link-inputs/build",
+  "source": "/workspaces/link-inputs/source",
+  "inputs": "/workspaces/link-inputs/weak-entries",
+  "build_command": "make -s -C /workspaces/link-inputs/source O=/workspaces/link-inputs/build LLVM=1 PAHOLE=/workspaces/link-inputs/build/native-encoder/pahole -o /workspaces/link-inputs/source/include/linux/ebpfos_task_rule.h -o /workspaces/link-inputs/source/include/linux/ebpfos_ptview.h -o /workspaces/link-inputs/source/include/linux/ftrace.h -o /workspaces/link-inputs/source/include/linux/kprobes.h -o /workspaces/link-inputs/source/include/linux/bpf_native_abi.h -j4 bzImage",
+  "build_scope": "Changed implementations and all users of function_native.h rebuilt. Shared prototypes retain unrelated objects. The committed native-entry predicate was added to the prepared ABI header for its rebuilt task-view caller; the retained planner signature and loader envelope stay matched.",
+  "fixture": "runtime/tests/operations_entry_fixture.c; V_OPS_NO_OWNER, V_OPS_FUNCTION_VIEW_TEST, V_OPS_WEAK_STEP",
+  "fixture_flags": "/workspaces/link-inputs/weak-entries/Makefile",
+  "source_commands": [
+    "results/autobind-l9/weak-entries/module-source-commands.json",
+    "results/autobind-l9/weak-entries/next-source-commands.json"
+  ],
+  "reader": "/workspaces/link-inputs/tools/link-units-function-views",
+  "reader_command": "results/autobind-l9/function-views/reader-command.json",
+  "reader_scope": "Unchanged shared reader from the ordinary-entry step; no new reader implementation",
+  "driver": "/workspaces/link-inputs/tools/batch-driver-integer-initializers",
+  "codegen": "/workspaces/asm-inputs/build/bpf-codegen",
+  "controller_command": "results/autobind-l9/function-views/controller-command.json",
+  "controller_runtime": "/var/tmp/link-native-flexible-initializers/frozen/runtime/link/component_version.c",
+  "compiler_convention": "/workspaces/link-inputs/reader-inputs/image.py; compatible retained loader envelope",
+  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q runtime/tests/test_entry_link_kvm.py::test_module_function_lookup_keeps_weak_definitions runtime/tests/test_generated_operations_kvm.py::test_syscall_views_keep_callback_code_independent_of_rule_storage",
+  "kvm_command": "RT_FUNCTION_VIEW_INPUTS=/workspaces/link-inputs/weak-entries /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[function_views]' --guest --kernel-image /workspaces/link-inputs/weak-entries/bzImage --guest-results results/autobind-l9/weak-entries/kvm",
+  "status": "Focused unit and real KVM controls pass",
+  "limits": [
+    "Public-ABI weak definitions; module private/ambiguous symbol lookup remains unchanged",
+    "Private ABI specialization is demonstrated only by the host diagnostic; general handling remains open",
+    "Existing paging/context/lifetime requirements and independent-rule conflict behavior remain",
+    "No real subsystem/container acceptance or queue-origin solution; complete L9 remains open and L5 follows it"
+  ],
+  "before_kernel_image": "/workspaces/link-inputs/function-views/bzImage",
+  "before_kernel_identity": "Linux 7.1.8 #58",
+  "before_kvm_command": "RT_FUNCTION_VIEW_INPUTS=/workspaces/link-inputs/weak-entries /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[function_views]' --guest --kernel-image /workspaces/link-inputs/function-views/bzImage --guest-results results/autobind-l9/weak-entries/before-kvm",
+  "private_abi_diagnostic": {
+    "source": "/workspaces/link-inputs/private-entries/native-abi.c",
+    "commands": [
+      "clang-18 -O2 -g -S -emit-llvm /workspaces/link-inputs/private-entries/native-abi.c -o results/autobind-l9/private-entries/native-abi.ll",
+      "clang-18 -O2 -g -c /workspaces/link-inputs/private-entries/native-abi.c -o /workspaces/link-inputs/private-entries/native-abi.o",
+      "llvm-objdump-18 -d /workspaces/link-inputs/private-entries/native-abi.o",
+      "/workspaces/link-inputs/build/native-encoder/pahole -J /workspaces/link-inputs/private-entries/native-abi.o"
+    ],
+    "btf_extraction": "libbpf btf__parse_elf and the function/prototype/parameter accessors; diagnostic only",
+    "evidence": "results/autobind-l9/private-entries/native-abi*",
+    "scope": "Host compilation and metadata; no private-entry KVM execution claim",
+    "btf_extractor_source": "/workspaces/link-inputs/weak-entries/native-abi-btf.c"
+  }
+}
