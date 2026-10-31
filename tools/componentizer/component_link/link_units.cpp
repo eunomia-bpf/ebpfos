@@ -160,6 +160,7 @@ int main(int argc,char **argv) {
  std::map<Source,uint64_t> unresolved;
  std::map<std::string,std::set<std::string>> symbols;
  std::map<uint64_t,std::set<std::string>> addresses;
+ std::set<std::string> privateConventions;
  for(auto &n:natives){symbols[n.name].insert(n.name);addresses[n.address].insert(n.name);}
  uint64_t inlineDies=0,unresolvedRanges=0;
  auto dwarf=DWARFContext::create(image);
@@ -186,6 +187,12 @@ int main(int argc,char **argv) {
      owners.insert(resolved.begin(),resolved.end());
     }
    }
+   // An emitted private convention is not described by source BTF. Keep
+   // that body in its holders, including when the image is the core kernel.
+   // This uses the original Native compiler's record, not the changed IR.
+   if(function && dwarf::toUnsigned(die.findRecursively({dwarf::DW_AT_calling_convention}),
+        dwarf::DW_CC_normal)!=dwarf::DW_CC_normal)
+    privateConventions.insert(owners.begin(),owners.end());
    Source key=source(die);
    if(!ranges->empty()){
     if(owners.empty()||incomplete)++unresolvedRanges;
@@ -459,7 +466,8 @@ int main(int argc,char **argv) {
   // A private definition can have specialized arguments despite source BTF.
   // Keep its physical entry record, but compile it inside its holders instead
   // of creating a standalone target which the live linker cannot bind.
-  if(globals.count("__this_module") && n.binding!=ELF::STB_GLOBAL && n.binding!=ELF::STB_WEAK)
+  if(privateConventions.count(n.name) ||
+     (globals.count("__this_module") && n.binding!=ELF::STB_GLOBAL && n.binding!=ELF::STB_WEAK))
    entry["private_to_holders"]=true;
   if(freedInitText&&n.section==".init.text")entry["retired_after_initmem"]=true;
   Function *target=nullptr;std::string aliasKind;

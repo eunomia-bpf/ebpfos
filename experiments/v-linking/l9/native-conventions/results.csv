@@ -1,0 +1,8 @@
+control,result,evidence
+Previous reader with Native private convention,fails to mark private body,results/autobind-l9/native-conventions/before-unit.log
+Updated reader; core-style and module holders,pass,results/autobind-l9/native-conventions/unit.log
+Actual Native private calling convention,DW_CC_nocall; discarded formal absent from machine arguments,results/autobind-l9/native-conventions/native-private-abi.log; native-machine.log
+Initial guest negative-control inputs,positive execution passes; duplicate root manifest rejected before loading,results/autobind-l9/native-conventions/initial-kvm.log; duplicate-root-kvm.log
+Corrected focused KVM,verified eBPF; selected table and direct call agree,results/autobind-l9/native-conventions/kvm/image/run/controller.stdout.gz
+"Mapping, original bytes and rollback",pass,results/autobind-l9/native-conventions/kvm/image/run/selected-checks.csv.gz; restored-checks.csv.gz
+Missing field and conflicting table objects,rejected after loading; Native behavior preserved,results/autobind-l9/native-conventions/kvm.log

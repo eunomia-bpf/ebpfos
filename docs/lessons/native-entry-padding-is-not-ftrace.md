@@ -178,3 +178,13 @@ decides whether those components can be emitted; this does not make the body
 Native or reject it before compilation. A stock ftrace entry alone cannot make
 a specialized private ABI a public callable ABI. Focused discovery and verified
 KVM table publication/rollback exercise that route.
+
+The [Native convention continuation](../../experiments/v-linking/l9/native-conventions/analysis.md)
+also reads the original emitted DWARF calling convention during the existing
+owner traversal. An explicitly non-normal convention is a private-holder
+obligation even outside modules. A changed private body can then use a formal
+which the original optimized body discarded, because its republished caller
+retains the call expression. The host control uses Linux objtool to annotate
+real Clang fentry calls; Clang 18 does not accept GCC's `-mrecord-mcount` option.
+The guest proves module caller execution and restoration; the core-style
+metadata control does not establish core-private runtime replacement.

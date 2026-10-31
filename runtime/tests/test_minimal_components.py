@@ -10,6 +10,44 @@ from runtime.link.component_version import ComponentVersion
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def test_native_private_convention_republishes_core_style_callers(tmp_path):
+    objtool=os.environ.get('RT_NATIVE_OBJTOOL')
+    if not objtool:pytest.skip('set RT_NATIVE_OBJTOOL to the configured Linux objtool')
+    source=tmp_path/'private.c'
+    source.write_text('''
+    __attribute__((no_instrument_function)) void __fentry__(void) {}
+    static __attribute__((noinline)) long private_method(long unused,long value)
+    {return value+7;}
+    __attribute__((noinline)) long public_caller(long value)
+    {return private_method(value+100,value);}
+    __attribute__((noinline)) long public_peer(long value)
+    {return private_method(value+200,value)+1;}
+    ''')
+    subprocess.run(['clang-18','-O2','-g','-pg','-mfentry','-fno-pie',
+                    '-c',source,'-o',tmp_path/'native.o'],check=True)
+    # Linux's own metadata pass records the actual compiler fentry calls.
+    subprocess.run([objtool,'--mcount',tmp_path/'native.o'],check=True)
+    dwarf=subprocess.check_output(['llvm-dwarfdump-18','--name=private_method',
+                                  tmp_path/'native.o'],text=True)
+    assert 'DW_CC_nocall' in dwarf
+    subprocess.run(['ld.lld','-e','public_caller',tmp_path/'native.o','-o',tmp_path/'native'],check=True)
+    # The replacement uses a formal which the original Native body dropped.
+    # Its holders retain the original call expressions and can supply it.
+    source.write_text(source.read_text().replace('return value+7;','return value+unused+7;'))
+    subprocess.run(['clang-18','-O2','-g','-emit-llvm','-c',source,'-o',tmp_path/'source.bc'],check=True)
+    catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc',tmp_path/'native','--components']))
+    entries={row['symbol']:row for row in catalog['entries']}
+    assert entries['private_method']['entry_kind']=='ftrace'
+    assert entries['private_method']['private_to_holders']
+    assert not entries['public_caller'].get('private_to_holders',False)
+    components={row['id']:row for row in catalog['components']}
+    assert 'function:private_method' not in components
+    for name in ('public_caller','public_peer'):
+        assert set(components['function:'+name]['members'])=={'private_method',name}
+        assert components['function:'+name]['entry_bindings']==[dict(function=name,target=name)]
+
+
 def test_private_module_entries_republish_their_holders(tmp_path):
     source=tmp_path/'private.c'
     source.write_text('''

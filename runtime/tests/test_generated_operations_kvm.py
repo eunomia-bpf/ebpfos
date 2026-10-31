@@ -13,19 +13,26 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'linux_work_view', 'linux_work', 'section_storage', 'storage_identity', 'function_views', 'private_holders', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'inherited_table_views', 'inherited_function_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
+@pytest.mark.parametrize('mode', ['objects', 'linux_work_view', 'linux_work', 'section_storage', 'storage_identity', 'function_views', 'private_holders', 'private_callers', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'inherited_table_views', 'inherited_function_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'linux_work':'RT_LINUX_WORK_INPUTS', 'linux_work_view':'RT_LINUX_WORK_VIEW_INPUTS', 'section_storage':'RT_SECTION_STORAGE_INPUTS', 'storage_identity':'RT_STORAGE_IDENTITY_INPUTS', 'function_views':'RT_FUNCTION_VIEW_INPUTS', 'private_holders':'RT_PRIVATE_HOLDER_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_function_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'linux_work':'RT_LINUX_WORK_INPUTS', 'linux_work_view':'RT_LINUX_WORK_VIEW_INPUTS', 'section_storage':'RT_SECTION_STORAGE_INPUTS', 'storage_identity':'RT_STORAGE_IDENTITY_INPUTS', 'function_views':'RT_FUNCTION_VIEW_INPUTS', 'private_holders':'RT_PRIVATE_HOLDER_INPUTS', 'private_callers':'RT_PRIVATE_CALLER_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_function_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
-    private_holders=mode=='private_holders'
+    private_callers=mode=='private_callers'
+    private_holders=mode=='private_holders' or private_callers
     if private_holders:
         catalog=json.loads((inputs/'catalog.json').read_text())
-        entry=next(e for e in catalog['entries'] if e['symbol']=='v_ops_step')
+        member='v_ops_private' if private_callers else 'v_ops_step'
+        entry=next(e for e in catalog['entries'] if e['symbol']==member)
         assert entry['entry_kind']=='ftrace' and entry['private_to_holders']
-        holder=next(c for c in catalog['components'] if 'v_ops_step' in c['members'])
-        assert holder['id']=='operations:v_ops_callbacks' and holder['entry_bindings']==[]
+        holder=next(c for c in catalog['components'] if member in c['members'])
+        if private_callers:
+            assert holder['id']=='function:v_ops_step'
+            assert set(holder['members'])=={'v_ops_step',member}
+            assert holder['entry_bindings']==[dict(function='v_ops_step',target='v_ops_step')]
+        else:
+            assert holder['id']=='operations:v_ops_callbacks' and holder['entry_bindings']==[]
         mode='image'
     selected_values=inputs/'selected-values.json'
     selected_step,selected_other=(map(int,json.loads(selected_values.read_text()))
@@ -192,7 +199,8 @@ done
     if mode=='nulls':
         command=command.replace('for attempt in bad-image conflict-image;', 'for attempt in bad-image conflict-image unmarked-image wrong-source-image;')
         command='export RT_NULL_METHODS=1\n'+command
-    if private_holders:command='export RT_PRIVATE_HOLDER_CONTROLS=1\n'+command
+    if private_callers:command='export RT_FUNCTION_VIEW_CONTROLS=1\n'+command
+    elif private_holders:command='export RT_PRIVATE_HOLDER_CONTROLS=1\n'+command
     if preparation:command='export RT_PREPARE_ACTIVE_VIEW=1\n'+command
     if deferred:command='export RT_DEFERRED_HOLDER=1\n'+command
     if initializer:command='export RT_INITIALIZER_TABLE=1\n'+command
@@ -387,6 +395,9 @@ exit "$module_rc"
         for phase in ['native','selected','restored','bad-image','conflict-image']:
             checks=list(csv.DictReader(io.StringIO(read(phase+'-checks.csv'))))
             assert checks and all(c['passed']=='1' for c in checks)
+            if private_callers:
+                assert {'function_stock_entry','function_direct_call',
+                        'function_observed_mapping','function_observed_native_bytes'} <= {c['check'] for c in checks}
         for phase in ['native','restored']:assert read(phase+'.rc').strip()=='0'
         for attempt in (['bad-image','conflict-image','unmarked-image','wrong-source-image'] if mode=='nulls' else ['bad-image','conflict-image']):
             assert read(attempt+'.rc').strip()!='0'
@@ -396,7 +407,8 @@ exit "$module_rc"
         log=read('controller.stdout')
         for target in {line.split('\t')[2] for line in (inputs/'image/image.tsv').read_text().splitlines()}:
             assert f'loaded\t{target}\tverified\t' in log
-        assert 'linked\t0\n' in log and 'restored\t0\n' in log
+        linked=1 if private_callers else 0
+        assert f'linked\t{linked}\n' in log and f'restored\t{linked}\n' in log
         assert f'observed,{selected_step},{selected_other}\n' in log
         return
     checks=list(csv.DictReader(io.StringIO(read('checks.csv'))));assert checks and all(c['passed']=='1'for c in checks)

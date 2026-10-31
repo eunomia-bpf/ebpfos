@@ -85,7 +85,17 @@ long v_ops_other(long value) __asm__("v_ops_native_other");
 #else
 #define STEP_BODY BODY
 #endif
+#ifdef V_OPS_PRIVATE_CHAIN
+static __attribute__((__noinline__)) long v_ops_private(long unused,long value)
+#ifdef V_OPS_SELECTED_SOURCE
+{ return value + unused + ORIGINAL_STEP; }
+#else
+{ return value + ORIGINAL_STEP; }
+#endif
+STEP_BODY long v_ops_step(long value) { return v_ops_private(value+100,value); }
+#else
 STEP_BODY long v_ops_step(long value) { return value + ORIGINAL_STEP; }
+#endif
 BODY long v_ops_other(long value) { return value + ORIGINAL_OTHER; }
 BODY long v_ops_step_v1(long value) { return value + 330; }
 BODY long v_ops_other_v1(long value) { return value + 440; }
