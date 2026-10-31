@@ -183,7 +183,7 @@ def test_native_named_word_width(tmp_path):
     header=(ROOT/'kernel/include/linux/bpf_native_abi.h').read_text()
     arg=header[header.index('struct bpf_native_arg {'):header.index('struct bpf_native_abi {')]
     scalar=definition((ROOT/'kernel/include/linux/btf.h').read_text(),'static inline bool btf_type_is_scalar(')
-    helper=definition(text,'static u32 native_scalar_bits(')+definition(text,'static u32 native_named_input_bytes(')
+    helper=definition(text,'static u32 native_scalar_bits(')+definition(text,'static u32 native_named_input_bytes(')+definition(text,'static bool native_word32_result(')
     source=tmp_path/'named.c'
     source.write_text(r'''
 #include <bpf/btf.h>
@@ -212,6 +212,13 @@ int main(void) {
  btf__add_field(b,"field",integer,0,0);
  struct bpf_native_arg arg={.type_id=integer};
  assert(native_named_input_bytes(b,&arg)==4);
+ assert(native_word32_result(btf__type_by_id(b,integer)));
+ assert(native_word32_result(btf_type_skip_modifiers(b,qualified,0)));
+ assert(native_word32_result(btf__type_by_id(b,enumeration)));
+ assert(!native_word32_result(btf__type_by_id(b,word)));
+ assert(!native_word32_result(btf__type_by_id(b,boolean)));
+ assert(!native_word32_result(btf__type_by_id(b,pointer)));
+ assert(!native_word32_result(btf__type_by_id(b,record)));
  arg.type_id=qualified;assert(native_named_input_bytes(b,&arg)==4);
  arg.type_id=enumeration;assert(native_named_input_bytes(b,&arg)==4);
  arg.type_id=word;assert(native_named_input_bytes(b,&arg)==8);

@@ -119,3 +119,8 @@ subword_arguments_kernel_build,pass,results/verifier-subword/build-kernel-final.
 subword_arguments_units,pass,results/verifier-subword/unit-final.log
 subword_arguments_execution,pass,results/verifier-subword/kvm.log
 subword_arguments_controls,pass,results/verifier-subword/final/native-entry-stack/controls.csv.gz
+word32_results_baseline,counterexample,results/verifier-result32/before/result32-baseline/controls.csv.gz
+word32_results_kernel_build,pass,results/verifier-result32/build-kernel.log
+word32_results_units,pass,results/verifier-result32/unit.log
+word32_results_execution,pass,results/verifier-result32/kvm.log
+word32_results_controls,pass,results/verifier-result32/final/native-entry-stack/controls.csv.gz

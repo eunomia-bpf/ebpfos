@@ -67,6 +67,18 @@ EXPORT_SYMBOL_GPL(compiled_named32);
 EXPORT_SYMBOL_GPL(compiled_named32_forward);
 noinline __used word compiled_subword(signed char a,unsigned char b,short c,unsigned short d,_Bool e,unsigned char f,signed char g,unsigned short h) {return 0;}
 EXPORT_SYMBOL_GPL(compiled_subword);
+/* The int output operand defines EAX; unrelated upper RAX bits are permitted
+ * by the native C return ABI. This is an ordinary Native scalar consumer.
+ */
+noinline __used int native_int_result(int x) {
+ int result;
+ asm volatile("movabsq $0x1234567800000000, %%rax\n\tmovl %1, %%edx\n\torq %%rdx, %%rax"
+  : "=a"(result) : "D"(x) : "rdx", "cc");
+ return result;
+}
+EXPORT_SYMBOL_GPL(native_int_result);
+noinline __used int compiled_int_result(int x) {return 0;}
+EXPORT_SYMBOL_GPL(compiled_int_result);
 noinline __used word compiled_va_gp(word x,...) {
  va_list ap;va_start(ap,x);
  volatile word seen=va_arg(ap,word);seen=va_arg(ap,word);seen=va_arg(ap,word);
@@ -98,7 +110,7 @@ EXPORT_SYMBOL_GPL(compiled_int128_rollback);
 static const struct stack_operations stack_operations={
  compiled7,compiled10,compiled_byval,compiled_rollback,compiled_sret,
  compiled_pairarg,compiled_packed,compiled_pair,compiled_void,compiled_alignment,compiled_pointer,
- compiled_va_unused,compiled_va_gp,compiled_va_stack,compiled_va_narrow,compiled_va_narrow_stack,compiled_empty_argument,compiled_empty_result,compiled_int128,compiled_pair_stack,compiled_int128_stack,compiled_aligned_stack,compiled_int128_rollback,compiled_named32,compiled_named32_forward,compiled_subword
+ compiled_va_unused,compiled_va_gp,compiled_va_stack,compiled_va_narrow,compiled_va_narrow_stack,compiled_empty_argument,compiled_empty_result,compiled_int128,compiled_pair_stack,compiled_int128_stack,compiled_aligned_stack,compiled_int128_rollback,compiled_named32,compiled_named32_forward,compiled_subword,compiled_int_result
 };
 noinline __used const struct stack_operations *stack_operations_get(void) {return &stack_operations;}
 EXPORT_SYMBOL_GPL(stack_operations_get);
@@ -111,7 +123,7 @@ static unsigned long volatile native_targets[] = {
  (unsigned long)compiled_empty_argument,(unsigned long)compiled_empty_result,(unsigned long)compiled_int128,
  (unsigned long)compiled_pair_stack,(unsigned long)compiled_int128_stack,(unsigned long)compiled_aligned_stack,(unsigned long)compiled_int128_rollback,
  (unsigned long)compiled_va_narrow,(unsigned long)compiled_va_narrow_stack,
- (unsigned long)compiled_named32,(unsigned long)compiled_named32_forward,(unsigned long)compiled_subword
+ (unsigned long)compiled_named32,(unsigned long)compiled_named32_forward,(unsigned long)compiled_subword,(unsigned long)compiled_int_result
 };
 static long stack_ioctl(struct file *file, unsigned int command, unsigned long address)
 {
@@ -235,6 +247,12 @@ static long stack_ioctl(struct file *file, unsigned int command, unsigned long a
   word (*fn)(int,unsigned,int,unsigned,int,unsigned,int,unsigned)=(void *)entry;
   request.result=fn((int)(x^0x80000000UL),(unsigned)(x+0x80000001UL),-(int)x-2,(unsigned)(x+3),(int)(x+4),(unsigned)(x+5),-(int)x-6,(unsigned)(x+0x80000007UL));break;
  }
+ case 26: {
+  word argument=0xdeadbeef00000000UL|(unsigned)(x^0x80000000UL),raw;
+  asm volatile("call *%[target]" : "=a"(raw),"+D"(argument)
+   : [target] "r"(entry) : "rcx","rdx","rsi","r8","r9","r10","r11","memory","cc");
+  request.result=(word)(long)(int)raw;request.result2=raw>>32;break;
+ }
  case 25: {
   word (*fn)(signed char a,unsigned char b,short c,unsigned short d,_Bool e,unsigned char f,signed char g,unsigned short h)=(void *)entry;request.result=fn((signed char)(x+0x80),(unsigned char)(x+0x81),(short)(x+0x8002),(unsigned short)(x+0x8003),(_Bool)(x&1),(unsigned char)(x+5),(signed char)(x+0x86),(unsigned short)(x+0x8007));break;
  }
@@ -275,6 +293,8 @@ BTF_ID_FLAGS(func,native_word32_echo)
 BTF_ID_FLAGS(func,compiled_named32)
 BTF_ID_FLAGS(func,compiled_named32_forward)
 BTF_ID_FLAGS(func,compiled_subword)
+BTF_ID_FLAGS(func,compiled_int_result)
+BTF_ID_FLAGS(func,native_int_result)
 BTF_ID_FLAGS(func,compiled_va_narrow)
 BTF_ID_FLAGS(func,compiled_va_narrow_stack)
 BTF_ID_FLAGS(func,compiled_va_stack)

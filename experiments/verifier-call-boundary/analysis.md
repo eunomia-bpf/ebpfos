@@ -1511,6 +1511,79 @@ only their defined low word, using the same decoder and checks at entry and
 call boundaries. The broader call-boundary task remains open.
 
 
+## Typed 32-bit return permissions, 2026-10-31
+
+Question: does a real C int/enum return initialize the complete native RAX,
+and can a compiled function forward the promised low word without an adapter
+while wider consumers must normalize it?
+
+Setup: the existing production Native ABI fixture uses Linux 7.1.8+ #38, image
+SHA256 `cc1f2d60b88e64239784c60f50d76426cee5086df8fcf164ae93fd6ddc9ed6a5`.
+The upstream BPF codegen is unchanged, SHA256
+`694eae806a6c157e7a1a9ad0825390ca7cc9dfcb1b24e2ad71f5276f457bda87`.
+Kernel commit `6a81a24f924efb75edfced376e9be26fd0d2d1c8` was pushed before the parent gitlink.
+Clang18 and the configured v1.31 Native BTF encoder remain in use. Inputs are
+under `/workspaces/VERIFIER-inputs/build/result32-inputs`; raw output is under
+`results/verifier-result32`. The old #37 image is retained in `before/bzImage`,
+SHA256 `d96d6857abd064df9197affb88a85cb58116d0b869a348e018362dee4861b66d`.
+
+The existing verifier now recognizes exactly 32-bit scalar results from their
+resolved BTF return types, using the existing precision decoder. Native-frame
+callers of global compiled functions, ordinary Native functions, registered
+kfuncs and typed callbacks retain the existing low-word-only permission on
+R0. The abstract value describes that low word; it does not initialize upper
+physical bits. Independent native-frame int/enum exits read only the declared
+word, while still requiring an initialized scalar. A wider result or consumer
+requires an actual 32-bit move or signed extension. Existing spill-padding,
+state comparison and linked-value restrictions apply unchanged. Pointer,
+record, void and wider scalar result checks retain their prior behavior;
+non-native-frame program modes retain their prior handling.
+
+| Check | Result | Raw evidence |
+| --- | --- | --- |
+| Baseline load-only KVM | admits full-word reads/copies and spill-padding reads after an int result | `before/result32-baseline/controls.csv.gz` |
+| Final kernel build | pass | `build-kernel.log` |
+| Existing BTF/permission/value/context host checks | pass | `unit.log` |
+| Typed Native C, component and callx source execution | pass, normal entry and callers verified | `kvm.log`, `final/native-entry-stack/results.csv.gz` |
+| Typed forwarding, normalization, spill and wider-read controls | pass | `final/native-entry-stack/controls.csv.gz` |
+
+An ordinary Native C int function uses its inline-assembly output constraint
+to define EAX while intentionally retaining unrelated `0x12345678` in upper
+RAX. This is a valid native int return. The compiled source int function
+simply forwards that Native result. Its Native test invocation also supplies
+unrelated upper argument bits, checks the C int value and checks that upper
+RAX is still the Native pattern. The compiled entry therefore preserves the
+native return convention without a return adapter. The direct component and
+field-loaded callx consumers perform their original C signed conversion and
+match expected values. The existing shared guest also retains earlier ABI,
+argument, context, variadic and bounds controls.
+
+The synthetic global-callee controls load but never execute their bodies.
+Their int callee happens to write a full register; the independently checked
+C contract still promises only its declared result width. Wider return, copy
+and spill-padding controls reject, typed forwarding and actual zero/sign
+extension accept, and a 64-bit-return control keeps its full-word permission.
+The baseline wide-copy label `result32_wide_target` was clarified to
+`result32_wide_copy` in the final control; neither body calls a second target.
+Unsafe baseline admissions are not an executed leak claim.
+
+Limits: this step covers exactly 32-bit scalar results in native-frame call
+paths. Subword/non-byte and partially occupied record result permissions are
+unchanged; this is not a general return/lifetime or Native caller proof.
+Enum and qualified-type classification are host controls; the executed new
+source returns int. The Native inline-assembly function is a fixture consumer,
+not a new product runtime operation. The deliberately zero-return fallback
+remains a publication detector, not a same-source differential oracle. LLVM,
+JIT and loader implementation code are unchanged. No new host test item,
+module, parallel tool, wrapper, runtime check, gate or budget is introduced.
+No formal theorem, whole-image gain, coverage, ranking, performance, full test,
+measurement, readback, audit or F8 work is claimed. All raw results remain.
+
+Conclusion: typed 32-bit returns now retain their actual native low-word
+promise across the call boundary, including direct forwarding; wider use
+requires an executed conversion. The full call-boundary task remains open.
+
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

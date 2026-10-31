@@ -386,5 +386,34 @@
       ]
     },
     "kernel_commit": "52b8003020322cea78cb2bed75fc436efe24cf26"
+  },
+  "word32_results": {
+    "kernel_release": "Linux 7.1.8+ #38",
+    "kernel_image_sha256": "cc1f2d60b88e64239784c60f50d76426cee5086df8fcf164ae93fd6ddc9ed6a5",
+    "codegen_sha256": "694eae806a6c157e7a1a9ad0825390ca7cc9dfcb1b24e2ad71f5276f457bda87",
+    "raw": "results/verifier-result32",
+    "inputs": "/workspaces/VERIFIER-inputs/build/result32-inputs",
+    "baseline": "before/result32-baseline/controls.csv.gz",
+    "build": "build-kernel.log",
+    "unit": "unit.log",
+    "kvm": "kvm.log",
+    "permission": "native-frame BTF int32/enum32 results promise low R0 word; independent typed exits accept that word; upper bits remain unavailable",
+    "open": "subword/non-byte/partially occupied record results, anonymous non-scalars, field provider and pointer-result contracts",
+    "guest_case": {
+      "tools/componentizer/tests/native_abi": [
+        "--work",
+        "/workspaces/VERIFIER-inputs/build/result32-inputs/final",
+        "--image",
+        "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+        "--kernel-build",
+        "/workspaces/VERIFIER-inputs/build",
+        "--codegen",
+        "/workspaces/VERIFIER-inputs/build/bpf-codegen",
+        "--pahole",
+        "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+        "--direct-entry"
+      ]
+    },
+    "kernel_commit": "6a81a24f924efb75edfced376e9be26fd0d2d1c8"
   }
 }

@@ -17,6 +17,7 @@ extern word compiled_va_unused(word,...) __ksym;
 extern word compiled_va_gp(word,...) __ksym;
 extern word compiled_named32(int,unsigned,int,unsigned,int,unsigned,int,unsigned) __ksym;
 extern word compiled_named32_forward(int) __ksym;
+extern int compiled_int_result(int) __ksym;
 extern word compiled_subword(signed char a,unsigned char b,short c,unsigned short d,_Bool e,unsigned char f,signed char g,unsigned short h) __ksym;
 extern word compiled_va_narrow(word,...) __ksym;
 extern word compiled_va_narrow_stack(word,word,word,word,word,word,word,word,...) __ksym;
@@ -69,6 +70,8 @@ __attribute__((noinline)) word compiled_named32(int a,unsigned b __attribute__((
  return (word)(long)a*3+(word)b*5+(word)(long)c*7+(word)d*11+(word)(long)e*13+(word)f*17+(word)(long)g*19+(word)h*23;
 }
 __attribute__((noinline)) word compiled_named32_forward(int x __attribute__((btf_decl_tag("arg:max:4294967295")))) {return native_word32_echo(x);}
+extern int native_int_result(int) __ksym;
+__attribute__((noinline)) int compiled_int_result(int x) {return native_int_result(x);}
 __attribute__((noinline)) word compiled_subword(signed char a,unsigned char b,short c,unsigned short d,_Bool e,unsigned char f,signed char g,unsigned short h) {return (word)(long)a*3+(word)b*5+(word)(long)c*7+(word)d*11+(word)e*13+(word)f*17+(word)(long)g*19+(word)h*23;}
 __attribute__((noinline)) word compiled_va_gp(word x,...) {
  va_list args;va_start(args,x);
@@ -140,6 +143,7 @@ extern const struct stack_operations *stack_operations_get(void) __ksym;
 #define compiled_named32(...) STACK_CALL(named32,__VA_ARGS__)
 #define compiled_named32_forward(...) STACK_CALL(named32_forward,__VA_ARGS__)
 #define compiled_subword(...) STACK_CALL(subword,__VA_ARGS__)
+#define compiled_int_result(...) STACK_CALL(int_result,__VA_ARGS__)
 #define compiled_va_stack(...) STACK_CALL(va_stack,__VA_ARGS__)
 #define compiled_va_narrow(...) STACK_CALL(va_narrow,__VA_ARGS__)
 #define compiled_va_narrow_stack(...) STACK_CALL(va_narrow_stack,__VA_ARGS__)
@@ -270,6 +274,10 @@ SEC(P_STACK_SECTION) int named32(void *ctx) {
 SEC(P_STACK_SECTION) int named32_forward(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);
  return fixture_result(state,compiled_named32_forward((int)(x^0x80000000UL)));
+}
+SEC(P_STACK_SECTION) int int_result(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ return fixture_result(state,(word)(long)compiled_int_result((int)(x^0x80000000UL)));
 }
 SEC(P_STACK_SECTION) int subword(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);

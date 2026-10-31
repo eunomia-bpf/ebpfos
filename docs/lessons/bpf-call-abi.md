@@ -35,6 +35,14 @@ The call-boundary report retains source/CFG controls and the real KVM cold
 contract counterexample. Synthetic cold-check bodies must preserve valid BTF
 line offsets, and their publication is not source-body execution evidence.
 
+A native C int/enum result promises only its low return word. Keep that
+permission across Native/kfunc, global and callback calls in native frames,
+and let a typed int exit forward it without inventing initialization or a
+normalization adapter. Wider consumers must perform a real conversion. The
+result32 guest retains old wider-read/padding admissions and actual forwarding
+whose Native producer and published compiled entry retain unrelated upper
+RAX bits; Native, component and callx C consumers still return the right value.
+
 Subword C parameters carry their promoted signed/unsigned or Boolean low-word
 range, not arbitrary machine-register bits. Decode precision and signedness
 once across entries, globals, Native/kfunc calls and callbacks. Retain the
