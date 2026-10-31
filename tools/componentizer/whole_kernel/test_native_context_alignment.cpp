@@ -25,7 +25,12 @@ static void test(StringRef section,StringRef address,StringRef type,bool expecte
 int main() {
  const char *zero="%address=getelementptr i8,ptr %ctx,i64 0\n";
  for(auto section:{"fentry/example","fexit/example","fmod_ret/example","fentry.s/example",
-                   "fmod_ret.s/example","fexit.s/example","lsm.s/example","fsession/example","fsession.s/example","tp_btf/example","lsm/example","component/example"})test(section,zero,"i64",true);
+                   "fmod_ret.s/example","fexit.s/example","lsm.s/example","fsession/example","fsession.s/example","tp_btf/example","lsm/example"})test(section,zero,"i64",true);
+ // Native C parameters carry their actual alignment, even when the program
+ // is loaded through the tracing replacement carrier or can sleep.
+ test("component/example",zero,"i64",false);
+ test("component.s/example",zero,"i64",false);
+ test("component/example",zero,"ptr",false);
  test("fentry/example",zero,"ptr",true);
  test("fentry/example","%address=getelementptr i8,ptr %ctx,i64 8\n","i64",true);
  test("fentry/example",zero,"i64",true,"@llvm.compiler.used=appending global [1 x ptr] [ptr @entry],section \"llvm.metadata\"\n");

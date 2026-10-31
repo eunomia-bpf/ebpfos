@@ -40,5 +40,17 @@
     "inputs": "/workspaces/VERIFIER-inputs/build/call-varargs-inputs",
     "normal": "named-prefix entries only; untyped tails still rejected",
     "execution": "native C, direct component and callx; live tails and variadic callers retain trusted tier"
+  },
+  "central_regressions": {
+    "central_run": "20261031T0346Z",
+    "lit_command": "/workspaces/.agent-state/full-test/venv/bin/python -c 'from lit.main import main; main()' -v tests/compiler/native-context-alignment.test",
+    "retention_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_image_native_retention.py::test_trusted_source_context_defers_target_binding_to_publication'",
+    "raw": "results/verifier-call-sleepable",
+    "attribution": {
+      "alignment": "VERIFIER 4127ab9a92 stale expectation",
+      "retention_sigsegv": "LINK cfeeb3237f source-BTF resolver with NULL fixture",
+      "additional_provider_field_fixture": "LINK b526e3b651 renamed type to root"
+    },
+    "kvm_image_sha256": "6c90cb019197e572d9e9f6c79b54e0944b4139619251c5eb449f05512f7719b9"
   }
 }

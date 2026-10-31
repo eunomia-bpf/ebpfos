@@ -11,3 +11,7 @@ variadic_named_prefix,pass,results/verifier-call-varargs/kvm-final.log
 variadic_original_entry_btf,pass,results/verifier-call-varargs/unit.log
 variadic_untyped_tail_reads,reject_as_expected,results/verifier-call-varargs/final/native-entry-stack/controls.csv.gz
 variadic_live_abi_native_component_callx,trusted_execution_pass,results/verifier-call-varargs/final/native-entry-stack/results.csv.gz
+central_alignment_regression,pass,results/verifier-call-sleepable/central-alignment-final.log
+central_retention_regression,pass,results/verifier-call-sleepable/central-retention-final-clean.log
+retention_file_controls,pass,results/verifier-call-sleepable/unit-retention-file-final.log
+central_call_boundary_kvm,pass,results/verifier-call-sleepable/kvm-central-regression.log

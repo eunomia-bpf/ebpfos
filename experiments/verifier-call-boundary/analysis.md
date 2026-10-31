@@ -142,6 +142,40 @@ fail the existing native argument/local boundary check. These rejections are
 retained rather than granting capabilities to untyped values. Typed or bounded
 variadic-tail contracts remain open.
 
+## Central regression fixtures
+
+The assigned central run `20261031T0346Z` exposed an obsolete native-alignment
+expectation and a source-BTF test fixture with no BTF object. The alignment
+expectation belongs to VERIFIER's `4127ab9a92`: native C pointers retain their
+actual alignment instead of inheriting tracing-context slot alignment.
+The lit test now checks both native section variants without strengthening
+those pointer loads; real tracing slots keep their previous checks.
+
+The retention SIGSEGV follows LINK's `cfeeb3237f`, which resolves Core/module
+source identity through BTF. The focused fixture now supplies an actual FUNC
+and prototype instead of passing NULL to that resolver. Obsolete accesses to
+custom-handler storage are removed because the in-progress loader uses
+libbpf's common section definitions. Running the entire focused retention
+file also found a stale `.type` initializer after LINK's `b526e3b651` renamed
+that field to `.root`; the fixture now uses the actual provider-root field.
+No product check or target-binding policy is weakened.
+
+| Check | Result | Raw evidence under `results/verifier-call-sleepable/` |
+| --- | --- | --- |
+| Assigned lit test, rerun alone with the central venv | Pass | `central-alignment-final.log` |
+| Assigned retention test, rerun alone with the central venv | Pass | `central-retention-final-clean.log` |
+| Remaining focused retention-file controls | Pass | `unit-retention-file-final.log` |
+| Native C/direct component/callx ABI regression and recorded sleepable task-entry controls | Real KVM pass | `kvm-central-regression.log`, `central/native-entry-stack/` |
+
+The KVM run uses the in-progress call-boundary image Linux 7.1.8+ #13,
+SHA256 `6c90cb019197e572d9e9f6c79b54e0944b4139619251c5eb449f05512f7719b9`.
+It does not turn these host fixtures into execution tests or publish the
+remaining kernel/loader changes with this test-only regression repair.
+`unit-retention-file.log` retains the intermediate stale-field failure.
+The first locally launched retention rerun waited in shared helper preparation
+and executed after the fixture repair; its `before` filename is not a claim
+of another reproduced SIGSEGV. The original central log retains that failure.
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

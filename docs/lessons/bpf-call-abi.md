@@ -1,5 +1,13 @@
 # Native call ABIs exceeded BPF registers and return forms
 
+Central run `20261031T0346Z` catches stale fixtures at this boundary. Native
+function parameters must not inherit tracing-slot alignment; the existing lit
+control now checks both native section variants. A mocked loader must also
+supply actual source BTF when testing Core/module target resolution. The
+[call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+records the assigned isolated reruns and real KVM regression, plus the
+provider-root field rename caught by the focused retention-file controls.
+
 The same [call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
 separates a BTF ellipsis from the named ABI prefix. Ordinary function-entry
 verification now accepts the prefix without initializing untyped tail values.

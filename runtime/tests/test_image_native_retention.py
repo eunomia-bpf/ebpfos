@@ -142,6 +142,7 @@ static int load_attempt(struct bpf_object *);
 #undef bpf_program__set_attach_target
 #include <assert.h>
 static int attached;
+static unsigned source_target;
 static int selected_target(struct bpf_program *p,int fd,const char *name) {
  assert(!strcmp(name,"native_source"));++attached;return 0;
 }
@@ -151,7 +152,7 @@ static int load_attempt(struct bpf_object *object) {
  assert(!prepare_program(program,&opts,(long)&entries[0]));
  bool unbound=entries[0].tier==BPF_PROG_TIER_TRUSTED;
  assert(attached==!unbound);
- assert(opts.attach_btf_id==(unbound?0:14));
+ assert(opts.attach_btf_id==(unbound?0:source_target));
  assert(opts.attach_btf_obj_fd==(unbound?0:31));
  assert(bpf_program__type(program)==BPF_PROG_TYPE_TRACING);
  assert(opts.expected_attach_type==BPF_TRACE_REPLACE);
@@ -159,17 +160,23 @@ static int load_attempt(struct bpf_object *object) {
 }
 int main(int argc,char **argv) {
  assert(argc==2);source_fd=31;
+ struct btf *types=btf__new_empty();assert(!libbpf_get_error(types));
+ int word=btf__add_int(types,"long",8,BTF_INT_SIGNED);
+ int proto=btf__add_func_proto(types,word);
+ assert(word>0&&proto>0);
+ assert(!btf__add_func_param(types,"value",word));
+ int function=btf__add_func(types,"native_source",BTF_FUNC_GLOBAL,proto);
+ assert(function>0);source_target=function;source_types=types;
  for(unsigned mode=0;mode<2;++mode) {
   attached=0;
   char log[1]={0};struct object object={.path=argv[1],.log=log};
   struct entry entry={.object=&object,.program="load",.target="native_source",
-   .target_id=14,.tier=mode?BPF_PROG_TIER_TRUSTED:BPF_PROG_TIER_VERIFIED};
+   .target_id=source_target,.tier=mode?BPF_PROG_TIER_TRUSTED:BPF_PROG_TIER_VERIFIED};
   entries=&entry;count=1;
   assert(load_object_attempt(&object)==-ECANCELED);
   bpf_object__close(object.bpf);
-  for(size_t h=0;h<object.nhandlers;++h)libbpf_unregister_prog_handler(object.handlers[h]);
-  free(object.handlers);
  }
+ btf__free(types);
 }
 ''')
     binary = tmp_path/'check'
@@ -233,8 +240,6 @@ int main(int argc,char **argv) {
   entries=&entry;count=1;
   assert(load_object_attempt(&object)==-ECANCELED);
   bpf_object__close(object.bpf);
-  for(size_t h=0;h<object.nhandlers;++h)libbpf_unregister_prog_handler(object.handlers[h]);
-  free(object.handlers);
  }
  btf__free(native);return 0;
 }
@@ -296,13 +301,12 @@ int main(int argc,char **argv) {
  char log[1]={0};struct object object={.path=argv[1],.log=log};
  struct entry entry={.object=&object,.program="load",.target="peer",.table_only=true,.target_id=peer};
  struct image_method methods[]={{.field="wrong",.entry=&entry},{.field="callback",.entry=&entry}};
- struct image_table table={.name="table",.fd=0,.type=record,.methods=methods,.count=2};
+ struct image_table table={.name="table",.fd=0,.root=record,.methods=methods,.count=2};
  entries=&entry;count=1;tables=&table;
  assert(load_object_attempt(&object)==-ECANCELED);
  assert(entry.target_id==(uint32_t)proto);
  bpf_object__close(object.bpf);
- for(size_t h=0;h<object.nhandlers;++h)libbpf_unregister_prog_handler(object.handlers[h]);
- free(object.handlers);btf__free(native);return 0;
+ btf__free(native);return 0;
 }
 ''')
     binary=tmp_path/'check'
