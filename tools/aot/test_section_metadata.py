@@ -126,8 +126,25 @@ def test_generated_helpers_inherit_their_owners_section(tmp_path):
     obj = tmp_path/'helpers.o'
     subprocess.run(['llc-18', '-filetype=obj', output, '-o', obj], check=True)
     sections = read_sections(obj)
+    derived = read_sections(obj, '.BPF.derived_sections')
     for index, family in enumerate(FAMILIES):
         assert sections[f'root_{index}'] == family
         assert sections[f'helper_{index}'] == family
+        assert derived[f'helper_{index}'] == family
+        assert f'root_{index}' not in derived
     assert sections['shared'] == '.text'
     assert sections['original'] == '.text'
+    assert derived['shared'] == '.text'
+    assert 'original' not in derived
+    # Imported, previously packaged helpers must join their new callers too.
+    caller = tmp_path/'caller.ll'
+    caller.write_text('target triple = "bpf"\n'
+        'declare i64 @helper_0(i64)\n'
+        'define i64 @permanent(i64 %x) #0 { %v = call i64 @helper_0(i64 %x)\nret i64 %v }\n'
+        'attributes #0 = { "ebpfos.native.section"=".text" }\n')
+    merged, refreshed = tmp_path/'merged.bc', tmp_path/'refreshed.bc'
+    subprocess.run(['llvm-link-18', output, caller, '-o', merged], check=True)
+    subprocess.run([build('../aot/census_unit.cpp'), merged, 'permanent', refreshed], check=True)
+    subprocess.run(['llc-18', '-filetype=obj', refreshed, '-o', obj], check=True)
+    assert read_sections(obj)['helper_0'] == '.text'
+    assert read_sections(obj)['root_0'] == FAMILIES[0]

@@ -49,6 +49,7 @@ def export_fixture(tmp_path, output, kernel, supplied, native, entries, *, const
                    pool_source_files=None):
     files = prepare_inputs(tmp_path, entries)
     sections = load_sections(files)
+    derived_sections = load_sections(files, '.BPF.derived_sections')
     files['image_export'] = Path(supplied)
     guest(tmp_path/'export-guest', output/'export', kernel, files,
           '/image_export /image.tsv /output/objects > /output/export.stdout 2> /output/export.stderr\n'
@@ -58,7 +59,8 @@ def export_fixture(tmp_path, output, kernel, supplied, native, entries, *, const
     from tools.aot.prepare import pool_labels
     return collect(output/'export', tmp_path/'objects', native, None, None,
                    constant_pools=pool_labels(files, constant_pools or {},
-                                              source_files=pool_source_files), sections=sections)
+                                              source_files=pool_source_files), sections=sections,
+                   derived_sections=derived_sections)
 
 
 def execute_pair(tmp_path, output, kernel, native, linked, source, *, linker_script=None):
@@ -613,14 +615,21 @@ def test_retained_mixed_lifetime_helper_jit_link_and_execution(request, tmp_path
     output = request.config.getoption('--guest-results')/'mixed-helper'
     output.mkdir(parents=True, exist_ok=True)
     source, obj, native = (tmp_path/name for name in ('source.c', 'source.o', 'native.o'))
-    # Retained load objects predate section metadata. Their source roots live
-    # in init/ref text, and their newly outlined helper has no native body.
-    source.write_text('__attribute__((noinline)) long helper(long x){return x+7;}\n'
-        '__attribute__((section("syscall"))) long boot(void *ctx){return helper(11);}\n'
-        '__attribute__((section("syscall"))) long resident(void *ctx){return helper(17);}\n'
-        'char LICENSE[] __attribute__((section("license"),used))="GPL";\n')
-    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fstack-size-section',
-                    '-c', source, '-o', obj], check=True)
+    # Each independently packaged load sees only one caller. Its outlined
+    # helper inherits init/ref text, but their final shared body is permanent.
+    from tests.toolchain import build
+    compiler = os.environ.get('SECTION_SOURCE_COMPILER') or build('../aot/census_unit.cpp')
+    entries = []
+    for name, family, value in [('boot', '.init.text', 11), ('resident', '.ref.text', 17)]:
+        ir, load, program = (tmp_path/(name+suffix) for suffix in ('.ll', '.bc', '.o'))
+        ir.write_text('target triple = "bpf"\n'
+            f'define i64 @{name}(ptr %ctx) section "{family}" {{\n'
+            f'%v = call i64 @helper(i64 {value})\nret i64 %v\n}}\n'
+            'define i64 @helper(i64 %x) { %v = add i64 %x, 7\nret i64 %v }\n')
+        subprocess.run([str(compiler), ir, name, load], check=True)
+        subprocess.run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-stack-size-section',
+                        '-filetype=obj', load, '-o', program], check=True)
+        entries.append(dict(object=str(program), program=name, target=name, tier='auto'))
     controls = [('untouched', 'test %rdi,%rdi', 'jz', 'boot'),
                 ('native_jump', '', 'jmp', 'boot'),
                 ('native_loop', 'mov %rdi,%rcx', 'loop', 'boot'),
@@ -633,9 +642,10 @@ def test_retained_mixed_lifetime_helper_jit_link_and_execution(request, tmp_path
     source.write_text('long boot(void){return 18;}\nlong resident(void){return 24;}\n'
                       '__asm__('+json.dumps(assembly)+');\n')
     subprocess.run(['clang-18', '-O2', '-c', source, '-o', native], check=True)
-    entries = [dict(object=str(obj), program=name, target=name, tier='auto')
-               for name in ('boot', 'resident')]
     exports = export_fixture(tmp_path, output, kernel, supplied, native, entries)
+    helper = next(e for e in exports if e['function'] == 'helper')
+    assert helper['derived_section']
+    assert helper['source_section'] in ('.init.text', '.ref.text')
     # Use the same upstream decoder builder as the host placement controls.
     from tools.aot.x86 import build_decoder
     from tests.toolchain import ROOT

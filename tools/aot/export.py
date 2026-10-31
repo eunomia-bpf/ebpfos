@@ -32,7 +32,8 @@ def source_layout(source_config, image_config):
                          ', '.join(changed[:20]))
 
 
-def collect(raw, output, native, tool, config, sites=None, constant_pools=None, sections=None):
+def collect(raw, output, native, tool, config, sites=None, constant_pools=None, sections=None,
+            derived_sections=None):
     from runtime.link.pipeline import stage
     Path(output).mkdir(parents=True, exist_ok=True)
     (Path(output)/'manifest.json').unlink(missing_ok=True)
@@ -40,10 +41,12 @@ def collect(raw, output, native, tool, config, sites=None, constant_pools=None, 
         from runtime.link.pipeline import command_result
         export_rc = int(gzip.decompress((raw/'run/export.rc.gz').read_bytes()))
         command_result(export_rc, ['image_export'])
-        return _collect(raw, output, native, tool, config, sites, constant_pools, sections)
+        return _collect(raw, output, native, tool, config, sites, constant_pools, sections,
+                        derived_sections)
 
 
-def _collect(raw, output, native, tool, config, sites=None, constant_pools=None, sections=None):
+def _collect(raw, output, native, tool, config, sites=None, constant_pools=None, sections=None,
+             derived_sections=None):
     output.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader(io.StringIO(gzip.decompress(
         (raw/'run/objects/objects.csv.gz').read_bytes()).decode())))
@@ -118,6 +121,8 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
                 if source_section is not None:
                     entry['section'] = native_section
                     entry['source_section'] = source_section
+                    if name in (derived_sections or {}).get(row['program'], {}):
+                        entry['derived_section'] = True
                 if row['program'] in constant_pools:
                     entry['data'] = constant_pools[row['program']]
                 if choices:
@@ -318,7 +323,8 @@ def main():
                        json.loads(args.sites.read_text()) if args.sites else None,
                        pool_labels(json.loads(args.files.read_text()),
                            json.loads(args.constant_pools.read_text())) if args.constant_pools else None,
-                       load_sections(json.loads(args.files.read_text())))
+                       load_sections(json.loads(args.files.read_text())),
+                       load_sections(json.loads(args.files.read_text()), '.BPF.derived_sections'))
     timing['finish_seconds'] = time.monotonic() - before
     (args.run/'timing.json').write_text(json.dumps(timing, indent=2)+'\n')
     print(json.dumps(dict(objects=len(manifest), manifest=str(args.output/'manifest.json'))))

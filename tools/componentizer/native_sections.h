@@ -9,6 +9,7 @@
 
 namespace ebpfos {
 inline constexpr const char *NativeSection = "ebpfos.native.section";
+inline constexpr const char *DerivedNativeSection = "ebpfos.native.section.derived";
 
 // The BPF load section describes a program type, not the native lifetime.
 // Attributes survive cloning and physical ABI changes independently of it.
@@ -45,7 +46,7 @@ inline void inheritNativeSections(llvm::Module &module) {
   std::map<Function *, std::set<Function *>> edges;
   for (auto &function : module) {
     if (function.isDeclaration()) continue;
-    if (function.hasFnAttribute(NativeSection))
+    if (function.hasFnAttribute(NativeSection) && !function.hasFnAttribute(DerivedNativeSection))
       sections[&function].insert(nativeSectionFamily(
           function.getFnAttribute(NativeSection).getValueAsString()).str());
     else if (function.hasAddressTaken(nullptr, false, true, true, false, true))
@@ -53,7 +54,8 @@ inline void inheritNativeSections(llvm::Module &module) {
     for (auto &instruction : instructions(function))
       if (auto *call = dyn_cast<CallBase>(&instruction))
         if (auto *target = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases()))
-          if (!target->isDeclaration() && !target->hasFnAttribute(NativeSection))
+          if (!target->isDeclaration() && (!target->hasFnAttribute(NativeSection) ||
+                                          target->hasFnAttribute(DerivedNativeSection)))
             edges[&function].insert(target);
   }
   bool changed;
@@ -68,8 +70,10 @@ inline void inheritNativeSections(llvm::Module &module) {
       }
   } while (changed);
   for (auto &function : module)
-    if (!function.isDeclaration() && !function.hasFnAttribute(NativeSection)) {
+    if (!function.isDeclaration() && (!function.hasFnAttribute(NativeSection) ||
+                                    function.hasFnAttribute(DerivedNativeSection))) {
       const auto &values = sections[&function];
+      function.addFnAttr(DerivedNativeSection);
       function.addFnAttr(NativeSection, values.size() == 1 ? *values.begin() : ".text");
     }
 }
@@ -81,17 +85,21 @@ inline void emitNativeSections(llvm::Module &module) {
   inheritNativeSections(module);
   std::string assembly;
   llvm::raw_string_ostream output(assembly);
-  output << ".pushsection .BPF.native_sections,\"\",@progbits\n";
-  for (auto &function : module) {
-    if (function.isDeclaration() || function.getName().starts_with("__wk_load_test")) continue;
-    for (auto value : {function.getName(),
-         function.getFnAttribute(NativeSection).getValueAsString()}) {
-      output << ".byte ";
-      for (unsigned char byte : value.bytes()) output << unsigned(byte) << ',';
-      output << "0\n";
+  for (bool derivedOnly : {false, true}) {
+    output << ".pushsection " << (derivedOnly ? ".BPF.derived_sections" : ".BPF.native_sections")
+           << ",\"\",@progbits\n";
+    for (auto &function : module) {
+      if (function.isDeclaration() || function.getName().starts_with("__wk_load_test") ||
+          (derivedOnly && !function.hasFnAttribute(DerivedNativeSection))) continue;
+      for (auto value : {function.getName(),
+           function.getFnAttribute(NativeSection).getValueAsString()}) {
+        output << ".byte ";
+        for (unsigned char byte : value.bytes()) output << unsigned(byte) << ',';
+        output << "0\n";
+      }
     }
+    output << ".popsection\n";
   }
-  output << ".popsection\n";
   module.appendModuleInlineAsm(output.str());
 }
 }

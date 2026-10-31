@@ -684,7 +684,7 @@
     "published_preparation_modules": "results/section/published-image-input-modules.json",
     "published_preparation_sources": "results/section/published-image-input-modules.tar.gz"
   },
-  "current_status": "BTF regression and section mechanisms are pushed. The prior full export exposed address-significant private storage drift between separately rebuilt kernels. A new native/object/LLVM cohort is captured; that exact image is also the export guest and boots in KVM. Matching source compilation is running; full AOT link/boot remain pending.",
+  "current_status": "Section and BTF mechanisms are pushed; a focused cross-export helper-placement gap is repaired and passes real KVM. The matching source compile remains active; the existing downstream sequence will prepare with the rebuilt packager, export, link and boot that cohort.",
   "compiler_binding_integration": {
     "published_change": "71a2b57d61e3277ec075f3725ddf8c68047359c1",
     "compiler_snapshot": "Existing /workspaces/asm-inputs/build/bpf-codegen, copied into the existing SECTION compiler directory. Shared build, no clean commit identity claimed.",
@@ -783,5 +783,19 @@
       "status": "Real KVM export completed without transport errors. Original unsupported native register entries retain their actual JIT verdict."
     },
     "image_copy_retirement": "results/section/matched-image-copy-retirement.log"
+  },
+  "derived_helper_sections": {
+    "cause": "Per-load helper inheritance was collected as original source placement, bypassing the final caller join when another load supplies a permanent caller.",
+    "compiler": "Existing native_sections.h marks inherited attributes and emits non-allocated .BPF.derived_sections records. Repackaging joins new callers again; original LLVM sections remain fixed.",
+    "collector": "Existing section reader and export collector carry the derived_section bit per exported body.",
+    "link": "Existing place_sections.py joins all actual callers and escaped addresses using the same section-family rule as the compiler, including custom sections. No call-path code or section-based refusal is added.",
+    "before": "results/section/cross-export-helper-metadata-before.log",
+    "unit": "results/section/derived-helper-corrected-unit.log",
+    "writer_and_repackage_unit": "results/section/derived-helper-repackage-unit.log",
+    "kvm": "results/section/derived-helper-corrected-kvm",
+    "kvm_log": "results/section/derived-helper-corrected-kvm.log",
+    "private_packager_command": "results/section/derived-helper-census-command.json",
+    "private_packager_build": "results/section/derived-helper-census-build-final.log",
+    "limits": "The focused guest exports separately packaged init/ref callers and their helper, then links and executes both callers against native. Matching full configured export/link/boot remain pending."
   }
 }

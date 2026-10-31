@@ -63,7 +63,8 @@ def test_source_init_and_direct_caller_lifetime(tmp_path, decoder, escape):
 
 
 @pytest.mark.parametrize('family', ['.init.text', '.exit.text', '.ref.text', '.noinstr.text'])
-def test_source_family_survives_existing_native_definition_and_helper_chain(tmp_path, decoder, family):
+@pytest.mark.parametrize('export_metadata', [False, True])
+def test_source_family_survives_existing_native_definition_and_helper_chain(tmp_path, decoder, family, export_metadata):
     from tools.aot.link import link
     def compile(name, body):
         source, obj = tmp_path/(name+'.c'), tmp_path/(name+'.o')
@@ -82,6 +83,9 @@ def test_source_family_survives_existing_native_definition_and_helper_chain(tmp_
     # An older export can only have its repacked .text section; the retained
     # original IR still decides the native definition's placement.
     entries[0]['source_section'] = '.text'
+    if export_metadata:
+        for entry in entries[1:]:
+            entry.update(source_section=family, derived_section=True)
     placed, decisions = place(entries, native, {'root': family}, decoder, tmp_path/'placed')
     for entry in placed:
         assert entry['section'] == family+'.'+entry['function']
@@ -101,8 +105,26 @@ def test_source_family_survives_existing_native_definition_and_helper_chain(tmp_
     subprocess.run([tmp_path/'check'], check=True)
 
 
+def test_derived_helper_retains_a_shared_custom_section(tmp_path, decoder):
+    native = tmp_path/'native.o'
+    source = tmp_path/'native.c'
+    source.write_text('int root(void){return 0;}')
+    subprocess.run(['clang-18', '-c', source, '-o', native], check=True)
+    entries = []
+    for name, body in [('root', 'extern int helper(void);int root(void){return helper();}'),
+                       ('helper', 'int helper(void){return 7;}')]:
+        source, obj = tmp_path/(name+'.c'), tmp_path/(name+'.o')
+        source.write_text(body)
+        subprocess.run(['clang-18', '-c', source, '-o', obj], check=True)
+        entries.append(dict(function=name, object=str(obj), tier='trusted',
+                            source_section='.custom.text', derived_section=name == 'helper'))
+    placed, _ = place(entries, native, {'root': '.custom.text'}, decoder, tmp_path/'placed')
+    assert {entry['section'] for entry in placed} == {'.custom.text'}
+
+
 @pytest.mark.parametrize('family', ['.text', '.exit.text', '.ref.text', '.noinstr.text'])
-def test_shared_boot_and_other_family_helper_stays_permanent(tmp_path, decoder, family):
+@pytest.mark.parametrize('export_metadata', [False, True])
+def test_shared_boot_and_other_family_helper_stays_permanent(tmp_path, decoder, family, export_metadata):
     def compile(name, body):
         source, obj = tmp_path/(name+'.c'), tmp_path/(name+'.o')
         source.write_text(body)
@@ -113,6 +135,11 @@ def test_shared_boot_and_other_family_helper_stays_permanent(tmp_path, decoder, 
                for name, body in [('boot', 'extern int helper(void);int boot(void){return helper();}'),
                                   ('resident', 'extern int helper(void);int resident(void){return helper();}'),
                                   ('helper', 'int helper(void){return 7;}')]]
+    if export_metadata:
+        # The first load sees only the boot caller; the final image also has
+        # the other load's caller. This is inherited placement, not an
+        # original LLVM definition's explicit section.
+        entries[-1].update(source_section='.init.text', derived_section=True)
     placed, _ = place(entries, native, {'boot': '.init.text', 'resident': family},
                       decoder, tmp_path/'placed')
     assert next(e for e in placed if e['function'] == 'helper')['section'] == '.text.helper'

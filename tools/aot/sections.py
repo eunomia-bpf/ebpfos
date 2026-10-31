@@ -18,13 +18,13 @@ def read_sections(path, record_section='.BPF.native_sections'):
     return result
 
 
-def load_sections(files):
+def load_sections(files, record_section='.BPF.native_sections'):
     """Match the loader's entry labels, keeping duplicate local names separate."""
     result, cache = {}, {}
     for index, line in enumerate(Path(files['image.tsv']).read_text().splitlines()):
         path = files[line.split('\t')[0]]
         if path not in cache:
-            cache[path] = read_sections(path)
+            cache[path] = read_sections(path, record_section)
         result[f'entry-{index}'] = cache[path]
     return result
 

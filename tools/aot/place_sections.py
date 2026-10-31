@@ -15,11 +15,16 @@ from tools.aot.elf import ELF, RELA
 from tools.aot.x86 import branch_relocations
 
 
-def lifetime(section):
-    for family in ('init', 'exit', 'ref', 'noinstr'):
-        if section == '.'+family+'.text' or section.startswith('.'+family+'.text.'):
+TEXT_FAMILIES = ('.init.text.nofill', '.init.text', '.exit.text', '.ref.text',
+                '.noinstr.text', '.sched.text', '.spinlock.text', '.cpuidle.text',
+                '.entry.text', '.irqentry.text', '.softirqentry.text', '.text')
+
+
+def section_family(section):
+    for family in TEXT_FAMILIES:
+        if section == family or section.startswith(family+'.'):
             return family
-    return 'permanent'
+    return section
 
 
 def closure(seeds, graph):
@@ -35,23 +40,25 @@ def body_section(original, name):
     # Split only the standard grouped text sections. Explicit subsections and
     # custom sections retain their exact IR spelling, including hot/cold or
     # other placement within a family.
-    families = ('.init.text.nofill', '.init.text', '.exit.text', '.ref.text',
-                '.noinstr.text', '.sched.text', '.spinlock.text', '.cpuidle.text',
-                '.entry.text', '.irqentry.text', '.softirqentry.text', '.text')
-    return original+'.'+name if original in families else original
+    return original+'.'+name if original in TEXT_FAMILIES else original
 
 
 def place(entries, native, source_sections, decoder, output):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     image = ELF(native)
+    derived = {e['function'] for e in entries if e.get('derived_section')}
     known = {name: image.sections[section].name
-             for _, name, section, _, _ in image.functions()}
+             for _, name, section, _, _ in image.functions() if name not in derived}
     # The native ELF is a fallback for assembly and inputs without retained IR.
     # It cannot override the section on the original LLVM definition.
     # Fresh exports carry the compiler's section through the BPF object.
     # The source map and native ELF support retained, older inputs only.
-    known.update({e['function']: e['source_section'] for e in entries if e.get('source_section')})
+    # A helper's per-load inheritance is provisional: another exported load
+    # may supply a permanent caller. Join those callers below, while original
+    # LLVM definitions retain their own placement.
+    known.update({e['function']: e['source_section'] for e in entries
+                  if e.get('source_section') and not e.get('derived_section')})
     known.update(source_sections)
     helpers = {e['function'] for e in entries if e['function'] not in known}
     graph, address_taken = {}, set()
@@ -86,42 +93,33 @@ def place(entries, native, source_sections, decoder, output):
                 target = obj.symbol_name(obj.symbols[info >> 32])
                 if target in helpers:
                     address_taken.add(target)
-    permanent = {name for name in graph if name in known and lifetime(known[name]) == 'permanent'}
-    permanent |= address_taken
-    reached = {family: closure({name for name in graph if name in known and
-                               lifetime(known[name]) == family}, graph)
-               for family in ('init', 'exit', 'ref', 'noinstr')}
-    # A helper shared by different source families cannot acquire either
-    # caller's shorter or special lifetime. This is the same join used by
-    # the compiler's section attribute producer.
-    permanent |= {name for name in helpers
-                  if sum(name in names for names in reached.values()) > 1}
-    permanent = closure(permanent, graph)
-    init = reached['init']-permanent
-    extra = {}
-    for family in ('exit', 'noinstr'):
-        extra[family] = reached[family]-permanent
-    ref = reached['ref']-permanent
-    # A compiler-created helper is not an original Linux entry point. If no
-    # permanent caller or escaped address reaches it, boot-only lifetime is
-    # sufficient even when it was exported unused beside a permanent root.
-    init |= helpers-permanent-ref-set().union(*extra.values())
+    inherited = {name: set() for name in helpers}
+    families = {section_family(known[name]) for name in graph if name in known}
+    for family in families:
+        roots = {name for name in graph if name in known and section_family(known[name]) == family}
+        for name in closure(roots, graph) & helpers:
+            inherited[name].add(family)
+    for name in closure(address_taken, graph) & helpers:
+        inherited[name].add('.text')
     placed, decisions = [], []
     for index, original in enumerate(entries):
         entry = original.copy()
         name = entry['function']
         # Every exported body is placed, including a native symbol which was
         # originally grouped or placed differently by its machine compiler.
-        kind = lifetime(known[name]) if name in known else ('ref' if name in ref else
-            'noinstr' if name in extra['noinstr'] else 'exit' if name in extra['exit'] else
-            'init' if name in init else 'permanent')
         obj = objects[name]
         _, _, section, _, _ = next(f for f in obj.functions() if f[1] == name)
         old = obj.sections[section].name
         if name in known:
             target = body_section(known[name], name)
         else:
-            target = '.'+kind+'.text.'+name if kind != 'permanent' else '.text.'+name
+            values = inherited[name]
+            # Different callers or an escaped address require permanent text.
+            # With no retained caller, fresh metadata keeps its inherited
+            # spelling; legacy unreferenced helpers can remain boot-only.
+            inherited_section = (next(iter(values)) if len(values) == 1 else '.text' if values else
+                                 entry.get('source_section', '.init.text'))
+            target = body_section(inherited_section, name)
         entry['section'] = target
         if target != old:
             obj.sections[section].name = target
