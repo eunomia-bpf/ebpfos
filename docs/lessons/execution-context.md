@@ -551,6 +551,15 @@ unbound-load summary still has no proved resource kind or certificate.
 Focused KVM checks execute the existing C metadata checker, not source lock
 or pointer bodies.
 
+The [ternary CFG control](../../experiments/formal-f8-ternary-edges/analysis.md)
+shows that a typed known condition still cannot prune an edge whose truth
+binding is missing. Retain Clang's ternary true/false successors in the
+existing CFG path; the existing KnownBits check decides feasibility. Reversed
+arms and a deliberate IRQ toggle test successor direction, while unknown
+masks and unbound helper arguments retain both paths. A mutation in the
+selected arm must not replace the earlier captured condition read. Guest
+evidence remains metadata-checker execution, not physical IRQ execution.
+
 Immutable callback discovery still needs a dispatch relation. Reuse the existing
 operations-table reader's actual target and bit offset; require matching storage
 layout, qualifiers, configured unit and fixed source prototype before composing

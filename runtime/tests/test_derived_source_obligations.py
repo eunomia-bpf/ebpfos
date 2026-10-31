@@ -1434,6 +1434,15 @@ void data_output(void) { unsigned long flags; asm volatile("pushfq; popq %0; .by
 void conditional_restore(void) { unsigned long flags=snapshot(); asm volatile("cli" ::: "memory"); if(flags & 512) asm volatile("sti" ::: "memory"); }
 extern int loop_condition;
 unsigned long saved_off(void) { unsigned long flags=snapshot(); asm volatile("cli" ::: "memory"); return flags; }
+void ternary_enable(void) { asm volatile("sti" ::: "memory"); }
+void restore_ternary(unsigned long flags) { (flags & 512) ? ternary_enable() : (void)0; }
+void ternary_restore(void) { restore_ternary(saved_off()); }
+void ternary_reverse(void) { unsigned long flags=saved_off(); !(flags & 512) ? (void)0 : ternary_enable(); }
+void ternary_sequenced(void) { unsigned long flags=saved_off(); (flags & 512) ? (flags=0,ternary_enable()) : (void)0; }
+void ternary_nested(void) { unsigned long flags=saved_off(); (flags & 512) ? (loop_condition ? ternary_enable() : ternary_enable()) : (void)0; }
+void ternary_loop(void) { while(loop_condition) restore_ternary(saved_off()); }
+void ternary_wrong_mask(void) { unsigned long flags=saved_off(); (flags & 1024) ? ternary_enable() : (void)0; }
+void ternary_toggle(void) { unsigned long flags=saved_off(); (flags & 512) ? (void)0 : ternary_enable(); }
 int disabled_flags(unsigned long flags) { return !(flags & 512); }
 void restore_value(unsigned long flags) { if(!disabled_flags(flags)) asm volatile("sti" ::: "memory"); }
 void helper_restore(void) { unsigned long flags=saved_off(); restore_value(flags); }
@@ -1610,6 +1619,7 @@ const struct file_operations arithmetic_operations = { .a=unsigned_add_restore, 
 const struct file_operations flag_operations = { task_read, still_enabled, no_irq_grant, protected_read, read_field, conditional_restore, helper_restore, copied_restore, nested_restore, boolean_restore, loop_restore, escaped_restore, wrong_mask, changed_restore, truncated_restore, lexical_loop_restore, integer_conversion_restore, sequenced_restore, masked_compound_restore, or_compound_restore, xor_compound_restore, result_compound_restore, helper_compound_restore, cleared_compound, toggled_compound, narrowed_compound, boolean_compound_restore, precision_compound_restore };
 const struct file_operations atomic_flag_operations = { .a=atomic_store_restore, .b=atomic_fetch_restore,
  .c=atomic_helper_restore, .d=atomic_exchange_restore, .f=atomic_compare_restore };
+const struct file_operations ternary_operations = { .a=ternary_restore, .b=ternary_reverse, .c=ternary_sequenced, .d=ternary_nested, .f=ternary_loop, .g=ternary_wrong_mask, .h=ternary_toggle };
 const struct file_operations memory_flag_operations = { .a=memory_restore, .b=memory_forwarded, .c=memory_nested, .d=memory_lock_restore,
  .f=memory_opaque, .g=memory_return_escape, .h=memory_partial, .i=memory_volatile, .j=memory_same_alias, .k=memory_wrong_type, .l=memory_generic_escape };
 ''')
@@ -1634,6 +1644,7 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
              'memory_restore', 'memory_forwarded', 'memory_nested', 'memory_lock_restore',
              'memory_opaque', 'memory_return_escape', 'memory_partial', 'memory_volatile', 'memory_same_alias', 'memory_wrong_type', 'memory_generic_escape']
     names += ['increment_loop_restore', 'decrement_loop_restore', 'increment_loop_unknown']
+    names += ['ternary_restore', 'ternary_reverse', 'ternary_sequenced', 'ternary_nested', 'ternary_loop', 'ternary_wrong_mask', 'ternary_toggle']
     names += ['post_increment_restore', 'post_decrement_restore', 'pre_increment_restore', 'pre_decrement_restore',
               'post_helper_restore', 'post_memory_restore', 'post_sequenced_restore', 'increment_store_restore',
               'increment_wrap_enabled', 'decrement_wrap_enabled', 'increment_carry_unknown', 'decrement_borrow_unknown',
@@ -1670,7 +1681,7 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
             rejected[label] = 'return obligations differ'
         elif label.startswith('post_narrowed-') or label in ['increment_wrap_enabled-on', 'decrement_wrap_enabled-on']:
             rejected[label] = 'interrupts must be enabled'
-        elif label.startswith(('shift_wrong_bit-', 'shift_unknown_count-', 'shift_width_count-', 'shift_negative_count-', 'shift_signed_left-', 'shift_signed_right-', 'shift_wide_count-', 'shift_zero_invalid-')):
+        elif label.startswith(('shift_wrong_bit-', 'shift_unknown_count-', 'shift_width_count-', 'shift_negative_count-', 'shift_signed_left-', 'shift_signed_right-', 'shift_wide_count-', 'shift_zero_invalid-', 'ternary_wrong_mask-')):
             rejected[label] = 'return obligations differ'
         elif label.startswith('shift_lost_bit-'):
             rejected[label] = 'interrupts must be enabled'
@@ -1684,12 +1695,13 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
             rejected[label] = 'interrupts must be enabled'
     # Without a caller's scalar relation the helper's off-entry contract
     # retains both return states; an on-entry helper can only remain on.
-    for c in rows['restore_value']['certificates']:
-        disabled = c['functions'][0]['before']['irq_disabled']
-        label = 'unbound_restore'+('-off' if disabled else '-on')
-        variants[label] = c
-        if disabled:
-            rejected[label] = 'return obligations differ'
+    for helper, prefix in [('restore_value', 'unbound_restore'), ('restore_ternary', 'unbound_ternary')]:
+        for c in rows[helper]['certificates']:
+            disabled = c['functions'][0]['before']['irq_disabled']
+            label = prefix+('-off' if disabled else '-on')
+            variants[label] = c
+            if disabled:
+                rejected[label] = 'return obligations differ'
     for c in rows['read_word_restore']['certificates']:
         disabled = c['functions'][0]['before']['irq_disabled']
         label = 'unbound_word'+('-off' if disabled else '-on')
@@ -1761,11 +1773,16 @@ def test_saved_irq_flags_restore_original_state(source_irq_flag_reads, tmp_path)
     subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
                     ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
     library = ctypes.CDLL(str(library), use_errno=True)
-    for name in ['conditional_restore', 'helper_restore', 'copied_restore', 'nested_restore', 'boolean_restore', 'loop_restore', 'lexical_loop_restore', 'integer_conversion_restore', 'sequenced_restore']:
+    for name in ['conditional_restore', 'helper_restore', 'copied_restore', 'nested_restore', 'boolean_restore', 'loop_restore', 'lexical_loop_restore', 'integer_conversion_restore', 'sequenced_restore',
+                 'ternary_restore', 'ternary_reverse', 'ternary_sequenced', 'ternary_nested', 'ternary_loop']:
         assert rows[name]['complete'] and rows[name]['certificates'], name
         for c in rows[name]['certificates']:
             admit(library, c)
             assert c['functions'][0]['before'] == c['functions'][0]['after'], name
+    assert rows['restore_ternary']['certificates']
+    for c in rows['ternary_toggle']['certificates']:
+        admit(library, c)
+        assert c['functions'][0]['before']['irq_disabled'] != c['functions'][0]['after']['irq_disabled']
 
 
 def test_bitwise_compound_updates_preserve_saved_flag_values(source_irq_flag_reads, tmp_path):

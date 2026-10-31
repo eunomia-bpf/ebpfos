@@ -608,7 +608,7 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
    auto *terminator=block->getTerminatorStmt();
    auto *logical=dyn_cast_or_null<BinaryOperator>(terminator);
    if(block->succ_size()==2 && ((logical && logical->isLogicalOp()) || isa_and_nonnull<IfStmt>(terminator) || isa_and_nonnull<WhileStmt>(terminator) ||
-      isa_and_nonnull<ForStmt>(terminator) || isa_and_nonnull<DoStmt>(terminator))) {
+      isa_and_nonnull<ForStmt>(terminator) || isa_and_nonnull<DoStmt>(terminator) || isa_and_nonnull<AbstractConditionalOperator>(terminator))) {
     J::Array edges;unsigned index=0;
     for(auto edge:block->succs()) {
      if(auto *next=edge.getReachableBlock())edges.push_back(J::Object{{"successor",next->getBlockID()},{"truth",index==0}});

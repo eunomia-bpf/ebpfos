@@ -1,0 +1,30 @@
+{
+  "question": "Do proved ternary conditions bind to actual Clang CFG successors while unknown conditions retain both paths?",
+  "raw": "results/verifier-f8-ternary-edges",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-ternary-inputs",
+  "kernel": "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+  "kernel_sha256": "0d2abf92a8daf9ab211fb2a61c5821a504ffbbf35630c054a58d6aff9ba33306",
+  "kernel_identity": "Retained Linux 7.1.8+ #5 Oct31 00:21:30 UTC; shared-source/configuration limits in verifier-context-domains remain. No kernel rebuild or gitlink change.",
+  "source_build": "python3 tools/compiler.py native-set build-native-contexts /workspaces/VERIFIER-inputs/build",
+  "effects_tool": "Retained /workspaces/VERIFIER-inputs/build/derived-obligations from preceding production build; solver unchanged",
+  "environment": {
+    "F8_DERIVED_PLUGIN": "/workspaces/VERIFIER-inputs/build/source-context.so",
+    "F8_DERIVED_TOOL": "/workspaces/VERIFIER-inputs/build/derived-obligations"
+  },
+  "python": "/workspaces/verify3-inputs/test-venv/bin/python",
+  "unit": "runtime/tests/test_derived_source_obligations.py runtime/tests/test_context_contract.py (--noconftest)",
+  "kvm": [
+    "runtime/tests/test_context_contract_kvm.py::test_source_irq_flag_reads",
+    "runtime/tests/test_context_contract_kvm.py::test_source_resource_aliases"
+  ],
+  "scope": "Existing C metadata checker executes in KVM. No source/native/BPF IRQ/lock bodies, physical flags/CLI/STI, AOT execution or new eBPF verifier endpoint.",
+  "final_evidence": [
+    "build-source.log",
+    "unit.log",
+    "kvm.log",
+    "kvm/"
+  ],
+  "baseline_limit": "before.log stops on first new ternary_restore return-obligation rejection, not all later controls.",
+  "callee_budget_handoff": "Already implemented by shared SECTION kernel cd88892a5 and integrated by IMAGE; existing report experiments/aot/a3d/rung1/dynamic-callees/analysis.md. No duplicate implementation or frozen-export replay here."
+}
