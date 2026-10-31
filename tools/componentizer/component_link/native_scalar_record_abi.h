@@ -81,10 +81,12 @@ inline bool nativeResult2Register(const btf *native,unsigned result,
     scalarRecordWordType(scalarRecordType(compiled,actual));
 }
 // Recursively classify one x86 INTEGER eightbyte. Byte padding carries no
-// field authority. Unaligned fields, bitfields, pointers, floating classes,
+// field authority. Unaligned ordinary fields, pointers, floating classes,
 // qualifiers and all record/field contracts stay excluded.
+// Full logical records retain named bit intervals; the legacy reduced-scalar
+// bridge keeps its original field-layout restriction.
 inline unsigned integerRecordAlignment(const btf *types,unsigned id,unsigned &bytes,
-                                        unsigned depth=0,unsigned limit=8) {
+                                        unsigned depth=0,unsigned limit=8,bool namedBitfields=false) {
   if(scalarRecordTypeTags(types,id))return 0;
   auto *type=scalarRecordType(types,id);if(!type)return 0;
   if(btf_is_int(type)||btf_is_enum(type)||btf_is_enum64(type)) {
@@ -96,7 +98,7 @@ inline unsigned integerRecordAlignment(const btf *types,unsigned id,unsigned &by
   if(depth>16)return 0;
   if(btf_is_array(type)) {
     auto *shape=btf_array(type);unsigned element=0;
-    unsigned alignment=integerRecordAlignment(types,shape->type,element,depth+1,limit);
+    unsigned alignment=integerRecordAlignment(types,shape->type,element,depth+1,limit,namedBitfields);
     if(!alignment || !shape->nelems || element>limit/shape->nelems ||
         (shape->nelems>1 && element%alignment))return 0;
     bytes=element*shape->nelems;return alignment;
@@ -105,15 +107,29 @@ inline unsigned integerRecordAlignment(const btf *types,unsigned id,unsigned &by
       type->size>limit || !btf_vlen(type))return 0;
   unsigned alignment=1,end=0;
   for(unsigned i=0;i<btf_vlen(type);++i) {
-    if(btf_member_bitfield_size(type,i))return 0;
     unsigned size=0,offset=btf_member_bit_offset(type,i);
-    unsigned member=integerRecordAlignment(types,btf_members(type)[i].type,size,depth+1,limit);
-    if(!member || offset%(member*8) || offset>type->size*8 ||
-        size*8>type->size*8-offset ||
-        (btf_is_union(type)?offset!=0:offset<end))return 0;
-    end=offset+size*8;alignment=std::max(alignment,member);
+    unsigned width=btf_member_bitfield_size(type,i);
+    unsigned member=integerRecordAlignment(types,btf_members(type)[i].type,size,depth+1,limit,namedBitfields);
+    auto *leaf=scalarRecordType(types,btf_members(type)[i].type);
+    if(width) {
+      // Named bitfields occupy their declared interval, not an addressable
+      // instance of their underlying storage type.
+      if(!namedBitfields || !member || (!btf_is_int(leaf)&&!btf_is_enum(leaf)&&!btf_is_enum64(leaf)) ||
+          width>size*8 || (btf_is_int(leaf)&&(btf_int_encoding(leaf)&BTF_INT_BOOL)&&width>1) ||
+          offset>type->size*8 || width>type->size*8-offset ||
+          (btf_is_union(type)?offset!=0:offset<end))return 0;
+      end=offset+width;
+    } else {
+      if(!member || offset%(member*8) || offset>type->size*8 ||
+          size*8>type->size*8-offset ||
+          (btf_is_union(type)?offset!=0:offset<end))return 0;
+      end=offset+size*8;
+    }
+    alignment=std::max(alignment,member);
   }
-  bytes=type->size;return alignment;
+  unsigned declared=namedBitfields?cell_abi_type_alignment(types,id):0;
+  if(declared==~0u)return 0;
+  bytes=type->size;return declared?declared:alignment;
 }
 // Keep the existing public entry point: one-field wrappers are a subset of
 // the same register class. Ordinary loading still checks the scalar result.

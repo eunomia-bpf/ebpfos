@@ -2016,9 +2016,10 @@ The TEST 20261031T204058Z helper handoff is an old-collected harness against the
 NO_CLASS helper signature, not a demonstrated failure of committed 099021c185.
 The published test retains the five-argument native-record stub and the
 four-argument scalar-record calls, including the checked-entry distinction.
-That distinction and the kernel are unchanged here. The exact fresh rerun was
-queued under the requested Makefile lock; its result is tracked separately in
-`unit-handoff.log` rather than accommodating the stale stub.
+That distinction and the kernel are unchanged here. The exact fresh rerun under the requested Makefile lock passes on the
+published fixture, including the explicit checked-entry/Native-memory
+assertion. `results/verifier-union/unit-handoff.log` retains the result; the
+stale stub was not accommodated.
 
 Limits: this step covers the existing scalar-only INTEGER union proof and
 single-eightbyte value transport. It does not add SSE/x87, pointer/mixed union
@@ -2035,6 +2036,81 @@ Conclusion: the shared compiler matcher now retains scalar-only union words
 and the real single-word stack value convention, so original C union calls and
 returns execute through normally verified direct entries. The single
 call-boundary task remains open.
+
+
+## Typed INTEGER bitfield records (2026-10-31)
+
+Question: can the existing Native ABI matcher preserve the original C/BTF
+prototype of scalar-only records with named bitfields through register and
+stack arguments and record results?
+
+Setup: the existing native ABI function fixture uses `abi_fields` with named
+3/5/9/15-bit fields and `abi_wide_fields` with 37/27/41/23-bit fields. Their
+complete representations occupy a 32-bit and a 128-bit INTEGER record.
+Each compiled function accepts the original record, forwards it to an ordinary
+Native C provider and returns that record. Stack variants consume an ordinary
+scalar prefix first. Native callers, direct component callers and field callx
+observe the actual returned fields, including both wide return registers.
+Zero native fallback bodies detect publication/restoration; they are not
+same-source differential oracles. The image remains Linux 7.1.8+ #45, kernel
+`487cf901627410e0d97d22757706765b2d09b62e`, SHA256
+`04c6ecc67f6d6c1c54f2df3f9cfc30ed06f3c93a8ea9e6c49ca815539b7bd44b`.
+The unchanged complete producer is SHA256
+`088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857`.
+The retained Native BTF encoder is
+`/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole`. Reusable inputs are
+under `/workspaces/VERIFIER-inputs/build/bitfield-inputs`; raw evidence is
+under `results/verifier-bitfield-abi`.
+
+The existing recursive INTEGER aggregate proof now recognizes a bitfield's
+actual bit interval. It checks scalar integer/enum storage, declared width and
+record bounds, Boolean width, structure non-overlap, union origin and existing
+field/type contracts. Ordinary addressable members retain alignment checks;
+actual declaration alignment supplies nested packed-record placement.
+The existing word projection uses each bitfield's width instead of its
+underlying scalar's whole storage width. Both the argument and result matchers
+reuse these facts. Pointer/floating fields and overlapping pointer words gain
+no scalar transport permission. Full logical record matching explicitly uses
+the bitfield proof; the older reduced-scalar bridge keeps its previous
+restrictions and C/kernel parity. This is compiler ABI metadata handling only;
+no verifier, JIT, loader, kernel or runtime call adapter changes.
+
+| Check | Result | Raw evidence relative to `results/verifier-bitfield-abi` |
+| --- | --- | --- |
+| Baseline compiler control | first valid bitfield record assertion rejects | `unit-before.log` |
+| Final existing compiler and reduced-scalar parity controls | pass, including overlap/extent/pointer/floating/Boolean/contract negatives and packed nesting | `unit-final.log` |
+| First guest | loads verify, wide arithmetic observation differs | `kvm.log`, `matched/native-entry-stack/results.csv.gz` |
+| Observation diagnostic with kernel arithmetic flags | original narrow intermediate wraps; explicit word widening agrees with expected calculation | `oracle-kernel-flags.log`, retained `oracle.c` input |
+| Final Native/component/callx function check | pass; bitfield register/stack entry and callers normally verified, correct results | `kvm-checked.log`, `checked/native-entry-stack/results.csv.gz` |
+| Existing guest ABI and execution-context controls | pass | `checked/native-entry-stack/controls.csv.gz` and context outputs |
+
+`unit-before.log` stops at its first positive case; it does not execute all new
+negative controls. `unit.log` precedes preservation of the reduced-scalar
+bridge restriction; only `unit-final.log` covers that final distinction.
+The first guest exposed a fixture arithmetic issue: with kernel
+`-fno-strict-overflow`, the narrow promoted field multiplication wraps before
+conversion to the word-sized sum. The retained standalone diagnostic reproduces
+the discrepancy. The final fixture widens each observed field before arithmetic;
+it changes neither the called function nor its ABI. The final KVM run executes
+that corrected observation. The initial checked-run launch also needed the
+existing test Python environment and repository import path before execution.
+The original checked-entry/Native-memory helper distinction remains intact;
+the assigned fresh helper rerun is recorded in the union section above.
+
+Limits: this proves the focused source/compiler/native execution controls,
+not all physical layouts or an end-to-end theorem. The packed nested bitfield
+case is a host metadata control; the new executed records are naturally
+aligned. Mixed pointer/bitfield records, SSE/x87 alternatives, internal padding
+and complete field-definedness, non-byte scalar precision, general pointer
+ownership/lifetime, active union alternatives and wider native caller-context
+premises remain open. Existing variadic callx limitations remain. No new test
+item, runtime check, gate, wrapper, budget, pipeline, full suite, measurement,
+coverage, ranking, audit, readback or F8 claim is added.
+
+Conclusion: the shared compiler matcher now retains the declared INTEGER
+bitfield shape for original typed arguments and results. Focused Native,
+component and callx execution passes for register and stack placements; the
+single call-boundary task remains open.
 
 
 ## Limits

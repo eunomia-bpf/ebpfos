@@ -9,6 +9,8 @@ struct abi_record4 {unsigned char bytes[4];};
 struct abi_record11 {unsigned char bytes[11];};
 struct abi_record12 {unsigned char bytes[12];};
 
+struct abi_fields {unsigned a:3,b:5,c:9,d:15;};
+struct abi_wide_fields {unsigned long a:37,b:27,c:41,d:23;};
 union abi_union8 {word bits;unsigned char bytes[8];};
 union abi_union16 {struct abi_pair pair;unsigned char bytes[16];};
 struct abi_gap {unsigned long :64;word value;};
@@ -54,6 +56,11 @@ union abi_union8 compiled_union8(union abi_union8);
 union abi_union16 compiled_union16(union abi_union16);
 union abi_union8 compiled_union8_stack(word,word,word,word,word,word,word,union abi_union8);
 union abi_union16 compiled_union16_stack(word,word,word,word,word,word,word,union abi_union16);
+
+struct abi_fields compiled_fields(struct abi_fields);
+struct abi_wide_fields compiled_wide_fields(struct abi_wide_fields);
+struct abi_fields compiled_fields_stack(word,word,word,word,word,word,word,struct abi_fields);
+struct abi_wide_fields compiled_wide_fields_stack(word,word,word,word,word,word,word,struct abi_wide_fields);
 
 signed char compiled_s8_result(int);
 unsigned char compiled_u8_result(int);
@@ -125,6 +132,11 @@ struct stack_operations {
  __typeof__(compiled_union16) *union16;
  __typeof__(compiled_union8_stack) *union8_stack;
  __typeof__(compiled_union16_stack) *union16_stack;
+
+ __typeof__(compiled_fields) *fields32;
+ __typeof__(compiled_wide_fields) *fields128;
+ __typeof__(compiled_fields_stack) *fields32_stack;
+ __typeof__(compiled_wide_fields_stack) *fields128_stack;
 
 };
 const struct stack_operations *stack_operations_get(void);

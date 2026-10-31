@@ -30,7 +30,7 @@ int main() {
     llvm::Type *physical = llvm::Type::getIntNTy(context, mode == 14 ? bytes * 8 + 1 : bytes * 8);
     if (mode == 15) physical = llvm::PointerType::get(context, 0);
     if (mode == 16) physical = llvm::Type::getVoidTy(context);
-    bool expected = mode == 0 || mode == 5 || mode == 6 || mode == 11 || mode == 13 || mode == 17;
+    bool expected = mode == 0 || mode == 5 || mode == 6 || mode == 8 || mode == 11 || mode == 13 || mode == 17;
     assert(ebpfos::native_set::integerRecordResult(types, physical, input) == expected);
     btf__free(types);
   }
@@ -69,7 +69,7 @@ int main() {
     }
     std::array<ebpfos::native_set::NativeWord,2> occupied{};
     if(mode==7)occupied[0]={64,unsigned(btf__add_ptr(types,word))};
-    bool expected=mode==0||mode==1||mode==6;
+    bool expected=mode==0||mode==1||mode==4||mode==6;
     assert(ebpfos::native_set::nativeRecordWords(types,input,0,occupied)==expected);
     if(expected) {
       assert(occupied[0].bits==64&&!occupied[0].pointer);
@@ -93,6 +93,33 @@ int main() {
     auto scalar=[&](llvm::Type *type,unsigned id){return id==unsigned(word)&&type->isIntegerTy(64);};
     auto storage=[](llvm::Type *,unsigned){return false;};
     assert(ebpfos::native_set::nativeValueABI(*function,types,btf__type_by_id(types,proto),scalar,storage)==(bytes==8));
+    btf__free(types);
+  }
+  for(unsigned mode=0;mode<9;mode++) {
+    auto *types=btf__new_empty();
+    int word=btf__add_int(types,"unsigned",4,0),byte=btf__add_int(types,"byte",1,0);
+    int leaf=word;
+    if(mode==3)leaf=btf__add_ptr(types,word);
+    if(mode==4)leaf=btf__add_float(types,"float",4);
+    if(mode==5) {leaf=btf__add_enum(types,"enum",4);assert(!btf__add_enum_value(types,"zero",0));}
+    if(mode==6)leaf=btf__add_int(types,"bool",1,BTF_INT_BOOL);
+    int record=btf__add_struct(types,"fields",4);
+    assert(!btf__add_field(types,"a",leaf,0,mode==6?2:3));
+    assert(!btf__add_field(types,"b",word,mode==1?2:3,5));
+    assert(!btf__add_field(types,"c",word,8,9));
+    assert(!btf__add_field(types,"d",word,17,mode==2?16:15));
+    if(mode==7)assert(btf__add_decl_tag(types,"field:protected",record,0)>0);
+    unsigned input=record;
+    if(mode==8) {
+      assert(btf__add_decl_tag(types,"bpf:abi-align:1",record,-1)>0);
+      input=btf__add_struct(types,"packed_outer",5);
+      assert(!btf__add_field(types,"lead",byte,0,0));
+      assert(!btf__add_field(types,"fields",record,8,0));
+    }
+    std::array<ebpfos::native_set::NativeWord,2> occupied{};
+    bool expected=mode==0||mode==5||mode==8;
+    assert(ebpfos::native_set::nativeRecordWords(types,input,0,occupied)==expected);
+    if(expected)assert(occupied[0].bits==(mode==8?40:32)&&!occupied[0].pointer&&!occupied[1].bits);
     btf__free(types);
   }
   std::puts("integer_record_result_controls_pass");

@@ -35,6 +35,10 @@ extern union abi_union8 compiled_union8(union abi_union8) __ksym;
 extern union abi_union16 compiled_union16(union abi_union16) __ksym;
 extern union abi_union8 compiled_union8_stack(word,word,word,word,word,word,word,union abi_union8) __ksym;
 extern union abi_union16 compiled_union16_stack(word,word,word,word,word,word,word,union abi_union16) __ksym;
+extern struct abi_fields compiled_fields(struct abi_fields) __ksym;
+extern struct abi_wide_fields compiled_wide_fields(struct abi_wide_fields) __ksym;
+extern struct abi_fields compiled_fields_stack(word,word,word,word,word,word,word,struct abi_fields) __ksym;
+extern struct abi_wide_fields compiled_wide_fields_stack(word,word,word,word,word,word,word,struct abi_wide_fields) __ksym;
 extern signed char compiled_s8_result(int) __ksym;
 extern unsigned char compiled_u8_result(int) __ksym;
 extern short compiled_s16_result(int) __ksym;
@@ -93,6 +97,22 @@ __attribute__((noinline)) word compiled_named32(int a,unsigned b __attribute__((
  return (word)(long)a*3+(word)b*5+(word)(long)c*7+(word)d*11+(word)(long)e*13+(word)f*17+(word)(long)g*19+(word)h*23;
 }
 __attribute__((noinline)) word compiled_named32_forward(int x __attribute__((btf_decl_tag("arg:max:4294967295")))) {return native_word32_echo(x);}
+extern struct abi_fields native_fields(struct abi_fields) __ksym;
+__attribute__((noinline)) struct abi_fields compiled_fields(struct abi_fields value) {
+ return native_fields(value);
+}
+extern struct abi_wide_fields native_wide_fields(struct abi_wide_fields) __ksym;
+__attribute__((noinline)) struct abi_wide_fields compiled_wide_fields(struct abi_wide_fields value) {
+ return native_wide_fields(value);
+}
+__attribute__((noinline)) struct abi_fields compiled_fields_stack(word a,word b,word c,word d,word e,word f,word g,struct abi_fields value) {
+ value.c+=a*3+b*5+c*7+d*11+e*13+f*17+g*19;
+ return native_fields(value);
+}
+__attribute__((noinline)) struct abi_wide_fields compiled_wide_fields_stack(word a,word b,word c,word d,word e,word f,word g,struct abi_wide_fields value) {
+ value.c+=a*3+b*5+c*7+d*11+e*13+f*17+g*19;
+ return native_wide_fields(value);
+}
 extern union abi_union8 native_union8(union abi_union8) __ksym;
 __attribute__((noinline)) union abi_union8 compiled_union8(union abi_union8 value) {
  return native_union8(value);
@@ -228,6 +248,10 @@ extern const struct stack_operations *stack_operations_get(void) __ksym;
 #define compiled_named32_forward(...) STACK_CALL(named32_forward,__VA_ARGS__)
 #define compiled_subword(...) STACK_CALL(subword,__VA_ARGS__)
 #define compiled_int_result(...) STACK_CALL(int_result,__VA_ARGS__)
+#define compiled_fields(...) STACK_CALL(fields32,__VA_ARGS__)
+#define compiled_wide_fields(...) STACK_CALL(fields128,__VA_ARGS__)
+#define compiled_fields_stack(...) STACK_CALL(fields32_stack,__VA_ARGS__)
+#define compiled_wide_fields_stack(...) STACK_CALL(fields128_stack,__VA_ARGS__)
 #define compiled_union8(...) STACK_CALL(union8,__VA_ARGS__)
 #define compiled_union16(...) STACK_CALL(union16,__VA_ARGS__)
 #define compiled_union8_stack(...) STACK_CALL(union8_stack,__VA_ARGS__)
@@ -401,6 +425,26 @@ SEC(P_STACK_SECTION) int u16_result(void *ctx) {
 SEC(P_STACK_SECTION) int bool_result(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);
  return fixture_result(state,(word)(long)compiled_bool_result((int)x));
+}
+SEC(P_STACK_SECTION) int fields32(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ struct abi_fields value={.a=x,.b=x>>3,.c=x>>8,.d=x>>17},result=compiled_fields(value);
+ return fixture_result(state,(word)result.a*3+(word)result.b*5+(word)result.c*7+(word)result.d*11);
+}
+SEC(P_STACK_SECTION) int fields128(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ struct abi_wide_fields value={.a=x,.b=x>>37,.c=x+1,.d=(x+1)>>41},result=compiled_wide_fields(value);
+ return fixture_result(state,(word)result.a*19+(word)result.b*23+(word)result.c*29+(word)result.d*31);
+}
+SEC(P_STACK_SECTION) int fields32_stack(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ struct abi_fields value={.a=x,.b=x>>3,.c=x>>8,.d=x>>17},result=compiled_fields_stack(x,x+1,x+2,x+3,x+4,x+5,x+6,value);
+ return fixture_result(state,(word)result.a*3+(word)result.b*5+(word)result.c*7+(word)result.d*11);
+}
+SEC(P_STACK_SECTION) int fields128_stack(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ struct abi_wide_fields value={.a=x,.b=x>>37,.c=x+1,.d=(x+1)>>41},result=compiled_wide_fields_stack(x,x+1,x+2,x+3,x+4,x+5,x+6,value);
+ return fixture_result(state,(word)result.a*19+(word)result.b*23+(word)result.c*29+(word)result.d*31);
 }
 SEC(P_STACK_SECTION) int union8(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);

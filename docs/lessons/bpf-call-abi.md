@@ -1357,3 +1357,14 @@ PoC](../../experiments/verifier-call-boundary/analysis.md#integer-union-argument
 retains source-import diagnostics and actual Native/component/callx union
 arguments and results. The existing host control is extended, not duplicated.
 Raw: `results/verifier-union/`.
+
+2026-10-31: typed named bitfields occupy their declared bit interval, not the
+whole underlying scalar storage. Reuse the INTEGER aggregate proof and word
+projection for typed argument/result matching, preserving bounds, overlap,
+alignment and pointer/contract restrictions. The older reduced-scalar bridge
+must retain its matching kernel restrictions. Wide execution observations must
+cast narrow fields before arithmetic: kernel `-fno-strict-overflow` can wrap a
+promoted multiplication before conversion to a word sum. The retained diagnostic
+and final [bitfield ABI check](../../experiments/verifier-call-boundary/analysis.md#typed-integer-bitfield-records-2026-10-31)
+distinguish this fixture error from native ABI transport. Raw:
+`results/verifier-bitfield-abi/`.

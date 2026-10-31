@@ -159,3 +159,10 @@ integer_unions_units,pass,results/verifier-union/unit-value-abi.log
 integer_unions_intermediate_stack_value,corrected,results/verifier-union/kvm.log
 integer_unions_execution,pass,results/verifier-union/kvm-matched.log
 integer_unions_controls,pass,results/verifier-union/matched/native-entry-stack/controls.csv.gz
+integer_unions_fresh_helper_handoff,pass,results/verifier-union/unit-handoff.log
+integer_bitfields_baseline,counterexample,results/verifier-bitfield-abi/unit-before.log
+integer_bitfields_units,pass,results/verifier-bitfield-abi/unit-final.log
+integer_bitfields_intermediate_observation,corrected,results/verifier-bitfield-abi/kvm.log
+integer_bitfields_observation_diagnostic,reproduced,results/verifier-bitfield-abi/oracle-kernel-flags.log
+integer_bitfields_execution,pass,results/verifier-bitfield-abi/kvm-checked.log
+integer_bitfields_controls,pass,results/verifier-bitfield-abi/checked/native-entry-stack/controls.csv.gz
