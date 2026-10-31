@@ -3050,9 +3050,9 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 
 | Module | Path | Job |
 |---|---|---|
-| autobind_check.c | [runtime/tests/autobind_check.c](../runtime/tests/autobind_check.c) | Exercise real shared Linux objects and rollback through Native diagnostics or original Source file, directory, socket and scheduler holders; compare independently selected bodies in namespace/cgroup peers and preserve shared Native text without per-call instrumentation. |
-| autobind_fixture.c | [runtime/tests/autobind_fixture.c](../runtime/tests/autobind_fixture.c) | Inspect real shared Linux objects and method addresses without owner adoption; retain the Native diagnostic/deferred controls. |
-| autobind_fixture.h | [runtime/tests/autobind_fixture.h](../runtime/tests/autobind_fixture.h) | Test input for tests: autobind fixture. |
+| autobind_check.c | [runtime/tests/autobind_check.c](../runtime/tests/autobind_check.c) | Exercise real shared Linux objects under independent namespace/cgroup rules; combine Source table and public work-entry paths, compare selected bodies and Linux worker traces, and check independent rollback. |
+| autobind_fixture.c | [runtime/tests/autobind_fixture.c](../runtime/tests/autobind_fixture.c) | Inspect shared Linux objects and method addresses without owner adoption; invoke the public work_on_cpu API and retain the Native diagnostic/deferred controls. |
+| autobind_fixture.h | [runtime/tests/autobind_fixture.h](../runtime/tests/autobind_fixture.h) | Shared autobind diagnostic inputs and ioctl definitions, including the public Linux work operation. |
 | binding_source.c | [runtime/tests/binding_source.c](../runtime/tests/binding_source.c) | Test input for tests: binding source. |
 | btf_shared_base.c | [runtime/tests/btf_shared_base.c](../runtime/tests/btf_shared_base.c) | Keep the parsed base raw until a split copy builds its string index. Large raw storage makes the observed borrowed-string lifetime bug visible. |
 | call_site_check.c | [runtime/tests/call_site_check.c](../runtime/tests/call_site_check.c) | Implement call site check in tests. |
@@ -3117,7 +3117,8 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | native_sequence_object.py | [runtime/tests/fixtures/native_sequence_object.py](../runtime/tests/fixtures/native_sequence_object.py) | Reproduce the small C6 wire-format fixture; no product code generation. |
 | native_sequence_x86.s | [runtime/tests/fixtures/native_sequence_x86.s](../runtime/tests/fixtures/native_sequence_x86.s) | Test input for fixtures: native sequence x86. |
 | generated_operations.bpf.c | [runtime/tests/generated_operations.bpf.c](../runtime/tests/generated_operations.bpf.c) | Implement generated operations BPF in tests. |
-| generated_operations_check.c | [runtime/tests/generated_operations_check.c](../runtime/tests/generated_operations_check.c) | Exercise generated tables, independent scoped rules, private Source holders and rollback; share manual/automatic storage controls and record distinct configured callback results. |
+| generated_operations_check.c | [runtime/tests/generated_operations_check.c](../runtime/tests/generated_operations_check.c) | Exercise generated tables, independent scoped rules, private Source holders and rollback; share storage controls and Linux workqueue tracing with the real-object controller. |
+| workqueue_trace.h | [runtime/tests/workqueue_trace.h](../runtime/tests/workqueue_trace.h) | Shared Linux workqueue trace setup and callback-identity diagnostics for the existing real-object and generated-operation controllers. |
 | global_writes_check.c | [runtime/tests/global_writes_check.c](../runtime/tests/global_writes_check.c) | Implement global writes check in tests. |
 | global_writes_entry.bpf.c | [runtime/tests/global_writes_entry.bpf.c](../runtime/tests/global_writes_entry.bpf.c) | Implement global writes entry BPF in tests. |
 | group_epoch_fixture.h | [runtime/tests/group_epoch_fixture.h](../runtime/tests/group_epoch_fixture.h) | Test input for tests: group epoch fixture. |
@@ -3236,7 +3237,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | storage_symbols_program.c | [runtime/tests/storage_symbols_program.c](../runtime/tests/storage_symbols_program.c) | Implement storage symbols program in tests. |
 | test_aot_jit_kvm.py | [runtime/tests/test_aot_jit_kvm.py](../runtime/tests/test_aot_jit_kvm.py) | Drive the image's real verifier/JIT and inspect its relocatable ELF export. |
 | test_aot_live_kvm.py | [runtime/tests/test_aot_live_kvm.py](../runtime/tests/test_aot_live_kvm.py) | Compare native, runtime mapping and AOT replacement/rollback over source outputs, entry bytes and the existing rung workloads. |
-| test_autobind_kvm.py | [runtime/tests/test_autobind_kvm.py](../runtime/tests/test_autobind_kvm.py) | Exercise shared real objects and deferred origin; publish original Linux Source methods through readonly holders, checking independently active namespace/cgroup rules, distinct selected bodies, shared Native text and rollback. |
+| test_autobind_kvm.py | [runtime/tests/test_autobind_kvm.py](../runtime/tests/test_autobind_kvm.py) | Exercise shared real objects and deferred origin; combine public work entries and readonly Source holders under independent namespace/cgroup rules, checking callback identity, shared Native text and rollback. |
 | test_binding_points.py | [runtime/tests/test_binding_points.py](../runtime/tests/test_binding_points.py) | Binding discovery follows types rather than a list of Linux interfaces, retaining incomplete-array geometry and allocation-tail facts. |
 | test_binding_points_kvm.py | [runtime/tests/test_binding_points_kvm.py](../runtime/tests/test_binding_points_kvm.py) | Discover the real guest's binding shapes through its own BTF. |
 | test_bounded_readonly_kvm.py | [runtime/tests/test_bounded_readonly_kvm.py](../runtime/tests/test_bounded_readonly_kvm.py) | Finite source offsets keep original indexed reads within checked regions. |

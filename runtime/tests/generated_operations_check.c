@@ -6,6 +6,7 @@
 #include "../link/cgroup_rule.h"
 #include "../link/btf_slots.h"
 #include "../link/entry_bpf.h"
+#include "workqueue_trace.h"
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <errno.h>
@@ -281,25 +282,10 @@ static void linux_work(void)
  check("linux_work_namespaces",!unshare(CLONE_NEWNS|CLONE_NEWUTS|CLONE_NEWNET));
  check("linux_work_private_mounts",!mount(NULL,"/",NULL,MS_REC|MS_PRIVATE,NULL));
  check("linux_work_hostname",!sethostname(phase,strlen(phase)));
- check("linux_work_tracefs",!mount("tracefs","/sys/kernel/tracing","tracefs",0,NULL)||errno==EBUSY);
- profile_event("/sys/kernel/tracing/tracing_on","0\n");
- int clear=open("/sys/kernel/tracing/trace",O_WRONLY|O_TRUNC);check("linux_work_clear",clear>=0);close(clear);
- profile_event("/sys/kernel/tracing/events/workqueue/workqueue_execute_start/enable","1\n");
- profile_event("/sys/kernel/tracing/tracing_on","1\n");
+ check("linux_work_trace_begin",!rt_workqueue_trace_begin(profile_event));
  int fd=object();check("linux_work_result",ioctl(fd,0x412,0)==24);close(fd);
- profile_event("/sys/kernel/tracing/tracing_on","0\n");
- int trace=open("/sys/kernel/tracing/trace",O_RDONLY);check("linux_work_trace",trace>=0);
  char path[PATH_MAX];snprintf(path,sizeof(path),"/output/linux-work-%s.trace",phase);
- FILE *saved=fopen(path,"w");check("linux_work_raw_trace",!!saved);
- char *line=NULL;size_t size=0;int seen=0;FILE *input=fdopen(trace,"r");check("linux_work_trace_stream",!!input);
- while(getline(&line,&size,input)>=0) {
-  fputs(line,saved);
-  if(strstr(line,"workqueue_execute_start:")&&strstr(line,"work_for_cpu"))
-   seen|=compiled?strstr(line,"bpf_prog_")!=NULL:strstr(line,"bpf_prog_")==NULL;
- }
- free(line);fclose(input);fclose(saved);
- check("linux_work_callback_identity",seen);
- profile_event("/sys/kernel/tracing/events/workqueue/workqueue_execute_start/enable","0\n");
+ check("linux_work_callback_identity",rt_workqueue_trace_end(profile_event,path,"work_for_cpu_fn",compiled)==1);
  if(compiled&&getenv("RT_LINUX_WORK_VIEW")) {
   pid_t peer=fork();check("linux_work_native_peer",peer>=0);
   if(!peer) {

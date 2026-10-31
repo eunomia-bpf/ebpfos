@@ -107,6 +107,9 @@ static bool native_text_shared(unsigned long entry)
 #endif
 }
 
+static long cpu_work(void *argument)
+{ return *(long *)argument + 17; }
+
 static long control(struct file *file, unsigned int command, unsigned long arg)
 {
  struct l9_status state;
@@ -117,6 +120,10 @@ static long control(struct file *file, unsigned int command, unsigned long arg)
  int error;
  if (!capable(CAP_SYS_ADMIN)) return -EPERM;
  switch (command) {
+ case L9_WORK_ON_CPU: {
+  long value=7;
+  return work_on_cpu(0,cpu_work,&value);
+ }
  case L9_STATUS:
  case L9_SOCKET_METHOD:
   if (copy_from_user(&state, (void __user *)arg, sizeof(state))) return -EFAULT;

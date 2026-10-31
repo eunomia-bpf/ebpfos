@@ -1,0 +1,6 @@
+control,verdict,seconds,evidence
+stale-encoder-path-module-build,setup-failure,,results/autobind-l9/core-work-scopes/module-build.log
+focused-scope-and-manifest-units,pass,0.98,results/autobind-l9/core-work-scopes/unit-final.log
+combined-core-entry-kvm-before-trace-sharing,pass,19.40,results/autobind-l9/core-work-scopes/kvm.log
+combined-core-entry-kvm-shared-trace,trusted-callbacks-and-independent-rollback-pass,13.68,results/autobind-l9/core-work-scopes/kvm-shared-trace.log
+older-work-controller-kvm-shared-trace,pass,21.30,results/autobind-l9/core-work-scopes/older-work-kvm.log

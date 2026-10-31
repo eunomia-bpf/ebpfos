@@ -21,6 +21,7 @@
 #include "../link/kernel_rule.h"
 #include "../link/btf_slots.h"
 #include "autobind_fixture.h"
+#include "workqueue_trace.h"
 static FILE *checks;
 static int console = -1;
 static int native_only;
@@ -61,6 +62,16 @@ static int method_address(uint64_t address, const char *function, int compiled)
     name[length-ending-1]=='_'&&!strcmp(name+length-ending,function) : !strcmp(name,function))) {found=1;break;}
  }
  fclose(symbols);return found;
+}
+static void source_work(int device,int compiled)
+{
+ if(!getenv("L9_SOURCE_WORK"))return;
+ require("work_trace_begin",rt_workqueue_trace_begin(put_text),0);
+ require("source_work_on_cpu",ioctl(device,L9_WORK_ON_CPU,0),24);
+ static unsigned phase;
+ char path[128];snprintf(path,sizeof(path),"/output/work-%d-%u.trace",getpid(),phase++);
+ require(compiled?"work_jit_callback":"work_native_callback",
+  rt_workqueue_trace_end(put_text,path,"work_for_cpu_fn",compiled),1);
 }
 static void seek_file(int device,int file,int socket,int compiled,const struct l9_status *original)
 {
@@ -107,6 +118,7 @@ static void dispatch_methods(int device,int file,int socket,int receiver,int com
  require("source_receive",recv(receiver,received,sizeof(received),MSG_WAITALL),sizeof(text));
  require("source_socket_contents",!memcmp(text,received,sizeof(text)),1);
  require("source_sched_yield",sched_yield(),0);
+ source_work(device,compiled);
 }
 static void source_seek(int device,int file,int directory,int socket,int receiver,int compiled,int peer_mode)
 {

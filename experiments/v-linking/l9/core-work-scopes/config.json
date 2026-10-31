@@ -1,0 +1,34 @@
+{
+  "question": "Can an original public Linux work constructor use generic per-view function binding in the same independent-scope transaction as real ext4, socket and scheduler holders?",
+  "inputs": "/workspaces/link-inputs/core-work-scopes",
+  "kernel_image": "/workspaces/link-inputs/rule-scopes/bzImage",
+  "kernel_identity": "Retained Linux 7.1.8 #61, Ubuntu Clang/LLD 18.1.3; unchanged matched prepared kernel, not clean-current-HEAD",
+  "guest_memory_mib": 2048,
+  "kernel_args": "pti=off mitigations=off loglevel=6",
+  "cpu": "host,pcid=off,la57=off",
+  "source_entries": [
+    "/workspaces/link-inputs/scoped-callers/dispatch-image/entries.json",
+    "/workspaces/link-inputs/linux-work-holders/image/entries.json"
+  ],
+  "source_scope": "Existing compiler-produced original Source objects, reused without body changes or recompilation; runtime.link.image.prepare composes the transaction",
+  "build": "/workspaces/link-inputs/build",
+  "fixture": "Current runtime/tests/autobind_fixture.c invokes the public work_on_cpu API; no owner or factory binding",
+  "module_command": "results/autobind-l9/core-work-scopes/module-final-command.json",
+  "encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole, v1.31",
+  "controller_command": "results/autobind-l9/core-work-scopes/controller-command.json",
+  "image_loader": "/workspaces/link-inputs/real-rule-scopes/image-link; rebuilt current product loader from preceding integration control",
+  "diagnostics": "Shared runtime/tests/workqueue_trace.h reads the existing Linux workqueue_execute_start event equally in Native and Source phases",
+  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q runtime/tests/test_kernel_rule_kvm.py::test_cgroup_scopes_preserve_binding_conflicts_and_bound_constant_rules runtime/tests/test_image_link.py::test_table_only_entries_share_their_original_storage_plan runtime/tests/test_image_link.py::test_same_named_table_manifest_retains_each_storage_location",
+  "kvm_command": "RT_LINUX_DISPATCH_INPUTS=/workspaces/link-inputs/core-work-scopes /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_autobind_kvm.py::test_autobind[source_work_scopes]' --guest --kernel-image /workspaces/link-inputs/rule-scopes/bzImage --guest-results results/autobind-l9/core-work-scopes/kvm-shared-trace",
+  "regression_command": "RT_LINUX_WORK_VIEW_INPUTS=/workspaces/link-inputs/core-work-scopes/older-work-control /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[linux_work_view]' --guest --kernel-image /workspaces/link-inputs/rule-scopes/bzImage --guest-results results/autobind-l9/core-work-scopes/older-work-kvm",
+  "older_controller_command": "results/autobind-l9/core-work-scopes/older-controller-command.json",
+  "older_controller_scope": "Current shared trace helper and rule implementations with retained compatible component_version.c; older factory image/fixture/loader are unchanged controls",
+  "status": "Focused units, combined independent-scope KVM and older work-controller regression pass",
+  "tier": "Actual ordinary verifier refusals retained; emitted Linux versions execute in the trusted eBPF tier",
+  "limits": [
+    "Work is constructed inside the selected operation, which waits for completion",
+    "No enqueue-origin carrier for reused or preinitialized work",
+    "No mutable-holder coherence or complete graph retirement",
+    "No complete L9 acceptance or coverage/instruction-parity measurement"
+  ]
+}

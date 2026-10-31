@@ -20,4 +20,5 @@ struct l9_async { __u32 container; __s32 work_result, timer_result; };
 #define L9_RELEASE _IO('9', 3)
 #define L9_WAIT _IOWR('9', 4, struct l9_async)
 #define L9_SOCKET_METHOD _IOW('9', 5, struct l9_status)
+#define L9_WORK_ON_CPU _IO('9', 6)
 #endif
