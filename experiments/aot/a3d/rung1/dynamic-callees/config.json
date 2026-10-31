@@ -1,0 +1,17 @@
+{
+  "kernel_fix": "cd88892a5be7f8c6f7f7d75d9997210008afbcf7",
+  "kernel_source": "/workspaces/aotinit-inputs/source",
+  "work": "/workspaces/IMAGE-inputs/build",
+  "tool_guest": "/workspaces/IMAGE-inputs/dynamic-callee-guest/native.bzImage",
+  "tool_btf": "/workspaces/IMAGE-inputs/dynamic-callee-guest/native.vmlinux",
+  "tool_config": "/workspaces/IMAGE-inputs/dynamic-callee-guest/kernel.config",
+  "target_native": "/workspaces/IMAGE-inputs/01-minimal-matched/native.o",
+  "target_oracle": "/workspaces/IMAGE-inputs/01-minimal-matched/native.bzImage",
+  "target_config": "/workspaces/IMAGE-inputs/01-minimal-matched/kernel.config",
+  "inputs": "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared-native-bindings",
+  "driver": "/workspaces/IMAGE-inputs/exporter/image_export",
+  "focused_inputs": "/var/tmp/IMAGE/dynamic-callee-control",
+  "focused_output": "/var/tmp/IMAGE/dynamic-callee-control-export",
+  "full_output": "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-dynamic-callees",
+  "scope": "Published verifier descriptor storage fix integrated into separate build-time guest; original configured target and native/source capture unchanged"
+}

@@ -1,0 +1,8 @@
+check,verdict,raw
+whole-export-before,failed: actual dispatcher exceeds fixed native-callee descriptor storage,results/measure-supplied-minimal-matched-20261030/01-minimal-current-exporter-verification-kvm
+published-kernel-integration,applied published generic storage rule to retained tool source,results/rung1-minimal/dynamic-callee-kernel-integration.log
+tool-guest-build,pass,results/rung1-minimal/dynamic-callee-guest-build.log
+focused-unit,pass,results/rung1-minimal/dynamic-callee-focused-unit.log
+focused-KVM-export,pass: actual dispatcher and prior assembly binding control JIT and export,results/rung1-minimal/dynamic-callee-control-kvm
+retained-link-regression,pass,results/rung1-minimal/retained-archive-regression-20261031.log
+supplied-recipe-unit,pass,results/rung1-minimal/dynamic-callee-recipe-unit.log

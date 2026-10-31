@@ -55,11 +55,11 @@
   "kernel_source_note": "Retained base and previously recorded published repairs, including trusted source context, source symbol aliases, native argument and record-frame support. Native object and actual source IR were captured together with the shared current producer; this is not a clean pinned kernel snapshot.",
   "trusted_descriptor_kernel_commit": "144c4299d070f54707fdc2e19041ca7a67c30684",
   "pic_aot_jit_kernel_commit": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9",
-  "compiler_note": "The frozen configured-source attempt remains unchanged. All retained ABI-restored inputs have been re-emitted with the shared native assembly binding repair, then prepared with constants and bindings. Whole-source upstream JIT export is active on original native24; link and full-rung boot remain open.",
-  "export_kernel_image": "/workspaces/IMAGE-inputs/01-minimal-matched/native.bzImage",
-  "export_kernel_config": "/workspaces/IMAGE-inputs/01-minimal-matched/kernel.config",
-  "export_kernel_btf": "/workspaces/IMAGE-inputs/01-minimal-matched/native.vmlinux",
-  "export_kernel_note": "The captured native image is both the differential baseline and build-time verifier/JIT guest. Its object, optimized IR and non-LTO source modules come from the same native capture. No later separately rebuilt guest is substituted for this source cohort.",
+  "compiler_note": "All retained ABI-restored inputs were re-emitted with the shared native assembly binding repair and prepared with constants/bindings. Complete upstream JIT export now uses the separately rebuilt dynamic-callee tool guest; target source lowering and native oracle were not repeated. Full-rung link and boot remain open.",
+  "export_kernel_image": "/workspaces/IMAGE-inputs/dynamic-callee-guest/native.bzImage",
+  "export_kernel_config": "/workspaces/IMAGE-inputs/dynamic-callee-guest/kernel.config",
+  "export_kernel_btf": "/workspaces/IMAGE-inputs/dynamic-callee-guest/native.vmlinux",
+  "export_kernel_note": "Separate build-time verifier/JIT guest integrates the published dynamic native-callee storage fix cd88892a5. Target native object, configured source capture and differential oracle remain original native24. Saved configurations match; this is not one clean source snapshot.",
   "matching_capture_inputs": "/workspaces/IMAGE-inputs/01-minimal-matched",
   "matching_capture_source_modules": "/workspaces/IMAGE-inputs/01-minimal-matched/source-modules.json",
   "matching_capture_kernel_record_fix": "d5166a8bea50d2c2382255995e4f2f3fbcefafb8",
@@ -86,10 +86,10 @@
   "source_compilation": "/var/tmp/IMAGE/matched-compiled",
   "build_time_verification_recipe": "experiments/measure/ladder/supplied-inputs.json",
   "source_binding_file": "/workspaces/IMAGE-inputs/01-minimal-matched/full-bindings.csv",
-  "full_export_manifest": "/workspaces/IMAGE-inputs/01-minimal-matched/full-export/manifest.json",
+  "full_export_manifest": "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-dynamic-callees/manifest.json",
   "source_compilation_archive": "/workspaces/IMAGE-inputs/01-minimal-matched/source-compiled-and-extracted.tar.gz",
-  "source_compilation_recovery": "Extract the archive with tar -xzf ARCHIVE -C /var/tmp before reusing evicted node inputs. It preserves IMAGE/matched-compiled and compiler-source-kr_pn52p, including the absolute source.bc targets and backend logs.",
-  "full_prepared_inputs": "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared",
+  "source_compilation_recovery": "Extract the closed source-compiled-and-extracted.tar.gz archive with tar -xzf ARCHIVE -C /var/tmp before reusing evicted node inputs. Expanded source.bc duplicates now link to original node lowered.bc; old prepared load.bc and constants remain required.",
+  "full_prepared_inputs": "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared-native-bindings",
   "native_asm_binding_repair": {
     "commit": "9a9ae598322b49e5b3bfd8c23b0496a1f3c8aa31",
     "codegen": "/workspaces/IMAGE-inputs/native-asm-binding-codegen",
@@ -105,8 +105,15 @@
   "current_exporter": {
     "report": "experiments/aot/a3d/rung1/current-exporter/analysis.md",
     "stage": "results/measure-supplied-minimal-matched-20261030/01-minimal-exporter-status.json",
-    "status": "Production exporter rebuilt; focused KVM passes original rejected source input. Whole-source export restarted with unchanged prepared inputs/native24.",
+    "status": "Production driver passes focused source-context export. Complete export then exposed fixed native-callee descriptor storage; the published kernel fix is integrated in a separate tool guest.",
     "raw": "results/measure-supplied-minimal-matched-20261030/01-minimal-current-exporter-verification-kvm",
     "output": "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-current-loader"
+  },
+  "dynamic_callees": {
+    "report": "experiments/aot/a3d/rung1/dynamic-callees/analysis.md",
+    "kernel_fix": "cd88892a5be7f8c6f7f7d75d9997210008afbcf7",
+    "raw": "results/measure-supplied-minimal-matched-20261030/01-minimal-dynamic-callee-verification-kvm",
+    "output": "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-dynamic-callees",
+    "status": "Focused real dispatcher JIT/export passes; complete export restarted."
   }
 }

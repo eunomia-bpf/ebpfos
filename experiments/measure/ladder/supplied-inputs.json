@@ -65,17 +65,17 @@
           "--driver",
           "/workspaces/rung1-inputs/exporter/image_export",
           "--kernel-image",
-          "/workspaces/IMAGE-inputs/01-minimal-matched/native.bzImage",
+          "/workspaces/IMAGE-inputs/dynamic-callee-guest/native.bzImage",
           "--run",
-          "/workspaces/repository/results/measure-supplied-minimal-matched-20261030/01-minimal-current-exporter-verification-kvm",
+          "/workspaces/repository/results/measure-supplied-minimal-matched-20261030/01-minimal-dynamic-callee-verification-kvm",
           "--output",
-          "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-current-loader",
+          "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-dynamic-callees",
           "--native",
           "/workspaces/IMAGE-inputs/01-minimal-matched/native.o",
           "--objtool",
           "/workspaces/IMAGE-inputs/build/tools/objtool/objtool",
           "--config",
-          "/workspaces/IMAGE-inputs/01-minimal-matched/kernel.config",
+          "/workspaces/IMAGE-inputs/dynamic-callee-guest/kernel.config",
           "--source-config",
           "/workspaces/IMAGE-inputs/01-minimal-matched/kernel.config",
           "--constant-pools",
@@ -87,7 +87,7 @@
         ]
       },
       "verification_records": [
-        "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-current-loader/functions.csv"
+        "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-dynamic-callees/functions.csv"
       ]
     }
   ],
