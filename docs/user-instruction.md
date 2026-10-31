@@ -1316,3 +1316,33 @@ Recorded 2026-10-31. REVIEW resumed on local-small from its last reviewed commit
 2026-10-31 operator to MEASURE:
 
 > UNITS finished (experiments/units/analysis.md). The source command now uses per-function units, CPU workers and the shared content cache /var/tmp/ebpfos-source-cache. A network reuse run with the final extractor reused 704 results from rung 1 at a 7.73 GiB peak. Use this path for the remaining rungs. If your current network compile was started on the old path, switch it, unless its receipt shows it is almost done.
+
+> 继续? 我觉得没必要整天跑 python 测试, 我重点要知道实际上的我们需要的功能咋样了? python 测试过多的重复的清理一下
+
+Recorded 2026-10-31.
+- The central full `make test` runs once a day instead of every hour.
+- The hourly report starts with whether each needed function works in KVM.
+- The TESTCLEAN temporary agent removes redundant and obsolete tests; the coordinator approves each group.
+
+> (the table of needed functions: compile, verified, AOT boot, full AOT link, runtime path, live replacement, per-scope versions, performance) 重点要检查这些, unit test 最多 300 个. 清理不必要的测试
+
+Recorded 2026-10-31.
+- AGENTS.md caps host unit tests at 300 and requires one KVM function check per needed function.
+- TESTCLEAN proposes the keep set; the coordinator approves it; TESTCLEAN then deletes the rest.
+- The hourly report starts with the function table.
+
+> 测试 agent 重点要做实际上的功能测试, 不是 unit test
+
+Recorded 2026-10-31. TESTCLEAN's main job is one real KVM function check per needed function, with the results reported as pass or fail. The daily central run includes these checks. The unit-test cap is its second job.
+
+> 每天统一跑一次不是每天, 是一个 agent 不断测试, 需要的时候就跑,
+
+Recorded 2026-10-31.
+- TESTCLEAN became the standing TEST agent. It tests continuously and runs each function check or test when a change needs it.
+- It keeps the function table and sends failures to the lanes.
+- The coordinator no longer starts test runs.
+
+> "AOT 镜像上的在线替换和容器多版本演示 直接现在派人去临时做?
+
+Recorded 2026-10-31. The AOTDEMO temporary agent builds the demo on the AOT image: two containers share data, run different versions of one component, then switch and roll back. LINK keeps its own queue, automatic binding and then L5, so nothing was stopped.
+
