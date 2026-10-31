@@ -706,8 +706,12 @@ def test_source_constant_pools_reach_the_image_link(request, tmp_path):
                if entry['target'] == 'root']
     exports = export_fixture(tmp_path, output, kernel, supplied, native, entries,
                              constant_pools=pools, pool_source_files=source_files)
-    assert next(entry for entry in exports if entry['function']=='root')['data'] == str(
-        prepared/'7/constants.o')
+    retained = Path(next(entry for entry in exports if entry['function']=='root')['data'])
+    assert retained.parent == tmp_path/'objects'
+    assert retained.read_bytes() == (prepared/'7/constants.o').read_bytes()
+    # The exported JIT body must still link after its compiler scratch retires.
+    import shutil
+    shutil.rmtree(prepared)
     linked = tmp_path/'linked.o'
     link(native, linked, tmp_path/'tiers.csv', replacements=exports)
     execute_pair(tmp_path, output, kernel, native, linked, r'''#include <stdio.h>

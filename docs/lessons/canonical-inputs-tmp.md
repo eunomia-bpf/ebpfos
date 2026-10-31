@@ -522,3 +522,5 @@ build directory restored the tools and headers together. The final module
 sources, prepared images and commands remain under
 `/workspaces/v-inputs/l5-private-users/`; regenerable Kbuild objects stay in
 `/var/tmp`. The lane config names the reusable SDK archive explicitly.
+
+The October 31 [AOT input handoff](../../experiments/aot/a3d/input-handoff/analysis.md) finds durable JIT exports whose `data` references still name retired preparation scratch. The existing export collector must pin sidecars beside the objects before publishing its manifest. SECTION's saved relocatable image retains the compiler-created pool sections, so upstream objcopy can recover their exact data and relocations without inventing pool contents. The repaired full production link and saved-image boot comparison pass; this does not claim a newly packaged boot or identify who removed the scratch.

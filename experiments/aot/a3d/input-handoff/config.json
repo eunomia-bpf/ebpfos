@@ -1,0 +1,21 @@
+{
+  "question": "Can exported AOT objects relink after compiler scratch retires?",
+  "source": "/workspaces/SECTION-inputs/build/vmlinux.o",
+  "original_manifest": "/workspaces/SECTION-inputs/placed/manifest.json",
+  "manifest": "/workspaces/IMAGE-inputs/section-handoff/manifest.json",
+  "constants": "/workspaces/IMAGE-inputs/section-handoff/constants.o",
+  "recovery_command": [
+    "llvm-objcopy-18",
+    "--only-section=.rodata.aot.*",
+    "--only-section=.rela.rodata.aot.*",
+    "/workspaces/SECTION-inputs/build/vmlinux.o",
+    "/var/tmp/IMAGE/constant-handoff/linked-constants.o"
+  ],
+  "recovery_note": "Copy the extracted ELF to the durable constants path; replace each data reference in a copy of the original manifest with that path. Original SECTION artifacts stay unchanged.",
+  "unit": "results/rung1-minimal/constant-handoff-unit.log",
+  "kvm": "results/rung1-minimal/constant-handoff-kvm-backend.log",
+  "kvm_raw": "results/rung1-minimal/constant-handoff-kvm",
+  "full_check": "results/rung1-minimal/constant-handoff-full-kvm.log",
+  "full_raw": "results/test-image-function-rerun/aot/full-configuration",
+  "scope": "Full link plus existing saved-image boot; not repackaging this new link or an ordered A3d rung claim."
+}

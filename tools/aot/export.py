@@ -65,7 +65,7 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
     functions = {}
     for index, name, section, offset, size in image.functions():
         functions.setdefault(name, []).append((index, section, offset, size))
-    manifest, records, extra = [], [], {}
+    manifest, records, extra, retained_pools = [], [], {}, {}
     for row in loads:
         if row['tier'] == 'native':
             records.append(dict(function=row['function'], program='', index='',
@@ -124,7 +124,15 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
                     if name in (derived_sections or {}).get(row['program'], {}):
                         entry['derived_section'] = True
                 if row['program'] in constant_pools:
-                    entry['data'] = constant_pools[row['program']]
+                    from tools.aot.reemit import pin
+                    pool = Path(constant_pools[row['program']]).resolve()
+                    if pool not in retained_pools:
+                        retained = output/('constants-'+str(len(retained_pools))+'.o')
+                        if not retained.exists() or not retained.samefile(pool):
+                            retained.unlink(missing_ok=True)
+                            pin(pool, retained)
+                        retained_pools[pool] = str(retained.resolve())
+                    entry['data'] = retained_pools[pool]
                 if choices:
                     manifest.append(entry)
                     if len(choices) == 1:

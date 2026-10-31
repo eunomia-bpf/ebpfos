@@ -78,7 +78,7 @@
     "tiers_csv": "/workspaces/SECTION-inputs/tiers.csv",
     "counts_json": "/workspaces/SECTION-inputs/counts.json",
     "reuse_native": true,
-    "manifest": "/workspaces/SECTION-inputs/placed/manifest.json",
+    "manifest": "/workspaces/IMAGE-inputs/section-handoff/manifest.json",
     "btf_ids_tool": "/workspaces/SECTION-inputs/btf-ids",
     "btf_image": "/workspaces/SECTION-inputs/native.vmlinux",
     "x86_decoder": "/workspaces/SECTION-inputs/native-insn.so"

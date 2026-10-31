@@ -92,7 +92,7 @@ def test_census_root_absent_from_native_still_enters_the_image(tmp_path):
 orphan:
 push %rbp
 mov %rsp,%rbp
-mov $41,%eax
+mov fixture_pool(%rip),%eax
 leave
 ret
 .size orphan,.-orphan
@@ -113,7 +113,19 @@ ret
          str(exported.stat().st_size)+'\n').encode()))
     config = tmp_path/'config'
     config.write_text('')
-    entries = collect(raw, tmp_path/'objects', native, tool/'objtool', config)
+    pool = tmp_path/'producer/constants.o'
+    pool.parent.mkdir()
+    data = ELF.empty()
+    section = data.add_section('.rodata.aot.fixture', (41).to_bytes(4, 'little'), flags=2, align=4)
+    data.add_global('fixture_pool', section, size=4)
+    data.write(pool)
+    for _ in range(2):
+        entries = collect(raw, tmp_path/'objects', native, tool/'objtool', config,
+                          constant_pools={'entry-0': str(pool)})
+    retained = Path(entries[0]['data'])
+    assert retained.parent == tmp_path/'objects'
+    assert retained.read_bytes() == pool.read_bytes()
+    pool.unlink()
     assert len(entries) == 1 and entries[0]['function'] == 'orphan' and entries[0]['new']
     output = tmp_path/'image.o'
     result = link(native, output, tmp_path/'tiers.csv', replacements=entries)
