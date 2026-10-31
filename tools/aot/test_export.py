@@ -42,6 +42,31 @@ def test_export_errors_raise_recorded_pipeline_bugs(tmp_path, error, tier):
     assert not (output/'manifest.json').exists()
 
 
+@pytest.mark.parametrize('jit_error', [False, True])
+def test_actual_jit_export_refusal_keeps_the_native_body(tmp_path, jit_error):
+    import csv
+    import gzip
+    from runtime.link.pipeline import PipelineBug
+    from tools.aot.export import collect
+    source = tmp_path/'native.c';source.write_text('int body(void){return 1;}')
+    native = tmp_path/'native.o'
+    subprocess.run(['clang-18', '-c', source, '-o', native], check=True)
+    raw = tmp_path/'raw/run';objects = raw/'objects';objects.mkdir(parents=True)
+    (raw/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
+    (objects/'loads.csv.gz').write_bytes(gzip.compress(
+        b'function,tier,load_error,verified_error\nbody,trusted,0,-13\n'))
+    (objects/'objects.csv.gz').write_bytes(gzip.compress((
+        'program,index,function,tier,error,file,bytes,jit_error\n'
+        f'entry-0,1,body,1,95,,0,{int(jit_error)}\n').encode()))
+    output = tmp_path/'output'
+    if jit_error:
+        assert collect(tmp_path/'raw', output, native, None, None) == []
+        row, = csv.DictReader((output/'functions.csv').open())
+        assert row['load_tier'] == 'native' and row['reason'] == 'jit_export_errno_95'
+    else:
+        with pytest.raises(PipelineBug):collect(tmp_path/'raw', output, native, None, None)
+
+
 def test_census_root_absent_from_native_still_enters_the_image(tmp_path):
     # This is a collector/linker ELF fixture, not a verifier or JIT receipt.
     import csv

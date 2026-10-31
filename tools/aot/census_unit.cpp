@@ -20,6 +20,7 @@
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Transforms/IPO/GlobalDCE.h"
 #include "llvm/Transforms/IPO/StripSymbols.h"
+#include "llvm/Transforms/Utils/Cloning.h"
 #include <set>
 #include <fstream>
 
@@ -28,31 +29,77 @@ using namespace llvm;
 // The native source's PIC setting still applies when its BPF body is linked
 // into an image. In particular, startup C runs before virtual addresses work.
 // Carry this code-generation property through BTF, independently of its tier.
+static void setFunctionTag(Function &function, StringRef value, bool present) {
+  Module &module = *function.getParent();
+  auto *scope = function.getSubprogram();
+  if (function.isDeclaration() || !scope) return;
+  SmallVector<Metadata *, 8> annotations;
+  bool found = false;
+  // BTF declaration tags are metadata tuples, not DINodes. Retained load
+  // modules already carry them when their physical ABI is packaged again.
+  if (auto *raw = dyn_cast_or_null<MDTuple>(scope->getRawAnnotations()))
+    for (const MDOperand &annotation : raw->operands()) {
+      auto *pair = dyn_cast_or_null<MDTuple>(annotation.get());
+      auto *kind = pair && pair->getNumOperands() == 2 ?
+          dyn_cast<MDString>(pair->getOperand(0)) : nullptr;
+      auto *text = kind ? dyn_cast<MDString>(pair->getOperand(1)) : nullptr;
+      if (kind && kind->getString() == "btf_decl_tag" && text && text->getString() == value) {
+        found = true;
+        if (!present) continue;
+      }
+      annotations.push_back(annotation.get());
+    }
+  if (present == found) return;
+  auto *tag = MDTuple::get(module.getContext(), {
+      MDString::get(module.getContext(), "btf_decl_tag"),
+      MDString::get(module.getContext(), value)});
+  if (present) annotations.push_back(tag);
+  auto *revised = DISubprogram::getDistinct(module.getContext(),
+      scope->getScope(), scope->getName(), scope->getLinkageName(), scope->getFile(),
+      scope->getLine(), scope->getType(), scope->getScopeLine(), scope->getContainingType(),
+      scope->getVirtualIndex(), scope->getThisAdjustment(), scope->getFlags(),
+      scope->getSPFlags(), scope->getUnit(), scope->getTemplateParams(),
+      scope->getDeclaration(), nullptr, scope->getThrownTypes(),
+      MDTuple::get(module.getContext(), annotations), scope->getTargetFuncName());
+  ebpfos::rebaseDebugSubprogram(function, revised);
+}
+
 static void retainPositionIndependence(Module &module) {
   if (module.getPICLevel() == PICLevel::NotPIC) return;
-  for (Function &function : module) {
-    auto *scope = function.getSubprogram();
-    if (function.isDeclaration() || !scope) continue;
-    SmallVector<Metadata *, 8> annotations;
-    // BTF declaration tags are metadata tuples, not DINodes. Retained load
-    // modules already carry them when their physical ABI is packaged again.
-    if (auto *raw = dyn_cast_or_null<MDTuple>(scope->getRawAnnotations()))
-      for (const MDOperand &annotation : raw->operands())
-        annotations.push_back(annotation.get());
-    auto *tag = MDTuple::get(module.getContext(), {
-        MDString::get(module.getContext(), "btf_decl_tag"),
-        MDString::get(module.getContext(), "aot:pic")});
-    if (llvm::is_contained(annotations, tag)) continue;
-    annotations.push_back(tag);
-    auto *revised = DISubprogram::getDistinct(module.getContext(),
-        scope->getScope(), scope->getName(), scope->getLinkageName(), scope->getFile(),
-        scope->getLine(), scope->getType(), scope->getScopeLine(), scope->getContainingType(),
-        scope->getVirtualIndex(), scope->getThisAdjustment(), scope->getFlags(),
-        scope->getSPFlags(), scope->getUnit(), scope->getTemplateParams(),
-        scope->getDeclaration(), nullptr, scope->getThrownTypes(),
-        MDTuple::get(module.getContext(), annotations), scope->getTargetFuncName());
-    ebpfos::rebaseDebugSubprogram(function, revised);
+  for (Function &function : module) setFunctionTag(function, "aot:pic", true);
+}
+
+// A lifted register function is a C-callable view of assembly. Its C callers
+// must keep that view, rather than silently replacing the assembly entry's
+// different input/result registers. Native entry emission remains a JIT
+// decision; no compiled view or component is refused by this packager.
+static Function *retainRegisterEntries(Module &module, Function &root, bool nativeEntry) {
+  SmallVector<Function *, 16> functions;
+  for (Function &function : module) functions.push_back(&function);
+  Function *entry = &root;
+  for (Function *function : functions) {
+    if (function->isDeclaration() || !function->hasFnAttribute("ebpfos.asm.register-abi")) continue;
+    if (function->hasFnAttribute("ebpfos.asm.native-entry")) {
+      setFunctionTag(*function, "aot:native-register-entry", true);
+      continue;
+    }
+    setFunctionTag(*function, "aot:native-register-entry", false);
+    std::string original = function->getName().str();
+    if ((function != &root || nativeEntry) &&
+        !function->getName().starts_with("__ebpfos_asm_view_"))
+      function->setName("__ebpfos_asm_view_" + function->getName());
+    if (function == &root && nativeEntry) {
+      // Two entry conventions share the same source body. Clone the IR,
+      // rather than adding a forwarding call on either execution path.
+      ValueToValueMapTy mapping;
+      entry = CloneFunction(function, mapping);
+      entry->setName(original);
+      entry->setLinkage(GlobalValue::ExternalLinkage);
+      entry->addFnAttr("ebpfos.asm.native-entry");
+      setFunctionTag(*entry, "aot:native-register-entry", true);
+    }
   }
+  return entry;
 }
 
 int main(int argc, char **argv) {
@@ -68,6 +115,12 @@ int main(int argc, char **argv) {
     if (!names) return 2;
     for (std::string name; std::getline(names, name);) native.insert(name);
     argc -= 3; argv += 3;
+  }
+  bool nativeEntry = argc > 1 && StringRef(argv[1]) == "--native-entry";
+  std::string nativeSection;
+  if (nativeEntry) {
+    if (argc < 3) return 2;
+    nativeSection = argv[2]; --argc; --argc; ++argv; ++argv;
   }
   bool refreshSymbols = argc == 5 && StringRef(argv[1]) == "--refresh-symbols";
   bool capturesOnly = argc == 5 && StringRef(argv[1]) == "--captures";
@@ -171,6 +224,9 @@ int main(int argc, char **argv) {
   root = module->getFunction(argv[2]);
   if (providers && !aot::linkSourceImports(*module, *providers->getAsObject(), native)) return 1;
   retainPositionIndependence(*module);
+  root = retainRegisterEntries(*module, *root, nativeEntry);
+  if (nativeEntry && !nativeSection.empty() && !root->hasFnAttribute(ebpfos::NativeSection))
+    root->addFnAttr(ebpfos::NativeSection, nativeSection);
   // New inputs carry their source attribute through extraction. Older retained
   // IR can still supply an explicit section before load packaging clears it.
   for (Function &function : *module)

@@ -665,5 +665,13 @@
     "trace_limit": "The raw trace contains reset state but does not identify the exact fault instruction. The emitted absolute-address discrepancy is visible in early-boot-current-disassembly.log.",
     "full_link": "results/section/full-link-pic-source.log",
     "capture_inputs": "Complete current paginated preparation rows plus refreshed PIC rows, using the existing shared read_tiers/write_tiers and capture binder."
+  },
+  "native_register_entries": {
+    "source": "/workspaces/aotall-inputs/native-symbols-resolved",
+    "prepared": "/var/tmp/section-assembly-entry-prepared",
+    "export_guest": "/workspaces/SECTION-inputs/export-guest.bzImage",
+    "focused_kvm": "results/section/register-entry-abi-kvm-pass",
+    "compiler_dependency": "Current census_unit.cpp built with the published trusted_entry.h entry format matching this retained guest; a shared uncommitted direct-entry migration is not mixed into the cohort. Exact VFS overlay and compiler invocation are retained in results/section/register-entry-census-command.json.",
+    "native_decision": "Original non-C register convention is attempted at the upstream AOT JIT, which reports EOPNOTSUPP. The separately named C-callable lifted body is still exported."
   }
 }

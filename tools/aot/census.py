@@ -87,6 +87,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             if not (reusable and not refresh_symbols and not providers):
                 command = [compiler,
                            *(['--imports', providers, native_symbols] if providers else []),
+                           *(['--native-entry', functions[name][0]
+                              if len(set(functions[name])) == 1 else ''] if name in functions else []),
                            *(['--refresh-symbols'] if reusable and refresh_symbols and not providers else []),
                            source, name, load]
                 rc = run(folder, 'package', command, environment={'TMPDIR': '/var/tmp'},

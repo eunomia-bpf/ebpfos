@@ -1,9 +1,11 @@
 """Export a focused source-function batch through the image's verifier and JIT."""
 import argparse
+import errno
 import csv
 import gzip
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -76,6 +78,11 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
             continue
         reason = ''
         selected = None
+        if row.get('jit_error') == '1' and int(row['error']) == errno.EOPNOTSUPP:
+            records.append(dict(function=name, program=row['program'], index=row['index'],
+                                load_tier='native', export_errno=row['error'], object='',
+                                reason='jit_export_errno_'+row['error']))
+            continue
         if row['error'] != '0':
             raise RuntimeError('AOT export failed after load: ' + name + ': ' + row['error'])
         elif not choices:
@@ -136,6 +143,131 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
     return manifest
 
 
+def export_units(files, args, block_inputs):
+    """Reuse complete object loads, with their verifier result and JIT exports."""
+    from collections import Counter
+    from tools.eval.whole_image.cache import Cache, InvalidBlob, verdict_key
+    root = args.cache or os.environ.get('EBPFOS_SOURCE_CACHE', '/var/tmp/ebpfos-source-cache')
+    cache = Cache(root, args.run/'verdict-cache')
+    plan = [line.split('\t') for line in files['image.tsv'].read_text().splitlines()]
+    groups = {}
+    for index, row in enumerate(plan):
+        groups.setdefault(row[0], []).append(index)
+    targets = Counter(row[2] for row in plan)
+    object_inputs = set(groups)
+    frame_inputs = {row[4] for row in plan}
+    extra = {name:cache.file(path) for name,path in files.items()
+             if name not in object_inputs | frame_inputs | {'image.tsv'}}
+    cpu = next((line for line in Path('/proc/cpuinfo').read_text().splitlines()
+                if line.startswith('flags')), '')
+    context = (cache.file(args.kernel_image), cache.file(args.native), cache.file(args.driver))
+    settings = dict(consumer='aot-export-v1', memory_mib=args.memory_mib, cpus=4,
+                    cpu=cpu, config=cache.file(args.config), extras=extra)
+    keys, restored, pending = {}, {}, []
+    def read_csv(path):
+        return list(csv.DictReader(io.StringIO(gzip.decompress(path.read_bytes()).decode())))
+    raw = args.run/'run'
+    complete = False
+    try:
+        for obj, indices in groups.items():
+            protocol = dict(settings, entries=[
+                [*plan[i][1:4], cache.file(files[plan[i][4]]) if plan[i][4] in files else plan[i][4],
+                 *plan[i][5:]] for i in indices])
+            identity = verdict_key(Path(files[obj]).read_bytes(), *context, protocol)
+            keys[obj] = identity
+            saved = cache.read(identity)
+            if saved is not None:
+                record, payload = saved
+                try:
+                    bodies = {name:cache.read_blob(value) for name,value in record['outputs'].items()}
+                except (InvalidBlob, FileNotFoundError):
+                    saved = None
+                else:
+                    restored[obj] = (record, bodies)
+            cache.count('aot_verdict', saved is not None)
+            if saved is None:
+                pending.extend(indices)
+        pending.sort()
+        fresh_objects, fresh_loads = [], []
+        if pending:
+            supplied = dict(files, image_export=args.driver)
+            if len(pending) != len(plan):
+                selected = args.run/'pending-image.tsv'
+                selected.write_text(''.join('\t'.join(plan[i])+'\n' for i in pending))
+                supplied['image.tsv'] = selected
+            launch = '/image_export /image.tsv /output/objects > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
+            with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir='/var/tmp') as temporary:
+                guest(Path(temporary), args.run, args.kernel_image, supplied, launch, 'run',
+                      memory_mib=args.memory_mib, timeout_seconds=args.timeout_seconds,
+                      retire_staging=True, block_inputs=block_inputs)
+            # An incomplete guest or failed exporter is never a cache receipt.
+            rc = int(gzip.decompress((raw/'export.rc.gz').read_bytes()))
+            if rc:
+                return
+            fresh_objects = read_csv(raw/'objects/objects.csv.gz')
+            fresh_loads = read_csv(raw/'objects/loads.csv.gz')
+            # Labels are positions in the submitted plan, not function IDs.
+            # Rebind file names only; exported instructions stay untouched.
+            bodies = {}
+            for row in fresh_objects:
+                local = int(row['program'].removeprefix('entry-'))
+                row['program'] = 'entry-'+str(pending[local])
+                if row['file']:
+                    data = (raw/'objects'/(row['file']+'.gz')).read_bytes()
+                    row['file'] = row['program']+'-'+row['index']+'.o'
+                    bodies[row['file']] = data
+            for name, data in bodies.items():
+                (raw/'objects'/(name+'.gz')).write_bytes(data)
+            for obj, indices in groups.items():
+                if obj in restored or any(targets[plan[i][2]] != 1 for i in indices):
+                    continue
+                names = {plan[i][2] for i in indices}
+                loads = [row for row in fresh_loads if row['function'] in names]
+                if len(loads) != len(indices) or any(
+                        row['tier'] not in ('verified', 'trusted', 'native') or
+                        int(row['load_error']) in (-4, -11, -12) or
+                        int(row['verified_error']) in (-4, -11, -12, -28) for row in loads):
+                    continue
+                slots = {'entry-'+str(i): str(n) for n,i in enumerate(indices)}
+                rows = [dict(row) for row in fresh_objects if row['program'] in slots]
+                if any(row['error'] != '0' and row.get('jit_error') != '1' for row in rows):
+                    continue
+                outputs = {}
+                for row in rows:
+                    slot = slots[row['program']]
+                    row['program'] = slot
+                    if row['file']:
+                        data = gzip.decompress(bodies[row['file']])
+                        row['file'] = slot+'-'+row['index']+'.o'
+                        outputs[row['file']] = cache.blob(data)
+                cache.put(keys[obj], dict(kind='aot-verdict-export', outputs=outputs,
+                    objects=rows, loads=loads, origin=str(args.run)), {})
+        raw.mkdir(parents=True, exist_ok=True)
+        (raw/'objects').mkdir(exist_ok=True)
+        for obj, (record, bodies) in restored.items():
+            indices = groups[obj]
+            fresh_loads.extend(record['loads'])
+            for saved in record['objects']:
+                row = dict(saved)
+                row['program'] = 'entry-'+str(indices[int(row['program'])])
+                if row['file']:
+                    data = bodies[row['file']]
+                    row['file'] = row['program']+'-'+row['index']+'.o'
+                    (raw/'objects'/(row['file']+'.gz')).write_bytes(gzip.compress(data))
+                fresh_objects.append(row)
+        for name, rows, fields in [('objects', fresh_objects,
+                ['program','index','function','tier','error','file','bytes','jit_error']),
+                ('loads', fresh_loads, ['function','tier','load_error','verified_error'])]:
+            text = io.StringIO()
+            writer = csv.DictWriter(text, fields, lineterminator='\n', extrasaction='ignore')
+            writer.writeheader();writer.writerows(rows)
+            (raw/'objects'/(name+'.csv.gz')).write_bytes(gzip.compress(text.getvalue().encode()))
+        (raw/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
+        complete = True
+    finally:
+        cache.close(complete)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--files', type=Path, required=True,
@@ -150,6 +282,7 @@ def main():
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--source-config', type=Path, required=True,
                         help='configuration used to compile the source BPF inputs')
+    parser.add_argument('--cache', type=Path, help='shared content cache, as for compile-source')
     parser.add_argument('--collect-only', action='store_true')
     parser.add_argument('--memory-mib', type=int, default=2048)
     parser.add_argument('--timeout-seconds', type=int, default=1200)
@@ -168,16 +301,11 @@ def main():
         timing['memory_wait_seconds'] = time.monotonic() - before
         before = time.monotonic()
         files = {name: Path(path) for name, path in json.loads(args.files.read_text()).items()}
-        files['image_export'] = args.driver
-        launch = '/image_export /image.tsv /output/objects > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
         memory = subprocess.check_output(['free', '-g'], text=True)
         (args.run/'memory.txt').write_text(memory)
         input_drivers = {'CONFIG_BLOCK=y', 'CONFIG_VIRTIO_PCI=y', 'CONFIG_VIRTIO_BLK=y'}
         block_inputs = input_drivers.issubset(args.config.read_text().splitlines())
-        with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir='/var/tmp') as temporary:
-            guest(Path(temporary), args.run, args.kernel_image, files, launch, 'run',
-                  memory_mib=args.memory_mib, timeout_seconds=args.timeout_seconds,
-                  retire_staging=True, block_inputs=block_inputs)
+        export_units(files, args, block_inputs)
         timing['guest_seconds'] = time.monotonic() - before
     before = time.monotonic()
     manifest = collect(args.run, args.output, args.native, args.objtool, args.config,

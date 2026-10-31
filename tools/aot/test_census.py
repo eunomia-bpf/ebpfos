@@ -165,6 +165,97 @@ def test_source_pic_setting_survives_aot_packaging(tmp_path, pic):
     assert (b'aot:pic\0' in btf.read_bytes()) == pic
 
 
+def test_register_entry_and_callable_view_keep_distinct_contracts(tmp_path):
+    import re
+    source = tmp_path/'register.c'
+    source.write_text('__attribute__((noinline)) long custom(long n){return n+3;}\n'
+                      'long caller(long n){return custom(n);}\n')
+    original = tmp_path/'original.bc'
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+                    '-c', source, '-o', original], check=True)
+    text = subprocess.check_output(['llvm-dis-18', original, '-o', '-'], text=True)
+    text, replacements = re.subn(r'(^define[^\n]*@custom\([^\n]*?)( !dbg)',
+        r'\1 "ebpfos.asm.register-abi"\2', text, flags=re.M)
+    assert replacements == 1
+    ir = tmp_path/'original.ll';ir.write_text(text)
+    subprocess.run(['llvm-as-18', ir, '-o', original], check=True)
+    compiler = build('../aot/census_unit.cpp')
+    for name in ['custom', 'caller']:
+        packaged = tmp_path/(name+'.bc')
+        subprocess.run([compiler, '--native-entry', '.ref.text', original, name, packaged], check=True)
+        once = subprocess.check_output(['llvm-dis-18', packaged, '-o', '-'], text=True)
+        assert '@__ebpfos_asm_view_custom(' in once
+        assert ('!"aot:native-register-entry"' in once) == (name == 'custom')
+        # The native entry shares the existing body; it adds no forwarding call.
+        if name == 'custom':
+            body = once.split('@custom(', 1)[1].split('\n}', 1)[0]
+            assert 'call i64 @__ebpfos_asm_view_custom' not in body
+        else:
+            assert not re.search(r'^define[^\n]*@custom\(', once, re.M)
+            assert 'call i64 @__ebpfos_asm_view_custom(' in once
+        repeated = tmp_path/(name+'-repeated.bc')
+        subprocess.run([compiler, '--native-entry', '.ref.text', packaged, name, repeated], check=True)
+        twice = subprocess.check_output(['llvm-dis-18', repeated, '-o', '-'], text=True)
+        functions = lambda ir:re.findall(r'^define[^\n]*@([^\(]+)\(', ir, re.M)
+        assert functions(once) == functions(twice)
+
+
+def prepare_register_call_source(folder, compiler, codegen):
+    """Use the shared MC lifter and source producer, not a C ABI surrogate."""
+    from tools.componentizer.whole_kernel.compile_source import compile_source
+    source, assembly = folder/'register.c', folder/'register.S'
+    source.write_text('''
+unsigned long section_register_caller(unsigned char *to,const unsigned char *from,unsigned long n) {
+ asm volatile("call section_register_copy" : "+c"(n) : "D"(to),"S"(from)
+              : "rax","r8","r9","memory","cc");
+ return n;
+}
+''')
+    assembly.write_text('''
+.text
+.globl section_register_copy
+.type section_register_copy,@function
+section_register_copy:
+ mov %rdi,%r8
+ mov %rsi,%r9
+ test %rcx,%rcx
+ je 2f
+1: movb (%r9),%al
+ movb %al,(%r8)
+ inc %r8
+ inc %r9
+ dec %rcx
+ jne 1b
+2: ret
+.size section_register_copy,.-section_register_copy
+.section .note.GNU-stack,"",@progbits
+''')
+    flags = ['clang-18', '-O1', '-g', '-fno-pic', '-fno-asynchronous-unwind-tables',
+             '-ffunction-sections']
+    before, native = folder/'before.bc', folder/'native.o'
+    subprocess.run([*flags, '-emit-llvm', '-c', source, '-o', before], check=True)
+    subprocess.run([*flags, '-c', source, '-o', folder/'caller.o'], check=True)
+    subprocess.run(['llvm-mc-18', '-triple=x86_64-linux-gnu', '-filetype=obj',
+                    assembly, '-o', folder/'assembly.o'], check=True)
+    subprocess.run(['ld.lld-18', '-r', folder/'caller.o', folder/'assembly.o', '-o', native], check=True)
+    names = folder/'symbols.txt';names.write_text('section_register_copy\n')
+    lifted = folder/'lifted.bc'
+    subprocess.run([build('plan/asm_file_lift.cpp'), before, native, names, lifted,
+                    folder/'lifting.json', '--no-inline'], check=True)
+    subprocess.run(['pahole', '-J', native], check=True)
+    compiled, prepared = folder/'compiled', folder/'prepared-registers'
+    rows = compile_source([lifted], compiler, native, compiled, jobs=1)
+    assert all(row['stage'] == 'compiled' for row in rows)
+    providers = folder/'providers.json'
+    providers.write_text(json.dumps({row['function']:str(compiled/row['id']/'lowered.bc')
+                                    for row in rows}))
+    native_symbols = folder/'native-symbols.txt'
+    native_symbols.write_text('\n'.join(row['function'] for row in rows)+'\n')
+    prepare(compiled, native, prepared, build('../aot/census_unit.cpp'), codegen, jobs=1,
+            providers=providers, native_symbols=native_symbols)
+    return native, prepared
+
+
 def test_compiler_frame_records_match_llvm_reader(tmp_path):
     source = tmp_path/'frames.c'
     source.write_text('''

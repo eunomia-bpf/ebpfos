@@ -67,7 +67,7 @@ static void aot_dump_export_failure(int fd, const char *program, const char *dir
 static inline int aot_export_fd(int fd, const char *program, const char *directory, FILE *records)
 {
 	struct bpf_prog_info record = {};
-	uint32_t count, i;
+	uint32_t count, i, tier;
 	struct bpf_func_info *functions = NULL;
 	struct btf *types = NULL;
 	uint32_t nfunctions, btf_id;
@@ -75,6 +75,7 @@ static inline int aot_export_fd(int fd, const char *program, const char *directo
 	bool dumped = false;
 
 	if (aot_prog_info(fd, &record)) return -errno;
+	tier = record.tier;
 	count = record.nr_jited_ksyms;
 	nfunctions = record.nr_func_info;
 	btf_id = record.btf_id;
@@ -96,6 +97,7 @@ static inline int aot_export_fd(int fd, const char *program, const char *directo
 		FILE *out;
 		char filename[512], path[2048];
 		int err;
+		bool jit_error = false;
 		const char *function = "";
 		if (types && i < nfunctions) {
 			const struct btf_type *type = btf__type_by_id(types, functions[i].type_id);
@@ -105,6 +107,7 @@ static inline int aot_export_fd(int fd, const char *program, const char *directo
 		memset(&record, 0, sizeof(record));
 		record.aot_request = (uintptr_t)&request;
 		err = aot_prog_info(fd, &record) ? errno : 0;
+		jit_error = err == EOPNOTSUPP;
 		if (!err) {
 			uint32_t size = record.aot_size;
 			data = malloc(size);
@@ -116,7 +119,9 @@ static inline int aot_export_fd(int fd, const char *program, const char *directo
 			record.aot_request = (uintptr_t)&request;
 			record.aot_size = size;
 			record.aot_elf = (uintptr_t)data;
-			if (aot_prog_info(fd, &record)) { err = errno; goto row; }
+			if (aot_prog_info(fd, &record)) {
+				err = errno; jit_error = err == EOPNOTSUPP; goto row;
+			}
 			snprintf(filename, sizeof(filename), "%s-%u.o", program, i);
 			snprintf(path, sizeof(path), "%s/%s", directory, filename);
 			out = fopen(path, "wb");
@@ -129,11 +134,12 @@ row:
 			aot_dump_export_failure(fd, program, directory, functions, nfunctions, types);
 			dumped = true;
 		}
-		fprintf(records, "%s,%u,%s,%u,%d,%s,%u\n", program, i, function,
-			record.tier, err, err ? "" : filename, err ? 0 : record.aot_size);
+		fprintf(records, "%s,%u,%s,%u,%d,%s,%u,%u\n", program, i, function,
+			err ? tier : record.tier, err, err ? "" : filename,
+			err ? 0 : record.aot_size, jit_error);
 		fflush(records);
 		free(data);
-		if (err) result = -err;
+		if (err && !jit_error) result = -err;
 	}
 	btf__free(types);
 	free(functions);

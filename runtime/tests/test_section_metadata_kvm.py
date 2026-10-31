@@ -696,6 +696,46 @@ int main(void) {
 
 
 @pytest.mark.guest
+def test_register_call_views_do_not_replace_native_assembly_entries(request, tmp_path):
+    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    compiler = os.environ.get('SECTION_SOURCE_COMPILER')
+    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    if not supplied or not compiler or not codegen:
+        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER, SECTION_SOURCE_COMPILER and WK_NATIVE_CODEGEN')
+    import csv
+    from tools.aot.test_census import prepare_register_call_source
+    native, prepared = prepare_register_call_source(tmp_path, compiler, codegen)
+    kernel = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')/'register-entry'
+    output.mkdir(parents=True, exist_ok=True)
+    entries = json.loads((prepared/'entries.json').read_text())
+    exports = export_fixture(tmp_path, output, kernel, supplied, native, entries)
+    assert not any(entry['function'] == 'section_register_copy' for entry in exports)
+    assert any(entry['function'] == '__ebpfos_asm_view_section_register_copy' for entry in exports)
+    verdicts = list(csv.DictReader((tmp_path/'objects/functions.csv').open()))
+    assert any(row['function'] == 'section_register_copy' and row['load_tier'] == 'native'
+               and row['reason'] == 'jit_export_errno_95' for row in verdicts)
+    linked = tmp_path/'linked.o'
+    link(native, linked, tmp_path/'tiers.csv', replacements=exports)
+    execute_pair(tmp_path, output, kernel, native, linked, r'''#include <stdio.h>
+extern unsigned long section_register_caller(unsigned char *,const unsigned char *,unsigned long);
+int main(void) {
+ unsigned char source[32],to[32];
+ for(unsigned long n=0;n<32;n++) {
+  for(unsigned i=0;i<32;i++){source[i]=(unsigned char)(i*3+1);to[i]=0;}
+  if(section_register_caller(to,source,n))return 1;
+  for(unsigned i=0;i<32;i++)if(to[i]!=(i<n?source[i]:0))return 2;
+  unsigned long left=n;
+  asm volatile("call section_register_copy" : "+c"(left) : "D"(to),"S"(source)
+               : "rax","r8","r9","memory","cc");
+  if(left)return 3;
+ }
+ puts("native register entry and compiled call view agree");return 0;
+}
+''')
+
+
+@pytest.mark.guest
 @pytest.mark.parametrize('kind', ['global', 'function'])
 def test_optional_native_import_keeps_null_guard(request, tmp_path, kind):
     driver=os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')

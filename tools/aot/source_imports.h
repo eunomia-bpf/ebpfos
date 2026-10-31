@@ -26,7 +26,11 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object &pr
       if (!function.isDeclaration() || function.isIntrinsic()) continue;
       auto name = function.getName().str();
       auto essential = ebpfos::nativeEssentialName(name).str();
-      if (!native.count(name) &&
+      // A lifted assembly declaration names a C-callable view, even when
+      // native ELF has the original entry with a different register ABI.
+      // Its retained definition must close the call just like a generated
+      // helper; importing the native entry would change the call contract.
+      if ((!native.count(name) || function.hasFnAttribute("ebpfos.asm.register-abi")) &&
           !(function.getSection() == ".ksyms" && native.count(essential)) &&
           !attempted.count(name))
         missing.push_back(function.getName().str());

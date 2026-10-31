@@ -48,7 +48,7 @@ int main(int argc, char **argv)
 	records = fopen(path, "w");
 	if (!records)
 		return 1;
-	fprintf(records, "program,index,function,tier,error,file,bytes\n");
+	fprintf(records, "program,index,function,tier,error,file,bytes,jit_error\n");
 	bpf_object__for_each_program(program, object) {
 		if (aot_export_fd(bpf_program__fd(program), bpf_program__name(program), argv[2], records))
 			result = 1;

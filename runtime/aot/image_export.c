@@ -23,7 +23,7 @@ int main(int argc, char **argv)
 	snprintf(path, sizeof(path), "%s/objects.csv", argv[2]);
 	records = fopen(path, "w");
 	if (!records) return 2;
-	fprintf(records, "program,index,function,tier,error,file,bytes\n");
+	fprintf(records, "program,index,function,tier,error,file,bytes,jit_error\n");
 	snprintf(path, sizeof(path), "%s/loads.csv", argv[2]);
 	loads = fopen(path, "w");
 	if (!loads) return 2;
