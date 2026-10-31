@@ -1,0 +1,8 @@
+check,result,seconds,raw,limit
+backend patch replay and build,pass,,results/asm/compiler-pool-btf-final-configure.log;results/asm/compiler-pool-btf-final-build.log,Host build; saved upstream target patch replayed.
+pool binding and packaging units,pass,27.34,results/asm/compiler-pool-btf-final-unit.log,Object and native-link diagnostics; guest executed separately.
+trusted pool export and native/AOT execution,pass,17.41,results/asm/compiler-pool-btf-final-kvm,Actual KVM; source constant pool values agree in both executions.
+KOperation binding regression,pass,39.99,results/asm/compiler-pool-btf-operation-regression-kvm,Actual KVM; legacy emitted entry and target binding preserved.
+initial current-entry guest,failed,,results/asm/compiler-pool-btf-current-kvm,Loader ENOENT exposed stale hardcoded entry name; no execution credit.
+initial frozen-compiler setup,failed before guest,,results/asm/compiler-pool-btf-kvm.log,Old frozen compiler lacked current native-entry option; no execution credit.
+initial BTF emitter prototype,failed,,results/asm/compiler-pool-btf-unit.log;results/asm/compiler-pool-btf-unit-current.log;results/asm/compiler-pool-btf-private-backtrace.log,Parser-facing assembler accessor and DWARF encoding/fragment-layout mistakes corrected; final exact-extent control passes.

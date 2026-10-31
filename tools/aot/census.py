@@ -13,6 +13,7 @@ from runtime.link.pipeline import BackendFailure, PipelineBug, cached_failure, e
 from runtime.link.image import prepare as prepare_image
 from tools.aot.elf import ELF
 from tools.aot.frames import frames
+from tools.aot.sections import read_entry_program
 from tools.aot.prepare import prepare as prepare_export
 from tools.aot.reemit import PREPARATION_FIELDS, pin
 from tools.aot.link import read_tiers, write_tiers
@@ -74,7 +75,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                 if not reemit_codegen:
                     obj.symlink_to((Path(reuse_prepared)/str(index)/obj.name).resolve())
                     record['status'] = 'prepared'
-                    return record, dict(object=str(obj), program='__wk_load_test', target=name, tier='auto')
+                    return record, dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
         elif reuse_lowered:
             source.symlink_to((Path(reuse_lowered)/str(index)/'source.bc').resolve())
         else:
@@ -98,7 +99,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                     if not reemit_codegen:
                         obj.symlink_to((Path(reuse_prepared)/str(index)/obj.name).resolve())
                         record['status'] = 'prepared'
-                        return record, dict(object=str(obj), program='__wk_load_test', target=name, tier='auto')
+                        return record, dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
         except PipelineBug as error:
             record.update(status='package_failed', error=str(error))
             return record, None
@@ -113,7 +114,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         record['status'] = 'prepared'
         # Duplicate local names need a source-unit binding at final link. Keep
         # each census unit as an independent load rather than merging callers.
-        return record, dict(object=str(obj), program='__wk_load_test', target=name, tier='auto')
+        return record, dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
 
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         results = list(pool.map(package, selected))

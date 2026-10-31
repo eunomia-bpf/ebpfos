@@ -5,7 +5,6 @@ import csv
 import json
 from pathlib import Path
 import os
-import subprocess
 
 from runtime.link.image import prepare as prepare_image
 from tools.aot.bind_koperations import relocate
@@ -27,14 +26,14 @@ def prepare(inputs, names_tool, bindings, jobs=4, *, codegen=None):
         # IDs belonging to the source image rather than rebinding target IDs.
         if not original.exists():
             os.link(obj.resolve(), original)
-        names = json.loads(subprocess.check_output([names_tool, '--details', folder/'load.bc']))
         with_pools, bound = folder/'pools.tmp.o', folder/'bound.tmp.o'
         sidecar = folder/'constants.o'
         for path in (with_pools, bound):
             path.unlink(missing_ok=True)
         relocate(original, bound, bindings,
-                 codegen=codegen or Path(names_tool).resolve().parent/'bpf-codegen')
-        present = pool(bound, with_pools, sidecar, names, folder.name)
+                 codegen=codegen or Path(names_tool).resolve().parent/'bpf-codegen',
+                 pool_namespace=folder.name)
+        present = pool(bound, with_pools, sidecar)
         # An unchanged result is a link to an input. Retain its actual inode
         # before dropping temporary names, including after an interrupted run.
         retained = folder/'program.tmp.o'

@@ -580,7 +580,7 @@ Apply generic LLVM lowerings and emit source-derived verifier facts; stage tests
 | compare_load_sections.cpp | [tools/componentizer/idioms/compare_load_sections.cpp](../tools/componentizer/idioms/compare_load_sections.cpp) | Read-only object comparison for source-to-object experiment replay. libelf reads bytes; no BPF object is modified or emitted. |
 | constant-loop-counts-fixture.c | [tools/componentizer/idioms/constant-loop-counts-fixture.c](../tools/componentizer/idioms/constant-loop-counts-fixture.c) | Test input for idioms: constant loop counts fixture. |
 | constant-pointer-offsets-fixture.ll | [tools/componentizer/idioms/constant-pointer-offsets-fixture.ll](../tools/componentizer/idioms/constant-pointer-offsets-fixture.ll) | LLVM IR fixture: constant-pointer-offsets-fixture.ll. |
-| constant_copy_bytes.h | [tools/componentizer/idioms/constant_copy_bytes.h](../tools/componentizer/idioms/constant_copy_bytes.h) | Shared constant copy bytes definitions for idioms. |
+| constant_copy_bytes.h | [tools/componentizer/idioms/constant_copy_bytes.h](../tools/componentizer/idioms/constant_copy_bytes.h) | Shared constant byte representations and source permission for copying immutable address-insignificant constants. |
 | constant_loop_counts.cpp | [tools/componentizer/idioms/constant_loop_counts.cpp](../tools/componentizer/idioms/constant_loop_counts.cpp) | Express compiler-proven constant loop counts with an independent scalar IV. |
 | constant_pointer_arguments.h | [tools/componentizer/idioms/constant_pointer_arguments.h](../tools/componentizer/idioms/constant_pointer_arguments.h) | Shared constant pointer arguments definitions for idioms. |
 | constant_pointer_offsets.cpp | [tools/componentizer/idioms/constant_pointer_offsets.cpp](../tools/componentizer/idioms/constant_pointer_offsets.cpp) | Recover constant byte offsets in integral pointer round trips. |
@@ -2129,7 +2129,7 @@ Prepare configured source units and compiler inputs; shared image and evaluation
 | bit_count_fixture.c | [tools/componentizer/whole_kernel/bit_count_fixture.c](../tools/componentizer/whole_kernel/bit_count_fixture.c) | Test input for whole kernel: bit count fixture. |
 | bit_count_fixture.h | [tools/componentizer/whole_kernel/bit_count_fixture.h](../tools/componentizer/whole_kernel/bit_count_fixture.h) | Test input for whole kernel: bit count fixture. |
 | bit_count_program.c | [tools/componentizer/whole_kernel/bit_count_program.c](../tools/componentizer/whole_kernel/bit_count_program.c) | Implement bit count program in whole kernel. |
-| bpf_codegen.cpp | [tools/componentizer/whole_kernel/bpf_codegen.cpp](../tools/componentizer/whole_kernel/bpf_codegen.cpp) | Emit through the modified upstream LLVM BPF target; resolve target-image KOperation IDs and payload fields on retained LLVM calls. |
+| bpf_codegen.cpp | [tools/componentizer/whole_kernel/bpf_codegen.cpp](../tools/componentizer/whole_kernel/bpf_codegen.cpp) | Emit through the modified upstream LLVM BPF target; bind target-image KOperations and request compiler-owned constant-pool metadata. |
 | bpf_spill_layout.h | [tools/componentizer/whole_kernel/bpf_spill_layout.h](../tools/componentizer/whole_kernel/bpf_spill_layout.h) | Pack isolated four-byte BPF scalar spills after wide frame objects. |
 | btf_function_names.h | [tools/componentizer/whole_kernel/btf_function_names.h](../tools/componentizer/whole_kernel/btf_function_names.h) | Measurement names distinguish LTO functions whose source debug names collide. |
 | build-native-backend.sh | [tools/componentizer/whole_kernel/build-native-backend.sh](../tools/componentizer/whole_kernel/build-native-backend.sh) | Sourced by tools/compiler.py; build the modified upstream LLVM BPF target. |
@@ -2171,6 +2171,7 @@ Prepare configured source units and compiler inputs; shared image and evaluation
 | CMakeLists.txt | [tools/componentizer/whole_kernel/llvm_bpf/CMakeLists.txt](../tools/componentizer/whole_kernel/llvm_bpf/CMakeLists.txt) | Input table for llvm bpf: CMakeLists. |
 | README.md | [tools/componentizer/whole_kernel/llvm_bpf/README.md](../tools/componentizer/whole_kernel/llvm_bpf/README.md) | Documentation: README |
 | backend-errors.patch | [tools/componentizer/whole_kernel/llvm_bpf/backend-errors.patch](../tools/componentizer/whole_kernel/llvm_bpf/backend-errors.patch) | Emit residual native frame/return-address intrinsics from the incoming frame; keep other expected BPF operation rejections as ordinary compiler outcomes with raw diagnostics. |
+| constant-pools.patch | [tools/componentizer/whole_kernel/llvm_bpf/constant-pools.patch](../tools/componentizer/whole_kernel/llvm_bpf/constant-pools.patch) | Extend the existing LLVM BTF emitter and target ELF allocation naming for complete compiler-owned constant-pool descriptions and bindings. |
 | bit-counts.patch | [tools/componentizer/whole_kernel/llvm_bpf/bit-counts.patch](../tools/componentizer/whole_kernel/llvm_bpf/bit-counts.patch) | Retained upstream patch for bit counts. |
 | enum-forward.patch | [tools/componentizer/whole_kernel/llvm_bpf/enum-forward.patch](../tools/componentizer/whole_kernel/llvm_bpf/enum-forward.patch) | Retained upstream patch for enum forward. |
 | native-abi.patch | [tools/componentizer/whole_kernel/llvm_bpf/native-abi.patch](../tools/componentizer/whole_kernel/llvm_bpf/native-abi.patch) | Retained upstream patch for native abi. |
@@ -2531,12 +2532,12 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | build.py | [tools/aot/build.py](../tools/aot/build.py) | Build native and AOT images, retain actual LTO and non-LTO C inputs, and relink retained native objects through final Kbuild stages without rebuilding unused frontend inputs. |
 | build_export.py | [tools/aot/build_export.py](../tools/aot/build_export.py) | Build the A1 guest drivers against the producer kernel's own userspace SDK. |
 | capture_sites.py | [tools/aot/capture_sites.py](../tools/aot/capture_sites.py) | Bind runtime patch groups from actual JIT relocation records or compiler capture cells. |
-| census.py | [tools/aot/census.py](../tools/aot/census.py) | Package shared compiler results with the common emitter; supplied source callees rebuild retained packages before export. |
+| census.py | [tools/aot/census.py](../tools/aot/census.py) | Package shared compiler results with the common emitter and actual emitted entry names; supplied source callees rebuild retained packages before export. |
 | census_export.py | [tools/aot/census_export.py](../tools/aot/census_export.py) | Admit and export a census in bounded build guests, then join its manifests. |
 | census_report.py | [tools/aot/census_report.py](../tools/aot/census_report.py) | Rank all AOT census failures by the phase that actually refused a body. |
 | census_unit.cpp | [tools/aot/census_unit.cpp](../tools/aot/census_unit.cpp) | Restore native ABI and source sections; preserve exact function-address relocations and materialize missing native declaration metadata through the shared signature writer. |
-| constant_names.cpp | [tools/aot/constant_names.cpp](../tools/aot/constant_names.cpp) | Identify constants whose source explicitly permits private copies. |
-| constant_pools.py | [tools/aot/constant_pools.py](../tools/aot/constant_pools.py) | Bind address-insignificant source constants to final-image ELF data pools. |
+| constant_names.cpp | [tools/aot/constant_names.cpp](../tools/aot/constant_names.cpp) | Read source constant-copy permissions through the shared LLVM helpers. |
+| constant_pools.py | [tools/aot/constant_pools.py](../tools/aot/constant_pools.py) | Link compiler-selected native ELF data pools and relocations; leave the entire BPF object and BTF unchanged. |
 | elf.py | [tools/aot/elf.py](../tools/aot/elf.py) | Small ELF64 relocatable editor used by the AOT section linker. Uses tools/aot/elf.py for section decoding and preserves NOBITS filtering. |
 | export.py | [tools/aot/export.py](../tools/aot/export.py) | Run source exports through the production loader and JIT; reuse unchanged object verdicts and relocatable JIT outputs through the shared content cache, preserving logs, settings, input transport and actual failures. |
 | frames.py | [tools/aot/frames.py](../tools/aot/frames.py) | Read LLVM's ELF stack-size metadata without starting readelf per unit. |
@@ -2558,13 +2559,13 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | place_sections.py | [tools/aot/place_sections.py](../tools/aot/place_sections.py) | Restore source section placement for AOT definitions and derived helpers. |
 | prepare.py | [tools/aot/prepare.py](../tools/aot/prepare.py) | Prepare source export plans and map constant-pool sidecars to the exporter labels shared by all callers. |
 | prepare_constants.py | [tools/aot/prepare_constants.py](../tools/aot/prepare_constants.py) | Add source constant pools to already emitted census objects. |
-| prepare_image_inputs.py | [tools/aot/prepare_image_inputs.py](../tools/aot/prepare_image_inputs.py) | Re-emit target-bound LLVM before preparing constant pools in the existing input directory. |
+| prepare_image_inputs.py | [tools/aot/prepare_image_inputs.py](../tools/aot/prepare_image_inputs.py) | Re-emit retained LLVM with target bindings and compiler-owned pool metadata before linking native data sidecars in the existing input directory. |
 | prepare_imports.py | [tools/aot/prepare_imports.py](../tools/aot/prepare_imports.py) | Resolve compiled callees absent from the producer's native BTF namespace. |
 | recover_constants.cpp | [tools/aot/recover_constants.cpp](../tools/aot/recover_constants.cpp) | Recover data still named by a census result codec after ordinary LLVM DCE. |
 | reemit.py | [tools/aot/reemit.py](../tools/aot/reemit.py) | Re-emit prepared boot inputs with a repaired upstream BPF backend. |
 | replace.py | [tools/aot/replace.py](../tools/aot/replace.py) | Replace native extents, preserve patch ownership and retire anonymous jump tables read only by displaced code; retain JIT entry metadata without inserting instructions. |
 | rung.py | [tools/aot/rung.py](../tools/aot/rung.py) | Configure tinyconfig with ordered shared feature fragments in one KBuild directory, including [filesystems](../configs/aot-filesystems.config) and [cgroups/namespaces](../configs/aot-isolation.config). |
-| sections.py | [tools/aot/sections.py](../tools/aot/sections.py) | Read the source section records carried through the LLVM BPF backend. |
+| sections.py | [tools/aot/sections.py](../tools/aot/sections.py) | Read compiler section/binding pair records and actual emitted component entry symbols. |
 | source_imports.cpp | [tools/aot/source_imports.cpp](../tools/aot/source_imports.cpp) | Resolve absent native imports from the census's already compiled bodies. |
 | source_imports.h | [tools/aot/source_imports.h](../tools/aot/source_imports.h) | Shared source imports definitions for aot. |
 | source_sections.cpp | [tools/aot/source_sections.cpp](../tools/aot/source_sections.cpp) | Recover original section metadata before the BPF admission object repacks it. |
@@ -2580,7 +2581,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | test_captures.py | [tools/aot/test_captures.py](../tools/aot/test_captures.py) | A different source fallback cannot displace a patched native implementation. |
 | test_census.py | [tools/aot/test_census.py](../tools/aot/test_census.py) | AOT packaging keeps boot bodies and their native call operands intact. |
 | test_compile_class.py | [tools/aot/test_compile_class.py](../tools/aot/test_compile_class.py) | A fresh configured source set reaches the ordinary compiler without a census. |
-| test_constant_pools.py | [tools/aot/test_constant_pools.py](../tools/aot/test_constant_pools.py) | Constant pools retain layout, pointer relocations and real native link semantics. |
+| test_constant_pools.py | [tools/aot/test_constant_pools.py](../tools/aot/test_constant_pools.py) | Check compiler pool BTF, exact allocation extents, immutable BPF bytes, pointer relocations and native link semantics. |
 | test_empty_relocations.py | [tools/aot/test_empty_relocations.py](../tools/aot/test_empty_relocations.py) | Whole-image IBT validation handles valid empty ELF relocation sections. |
 | test_entry_instruction_formats.py | [tools/aot/test_entry_instruction_formats.py](../tools/aot/test_entry_instruction_formats.py) | The native reader and patch journal agree on both original NOP formats. |
 | test_export.py | [tools/aot/test_export.py](../tools/aot/test_export.py) | Test source/image layout, export failures, CLI transport and per-object verdict caching, including real KVM cold/warm exports. |

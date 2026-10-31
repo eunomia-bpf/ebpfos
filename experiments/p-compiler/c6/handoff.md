@@ -303,3 +303,15 @@ must include this driver option; historical binaries stay intact. Focused unit
 and actual control-guest JIT/export plus linked native/AOT execution pass.
 PoC: ../koperation-image-binding/analysis.md. Python pool BTF synthesis remains
 AUDIT-002. This adds no new configured-image execution or coverage claim.
+
+Approved AUDIT-002 is repaired by the existing LLVM BTF emitter and target ELF
+section selection. `--aot-pool-namespace=NAME` carries source copy permissions,
+complete allocation descriptions and binding tags into compiler output. Python
+now only links the native constant data sidecar; the BPF object stays identical.
+Packaging reads the compiler's actual component entry, supporting direct and
+legacy entries without a hardcoded build-only caller name. Focused units and
+real #10 KVM trusted JIT/export plus linked native/AOT execution pass; the
+KOperation-binding guest regression also passes. New frozen backend snapshots
+need this option and `constant-pools.patch`. PoC:
+../constant-pool-btf/analysis.md. This supersedes the remaining AUDIT-002 note
+above; configured-image workload parity remains outside this focused result.

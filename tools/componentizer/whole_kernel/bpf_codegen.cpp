@@ -93,13 +93,14 @@ int main(int argc,char **argv) {
   outs()<<"Target: bpf (modified upstream LLVM BPF target)\n";
   return 0;
  }
- StringRef input,outputPath,cpu="v4",stackLimit="32768",operationBindings;
+ StringRef input,outputPath,cpu="v4",stackLimit="32768",operationBindings,poolNamespace;
  bool stackSizes=false;
  for(int i=1;i<argc;++i) {
   StringRef argument=argv[i];
   if(argument=="-mtriple=bpf" || argument=="-filetype=obj")continue;
   if(argument=="-stack-size-section"){stackSizes=true;continue;}
   if(argument.consume_front("-mcpu=")){cpu=argument;continue;}
+  if(argument.consume_front("--aot-pool-namespace=")){poolNamespace=argument;continue;}
   if(argument.consume_front("--koperation-bindings=")){operationBindings=argument;continue;}
   if(argument.consume_front("--bpf-stack-size=") || argument.consume_front("-bpf-stack-size=")) {
    stackLimit=argument;continue;
@@ -109,7 +110,7 @@ int main(int argc,char **argv) {
   errs()<<"unsupported codegen argument: "<<argv[i]<<'\n';return InvocationFailure;
  }
  if(input.empty() || outputPath.empty() || (cpu!="v3" && cpu!="v4")) {
-  errs()<<"usage: bpf-codegen [-mtriple=bpf] [-mcpu=v3|v4] [-filetype=obj] [--bpf-stack-size=BYTES] [--koperation-bindings=CSV] INPUT.bc -o OUTPUT.o\n";return InvocationFailure;
+  errs()<<"usage: bpf-codegen [-mtriple=bpf] [-mcpu=v3|v4] [-filetype=obj] [--bpf-stack-size=BYTES] [--koperation-bindings=CSV] [--aot-pool-namespace=NAME] INPUT.bc -o OUTPUT.o\n";return InvocationFailure;
  }
  LLVMInitializeBPFTargetInfo();LLVMInitializeBPFTarget();LLVMInitializeBPFTargetMC();
  LLVMInitializeBPFAsmPrinter();LLVMInitializeBPFAsmParser();
@@ -126,6 +127,7 @@ int main(int argc,char **argv) {
  },&failed,true);
  SMDiagnostic error;auto module=parseIRFile(input,error,context);
  if(!module){error.print(argv[0],errs());return InputFailure;}
+ if(!poolNamespace.empty()) module->setModuleFlag(Module::Warning,"ebpfos.aot.pool.namespace",MDString::get(context,poolNamespace));
  if(!operationBindings.empty() && !bindKoperations(*module,operationBindings))return InputFailure;
  std::string message;auto *target=TargetRegistry::lookupTarget("bpf",message);
  if(!target){errs()<<message<<'\n';return TargetFailure;}

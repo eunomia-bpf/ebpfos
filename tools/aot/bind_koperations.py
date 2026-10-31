@@ -9,26 +9,30 @@ from tools.aot.frames import frames
 from tools.aot.prepare import prepare as prepare_export
 
 
-def relocate(source, output, bindings, *, codegen=None, ir=None):
+def relocate(source, output, bindings, *, codegen=None, ir=None, pool_namespace=None):
     """Re-emit retained LLVM calls with target bindings through the BPF backend."""
     source, output = Path(source), Path(output)
-    if not bindings:
+    if not bindings and pool_namespace is None:
         output.symlink_to(source.resolve())
         return
     # The binding table is compiler input. Python never decodes or edits
     # instruction bytes, payload fields or assembly spellings.
-    table = output.with_suffix('.bindings.csv')
-    with table.open('w', newline='') as stream:
-        writer = csv.writer(stream, lineterminator='\n')
-        writer.writerow(['old_id', 'new_id', 'payload_id_shifts'])
-        writer.writerows((old, row['new_id'], row['payload_id_shifts'])
-                         for old, row in sorted(bindings.items()))
+    options = []
+    if bindings:
+        table = output.with_suffix('.bindings.csv')
+        with table.open('w', newline='') as stream:
+            writer = csv.writer(stream, lineterminator='\n')
+            writer.writerow(['old_id', 'new_id', 'payload_id_shifts'])
+            writer.writerows((old, row['new_id'], row['payload_id_shifts'])
+                             for old, row in sorted(bindings.items()))
+        options.append('--koperation-bindings='+str(table.resolve()))
+    if pool_namespace is not None:
+        options.append('--aot-pool-namespace='+pool_namespace)
     from runtime.link.pipeline import emit, codegen_flags
     emit(output.parent, Path(ir) if ir else source.parent/'load.bc', output,
          codegen=codegen or 'bpf-codegen',
          name=output.stem+'-codegen',
-         flags=[*codegen_flags(), '-stack-size-section',
-                '--koperation-bindings='+str(table.resolve())])
+         flags=[*codegen_flags(), '-stack-size-section', *options])
 
 
 def prepare(entries, bindings, output, *, codegen=None):

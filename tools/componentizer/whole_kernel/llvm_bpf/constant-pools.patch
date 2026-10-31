@@ -1,0 +1,231 @@
+--- a/llvm/lib/Target/BPF/BTFDebug.cpp
++++ b/llvm/lib/Target/BPF/BTFDebug.cpp
+@@ -12,4 +12,10 @@
+
+ #include "BTFDebug.h"
++#include "idioms/constant_copy_bytes.h"
++#include "llvm/MC/MCAsmLayout.h"
++#include "llvm/MC/MCAssembler.h"
++#include "llvm/MC/MCFragment.h"
++#include "llvm/MC/MCObjectStreamer.h"
++#include "llvm/MC/MCSymbolELF.h"
+ #include "BPFMachineFunctionInfo.h"
+ #include "llvm/CodeGen/MachineFrameInfo.h"
+@@ -1326,4 +1332,10 @@
+ void BTFDebug::beginInstruction(const MachineInstr *MI) {
+   DebugHandlerBase::beginInstruction(MI);
++  // These allocations are compiler constants, unlike arbitrary source asm data.
++  for (const MachineOperand &Operand : MI->operands()) {
++    if (Operand.isCPI()) ConstantPoolSymbols.insert(Asm->GetCPISymbol(Operand.getIndex()));
++    if (Operand.isJTI()) ConstantPoolSymbols.insert(Asm->GetJTISymbol(Operand.getIndex()));
++  }
++
+
+   if (SkipInstruction || MI->isMetaInstruction() ||
+@@ -1598,4 +1610,100 @@
+ }
+
++// Describe the actual compiler allocations through the existing BTF emitter.
++// Source address significance decides copy permission, not linkage or names.
++void BTFDebug::processConstantPools() {
++  const Module &M = *MMI->getModule();
++  auto *Namespace = dyn_cast_or_null<MDString>(M.getModuleFlag("ebpfos.aot.pool.namespace"));
++  if (!Namespace || !OS.isIntegratedAssemblerRequired()) return;
++  // getAssemblerPtr() is parser-facing and is disabled during codegen.
++  auto *Assembler = &static_cast<MCObjectStreamer &>(OS).getAssembler();
++  bool Anonymous = ebpfos::permitsAnonymousConstantPools(M);
++  std::map<const MCSection *, bool> Globals;
++  std::set<const MCSymbol *> SourceObjects;
++  for (const GlobalVariable &GV : M.globals()) {
++    if (!GV.hasInitializer()) continue;
++    auto *Symbol = Asm->getSymbol(&GV);
++    if (!Symbol->isInSection()) continue;
++    SourceObjects.insert(Symbol);
++    const MCSection *Section = &Symbol->getSection();
++    auto Entry = Globals.try_emplace(Section, true).first;
++    Entry->second &= ebpfos::permitsConstantPoolCopy(GV);
++  }
++  for (const MCSymbol &Symbol : Assembler->symbols()) {
++    auto *ELFSymbol = dyn_cast<MCSymbolELF>(&Symbol);
++    if (ELFSymbol && Symbol.isInSection() && !Symbol.isTemporary() &&
++        ELFSymbol->getType() == ELF::STT_OBJECT && !SourceObjects.count(&Symbol))
++      Globals[&Symbol.getSection()] = false;
++  }
++  std::set<const MCSection *> MachinePools;
++  for (const MCSymbol *Symbol : ConstantPoolSymbols)
++    if (Symbol->isInSection()) MachinePools.insert(&Symbol->getSection());
++  std::set<const MCSection *> Selected;
++  std::set<std::string> Names;
++  for (const MCSection &Section : *Assembler) {
++    auto *ELFSection = dyn_cast<MCSectionELF>(&Section);
++    if (!ELFSection || ELFSection->getType() != ELF::SHT_PROGBITS ||
++        (ELFSection->getFlags() & (ELF::SHF_ALLOC | ELF::SHF_WRITE | ELF::SHF_EXECINSTR)) != ELF::SHF_ALLOC)
++      continue;
++    auto Found = Globals.find(&Section);
++    if ((Found != Globals.end() && Found->second) ||
++        (Found == Globals.end() && Anonymous && MachinePools.count(&Section))) {
++      Selected.insert(&Section); Names.insert(Section.getName().str());
++    }
++  }
++  if (Selected.empty()) return;
++  MCAsmLayout Layout(*Assembler);
++  unsigned Index = 0, ByteId = 0;
++  std::vector<std::pair<std::string, std::string>> Bindings;
++  for (MCSection &Section : *Assembler) {
++    ++Index;
++    auto *ELFSection = dyn_cast<MCSectionELF>(&Section);
++    if (!ELFSection || !Names.count(Section.getName().str()) ||
++        ELFSection->getType() != ELF::SHT_PROGBITS ||
++        (ELFSection->getFlags() & (ELF::SHF_ALLOC | ELF::SHF_WRITE | ELF::SHF_EXECINSTR)) != ELF::SHF_ALLOC)
++      continue;
++    // Read-only fragments are complete before BTF emission. Initialize their
++    // layout order and use MC's layout rules, without finalizing the writer.
++    unsigned Order = 0;
++    for (MCFragment &Fragment : Section.getFragmentList()) {
++      Fragment.setLayoutOrder(Order++);
++      Layout.layoutFragment(&Fragment);
++    }
++    uint64_t Size = Layout.getSectionFileSize(&Section);
++    if (!Size) continue;
++    std::string Name = Section.getName().str();
++    std::string Binding = "__aot_pool_" + Namespace->getString().str() + "_" + std::to_string(Index);
++    auto Existing = DataSecEntries.find(Name);
++    if (Existing == DataSecEntries.end() || Existing->second->empty()) {
++      if (!ByteId) ByteId = addType(std::make_unique<BTFTypeInt>(dwarf::DW_ATE_unsigned_char, 8, 0, "__aot_pool_byte"));
++      if (!ArrayIndexTypeId)
++        ArrayIndexTypeId = addType(std::make_unique<BTFTypeInt>(dwarf::DW_ATE_unsigned, 32, 0, "__aot_pool_index"));
++      uint32_t ArrayId = addType(std::make_unique<BTFTypeArray>(ByteId, Size));
++      auto *Symbol = OS.getContext().getOrCreateSymbol(Binding);
++      Symbol->setFragment(&Section.getFragmentList().front()); Symbol->setOffset(0);
++      OS.emitSymbolAttribute(Symbol, MCSA_Global);
++      OS.emitSymbolAttribute(Symbol, MCSA_ELF_TypeObject);
++      OS.emitELFSize(Symbol, MCConstantExpr::create(Size, OS.getContext()));
++      uint32_t VarId = addType(std::make_unique<BTFKindVar>(Symbol->getName(), ArrayId, BTF::VAR_GLOBAL_ALLOCATED));
++      auto Data = std::make_unique<BTFKindDataSec>(Asm, Name);
++      Data->addDataSecEntry(VarId, Symbol, Size);
++      DataSecEntries[Name] = std::move(Data);
++    }
++    if (Selected.count(&Section)) {
++      Bindings.emplace_back(Name, Binding);
++      for (const auto &Info : FuncInfoTable)
++        for (const BTFFuncInfo &Function : Info.second)
++          addType(std::make_unique<BTFTypeDeclTag>(Function.TypeId, -1,
++              "aot:constant-pool:" + Name + ":" + Binding));
++    }
++  }
++  // The native ELF data linker consumes compiler decisions, not BTF edits.
++  OS.switchSection(OS.getContext().getELFSection(".BPF.aot.pools", ELF::SHT_PROGBITS, 0));
++  for (const auto &Binding : Bindings) {
++    OS.emitBytes(Binding.first); OS.emitInt8(0);
++    OS.emitBytes(Binding.second); OS.emitInt8(0);
++  }
++}
++
+ void BTFDebug::endModule() {
+   // Collect MapDef globals if not collected yet.
+@@ -1607,4 +1715,5 @@
+   // Collect global types/variables except MapDef globals.
+   processGlobals(false);
++  processConstantPools();
+
+   for (auto &DataSec : DataSecEntries)
+--- a/llvm/lib/Target/BPF/BTFDebug.h
++++ b/llvm/lib/Target/BPF/BTFDebug.h
+@@ -194,4 +194,5 @@
+   }
+   std::string getName() { return Name; }
++  bool empty() const { return Vars.empty(); }
+   void completeType(BTFDebug &BDebug) override;
+   void emitType(MCStreamer &OS) override;
+@@ -308,4 +309,5 @@
+       FixupDerivedTypes;
+   std::set<const Function *>ProtoFunctions;
++  std::set<const MCSymbol *> ConstantPoolSymbols;
+
+   /// Add types to TypeEntries.
+@@ -352,4 +354,5 @@
+   /// Generate types and variables for globals.
+   void processGlobals(bool ProcessingMapDef);
++  void processConstantPools();
+
+   /// Generate types for function prototypes.
+--- a/llvm/lib/Target/BPF/BPFTargetMachine.cpp
++++ b/llvm/lib/Target/BPF/BPFTargetMachine.cpp
+@@ -27,4 +27,8 @@
+ #include "llvm/InitializePasses.h"
+ #include "llvm/MC/TargetRegistry.h"
++#include "llvm/MC/MCContext.h"
++#include "llvm/MC/MCSectionELF.h"
++#include "llvm/MC/MCSymbolELF.h"
++#include "llvm/BinaryFormat/ELF.h"
+ #include "llvm/Passes/PassBuilder.h"
+ #include "llvm/Support/FormattedStream.h"
+@@ -60,4 +64,61 @@
+     return "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128";
+ }
++
++// ELF allocation identities must also have distinct BTF DATASEC names.
++// Keep generic ELF selection; only disambiguate names for different objects.
++class BPFConstantPoolSections : public TargetLoweringObjectFileELF {
++  bool DescribePools = false;
++  mutable std::map<MCSection *, MCSection *> Allocations;
++  mutable std::map<std::string, MCSection *> Names;
++  mutable unsigned NextName = 0;
++  MCSection *allocation(MCSection *Section, SectionKind Kind) const {
++    MCSection *Original = Section;
++    auto Existing = Allocations.find(Original);
++    if (Existing != Allocations.end()) return Existing->second;
++    auto *ELFSection = dyn_cast<MCSectionELF>(Section);
++    if (DescribePools && ELFSection && Kind.isReadOnlyWithRel()) {
++      ELFSection = getContext().getELFSection(".rodata" + Section->getName().str(),
++          ELFSection->getType(), ELFSection->getFlags() & ~ELF::SHF_WRITE,
++          ELFSection->getEntrySize(), ELFSection->getGroup(), ELFSection->isComdat(),
++          ELFSection->getUniqueID(), dyn_cast_or_null<MCSymbolELF>(ELFSection->getLinkedToSymbol()));
++      Section = ELFSection;
++    }
++    if (!DescribePools || !ELFSection || ELFSection->getType() != ELF::SHT_PROGBITS ||
++        (ELFSection->getFlags() & (ELF::SHF_ALLOC | ELF::SHF_WRITE | ELF::SHF_EXECINSTR)) != ELF::SHF_ALLOC)
++      return Section;
++    auto Found = Allocations.find(Section);
++    if (Found != Allocations.end()) return Allocations[Original] = Found->second;
++    if (Names.try_emplace(Section->getName().str(), Section).second)
++      return Allocations[Original] = Allocations[Section] = Section;
++    std::string Name;
++    do { Name = ".rodata.aot." + std::to_string(++NextName); } while (Names.count(Name));
++    auto *Result = getContext().getELFSection(Name, ELFSection->getType(),
++        ELFSection->getFlags(), ELFSection->getEntrySize(), ELFSection->getGroup(),
++        ELFSection->isComdat(), ELFSection->getUniqueID(), dyn_cast_or_null<MCSymbolELF>(ELFSection->getLinkedToSymbol()));
++    Names[Name] = Result; Allocations[Result] = Result;
++    return Allocations[Original] = Allocations[Section] = Result;
++  }
++public:
++  void Initialize(MCContext &Context, const TargetMachine &TM) override {
++    TargetLoweringObjectFileELF::Initialize(Context, TM);
++    DescribePools = false; Allocations.clear(); Names.clear(); NextName = 0;
++  }
++  void getModuleMetadata(Module &M) override {
++    TargetLoweringObjectFileELF::getModuleMetadata(M);
++    DescribePools = M.getModuleFlag("ebpfos.aot.pool.namespace") != nullptr;
++  }
++  MCSection *getSectionForConstant(const DataLayout &DL, SectionKind Kind,
++      const Constant *C, Align &Alignment) const override {
++    return allocation(TargetLoweringObjectFileELF::getSectionForConstant(DL, Kind, C, Alignment), Kind);
++  }
++  MCSection *SelectSectionForGlobal(const GlobalObject *GO, SectionKind Kind,
++      const TargetMachine &TM) const override {
++    return allocation(TargetLoweringObjectFileELF::SelectSectionForGlobal(GO, Kind, TM), Kind);
++  }
++  MCSection *getExplicitSectionGlobal(const GlobalObject *GO, SectionKind Kind,
++      const TargetMachine &TM) const override {
++    return allocation(TargetLoweringObjectFileELF::getExplicitSectionGlobal(GO, Kind, TM), Kind);
++  }
++};
+
+ static Reloc::Model getEffectiveRelocModel(std::optional<Reloc::Model> RM) {
+@@ -74,5 +135,5 @@
+                         getEffectiveRelocModel(RM),
+                         getEffectiveCodeModel(CM, CodeModel::Small), OL),
+-      TLOF(std::make_unique<TargetLoweringObjectFileELF>()),
++      TLOF(std::make_unique<BPFConstantPoolSections>()),
+       Subtarget(TT, std::string(CPU), std::string(FS), *this) {
+   initAsmInfo();

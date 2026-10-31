@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Identify constants whose source explicitly permits private copies.
+#include "../componentizer/idioms/constant_copy_bytes.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Support/SourceMgr.h"
@@ -13,12 +14,9 @@ int main(int argc, char **argv) {
   auto module = llvm::parseIRFile(argv[details ? 2 : 1], error, context);
   if (!module) { error.print(argv[0], llvm::errs()); return 1; }
   llvm::json::Array names;
-  bool anonymous = true;
+  bool anonymous = ebpfos::permitsAnonymousConstantPools(*module);
   for (auto &global : module->globals())
-    if (global.hasInitializer() && global.isConstant()) {
-      if (global.hasGlobalUnnamedAddr()) names.push_back(global.getName().str());
-      else if (global.getSection() != "license") anonymous = false;
-    }
+    if (ebpfos::permitsConstantPoolCopy(global)) names.push_back(global.getName().str());
   if (details)
     llvm::outs() << llvm::json::Value(llvm::json::Object{
       {"names", std::move(names)}, {"anonymous", anonymous}}) << '\n';

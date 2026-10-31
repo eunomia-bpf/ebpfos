@@ -1,0 +1,20 @@
+{
+  "question": "Can the existing LLVM BTF emitter own constant-pool allocation descriptions and bindings, replacing Python BTF synthesis (approved AUDIT-002)?",
+  "approval": "AUDIT-002 in /workspaces/.agent-state/ebpfos-lanes/AUDIT/review/approved.txt",
+  "compiler": "/workspaces/asm-inputs/build/bpf-codegen",
+  "compiler_identity": "Modified upstream LLVM 18.1.3 BPF target, rebuilt from the saved patch pipeline with current shared headers; not a clean compiler snapshot.",
+  "kernel_image": "/workspaces/asm-inputs/transport/alignstack.bzImage",
+  "kernel_identity": "Linux 7.1.8+ #10 SMP PREEMPT Fri Oct 30 14:56:54 UTC 2026; retained prepared shared snapshot.",
+  "guest": "Real KVM using existing tools.kvm_guest, host CPU and 2048 MiB.",
+  "census_unit": "Current tools/aot/census_unit.cpp through tests.toolchain.build; legacy entry regression uses /workspaces/IMAGE-inputs/compiler-20261031/census-unit.",
+  "export_driver": "/workspaces/IMAGE-inputs/exporter/image_export",
+  "fixture": "tools/aot/test_constant_pools.py::prepare_source_constant_pool, consumed by runtime/tests/test_section_metadata_kvm.py::test_source_constant_pools_reach_the_image_link",
+  "build_commands": [
+    "cmake -S tools/componentizer/whole_kernel/llvm_bpf -B /workspaces/asm-inputs/build -DLLVM_BPF_SOURCE=auto",
+    "cmake --build /workspaces/asm-inputs/build --target bpf-codegen -j2"
+  ],
+  "unit_command": "WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/asm-inputs/build/bpf-codegen /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q tools/aot/test_constant_pools.py tools/aot/test_bind_koperations.py tools/aot/test_census.py tools/aot/test_reemit.py tools/aot/test_section_metadata.py",
+  "kvm_command": "WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/asm-inputs/build/bpf-codegen SECTION_SYMBOL_EXPORT_DRIVER=/workspaces/IMAGE-inputs/exporter/image_export /workspaces/u-inputs/test-venv/bin/python -m pytest -q --guest runtime/tests/test_section_metadata_kvm.py::test_source_constant_pools_reach_the_image_link --kernel-image /workspaces/asm-inputs/transport/alignstack.bzImage --guest-results results/asm/compiler-pool-btf-final-kvm --basetemp /workspaces/asm-inputs/build/pool-btf-kvm",
+  "regression_kvm_command": "WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/asm-inputs/build/bpf-codegen KOP_BINDING_EXPORT_DRIVER=/workspaces/IMAGE-inputs/exporter/image_export KOP_BINDING_CENSUS_UNIT=/workspaces/IMAGE-inputs/compiler-20261031/census-unit /workspaces/u-inputs/test-venv/bin/python -m pytest -q --guest tools/aot/test_bind_koperations.py::test_rebound_operation_exports_and_executes --kernel-image /workspaces/asm-inputs/transport/alignstack.bzImage --guest-results results/asm/compiler-pool-btf-operation-regression-kvm --basetemp /workspaces/asm-inputs/build/operation-bindings-kvm",
+  "limits": "Focused scalar table execution only; pointer-relocation and duplicate-COMDAT cases have host object/native-link controls. No whole-image boot, coverage, full repository test or universal verifier proof."
+}

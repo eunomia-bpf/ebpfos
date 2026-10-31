@@ -2,6 +2,7 @@
 #pragma once
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/Constants.h"
+#include "llvm/IR/Module.h"
 #include "llvm/IR/DataLayout.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
@@ -10,6 +11,17 @@
 #include "llvm/Transforms/Utils/Local.h"
 
 namespace ebpfos {
+// Copying is a source property, independent of private linkage or ELF names.
+inline bool permitsConstantPoolCopy(const llvm::GlobalVariable &global) {
+  return global.hasInitializer() && global.isConstant() && global.hasGlobalUnnamedAddr();
+}
+inline bool permitsAnonymousConstantPools(const llvm::Module &module) {
+  for (const auto &global : module.globals())
+    if (global.hasInitializer() && global.isConstant() &&
+        !permitsConstantPoolCopy(global) && global.getSection() != "license") return false;
+  return true;
+}
+
 // Read an initialized integer byte at its actual allocation offset. In
 // particular, a zero aggregate does not establish the contents of padding,
 // and a pointer's representation is not an integer initializer.

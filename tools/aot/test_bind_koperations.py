@@ -151,13 +151,15 @@ def test_rebound_operation_exports_and_executes(request, tmp_path):
     from tools.aot.prepare_image_inputs import prepare as prepare_image_inputs
     import json
     emit(tmp_path,tmp_path/'load.bc',bound,codegen=compiler,name='unbound-codegen')
+    from tools.aot.sections import read_entry_program
+    program = read_entry_program(bound)
     inputs = tmp_path/'image-inputs'
     inputs.mkdir()
     (inputs/'entries.json').write_text(json.dumps([
-        dict(object=str(bound),program='__wk_load_test',target='bound_count',tier='auto')]))
+        dict(object=str(bound),program=program,target='bound_count',tier='auto')]))
     prepare_image_inputs(inputs,build('../aot/constant_names.cpp'),bindings,jobs=1,codegen=compiler)
     entries = export_fixture(tmp_path,output,kernel,exporter,native,
-        [dict(object=str(bound),program='__wk_load_test',target='bound_count',tier='auto')])
+        [dict(object=str(bound),program=program,target='bound_count',tier='auto')])
     assert any(e['function']=='bound_count' for e in entries)
     linked = tmp_path/'linked.o'
     link(native,linked,tmp_path/'tiers.csv',replacements=entries)

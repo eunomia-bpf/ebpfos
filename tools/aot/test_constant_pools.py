@@ -2,6 +2,7 @@
 import struct
 import subprocess
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -9,6 +10,13 @@ import pytest
 from tests.toolchain import build
 from tools.aot.constant_pools import pool
 from tools.aot.elf import ELF
+
+
+def pool_codegen():
+    compiler = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
+    if not compiler:
+        pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN to the shared LLVM BPF backend')
+    return compiler
 
 
 def test_private_constant_layout_and_pointer_relocations(tmp_path):
@@ -20,25 +28,37 @@ const char *const address=a+2;
 const void *root(unsigned n) {return n ? address : b;}
 ''')
     original = tmp_path/'source.o'
-    subprocess.run(['clang-18', '-g', '-O1', '-target', 'bpf', '-c', source, '-o', original], check=True)
+    compiler = pool_codegen()
+    ir = tmp_path/'source.ll'
+    subprocess.run(['clang-18','-g','-O1','-target','bpf','-S','-emit-llvm',source,'-o',ir],check=True)
+    # The fixture explicitly supplies source address insignificance.
+    lines = []
+    for line in ir.read_text().splitlines():
+        if line.startswith('@') and ' constant ' in line:
+            line = line.replace('local_unnamed_addr', 'unnamed_addr')
+            if 'unnamed_addr' not in line: line = line.replace(' constant ', ' unnamed_addr constant ', 1)
+        lines.append(line)
+    ir.write_text('\n'.join(lines)+'\n')
+    subprocess.run([compiler,'--aot-pool-namespace=fixture',ir,'-o',original],check=True)
     before = ELF(original, machine=247)
     output, sidecar = tmp_path/'bound.o', tmp_path/'data.o'
-    assert pool(original, output, sidecar, {'a', 'b', 'address'}, 'fixture')
+    assert pool(original, output, sidecar)
     after = ELF(output, machine=247)
     assert [s.data for s in before.sections if s.header[2] & 4] == [s.data for s in after.sections if s.header[2] & 4]
     old_btf = next(s.data for s in before.sections if s.name == '.BTF')
     new_btf = next(s.data for s in after.sections if s.name == '.BTF')
-    old = struct.unpack_from('<HBBIIIII', old_btf)
-    new = struct.unpack_from('<HBBIIIII', new_btf)
-    assert new_btf[new[3]:new[3]+old[5]] == old_btf[old[3]+old[4]:old[3]+old[4]+old[5]]
+    assert old_btf == new_btf
+    assert output.read_bytes() == original.read_bytes()
     assert b'aot:constant-pool:' in new_btf
     data = ELF(sidecar)
     assert list(data.functions()) == []
+    from tools.aot.sections import read_sections
+    bindings = read_sections(original, '.BPF.aot.pools')
     locations = {}
     for sym, at in zip(before.symbols, before.symbol_sections):
         name = before.symbol_name(sym)
         if name in {'a', 'b', 'address'}:
-            locations[name] = (f'__aot_pool_fixture_{at}', sym[4])
+            locations[name] = (bindings[before.sections[at].name], sym[4])
     main = tmp_path/'main.c'
     declarations = '\n'.join(f'extern const unsigned char p{i}[] __asm__("{symbol}");'
                               for i, (symbol, _) in enumerate(locations.values()))
@@ -50,7 +70,12 @@ const void *root(unsigned n) {return n ? address : b;}
     subprocess.run(['ld.lld-18', '-r', sidecar, sidecar, '-o', tmp_path/'combined.o'], check=True)
     subprocess.run(['clang-18', main, tmp_path/'combined.o', '-o', tmp_path/'check'], check=True)
     subprocess.run([tmp_path/'check'], check=True)
-    assert pool(original, tmp_path/'unchanged.o', tmp_path/'absent.o', set(), 'none') is False
+    # Without source copy permission the compiler emits no pool binding.
+    ir.write_text('\n'.join(line.replace('unnamed_addr ', '') if line.startswith('@') else line
+                            for line in ir.read_text().splitlines())+'\n')
+    identity = tmp_path/'identity.o'
+    subprocess.run([compiler,'--aot-pool-namespace=identity',ir,'-o',identity],check=True)
+    assert not pool(identity,tmp_path/'unchanged.o',tmp_path/'absent.o')
     assert not (tmp_path/'absent.o').exists()
 
 
@@ -71,6 +96,7 @@ def test_source_address_significance_controls_copying(tmp_path):
 @pytest.mark.parametrize("with_pool", [True, False])
 def test_preparation_reuses_one_directory_and_restarts_from_compiler_bytes(tmp_path, with_pool):
     from tools.aot.prepare_image_inputs import prepare
+    compiler = pool_codegen()
     unit = tmp_path/'0'
     unit.mkdir()
     source = unit/'source.c'
@@ -91,12 +117,22 @@ def test_preparation_reuses_one_directory_and_restarts_from_compiler_bytes(tmp_p
     (tmp_path/'entries.json').write_text(json.dumps([dict(object=str(unit/'program.o'),
         program='root', target='root', tier='auto')]))
     names = build('../aot/constant_names.cpp')
-    prepare(tmp_path, names, {}, jobs=1)
+    prepare(tmp_path, names, {}, jobs=1, codegen=compiler)
     first = (unit/'program.o').read_bytes()
     assert (unit/'compiled.o').read_bytes() == original
     assert (unit/'constants.o').exists() == with_pool
     assert (b'aot:constant-pool:' in first) == with_pool
-    prepare(tmp_path, names, {}, jobs=1)
+    if with_pool:
+        from tools.componentizer.tests.test_abi_frame_types import btf_types
+        types = btf_types(unit/'program.o')
+        synthetic = [t for t in types.values() if t['kind']==14 and t['name'].startswith('__aot_pool_')]
+        assert synthetic
+        for variable in synthetic:
+            array = types[variable['target']]
+            assert array['kind']==3
+            assert struct.unpack('<III', array['payload'])[2] == 32
+
+    prepare(tmp_path, names, {}, jobs=1, codegen=compiler)
     assert (unit/'program.o').read_bytes() == first
     assert (unit/'compiled.o').read_bytes() == original
     assert not list(unit.glob('*.tmp.o'))
@@ -169,7 +205,7 @@ def prepare_source_constant_pool(folder, *, control=False):
     (census/'compilation.json').write_text(json.dumps(rows))
     prepared = folder/'constant-inputs'
     package(census, native, prepared, build('../aot/census_unit.cpp'), '/usr/bin/llc-18', jobs=1)
-    bind(prepared, build('../aot/constant_names.cpp'), {}, jobs=1)
+    bind(prepared, build('../aot/constant_names.cpp'), {}, jobs=1, codegen=pool_codegen())
     return native, prepared
 
 
@@ -190,3 +226,46 @@ def test_prepared_export_keeps_source_constant_sidecars(tmp_path):
                   json.loads((prepared/'pools.json').read_text())]:
         assert pool_labels(selected, pools, source_files=files) == {
             'entry-0':str(prepared/'7/constants.o')}
+
+
+def test_distinct_constant_allocations_have_distinct_btf_sections(tmp_path):
+    """Different ELF groups can have the same source section spelling."""
+    compiler = pool_codegen()
+    source = tmp_path/'groups.c'
+    source.write_text('const unsigned long first[]={5,17,31,63};\n'
+                      'const unsigned long second[]={7,19,37,67};\n'
+                      'unsigned long root(unsigned long n){return first[n&3]^second[n&3];}\n')
+    ir, obj = tmp_path/'groups.ll', tmp_path/'groups.o'
+    subprocess.run(['clang-18','-target','bpf','-O1','-g','-S','-emit-llvm',
+                    source,'-o',ir],check=True)
+    lines = ir.read_text().splitlines()
+    # Supply explicit LLVM address insignificance and separate COMDAT groups.
+    # Omit global DI to exercise the compiler's byte-extent descriptions.
+    for name, values in [('first',[5,17,31,63]),('second',[7,19,37,67])]:
+        at = next(i for i,line in enumerate(lines) if line.startswith('@'+name+' ='))
+        lines[at] = (f'@{name} = weak_odr unnamed_addr constant [4 x i64] ['+
+            ', '.join('i64 '+str(v) for v in values)+
+            '], section ".rodata", comdat($'+name+'), align 8')
+    at = next(i for i,line in enumerate(lines) if line.startswith('@'))
+    lines[at:at] = ['$first = comdat any','$second = comdat any']
+    ir.write_text('\n'.join(lines)+'\n')
+    subprocess.run([compiler,'--aot-pool-namespace=groups',ir,'-o',obj],check=True)
+    image = ELF(obj,machine=247)
+    from tools.aot.sections import read_sections
+    from tools.componentizer.tests.test_abi_frame_types import btf_types
+    bindings = read_sections(obj,'.BPF.aot.pools')
+    assert len(bindings)==2
+    types = btf_types(obj)
+    for name in bindings:
+        allocations = [s for s in image.sections if s.name==name]
+        assert len(allocations)==1
+        description = next(t for t in types.values() if t['kind']==15 and t['name']==name)
+        assert description['count']==1
+        variable,offset,size = struct.unpack('<III',description['payload'])
+        assert offset==0 and size==len(allocations[0].data)==32
+        array = types[types[variable]['target']]
+        assert array['kind']==3 and struct.unpack('<III',array['payload'])[2]==32
+    sidecar, unchanged = tmp_path/'constants.o', tmp_path/'unchanged.o'
+    assert pool(obj,unchanged,sidecar)
+    assert unchanged.read_bytes()==obj.read_bytes()
+    subprocess.run(['ld.lld-18','-r',sidecar,sidecar,'-o',tmp_path/'joined.o'],check=True)

@@ -134,3 +134,15 @@ popped/tied inputs, typed aliases and extended results. Non-power-of-two
 floating values use padded integer carriers and standard SSA/CFG restoration
 on every asm-goto edge. Ordinary BPF-asm carriers share that normalization.
 No runtime context helper or function-entry ABI is introduced.
+
+`constant-pools.patch` follows `backend-errors.patch` in the same target build.
+With `--aot-pool-namespace=NAME`, the existing BTF emitter describes actual
+read-only allocations and emits pool binding tags plus `.BPF.aot.pools` records.
+The shared source permission requires address-insignificant immutable constants;
+private linkage alone supplies no permission. Untyped machine allocations get
+byte arrays of their exact MC extent; existing typed DATASECs are retained.
+Distinct ELF allocations receive distinct section names during target section
+selection. Relocatable read-only constants remain read-only for libbpf. The
+Python native-data linker consumes these records without rewriting BPF or BTF.
+Focused object controls and real KVM export plus native/AOT execution are
+recorded in [the PoC](../../../../experiments/p-compiler/constant-pool-btf/analysis.md).
