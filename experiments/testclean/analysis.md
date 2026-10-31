@@ -44,7 +44,7 @@ This is not a claim that an unmodified upstream backend produced its output.
 | Requested function | Result | Evidence and owner of failure |
 |---|---|---|
 | Compile per rung | **Fail to complete**, latest TEST attempt interrupted | IMAGE supplied production compile-to-load recipes in `976cfd69e1`. The TEST attempt lost its process without an exit receipt; actual exit and cause are unknown. IMAGE already has the matching minimal-rung compilation active. No compiler rejection or completed rung is established. |
-| Verification | **Pass**, finite source-protocol control | Real upstream verifier rejects the untagged control, accepts the production-lowered tagged program, and its execution matches the native producer/waiter result. `default-scope-compiler/run/`. |
+| Verification | **Pass**, source-protocol and committed Native call-boundary controls | The source control rejects the untagged program and verifies/runs the tagged program. The latest coherent call-boundary rerun also passes verified entry/caller/callx execution and rejection controls. `results/test-20261031T221633Z/`. |
 | AOT boot per rung | **Fail to complete**, all six rung cases | The native arms ran; each requested AOT image is absent. The failures retain the exact missing paths. IMAGE owns the missing rung AOT artifacts. LIVEAOT and SECTION images are not substituted for these rungs. |
 | Full-configuration AOT link and boot | **Pass**, fresh packaged image | Initial relinking failed on retired constant-pool inputs. IMAGE `3847324c8c` supplies durable recovered inputs. The stricter TEST check now runs the production builder and boots its fresh build #282 against native #280, with matching BusyBox output. `results/test-20261031T184149Z/aot/full-configuration/`. |
 | Runtime path | **Pass**, supplied complete holder graph and earlier LIVEAOT workload | Latest LINK input publishes every selected copy of a changed member and restores it, with expected version output and original addresses/bytes. `results/test-20261031T212020Z/holders/`. Earlier LIVEAOT runtime-view also matches source-probe, BusyBox and virtio output and restores each recorded entry. |
@@ -332,3 +332,42 @@ execution and terminal status in `results/test-20261031T215004Z/` and the centra
 log directory; it does not run a competing duplicate guest. The verification
 function row records this coherent pass and preserves the failed mixed
 build. Per-rung compile/boot and unit cleanup remain incomplete.
+
+
+The production-default direct Source entry follow-up `20261031T220641Z`
+passes on both supplied images: native in 19.15 seconds and component-AOT
+in 19.34 seconds. Its current host controls also pass (25 cases, 23.50
+seconds). The changed Source entry uses the default Native ABI backend,
+without an entry adapter. Selected output is 337, restored output is 37,
+and the other result remains 49; publication/restoration preserve original
+addresses and bytes. The inputs are LINK's prepared `direct-entry` set;
+this is a component control, not full-source conversion of a rung.
+
+The separate ABI arm fails in 27.26 seconds when the fixture module cannot
+be inserted (`EINVAL`, status 22). The driver then returns 3 because the
+device is absent; no BPF program executes. Actual generated inputs and the
+module are preserved in `results/test-20261031T220641Z/failed-abi-inputs/`.
+Uncommitted packed-input fixture additions were present while testing the
+published callx step, and TEST used a different encoder from the one in
+PCTX's published setup. Neither observation alone establishes the cause.
+PCTX received the failure and exact locked rerun command and is repeating
+the committed fixture with its declared matching inputs. The latest ABI
+verdict remains failed pending that execution; the passing Source-entry
+checks do not clear it.
+
+
+PCTX's requested coherent callx rerun passes in 77.00 seconds, finishing at
+22:16:33 UTC. It uses the committed `cd1cda9229` fixture, separates the later
+packed-input additions, and selects the declared C4 native encoder. Module
+and driver status are both zero. The positive outputs, sleepability and
+callx-context rejection controls pass; the actual symbol-call and selected-
+symbol entry/caller/callx routes normally verify and execute. Unproved live
+variadic field tails remain honestly marked trusted. Missing-program and
+module/program assertions remain intact.
+
+TEST retains that actual execution as `results/test-20261031T221633Z/` and
+central log/exit-status files. No duplicate guest is launched. The preceding
+insertion failure remains recorded; because the successful setup changes
+both fixture state and encoder, this rerun does not isolate its exact cause.
+Verification is again passing for these bounded controls. Per-rung source
+compile/boot and approved unit-test deletion remain unfinished.
