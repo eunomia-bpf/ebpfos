@@ -1,0 +1,8 @@
+control,result,raw,scope
+pipeline and cache dependencies,pass,results/asm/direct-native-emission-unit.log,Existing default-order assertion replaced; frozen-stage failure handling remains.
+production source compilation and continuation,pass,results/asm/direct-native-emission-source-pipeline-unit.log,Real compiler stages/layout/cache/backend retry and interrupted-input continuation; host diagnostic only.
+initial raw bitcode equality,failed assertion,results/asm/direct-native-emission-identity.log,Metadata-kind registration changes bytes despite unchanged printed IR; no bitcode-equality claim.
+fresh fixture IR and complete ELF equality,pass,results/asm/direct-native-emission-final-identity.log,Only llvm-dis loaded-path ModuleID comment excluded from IR comparison; ELF equality exact and matches executed object.
+metadata-kind difference,identified,results/asm/direct-native-emission-bitcode-kinds.log,Diagnostic registers unused ebpfos.asm.mc-refusal; raw byte identities remain distinct.
+original C versus trusted JIT,pass,results/asm/direct-native-emission-kvm/run,"Existing shared control checks context/caller effects; actual program execution, finite input scope."
+missing native-frame contract,expected JIT refusal,results/asm/direct-native-emission-kvm/run,JIT rejects missing frame contract; no compiler preflight substituted.

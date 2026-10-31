@@ -19,7 +19,7 @@ class OptimizerDependencies(unittest.TestCase):
         self.assertLess(names.index('optimize'), names.index('memory-lowering'))
         self.assertLess(names.index('memory-lowering'), names.index('refine'))
         self.assertLess(names.index('refine'), names.index('types'))
-        self.assertLess(names.index('types'), names.index('assembly-requirements'))
+        self.assertNotIn('assembly-requirements', names)
 
     def test_late_rule_keeps_earlier_keys_but_callback_changes_do_not(self):
         with tempfile.TemporaryDirectory() as tmp:

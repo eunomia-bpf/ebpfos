@@ -4,6 +4,14 @@
 LLVMContext. Calling it during source prototype lookup changed serialized
 bitcode even though printed IR and source instructions were identical.
 
+The [default assembly-pipeline cleanup](../../experiments/p-compiler/direct-native-emission/analysis.md)
+repeats this with `ebpfos.asm.mc-refusal`: the optional lifting diagnostic
+registers an unused kind while leaving printed IR and the complete emitted ELF
+unchanged. The default pipeline now omits that redundant diagnostic roundtrip;
+explicit diagnostic requests and frozen recipes remain available. Raw bitcode
+hashes are not relabelled. Focused source-pipeline controls and the matching
+native/JIT KVM comparison pass; no whole-rung timing or recovery is established.
+
 ## What happened
 
 On 2026-10-10 [e04638c33](https://github.com/eunomia-bpf/ebpfos/commit/e04638c33)

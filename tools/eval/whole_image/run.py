@@ -662,7 +662,6 @@ def stages(build, source, work):
         ('assembly', ['kop-bindings', 'assembly'], 'ebpfos-koperation-bindings,p-x86-lower,verify'),
         *optimizer_stages(),
         ('types', ['types', 'abi', 'subprograms', 'fences', 'wide-integers'], 'ebpfos-bpf-fences,ebpfos-wide-integers,'+object_types+',ebpfos-abi-debug,ebpfos-component-subprograms,'+'verify'),
-        ('assembly-requirements', ['assembly'], 'p-x86-require-lowered,verify'),
     ] + ([
         # Source function addresses can initially occur in live Linux object
         # initializers. Kernel-storage lowering later redirects those users

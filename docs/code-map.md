@@ -2736,7 +2736,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | retention.py | [tools/eval/whole_image/retention.py](../tools/eval/whole_image/retention.py) | Retain consumed comparison/cache inputs after published raw retirement. |
 | retire_eval_raw.py | [tools/eval/whole_image/retire_eval_raw.py](../tools/eval/whole_image/retire_eval_raw.py) | Retire one explicitly named inactive WK raw corpus after exact evidence push. |
 | retire_open_intermediates.py | [tools/eval/whole_image/retire_open_intermediates.py](../tools/eval/whole_image/retire_open_intermediates.py) | Remove completed, superseded open-census units after their data is pushed. |
-| run.py | [tools/eval/whole_image/run.py](../tools/eval/whole_image/run.py) | Coordinate the shared compiler and cache, attempt source definitions before any native decision, and schedule diagnostic loads. |
+| run.py | [tools/eval/whole_image/run.py](../tools/eval/whole_image/run.py) | Coordinate the shared compiler and cache, attempt source definitions before any native decision, and schedule diagnostic loads; send remaining assembly to the backend without a separate default lifting-report pass, while preserving explicit frozen recipes. |
 | running_coverage.py | [tools/eval/whole_image/running_coverage.py](../tools/eval/whole_image/running_coverage.py) | Attribute recorded running-image tiers; never decide whether code may load. |
 | runtime_scopes.py | [tools/eval/whole_image/runtime_scopes.py](../tools/eval/whole_image/runtime_scopes.py) | Attribute verifier-used options to named functions in each loaded program. |
 | scheduler_current_gap.py | [tools/eval/whole_image/scheduler_current_gap.py](../tools/eval/whole_image/scheduler_current_gap.py) | Join the complete current scheduler verdict cut to checked historical link names. |
@@ -2848,7 +2848,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | test_object_closure_reuse.py | [tools/eval/whole_image/test_object_closure_reuse.py](../tools/eval/whole_image/test_object_closure_reuse.py) | Check object closure reuse in whole image. |
 | test_open_image_watch.py | [tools/eval/whole_image/test_open_image_watch.py](../tools/eval/whole_image/test_open_image_watch.py) | Check open image watch in whole image. |
 | test_open_resume.py | [tools/eval/whole_image/test_open_resume.py](../tools/eval/whole_image/test_open_resume.py) | Check open resume in whole image. |
-| test_optimizer_cache.py | [tools/eval/whole_image/test_optimizer_cache.py](../tools/eval/whole_image/test_optimizer_cache.py) | Late-rule invalidation must preserve upstream results and O2 callbacks. |
+| test_optimizer_cache.py | [tools/eval/whole_image/test_optimizer_cache.py](../tools/eval/whole_image/test_optimizer_cache.py) | Check default source-pipeline ordering without redundant assembly reporting, and retain late-rule invalidation and O2 callback dependencies. |
 | test_owned_rows.py | [tools/eval/whole_image/test_owned_rows.py](../tools/eval/whole_image/test_owned_rows.py) | Real local-Git controls for the observed concurrent shared-row trap. |
 | test_packed_scope_records.py | [tools/eval/whole_image/test_packed_scope_records.py](../tools/eval/whole_image/test_packed_scope_records.py) | Check packed scope records in whole image. |
 | test_pipeline.py | [tools/eval/whole_image/test_pipeline.py](../tools/eval/whole_image/test_pipeline.py) | Recovery regression: changed pass wiring with unchanged saved binaries. |

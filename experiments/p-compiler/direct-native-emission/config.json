@@ -1,0 +1,29 @@
+{
+  "question": "Omit the redundant default assembly-requirements reporting roundtrip while retaining actual compiler/verifier/JIT decisions and existing frozen recipes.",
+  "implementation": "tools/eval/whole_image/run.py:stages removes only the assembly-requirements default row. The explicit named pass and FROZEN_STAGES behavior remain unchanged.",
+  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tools/eval/whole_image/test_optimizer_cache.py tools/eval/whole_image/test_pipeline.py",
+  "source_command_control": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --noconftest tools/aot/test_compile_class.py::test_current_stages_compile_the_source_set_with_its_own_native_layout",
+  "fixture_source": [
+    "runtime/tests/fixtures/inlineasm_cases.h",
+    "runtime/tests/fixtures/inlineasm_alignstack.ll"
+  ],
+  "fresh_input": "/workspaces/asm-inputs/build/direct-native-emission/inputs/bpf.bc",
+  "compiler": "/workspaces/asm-inputs/build/bpf-codegen",
+  "compiler_identity": "Modified upstream LLVM18.1.3 BPF target, retained prepared shared build; no clean source-revision claim.",
+  "explicit_diagnostic_plugin": "/workspaces/IMAGE-inputs/compiler-20261031-lazy/assembly.so",
+  "identity_commands": [
+    "opt-18 -load-pass-plugin=PLUGIN -passes=verify INPUT -o direct-final.bc",
+    "opt-18 -load-pass-plugin=PLUGIN -passes=p-x86-require-lowered,verify INPUT -o diagnostic-final.bc",
+    "llvm-dis-18 ARM.bc -o -; compare all lines except the llvm-dis ModuleID loaded-path comment",
+    "COMPILER -stack-size-section ARM.bc -o ARM.o; compare complete ELF bytes and inputs/compiled.bpf.o"
+  ],
+  "identity_scope": "Same fresh shared C/LLVM module; complete emitted ELF including native records identical and equals actual KVM-executed ELF. Raw bitcode differs; only extra metadata kind in analyzer table is ebpfos.asm.mc-refusal. No input hashes relabelled.",
+  "kvm_command": "python3 -m tools.componentizer.whole_kernel.native_sequence_kvm --compiler /workspaces/asm-inputs/build/bpf-codegen --kernel-build /workspaces/asmjit-inputs/build --image /workspaces/asm-inputs/transport/alignstack.bzImage --inputs /workspaces/asm-inputs/build/direct-native-emission/inputs --work /workspaces/asm-inputs/build/direct-native-emission/module --output results/asm/direct-native-emission-kvm --csv experiments/p-compiler/direct-native-emission/driver-results.csv",
+  "kernel_sdk": "/workspaces/asmjit-inputs/build",
+  "kernel": "/workspaces/asm-inputs/transport/alignstack.bzImage",
+  "kernel_identity": "Linux7.1.8+ #10 SMP PREEMPT Fri Oct30 14:56:54 UTC2026; prepared predecessor image, not kernel HEAD.",
+  "guest": "Actual KVM, host CPU,2048MiB,noapic; existing shared native/JIT module and caller/context comparisons.",
+  "raw": "results/asm/direct-native-emission-*",
+  "initial_attempt": "Initial bitcode-byte equality assertion failed after both compiler arms emitted. Corrected checks compare complete disassembled IR (apart from loaded-path comment) and complete emitted ELF, then bind that comparison to the exact KVM-executed ELF. Initial failure retained, not presented as bitcode equality.",
+  "limits": "No whole-rung performance/memory/disk recovery, SIGKILL attribution, coverage, population replay or new AOT image. Default recipe/cache identities can change; no legacy cache reassignment or frozen artifact mutation. Host source-control test is not execution evidence."
+}
