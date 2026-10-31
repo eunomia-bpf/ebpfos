@@ -38,35 +38,46 @@ int main(int argc, char **argv) {
  struct bpf_object *object=bpf_object__open_file(argv[1],NULL);
  assert(!libbpf_get_error(object));
  struct bpf_program *program;
- unsigned types[]={BPF_PROG_TYPE_SYSCALL,BPF_PROG_TYPE_RAW_TRACEPOINT,
-                   BPF_PROG_TYPE_TRACING,BPF_PROG_TYPE_TRACING,
-                   BPF_PROG_TYPE_TRACING,BPF_PROG_TYPE_TRACING,
-                   BPF_PROG_TYPE_XDP,BPF_PROG_TYPE_SOCKET_FILTER};
- unsigned attaches[]={0,0,BPF_TRACE_FENTRY,BPF_TRACE_REPLACE,BPF_MODIFY_RETURN,BPF_TRACE_FSESSION,BPF_XDP,0};
- unsigned i=0;
+ struct contract {const char *name;unsigned type,attach;} contracts[]={
+  {"task_entry",BPF_PROG_TYPE_SYSCALL,0},
+  {"raw_entry",BPF_PROG_TYPE_RAW_TRACEPOINT,0},
+  {"typed_entry",BPF_PROG_TYPE_TRACING,BPF_TRACE_FENTRY},
+  {"native_entry",BPF_PROG_TYPE_TRACING,BPF_TRACE_REPLACE},
+  {"sleepable_modify",BPF_PROG_TYPE_TRACING,BPF_MODIFY_RETURN},
+  {"sleepable_session",BPF_PROG_TYPE_TRACING,BPF_TRACE_FSESSION},
+  {"packet_entry",BPF_PROG_TYPE_XDP,BPF_XDP},
+  {"socket_entry",BPF_PROG_TYPE_SOCKET_FILTER,0},
+  {"task_input_write",BPF_PROG_TYPE_SYSCALL,0},
+  {"task_input_helper",BPF_PROG_TYPE_SYSCALL,0},
+  {"task_context_overrun",BPF_PROG_TYPE_SYSCALL,0}
+ };
+ unsigned seen[sizeof(contracts)/sizeof(contracts[0])]={};
  bpf_object__for_each_program(program,object) {
-  assert(i<8);
-  assert(bpf_program__type(program)==types[i]);
-  assert(bpf_program__expected_attach_type(program)==attaches[i]);
+  unsigned i;
+  for(i=0;i<sizeof(contracts)/sizeof(contracts[0]);++i)
+   if(!strcmp(bpf_program__name(program),contracts[i].name))break;
+  assert(i<sizeof(contracts)/sizeof(contracts[0]) && !seen[i]++);
+  assert(bpf_program__type(program)==contracts[i].type);
+  assert(bpf_program__expected_attach_type(program)==contracts[i].attach);
   size_t bytes=bpf_program__insn_cnt(program)*sizeof(struct bpf_insn);
   void *original=malloc(bytes);assert(original);
   memcpy(original,bpf_program__insns(program),bytes);
-  if (i==3) assert(bpf_program__set_attach_target(program,0,"section_missing_native")<0);
+  if (contracts[i].attach==BPF_TRACE_REPLACE) assert(bpf_program__set_attach_target(program,0,"section_missing_native")<0);
   assert(!bpf_program__set_flags(program,BPF_F_EBPFOS_COMPONENT));
-  if (i==3) {
+  if (contracts[i].attach==BPF_TRACE_REPLACE) {
    assert(!bpf_program__set_attach_target(program,0,"section_missing_native"));
    assert(!bpf_program__set_attach_target(program,0,"section_present_native"));
    assert(!bpf_program__set_attach_target(program,0,"section_missing_native"));
   }
   assert(!bpf_program__set_prepare_load_fn(program,observe,17));
-  assert(bpf_program__type(program)==types[i]);
-  assert(bpf_program__expected_attach_type(program)==attaches[i]);
+  assert(bpf_program__type(program)==contracts[i].type);
+  assert(bpf_program__expected_attach_type(program)==contracts[i].attach);
   assert(bpf_program__flags(program)==BPF_F_EBPFOS_COMPONENT);
   assert(!bpf_program__set_prepare_load_fn(program,NULL,0));
   assert(!memcmp(original,bpf_program__insns(program),bytes));free(original);
-  ++i;
  }
- assert(i==8);bpf_object__close(object);
+ for(unsigned i=0;i<sizeof(contracts)/sizeof(contracts[0]);++i)assert(seen[i]);
+ bpf_object__close(object);
  assert(!libbpf_unregister_prog_handler(handler));
 }
 ''')

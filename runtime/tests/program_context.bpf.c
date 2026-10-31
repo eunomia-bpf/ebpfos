@@ -61,7 +61,22 @@ SEC("socket") int socket_entry(struct __sk_buff *context)
 #ifdef BAD_CONTEXT
  return *(volatile unsigned int *)((char *)context+sizeof(*context));
 #else
- return context->len;
+ context->cb[0]=137;
+ return context->len+*(volatile unsigned int *)&context->cb[0];
 #endif
+}
+/* Syscall component input storage remains read-only, including helpers. */
+SEC("syscall") int task_input_write(unsigned long *arguments)
+{
+ arguments[0]=0;
+ return 0;
+}
+SEC("syscall") int task_input_helper(unsigned long *arguments)
+{
+ return bpf_get_current_comm(arguments,sizeof(*arguments));
+}
+SEC("syscall") int task_context_overrun(unsigned long *arguments)
+{
+ return arguments[512];
 }
 char LICENSE[] SEC("license") = "GPL";

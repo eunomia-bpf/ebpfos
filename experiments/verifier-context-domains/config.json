@@ -1,0 +1,30 @@
+{
+  "question": "Can components retain original type-specific writable contexts while syscall components retain read-only input, helper-write and complete frame bounds?",
+  "raw": "results/verifier-context-domains",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/context-domain-inputs",
+  "kernel_baseline": {
+    "path": "/workspaces/VERIFIER-inputs/build/context-domain-baseline.bzImage",
+    "sha256": "e6b0415be5021fc61745390ff6ad8ec903d40248a6c0e702323127252483965b"
+  },
+  "kernel_candidate": {
+    "path": "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+    "sha256": "0d2abf92a8daf9ab211fb2a61c5821a504ffbbf35630c054a58d6aff9ba33306",
+    "identity": "Linux 7.1.8+ #5 Oct 31 00:21:30 UTC 2026",
+    "owned_commit": "a1e2928d609f42749d9e361f34781916ef620b3b"
+  },
+  "config_sha256": "57604746a633df6b60a528326a22bdb95c68b018004396f0350107a0c54254a9",
+  "source_limits": "Image based on shared kernel 7d843cd77 with peer linker/operations changes retained alongside owned verifier hunk; not claimed to consist solely of a clean owned commit. Source head and delta retained with inputs.",
+  "kernel_build": "make -C kernel O=/workspaces/VERIFIER-inputs/build LLVM=-18 PAHOLE=/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole -j2 bzImage",
+  "unit": "/workspaces/verify3-inputs/test-venv/bin/python -m pytest -q --noconftest --basetemp=/var/tmp/verifier-domains-unit-final runtime/tests/test_program_context.py",
+  "kvm": "/workspaces/verify3-inputs/test-venv/bin/python -m pytest -q --guest --kernel-image=/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage --guest-results=results/verifier-context-domains/kvm-final --basetemp=/var/tmp/verifier-domains-final runtime/tests/test_program_context_kvm.py",
+  "guest": "Existing real KVM guest runner, x86-64, 2048 MiB; original packet BPF_PROG_TEST_RUN interfaces",
+  "setup_correction": "Adding functions to the shared syscall ELF section groups libbpf iteration independently of source declaration order. Existing host fixture now matches expected program identities.",
+  "final_evidence": [
+    "kernel-build.log",
+    "unit-final.log",
+    "kvm-final.log",
+    "kvm-final/"
+  ],
+  "scope": "Original socket scratch write/read execution, load/clone/bundle/AOT contexts, and retained syscall direct/helper input and frame bounds rejections. No unsafe/trusted body execution, AOT execution or whole-image parity claim."
+}

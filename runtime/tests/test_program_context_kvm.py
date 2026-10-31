@@ -32,7 +32,10 @@ def test_program_context(request, tmp_path):
                     '-Wl,--gc-sections', *includes, ROOT/'runtime/aot/image_export.c',
                     library, '-lelf', '-lz', '-lzstd', '-o', exporter], check=True)
     files = {'check': loader, 'image-export': exporter}
-    names = ('task_entry', 'raw_entry', 'typed_entry', 'native_entry', 'sleepable_modify', 'sleepable_session', 'packet_entry', 'socket_entry')
+    names = ('task_entry', 'raw_entry', 'typed_entry', 'native_entry', 'sleepable_modify', 'sleepable_session', 'packet_entry', 'socket_entry', 'task_input_write', 'task_input_helper', 'task_context_overrun')
+    fixed_rejections = dict.fromkeys(('task_input_write', 'task_input_helper', 'task_context_overrun'),
+                                    'eBPFOS component context range crosses a forbidden or differently-permissioned region')
+    fixed_rejections['task_context_overrun'] = 'invalid access to context, ctx_size=304 off=4096'
     for variant in ('good', 'bad'):
         obj = tmp_path/(variant+'.o')
         subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fstack-size-section',
@@ -94,7 +97,7 @@ def test_program_context(request, tmp_path):
             # Trusted retry adds only its tier flag, retaining the entry context.
             assert int(single[5]) == (int(together[5]) & ~(1 << 11)), (single, together)
             assert single[7] == '1', single
-            invalid = variant == 'bad' and name in ('typed_entry', 'sleepable_modify', 'sleepable_session', 'packet_entry', 'socket_entry')
+            invalid = name in fixed_rejections or (variant == 'bad' and name in ('typed_entry', 'sleepable_modify', 'sleepable_session', 'packet_entry', 'socket_entry'))
             assert (int(single[2]) < 0) == invalid, single
             assert together[2] == '0', together
             assert together[7] == ('1' if invalid else '0'), together
@@ -103,8 +106,8 @@ def test_program_context(request, tmp_path):
             assert exported[target]['load_error'] == '0'
             assert (int(exported[target]['verified_error']) < 0) == invalid
             if invalid:
-                expected = 'invalid access to packet' if name == 'packet_entry' else 'invalid bpf_context access'
-                assert expected in read('bad-bundle-'+name+'.verifier')
+                expected = fixed_rejections.get(name) or ('invalid access to packet' if name == 'packet_entry' else 'invalid bpf_context access')
+                assert expected in read(variant+'-bundle-'+name+'.verifier')
     for name in ('sleepable_modify', 'sleepable_session', 'packet_entry', 'socket_entry'):
         assert bool(int(bundled[name][5]) & (1 << 4)) == name.startswith('sleepable_'), bundled[name]
         stock, = [line.split(',') for line in read('stock-'+name+'.csv').splitlines()

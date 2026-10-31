@@ -35,7 +35,7 @@ static void execution(int fd, const char *name)
   struct bpf_test_run_opts opts={.sz=sizeof(opts),.data_in=packet,.data_size_in=sizeof(packet)};
   assert(!bpf_prog_test_run_opts(fd,&opts));
   /* Socket test-run removes the Ethernet header before the filter. */
-  assert(opts.retval==(!strcmp(name,"packet_entry") ? XDP_PASS : sizeof(packet)-ETH_HLEN));
+  assert(opts.retval==(!strcmp(name,"packet_entry") ? XDP_PASS : sizeof(packet)-ETH_HLEN+137));
  }
 }
 static int single(const char *path, const char *name, bool no_sleep, bool component, bool bad_field)

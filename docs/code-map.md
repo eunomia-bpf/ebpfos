@@ -3199,8 +3199,8 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | preserved_snapshot_check.c | [runtime/tests/preserved_snapshot_check.c](../runtime/tests/preserved_snapshot_check.c) | Host diagnostic: the excluded region is inaccessible throughout the epoch. |
 | primitive_readers.bpf.c | [runtime/tests/primitive_readers.bpf.c](../runtime/tests/primitive_readers.bpf.c) | Implement primitive readers BPF in tests. |
 | primitive_readers_check.c | [runtime/tests/primitive_readers_check.c](../runtime/tests/primitive_readers_check.c) | Implement primitive readers check in tests. |
-| program_context.bpf.c | [runtime/tests/program_context.bpf.c](../runtime/tests/program_context.bpf.c) | Declare original builtin/native replacement contexts, sleepable-only tracing helpers and bounded/unsafe packet-family controls. |
-| program_context_check.c | [runtime/tests/program_context_check.c](../runtime/tests/program_context_check.c) | Compare stock, individual and bundled prepared contracts; exercise clones, original packet test-run interfaces and negative load controls. |
+| program_context.bpf.c | [runtime/tests/program_context.bpf.c](../runtime/tests/program_context.bpf.c) | Declare original program contexts, socket scratch writes, syscall frame restrictions and unsafe packet/native controls. |
+| program_context_check.c | [runtime/tests/program_context_check.c](../runtime/tests/program_context_check.c) | Compare stock/individual/bundled contracts and clones; execute original syscall and packet-context interfaces with scratch write/read checks. |
 | ptview_check.c | [runtime/tests/ptview_check.c](../runtime/tests/ptview_check.c) | Implement ptview check in tests. |
 | ptview_fixture.c | [runtime/tests/ptview_fixture.c](../runtime/tests/ptview_fixture.c) | Test input for tests: ptview fixture. |
 | ptview_fixture.h | [runtime/tests/ptview_fixture.h](../runtime/tests/ptview_fixture.h) | Test input for tests: ptview fixture. |
@@ -3372,8 +3372,8 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_private_layout_users.py | [runtime/tests/test_private_layout_users.py](../runtime/tests/test_private_layout_users.py) | Layout changes publish all private holders without patching the member. |
 | test_private_owned_types.py | [runtime/tests/test_private_owned_types.py](../runtime/tests/test_private_owned_types.py) | A private source allocator keeps its facts in every component object. |
 | test_private_parameter_abi.py | [runtime/tests/test_private_parameter_abi.py](../runtime/tests/test_private_parameter_abi.py) | Extraction preserves IPO's physical arguments and the logical source ABI. |
-| test_program_context.py | [runtime/tests/test_program_context.py](../runtime/tests/test_program_context.py) | Check callback installation preserves original section-defined contracts across tracing and packet program families. |
-| test_program_context_kvm.py | [runtime/tests/test_program_context_kvm.py](../runtime/tests/test_program_context_kvm.py) | Check matched individual, clone, component and AOT contexts, valid packet execution and unsafe access/sleepability/metadata rejections in KVM. |
+| test_program_context.py | [runtime/tests/test_program_context.py](../runtime/tests/test_program_context.py) | Match explicit fixture contracts by program identity and check callback installation preserves original section-defined contracts. |
+| test_program_context_kvm.py | [runtime/tests/test_program_context_kvm.py](../runtime/tests/test_program_context_kvm.py) | Check original load/clone/component/AOT contexts, socket scratch execution and retained syscall-frame, packet, native and metadata safety rejections in KVM. |
 | test_ptview_kvm.py | [runtime/tests/test_ptview_kvm.py](../runtime/tests/test_ptview_kvm.py) | L8: actual mm mappings, ext4/overlay sharing, inherited work and rollback. |
 | test_readonly_argument_kvm.py | [runtime/tests/test_readonly_argument_kvm.py](../runtime/tests/test_readonly_argument_kvm.py) | Fixed read-only global contracts retain bounds and caller provenance. |
 | test_readonly_chain_kvm.py | [runtime/tests/test_readonly_chain_kvm.py](../runtime/tests/test_readonly_chain_kvm.py) | Preserve checked result lifetimes without promoting borrowed arguments. |

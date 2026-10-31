@@ -1,0 +1,6 @@
+check,verdict,seconds,evidence
+extended-unit-first,fixture-ELF-order-assertion,0.65,results/verifier-context-domains/unit-before.log
+paired-stock-component-baseline,stock-pass-component-frame-policy-reject,12.40,results/verifier-context-domains/kvm-before.log
+candidate-kernel-build,pass,,results/verifier-context-domains/kernel-build.log
+final-focused-unit,pass,0.43,results/verifier-context-domains/unit-final.log
+final-focused-kvm,pass,9.70,results/verifier-context-domains/kvm-final.log

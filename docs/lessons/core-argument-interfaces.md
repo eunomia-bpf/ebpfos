@@ -124,6 +124,16 @@ the Ethernet header before invoking the body; its context length describes the
 payload, while XDP sees the original frame. Valid packet execution, unsafe-access
 rejection and trusted load/export are distinct evidence; unsafe bodies never run.
 
+The [context-domain control](../../experiments/verifier-context-domains/analysis.md)
+then finds the syscall call-frame region policy rejecting a stock-valid socket
+scratch write. Bind that policy to the existing syscall context classification;
+other program types keep their own stock field permissions and conversion.
+Direct/helper input writes and frame overruns must still reject for syscall
+components. Fixture functions sharing an ELF section are grouped during libbpf
+iteration, so expected contracts must follow program identity rather than source
+declaration order. The valid socket scratch write/read executes; trusted negative
+bodies and AOT output do not.
+
 The collection callback also exposed a prepared-image distinction: the older
 frozen epoch image rejected a later `R6` read after the Native prepare call.
 The same BPF objects passed on the newer prepared image after rebuilding the
