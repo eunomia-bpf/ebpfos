@@ -16,5 +16,6 @@
   "kernel_identity": "Linux7.1.8+ #10 SMP PREEMPT Fri Oct30 14:56:54 UTC2026; prepared predecessor guest, not current kernel HEAD.",
   "guest": "Real KVM, host CPU,1024MiB; existing native bit-count/split-product driver.",
   "adoption": "Pinned candidate extractor is available for future compiler snapshots. No active producer, measurement controller, worker configuration or retained input was replaced.",
-  "limits": "No full-rung replay, memory bound, SIGKILL/OOM attribution, coverage result or general equivalence proof. Alias call/address/contract resolution has byte-identity controls; KVM executes split bit-count functions from an alias-bearing module."
+  "limits": "No full-rung replay, memory bound, SIGKILL/OOM attribution, coverage result or general equivalence proof. Alias call/address/contract resolution has byte-identity controls; KVM executes split bit-count functions from an alias-bearing module.",
+  "artifact_retirement": "Completed generated --work directory retired after b0eea25978 published the PoC. The existing KVM command recreates it; pinned producers, guest configuration, kernel and all raw results remain."
 }

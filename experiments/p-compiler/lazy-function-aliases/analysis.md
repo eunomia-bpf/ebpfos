@@ -69,3 +69,10 @@ lazy extraction. Existing unit bytes and contracts remain unchanged in focused
 controls, and the reconstructed split product passes real KVM comparison.
 The pinned extractor can enter a future compiler snapshot without mutating
 the active measurement producer.
+
+After publication, the completed generated KVM work directory was retired to
+reduce workspace use. The pinned extractor, backend, guest configuration and
+kernel remain; the recorded test command recreates its work directory. All raw
+results remain under `results/asm/`. The retirement receipt is
+`results/asm/lazy-alias-workspace-retirement.json`. This changes no code or test
+verdict and needs no additional compiler or guest execution.
