@@ -1,0 +1,13 @@
+{
+  "review": "REVIEW-010",
+  "question": "Use the existing operations-map creator in shared BTF preparation",
+  "kernel": "/workspaces/autobind-inputs/default-callables/bzImage",
+  "module": "/workspaces/autobind-inputs/default-callables/fixture.ko",
+  "inputs": "/workspaces/AUDIT-inputs/build/review010",
+  "guest": {
+    "cpus": 4,
+    "memory_mib": 2048
+  },
+  "raw": "results/review-010",
+  "unit": "runtime/tests/test_btf_method_slots.py"
+}

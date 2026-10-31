@@ -621,3 +621,50 @@ int main(void) {
         '-I'+str(ROOT/'runtime/link'),'-I'+str(ROOT/'kernel/tools/lib'),
         '-I'+str(library.parent.parent/'uapi'),library,'-lelf','-lz','-lzstd','-o',binary],check=True)
     subprocess.run([binary],check=True)
+
+
+def test_operations_preparation_uses_shared_creator_and_keeps_errno(tmp_path):
+    source = tmp_path/'prepare.c'
+    source.write_text(r'''
+#include <assert.h>
+#include <errno.h>
+#include <fcntl.h>
+#define bpf_map__reuse_fd record_reuse
+#include "runtime/link/btf_slots.h"
+static unsigned want_type,want_var,want_size;
+static int original_fd,fail_create,fail_reuse,created,reused;
+int rt_operations_map_create(int source,unsigned type,unsigned variable,unsigned size,const char *name)
+{
+ assert(source==0 && type==want_type && variable==want_var && size==want_size && !name);
+ ++created;
+ if(fail_create){errno=EACCES;return -1;}
+ return original_fd=open("/dev/null",O_RDONLY);
+}
+int record_reuse(struct bpf_map *map,int fd)
+{assert(map==(void *)1 && fd==original_fd);++reused;return fail_reuse?-EINVAL:0;}
+int main(void)
+{
+ struct btf *btf=btf__new_empty();assert(btf);
+ int proto=btf__add_func_proto(btf,0);assert(proto>0);
+ int pointer=btf__add_ptr(btf,proto);assert(pointer>0);
+ int record=btf__add_struct(btf,"control_ops",sizeof(void *));assert(record>0);
+ assert(!btf__add_field(btf,"callback",pointer,0,0));
+ int variable=btf__add_var(btf,"control_table",BTF_VAR_GLOBAL_ALLOCATED,record);assert(variable>0);
+ want_type=record;want_var=variable;want_size=sizeof(void *);
+ unsigned root=0,size=0;
+ assert(!rt_btf_operations_prepare(btf,0,"control_table",NULL,0,(void *)1,&root,&size));
+ assert(root==want_var && size==want_size && created==1 && reused==1);
+ assert(fcntl(original_fd,F_GETFD)==-1 && errno==EBADF);
+ fail_create=1;
+ assert(rt_btf_operations_prepare(btf,0,"control_table",NULL,0,(void *)1,&root,&size)==-EACCES);
+ assert(created==2 && reused==1);
+ fail_create=0;fail_reuse=1;
+ assert(rt_btf_operations_prepare(btf,0,"control_table",NULL,0,(void *)1,&root,&size)==-EINVAL);
+ assert(created==3 && reused==2);
+ assert(fcntl(original_fd,F_GETFD)==-1 && errno==EBADF);
+ btf__free(btf);return 0;
+}
+''')
+    subprocess.run(['clang-18','-I'+str(ROOT),'-I'+str(ROOT/'kernel/tools/lib'),
+        '-I'+str(ROOT/'kernel/tools/include/uapi'),source,libbpf(),'-lelf','-lz','-lzstd','-o',tmp_path/'check'],check=True)
+    subprocess.run([tmp_path/'check'],check=True)

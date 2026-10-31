@@ -1,0 +1,4 @@
+check,result,evidence
+BTF slot/preparation unit controls,11 passed,results/review-010/unit-final.log
+initial core-variable KVM fixture,failed: chosen core VAR absent,results/review-010/kvm.log
+matched module-variable KVM control,passed: actual map creation and descriptor release,results/review-010/kvm-module.log

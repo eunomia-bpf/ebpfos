@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #ifndef RT_BTF_SLOTS_H
 #define RT_BTF_SLOTS_H
+#include "entry_bpf.h"
 #include <bpf/btf.h>
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
@@ -251,11 +252,8 @@ static inline int rt_btf_operations_prepare(const struct btf *btf, int source,
   bytes = allocated;
  }
  if (!bytes || bytes > UINT32_MAX) return -EINVAL;
- LIBBPF_OPTS(bpf_map_create_opts, options, .btf_vmlinux_value_type_id = resolved,
-  .map_extra = variable, .value_type_btf_obj_fd = source,
-  .map_flags = source ? BPF_F_VTYPE_BTF_OBJ_FD : 0);
- int fd = bpf_map_create(BPF_MAP_TYPE_OPERATIONS, NULL, 4, bytes, 1, &options);
- if (fd < 0) return fd;
+ int fd = rt_operations_map_create(source, resolved, variable, bytes, NULL);
+ if (fd < 0) return -errno;
  int error = bpf_map__reuse_fd(map, fd);close(fd);
  if (error) return error;
  /* Keep the VAR for field paths: its type alone omits flexible storage. */
