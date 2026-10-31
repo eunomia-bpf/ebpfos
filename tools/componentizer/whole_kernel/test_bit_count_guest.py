@@ -38,13 +38,28 @@ def test_bit_counts_guest(guest_arguments):
     lowering = build('plan/x86_ir_pass.cpp', plugin=True)
     run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering),
         '-passes=p-x86-lower,verify', work / 'source.bc', '-o', work / 'lowered.bc'])
+    # Compare the same backend input as a module and as streamed function
+    # units; run the reconstructed split product in the existing KVM control.
+    units = work/'units'
+    run('split', [build('whole_kernel/batch_units.cpp'), '--input', work/'lowered.bc',
+                  '--out', units])
+    with (units/'functions-0.tsv').open() as stream:
+        rows = list(csv.DictReader(stream, delimiter='\t'))
+    run('join', ['llvm-link-18', *[units/(row['id']+'.bc') for row in rows],
+                 '-o', work/'split.bc'])
+    for label in ['lowered', 'split']:
+        run(label+'-codegen', [args.codegen.resolve(), '-mcpu=v4',
+                              work/(label+'.bc'), '-o', work/(label+'.o')])
+        run(label+'-text', ['llvm-objcopy-18', '--dump-section',
+                           '.text='+str(work/(label+'.text')), work/(label+'.o')])
+    assert (work/'lowered.text').read_bytes() == (work/'split.text').read_bytes()
     if args.before:
         previous = run('before', [args.before.resolve(), work / 'lowered.bc', '-o', work / 'before.o'], failed=True)
         assert previous.returncode != 0 and any(message in previous.stderr for message in
             [b'unimplemented opcode', b'Cannot select'])
     run('entry', [*flags, '-target', 'bpf', '-I/usr/include/x86_64-linux-gnu',
         '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'bit_count_program.c', '-o', work / 'entry.bc'])
-    run('link', ['llvm-link-18', work / 'lowered.bc', work / 'entry.bc', '-o', work / 'program.bc'])
+    run('link', ['llvm-link-18', work / 'split.bc', work / 'entry.bc', '-o', work / 'program.bc'])
     for cpu in ['v3', 'v4']:
         run('codegen-' + cpu, [args.codegen.resolve(), '-mcpu=' + cpu, '-stack-size-section', work / 'program.bc', '-o', work / (cpu + '.o')])
     run('native', [*flags, '-c', here / 'bit_count_fixture.c', '-o', work / 'native.o'])

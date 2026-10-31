@@ -682,8 +682,9 @@ def lower(build, source, work, logdir, planned=None, stage_complete=None):
         if CACHE is not None and result[2] is not None:
             # These are consumed by the existing compilation/preparation
             # callers. Earlier cache hits need only their validated hashes.
-            CACHE.materialize(work/'types.bc')
-            CACHE.materialize(final_lowered_unit(work, planned))
+            if planned:
+                CACHE.materialize(work/'types.bc')
+                CACHE.materialize(final_lowered_unit(work, planned))
             CACHE.materialize(result[2])
         return result
     finally:

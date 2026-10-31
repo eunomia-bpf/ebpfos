@@ -69,6 +69,7 @@ def test_current_stages_compile_the_source_set_with_its_own_native_layout(tmp_pa
     sys.path.insert(0, str(root/'tools/eval/whole_image'))
     import run as runner
 
+    monkeypatch.setenv('EBPFOS_SOURCE_CACHE', str(tmp_path/'cache'))
     scratch = tmp_path/'scratch'
     scratch.mkdir()
     monkeypatch.setenv('TMPDIR', str(scratch))
@@ -199,6 +200,9 @@ no:
                     'compile-source', '--source', ir, '--compiler', compiler,
                     '--native', native, '--output', output],
                    cwd=root, check=True, timeout=45)
+    import gzip
+    metrics = json.loads(gzip.decompress((output/'cache-metrics.json.gz').read_bytes()))
+    assert metrics['operations']['lower/codegen_reused'] == len(completed)
     assert all(path.read_bytes() == data for path, data in originals.items())
     assert all(path.resolve() not in originals for path in sources)
 

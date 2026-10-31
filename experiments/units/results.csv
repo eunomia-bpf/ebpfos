@@ -1,0 +1,4 @@
+run,check,result,seconds,raw
+20261031,source-cache-focused,pass,10.60,results/units-20261031/unit-tests.log
+20261031,lazy-eager-asm-static-percpu,pass,,results/units-20261031/lazy-tests.log
+20261031,split-backend-and-native-kvm,pass,9.41,results/units-20261031/guest

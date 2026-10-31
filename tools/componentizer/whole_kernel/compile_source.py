@@ -13,6 +13,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
@@ -21,8 +22,8 @@ from tools.kvm_guest import wait_for_guest_memory
 from runtime.link.pipeline import PipelineBug
 
 
-def compile_source(source, compiler, native, output, jobs=2, reemit_codegen=False,
-                   resume_extracted=None):
+def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=False,
+                   resume_extracted=None, cache=None):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'eval/whole_image'))
     import run as runner
     sources = [source] if isinstance(source, (str, Path)) else source
@@ -31,7 +32,16 @@ def compile_source(source, compiler, native, output, jobs=2, reemit_codegen=Fals
     output.mkdir(parents=True, exist_ok=True)
     previous = json.loads((output/'compilation.json').read_text()) if reemit_codegen else None
     (output/'compilation.json').unlink(missing_ok=True)
-    runner.CACHE = None
+    from cache import Cache
+    cache = Cache(cache or os.environ.get('EBPFOS_SOURCE_CACHE',
+                                         '/var/tmp/ebpfos-source-cache'), output)
+    # Each command keys its actual IR, pass/backend binaries and options.
+    # Include dynamically linked LLVM as part of the compiler build too.
+    llvm = Path(subprocess.check_output(['llvm-config-18', '--libdir'],
+                                       text=True).strip())/'libLLVM.so'
+    cache.context = dict(llvm=cache.file(llvm))
+    runner.CACHE = cache
+    jobs = jobs or len(os.sched_getaffinity(0))
     runner.BPF_CPU = 'v4'
     runner.FROZEN_STAGES = None
     # Each rung supplies its own layouts. A compiler directory can be reused
@@ -146,13 +156,48 @@ def compile_source(source, compiler, native, output, jobs=2, reemit_codegen=Fals
     records = {}
     # Keep actual completed outcomes when a controller is interrupted. The
     # final manifest remains absent until every input has been attempted.
-    with (output/'compilation.partial.jsonl').open('wb', buffering=0) as checkpoint:
-        with ThreadPoolExecutor(max_workers=jobs) as pool:
-            pending = {pool.submit(one, row): index for index, row in enumerate(
-                previous if reemit_codegen else units())}
-            for completed in as_completed(pending):
-                row = completed.result()
-                records[pending[completed]] = row
+    complete = False
+    started = time.monotonic()
+    peak_rss = 0
+    finished = threading.Event()
+    def observe_memory():
+        nonlocal peak_rss
+        while not finished.is_set():
+            pending, seen, rss = [os.getpid()], set(), 0
+            while pending:
+                pid = pending.pop()
+                if pid in seen:
+                    continue
+                seen.add(pid)
+                try:
+                    proc = Path('/proc')/str(pid)
+                    rss += int((proc/'statm').read_text().split()[1])*os.sysconf('SC_PAGE_SIZE')
+                    for children in (proc/'task').glob('*/children'):
+                        pending.extend(map(int, children.read_text().split()))
+                except (FileNotFoundError, ProcessLookupError):
+                    pass
+            peak_rss = max(peak_rss, rss)
+            finished.wait(1)
+    observer = threading.Thread(target=observe_memory, daemon=True)
+    observer.start()
+    try:
+        with (output/'compilation.partial.jsonl').open('wb', buffering=0) as checkpoint:
+            with ThreadPoolExecutor(max_workers=jobs) as pool:
+                pending = {pool.submit(one, row): index for index, row in enumerate(
+                    previous if reemit_codegen else units())}
+                for completed in as_completed(pending):
+                    row = completed.result()
+                    records[pending[completed]] = row
+        complete = True
+    finally:
+        finished.set()
+        observer.join()
+        (output/'compilation-metrics.json').write_text(json.dumps(dict(
+            wall_seconds=time.monotonic()-started, peak_job_rss_bytes=peak_rss,
+            memory_sample_seconds=1, workers=jobs, complete=complete), indent=2)+'\n')
+        cache.close(complete=complete)
+        runner.CACHE = None
+
     records = [records[index] for index in sorted(records)]
     temporary = output/'compilation.json.new'
     temporary.write_text(json.dumps(records, indent=2)+'\n')
@@ -166,14 +211,16 @@ def main(argv=None):
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--source', type=Path, action='append', required=True,
                         help='configured compiler module; repeat for non-LTO C inputs')
-    parser.add_argument('--jobs', type=int, default=2)
+    parser.add_argument('--jobs', type=int, help='compiler processes (default: available CPUs)')
+    parser.add_argument('--cache', type=Path,
+                        help='shared content cache (default: EBPFOS_SOURCE_CACHE or /var/tmp/ebpfos-source-cache)')
     parser.add_argument('--reemit-codegen', action='store_true',
                         help='rerun every completed backend attempt on its retained lowered input')
     parser.add_argument('--resume-extracted', type=Path,
                         help='continue retained units of the same fixed source/native/compiler cohort; rerun completed backend inputs and lower unfinished units')
     args = parser.parse_args(argv)
     compile_source(args.source, args.compiler, args.native, args.output, args.jobs,
-                   args.reemit_codegen, args.resume_extracted)
+                   args.reemit_codegen, args.resume_extracted, args.cache)
 
 
 if __name__ == '__main__':

@@ -16,6 +16,16 @@ __attribute__((noinline)) word helper(word n) { return n + storage[0]; }
 word recursive(word n) { return n ? recursive(n - 1) : helper(n); }
 struct node *pointer_result(struct node *p) { return p->next; }
 word other(word n) { return n * 3; }
+word assembly_static(word n) {
+  static volatile word counter;
+  asm volatile("addq $3, %0" : "+r"(n) : : "cc");
+  return n + counter++;
+}
+word percpu_read(void) {
+  word result;
+  asm volatile("movq %%gs:0, %0" : "=r"(result));
+  return result;
+}
 word (*callback)(word) = other;
 word root(word n, struct node *p) {
   return helper(n) + foreign(n) + callback(n) + pointer_result(p)->value;
@@ -46,15 +56,16 @@ word data_root(word n) { return data_alias[n & 1]; }
                             work/(source+'.c'), '-o', work/(source+'.bc')], check=True)
             subprocess.run(['llvm-dis-18', work/(source+'.bc'),
                             '-o', work/(source+'.ll')], check=True)
-        cases = [('selected', 'source.bc', ['--select=0,4']),
+        cases = [('selected', 'source.bc', ['--select-function=helper,root']),
                  ('shard', 'source.bc', ['--shard=1', '--shards=2', '--start=1', '--count=4']),
                  ('inventory', 'source.bc', ['--inventory']),
                  ('prepare', 'source.bc', ['--prepare']),
-                 ('native pointer ABI', 'source.bc', ['--native-pointer-results', '--select=0,4']),
+                 ('native pointer ABI', 'source.bc', ['--native-pointer-results', '--select-function=helper,root']),
                  ('closure', 'source.bc', ['--select-function=root,recursive', '--direct-call-closure']),
-                 ('aliases', 'aliases.bc', ['--select=5,6']),
-                 ('data aliases', 'data.bc', ['--select=0,5']),
-                 ('text', 'source.ll', ['--select=0,4'])]
+                 ('aliases', 'aliases.bc', ['--select-function=alias_root,data_root']),
+                 ('data aliases', 'data.bc', ['--select-function=helper,data_root']),
+                 ('asm statics percpu', 'source.bc', ['--select-function=assembly_static,percpu_read']),
+                 ('text', 'source.ll', ['--select-function=helper,root'])]
         for label, source, selection in cases:
             outputs = []
             for lazy in (False, True, None):
@@ -81,11 +92,11 @@ word data_root(word n) { return data_alias[n & 1]; }
         for lazy in (False, True):
             dest = work/('prepared-'+str(lazy))
             subprocess.run([tool, '--input', source, '--out', dest,
-                            '--select=0,4', '--lazy-input='+str(lazy).lower()], check=True,
+                            '--select-function=helper,root', '--lazy-input='+str(lazy).lower()], check=True,
                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             outputs.append({p.name: p.read_bytes() for p in dest.iterdir()})
         assert outputs[0] == outputs[1], 'prepared contracts'
-        ir = subprocess.check_output(['llvm-dis-18', work/'selected-True/4.bc', '-o', '-'], text=True)
+        ir = subprocess.check_output(['llvm-dis-18', work/'selected-True/6.bc', '-o', '-'], text=True)
         assert 'declare' in ir and '@helper(' in ir and '@pointer_result(' in ir
         assert '@storage' in subprocess.check_output(
             ['llvm-dis-18', work/'selected-True/0.bc', '-o', '-'], text=True)
