@@ -6,7 +6,7 @@
   "native_object": "/workspaces/SECTION-inputs/native.o",
   "kernel_config": "/workspaces/SECTION-inputs/kernel.config",
   "source_sections": "/workspaces/SECTION-inputs/source-sections-final.json",
-  "manifest": "/workspaces/SECTION-inputs/dynamic-callee-source-exports/manifest.json",
+  "manifest": "/workspaces/SECTION-inputs/assembly-refreshed-manifest.json",
   "placed_manifest": "/workspaces/SECTION-inputs/placed/manifest.json",
   "build": "/workspaces/SECTION-inputs/build",
   "export_driver": "/workspaces/SECTION-inputs/build/section-export/image_export",
@@ -679,6 +679,19 @@
     "jit": "Upstream x86 AOT JIT carries the section into ELF text and relocation section names directly. Legacy host finishing remains compatible with retained objects.",
     "unit": "results/section/raw-section-packaging-unit-pass.log",
     "kvm": "results/section/raw-section-jit-kvm",
-    "full_repackaging": "/var/tmp/section-raw-sections-prepared"
+    "full_repackaging": "/var/tmp/section-raw-sections-prepared",
+    "full_binding": "results/section/raw-section-image-inputs-published.log",
+    "published_preparation_modules": "results/section/published-image-input-modules.json",
+    "published_preparation_sources": "results/section/published-image-input-modules.tar.gz"
+  },
+  "current_status": "Full configured image #278 links without new modpost mismatch and matches native boot/workload in KVM. Final direct raw-JIT section handoff is tested; exact final re-export/link/boot is pending.",
+  "compiler_binding_integration": {
+    "published_change": "71a2b57d61e3277ec075f3725ddf8c68047359c1",
+    "compiler_snapshot": "Existing /workspaces/asm-inputs/build/bpf-codegen, copied into the existing SECTION compiler directory. Shared build, no clean commit identity claimed.",
+    "previous_compiler": "results/section/pre-operation-binding-backend.tar.gz",
+    "version": "results/section/current-operation-binding-backend-version.log",
+    "section_register_kvm": "results/section/raw-section-current-backend-kvm",
+    "binding_kvm": "results/section/current-operation-binding-kvm",
+    "limits": "Use the matching published preparation module versions. The concurrent uncommitted pool migration is not mixed into this run."
   }
 }
