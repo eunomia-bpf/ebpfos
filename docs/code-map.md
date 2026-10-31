@@ -2446,7 +2446,7 @@ These modules collect or read test observations: body-entry evidence, traces, ke
 | native_perf_bpf.py | [runtime/measure/native_perf_bpf.py](../runtime/measure/native_perf_bpf.py) | Read perf callback counts from the native and F1 fixture log channels. |
 | native_pressure.c | [runtime/measure/native_pressure.c](../runtime/measure/native_pressure.c) | Userspace integrity workload held across native entry publications. |
 | native_pressure.py | [runtime/measure/native_pressure.py](../runtime/measure/native_pressure.py) | Hold the integrity workload across one synchronous guest controller. |
-| native_subsystems.c | [runtime/measure/native_subsystems.c](../runtime/measure/native_subsystems.c) | Userspace callers for functional coverage across native entry switches. |
+| native_subsystems.c | [runtime/measure/native_subsystems.c](../runtime/measure/native_subsystems.c) | Shared userspace functional callers, including selectable BPF map/program controls reused by the kernel BPF test and configuration ladder. |
 | native_trace.py | [runtime/measure/native_trace.py](../runtime/measure/native_trace.py) | Read retained stock function traces without retaining all their lines. |
 | native_workload.sh | [runtime/measure/native_workload.sh](../runtime/measure/native_workload.sh) | Build or invoke native workload for measure. |
 | null_result.bpf.c | [runtime/measure/null_result.bpf.c](../runtime/measure/null_result.bpf.c) | Implement null result BPF in measure. |
@@ -3293,7 +3293,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_inlineasm_codegen_kvm.py | [runtime/tests/test_inlineasm_codegen_kvm.py](../runtime/tests/test_inlineasm_codegen_kvm.py) | Real KVM comparisons of the shared source with compiler-produced native sequences and linked AOT bodies. |
 | test_inlining_records.py | [runtime/tests/test_inlining_records.py](../runtime/tests/test_inlining_records.py) | Real Clang and opt inlining records retain the emitted bitcode bytes. |
 | test_instruction_budget_kvm.py | [runtime/tests/test_instruction_budget_kvm.py](../runtime/tests/test_instruction_budget_kvm.py) | Verify and execute a bounded loop that exceeds the former work budget. |
-| test_kernel_bpf.py | [runtime/tests/test_kernel_bpf.py](../runtime/tests/test_kernel_bpf.py) | Load, run and reject real BPF programs in the selected kernel. Uses run_test() in tools/kvm_guest for pytest adaptation and the same guest staging and launch implementation. |
+| test_kernel_bpf.py | [runtime/tests/test_kernel_bpf.py](../runtime/tests/test_kernel_bpf.py) | Build the shared native subsystem controller; check syscall-error handling on the host and real map/program/JIT, verifier rejection and Unix descriptor operations through tools/kvm_guest. |
 | test_kernel_rule_kvm.py | [runtime/tests/test_kernel_rule_kvm.py](../runtime/tests/test_kernel_rule_kvm.py) | Focused L6 rule decisions and real NET_RX callbacks; no image-wide claim. |
 | test_kvm_guest.py | [runtime/tests/test_kvm_guest.py](../runtime/tests/test_kvm_guest.py) | Host diagnostics for guest timeout, parent death, group cleanup and result transport. |
 | test_kvm_guest_kvm.py | [runtime/tests/test_kvm_guest_kvm.py](../runtime/tests/test_kvm_guest_kvm.py) | Scoped KVM lifecycle controls; reads an existing image in place. |

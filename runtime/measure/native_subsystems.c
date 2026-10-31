@@ -132,7 +132,7 @@ static void unix_calls_mode(int type,const char *label)
  struct msghdr message={.msg_iov=&vector,.msg_iovlen=1,.msg_control=control.bytes,.msg_controllen=sizeof(control)};
  struct cmsghdr *header=CMSG_FIRSTHDR(&message);header->cmsg_level=SOL_SOCKET;header->cmsg_type=SCM_RIGHTS;header->cmsg_len=CMSG_LEN(sizeof(int));memcpy(CMSG_DATA(header),&original[1],sizeof(int));
  if(type==SOCK_STREAM)vector.iov_len=3;
- require(sendmsg(pair[0],&message,MSG_NOSIGNAL)==vector.iov_len,"send descriptor");
+ require(sendmsg(pair[0],&message,MSG_NOSIGNAL)==(ssize_t)vector.iov_len,"send descriptor");
  if(type==SOCK_STREAM){
   size_t sent=vector.iov_len;
   while(sent<sizeof(payload)){
@@ -1044,17 +1044,22 @@ static void bpf_log(const char *label,int loaded,int error,const char *log)
 }
 static void bpf_program_calls(void)
 {
- struct bpf_insn instructions[]={{.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=BPF_REG_0,.imm=0},{.code=BPF_JMP|BPF_EXIT}};
+ struct bpf_insn instructions[]={{.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=BPF_REG_0,.imm=42},{.code=BPF_JMP|BPF_EXIT}};
  const char license[]="GPL";char log[65536]={0};
  union bpf_attr attributes={.prog_type=BPF_PROG_TYPE_SYSCALL,.insn_cnt=2,.insns=user_pointer(instructions),.license=user_pointer(license),.log_level=1,.log_size=sizeof(log),.log_buf=user_pointer(log),.prog_flags=BPF_F_SLEEPABLE};
  int fd=bpf_call(BPF_PROG_LOAD,&attributes),error=fd<0?errno:0;bpf_log("positive",fd,error,log);errno=error;require(fd>=0,"BPF scalar program load");
  union bpf_attr run={.test={.prog_fd=fd}};
- require(bpf_call(BPF_PROG_TEST_RUN,&run)==0&&run.test.retval==0,"BPF scalar program run");
+ require(bpf_call(BPF_PROG_TEST_RUN,&run)==0&&run.test.retval==42,"BPF scalar program run");
  struct bpf_prog_info info={0};union bpf_attr query={.info={.bpf_fd=fd,.info_len=sizeof(info),.info=user_pointer(&info)}};
  require(bpf_call(BPF_OBJ_GET_INFO_BY_FD,&query)==0&&info.type==BPF_PROG_TYPE_SYSCALL&&info.id>0&&info.jited_prog_len>0,"BPF JIT program info");
  close_fd(fd);memset(log,0,sizeof(log));attributes.insn_cnt=1;attributes.insns=user_pointer(&instructions[1]);
  int invalid=bpf_call(BPF_PROG_LOAD,&attributes);error=invalid<0?errno:0;bpf_log("uninitialized-return",invalid,error,log);errno=error;
- require(invalid==-1&&error==EACCES,"BPF uninitialized return refused");result("bpf-programs",0);
+ require(invalid==-1&&error==EACCES,"BPF uninitialized return refused");
+ instructions[0]=(struct bpf_insn){.code=BPF_ALU64|BPF_MOV|BPF_X,.dst_reg=BPF_REG_0,.src_reg=BPF_REG_2};
+ memset(log,0,sizeof(log));attributes.insn_cnt=2;attributes.insns=user_pointer(instructions);
+ invalid=bpf_call(BPF_PROG_LOAD,&attributes);error=invalid<0?errno:0;
+ bpf_log("uninitialized-input",invalid,error,log);errno=error;
+ require(invalid==-1&&error==EACCES&&strstr(log,"R2 !read_ok"),"BPF uninitialized input refused");result("bpf-programs",0);
 }
 static void bpf_map_program_calls(void)
 {
@@ -1296,6 +1301,7 @@ int main(int argc,char **argv)
    else if(!strcmp(argv[i],"unix"))unix_calls();
    else if(!strcmp(argv[i],"unix-stream"))unix_calls_mode(SOCK_STREAM,"unix-stream-descriptors");
    else if(!strcmp(argv[i],"internet"))internet_calls();
+   else if(!strcmp(argv[i],"bpf")){bpf_map_calls();bpf_program_calls();bpf_map_program_calls();}
    else{fprintf(stderr,"unknown workload: %s\n",argv[i]);return 2;}
   }
   return 0;

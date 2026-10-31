@@ -1,0 +1,113 @@
+{
+  "kernel_source": "/workspaces/aotinit-inputs/source",
+  "work": "/workspaces/rung1-inputs/build",
+  "extra_qemu_args": [
+    "-device",
+    "virtio-serial-pci",
+    "-chardev",
+    "null,id=rungconsole",
+    "-device",
+    "virtconsole,chardev=rungconsole",
+    "-drive",
+    "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on",
+    "-netdev",
+    "user,id=rungnet",
+    "-device",
+    "virtio-net-pci,netdev=rungnet",
+    "-drive",
+    "if=virtio,format=raw,file=/workspaces/IMAGE-inputs/filesystems.raw,readonly=on"
+  ],
+  "workloads": [
+    {
+      "name": "busybox",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+      ]
+    },
+    {
+      "name": "virtio",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "test -c /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+      ]
+    },
+    {
+      "name": "network",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "test -r /proc/net/tcp\ntest -r /proc/net/unix\n/bin/busybox readlink /sys/class/net/eth0/device/driver | /bin/busybox grep -q '/virtio_net$'\n/bin/busybox ifconfig eth0 10.0.2.15 netmask 255.255.255.0 up\n/bin/busybox ping -c 1 -W 2 10.0.2.2 >/dev/null\n/bin/busybox ifconfig lo 127.0.0.1 up\n/bin/busybox mkdir -p /tmp/www\n/bin/busybox echo EBPFOS-TCP > /tmp/www/index.html\n/bin/busybox httpd -f -p 127.0.0.1:18080 -h /tmp/www &\nhttp=$!\n/bin/busybox syslogd -n -O /tmp/messages &\nlog=$!\n/bin/busybox sleep 1\n/bin/busybox wget -q -O /tmp/tcp-response http://127.0.0.1:18080/\n/bin/busybox grep -qx EBPFOS-TCP /tmp/tcp-response\n/bin/busybox logger -t RUNG2 EBPFOS-UNIX\n/bin/busybox sleep 1\n/bin/busybox grep -q EBPFOS-UNIX /tmp/messages\nkill \"$http\" \"$log\"\nwait \"$http\" 2>/dev/null || :\nwait \"$log\" 2>/dev/null || :\n/bin/busybox printf 'virtio-net OK\\nTCP OK\\nUNIX OK\\n'\n"
+      ]
+    },
+    {
+      "name": "filesystems",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "test -r /proc/meminfo\ntest -d /sys/class/block/vdb\n/bin/busybox mkdir -p /mnt/ext4 /mnt/layers /mnt/merged\n/bin/busybox mount -t ext4 -o ro /dev/vdb /mnt/ext4\n/bin/busybox grep -qx EBPFOS-EXT4 /mnt/ext4/oracle.txt\n/bin/busybox mount -t tmpfs tmpfs /mnt/layers\n/bin/busybox mkdir /mnt/layers/upper /mnt/layers/work\n/bin/busybox mount -t overlay overlay -o lowerdir=/mnt/ext4,upperdir=/mnt/layers/upper,workdir=/mnt/layers/work /mnt/merged\n/bin/busybox grep -qx EBPFOS-EXT4 /mnt/merged/oracle.txt\n/bin/busybox printf 'EBPFOS-OVERLAY\\n' > /mnt/merged/oracle.txt\n/bin/busybox grep -qx EBPFOS-OVERLAY /mnt/merged/oracle.txt\n/bin/busybox grep -qx EBPFOS-EXT4 /mnt/ext4/oracle.txt\n/bin/busybox touch /mnt/merged/created\ntest -f /mnt/layers/upper/created\n/bin/busybox rm /mnt/merged/oracle.txt\ntest ! -e /mnt/merged/oracle.txt\n/bin/busybox grep -qx EBPFOS-EXT4 /mnt/ext4/oracle.txt\n/bin/busybox umount /mnt/merged /mnt/layers /mnt/ext4\n/bin/busybox printf 'ext4 OK\\noverlayfs OK\\nproc OK\\nsysfs OK\\n'\n"
+      ]
+    },
+    {
+      "name": "isolation",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/bin/busybox mkdir -p /mnt/cgroups /mnt/ns-only\n/bin/busybox mount -t cgroup2 none /mnt/cgroups\n/bin/busybox mkdir /mnt/cgroups/rung\necho $$ > /mnt/cgroups/rung/cgroup.procs\n/bin/busybox grep -qx '0::/rung' /proc/self/cgroup\necho $$ > /mnt/cgroups/cgroup.procs\n/bin/busybox rmdir /mnt/cgroups/rung\n/bin/busybox umount /mnt/cgroups\nfor ns in mnt uts ipc net pid user; do\n if ! /bin/busybox readlink /proc/self/ns/$ns > /tmp/outer-ns-$ns; then\n  echo \"namespace unavailable: $ns\" >&2\n  exit 1\n fi\ndone\n/bin/busybox hostname > /tmp/outer-hostname\n/bin/busybox unshare -m -u -i -n -p -r -f --mount-proc /bin/busybox sh -ec '\n test \"$$\" = 1\n test \"$(/bin/busybox id -u)\" = 0\n for ns in mnt uts ipc net pid user; do\n  test \"$(/bin/busybox readlink /proc/self/ns/$ns)\" != \"$(/bin/busybox cat /tmp/outer-ns-$ns)\"\n done\n /bin/busybox hostname EBPFOS-NS\n test \"$(/bin/busybox hostname)\" = EBPFOS-NS\n ! /bin/busybox grep -q eth0 /proc/net/dev\n /bin/busybox ifconfig lo 127.0.0.1 up\n /bin/busybox ping -c 1 -W 2 127.0.0.1 >/dev/null\n /bin/busybox mount -t tmpfs tmpfs /mnt/ns-only\n /bin/busybox touch /mnt/ns-only/private\n'\ntest ! -e /mnt/ns-only/private\ntest \"$(/bin/busybox hostname)\" = \"$(/bin/busybox cat /tmp/outer-hostname)\"\n/bin/busybox grep -q eth0 /proc/net/dev\n/bin/busybox printf 'cgroups OK\\nnamespaces OK\\n'\n"
+      ]
+    },
+    {
+      "name": "bpf",
+      "argv": [
+        "/native-subsystems",
+        "bpf"
+      ]
+    }
+  ],
+  "pahole": "/workspaces/IMAGE-inputs/pahole",
+  "memory_mib": 2048,
+  "timeout_seconds": 180,
+  "owner": "IMAGE",
+  "rung": "05-bpf",
+  "inputs": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched",
+  "native_image": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.bzImage",
+  "native_object": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.o",
+  "source_ir": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/linked-ir.bc",
+  "source_modules": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/source-modules.json",
+  "kernel_config": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/kernel.config",
+  "compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched",
+  "census": "/var/tmp/IMAGE/isolation-dynamic-matched-compiled",
+  "source_recipe": "experiments/measure/ladder/supplied-inputs.json",
+  "scope": "Native BPF functional control reuses the matching isolation capture because its resolved configuration already enables BPF; no separate compilation, image, or AOT5 claim.",
+  "fragments": [
+    "configs/busybox-minimal.config",
+    "configs/aot-minimal.config",
+    "configs/aot-network.config",
+    "configs/aot-filesystems.config",
+    "configs/aot-isolation.config"
+  ],
+  "filesystem_image": "/workspaces/IMAGE-inputs/filesystems.raw",
+  "filesystem_image_setup": "mke2fs -q -t ext4 -F -d /var/tmp/IMAGE/filesystem-fixture /workspaces/IMAGE-inputs/filesystems.raw; oracle.txt contains EBPFOS-EXT4 followed by newline. Image is read-only; overlay upper/work live on fresh guest tmpfs.",
+  "unit": "results/rung5-bpf/focused-unit-preserved.log",
+  "raw_kvm": "results/rung5-bpf/native-paired-kvm",
+  "kernel_source_note": "Retained source includes published cd88892a5 dynamic native-callee storage, as in minimal32/network35; not a clean pinned snapshot. Image/object/IR/modules are captured together.",
+  "shared_native_capture": "04-isolation",
+  "shared_source_recipe": "experiments/measure/ladder/supplied-inputs.json",
+  "kernel_bpf_test": "results/rung5-bpf/shared-controls-final-kvm",
+  "files": {
+    "native-subsystems": "/workspaces/IMAGE-inputs/bpf-controls/probe"
+  },
+  "native_reference_note": "Repeated separate native boots of the exact isolation capture; same BPF-enabled configuration, not AOT execution.",
+  "failed_network_cleanup": [
+    "results/rung5-bpf/native-control-kvm",
+    "results/rung5-bpf/native-control-fixed-kvm"
+  ],
+  "network_cleanup_control": "results/rung5-bpf/network-cleanup-paired-kvm"
+}

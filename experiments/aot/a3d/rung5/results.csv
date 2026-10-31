@@ -1,0 +1,7 @@
+check,verdict,raw
+shared controller host error unit,pass: syscall error retained,results/rung5-bpf/focused-unit-preserved.log
+shared BPF and Unix descriptor KVM,pass: real program/map/JIT and verifier failure controls,results/rung5-bpf/shared-controls-final-kvm
+original native network comparison,failed: expected server termination diagnostics varied,results/rung5-bpf/native-control-kvm
+fixed cleanup versus old noisy reference,failed: old reference stderr differs; no normalization,results/rung5-bpf/native-control-fixed-kvm
+repeated complete native workload controls,pass: both streams match; BPF semantics checked,results/rung5-bpf/native-paired-kvm
+network cleanup on network captures,pass: both streams match,results/rung5-bpf/network-cleanup-paired-kvm

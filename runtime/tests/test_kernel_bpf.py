@@ -1,4 +1,4 @@
-"""Load, run and reject real BPF programs in the selected kernel."""
+"""Exercise the shared BPF workload and its kernel-call error boundary."""
 from pathlib import Path
 import subprocess
 
@@ -7,48 +7,44 @@ import pytest
 from tools.kvm_guest import run_test as run
 
 
-@pytest.mark.guest
-def test_kernel_bpf(request, tmp_path):
+def build_probe(tmp_path, *, deny_bpf=False):
     root = Path(__file__).resolve().parents[2]
-    source = tmp_path / 'probe.c'
-    source.write_text(r'''
-#include <errno.h>
-#include <linux/bpf.h>
-#include <stdio.h>
-#include <string.h>
+    binary = tmp_path/'probe'
+    command = ['cc', '-static', '-O2', '-Wall', '-Wextra', '-Werror', '-pthread',
+               '-D__EXPORTED_HEADERS__',
+               str(root/'runtime/measure/native_subsystems.c')]
+    if deny_bpf:
+        source = tmp_path/'deny.c'
+        source.write_text('''#include <errno.h>
 #include <sys/syscall.h>
 #include <unistd.h>
-static char log_buffer[65536];
-int main(void) {
-    struct bpf_insn code[] = {
-        {.code = BPF_ALU64 | BPF_MOV | BPF_K, .dst_reg = BPF_REG_0, .imm = 42},
-        {.code = BPF_JMP | BPF_EXIT},
-    };
-    union bpf_attr attr = {.prog_type = BPF_PROG_TYPE_SYSCALL, .prog_flags = BPF_F_SLEEPABLE,
-        .insn_cnt = 2, .insns = (unsigned long)code, .license = (unsigned long)"GPL",
-        .log_buf = (unsigned long)log_buffer, .log_size = sizeof(log_buffer), .log_level = 1};
-    int fd = syscall(__NR_bpf, BPF_PROG_LOAD, &attr, sizeof(attr));
-    if (fd < 0) { printf("load errno=%d\n%s\n", errno, log_buffer); return 1; }
-    memset(&attr, 0, sizeof(attr));
-    attr.test.prog_fd = fd;
-    if (syscall(__NR_bpf, BPF_PROG_TEST_RUN, &attr, sizeof(attr)) || attr.test.retval != 42) return 2;
-    close(fd);
-    /* Reading an uninitialized register must fail verification. */
-    code[0] = (struct bpf_insn){.code = BPF_ALU64 | BPF_MOV | BPF_X,
-                              .dst_reg = BPF_REG_0, .src_reg = BPF_REG_2};
-    memset(&attr, 0, sizeof(attr));
-    attr.prog_type = BPF_PROG_TYPE_SYSCALL; attr.prog_flags = BPF_F_SLEEPABLE; attr.insn_cnt = 2;
-    attr.insns = (unsigned long)code; attr.license = (unsigned long)"GPL";
-    attr.log_buf = (unsigned long)log_buffer; attr.log_size = sizeof(log_buffer); attr.log_level = 1;
-    if (syscall(__NR_bpf, BPF_PROG_LOAD, &attr, sizeof(attr)) >= 0 ||
-        !strstr(log_buffer, "R2 !read_ok")) { puts(log_buffer); return 3; }
-    puts("KERNEL_BPF_PASS accepted=1 executed=1 rejected=1 retval=42");
-    return 0;
+long __wrap_syscall(long number, ...) {
+    if (number != SYS_bpf) _exit(99);
+    errno = EPERM;
+    return -1;
 }
 ''')
-    binary = tmp_path / 'probe'
-    subprocess.run(['cc', '-static', '-O2', '-Wall', '-Wextra', '-Werror',
-                    '-D__EXPORTED_HEADERS__',
-                    '-I' + str(root / 'kernel/include/uapi'), str(source),
-                    '-o', str(binary)], check=True, capture_output=True)
-    assert 'KERNEL_BPF_PASS' in run(request, tmp_path, {'probe': binary}, '/bin/probe')
+        command += [str(source), '-Wl,--wrap=syscall']
+    result = subprocess.run([*command, '-o', str(binary)], capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    return binary
+
+
+def test_bpf_workload_dispatches_to_syscall_and_retains_its_error(tmp_path):
+    # Deny at the host syscall boundary without simulating a verifier.
+    binary = build_probe(tmp_path, deny_bpf=True)
+    result = subprocess.run([binary, 'bpf'], capture_output=True, text=True)
+    assert result.returncode == 2
+    assert result.stdout == ''
+    assert 'BPF map create: errno=1' in result.stderr
+    unknown = subprocess.run([binary, 'unknown'], capture_output=True, text=True)
+    assert unknown.returncode == 2
+    assert unknown.stderr == 'unknown workload: unknown\n'
+
+
+@pytest.mark.guest
+def test_kernel_bpf(request, tmp_path):
+    binary = build_probe(tmp_path)
+    output = run(request, tmp_path, {'probe': binary}, '/bin/probe bpf unix-stream')
+    for group in ('bpf-maps', 'bpf-programs', 'bpf-map-programs', 'unix-stream-descriptors'):
+        assert 'native-subsystems,'+group+',' in output

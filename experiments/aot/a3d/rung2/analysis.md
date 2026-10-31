@@ -46,6 +46,8 @@ minimal capture, with its own census and stage paths and the shared tested
 compiler snapshot. MEASURE owns its complete compilation and build-time
 verification. Its next actual AOT boot still follows full rung 1 acceptance.
 
+The cumulative native BPF control later exposed varying BusyBox `Terminated` diagnostics while waiting for deliberately stopped HTTP/syslog servers. All network workload configurations now redirect those expected `wait` diagnostics at their source; server output and all other workload errors remain compared. The earlier corrected and current matching network images pass both-stream KVM comparison with this cleanup (`results/rung5-bpf/network-cleanup-paired-kvm`). The failed cumulative raw attempts remain in the BPF report.
+
 ## Results
 
 | Control | Result |
