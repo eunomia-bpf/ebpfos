@@ -1,0 +1,4 @@
+check,verdict,seconds,evidence
+central-stale-model,compile-failed,,results/autobind-l9/cold-lookup-model/before-host.log
+callback-lifetime-and-cold-ownership-model,pass,3.49,results/autobind-l9/cold-lookup-model/unit.log
+recorded-AOT-container-selection-KVM,pass,12.56,results/autobind-l9/cold-lookup-model/kvm.log

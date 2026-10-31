@@ -669,7 +669,7 @@ struct bpf_operations_set {};
 struct ebpfos_function_binding {struct bpf_prog *program;unsigned long address,native_address;void *module,*source_module;};
 struct entry_set {struct bpf_prog *program;};
 struct ftrace_text_reservation {int owned;};
-struct task_text_entry {unsigned long ip;u8 bytes[5];};
+struct task_text_entry {unsigned long ip;u8 bytes[5];bool ftrace;};
 struct task_view {
  u64 generation;u32 count;bool revocable;unsigned long selected[1];
  struct bpf_operations_set *operations;struct entry_set *code;int release_work;
@@ -682,9 +682,17 @@ struct bpf_entry_target {void *native,*source_module;struct bpf_prog *program;un
 static sys_call_ptr_t sys_call_table[NR_syscalls];
 static const int task_view_ops=0;
 static int failure,leases,retired,text_readers;
-static unsigned long ebpfos_ftrace_entry(unsigned long address) {return address==0x1000?0x1004:0;}
+static unsigned long bpf_entry_text_location(void *module,unsigned long address,
+ bool *ftrace,bool *canonical_nop)
+{
+ (void)module;*ftrace=address==0x1000;*canonical_nop=address==0x2000;
+ if(*ftrace)return 0x1004;
+ if(address==0x2000 || address==0x3000)return address+4;
+ if(address==0x4000)return 0x100000000UL;
+ return 0;
+}
 static struct ftrace_text_reservation *ftrace_text_reserve(const unsigned long *ips,unsigned count,bool shared)
-{assert(count==1&&ips[0]==0x1004&&shared);if(failure==4)return ERR_PTR(-EBUSY);++text_readers;return calloc(1,sizeof(struct ftrace_text_reservation));}
+{if(!count)return NULL;assert(count==1&&ips[0]==0x1004&&shared);if(failure==4)return ERR_PTR(-EBUSY);++text_readers;return calloc(1,sizeof(struct ftrace_text_reservation));}
 static void ftrace_text_release(struct ftrace_text_reservation *owner) {if(owner){--text_readers;free(owner);}}
 static struct entry_set *journal;
 static void *kvzalloc(size_t size,int flags) {(void)flags;return calloc(1,size);}
@@ -722,9 +730,10 @@ static struct file *anon_inode_getfile(const char *name,const void *ops,struct t
 }
 static void refcount_set(int *count,int value) {*count=value;}
 '''+''.join(bodies)+r'''
+static unsigned long expected_text_ip=0x1004;
 static int visit_text(unsigned long ip,const void *bytes,size_t size,void *opaque)
 {
- unsigned *seen=opaque;assert(ip==0x1004&&size==5&&((const u8 *)bytes)[0]==0xe9);++*seen;return failure==5?-EIO:0;
+ unsigned *seen=opaque;assert(ip==expected_text_ip&&size==5&&((const u8 *)bytes)[0]==0xe9);++*seen;return failure==5?-EIO:0;
 }
 int main(void)
 {
@@ -763,6 +772,7 @@ int main(void)
  target.native_address=0x1000;
  request=task_view_prepare(&target,1,12,NULL);
  assert(!IS_ERR(request)&&request->next->view->text_count==1&&text_readers==1);
+ assert(request->next->view->text[0].ftrace);
  unsigned seen=0;
  assert(!ebpfos_rule_task_visit_changes(request,visit_text,&seen)&&seen==1);
  assert(!ebpfos_rule_task_visit_changes(NULL,visit_text,&seen)&&seen==1);
@@ -778,6 +788,28 @@ int main(void)
  assert(IS_ERR(request)&&PTR_ERR(request)==-ENOTUNIQ&&program.references==1&&!text_readers);
  program.sleepable=true;request=task_view_prepare(&target,1,16,NULL);
  assert(IS_ERR(request)&&PTR_ERR(request)==-EOPNOTSUPP&&program.references==1);
+ program.sleepable=false;
+ /* Recorded canonical and noncanonical entries need the same code lease,
+  * but acquire no ftrace reservation. Even a busy ftrace owner is irrelevant.
+  */
+ for(unsigned long address=0x2000;address<=0x3000;address+=0x1000) {
+  target.native_address=address;expected_text_ip=address+4;failure=4;
+  request=task_view_prepare(&target,1,17,NULL);
+  assert(!IS_ERR(request)&&request->next->view->text_count==1&&!text_readers);
+  assert(!request->next->view->text[0].ftrace&&!request->next->view->text_owner);
+  seen=0;assert(!ebpfos_rule_task_visit_changes(request,visit_text,&seen)&&seen==1);
+  task_view_free(request->next->view);free(request->next);free(request);
+  assert(program.references==2&&journal);reclaim();assert(program.references==1);
+  for(failure=1;failure<=3;++failure) {
+   request=task_view_prepare(&target,1,18,NULL);
+   assert(IS_ERR(request)&&PTR_ERR(request)==-ENOMEM&&!text_readers);
+   if(failure==3){assert(program.references==2&&journal);reclaim();}
+   assert(program.references==1&&!journal);
+  }
+ }
+ failure=0;target.native_address=0x4000;
+ request=task_view_prepare(&target,1,19,NULL);
+ assert(IS_ERR(request)&&PTR_ERR(request)==-ERANGE&&program.references==1&&!journal&&!text_readers);
  return 0;
 }
 '''
