@@ -75,3 +75,10 @@ test-20261031T195107Z,typed subword native ABI KVM,pass,39.60,results/test-20261
 test-20261031T195107Z,returned-argument caller publication KVM,pass,18.33,results/test-20261031T195107Z/link.xml,
 test-20261031T195245Z,strengthened scope check on preliminary startup pair,fail before guest; stale inputs,13.84,results/test-20261031T195245Z/run.log,TEST input mismatch; corrected by 20261031T200702Z
 test-20261031T200702Z,concurrent versions of original AOT workload component,pass,21.20,results/test-20261031T200702Z/junit.xml,
+test-20261031T202124Z,readonly-table caller holders with matching reader,8 passed,7.30,results/test-20261031T202124Z/host.xml,
+test-20261031T202124Z,readonly-table optimized Source caller KVM,pass,18.35,results/test-20261031T202124Z/link.xml,
+test-20261031T202213Z,current native ABI helper host controls,6 passed,4.25,results/test-20261031T202213Z/host.xml,
+test-20261031T202213Z,record ABI KVM including existing split-int128 paths,fail; guest exit 13,42.70,results/test-20261031T202213Z/abi.xml,PCTX current backend rebuild differs from known passing producer
+test-20261031T202519Z,production source verification KVM,pass,18.64,results/test-20261031T202519Z/junit.xml,
+test-20261031T202656Z,aligned native frame transfer checks,4 passed,2.05,results/test-20261031T202656Z/junit.xml,
+test-20261031T202822Z,requested ABI rerun executed by PCTX after backend repair,pass,41.64,results/test-20261031T202822Z/run.log,Complete native calling-convention producer restored

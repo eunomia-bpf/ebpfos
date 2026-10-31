@@ -178,3 +178,34 @@ This supersedes the weaker startup-only result for the per-scope function;
 full-source conversion remains a separate IMAGE check. The documented Make
 command now selects the final pair. No after-cleanup suite or speedup is
 claimed while keep-set approval is absent.
+
+Standing TEST validates LINK `96da736c48` with its matching readonly-table
+reader: all eight focused host cases pass in 7.30 seconds, and the optimized
+Source caller KVM check passes in 18.35 seconds. This clears the four earlier
+pending-table/retained-reader failures. The positive transaction remains
+narrower than complete shared-member publication; LINK retains the raw
+unoptimized-Source and wider preparation failures in its own report. The
+previous shared-map consumer repair is now committed as `b1e85afd0e`; its
+already-recorded focused pass remains the evidence for those same changes.
+
+The subsequent current ABI run `20261031T202213Z` passes six host helpers
+but fails KVM in 42.70 seconds with guest exit 13. Existing `int128_stack`
+and `int128_rollback` lose normal load because their native incoming argument
+area differs from BTF; trusted fallback returns wrong values. Record-result
+and new record-argument cases pass individually. The producer codegen had
+been rebuilt since the prior passing handoff and lost its split-value stack
+alignment. TEST sends the exact failure and rerun command to VERIFIER/PCTX
+and resumes it; this identifies an incomplete uncommitted producer rebuild,
+not an isolated regression in committed `f49f4553f6`. Failed generated objects
+and verifier logs remain under `results/test-20261031T202213Z/`.
+
+The production source-verification function check passes independently in
+18.64 seconds (`20261031T202519Z`). After PCTX restores the complete existing
+calling convention, it executes TEST's exact locked `make kvm-test` rerun.
+That real KVM run passes in 41.64 seconds: both split-int128 cases again load
+normally, verify and return correct values. TEST retains the owner execution
+receipt and full raw guest output in `results/test-20261031T202822Z/`; it does not
+launch a duplicate guest. Four frame-transfer host controls also pass in
+2.05 seconds (`20261031T202656Z`). The function table now records the repaired
+ABI pass while preserving the failed attempt. No further full suite is run
+for these focused repairs, and the keep-set approval is still absent.
