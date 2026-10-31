@@ -31,10 +31,11 @@ The later strict full-configuration check uses TEST's own prepared Kbuild
 directory, copied from the producer's saved outputs, and the same matched
 native input. The normal production AOT build performs its link, objtool,
 BTF and boot compression and produces Linux 7.1.8 AOT build #282. That freshly
-packaged image boots against SECTION native #280. The later container check
-uses AOTDEMO's extended startup-AOT build #2; configured startup C runs as
-trusted eBPF, and the selected fsync component is verifier-accepted. Neither
-case establishes full-source completion of the configuration ladder.
+packaged image boots against SECTION native #280. Initial container checks used AOTDEMO's extended startup-AOT build #2.
+The final result uses its matched `component-aot-fixed` pair, with original
+`ovl_fsync` required in the linked AOT entry records and a normally verified
+changed version. Neither case establishes full-source completion of the
+configuration ladder.
 
 The verification control uses Ubuntu Clang/LLVM 18.1.3 and the shared
 `whole_kernel/bpf_codegen.cpp` tool from this checkout; its complete commands
@@ -44,7 +45,7 @@ This is not a claim that an unmodified upstream backend produced its output.
 | Requested function | Result | Evidence and owner of failure |
 |---|---|---|
 | Compile per rung | **Fail to complete**, latest TEST attempt interrupted | IMAGE supplied production compile-to-load recipes in `976cfd69e1`. The TEST attempt lost its process without an exit receipt; actual exit and cause are unknown. IMAGE already has the matching minimal-rung compilation active. No compiler rejection or completed rung is established. |
-| Verification | **Pass**, source-protocol and committed Native call-boundary controls | The source control rejects the untagged program and verifies/runs the tagged program. The latest coherent call-boundary rerun also passes verified entry/caller/callx execution and rejection controls. `results/test-20261031T221633Z/`. |
+| Verification | **Pass**, source-protocol and committed Native call-boundary controls | The source control rejects the untagged program and verifies/runs the tagged program. The current #46 source check passes; the latest packed call-boundary check also passes normally verified entry/caller/callx execution and rejection controls. `results/test-20261031T222222Z/` and `results/test-20261031T222546Z/`. |
 | AOT boot per rung | **Fail to complete**, all six rung cases | The native arms ran; each requested AOT image is absent. The failures retain the exact missing paths. IMAGE owns the missing rung AOT artifacts. LIVEAOT and SECTION images are not substituted for these rungs. |
 | Full-configuration AOT link and boot | **Pass**, fresh packaged image | Initial relinking failed on retired constant-pool inputs. IMAGE `3847324c8c` supplies durable recovered inputs. The stricter TEST check now runs the production builder and boots its fresh build #282 against native #280, with matching BusyBox output. `results/test-20261031T184149Z/aot/full-configuration/`. |
 | Runtime path | **Pass**, supplied complete holder graph and earlier LIVEAOT workload | Latest LINK input publishes every selected copy of a changed member and restores it, with expected version output and original addresses/bytes. `results/test-20261031T212020Z/holders/`. Earlier LIVEAOT runtime-view also matches source-probe, BusyBox and virtio output and restores each recorded entry. |
@@ -409,3 +410,52 @@ the earlier coherent ABI controls. It retains eight current function rows
 without repeated historical summaries. This does not complete the active
 rung source build or the missing rung AOT images. No full suite was replayed,
 and no unit deletion is authorized yet.
+
+
+The next pushed verifier step, `ab4245d59a`, passes TEST's packed-argument
+follow-up `20261031T222546Z`. The declared repaired C4 encoder passes its
+positive and wrong-convention checks (0.11 seconds); the INTEGER-record
+layout lit control passes (0.21 seconds). The existing Native ABI function
+check passes on the unchanged #46 guest in 50.78 seconds. Module and driver
+exit zero; packed arguments before and after register exhaustion normally
+verify and execute through entry, component caller and field-call routes.
+Existing negative contract controls remain active. The raw log records the
+actual encoder, backend and guest hashes, and the guest retains module kernel
+diagnostics. No new host test item or KVM tool was added.
+
+The KEEP proposal is refined without changing its 269-test size. Two cached
+codegen-error copies (124 and -9) make the same call and assert the same
+cleanup as the retained generic non-backend failure (1); the shared outcome
+function sends all three through the same branch. They are replaced in the
+proposal by the existing native metadata encoder test, which catches the
+observed omitted packed-argument FUNC, and the existing native entry-context
+checker test, which keeps checked indirect-call facts and helper restrictions.
+This changes only the proposed KEEP set. Actual host tests remain intact
+pending coordinator approval.
+
+
+The refined KEEP set validates as `20261031T222731Z`: its native-context and
+generic error guards pass (two cases, 0.44 seconds), all 205 proposed pytest
+IDs collect (8.24 seconds), and lit lists the 64 proposed cases. Total remains
+269. The review copy exactly matches the committed proposal. These are host
+test items, not measurements of kernel functions; no actual tests have been
+deleted and no after-cleanup full-run time exists.
+
+
+COMPILER `1df5d15d52` then removes the superseded unprojected assembly-entry
+copies. The design explicitly keeps functions written in assembly source
+files native; original-register JIT emission is not a missing compiler work
+item for that boundary. TEST's current follow-up `20261031T222839Z` passes
+six host checks (0.99 seconds) and the existing KVM comparison (24.02
+seconds). The production batch path projects the C-callable view, the real
+upstream JIT still reports errno 95 for the original register entry, and the
+trusted compiled C caller/view matches native execution and the direct native
+assembly calls. No extra entry copy or forwarding call is needed.
+
+The earlier `2ceb0948a2` preservation results remain historical tests of the
+then-current code; their raw failures and passes are retained. They do not
+make the removed copies part of the current design. The function table now
+uses the current native-boundary result as its compiler supplement. All
+runs in this follow-up have central terminal status zero. The active rung
+source compile, missing rung AOT images and unapproved host cleanup remain
+open, so these component passes do not establish completion of the full goal.

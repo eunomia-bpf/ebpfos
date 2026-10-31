@@ -63,8 +63,6 @@ tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding,comp
 tools/aot/test_census.py::test_current_source_results_feed_the_existing_aot_packager,compile: compiled source packaging and native boundaries,current source results feed the existing aot packager
 tools/aot/test_census.py::test_source_pass_failure_cannot_publish_a_partial_rung,compile: compiled source packaging and native boundaries,source pass failure cannot publish a partial rung
 tools/aot/test_census.py::test_codegen_stage_bug_is_not_an_all_native_image[1],compile: compiled source packaging and native boundaries,codegen stage bug is not an all native image
-tools/aot/test_census.py::test_codegen_stage_bug_is_not_an_all_native_image[124],compile: compiled source packaging and native boundaries,codegen stage bug is not an all native image
-tools/aot/test_census.py::test_codegen_stage_bug_is_not_an_all_native_image[-9],compile: compiled source packaging and native boundaries,codegen stage bug is not an all native image
 tools/aot/test_census.py::test_packaging_bug_retains_diagnostics_without_publishing_partial_image,compile: compiled source packaging and native boundaries,packaging bug retains diagnostics without publishing partial image
 tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging,compile: compiled source packaging and native boundaries,boot body and native call survive packaging
 tools/aot/test_census.py::test_source_pic_setting_survives_aot_packaging[False],compile: compiled source packaging and native boundaries,source pic setting survives aot packaging
@@ -268,3 +266,5 @@ tests/compiler/cases/tools__componentizer__whole_kernel__test_source_ownership.t
 tests/compiler/cases/tools__componentizer__whole_kernel__test_unit_context.test,"compile/runtime: source units, call ABI and original storage",unit context
 runtime/tests/test_unused_arguments.py::test_native_named_word_width,verification/runtime call boundary: native argument widths and permissions,Check named int32/enum32 low-word contracts without granting upper padding
 runtime/tests/test_unused_arguments.py::test_linked_values_preserve_native_input_permission,verification/runtime call boundary: native argument widths and permissions,Keep native input byte permissions unchanged through value refinements
+tools/componentizer/whole_kernel/test_native_value_encoder.py::test_native_value_prototypes,compile/runtime call boundary: native metadata and packed argument placement,Keep real packed MEMORY arguments before and after register exhaustion; reject wrong calling conventions; catches the observed missing module FUNC metadata
+runtime/tests/test_native_sequence_format.py::test_native_entry_context_keeps_trust_and_helper_restrictions,verification/runtime call boundary: checked indirect-call context,A field prototype cannot grant native-call context; every reachable function needs its checked contract; retain helper restrictions and actual entry resolution
