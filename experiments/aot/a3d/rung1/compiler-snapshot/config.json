@@ -138,5 +138,22 @@
     "guest_image": "/workspaces/asm-inputs/transport/alignstack.bzImage",
     "module_sdk": "/workspaces/asmjit-inputs/build",
     "scope": "Only memory.so is rebuilt; other frozen artifacts reused. Compiler tests cover volatile flags, ordinary neighbors and host semantics. Real retained compiler guest compares actual declared-object volatile C aggregate memcpy and existing ordinary moves. No MMIO, dedicated volatile memset/memmove KVM, configured image or coverage claim. Earlier startup image producers unchanged."
+  },
+  "terminal_recipe_refresh": {
+    "recipe": "experiments/measure/ladder/config.json",
+    "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-volatile",
+    "source_compiler_note": "Per-rung source compiler fields and completed compilation inputs are unchanged; only terminal packaging/codegen/pools/exporter paths refreshed.",
+    "retained_failure": "results/measure-staged-ladder-20261030/02-network-package.log",
+    "retained_command": "results/rung1-minimal/network-package-interface-repair/before-command.json",
+    "host_unit": "results/rung1-minimal/network-package-interface-repair/unit-fixed.log",
+    "resume_unit": "results/rung1-minimal/network-package-interface-repair/resume-unit.log",
+    "retained_input_package": "results/rung1-minimal/network-package-interface-repair/package.log",
+    "retained_input_codegen": "results/rung1-minimal/network-package-interface-repair/codegen.log",
+    "old_network_kvm": "results/rung1-minimal/network-package-interface-repair/kvm",
+    "old_network_kvm_scope": "Actual retained insert_resource input packages and emits, but the original network guest rejects both verified/trusted loads with EINVAL before export. This is not a native-tier verdict.",
+    "matched_control_kvm": "results/rung1-minimal/network-package-interface-repair/matched-kvm",
+    "matched_control_status": "results/rung1-minimal/network-package-interface-repair/matched-kvm-status.json",
+    "matched_guest": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+    "scope": "Existing source-results packaging unit with actual frozen helper and native-entry CLI, matching scalar native fixture rebuilt from its final source; actual JIT/export/link/native-AOT execution. No full-network execution, configured source rerun, static-verification or coverage claim."
   }
 }

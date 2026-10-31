@@ -132,6 +132,31 @@ results. This is ordinary-RAM trusted execution; volatile memset/memmove have
 host/IR controls rather than dedicated KVM cases, and no MMIO claim is made.
 No configured source population or image is rebuilt for this pass integration.
 
+The older staged network recipe still names the original positional-only
+packager after current packaging begins supplying `--native-entry`. Its
+retained input stops at usage output before verification. The terminal
+recipes now consistently select the already-tested frozen packager, backend,
+pool helper and exporter, including the earlier rungs. Their source compiler
+fields and completed compilation inputs stay unchanged. The existing supplied
+compilation unit confirms that post-stages consume saved source results.
+
+The actual retained failing input packages and emits with the refreshed
+helper. Export in its original older network guest then fails with `EINVAL`
+in both verified and trusted loads, before JIT export; that raw failure is
+preserved as a separate guest/producer compatibility obligation, without a
+native-tier verdict. The observed failing symbol is a representative of the
+interface mismatch, not a special case in the repair. The existing source-
+results unit also passes with the actual frozen helper. Its final scalar
+source, matching native fixture and prepared BPF then pass real JIT export,
+linking and trusted-tier native/AOT execution in the matching minimal guest
+(ordinary verification returns `-22`). This control
+exercises the production `--native-entry` path but supplies no complete old-
+network export or full-rung boot claim. No configured source compilation is
+repeated. The initial local test invocation lacked pytest and supplies no
+unit credit; the explicit test environment passes. An initial local package
+invocation passed a missing source argument and is retained separately from
+the corrected actual-input result.
+
 ## Results
 
 | Check | Result | Raw output |
@@ -165,6 +190,10 @@ No configured source population or image is rebuilt for this pass integration.
 | Snapshot header repair | Fresh/completed-cache readers execute and retained patches survive | `results/rung1-minimal/volatile-snapshot-unit.log` |
 | Refreshed volatile-memory pass | Compiler flags, host semantics and BPF emission pass | `results/rung1-minimal/volatile-producer-unit.log` |
 | Refreshed memory pass in KVM | Declared volatile aggregate copy and ordinary moves match native | `results/rung1-minimal/volatile-producer-kvm` |
+| Old terminal packager interface | Positional usage error precedes verifier/JIT | `results/rung1-minimal/network-package-interface-repair/before-command.json`, `before.log` |
+| Refreshed terminal helper | Retained failing input packages/emits; existing source-results and reuse units pass | `results/rung1-minimal/network-package-interface-repair/package.log`, `codegen.log`, `unit-fixed.log`, `resume-unit.log` |
+| Original older network guest | Verified and trusted load both fail `EINVAL`; export remains unresolved | `results/rung1-minimal/network-package-interface-repair/kvm` |
+| Matching minimal guest interface control | Actual frozen helper, JIT/export/link and native/AOT scalar execution pass | `results/rung1-minimal/network-package-interface-repair/matched-kvm` |
 
 The refreshed producer also passes a real kernel startup control. Every
 captured non-LTO early PIC source module is compiled, packaged and JIT-exported

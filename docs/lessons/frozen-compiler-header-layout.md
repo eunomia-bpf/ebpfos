@@ -1480,3 +1480,12 @@ build before any function decision. The existing snapshot helper now retains
 the committed kernel include tree and repairs missing files in both source
 trees. A fresh/completed-cache C-reader unit preserves retained header patches;
 the repaired frozen pass then builds and passes real KVM memory comparisons.
+
+The October31 staged network handoff also retains a positional-only census
+binary after the current packager starts passing `--native-entry`. Refresh
+terminal tools without relabelling or repeating completed source compilation.
+The [compiler integration report](../../experiments/aot/a3d/rung1/compiler-snapshot/analysis.md)
+keeps the old usage failure, the passing actual-input package/emission and
+the later trusted-load `EINVAL` in the original older network guest separate.
+The matching minimal guest passes the real helper/JIT/link execution control;
+that cannot establish compatibility with the older guest.

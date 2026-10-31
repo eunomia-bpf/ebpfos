@@ -40,3 +40,8 @@ kernel snapshot unit after,pass: C readers compile/execute; missing headers repa
 volatile loop old pass,failed: large volatile intrinsic remains,results/rung1-minimal/volatile-producer-before-unit.log
 volatile loop refreshed pass,pass: LLVM flags host semantics and BPF emission controls,results/rung1-minimal/volatile-producer-unit.log
 volatile loop refreshed workspace KVM,pass: declared aggregate copy and ordinary moves match native memory/results,results/rung1-minimal/volatile-producer-kvm
+old terminal packager,failed: native-entry CLI rejected before verification,results/rung1-minimal/network-package-interface-repair/before.log
+refreshed retained-input package,pass: retained failing input packages and emits,results/rung1-minimal/network-package-interface-repair/package.log
+source-results and reuse units,pass: frozen helper native-entry and saved source post-stages,results/rung1-minimal/network-package-interface-repair/unit-fixed.log;results/rung1-minimal/network-package-interface-repair/resume-unit.log
+old network guest export,failed: verified and trusted load EINVAL before JIT export,results/rung1-minimal/network-package-interface-repair/kvm
+matching minimal interface KVM,pass: frozen helper packaging JIT/export/link/native-AOT scalar execution,results/rung1-minimal/network-package-interface-repair/matched-kvm
