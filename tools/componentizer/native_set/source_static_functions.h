@@ -89,9 +89,8 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
     if(found==matches.end() || found->second.size()!=1 || unresolved.count(*source))continue;
     const auto &actual=*found->second.begin();
     if(nativeEssentialName(function.getName())==actual || module.getNamedValue(actual))continue;
-    if(auto spelling=nativeImportName(module,actual,function.getFunctionType())) {
-      renameNativeImport(function,*spelling,actual);++changed;
-    }
+    auto spelling=nativeImportName(module,actual,function.getFunctionType());
+    renameNativeImport(function,spelling,actual);++changed;
   }
   return changed;
 }

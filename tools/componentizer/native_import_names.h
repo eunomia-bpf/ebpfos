@@ -58,7 +58,7 @@ inline llvm::StringRef nativeImportTarget(const llvm::GlobalValue &value) {
 // Use that ordinary relocation mechanism when the source image also retains
 // a compiled definition of the same function. Keep every original body and
 // reference intact; the verifier still checks the native prototype.
-inline std::optional<std::string> nativeImportName(llvm::Module &module,
+inline std::string nativeImportName(llvm::Module &module,
     llvm::StringRef name, llvm::FunctionType *type) {
   auto available=[&](llvm::StringRef candidate) {
     auto *value=module.getNamedValue(candidate);
@@ -132,9 +132,7 @@ inline bool finalizeNativeImportNames(llvm::Module &module) {
     if(nativeEssentialName(local)==actual)continue;
     if(local!=actual)continue;
     auto imported=nativeImportName(module,actual,function.getFunctionType());
-    if(!imported)
-      report_fatal_error(Twine("native import flavor unavailable for ")+actual);
-    renameNativeImport(function,*imported,actual);
+    renameNativeImport(function,imported,actual);
     changed=true;
   }
   return changed;

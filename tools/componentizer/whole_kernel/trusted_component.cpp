@@ -208,8 +208,7 @@ static int extractComponent(Module *source, const json::Object *component, Strin
   // shared import spelling so libbpf retains the entire actual symbol.
   for (auto &function:*module) if (function.isDeclaration() && function.getSection()==".ksyms") {
     auto name=ebpfos::nativeImportName(*module,function.getName(),function.getFunctionType());
-    if (!name) {errs()<<"unavailable native import spelling: "<<function.getName()<<'\n';return 1;}
-    if (*name!=function.getName()) ebpfos::renameNativeImport(function,*name);
+    if (name!=function.getName()) ebpfos::renameNativeImport(function,name);
   }
   // Native callback addresses keep their existing symbol relocations even
   // when Clang omitted declaration DI. Direct calls retain their typed imports.

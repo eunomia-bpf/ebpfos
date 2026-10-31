@@ -1,0 +1,12 @@
+{
+  "review": "REVIEW-006",
+  "question": "Remove impossible native import spelling failures without changing bindings or occupied symbols",
+  "kernel": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+  "guest": {
+    "cpus": 4,
+    "memory_mib": 2048
+  },
+  "inputs": "/workspaces/AUDIT-inputs/build/review006",
+  "raw": "results/review-006",
+  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest --confcutdir=tools/aot -q tools/aot/test_source_imports.py"
+}

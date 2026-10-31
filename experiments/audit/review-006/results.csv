@@ -1,0 +1,3 @@
+check,result,evidence
+source-import integration tests,14 passed,results/review-006/unit.log
+fresh packager in KVM with occupied names,passed; occupied values retained and free spelling selected,results/review-006/kvm.log
