@@ -1,0 +1,7 @@
+control,result,evidence
+Old inherited Core load context,ENOENT reproduced,results/autobind-l9/component-scopes-baseline-kvm
+Old cgroup target scope after load fix,ENOENT reproduced,results/autobind-l9/component-scopes-publication-before-kvm
+Shared provider and component unit controls,pass,results/autobind-l9/component-scopes-intake/passed-final-unit.log
+Mixed verified component; peer; rollback,pass,results/autobind-l9/component-scopes-passed-kvm/module_rules
+Pin reopen and rule-owned target lifetime,pass,results/autobind-l9/component-scopes-lifetime-kvm
+Source workqueue and storage regressions,pass,results/autobind-l9/component-scopes-passed-kvm

@@ -81,6 +81,47 @@ static struct rt_component_version *prepare_syscalls(const char *path,
  check("initializer_syscall_load",!rt_component_version_load(v,NULL,NULL));
  return v;
 }
+static void component_scopes(void)
+{
+ check("scoped_component_bpffs",!mount("bpf","/sys/fs/bpf","bpf",0,NULL));
+ const char *members[]={"__x64_sys_getpgid","v_ops_other","v_ops_step"};
+ struct rt_component_version *v=NULL;
+ check("scoped_component_open",!rt_component_version_open("/scoped.o",members,3,members,3,&v));
+ check("scoped_component_load",!rt_component_version_load(v,"/output/scoped-verifier","operations_entry_fixture"));
+ uint32_t providers[3];
+ for(size_t i=0;i<3;++i) {
+  struct bpf_prog_info info={};uint32_t size=sizeof(info);
+  check("scoped_component_info",!bpf_prog_get_info_by_fd(rt_component_version_program(v,i),&info,&size));
+  check("scoped_component_verified",info.tier==BPF_PROG_TIER_VERIFIED);
+  providers[i]=info.attach_btf_obj_id;
+ }
+ check("scoped_component_distinct_providers",providers[0]&&providers[1]&&providers[0]!=providers[1]&&providers[1]==providers[2]);
+ long original=syscall(SYS_getpgid,0);
+ check("scoped_component_pin",!rt_component_version_pin(v,"/sys/fs/bpf/scoped-component"));
+ for(unsigned reopened=0;reopened<2;++reopened) {
+  int link=rt_component_version_bind_cgroup(v,"/sys/fs/cgroup/first-module");
+  check(reopened?"scoped_reopened_bind":"scoped_component_bind",link>=0);
+  if(reopened) {
+   check("scoped_component_unpin",!rt_component_version_unpin(v,"/sys/fs/bpf/scoped-component"));
+   rt_component_version_close(v);v=NULL;errno=0;
+   check("scoped_component_module_retained",syscall(SYS_delete_module,"operations_entry_fixture",O_NONBLOCK)==-1&&errno==EWOULDBLOCK);
+  }
+  group("/sys/fs/cgroup/first-module/cgroup.procs");
+  check("scoped_component_selected",syscall(SYS_getpgid,0)==63001);
+  fflush(checks);pid_t peer=fork();check("scoped_component_peer",peer>=0);
+  if(!peer) {
+   group("/sys/fs/cgroup/peer-module/cgroup.procs");
+   check("scoped_component_peer_native",syscall(SYS_getpgid,0)==original);
+   fclose(checks);_exit(0);
+  }
+  int status;check("scoped_component_peer_exit",waitpid(peer,&status,0)==peer&&WIFEXITED(status)&&!WEXITSTATUS(status));
+  check("scoped_component_detach",!rt_component_link_detach(link));close(link);
+  check("scoped_component_restored",syscall(SYS_getpgid,0)==original);
+  group("/sys/fs/cgroup/cgroup.procs");
+  rt_component_version_close(v);v=NULL;
+  if(!reopened)check("scoped_component_reopen",!rt_component_version_reopen("/sys/fs/bpf/scoped-component",members,3,members,3,&v));
+ }
+}
 /* Exercise inherited storage through the same raw operations API used by
  * component maps. Program loading remains in the existing component loader. */
 static int inherited_syscall_table(struct rt_component_version *version,
@@ -530,6 +571,7 @@ int main(int argc,char **argv) {
    close(groups[m]);
   }
   check("mixed_rule_detach",!bpf_link_detach(mixed_link));close(mixed_link);
+  component_scopes();
   /* Neither empty cgroup is entered: this control checks cold module scope
    * and leases, without selecting the experimental Native entry pages. */
   int native=object();observe("unselected_native",native,37,49);close(native);

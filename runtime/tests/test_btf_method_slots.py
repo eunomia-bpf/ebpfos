@@ -379,3 +379,49 @@ int main(void) {
         '-I'+str(ROOT/'runtime/link'),'-I'+str(ROOT/'kernel/tools/lib'),
         '-I'+str(library.parent.parent/'uapi'),library,'-lelf','-lz','-lzstd','-o',binary],check=True)
     subprocess.run([binary],check=True)
+
+
+def test_source_load_retains_actual_btf_object_id(tmp_path):
+    header=(ROOT/'runtime/link/btf_slots.h').read_text()
+    start=header.index('static inline int rt_btf_source_load(')
+    helper=header[start:header.index('\n}\n',start)+3]
+    source=tmp_path/'source-provider.c'
+    source.write_text(r'''
+#include <assert.h>
+#include <errno.h>
+#include <stdint.h>
+#include <string.h>
+#include <bpf/bpf.h>
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+static unsigned requested,loads,released;
+static int fail;
+static int source_fd(__u32 id) {requested=id;return id==10?-ENOENT:id==7?80:81;}
+static int source_info(int fd,struct bpf_btf_info *info,__u32 *size) {
+ (void)size;info->kernel_btf=1;
+ strcpy((char *)(uintptr_t)info->name,fd==80?"vmlinux":"same_module_name");return 0;
+}
+static struct btf *source_types(__u32 id,struct btf *base) {
+ assert(id==9);++loads;return fail?(struct btf *)(intptr_t)-EIO:btf__new_empty_split(base);
+}
+static int release(int fd) {assert(fd==80||fd==81);++released;return 0;}
+#define bpf_btf_get_fd_by_id source_fd
+#define bpf_btf_get_info_by_fd source_info
+#define btf__load_from_kernel_by_id_split source_types
+#define close release
+'''+helper+r'''
+int main(void) {
+ struct btf *base=btf__new_empty(),*types=(void *)1;
+ assert(!rt_btf_source_load(7,base,&types)&&!types&&requested==7&&!loads&&released==1);
+ assert(rt_btf_source_load(9,base,&types)==81&&requested==9&&loads==1&&released==1);
+ assert(types&&btf__base_btf(types)==base);btf__free(types);
+ fail=1;assert(rt_btf_source_load(9,base,&types)==-EIO&&!types&&released==2);
+ assert(rt_btf_source_load(10,base,&types)==-ENOENT&&!types&&loads==2&&released==2);
+ btf__free(base);return 0;
+}
+''')
+    library=libbpf();binary=tmp_path/'source-provider'
+    subprocess.run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,
+        '-I'+str(ROOT/'kernel/tools/lib'),'-I'+str(library.parent.parent/'uapi'),
+        library,'-lelf','-lz','-lzstd','-o',binary],check=True)
+    subprocess.run([binary],check=True)

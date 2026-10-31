@@ -423,7 +423,7 @@ static int prepare_writes(struct rt_component_version *v,const char *module)
  }
  if(native!=base)btf__free(native);btf__free(base);return error;
 }
-static int prepare_tables(struct rt_component_version *v, const char *module);
+static int prepare_callables_and_tables(struct rt_component_version *v, const char *module);
 static int populate_tables(struct rt_component_version *v);
 static int prepare_callable_program(struct bpf_program *program,
  struct bpf_prog_load_opts *opts, long cookie)
@@ -454,7 +454,7 @@ int rt_component_version_load(struct rt_component_version *v, const char *logs, 
   }
   btf__free(base);free(target);if (error < 0) return error;
  }
- error = prepare_tables(v,module);if (error) return error;
+ error = prepare_callables_and_tables(v,module);if (error) return error;
  for (size_t i = 0; i < v->count; ++i) {
   if (!v->members[i].entry) continue;
   if (v->members[i].field_proto) {
@@ -558,6 +558,8 @@ static int create_link(struct rt_component_version *v, const char *module, int c
 {
  struct btf *base = btf__load_vmlinux_btf(), *types = NULL;
  uint32_t *targets = NULL;int btffd = 0, *programs = NULL, error;
+ struct bpf_kernel_rule_function *functions = NULL;
+ int *sources = NULL;
  error = libbpf_get_error(base);if (error) return error;
  btffd = rt_btf_source_open(module,base,&types);
  if (btffd < 0) {error = btffd;goto done;}
@@ -565,13 +567,33 @@ static int create_link(struct rt_component_version *v, const char *module, int c
  size_t count = objects ? 0 : target_count(v);
  targets = calloc(count ? count : 1,sizeof(*targets));if (!targets) {error = -ENOMEM;goto done;}
  error = entry_programs(v,&programs);if (error) goto done;
+ if (cgroup >= 0) {
+  functions = calloc(count ? count : 1,sizeof(*functions));
+  sources = calloc(v->count ? v->count : 1,sizeof(*sources));
+  if (!functions || !sources) {error = -ENOMEM;goto done;}
+ }
  size_t n = 0;
  for (size_t i = 0; i < v->count; ++i) if (!objects && v->members[i].entry&&!v->members[i].table_only) {
   struct member *member=&v->members[i];
-  for(size_t b=0;b<(member->binding_count?member->binding_count:1);++b) {
-   int target = btf__find_by_name_kind(types ? types : base,member->binding_count?member->bindings[b]:member->name,BTF_KIND_FUNC);
-   if (target < 0) {error = target;goto done;}targets[n++] = target;
+  struct btf *provider = NULL;
+  if (cgroup >= 0) {
+   /* Pins retain the program's actual load provider too. A shared prototype
+    * or a same-named Core function cannot supply a module target's identity. */
+   struct bpf_prog_info info = {};uint32_t size = sizeof(info);
+   error = bpf_prog_get_info_by_fd(member->fd,&info,&size);if (error) goto done;
+   sources[i] = rt_btf_source_load(info.attach_btf_obj_id,base,&provider);
+   if (sources[i] < 0) {error = sources[i];sources[i] = 0;goto done;}
   }
+  for(size_t b=0;b<(member->binding_count?member->binding_count:1);++b) {
+   int target = btf__find_by_name_kind(cgroup >= 0 ? (provider ? provider : base) : (types ? types : base),
+    member->binding_count?member->bindings[b]:member->name,BTF_KIND_FUNC);
+   if (target < 0) {error = target;btf__free(provider);goto done;}
+   targets[n] = target;
+   if (functions) functions[n] = (struct bpf_kernel_rule_function){
+    .btf_obj_fd=sources[i],.btf_id=target,.prog_fd=member->fd};
+   ++n;
+  }
+  btf__free(provider);
  }
  int *tables = NULL;
  if (v->table_count) {
@@ -583,13 +605,15 @@ static int create_link(struct rt_component_version *v, const char *module, int c
   .entry.operations_count = v->table_count,.entry.operations_fds = tables);
  if (cgroup >= 0) {
   struct bpf_kernel_rule_version version = {.function_count=count,
-   .function_btf_ids=(uintptr_t)targets,.function_prog_fds=(uintptr_t)programs,
+   .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,.function_btf_ids=(uintptr_t)functions,
    .operations_count=v->table_count,.operations_fds=(uintptr_t)tables};
   error = rt_cgroup_rule_create(cgroup, &version, 1, NULL, 0);
   if (error < 0) error = -errno;
  } else error = bpf_link_create(0,btffd,BPF_TRACE_ENTRY,&options);
  free(tables);
 done:
+ if (sources) for (size_t i = 0; i < v->count; ++i) if (sources[i] > 0) close(sources[i]);
+ free(sources);free(functions);
  if (btffd > 0) close(btffd);btf__free(types);btf__free(base);free(targets);free(programs);return error;
 }
 int rt_component_version_link(struct rt_component_version *v, const char *module)
@@ -742,14 +766,14 @@ int rt_component_version_add_table_storage(struct rt_component_version *v, const
  const char *const *fields, const char *const *members, size_t count)
 { return add_table(v,marker,name,section,offset,NULL,fields,members,count); }
 
-static int prepare_tables(struct rt_component_version *v, const char *module)
+static int prepare_callables_and_tables(struct rt_component_version *v, const char *module)
 {
  struct bpf_map *map;size_t maps = 0;
  bpf_object__for_each_map(map,v->object) if (bpf_map__type(map) == BPF_MAP_TYPE_OPERATIONS) ++maps;
  if (maps != v->table_count) return -ENOENT;
  bool callable = false;
  for (size_t i = 0; i < v->count; ++i)
-  callable |= v->members[i].entry && v->members[i].table_only && v->members[i].kind != 3;
+  callable |= v->members[i].entry && v->members[i].kind != 3;
  if (!maps && !callable) return 0;
  struct btf *base = btf__load_vmlinux_btf(), *types = NULL;
  int error = libbpf_get_error(base), source = -1;if (error) return error;
@@ -757,16 +781,19 @@ static int prepare_tables(struct rt_component_version *v, const char *module)
  struct btf *btf = types ? types : base;
  for (size_t i = 0; i < v->count; ++i) {
   struct member *member = &v->members[i];
-  if (!member->entry || !member->table_only || member->kind == 3) continue;
-  int id = rt_btf_callable_target(btf, bpf_object__btf(v->object), member->name);
+  if (!member->entry || member->kind == 3) continue;
+  int id = rt_btf_callable_target(btf, bpf_object__btf(v->object),
+   member->binding_count ? member->bindings[0] : member->name);
   if (id < 0) continue; /* The ordinary loader still decides an unresolved target. */
   const struct btf_type *function = btf__type_by_id(btf, id);
-  char *name = strdup(btf__name_by_offset(btf, function->name_off));
-  if (!name) {error = -ENOMEM;goto done;}
-  free(member->target);member->target = name;
+  if (member->table_only) {
+   char *name = strdup(btf__name_by_offset(btf, function->name_off));
+   if (!name) {error = -ENOMEM;goto done;}
+   free(member->target);member->target = name;
+  }
   if (source>0 && !rt_btf_callable_source(btf,source,id)) {
    /* Reuse the existing load-context handler for the actual Core FUNC,
-    * instead of qualifying that function under the table's module. */
+    * instead of qualifying that function under the supplied module. */
    member->field_proto=id;member->field_source=0;
   }
  }

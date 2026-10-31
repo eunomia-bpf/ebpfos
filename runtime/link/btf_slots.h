@@ -11,8 +11,26 @@
 #include <string.h>
 #include "../../kernel/kernel/ebpfos/function_layout.h"
 
-/* Open the actual kernel BTF object for a Native image. The caller owns
- * the returned FD and split types, and keeps base alive until types are freed. */
+/* Keep the actual BTF object identity, including after programs are pinned.
+ * The caller owns the returned FD/types and keeps base alive until they free. */
+static inline int rt_btf_source_load(uint32_t id, struct btf *base, struct btf **out)
+{
+ *out = NULL;
+ int fd = bpf_btf_get_fd_by_id(id);if (fd < 0) return fd;
+ char name[256] = {};uint32_t size = sizeof(struct bpf_btf_info);
+ struct bpf_btf_info info = {.name=(uintptr_t)name,.name_len=sizeof(name)};
+ int error = bpf_btf_get_info_by_fd(fd,&info,&size);
+ if (error) {close(fd);return error;}
+ /* Classify the opened object; never find a replacement module by name. */
+ if (info.kernel_btf && !strcmp(name,"vmlinux")) {close(fd);return 0;}
+ *out = btf__load_from_kernel_by_id_split(id,base);
+ error = libbpf_get_error(*out);
+ if (error) {*out = NULL;close(fd);return error;}
+ return fd;
+}
+
+/* Find a Native image by name for the original load. Later publication can
+ * reuse its actual object ID instead of looking up the name again. */
 static inline int rt_btf_source_open(const char *module, struct btf *base, struct btf **out)
 {
  *out = NULL;if (!module) return 0;
@@ -23,9 +41,7 @@ static inline int rt_btf_source_open(const char *module, struct btf *base, struc
   info.name = (uintptr_t)name;info.name_len = sizeof(name);
   int match = !bpf_btf_get_info_by_fd(fd,&info,&size) && info.kernel_btf && !strcmp(name,module);
   if (match) {
-   *out = btf__load_from_kernel_by_id_split(id,base);
-   int error = libbpf_get_error(*out);if (error) {*out = NULL;close(fd);return error;}
-   return fd;
+   close(fd);return rt_btf_source_load(id,base,out);
   }
   close(fd);
  }

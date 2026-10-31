@@ -67,7 +67,9 @@ def test_generated_operations(request,tmp_path,mode):
         for path in (inputs/'image').iterdir():
             if path.is_file():files['image/'+path.name]=path
     if mode=='objects':files['bpftool']=inputs/'bpftool'
-    if mode=='module_rules':files['peer-fixture.ko']=inputs/'peer-fixture.ko'
+    if mode=='module_rules':
+        files['peer-fixture.ko']=inputs/'peer-fixture.ko'
+        files['scoped.o']=inputs/'scoped.o'
     if mode in ('image','dynamic','bindings','callbacks','contexts','prototypes','unions','nulls'):
         files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko','image-link':inputs/'image-link'}
         for directory in (['image','bad-image','conflict-image'] if mode in ('image','callbacks','contexts','prototypes','unions','nulls') else ['image','missing-target-image','bad-target-image'] if mode=='bindings' else ['image']):
@@ -257,7 +259,10 @@ exit "$module_rc"
                 'same_native_address_conflicts','source_module_retained','module_rule_detach',
                 'same_programs_reused','module_wrong_export_rejected','mixed_scopes_in_one_set','mixed_rule_detach',
                 'legacy_does_not_guess_module','legacy_vmlinux_root','legacy_root_detach',
-                'unselected_native'} <= {c['check'] for c in checks}
+                'unselected_native','scoped_component_verified','scoped_component_distinct_providers',
+                'scoped_component_bind','scoped_reopened_bind','scoped_component_peer_native',
+                'scoped_component_restored','scoped_component_unpin',
+                'scoped_component_module_retained'} <= {c['check'] for c in checks}
         return
     if mode in ('contexts','prototypes','unions','nulls'):
         expected=json.loads((inputs/'contexts.json').read_text())
