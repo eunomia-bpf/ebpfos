@@ -1275,6 +1275,13 @@ Recorded 2026-10-30.
 
 Recorded 2026-10-30. Builds stay in the ebpfos-dev Workspace on will.
 
+> 按函数列出的原因来驱动：每小时把最大的一类原因交给对应的 lane，按通用规则修，修完马上重测。为啥会有原因? 不是统一修掉? 卡在组件加载时程序上下文不对（5,757 个），其次是返回值的调用约定（约 800 个）。 这个是不是要改内核里面 jit 的 linker, 和 llvm, 以及一部分 verifier? 总之就是修改call 的问题吧? 这些不要再 measure 了, 直接去修, 不要给别的指令?
+
+Recorded 2026-10-31.
+- VERIFIER now has one task: fix the call boundary once, across LLVM, the JIT, the loader and linker, and the verifier. That covers the program context and the return ABI.
+- It proves the fix with focused tests and does not wait for a measurement.
+- AGENTS.md work-rule step 3 no longer gates fixes on a MEASURE report.
+
 > Correction to my earlier message: AGENTS.md says "Keep one build directory under /workspaces/<lane>-inputs"; I wrongly asked for one per rung. /workspaces grew from 66% to 87% since 18:30 UTC and node will is below its trim threshold. Compile and verify the rungs one after another in one build directory under /workspaces/measure-inputs: as soon as a rung's compile-and-verify numbers and per-definition rows are published, delete that rung's build outputs (keep its receipts, inventory and the small CSVs that the analysis cites), then start the next rung. Do that cleanup for the rungs already finished now, and say in your reply how much space you freed. Never delete uncited results.
 
 Recorded 2026-10-31. This corrects MEASURE's earlier per-rung build request. The storage cleanup retains raw results; the working measurement-module change adds sequential preparation and retirement and awaits required KVM validation.

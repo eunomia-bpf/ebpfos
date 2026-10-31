@@ -25,8 +25,8 @@ version. [Program tiers](staged-plan.md#program-tiers) apply to the members.
 The BPF object packaging and entry link are defined once in
 [linking.md](linking.md).
 
-Users can list components, load a version, link or unlink it, bind it globally
-or to a cgroup or newly created object, update it atomically, and migrate its
+Users can list components, load a version, link or unlink it, select it with a
+binding rule (global, per cgroup, per object and so on), update it atomically, and migrate its
 owned layouts. A transaction covers its entry points and table bindings. A
 new version of a shared member republishes every component holding it in one L1 transaction.
 Its closure must be complete or bound to declared native code; co-running
@@ -41,5 +41,5 @@ process or object uses these same entry points. Each caller holding an inline
 copy carries its own private member.
 
 Every function compiled to eBPF must be dyn-linkable through its component.
-Report functions compiled to eBPF first, then verified, trusted and native;
-report component coverage through its entry points.
+Coverage is the six numbers of [measurement.md](../measurement.md); live-replaceable
+counts replacement through component entry points.

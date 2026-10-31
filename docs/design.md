@@ -23,13 +23,13 @@ the property, the hard part, and the decision that answers it.
 |---|---|---|---|
 | P1 | **All code is eBPF** (except KOperations) | Assembly, privileged instructions, hardware entry, context switch; the verifier and JIT themselves | Inline and file assembly is lifted per instruction (LLVM MC); instructions with no eBPF meaning are KOperations, one per opcode; entry, switch and the verifier/JIT are compiled like everything else |
 | P2 | **Automatic** | Kernel C was not written for a verifier | Only generic compiler rules keyed by IR, BTF and kernel idioms; no per-function cases, no hand or AI rewriting, no generator scripts on the product path |
-| P3 | **Statically verified** | Kernel idioms the verifier cannot follow (locks, allocation and ownership, lists and container-of, per-CPU, RCU, user copies, tagged pointers, unbounded loops, field writes) | Each idiom is lowered to a form the verifier checks (the stock verifier plus one generic, upstreamable rule for typed pointer stores; see Verification), with a written soundness argument and pilots (`docs/idioms/`); no runtime checks as a path to admission; verifier limits unchanged |
+| P3 | **Statically verified** | Kernel idioms the verifier cannot follow (locks, allocation and ownership, lists and container-of, per-CPU, RCU, user copies, tagged pointers, unbounded loops, field writes) | Each idiom is lowered to a form the verifier checks (the stock verifier plus one generic, upstreamable rule for typed pointer stores; see Verification), with a written soundness argument and pilots (`docs/idioms/`); no runtime checks as a path to admission; verifier limits raised only where the whole image needs it |
 | P4 | **Semantically equal to the Linux it came from** | Lifted instruction semantics, idiom lowerings, the memory model (atomics, barriers, RCU ordering) | Every lowering preserves the source's observable behavior and ordering; differential tests compare against the same Linux built natively, run separately as an oracle |
 | P5 | **Components: discovered, composed, safely replaceable at run time** | Shared types across components, live state, many versions, calls and waits in flight, references to old code, switching the components the switch itself uses | Components by field ownership and ops tables; linking by BTF type and type version; the switching rules in "Safety" (verified before switch, abstract state preserved, whole-call epochs, rebound entries, restartable waits, rollback) |
-| P6 | **Performance close to native** (see Performance) | Cross-component calls, lost cross-component inlining, verification and load time at kernel scale, memory | Calls inside a component are direct BPF calls; calls across components are bound at publication to direct calls; inlining and linking happen inside components; verification is per component and cached by content |
+| P6 | **Performance close to native** (see Performance) | Cross-component calls, lost cross-component inlining, verification and load time at kernel scale, memory | Calls inside a component are direct BPF calls; calls across components are bound at publication to direct calls; inlining and linking happen inside components; verification is per function and cached by content |
 | P7 | **Correct execution contexts** | SMP, preemption, interrupts, softirq, NMI, sleeping rules | Each entry is typed with its context; the verifier's existing context rules (sleepable versus not, IRQ and RCU state, lock state) apply; a component's allowed operations follow from its context type |
 | P8 | **Hardware and bootstrap** | Boot, exception/interrupt/syscall entry, page tables, MMIO, DMA; verifying the verifier | The image is built ahead of time from eBPF and boots running it; entries are KOperations plus compiled code; page-table and device accesses are typed fields and KOperations; the verifier and JIT are themselves compiled components |
-| P9 | **Whole-kernel scale** | Thousands of functions, tens of thousands of types, build and verification cost | One whole-program LTO build; per-function compilation units, per-component verification, content-addressed caching; failures clustered and fixed once in the compiler |
+| P9 | **Whole-kernel scale** | Thousands of functions, tens of thousands of types, build and verification cost | One whole-program LTO build; per-function compilation units, per-function verification, content-addressed caching; failures clustered and fixed once in the compiler |
 | P10 | **Per-process kernels** | Objects shared between processes, interrupts and kernel threads, layouts of shared types, two implementations running interleaved on the same objects | Kernel views resolved late, by rule, at task entries, object operations and deferred work; three levels of difference, each with its correctness condition (see "Per-process kernels") |
 
 ## Architecture
@@ -58,17 +58,18 @@ All of this is compiler code (LLVM passes in C++, libbpf's C API for BTF).
 
 ### Components, data and versions
 
-- **Safety units are the function and the type.** A function (together with
-  the functions that inlined it) is the unit of compilation, verification and
-  replacement, as kernel livepatch replaces functions. A function's write
-  authority is exactly the set of fields its own source writes, computed from
-  the IR; nothing else may be written by it. A type is the unit of data
+- **Safety units are the function and the type.** A function is the unit of
+  compilation and verification; the unit of replacement is its component, the
+  function with its private inline, `noinstr` and unpatchable members
+  ([components.md](design/components.md)). A function's baseline write authority
+  is the set of fields its own source writes, computed from the IR; option F
+  widens it to the type level ([verifier-scope.md](design/verifier-scope.md)). A type is the unit of data
   versioning: the functions that read or write a type's layout are computed
   from the IR, not chosen.
 - **Components are named groups of functions, not safety boundaries.** They
-  are formed from what Linux declares (ops-table implementations, exported
-  symbols, syscalls, Kconfig features and their build objects) and refined by
-  measured call frequency, so that hot call edges stay inside a group. They
+  are formed automatically: each patchable function with its private members
+  is one minimal component, and a shared member selects every holder in one
+  transaction ([components.md](design/components.md)). They
   name what is loaded, linked and replaced together (one filesystem, one
   scheduler class, one driver, one protocol). A poor grouping costs
   performance or convenience only; verification, write authority and
@@ -93,11 +94,9 @@ All of this is compiler code (LLVM passes in C++, libbpf's C API for BTF).
   as target set every function stored into `T.f`: initializers, stores
   found in the IR, and registrations recorded in the effect ledger. Every
   target is verified against the BTF prototype of `T.f`. The call compiles
-  to a dispatch over that set, which is a bound direct call when the set has
-  one member; publishing a component that stores a new function into `T.f`
-  republishes the dispatch together with it. Pointers whose stored values
-  cannot be traced to a field are resolved by the same analysis on the
-  value flow, and a call whose target set is not closed is not admitted.
+  to BPF `callx`: the verifier types it by the BTF prototype of `T.f` at load
+  time and the JIT emits the native indirect call, so the target set need not
+  be closed ([compilation.md](design/compilation.md)).
 - **Data stays where it is, in one memory, typed by BTF.** Code accesses
   objects through typed pointers; nothing is copied per call.
 - **Versions.** A type's version is the hash of its BTF layout. At any epoch,
@@ -113,8 +112,9 @@ All of this is compiler code (LLVM passes in C++, libbpf's C API for BTF).
 
 ### Verification
 
-The stock verifier, extended by two generic rules (typed pointer stores, and
-kfunc-style argument contracts for compiled global functions), checks every
+The stock verifier, extended by generic, upstreamable rules (typed pointer stores,
+kfunc-style argument contracts for compiled global functions, and the later rules in
+[design/changes.md](design/changes.md)), checks every
 program. Admission comes only from static
 proof: type information the compiler loses is carried or recovered from BTF,
 and each kernel idiom has a lowering whose soundness is argued in
@@ -154,8 +154,9 @@ pointer extent and another register.
 ### Execution
 
 Entries are typed by context (task, softirq, hard interrupt, NMI, boot) and
-whether they may sleep. Loops without a provable bound run as bounded steps
-that the runtime re-enters on the same CPU until they finish. Machine
+whether they may sleep. Loops are proven to terminate from source progress
+contracts (option E, [verifier-scope.md](design/verifier-scope.md)); nothing is
+inserted into a loop. Machine
 operations (interrupt state, control registers, TLB, cache, timers, port and
 MMIO access, atomics without an eBPF form) are KOperations.
 
@@ -165,8 +166,9 @@ The upstream verifier and JIT run at build time on every component of the
 configured kernel. The JIT emits relocatable machine code, which is linked
 into the image in place of the native function bodies, with each function's
 tier recorded. The machine boots that image, so the eBPF-compiled code runs
-from the first C function; only assembly entry code and KOperations stay
-native. After boot the same verifier and JIT, themselves compiled components,
+from the first C function; in the end state only assembly entry code and KOperations stay
+native, and in the staged plan so do functions the LLVM BPF backend or the JIT cannot
+emit ([staged-plan.md](design/staged-plan.md)). After boot the same verifier and JIT, themselves compiled components,
 admit new versions. There is no separate loader or handoff.
 
 ## Safety
@@ -177,8 +179,8 @@ runs. Four properties, all established before a component runs:
 
 1. **Memory safety.** Every access stays within a known type and bounds; the
    verifier (stock plus the typed-store rule) proves it per function.
-2. **Termination.** Every loop is proven to finish; loops without a provable
-   bound run as bounded steps the runtime re-enters.
+2. **Termination.** Every loop is proven to finish from source progress
+   contracts (option E); nothing is inserted into a loop.
 3. **Component boundaries.** A component writes only the fields its
    component owns; it calls other components only through their typed,
    declared exports.
@@ -253,9 +255,10 @@ and their answers are:
 - **Inlining.** LTO inlines freely inside a component; partitioning keeps hot
   call edges inside components, so the inlining lost at component boundaries
   is on infrequent paths.
-- **Verifier-shaped code.** Null checks and index bounds the verifier needs
-  are emitted only where the source does not already establish them;
-  resumable steps re-enter only after many iterations.
+- **Verifier-shaped code.** Nothing is inserted for the verifier: null checks
+  and bounds come from the source or from verifier facts (BTF tags and
+  contracts), and loops terminate by source progress contracts (option E;
+  [staged-plan.md](design/staged-plan.md) excludes inserted guards and loop budgets).
 
 Measured on the same workloads as the native kernel: per-function cycles,
 syscall latency and throughput, and BusyBox and benchmark run time.
@@ -266,15 +269,15 @@ Different processes can run different kernels inside one running system. A
 **kernel view** is a set of component versions. Views are bound to no task, cgroup or object.
 A binding rule, a verified eBPF program, chooses the view of each logical
 operation from its context. The choice is resolved late: once per binding
-point and rule epoch, at first use, and then cached in the pointer Linux
-already dispatches through ([linking.md](design/linking.md)). A rule change
+point and rule epoch, at first use, and then cached in the view's kernel mapping (the default) or in
+the pointer Linux already dispatches through ([linking.md](design/linking.md)). A rule change
 advances its epoch. Each task or object switches at its next quiescent point,
 while every other keeps its own.
 
 Binding happens at two places, both already present in Linux:
 
 - **Task entries.** System call, page fault and other entries from user mode
-  dispatch through the current task's view: each view has its own entry
+  dispatch through the view the binding rule selects for the operation: each view has its own entry
   table, as Linux already dispatches system calls through a table. Inside
   the kernel, calls between components are the direct calls bound when that
   view was published. Components that do not differ between views are the
@@ -285,10 +288,10 @@ Binding happens at two places, both already present in Linux:
   reaches the object, through an inherited or passed descriptor, runs the
   object's own implementation.
 
-Contexts without a task view (hard and soft interrupts, kernel threads) run
-the default view, except that a registered callback (timer, work item, wait
-entry, notifier) runs the version that registered it, as recorded in the
-effect ledger.
+Contexts without a task (hard and soft interrupts, kernel threads) take the
+view their binding rule selects, and queued or registered work (timer, work
+item, wait entry, notifier) inherits the decision of the operation that queued
+it ([linking.md](design/linking.md)).
 
 Views may differ at three levels, each with the condition that makes it
 correct:
@@ -317,11 +320,11 @@ correct:
    both implementations keep the same layout, lock protocol and invariants
    under interleaving.
 
-Write authority is unchanged: every function writes exactly the fields its
-source writes, in every view.
+Write authority is the same in every view: the fields the function's source
+writes, widened to the type level by option F ([verifier-scope.md](design/verifier-scope.md)).
 
-**Cost.** Switching tasks changes one view pointer, with no page-table switch
-and no TLB flush; an entry costs one table lookup, as in Linux; memory grows
+**Cost.** Switching tasks switches the view's kernel mapping, the default
+([linking.md](design/linking.md)); an entry costs one table lookup, as in Linux; memory grows
 by the code of the components that differ.
 
 **Use: application-specific kernels.** A program runs with kernel paths
@@ -337,10 +340,9 @@ and changes them per process at run time.
 ## Measurement and testing
 
 - **Target:** the minimal kernel that runs BusyBox, entirely as eBPF.
-- **Whole-image batch (the working loop, P9):** every function of the image
-  is compiled and verified on its own by the stock verifier against the BTF
-  prototypes of its callees, in one table over the whole image, updated after
-  every compiler change. Content-addressed compilation and stock verdicts
+- **Whole-image batch (the working loop, P9):** the measurement command compiles
+  and verifies every function of each configured image and reports it per
+  stage, in one table over the whole image ([measurement.md](measurement.md)). Content-addressed compilation and stock verdicts
   reuse unchanged units and loaded closures; canonical input changes require
   a full rerun. Failures are clustered by cause and fixed once in the compiler,
   largest cluster first; a rule is accepted by the increase in
@@ -356,11 +358,8 @@ and changes them per process at run time.
   variants running at the same time in two kernel views, one process using
   the specialized variant for the objects it creates while other processes
   use the Linux code, with that one process's view changed at run time.
-- **Headline, two levels:** the share of the image's functions admitted on
-  their own (the gradient), and the share whose entire call closure is
-  compiled and admitted with no external native dependency (closure-complete,
-  the conjunction over the closure); then whether that kernel boots and runs
-  BusyBox as eBPF.
+- **Headline:** the six numbers of [measurement.md](measurement.md), for each
+  configuration rung.
 - **Closure tests:** a component and its full callee closure, compiled and
   admitted, exercised in KVM by an eBPF test driver against inputs built
   through the component's own exports, and compared with native Linux run
@@ -382,7 +381,7 @@ behind routes; per-call copy-in with staged writeback; runtime-checked
 fallback to native; arena compatibility tiers; Python or regular-expression
 generators; post-codegen rewriting of BPF objects.
 
-Later dated decisions in [design/changes.md](design/changes.md) keep these routes removed. Two related things are part of the current design in a different form: callers call a native function directly across the native boundary ([compilation.md](design/compilation.md)), and compiled bodies are linked in place into a running kernel through the entry-replacement link ([linking.md](design/linking.md)), which is the runtime path of [measurement.md](measurement.md).
+Later dated decisions in [design/changes.md](design/changes.md) keep these routes removed. Two related things are part of the current staged plan, not of the end state, in a different form: callers call a native function directly across the native boundary ([compilation.md](design/compilation.md)), and compiled bodies are linked in place into a running kernel through the entry-replacement link ([linking.md](design/linking.md)), which is the runtime path of [measurement.md](measurement.md).
 
 ## Prior systems
 
@@ -394,7 +393,8 @@ replaceable components.
 
 ## Design documents (2026-10-28)
 
-The text above is the original 2026-10-12 end-state design, preserved verbatim.
+The text above is the 2026-10-12 end-state design. Sentences that later approved
+changes affect are edited in place, as recorded in [design/changes.md](design/changes.md).
 For current staged decisions, start at [design/README.md](design/README.md).
 Later dated entries in [design/changes.md](design/changes.md) control where
 they differ from this baseline. Current work is in
