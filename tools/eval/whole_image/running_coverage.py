@@ -29,10 +29,10 @@ def proof(text):
 
 def owner(stage, cause=''):
     if stage == 'verifier' or cause == 'native_variadic_abi' or (stage == 'measurement' and cause.endswith('kernel_fault')):
-        return 'U/VERIFY2/VERIFY3'
+        return 'VERIFIER'
     if stage == 'compiler':
-        return 'P/COMPILE2'
-    return 'WK/EXTRACT/NOREFUSE/AOTALL'
+        return 'COMPILER'
+    return 'IMAGE'
 
 
 def refusal_cause(record):

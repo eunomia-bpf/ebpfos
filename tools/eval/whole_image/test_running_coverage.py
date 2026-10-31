@@ -105,8 +105,8 @@ def test_compiler_deadline_is_not_a_lowering_decision_and_kernel_fault_goes_to_v
     failure = refusal_cause(dict(reason='compiler refused component', returncode=124,
                                  logs=str(tmp_path/'missing')))
     assert failure['stage'] == 'measurement'
-    assert owner(failure['stage'], failure['cause']) == 'WK/EXTRACT/NOREFUSE/AOTALL'
-    assert owner('measurement', 'verified_load_kernel_fault') == 'U/VERIFY2/VERIFY3'
+    assert owner(failure['stage'], failure['cause']) == 'IMAGE'
+    assert owner('measurement', 'verified_load_kernel_fault') == 'VERIFIER'
 
 
 def test_native_load_statistics_do_not_invent_a_stack_failure(tmp_path):
@@ -157,4 +157,4 @@ def test_saved_component_varargs_failure_uses_the_current_diagnostic_class(tmp_p
     (tmp_path/'per-function.jsonl.gz').write_bytes(gzip.compress((json.dumps(row)+'\n').encode()))
     actual, = component_rows(tmp_path)
     assert actual['causes'][0]['cause'] == 'native_variadic_abi'
-    assert owner(actual['causes'][0]['stage'], actual['causes'][0]['cause']) == 'U/VERIFY2/VERIFY3'
+    assert owner(actual['causes'][0]['stage'], actual['causes'][0]['cause']) == 'VERIFIER'

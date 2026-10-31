@@ -1,0 +1,4 @@
+check,result,evidence
+existing attribution fixture tests,11 passed,results/audit-007/unit.log
+current ownership in real KVM,passed,results/audit-007/kvm.log
+selected schedule summaries,historical coverage copies removed; original reports retained,docs/implementation.md
