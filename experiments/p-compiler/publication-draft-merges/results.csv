@@ -5,3 +5,4 @@ real Git integration in KVM,pass,results/asm/publication-draft-merge-kvm-retry,S
 actual role-table conflict,refused then resolved,results/asm/module-extraction-isolation-role-resolution.log,Preserve incoming TEST/AOTDEMO roles and pending UNITS/AUDIT removals; other drafts uncommitted.
 initial baseline Python,setup failure,results/asm/publication-draft-merge-before.log,System Python lacks pytest; no integration controls executed.
 initial guest Python,setup failure,results/asm/publication-draft-merge-kvm.log,Wrong Python executable; guest boots but no Git controls execute.
+published test workspace retirement,retired,results/asm/compiler-publication-workspace-retirement.json,"Generated scratch only; configuration, producers and all raw retained; no new execution claim."

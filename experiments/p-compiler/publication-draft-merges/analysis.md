@@ -85,3 +85,9 @@ while preserving staged and unstaged drafts separately. Real conflicts still
 stop without changing the checkout. Focused host controls and the same real
 Git operations in KVM pass, and explicit resolution of the actual role-table
 conflict allows the pending compiler change to proceed toward publication.
+
+After publication, the completed generated KVM work/staging directories were
+retired. Recorded commands recreate them; producers, configuration, canonical
+inputs and all raw results remain. The receipt is
+`results/asm/compiler-publication-workspace-retirement.json`. This changes no
+code or execution verdict and needs no additional guest run.

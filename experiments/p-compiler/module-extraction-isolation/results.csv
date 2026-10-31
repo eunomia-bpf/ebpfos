@@ -6,3 +6,4 @@ later source module BPF execution,pass,results/asm/module-extraction-isolation-k
 original queue BPF execution,pass,results/asm/module-extraction-isolation-kvm/queue,Existing queue mode passes normal BPF verification and deterministic arithmetic checks in real KVM.
 initial host selection,no execution,results/asm/module-extraction-isolation-unit.log,--guest deselected host-only tests.
 normal host global setup,setup failure,results/asm/module-extraction-isolation-unit-retry.log,Unrelated shared link_units.cpp compilation error before selected tests; focused --noconftest retry passes.
+published test workspace retirement,retired,results/asm/compiler-publication-workspace-retirement.json,"Generated scratch only; configuration, producers and all raw retained; no new execution claim."

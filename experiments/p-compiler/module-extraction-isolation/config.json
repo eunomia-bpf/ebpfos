@@ -26,5 +26,6 @@
   "guest": "Real KVM, host CPU,4vCPU,1024MiB; existing BusyBox initramfs.",
   "raw": "results/asm/module-extraction-isolation-*",
   "initial_attempts": "--guest deselected the host-only tests; normal host setup then failed compiling unrelated shared link_units.cpp (compilationUnit name shadowing). The focused --noconftest invocation avoids unrelated global setup, uses normal pytest tmp_path/monkeypatch fixtures, and passes. All initial logs retained.",
-  "limits": "No memory-pressure test, SIGKILL/OOM attribution, interrupted-rung retry, population replay, coverage result, complete-image result or successful final manifest for incomplete source input. Parent/controller exceptions and cancellations remain outside this child-exit deferral."
+  "limits": "No memory-pressure test, SIGKILL/OOM attribution, interrupted-rung retry, population replay, coverage result, complete-image result or successful final manifest for incomplete source input. Parent/controller exceptions and cancellations remain outside this child-exit deferral.",
+  "artifact_retirement": "After report/extract publication, generated KVM work/staging directories were retired. Recorded commands recreate them. Producers, setup/config JSON, canonical kernel/runtime and all raw results remain. Receipt: results/asm/compiler-publication-workspace-retirement.json."
 }

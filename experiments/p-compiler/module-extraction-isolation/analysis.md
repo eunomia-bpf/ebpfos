@@ -87,3 +87,9 @@ reaching compilation. Focused host controls preserve the first error and
 cache/completion semantics, and the later module's real compiled programs
 pass normal verification and execution in KVM. The source set still fails
 honestly until all of its extraction inputs complete successfully.
+
+After publication, the completed generated KVM work/staging directories were
+retired. Recorded commands recreate them; producers, configuration, canonical
+inputs and all raw results remain. The receipt is
+`results/asm/compiler-publication-workspace-retirement.json`. This changes no
+code or execution verdict and needs no additional guest run.
