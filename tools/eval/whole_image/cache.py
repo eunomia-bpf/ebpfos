@@ -215,7 +215,7 @@ def collect(root, *, trees=(), max_bytes=MAX_CACHE_BYTES, legacy_runs=()):
             if activity: activity.close()
 
 
-from publication import digest as content
+from tools.eval.whole_image.publication import digest as content
 
 
 def key(recipe):

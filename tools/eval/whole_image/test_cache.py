@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 import tarfile
 import shutil
+import subprocess
 import sys
 from types import SimpleNamespace
 import unittest
@@ -18,6 +19,12 @@ import run
 
 
 class Caching(unittest.TestCase):
+    def test_package_import_does_not_need_flat_source_path(self):
+        root = Path(__file__).resolve().parents[3]
+        subprocess.run([sys.executable, '-c',
+            "from tools.eval.whole_image.cache import key; assert key({'object': 'input'})"],
+            cwd=root, env={'PYTHONPATH': str(root)}, check=True)
+
     def setUp(self):
         publication=patch('evidence.publish')
         publication.start();self.addCleanup(publication.stop)
