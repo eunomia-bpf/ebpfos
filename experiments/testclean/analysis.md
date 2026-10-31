@@ -371,3 +371,21 @@ insertion failure remains recorded; because the successful setup changes
 both fixture state and encoder, this rerun does not isolate its exact cause.
 Verification is again passing for these bounded controls. Per-rung source
 compile/boot and approved unit-test deletion remain unfinished.
+
+
+COMPILER's published register-entry preservation change (`2ceb0948a2`,
+follow-up baseline `c4072088c5`) passes six affected host checks in 1.03
+seconds and the existing KVM check in 23.93 seconds (`20261031T221854Z`).
+Both batch and standalone lifter controls retain the full original register
+entry before projecting the C-callable view. The packaging control uses
+current source; lifter controls use the producer's declared prepared tools.
+
+The matching SECTION native #280 guest records actual upstream JIT errno 95
+for the original register entry, which remains native in place. The trusted
+compiled C caller/view exports, links and executes with output matching the
+native C/assembly oracle, including the retained original assembly call.
+This establishes source preservation and the compiled call-view behavior;
+it does not establish JIT emission of the original register convention or
+complete any source-rung check. Raw export verdicts and both executions are
+retained under `results/test-20261031T221854Z/register-entry/`. No new unit
+item, test tool, coverage report or full-suite run was added.
