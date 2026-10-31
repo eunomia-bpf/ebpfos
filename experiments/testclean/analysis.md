@@ -9,7 +9,7 @@ file. The initial function-check pass has the failures below. Host-test
 deletion remains pending coordinator approval of `TESTCLEAN-KEEP` in
 `/workspaces/.agent-state/ebpfos-lanes/TEST/review/approved.txt`. The proposed
 `keep.csv` and `candidates.csv` are in that same review directory. The
-269-test keep proposal is not an achieved reduction.
+270-test keep proposal is not an achieved reduction.
 
 **Setup.** The existing `make kvm-test` selects `function_check` tests. No
 measurement command runs and no kernel coverage totals are reported. The
@@ -73,7 +73,7 @@ threshold, confidence interval or general speed claim.
 | Current pre-deletion collection | 2,466 selected | 557 existing cases | 3,023 | No full run by TESTCLEAN. Collection itself took 29.61 seconds. |
 | Standing TEST pre-cleanup run, October 31 19:21 UTC | 2,464 selected | 557 discovered | 3,021 | 2,546.83 seconds (42 minutes 26.83 seconds); Make exit 2, nine pytest failures; no lit failures. |
 | Post-repair pre-cleanup run, October 31 20:40 UTC | 2,468 selected | 557 discovered | 3,025 | 1,635.77 seconds (27 minutes 15.77 seconds); Make exit 2, two pytest failures; no lit failures. |
-| Proposed keep set | 205 | 64 | 269 | Pending deletion and the central full run; no speedup claimed. |
+| Proposed keep set | 206 | 64 | 270 | Pending deletion and the central full run; no speedup claimed. |
 | After cleanup | Pending approval | Pending approval | Pending approval | Not run. |
 
 The saved baseline's pytest work took 1416.69 seconds and lit took 1107.85
@@ -584,3 +584,20 @@ premises, not proof of its complete functional behavior, implicit execution
 context or lifetime. Field-only live variadic tails remain trusted. The
 failed pre-repair provider draft at `20261031T224034Z` and the successful
 committed-baseline rerun at `20261031T224507Z` remain separate evidence.
+
+
+The current KEEP proposal retains one more existing unit check for
+`971c43b24e`'s Native provider footprint rule:
+`test_native_provider_memory_contracts`. Its private-cell positives and
+unsafe-access/escape negatives protect a producer fact used by the normally
+verified Native-symbol calls. The check already passes in the running full
+suite, and VERIFIER's focused run records it passing in 5.14 seconds.
+This retains an existing test; no new test item is created.
+
+The proposal is now 206 pytest items plus 64 lit cases, total 270. The earlier
+269-item collection remains historical evidence; its items are unchanged,
+with the newly retained node selected and passing in the current full run.
+The review copy matches `keep.csv`, and the candidate remains the single
+`TESTCLEAN-KEEP` row. Approval is still empty, so actual tests and the
+pre-cleanup suite are unchanged. No whole-suite verdict is claimed while that
+run is active.
