@@ -3,6 +3,9 @@ from contextlib import contextmanager
 import fcntl
 import hashlib
 import json
+import os
+import shutil
+import tempfile
 from pathlib import Path
 import subprocess
 import time
@@ -95,18 +98,72 @@ def published(root, paths, revision='origin/main'):
     return True
 
 
+def integrate_remote(root, revision='origin/main'):
+    """Integrate fetched commits through Git's worktree-aware tree update.
+
+    A copied index preserves staged changes and its cached file information.
+    read-tree -m -u updates clean files and leaves unrelated drafts intact;
+    overlapping dirty files receive Git's normal refusal instead of losing
+    data or becoming silently stale after a ref-only merge.
+    """
+    from tools.eval.whole_image.owned_rows import _git
+    root = Path(root)
+    head = _git(root, 'rev-parse', 'HEAD').decode().strip()
+    remote = _git(root, 'rev-parse', revision).decode().strip()
+    def ancestor(first, second):
+        result = subprocess.run(['git', 'merge-base', '--is-ancestor', first, second],
+                                cwd=root, capture_output=True)
+        if result.returncode not in (0, 1):
+            raise RuntimeError(result.stderr.decode(errors='replace'))
+        return result.returncode == 0
+    if ancestor(remote, head):
+        return head
+    if ancestor(head, remote):
+        tree = _git(root, 'rev-parse', remote + '^{tree}').decode().strip()
+        commit = remote
+    else:
+        tree = _git(root, 'merge-tree', '--write-tree', head, remote).decode().splitlines()[0]
+        subject = _git(root, 'log', '-1', '--format=%s', head).decode().strip()
+        lane = subject.partition(':')[0] if ':' in subject else 'AUDIT'
+        commit = _git(root, 'commit-tree', tree, '-p', head, '-p', remote,
+                      data=(lane + ': integrate upstream preserving shared edits\n').encode()).decode().strip()
+    gitdir = Path(_git(root, 'rev-parse', '--absolute-git-dir').decode().strip())
+    index_ready(root, gitdir=gitdir)
+    lock = gitdir / 'index.lock'
+    descriptor = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    os.close(descriptor)
+    temporary = None
+    try:
+        descriptor, name = tempfile.mkstemp(prefix='integrate-index-', dir=gitdir)
+        os.close(descriptor)
+        temporary = Path(name)
+        shutil.copy2(gitdir / 'index', temporary)
+        if _git(root, 'rev-parse', 'HEAD').decode().strip() != head:
+            raise RuntimeError('HEAD changed during upstream integration; retry from its new state')
+        _git(root, 'read-tree', '-m', '-u', head, tree, index=temporary)
+        _git(root, 'update-ref', '-m', 'integrate upstream with worktree refresh', 'HEAD', commit, head)
+        os.replace(temporary, gitdir / 'index')
+        temporary = None
+        return commit
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+            temporary.with_name(temporary.name + '.lock').unlink(missing_ok=True)
+        lock.unlink(missing_ok=True)
+
+
 def _push(root, path, state, now):
     receipt = state['committed']
     try:
         git(root, 'pull', '--rebase', 'origin', 'main')
     except RuntimeError as error:
-        # A shared dirty checkout cannot rebase. A checked fast-forward push
-        # still preserves those edits when upstream is already included.
+        # A shared dirty checkout cannot rebase. Integrate through a
+        # worktree-aware tree update rather than moving only refs/index.
         if not any(text in str(error).lower() for text in (
                 'you have unstaged changes', 'your index contains uncommitted changes')):
             raise
         git(root, 'fetch', 'origin')
-        git(root, 'merge-base', '--is-ancestor', 'origin/main', 'HEAD')
+        integrate_remote(root)
     original = receipt['commit']
     if subprocess.run(['git', 'merge-base', '--is-ancestor', original, 'HEAD'],
                       cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:

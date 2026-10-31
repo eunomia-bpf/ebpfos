@@ -1,0 +1,18 @@
+{
+  "audit": "AUDIT-011",
+  "question": "Refresh unchanged working files while integrating coordinator commits without losing pending edits",
+  "offending_lane_command": {
+    "session": "01a18b4e-9cff-74c1-88fc-616a0d6e89df",
+    "timestamp": "2026-10-31T04:24:53.178Z",
+    "evidence": "results/audit-011/offending-command.txt"
+  },
+  "implementation": "tools/eval/whole_image/publication.py:integrate_remote; dirty-pull fallback in _push",
+  "tests": "tools/eval/whole_image/test_publication.py:UpstreamIntegration",
+  "kernel": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+  "python_runtime": "/workspaces/v-inputs/component-epoch-20261028/python-runtime.tar.gz",
+  "guest": {
+    "cpus": 4,
+    "memory_mib": 2048
+  },
+  "raw": "results/audit-011"
+}

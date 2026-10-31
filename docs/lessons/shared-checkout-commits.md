@@ -1,5 +1,7 @@
 # Concurrent Git operations needed explicit-path commits and retries
 
+The [October31 AUDIT-011 repair](../../experiments/audit/audit-011/analysis.md) identifies a later lane merge that moved HEAD and replaced its index but deliberately left working files unchanged. Coordinator commits created with a private index did not touch the checkout; the later lane integration left clean rule/design files at old versions. The existing publication path now refreshes clean files with Git's worktree-aware tree update while preserving staged and unstaged drafts. Fast-forward, divergent-history and real dirty-overlap controls pass on the host and with actual Git in KVM. Existing dirty files remain with their owners; the repair does not guess which old draft is stale.
+
 P C4 repeats the shared-file trap: kernel commit `c2fe0b523` includes pending
 record-return edits from `btf.c` and `verifier.c` before their companion headers
 and precision tracking were committed. Preserve the committed code and complete

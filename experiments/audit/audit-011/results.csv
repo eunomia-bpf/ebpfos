@@ -1,0 +1,5 @@
+check,result,evidence
+recorded lane integration command,identified ref/index-only update with working_files_changed=False,results/audit-011/offending-command.txt
+publication tests,7 passed,results/audit-011/unit-final.log
+focused integration tests,3 passed,results/audit-011/focused.log
+same integration controls with real Git in KVM,3 passed,results/audit-011/kvm.log

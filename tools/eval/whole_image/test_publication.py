@@ -91,3 +91,62 @@ class Publication(unittest.TestCase):
         self.assertTrue(publication.flush(self.root,now=self.previous+1801))
         self.assertEqual(self.count(),2)
         self.assertTrue(publication.published(self.root,{'initial':None}))
+
+
+class UpstreamIntegration(unittest.TestCase):
+    """Coordinator-style commits never modify this fixture's checkout."""
+    setUp = Publication.setUp
+    tearDown = Publication.tearDown
+    command = Publication.command
+    write = Publication.write
+    def upstream(self, path, data):
+        import os
+        from tools.eval.whole_image.owned_rows import _git
+        parent=self.command('rev-parse','origin/main').decode().strip()
+        with tempfile.TemporaryDirectory() as folder:
+            index=Path(folder)/'index'
+            _git(self.root,'read-tree',parent,index=index)
+            blob=_git(self.root,'hash-object','-w','--stdin',data=data.encode()).decode().strip()
+            _git(self.root,'update-index','--add','--cacheinfo','100644,'+blob+','+path,index=index)
+            tree=_git(self.root,'write-tree',index=index).decode().strip()
+            commit=_git(self.root,'commit-tree',tree,'-p',parent,data=b'Coordinator update\n').decode().strip()
+        self.command('push','origin',commit+':main')
+        self.command('fetch','origin')
+        return commit
+
+    def test_refresh_clean_files_preserve_staged_and_unstaged_drafts(self):
+        remote=self.upstream('initial','coordinator version')
+        self.write('pending','staged version');self.command('add','--','pending')
+        self.write('pending','unstaged draft')
+        before=self.command('diff','--cached','--binary')
+        commit=publication.integrate_remote(self.root)
+        self.assertEqual(commit,remote)
+        self.assertEqual((self.root/'initial').read_text(),'coordinator version')
+        self.assertEqual((self.root/'pending').read_text(),'unstaged draft')
+        self.assertEqual(self.command('show',':pending'),b'staged version')
+        self.assertEqual(self.command('diff','--cached','--binary'),before)
+        self.assertEqual(self.command('rev-parse','HEAD').decode().strip(),remote)
+
+    def test_diverged_main_refreshes_clean_files_and_retains_local_commit(self):
+        self.write('local','local');self.command('add','--','local');self.command('commit','-m','AUDIT: local step')
+        local=self.command('rev-parse','HEAD').decode().strip()
+        remote=self.upstream('initial','new shared rules')
+        self.write('draft','pending');self.command('add','--','draft')
+        self.write('draft','pending work')
+        merged=publication.integrate_remote(self.root)
+        self.assertEqual(self.command('rev-parse',merged+'^1').decode().strip(),local)
+        self.assertEqual(self.command('rev-parse',merged+'^2').decode().strip(),remote)
+        self.assertEqual((self.root/'initial').read_text(),'new shared rules')
+        self.assertEqual((self.root/'draft').read_text(),'pending work')
+        self.assertEqual(self.command('show',':draft'),b'pending')
+        self.assertEqual((self.root/'local').read_text(),'local')
+
+    def test_overlapping_draft_gets_git_conflict_without_ref_or_index_movement(self):
+        remote=self.upstream('initial','upstream change')
+        old=self.command('rev-parse','HEAD')
+        self.write('initial','foreign draft')
+        before=self.command('ls-files','--stage')
+        with self.assertRaises(RuntimeError):publication.integrate_remote(self.root)
+        self.assertEqual(self.command('rev-parse','HEAD'),old)
+        self.assertEqual(self.command('ls-files','--stage'),before)
+        self.assertEqual((self.root/'initial').read_text(),'foreign draft')

@@ -9,4 +9,8 @@ AUDIT-007,delivered,AUDIT,430f4300e7,experiments/audit/2026-10-31/audit-007/anal
 AUDIT-008,reserved-area handoff; not repaired by AUDIT,SECTION,review/approved.txt,Retained-initcall interpretation and section placement
 AUDIT-009,assigned; no duplicate change,UNITS,review/rejected.csv,Reuse durable source inputs through existing unit compiler
 AUDIT-010,owner handoff; not repaired by AUDIT,LINK,review/approved.txt,Default mapping integration with actual paging/PCID constraints
-AUDIT-011,blocked: integration source unidentified,coordinator/AUDIT,results/audit-closeout/integration-evidence.log,Source location requested; no destructive Git workaround or speculative gate added
+AUDIT-011,delivered,AUDIT,worktree-aware integration in shared publication module,experiments/audit/audit-011/analysis.md
+REVIEW-006,delivered,AUDIT,3a2ea8c344,experiments/audit/review-006/analysis.md
+REVIEW-007,delivered,AUDIT,06a10f54ee,experiments/audit/review-007/analysis.md
+REVIEW-010,delivered,AUDIT,6728977455,experiments/audit/review-010/analysis.md
+REVIEW-008,withdrawn; no change,coordinator,operator message; OM1/review/rejected.csv,Finished experiment inventory remains unchanged

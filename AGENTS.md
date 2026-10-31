@@ -26,7 +26,10 @@ problem. Merge records of the same problem while preserving their content.
 - `main` only, no branches or worktrees. Many agents share this checkout:
   stage explicit paths (never blanket `git add`), never stash, reset or
   overwrite another agent's uncommitted work, and commit+push each verified
-  step. Before pushing, run `git pull --rebase`. If `.git/index.lock` is older
+  step. Before pushing, run `git pull --rebase`. If shared edits prevent rebase,
+  fetch and use `tools.eval.whole_image.publication.integrate_remote` to
+  refresh clean files while preserving staged and unstaged edits. Never
+  integrate upstream by moving only HEAD and the index. If `.git/index.lock` is older
   than 10 minutes and no Git process is running, remove it and continue;
   never wait on a stale lock.
 - The `kernel` submodule (`eunomia-bpf/ebpfos-linux`) is pinned; push a kernel
