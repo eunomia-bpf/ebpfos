@@ -2,5 +2,7 @@ check,verdict,seconds,evidence
 baseline-source-switch,expected-return-obligations-differ,3.97,results/verifier-f8-switch-edges/before.log
 production-source-build,pass,,results/verifier-f8-switch-edges/build-source-final.log
 production-effects-build,pass,,results/verifier-f8-switch-edges/build-effects-final.log
-final-focused-unit,pass,29.80,results/verifier-f8-switch-edges/unit.log
-final-focused-kvm-metadata,pass,38.36,results/verifier-f8-switch-edges/kvm.log
+initial-focused-unit,pass,29.80,results/verifier-f8-switch-edges/unit.log
+initial-focused-kvm-metadata,pass,38.36,results/verifier-f8-switch-edges/kvm.log
+final-direct-selector-unit,pass,35.03,results/verifier-f8-switch-edges/unit-selector.log
+final-direct-selector-kvm-metadata,pass,19.51,results/verifier-f8-switch-edges/kvm-selector.log

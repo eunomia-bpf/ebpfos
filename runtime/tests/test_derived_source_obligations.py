@@ -1587,7 +1587,7 @@ void switch_range_restore(void) { unsigned long flags=saved_off() & 512; switch(
 void switch_partial_bits(void) { unsigned long flags=saved_off() & 512; flags |= loop_condition & 1; switch(flags) { case 512 ... 513: asm volatile("sti" ::: "memory"); break; case 0 ... 1: break; default: break; } }
 void switch_signed_restore(void) { unsigned long flags=saved_off(); long value=(flags & 512) ? -1L : 0L; switch(value) { case -2 ... -1: asm volatile("sti" ::: "memory"); break; default: break; } }
 void switch_unsigned_case(void) { unsigned long flags=saved_off(); unsigned long value=(flags & 512) ? -1UL : 0UL; switch(value) { case -1: asm volatile("sti" ::: "memory"); break; default: break; } }
-void switch_selector_once(void) { unsigned count=0; unsigned long flags=gnu_counted(&count,saved_off()); switch(flags) { case 512: if(count==1) asm volatile("sti" ::: "memory"); break; default: break; } }
+void switch_selector_once(void) { unsigned count=0; unsigned long flags=saved_off(); switch(gnu_counted(&count,flags)) { case 512: if(count==1) asm volatile("sti" ::: "memory"); break; default: break; } }
 void switch_unknown(void) { unsigned long flags=saved_off() & 1024; switch(flags) { case 1024: asm volatile("sti" ::: "memory"); break; default: break; } }
 void switch_full_unknown(void) { unsigned long flags=saved_off(); switch(flags) { case 512: asm volatile("sti" ::: "memory"); break; default: break; } }
 void switch_narrowed(void) { unsigned char flags=saved_off() & 512; switch(flags) { case 1: asm volatile("sti" ::: "memory"); break; default: break; } lockdep_assert_irqs_enabled(); }
