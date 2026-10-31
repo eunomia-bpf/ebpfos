@@ -1,0 +1,30 @@
+# Paper milestones
+
+A result goes into the paper only when it meets every criterion below (operator, 2026-10-31: "这套标准和里程碑可以, 写进去"). Each milestone has a card. Fill in the card's evidence when the milestone is reached; until then its status says what is missing.
+
+## Criteria for a paper claim
+
+1. **One source of numbers.** The numbers are the six numbers of [measurement.md](measurement.md), from the one measurement command, for a named kernel commit and configuration rung. No hand-picked subset of functions is used.
+2. **Real runs.** The result comes from a real KVM run in which BusyBox and the evaluation workloads produce the same output as native Linux of the same configuration.
+3. **Reproducible.** The code, configuration and measurement recipe are committed, and the inputs live in persistent directories, not `/var/tmp`. Raw results are retained, with `analysis.md` and a small CSV.
+4. **Tiers kept apart.** Verified, trusted and native are reported separately. A safety claim covers only the verified tier; trusted code is claimed only as running as eBPF.
+5. **Limits stated.** What is not covered, and each native cause, is listed.
+
+## Milestones
+
+| # | Milestone | Paper claim | Evidence required | Status |
+|---|---|---|---|---|
+| M1 | Rung 1, the minimal BusyBox kernel: the AOT image boots, every compiled definition runs as eBPF, and outputs match native | "Linux boots running eBPF" | The rung-1 six numbers; TEST function check (B) passing; the KVM run id | Open: rung-1 compile is complete (20,579 of 20,579), but the full AOT image is not built yet |
+| M2 | Rung 1: the verified share reaches the threshold | The size of the verified tier, which carries the safety claim | Six numbers with verified separate from trusted; verifier logs for trusted functions | Open. The operator sets the threshold; the proposal is at least half of running definitions |
+| M3 | Rungs 2 to 4 (network, filesystems, containers) boot with matching outputs | Real subsystems are covered | Per-rung six numbers; checks (A) and (B) per rung | Open: rung-2 compile is complete (28,299 of 28,299) |
+| M4 | On the AOT image: live replacement, and different versions per container over shared data | Live evolution and per-scope versions | Live-replaceable count; switch and rollback times; the per-scope KVM check | Mechanism shown on the startup and full-configuration AOT images (LIVEAOT, AOTDEMO); counts on a complete rung are open |
+| M5 | Performance against native: microbenchmarks, application workloads, and view-switch cost | Performance close to native | Timed runs on the same hardware and inputs; PCID-capable host for view switching | Open: one baseline pair recorded |
+| M6 | The full configuration (rung 6) boots | Whole-kernel coverage (stretch) | Rung-6 six numbers and KVM run | Open: the full-configuration AOT link boots, but its bodies are not yet compiled in |
+| M7 | The formal results map to the implementation | Formal guarantees | For each theorem F1 to F6, the mechanism and code it covers | Proofs exist; the mapping is open |
+
+## Card template
+
+For each milestone, when reached:
+- **Claim:** the exact sentence for the paper.
+- **Evidence:** commit, configuration, measurement CSV, KVM run id and analysis path.
+- **Limits:** what it does not show.
