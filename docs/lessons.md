@@ -49,7 +49,7 @@ One section per trap or learned fact; related records share a topic file. Read a
 
 ## Compilation and lifting
 
-- [Original register entries and C views](lessons/register-entry-result-projection.md) — Keep the unprojected entry before discarding C-view identities, constants or unused operands.
+- [Original register entries and C views](lessons/register-entry-result-projection.md) — Project C-callable views while retaining the assembly-file native boundary; an IR-shape difference alone is not an unsafe emission.
 
 - [Pahole patch context](lessons/pahole-patch-context.md) — Line-only insertions moved after earlier patches; source context preserves their actual insertion sites.
 - [Relocatable storage coordinates](lessons/dwarf-elf-storage-coordinates.md) — DWFL addresses need their section base removed before matching ET_REL symbol offsets.

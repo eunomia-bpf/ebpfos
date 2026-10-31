@@ -1,10 +1,15 @@
-control,result,raw,scope
-original-body-baseline,expected failure,results/asm/register-entry-preservation-original-body-before.log,Old plugin loses the full original result/input; negative host witness
-batch-controls,pass,results/asm/register-entry-preservation-unit-final.log,Existing controls; renamed C-callable views and full original entries
-full-entry-assertion,pass,results/asm/register-entry-preservation-original-body-unit.log,Current full-entry assertion after baseline comparison
-standalone-controls,pass,results/asm/register-entry-preservation-lifter-controls.log,"Host diagnostics, including real source/oracle controls; not KVM evidence"
-aot-package,pass,results/asm/register-entry-preservation-package-unit.log,Existing packaging and idempotence behavior
-old-exporter-kvm,setup mismatch,results/asm/register-entry-preservation-kvm.log,Older detached exporter treats expected JIT refusal as fatal
-matching-export-kvm,pass,results/asm/register-entry-preservation-kvm-checked/register-entry/export/run/objects/objects.csv.gz,Trusted C caller/view; original entry actual JIT errno 95 remains
-linked-execution-kvm,pass,results/asm/register-entry-preservation-kvm-checked/register-entry/execution/run/,Native and linked JIT caller compare all fixture bytes and returns
-superseded-staging,retired,results/asm/register-entry-preservation-staging-retirement.json,"After report/extract publication; final fixture, pinned tools and all raw results retained"
+control,result,raw,scope,revision
+original-body-baseline,expected failure,results/asm/register-entry-preservation-original-body-before.log,Historical full-signature assertion detects C-view projection; no unsafe original-entry emission was reproduced,2ceb0948a2
+batch-controls,pass,results/asm/register-entry-preservation-unit-final.log,Existing controls; renamed C-callable views and full original entries,2ceb0948a2
+full-entry-assertion,pass,results/asm/register-entry-preservation-original-body-unit.log,Current full-entry assertion after baseline comparison,2ceb0948a2
+standalone-controls,pass,results/asm/register-entry-preservation-lifter-controls.log,"Host diagnostics, including real source/oracle controls; not KVM evidence",2ceb0948a2
+aot-package,pass,results/asm/register-entry-preservation-package-unit.log,Existing packaging and idempotence behavior,2ceb0948a2
+old-exporter-kvm,setup mismatch,results/asm/register-entry-preservation-kvm.log,Older detached exporter treats expected JIT refusal as fatal,2ceb0948a2
+matching-export-kvm,pass,results/asm/register-entry-preservation-kvm-checked/register-entry/export/run/objects/objects.csv.gz,Trusted C caller/view; original entry actual JIT errno 95 remains,2ceb0948a2
+linked-execution-kvm,pass,results/asm/register-entry-preservation-kvm-checked/register-entry/execution/run/,Native and linked JIT caller compare all fixture bytes and returns,2ceb0948a2
+superseded-staging,retired,results/asm/register-entry-preservation-staging-retirement.json,"After report/extract publication; final fixture, pinned tools and all raw results retained",c4072088c5
+native-boundary-batch,pass,results/asm/register-entry-native-boundary-batch-unit.log,Existing C-view projection and binding controls,native-boundary-correction
+native-boundary-standalone,pass,results/asm/register-entry-native-boundary-lifter-unit.log,Existing standalone lifter controls; host diagnostics,native-boundary-correction
+native-boundary-package,pass,results/asm/register-entry-native-boundary-package-unit.log,Existing entry/view packaging and idempotence,native-boundary-correction
+native-boundary-kvm,pass,results/asm/register-entry-native-boundary-kvm/register-entry/,Original register entry actual JIT errno 95; trusted caller/view export and finite linked execution match native,native-boundary-correction
+preservation-input-retirement,retired,results/asm/register-entry-native-boundary-retirement.json,After published report/extract; final native-boundary inputs and all raw results retained,native-boundary-correction

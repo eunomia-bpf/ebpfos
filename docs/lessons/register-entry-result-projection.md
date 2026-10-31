@@ -1,29 +1,36 @@
-# A projected C view lost the original register entry
+# C-view projection is separate from the native assembly entry
 
-The [source-preservation PoC](../../experiments/p-compiler/register-entry-preservation/analysis.md)
-retains the October 31 negative control: batch projection changes an assembly
-entry returning both a scalar and its unchanged RSP input into a scalar-only
-function. Creating an original-entry clone later in AOT packaging copies that
-already reduced function; its argument and result registers cannot be inferred
-from the remaining C prototype.
+The [October 31 fixture](../../experiments/p-compiler/register-entry-preservation/analysis.md)
+exposed two different questions. Projecting unchanged stack outputs and
+constant results gives a smaller C-callable view. Emitting the original
+assembly register entry would require its original convention and machine
+state. The frozen [compilation design](../design/compilation.md) keeps functions
+written in assembly source files native, so that second question is outside
+the current implementation target.
 
-The existing shared assembly result module now creates the C-callable clone
-before projection. Both batch and standalone lifters keep the original entry's
-full translated body and explicit input/output register locations. Only the
-callable view receives result/argument projection. Existing source calls bind
-the view directly, without a forwarding call.
+`2ceb0948a2` preserved an extra unprojected IR entry before C-view projection.
+Its full-signature negative assertion and focused KVM runs were real, but
+classifying the expected projection as a remaining original-entry compiler
+problem was incorrect. The actual JIT export refused the original register
+entry throughout; no unsafe original-entry emission was reproduced. The
+unnecessary copies and unused register-location attributes have been removed.
 
-Focused original-body, batch, standalone and AOT packaging controls pass.
-The existing real KVM RCX-copy fixture exports and executes the trusted C
-caller/view, matching the native C/assembly oracle. The actual original-entry
-JIT export still refuses with errno 95 and keeps that function native in place.
-This is source preservation, not completed original-convention JIT emission.
-Register locations alone do not prove clobbers, flags, frame or caller-context
-requirements. The analysis and CSV retain the raw failures and final guest.
+The existing production batch path now supplies the shared KVM fixture.
+Its C view projects the RCX count's proved zero result to void; the caller
+and view export as trusted and execute correctly after the normal original-
+object link. The original RCX-convention assembly entry retains the actual
+JIT errno 95 and stays native in place. Focused batch, standalone, packaging
+and real KVM controls pass. These results establish the finite fixture's
+behavior, not whole-image equivalence or a translated original assembly entry.
 
-An initial KVM setup used the older detached exporter without `jit_error` in
-its CSV. It returned failure for the expected JIT refusal. The existing SECTION
-exporter records that decision correctly; changing the consumer did not turn
-the original entry into an exported body. Keep transport failure distinct from
-a genuine compiler/JIT body decision, and check the preserved original type
-before testing a later calling-convention implementation.
+An earlier setup used an old detached exporter without `jit_error` in its
+CSV and treated the expected refusal as fatal. The canonical prepared SECTION
+exporter records it correctly. Changing that consumer did not change the
+underlying JIT decision. Raw output, the superseded source-preservation step,
+its correction and artifact retirement are retained in the analysis/CSV.
+
+Before extending a backend for a reported class, check that the design makes
+that construct a translation target. An IR-shape difference alone is not an
+unsafe-emission counterexample when the real JIT correctly retains the native
+entry. Keep a C-view test and an original-entry test explicit about which
+contract actually executes.

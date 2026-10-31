@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "asm_file_binding.h"
-#include "asm_register_results.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/Support/JSON.h"
@@ -93,12 +92,6 @@ int main(int argc,char **argv) {
       auto *prototype=function->getSubprogram()?function->getSubprogram()->getType():nullptr;
       success=liftObjectFunction(*function,object,*symbol,abi,decoder,failure,features?&*features:nullptr);
       if (success) {
-        auto *entry=function;
-        function=registerCallView(*entry,abi);
-        if (function!=entry) {
-          debugInfo(*entry,object,*symbol,prototype);
-          if (noInline) entry->addFnAttr(Attribute::NoInline);
-        }
         debugInfo(*function,object,*symbol,prototype);
         // Measurement may retain real subprogram bodies for stock function
         // records; normal product compilation is free to inline them.

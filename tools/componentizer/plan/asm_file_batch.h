@@ -798,12 +798,6 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
                   opcode.starts_with("POPF") || opcode.starts_with("IRET") ||
                   opcode=="STAC" || opcode=="CLAC";
             })) binding.function->addFnAttr("ebpfos.asm.preserves-ac");
-        auto *entry=binding.function;
-        binding.function=registerCallView(*entry,binding.abi);
-        if (binding.function!=entry) {
-          debugInfo(*entry,*object,symbol,binding.prototype);
-          result.definitions.push_back(entry);
-        }
         if (binding.created && llvm::any_of(binding.calls,[&](CallInst *call) {
               return index.protectedCalls.count(call);
             })) discardUnobservedRegisterResults(*binding.function,binding.calls);

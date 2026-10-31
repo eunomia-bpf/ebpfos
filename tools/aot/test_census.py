@@ -251,10 +251,9 @@ section_register_copy:
                     EBPFOS_ASM_FILES_FEATURES=str(features), EBPFOS_ASM_FILES_IMAGE='none',
                     EBPFOS_ASM_FILES_REPORT=str(folder/'lifting.json')))
     lifted_ir = subprocess.check_output(['llvm-dis-18', lifted, '-o', '-'], text=True)
-    assert 'define i64 @section_register_copy(ptr' in lifted_ir
-    assert 'define void @__ebpfos_asm_view_section_register_copy(ptr' in lifted_ir
-    assert '"ebpfos.asm.input-registers"="RDI,RSI,RCX"' in lifted_ir
-    assert '"ebpfos.asm.output-registers"="RCX"' in lifted_ir
+    # This is a C-callable view with its proved constant result projected
+    # away. The original file-assembly entry stays native at export/link.
+    assert 'define void @section_register_copy(ptr' in lifted_ir
     subprocess.run(['pahole', '-J', native], check=True)
     compiled, prepared = folder/'compiled', folder/'prepared-registers'
     rows = compile_source([lifted], compiler, native, compiled, jobs=1)

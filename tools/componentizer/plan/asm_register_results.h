@@ -9,29 +9,6 @@
 #include "koperation_result.h"
 
 namespace asm_lifter {
-// Result projection describes a C-callable view, not the assembly entry.
-// Keep the entry before dropping identities, constants or unused operands;
-// its original register contract cannot be recovered from the reduced type.
-inline Function *registerCallView(Function &entry,const FunctionRegisterABI &abi) {
-  if (!entry.hasFnAttribute("ebpfos.asm.register-abi")) return &entry;
-  ValueToValueMapTy mapping;
-  auto *view=CloneFunction(&entry,mapping);
-  view->setName("__ebpfos_asm_view_"+entry.getName());
-  entry.replaceAllUsesWith(view);
-  entry.addFnAttr("ebpfos.asm.native-entry");
-  auto registers=[](const std::vector<std::string> &names) {
-    std::string result;
-    for (unsigned i=0;i<names.size();++i) {
-      if (i) result+=',';
-      result+=names[i];
-    }
-    return result;
-  };
-  entry.addFnAttr("ebpfos.asm.input-registers",registers(abi.inputs));
-  entry.addFnAttr("ebpfos.asm.output-registers",registers(abi.outputs));
-  return view;
-}
-
 inline bool isStackRegisterIntrinsic(Value *value,Intrinsic::ID kind) {
   auto *call=dyn_cast_or_null<CallInst>(value);
   if (!call || call->getIntrinsicID()!=kind || call->arg_empty()) return false;

@@ -322,11 +322,7 @@ safe_msr:
         self.assertEqual(records[0]['rebound_single_call_sites'],1)
         ir=subprocess.check_output(['llvm-dis-18',self.work/'lifted.bc','-o','-'],text=True)
         self.assertNotIn('asm sideeffect',ir)
-        self.assertIn('call { i64, i64 } @__ebpfos_asm_view_fixed',ir)
-        self.assertIn('define { i64, i64 } @fixed(i64',ir)
-        self.assertIn('"ebpfos.asm.native-entry"',ir)
-        self.assertIn('"ebpfos.asm.input-registers"="RDI,RSP"',ir)
-        self.assertIn('"ebpfos.asm.output-registers"="RAX,RSP"',ir)
+        self.assertIn('call { i64, i64 } @fixed',ir)
         subprocess.run(['clang-18','-O2','-shared','-fPIC',self.work/'lifted.bc','-o',self.work/'bound.so'],check=True,capture_output=True)
         class Results(ctypes.Structure):_fields_=[('value',ctypes.c_uint64),('sp',ctypes.c_uint64)]
         library=ctypes.CDLL(str(self.work/'bound.so'))

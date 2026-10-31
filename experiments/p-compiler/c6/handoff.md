@@ -339,15 +339,14 @@ conventions. Those functions remain native as a whole. Broader workload and
 verification acceptance remain with MEASURE; minimal-rung evidence is separate.
 
 
-The original register-entry class now has a source-preservation step in the
-existing lifters. Both retain the unprojected original body and its input/output
-register names before creating the C view; batch result projection applies
-only to that view. The original entry is tagged at this point, so the existing
-packager keeps its actual identity rather than cloning a projected prototype.
-Focused batch/standalone and packaging controls pass. The existing real KVM
-register-copy control passes source preparation, trusted caller/view export
-and linked native/JIT comparison; original-entry export still returns the real
-upstream JIT errno 95 and keeps the original function native. No new call or
-runtime check. Complete original register-entry JIT emission remains open;
-register names alone do not supply clobber, flag, frame or caller-context
-obligations. [PoC](../register-entry-preservation/analysis.md).
+The source-preservation step in `2ceb0948a2` is superseded: compilation.md
+explicitly keeps functions written in assembly source files native. The extra
+unprojected IR copies and unused register-location attributes have been removed
+from both shared lifters. Existing C-view projection and AOT entry/view handling
+remain. The production-batch register-copy fixture passes focused batch,
+standalone and packaging controls plus real KVM export/link/execution. Its
+original RCX-convention entry keeps the actual upstream JIT errno 95 and stays
+native in place; the trusted C caller/view match native fixture memory and
+results. This native entry is not a JIT follow-up item. Continue with actual
+inline-assembly or other backend failure classes within the current design.
+[PoC and historical limits](../register-entry-preservation/analysis.md).
