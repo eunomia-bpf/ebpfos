@@ -1,6 +1,15 @@
 # Native call ABIs exceeded BPF registers and return forms
 
 
+
+Native 128-bit integers carry two scalar argument/result words, just as the
+native ABI plan records. Imported and callx result typing must use that plan
+rather than assuming every C integer fits R0. Keep high-word initialization
+and scalar checks; the shared result checker already handles them. The
+[call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+retains real KVM baseline rejections and verified native/component/callx
+execution with both halves contributing to the result.
+
 GNU empty records retain logical BTF parameters/results but have native
 NO_CLASS storage. Do not initialize an argument register merely because a
 logical parameter exists, or invent R0 after an empty result. Reuse the

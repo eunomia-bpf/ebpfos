@@ -42,6 +42,10 @@ static word expected(unsigned kind,word x)
  if(kind==3)return x*3+(x+1)*5+(x+2)*7+(x+3)*11+(x+4)*13+(x+5)*17+(x+6)*19+(x+7)*23;
  if(kind==5)return x*3+(x+1)*5+(x+2)*7;
  if(kind==7)return (x*3+7)*19+(x*5+11)*23;
+ if(kind==16) {
+  abi_u128 a=((abi_u128)(x+1)<<64)|x,b=((abi_u128)(x+3)<<64)|(x+2),v=a^(b<<7)^(b>>61);
+  return (word)v*19+(word)(v>>64)*23;
+ }
  if(kind==14||kind==15)return x*7+11;
  if(kind==8)return x*7+11;
  if(kind==9)return x;
@@ -149,8 +153,8 @@ int main(int argc,char **argv)
  if(libbpf_get_error(base))return 4;
  btf *native=btf__parse_split("/sys/kernel/btf/p_native_stack",base);
  if(libbpf_get_error(native))return 5;
- const char *roots[]={"scalar7","scalar10","byval24","byval_rollback","result24","pairarg16","result9","result16","result_void","alignment","result_pointer","variadic_unused","variadic_gp","variadic_stack","empty_argument","empty_result"};
- const char *targets[]={"compiled7","compiled10","compiled_byval","compiled_rollback","compiled_sret","compiled_pairarg","compiled_packed","compiled_pair","compiled_void","compiled_alignment","compiled_pointer","compiled_va_unused","compiled_va_gp","compiled_va_stack","compiled_empty_argument","compiled_empty_result"};
+ const char *roots[]={"scalar7","scalar10","byval24","byval_rollback","result24","pairarg16","result9","result16","result_void","alignment","result_pointer","variadic_unused","variadic_gp","variadic_stack","empty_argument","empty_result","int128_result"};
+ const char *targets[]={"compiled7","compiled10","compiled_byval","compiled_rollback","compiled_sret","compiled_pairarg","compiled_packed","compiled_pair","compiled_void","compiled_alignment","compiled_pointer","compiled_va_unused","compiled_va_gp","compiled_va_stack","compiled_empty_argument","compiled_empty_result","compiled_int128"};
  unsigned errors=0;
  std::puts("program,normal_load_rc,load_rc,link_rc,entry_tier,caller_tier,callx_tier,native_linked_calls,errors,passed");
  for(unsigned n=0;n<(direct?sizeof(roots)/sizeof(roots[0]):11);n++) {
@@ -228,7 +232,7 @@ int main(int argc,char **argv)
      word x=i*0x9e3779b97f4a7c15UL^((i+1UL)<<47);
      stack_request request{fd,0,x,0,0,0};
      if(ioctl(device,STACK_REQUEST_BASE+0x100U+n,&request))return 11;
-     word result=n==4?request.result*19+request.result2*23+request.result3*29:(n==6||n==7)?request.result*19+request.result2*23:request.result;
+     word result=n==4?request.result*19+request.result2*23+request.result3*29:(n==6||n==7||n==16)?request.result*19+request.result2*23:request.result;
      failures+=result!=expected(n,x)||request.tier!=trusted;calls++;
      for(auto *call_entry:call_entries) {
       word context[38]{};context[0]=x;

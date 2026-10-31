@@ -52,3 +52,5 @@ char native_varargs_license[] __attribute__((section("license")))="GPL";
 struct native_empty {};
 __attribute__((noinline)) unsigned long native_empty_argument(struct native_empty e,unsigned long x) {return x*7+11;}
 __attribute__((noinline)) struct native_empty native_empty_result(unsigned long *out,unsigned long x) {*out=x*7+11;return (struct native_empty){};}
+
+__attribute__((noinline)) unsigned __int128 native_int128(unsigned __int128 a,unsigned __int128 b) {return a^(b<<7)^(b>>61);}

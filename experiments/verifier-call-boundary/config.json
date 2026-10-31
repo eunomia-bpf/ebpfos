@@ -63,7 +63,7 @@
     "unit_host": "unit-host-final.log",
     "publication_scope": "actual native syscall-table roots only; private members get no task grant",
     "original_source_context": "recorded component.s/ preserved, no inference from names",
-    "open": "automatic propagation of existing native context records and broader native caller scope matching",
+    "open": "broader actual native caller-context evidence",
     "kernel_commit": "db869aeddce1916f9ccfd5eb955515df7237b437"
   },
   "automatic_native_contexts": {
@@ -86,5 +86,17 @@
     "execution": "native C, direct component and typed callx; empty argument/result bodies and callers verified",
     "invalid_register_controls": "load-only, never executed",
     "kernel_commit": "de76c6c4e8796fc4a21b2a1ad9e014119ef82263"
+  },
+  "native_int128": {
+    "image_release": "Linux 7.1.8+ #17",
+    "image_sha256": "5af5ec0c4d7d281e93db6f8ac7dde97615edc89f92e9ae18cb2a6dc3271a8bf6",
+    "raw": "results/verifier-int128",
+    "inputs": "/workspaces/VERIFIER-inputs/build/int128-inputs",
+    "unit": "unit-compiler.log",
+    "kvm": "kvm-first.log",
+    "baseline": "before/native-entry-stack",
+    "execution": "native C, direct component and typed callx; entry and caller routes verified",
+    "invalid_register_controls": "load-only, never executed",
+    "kernel_commit": "a8bade08d96deeaf372243a964e53a2ef3d74788"
   }
 }

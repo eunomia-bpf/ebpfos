@@ -320,6 +320,47 @@ existing x86 INTEGER/MEMORY implementation. It establishes neither arbitrary
 pointer-result ownership nor typed variadic-tail storage, and adds no source
 lifetime or whole-image proof. The single call-boundary task remains open.
 
+
+## Two-word integer scalars
+
+Does an actual 128-bit C integer retain both native argument and return words
+through normal verification and the direct native call routes? The compiler,
+JIT and root verifier already handle the INTEGER register pair, but imported
+and callx results used narrower scalar-only result paths.
+
+The existing fixture now returns an `unsigned __int128` from actual 128-bit
+arguments. Both halves contribute independently to the observed value. A real
+native caller, a separate compiled import caller and a prototype-typed callx
+caller execute the published body, and native fallback is checked before
+publication and after removal. Logical BTF retains integer types of size 16,
+not a replacement record or reduced prototype.
+
+Linux 7.1.8+ #17 is built in the same lane directory; bzImage SHA256 is
+`5af5ec0c4d7d281e93db6f8ac7dde97615edc89f92e9ae18cb2a6dc3271a8bf6`.
+The LLVM backend is unchanged. Inputs are
+`/workspaces/VERIFIER-inputs/build/int128-inputs`, with raw output under
+`results/verifier-int128/`. Baseline `before/` uses #16 above. The kernel now
+routes native integer results wider than a word through the existing native
+ABI-plan result checker, shared with records. That checker independently
+exports unknown scalar words and retains both return registers. No new ABI
+classifier, return adapter, operation, runtime check or pointer permission is
+introduced.
+
+| Check | Result | Raw evidence |
+| --- | --- | --- |
+| Normal direct imported 128-bit result | Baseline rejects `R3 !read_ok`; corrected image accepts | `before/native-entry-stack/caller-int128_result.verifier.gz`, `first/native-entry-stack/caller-int128_result.verifier.gz` |
+| Normal typed callx 128-bit result | Baseline rejects return type; corrected image accepts | `before/native-entry-stack/callx-int128_result.verifier.gz`, `first/native-entry-stack/callx-int128_result.verifier.gz` |
+| Logical integer BTF and prior entry compiler controls | Pass | `unit-compiler.log` |
+| Missing or pointer-valued high argument/result word | Reject | `first/native-entry-stack/controls.csv.gz` |
+| Native, separate compiled caller and callx with both result words, plus earlier ABI/context controls | Real KVM pass; new entry and caller routes verified | `kvm-first.log`, `first/native-entry-stack/` |
+
+Baseline machine execution already matched while the two compiled callers
+needed the trusted tier; its fixture assertion fails on that tier mismatch,
+not on a claimed wrong native arithmetic result. Final callers load normally.
+The invalid high-word controls are never executed. This result covers native
+INTEGER scalars represented by register words; it establishes no SSE/x87 ABI,
+new pointer-result lifetime, variadic-tail proof or universal caller context.
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

@@ -2,6 +2,7 @@
 #ifndef P_NATIVE_STACK_TYPES_H
 #define P_NATIVE_STACK_TYPES_H
 #include "types.h"
+typedef unsigned __int128 abi_u128;
 struct abi_empty {};
 struct abi_wide { word a, b, c; };
 struct __attribute__((packed)) abi_packed { unsigned char tag; word value; };
@@ -25,6 +26,7 @@ word compiled_va_gp(word,...);
 word compiled_va_stack(word,word,word,word,word,word,word,word,...);
 word compiled_empty_argument(struct abi_empty,word);
 struct abi_empty compiled_empty_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word);
+abi_u128 compiled_int128(abi_u128,abi_u128);
 struct stack_operations {
  __typeof__(compiled7) *seven;
  __typeof__(compiled10) *ten;
@@ -42,6 +44,7 @@ struct stack_operations {
  __typeof__(compiled_va_stack) *va_stack;
  __typeof__(compiled_empty_argument) *empty_argument;
  __typeof__(compiled_empty_result) *empty_result;
+ __typeof__(compiled_int128) *int128;
 };
 const struct stack_operations *stack_operations_get(void);
 #define STACK_REQUEST_BASE 0x50530000U

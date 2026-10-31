@@ -78,22 +78,25 @@ static unsigned stack_controls(const char *directory,bool native_entries=false)
   std::fprintf(csv,"%s,%d,%u,%u\n",names[variant],rc,expected,passed);
   errors+=!passed;if(fd>=0)close(fd);btf__free(types);
  }
- if(native_entries)for(unsigned variant=0;variant<20;variant++) {
+ if(native_entries)for(unsigned variant=0;variant<26;variant++) {
   const char *names[]={"entry_pair_valid","entry_pair_missing_word","entry_pair_pointer_word",
                        "entry_void","entry_scalar_pointer","entry_null_pointer","entry_forged_pointer",
                        "entry_variadic_prefix","entry_variadic_stack_prefix","entry_variadic_untyped_register",
                        "entry_variadic_untyped_stack","entry_variadic_beyond_prefix",
                        "entry_empty_argument","entry_empty_untyped_register","entry_empty_result","entry_empty_then_word",
                        "call_empty_result_untyped_register","call_empty_result_ignored",
-                       "call_empty_argument","call_empty_argument_untyped_register"};
+                       "call_empty_argument","call_empty_argument_untyped_register",
+                       "entry_int128_result","entry_int128_missing_high","entry_int128_pointer_high",
+                       "call_int128_missing_high","call_int128_pointer_high","call_int128_valid"};
   bool variadic=variant>=7&&variant<12;
-  bool expected=variant==0||variant==3||variant==5||variant==7||variant==8||variant==12||variant==14||variant==15||variant==17||variant==18;
+  bool expected=variant==0||variant==3||variant==5||variant==7||variant==8||variant==12||variant==14||variant==15||variant==17||variant==18||variant==20||variant==25;
   btf *types=btf__new_empty();if(libbpf_get_error(types))return 1;
   int word=btf__add_int(types,"unsigned long",8,0),pointer=btf__add_ptr(types,word);
   int pair=btf__add_struct(types,"abi_pair",16);
   btf__add_field(types,"lo",word,0,0);btf__add_field(types,"hi",word,64,0);
+  int wideint=btf__add_int(types,"unsigned __int128",16,0);
   int empty=btf__add_struct(types,"abi_empty",0);
-  int proto=btf__add_func_proto(types,variant==14?empty:variant<3?pair:variant==3?0:variant==5||variant==6?pointer:word);
+  int proto=btf__add_func_proto(types,variant>=20&&variant<=22?wideint:variant==14?empty:variant<3?pair:variant==3?0:variant==5||variant==6?pointer:word);
   if(variant==12||variant==13||variant==15) {
    btf__add_func_param(types,"empty",empty);
    if(variant==15)btf__add_func_param(types,"value",word);
@@ -107,16 +110,27 @@ static unsigned stack_controls(const char *directory,bool native_entries=false)
   btf__add_decl_tag(types,variant==8||variant==11?"bpf:stack-args:16:0:0:8":"bpf:stack-args:0:0:0:8",function,-1);
   if(variant==5||variant==6)btf__add_decl_tag(types,"ret:null",function,-1);
   int callee=0;
-  if(variant>=16) {
+  if((variant>=16&&variant<20)||variant>=23) {
    int callee_proto=btf__add_func_proto(types,variant<18?empty:word);
-   if(variant>=18)btf__add_func_param(types,"empty",empty);
+   if(variant>=18)btf__add_func_param(types,"empty",variant>=23?wideint:empty);
    callee=btf__add_func(types,"empty_callee",BTF_FUNC_GLOBAL,callee_proto);
    btf__add_decl_tag(types,"bpf:stack-args:0:0:0:8",callee,-1);
   }
   if(btf__load_into_kernel(types)){btf__free(types);return 1;}
   std::vector<bpf_insn> code;
   unsigned callee_offset=0;
-  if(variant>=16) {
+  if(variant>=23) {
+   code.push_back(stack_insn(0xb7,1,0,0,7));
+   if(variant==24)code.push_back(stack_insn(0xbf,2,10));
+   if(variant==25)code.push_back(stack_insn(0xb7,2,0,0,11));
+   code.push_back(stack_insn(0x85,0,1,0,1));
+   code.push_back(stack_insn(0x95));callee_offset=code.size();
+   code.push_back(stack_insn(0xbf,0,1));
+  } else if(variant>=20) {
+   code.push_back(stack_insn(0xb7,0,0,0,7));
+   if(variant==20)code.push_back(stack_insn(0xb7,3,0,0,11));
+   if(variant==22)code.push_back(stack_insn(0xbf,3,10));
+  } else if(variant>=16) {
    code.push_back(stack_insn(0x85,0,1,0,variant==17?2:1));
    if(variant==17)code.push_back(stack_insn(0xb7,0,0,0,17));
    code.push_back(stack_insn(0x95));callee_offset=code.size();

@@ -29,3 +29,6 @@ empty_argument_absent_register,reject_as_expected,results/verifier-empty-abi/sec
 empty_result_absent_register,pass,results/verifier-empty-abi/second/native-entry-stack/entry_empty_result.verifier.gz
 empty_call_register_controls,pass,results/verifier-empty-abi/second/native-entry-stack/controls.csv.gz
 empty_record_native_component_callx,pass,results/verifier-empty-abi/kvm-second.log
+int128_logical_btf,pass,results/verifier-int128/unit-compiler.log
+int128_high_word_controls,pass,results/verifier-int128/first/native-entry-stack/controls.csv.gz
+int128_native_component_callx,pass,results/verifier-int128/kvm-first.log

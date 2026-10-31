@@ -16,6 +16,7 @@ long __x64_sys_getpgid(const struct pt_regs *regs)
 extern word compiled_va_unused(word,...) __ksym;
 extern word compiled_va_gp(word,...) __ksym;
 extern word compiled_va_stack(word,word,word,word,word,word,word,word,...) __ksym;
+extern abi_u128 compiled_int128(abi_u128,abi_u128) __ksym;
 extern word compiled_empty_argument(struct abi_empty,word) __ksym;
 extern struct abi_empty compiled_empty_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word) __ksym;
 extern word compiled7(word,word,word,word,word,word,word) __ksym;
@@ -30,6 +31,7 @@ extern word compiled_alignment(word) __ksym;
 extern const char *compiled_pointer(word) __ksym;
 extern void compiled_void(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word) __ksym;
 #else
+__attribute__((noinline)) abi_u128 compiled_int128(abi_u128 a,abi_u128 b) {return a^(b<<7)^(b>>61);}
 __attribute__((noinline)) word compiled_empty_argument(struct abi_empty empty,word x) {return x*7+11;}
 __attribute__((noinline)) struct abi_empty compiled_empty_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word x)
 {*out=x*7+11;return (struct abi_empty){};}
@@ -81,6 +83,7 @@ extern const struct stack_operations *stack_operations_get(void) __ksym;
 #define STACK_CALL(member,...) ({ \
  __typeof__(stack_operations_get()->member) fn=stack_operations_get()->member; \
  if(!fn)return 1;fn(__VA_ARGS__); })
+#define compiled_int128(...) STACK_CALL(int128,__VA_ARGS__)
 #define compiled_empty_argument(...) STACK_CALL(empty_argument,__VA_ARGS__)
 #define compiled_empty_result(...) STACK_CALL(empty_result,__VA_ARGS__)
 #define compiled7(...) STACK_CALL(seven,__VA_ARGS__)
@@ -207,5 +210,11 @@ SEC(P_STACK_SECTION) int empty_result(void *ctx) {
  struct fixture_context *state=ctx;word value=0;
  compiled_empty_result(&value,fixture_input(state));
  return fixture_result(state,value);
+}
+SEC(P_STACK_SECTION) int int128_result(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ abi_u128 a=((abi_u128)(x+1)<<64)|x,b=((abi_u128)(x+3)<<64)|(x+2);
+ abi_u128 value=compiled_int128(a,b);
+ return fixture_result(state,(word)value*19+(word)(value>>64)*23);
 }
 char _license[] SEC("license")="GPL";
