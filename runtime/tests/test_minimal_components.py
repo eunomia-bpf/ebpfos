@@ -506,19 +506,25 @@ def test_flexible_callback_initializers_use_the_allocated_storage(tmp_path, flex
         ('methods[0].first',64),('methods[1].second',256)}
 
 
-def test_embedded_flexible_members_do_not_claim_later_callback_fields(tmp_path):
+@pytest.mark.parametrize('zero_length', [False, True])
+def test_embedded_flexible_members_do_not_claim_later_callback_fields(tmp_path, zero_length):
     source=tmp_path/'embedded.c'
     source.write_text('''
     typedef long (*method)(long);
     __attribute__((noinline)) long first(long x) {return x+7;}
-    struct inner {unsigned long tag;method callbacks[];};
+    struct inner {unsigned long tag;method callbacks[
+    #ifdef ZERO_LENGTH
+      0
+    #endif
+    ];};
     struct holder {struct inner embedded;method trailing;};
     const struct holder methods __attribute__((used))={{11},first};
     #ifndef SOURCE_IR
     int main(void) {return methods.trailing(7)!=14;}
     #endif
     ''')
-    flags=['clang-18','-O1','-g','-Wno-gnu-variable-sized-type-not-at-end']
+    flags=['clang-18','-O1','-g','-Wno-gnu-variable-sized-type-not-at-end',
+           *(['-DZERO_LENGTH'] if zero_length else [])]
     subprocess.run([*flags,'-fno-pie','-no-pie',source,'-o',tmp_path/'native'],check=True)
     subprocess.run([tmp_path/'native'],check=True)
     subprocess.run([*flags,'-DSOURCE_IR','-emit-llvm','-c',source,'-o',tmp_path/'source.bc'],check=True)
@@ -526,3 +532,33 @@ def test_embedded_flexible_members_do_not_claim_later_callback_fields(tmp_path):
         tmp_path/'source.bc',tmp_path/'native','--components','--per-view-change','first']))
     holder=next(c for c in catalog['components'] if c['id']=='operations:methods')
     assert [b['slot'] for b in holder['bindings']]==['trailing']
+
+
+def test_zero_length_callback_views_use_only_their_holder_allocation(tmp_path):
+    source=tmp_path/'zero.c'
+    source.write_text('''
+    typedef long (*method)(long);
+    __attribute__((noinline)) long first(long x) {return x+7;}
+    __attribute__((noinline)) long second(long x) {return x+9;}
+    struct pair {method first,second;};
+    struct holder {unsigned long tag;union {
+      struct pair methods[2];struct pair zero[0];
+    };};
+    const struct holder methods __attribute__((used))={
+      .tag=11,.methods={{first,second},{second,first}}};
+    #ifndef SOURCE_IR
+    int main(void) {return methods.zero[0].first(7)!=14 || methods.zero[1].first(7)!=16;}
+    #endif
+    ''')
+    flags=['clang-18','-O1','-g']
+    subprocess.run([*flags,'-fno-pie','-no-pie',source,'-o',tmp_path/'native'],check=True)
+    subprocess.run([tmp_path/'native'],check=True)
+    subprocess.run([*flags,'-DSOURCE_IR','-emit-llvm','-c',source,'-o',tmp_path/'source.bc'],check=True)
+    catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc',tmp_path/'native','--components','--per-view-change','first']))
+    holder=next(c for c in catalog['components'] if c['id']=='operations:methods')
+    assert holder['members']==holder['entry_points']==['first']
+    assert holder['replaceable'] and not holder['entry_bindings']
+    assert {(b['slot'],b['bit_offset']) for b in holder['bindings']}=={
+        ('@1.methods[0].first',64),('@1.methods[1].second',256),
+        ('@1.zero[0].first',64),('@1.zero[1].second',256)}

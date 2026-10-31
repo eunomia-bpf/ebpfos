@@ -78,7 +78,7 @@ class SourceBindings {
      json::Value(count->getZExtValue()) : json::Value(nullptr);
     json::Value strideBits = stride ? json::Value(stride) : json::Value(nullptr);
     json::Object dimension{{"elements", std::move(elements)}, {"stride_bits", std::move(strideBits)}};
-    if(!count || count->isNegative())dimension["storage_tail"]=storageTail;
+    if(!count || count->isNegative() || count->isZero())dimension["storage_tail"]=storageTail;
     arrays.push_back(std::move(dimension));
     path += "[]";
    }
@@ -131,14 +131,14 @@ public:
    for (auto &item : *slot->getArray("arrays")) {
     auto *array = item.getAsObject();
     auto stride = array->getInteger("stride_bits"), count = array->getInteger("elements");
-    // A flexible declaration omits its count, but a concrete initializer
-    // still supplies an allocated cell. Never infer such an index without
-    // that storage extent; fixed dimensions keep their declared bounds.
-    if (!stride || *stride <= 0 || (count ? *count < 0 :
-        !storageBits || !array->getBoolean("storage_tail").value_or(false))) {valid = false;break;}
+    // Flexible and GNU zero-length declarations need a concrete allocation.
+    // Only its tail can supply cells; fixed dimensions keep their bounds.
+    bool incomplete = !count || !*count;
+    if (!stride || *stride <= 0 || (!incomplete && *count < 0) ||
+        (incomplete && (!storageBits || !array->getBoolean("storage_tail").value_or(false)))) {valid = false;break;}
     uint64_t index = remaining / *stride;remaining %= *stride;
     position = path.find("[]", position);
-    if ((count && index >= uint64_t(*count)) || position == std::string::npos) {valid = false;break;}
+    if ((!incomplete && index >= uint64_t(*count)) || position == std::string::npos) {valid = false;break;}
     std::string replacement = "[" + std::to_string(index) + "]";
     path.replace(position, 2, replacement);position += replacement.size();
    }

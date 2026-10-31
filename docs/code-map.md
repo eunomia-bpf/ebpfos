@@ -96,7 +96,7 @@ Read BTF, derive binding/type descriptions and supply the shared type model to c
 | Module | Path | Job |
 |---|---|---|
 | binding_points.cpp | [tools/componentizer/btf/binding_points.cpp](../tools/componentizer/btf/binding_points.cpp) | Discover every BTF/source entry and callback/operations-pointer shape through the shared inventory; discovery grants no execution context. |
-| source_bindings.h | [tools/componentizer/btf/source_bindings.h](../tools/componentizer/btf/source_bindings.h) | Shared BTF/source entry merge and callback geometry, preserving allocation-tail boundaries for incomplete arrays; source-only readers have no libbpf dependency. |
+| source_bindings.h | [tools/componentizer/btf/source_bindings.h](../tools/componentizer/btf/source_bindings.h) | Shared BTF/source entry merge and callback geometry; incomplete and GNU zero-length views use concrete allocation tails, with fixed and embedded bounds preserved. |
 | btf_c_enums.h | [tools/componentizer/btf/btf_c_enums.h](../tools/componentizer/btf/btf_c_enums.h) | Shared btf c enums definitions for btf. |
 | btf_c_layouts.h | [tools/componentizer/btf/btf_c_layouts.h](../tools/componentizer/btf/btf_c_layouts.h) | Shared btf c layouts definitions for btf. |
 | btf_header.c | [tools/componentizer/btf/btf_header.c](../tools/componentizer/btf/btf_header.c) | Emit the actual prototype's type closure through libbpf, without C parsing. |
@@ -3170,7 +3170,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | object_side_fixture.c | [runtime/tests/object_side_fixture.c](../runtime/tests/object_side_fixture.c) | Test input for tests: object side fixture. |
 | operations_composition_check.c | [runtime/tests/operations_composition_check.c](../runtime/tests/operations_composition_check.c) | Implement operations composition check in tests. |
 | operations_entry_check.c | [runtime/tests/operations_entry_check.c](../runtime/tests/operations_entry_check.c) | Implement operations entry check in tests. |
-| operations_entry_fixture.c | [runtime/tests/operations_entry_fixture.c](../runtime/tests/operations_entry_fixture.c) | Source-built callback-holder controls, including integer unions and static flexible arrays retained in Native BTF; not Linux-source admissions. |
+| operations_entry_fixture.c | [runtime/tests/operations_entry_fixture.c](../runtime/tests/operations_entry_fixture.c) | Source-built callback-holder controls, including integer unions, static flexible arrays and backed zero-length views; not Linux-source admissions. |
 | operations_storage_fixture.h | [runtime/tests/operations_storage_fixture.h](../runtime/tests/operations_storage_fixture.h) | Shared callback-storage input with identical local ELF names in separate source units. |
 | operations_storage_left.c | [runtime/tests/operations_storage_left.c](../runtime/tests/operations_storage_left.c) | Instantiate the left storage fixture through the shared header. |
 | operations_storage_right.c | [runtime/tests/operations_storage_right.c](../runtime/tests/operations_storage_right.c) | Instantiate the right storage fixture through the shared header. |
@@ -3317,7 +3317,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_mandatory_readonly_kvm.py | [runtime/tests/test_mandatory_readonly_kvm.py](../runtime/tests/test_mandatory_readonly_kvm.py) | Unannotated mandatory source reads impose checked read-only entry regions. |
 | test_memory_move_kvm.py | [runtime/tests/test_memory_move_kvm.py](../runtime/tests/test_memory_move_kvm.py) | Compare the shared constant/dynamic overlap lowering with native memmove. |
 | test_migration_program.py | [runtime/tests/test_migration_program.py](../runtime/tests/test_migration_program.py) | The public builder compiles generated conversion IR through the BPF backend. |
-| test_minimal_components.py | [runtime/tests/test_minimal_components.py](../runtime/tests/test_minimal_components.py) | Test private membership, scoped configured callers and typed holders, including integer unions, flexible initializers and embedded-member boundaries. |
+| test_minimal_components.py | [runtime/tests/test_minimal_components.py](../runtime/tests/test_minimal_components.py) | Test private membership, scoped configured callers and typed holders, including integer unions, flexible/zero-length views and embedded-member boundaries. |
 | test_minimal_components_kvm.py | [runtime/tests/test_minimal_components_kvm.py](../runtime/tests/test_minimal_components_kvm.py) | A discovered component replaces its unpatchable internal chain together. |
 | test_mixed_entry_kvm.py | [runtime/tests/test_mixed_entry_kvm.py](../runtime/tests/test_mixed_entry_kvm.py) | Global publication of direct entries and operations tables in real KVM. |
 | test_module_arguments_kvm.py | [runtime/tests/test_module_arguments_kvm.py](../runtime/tests/test_module_arguments_kvm.py) | Module type contracts retain namespaces and hold the type provider alive. |

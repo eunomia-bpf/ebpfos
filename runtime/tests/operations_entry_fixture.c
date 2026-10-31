@@ -152,11 +152,18 @@ static unsigned long native_initializer;
 #ifdef V_OPS_FLEXIBLE_TABLE
 struct callback_holder {
  unsigned long tag;
+#ifdef V_OPS_ZERO_LENGTH_VIEW
+ union {
+  struct v_operations methods[2];
+  struct v_operations zero[0];
+ };
+#else
  struct v_operations methods[
 #ifndef V_OPS_FLEXIBLE_SOURCE
   2
 #endif
  ];
+#endif
 };
 static TABLE_CONST struct callback_holder v_ops_callbacks TABLE_NAME = {
  .tag=11,.methods={ORIGINAL_PAIR,ORIGINAL_PAIR}

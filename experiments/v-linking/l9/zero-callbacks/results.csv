@@ -1,0 +1,11 @@
+control,result,evidence
+Earlier Source reader,zero-length aliases missing,results/autobind-l9/zero-callbacks/before-unit.log
+Concrete backed zero-length aliases,pass,results/autobind-l9/zero-callbacks/focused-unit.log
+Flexible and fixed array controls,pass,results/autobind-l9/zero-callbacks/focused-unit.log
+Non-tail empty members,do not claim adjacent callbacks,results/autobind-l9/zero-callbacks/focused-unit.log
+BTF and Source discovery regression,pass,results/autobind-l9/zero-callbacks/focused-unit.log
+Shared Source compiler,emitted,results/autobind-l9/zero-callbacks/preparation.log
+Default mapping and zero-length Native field paths,verified; pass,results/autobind-l9/zero-callbacks/image-kvm/image/run/controller.stdout.gz
+Other method and original table address,Native; pass,results/autobind-l9/zero-callbacks/image-kvm/image/run/selected-checks.csv.gz
+Detach and module release,restored; pass,results/autobind-l9/zero-callbacks/image-kvm/image/run/restored-checks.csv.gz
+Invalid field and conflicting zero-length alias,no workload; Native retained,results/autobind-l9/zero-callbacks/image-kvm/image/run
