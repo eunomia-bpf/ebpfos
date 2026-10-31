@@ -18,6 +18,7 @@ from tools.eval.whole_image.subprograms import SUCCESS, source_name
 ROOT = Path(__file__).resolve().parents[2]
 
 
+@pytest.mark.function_check
 @pytest.mark.guest
 def test_default_scope_compiler(request, tmp_path):
     image = request.config.getoption('--kernel-image')

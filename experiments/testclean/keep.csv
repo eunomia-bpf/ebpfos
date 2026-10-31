@@ -1,0 +1,271 @@
+test,mechanism,why needed
+runtime/tests/test_binding_points.py::test_all_shapes_without_interface_names,per-scope versions: automatic source binding discovery,all shapes without interface names
+runtime/tests/test_binding_points.py::test_optimized_private_members_keep_every_holder,per-scope versions: automatic source binding discovery,optimized private members keep every holder
+runtime/tests/test_component_epoch.py::test_existing_native_objects_and_member_lookup[libcomponent.so],live replacement/rollback: epoch publication,existing native objects and member lookup
+runtime/tests/test_component_epoch.py::test_existing_native_objects_and_member_lookup[old-libcomponent.so],live replacement/rollback: epoch publication,existing native objects and member lookup
+runtime/tests/test_component_epoch.py::test_old_library_explicit_epoch_refusal,live replacement/rollback: epoch publication,old library explicit epoch refusal
+runtime/tests/test_component_epoch.py::test_unsupported_scope_keeps_epoch_request,live replacement/rollback: epoch publication,unsupported scope keeps epoch request
+runtime/tests/test_component_epoch.py::test_callback_component_requires_its_version_pin,live replacement/rollback: epoch publication,callback component requires its version pin
+runtime/tests/test_component_version.py::test_open_is_read_only_and_root_names_do_not_define_members,runtime/live replacement: component loading and binding,open is read only and root names do not define members
+runtime/tests/test_component_version.py::test_incomplete_and_extra_programs_refuse_before_load,runtime/live replacement: component loading and binding,incomplete and extra programs refuse before load
+runtime/tests/test_component_version.py::test_unsupported_scope_never_falls_back_to_global,runtime/live replacement: component loading and binding,unsupported scope never falls back to global
+runtime/tests/test_component_version.py::test_rebuilding_library_preserves_open_object_mapping,runtime/live replacement: component loading and binding,rebuilding library preserves open object mapping
+runtime/tests/test_component_version.py::test_pin_failure_removes_only_the_new_directory,runtime/live replacement: component loading and binding,pin failure removes only the new directory
+runtime/tests/test_component_version.py::test_cgroup_targets_keep_each_programs_actual_provider,runtime/live replacement: component loading and binding,cgroup targets keep each programs actual provider
+runtime/tests/test_context_contract.py::test_balanced_resource_calls_in_every_entry_context[task],verification: task/IRQ/lock/RCU call contracts,balanced resource calls in every entry context
+runtime/tests/test_context_contract.py::test_balanced_resource_calls_in_every_entry_context[softirq],verification: task/IRQ/lock/RCU call contracts,balanced resource calls in every entry context
+runtime/tests/test_context_contract.py::test_balanced_resource_calls_in_every_entry_context[hardirq],verification: task/IRQ/lock/RCU call contracts,balanced resource calls in every entry context
+runtime/tests/test_context_contract.py::test_balanced_resource_calls_in_every_entry_context[nmi],verification: task/IRQ/lock/RCU call contracts,balanced resource calls in every entry context
+runtime/tests/test_context_contract.py::test_balanced_resource_calls_in_every_entry_context[boot],verification: task/IRQ/lock/RCU call contracts,balanced resource calls in every entry context
+runtime/tests/test_context_contract.py::test_sleep_and_blocking_lock_require_task_or_ready_boot[softirq],verification: task/IRQ/lock/RCU call contracts,sleep and blocking lock require task or ready boot
+runtime/tests/test_context_contract.py::test_sleep_and_blocking_lock_require_task_or_ready_boot[hardirq],verification: task/IRQ/lock/RCU call contracts,sleep and blocking lock require task or ready boot
+runtime/tests/test_context_contract.py::test_sleep_and_blocking_lock_require_task_or_ready_boot[nmi],verification: task/IRQ/lock/RCU call contracts,sleep and blocking lock require task or ready boot
+runtime/tests/test_context_contract.py::test_task_cannot_sleep_with_atomic_obligations[held0-False],verification: task/IRQ/lock/RCU call contracts,task cannot sleep with atomic obligations
+runtime/tests/test_context_contract.py::test_task_cannot_sleep_with_atomic_obligations[held1-False],verification: task/IRQ/lock/RCU call contracts,task cannot sleep with atomic obligations
+runtime/tests/test_context_contract.py::test_task_cannot_sleep_with_atomic_obligations[held2-True],verification: task/IRQ/lock/RCU call contracts,task cannot sleep with atomic obligations
+runtime/tests/test_context_contract.py::test_reference_lifetime_and_nested_irq_tokens,verification: task/IRQ/lock/RCU call contracts,reference lifetime and nested irq tokens
+runtime/tests/test_context_contract.py::test_irq_assertions_check_the_current_state_without_changing_it[task-False],verification: task/IRQ/lock/RCU call contracts,irq assertions check the current state without changing it
+runtime/tests/test_context_contract.py::test_irq_assertions_check_the_current_state_without_changing_it[task-True],verification: task/IRQ/lock/RCU call contracts,irq assertions check the current state without changing it
+runtime/tests/test_context_contract.py::test_irq_assertions_check_the_current_state_without_changing_it[softirq-False],verification: task/IRQ/lock/RCU call contracts,irq assertions check the current state without changing it
+runtime/tests/test_context_contract.py::test_irq_assertions_check_the_current_state_without_changing_it[softirq-True],verification: task/IRQ/lock/RCU call contracts,irq assertions check the current state without changing it
+runtime/tests/test_context_contract.py::test_irq_assertions_check_the_current_state_without_changing_it[hardirq-True],verification: task/IRQ/lock/RCU call contracts,irq assertions check the current state without changing it
+runtime/tests/test_context_contract.py::test_irq_assertions_check_the_current_state_without_changing_it[nmi-True],verification: task/IRQ/lock/RCU call contracts,irq assertions check the current state without changing it
+runtime/tests/test_context_contract.py::test_irq_assertions_check_the_current_state_without_changing_it[boot-False],verification: task/IRQ/lock/RCU call contracts,irq assertions check the current state without changing it
+runtime/tests/test_context_contract.py::test_irq_assertions_check_the_current_state_without_changing_it[boot-True],verification: task/IRQ/lock/RCU call contracts,irq assertions check the current state without changing it
+runtime/tests/test_context_contract.py::test_native_call_contracts_preserve_the_callers_resources,verification: task/IRQ/lock/RCU call contracts,native call contracts preserve the callers resources
+runtime/tests/test_context_contract.py::test_transitive_sleep_and_cfg_join_are_checked,verification: task/IRQ/lock/RCU call contracts,transitive sleep and cfg join are checked
+runtime/tests/test_context_contract.py::test_lock_aliases_cannot_hide_reentrant_acquisition,verification: task/IRQ/lock/RCU call contracts,lock aliases cannot hide reentrant acquisition
+runtime/tests/test_context_contract.py::test_admission_stops_before_publication,verification: task/IRQ/lock/RCU call contracts,admission stops before publication
+runtime/tests/test_context_contract.py::test_v_uses_the_same_checker_after_loading,verification: task/IRQ/lock/RCU call contracts,v uses the same checker after loading
+runtime/tests/test_context_contract.py::test_irq_shared_lock_excludes_even_temporary_irq_enable,verification: task/IRQ/lock/RCU call contracts,irq shared lock excludes even temporary irq enable
+runtime/tests/test_context_contract.py::test_opaque_native_effect_cannot_enable_irq_under_shared_lock,verification: task/IRQ/lock/RCU call contracts,opaque native effect cannot enable irq under shared lock
+runtime/tests/test_context_contract.py::test_inherited_token_cannot_be_released_and_recreated[lock-restore0],verification: task/IRQ/lock/RCU call contracts,inherited token cannot be released and recreated
+runtime/tests/test_context_contract.py::test_inherited_token_cannot_be_released_and_recreated[rcu-restore1],verification: task/IRQ/lock/RCU call contracts,inherited token cannot be released and recreated
+runtime/tests/test_context_contract.py::test_inherited_token_cannot_be_released_and_recreated[borrow-restore2],verification: task/IRQ/lock/RCU call contracts,inherited token cannot be released and recreated
+runtime/tests/test_context_contract.py::test_inherited_rcu_scope_cannot_be_dropped_across_native_calls,verification: task/IRQ/lock/RCU call contracts,inherited rcu scope cannot be dropped across native calls
+runtime/tests/test_core_fields.py::test_static_field_core,live replacement: layout relocation,static field core
+runtime/tests/test_image_workloads.py::test_timing_does_not_hide_output_mismatch,AOT/runtime/performance: differential outputs and timings,timing does not hide output mismatch
+runtime/tests/test_image_workloads.py::test_cycles_compare_with_their_own_native_output,AOT/runtime/performance: differential outputs and timings,cycles compare with their own native output
+runtime/tests/test_image_workloads.py::test_console_mismatch_fails_even_when_workload_streams_match,AOT/runtime/performance: differential outputs and timings,console mismatch fails even when workload streams match
+runtime/tests/test_native_build.py::NativeSource::test_immutable_table_preserves_nonconstant_c_argument_transport,live replacement: original storage and source call ABI,immutable table preserves nonconstant c argument transport
+runtime/tests/test_native_build.py::NativeSource::test_multi_unit_calls_follow_the_selected_generation,live replacement: original storage and source call ABI,multi unit calls follow the selected generation
+runtime/tests/test_native_build.py::NativeSource::test_native_import_uses_original_private_storage,live replacement: original storage and source call ABI,native import uses original private storage
+runtime/tests/test_native_build.py::NativeSource::test_native_pointer_record_layout_change_refuses,live replacement: original storage and source call ABI,native pointer record layout change refuses
+runtime/tests/test_native_build.py::NativeSource::test_public_mutable_initializer_does_not_replace_live_state,live replacement: original storage and source call ABI,public mutable initializer does not replace live state
+runtime/tests/test_native_build.py::NativeSource::test_static_native_fastcc_is_not_called_as_c,live replacement: original storage and source call ABI,static native fastcc is not called as c
+runtime/tests/test_state_contract.py::test_derived_state_admission,live replacement/rollback: state preservation,derived state admission
+tests/test_build_scripts.py::test_build_preserves_existing_config_and_applies_explicit_fragments[build-kernel-image.sh],compile: configured Kbuild commands,build preserves existing config and applies explicit fragments
+tests/test_build_scripts.py::test_build_preserves_existing_config_and_applies_explicit_fragments[build-busybox-kernel.sh],compile: configured Kbuild commands,build preserves existing config and applies explicit fragments
+tests/test_build_scripts.py::test_make_build_roots_follow_lane_and_environment_overrides,compile: configured Kbuild commands,make build roots follow lane and environment overrides
+tests/test_toolchain.py::test_nested_header_content_keys_preserve_prior_helpers,compile: shared compiler helper cache,nested header content keys preserve prior helpers
+tests/test_toolchain.py::test_edits_after_preprocessing_cannot_change_captured_helper,compile: shared compiler helper cache,edits after preprocessing cannot change captured helper
+tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding,compile: compiled source packaging and native boundaries,aot plan keeps the production target binding
+tools/aot/test_census.py::test_current_source_results_feed_the_existing_aot_packager,compile: compiled source packaging and native boundaries,current source results feed the existing aot packager
+tools/aot/test_census.py::test_source_pass_failure_cannot_publish_a_partial_rung,compile: compiled source packaging and native boundaries,source pass failure cannot publish a partial rung
+tools/aot/test_census.py::test_codegen_stage_bug_is_not_an_all_native_image[1],compile: compiled source packaging and native boundaries,codegen stage bug is not an all native image
+tools/aot/test_census.py::test_codegen_stage_bug_is_not_an_all_native_image[3],compile: compiled source packaging and native boundaries,codegen stage bug is not an all native image
+tools/aot/test_census.py::test_codegen_stage_bug_is_not_an_all_native_image[5],compile: compiled source packaging and native boundaries,codegen stage bug is not an all native image
+tools/aot/test_census.py::test_codegen_stage_bug_is_not_an_all_native_image[124],compile: compiled source packaging and native boundaries,codegen stage bug is not an all native image
+tools/aot/test_census.py::test_codegen_stage_bug_is_not_an_all_native_image[-9],compile: compiled source packaging and native boundaries,codegen stage bug is not an all native image
+tools/aot/test_census.py::test_packaging_bug_retains_diagnostics_without_publishing_partial_image,compile: compiled source packaging and native boundaries,packaging bug retains diagnostics without publishing partial image
+tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging,compile: compiled source packaging and native boundaries,boot body and native call survive packaging
+tools/aot/test_census.py::test_source_pic_setting_survives_aot_packaging[False],compile: compiled source packaging and native boundaries,source pic setting survives aot packaging
+tools/aot/test_census.py::test_source_pic_setting_survives_aot_packaging[True],compile: compiled source packaging and native boundaries,source pic setting survives aot packaging
+tools/aot/test_census.py::test_register_entry_and_callable_view_keep_distinct_contracts,compile: compiled source packaging and native boundaries,register entry and callable view keep distinct contracts
+tools/aot/test_census.py::test_compiler_frame_records_match_llvm_reader,compile: compiled source packaging and native boundaries,compiler frame records match llvm reader
+tools/aot/test_census.py::test_native_retention_does_not_import_unrelated_boot_storage,compile: compiled source packaging and native boundaries,native retention does not import unrelated boot storage
+tools/aot/test_census.py::test_cursor_codec_is_restored_at_native_symbols_and_calls,compile: compiled source packaging and native boundaries,cursor codec is restored at native symbols and calls
+tools/aot/test_census.py::test_retained_package_closes_new_source_providers[False],compile: compiled source packaging and native boundaries,retained package closes new source providers
+tools/aot/test_census.py::test_retained_package_closes_new_source_providers[True],compile: compiled source packaging and native boundaries,retained package closes new source providers
+tools/aot/test_census.py::test_in_place_source_import_refresh_keeps_complete_provider_modules,compile: compiled source packaging and native boundaries,in place source import refresh keeps complete provider modules
+tools/aot/test_census.py::test_absent_results_differ_from_completed_empty_inputs[missing],compile: compiled source packaging and native boundaries,absent results differ from completed empty inputs
+tools/aot/test_census.py::test_absent_results_differ_from_completed_empty_inputs[source-empty],compile: compiled source packaging and native boundaries,absent results differ from completed empty inputs
+tools/aot/test_census.py::test_absent_results_differ_from_completed_empty_inputs[legacy-empty],compile: compiled source packaging and native boundaries,absent results differ from completed empty inputs
+tools/aot/test_census.py::test_absent_results_differ_from_completed_empty_inputs[backend-refused],compile: compiled source packaging and native boundaries,absent results differ from completed empty inputs
+tools/aot/test_census.py::test_empty_result_retires_previous_table_chunks[None],compile: compiled source packaging and native boundaries,empty result retires previous table chunks
+tools/aot/test_census.py::test_empty_result_retires_previous_table_chunks[fieldnames1],compile: compiled source packaging and native boundaries,empty result retires previous table chunks
+tools/aot/test_compile_class.py::test_failed_extraction_keeps_later_modules_and_original_failure[7],compile: production source compilation and resume,failed extraction keeps later modules and original failure
+tools/aot/test_compile_class.py::test_failed_extraction_keeps_later_modules_and_original_failure[-9],compile: production source compilation and resume,failed extraction keeps later modules and original failure
+tools/aot/test_compile_class.py::test_checkpoint_records_completed_units_while_an_earlier_unit_runs[False],compile: production source compilation and resume,checkpoint records completed units while an earlier unit runs
+tools/aot/test_compile_class.py::test_checkpoint_records_completed_units_while_an_earlier_unit_runs[True],compile: production source compilation and resume,checkpoint records completed units while an earlier unit runs
+tools/aot/test_compile_class.py::test_current_stages_compile_the_source_set_with_its_own_native_layout,compile: production source compilation and resume,current stages compile the source set with its own native layout
+tools/aot/test_compile_class.py::test_extracted_local_types_and_shared_globals_keep_source_meaning,compile: production source compilation and resume,extracted local types and shared globals keep source meaning
+tools/aot/test_compile_class.py::test_ir_only_unit_cache_tracks_ir_compiler_options_and_not_unused_btf,compile: production source compilation and resume,ir only unit cache tracks ir compiler options and not unused btf
+tools/aot/test_export.py::test_source_and_image_member_layout,verification/AOT: actual verifier and JIT export outcomes,source and image member layout
+tools/aot/test_export.py::test_export_errors_raise_recorded_pipeline_bugs[7-1],verification/AOT: actual verifier and JIT export outcomes,export errors raise recorded pipeline bugs
+tools/aot/test_export.py::test_export_errors_raise_recorded_pipeline_bugs[0-9],verification/AOT: actual verifier and JIT export outcomes,export errors raise recorded pipeline bugs
+tools/aot/test_export.py::test_export_errors_raise_recorded_pipeline_bugs[0-1],verification/AOT: actual verifier and JIT export outcomes,export errors raise recorded pipeline bugs
+tools/aot/test_export.py::test_actual_jit_export_refusal_keeps_the_native_body[False],verification/AOT: actual verifier and JIT export outcomes,actual jit export refusal keeps the native body
+tools/aot/test_export.py::test_actual_jit_export_refusal_keeps_the_native_body[True],verification/AOT: actual verifier and JIT export outcomes,actual jit export refusal keeps the native body
+tools/aot/test_export.py::test_census_root_absent_from_native_still_enters_the_image,verification/AOT: actual verifier and JIT export outcomes,census root absent from native still enters the image
+tools/aot/test_export.py::test_exporter_failure_cannot_publish_an_empty_or_stale_manifest,verification/AOT: actual verifier and JIT export outcomes,exporter failure cannot publish an empty or stale manifest
+tools/aot/test_export.py::test_empty_export_requires_success_or_a_real_jit_verdict[native--95],verification/AOT: actual verifier and JIT export outcomes,empty export requires success or a real jit verdict
+tools/aot/test_export.py::test_empty_export_requires_success_or_a_real_jit_verdict[pipeline_bug--2],verification/AOT: actual verifier and JIT export outcomes,empty export requires success or a real jit verdict
+tools/aot/test_export.py::test_empty_export_requires_success_or_a_real_jit_verdict[trusted--13],verification/AOT: actual verifier and JIT export outcomes,empty export requires success or a real jit verdict
+tools/aot/test_export.py::test_export_cli_preserves_inputs_without_guest_block_drivers[# CONFIG_BLOCK is not set\n-False],verification/AOT: actual verifier and JIT export outcomes,export cli preserves inputs without guest block drivers
+tools/aot/test_export.py::test_export_cli_preserves_inputs_without_guest_block_drivers[CONFIG_BLOCK=y\nCONFIG_VIRTIO_PCI=y\nCONFIG_VIRTIO_BLK=m\n-False],verification/AOT: actual verifier and JIT export outcomes,export cli preserves inputs without guest block drivers
+tools/aot/test_export.py::test_export_cli_preserves_inputs_without_guest_block_drivers[CONFIG_BLOCK=y\nCONFIG_VIRTIO_PCI=m\nCONFIG_VIRTIO_BLK=y\n-False],verification/AOT: actual verifier and JIT export outcomes,export cli preserves inputs without guest block drivers
+tools/aot/test_export.py::test_export_cli_preserves_inputs_without_guest_block_drivers[CONFIG_BLOCK=y\nCONFIG_VIRTIO_PCI=y\nCONFIG_VIRTIO_BLK=y\n-True],verification/AOT: actual verifier and JIT export outcomes,export cli preserves inputs without guest block drivers
+tools/aot/test_export.py::test_cached_aot_verdicts_track_objects_settings_and_plan_positions,verification/AOT: actual verifier and JIT export outcomes,cached aot verdicts track objects settings and plan positions
+tools/aot/test_link.py::test_displaced_code_retires_only_its_private_jump_tables[displaced],"full-configuration AOT link: sections, relocations and retirement",displaced code retires only its private jump tables
+tools/aot/test_link.py::test_displaced_code_retires_only_its_private_jump_tables[all-displaced],"full-configuration AOT link: sections, relocations and retirement",displaced code retires only its private jump tables
+tools/aot/test_link.py::test_displaced_code_retires_only_its_private_jump_tables[native-code],"full-configuration AOT link: sections, relocations and retirement",displaced code retires only its private jump tables
+tools/aot/test_link.py::test_displaced_code_retires_only_its_private_jump_tables[native-data],"full-configuration AOT link: sections, relocations and retirement",displaced code retires only its private jump tables
+tools/aot/test_link.py::test_displaced_code_retires_only_its_private_jump_tables[named-object],"full-configuration AOT link: sections, relocations and retirement",displaced code retires only its private jump tables
+tools/aot/test_link.py::test_displaced_code_retires_only_its_private_jump_tables[retained-section],"full-configuration AOT link: sections, relocations and retirement",displaced code retires only its private jump tables
+tools/aot/test_link.py::test_displaced_code_retires_only_its_private_jump_tables[gap],"full-configuration AOT link: sections, relocations and retirement",displaced code retires only its private jump tables
+tools/aot/test_link.py::test_aot_entries_retain_existing_jit_sites_without_padding,"full-configuration AOT link: sections, relocations and retirement",aot entries retain existing jit sites without padding
+tools/aot/test_link.py::test_identity_relocations_and_init_lifetime,"full-configuration AOT link: sections, relocations and retirement",identity relocations and init lifetime
+tools/aot/test_link.py::test_extended_section_indices,"full-configuration AOT link: sections, relocations and retirement",extended section indices
+tools/aot/test_link.py::test_compiler_subprogram_is_linked_with_its_original_caller,"full-configuration AOT link: sections, relocations and retirement",compiler subprogram is linked with its original caller
+tools/aot/test_link.py::test_consumed_runtime_capture_removes_only_the_old_patch_operand,"full-configuration AOT link: sections, relocations and retirement",consumed runtime capture removes only the old patch operand
+tools/aot/test_link.py::test_emitted_runtime_records_replace_native_operands[runtime_ptr_cache],"full-configuration AOT link: sections, relocations and retirement",emitted runtime records replace native operands
+tools/aot/test_link.py::test_emitted_runtime_records_replace_native_operands[runtime_shift_cache],"full-configuration AOT link: sections, relocations and retirement",emitted runtime records replace native operands
+tools/aot/test_link.py::test_jit_object_replaces_body_preserving_prefix_calls_and_init,"full-configuration AOT link: sections, relocations and retirement",jit object replaces body preserving prefix calls and init
+tools/aot/test_link.py::test_clang_pass_splits_special_kernel_function_sections,"full-configuration AOT link: sections, relocations and retirement",clang pass splits special kernel function sections
+tools/aot/test_link.py::test_objtool_recomputes_imported_sites_after_native_callers_join,"full-configuration AOT link: sections, relocations and retirement",objtool recomputes imported sites after native callers join
+tools/aot/test_link.py::test_manifest_excludes_build_entries_and_uses_actual_verified_export,"full-configuration AOT link: sections, relocations and retirement",manifest excludes build entries and uses actual verified export
+tools/aot/test_link.py::test_compacted_bug_records_keep_native_pc_relative_users,"full-configuration AOT link: sections, relocations and retirement",compacted bug records keep native pc relative users
+tools/aot/test_native_sections.py::test_unknown_allocated_inputs_are_reserved_and_cleared[-T-unfamiliar],full-configuration AOT link: allocated assembly sections,unknown allocated inputs are reserved and cleared
+tools/aot/test_native_sections.py::test_unknown_allocated_inputs_are_reserved_and_cleared[-T-another_name],full-configuration AOT link: allocated assembly sections,unknown allocated inputs are reserved and cleared
+tools/aot/test_native_sections.py::test_unknown_allocated_inputs_are_reserved_and_cleared[-T-SORT_BY_NAME],full-configuration AOT link: allocated assembly sections,unknown allocated inputs are reserved and cleared
+tools/aot/test_native_sections.py::test_unknown_allocated_inputs_are_reserved_and_cleared[--script-unfamiliar],full-configuration AOT link: allocated assembly sections,unknown allocated inputs are reserved and cleared
+tools/aot/test_native_sections.py::test_unknown_allocated_inputs_are_reserved_and_cleared[--script-another_name],full-configuration AOT link: allocated assembly sections,unknown allocated inputs are reserved and cleared
+tools/aot/test_native_sections.py::test_unknown_allocated_inputs_are_reserved_and_cleared[--script-SORT_BY_NAME],full-configuration AOT link: allocated assembly sections,unknown allocated inputs are reserved and cleared
+tools/aot/test_native_sections.py::test_unknown_allocated_inputs_are_reserved_and_cleared[--script=-unfamiliar],full-configuration AOT link: allocated assembly sections,unknown allocated inputs are reserved and cleared
+tools/aot/test_native_sections.py::test_unknown_allocated_inputs_are_reserved_and_cleared[--script=-another_name],full-configuration AOT link: allocated assembly sections,unknown allocated inputs are reserved and cleared
+tools/aot/test_native_sections.py::test_unknown_allocated_inputs_are_reserved_and_cleared[--script=-SORT_BY_NAME],full-configuration AOT link: allocated assembly sections,unknown allocated inputs are reserved and cleared
+tools/aot/test_native_sections.py::test_relocatable_and_decompressor_links_keep_their_script,full-configuration AOT link: allocated assembly sections,relocatable and decompressor links keep their script
+tools/aot/test_rung.py::test_rung_enables_requested_features_in_kernel_kconfig[1],compile/AOT boot: rung configuration and workload clock,rung enables requested features in kernel kconfig
+tools/aot/test_rung.py::test_rung_enables_requested_features_in_kernel_kconfig[2],compile/AOT boot: rung configuration and workload clock,rung enables requested features in kernel kconfig
+tools/aot/test_rung.py::test_rung_enables_requested_features_in_kernel_kconfig[3],compile/AOT boot: rung configuration and workload clock,rung enables requested features in kernel kconfig
+tools/aot/test_rung.py::test_rung_enables_requested_features_in_kernel_kconfig[4],compile/AOT boot: rung configuration and workload clock,rung enables requested features in kernel kconfig
+tools/aot/test_rung.py::test_rung_configures_tiny_before_ordered_fragments,compile/AOT boot: rung configuration and workload clock,rung configures tiny before ordered fragments
+tools/aot/test_rung.py::test_clock_requirement_follows_actual_workload[False],compile/AOT boot: rung configuration and workload clock,clock requirement follows actual workload
+tools/aot/test_rung.py::test_clock_requirement_follows_actual_workload[True],compile/AOT boot: rung configuration and workload clock,clock requirement follows actual workload
+tools/aot/test_sections.py::test_source_init_and_direct_caller_lifetime[False],full-configuration AOT link: source section lifetimes,source init and direct caller lifetime
+tools/aot/test_sections.py::test_source_init_and_direct_caller_lifetime[True],full-configuration AOT link: source section lifetimes,source init and direct caller lifetime
+tools/aot/test_sections.py::test_source_family_survives_existing_native_definition_and_helper_chain[False-.init.text],full-configuration AOT link: source section lifetimes,source family survives existing native definition and helper chain
+tools/aot/test_sections.py::test_source_family_survives_existing_native_definition_and_helper_chain[False-.exit.text],full-configuration AOT link: source section lifetimes,source family survives existing native definition and helper chain
+tools/aot/test_sections.py::test_source_family_survives_existing_native_definition_and_helper_chain[False-.ref.text],full-configuration AOT link: source section lifetimes,source family survives existing native definition and helper chain
+tools/aot/test_sections.py::test_source_family_survives_existing_native_definition_and_helper_chain[False-.noinstr.text],full-configuration AOT link: source section lifetimes,source family survives existing native definition and helper chain
+tools/aot/test_sections.py::test_source_family_survives_existing_native_definition_and_helper_chain[True-.init.text],full-configuration AOT link: source section lifetimes,source family survives existing native definition and helper chain
+tools/aot/test_sections.py::test_source_family_survives_existing_native_definition_and_helper_chain[True-.exit.text],full-configuration AOT link: source section lifetimes,source family survives existing native definition and helper chain
+tools/aot/test_sections.py::test_source_family_survives_existing_native_definition_and_helper_chain[True-.ref.text],full-configuration AOT link: source section lifetimes,source family survives existing native definition and helper chain
+tools/aot/test_sections.py::test_source_family_survives_existing_native_definition_and_helper_chain[True-.noinstr.text],full-configuration AOT link: source section lifetimes,source family survives existing native definition and helper chain
+tools/aot/test_sections.py::test_derived_helper_retains_a_shared_custom_section,full-configuration AOT link: source section lifetimes,derived helper retains a shared custom section
+tools/aot/test_sections.py::test_shared_boot_and_other_family_helper_stays_permanent[False-.text],full-configuration AOT link: source section lifetimes,shared boot and other family helper stays permanent
+tools/aot/test_sections.py::test_shared_boot_and_other_family_helper_stays_permanent[False-.exit.text],full-configuration AOT link: source section lifetimes,shared boot and other family helper stays permanent
+tools/aot/test_sections.py::test_shared_boot_and_other_family_helper_stays_permanent[False-.ref.text],full-configuration AOT link: source section lifetimes,shared boot and other family helper stays permanent
+tools/aot/test_sections.py::test_shared_boot_and_other_family_helper_stays_permanent[False-.noinstr.text],full-configuration AOT link: source section lifetimes,shared boot and other family helper stays permanent
+tools/aot/test_sections.py::test_shared_boot_and_other_family_helper_stays_permanent[True-.text],full-configuration AOT link: source section lifetimes,shared boot and other family helper stays permanent
+tools/aot/test_sections.py::test_shared_boot_and_other_family_helper_stays_permanent[True-.exit.text],full-configuration AOT link: source section lifetimes,shared boot and other family helper stays permanent
+tools/aot/test_sections.py::test_shared_boot_and_other_family_helper_stays_permanent[True-.ref.text],full-configuration AOT link: source section lifetimes,shared boot and other family helper stays permanent
+tools/aot/test_sections.py::test_shared_boot_and_other_family_helper_stays_permanent[True-.noinstr.text],full-configuration AOT link: source section lifetimes,shared boot and other family helper stays permanent
+tools/componentizer/whole_kernel/test_compiled_calls.py::CompiledCalls::test_bad_elf_and_wrong_architecture_are_failures,compile/runtime: compiled call dependencies,bad elf and wrong architecture are failures
+tools/componentizer/whole_kernel/test_compiled_calls.py::CompiledCalls::test_cache_and_archived_objects_retain_same_graph,compile/runtime: compiled call dependencies,cache and archived objects retain same graph
+tools/componentizer/whole_kernel/test_compiled_calls.py::CompiledCalls::test_changed_object_replaces_late_edges_but_keeps_source,compile/runtime: compiled call dependencies,changed object replaces late edges but keeps source
+tools/componentizer/whole_kernel/test_compiled_calls.py::CompiledCalls::test_duplicate_or_missing_scan_rows_fail_before_publication,compile/runtime: compiled call dependencies,duplicate or missing scan rows fail before publication
+tools/componentizer/whole_kernel/test_compiled_calls.py::CompiledCalls::test_exception_entries_remain_real_closure_dependencies,compile/runtime: compiled call dependencies,exception entries remain real closure dependencies
+tools/componentizer/whole_kernel/test_compiled_calls.py::CompiledCalls::test_failed_scan_cannot_publish_closed_graph,compile/runtime: compiled call dependencies,failed scan cannot publish closed graph
+tools/componentizer/whole_kernel/test_compiled_calls.py::CompiledCalls::test_linked_exception_records_keep_each_handler,compile/runtime: compiled call dependencies,linked exception records keep each handler
+tools/componentizer/whole_kernel/test_compiled_calls.py::CompiledCalls::test_missing_object_fails_and_frozen_missing_tool_keeps_recipe,compile/runtime: compiled call dependencies,missing object fails and frozen missing tool keeps recipe
+tools/componentizer/whole_kernel/test_compiled_calls.py::CompiledCalls::test_only_unresolved_direct_calls_compressed_and_plain,compile/runtime: compiled call dependencies,only unresolved direct calls compressed and plain
+tools/componentizer/whole_kernel/test_compiled_calls.py::CompiledCalls::test_union_retains_source_binding_and_unknown_target_obligations,compile/runtime: compiled call dependencies,union retains source binding and unknown target obligations
+tools/eval/test_measure.py::Measurement::test_build_verdicts_are_published_before_boot_and_survive_boot_failure,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),build verdicts are published before boot and survive boot failure
+tools/eval/test_measure.py::Measurement::test_current_aot_compiler_receipts_distinguish_backend_and_pipeline_failures,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),current aot compiler receipts distinguish backend and pipeline failures
+tools/eval/test_measure.py::Measurement::test_failed_boot_and_missing_compile_receipt_are_unknown,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),failed boot and missing compile receipt are unknown
+tools/eval/test_measure.py::Measurement::test_failed_link_writes_unknown_counts_and_failure,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),failed link writes unknown counts and failure
+tools/eval/test_measure.py::Measurement::test_ladder_resolves_all_configs_before_building_each_own_inventory,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),ladder resolves all configs before building each own inventory
+tools/eval/test_measure.py::Measurement::test_ladder_uses_the_supplied_configuration_commands_in_order,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),ladder uses the supplied configuration commands in order
+tools/eval/test_measure.py::Measurement::test_live_records_require_every_copy_restore_and_matching_outputs_and_images,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),live records require every copy restore and matching outputs and images
+tools/eval/test_measure.py::Measurement::test_live_stage_preserves_boot_result_and_reports_paths_independently,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),live stage preserves boot result and reports paths independently
+tools/eval/test_measure.py::Measurement::test_missing_image_placement_keeps_running_and_native_totals_unknown,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),missing image placement keeps running and native totals unknown
+tools/eval/test_measure.py::Measurement::test_native_causes_and_explicit_mapping,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),native causes and explicit mapping
+tools/eval/test_measure.py::Measurement::test_nested_context_failure_survives_a_trusted_load_failure,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),nested context failure survives a trusted load failure
+tools/eval/test_measure.py::Measurement::test_original_definitions_exclude_aliases_and_generated_helpers,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),original definitions exclude aliases and generated helpers
+tools/eval/test_measure.py::Measurement::test_runtime_failure_does_not_suppress_aot_and_sets_command_failure,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),runtime failure does not suppress aot and sets command failure
+tools/eval/test_measure.py::Measurement::test_runtime_path_counts_publication_only_after_shared_workload_comparison,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),runtime path counts publication only after shared workload comparison
+tools/eval/test_measure.py::Measurement::test_stderr_difference_fails_the_output_comparison,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),stderr difference fails the output comparison
+tools/eval/test_measure.py::Measurement::test_success_calls_shared_export_link_and_kvm_tools,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),success calls shared export link and kvm tools
+tools/eval/test_measure.py::Measurement::test_supplied_rung_image_is_measured_without_rebuilding_its_mechanism,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),supplied rung image is measured without rebuilding its mechanism
+tools/eval/test_measure.py::Measurement::test_tiers_come_from_the_linked_elf_table,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),tiers come from the linked elf table
+tools/eval/test_measure.py::Measurement::test_verifier_rejection_is_trusted_before_boot_and_backend_failure_is_native,compile/verification/AOT/runtime: six-number evidence correctness (MEASURE only executes counts),verifier rejection is trusted before boot and backend failure is native
+tools/eval/whole_image/test_cache.py::Caching::test_changed_pass_reuses_upstream_and_unchanged_downstream,compile/verification: cache invalidation by consumed inputs,changed pass reuses upstream and unchanged downstream
+tools/eval/whole_image/test_cache.py::Caching::test_empty_cached_output_reexecutes_its_producer_and_repairs_blob,compile/verification: cache invalidation by consumed inputs,empty cached output reexecutes its producer and repairs blob
+tools/eval/whole_image/test_cache.py::Caching::test_loaded_callee_body_prototype_storage_and_kernel_invalidate,compile/verification: cache invalidation by consumed inputs,loaded callee body prototype storage and kernel invalidate
+tools/eval/whole_image/test_cache.py::Caching::test_sources_changed_during_compilation_are_not_cached,compile/verification: cache invalidation by consumed inputs,sources changed during compilation are not cached
+tools/eval/whole_image/test_component_census.py::test_component_object_keeps_entries_and_private_members,verification: component tiers and raw compiler/JIT failures,component object keeps entries and private members
+tools/eval/whole_image/test_component_census.py::test_failed_member_makes_entire_component_native_and_retains_proof_failure,verification: component tiers and raw compiler/JIT failures,failed member makes entire component native and retains proof failure
+tools/eval/whole_image/test_component_census.py::test_trusted_is_a_real_successful_load_and_shared_copies_keep_their_tiers,verification: component tiers and raw compiler/JIT failures,trusted is a real successful load and shared copies keep their tiers
+tools/eval/whole_image/test_component_census.py::test_inlined_member_follows_its_containing_component_load,verification: component tiers and raw compiler/JIT failures,inlined member follows its containing component load
+tools/eval/whole_image/test_component_census.py::test_llvm_names_the_private_member_whose_codegen_failed,verification: component tiers and raw compiler/JIT failures,llvm names the private member whose codegen failed
+tools/eval/whole_image/test_component_census.py::test_production_loader_builds_without_the_publication_entry_point,verification: component tiers and raw compiler/JIT failures,production loader builds without the publication entry point
+tools/eval/whole_image/test_component_census.py::test_measurement_timeout_is_not_a_verifier_rejection,verification: component tiers and raw compiler/JIT failures,measurement timeout is not a verifier rejection
+tools/eval/whole_image/test_component_census.py::test_saved_attribution_keeps_named_body_evidence_and_removes_container_guesses,verification: component tiers and raw compiler/JIT failures,saved attribution keeps named body evidence and removes container guesses
+tools/eval/whole_image/test_component_census.py::test_interrupted_load_keeps_other_components_and_tries_trusted_in_a_fresh_guest[timeout],verification: component tiers and raw compiler/JIT failures,interrupted load keeps other components and tries trusted in a fresh guest
+tools/eval/whole_image/test_component_census.py::test_interrupted_load_keeps_other_components_and_tries_trusted_in_a_fresh_guest[kernel_fault],verification: component tiers and raw compiler/JIT failures,interrupted load keeps other components and tries trusted in a fresh guest
+tests/compiler/bounded-reader-contracts.test,verification/compile: typed source contracts and IR lowering,bounded reader contracts
+tests/compiler/callx-default.ll,verification/compile: typed source contracts and IR lowering,callx default
+tests/compiler/forwarded-reader-profile.test,verification/compile: typed source contracts and IR lowering,forwarded reader profile
+tests/compiler/integer-record-result.test,verification/compile: typed source contracts and IR lowering,integer record result
+tests/compiler/kernel-global-writes.test,verification/compile: typed source contracts and IR lowering,kernel global writes
+tests/compiler/native-context-alignment.test,verification/compile: typed source contracts and IR lowering,native context alignment
+tests/compiler/nonnull-reader-profile.test,verification/compile: typed source contracts and IR lowering,nonnull reader profile
+tests/compiler/null-results.test,verification/compile: typed source contracts and IR lowering,null results
+tests/compiler/primitive-readers.test,verification/compile: typed source contracts and IR lowering,primitive readers
+tests/compiler/qualified-reader-profile.test,verification/compile: typed source contracts and IR lowering,qualified reader profile
+tests/compiler/readonly-kernel-results.test,verification/compile: typed source contracts and IR lowering,readonly kernel results
+tests/compiler/readonly-profile-fixedpoint.test,verification/compile: typed source contracts and IR lowering,readonly profile fixedpoint
+tests/compiler/record-readers.test,verification/compile: typed source contracts and IR lowering,record readers
+tests/compiler/required-memory-contracts.test,verification/compile: typed source contracts and IR lowering,required memory contracts
+tests/compiler/scalar-context.test,verification/compile: typed source contracts and IR lowering,scalar context
+tests/compiler/subtraction-loops.ll,verification/compile: typed source contracts and IR lowering,subtraction loops
+tests/compiler/typed-readonly-results.test,verification/compile: typed source contracts and IR lowering,typed readonly results
+tests/compiler/cases/tools__componentizer__btf__test_btf_c_enums.test,verification/live replacement: BTF types and versions,btf c enums
+tests/compiler/cases/tools__componentizer__btf__test_btf_cpp.test,verification/live replacement: BTF types and versions,btf cpp
+tests/compiler/cases/tools__componentizer__effects__test_complete_source.test,verification/per-scope versions: source effects and shared ownership,complete source
+tests/compiler/cases/tools__componentizer__effects__test_contracts.test,verification/per-scope versions: source effects and shared ownership,contracts
+tests/compiler/cases/tools__componentizer__effects__test_image.test,verification/per-scope versions: source effects and shared ownership,image
+tests/compiler/cases/tools__componentizer__effects__test_shared_storage.test,verification/per-scope versions: source effects and shared ownership,shared storage
+tests/compiler/cases/tools__componentizer__effects__test_type_authority_source.test,verification/per-scope versions: source effects and shared ownership,type authority source
+tests/compiler/cases/tools__componentizer__indirect__test-module-asm.test,compile/verification: indirect source calls,test module asm
+tests/compiler/cases/tools__componentizer__indirect__test-runtime-constants.test,compile/verification: indirect source calls,test runtime constants
+tests/compiler/cases/tools__componentizer__indirect__test-stack-calls.test,compile/verification: indirect source calls,test stack calls
+tests/compiler/cases/tools__componentizer__migrate__test_contained_graph.test,live replacement/rollback: type version and migration,contained graph
+tests/compiler/cases/tools__componentizer__migrate__test_empty_union_graph.test,live replacement/rollback: type version and migration,empty union graph
+tests/compiler/cases/tools__componentizer__migrate__test_layout_metadata.test,live replacement/rollback: type version and migration,layout metadata
+tests/compiler/cases/tools__componentizer__migrate__test_version_pass.test,live replacement/rollback: type version and migration,version pass
+tests/compiler/cases/tools__componentizer__plan__test_asm_adc.test,compile/AOT: machine semantics and source ABI,asm adc
+tests/compiler/cases/tools__componentizer__plan__test_asm_cmpxchg.test,compile/AOT: machine semantics and source ABI,asm cmpxchg
+tests/compiler/cases/tools__componentizer__plan__test_asm_direction_extraction.test,compile/AOT: machine semantics and source ABI,asm direction extraction
+tests/compiler/cases/tools__componentizer__plan__test_asm_direction_flag.test,compile/AOT: machine semantics and source ABI,asm direction flag
+tests/compiler/cases/tools__componentizer__plan__test_asm_div64.test,compile/AOT: machine semantics and source ABI,asm div64
+tests/compiler/cases/tools__componentizer__plan__test_asm_lifter.test,compile/AOT: machine semantics and source ABI,asm lifter
+tests/compiler/cases/tools__componentizer__plan__test_asm_locked_rmw.test,compile/AOT: machine semantics and source ABI,asm locked rmw
+tests/compiler/cases/tools__componentizer__plan__test_asm_memory_move.test,compile/AOT: machine semantics and source ABI,asm memory move
+tests/compiler/cases/tools__componentizer__plan__test_asm_mul64.test,compile/AOT: machine semantics and source ABI,asm mul64
+tests/compiler/cases/tools__componentizer__plan__test_asm_string_store.test,compile/AOT: machine semantics and source ABI,asm string store
+tests/compiler/cases/tools__componentizer__plan__test_asm_xadd.test,compile/AOT: machine semantics and source ABI,asm xadd
+tests/compiler/cases/tools__componentizer__plan__test_asm_xchg.test,compile/AOT: machine semantics and source ABI,asm xchg
+tests/compiler/cases/tools__componentizer__plan__test_call_abi_pack.test,compile/AOT: machine semantics and source ABI,call abi pack
+tests/compiler/cases/tools__componentizer__plan__test_memcpy_loops.test,compile/AOT: machine semantics and source ABI,memcpy loops
+tests/compiler/cases/tools__componentizer__plan__test_memset_loops.test,compile/AOT: machine semantics and source ABI,memset loops
+tests/compiler/cases/tools__componentizer__plan__test_runtime_capture.test,compile/AOT: machine semantics and source ABI,runtime capture
+tests/compiler/cases/tools__componentizer__scope__test_arguments.test,"verification: source argument, context and loop contracts",arguments
+tests/compiler/cases/tools__componentizer__scope__test_body_scope.test,"verification: source argument, context and loop contracts",body scope
+tests/compiler/cases/tools__componentizer__scope__test_loops.test,"verification: source argument, context and loop contracts",loops
+tests/compiler/cases/tools__componentizer__scope__test_records.test,"verification: source argument, context and loop contracts",records
+tests/compiler/cases/tools__componentizer__scope__test_source_context.test,"verification: source argument, context and loop contracts",source context
+tests/compiler/cases/tools__componentizer__scope__test_write_type_aliases.test,"verification: source argument, context and loop contracts",write type aliases
+tests/compiler/cases/tools__componentizer__sections__test.test,full-configuration AOT link: assembly section semantics,test
+tests/compiler/cases/tools__componentizer__sections__test_alternative.test,full-configuration AOT link: assembly section semantics,alternative
+tests/compiler/cases/tools__componentizer__whole_kernel__test-function-units.test,"compile/runtime: source units, call ABI and original storage",test function units
+tests/compiler/cases/tools__componentizer__whole_kernel__test_component_driver.test,"compile/runtime: source units, call ABI and original storage",component driver
+tests/compiler/cases/tools__componentizer__whole_kernel__test_lazy_units.test,"compile/runtime: source units, call ABI and original storage",lazy units
+tests/compiler/cases/tools__componentizer__whole_kernel__test_linker_data_aliases.test,"compile/runtime: source units, call ABI and original storage",linker data aliases
+tests/compiler/cases/tools__componentizer__whole_kernel__test_scalar_result_driver.test,"compile/runtime: source units, call ABI and original storage",scalar result driver
+tests/compiler/cases/tools__componentizer__whole_kernel__test_source_call_prototypes.test,"compile/runtime: source units, call ABI and original storage",source call prototypes
+tests/compiler/cases/tools__componentizer__whole_kernel__test_source_control.test,"compile/runtime: source units, call ABI and original storage",source control
+tests/compiler/cases/tools__componentizer__whole_kernel__test_source_ownership.test,"compile/runtime: source units, call ABI and original storage",source ownership
+tests/compiler/cases/tools__componentizer__whole_kernel__test_unit_context.test,"compile/runtime: source units, call ABI and original storage",unit context

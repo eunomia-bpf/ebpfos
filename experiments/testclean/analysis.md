@@ -1,0 +1,86 @@
+# Real function checks and host-test cleanup
+
+**Question.** Do the eight requested design functions work on real images and
+workloads, and which host tests are needed to guard their mechanisms within
+the operator's limit of 300 pytest items plus lit cases?
+
+**State.** The function-check pass is complete, with the failures below.
+Host-test deletion remains pending coordinator approval of `TESTCLEAN-KEEP`.
+The 270-test keep proposal is not an achieved reduction. No STOP file has been
+written while that work remains.
+
+**Setup.** The existing `make kvm-test` selects `function_check` tests. No
+measurement command runs and no kernel coverage totals are reported. The
+configuration is [config.json](config.json), the proposed host behavior map is
+[keep.csv](keep.csv), and individual outcomes are in [results.csv](results.csv).
+Raw commands, verifier output, guest output, serial logs and pytest failures
+remain under `results/testclean-functions/` and
+`results/testclean-live-continuous/`.
+
+The guests use real KVM, four virtual CPUs and 2048 MiB RAM. The verification
+control uses VERIFIER's Linux 7.1.8+ build #32, October 31 18:05 UTC. LIVEAOT
+supplies Linux 7.1.8+ native #5 and AOT #6, October 30. Per-scope checks use
+the retained Linux 7.1.8 page-table prototype build #5, October 29, with
+PCID/LA57 disabled. SECTION supplies Linux 7.1.8 native #280 and AOT #281.
+These are producer artifacts, not builds of an asserted clean current kernel
+commit. Guest command records retain the image identities actually used.
+
+The verification control uses Ubuntu Clang/LLVM 18.1.3 and the shared
+`whole_kernel/bpf_codegen.cpp` tool from this checkout; its complete commands
+are in `results/testclean-functions/default-scope-compiler/build.json`.
+This is not a claim that an unmodified upstream backend produced its output.
+
+| Requested function | Result | Evidence and owner of failure |
+|---|---|---|
+| Compile per rung | **Fail to complete**, all six rung cases | No production compile-to-load workload recipes are supplied. These cases execute no compiler or KVM load. IMAGE owns the missing integration inputs. A saved compilation receipt cannot substitute for this test. |
+| Verification | **Pass**, finite source-protocol control | Real upstream verifier rejects the untagged control, accepts the production-lowered tagged program, and its execution matches the native producer/waiter result. `default-scope-compiler/run/`. |
+| AOT boot per rung | **Fail to complete**, all six rung cases | The native arms ran; each requested AOT image is absent. The failures retain the exact missing paths. IMAGE owns the missing rung AOT artifacts. LIVEAOT and SECTION images are not substituted for these rungs. |
+| Full-configuration AOT link and boot | **Fail**, before boot | The production linker reaches `ld.bfd`, which cannot find the manifest's `/var/tmp/section-matched-prepared/*/constants.o` inputs. SECTION owns durable relink inputs. The test does not claim a fresh linked image booted. |
+| Runtime path | **Pass**, bounded prepared source set | LIVEAOT's runtime-view publication matches source-probe, BusyBox and virtio output. Every recorded transaction copy reports publication and restoration; entry bytes restore. `runtime-view/run/`. |
+| Live replacement and rollback | **Pass**, bounded prepared source set in runtime and AOT images | The strengthened test keeps a source-probe worker active across the before/during/after phases, checks every returned value, and checks restored entry bytes. All four focused modes pass after this change. `results/testclean-live-continuous/`. |
+| Per-scope versions | **Pass**, Native staged mapping prototype | Two containers use distinct code mappings over shared page-cache data, with expected outputs and rollback. Native and view controls pass. `native/`, `views/`. |
+| Performance baseline | **Pass**, times recorded without a threshold | The identical syscall workload runs on SECTION's retained native/AOT pair with matching functional output. `aot/performance/timings.csv`. |
+
+The complete selected run records eight passing cases and thirteen failing
+cases in 134.76 seconds. The later continuing-workload change has four passing
+focused KVM cases in 19.94 seconds. Focused host checks pass: 13 items in
+61.77 seconds; the final rung-only host check passes seven items in 55.86
+seconds. These are test results, not counts of kernel functions.
+
+| Performance arm | Workload time | Workload |
+|---|---|---|
+| Native | 1,783,264 ns | 32,769 syscall-workload operations |
+| AOT | 2,084,901 ns | Identical workload and operation count |
+
+This one pair is a functional timing baseline. It supplies no performance
+threshold, confidence interval or general speed claim.
+
+| Host suite state | Pytest items | Lit cases | Total unit tests | `make test` wall time |
+|---|---:|---:|---:|---|
+| Saved central run before cleanup, October 31 09:38 UTC | 2,419 selected | 557 discovered | 2,976 | About 42 minutes, ending 10:20 UTC; log has minute-resolution start/end. Run failed with three pytest failures. |
+| Current pre-deletion collection | 2,466 selected | 557 existing cases | 3,023 | No full run by TESTCLEAN. Collection itself took 29.61 seconds. |
+| Proposed keep set | 206 | 64 | 270 | Pending deletion and the central full run; no speedup claimed. |
+| After cleanup | Pending approval | Pending approval | Pending approval | Not run. |
+
+The saved baseline's pytest work took 1416.69 seconds and lit took 1107.85
+seconds. Their sum is not an independently timed whole Make invocation.
+The baseline and current collection are different shared-checkout snapshots;
+their test totals must not be presented as a cleanup delta. Raw copies are
+`results/testclean-functions/before-make-test.log` and
+`before-host-collection.log`.
+
+**Limits.** The verifier test is a representative compiler/verifier execution
+control, not verification of each configured image. Runtime/live checks cover
+the supplied source bodies, not every Linux definition. The per-scope mapping
+code remains a Native staged exception. The performance pair boots retained
+SECTION artifacts and does not repair the full relink failure. Even after
+relink inputs are restored, the full-link test boots the retained packaged
+pair; it does not yet package its newly relinked object into a new boot image.
+No missing input is described as a verifier or compiler rejection.
+
+**Conclusion.** Real verification, runtime restoration, continuing-workload
+replacement, per-scope mappings and a native/AOT timing baseline pass within
+the stated scope. Per-rung compile/load and boot checks remain incomplete,
+and the full configured relink fails on retired scratch inputs. IMAGE and
+SECTION have concrete failure evidence. The unit cleanup and its after-time
+remain unfinished until coordinator approval and central validation.

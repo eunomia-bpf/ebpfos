@@ -9,6 +9,7 @@ import pytest
 from tools.kvm_guest import guest
 
 
+@pytest.mark.function_check
 @pytest.mark.guest
 @pytest.mark.parametrize('mode', ['native', 'views'] + (['whole-native', 'whole-views'] if os.environ.get('EBPFOS_PTVIEW_WHOLE') else []))
 def test_ptview(request, tmp_path, mode):
@@ -16,7 +17,7 @@ def test_ptview(request, tmp_path, mode):
     if not supplied:
         pytest.skip('set EBPFOS_PTVIEW_INPUTS to prepared L8 inputs')
     inputs = Path(supplied)
-    image = request.config.getoption('--kernel-image')
+    image = Path(os.environ['EBPFOS_PTVIEW_IMAGE']) if 'EBPFOS_PTVIEW_IMAGE' in os.environ else request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
     assert image and output
     output.mkdir(parents=True, exist_ok=True)

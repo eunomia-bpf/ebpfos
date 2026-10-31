@@ -2605,7 +2605,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | test_report.py | [tools/aot/test_report.py](../tools/aot/test_report.py) | An intermediate tracing-model refusal must not hide the actual load error. |
 | test_result_driver.cpp | [tools/aot/test_result_driver.cpp](../tools/aot/test_result_driver.cpp) | Check result driver in aot. |
 | test_results.py | [tools/aot/test_results.py](../tools/aot/test_results.py) | Native callers and compiled callers share the original aggregate result ABI. |
-| test_rung.py | [tools/aot/test_rung.py](../tools/aot/test_rung.py) | Check cumulative boot/network/filesystem/isolation features through Kconfig and the workload clock contract; use the production runner for native/AOT console-byte and workload KVM comparisons. |
+| test_rung.py | [tools/aot/test_rung.py](../tools/aot/test_rung.py) | Check rung configuration and real compile/load recipes, per-rung AOT workloads, full configured relinking and native/AOT timings through the existing function_check KVM selection. |
 | test_section_metadata.py | [tools/aot/test_section_metadata.py](../tools/aot/test_section_metadata.py) | Source sections survive extraction, BPF emission and JIT collection. |
 | test_section_refusals.py | [tools/aot/test_section_refusals.py](../tools/aot/test_section_refusals.py) | An export placement failure must never publish a partial native fallback. |
 | test_sections.py | [tools/aot/test_sections.py](../tools/aot/test_sections.py) | New init definitions keep their lifetime without freeing escaped helpers. |
@@ -2707,7 +2707,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | prefix_report.py | [tools/eval/whole_image/prefix_report.py](../tools/eval/whole_image/prefix_report.py) | Derive cause-first clusters and matched closure movement from frozen snapshots. |
 | preparation_results.py | [tools/eval/whole_image/preparation_results.py](../tools/eval/whole_image/preparation_results.py) | Reuse finished offline load preparation without restoring intermediate IR. |
 | prepare_l1_image.py | [tools/eval/whole_image/prepare_l1_image.py](../tools/eval/whole_image/prepare_l1_image.py) | Build a committed generic kernel; reuse the shared module file digest. |
-| publication.py | [tools/eval/whole_image/publication.py](../tools/eval/whole_image/publication.py) | One durable WK publication phase across all background publishers. |
+| publication.py | [tools/eval/whole_image/publication.py](../tools/eval/whole_image/publication.py) | Share publication and upstream integration; merge incoming history with staged and unstaged drafts separately, refresh working files, and preserve true conflict refusals. |
 | publish_step.py | [tools/eval/whole_image/publish_step.py](../tools/eval/whole_image/publish_step.py) | Publish an explicit verified WK selection through the shared Git workflow. |
 | reachability.py | [tools/eval/whole_image/reachability.py](../tools/eval/whole_image/reachability.py) | Reuse source-graph closures across mutually recursive functions. |
 | read_call_free_closure.py | [tools/eval/whole_image/read_call_free_closure.py](../tools/eval/whole_image/read_call_free_closure.py) | Replay closure claims from captured LLVM views, without cache or ELF parser. |
@@ -2841,7 +2841,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | test_pipeline_outcomes.py | [tools/eval/whole_image/test_pipeline_outcomes.py](../tools/eval/whole_image/test_pipeline_outcomes.py) | Every evaluation lowering/link stage shares the production error boundary. |
 | test_pointer_store_diagnostics.py | [tools/eval/whole_image/test_pointer_store_diagnostics.py](../tools/eval/whole_image/test_pointer_store_diagnostics.py) | Retained L1 diagnostics must survive named-body and completed-report parsing. |
 | test_preparation_results.py | [tools/eval/whole_image/test_preparation_results.py](../tools/eval/whole_image/test_preparation_results.py) | Terminal preparation reuse retains exact loaded bodies and dependencies. |
-| test_publication.py | [tools/eval/whole_image/test_publication.py](../tools/eval/whole_image/test_publication.py) | Check publication in whole image. |
+| test_publication.py | [tools/eval/whole_image/test_publication.py](../tools/eval/whole_image/test_publication.py) | Check publication and real Git integration, including same-file incoming/staged/unstaged edits and conflict preservation. |
 | test_publication_git.py | [tools/eval/whole_image/test_publication_git.py](../tools/eval/whole_image/test_publication_git.py) | Local Git controls for pull/rebase, dirty shared work and stale locks. |
 | test_publish_selection.py | [tools/eval/whole_image/test_publish_selection.py](../tools/eval/whole_image/test_publish_selection.py) | The observed foreign-row edit must not postpone a verified WK step. |
 | test_reachability.py | [tools/eval/whole_image/test_reachability.py](../tools/eval/whole_image/test_reachability.py) | Check reachability in whole image. |
@@ -3236,7 +3236,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | storage_symbols_fixture.c | [runtime/tests/storage_symbols_fixture.c](../runtime/tests/storage_symbols_fixture.c) | Test input for tests: storage symbols fixture. |
 | storage_symbols_program.c | [runtime/tests/storage_symbols_program.c](../runtime/tests/storage_symbols_program.c) | Implement storage symbols program in tests. |
 | test_aot_jit_kvm.py | [runtime/tests/test_aot_jit_kvm.py](../runtime/tests/test_aot_jit_kvm.py) | Drive the image's real verifier/JIT and inspect its relocatable ELF export. |
-| test_aot_live_kvm.py | [runtime/tests/test_aot_live_kvm.py](../runtime/tests/test_aot_live_kvm.py) | Compare native, runtime mapping and AOT replacement/rollback over source outputs, entry bytes and the existing rung workloads. |
+| test_aot_live_kvm.py | [runtime/tests/test_aot_live_kvm.py](../runtime/tests/test_aot_live_kvm.py) | Compare runtime and AOT replacement/rollback with a continuing source-probe worker, restored entry bytes and existing rung workloads; selected by function_check. |
 | test_autobind_kvm.py | [runtime/tests/test_autobind_kvm.py](../runtime/tests/test_autobind_kvm.py) | Exercise shared real objects and deferred origin; combine public work entries and readonly Source holders under independent namespace/cgroup rules, checking callback identity, shared Native text and rollback. |
 | test_binding_points.py | [runtime/tests/test_binding_points.py](../runtime/tests/test_binding_points.py) | Binding discovery follows types rather than a list of Linux interfaces, retaining incomplete-array geometry and allocation-tail facts. |
 | test_binding_points_kvm.py | [runtime/tests/test_binding_points_kvm.py](../runtime/tests/test_binding_points_kvm.py) | Discover the real guest's binding shapes through its own BTF. |

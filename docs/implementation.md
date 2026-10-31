@@ -94,3 +94,4 @@ The standing lanes are IMAGE, COMPILER, VERIFIER, LINK, MEASURE and TEST. Tempor
 | AUDIT | Code, tools and procedures that do not match the design and cause failures, slowdowns or confusion: candidates approved by the coordinator, then fixed |
 | REVIEW (dir OM1, contributor, local-small) | Reviews each pushed commit against the design and AGENTS.md; writes candidates for the coordinator; never commits |
 | TRIAGE (dir OM2, contributor, local-large) | Triages each failed central full test to the commit that caused it; never commits |
+| TESTCLEAN | Real KVM function checks and the proposed 270-item host keep set; unit deletion awaits TESTCLEAN-KEEP approval. IMAGE owns missing rung compile/load recipes and AOT images; SECTION owns stale full-link constant-pool inputs. Current evidence is in experiments/testclean/. |

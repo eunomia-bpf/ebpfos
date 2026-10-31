@@ -13,6 +13,7 @@ from runtime.link.image import prepare
 from tools.kvm_guest import guest
 
 
+@pytest.mark.function_check
 @pytest.mark.guest
 @pytest.mark.parametrize('mode', ['native', 'runtime-view', 'aot-entry', 'aot-view'])
 def test_source_live_replace(request, tmp_path, mode):
@@ -46,6 +47,16 @@ test -n "$address"
 /bin/busybox insmod /fixture.ko source_address=0x$address
 /bin/busybox cat /proc/entry_link_source > /output/before.bin
 /bin/busybox sh -c 'echo EBPFOS; /bin/busybox printf "3\\n1\\n2\\n" | /bin/busybox sort -n' > /output/before.txt
+echo before > /output/phase
+(
+ while [ ! -f /output/stop ]; do
+  phase=$(/bin/busybox cat /output/phase)
+  /bin/busybox cat /proc/entry_link_source >> /output/worker.bin || exit 1
+  /bin/busybox touch /output/seen-$phase
+ done
+) &
+worker=$!
+while [ ! -f /output/seen-before ]; do /bin/busybox usleep 1000; done
 '''
     launch += '/bin/busybox sh -ec '+shlex.quote(virtio)+' > /output/before-virtio.txt\n'
     if view:
@@ -53,7 +64,9 @@ test -n "$address"
 /bin/busybox mount -t cgroup2 cgroup2 /sys/fs/cgroup
 /bin/busybox mkdir /sys/fs/cgroup/canary
 '''
-    workload = ('/bin/busybox cat /proc/entry_link_source > /output/during.bin; '
+    workload = ('echo during > /output/phase; '
+                'while [ ! -f /output/seen-during ]; do /bin/busybox usleep 1000; done; '
+                '/bin/busybox cat /proc/entry_link_source > /output/during.bin; '
                 'echo EBPFOS > /output/during.txt; '
                 '/bin/busybox printf "3\\n1\\n2\\n" | /bin/busybox sort -n >> /output/during.txt')
     workload += '; /bin/busybox sh -ec '+shlex.quote(virtio)+' > /output/during-virtio.txt'
@@ -65,6 +78,10 @@ test -n "$address"
                    f"/bin/busybox sh -ec {shlex.quote(workload)} > /output/owner.log 2> /output/owner.err\n")
     launch += '''/bin/busybox cat /proc/entry_link_source > /output/after.bin
 /bin/busybox sh -c 'echo EBPFOS; /bin/busybox printf "3\\n1\\n2\\n" | /bin/busybox sort -n' > /output/after.txt
+echo after > /output/phase
+while [ ! -f /output/seen-after ]; do /bin/busybox usleep 1000; done
+/bin/busybox touch /output/stop
+wait "$worker"
 '''
     launch += '/bin/busybox sh -ec '+shlex.quote(virtio)+' > /output/after-virtio.txt\n'
     output.mkdir(parents=True, exist_ok=True)
@@ -81,6 +98,11 @@ test -n "$address"
 
     assert read('launch.rc').strip() == b'0', read('owner.err') if mode != 'native' else b''
     expected = [int(chr(i), 16) if chr(i) in '0123456789abcdefABCDEF' else -1 for i in range(256)]
+    worker = read('worker.bin')
+    size = 16 + 256 * 4
+    assert worker and len(worker) % size == 0
+    for offset in range(0, len(worker), size):
+        assert list(struct.unpack('<256i', worker[offset+16:offset+size])) == expected
     for phase in ('before', 'during', 'after'):
         assert list(struct.unpack('<256i', read(phase+'.bin')[16:])) == expected
         assert read(phase+'.txt') == b'EBPFOS\n1\n2\n3\n'

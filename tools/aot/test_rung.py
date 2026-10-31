@@ -3,6 +3,7 @@ import gzip
 import argparse
 import json
 from pathlib import Path
+import subprocess
 
 import pytest
 
@@ -10,13 +11,79 @@ from tools.aot import rung
 from tools.eval.whole_image import image_workloads as boot
 
 
+def function_inputs(arguments):
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--config', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    options = parser.parse_args(arguments)
+    return json.loads(options.config.read_text()), options.out
+
+
+@pytest.mark.function_check
+@pytest.mark.guest
+@pytest.mark.parametrize('level', range(1, 7))
+def test_rung_source_compiles_and_loads(tmp_path, guest_arguments, level):
+    config, output = function_inputs(guest_arguments)
+    case = config['rungs'][str(level)]
+    # The prepared transaction must consume this compilation's objects. A
+    # saved compilation receipt or an unrelated smoke object cannot replace it.
+    if not case.get('compile_and_load'):
+        pytest.fail('IMAGE: no production compile-to-load workload recipe for '+case['name'])
+    recipe = case['compile_and_load']
+    raw = output / ('compile-'+case['name'])
+    raw.mkdir(parents=True, exist_ok=True)
+    for index, command in enumerate(recipe['commands']):
+        result = subprocess.run(command, capture_output=True)
+        (raw / f'{index}.stdout').write_bytes(result.stdout)
+        (raw / f'{index}.stderr').write_bytes(result.stderr)
+        result.check_returncode()
+    boot.run({**recipe['runtime'], 'cycles': 1}, raw, tmp_path/'runtime')
+
+
+@pytest.mark.function_check
+@pytest.mark.guest
+@pytest.mark.parametrize('level', range(1, 7))
+def test_rung_aot_boot_matches_native(tmp_path, guest_arguments, level):
+    config, output = function_inputs(guest_arguments)
+    case = config['rungs'][str(level)]
+    recipe = json.loads(Path(case['config']).read_text())
+    recipe.setdefault('aot_image', str(Path(recipe['inputs'])/'aot.bzImage'))
+    # Let the guest runner report missing images and real boot/workload errors.
+    boot.run({**recipe, 'mode': 'jit', 'cycles': 1},
+             output/('boot-'+case['name']), tmp_path/'boots')
+
+
+@pytest.mark.function_check
+@pytest.mark.guest
+def test_full_configuration_aot_boot(tmp_path, guest_arguments):
+    config, output = function_inputs(guest_arguments)
+    from tools.aot.btf import required_ids, resolve, record_sizes
+    from tools.aot.link import link
+    supplied = config['full_link']
+    entries = json.loads(Path(supplied['manifest']).read_text())
+    ids = resolve(supplied['btf_ids_tool'], supplied['btf_image'], required_ids(entries))
+    widths = record_sizes(supplied['btf_ids_tool'], supplied['btf_image'])
+    link(supplied['native_object'], tmp_path/'vmlinux.o', tmp_path/'tiers.csv',
+         replacements=entries, btf_ids=ids, record_sizes=widths,
+         decoder=Path(supplied['x86_decoder']))
+    boot.run({**config['full_configuration'], 'cycles': 1},
+             output/'full-configuration', tmp_path/'boots')
+
+
+@pytest.mark.function_check
+@pytest.mark.guest
+def test_native_aot_performance_baseline(tmp_path, guest_arguments):
+    config, output = function_inputs(guest_arguments)
+    _, timings = boot.run({**config['performance'], 'cycles': 1},
+                         output/'performance', tmp_path/'boots')
+    assert {row['arm'] for row in timings} == {'native', 'aot'}
+    assert all(row['nanoseconds'] != '' for row in timings)
+
+
 @pytest.mark.guest
 def test_virtio_console_bytes_match_native_and_aot(tmp_path, guest_arguments):
-    parser=argparse.ArgumentParser()
-    parser.add_argument('--config',type=Path,required=True)
-    parser.add_argument('--out',type=Path,required=True)
-    options=parser.parse_args(guest_arguments)
-    config=json.loads(options.config.read_text());raw=options.out.resolve()
+    config, raw = function_inputs(guest_arguments)
+    raw = raw.resolve()
     raw.mkdir(parents=True,exist_ok=True)
     (raw/'config.json').write_text(json.dumps(config,indent=2)+'\n')
     boot.run({**config, 'cycles': 1}, raw, tmp_path/'boots')

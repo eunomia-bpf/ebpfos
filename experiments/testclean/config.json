@@ -1,0 +1,86 @@
+{
+  "rungs": {
+    "1": {
+      "name": "01-minimal",
+      "config": "experiments/aot/a3d/rung1/config.json"
+    },
+    "2": {
+      "name": "02-network",
+      "config": "experiments/aot/a3d/rung2/config.json"
+    },
+    "3": {
+      "name": "03-filesystems",
+      "config": "experiments/aot/a3d/rung3/config.json"
+    },
+    "4": {
+      "name": "04-isolation",
+      "config": "experiments/aot/a3d/rung4/config.json"
+    },
+    "5": {
+      "name": "05-bpf",
+      "config": "experiments/aot/a3d/rung5/config.json"
+    },
+    "6": {
+      "name": "06-full",
+      "config": "experiments/aot/a3d/rung6/config.json"
+    }
+  },
+  "full_configuration": {
+    "native_image": "/workspaces/SECTION-inputs/native.bzImage",
+    "aot_image": "/workspaces/SECTION-inputs/aot.bzImage",
+    "cycles": 1,
+    "memory_mib": 2048,
+    "timeout_seconds": 180,
+    "mode": "jit",
+    "files": {},
+    "workloads": [
+      {
+        "name": "busybox",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-c",
+          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+        ]
+      }
+    ]
+  },
+  "performance": {
+    "native_image": "/workspaces/SECTION-inputs/native.bzImage",
+    "aot_image": "/workspaces/SECTION-inputs/aot.bzImage",
+    "cycles": 1,
+    "memory_mib": 2048,
+    "timeout_seconds": 180,
+    "mode": "jit",
+    "files": {
+      "low-level": "/workspaces/wk-inputs/w2/low-level"
+    },
+    "workloads": [
+      {
+        "name": "syscalls",
+        "argv": [
+          "/low-level",
+          "syscall"
+        ],
+        "stable_csv_columns": [
+          0,
+          1,
+          2
+        ],
+        "elapsed_column": 3,
+        "operations": 32769,
+        "unit": "ns/syscall-workload-operation"
+      }
+    ]
+  },
+  "full_link": {
+    "native_object": "/workspaces/SECTION-inputs/native.o",
+    "tiers_csv": "/workspaces/SECTION-inputs/tiers.csv",
+    "counts_json": "/workspaces/SECTION-inputs/counts.json",
+    "reuse_native": true,
+    "manifest": "/workspaces/SECTION-inputs/placed/manifest.json",
+    "btf_ids_tool": "/workspaces/SECTION-inputs/btf-ids",
+    "btf_image": "/workspaces/SECTION-inputs/native.vmlinux",
+    "x86_decoder": "/workspaces/SECTION-inputs/native-insn.so"
+  }
+}

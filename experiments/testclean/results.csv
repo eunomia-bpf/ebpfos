@@ -1,0 +1,29 @@
+run,check,result,seconds,evidence,owner
+testclean-functions,runtime.tests.test_aot_live_kvm::test_source_live_replace[native],pass,3.676,results/testclean-functions/junit.xml,
+testclean-functions,runtime.tests.test_aot_live_kvm::test_source_live_replace[runtime-view],pass,3.644,results/testclean-functions/junit.xml,
+testclean-functions,runtime.tests.test_aot_live_kvm::test_source_live_replace[aot-entry],pass,6.666,results/testclean-functions/junit.xml,
+testclean-functions,runtime.tests.test_aot_live_kvm::test_source_live_replace[aot-view],pass,7.662,results/testclean-functions/junit.xml,
+testclean-functions,runtime.tests.test_default_scope_compiler_kvm::test_default_scope_compiler,pass,33.428,results/testclean-functions/junit.xml,
+testclean-functions,runtime.tests.test_ptview_kvm::test_ptview[native],pass,3.931,results/testclean-functions/junit.xml,
+testclean-functions,runtime.tests.test_ptview_kvm::test_ptview[views],pass,3.940,results/testclean-functions/junit.xml,
+testclean-functions,tools.aot.test_rung::test_rung_source_compiles_and_loads[1],fail,0.002,results/testclean-functions/junit.xml,IMAGE
+testclean-functions,tools.aot.test_rung::test_rung_source_compiles_and_loads[2],fail,0.002,results/testclean-functions/junit.xml,IMAGE
+testclean-functions,tools.aot.test_rung::test_rung_source_compiles_and_loads[3],fail,0.001,results/testclean-functions/junit.xml,IMAGE
+testclean-functions,tools.aot.test_rung::test_rung_source_compiles_and_loads[4],fail,0.001,results/testclean-functions/junit.xml,IMAGE
+testclean-functions,tools.aot.test_rung::test_rung_source_compiles_and_loads[5],fail,0.001,results/testclean-functions/junit.xml,IMAGE
+testclean-functions,tools.aot.test_rung::test_rung_source_compiles_and_loads[6],fail,0.001,results/testclean-functions/junit.xml,IMAGE
+testclean-functions,tools.aot.test_rung::test_rung_aot_boot_matches_native[1],fail,2.661,results/testclean-functions/junit.xml,IMAGE
+testclean-functions,tools.aot.test_rung::test_rung_aot_boot_matches_native[2],fail,4.980,results/testclean-functions/junit.xml,IMAGE
+testclean-functions,tools.aot.test_rung::test_rung_aot_boot_matches_native[3],fail,4.666,results/testclean-functions/junit.xml,IMAGE
+testclean-functions,tools.aot.test_rung::test_rung_aot_boot_matches_native[4],fail,4.687,results/testclean-functions/junit.xml,IMAGE
+testclean-functions,tools.aot.test_rung::test_rung_aot_boot_matches_native[5],fail,4.713,results/testclean-functions/junit.xml,IMAGE
+testclean-functions,tools.aot.test_rung::test_rung_aot_boot_matches_native[6],fail,2.716,results/testclean-functions/junit.xml,IMAGE
+testclean-functions,tools.aot.test_rung::test_full_configuration_aot_boot,fail,19.504,results/testclean-functions/junit.xml,SECTION
+testclean-functions,tools.aot.test_rung::test_native_aot_performance_baseline,pass,15.153,results/testclean-functions/junit.xml,
+testclean-live-continuous,runtime.tests.test_aot_live_kvm::test_source_live_replace[native],pass,4.063,results/testclean-live-continuous/junit.xml,
+testclean-live-continuous,runtime.tests.test_aot_live_kvm::test_source_live_replace[runtime-view],pass,4.229,results/testclean-live-continuous/junit.xml,
+testclean-live-continuous,runtime.tests.test_aot_live_kvm::test_source_live_replace[aot-entry],pass,4.136,results/testclean-live-continuous/junit.xml,
+testclean-live-continuous,runtime.tests.test_aot_live_kvm::test_source_live_replace[aot-view],pass,4.147,results/testclean-live-continuous/junit.xml,
+central-before,make test,failed: 3 pytest failures; lit passed,approximately 2520 (09:38–10:20 UTC; minute-resolution log),/workspaces/.agent-state/full-test/20261031T0938Z.log,
+testclean-functions,"focused host: test_rung, test_build_scripts, test_image_workloads",13 passed; guest items deselected,61.77,results/testclean-functions/focused-host.log,
+testclean-functions,final focused rung host checks,7 passed; guest items deselected,55.86,results/testclean-functions/final-rung-host.log,

@@ -32,7 +32,7 @@ compiler-test:
 	@$(LIT) -j$(LIT_JOBS) -v tests/compiler
 
 kvm-test:
-	@$(PYTHON) -m pytest --guest --kernel-image="$(KERNEL_IMAGE)" --guest-results="$(RESULTS)/$(RUN_ID)" $(if $(GUEST_CONFIG),--guest-config="$(GUEST_CONFIG)",) runtime/tests tests tools/componentizer/tests
+	@$(PYTHON) -m pytest --guest --kernel-image="$(KERNEL_IMAGE)" --guest-results="$(RESULTS)/$(RUN_ID)" $(if $(GUEST_CONFIG),--guest-config="$(GUEST_CONFIG)",) runtime/tests tests tools/componentizer/tests tools/aot
 
 .PHONY: all build check-submodule kernel-image bpftool libbpf busybox-kernel
 
